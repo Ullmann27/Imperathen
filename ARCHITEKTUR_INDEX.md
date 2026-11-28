@@ -237,6 +237,7 @@
 - `func get_pelvis_offset() -> float`
 - `func get_upper_filter_paths() -> Array[NodePath]`
 - `func get_bone_world_transform(bone_name: StringName) -> Transform3D`
+- `func advance_external_tick(delta: float) -> bool`
 
 ## prototype/scripts/character_core/equipment_component.gd
 
@@ -280,6 +281,12 @@
 - `func clear_upper_body() -> void`
 - `func advance(delta: float, speed: float, signed_turn: float, grounded: bool) -> void`
 - `func get_upper_filter_paths() -> Array[NodePath]`
+
+## prototype/scripts/character_core/meshy_core_adapter.gd
+
+- `extends RefCounted`
+- `static func has_family(family: String) -> bool`
+- `static func instantiate_family(family: String, level: int) -> CharacterCore`
 
 ## prototype/scripts/character_core/phase1_review.gd
 

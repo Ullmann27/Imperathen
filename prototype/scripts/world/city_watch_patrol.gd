@@ -5,6 +5,8 @@ const Watch = preload("res://scripts/domain/city_watch.gd")
 const Streets = preload("res://scripts/domain/city_streets.gd")
 const Slots = preload("res://scripts/battle/formation_slots.gd")
 const Soldier = preload("res://scripts/visuals/soldier_visual.gd")
+const MeshyCore = preload("res://scripts/character_core/meshy_core_adapter.gd")
+const Era = preload("res://scripts/domain/era_registry.gd")
 const Touch = preload("res://scripts/ui/touch_action.gd")
 const Combat = preload("res://scripts/domain/combat_actions.gd")
 const ROAD_POINTS := [Vector3(-37,0.1,62),Vector3(37,0.1,62),Vector3(37,0.1,68),Vector3(-37,0.1,68)]
@@ -70,6 +72,28 @@ func _build_circuit(streets: Streets) -> bool:
 	return circuit > 10.0
 
 func _add_soldier(person: Dictionary) -> void:
+	# Start with one actual heavy follower. The commander retains the existing
+	# contact-combat presentation until its full gear/action migration is proven.
+	# Never put the later segmentata armour into the 58 BCE campaign.
+	if bodies.size() == 2:
+		var jdn: int = int(city.campaign.data.calendar.clock.jdn)
+		var family: String = "unit_legacy_roman_legionary_segmentata" if Era.available("equipment.lorica_segmentata",jdn) else "unit_legacy_mail_soldier"
+		var level: int = 2 if city.profile == "low" else 1 if city.profile == "balanced" else 0
+		var candidate: CharacterCore = MeshyCore.instantiate_family(family,level)
+		if candidate != null:
+			candidate.name = person.uid
+			candidate.set_meta("actor_uid","sol:"+str(person.uid))
+			candidate.set_meta("display_name",person.name)
+			candidate.collision_mask = 3
+			candidate.walk_speed = PACE + .35
+			add_child(candidate)
+			if candidate.is_character_ready():
+				# The patrol alone owns its tick; the core alone resolves movement.
+				candidate.set_physics_process(false)
+				bodies.append(candidate)
+				return
+			remove_child(candidate)
+			candidate.free()
 	var unit := CharacterBody3D.new()
 	unit.name = person.uid
 	unit.set_meta("actor_uid","sol:"+str(person.uid))
@@ -239,6 +263,17 @@ func tick(delta: float) -> void:
 				phase = "march"
 
 func _drive(body: CharacterBody3D, target: Vector3, speed: float, delta: float) -> void:
+	if body is CharacterCore:
+		var actor: CharacterCore = body as CharacterCore
+		var direction: Vector3 = _flat(to_global(target)-actor.global_position)
+		var requested: float = minf(speed,direction.length()*4.0)
+		if direction.length_squared() <= .0001:
+			actor.stop_motion()
+		else:
+			actor.request_motion(direction,clampf(requested/actor.walk_speed,0.0,1.0),CharacterCore.Gait.WALK)
+		actor.advance_external_tick(delta)
+		body.set_meta("actual_speed",actor.get_planar_speed())
+		return
 	var toward := _flat(target-body.position)
 	var step := toward.limit_length(speed*delta)
 	if body == bodies[0] and phase in ["approach","regroup","scuffle"] and toward.length() > .2:
@@ -274,6 +309,11 @@ func _drive(body: CharacterBody3D, target: Vector3, speed: float, delta: float) 
 		model.present("idle",gait_phase,delta)
 
 func _update_detail(body: CharacterBody3D) -> void:
+	if body is CharacterCore:
+		# LOD is pinned on spawn for this first real core follower. Native foot
+		# IK may be disabled beyond the existing close presentation range.
+		(body as CharacterCore).set_ik_enabled(_gap(body) < (8.0 if city.profile == "low" else 24.0))
+		return
 	var figure: Soldier = body.get_node("Soldier")
 	var gap := _gap(body)
 	var near_range := 8.0 if city.profile == "low" else 16.0

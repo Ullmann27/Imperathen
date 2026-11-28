@@ -6,6 +6,7 @@ const World = preload("res://scripts/domain/world_model.gd")
 const City = preload("res://scripts/world/city_exploration.gd")
 const Watch = preload("res://scripts/domain/city_watch.gd")
 const Registry = preload("res://scripts/domain/person_registry.gd")
+const MeshyCore = preload("res://scripts/character_core/meshy_core_adapter.gd")
 var checks := 0
 var failures: Array[String] = []
 var capture_dir := ""
@@ -56,6 +57,14 @@ func _walk_and_reply(visit: City, world: World) -> void:
 	check(identities.size() == 6 and identities.has(Watch.LEADER),"Every roster reference is unique")
 	var leader: CharacterBody3D = patrol.bodies[0]
 	var start := leader.position
+	var recovered: CharacterCore = patrol.bodies[2] as CharacterCore
+	var recovered_start: Vector3 = Vector3.ZERO
+	if MeshyCore.has_family("unit_legacy_mail_soldier"):
+		if check(recovered != null,"The actual republican watch follower uses the recovered Meshy CharacterCore"):
+			recovered_start = recovered.position
+			check(recovered.is_character_ready() and not recovered.is_physics_processing(),"Exactly one patrol clock and the shared native movement solver")
+			check(str(recovered.get_meta("meshy_core_family",""))=="unit_legacy_mail_soldier","Historically gated original mail soldier, not the later armour")
+			check((recovered.get_node("EquipmentComponent") as EquipmentComponent).is_equipment_ready(),"Existing equipment interface binds to the imported follower")
 	var sample_started := Time.get_ticks_usec()
 	var max_step := 0.0
 	var previous := start
@@ -75,6 +84,9 @@ func _walk_and_reply(visit: City, world: World) -> void:
 			if forward.dot(movement.normalized()) < -.75:
 				backward_samples += 1
 		previous = leader.position
+	if recovered != null:
+		check(recovered.position.distance_to(recovered_start) > .35,"Original Meshy follower actually travels with the existing roster")
+		check(recovered.get_animation_tree().active,"Follower uses Astra AnimationTree, not a second player")
 	check(forward_samples > 20 and backward_samples == 0,"The visible company front, not just the collision body, faces the direction of travel")
 	check(start.distance_to(leader.position)>1.2 and max_step < .15,"The unit advances in physical steps on the road")
 	var travel := start.distance_to(leader.position)

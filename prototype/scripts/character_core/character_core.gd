@@ -298,6 +298,14 @@ func _require_live_runtime() -> bool:
 	push_warning("CharacterCore: dependency removed during movement")
 	return false
 
+## External formation/route clocks may advance this exact solver once, without
+## a second CharacterBody movement or AnimationPlayer driver.
+func advance_external_tick(delta: float) -> bool:
+	if is_physics_processing() or not is_character_ready() or not is_finite(delta) or delta <= 0.0:
+		return false
+	_physics_process(delta)
+	return is_character_ready() and not is_queued_for_deletion()
+
 func _physics_process(delta: float) -> void:
 	if not is_finite(delta) or delta<=0.0 or not _require_live_runtime():
 		return

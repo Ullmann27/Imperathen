@@ -2,6 +2,7 @@ extends SceneTree
 ## Actual imported rig and real catalog/prop assets. Explicit adult fixture;
 ## does not grant equipment to the campaign or certify a historical model.
 const Scene: PackedScene = preload("res://scenes/character_core/equipment_character.tscn")
+const MeshyCore = preload("res://scripts/character_core/meshy_core_adapter.gd")
 const Model = preload("res://scripts/domain/world_model.gd")
 const Gear = preload("res://scripts/domain/gear_market.gd")
 const Calendar = preload("res://scripts/domain/world_calendar.gd")
@@ -66,7 +67,15 @@ func _run() -> void:
 	shape.shape = box
 	ground.add_child(shape)
 	stage.add_child(ground)
-	var actor: CharacterCore = Scene.instantiate() as CharacterCore
+	var family: String = ""
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--meshy-family="):
+			family = arg.trim_prefix("--meshy-family=")
+	var actor: CharacterCore = Scene.instantiate() as CharacterCore if family.is_empty() else MeshyCore.instantiate_family(family,1)
+	if not _check(actor != null,"Requested actual imported body exists"):
+		stage.free()
+		_finish()
+		return
 	actor.position.y = 0.05
 	stage.add_child(actor)
 	var component: EquipmentComponent = actor.get_node_or_null("EquipmentComponent") as EquipmentComponent
