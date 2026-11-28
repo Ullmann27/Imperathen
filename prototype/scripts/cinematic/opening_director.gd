@@ -412,7 +412,7 @@ func _apply_sample(normalized_time: float) -> void:
 			var shortened := hit-direction*0.16
 			if shortened.distance_to(target)>0.26:
 				camera.global_position = shortened
-		if shot_id in ["mission_dialogue","mission_reaction","duo_close","duo_react","i01_close_speaker","i01_react_julia","i01_react_boy"]:
+		if shot_id in ["mission_dialogue","mission_reaction","duo_close","duo_react","duo_hands","i01_close_speaker","i01_react_julia","i01_react_boy"]:
 			var subject_id := mission_actor_id
 			if shot_id in ["mission_reaction","duo_react","i01_react_boy"]:
 				subject_id = "player"
@@ -616,8 +616,9 @@ func _duo_framing(id: String) -> Array:
 			return [shoulder - axis * 0.95 + side * 0.42 + Vector3.UP * 0.10, shoulder - axis * 0.80 + side * 0.36 + Vector3.UP * 0.10,
 				speaker_face, speaker_face + Vector3.UP * 0.03, 46.0, 42.0]
 		"duo_hands":
-			var hands := speaker_at - axis * 0.22 - Vector3.UP * 0.10
-			return [hands - axis * 0.80 + side * 0.34 + Vector3.UP * 0.22, hands - axis * 0.68 + side * 0.28 + Vector3.UP * 0.19,
+			var hands := _hand_anchor(speaker, speaker_at - axis * 0.22 - Vector3.UP * 0.10)
+			# Keep the lens beside the conversation axis, not inside the listener.
+			return [hands - axis * 0.35 + side * 0.95 + Vector3.UP * 0.35, hands - axis * 0.30 + side * 0.85 + Vector3.UP * 0.29,
 				hands, hands, 36.0, 32.5]
 		"prop_insert":
 			var prop := _anchor(focus_key) if not focus_key.is_empty() else speaker_at
@@ -639,6 +640,31 @@ func _face_anchor(figure: Node3D, fallback: Vector3) -> Vector3:
 		if point is Vector3 and (point as Vector3).is_finite():
 			return point as Vector3
 	return fallback
+
+
+## Derive insert framing from the displayed hand bones, without moving or
+## retargeting the actor. Legacy or unloaded figures keep the finite fallback.
+func _hand_anchor(figure: Node3D, fallback: Vector3) -> Vector3:
+	if not is_instance_valid(figure):
+		return fallback
+	var model := figure.get_node_or_null("Model")
+	if not is_instance_valid(model):
+		return fallback
+	var rigs := model.find_children("*", "Skeleton3D", true, false)
+	if rigs.size() != 1:
+		return fallback
+	var rig := rigs[0] as Skeleton3D
+	var total := Vector3.ZERO
+	var count := 0
+	for bone_name: String in ["Hand_L", "Hand_R"]:
+		var index := rig.find_bone(bone_name)
+		if index < 0:
+			continue
+		var point := rig.global_transform * rig.get_bone_global_pose(index).origin
+		if point.is_finite():
+			total += point
+			count += 1
+	return total / float(count) if count > 0 else fallback
 
 
 func _mission_figure(actor_id: String) -> Node3D:
