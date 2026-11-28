@@ -1,0 +1,27 @@
+workflow:
+  rules:
+    - if: '$CI_PROJECT_ID == "89577832" && $CI_COMMIT_BRANCH == "ops/gitlab-sync-20261128" && $CI_PIPELINE_SOURCE =~ /^(api|web|schedule)$/'
+    - when: never
+stages: [audit, sync]
+default:
+  image: python:3.12-bookworm
+  interruptible: true
+variables:
+  GIT_DEPTH: "1"
+  GIT_TERMINAL_PROMPT: "0"
+audit_refs:
+  stage: audit
+  script:
+    - python3 ops/sync_refs.py
+sync_refs:
+  stage: sync
+  interruptible: false
+  resource_group: imperathen-upstream-sync
+  rules:
+    - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_COMMIT_REF_PROTECTED == "true"'
+      when: manual
+      allow_failure: true
+    - when: never
+  script:
+    - python3 ops/sync_refs.py --apply
