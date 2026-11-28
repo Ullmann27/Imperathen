@@ -24,7 +24,7 @@ def run(godot: str, report: Path) -> bool:
     for name, script, marker, extra in cases:
         args = [godot, "--headless", "--path", str(ROOT/"prototype"), "--fixed-fps", "60",
                 "--script", "res://tests/"+script] + extra
-        env = dict(os.environ, IMPERATHEN_ISOLATED_TEST="1")
+        env = dict(os.environ, IMPERATHEN_ISOLATED_TEST="1", IMPERATHEN_REQUIRE_RECOVERED_MESHY="1")
         log = report/(name+".log")
         status = None
         try:
