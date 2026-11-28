@@ -920,9 +920,11 @@ func _play(action: String, normalized: float, blend: float) -> void:
 		name_in_file = "attack" if action == "train" else "idle"
 	if not animator.has_animation(name_in_file): return
 	var animation := _playback_animation(name_in_file, action in LOOPS)
-	# One transition owner on the motion-capture rig; avoid blending the
-	# AnimationPlayer and manual pose transition a second time.
-	animator.play(name_in_file,0.0 if _uses_youth_mocap() else blend)
+	# Every bound CharacterMotion rig already owns the skeletal crossfade.
+	# Let the imported clip produce its unblended destination pose; otherwise
+	# the native mixer and the saved skeletal transition blend it twice.
+	# Rigs without the shared bone adapter retain their native fallback.
+	animator.play(name_in_file,0.0 if _motion.available else blend)
 	animator.seek(phase*animation.length,true)
 	animator.advance(0)
 	_apply_motion()
