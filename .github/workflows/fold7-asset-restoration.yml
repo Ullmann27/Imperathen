@@ -32,6 +32,7 @@ jobs:
           git rev-parse HEAD > artifacts/source-commit.txt
           python3 -m unittest discover -s tests -p 'android_package_isolation_test.py' -v
           python3 -m unittest discover -s tests -p 'android_*_test.py' -v
+          python3 -m unittest discover -s tests -p 'motion_quality_gate_test.py' -v
       - name: Install Blender and verified glTF dependencies
         shell: bash
         run: |

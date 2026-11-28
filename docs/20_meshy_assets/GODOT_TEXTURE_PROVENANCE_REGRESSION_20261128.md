@@ -1,0 +1,7 @@
+# Godot texture provenance regression – 2026-11-28
+
+Run 46168819629 / job 141052338168 staged all 19 source families (49 GLBs, 265138964 bytes). CharacterCore phase 1, all four equipment checks, the 1821-check Meshy run, and the 67-check city watch regression passed. The next step aborted before gameplay checks and APK export because source_fingerprint compared multiple embedded images named OriginalMeshyMap against the same extracted JPEG.
+
+The actual Gladiator GLB has three different JPEG bufferViews with the identical image name. Godot extracts them as OriginalMeshyMap, OriginalMeshyMap_1 and OriginalMeshyMap_2; their respective byte counts (3340845, 1520471, 2464162) and SHA-256 hashes match the embedded payloads. The provenance scanner now reserves distinct image names in import order and compares the corresponding file against the exact embedded bytes. No texture, asset, or motion threshold is removed. Import settings remain fingerprinted; tracked images remain independent source inputs.
+
+The new negative regression reproduced the original failure before the correction, passed after it, and continues to reject swapped image bytes. The existing derived-texture test also passed. The isolated real imported Godot project then passed the full derived_texture_inputs scan (138 image/settings records). The renewed full GitHub CI and APK export remain necessary. The motion gate tests now run before the expensive preparation phase.
