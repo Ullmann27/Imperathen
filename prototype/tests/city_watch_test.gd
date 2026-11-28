@@ -6,6 +6,9 @@ const World = preload("res://scripts/domain/world_model.gd")
 const City = preload("res://scripts/world/city_exploration.gd")
 const Watch = preload("res://scripts/domain/city_watch.gd")
 const Registry = preload("res://scripts/domain/person_registry.gd")
+const MeshyCore = preload("res://scripts/character_core/meshy_core_adapter.gd")
+const Calendar = preload("res://scripts/domain/world_calendar.gd")
+const Era = preload("res://scripts/domain/era_registry.gd")
 var checks := 0
 var failures: Array[String] = []
 var capture_dir := ""
@@ -21,18 +24,26 @@ func _initialize() -> void:
 func _run() -> void:
 	root.size = Vector2i(960,576)
 	root.content_scale_size = Vector2i.ZERO
+	# The original childhood and legacy-adult fixtures deliberately use
+	# different world epochs. Their expectations must not be derived from
+	# the production selector being tested.
+	check(not Era.available("equipment.lorica_segmentata",Calendar.to_jdn(8,12,31)),"Later armour locked before the registered era boundary")
+	check(Era.available("equipment.lorica_segmentata",Calendar.to_jdn(9,1,1)),"Later armour opens at the registered era boundary")
 	var world := World.new()
 	world.new_game("italia",true,true)
-	await _visit(world)
+	check(Calendar.year_of(int(world.data.calendar.clock.jdn)) == -58,"Republican childhood fixture starts in 58 BCE")
+	await _visit(world,"unit_legacy_mail_soldier")
 	var adult := World.new()
 	adult.new_game("italia",true,false)
+	check(Calendar.year_of(int(adult.data.calendar.clock.jdn)) == 100,"Original legacy fixture starts in 100 CE")
 	if check(adult.pass_calendar_days(2195,"Erwachsenenprüfung","wait").ok and adult.data.player.age == 18,"Age on the campaign clock"):
-		await _visit(adult)
+		check(Calendar.year_of(int(adult.data.calendar.clock.jdn)) == 106,"Legacy adult fixture retains its imperial chronology")
+		await _visit(adult,"unit_legacy_roman_legionary_segmentata")
 	_adult_contact()
 	print("CITY_WATCH_RESULT ",JSON.stringify({"checks":checks,"failures":failures}))
 	quit(0 if failures.is_empty() else 1)
 
-func _visit(world: World) -> void:
+func _visit(world: World, expected_family: String) -> void:
 	var visit := City.new()
 	visit.profile = "balanced"
 	visit.campaign = world
@@ -41,12 +52,12 @@ func _visit(world: World) -> void:
 	for i in 3:
 		await physics_frame
 	if check(is_instance_valid(visit.street_watch),"The ordinary campaign visit installs the patrol"):
-		await _walk_and_reply(visit,world)
+		await _walk_and_reply(visit,world,expected_family)
 	visit.free()
 	check(not world.city_watch_observation.is_valid(),"Leaving releases the trusted observation adapter")
 	check(not world.execute("city_watch_reply",{"choice":"argue"}).ok,"No village remote conversation")
 
-func _walk_and_reply(visit: City, world: World) -> void:
+func _walk_and_reply(visit: City, world: World, expected_family: String) -> void:
 	var patrol = visit.street_watch
 	var adult := int(world.data.player.age) >= 18
 	check(patrol.records.size() == 6 and patrol.bodies.size() == 6,"Six different army identities and six visible bodies")
@@ -56,6 +67,19 @@ func _walk_and_reply(visit: City, world: World) -> void:
 	check(identities.size() == 6 and identities.has(Watch.LEADER),"Every roster reference is unique")
 	var leader: CharacterBody3D = patrol.bodies[0]
 	var start := leader.position
+	var recovered: CharacterCore = patrol.bodies[2] as CharacterCore
+	var recovered_start: Vector3 = Vector3.ZERO
+	var require_recovered: bool = OS.get_environment("IMPERATHEN_REQUIRE_RECOVERED_MESHY") == "1"
+	if require_recovered or MeshyCore.has_family(expected_family):
+		check(MeshyCore.has_family(expected_family),"All four exact LODs of the era-specific recovered family are imported")
+		if check(recovered != null,"The actual watch follower uses the recovered Meshy CharacterCore"):
+			recovered_start = recovered.position
+			check(recovered.is_character_ready() and not recovered.is_physics_processing(),"Exactly one patrol clock and the shared native movement solver")
+			var actual_family: String = str(recovered.get_meta("meshy_core_family",""))
+			var year: int = Calendar.year_of(int(world.data.calendar.clock.jdn))
+			print("CITY_WATCH_MESHY_ERA year=",year," expected=",expected_family," actual=",actual_family)
+			check(actual_family == expected_family,"Historically gated original body for year %d: expected %s, got %s" % [year,expected_family,actual_family])
+			check((recovered.get_node("EquipmentComponent") as EquipmentComponent).is_equipment_ready(),"Existing equipment interface binds to the imported follower")
 	var sample_started := Time.get_ticks_usec()
 	var max_step := 0.0
 	var previous := start
@@ -75,6 +99,9 @@ func _walk_and_reply(visit: City, world: World) -> void:
 			if forward.dot(movement.normalized()) < -.75:
 				backward_samples += 1
 		previous = leader.position
+	if recovered != null:
+		check(recovered.position.distance_to(recovered_start) > .35,"Original Meshy follower actually travels with the existing roster")
+		check(recovered.get_animation_tree().active,"Follower uses Astra AnimationTree, not a second player")
 	check(forward_samples > 20 and backward_samples == 0,"The visible company front, not just the collision body, faces the direction of travel")
 	check(start.distance_to(leader.position)>1.2 and max_step < .15,"The unit advances in physical steps on the road")
 	var travel := start.distance_to(leader.position)

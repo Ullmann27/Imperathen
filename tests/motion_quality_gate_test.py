@@ -322,5 +322,43 @@ class MotionGateTests(unittest.TestCase):
                 GATE.derived_texture_inputs(project, set())
 
 
+    def test_duplicate_embedded_image_names_bind_to_distinct_godot_outputs(self):
+        with tempfile.TemporaryDirectory() as work:
+            project = Path(work)
+            source = project / "assets/meshy/characters/unit_fixture_0.glb"
+            source.parent.mkdir(parents=True)
+            images = [b"original diffuse bytes", b"original packed material bytes", b"original normals bytes"]
+            binary = bytearray()
+            views = []
+            for image in images:
+                views.append({"buffer": 0, "byteOffset": len(binary), "byteLength": len(image)})
+                binary.extend(image)
+                binary.extend(b"\0" * (-len(binary) % 4))
+            document = {"asset": {"version": "2.0"}, "buffers": [{"byteLength": len(binary)}],
+                        "bufferViews": views,
+                        "images": [{"bufferView": i, "mimeType": "image/jpeg", "name": "OriginalMeshyMap"}
+                                   for i in range(len(images))]}
+            payload = json.dumps(document).encode()
+            payload += b" " * (-len(payload) % 4)
+            source.write_bytes(struct.pack("<4sIIII", b"glTF", 2, 28 + len(payload) + len(binary), len(payload), 0x4E4F534A)
+                               + payload + struct.pack("<II", len(binary), 0x004E4942) + binary)
+            textures = [source.with_name(source.stem + "_OriginalMeshyMap" + (f"_{i}" if i else "") + ".jpg")
+                        for i in range(len(images))]
+            for i, texture in enumerate(textures):
+                texture.write_bytes(images[i])
+                texture.with_name(texture.name+".import").write_text('[remap]\nuid="uid://fresh"\n[params]\ncompress/mode=2\n')
+            actual = GATE.derived_texture_inputs(project, set())
+            for texture in textures:
+                self.assertIn(texture, actual)
+                self.assertIsNone(actual[texture])
+                self.assertIn(b"compress/mode=2", actual[texture.with_name(texture.name+".import")])
+            # Independently tracked bytes remain fingerprinted; altered
+            # extraction outputs must never qualify as derived.
+            tracked = {textures[1].relative_to(project).as_posix()}
+            self.assertNotIn(textures[1], GATE.derived_texture_inputs(project, tracked))
+            textures[1].write_bytes(images[0])
+            with self.assertRaisesRegex(ValueError, "differs from its embedded"):
+                GATE.derived_texture_inputs(project, set())
+
 if __name__ == "__main__":
     unittest.main()

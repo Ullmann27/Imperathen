@@ -233,6 +233,11 @@ def derived_texture_inputs(project: Path, tracked: set[str]) -> dict[Path, bytes
         start = 28 + size
         if bin_kind != 0x004E4942 or start + bin_size > len(data):
             continue
+        # Godot assigns duplicate image names successive unique suffixes:
+        # OriginalMeshyMap, OriginalMeshyMap_1, OriginalMeshyMap_2, etc.
+        # Reserve names even if the image is not extracted or is tracked, so
+        # subsequent images cannot be compared against the wrong bufferView.
+        used_image_names = set()
         for index, image in enumerate(document.get("images", [])):
             if not isinstance(image, dict) or type(image.get("bufferView")) is not int:
                 continue
@@ -245,6 +250,12 @@ def derived_texture_inputs(project: Path, tracked: set[str]) -> dict[Path, bytes
             name = image.get("name", "Image_" + str(index))
             if not extension or not isinstance(name, str) or not safe_relative(name) or "/" in name:
                 continue
+            base_name = name
+            suffix = 1
+            while name in used_image_names:
+                name = base_name + "_" + str(suffix)
+                suffix += 1
+            used_image_names.add(name)
             texture = source.with_name(source.stem + "_" + name + extension)
             if texture.relative_to(project).as_posix() in tracked or not texture.is_file():
                 continue
