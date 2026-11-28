@@ -509,7 +509,7 @@ func _catalog_position(index: int) -> Vector3:
 	return CATALOG_ORIGIN+Vector3(float(index%4)*26,0,-float(index/4)*22)
 
 func _catalog_path(entry: Dictionary) -> String:
-	var target := 2 if profile=="low" else 1
+	var target := 2 if profile=="low" else 0 if profile in ["high","very_high"] and entry.get("category","") == "source_review" else 1
 	var closest := 100
 	var path := ""
 	for tier: Dictionary in entry.tiers:

@@ -4,7 +4,11 @@ from pathlib import Path
 import bpy
 from mathutils import Matrix, Vector
 
-source, target = map(Path, sys.argv[sys.argv.index("--") + 1:])
+arguments = sys.argv[sys.argv.index("--") + 1:]
+source, target = map(Path, arguments[:2])
+triangle_budget, texture_edge = (map(int, arguments[2:]) if len(arguments) == 4 else (9000, 1024))
+if len(arguments) not in (2, 4) or not 100 <= triangle_budget <= 30000 or texture_edge not in (1024, 2048):
+    raise ValueError("invalid review quality budget")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(source))
 objects = [obj for obj in bpy.context.scene.objects if obj.type == "MESH" and len(obj.data.polygons)]
@@ -34,7 +38,7 @@ for obj in objects:
     obj.data.transform(transform)
     obj.data.calc_loop_triangles()
 total = sum(len(obj.data.loop_triangles) for obj in objects)
-ratio = min(1.0, 9000 / max(total, 1))
+ratio = min(1.0, triangle_budget / max(total, 1))
 for obj in objects:
     if ratio < 1.0:
         bpy.context.view_layer.objects.active = obj
@@ -45,8 +49,8 @@ for obj in objects:
     obj.select_set(False)
 for image in bpy.data.images:
     w, h = image.size
-    if max(w, h) > 1024:
-        factor = 1024 / max(w, h)
+    if max(w, h) > texture_edge:
+        factor = texture_edge / max(w, h)
         image.scale(max(1, round(w * factor)), max(1, round(h * factor)))
     if w and h and image.source == "FILE":
         image.pack()
