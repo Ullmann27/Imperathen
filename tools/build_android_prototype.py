@@ -23,6 +23,7 @@ import tempfile
 from datetime import datetime, timezone
 
 from motion_quality_gate import require_export, digest as gate_digest
+from android_test_snapshot_evidence import require_test_snapshot
 from android_signing_identity import (SigningIdentityError, expected_certificate,
                                       verify_signing_identity)
 
@@ -328,8 +329,15 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
     if Path(toolchain["project"]).resolve() != (REPOSITORY / "prototype").resolve():
         raise BuildError("Motion Quality Gate requires the verified repository project; alternate project export refused.")
     evidence = args.motion_evidence.expanduser().resolve()
-    proof = require_export(REPOSITORY, evidence)
-    proof_hash = gate_digest(evidence / "motion-gate.json")
+    test_snapshot = getattr(args, "test_snapshot", False)
+    if test_snapshot and (not getattr(args, "qa_package", False)
+                          or toolchain.get("expected_signer_sha256")
+                          or environment.get("IMPERATHEN_EXPECTED_SIGNER_SHA256")):
+        raise BuildError("A functional test snapshot requires the isolated QA package and no production signer pin.")
+    proof_reader = require_test_snapshot if test_snapshot else require_export
+    proof_file = evidence / ("validation_report.json" if test_snapshot else "motion-gate.json")
+    proof = proof_reader(REPOSITORY, evidence)
+    proof_hash = gate_digest(proof_file)
     verify_build_source(toolchain, proof, environment, args.renderer)
     package_id = QA_PACKAGE if getattr(args, "qa_package", False) else PACKAGE
     output_name = f"IMPERATHEN-{args.abi}-qa-debug.apk" if getattr(args, "qa_package", False) else f"IMPERATHEN-{args.abi}-debug.apk"
@@ -384,8 +392,8 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         if signing_identity["apk_sha256"] != checksum:
             raise BuildError("Signaturidentität und statischer Prüfbericht beschreiben verschiedene APK-Bytes.")
         # A failed build never promotes an old or unverified APK as a new result.
-        if require_export(REPOSITORY, evidence) != proof or gate_digest(evidence / "motion-gate.json") != proof_hash:
-            raise BuildError("Movement evidence changed during export.")
+        if proof_reader(REPOSITORY, evidence) != proof or gate_digest(proof_file) != proof_hash:
+            raise BuildError("Build acceptance evidence changed during export.")
         verify_build_source(toolchain, proof, environment, args.renderer)
         atomic_copy(apk, output)
         atomic_copy(verification, output.with_suffix(".validation.json"))
@@ -397,9 +405,14 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         build_report["package"] = package_id
         build_report["update_compatible_with_installed_imperathen"] = (
             False if getattr(args, "qa_package", False) else "requires_actual_signer_match_and_device_install")
-        build_report.update({"motion_gate_sha256": proof_hash, "motion_source_fingerprint": proof["source_fingerprint"],
+        build_report.update({"motion_gate_sha256": None if test_snapshot else proof_hash,
+                             "test_snapshot_evidence_sha256": proof_hash if test_snapshot else None,
+                             "release_approved": False if test_snapshot else "motion_gate_passed_device_qa_pending",
+                             "motion_source_fingerprint": proof["source_fingerprint"],
                              "source_commit": proof["source_commit"],
-                             "requested_renderer": args.renderer, "status": "verified_debug_apk", "created_utc": datetime.now(timezone.utc).isoformat(),
+                             "requested_renderer": args.renderer,
+                             "status": "verified_test_snapshot_apk" if test_snapshot else "verified_debug_apk",
+                             "created_utc": datetime.now(timezone.utc).isoformat(),
                              "apk": output.name, "apk_sha256": checksum, "apk_size_bytes": output.stat().st_size,
                              "signing": "externally_supplied_debug_key", "device_test": "not_run_by_build_tool",
                              "signing_identity": signing_identity,
@@ -407,7 +420,7 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         manifest = temporary / "build.json"
         manifest.write_text(json.dumps(build_report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         atomic_copy(manifest, output.with_suffix(".build.json"))
-    print(f"ANDROID_BUILD_PASS {output}", flush=True)
+    print(f"{'ANDROID_TEST_SNAPSHOT_PASS' if test_snapshot else 'ANDROID_BUILD_PASS'} {output}", flush=True)
     print(f"SHA256 {checksum}", flush=True)
     return output
 
@@ -424,6 +437,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--expected-signer-sha256", help="Public expected certificate SHA-256; otherwise IMPERATHEN_EXPECTED_SIGNER_SHA256. A mismatch blocks APK promotion.")
     parser.add_argument("--qa-package", action="store_true",
                         help="Export only to at.heinz.imperathen.qa, a separate install that never replaces the original package.")
+    parser.add_argument("--test-snapshot", action="store_true",
+                        help="Explicit functional QA-only snapshot; requires --qa-package and exact passed core engine logs. No release approval.")
     parser.add_argument("--abi", choices=ABIS, default="arm64-v8a")
     parser.add_argument("--renderer", choices=("compatibility", "mobile"), default="compatibility")
     parser.add_argument("--output", type=Path, help="Destination .apk; previous file remains untouched on export failure")

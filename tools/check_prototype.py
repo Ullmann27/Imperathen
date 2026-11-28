@@ -269,6 +269,12 @@ def main():
             checks.insert(-1, ("youth_mocap", ["--fixed-fps", "60", "--script",
                                              "res://tests/youth_mocap_test.gd"], "YOUTH_MOCAP_RUNTIME_PASS"))
         if args.only:
+            # Explicit additional playable-snapshot checks. The complete
+            # production suite retains its independent release workflow gates.
+            checks.extend([
+                ("qa_city_routes", ["--fixed-fps","60","--script","res://tests/roman_city_routes_test.gd"], "ROMAN_CITY_ROUTES_PASS"),
+                ("qa_real_walk", ["--fixed-fps","60","--script","res://tests/roman_city_real_walk_test.gd"], "ROMAN_CITY_REAL_WALK_PASS"),
+            ])
             unknown = set(args.only) - {entry[0] for entry in checks}
             if unknown:
                 parser.error("Unknown check groups: " + ", ".join(sorted(unknown)))
