@@ -398,16 +398,88 @@ func _apply_sample(normalized_time: float) -> void:
 		camera.global_position = start.bezier_interpolate(handle_a, handle_b, end, eased)
 	var target := target_start.lerp(target_end, eased)
 	if shot_id in ["mission_dialogue","mission_reaction"] or shot_id in I01_SHOTS or shot_id in DUO_SHOTS:
-		# Avoid placing a cutscene camera beyond a wall; only presentation moves.
+		# First protect the authored placement against scenery. Close shots
+		# additionally need actor clearance: the scenery mask does not include
+		# the live dialogue cast and the old point ray could place a lens inside
+		# the listener at normal conversation distance.
 		var desired := camera.global_position
+		var space := get_world_3d().direct_space_state
 		var query := PhysicsRayQueryParameters3D.create(target,desired,1)
-		var collision := get_world_3d().direct_space_state.intersect_ray(query)
+		var collision := space.intersect_ray(query)
 		if not collision.is_empty():
 			var hit: Vector3 = collision.position
 			var direction := (desired-target).normalized()
 			var shortened := hit-direction*0.16
 			if shortened.distance_to(target)>0.26:
 				camera.global_position = shortened
+		if shot_id in ["mission_dialogue","mission_reaction","duo_close","duo_react","i01_close_speaker","i01_react_julia","i01_react_boy"]:
+			var subject_id := mission_actor_id
+			if shot_id in ["mission_reaction","duo_react","i01_react_boy"]:
+				subject_id = "player"
+			elif shot_id == "i01_react_julia":
+				subject_id = "julia"
+			elif shot_id == "i01_close_speaker" and subject_id not in ["julia","silvanus"]:
+				subject_id = "silvanus"
+			var subject := _mission_figure(subject_id)
+			var partner := _mission_figure("player" if subject_id != "player" else mission_actor_id)
+			if shot_id == "i01_react_boy" and mission_actor_id not in ["julia","silvanus"]:
+				partner = _mission_figure("silvanus")
+			var cast: Array[Node3D] = _cinematic_cast.duplicate()
+			for figure: Node3D in [subject,partner]:
+				if is_instance_valid(figure) and not cast.has(figure):
+					cast.append(figure)
+			var offset := desired-target
+			var axis := Vector3.ZERO
+			if is_instance_valid(partner):
+				axis = partner.global_position-target
+				axis.y = 0.0
+			var side := Vector3.UP.cross(axis.normalized())
+			var authored_side := offset.dot(side)
+			# Preserve the established screen direction. An alternate angle
+			# is a camera-only change; never teleport or rotate the actors.
+			var lens := SphereShape3D.new()
+			lens.radius = 0.20
+			var clearance := PhysicsShapeQueryParameters3D.new()
+			clearance.shape = lens
+			clearance.collision_mask = 1
+			clearance.margin = 0.015
+			clearance.collide_with_areas = false
+			var candidates: Array[Vector3] = [camera.global_position]
+			for angle: float in [0.0,20.0,-20.0,40.0,-40.0,60.0,-60.0,80.0,-80.0]:
+				var alternate := offset.rotated(Vector3.UP,deg_to_rad(angle))
+				if absf(authored_side)>0.001 and alternate.dot(side)*authored_side<0.0:
+					continue
+				candidates.append(target+alternate)
+				if angle != 0.0:
+					candidates.append(target+alternate*0.80+Vector3.UP*0.08)
+			for candidate: Vector3 in candidates:
+				if not candidate.is_finite() or candidate.distance_to(target)<0.70:
+					continue
+				var start_2d := Vector2(target.x,target.z)
+				var end_2d := Vector2(candidate.x,candidate.z)
+				var cast_clear := true
+				for figure: Node3D in cast:
+					if not is_instance_valid(figure):
+						continue
+					var centre := Vector2(figure.global_position.x,figure.global_position.z)
+					if centre.distance_to(end_2d)<0.56:
+						cast_clear = false
+						break
+					if figure != subject and start_2d.distance_to(end_2d)>0.01:
+						if Geometry2D.get_closest_point_to_segment(centre,start_2d,end_2d).distance_to(centre)<0.36:
+							cast_clear = false
+							break
+				if not cast_clear:
+					continue
+				query = PhysicsRayQueryParameters3D.create(target,candidate,1)
+				query.hit_from_inside = true
+				if not space.intersect_ray(query).is_empty():
+					continue
+				clearance.transform = Transform3D(Basis.IDENTITY,candidate)
+				if not space.intersect_shape(clearance,1).is_empty():
+					continue
+				camera.global_position = candidate
+				break
 	if camera.global_position.distance_squared_to(target) > 0.001:
 		camera.look_at(target, Vector3.UP)
 	camera.fov = lerpf(fov_start, fov_end, eased)

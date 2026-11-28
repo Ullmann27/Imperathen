@@ -195,6 +195,28 @@ func _run() -> void:
 		var aim := (expected - director.camera.global_position).normalized()
 		_check((-director.camera.global_basis.z).normalized().dot(aim) > 0.999, "Mission close tracks the real eye line over the cut")
 	director.finish()
+	# Reproduce the close-range cut where the old authored camera intersects
+	# the other live actor. Both screen direction and eye aim must survive.
+	speaking.global_position = Vector3(0,0.9,0)
+	listener.global_position = Vector3(0,0.9,1.30)
+	speaking.eyes = speaking.global_position + Vector3.UP*0.42
+	listener.eyes = listener.global_position + Vector3.UP*0.36
+	director.mission_actor_id = "julia"
+	for id: String in ["duo_close","duo_react","mission_dialogue","mission_reaction","i01_close_speaker","i01_react_boy"]:
+		for t: float in [0.0,0.5,1.0]:
+			var state: Dictionary = director.sample(id,t,0.0)
+			var pos: Vector3 = state.position
+			var pos_2d := Vector2(pos.x,pos.z)
+			for figure: Node3D in [speaking,listener]:
+				var centre := Vector2(figure.global_position.x,figure.global_position.z)
+				_check(centre.distance_to(pos_2d)>=0.559, "Close lens stays out of the live actor: "+id)
+			var is_reverse := id in ["duo_react","mission_reaction","i01_react_boy"]
+			var subject_eye := listener.eyes if is_reverse else speaking.eyes
+			var other := speaking.global_position if is_reverse else listener.global_position
+			var eye_2d := Vector2(subject_eye.x,subject_eye.z)
+			var other_2d := Vector2(other.x,other.z)
+			_check(Geometry2D.get_closest_point_to_segment(other_2d,eye_2d,pos_2d).distance_to(other_2d)>=0.359, "Close sightline avoids the other actor: "+id)
+	director.finish()
 	speaking.eyes = Vector3.INF
 	_check(Vector3(director._duo_framing("duo_close")[2]).is_equal_approx(speaking.global_position + Vector3.UP * 0.42), "Invalid eye anchor retains the authored finite fallback")
 	listener.eyes = Vector3.INF
