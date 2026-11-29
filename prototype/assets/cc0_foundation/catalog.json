@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "provider": "Poly Haven",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "source_manifest_sha256": "e1fc694da176d31f3e80512f5900fd71e3a7d5743440f41b0b990d4685b51ea3",
+  "normal_convention": "OpenGL +Y",
+  "materials": {
+    "fine_grained_wood": {
+      "path": "fine_grained_wood",
+      "physical_width_m": 0.6,
+      "resolution": 1024,
+      "source_page": "https://polyhaven.com/a/fine_grained_wood",
+      "author": "Rob Tuytel",
+      "albedo": "albedo.png",
+      "normal": "normal.png",
+      "orm": "orm.png",
+      "terrain_relief": "terrain_relief.png"
+    },
+    "forest_floor": {
+      "path": "forest_floor",
+      "physical_width_m": 2.1,
+      "resolution": 1024,
+      "source_page": "https://polyhaven.com/a/forest_floor",
+      "author": "eye-candy.xyz",
+      "albedo": "albedo.png",
+      "normal": "normal.png",
+      "orm": "orm.png",
+      "terrain_relief": "terrain_relief.png"
+    },
+    "rock_01": {
+      "path": "rock_01",
+      "physical_width_m": 1.5,
+      "resolution": 1024,
+      "source_page": "https://polyhaven.com/a/rock_01",
+      "author": "Rob Tuytel",
+      "albedo": "albedo.png",
+      "normal": "normal.png",
+      "orm": "orm.png",
+      "terrain_relief": "terrain_relief.png"
+    }
+  }
+}

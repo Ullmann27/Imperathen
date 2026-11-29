@@ -5,7 +5,8 @@ extends RefCounted
 
 const TERRAIN_SHADER = preload("res://scripts/world/land/terrain.gdshader")
 const FAR_SHADER = preload("res://scripts/world/land/far_relief.gdshader")
-const SHARED := ["road_color", "road_relief", "verge_color", "verge_relief"]
+const CC0Materials = preload("res://scripts/rendering/cc0_material_library.gd")
+const SHARED := ["road_color", "road_relief", "verge_color", "verge_relief", "verge_uv_scale"]
 ## Snow line of the far mountains per season (spring, summer, autumn, winter), metres.
 const SNOWLINE_M := [1750.0, 2350.0, 2050.0, 700.0]
 ## Share of the haze that high, distant relief keeps at most: thicker air
@@ -20,7 +21,33 @@ static func _dress(material: ShaderMaterial) -> ShaderMaterial:
 	material.set_shader_parameter("road_relief", preload("res://assets/village/track_relief.png"))
 	material.set_shader_parameter("verge_relief", preload("res://assets/village/verge_relief.png"))
 	material.set_shader_parameter("macro_field", preload("res://assets/landscape/terrain_macro.png"))
+	_apply_source_materials(material)
 	return material
+
+
+## Source selection; the existing terrain/collision owner remains authoritative.
+static func material_source() -> String:
+	var configured: String = str(ProjectSettings.get_setting("imperathen/art/terrain_material_source", "authored"))
+	if OS.get_cmdline_user_args().has("--cc0-terrain-materials"):
+		configured = "cc0"
+	if OS.get_cmdline_user_args().has("--authored-terrain-materials"):
+		configured = "authored"
+	if configured == "cc0" and (not CC0Materials.has_resource_set("forest_floor") or not CC0Materials.has_resource_set("rock_01")):
+		return "authored"
+	return "cc0" if configured == "cc0" else "authored"
+
+
+static func _apply_source_materials(material: ShaderMaterial) -> void:
+	if material_source() != "cc0":
+		return
+	var sources: Dictionary = CC0Materials.terrain_textures("forest_floor")
+	if sources.is_empty():
+		push_error("CC0 terrain requested, but source textures unavailable")
+		return
+	material.set_shader_parameter("verge_color", sources["color"])
+	material.set_shader_parameter("verge_relief", sources["relief"])
+	var entry: Dictionary = CC0Materials.catalog()["materials"]["forest_floor"]
+	material.set_shader_parameter("verge_uv_scale", 1.0 / float(entry["physical_width_m"]))
 
 
 ## Streamed terrain and backdrop hills.
@@ -28,6 +55,14 @@ static func make_terrain() -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = TERRAIN_SHADER
 	material.set_shader_parameter("scree_color", preload("res://assets/landscape/scree_color.png"))
+	if material_source() == "cc0":
+		var rock: Dictionary = CC0Materials.terrain_textures("rock_01")
+		if not rock.is_empty():
+			var entry: Dictionary = CC0Materials.catalog()["materials"]["rock_01"]
+			material.set_shader_parameter("scree_color", rock["color"])
+			material.set_shader_parameter("scree_relief", rock["relief"])
+			material.set_shader_parameter("scree_uv_scale", 1.0 / float(entry["physical_width_m"]))
+			material.set_shader_parameter("scree_pbr", true)
 	return _dress(material)
 
 
@@ -41,6 +76,7 @@ static func make_far() -> ShaderMaterial:
 static func dress_village_ground(material: ShaderMaterial) -> void:
 	material.set_shader_parameter("macro_field", preload("res://assets/landscape/terrain_macro.png"))
 	material.set_shader_parameter("bed_color", preload("res://assets/landscape/brook_bed.png"))
+	_apply_source_materials(material)
 
 
 ## The village ground decides the turf and earth textures; the other land

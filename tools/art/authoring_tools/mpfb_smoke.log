@@ -1,0 +1,17 @@
+Log config does not exist. Creating empty template.
+Will rewrite log config /mnt/data/imperathen_authoring_tools_20261129/blender_profile/mpfb/config/log_levels.json
+[WARN ] services.locationservice ...............: User home directory does not exist /mnt/data/imperathen_authoring_tools_20261129/blender_profile/extensions/.user/imperathen_authoring/mpfb
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] services.locationservice ...............: Creating relevant directory: /mnt/data/imperathen_authoring_tools_20261129/blender_profile/extensions/.user/imperathen_authoring/mpfb
+[INFO ] services.locationservice ...............: Creating relevant directory: /mnt/data/imperathen_authoring_tools_20261129/blender_profile/extensions/.user/imperathen_authoring/mpfb/data
+[INFO ] services.locationservice ...............: Creating relevant directory: /mnt/data/imperathen_authoring_tools_20261129/blender_profile/extensions/.user/imperathen_authoring/mpfb/config
+[INFO ] services.locationservice ...............: Creating relevant directory: /mnt/data/imperathen_authoring_tools_20261129/blender_profile/extensions/.user/imperathen_authoring/mpfb/cache
+[INFO ] services.locationservice ...............: Creating relevant directory: /mnt/data/imperathen_authoring_tools_20261129/blender_profile/extensions/.user/imperathen_authoring/mpfb/logs
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+Info: Saved "mpfb_core_human.blend"
+Blender 4.3.2
+OBJ import of 'base.obj' took 9.64 ms
+
+Blender quit

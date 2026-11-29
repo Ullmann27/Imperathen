@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "source": "https://polyhaven.com/a/rock_01",
+  "license": "CC0-1.0",
+  "input_sha256": {
+    "albedo": "83a9b44bf51e2f5a178709d013a617c264229c1b2d27a63268dc1842de002b64",
+    "normal": "397f43761f1a893a2890c5200826fd0da2631b279804b5aca540a7d1e803ccac",
+    "roughness": "cd615127c2765c04c9cc93da431bd81bd32c74a0edce691bc8a2ae345aea6743"
+  },
+  "resolution": [
+    1024,
+    1024
+  ],
+  "seam_width": 0,
+  "relief": 0.003,
+  "normal_source": "supplied_normal_map",
+  "normal_input_convention": "opengl",
+  "roughness_source": "map",
+  "roughness_default": 0.78,
+  "metallic_source": "constant",
+  "metallic_default": 0.0,
+  "ao_source": "neutral_white_not_baked",
+  "orm_channels": [
+    "AO",
+    "roughness",
+    "metallic"
+  ],
+  "normal_convention": "OpenGL +Y",
+  "albedo_color_space": "sRGB",
+  "data_color_space": "linear",
+  "edge_error_albedo_before": 0.3973461389541626,
+  "edge_error_albedo_after": 0.3973461389541626,
+  "visual_acceptance": "NOT_TESTED",
+  "godot_acceptance": "NOT_TESTED",
+  "files": {
+    "albedo": {
+      "file": "albedo.png",
+      "sha256": "83a9b44bf51e2f5a178709d013a617c264229c1b2d27a63268dc1842de002b64",
+      "bytes": 2435230
+    },
+    "normal": {
+      "file": "normal.png",
+      "sha256": "fc8bb28f6b0a429d577996f3e78ee5e1eca800d6967e9495fb796494dc922a82",
+      "bytes": 1912665
+    },
+    "orm": {
+      "file": "orm.png",
+      "sha256": "b825be52fbfd907f797c322e09295207ca0d96d364edb975b2e6dee20179378d",
+      "bytes": 949842
+    },
+    "terrain_relief": {
+      "file": "terrain_relief.png",
+      "sha256": "ace5adb0bbf1a0291a75462d6afa80e988231c5e3ed96333ce6fbd49a192b80d",
+      "channels": [
+        "normal_x",
+        "normal_y",
+        "roughness"
+      ]
+    }
+  },
+  "source_assets": [
+    {
+      "asset_id": "rock_01",
+      "role": "base_color",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rock_01/rock_01_diff_2k.png",
+      "relative_path": "masters/rock_01/rock_01_diff_2k.png",
+      "source_page": "https://polyhaven.com/a/rock_01",
+      "author": "Rob Tuytel",
+      "colorspace": "sRGB",
+      "normal_convention": null,
+      "physical_width_m": 1.5,
+      "physical_width_note": "Publisher-displayed rounded texture width; square repeat only, not measured object dimensions.",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "downloaded": true,
+      "converted": false,
+      "connected_to_game": false,
+      "visually_verified": false,
+      "http_status": 200,
+      "final_url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rock_01/rock_01_diff_2k.png",
+      "mime": "image/png",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "bit_depth": 8,
+      "color_type": 2,
+      "download_completed_utc": "2026-11-29T15:43:11.869205+00:00",
+      "bytes": 9625193,
+      "sha256": "834706fb42c87ea5f8eabe9d710b98f0d58f081dd4dbe05d91fe15b9333287ae",
+      "original_file_unchanged": true,
+      "decoded_mode": "RGB",
+      "full_decode_verified": true,
+      "opaque_surface": true,
+      "metallic_value": 0.0
+    },
+    {
+      "asset_id": "rock_01",
+      "role": "normal",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rock_01/rock_01_nor_gl_2k.png",
+      "relative_path": "masters/rock_01/rock_01_nor_gl_2k.png",
+      "source_page": "https://polyhaven.com/a/rock_01",
+      "author": "Rob Tuytel",
+      "colorspace": "Non-Color",
+      "normal_convention": "OpenGL +Y",
+      "physical_width_m": 1.5,
+      "physical_width_note": "Publisher-displayed rounded texture width; square repeat only, not measured object dimensions.",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "downloaded": true,
+      "converted": false,
+      "connected_to_game": false,
+      "visually_verified": false,
+      "http_status": 200,
+      "final_url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rock_01/rock_01_nor_gl_2k.png",
+      "mime": "image/png",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "bit_depth": 8,
+      "color_type": 2,
+      "download_completed_utc": "2026-11-29T15:43:15.693448+00:00",
+      "bytes": 7379889,
+      "sha256": "62334aa81d4779fe5a28ebffc36143063d708aa99cc3530896a6e5414c443686",
+      "original_file_unchanged": true,
+      "decoded_mode": "RGB",
+      "full_decode_verified": true,
+      "opaque_surface": true,
+      "metallic_value": 0.0
+    },
+    {
+      "asset_id": "rock_01",
+      "role": "roughness",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rock_01/rock_01_rough_2k.png",
+      "relative_path": "masters/rock_01/rock_01_rough_2k.png",
+      "source_page": "https://polyhaven.com/a/rock_01",
+      "author": "Rob Tuytel",
+      "colorspace": "Non-Color",
+      "normal_convention": null,
+      "physical_width_m": 1.5,
+      "physical_width_note": "Publisher-displayed rounded texture width; square repeat only, not measured object dimensions.",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "downloaded": true,
+      "converted": false,
+      "connected_to_game": false,
+      "visually_verified": false,
+      "http_status": 200,
+      "final_url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rock_01/rock_01_rough_2k.png",
+      "mime": "image/png",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "bit_depth": 16,
+      "color_type": 0,
+      "download_completed_utc": "2026-11-29T15:43:15.677373+00:00",
+      "bytes": 7729366,
+      "sha256": "dfefe640d2e20036100907dcba766531c75759870bee5a3da956d5ed9a1746e3",
+      "original_file_unchanged": true,
+      "decoded_mode": "I;16",
+      "full_decode_verified": true,
+      "opaque_surface": true,
+      "metallic_value": 0.0
+    }
+  ],
+  "transforms": {
+    "base_color": {
+      "input_mode": "RGB",
+      "input_size": [
+        2048,
+        2048
+      ],
+      "source_alpha_range": null,
+      "alpha_policy": "no alpha",
+      "resampling": "sRGB decode, linear-light Lanczos, sRGB encode"
+    },
+    "normal": {
+      "input_mode": "RGB",
+      "input_size": [
+        2048,
+        2048
+      ],
+      "source_alpha_range": null,
+      "alpha_policy": "no alpha",
+      "resampling": "linear vector box average and renormalize; OpenGL +Y"
+    },
+    "roughness": {
+      "input_mode": "I;16",
+      "input_size": [
+        2048,
+        2048
+      ],
+      "source_alpha_range": null,
+      "alpha_policy": "no alpha",
+      "input_bit_depth": 16,
+      "quantization": "round(linear * 255)",
+      "output_range": [
+        0.3951561748981476,
+        0.7581787109375
+      ],
+      "resampling": "linear scalar Lanczos"
+    }
+  },
+  "physical_width_m": 1.5,
+  "originals_unchanged": true
+}

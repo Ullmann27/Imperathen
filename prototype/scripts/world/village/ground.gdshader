@@ -43,7 +43,7 @@ void fragment() {
 	float new_streets=max(max(east,north),max(max(max(south,yard_lane),lane_west),max(scribe_square,wagon_yard)));
 	wear=max(wear,new_streets*frontier_expanded);
 	wear=max(wear,land_track_wear(p,grain));
-	vec2 vuv=p*.31;
+	vec2 vuv=p*verge_uv_scale;
 	vec2 ruv=land_road_uv(p);
 	vec3 soil=texture(road_color,ruv).rgb;
 	vec3 sod=texture(verge_color,vuv).rgb;

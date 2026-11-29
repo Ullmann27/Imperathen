@@ -1,0 +1,24 @@
+{
+  "version": "2.0.18",
+  "blender_version": "4.3.2",
+  "source_sha256": "ada7c4ff11e79cf6ed9b441bccabc52c9359f2848b988f66e89c14c30b21fed7",
+  "status": "passed",
+  "mode": "smoke",
+  "game_character_or_rig_changed": false,
+  "blender_resource_root": "/mnt/data/imperathen_authoring_tools_20261129/blender_profile",
+  "registered": true,
+  "mpfb_user_directory": "/mnt/data/imperathen_authoring_tools_20261129/blender_profile/extensions/.user/imperathen_authoring/mpfb",
+  "created_human": true,
+  "vertices": 19158,
+  "polygons": 18486,
+  "uv_layers": 1,
+  "dimensions_m": [
+    1.0510492324829102,
+    0.4299730956554413,
+    1.6594313383102417
+  ],
+  "runtime_rig_or_skinning_approval": false,
+  "fixture_sha256": "023dcfc6bf1111933103c6f0aa4e70ad83ca71d1b86484bacfc71a7fdacc252b",
+  "global_configuration_changed": false,
+  "global_mpfb_directory_absent_after_test": true
+}

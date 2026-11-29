@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "source": "https://polyhaven.com/a/forest_floor",
+  "license": "CC0-1.0",
+  "input_sha256": {
+    "albedo": "904313372a0aa92ea2b9eb36186884abc6e8df6ea35a746127a81b7f87752546",
+    "normal": "db3c0151228f365ea8eec06f4b20185fbd091dd724455a0585926c7141697c21",
+    "roughness": "82a0a1d0739387551c7d5bcbb1504e545d8f2026009d9b3d679323945e8bef27"
+  },
+  "resolution": [
+    1024,
+    1024
+  ],
+  "seam_width": 0,
+  "relief": 0.003,
+  "normal_source": "supplied_normal_map",
+  "normal_input_convention": "opengl",
+  "roughness_source": "map",
+  "roughness_default": 0.78,
+  "metallic_source": "constant",
+  "metallic_default": 0.0,
+  "ao_source": "neutral_white_not_baked",
+  "orm_channels": [
+    "AO",
+    "roughness",
+    "metallic"
+  ],
+  "normal_convention": "OpenGL +Y",
+  "albedo_color_space": "sRGB",
+  "data_color_space": "linear",
+  "edge_error_albedo_before": 0.5679789781570435,
+  "edge_error_albedo_after": 0.5679789781570435,
+  "visual_acceptance": "NOT_TESTED",
+  "godot_acceptance": "NOT_TESTED",
+  "files": {
+    "albedo": {
+      "file": "albedo.png",
+      "sha256": "904313372a0aa92ea2b9eb36186884abc6e8df6ea35a746127a81b7f87752546",
+      "bytes": 2648031
+    },
+    "normal": {
+      "file": "normal.png",
+      "sha256": "2fdb39f915f4a07315d222f2df41b7eb446182aff1634b81c8f8f0ca6db93cfa",
+      "bytes": 2631843
+    },
+    "orm": {
+      "file": "orm.png",
+      "sha256": "bbfa797bc4bb3579a26abe0b8a2dedd2cf135edfe1ab4419cf42356e68f15866",
+      "bytes": 955631
+    },
+    "terrain_relief": {
+      "file": "terrain_relief.png",
+      "sha256": "8df694ba35da180017d36c8a020e967b441a2cd1635e4c9fcb1a68dbf2dfe399",
+      "channels": [
+        "normal_x",
+        "normal_y",
+        "roughness"
+      ]
+    }
+  },
+  "source_assets": [
+    {
+      "asset_id": "forest_floor",
+      "role": "base_color",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/forest_floor/forest_floor_diff_2k.png",
+      "relative_path": "masters/forest_floor/forest_floor_diff_2k.png",
+      "source_page": "https://polyhaven.com/a/forest_floor",
+      "author": "eye-candy.xyz",
+      "colorspace": "sRGB",
+      "normal_convention": null,
+      "physical_width_m": 2.1,
+      "physical_width_note": "Publisher-displayed rounded texture width; square repeat only, not measured object dimensions.",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "downloaded": true,
+      "converted": false,
+      "connected_to_game": false,
+      "visually_verified": false,
+      "http_status": 200,
+      "final_url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/forest_floor/forest_floor_diff_2k.png",
+      "mime": "image/png",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "bit_depth": 16,
+      "color_type": 2,
+      "download_completed_utc": "2026-11-29T15:43:06.100963+00:00",
+      "bytes": 24377183,
+      "sha256": "57ae7f196120cde2089950a867030eb44ded2772085a5901ae4eff1c6d371326",
+      "original_file_unchanged": true,
+      "decoded_mode": "RGB",
+      "full_decode_verified": true,
+      "opaque_surface": true,
+      "metallic_value": 0.0
+    },
+    {
+      "asset_id": "forest_floor",
+      "role": "normal",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/forest_floor/forest_floor_nor_gl_2k.png",
+      "relative_path": "masters/forest_floor/forest_floor_nor_gl_2k.png",
+      "source_page": "https://polyhaven.com/a/forest_floor",
+      "author": "eye-candy.xyz",
+      "colorspace": "Non-Color",
+      "normal_convention": "OpenGL +Y",
+      "physical_width_m": 2.1,
+      "physical_width_note": "Publisher-displayed rounded texture width; square repeat only, not measured object dimensions.",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "downloaded": true,
+      "converted": false,
+      "connected_to_game": false,
+      "visually_verified": false,
+      "http_status": 200,
+      "final_url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/forest_floor/forest_floor_nor_gl_2k.png",
+      "mime": "image/png",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "bit_depth": 16,
+      "color_type": 2,
+      "download_completed_utc": "2026-11-29T15:43:05.950831+00:00",
+      "bytes": 23895148,
+      "sha256": "4f9b2fe02a1ac0193dbea0ba9db621764636832e64631ca6c0de40ca662217a6",
+      "original_file_unchanged": true,
+      "decoded_mode": "RGB",
+      "full_decode_verified": true,
+      "opaque_surface": true,
+      "metallic_value": 0.0
+    },
+    {
+      "asset_id": "forest_floor",
+      "role": "roughness",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/forest_floor/forest_floor_rough_2k.png",
+      "relative_path": "masters/forest_floor/forest_floor_rough_2k.png",
+      "source_page": "https://polyhaven.com/a/forest_floor",
+      "author": "eye-candy.xyz",
+      "colorspace": "Non-Color",
+      "normal_convention": null,
+      "physical_width_m": 2.1,
+      "physical_width_note": "Publisher-displayed rounded texture width; square repeat only, not measured object dimensions.",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "downloaded": true,
+      "converted": false,
+      "connected_to_game": false,
+      "visually_verified": false,
+      "http_status": 200,
+      "final_url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/forest_floor/forest_floor_rough_2k.png",
+      "mime": "image/png",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "bit_depth": 16,
+      "color_type": 2,
+      "download_completed_utc": "2026-11-29T15:43:11.926964+00:00",
+      "bytes": 10360146,
+      "sha256": "c252f41ecbf590172fa182ebe0ffcc450eaff6742f66cb8bc0c9dd3725cf283d",
+      "original_file_unchanged": true,
+      "decoded_mode": "RGB",
+      "full_decode_verified": true,
+      "opaque_surface": true,
+      "metallic_value": 0.0
+    }
+  ],
+  "transforms": {
+    "base_color": {
+      "input_mode": "RGB",
+      "input_size": [
+        2048,
+        2048
+      ],
+      "source_alpha_range": null,
+      "alpha_policy": "no alpha",
+      "resampling": "sRGB decode, linear-light Lanczos, sRGB encode"
+    },
+    "normal": {
+      "input_mode": "RGB",
+      "input_size": [
+        2048,
+        2048
+      ],
+      "source_alpha_range": null,
+      "alpha_policy": "no alpha",
+      "resampling": "linear vector box average and renormalize; OpenGL +Y"
+    },
+    "roughness": {
+      "input_mode": "RGB",
+      "input_size": [
+        2048,
+        2048
+      ],
+      "source_alpha_range": null,
+      "alpha_policy": "no alpha",
+      "input_bit_depth": 8,
+      "quantization": "round(linear * 255)",
+      "output_range": [
+        0.5361951589584351,
+        0.9862728714942932
+      ],
+      "resampling": "linear scalar Lanczos"
+    }
+  },
+  "physical_width_m": 2.1,
+  "originals_unchanged": true
+}
