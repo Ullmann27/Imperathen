@@ -1,0 +1,596 @@
+{
+	"camera_nodes": 0,
+	"collision_scope": "Temporary concave triangle shapes from imported meshes; no production collision claim",
+	"device_acceptance": "NOT_PERFORMED",
+	"display_server": "headless",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"errors": [],
+	"light_nodes": 0,
+	"materials": [
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_cooking_pot_Baked_PBR",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_forge_anvil_Baked_PBR",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_forge_bellows_Baked_PBR",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_forging_hammer_Baked_PBR",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_hand_quern_Baked_PBR",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_masonry_hearth_Baked_PBR.001",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_sharpening_bench_Baked_PBR",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_smith_tongs_Baked_PBR",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_smith_tool_rack_Baked_PBR",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_storage_barrel_Baked_PBR",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_terracotta_amphora_Baked_PBR",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_terracotta_oil_lamp_Baked_PBR",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_wicker_basket_Baked_PBR",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_wood_bed_Baked_PBR",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_wood_stool_Baked_PBR.001",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 0,
+			"name": "valdora_work_table_Baked_PBR.001",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		}
+	],
+	"mesh_instances": 16,
+	"navigation_acceptance": "NOT_PERFORMED",
+	"rendering_driver": "opengl3",
+	"rendering_method": "gl_compatibility",
+	"scene": "res://candidate.glb",
+	"schema_version": 1,
+	"shader_gpu_acceptance": "NOT_PERFORMED_HEADLESS",
+	"shader_resource_loaded": true,
+	"shader_syntax_acceptance": "passed",
+	"shader_uniforms": [
+		"albedo_tex",
+		"normal_tex",
+		"orm_tex",
+		"tint_color",
+		"dirt_color",
+		"base_local_y",
+		"dirt_height_m",
+		"dirt_strength",
+		"macro_scale",
+		"macro_strength",
+		"normal_strength",
+		"ao_strength",
+		"wetness",
+		"exposed_to_rain"
+	],
+	"status": "passed",
+	"surfaces": 16,
+	"textures": [
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_cooking_pot_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_cooking_pot_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_cooking_pot_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_forge_anvil_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_forge_anvil_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_forge_anvil_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_forge_bellows_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_forge_bellows_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_forge_bellows_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_forging_hammer_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_forging_hammer_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_forging_hammer_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_hand_quern_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_hand_quern_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_hand_quern_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_masonry_hearth_Baked_PBR.001",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_masonry_hearth_Baked_PBR.001",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_masonry_hearth_Baked_PBR.001",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_sharpening_bench_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_sharpening_bench_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_sharpening_bench_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_smith_tongs_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_smith_tongs_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_smith_tongs_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_smith_tool_rack_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_smith_tool_rack_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_smith_tool_rack_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_storage_barrel_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_storage_barrel_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_storage_barrel_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_terracotta_amphora_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_terracotta_amphora_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_terracotta_amphora_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_terracotta_oil_lamp_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_terracotta_oil_lamp_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_terracotta_oil_lamp_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_wicker_basket_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_wicker_basket_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_wicker_basket_Baked_PBR",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_wood_bed_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_wood_bed_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_wood_bed_Baked_PBR",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_wood_stool_Baked_PBR.001",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_wood_stool_Baked_PBR.001",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 512,
+			"material": "valdora_wood_stool_Baked_PBR.001",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_work_table_Baked_PBR.001",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_work_table_Baked_PBR.001",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 5,
+			"height": 1024,
+			"material": "valdora_work_table_Baked_PBR.001",
+			"mipmaps": true,
+			"width": 1024
+		}
+	],
+	"triangles": 15124,
+	"visual_acceptance": "NOT_PERFORMED"
+}

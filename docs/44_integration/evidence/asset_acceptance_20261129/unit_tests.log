@@ -1,0 +1,23 @@
+test_bad_layout_does_not_partially_apply (test_export_static_atelier.StaticAtelierTests.test_bad_layout_does_not_partially_apply) ... ok
+test_binary_and_source_unchanged_after_real_export (test_export_static_atelier.StaticAtelierTests.test_binary_and_source_unchanged_after_real_export) ... ok
+test_broken_source_never_publishes_output (test_export_static_atelier.StaticAtelierTests.test_broken_source_never_publishes_output) ... ok
+test_cleanup_is_idempotent (test_export_static_atelier.StaticAtelierTests.test_cleanup_is_idempotent) ... ok
+test_colored_engine_error_is_not_a_false_pass (test_export_static_atelier.StaticAtelierTests.test_colored_engine_error_is_not_a_false_pass) ... ok
+test_dangling_symlink_destination_is_not_replaced (test_export_static_atelier.StaticAtelierTests.test_dangling_symlink_destination_is_not_replaced) ... ok
+test_exclusive_publication_handles_two_writers (test_export_static_atelier.StaticAtelierTests.test_exclusive_publication_handles_two_writers) ... ok
+test_layout_is_exact_source_bound (test_export_static_atelier.StaticAtelierTests.test_layout_is_exact_source_bound) ... ok
+test_layout_rejects_nonfinite_offsets (test_export_static_atelier.StaticAtelierTests.test_layout_rejects_nonfinite_offsets) ... ok
+test_multiple_scenes_get_the_same_index_remap (test_export_static_atelier.StaticAtelierTests.test_multiple_scenes_get_the_same_index_remap) ... ok
+test_parent_transform_and_children_survive (test_export_static_atelier.StaticAtelierTests.test_parent_transform_and_children_survive) ... ok
+test_reject_animated_and_skinned_scene (test_export_static_atelier.StaticAtelierTests.test_reject_animated_and_skinned_scene) ... ok
+test_reject_malformed_indices (test_export_static_atelier.StaticAtelierTests.test_reject_malformed_indices) ... ok
+test_reject_unknown_optional_extension (test_export_static_atelier.StaticAtelierTests.test_reject_unknown_optional_extension) ... ok
+test_semantic_metadata_is_not_discarded (test_export_static_atelier.StaticAtelierTests.test_semantic_metadata_is_not_discarded) ... ok
+test_studio_component_with_mesh_preserves_mesh (test_export_static_atelier.StaticAtelierTests.test_studio_component_with_mesh_preserves_mesh) ... ok
+test_studio_removed_and_marker_retained (test_export_static_atelier.StaticAtelierTests.test_studio_removed_and_marker_retained) ... ok
+test_zero_exit_with_engine_error_is_a_failure (test_export_static_atelier.StaticAtelierTests.test_zero_exit_with_engine_error_is_a_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.028s
+
+OK
