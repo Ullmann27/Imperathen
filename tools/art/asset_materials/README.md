@@ -1,0 +1,6 @@
+# Texturwerkstatt – Nutzung
+Python 3 mit NumPy und Pillow. Werkzeuge vorbereiten, Originale unverändert lassen. Quadratische opaque 8-bit Bilder, 128–2048 Pixel. Farbmap sRGB, Datenmaps linear. Nahtblendung gleicht gegenüberliegende Kanten an; visuell störende Wiederholungen und Schatten in Input-Fotos sind separat zu prüfen.
+Beispiel: python tools/art/asset_materials/prepare_pbr.py --albedo oak.png --height oak_height.png --ao oak_ao.png --roughness-map oak_roughness.png --output generated/oak01 --source "documented asset source" --license CC0
+Alternativ explizit --infer-relief und --infer-roughness, als Heuristik dokumentiert; ohne Height/Inference flache Normalmap, ohne AO neutrales Weiß. Keine künstlich erfundene Geometrie-AO aus Farbbildern. Ergebnis: albedo.png, normal.png, orm.png, manifest.json. Vorhandene Ausgabe wird nie absichtlich ersetzt.
+Test: python -m unittest discover -s tools/art/asset_materials -p 'test_prepare_pbr.py' -v
+Lokale Ausführung 29.11.2026: 12 Tests bestanden, Python 3.13, NumPy 2.3.5, Pillow 12.3.0. SHA256 der getesteten Quellen prepare_pbr.py: 850bd2eedf414bb0272cf8e228493c11235eed5faf46fb7f6512cacf17758045; test_prepare_pbr.py: e82df742e97d886c4c87cf4d24b47c78de80fc060589e7240b71c5e825c229ae. Kein Godot-/Geräte-/visueller Test.

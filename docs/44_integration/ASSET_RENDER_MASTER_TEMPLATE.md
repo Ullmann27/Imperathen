@@ -1,0 +1,10 @@
+# Render-Mastertemplate – IMPERATHEN
+Eingaben pro Auftrag: ASSET_ID, Objekt/Gebäude/Charakter, Funktion, Maße in Metern, Sozialstatus, Epoche/Region, Varianten, nötige bewegliche Teile. Nicht feststehende Angaben als Designentscheidungen dokumentieren.
+
+Create an original photorealistic 3D production reference for IMPERATHEN, 58 BC, late Roman Republic, northern Italy near Aquileia. Premium historical open-world material quality, no copied assets. Complete object in frame, 50 mm perspective, f/11-equivalent sharpness, neutral studio background, soft diffuse daylight around 5500 K. No cinematic grading, hard shadows, baked lighting, plastic or toy-like appearance.
+
+Use believable material thickness, edge wear, chipped lime plaster, exposed masonry, mineral stone pores, uneven terracotta tegulae, wood grain following construction, forged iron, patinated bronze, visible woven linen and wool, believable dust and contact wear. Detail follows function and age; no modern or fantasy items. No fake depth where silhouette requires geometry.
+
+BUILDINGS: full functional interior with furniture, occupation-specific tools, vessels, food where appropriate, carved wood, small statuettes and decorative objects; true openings, separate roof/doors, plausible circulation and structural support. Additional consistent front/rear/side and cutaway views.
+PROPS: visible thickness, usable grips, material seams, separable moving parts and real scale.
+CHARACTERS: full neutral symmetrical A-pose, arms 45 degrees from torso, straight legs, feet flat, both empty relaxed hands with five distinctly separated fingers, no props or weapons. Natural age-appropriate anatomy, neutral open eyes, believable wrists, shoulders, neck, knees and ankles, subtle facial asymmetry and pores. Simple short base garments, no floor-length capes or cloth joining legs. Separate accessories and armor variants; consistent body identity in front, side and rear views. Face must support separate eyeballs, eyelids, jaw and mouth geometry after modeling. Rig and combat deformation acceptance requires actual 3D validation.
