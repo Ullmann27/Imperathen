@@ -20,6 +20,7 @@ jobs:
     env:
       GODOT_VERSION: '4.7.2'
       BLENDER_VERSION: '4.3.2'
+      BLENDER_ARCHIVE_SHA256: '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6'
       LIBGL_ALWAYS_SOFTWARE: '1'
       GODOT_SILENCE_ROOT_WARNING: '1'
       PYTHONNOUSERSITE: '1'
@@ -60,7 +61,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/aeterna-toolchains/godot" "$RUNNER_TEMP/aeterna-toolchains/blender"
           godot_base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
           godot_archive="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
-          blender_base="https://download.blender.org/release/Blender4.3"
+          # Public mirror listed by Blender: https://projects.blender.org/infrastructure/mirror/wiki
+          blender_base="https://mirrors.ocf.berkeley.edu/blender/release/Blender4.3"
           blender_archive="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
           curl -fL --retry 3 --connect-timeout 15 --max-time 120 "$godot_base/SHA512-SUMS.txt" -o "$RUNNER_TEMP/aeterna-toolchains/SHA512-SUMS.txt"
           curl -fL --retry 3 --connect-timeout 15 --max-time 300 "$godot_base/$godot_archive" -o "$RUNNER_TEMP/aeterna-toolchains/$godot_archive"
@@ -86,6 +88,8 @@ jobs:
               length = hashlib.new(algorithm).digest_size * 2
               if len(expected) != 1 or re.fullmatch(f'[0-9a-f]{{{length}}}', expected[0]) is None:
                   raise SystemExit(f'Official checksum must uniquely identify {filename}')
+              if filename.startswith('blender-') and expected[0] != os.environ['BLENDER_ARCHIVE_SHA256']:
+                  raise SystemExit('Blender mirror checksum differs from the independently verified release pin')
               with (location / filename).open('rb') as stream:
                   actual = hashlib.file_digest(stream, algorithm).hexdigest()
               if actual != expected[0]:

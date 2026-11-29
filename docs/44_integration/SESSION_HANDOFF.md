@@ -7,7 +7,8 @@ Stand: 29.11.2026. Dies ist der laufende technische Staffelstab; Belege stehen i
 - Repository: `https://github.com/Ullmann27/Imperathen`
 - Basis: `f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01` (PR #219), einschließlich Integrationsbasis #218 `fec7bcbdb46213b1b0ab4b9e6e10edb353891441`.
 - Arbeitsbranch: `feature/aeterna-production-foundation-20261129`.
-- Aktueller Workspace: `/mnt/data/imperathen_workspace/aeterna_20261129/`. Dieser Alias zeigt auf die laufende Git-Arbeitskopie; es gibt keine zweite auseinanderlaufende Codebasis.
+- Gesicherter Produktionscommit: `477126320e31547992f757bbb0515077ccf6ee2a`, Baum `e780ec9311f679f9e4232c08edf562b3d049bdc7`; Entwurfs-PR #221 gegen PR219-Assetbranch, nicht main.
+- Aktueller Workspace: `/mnt/data/imperathen_workspace/aeterna_20261129/`. Nach dem Umgebungsneustart ist dies die direkt wiederhergestellte Git-Arbeitskopie; der frühere Symlink wird nicht mehr verwendet.
 - Zwei separate Fixbranches für Jugend-Bodenkontakt und Marktbestände wurden erkannt, sind hier nicht integriert. Exakte Heads stehen im Produktionsbericht.
 - Drei echte Agents arbeiten mit getrenntem Dateibesitz. Keine bezahlte Generierung, kein Main-Merge, keine private Originalfigur im öffentlichen Repository.
 
@@ -22,7 +23,7 @@ Stand: 29.11.2026. Dies ist der laufende technische Staffelstab; Belege stehen i
 | Fabrica Produktionsrevision 1, lokaler Lauf r3 | `tools/art/valdora_fabrica01/` | 24 Blender-Checks, 8 Ausgabeprüfungen, 426 Godot-Checks; acht getrennte Werkzeuge und animierter Doppelblasebalg |
 | Zehn Prioritätsfamilien | `PRIORITY_ASSET_PROMPTS.md`, `tools/art/priority_asset_prompts.json` | Vollständige eigenständige Prompts; keine angeblich generierten Figuren |
 | Engine-Prüfstand | `prototype/scripts/tests/valdora_asset_pipeline_test.gd`, `valdora_asset_render_test.gd`, `run_engine_gate.py` | Unveränderter CharacterCore; echte Mesh-Kollisionen; Dummy-Renderer wird abgewiesen |
-| CI | `.github/workflows/aeterna-asset-production-gates.yml` | Lokale Syntaxprüfungen; tatsächlicher GitHub-Lauf noch ausstehend |
+| CI | `.github/workflows/aeterna-asset-production-gates.yml` | Erster tatsächlicher GitHub-Lauf 46271383977: Blender-SHA256-Download HTTP403; Tests dort noch nicht erreicht. Bezugsweg wird mit unveränderter Version und zusätzlichem geprüftem Hashpin repariert. |
 
 ## Verträge, Signale und Pfade
 
@@ -56,3 +57,22 @@ Root hält den bereits gestagten Fabrica-r3-Stand getrennt vom laufenden r4-Poli
 - Beide hochgeladenen Produktionsdateien wurden erneut vollständig heruntergeladen und per SHA256 bestätigt. Unveränderte Atelieroriginale sind separat gesichert; private Charakterquellen bleiben getrennt.
 
 Nach jedem weiteren abgeschlossenen Modul diesen Staffelstab mit tatsächlicher Revision, Ergebnis, offenen Befunden und nächstem konkreten Modul aktualisieren.
+
+## Wiederanlauf nach tatsächlichem Umgebungsreset
+
+Die Build-Umgebung fiel während des r4-Polish aus. In der Ersatzumgebung waren sowohl der frühere `/tmp`-Arbeitsbaum als auch der Workspace-Alias tatsächlich nicht vorhanden. Der gesicherte Commit `477126320e31547992f757bbb0515077ccf6ee2a` wurde erneut geklont: 5.234 versionierte Dateien. Godot 4.7.2 und Blender 4.3.2 sind weiterhin vorhanden. Es wird kein verloren gegangener Dateistand als unverändert wiederhergestellt behauptet.
+
+Gesicherte Originale, die korrigierte Taberna und 34 verifizierte Meshy-Rohmodelle liegen auf Drive. Sämtliche erneut heruntergeladenen Original-/Taberna-Dateien und das Rohmodell-ZIP stimmten vor dem Reset vollständig mit ihren SHA256-Sollwerten überein.
+
+Noch nicht gesicherte r4-Quellen und Auditänderungen werden anhand der gesicherten Basis und der erhaltenen Agentbefunde neu erstellt und erneut geprüft. Die neue Fabrica-Ausgabe heißt r5; r4-Hashes sind ausschließlich historische Befundreferenzen.
+
+### Offene konkrete Befunde
+
+- Fabrica r4: fünf importierte Materialien nutzten tatsächlich vorhandene lineare COLOR_0-Daten nicht. Godot-4.7.2-Ursache ist im offiziellen PR https://github.com/godotengine/godot/pull/122315 dokumentiert; ein gezielter Produktionsadapter mit echten Gegenproben wird benötigt. Kein Enginewechsel und keine stillschweigende Testausnahme.
+- Werkbank: Faserrichtung an Beinen/Trägern war quer; U/V-Korrektur auf diesem Mesh und engere Esse-Detailkamera sind beauftragt, noch erneut zu bauen.
+- Der erste lokale Quellaudit hatte 17 bestandene Fixtures, aber die unabhängige Prüfung fand zwei echte Lücken: verschachtelte Klassen wurden mit äußeren Verträgen vermischt, StringName-Literale in Signalaufrufen wurden übersprungen. Beide benötigen neue negative Regressionen. Kein audit PASS als vollständige Freigabe.
+- Der neue COLOR-Shaderpfad hatte noch keine tatsächliche GPU-Abnahme.
+
+### Konkrete Fortsetzung und Dateibesitz
+
+Agent 2 rekonstruiert `tools/art/valdora_fabrica01/` mit den gezielten Korrekturen und erzeugt eine neue r5-Ausgabe. Agent 3 rekonstruiert den Quellaudit, behebt beide Prüflücken und implementiert den realen Importadapter. Agent 1 führt die unabhängigen Gegenprüfungen aus. Root besitzt CI-Mirrorreparatur, Gesamthandoff, Freigaberegister, Git-Integration, Drive-Sicherung und ZIP-/Patch-Auslieferung. Änderungen werden in kleinen nachvollziehbaren Checkpoints gesichert; ein Checkpoint bedeutet keine Produktionsfreigabe.

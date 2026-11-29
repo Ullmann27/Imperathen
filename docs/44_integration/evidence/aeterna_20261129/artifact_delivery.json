@@ -15,6 +15,15 @@
       "sha256": "2c7b266a0bd7c9a6c97892914e1b6375462881d5aca31d63c522c5054890de1f",
       "bytes": 30585974,
       "download_after_upload_sha256_matched": true
+    },
+    {
+      "name": "IMPERATHEN_Meshy_34_Rohmodelle_verifiziert_20261129.zip",
+      "drive_id": "1cXVWDERjrzOqXz9JtcYm_1k8KpZy2TnR",
+      "sha256": "e8a655fc079903c7f8001963bcfb40cb96ad27657e09aad646a74bef52648fda",
+      "bytes": 64114839,
+      "download_after_upload_sha256_matched": true,
+      "models": 34,
+      "historical_and_runtime_approval": false
     }
   ],
   "unchanged_original_backups": [
@@ -22,13 +31,15 @@
       "name": "Valdora_Prop_Atelier_original_revision7.blend",
       "drive_id": "1itDBAfUeg2C5ocavxmOG9b3omIT9q9g1",
       "sha256": "f7c03125c20ddaf7ca9719333e3c740cdbeb571800011c09dc061eb97c85b1e6",
-      "bytes": 99039143
+      "bytes": 99039143,
+      "download_after_upload_sha256_matched": true
     },
     {
       "name": "Taberna01_original_revision2.blend",
       "drive_id": "1l7c-0Z5fAOIimcgoEMHnOn2DbTliiSGA",
       "sha256": "4280165a7231480a6176ba9f80772e068c706a40b4a291c5b67c83939ee818f7",
-      "bytes": 30605265
+      "bytes": 30605265,
+      "download_after_upload_sha256_matched": true
     }
   ]
 }
