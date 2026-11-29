@@ -40,6 +40,10 @@ jobs:
           mkdir -p artifacts/material-hand-lifecycle
           git rev-parse HEAD > artifacts/material-hand-lifecycle/source.txt
           "$GODOT_BIN" --headless --path prototype --import --quit 2>&1 | tee artifacts/material-hand-lifecycle/import.log
+          if grep -Eq 'SCRIPT ERROR:|^ERROR:' artifacts/material-hand-lifecycle/import.log; then
+            echo "::error::Engine import errors"
+            exit 1
+          fi
           for pair in 'opening_director_test OPENING_DIRECTOR_TEST' 'resident_catalog_bridge_test RESIDENT_CATALOG_BRIDGE_PASS' 'frontier_people_test FRONTIER_PEOPLE_PASS' 'soldier_visual_test 0 failed' 'legio_art_test failures=0' 'formation_agents_test FORMATION_AGENTS_PASS'; do
             script="${pair%% *}"
             marker="${pair#* }"
@@ -48,7 +52,10 @@ jobs:
             if [[ "$script" == "opening_director_test" ]]; then
               grep -Eq '^OPENING_DIRECTOR_TEST .* checks \[\]' "artifacts/material-hand-lifecycle/$script.log"
             fi
-            ! grep -Eq 'SCRIPT ERROR:|^ERROR:' "artifacts/material-hand-lifecycle/$script.log"
+            if grep -Eq 'SCRIPT ERROR:|^ERROR:' "artifacts/material-hand-lifecycle/$script.log"; then
+              echo "::error::Engine errors in $script"
+              exit 1
+            fi
           done
       - name: Preserve exact-source logs without release assets
         if: always()
