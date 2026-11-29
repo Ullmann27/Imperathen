@@ -151,6 +151,9 @@ func _run() -> void:
 	_check(_gear_count(rig) == 2 and component.get_attachment("main_hand").get_meta("model_path") == Gear.model_path("gladius", 2), "LOD swaps without duplicate gear")
 	_check_socket(actor, component, "main_hand", "hip_right")
 	_check_socket(actor, component, "shield", "back")
+	await _exercise_lifecycle(stage, actor, component, data)
+	await _exercise_queued_lifecycle(actor, component, data)
+	await _exercise_signal_lifecycle(stage, actor, component, data)
 	_check(JSON.stringify(data) == before, "Presentation never writes inventory, money, or progression")
 	var invalid: Dictionary = data.duplicate(true)
 	invalid.player.age = 12
@@ -162,6 +165,91 @@ func _run() -> void:
 	_check(_gear_count(rig) == 0 and not component.is_physics_processing(), "Explicit cleanup")
 	stage.free()
 	_finish()
+
+func _exercise_lifecycle(stage: Node3D, actor: CharacterCore, component: EquipmentComponent, data: Dictionary) -> void:
+	actor.stop_motion()
+	await _frames(25)
+	var rig: Skeleton3D = actor.get_character_skeleton()
+	var attachment: BoneAttachment3D = component.get_attachment("main_hand")
+	if not _check(attachment != null, "Lifecycle fixture owns the original weapon attachment"):
+		return
+	var prop: Node3D = attachment.get_node("Grip/Prop") as Node3D
+	prop.get_parent().remove_child(prop)
+	_check(component.get_attachment("main_hand") == null and component.get_place("main_hand").is_empty(), "Detached live prop cannot produce an equipment receipt")
+	_check(not component.request_socket_switch("main_hand", "hand_right", &"block"), "Detached live prop cannot start a socket transition")
+	_check(component.sync_from_world(data, 3), "Identical snapshot rebuilds a detached prop")
+	var replacement: BoneAttachment3D = component.get_attachment("main_hand")
+	_check(replacement != null and replacement.get_node_or_null("Grip/Prop") != null, "Rebuilt weapon is actually attached to its live grip")
+	_check(not is_instance_valid(attachment) and _gear_count(rig) == 2, "Repair removes stale owned attachment without duplicate gear")
+	prop.free()
+	if replacement == null:
+		return
+	_check(component.request_socket_switch("main_hand", "hand_right", &"block"), "Live replacement accepts an authored transition")
+	rig.remove_child(replacement)
+	_check(component.get_attachment("main_hand") == null and component.get_place("main_hand").is_empty(), "Detached live attachment cannot produce an equipment receipt")
+	_check(not component.commit_socket_switch() and not component.is_switch_pending(), "Marker cannot commit a detached attachment")
+	_check(component.sync_from_world(data, 3) and _gear_count(rig) == 2, "Identical snapshot repairs a detached attachment")
+	_check(not is_instance_valid(replacement), "Detached owned attachment is freed during repair")
+	actor.remove_child(component)
+	_check(not component.is_equipment_ready() and _gear_count(rig) == 0, "Removing the component clears only its owned equipment")
+	actor.add_child(component)
+	await _frames(2)
+	_check(component.is_equipment_ready(), "Same component rebinds after remove and add")
+	_check(component.sync_from_world(data, 3) and _gear_count(rig) == 2, "Reattached component can present the unchanged authoritative inventory")
+	stage.remove_child(actor)
+	_check(not component.is_equipment_ready() and _gear_count(rig) == 0, "Parking the whole actor releases equipment receipts")
+	stage.add_child(actor)
+	await _frames(3)
+	_check(actor.is_character_ready() and component.is_equipment_ready(), "Same actor and component recover after scene parking")
+	_check(component.sync_from_world(data, 3) and _gear_count(rig) == 2, "Restored actor reconstructs equipment without new inventory grants")
+	if component.is_equipment_ready():
+		_check_socket(actor, component, "main_hand", "hand_right")
+		_check_socket(actor, component, "shield", "hand_left")
+
+func _exercise_queued_lifecycle(actor: CharacterCore, component: EquipmentComponent, data: Dictionary) -> void:
+	var rig: Skeleton3D = actor.get_character_skeleton()
+	for path: String in ["Grip/Prop", "Grip", "."]:
+		var attachment: BoneAttachment3D = component.get_attachment("main_hand")
+		if not _check(attachment != null, "Queued-deletion fixture owns the live attachment: " + path):
+			return
+		var retiring: Node = attachment.get_node(path)
+		retiring.queue_free()
+		_check(component.get_attachment("main_hand") == null and component.get_place("main_hand").is_empty(), "Queued deletion invalidates equipment immediately: " + path)
+		_check(not component.request_socket_switch("main_hand", "hip_right", &"block"), "Queued deletion cannot begin a socket transition: " + path)
+		_check(component.sync_from_world(data, 3), "Identical snapshot handles queued deletion: " + path)
+		await _frames(2)
+		var replacement: BoneAttachment3D = component.get_attachment("main_hand")
+		_check(replacement != null and replacement.get_node_or_null("Grip/Prop") != null and _gear_count(rig) == 2, "Queued old node leaves a complete replacement after deletion: " + path)
+		_check(component.sync_from_world(data, 3) and _gear_count(rig) == 2, "Queued-deletion fixture remains recoverable: " + path)
+
+func _exercise_signal_lifecycle(stage: Node3D, actor: CharacterCore, component: EquipmentComponent, data: Dictionary) -> void:
+	var rig: Skeleton3D = actor.get_character_skeleton()
+	var orphan_before: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	var reentrant_results: Array[bool] = []
+	var reentrant_sync: Callable = func(_slot: String, _committed: bool) -> void:
+		reentrant_results.append(component.sync_from_world(data, 1))
+	component.switch_finished.connect(reentrant_sync, CONNECT_ONE_SHOT)
+	_check(component.request_socket_switch("main_hand", "hip_right", &"block"), "Reentrant fixture begins a live socket transition")
+	_check(component.sync_from_world(data, 2), "Outer snapshot safely replaces the pending transition")
+	_check(reentrant_results.size() == 1 and not reentrant_results[0], "Synchronous transition listener cannot reenter a snapshot being cleared")
+	_check(_gear_count(rig) == 2 and not component.is_switch_pending(), "Rejected reentry leaves exactly the outer equipment presentation")
+	var detach_actor: Callable = func(_slot: String, _committed: bool) -> void:
+		stage.remove_child(actor)
+	component.switch_finished.connect(detach_actor, CONNECT_ONE_SHOT)
+	_check(component.request_socket_switch("main_hand", "hip_right", &"block"), "Detachment fixture begins another live transition")
+	var result: Variant = component.sync_from_world(data, 3)
+	_check(result is bool and not bool(result), "Synchronous actor removal rejects the staged snapshot without a null access")
+	_check(not actor.is_inside_tree() and not component.is_equipment_ready(), "Listener actually parks the actor and invalidates equipment")
+	_check(_gear_count(rig) == 0 and not component.is_switch_pending(), "Listener removal releases existing equipment and transition")
+	if not actor.is_inside_tree():
+		stage.add_child(actor)
+	await _frames(3)
+	_check(actor.is_character_ready() and component.is_equipment_ready(), "Actor rebinds after synchronous listener removal")
+	_check(component.sync_from_world(data, 3) and _gear_count(rig) == 2, "Unchanged authoritative snapshot recovers after listener removal")
+	await _frames(3)
+	var orphan_after: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	_check(orphan_after == orphan_before, "Cancelled staged replacement leaves no orphan nodes")
+	print("CHARACTER_PHASE2_LIFECYCLE_ORPHANS before=%d after=%d" % [orphan_before, orphan_after])
 
 func _finish() -> void:
 	print("CHARACTER_PHASE2_RESULT checks=%d failures=%d" % [checks, failures.size()])

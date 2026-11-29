@@ -694,6 +694,8 @@ def family_sample_errors(family: dict, observed: dict) -> list[str]:
     key, profile = family["id"], family["profile"]
     if not isinstance(observed, dict):
         return [f"{key}: measured family must be an object"]
+    if not observed:
+        return [f"{key}: actual family measurements are missing (no producer output)"]
     errors = []
     subjects = set(family.get("resources", [])) or {"family:" + key}
     try:

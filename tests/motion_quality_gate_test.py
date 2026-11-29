@@ -230,6 +230,21 @@ class MotionGateTests(unittest.TestCase):
         hidden["scenario_samples"][0]["metrics"]["max_support_slip_m"] = .01
         self.assertTrue(any("aggregate" in error for error in GATE.family_sample_errors(family, hidden)))
 
+    def test_missing_family_producer_is_distinct_from_malformed_subjects(self):
+        family, measured = self.family_fixture()
+        for key, profile in (("horse_and_other_animals", "animal"), ("mounted_units", "rider")):
+            candidate = dict(family, id=key, profile=profile)
+            errors = GATE.family_sample_errors(candidate, {})
+            self.assertEqual(errors, [f"{key}: actual family measurements are missing (no producer output)"])
+            self.assertTrue(GATE.family_sample_errors(candidate, None))
+        malformed = copy.deepcopy(measured)
+        malformed["subjects"] = None
+        self.assertEqual(GATE.family_sample_errors(family, malformed), ["hero.subjects must be an array"])
+        empty = copy.deepcopy(measured)
+        empty["subjects"] = []
+        errors = GATE.family_sample_errors(family, empty)
+        self.assertTrue(any("incomplete measured subjects" in error for error in errors))
+
     def test_evaluate_rejects_fatal_errors_failed_checks_and_evidence_changes(self):
         family, measured_family = self.family_fixture()
         with tempfile.TemporaryDirectory() as work:

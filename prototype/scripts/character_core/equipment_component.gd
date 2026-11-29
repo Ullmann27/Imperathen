@@ -23,13 +23,26 @@ var _pending_slot: String = ""
 var _pending_place: String = ""
 var _pending_seconds: float = 0.0
 var _committed: bool = false
+var _clearing: bool = false
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	set_physics_process(false)
 	_actor = get_parent() as CharacterCore
 	if not is_instance_valid(_actor):
 		return
-	_actor.rig_bound.connect(_on_rig_bound)
+	if not _actor.rig_bound.is_connected(_on_rig_bound):
+		_actor.rig_bound.connect(_on_rig_bound)
+	# _ready runs once, while a parked actor or component may enter repeatedly.
+	# The first bind still arrives through rig_bound; an existing rig is rebound
+	# after all of the returning actor's children have entered the tree.
+	_bind_existing_rig.call_deferred()
+
+func _ready() -> void:
+	set_physics_process(false)
+
+func _bind_existing_rig() -> void:
+	if not is_inside_tree() or not is_instance_valid(_actor) or get_parent() != _actor:
+		return
 	if _actor.is_character_ready():
 		_on_rig_bound(_actor.get_character_skeleton())
 
@@ -38,6 +51,7 @@ func _exit_tree() -> void:
 		_actor.rig_bound.disconnect(_on_rig_bound)
 	_clear(false)
 	_rig = null
+	_actor = null
 
 func _on_rig_bound(skeleton: Skeleton3D) -> void:
 	if _rig == skeleton:
@@ -46,11 +60,26 @@ func _on_rig_bound(skeleton: Skeleton3D) -> void:
 	_rig = skeleton
 
 func is_equipment_ready() -> bool:
-	return is_instance_valid(_actor) and _actor.is_character_ready() and is_instance_valid(_rig) and _rig.is_inside_tree() and _actor.get_character_skeleton() == _rig
+	return not _clearing and is_inside_tree() and is_instance_valid(_actor) and get_parent() == _actor and _actor.is_character_ready() and is_instance_valid(_rig) and _rig.is_inside_tree() and _actor.get_character_skeleton() == _rig
 
 func get_attachment(slot: String) -> BoneAttachment3D:
+	if not is_equipment_ready():
+		return null
 	var value: Variant = _attachments.get(slot)
-	return value as BoneAttachment3D if is_instance_valid(value) else null
+	if not is_instance_valid(value):
+		return null
+	var attachment: BoneAttachment3D = value as BoneAttachment3D
+	if attachment == null or attachment.is_queued_for_deletion() or not attachment.is_inside_tree() or attachment.get_parent() != _rig:
+		return null
+	var grip: Node3D = attachment.get_node_or_null("Grip") as Node3D
+	var prop_value: Variant = _props.get(slot)
+	if grip == null or grip.is_queued_for_deletion() or not is_instance_valid(prop_value):
+		return null
+	var prop: Node3D = prop_value as Node3D
+	# A live Object may already have been removed from its actual socket.
+	if prop == null or prop.is_queued_for_deletion() or not prop.is_inside_tree() or prop.get_parent() != grip:
+		return null
+	return attachment
 
 func get_place(slot: String) -> String:
 	return str(_places.get(slot, "")) if get_attachment(slot) != null else ""
@@ -62,6 +91,10 @@ func is_switch_pending() -> bool:
 ## Unsupported owned mount entries are handled by the mount system, not worn.
 ## Any invalid or unsupported wearable snapshot clears old presentation.
 func sync_from_world(data: Dictionary, detail: int = 0) -> bool:
+	# A synchronous switch_finished listener must not rebuild the collection
+	# that the outer call is still clearing. Do not recursively emit rejection.
+	if _clearing:
+		return false
 	if not is_equipment_ready() or detail < 0 or detail > 3:
 		return _reject_snapshot("Invalid rig or body detail")
 	if not Gear.enabled(data):
@@ -120,6 +153,10 @@ func sync_from_world(data: Dictionary, detail: int = 0) -> bool:
 		used[place] = true
 	# All resources and sockets checked before changing the displayed set.
 	_clear(false)
+	# Cancelling a transition emits switch_finished synchronously. Its listener
+	# may remove the actor and clear _rig before this replacement can publish.
+	if not is_equipment_ready():
+		return _reject_staged(staged, "Rig left the scene while replacing equipment")
 	for slot: String in staged:
 		var item: Dictionary = staged[slot]
 		var attachment: BoneAttachment3D = item.attachment
@@ -209,6 +246,8 @@ func _occupied(slot: String, place: String) -> bool:
 	return false
 
 func _switch_pose(slot: String, place: String) -> Dictionary:
+	if get_attachment(slot) == null:
+		return {}
 	var desc: ArmorPieceResource = _pieces.get(slot) as ArmorPieceResource
 	var value: Variant = _props.get(slot)
 	if desc == null or not is_instance_valid(value):
@@ -255,13 +294,14 @@ func _all_live() -> bool:
 	if _attachments.size() != _snapshot.size():
 		return false
 	for slot: String in _attachments:
-		var attachment: BoneAttachment3D = get_attachment(slot)
-		var prop: Variant = _props.get(slot)
-		if attachment == null or attachment.get_parent() != _rig or not is_instance_valid(prop):
+		if get_attachment(slot) == null:
 			return false
 	return true
 
 func _clear(notify: bool) -> void:
+	if _clearing:
+		return
+	_clearing = true
 	finish_socket_switch()
 	for value: Variant in _attachments.values():
 		if is_instance_valid(value):
@@ -272,6 +312,7 @@ func _clear(notify: bool) -> void:
 	_places.clear()
 	_snapshot.clear()
 	_detail = -1
+	_clearing = false
 	if notify:
 		equipment_changed.emit()
 

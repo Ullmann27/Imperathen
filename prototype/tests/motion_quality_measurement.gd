@@ -9,9 +9,8 @@ const Motion = preload("res://scripts/visuals/character_motion.gd")
 const SkinMeasurement = preload("res://tests/motion_skin_measurement.gd")
 const EquipmentMeasurement = preload("res://tests/motion_equipment_measurement.gd")
 const WorldMeasurement = preload("res://tests/motion_world_measurement.gd")
+const ClipPolicy = preload("res://tests/motion_clip_policy.gd")
 const HZ := 60.0
-const LOOPS := ["idle","march","run","talk","work","retreat","wall","testudo","block"]
-const MOTION_REQUIRED := ["idle","march","run","talk","work","gather","train","attack","hit","death","shoot","retreat","block"]
 const HUMAN_JOINTS := ["Pelvis","Spine","Head","Arm_L","Forearm_L","Hand_L","Arm_R","Forearm_R","Hand_R","Thigh_L","Shin_L","Foot_L","Thigh_R","Shin_R","Foot_R"]
 var records: Dictionary = {}
 var family_metrics: Dictionary = {}
@@ -179,7 +178,7 @@ func _sample(rig: Skeleton3D, sampler: Callable, name: String, seconds: float, l
 		"contact_samples":contact_counts,"errors":errors}
 
 
-func _raw_asset(path: String) -> void:
+func _raw_asset(path: String, profile: String) -> void:
 	var entry := {"finite":true,"sample_count":0,"metrics":_metrics(),"clips":[],"errors":[]}
 	records[path] = entry
 	var resource := "res://" + path
@@ -204,8 +203,7 @@ func _raw_asset(path: String) -> void:
 	var rig := rigs[0] as Skeleton3D
 	var player := players[0] as AnimationPlayer
 	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-	if not player.has_animation("idle") or not player.has_animation("march"):
-		entry.errors.append("Required idle/march clips are absent")
+	entry.errors.append_array(ClipPolicy.validation_errors(profile, path, player.get_animation_list()))
 	for clip_name: String in player.get_animation_list():
 		if clip_name == "RESET":
 			continue
@@ -222,8 +220,8 @@ func _raw_asset(path: String) -> void:
 			player.advance(0)
 		# The captured youth block is a one-shot, not a soldier guard loop.
 		# Every raw clip still has segment, velocity and non-frozen checks.
-		var loop := clip_name in LOOPS and not (path.contains("hero_meshy_italia_") and clip_name == "block")
-		var data := _sample(rig,sampler,clip_name,seconds,loop,clip_name in MOTION_REQUIRED)
+		var loop: bool = ClipPolicy.loop_expected(profile, path, clip_name)
+		var data := _sample(rig,sampler,clip_name,seconds,loop,ClipPolicy.must_move(profile, path, clip_name))
 		data["loop_expected"] = loop
 		clip.loop_mode=original_loop
 		entry.clips.append(data)
@@ -658,7 +656,7 @@ func _run() -> void:
 			family.resources = [only_subject]
 		if family.status=="active" and family.profile in ["human","animal"]:
 			for path: String in family.resources:
-				_raw_asset(path)
+				_raw_asset(path, family.profile)
 		if family.id in ["hero", "marcus", "original_youth", "civil_youth", "frontier_people", "legacy_people", "meshy_people", "regional_workers"]:
 			await _person_family(family)
 		elif family.id=="battle_rigs":
