@@ -104,6 +104,26 @@ def verify(row, field, checksum, directory):
     return path
 
 
+def select_reference(manifest, speaker_id, line_id=None, expected_sha256=None):
+    """Reuse an eligible shipped voice; an explicit pin must never fall back."""
+    if (line_id is None) != (expected_sha256 is None):
+        raise ValueError("Reference line ID and SHA-256 must be supplied together")
+    if expected_sha256 is not None and not re.fullmatch(r"[0-9a-f]{64}", expected_sha256):
+        raise ValueError("Invalid reference SHA-256")
+    candidates = [row for row in manifest["lines"] if row["speaker_id"] == speaker_id
+                  and row.get("model", "").startswith("Qwen/")
+                  and 3 <= row.get("duration_s", 0) <= 20
+                  and row.get("asr_wer", 1) <= MAX_WER and row.get("asr_text")]
+    if line_id is not None:
+        matching = [row for row in manifest["lines"] if row["line_id"] == line_id]
+        if len(matching) != 1 or matching[0] not in candidates:
+            raise ValueError("Pinned reference is missing, ambiguous or ineligible: " + line_id)
+        if matching[0].get("sha256") != expected_sha256:
+            raise ValueError("Pinned reference checksum differs: " + line_id)
+        return matching[0]
+    return min(candidates, key=lambda row: (row["asr_wer"], abs(row["duration_s"] - 9))) if candidates else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--speaker", required=True)
@@ -115,6 +135,8 @@ def main():
     ap.add_argument("--segmented", action="store_true")
     ap.add_argument("--seed-offset", type=int, default=0)
     ap.add_argument("--line-id", help="Only retry this exact authored identity")
+    ap.add_argument("--reference-line-id", help="Reuse only this existing accepted synthetic recording")
+    ap.add_argument("--reference-sha256", help="Require the exact reference Ogg SHA-256; use with --reference-line-id")
     a = ap.parse_args()
     if not 1 <= a.attempts <= 32:
         ap.error("attempts must be 1–32")
@@ -126,6 +148,7 @@ def main():
     manifest = load(AUDIO / "manifest.json")
     if manifest.get("language") != "de":
         raise ValueError("German manifest required")
+    reference = select_reference(manifest, a.speaker, a.reference_line_id, a.reference_sha256)
     registry = load(AUDIO / "voice_registry.json")["speakers"]
     if a.speaker not in registry:
         raise ValueError("Registered fictional voice missing")
@@ -195,12 +218,8 @@ def main():
             raise SystemExit(1)
         return
 
-    candidates = [row for row in manifest["lines"] if row["speaker_id"] == a.speaker
-                  and row.get("model", "").startswith("Qwen/")
-                  and 3 <= row.get("duration_s", 0) <= 20
-                  and row.get("asr_wer", 1) <= MAX_WER and row.get("asr_text")]
-    if candidates:
-        row = min(candidates, key=lambda r: (r["asr_wer"], abs(r["duration_s"] - 9)))
+    if reference is not None:
+        row = reference
         src = verify(row, "file", "sha256", AUDIO)
         wav = work / "refs" / (a.speaker + ".wav")
         subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", str(src),
@@ -231,7 +250,7 @@ def main():
         command.append("--segmented")
     subprocess.run(command,check=True)
     refs = load(work / "refs.json")
-    if not candidates:
+    if reference is None:
         ref = refs[a.speaker]
         lo, hi = cast["speakers"][a.speaker]["f0_target"]
         f0 = ref.get("metrics", {}).get("f0_median_hz")

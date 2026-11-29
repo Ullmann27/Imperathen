@@ -1,0 +1,361 @@
+name: Nullstand four exact German voice candidates
+
+on:
+  push:
+    branches: ['integration/nullstand-four-chats-20261129']
+    paths:
+      - '.github/workflows/nullstand-voice-recovery.yml'
+      - 'tools/audio/**'
+      - 'prototype/tests/tools/export_dialogue_lines.gd'
+      - 'prototype/assets/story/missions/band1/I-04.json'
+      - 'prototype/assets/story/missions/band1/I-07.json'
+      - 'prototype/assets/audio/voice/manifest.json'
+      - 'prototype/assets/audio/voice/voice_registry.json'
+      - 'prototype/assets/audio/voice/lines/I01_B_TOPIC_WORKSHOP.ogg'
+      - 'prototype/assets/audio/voice/lines/I-01.village_lives.ogg'
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nullstand-four-voices-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GODOT_VERSION: '4.7.2'
+      IMPERATHEN_ISOLATED_TEST: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install checksum-verified Godot for the current runtime export
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends libgl1-mesa-dri
+          mkdir -p "$RUNNER_TEMP/godot"
+          cd "$RUNNER_TEMP/godot"
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          file="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          curl -fL --retry 3 "$base/SHA512-SUMS.txt" -o SHA512-SUMS.txt
+          curl -fL --retry 3 "$base/$file" -o "$file"
+          expected="$(awk -v name="$file" '$NF == name || $NF == "*" name {print $1}' SHA512-SUMS.txt)"
+          test -n "$expected" && test "$expected" = "$(sha512sum "$file" | awk '{print $1}')"
+          unzip -q "$file"
+          chmod +x "${file%.zip}"
+          echo "GODOT_BIN=$PWD/${file%.zip}" >> "$GITHUB_ENV"
+      - name: Bind exactly four current texts and the existing fictional voices
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/voice-inventory
+          git rev-parse HEAD > artifacts/voice-inventory/source-commit.txt
+          python3 tools/audio/test_voice_contract.py
+          python3 tools/audio/test_reanchor_imported_voice_onsets.py
+          python3 tools/audio/test_produce_dialogue_reference.py
+          "$GODOT_BIN" --headless --path prototype --import --quit 2>&1 | tee artifacts/voice-inventory/import.log
+          "$GODOT_BIN" --headless --path prototype --script res://tests/tools/export_dialogue_lines.gd -- "$GITHUB_WORKSPACE/artifacts/voice-inventory/authored.json" 2>&1 | tee artifacts/voice-inventory/export.log
+          grep -q EXPORT_DIALOGUE_LINES artifacts/voice-inventory/export.log
+          ! grep -Eq 'SCRIPT ERROR:|^ERROR:' artifacts/voice-inventory/export.log
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, sys
+          sys.path.insert(0, 'tools/audio')
+          from voice_contract import recording_errors, track_errors
+          from produce_dialogue_candidates import load, select_reference, sha, verify
+          inventory = pathlib.Path('artifacts/voice-inventory')
+          audio = pathlib.Path('prototype/assets/audio/voice')
+          targets = {
+              'I-04.apprentice_permission': ('silvanus', '658ea4d01962a6e0'),
+              'I-04.smith_trial.result': ('narrator', '6b5c0b77226917d3'),
+              'I04_A_SILVANUS': ('silvanus', '015293a485c7989f'),
+              'I-07.borrow_gear.result': ('narrator', '649afd94ecee6fac'),
+          }
+          references = {
+              'silvanus': {'line_id': 'I01_B_TOPIC_WORKSHOP', 'sha256': '80665a72fe16788f9d27c2332985a26372c3b959c36d31c3668aa3c1319a163e', 'reference_seed': 4902},
+              'narrator': {'line_id': 'I-01.village_lives', 'sha256': '84980bdba21a4ab9d06b7d888837510b780a412230322f7575a0d5bb6ab1dff1', 'reference_seed': 5511},
+          }
+          rows = [row for row in load(inventory / 'authored.json')['lines'] if row['line_id'] in targets]
+          if len(rows) != 4 or {row['line_id'] for row in rows} != set(targets):
+              raise SystemExit('The current runtime must contain each of the four exact identities once')
+          for row in rows:
+              expected = targets[row['line_id']]
+              if (row['speaker_id'], row['text_key']) != expected or hashlib.sha256(row['text'].encode()).hexdigest()[:16] != expected[1]:
+                  raise SystemExit('Authored text or speaker changed: ' + row['line_id'])
+          manifest = load(audio / 'manifest.json')
+          for speaker, expected in references.items():
+              selected = select_reference(manifest, speaker, expected['line_id'], expected['sha256'])
+              if any(selected.get(key) != value for key, value in expected.items()):
+                  raise SystemExit('Existing reference identity or seed changed: ' + speaker)
+              verify(selected, 'file', 'sha256', audio)
+              track = load(verify(selected, 'visemes', 'visemes_sha256', audio))
+              if recording_errors(selected, manifest['speakers']) or track_errors(track, selected):
+                  raise SystemExit('Existing reference failed its recording contract: ' + speaker)
+          commit = (inventory / 'source-commit.txt').read_text().strip()
+          if commit != os.environ['GITHUB_SHA']:
+              raise SystemExit('Checkout differs from the triggering source')
+          result = {'schema_version': 1, 'source_commit': commit,
+                    'runtime_manifest_sha256': sha(audio / 'manifest.json'),
+                    'references': references, 'lines': rows}
+          (inventory / 'four-lines.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+          print('EXACT_FOUR_VOICE_INPUTS_VERIFIED')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nullstand-voice-inventory-${{ github.run_id }}
+          path: artifacts/voice-inventory/
+          retention-days: 30
+          if-no-files-found: warn
+
+  synthesize:
+    needs: inventory
+    name: Exact candidate (${{ matrix.line }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - speaker: silvanus
+            line: I-04.apprentice_permission
+          - speaker: narrator
+            line: I-04.smith_trial.result
+          - speaker: silvanus
+            line: I04_A_SILVANUS
+          - speaker: narrator
+            line: I-07.borrow_gear.result
+    env:
+      SPEAKER: ${{ matrix.speaker }}
+      LINE_ID: ${{ matrix.line }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nullstand-voice-inventory-${{ github.run_id }}
+          path: artifacts/voice-inventory
+      - name: Allocate a new bounded deterministic seed range
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Each workflow run has 32 disjoint eight-attempt retry blocks.
+          # Offsets 0-31 were already tried; never repeat those candidates.
+          test "$GITHUB_RUN_ATTEMPT" -le 32
+          offset=$((32 + (GITHUB_RUN_NUMBER - 1) * 256 + (GITHUB_RUN_ATTEMPT - 1) * 8))
+          test "$offset" -ge 32 && test "$offset" -le 999993
+          echo "SEED_OFFSET=$offset" >> "$GITHUB_ENV"
+          mkdir -p artifacts/german-voices
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          source = json.loads(pathlib.Path('artifacts/voice-inventory/four-lines.json').read_text())
+          manifest = pathlib.Path('prototype/assets/audio/voice/manifest.json')
+          if source['source_commit'] != os.environ['GITHUB_SHA'] or hashlib.sha256(manifest.read_bytes()).hexdigest() != source['runtime_manifest_sha256']:
+              raise SystemExit('Synthesis checkout differs from the verified inventory')
+          rows = [row for row in source['lines'] if row['line_id'] == os.environ['LINE_ID'] and row['speaker_id'] == os.environ['SPEAKER']]
+          if len(rows) != 1:
+              raise SystemExit('Requested identity absent from the four-line inventory')
+          reference = source['references'][os.environ['SPEAKER']]
+          with open(os.environ['GITHUB_ENV'], 'a') as output:
+              output.write('REFERENCE_LINE_ID=' + reference['line_id'] + '\n')
+              output.write('REFERENCE_SHA256=' + reference['sha256'] + '\n')
+          PY
+      - name: Install the existing open-source CPU speech and alignment pipeline
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng libsndfile1 sox
+          python3 -m venv "$RUNNER_TEMP/audio-venv"
+          "$RUNNER_TEMP/audio-venv/bin/python" -m pip install --upgrade pip
+          "$RUNNER_TEMP/audio-venv/bin/python" -m pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          printf 'torch==2.8.0\ntorchaudio==2.8.0\ntransformers==4.57.3\n' > "$RUNNER_TEMP/audio-constraints.txt"
+          "$RUNNER_TEMP/audio-venv/bin/python" -m pip install -c "$RUNNER_TEMP/audio-constraints.txt" qwen-tts==0.1.1 praat-parselmouth==0.4.7 pyloudnorm==0.2.0 soundfile librosa scipy
+          "$RUNNER_TEMP/audio-venv/bin/python" -m pip check
+          "$RUNNER_TEMP/audio-venv/bin/python" -c 'import torch, torchaudio; from qwen_tts import Qwen3TTSModel; assert torch.version.cuda is None; assert "+cpu" in torchaudio.__version__; print(torch.__version__, torchaudio.__version__)'
+      - name: Run existing phrase, onset and recording regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/audio-venv/bin/python" tools/audio/test_segmented_voice.py
+          "$RUNNER_TEMP/audio-venv/bin/python" tools/audio/test_phrase_onset_bounds.py
+          "$RUNNER_TEMP/audio-venv/bin/python" tools/audio/test_voice_contract.py
+          "$RUNNER_TEMP/audio-venv/bin/python" tools/audio/test_reanchor_imported_voice_onsets.py
+          "$RUNNER_TEMP/audio-venv/bin/python" tools/audio/test_produce_dialogue_reference.py
+      - name: Synthesize one exact line with its unchanged fictional voice
+        id: generate
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/audio-venv/bin/python" tools/audio/produce_dialogue_candidates.py \
+            --speaker "$SPEAKER" --line-id "$LINE_ID" \
+            --reference-line-id "$REFERENCE_LINE_ID" --reference-sha256 "$REFERENCE_SHA256" \
+            --authored artifacts/voice-inventory/four-lines.json \
+            --work "$RUNNER_TEMP/voice-$LINE_ID" \
+            --out "artifacts/german-voices/$LINE_ID" \
+            --attempts 8 --seed-offset "$SEED_OFFSET" --segmented \
+            2>&1 | tee "artifacts/german-voices/$LINE_ID.log"
+      - name: Verify the actual reference used by the accepted candidate
+        id: provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          line, speaker = os.environ['LINE_ID'], os.environ['SPEAKER']
+          source = json.loads(pathlib.Path('artifacts/voice-inventory/four-lines.json').read_text())
+          target = pathlib.Path('artifacts/german-voices') / line
+          report = json.loads((target / 'report.json').read_text())
+          fragment = json.loads((target / 'manifest.fragment.json').read_text())
+          if report['rejected'] or report['speaker'] != speaker:
+              raise SystemExit('Candidate has a rejection or a different speaker')
+          if report['already_recorded'] == 1 and not report['requested'] and not fragment['lines']:
+              print('EXACT_LINE_ALREADY_RECORDED', line)
+          else:
+              expected = source['references'][speaker]
+              if report['accepted'] != [line] or len(fragment['lines']) != 1 or report['reference'] != {'type': 'existing_verified_synthetic_recording', 'line_id': expected['line_id']}:
+                  raise SystemExit('Candidate is not from the verified existing reference')
+              work = pathlib.Path(os.environ['RUNNER_TEMP']) / ('voice-' + line)
+              ref = json.loads((work / 'refs.json').read_text())[speaker]
+              wav = pathlib.Path(ref['file'])
+              if not wav.resolve().is_relative_to((work / 'refs').resolve()) or hashlib.sha256(wav.read_bytes()).hexdigest() != ref['sha256']:
+                  raise SystemExit('Changed decoded reference bytes')
+              row = fragment['lines'][0]
+              if row['line_id'] != line or row['speaker_id'] != speaker or row['reference_line_id'] != expected['line_id'] or row['reference_seed'] != expected['reference_seed'] or row['reference_audio_sha256'] != ref['sha256']:
+                  raise SystemExit('Candidate reference receipt differs from the actual reference')
+              first_seed = int(hashlib.sha256(line.encode()).hexdigest()[:6], 16) + int(os.environ['SEED_OFFSET'])
+              if not first_seed <= row['seed'] < first_seed + 8 or row['generation_mode'] != 'exact_joined_phrases':
+                  raise SystemExit('Candidate was not generated in this exact recovery seed range')
+          receipt = {'technical_only': True, 'source_commit': source['source_commit'],
+                     'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                     'line_id': line, 'seed_offset': int(os.environ['SEED_OFFSET']), 'attempts': 8,
+                     'generation_skipped_existing_recording': report['already_recorded'] == 1,
+                     'reference': source['references'][speaker]}
+          (target / 'source-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+      - name: Preserve raw attempts separately for diagnosis and listening
+        if: always()
+        env:
+          GENERATION_OUTCOME: ${{ steps.generate.outcome }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil
+          line = os.environ['LINE_ID']
+          work = pathlib.Path(os.environ['RUNNER_TEMP']) / ('voice-' + line)
+          out = pathlib.Path('artifacts/voice-diagnostics') / line
+          out.mkdir(parents=True, exist_ok=True)
+          for name in ('wanted.json', 'refs.json', 'lines_meta.json'):
+              if (work / name).is_file():
+                  shutil.copyfile(work / name, out / name)
+          raw_rows = []
+          for wav in sorted((work / 'raw').glob(line + '_*.wav')):
+              dest = out / 'raw' / wav.name
+              dest.parent.mkdir(exist_ok=True)
+              shutil.copyfile(wav, dest)
+              raw_rows.append({'file': 'raw/' + wav.name, 'bytes': dest.stat().st_size,
+                               'sha256': hashlib.sha256(dest.read_bytes()).hexdigest()})
+          for source, name in ((pathlib.Path('artifacts/voice-inventory/four-lines.json'), 'four-lines.json'),
+                               (pathlib.Path('artifacts/german-voices') / line / 'report.json', 'candidate-report.json'),
+                               (pathlib.Path('artifacts/german-voices') / (line + '.log'), 'generation.log')):
+              if source.is_file():
+                  shutil.copyfile(source, out / name)
+          receipt = {'diagnostic_only': True, 'not_for_runtime_staging': True,
+                     'source_commit': os.environ['GITHUB_SHA'], 'line_id': line,
+                     'generation_outcome': os.environ['GENERATION_OUTCOME'], 'raw_attempts': raw_rows}
+          (out / 'diagnostic-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+      - name: Preserve candidate payloads with their original acceptance or rejection reports
+        if: ${{ always() && steps.provenance.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nullstand-voice-candidate-${{ matrix.line }}-${{ github.run_id }}
+          path: artifacts/german-voices/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Preserve diagnostics without a staging manifest
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nullstand-voice-diagnostics-${{ matrix.line }}-${{ github.run_id }}
+          path: artifacts/voice-diagnostics/
+          retention-days: 30
+          if-no-files-found: warn
+
+  validate:
+    needs: [inventory, synthesize]
+    if: ${{ always() && needs.inventory.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nullstand-voice-inventory-${{ github.run_id }}
+          path: artifacts/voice-inventory
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nullstand-voice-candidate-*-${{ github.run_id }}
+          path: artifacts/voice-candidates
+      - name: Revalidate actual candidate bytes and exact four-line coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python3 tools/audio/test_voice_contract.py
+          python3 tools/audio/test_reanchor_imported_voice_onsets.py
+          python3 tools/audio/test_produce_dialogue_reference.py
+          python3 - <<'PY'
+          import json, os, pathlib
+          source = json.loads(pathlib.Path('artifacts/voice-inventory/four-lines.json').read_text())
+          targets = {row['line_id']: row for row in source['lines']}
+          if source['source_commit'] != os.environ['GITHUB_SHA']:
+              raise SystemExit('Validation checkout differs from the recorded source')
+          seen = set()
+          for fragment in pathlib.Path('artifacts/voice-candidates').rglob('manifest.fragment.json'):
+              receipt = json.loads(fragment.with_name('source-receipt.json').read_text())
+              line = receipt['line_id']
+              if line not in targets or line in seen:
+                  raise SystemExit('Unexpected or duplicate recovery candidate')
+              seen.add(line)
+              if receipt['source_commit'] != source['source_commit'] or receipt['run_id'] != os.environ['GITHUB_RUN_ID'] or receipt['reference'] != source['references'][targets[line]['speaker_id']]:
+                  raise SystemExit('Candidate does not belong to this source/run/reference')
+              rows = json.loads(fragment.read_text())['lines']
+              if len(rows) > 1 or any(row['line_id'] != line for row in rows):
+                  raise SystemExit('Recovery artifact contains another authored identity')
+          PY
+          python3 tools/audio/stage_verified_dialogue.py \
+            --authored artifacts/voice-inventory/four-lines.json \
+            --candidates artifacts/voice-candidates \
+            --report artifacts/voice-proof/staged.json \
+            --missing artifacts/voice-proof/missing.json
+          python3 tools/audio/audit_german_dialogue.py artifacts/voice-inventory/four-lines.json \
+            --report artifacts/voice-proof/coverage.json --strict
+          python3 - <<'PY'
+          import json, pathlib
+          staged = json.loads(pathlib.Path('artifacts/voice-proof/staged.json').read_text())
+          if staged['remaining_unrecorded'] != 0:
+              raise SystemExit('At least one of the four exact recordings is still missing')
+          print('FOUR_GERMAN_CANDIDATES_TECHNICALLY_VALIDATED; import/onset/listening QA still required')
+          PY
+      - name: Preserve technical validation evidence (no APK or release approval)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nullstand-voice-proof-${{ github.run_id }}
+          path: artifacts/voice-proof/
+          retention-days: 30
+          if-no-files-found: warn
