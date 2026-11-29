@@ -1,5 +1,9 @@
 # Arbeitsauftrag für Agenten – IMPERATHEN
 
+## Asset-First-Produktionsstandard – 29.11.2026
+
+Für neue Assets gilt [die Produktionsbibel](docs/44_integration/ASSET_FIRST_PRODUCTION_BIBLE.md) mit [Render-Mastertemplate](docs/44_integration/ASSET_RENDER_MASTER_TEMPLATE.md) und [Charakter-Nachfolge](docs/44_integration/CHARACTER_LIVELINESS_NEXT.md). Vorhandene platzierte Gebäude, Runtime- und Save-Autoritäten bleiben erhalten. Die Standardwerte sind Prüfziele, keine ungetesteten Freigaben. Der [Asset-DEV_LOG](docs/44_integration/ASSET_FIRST_DEV_LOG.md) hält Nachweise und Blocker fest.
+
 ## Verbindlicher CharacterCore-Standard – 28.11.2026 (Auftraggeber)
 
 Vor jeder Figuren-, Meshy-, Blender-, Rigging-, Animations- oder Ausrüstungsänderung die AETERNA CharacterCore-Grundlage und ihre aktuellen Nachfolger prüfen. Referenz: feature/aeterna-character-foundation-integration-20261128, Commit db3153cb401963e7e54f1665b00a3efebb6358d9, docs/44_integration/CHARACTER_CORE_PHASE1.md; zusätzlich die aktuelle Equipment-Phase und gemeinsame Integrationsrevision prüfen. Keine konkurrierende Bewegungsautorität oder parallele Animationsarchitektur einführen. Originalmeshes erhalten; Rigadapter, Bone-Namen, AnimationTree, Terrain-IK, Blicksteuerung und Ausrüstungsschnittstellen an den gemeinsamen Vertrag anbinden. Vor Laufzeitfreigabe pro Modellfamilie tatsächlichen Godot-Import, CharacterCore-Bindung, Bewegung, Bodenkontakt, Deformation, LOD und Ausrüstung nachweisen. Statische Review-GLBs sind keine integrierten NPCs. Bestehende Spielautorität und Qualitätsgates nicht umgehen. Alle Agenten müssen diese Regel vor Änderungen lesen; die vollständige Integration ist auf einer gemeinsamen Revision nachzuweisen.
