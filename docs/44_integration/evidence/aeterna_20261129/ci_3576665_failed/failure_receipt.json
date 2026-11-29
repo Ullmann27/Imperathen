@@ -1,0 +1,14 @@
+{
+  "source_commit": "3576665fefbc41c9dc0691deab655c161b17dd3d",
+  "run_id": 46279408364,
+  "run_url": "https://github.com/Ullmann27/Imperathen/actions/runs/46279408364",
+  "artifact_id": 15316784187,
+  "archive_sha256": "29050d93482ec4d5991aa73fb45ab1bc5192a8b26649150a3b686b09f29a0768",
+  "download_sha256_and_zip_crc_verified": true,
+  "observed_failure": "Post-import editor process did not reimport the changed fixture; imported result lacked post-import receipt and retained old material flags.",
+  "production_adapter_and_fixture_unchanged": true,
+  "downstream_asset_render_and_individual_gates": "SKIPPED_AFTER_FAILURE",
+  "drive_url": "https://drive.google.com/file/d/1v1A0J3ev19454eCWDYGB70xhC8SqPBIL/view",
+  "drive_upload_confirmed": true,
+  "post_upload_readback_performed": false
+}

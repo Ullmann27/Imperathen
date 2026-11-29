@@ -44,6 +44,7 @@ jobs:
             /prototype/scripts/domain/melee/melee_core.gd
             /prototype/assets/characters/frontier_legionary_0.glb
             /prototype/scripts/tests/gltf_vertex_colors_test.gd
+            /prototype/scripts/tests/vertex_color_reimport_plugin.gd
             /prototype/scripts/tests/asset_review_checks.gd
             /prototype/scripts/tests/asset_review_checks_test.gd
             /prototype/scripts/tests/asset_render_materials.gd
@@ -61,7 +62,7 @@ jobs:
           git rev-parse HEAD > artifacts/aeterna-production/source.txt
           git hash-object prototype/assets/characters/frontier_legionary_0.glb > artifacts/aeterna-production/public-fixture-blob.txt
           test "$(cat artifacts/aeterna-production/public-fixture-blob.txt)" = a40e2a1e710dfb809fbecb48b77c640dcdfec6e7
-          git ls-tree -r HEAD tools/art tools/integration art/architecture/valdora_family/family_kit.py art/architecture/valdora_family/family_forge.py tools/check_prototype.py tools/motion_quality_gate.py prototype/scripts/character_core prototype/scripts/visuals/gltf_vertex_colors.gd prototype/import/gltf_vertex_color_post_import.gd prototype/scripts/tests/gltf_vertex_colors_test.gd prototype/scripts/tests/valdora_asset_pipeline_test.gd prototype/scripts/tests/valdora_asset_render_test.gd prototype/scripts/tests/asset_review_checks.gd prototype/scripts/tests/asset_review_checks_test.gd prototype/scripts/tests/asset_render_materials.gd prototype/shaders/valdora_prop_mobile.gdshader > artifacts/aeterna-production/source-blobs.txt
+          git ls-tree -r HEAD tools/art tools/integration art/architecture/valdora_family/family_kit.py art/architecture/valdora_family/family_forge.py tools/check_prototype.py tools/motion_quality_gate.py prototype/scripts/character_core prototype/scripts/visuals/gltf_vertex_colors.gd prototype/import/gltf_vertex_color_post_import.gd prototype/scripts/tests/gltf_vertex_colors_test.gd prototype/scripts/tests/vertex_color_reimport_plugin.gd prototype/scripts/tests/valdora_asset_pipeline_test.gd prototype/scripts/tests/valdora_asset_render_test.gd prototype/scripts/tests/asset_review_checks.gd prototype/scripts/tests/asset_review_checks_test.gd prototype/scripts/tests/asset_render_materials.gd prototype/shaders/valdora_prop_mobile.gdshader > artifacts/aeterna-production/source-blobs.txt
 
       - name: Install official Godot and Blender after checksum verification
         shell: bash

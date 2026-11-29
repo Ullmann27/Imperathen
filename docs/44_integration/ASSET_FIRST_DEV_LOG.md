@@ -1,4 +1,10 @@
 # DEV_LOG – Asset First
+## 29.11.2026 – Native Reimport-Auslösung statt Zeitstempel-Rennen
+
+CI 46279408364 auf 3576665 stoppte im bisher unveränderten Vertexfarben-Prüfstand. Der gleiche Fehler wurde lokal reproduziert: Adapter 22/22 und Konfiguration 12/12 bestanden; der anschließende Editorlauf importierte die geänderte `.import`-Datei wegen gleicher ganzzahliger Änderungssekunde nicht erneut. Fünf bestehende Endprüfungen erkannten deshalb fehlenden PostImport-Receipt und alte Materialflags.
+
+Der neue isolierte `vertex_color_reimport_plugin.gd` verwendet die tatsächliche native EditorFileSystem-API und prüft Start-/Endsignale, vollständigen Abschluss und unveränderte GLB-Bytes. Der Runner aktiviert ihn erst nach der ursprünglichen Rohimportkontrolle und Konfiguration. Produktionsadapter und bestehende Endprüfungen bleiben erhalten. Die native EditorPlugin-Probe bestätigt den echten Reimport ohne Leaks; vollständige lokale Folgeläufe wurden vor den Tests extern beendet und nicht als PASS gezählt. Der nächste CI-Lauf muss den gesamten Ablauf bestätigen. Quellaudit: 41 Dateien, 0 Fehler, 311 ausdrücklich ungelöste Referenzen; tatsächliche GDScript-/Editorprüfung bleibt separat. Fehlerbelege: `evidence/aeterna_20261129/ci_3576665_failed/` und `native_reimport_fix/`.
+
 ## 29.11.2026 – Ursachenbehebung der Dachdarstellung nach echtem Engine-Render
 
 Ausgangspunkt `0160afcb77e1f4e0c851fe5800a69d464da4c580`, CI46276064038. Alle automatischen Schritte dieses Laufs bestanden; der Lead-Integrator erkannte im tatsächlich angesehenen Godot-Bild trotzdem fehlende Dachflächen und ausgefressene helle Flächen. Dieser Widerspruch wurde untersucht und als negativer Referenzfall erhalten, nicht als visuelle Freigabe ausgegeben.

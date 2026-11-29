@@ -155,8 +155,10 @@ func _imported(configure: bool) -> void:
 		_check(not scene.has_meta("imperathen_vertex_color_import"), "Raw import control has no post-import policy receipt")
 		var configuration: ConfigFile = ConfigFile.new()
 		if _check(configuration.load(FIXTURE + ".import") == OK, "Editor generated its real import settings"):
+			_report["import_settings_mtime_seconds_before"] = FileAccess.get_modified_time(FIXTURE + ".import")
 			configuration.set_value("params", "import_script/path", POST_IMPORT)
 			_check(configuration.save(FIXTURE + ".import") == OK, "Configure actual documented Import Script / Path")
+			_report["import_settings_mtime_seconds_after"] = FileAccess.get_modified_time(FIXTURE + ".import")
 	else:
 		_check(scene.has_meta("imperathen_vertex_color_import"), "Editor actually invoked production EditorScenePostImport")
 		var receipt: Variant = scene.get_meta("imperathen_vertex_color_import", {})
