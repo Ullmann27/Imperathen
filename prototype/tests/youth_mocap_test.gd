@@ -101,6 +101,8 @@ func _run_outfit(outfit: String) -> void:
 						moved=maxf(moved,current[joint].origin.distance_to(first[joint].origin))
 				last=current
 			_check(moved>0.025,"Real non-frozen motion: "+action)
+			if action == "block":
+				_check(actor.animator.get_animation("block").loop_mode == Animation.LOOP_NONE,"Captured block is one-shot")
 			if action in FISTS:
 				actor.cancel_action()
 			if action in ["march","run"]:
@@ -109,6 +111,23 @@ func _run_outfit(outfit: String) -> void:
 				for joint in first.size():
 					seam=maxf(seam,first[joint].origin.distance_to(last[joint].origin))
 				_check(seam<0.03,"Closed gait cycle "+action)
+		var fall: Variant = proof.lods[level].get("death_grounding")
+		# Older reference artifacts remain measurable, but a newly grounded
+		# derivative must carry the exact surface evidence and pass import.
+		if fall is Dictionary:
+			_check(bool(fall.get("original_derivative_prefix_preserved",false)),"Grounding preserves original derivative bytes")
+			_check(bool(fall.get("other_animations_preserved",false)),"Grounding leaves non-death clips unchanged")
+			_check(float(fall.after.max_hull_penetration_m)<=.01,"Offline fall surface penetration <= 1 cm")
+			actor.youth_ground_floor_y = 0.0
+			var death_duration: float = actor.animator.get_animation("death").length
+			var death_frames := maxi(2,ceili(death_duration*60.0))
+			var lowest_death := INF
+			for frame in range(death_frames+1):
+				actor.sample_pose("death",float(frame)/float(death_frames))
+				lowest_death = minf(lowest_death,actor._youth_soles.measure_lowest())
+			print("YOUTH_IMPORTED_FALL ",outfit," LOD ",level," lowest_m=",lowest_death)
+			_check(is_finite(lowest_death) and lowest_death>=-.01,"Imported fall sole remains within existing 1 cm floor limit")
+			actor.reset_motion()
 		# Evaluate the actual skinned sandals after a known floor correction.
 		# The renderer must not change the CharacterBody or erase run flight.
 		var skin_review: Dictionary = proof.lods[level].get("surface_review",{})

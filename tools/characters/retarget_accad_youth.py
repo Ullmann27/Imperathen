@@ -12,6 +12,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation as R
 from accad_bvh import load_bvh, unit
 from youth_skin_polish import repair, separate_hand_islands
+from ground_youth_fall import ground_final_youth
 from youth_anatomy import calibrate_soles,sole_contact_mask,source_foot_angles,foot_global,toe_global,neutral_idle,original_structure,remove_start_weapon
 SOLE_LOD_MAX_DEGREES=12.0  # every LOD must find the same original sandal sole
 
@@ -294,6 +295,7 @@ def main():
     arg=argparse.ArgumentParser()
     arg.add_argument("--archive",type=Path,required=True);arg.add_argument("--input",type=Path,required=True)
     arg.add_argument("--output",type=Path,required=True);arg.add_argument("--report",type=Path,required=True)
+    arg.add_argument("--defer-death-grounding",action="store_true",help="Ground only after the civilian arm-clearance pass")
     a=arg.parse_args()
     if not a.archive.is_file():
         with urllib.request.urlopen(SOURCE_URL,timeout=60) as response:raw=response.read(12_000_001)
@@ -328,7 +330,8 @@ def main():
             print("YOUTH_SURFACE_REVIEW",i,json.dumps(surface_review),flush=True)
             d["asset"].setdefault("extras",{})["motion_credit"]=SOURCE_CREDIT
             out=a.output/path.name;out.write_bytes(encode(d,b))
-            report["lods"].append({"level":i,"sole_planes":soles,"sha256":digest(out.read_bytes()),"original_sha256":digest(path.read_bytes()),"clips":records,"original_mesh_skin_materials_and_binary_preserved":False,"original_positions_materials_bind_matrices_preserved":True,"original_binary_prefix_preserved":True,"surface_review":surface_review,"weapon_review":weapon_review,"hand_island_review":hand_island_review})
+            death_grounding = None if a.defer_death_grounding else ground_final_youth(out)
+            report["lods"].append({"level":i,"sole_planes":soles,"sha256":digest(out.read_bytes()),"original_sha256":digest(path.read_bytes()),"clips":records,"original_mesh_skin_materials_and_binary_preserved":False,"original_positions_materials_bind_matrices_preserved":True,"original_binary_prefix_preserved":True,"surface_review":surface_review,"weapon_review":weapon_review,"hand_island_review":hand_island_review,"death_grounding":death_grounding})
             print("ACCAD_RETARGET_LOD",i,"clips",len(records),flush=True)
     report["gaits"]={k:report["lods"][0]["clips"][k] for k in GAITS}
     a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(report,indent=2)+"\n")
