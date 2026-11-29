@@ -1,4 +1,12 @@
 # DEV_LOG – Asset First
+## 29.11.2026 – Belegte Reimport-Abnahme und begrenzte Neutralbelichtung
+
+Ausgangspunkt `16b861e585cfbf58fa4e74da0ebf6637a2ac49cd`, echter CI-Lauf https://github.com/Ullmann27/Imperathen/actions/runs/46280632004. Der native Reimport besteht nun den gesamten Ablauf mit 56 Checks; die 24 nativen Review-Fixtures und 608 Taberna-Import-/Physikchecks bestehen ebenfalls. Der folgende Render hat genau einen Befund: 44.312 von 691.200 Pixeln überschreiten die vorhandene Kanal-Clippinggrenze; die Fabrica-Stufen wurden dadurch nicht ausgeführt.
+
+Unabhängiger Bildreview lokalisiert den Detailverlust vor allem auf hell beleuchteter Terrakotta. Der exakte Godot-4.7.2-GLES3-Pfad addiert separat tonemapped und sRGB-kodierte Lichtanteile. Die neutrale Prüfbühne verwendet deshalb eine begründet festgesetzte Belichtung von 0,30 statt 1,0. Materialien, Lichtenergien, Schatten, Renderer und beide Clippinggrenzen bleiben unverändert. Ein zusätzlicher echter Kontrollrender bei 1,0 dokumentiert Pixelunterschied, Hash und Clipping getrennt von der akzeptierbaren Hauptaufnahme. Der fixierte Quelltext ist durch den tatsächlichen Godot-Parser geprüft; der vollständige CI- und Bildnachweis steht zum Commitzeitpunkt noch aus.
+
+Der zweite lokale Workspace-Ausfall verlor keine unveröffentlichten Quellen: HEAD wurde aus GitHub erneut hergestellt. Das unveränderte CI-Artefakt wurde erneut SHA256-/CRC-geprüft und als vollständiges Fehlerpaket in Drive gesichert. Die korrigierte lokale Fabrica r6b blieb zuvor bereits vollständig auf Drive erhalten. Belege: `evidence/aeterna_20261129/ci_16b861_failed/` und `exposure_correction/`. Kein fehlgeschlagener Test und kein Fehlerbild wurde gelöscht; die alten Dachvarianten bleiben zurückgezogen.
+
 ## 29.11.2026 – Native Reimport-Auslösung statt Zeitstempel-Rennen
 
 CI 46279408364 auf 3576665 stoppte im bisher unveränderten Vertexfarben-Prüfstand. Der gleiche Fehler wurde lokal reproduziert: Adapter 22/22 und Konfiguration 12/12 bestanden; der anschließende Editorlauf importierte die geänderte `.import`-Datei wegen gleicher ganzzahliger Änderungssekunde nicht erneut. Fünf bestehende Endprüfungen erkannten deshalb fehlenden PostImport-Receipt und alte Materialflags.

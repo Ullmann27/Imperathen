@@ -180,7 +180,9 @@ func _run() -> void:
 	environment.ambient_light_color = Color.WHITE
 	environment.ambient_light_energy = 0.35
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	environment.tonemap_exposure = 1.0
+	# Compatibility 4.7.2 adds separately tonemapped sRGB shadow-light passes.
+	# Use a fixed lower stage exposure; keep albedo, lights and limits unchanged.
+	environment.tonemap_exposure = 0.30
 	environment.tonemap_white = 2.0
 	environment_node.environment = environment
 	_stage.add_child(environment_node)
@@ -214,6 +216,24 @@ func _run() -> void:
 	var dry_path: String = _output.path_join("compatibility_dry.png")
 	_check(dry.save_png(dry_path) == OK, "Dry frame saved")
 	var images: Array[Dictionary] = [{"path": dry_path.get_file(), "sha256": FileAccess.get_sha256(dry_path)}]
+	# Record the previous exposure as an actual diagnostic render. This control
+	# must never be mistaken for an accepted neutral-stage image.
+	var accepted_exposure: float = environment.tonemap_exposure
+	environment.tonemap_exposure = 1.0
+	await _frames(5)
+	var reference: Image = root.get_texture().get_image()
+	if not _check(reference != null and not reference.is_empty(), "Exposure control returns an actual rendered image"):
+		_finish()
+		return
+	var reference_path: String = _output.path_join("compatibility_reference_exposure_1.png")
+	_check(reference.save_png(reference_path) == OK, "Previous-exposure diagnostic frame saved separately")
+	var exposure_difference: float = _difference(dry, reference)
+	_check(exposure_difference > 0.0001, "Fixed stage exposure measurably changes actual viewport pixels")
+	_receipt["exposure_pixel_gate"] = {"accepted_exposure": accepted_exposure, "reference_exposure": 1.0,
+		"reference_clipping": ReviewChecks.clipping_metrics(reference), "mean_absolute_difference": exposure_difference,
+		"reference_purpose": "DIAGNOSTIC_ONLY_NOT_AN_ACCEPTED_FRAME", "passed": exposure_difference > 0.0001}
+	images.append({"path": reference_path.get_file(), "sha256": FileAccess.get_sha256(reference_path), "purpose": "diagnostic_previous_exposure"})
+	environment.tonemap_exposure = accepted_exposure
 	if _contract.has("interior_review"):
 		var interior: Dictionary = _contract["interior_review"] as Dictionary
 		var saved_transform: Transform3D = camera.global_transform

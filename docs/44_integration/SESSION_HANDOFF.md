@@ -1,97 +1,104 @@
-# IMPERATHEN – SESSION HANDOFF
+# IMPERATHEN – aktueller Session-Handoff
 
-Stand: 29.11.2026. Verbindlicher technischer Staffelstab dieses Asset-Produktionsabschnitts. Vollständige Belege: `AETERNA_PRODUCTION_20261129.md`, neuester `ASSET_FIRST_DEV_LOG.md`-Eintrag und `evidence/aeterna_20261129/`.
+Stand: 29.11.2026. Dieser Staffelstab ersetzt die früheren, chronologisch angehängten Zwischenstände dieser Datei. **Aktuell gibt es einen lokal geprüften Fabrica-r6b-Kandidaten, aber noch keinen bestandenen sichtbaren Engine-Render dieses neuen Gebäudestands.** Der jüngste vollständige CI-Versuch stoppte am neuen Belichtungsgate der Taberna. Historische Erfolgszahlen werden nicht auf spätere Exporte oder Shader übertragen.
 
-## Tatsächliche Grundlage und Sicherung
+## 1. Gemeinsame Quelle und Arbeitsraum
 
-- Repository: https://github.com/Ullmann27/Imperathen
-- Ausgangsbasis PR219: `f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01`; enthält PR218 `fec7bcbdb46213b1b0ab4b9e6e10edb353891441`.
-- Entwicklungsbranch: `feature/aeterna-production-foundation-20261129`; Entwurfs-PR https://github.com/Ullmann27/Imperathen/pull/221 gegen den vorhandenen Asset-Branch. Kein Main-Merge.
-- Erster gesicherter Produktionsstand: `477126320e31547992f757bbb0515077ccf6ee2a`. Letzter vollständig bestandener CI-Stand vor diesem Folgecommit: `e8384c73bbe09852608955e43937baae44efbcff`, Lauf https://github.com/Ullmann27/Imperathen/actions/runs/46272996073.
-- Separater Wiederanlauf-Checkpoint: `checkpoint/aeterna-recovery-20261129`, Commit `12c7c34a7a18d3624970f8a7142f4031f42fb1af`. Seine damaligen offenen Befunde sind in `RECOVERY_CHECKPOINT.md` historisch dokumentiert; er ist keine Freigabe.
-- Aktueller Arbeitsraum: `/mnt/data/imperathen_workspace/aeterna_20261129/`, unmittelbar die wiederhergestellte Git-Arbeitskopie. Downloads unter `/mnt/data/imperathen_workspace/aeterna_exports/`.
-- Die zwei früher inventarisierten separaten Fixbranches für Jugend-Bodenkontakt und Marktbestände sind hier nicht integriert; exakte Heads stehen im Produktionsbericht.
+| Bezug | Tatsächlicher Stand |
+| --- | --- |
+| Repository | [Ullmann27/Imperathen](https://github.com/Ullmann27/Imperathen) |
+| Ausgangsbasis dieses Produktionsabschnitts | PR #219, `f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01`; enthält die PR-218-Grundlage `fec7bcbdb46213b1b0ab4b9e6e10edb353891441` |
+| Entwicklungsbranch | `feature/aeterna-production-foundation-20261129` |
+| Entwurfs-PR | [#221](https://github.com/Ullmann27/Imperathen/pull/221), gegen den bestehenden Asset-Branch; kein Main-Merge |
+| Letzter hier vollständig ausgewerteter CI-Quellstand | `16b861e585cfbf58fa4e74da0ebf6637a2ac49cd` |
+| Zugehöriger CI-Lauf | [46280632004](https://github.com/Ullmann27/Imperathen/actions/runs/46280632004), fehlgeschlagen am Taberna-Render |
+| Arbeitskopie | `/mnt/data/imperathen_workspace/aeterna_20261129/` |
+| Wiederherstellung | GitHub-Quellenstand erneut hergestellt; das zugehörige CI-Artefakt erneut SHA-256-/CRC-geprüft. Beim letzten Ausfall gingen keine unveröffentlichten Quellen verloren. |
 
-Die ursprüngliche Build-Umgebung fiel tatsächlich aus. Im Ersatzsystem fehlten sowohl der alte `/tmp`-Baum als auch der Workspace-Alias. Der gesicherte GitHub-Stand wurde erneut geklont; die korrigierte Taberna wurde mit identischem SHA256 von Drive wiederhergestellt. Verlorene r4-Dateien wurden nicht als bytegleich wiederhergestellt behauptet. Der neue Fabrica-Lauf heißt r5b und hat neue eigene Hashes.
+Die laufende Belichtungskorrektur gehört zum Folgecommit. Ihr bestandener Parserlauf ist kein bestandener CI-Render. Ein neuer Commit und dessen neues Ergebnis müssen nach tatsächlicher Ausführung in diesen Handoff aufgenommen werden. Die zwei früher inventarisierten separaten Fixbranches für Jugend-Bodenkontakt und Marktbestände sind hier weiterhin nicht als integriert ausgewiesen; ihre Herkunft steht im [Produktionsbericht](AETERNA_PRODUCTION_20261129.md).
 
-## Abgeschlossene Module mit echten Nachweisen
+## 2. Aktueller Blocker und bereits vorbereitete Korrektur
 
-| Modul | Dateien und Ergebnis | Tatsächliche Prüfungen |
-| --- | --- | --- |
-| Backup-Rekonstruktion | `tools/art/restore_meshy_backup.py` | 29 Regressionen; reales Archiv aus 25 Teilen, 34 GLBs mit Teil-/ZIP-/Modell-SHA256 und CRC |
-| Cleanup | `tools/art/cleanup_imperial_asset.py`, Cleanup-Vertrag | 26 Blender-Regressionen; Original-/ID-Isolation, Pivots, LOD, Gewichtsverlust wird blockiert |
-| PBR/Cycles | `tools/art/asset_materials/` | 27 Python-Tests, 8 tatsächliche Cycles-Regressionen,13 Godot-PBR-Checks |
-| Taberna | `tools/art/valdora_taberna01/` | 605 Godot-Prüfungen; exakt gleiche GLB-Datei zusätzlich 158 echte Compatibility-Renderchecks im genannten CI-Lauf |
-| Fabrica Revision 2/r5b | `tools/art/valdora_fabrica01/`, eigene vollständige Einrichtung | 24 Blender-,9 Artefakt- und 548 Godot-Prüfungen; acht echte Cycles-Ansichten |
-| Neun separate Fabrica-Exporte | Acht Werkzeuge und animierter Doppelblasebalg | Neun unabhängige Godot-Importe mit 188 Prüfungen; tatsächliche Clip-/Morphdaten inventarisiert |
-| Produktions-Farbimport | `prototype/scripts/visuals/gltf_vertex_colors.gd`, `prototype/import/gltf_vertex_color_post_import.gd` | 48 reale Prüfungen, unabhängig erneut 48; echter EditorScenePostImport und unveränderte Eingabe-GLB |
-| Statischer Quellaudit | `tools/integration/audit_changed_sources.py`, `dump_godot_contracts.gd` | 24 Regressionen; native ClassDB 1.067 Klassen; 34 geänderte Quellen, 0 Fehler, 189 explizit ungelöste Verweise |
-| Quell-ZIP und Patch | `tools/integration/package_source_delta.py` | Acht reale Git-/ZIP-Regressionen; BASE/HEAD-Textprüfung, separater Index rekonstruiert exakten Zielbaum |
-| Zehn Asset-Familien | `PRIORITY_ASSET_PROMPTS.md`, `tools/art/priority_asset_prompts.json` | Vollständige eigenständige Prompts und 31 geprüfte Wiederverwendungspfade; keine angeblich generierten Figuren |
-| Architekturindex | `ARCHITEKTUR_INDEX.md` | Neu erzeugt: 276 Runtime-Skripte; 14 Generatorprüfungen und Aktualitätsprüfung bestanden |
+CI `16b861…` hat den vollständigen Vertexfarben-Reimport mit **56 Prüfungen**, die native Review-Suite mit **24 Prüfungen** und den Taberna-Import-/Physikgate mit **608 Prüfungen** bestanden. Der folgende sichtbare Taberna-Render enthält **307 Prüfungen und genau einen Fehler**: `clipped_channel_fraction = 0.0641087962962963`, bei einer unveränderten erlaubten Grenze von `0.01`. Der Gesamtgate ist deshalb fehlgeschlagen. Die nachfolgenden Fabrica-Stufen wurden nicht ausgeführt. [CI-Beleg](evidence/aeterna_20261129/ci_16b861_failed/receipt.json), [Taberna-Gesamtergebnis](evidence/aeterna_20261129/ci_16b861_failed/taberna-gate/summary.json), [Renderbefund](evidence/aeterna_20261129/ci_16b861_failed/taberna-gate/render_report.json).
 
-Der Quellaudit ist ausdrücklich kein Godot-Compiler. Verschachtelte und dynamische Referenzen werden konservativ ungelöst gelassen; ein statisches PASS garantiert weder gültige Aufrufargumente noch Liveinstanzen. Die sieben neuen/geänderten GDScripts wurden zusätzlich tatsächlich durch Godot geladen oder kompiliert.
+Die neutrale Prüfbühne erhält eine festgesetzte Belichtung von **0,30 statt 1,0**. Materialien, Lichtenergien, Schatten, Renderer und beide Clippinggrenzen bleiben unverändert. Ein zusätzlicher tatsächlicher Kontrollrender bei 1,0 soll seine Pixelwerte, seinen Hash und das Clipping getrennt dokumentieren. Die Änderung ist im echten Godot-Parser geprüft; der neue sichtbare CI- und Bildnachweis steht aus. Der zugehörige Quellaudit erfasst 41 Dateien, keine Fehler und 314 ausdrücklich ungelöste Verweise. Diese ungelösten Referenzen sind keine geprüften Aufrufe. [Korrekturbeleg](evidence/aeterna_20261129/exposure_correction/report.json), [Audit](evidence/aeterna_20261129/exposure_correction/source_diff_audit.json).
 
-## Schnittstellen, Marker und Autoritäten
+Das vollständige unveränderte CI16-Fehlerpaket bleibt [auf Drive gesichert](https://drive.google.com/file/d/1ZDtZ0bfg86hM-dqCakTW4u8UkZBIn385/view). Seine ZIP-CRC und 75 sichere Mitglieder wurden geprüft, Paket-SHA-256 `184d65e1bddd61535bba30cdc17c5fc5b7d74d50c45a513ad3ecb6b64ada7176`. Ein vollständiger erneuter Download nach diesem Upload ist im Receipt **nicht** bestätigt und wird nicht behauptet.
 
-Neue öffentliche Schnittstelle: `GltfVertexColors.apply_to_scene(scene: Node) -> Dictionary`. Sie validiert sämtliche betroffenen Surfaces vor Mutation, kopiert gemeinsame Materialressourcen und normalisiert ausschließlich tatsächliche glTF-Farben auf lineare Albedonutzung. Der Editorhook ist opt-in und benutzt denselben Produktionscode.
+## 3. Aktuelle tatsächliche Gebäudekandidaten
 
-Keine neuen Gameplay-Signale oder Autoloads. WorldModel, CharacterCore, EquipmentComponent, CombatActions, MeleeCore, CombatFormula und RenderProfile behalten ihre Zuständigkeiten. Der Gebäude-Gate verwendet die echte CharacterCore-Szene mit unveränderter 1,78-m-Kapsel und 0,29-m-Radius. Er teleportiert nicht durch die geprüften Wege und entfernt keine störenden Möbelkollisionen.
+### Taberna 01
 
-Die separaten Werkzeuge behalten `SOCKET_RIGHT_HAND`, `SOCKET_HIP` und `Handle_Grip`; der Doppelblasebalg besitzt `Handle_Grip` und `Secondary_Grip`. Sein Clip `Fabrica01_Bellows_Pump` enthält zwei Rotations- und zwei Morphkanäle mit je 49 Keys. Das erzeugt noch keine NPC-Reservierung, Handkontakttransaktion, Inventarübertragung oder autoritativen Schaden. Importierte Skelett-/Animationspfade bleiben dynamisch geprüft; keine bestehende Rig-Achsenkonvention wurde blind geändert.
+Der Haupt-GLB bleibt bytegleich:
 
-## Konkrete Fehler und ihre Behandlung
+`7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376`
 
-- Taberna: echte Kapsel blieb an der Kochstelle hängen; vollständige Gruppe um 65 cm versetzt. Sockelspalt und schwebende Möbel geometrisch behoben; alter Fehlbeleg erhalten.
-- Farbimport: fünf Fabrica-Materialflags trotz vorhandenem COLOR_0 falsch. Godot 4.7.2-Ursache entspricht https://github.com/godotengine/godot/pull/122315. Produktionsadapter behebt den Befund ohne Enginewechsel oder sRGB-Umweg.
-- Fabrica-Veredelung: Werkbankfasern und zu weite Detailkamera korrigiert. Unnötige Tessellation von 113.813 auf 63.302 Dreiecke reduziert; alle erneuten Prüfungen bestanden.
-- Quellaudit: StringName-Literale und falsche Klassen-/Receiver-Scope-Belege nach unabhängigen Reproducern korrigiert. Unsichere Scopes werden ehrlich ungelöst ausgewiesen.
-- ZIP-Paketer: binäre BASE-Blobs konnten bei Löschung/Ersetzung in den Patch gelangen. Ursache reproduziert und vor jeder Ausgabe blockiert; beide Fehlerlogs und Gegenproben erhalten.
-- CI: erster Lauf 46271383977 stoppte beim Blender-Download mit HTTP 403. Offiziell dokumentierter Mirror plus unabhängiger Hashpin behebt dies; Folge-CI vollständig bestanden.
+Er enthält 75.818 Dreiecke, 116 Meshes, 146 Surfaces, 18 Materialien und 54 eingebettete Bilder. Der aktuelle CI16 bestätigt 608 Import-/Physikprüfungen für genau diese Datei. Frühere sichtbare CI-Läufe bestanden ältere Renderprüfungen; das neue, strengere Belichtungsgate ist momentan rot. Eine frühere Renderzählung ersetzt diesen Befund nicht. Der aktuelle Shader im fehlgeschlagenen Lauf trägt SHA-256 `8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346`.
 
-## Aktuelle Freigabegrenzen
+Die Kochstelle, ein Sockelspalt und schwebende Möbel wurden zuvor geometrisch korrigiert. Der erste echte CharacterCore-Test fand dabei einen Durchgangsfehler, den die früheren 45 Türstrahlen nicht erfasst hatten. Historische und allgemeine visuelle AAA-Abnahme bleiben offen. Die [einzelne GLB-Datei](https://drive.google.com/file/d/1GST736z1Cq8qULcxQSBGsyXXQEcACEgv/view) ist separat gesichert; der BLEND-Hash des gesicherten lokalen Standes lautet `2c7b266a0bd7c9a6c97892914e1b6375462881d5aca31d63c522c5054890de1f`.
 
-1. **Neuer Farb-Pixeltest:** Shader opt-in COLOR und An/Aus-Bildvergleich sind implementiert und tatsächlich kompiliert. Die GPU-Ausführung dieses neuen Folgecommits ist der unmittelbar nächste Schritt. Der ältere erfolgreiche CI-Lauf wird nicht als Beleg für diesen neuen Pfad ausgegeben.
-2. **Adult-Cleanup zurückgezogen:** ein positiver Tunika-Boneeinfluss ging beim Blender-Export verloren. Neuer Cleanup bricht ab; Original unverändert. Direkter Rohimport bestand 150 Ressourcenchecks, separater PBR-Gate hatte zehn echte Befunde. Kein freigegebenes neues Charaktermodell.
-3. **Visuelle Endabnahme offen:** technische Neutralansichten sind keine AAA-Freigabe. Die zwei gezielten Fabrica-Bildbefunde wurden geschlossen; weitere Materialindividualisierung bleibt nötig. Taberna-Shader-Testbild ist teilweise zu hell.
-4. Historische Detailfreigabe, zusätzliche LODs, optimierte Android-Kollisionen, eigentliche Welt-/Smart-Object-Anbindung und vollständige humanoide Deformation bleiben offen.
-5. Kein Android-/Adreno-/Mali-Gerät, keine Temperatur-/FPS-/Energie- oder Installationsmessung. Keine neue finale APK aus diesem Produktionsabschnitt.
-6. Binäre Exportdateien werden je tatsächlichem Hash beurteilt. Zwischen zwei benachbarten Fabrica-Läufen unterschieden sich zwei Dach-Tangentenbytes bei identischem JSON; keine unbelegte Bitreproduzierbarkeit zusagen.
+### Fabrica 01, Produktionsrevision 3, lokaler Lauf r6b
 
-## Dauerhafte Produktionsartefakte
+| Artefakt | SHA-256 |
+| --- | --- |
+| Haupt-GLB | `6f8b924a9814571f87da5fa6a3c71729fdd5d5a49083256c8685eb9a00282b0f` |
+| Editierbare Blenderdatei | `862f4cc6a5544fadac20357c4a83873e68c6c840b50b21a03c6666694a1659c3` |
+| Enginevertrag | `6c5e8b3a4a4e3768f555739a00098882baf8202138ff62f3d341d30c04a5d96e` |
 
-- Projektproduktion: https://drive.google.com/drive/folders/1GU_hg9Fda37OF58rSJ9jiJ4FQV-INRh2
-- Rendergalerie: https://drive.google.com/drive/folders/19xmbr7XsrU794roIvENZxRjLgv0A3J_l
-- Fabrica-Gesamtpaket: https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view
-- Fabrica-GLB: `c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5`.
-- Fabrica-BLEND: `ebd454adb5b357013b4bfb31278a23139f4e23ffb1dda5e681abae2a1eaeaa25`.
-- Taberna-GLB: `7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376`.
-- Taberna-BLEND: `2c7b266a0bd7c9a6c97892914e1b6375462881d5aca31d63c522c5054890de1f`.
+Der vollständige lokale Build enthält **67.267 Dreiecke, 82 Meshes, 113 Surfaces, 24 Materialien und 72 Dateien**, einschließlich acht echter neutraler Cycles-Ansichten. 29 Authoringprüfungen, zehn Artefaktprüfungen und neun Blender-Orientierungsregressionen bestanden. Der unabhängige Gegenversuch am alten Sparrenmesh bestätigte 609 → 0 widersprüchliche gemeinsame Kanten bei erhaltenen Vertices, Faces, UV-Ecken, Farben und Markern.
 
-Fabrica-Paket/GLB/BLEND und Taberna-GLB/BLEND wurden nach Upload erneut vollständig heruntergeladen und per SHA256 bestätigt. Die acht neuen neutralen Fabrica-Ansichten liegen in der Galerie. Originalateliers und 34 Rohmodelle sind separat gesichert. Vollständige Dateinachweise stehen in `evidence/aeterna_20261129/artifact_delivery.json`. Keine privaten Charakteroriginale, Fremdprojekte, Signierschlüssel oder Zugangsdaten im öffentlichen Repository.
+Der exakte r6b-GLB bestand anschließend **558/558 tatsächliche Godot-4.7.2-Prüfungen**: alle sechs Wege mit zehn Abschnitten, reale Wandkontrolle, sieben Dachgruppen ohne gerichtete Kantenkonflikte, drei einseitige Kontakte an den Hauptdachbrettern, ein Kontakt an der Haubenunterseite und der freie Rauchweg. Die Wandbewegung stoppte bei 0,314369142 m Verschiebung und tatsächlicher Geschwindigkeit 0 m/s. Das war ein Headless-Gate, kein sichtbarer Engine-Render. [Gebundene Engine-Summary](evidence/aeterna_20261129/roof_correction/r6b_godot_summary.json), [vollständiger Bericht](evidence/aeterna_20261129/roof_correction/r6b_godot_engine_report.json), [Buildbericht](evidence/aeterna_20261129/roof_correction/r6b_build_report.json).
 
-## Unmittelbar nächster Produktionsabschnitt
+**Der sichtbare Außen-/Innenrender in Godot und die aktuellen neun Einzelimporte müssen im neuen vollständigen CI-Lauf noch bestanden werden.** Die früheren 188 Einzelprüfungen gehören zu den alten Werkzeug-/Blasebalgbytes. Die r6b-Einzelexporte haben neue Hashes; ihre Ergebnisse werden nicht übernommen. Ein lokaler Wiederholungsversuch endete extern und ist als [Infrastrukturversuch](evidence/aeterna_20261129/roof_correction/individual_local_infrastructure_attempt.json) erhalten.
 
-Den gesamten integrierten Quellenstand committen, tatsächlichen CI-Farbpixeltest einschließlich aller neun Einzelimporte ausführen, Befunde ursächlich beheben. Danach den exakten Commitdelta mit `package_source_delta.py` erzeugen, ZIP/Patch/Manifest prüfen und sichern. Den zugehörigen Stand im 20-Gate-Register sowie hier ergänzen. Anschließend bleiben historische/visuelle Materialabnahme und die vorbereitete Smart-Object-Anbindung konkrete nächste Arbeiten; vorhandene Gameplay-Autoritäten vorher erneut lesen.
+Das vollständige [r6b-Paket](https://drive.google.com/file/d/1JvblhX15qZ8KQQW0ULnW69fFxu15Puq5/view) wurde nach Upload vollständig erneut gelesen und SHA-256-bestätigt: `91a34cc213914ba12683347eabc5e0aabee877b98776f2216f90430c16a2ecd4`, 83.165.557 Byte. [Readback-Beleg](evidence/aeterna_20261129/roof_correction/fabrica_r6b_drive_readback.json). Frühere lokale `artifacts/`-Pfade in Protokollen bezeichnen den damals geprüften Lauf; nach einem Workspace-Neustart beweist der Pfad allein nicht, dass die Binärdatei bereits erneut heruntergeladen wurde.
 
-## Aktiver Ursachenbefund nach finalem CI-Render
+## 4. Geschlossene Fehlerfamilie und zurückgezogene Exporte
 
-Der echte Lauf 46276064038 auf Quellenstand 0160afcb77e1f4e0c851fe5800a69d464da4c580 bestand alle automatischen Schritte. Beim anschließenden tatsächlichen Bildreview erkannte der Lead-Integrator jedoch fehlende Dachflächen im Fabrica-Compatibility-Bild bei geschlossenem Blender-Referenzdach. Der Shader-/Pixeltest ist keine geometrische oder visuelle Freigabe. Die Agents prüfen jetzt Winding, Normalen und Rückseitenverwerfung und ergänzen eine gegen diesen Befund wirksame Regression. Der unveränderte fehlerhafte GLB trägt SHA256 3b84a1b61fee7a4f2a9e5f9d9867ca2faac334ec3b721b435efd59aeb2e587e2. Fehlerbild und alle tatsächlichen CI-Berichte bleiben erhalten. Eine Primärlieferung der Schmiede wird erst nach ursächlicher Korrektur und neuem Engine-Render festgelegt.
+Die Fabrica-Dachfehler entstanden vor dem Export. Der Mesh-Akkumulator erzeugt je Face getrennte Vertices mit korrekt definierter Außenrichtung. Eine pauschale Normalenneuberechnung behandelte viele Facetten als offene Einzelinseln und kehrte sie um. Normale und Dreiecksorientierung stimmten anschließend miteinander überein, waren aber gemeinsam falsch ausgerichtet. Ein reiner Normalen-/Kreuzprodukttest erkannte das nicht.
 
-### Dachmodul: neuer vollständiger Produktionsstand r6b
+`surface_orientation.py` verwendet jetzt einen Koordinaten-Adjazenzgraphen nur zur Analyse. Nur eindeutig geschlossene Komponenten erhalten eine über konsistente Kanten und Volumen belegte Außenrichtung. Offene Schalen, UV-Nähte und absichtlich mehrdeutige Kontakte bleiben erhalten; es gibt keine globale Verschweißung und keinen Culling-Trick. Geschlossene 26-mm-Holzbretter ergänzen die zuvor fehlende Dachunterseite, während die Rauchöffnung frei bleibt. Neun echte Blender-Gegenproben sichern diese Behandlung einschließlich sinnvoller unterschiedlicher UV-Ecken.
 
-Der Generatorfix ist in `tools/art/valdora_fabrica01/surface_orientation.py`, `geometry.py`, `polish.py` und dem tatsächlichen Build integriert. Er erhält offene authored Schalen und ihre UV-Nähte und korrigiert ausschließlich geometrisch eindeutig geschlossene Komponenten. Neue geschlossene Bretter bilden die bisher fehlende Dachunterseite; die Rauchöffnung bleibt frei. Neun echte Blender-Regressionsfälle und zehn Artefaktprüfungen bestehen. Der unabhängige Gegenbeweis am unveränderten alten CI-Sparrenmesh beseitigt 609 gerichtete Kantenkonflikte ohne Änderung der Vertex-/Face-/Kantenmenge, UV-Ecken, Farben oder Marker.
+| Historischer Haupt-GLB | Status und Bedeutung |
+| --- | --- |
+| Lokal r5b `c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5` | **withdrawn_visual_roof_defect**; frühere 548 Engineprüfungen bleiben historische Beobachtungen; damaliges Gate16 offen |
+| CI0160 `3b84a1b61fee7a4f2a9e5f9d9867ca2faac334ec3b721b435efd59aeb2e587e2` | **withdrawn_visual_roof_defect**; technischer Render bestand seine damaligen Funktionsprüfungen, tatsächliche Sichtprüfung scheiterte |
+| Älterer CI-r3 `d9ebed498987e6121a88fc0d87fd6be67e001bfdbb09ecd8263d5d321085f62d` | Historischer Export; keine Belegübertragung auf r6b |
 
-Vollständiger lokaler r6b: 29 Authoringchecks, acht echte Cycles-Bilder, 67.267 Dreiecke, 82 Meshes, 113 Surfaces, 24 Materialien. GLB-SHA256 `6f8b924a9814571f87da5fa6a3c71729fdd5d5a49083256c8685eb9a00282b0f`; BLEND-SHA256 `862f4cc6a5544fadac20357c4a83873e68c6c840b50b21a03c6666694a1659c3`. Dieser lokale Export wartet auf seine aktuellen Engine-/GPU-Nachweise. Neue Prüfverträge kontrollieren Außenseite, gerichtete Kanten, Dachunterseite und technische Bildüberbelichtung; ein zusätzlicher Innenraum-Render wird tatsächlich ausgeführt.
+C7 und CI3b84 teilen alle 63.302 orientierten Position-Dreiecke. Der alte CI-GLB wird vom neuen Außenrichtungstest tatsächlich abgewiesen. Fehlerbilder und Berichte bleiben erhalten. [Tatsächlicher damaliger Bildreview](evidence/aeterna_20261129/ci_0160afc/visual_review.json), [semantischer Vergleich](evidence/aeterna_20261129/roof_correction/ci_semantic_comparison.json).
 
-Die alten C7-/CI3b84-Varianten sind wegen des nachgewiesenen Dachfehlers als Produktionskandidaten zurückgezogen. Ihre Originalbytes und historischen Ergebnisse bleiben erhalten. Der frühere r6-Renderlauf endete extern mit137; weitere lokale Importprozesse endeten extern mit9. Diese Infrastrukturereignisse enthalten keinen nachgewiesenen Assetfehler und werden nicht als bestandene Prüfungen gezählt. Vollständige Wiederholung erfolgt im vorhandenen sequenziellen CI-Gate; keine Qualitätsgrenzen werden dafür abgesenkt.
+Das [20-Stufen-Register](ASSET_ACCEPTANCE_20261129.md) enthält noch den historischen Snapshot vor dieser Dachkorrektur. **Seine bisherigen Fabrica-Primärlinks sind keine Empfehlung des aktuellen Produktionskandidaten.** Der endgültige Austausch erfolgt erst anhand des tatsächlich bestandenen neuen CI-GLBs mit dessen Hash und Lieferlink. Elf stabile Asset-IDs und 220 einzelne Gate-Einträge bleiben erhalten; zurückgezogene Varianten werden als Historie geführt, nicht als zusätzliche Produktionseinheiten.
 
-Der anschließende tatsächliche r6b-Godot-Gate besteht 558/558 Prüfungen auf dem oben benannten 6f8b-GLB. Sieben Dachbaugruppen zeigen keine gerichteten Kantenkonflikte, vier einseitige Unterseitenkontakte und die freie Rauchöffnung sind bestätigt. Die finale native Positiv-/Negativsuite besteht 26/26. Das Render-GDScript ist durch Godot tatsächlich kompiliert; die GPU-/Innenbildprüfung erfolgt nun auf dem gesicherten gemeinsamen CI-Stand.
+## 5. Weitere vorhandene Produktionsgrundlagen
 
-### CI-Nachlauf und Originalschutz
+| Modul | Gesicherter Umfang und belastbare Grenze |
+| --- | --- |
+| Backup-Rekonstruktion | `restore_meshy_backup.py`; 29 Regressionen, reales Archiv aus 25 Teilen mit SHA-256/CRC und 34 einzeln geprüften GLBs; Fremdprojekt und privater Junge ausgeschlossen |
+| Cleanup | `cleanup_imperial_asset.py`; CI16 erneut 26 Blender-Regressionen bestanden; Original-/ID-Isolation, Pivots, LOD und Blockierung nachgewiesenen Gewichtsverlusts |
+| PBR und Baking | `tools/art/asset_materials/`; CI16 erneut 27 Python- und acht echte Cycles-Regressionen bestanden; deklarierte opake Metall-/Roughness-Materialgrenze |
+| Build-/Recovery-Schutz | CI16 33 kombinierte Regressionen bestanden, darunter die 29 Recovery-Fälle |
+| Quell-ZIP/Patch | `package_source_delta.py`; CI16 acht echte Git-/ZIP-Regressionen bestanden; beide Commitseiten werden auf Text geprüft, separater Index erhält den normalen Index |
+| Produktions-Farbimport | Gemeinsamer produktiver Adapter plus opt-in `EditorScenePostImport`; aktueller CI16 bestätigt 56 Prüfungen einschließlich echtem erzwungenem Editor-Reimport |
+| Statischer Quellaudit | CI16: 41 Dateien, 0 Fehler, 311 ungelöste Verweise; vorbereiteter Belichtungsfolgepatch: 41/0/314. Kein Compilerersatz |
+| Zehn Prioritätsfamilien | Vollständige [Renderprompts](PRIORITY_ASSET_PROMPTS.md) und `priority_asset_prompts.json`; keine Behauptung tatsächlich erzeugter Figuren aus diesen Prompts |
+| Inventur und Atelierquellen | Drive-, Meshy- und Higgsfield-Bestände sind mit Herkunfts- und Hashbelegen im [Produktionsbericht](AETERNA_PRODUCTION_20261129.md) dokumentiert; Brutus blieb eine statische Studie ohne nachgewiesenes Produktionsrig |
 
-Gemeinsamer Quellenstand 3576665fefbc41c9dc0691deab655c161b17dd3d ist auf dem Entwicklungsbranch gesichert. CI 46279408364 stoppte im unveränderten Vertexfarben-Prüfstand: 22 Adapter- und 12 Konfigurationsprüfungen bestanden, aber der folgende Editorlauf importierte die im gleichen Sekundenintervall geänderte Konfiguration nicht erneut. Fünf abschließende Prüfungen blieben deshalb rot; Modell- und Grafikstufen wurden übersprungen. Die zeitabhängige Reimport-Auslösung wird ursächlich korrigiert, ohne Cachedateien zu löschen oder den Produktionsadapter zu verändern. Fehlerlogs und unveränderte Quellen-/Fixture-Hashes sind unter `evidence/aeterna_20261129/ci_3576665_failed/` erhalten.
+Der Erwachsenen-Cleanup-Kandidat bleibt wegen des tatsächlich nachgewiesenen Verlusts eines positiven Tunika-Boneeinflusses zurückgezogen. Der neue Cleanup blockiert diesen Export. Der Originalkörper ist unverändert; weder ein unveränderter Rohimport noch ein Ressourcencheck ist eine vollständige Charakter-/Rig-/Deformationsfreigabe.
 
-Das vollständige lokale r6b-Paket ist inzwischen dauerhaft gesichert und nach Upload vollständig erneut gelesen/SHA256-geprüft: https://drive.google.com/file/d/1JvblhX15qZ8KQQW0ULnW69fFxu15Puq5/view . Paket-SHA256 91a34cc213914ba12683347eabc5e0aabee877b98776f2216f90430c16a2ecd4. Diese Sicherung erfindet keine noch ausstehende GPU-Abnahme.
+## 6. Architektur, Besitz und Zugriffsgrenzen
 
-Der Reimportfix ist nun implementiert: ein ausschließlich im isolierten Prüfprojekt aktiviertes `EditorPlugin` ruft `EditorInterface.get_resource_filesystem().reimport_files` auf und verlangt die tatsächlichen Start-/Endsignale. Kein Cache wird gelöscht, keine Schlafzeit kaschiert das Zeitproblem. Die native Plugin-Probe besitzt echte Event-/Receipt-Nachweise ohne Fehler oder Leaks. Zwei vollständige lokale Folgeversuche endeten bereits beim initialen Editorstart extern mit Signal 9 und 0 Checks; sie sind keine positiven Gesamttests. Quellaudit: 41 Dateien, 0 Fehler, 311 ungelöste Referenzen. Der neue vollständige CI-Lauf ist die verbindliche nächste Abnahme.
+WorldModel, CharacterCore, EquipmentComponent, CombatActions, MeleeCore, CombatFormula und RenderProfile behalten ihre bestehenden Zuständigkeiten. Keine neue Save-Autorität, kein neues Autoload und kein Ersatz der platzierten Gebäude. Der Gebäudeprüfstand nutzt CharacterCore mit 1,78-m-Kapsel, 0,29-m-Radius und echten Kollisionen aller importierten Meshes. Störende Möbel werden nicht aus Tests entfernt, Wege nicht teleportiert.
+
+`GltfVertexColors.apply_to_scene(scene: Node) -> Dictionary` bleibt der gemeinsame Produktionsadapter. Er validiert vor Mutation, schützt gemeinsame Originalmaterialien und nutzt glTF-Farben linear. Der isolierte Reimport-Prüfer nutzt tatsächliche `reimport_files`-Ereignisse; kein Cache wird gelöscht und keine Schlafzeit ersetzt den Nachweis.
+
+Die acht separaten Werkzeuge verwenden `SOCKET_RIGHT_HAND`, `SOCKET_HIP` und `Handle_Grip`. Der Blasebalg besitzt `Handle_Grip`/`Secondary_Grip` und einen echten Clip mit zwei Rotation- und zwei Morphkanälen. Diese Präsentationsdaten autorisieren keine NPC-Reservierung, Inventartransaktion oder Trefferberechnung. Generische Mesh-Kollisionen sind kein Waffen-Sweep-Nachweis.
+
+## 7. Offene Abnahmen und nächster konkreter Abschluss
+
+Der unmittelbar nächste Abschluss ist der **vollständige sequenzielle CI-Lauf des Belichtungsfolgecommits**: Taberna-Render einschließlich Belichtungskontrolle; anschließend Fabrica-Authoring, Haupt-GLB, Außen-/Innenrender, Orientierung und Unterseiten, neun Einzelimporte sowie die restlichen Pipelineprüfungen. Der Lead-Integrator sieht die tatsächlichen neuen Bilder selbst an. Ein grüner Prozess ersetzt diesen Sichtreview nicht.
+
+Danach müssen aktuelle Berichte und Binärdateien gegeneinander gehasht, dauerhaft gesichert und mit exakten Downloadlinks in die elf Primärvarianten des Registers eingetragen werden. Neue lokale und CI-GLBs werden nur bei tatsächlicher SHA-Identität gleichgesetzt. Der Quellen-Delta wird mit dem vorhandenen Paketer geprüft und gesichert; kein Merge nach `main`.
+
+Weiterhin offen bleiben historische Detailfreigabe für 58 v. Chr., vollständiger Material-/AAA-Look, LODs, mobile Kollisionsoptimierung, eigentliche Welt-/Smart-Object-Anbindung, vollständige Charakterdeformation und Android-Geräteabnahme. Keine Adreno-/Mali-, Temperatur-, FPS-, Energie-, Installations- oder Signaturmessung wurde aus diesem Abschnitt abgeleitet. Es gibt daraus keine als final bezeichnete neue APK.
+
+Frühere externe Prozessabbrüche mit 137 beziehungsweise Signal 9 bleiben dokumentiert; ihre Ursache wurde aus diesen Logs nicht gesichert. Fehlgeschlagene Tests, Fehlerbilder und Originaldateien werden nicht gelöscht. Private Charakteroriginale, Fremdprojekte, Zugangsdaten und Signierschlüssel bleiben außerhalb des öffentlichen Repositorys.
