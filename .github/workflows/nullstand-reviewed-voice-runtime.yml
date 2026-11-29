@@ -1,0 +1,224 @@
+name: Nullstand reviewed recordings mastering alignment and runtime
+
+on:
+  push:
+    branches: ['integration/nullstand-four-chats-20261129']
+    paths:
+      - '.github/workflows/nullstand-reviewed-voice-runtime.yml'
+      - 'tools/audio/recover_reviewed_dialogue.py'
+      - 'tools/audio/test_recover_reviewed_dialogue.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nullstand-reviewed-voice-runtime-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    name: Four preserved WAVs through existing audio and Godot contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GODOT_VERSION: '4.7.2'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      IMPERATHEN_ISOLATED_TEST: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify archived audio and all independent ASR receipts before model loading
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/reviewed-voice-proof
+          git rev-parse HEAD > artifacts/reviewed-voice-proof/source-commit.txt
+          echo "HF_HOME=$RUNNER_TEMP/reviewed-voice-models" >> "$GITHUB_ENV"
+          echo "VOICE_PROBE=$RUNNER_TEMP/reviewed-voice-probe" >> "$GITHUB_ENV"
+          python3 -B tools/audio/test_recheck_recovery_asr.py
+          python3 -B tools/audio/test_recover_reviewed_dialogue.py
+          python3 -B tools/audio/test_voice_contract.py
+          python3 -B tools/audio/test_reanchor_imported_voice_onsets.py
+          python3 -B tools/audio/test_produce_dialogue_reference.py
+          python3 -B tools/audio/recover_reviewed_dialogue.py \
+            --download-inputs "$RUNNER_TEMP/reviewed-voice-inputs" \
+            --preflight-report artifacts/reviewed-voice-proof/preflight.json --validate-only
+          cp "$RUNNER_TEMP/reviewed-voice-inputs/download-receipts.json" artifacts/reviewed-voice-proof/
+      - name: Install existing CPU mastering recognition and alignment dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng libsndfile1 python3-venv libgl1-mesa-dri
+          python3 -m venv "$RUNNER_TEMP/reviewed-voice-venv"
+          "$RUNNER_TEMP/reviewed-voice-venv/bin/pip" install --disable-pip-version-check \
+            torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          "$RUNNER_TEMP/reviewed-voice-venv/bin/pip" install --disable-pip-version-check \
+            transformers==4.57.3 accelerate==1.11.0 huggingface-hub==0.36.0 \
+            praat-parselmouth==0.4.7 pyloudnorm==0.2.0 soundfile librosa scipy
+          "$RUNNER_TEMP/reviewed-voice-venv/bin/pip" check
+          "$RUNNER_TEMP/reviewed-voice-venv/bin/python" tools/audio/test_segmented_voice.py
+          "$RUNNER_TEMP/reviewed-voice-venv/bin/python" tools/audio/test_phrase_onset_bounds.py
+      - name: Master existing recordings and recheck final Ogg words before forced alignment
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/reviewed-voice-venv/bin/python" -B tools/audio/recover_reviewed_dialogue.py \
+            --raw-root "$RUNNER_TEMP/reviewed-voice-inputs/raw" \
+            --review-root "$RUNNER_TEMP/reviewed-voice-inputs/review" \
+            --preflight-report artifacts/reviewed-voice-proof/preflight.json \
+            --work "$RUNNER_TEMP/reviewed-voice-work" --out artifacts/reviewed-voice-candidates \
+            2>&1 | tee artifacts/reviewed-voice-proof/recovery.log
+      - name: Prepare byte-identical production audio scripts and checksum-verified Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, shutil
+          source = pathlib.Path('prototype')
+          target = pathlib.Path(os.environ['VOICE_PROBE'])
+          target.mkdir(parents=True, exist_ok=False)
+          queue = ['tests/dialogue_lipsync_test.gd', 'tests/tools/export_dialogue_lines.gd']
+          copied = {}
+          while queue:
+              relative = queue.pop()
+              if relative in copied:
+                  continue
+              path = pathlib.PurePosixPath(relative)
+              if path.is_absolute() or '..' in path.parts or path.suffix != '.gd':
+                  raise SystemExit('Unexpected script dependency')
+              data = (source / relative).read_bytes()
+              destination = target / relative
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              destination.write_bytes(data)
+              copied[relative] = hashlib.sha256(data).hexdigest()
+              queue.extend(re.findall(r'(?:preload|load)\s*\(\s*"res://([^"\n]+\.gd)"\s*\)', data.decode()))
+          for relative in ('assets/audio/voice', 'assets/story'):
+              shutil.copytree(source / relative, target / relative)
+          (target / 'project.godot').write_text('config_version=5\n[application]\nconfig/name="IMPERATHEN isolated original voice contracts"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n[audio]\ndefault_bus_layout=""\n')
+          pathlib.Path('artifacts/reviewed-voice-proof/production-script-hashes.json').write_text(json.dumps(copied, indent=2) + '\n')
+          PY
+          mkdir -p "$RUNNER_TEMP/reviewed-voice-godot"
+          cd "$RUNNER_TEMP/reviewed-voice-godot"
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          file="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          curl -fL --retry 3 "$base/SHA512-SUMS.txt" -o SHA512-SUMS.txt
+          curl -fL --retry 3 "$base/$file" -o "$file"
+          expected="$(awk -v name="$file" '$NF == name || $NF == "*" name {print $1}' SHA512-SUMS.txt)"
+          test -n "$expected" && test "$expected" = "$(sha512sum "$file" | awk '{print $1}')"
+          unzip -q "$file"
+          chmod +x "${file%.zip}"
+          echo "GODOT_BIN=$PWD/${file%.zip}" >> "$GITHUB_ENV"
+      - name: Stage exact four lines and measure imported audio mouth and subtitle timing
+        id: runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --path "$VOICE_PROBE" --import --quit \
+            2>&1 | tee artifacts/reviewed-voice-proof/import-before.log
+          ! grep -Eq 'SCRIPT ERROR:|^ERROR:' artifacts/reviewed-voice-proof/import-before.log
+          "$GODOT_BIN" --headless --path "$VOICE_PROBE" --script res://tests/tools/export_dialogue_lines.gd -- \
+            "$GITHUB_WORKSPACE/artifacts/reviewed-voice-proof/authored-all.json" \
+            2>&1 | tee artifacts/reviewed-voice-proof/export.log
+          grep -q EXPORT_DIALOGUE_LINES artifacts/reviewed-voice-proof/export.log
+          ! grep -Eq 'SCRIPT ERROR:|^ERROR:' artifacts/reviewed-voice-proof/export.log
+          python3 - <<'PY'
+          import json, pathlib, sys
+          sys.path.insert(0, 'tools/audio')
+          from recheck_recovery_asr import TARGETS
+          from produce_dialogue_candidates import canonical_lines
+          proof = pathlib.Path('artifacts/reviewed-voice-proof')
+          authored = json.loads((proof / 'authored-all.json').read_text())
+          rows = [row for row in authored['lines'] if row['line_id'] in TARGETS]
+          expected = {row['line_id']:row for row in canonical_lines('band1') if row['line_id'] in TARGETS}
+          if len(rows) != 4 or {row['line_id'] for row in rows} != set(TARGETS):
+              raise SystemExit('Runtime did not export exactly the four requested identities')
+          for row in rows:
+              if any(row[key] != expected[row['line_id']][key] for key in ('line_id','speaker_id','text','text_key')):
+                  raise SystemExit('Runtime words or cast differ from the reviewed recording')
+          (proof / 'authored-four.json').write_text(json.dumps({'lines':rows}, ensure_ascii=False, indent=2) + '\n')
+          PY
+          python3 tools/audio/stage_verified_dialogue.py \
+            --authored artifacts/reviewed-voice-proof/authored-four.json \
+            --candidates artifacts/reviewed-voice-candidates --audio "$VOICE_PROBE/assets/audio/voice" \
+            --report artifacts/reviewed-voice-proof/staged.json --missing artifacts/reviewed-voice-proof/missing.json
+          "$GODOT_BIN" --headless --path "$VOICE_PROBE" --import --quit \
+            2>&1 | tee artifacts/reviewed-voice-proof/import-after.log
+          ! grep -Eq 'SCRIPT ERROR:|^ERROR:' artifacts/reviewed-voice-proof/import-after.log
+          "$GODOT_BIN" --headless --path "$VOICE_PROBE" --fixed-fps 60 --script res://tests/dialogue_lipsync_test.gd -- \
+            "--measure-staged-onsets=$GITHUB_WORKSPACE/artifacts/reviewed-voice-proof/staged.json" \
+            "--onset-output=$GITHUB_WORKSPACE/artifacts/reviewed-voice-proof/imported-onsets.json" \
+            2>&1 | tee artifacts/reviewed-voice-proof/imported-onsets.log
+          grep -q IMPORTED_VOICE_ONSETS_PASS artifacts/reviewed-voice-proof/imported-onsets.log
+          ! grep -Eq 'SCRIPT ERROR:|^ERROR:' artifacts/reviewed-voice-proof/imported-onsets.log
+          python3 tools/audio/reanchor_imported_voice_onsets.py --audio "$VOICE_PROBE/assets/audio/voice" \
+            --staged artifacts/reviewed-voice-proof/staged.json --measured artifacts/reviewed-voice-proof/imported-onsets.json \
+            --report artifacts/reviewed-voice-proof/onset-derivation.json
+          python3 tools/audio/audit_german_dialogue.py artifacts/reviewed-voice-proof/authored-four.json \
+            --audio "$VOICE_PROBE/assets/audio/voice" --report artifacts/reviewed-voice-proof/coverage-four.json --strict
+          "$GODOT_BIN" --headless --path "$VOICE_PROBE" --fixed-fps 60 --script res://tests/dialogue_lipsync_test.gd -- \
+            "--authored=$GITHUB_WORKSPACE/artifacts/reviewed-voice-proof/authored-four.json" \
+            2>&1 | tee artifacts/reviewed-voice-proof/lipsync.log
+          grep -q DIALOGUE_LIPSYNC_PASS artifacts/reviewed-voice-proof/lipsync.log
+          ! grep -Eq 'SCRIPT ERROR:|^ERROR:' artifacts/reviewed-voice-proof/lipsync.log
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil, sys
+          sys.path.insert(0, 'tools/audio')
+          from recheck_recovery_asr import TARGETS
+          proof = pathlib.Path('artifacts/reviewed-voice-proof')
+          audio = pathlib.Path(os.environ['VOICE_PROBE']) / 'assets/audio/voice'
+          rows = {row['line_id']:row for row in json.loads((audio / 'manifest.json').read_text())['lines']}
+          staged = json.loads((proof / 'staged.json').read_text())
+          coverage = json.loads((proof / 'coverage-four.json').read_text())
+          if staged['staged'] != 4 or staged['remaining_unrecorded'] != 0 or coverage['accepted'] != 4 or coverage['missing_or_invalid'] != 0:
+              raise SystemExit('Four-line technical runtime coverage is incomplete')
+          receipt = {'technical_runtime_verified':True,'listening_approved':False,'physical_device_approved':False,
+                     'source_commit':os.environ['GITHUB_SHA'],'run_id':int(os.environ['GITHUB_RUN_ID']),
+                     'scope':'Four recovered lines plus unchanged I-01 dialogue regression; not all authored missions',
+                     'onset_derivation_sha256':hashlib.sha256((proof / 'onset-derivation.json').read_bytes()).hexdigest(),
+                     'lipsync_log_sha256':hashlib.sha256((proof / 'lipsync.log').read_bytes()).hexdigest(),'lines':[]}
+          for line_id in TARGETS:
+              row = rows[line_id]
+              candidate = pathlib.Path('artifacts/reviewed-voice-candidates') / line_id
+              fragment = json.loads((candidate / 'manifest.fragment.json').read_text())
+              previous = fragment['lines'][0]
+              if previous['sha256'] != row['sha256'] or previous['text'] != row['text']:
+                  raise SystemExit('Onset correction changed voice bytes or authored words')
+              track = (audio / row['visemes']).read_bytes()
+              if hashlib.sha256(track).hexdigest() != row['visemes_sha256']:
+                  raise SystemExit('Corrected track checksum mismatch')
+              shutil.copyfile(audio / row['visemes'], candidate / row['visemes'])
+              fragment['lines'] = [row]
+              (candidate / 'manifest.fragment.json').write_text(json.dumps(fragment,ensure_ascii=False,indent=2)+'\n')
+              receipt['lines'].append({'line_id':line_id,'sha256':row['sha256'],'visemes_sha256':row['visemes_sha256'],
+                                       'previous_visemes_sha256':previous['visemes_sha256']})
+          (proof / 'runtime-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          shutil.copyfile(proof / 'runtime-receipt.json', pathlib.Path('artifacts/reviewed-voice-candidates/runtime-receipt.json'))
+          print('FOUR_RECOVERED_VOICES_RUNTIME_VERIFIED; listening and physical device gates remain open')
+          PY
+      - name: Preserve actual technical evidence including rejected attempts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nullstand-reviewed-voice-proof-${{ github.run_id }}
+          path: |
+            artifacts/reviewed-voice-proof/
+            artifacts/reviewed-voice-candidates/recovery-report.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve all four runtime-verified technical candidates
+        if: ${{ steps.runtime.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nullstand-reviewed-voice-candidates-${{ github.run_id }}
+          path: artifacts/reviewed-voice-candidates/
+          retention-days: 30
+          if-no-files-found: error
