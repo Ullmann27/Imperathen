@@ -1,0 +1,47 @@
+{
+  "attempt_2_xorg-process.log": {
+    "original_sha256": "645d1275c7c3ac72f3c5a669b0fb7df0685f981da3ee106b76f1ed1782541409",
+    "normalization": "trailing whitespace only; messages unchanged",
+    "normalized_sha256": "7691c3a6a5cf82004dc6900f06b59f24e29c523b0dcc996170ba6672fb615205"
+  },
+  "attempt_2_xorg.log": {
+    "original_sha256": "b320a6cedc8ee8563e7e158ab07bc20b7d14512c05a3ba2f18eba1dc25c374ca",
+    "normalization": "trailing whitespace only; messages unchanged",
+    "normalized_sha256": "58ee6af6fb8e55a99c10a4b009a51aa001ff3b6e780d23629639bcec22c69eb9"
+  },
+  "attempt_1_xorg.log": {
+    "original_sha256": "fba27dc0d40ff1093cc9fbb76477292c7d3c29a95893de14896bd5018267be99",
+    "normalization": "trailing whitespace only; messages unchanged",
+    "normalized_sha256": "a2afce244d588f085f2a36ad38abb0f71a530417a1140c583a321343df026005"
+  },
+  "attempt_2_render.log": {
+    "original_sha256": "fb121a2ec2e6d8997e7be7a5a009efb19196d219f45fb945d118471c6ab869d4",
+    "normalization": "trailing whitespace only; messages unchanged",
+    "normalized_sha256": "fb121a2ec2e6d8997e7be7a5a009efb19196d219f45fb945d118471c6ab869d4"
+  },
+  "attempt_2_import.log": {
+    "original_sha256": "c42e6125580e75c7837e13ee34175dcae8afc2f7a1d9938f4cc88af2d73ad2c9",
+    "normalization": "trailing whitespace only; messages unchanged",
+    "normalized_sha256": "c42e6125580e75c7837e13ee34175dcae8afc2f7a1d9938f4cc88af2d73ad2c9"
+  },
+  "attempt_2_resources.log": {
+    "original_sha256": "04bd96ccbbfe0eb70e3aa13383ae15de0cb96f98ed60ed1bf9a2a35cf44bd294",
+    "normalization": "trailing whitespace only; messages unchanged",
+    "normalized_sha256": "04bd96ccbbfe0eb70e3aa13383ae15de0cb96f98ed60ed1bf9a2a35cf44bd294"
+  },
+  "attempt_1_xorg-process.log": {
+    "original_sha256": "fb67411ff88862686c4cb83f2a9878d1d098236b6a5ea0024769c652c49ad542",
+    "normalization": "trailing whitespace only; messages unchanged",
+    "normalized_sha256": "500656d22e7468c376652dfe61374a99585a6c38e8075dda44de7f08a2a42c6d"
+  },
+  "attempt_1_import.log": {
+    "original_sha256": "c42e6125580e75c7837e13ee34175dcae8afc2f7a1d9938f4cc88af2d73ad2c9",
+    "normalization": "trailing whitespace only; messages unchanged",
+    "normalized_sha256": "c42e6125580e75c7837e13ee34175dcae8afc2f7a1d9938f4cc88af2d73ad2c9"
+  },
+  "attempt_1_resources.log": {
+    "original_sha256": "04bd96ccbbfe0eb70e3aa13383ae15de0cb96f98ed60ed1bf9a2a35cf44bd294",
+    "normalization": "trailing whitespace only; messages unchanged",
+    "normalized_sha256": "04bd96ccbbfe0eb70e3aa13383ae15de0cb96f98ed60ed1bf9a2a35cf44bd294"
+  }
+}

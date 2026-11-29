@@ -77,3 +77,8 @@ Alle neuen Quelltexte werden direkt im Workspace `/mnt/data/imperathen_workspace
 
 2026-11-29: Taberna 01 in Higgsfield Revision 2: 116 Baugruppen, 75.818 Dreiecke, 18 Materialsets/54 Texturen; technische GLB-Prüfung; Sichtabnahme und Godot-Import offen. Prop-Atelier Revision 7: 16 Modelle, 15.124 Dreiecke, individuelle GLB-Exportprüfung. PR #219 enthält reproduzierbare Quellen und optionalen Shader-Kandidaten, keine GLB-Binärdateien.
 2026-11-29: Globaler Asset-/Charakterstandard, Render-Mastertemplate und nächster Charakterabschnitt dokumentiert; vorhandene Architektur nicht ersetzt. Neue PBR-Werkstatt, 12 lokale Unit-Tests ausgeführt (siehe README), keine Laufzeitfreigabe. Keine bestehende Spielszene geändert. GitHub- und Higgsfield-Verbindung vorhanden; kein eingerichteter direkter Godot-Editor-MCP nachgewiesen. Nächstes Gebäude: Schmiede mit vollständigem Innenraum; Charakter- und Kampfvorbereitung auf separatem Branch. Kein Main-Merge.
+
+
+## CC0 source foundation · 29.11.2026
+
+Reale Poly-Haven-Quellen über die vorhandene PBR-Werkstatt integriert; normaler Projektstart nutzt CC0 über den vorhandenen LandSurface-Owner. Mipmaps und Kanalverträge nativ geprüft, JSON-Export korrigiert, echte Compatibility-Bilder und isolierter Datenpackboot. MPFB/OIDN-Authoring-Helfer separat dokumentiert. Vollständiger Umfang, Prüfgrenzen und Rückwahl: [CC0_SOURCE_FOUNDATION_20261129.md](CC0_SOURCE_FOUNDATION_20261129.md). Keine neue APK oder Android-Gerätefreigabe.

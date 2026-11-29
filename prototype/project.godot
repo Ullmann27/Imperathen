@@ -34,3 +34,8 @@ textures/default_filters/use_nearest_mipmap_filter=false
 
 [audio]
 default_bus_layout=""
+
+[imperathen]
+; Real source materials through the existing LandSurface owner. Set "authored"
+; or start with --authored-terrain-materials to select the previous surfaces.
+art/terrain_material_source="cc0"

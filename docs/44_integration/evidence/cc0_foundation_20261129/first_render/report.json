@@ -1,0 +1,22 @@
+{
+  "source_revision": "784076c8d5f315aeff24aedfca62aff3a50ef875",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "resource_gate": {
+    "checks": 55,
+    "failures": [],
+    "renderer": "gl_compatibility"
+  },
+  "visible_render": {
+    "status": "PASS",
+    "resolution": [
+      1600,
+      900
+    ],
+    "same_scene_without_maps_mean_absolute_difference_0_255": 12.980555324074075,
+    "image_variance": 3326.5419732282535,
+    "device_line": "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+    "capture_sha256": "0c625132f0813da44fc392f76c33157db0b97565ec40028b7dc4cc0044c65a56",
+    "source": "real Godot framebuffer, existing LandSurface opt-in"
+  },
+  "android_device": "NOT_TESTED"
+}

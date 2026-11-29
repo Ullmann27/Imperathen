@@ -1261,6 +1261,19 @@
 - `static func apply(root: Node, profile: String) -> void`
 - `static func assign(mesh: Mesh, profile: String) -> void`
 
+## prototype/scripts/rendering/cc0_foundation_review.gd
+
+- `extends Node3D`
+
+## prototype/scripts/rendering/cc0_material_library.gd
+
+- `extends RefCounted`
+- `static func catalog() -> Dictionary`
+- `static func available_ids() -> Array[String]`
+- `static func has_resource_set(asset_id: String) -> bool`
+- `static func make_material(asset_id: String, surface_size_m: Vector2 = Vector2.ONE) -> StandardMaterial3D`
+- `static func terrain_textures(asset_id: String) -> Dictionary`
+
 ## prototype/scripts/rendering/city_architecture_detail.gd
 
 - `class_name CityArchitectureDetail`
@@ -2785,6 +2798,7 @@
 ## prototype/scripts/world/land/land_surface.gd
 
 - `extends RefCounted`
+- `static func material_source() -> String`
 - `static func make_terrain() -> ShaderMaterial`
 - `static func make_far() -> ShaderMaterial`
 - `static func dress_village_ground(material: ShaderMaterial) -> void`

@@ -1,0 +1,16 @@
+[  6397.395] _XSERVTransSocketOpenCOTSServer: Unable to open socket for local
+[  6397.395] _XSERVTransOpen: transport open failed for local/206e5deb3603:81
+[  6397.395] _XSERVTransMakeAllCOTSServerListeners: failed to open listener for local
+[  6397.395] _XSERVTransSocketOpenCOTSServer: Unable to open socket for unix
+[  6397.395] _XSERVTransOpen: transport open failed for unix/206e5deb3603:81
+[  6397.395] _XSERVTransMakeAllCOTSServerListeners: failed to open listener for unix
+[  6397.395] (EE)
+Fatal server error:
+[  6397.395] (EE) Cannot establish any listening sockets - Make sure an X server isn't already running(EE)
+[  6397.395] (EE)
+Please consult the The X.Org Foundation support
+	 at http://wiki.x.org
+ for help.
+[  6397.395] (EE) Please also check the log file at "/mnt/data/cc0_gate_recovery_01/xorg.log" for additional information.
+[  6397.395] (EE)
+[  6397.400] (EE) Server terminated with error (1). Closing log file.
