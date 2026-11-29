@@ -259,6 +259,24 @@ func _test_vid_a() -> void:
 	if not check(game.screen == "opening" and game.opening_sequence.id == I03Film.VID_A, "T19: reaching Marcus starts VID-A"):
 		return
 	check(str(_beat().shot_id) == "duo_hands" and str(_beat().line_id) == "I03_A_COINS", "The picture opens on the coins in Marcus' hand")
+	var props: Node3D = game.world.i03_props
+	var coins: Node3D = props.get_node_or_null("MarcusHeldAsses") as Node3D
+	var pot: MeshInstance3D = props.get_node_or_null("MarcusHeldPot") as MeshInstance3D
+	if check(is_instance_valid(coins) and coins.is_visible_in_tree() and coins.get_child_count() == 2 and is_instance_valid(pot) and pot.is_visible_in_tree(), "Exactly two physical coins and an empty pot follow the actual Marcus before the stall"):
+		var held: MeshInstance3D = coins.get_child(0) as MeshInstance3D
+		var table_coin: MeshInstance3D = props.get_node("StallGoods/MarcusAsses/As1") as MeshInstance3D
+		check(held.mesh == table_coin.mesh and pot.mesh == (props.get_node("StallGoods/MarcusPot") as MeshInstance3D).mesh, "Held props reuse the exact stall geometry")
+		check(not props.coins_visible() and props.pot_fill() == "absent", "No duplicate visible money or pot on the stall")
+		var figure: Node3D = game.world.get_cinematic_figure("marcus")
+		var rig: Skeleton3D = figure.get_node("Model").find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+		var right: int = rig.find_bone("Hand_R")
+		var left: int = rig.find_bone("Hand_L")
+		check(right >= 0 and left >= 0, "Held props bind to the real Marcus rig")
+		if right >= 0 and left >= 0:
+			check(coins.global_position.distance_to(rig.to_global(rig.get_bone_global_pose(right).origin)) < 0.08, "Copper coins are in the live right-hand envelope")
+			check(pot.global_position.distance_to(rig.to_global(rig.get_bone_global_pose(left).origin)) < 0.08, "The pot follows the opposite live hand")
+		var lens: Camera3D = game.opening_director.camera
+		check((-lens.global_basis.z).normalized().dot((coins.global_position - lens.global_position).normalized()) > 0.999, "Lane insert aims at the exact carried coin geometry")
 	check(_norm(game.model.data.village.childhood) == before, "A film start alone changes nothing")
 	var director: Node3D = game.opening_director
 	var marcus: Vector3 = game.world._companion.global_position
@@ -326,6 +344,7 @@ func _test_stall() -> void:
 	await frames(4)
 	check(bool(result.get("ok", false)) and _sp().i03_events.has("I-03.promise.kept"), "The stance is taken at the stall; the promise to come was kept")
 	check(props.coins_visible() and props.pot_fill() == "empty", "World matches the text: two asses and the empty pot lie on the stall")
+	check(not (props.get_node("MarcusHeldAsses") as Node3D).is_visible_in_tree() and not (props.get_node("MarcusHeldPot") as Node3D).is_visible_in_tree(), "The carried copies disappear when the actual market stance places the props on the stall")
 
 
 func _test_vid_b_and_service() -> void:

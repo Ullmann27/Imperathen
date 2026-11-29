@@ -66,8 +66,10 @@ static func vid_a(data: Dictionary, ctx: Dictionary) -> Dictionary:
 		[{"at":0.0, "shot_id":"duo_wide", "actor_id":"marcus"}, {"at":0.5, "shot_id":"duo_close", "actor_id":"marcus"}])
 	var worry := _cuts(_beat("i03_a_worry", "duo_close", "I03_A_WORRY", 8.0, "marcus", LANE),
 		[{"at":0.0, "shot_id":"duo_close", "actor_id":"marcus"}, {"at":0.66, "shot_id":"duo_react", "actor_id":"marcus"}])
+	var coins: Dictionary = _beat("i03_a_coins", "duo_hands", "I03_A_COINS", 6.0, "marcus", LANE)
+	coins["anchor"] = "i03_hand_coins"
 	var beats: Array[Dictionary] = [
-		_beat("i03_a_coins", "duo_hands", "I03_A_COINS", 6.0, "marcus", LANE),
+		coins,
 		street,
 		worry,
 		_pause("i03_a_pause", "duo_wide", 2.2, "marcus", LANE),

@@ -626,6 +626,12 @@ func _duo_framing(id: String) -> Array:
 				speaker_face, speaker_face + Vector3.UP * 0.03, 46.0, 42.0]
 		"duo_hands":
 			var hands := _hand_anchor(speaker, speaker_at - axis * 0.22 - Vector3.UP * 0.10)
+			# The lane insert is specifically the actual two coins, not the
+			# mean position of two separated hands. Only accept a live anchor.
+			if focus_key == "i03_hand_coins" and mission_actor_id == "marcus" and is_instance_valid(_world) and _world.has_method("get_cinematic_anchor"):
+				var actual: Variant = _world.call("get_cinematic_anchor", focus_key)
+				if actual is Vector3 and (actual as Vector3).is_finite():
+					hands = actual as Vector3
 			# Keep the lens beside the conversation axis, not inside the listener.
 			return [hands - axis * 0.35 + side * 0.95 + Vector3.UP * 0.35, hands - axis * 0.30 + side * 0.85 + Vector3.UP * 0.29,
 				hands, hands, 36.0, 32.5]

@@ -28,6 +28,11 @@ var _left_bone := -1
 var _figure_body: Node3D
 var _carrying := false
 var _stall: Node3D
+# One visual representation per location: carried by the actual Marcus
+# before the market stance, then on Cassia's existing table.
+var _lane_carrying: bool = false
+var _lane_coins: Node3D
+var _lane_pot: MeshInstance3D
 
 
 func _init() -> void:
@@ -43,6 +48,9 @@ func _init() -> void:
 ## Cinematic anchors in this node's space (the world root).
 func anchor(key: String) -> Vector3:
 	match key:
+		"i03_hand_coins":
+			_sync_lane_props()
+			return to_local(_lane_coins.global_position) if is_instance_valid(_lane_coins) and _lane_coins.is_visible_in_tree() else Vector3.INF
 		"i03_stall": return I03.STALL_TABLE
 		"i03_coins": return I03.STALL_TABLE + COINS
 		"i03_pot": return I03.STALL_TABLE + POT + Vector3(0.0, 0.12, 0.0)
@@ -112,6 +120,29 @@ func _build() -> void:
 		coin.position = Vector3(index * 0.034, 0.0, index * 0.011)
 		coin.rotation = Vector3(0.0, 0.7 * index, 0.04 * index)
 		_coins.add_child(coin)
+	# Share the exact existing mesh and bronze/clay materials. These are
+	# presentation instances, never extra money or another quest object.
+	_lane_coins = Node3D.new()
+	_lane_coins.name = "MarcusHeldAsses"
+	add_child(_lane_coins)
+	for source: Node in _coins.get_children():
+		var coin_source := source as MeshInstance3D
+		if coin_source == null:
+			continue
+		var carried_coin := MeshInstance3D.new()
+		carried_coin.name = coin_source.name
+		carried_coin.mesh = coin_source.mesh
+		carried_coin.material_override = coin_source.material_override
+		carried_coin.position = coin_source.position - Vector3(0.017, 0.0, 0.0055)
+		carried_coin.rotation = coin_source.rotation
+		_lane_coins.add_child(carried_coin)
+	_lane_pot = MeshInstance3D.new()
+	_lane_pot.name = "MarcusHeldPot"
+	_lane_pot.mesh = _pot.mesh
+	_lane_pot.material_override = _pot.material_override
+	add_child(_lane_pot)
+	_lane_coins.hide()
+	_lane_pot.hide()
 	var tally := _box(stall, "TallyStick", Vector3(0.20, 0.016, 0.022), TALLY, Art.material(Color("c9b68a"), 0.9), Vector3(0.0, 0.5, 0.0))
 	_notch = _box(tally, "FreshNotch", Vector3(0.006, 0.006, 0.024), Vector3(0.05, 0.007, 0.0), Art.material(Color("f1e6c8"), 0.9))
 	_jug = _make_jug()
@@ -132,6 +163,8 @@ func sync_state(state: Dictionary, figure: Node3D) -> void:
 	_carrier = figure
 	if not enabled:
 		_carrying = false
+		_lane_carrying = false
+		_hide_lane_props()
 		set_process(false)
 		set_physics_process(false)
 		if is_instance_valid(_jug):
@@ -151,8 +184,12 @@ func sync_state(state: Dictionary, figure: Node3D) -> void:
 	_salt.scale = Vector3.ONE * (0.92 if salt == "small" else 1.0)
 	_notch.visible = salt == "debt" and open
 	_carrying = state.village.childhood.get("carried", []).has("stall_water")
-	set_process(_carrying)
-	set_physics_process(_carrying)
+	_lane_carrying = I03.errand_open(state) and stance.is_empty()
+	# When the stance is committed, the same objects belong to the stall.
+	# Nothing is awarded to either player or NPC by this visual transition.
+	set_process(_carrying or _lane_carrying)
+	set_physics_process(_carrying or _lane_carrying)
+	_sync_lane_props()
 	if _carrying:
 		_ensure_hand()
 		_place_in_hand()
@@ -185,8 +222,77 @@ func _physics_process(_delta: float) -> void:
 
 
 func _sync_held_jug() -> void:
-	_ensure_hand()
-	_place_in_hand()
+	if _carrying:
+		_ensure_hand()
+		_place_in_hand()
+	_sync_lane_props()
+
+
+func _hide_lane_props() -> void:
+	if is_instance_valid(_lane_coins):
+		_lane_coins.hide()
+	if is_instance_valid(_lane_pot):
+		_lane_pot.hide()
+
+
+func _sync_lane_props() -> void:
+	# The world owns Marcus' identity and presence. Never show a detached
+	# object when the real companion or his current imported rig is absent.
+	if not _lane_carrying or not is_instance_valid(_lane_coins) or not is_instance_valid(_lane_pot):
+		_hide_lane_props()
+		return
+	var world := get_parent()
+	if not is_instance_valid(world) or not world.has_method("get_cinematic_figure"):
+		_hide_lane_props()
+		return
+	var marcus := world.call("get_cinematic_figure", "marcus") as Node3D
+	if not is_instance_valid(marcus) or not marcus.is_visible_in_tree():
+		_hide_lane_props()
+		return
+	var model := marcus.get_node_or_null("Model")
+	if not is_instance_valid(model):
+		_hide_lane_props()
+		return
+	var rigs: Array[Node] = model.find_children("*", "Skeleton3D", true, false)
+	if rigs.size() != 1:
+		_hide_lane_props()
+		return
+	var rig := rigs[0] as Skeleton3D
+	var right: int = rig.find_bone("Hand_R")
+	var left: int = rig.find_bone("Hand_L")
+	if right < 0 or left < 0:
+		_hide_lane_props()
+		return
+	# The existing authored bones point from wrist towards the fingers.
+	# Map the authored rest-space palm direction into the sampled hand pose;
+	# keep coin size in world metres rather than scaling a second time.
+	var right_pose: Transform3D = rig.global_transform * rig.get_bone_global_pose(right)
+	var left_pose: Transform3D = rig.global_transform * rig.get_bone_global_pose(left)
+	if not right_pose.is_finite() or not left_pose.is_finite():
+		_hide_lane_props()
+		return
+	var hand_basis: Basis = right_pose.basis.orthonormalized()
+	var rest_basis: Basis = rig.get_bone_global_rest(right).basis.orthonormalized()
+	var fingers: Vector3 = hand_basis.y.normalized()
+	var normal: Vector3 = hand_basis * rest_basis.inverse() * Vector3.BACK
+	normal = normal - fingers * normal.dot(fingers)
+	if normal.length_squared() < 0.0001:
+		normal = hand_basis.z
+	normal = normal.normalized()
+	var across: Vector3 = normal.cross(fingers).normalized()
+	var along: Vector3 = across.cross(normal).normalized()
+	# Authored placement candidate, not a certified skin contact: real
+	# rendered palm and pot contact still need independent visual review.
+	var palm: Vector3 = right_pose.origin + fingers * 0.040 + normal * 0.012
+	_lane_coins.global_transform = Transform3D(Basis(across, normal, along), palm)
+	# Support the upright pot from the opposite hand; keep it independent
+	# of the child's wrist rotation, as for the existing carried pitcher.
+	var outward: Vector3 = left_pose.origin - marcus.global_position
+	outward.y = 0.0
+	outward = outward.normalized() if outward.length_squared() > 0.0001 else marcus.global_basis.x.normalized()
+	_lane_pot.global_transform = Transform3D(Basis.IDENTITY, left_pose.origin + Vector3.UP * 0.012 + outward * 0.025)
+	_lane_coins.show()
+	_lane_pot.show()
 
 
 func _place_in_hand() -> void:
