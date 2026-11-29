@@ -1,18 +1,9 @@
 name: Nullstand four exact German voice candidates
 
 on:
-  push:
-    branches: ['integration/nullstand-four-chats-20261129']
-    paths:
-      - '.github/workflows/nullstand-voice-recovery.yml'
-      - 'tools/audio/**'
-      - 'prototype/tests/tools/export_dialogue_lines.gd'
-      - 'prototype/assets/story/missions/band1/I-04.json'
-      - 'prototype/assets/story/missions/band1/I-07.json'
-      - 'prototype/assets/audio/voice/manifest.json'
-      - 'prototype/assets/audio/voice/voice_registry.json'
-      - 'prototype/assets/audio/voice/lines/I01_B_TOPIC_WORKSHOP.ogg'
-      - 'prototype/assets/audio/voice/lines/I-01.village_lives.ogg'
+  # Existing raw attempts are reviewed by nullstand-voice-asr-review.yml.
+  # Additional synthesis now requires an explicit manual run.
+  workflow_dispatch:
 
 permissions:
   contents: read

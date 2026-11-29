@@ -59,6 +59,9 @@ jobs:
           path: artifacts/voice-inventory/
           if-no-files-found: error
   synthesize:
+    # This integration head uses the four-line recovery on push. Keep its
+    # runtime inventory, import and coverage audit above fully active.
+    if: ${{ github.event_name != 'pull_request' || github.head_ref != 'integration/nullstand-four-chats-20261129' }}
     needs: inventory
     name: German voice candidate (${{ matrix.speaker }})
     runs-on: ubuntu-24.04
