@@ -1,0 +1,59 @@
+{
+	"android_acceptance": "NOT_PERFORMED",
+	"asset": "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/fabrica/reusable_assets/fabrica01_hearth_poker.glb",
+	"asset_sha256": "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e",
+	"character_routes": "NOT_APPLICABLE_GENERIC_IMPORT_GATE",
+	"checks": 19,
+	"display_server": "headless",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"family": "generic",
+	"gameplay_attachment": "ISOLATED_FIXTURE_ONLY",
+	"import": {
+		"bounds_position": [
+			-0.017000000923872,
+			-0.140000000596046,
+			-0.017000000923872
+		],
+		"bounds_size": [
+			0.0850180685520172,
+			0.884664297103882,
+			0.034000001847744
+		],
+		"collision_bodies": 1,
+		"effective_material_variants": 2,
+		"meshes": 1,
+		"source_materials": 2,
+		"surfaces": 2,
+		"triangles": 132
+	},
+	"passed": true,
+	"rendering_method": "gl_compatibility",
+	"required_vertex_colors": [],
+	"shader": {
+		"engine_render": "NOT_PERFORMED",
+		"gpu_compilation": "NOT_PERFORMED_HEADLESS_DUMMY",
+		"note": "Loading a Shader resource in headless mode does not prove Compatibility or Mobile GPU compilation.",
+		"resource_loaded": true
+	},
+	"vertex_color_import": {
+		"color_space": "linear_glTF_COLOR_0",
+		"colored_surfaces": 0,
+		"copied_materials": 0,
+		"errors": [],
+		"mutated": false,
+		"passed": true,
+		"repaired_surfaces": 0
+	},
+	"visual_acceptance": "NOT_PERFORMED"
+}

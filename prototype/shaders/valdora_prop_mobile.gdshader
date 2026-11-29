@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode diffuse_burley, specular_schlick_ggx;
+render_mode diffuse_burley, specular_schlick_ggx, cull_back;
 
 // Opt-in material candidate for baked, opaque static props.
 // Requires actual albedo, tangent-space normal and linear ORM textures.

@@ -87,7 +87,8 @@ Hirnholz auf seiner oberen Schnittfläche.
 
 Die UV-Konventionen der wiederverwendeten Quellen unterscheiden sich:
 `family_kit` legt Fasern entlang V an, die Taberna-Eichenkarte erzeugt sie
-entlang U. Ausschließlich die Werkbank erhält deshalb einen U/V-Tausch.
+entlang U. Die Werkbank und die in Revision 3 ergänzten Dachbretter erhalten
+deshalb einen gezielten U/V-Tausch.
 Tatsächliche Tangenten an Beinen, langen Tischplanken und Längsstrebe werden
 gegen ihre tragende Faserrichtung gemessen; der unabhängige Artefakttest
 kontrolliert zusätzlich die exportierten Tangenten der Beine und Tischfläche.
@@ -104,6 +105,43 @@ neuen Lauf `r5` aus dem gesicherten r3-Quellstand rekonstruiert. Eine
 Byteidentität mit den verlorenen r4-Artefakten wird nicht behauptet. Neue
 SHA-256-Werte und sämtliche Prüfungen müssen aus der tatsächlichen neuen
 Ausgabe stammen.
+
+## Produktionsrevision 3: tatsächliche Außen- und Dachunterseiten
+
+Die spätere Sichtprüfung des echten CI-Renders fand im Dach große fehlende
+Flächen. Der lokale r5b-GLB und der CI0160-GLB enthalten dieselben fehlerhaft
+orientierten Position-Dreiecke; beide früheren Hauptgebäudevarianten sind als
+Produktionskandidaten zurückgezogen. Ihre historischen Prüfergebnisse bleiben
+erhalten, sind aber keine gültige geometrische oder visuelle Dachfreigabe.
+
+Die Ursache lag vor dem Export: `family_kit.Mesh.face` erstellt bewusst
+getrennte Vertices je Face und richtet die Polygone explizit nach außen. Die
+bisherige Normalenneuberechnung behandelte zahlreiche dieser Facetten als
+unabhängige offene Inseln und drehte sie willkürlich. Im unveränderten alten
+CI-GLB weist die neue unabhängige Prüfung 2.132 stark nach unten gerichtete
+Dach-Dreiecke nach. Auch geschlossene Sparren waren betroffen. Blender-Cycles
+zeigt solche Rückseiten trotzdem; der einseitige Godot-Render offenbarte sie.
+
+`surface_orientation.py` analysiert identische Koordinaten in einem virtuellen
+Adjazenzgraphen. Er verbindet keine Rendervertices und bewahrt UV-Nähte sowie
+absichtlich berührende Teile. Nur eindeutig geschlossene orientierbare
+Komponenten werden über konsistente Kanten und signiertes Volumen nach außen
+gerichtet. Offene und nicht-manifold Komponenten behalten ihre authored
+Ausrichtung. `polish.py` kehrt diese Korrektur nicht durch eine spätere globale
+Normalenneuberechnung um.
+
+Exakt redundante Ecken dürfen nur innerhalb desselben isolierten Polygons
+entfallen. Unterschiedliche sinnvolle UV-Ecken werden vor jeder Änderung
+abgewiesen. Für 16 bereits degenerierte, planare Polflächen der übernommenen
+Esse ist eine ausdrücklich begrenzte metrische UV-Neuprojektion dokumentiert.
+
+Die wiederverwendeten Ziegelschalen setzen eine verdeckende Holzunterlage
+voraus. Revision 3 ergänzt diese tatsächlich: geschlossene 26-mm-Bretter unter
+dem Hauptdach und unter der Wetterschutzhaube, mit 2-mm-Fugen und freier
+Rauchöffnung. Innenstrahlen prüfen die echte Unterseite; eine separate
+Öffnungsprobe verhindert ein versehentliches Verschließen des Rauchwegs.
+Materialien bleiben einseitig. `doubleSided` oder `cull_disabled` ersetzen
+diese geometrische Korrektur nicht.
 
 ### Godot 4.7.2 und Vertexfarben
 
@@ -150,7 +188,7 @@ nicht überschrieben. Der Build erzeugt:
 `--render-engine none` ist ausschließlich ein ausdrücklich gekennzeichneter
 technischer Lauf. Er behauptet keine visuelle Prüfung.
 
-## Tatsächlich gesicherter r5b-Nachweis
+## Historischer r5b-Nachweis – Dachfreigabe zurückgezogen
 
 Der vollständige Lauf r5b erzeugte 63.302 Dreiecke, 80 Meshes, 111 Surfaces
 und 24 Materialien. Er bestand 24 Blender-Prüfungen und neun unabhängige
@@ -159,6 +197,11 @@ bestand anschließend der separate Godot-4.7.2-Gate 548 reale Prüfungen,
 einschließlich aller sechs Wege und der verlangten Vertexfarben. Der
 produktive Adapter reparierte fünf Importflags; Originalmaterialien und
 Texturen blieben bewahrt.
+
+Diese Tests erfassten die später entdeckte Dachorientierung nicht. Die
+historischen Messwerte werden nicht auf Revision 3 übertragen. Der tatsächliche
+neue Haupt-GLB und alle neun Einzelexporte erhalten eigene Hashbindungen und
+erneute Prüfungen.
 
 Der [Handoff](HANDOFF.md) enthält die vollständigen Dateinamen, tatsächlichen
 Hashes, geschlossenen konkreten Sichtbefunde und verbleibenden Gates. Das
@@ -177,6 +220,9 @@ Kanäle. Beim Einzelexport wird die Gebäudeplatzierung anschließend verifizier
 ```bash
 python tools/art/valdora_fabrica01/test_outputs.py \
   --output /absolute/new/fabrica01
+
+blender --background --factory-startup --python-exit-code 1 \
+  --python tools/art/valdora_fabrica01/test_surface_orientation.py
 
 python tools/art/valdora_taberna01/run_engine_gate.py \
   --asset /absolute/new/fabrica01/valdora_fabrica_01.glb \

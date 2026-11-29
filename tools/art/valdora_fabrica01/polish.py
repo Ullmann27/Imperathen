@@ -130,7 +130,11 @@ def _subdivide(mesh) -> None:
         if edges:
             bmesh.ops.subdivide_edges(bm, edges=edges, cuts=3, use_grid_fill=True)
         bmesh.ops.triangulate(bm, faces=list(bm.faces), quad_method="BEAUTY", ngon_method="BEAUTY")
-        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        # Subdivision and triangulation retain the corrected authored winding.
+        # The face accumulator has split vertices/UV seams: a global recalc
+        # would independently flip those open islands and recreate roof-style
+        # backface holes in furniture and masonry.
+        bm.normal_update()
         bm.to_mesh(mesh)
     finally:
         bm.free()

@@ -1,0 +1,239 @@
+{
+  "review": "Independent technical-art r6b surface-correction review",
+  "production_source_changes_by_reviewer": false,
+  "git_changes_by_reviewer": false,
+  "cause": "Original face-split source polygons were globally recalculated as isolated islands; preserved CI Blender mesh already contains the contradictory directed edges.",
+  "counterprobe_result": "PASS",
+  "actual_original_ci_rafter_conflicts_before": 609,
+  "actual_copied_rafter_conflicts_after": 0,
+  "vertices_before_and_after": 2273,
+  "faces_before_and_after": 1188,
+  "closed_components_outward": 27,
+  "flipped_faces": 441,
+  "per_face_original_uv_second_uv_color_material_preserved": true,
+  "open_old_ci_roof_components_preserved_without_imagined_repair": 765,
+  "meaningful_duplicate_uv_rejected_without_mutation": true,
+  "original_blend_and_markers_unchanged": true,
+  "reviewed_fix_sources_match_r6b_build": {
+    "status": "PASS",
+    "sources": [
+      {
+        "source": "tools/art/valdora_fabrica01/surface_orientation.py",
+        "sha256": "c5bf6f47cbfbb18eabebc6e9b3a48a1b5aeb35bf1c2e0bc990b1bdbccd189c98",
+        "same_as_r6b_build": true,
+        "same_as_review": true
+      },
+      {
+        "source": "tools/art/valdora_fabrica01/geometry.py",
+        "sha256": "dff4afaec25038fe1120f0572917166615a858b8cb0b272932061f7575859ea6",
+        "same_as_r6b_build": true,
+        "same_as_review": true
+      },
+      {
+        "source": "tools/art/valdora_fabrica01/polish.py",
+        "sha256": "1d837fb59ae78ed62d556b4282acbb701179d82ffbae074e001d137363f2a102",
+        "same_as_r6b_build": true,
+        "same_as_review": true
+      }
+    ]
+  },
+  "independent_import_attempts": {
+    "status": "INCOMPLETE_INFRASTRUCTURE",
+    "completed_assets": 1,
+    "checks_completed": 20,
+    "external_signal_9_before_checks": 8,
+    "oom_cause_proven": false,
+    "local_retries": "STOPPED_BY_INTEGRATOR; final CI will run all nine serially",
+    "assets": [
+      {
+        "asset": "fabrica01_cold_chisel.glb",
+        "sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d",
+        "status": "INTERRUPTED_EXTERNALLY_SIGNAL_9",
+        "checks": 0,
+        "stages": [
+          {
+            "name": "import",
+            "exit_code": -9,
+            "checks_reached": 0
+          }
+        ],
+        "asset_unchanged": true,
+        "sources_unchanged": true,
+        "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_cold_chisel/summary.json"
+      },
+      {
+        "asset": "fabrica01_cross_peen_hammer.glb",
+        "sha256": "26d96c31b1dd0b49193bc9c8f5a9acfdecc3c21e855edc572c9c793c17012253",
+        "status": "INTERRUPTED_EXTERNALLY_SIGNAL_9",
+        "checks": 0,
+        "stages": [
+          {
+            "name": "import",
+            "exit_code": -9,
+            "checks_reached": 0
+          }
+        ],
+        "asset_unchanged": true,
+        "sources_unchanged": true,
+        "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_cross_peen_hammer/summary.json"
+      },
+      {
+        "asset": "fabrica01_double_bellows.glb",
+        "sha256": "548111668549746c11caa5e5da7d20c22f9393d009666e239439b06212944a78",
+        "status": "INTERRUPTED_EXTERNALLY_SIGNAL_9",
+        "checks": 0,
+        "stages": [
+          {
+            "name": "import",
+            "exit_code": -9,
+            "checks_reached": 0
+          }
+        ],
+        "asset_unchanged": true,
+        "sources_unchanged": true,
+        "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_double_bellows/summary.json"
+      },
+      {
+        "asset": "fabrica01_hearth_poker.glb",
+        "sha256": "af3d12cc7187332133686af37d9ce7a153a49d534eecdc8a04e78dfdac245f8f",
+        "status": "INTERRUPTED_EXTERNALLY_SIGNAL_9",
+        "checks": 0,
+        "stages": [
+          {
+            "name": "import",
+            "exit_code": -9,
+            "checks_reached": 0
+          }
+        ],
+        "asset_unchanged": true,
+        "sources_unchanged": true,
+        "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_hearth_poker/summary.json"
+      },
+      {
+        "asset": "fabrica01_iron_file.glb",
+        "sha256": "a6c218f28a808f424ab81caa2216c829455b4d9ab91e886069e6869fcbfb83cc",
+        "status": "INTERRUPTED_EXTERNALLY_SIGNAL_9",
+        "checks": 0,
+        "stages": [
+          {
+            "name": "import",
+            "exit_code": -9,
+            "checks_reached": 0
+          }
+        ],
+        "asset_unchanged": true,
+        "sources_unchanged": true,
+        "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_iron_file/summary.json"
+      },
+      {
+        "asset": "fabrica01_long_tongs.glb",
+        "sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45",
+        "status": "INTERRUPTED_EXTERNALLY_SIGNAL_9",
+        "checks": 0,
+        "stages": [
+          {
+            "name": "import",
+            "exit_code": -9,
+            "checks_reached": 0
+          }
+        ],
+        "asset_unchanged": true,
+        "sources_unchanged": true,
+        "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_long_tongs/summary.json"
+      },
+      {
+        "asset": "fabrica01_round_punch.glb",
+        "sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0",
+        "status": "INTERRUPTED_EXTERNALLY_SIGNAL_9",
+        "checks": 0,
+        "stages": [
+          {
+            "name": "import",
+            "exit_code": -9,
+            "checks_reached": 0
+          }
+        ],
+        "asset_unchanged": true,
+        "sources_unchanged": true,
+        "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_round_punch/summary.json"
+      },
+      {
+        "asset": "fabrica01_wooden_mallet.glb",
+        "sha256": "b9a40f2043e4f6e1b323bc6f816388892499f31f1977fce5d6113309509babc1",
+        "status": "INTERRUPTED_EXTERNALLY_SIGNAL_9",
+        "checks": 0,
+        "stages": [
+          {
+            "name": "import",
+            "exit_code": -9,
+            "checks_reached": 0
+          }
+        ],
+        "asset_unchanged": true,
+        "sources_unchanged": true,
+        "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_wooden_mallet/summary.json"
+      },
+      {
+        "asset": "fabrica01_work_knife.glb",
+        "sha256": "b613a9e2b6c5d07a4a9261abeaf661cca73ffa07091df78e1b80f88045ff8984",
+        "status": "PASS",
+        "checks": 20,
+        "stages": [
+          {
+            "name": "import",
+            "exit_code": 0,
+            "checks_reached": 20
+          },
+          {
+            "name": "engine",
+            "exit_code": 0,
+            "checks_reached": 20
+          }
+        ],
+        "asset_unchanged": true,
+        "sources_unchanged": true,
+        "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_work_knife/summary.json"
+      }
+    ]
+  },
+  "acceptance": {
+    "surface_correction_targeted_review": "PASS",
+    "new_full_gpu_render": "NOT_EVALUATED_BY_THIS_REVIEW",
+    "new_individual_import_set": "PENDING_CI",
+    "historical_visual_gameplay_android_release": "NOT_GRANTED"
+  },
+  "evidence": {
+    "artifacts/technical_art/orientation_fix_independent.py": {
+      "sha256": "6b7be2c988a7cd530d06103b2b18f1e5775a69722012c96c3cfc33f7a341d54a",
+      "bytes": 8631
+    },
+    "artifacts/technical_art/orientation_fix_independent.json": {
+      "sha256": "ae4a4b4a15906dd025c487d21b20643d559427eee7a19469175e1d1336a7b54a",
+      "bytes": 9086
+    },
+    "artifacts/technical_art/orientation_fix_independent.log": {
+      "sha256": "2130378b91319eaac8c35e6bd000c65764161a5602710848f82c467d4d9cae53",
+      "bytes": 352
+    },
+    "artifacts/technical_art/orientation_fix_source_alignment.json": {
+      "sha256": "91076422f5a0e312403a34689aa87b462b8ce9ecea5f8c86b6c3d16ca938880d",
+      "bytes": 705
+    },
+    "artifacts/technical_art/ci_rafter_blend_comparison.json": {
+      "sha256": "0de5c97f8ef17a8bf541d8ef9774f4504ef66b81ce31088a653495d5bdd6d8e7",
+      "bytes": 4948
+    },
+    "artifacts/technical_art/ci_rafter_winding_witness.json": {
+      "sha256": "937969ec43d3e807a36ff1e9a441b06f1c628344e90c27649193c3113ad12283",
+      "bytes": 2558
+    },
+    "artifacts/technical_art/fabrica_ci_semantic_comparison.json": {
+      "sha256": "b3ea73ca874b4ef8db80f9a1d778d4e32625827e86df59c7d441bb704bbb2a5a",
+      "bytes": 130593
+    },
+    "artifacts/technical_art/fabrica01_r6b_individual_gates/aggregate.json": {
+      "sha256": "fef0f23cb8f4165a6a0e34c7921931d47565682831e205b29830fb5eb9586c87",
+      "bytes": 18212
+    }
+  }
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "object": "fabrica01_tiled_roof",
+    "authored": {
+      "faces": 7720,
+      "up": 2695,
+      "down": 0,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 32340,
+      "up_projected_area": 122.42495498661543,
+      "down_projected_area": 1.6328637042533918
+    },
+    "welded": {
+      "faces": 7720,
+      "up": 2695,
+      "down": 0,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 29384,
+      "up_projected_area": 122.42495498661543,
+      "down_projected_area": 1.6328637042533918
+    },
+    "recalculated": {
+      "faces": 7720,
+      "up": 1629,
+      "down": 1066,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 29384,
+      "up_projected_area": 71.70390555085363,
+      "down_projected_area": 52.35391156684431
+    },
+    "flipped_from_authored": 3192,
+    "triangulated": {
+      "faces": 16900,
+      "up": 3258,
+      "down": 2132,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 29384,
+      "up_projected_area": 71.7039038362549,
+      "down_projected_area": 52.353913496392245
+    }
+  },
+  {
+    "object": "fabrica01_roof_edges",
+    "authored": {
+      "faces": 322,
+      "up": 92,
+      "down": 0,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 1288,
+      "up_projected_area": 3.083333347404455,
+      "down_projected_area": 0.0
+    },
+    "welded": {
+      "faces": 322,
+      "up": 92,
+      "down": 0,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 1222,
+      "up_projected_area": 3.083333347404455,
+      "down_projected_area": 0.0
+    },
+    "recalculated": {
+      "faces": 322,
+      "up": 51,
+      "down": 41,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 1222,
+      "up_projected_area": 1.7037159148606853,
+      "down_projected_area": 1.3796174216075399
+    },
+    "flipped_from_authored": 124,
+    "triangulated": {
+      "faces": 644,
+      "up": 102,
+      "down": 82,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 1222,
+      "up_projected_area": 1.703715922543432,
+      "down_projected_area": 1.379617394328239
+    }
+  },
+  {
+    "object": "fabrica01_roof_rafters",
+    "authored": {
+      "faces": 702,
+      "up": 195,
+      "down": 195,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 2592,
+      "up_projected_area": 16.737664241031613,
+      "down_projected_area": 16.737664858765967
+    },
+    "welded": {
+      "faces": 702,
+      "up": 195,
+      "down": 195,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 2532,
+      "up_projected_area": 16.737664241031613,
+      "down_projected_area": 16.737664858765967
+    },
+    "recalculated": {
+      "faces": 702,
+      "up": 210,
+      "down": 180,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 2532,
+      "up_projected_area": 20.05322052887742,
+      "down_projected_area": 13.42210896141721
+    },
+    "flipped_from_authored": 270,
+    "triangulated": {
+      "faces": 1188,
+      "up": 349,
+      "down": 279,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 2532,
+      "up_projected_area": 20.053225721907594,
+      "down_projected_area": 13.422110821962583
+    }
+  },
+  {
+    "object": "fabrica01_raised_smoke_vent",
+    "authored": {
+      "faces": 792,
+      "up": 276,
+      "down": 0,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 3312,
+      "up_projected_area": 12.16304689911666,
+      "down_projected_area": 0.05149676618515321
+    },
+    "welded": {
+      "faces": 792,
+      "up": 276,
+      "down": 0,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 3140,
+      "up_projected_area": 12.16304689911666,
+      "down_projected_area": 0.05149676618515321
+    },
+    "recalculated": {
+      "faces": 792,
+      "up": 159,
+      "down": 117,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 3140,
+      "up_projected_area": 6.9105516399068065,
+      "down_projected_area": 5.303992219630366
+    },
+    "flipped_from_authored": 345,
+    "triangulated": {
+      "faces": 1728,
+      "up": 318,
+      "down": 234,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 3140,
+      "up_projected_area": 6.910551736706468,
+      "down_projected_area": 5.303991899509358
+    }
+  },
+  {
+    "object": "fabrica01_vent_caps",
+    "authored": {
+      "faces": 182,
+      "up": 63,
+      "down": 63,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 672,
+      "up_projected_area": 0.913131841984913,
+      "down_projected_area": 0.9131314375850995
+    },
+    "welded": {
+      "faces": 182,
+      "up": 63,
+      "down": 63,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 652,
+      "up_projected_area": 0.913131841984913,
+      "down_projected_area": 0.9131314375850995
+    },
+    "recalculated": {
+      "faces": 182,
+      "up": 67,
+      "down": 59,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 652,
+      "up_projected_area": 1.3488383479460129,
+      "down_projected_area": 0.4774249769424645
+    },
+    "flipped_from_authored": 92,
+    "triangulated": {
+      "faces": 308,
+      "up": 100,
+      "down": 96,
+      "inconsistent_manifold_edges": 0,
+      "boundary_edges": 652,
+      "up_projected_area": 1.3488381118934911,
+      "down_projected_area": 0.4774248122986399
+    }
+  }
+]

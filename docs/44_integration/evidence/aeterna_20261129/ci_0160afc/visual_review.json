@@ -1,0 +1,16 @@
+{
+  "source_commit": "0160afcb77e1f4e0c851fe5800a69d464da4c580",
+  "run_id": 46276064038,
+  "reviewer": "Lead integrator; actual PNG visual inspection",
+  "automated_render_gate": "PASS_SHADER_AND_PIXEL_FUNCTION_ONLY",
+  "visual_result": "FAIL_ROOF_VISIBILITY",
+  "observed": [
+    "Missing roof surfaces in actual Godot Compatibility dry frame; Blender three-quarter roof appears closed.",
+    "Clipped light-facing plaster reduces visible material detail."
+  ],
+  "file": "fabrica-gate/compatibility_dry.png",
+  "image_sha256": "d8e3ddef7bf5f59b9d5a8baf550df232fa1c41878538aa8b1d6d64c01cf2b15f",
+  "asset_sha256": "3b84a1b61fee7a4f2a9e5f9d9867ca2faac334ec3b721b435efd59aeb2e587e2",
+  "scope": "Not Android, not an AAA or full asset acceptance. Diagnosis and correction are required before selecting the final supplied export.",
+  "image_drive_url": "https://drive.google.com/file/d/1Hulm3_inmz9lJUxUToJjn6rZeO0Kj2lV/view"
+}

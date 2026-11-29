@@ -1,0 +1,2712 @@
+{
+  "schema": "imperathen-fabrica01-production-1",
+  "asset_id": "valdora_fabrica_01",
+  "revision": 2,
+  "reconstruction_run": "r5_after_environment_reset",
+  "blender_version": "4.3.2",
+  "source_sha256": {
+    "tools/art/valdora_fabrica01/build.py": "df969d2e907aa1b9e271d3d8364ddfa0d5fa6e1e048e5235953952970bfcfe04",
+    "tools/art/valdora_fabrica01/geometry.py": "1a1cfef3f983275023a5d22746b046c844405b3a061398f1059456c76ed57857",
+    "tools/art/valdora_fabrica01/materials.py": "1361d992626e8bae4114bf2b3ea49ade55b71b0e022383c44e6a5b4bee64ebc4",
+    "tools/art/valdora_fabrica01/polish.py": "75a27debd4263da4a1b1367d3ddee6f4cfc219855884a35e2d9f2fdb9177fce1",
+    "tools/art/valdora_fabrica01/detail_review.py": "83ddd10c166f754b88f30180e0a440cb6b079c21d5ebf4f9aaae80ba3e9318e2",
+    "tools/art/valdora_taberna01/materials.py": "34a929acf32b47e4ce75d0e1c390675abada3934cfe706207198ea84aebb334f",
+    "tools/art/valdora_taberna01/build.py": "f33fa6b684b1c74b5a806b742c7d4d484eff6d08c71bad0931b88254396cfa76",
+    "art/architecture/valdora_family/family_kit.py": "072736cf78e219527be62149b0bca7aeaec9b537b8183b750e26f5e7667d0861",
+    "art/architecture/valdora_family/family_forge.py": "b0863065abc2890cb39dfe20c39800900c850391ee17a8b0c8edc5ca4bd4b353"
+  },
+  "geometry": {
+    "building_id": "valdora_fabrica_01",
+    "floor_plan_m": [
+      8.8,
+      8.4
+    ],
+    "wall_thickness_m": 0.3,
+    "eave_height_m": 3.12,
+    "ridge_height_m": 4.5,
+    "clear_doors_m": {
+      "front": 1.8,
+      "rear": 1.6
+    },
+    "central_aisle_min_design_width_m": 1.8,
+    "roof": "separate tegula/imbrices assemblies with open raised smoke vent",
+    "assemblies": 80,
+    "reusable_tool_assets": 8,
+    "moving_components": [
+      "fabrica01_bellows_0_hinge",
+      "fabrica01_bellows_0_leather",
+      "fabrica01_bellows_1_hinge",
+      "fabrica01_bellows_1_leather"
+    ],
+    "geometry_repairs": [
+      {
+        "object": "fabrica01_tiled_roof",
+        "degenerate_faces_removed": 0,
+        "cap_uv_triangles_reprojected": 2920
+      },
+      {
+        "object": "fabrica01_raised_smoke_vent",
+        "degenerate_faces_removed": 0,
+        "cap_uv_triangles_reprojected": 288
+      },
+      {
+        "object": "fabrica01_hearth_and_hood",
+        "degenerate_faces_removed": 0,
+        "cap_uv_triangles_reprojected": 32
+      },
+      {
+        "object": "fabrica01_charcoal_bin",
+        "degenerate_faces_removed": 0,
+        "cap_uv_triangles_reprojected": 576
+      },
+      {
+        "object": "fabrica01_oil_lamp_0",
+        "degenerate_faces_removed": 0,
+        "cap_uv_triangles_reprojected": 48
+      },
+      {
+        "object": "fabrica01_oil_lamp_1",
+        "degenerate_faces_removed": 0,
+        "cap_uv_triangles_reprojected": 48
+      },
+      {
+        "object": "fabrica01_workshop_jug_0",
+        "degenerate_faces_removed": 0,
+        "cap_uv_triangles_reprojected": 48
+      },
+      {
+        "object": "fabrica01_workshop_jug_1",
+        "degenerate_faces_removed": 0,
+        "cap_uv_triangles_reprojected": 48
+      },
+      {
+        "object": "fabrica01_workshop_jug_2",
+        "degenerate_faces_removed": 0,
+        "cap_uv_triangles_reprojected": 48
+      },
+      {
+        "object": "fabrica01_workshop_jug_3",
+        "degenerate_faces_removed": 0,
+        "cap_uv_triangles_reprojected": 48
+      }
+    ],
+    "existing_world_replaced": false,
+    "historical_acceptance": "REQUIRES_SPECIALIST_REVIEW",
+    "original_geometry_sources": [
+      "family_kit.Mesh/chamfer_box/beam/lathe",
+      "family_kit.roof_slope/ridge_line",
+      "family_forge.Forge.hearth"
+    ],
+    "authored_here": "building layout, openings, furniture, independent tools, bellows mechanism, storage and placement"
+  },
+  "materials": [
+    {
+      "id": "fabrica01_plaster",
+      "resolution": 1024,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.09991709190807911,
+        "roughness_min": 0.8100190448760987,
+        "roughness_max": 0.9708354156311556,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 0.6771625583625759
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/plaster_albedo.png",
+          "sha256": "e59428cf58322344437b2625a037421c93e0caf70bdaf2b8e90e5ff187f75c9c"
+        },
+        "normal": {
+          "file": "textures/plaster_normal.png",
+          "sha256": "922c45f3cf08854807f13b27d99c2b91018cd00724daebba0e4c3bd207f6762c"
+        },
+        "orm": {
+          "file": "textures/plaster_orm.png",
+          "sha256": "de0efb83b9d57a075ea27a12887eaf8af687592f3458ad3936fd92fb32ec90a6"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_plaster_aged",
+      "resolution": 512,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.09394248568667879,
+        "roughness_min": 0.8500010204315186,
+        "roughness_max": 1.0,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 0.6910679895687575
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/plaster_aged_albedo.png",
+          "sha256": "5fe3d06333303f79d597b5ea1b7e93c5d56b36acac7d0ba7fa9145231dc34063"
+        },
+        "normal": {
+          "file": "textures/plaster_aged_normal.png",
+          "sha256": "59d5c0384f83d6976c5f60ad8a1580a337641a15b4563d004155557e33b5b6eb"
+        },
+        "orm": {
+          "file": "textures/plaster_aged_orm.png",
+          "sha256": "805ae3eb18a83f3af287dfc0d7e5837103022d50291c5801e782d114e72975b6"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_stone",
+      "resolution": 1024,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.16019171332744442,
+        "roughness_min": 0.8600153374671936,
+        "roughness_max": 1.0,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 0.6780409719589101
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/stone_albedo.png",
+          "sha256": "548499debc379cc806c84be9ed6d2a292e377382571c21b65bcad004f8bb03f3"
+        },
+        "normal": {
+          "file": "textures/stone_normal.png",
+          "sha256": "7f1b9dceb11c3abc85006316d89768c1d528765f2b73fd2b20292e4e848556fa"
+        },
+        "orm": {
+          "file": "textures/stone_orm.png",
+          "sha256": "c496274ad411e5885b81d6e87733975d6c095f424f3f6494dd4ae93052d0da3e"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_stone_damp",
+      "resolution": 512,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.16069952838482712,
+        "roughness_min": 0.7800330400466919,
+        "roughness_max": 0.9410495556637084,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 0.683703188539633
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/stone_damp_albedo.png",
+          "sha256": "c9e165ce72d661c7834b2671a6df14c5b8f4ae64b3011fe14ca2a62082725c49"
+        },
+        "normal": {
+          "file": "textures/stone_damp_normal.png",
+          "sha256": "d82549c1c5f013133e2e2c09513f9f806211475d35e7edb8cea94e4757384f31"
+        },
+        "orm": {
+          "file": "textures/stone_damp_orm.png",
+          "sha256": "d549143333b842ac510b3d548424ae9d2009002f0c39ad058027c304420a97b6"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_mortar",
+      "resolution": 512,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.15835203835557848,
+        "roughness_min": 0.9000019955635071,
+        "roughness_max": 1.0,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 0.6716995263443162
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/mortar_albedo.png",
+          "sha256": "39c867bcc03a0dce833d69c0e0e092b1c72f9be45617ff2cba7dc7396a1c94e7"
+        },
+        "normal": {
+          "file": "textures/mortar_normal.png",
+          "sha256": "e4cd2d3b27bc55c1bb2b5532ed1fad2ddc528f5b816760ec36be127d605c94b2"
+        },
+        "orm": {
+          "file": "textures/mortar_orm.png",
+          "sha256": "a7fd13d09ae65ab6763f9990ce276d3940b089eefaa509e832a685840bd85e87"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_oak",
+      "resolution": 1024,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.1722079417497567,
+        "roughness_min": 0.7251478207111358,
+        "roughness_max": 0.9044087275147131,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 0.8800000000016271
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/oak_albedo.png",
+          "sha256": "def597604037b10e39a6e7c05ec60e0c1638b90dcdf31b0d611ae13718619368"
+        },
+        "normal": {
+          "file": "textures/oak_normal.png",
+          "sha256": "a79d5613a4cdabe269b973a47669f4c1b70831adf1a8767cc943050c6ebc8c0f"
+        },
+        "orm": {
+          "file": "textures/oak_orm.png",
+          "sha256": "a61cc20e1f6ee4c18447a4cae10239b6e5612e74c748936404ee4984fbdfd06d"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_endgrain",
+      "resolution": 512,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.16758825929703228,
+        "roughness_min": 0.7850200312311597,
+        "roughness_max": 0.9641695879799669,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 0.8800000029285748
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/endgrain_albedo.png",
+          "sha256": "16cfdfbfacf965db78d1c1e099f11a671d69a258d99dae7db2b61219f98c1ed6"
+        },
+        "normal": {
+          "file": "textures/endgrain_normal.png",
+          "sha256": "2c1fdbc13c2085bf639b829c9a5054db919a3d3174ed9dee3aeac60bc9f09fa2"
+        },
+        "orm": {
+          "file": "textures/endgrain_orm.png",
+          "sha256": "1a7a38b46632d3e85d48e30452aadb92649ce86d1fa6234b59f507d6af07cbbe"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_tile",
+      "resolution": 1024,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.1414395426983131,
+        "roughness_min": 0.7700634479522706,
+        "roughness_max": 0.930062829491755,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 0.7072217847871206
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/tile_albedo.png",
+          "sha256": "0f03da6e36442053d17c52fb565296e94639daf59e3508c5adb39b1294cb1b39"
+        },
+        "normal": {
+          "file": "textures/tile_normal.png",
+          "sha256": "2a1a15c93e0eef837553a5c2c46b9fae57e61d8dfaad7d5df3ce82595f0093bf"
+        },
+        "orm": {
+          "file": "textures/tile_orm.png",
+          "sha256": "327292f0f4162b1c48ca4596e0889087df4d8d23cd764057dd260acbe05e14de"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_tile_old",
+      "resolution": 512,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.13740267779691412,
+        "roughness_min": 0.840028908252716,
+        "roughness_max": 1.0,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 0.7008492542532834
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/tile_old_albedo.png",
+          "sha256": "f3af305471e87d6b88246fd4d1d4ff91b48ea3893e5d48c4317f49d715128e9b"
+        },
+        "normal": {
+          "file": "textures/tile_old_normal.png",
+          "sha256": "523372ac8a0a76e8d9a0fd3722a4d12dc8a2e142f47ff9a292439e66d5709947"
+        },
+        "orm": {
+          "file": "textures/tile_old_orm.png",
+          "sha256": "436834fa82e9278e421e03106e432eff268c9bde2429729a71b0a6dc98c79e9f"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_iron",
+      "resolution": 512,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.1286025845842727,
+        "roughness_min": 0.400000532123338,
+        "roughness_max": 0.7899999713897705,
+        "metallic_min": 0.27519999999999994,
+        "metallic_max": 0.86,
+        "ao_min": 0.86
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/iron_albedo.png",
+          "sha256": "6e0d057dee235b86000ee7c4cfdf3ffb04538994ded9ac582e442c3f932a2244"
+        },
+        "normal": {
+          "file": "textures/iron_normal.png",
+          "sha256": "75d24f50e1d441fce5c557cd32a19cf9288202fead284dc0f57378132a9bbb8c"
+        },
+        "orm": {
+          "file": "textures/iron_orm.png",
+          "sha256": "3b9aecdc02017534736a2e3bbca2c099072a84fdc1fe34a69201d75ff1870ed2"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_bronze",
+      "resolution": 512,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.14326638137174466,
+        "roughness_min": 0.4599999991998652,
+        "roughness_max": 0.8499999737739563,
+        "metallic_min": 0.24959999999999996,
+        "metallic_max": 0.78,
+        "ao_min": 0.86
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/bronze_albedo.png",
+          "sha256": "a50fa6d7b2d28f134217c9f16a7c72602f096ff7b1b99faf170a67b8a400f81e"
+        },
+        "normal": {
+          "file": "textures/bronze_normal.png",
+          "sha256": "c296f2625ba7cb661fd61b9720c252e0178ce3989feedd08129d3e6936b4e034"
+        },
+        "orm": {
+          "file": "textures/bronze_orm.png",
+          "sha256": "0089ea2ea0853be682e40aec57889fa170027467747819cb12d34a1a04c28fbf"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_clay",
+      "resolution": 512,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.11122772378233725,
+        "roughness_min": 0.6584217222058215,
+        "roughness_max": 0.9003115599229932,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 0.8201001074738157
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/clay_albedo.png",
+          "sha256": "5ca4904b9ec94eb8e9d9b7894cfe09b6ab2f37dc191ea4a0237b67d4c4499ec4"
+        },
+        "normal": {
+          "file": "textures/clay_normal.png",
+          "sha256": "8093d4d3740c604c6d79c124d8e52084aa81867c83aeb738fe704efad104008c"
+        },
+        "orm": {
+          "file": "textures/clay_orm.png",
+          "sha256": "2a475a5b182d8e9d07c3f3127b6ce9ff5e773ac4685ddf03a3ae9f8e94d4c8c2"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_leather",
+      "resolution": 1024,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.06484377345548124,
+        "roughness_min": 0.8100000023841858,
+        "roughness_max": 0.8100000023841858,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 1.0
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/leather_albedo.png",
+          "sha256": "8bc91bc1d9976bb2ecdbe2aeb4aadb960984f609da7242bb166bfdbb2ba3b302"
+        },
+        "normal": {
+          "file": "textures/leather_normal.png",
+          "sha256": "ce9380acc809e7695546d1ec06b89f2ca959605d0d5074288953b1cf7f550f63"
+        },
+        "orm": {
+          "file": "textures/leather_orm.png",
+          "sha256": "ebed51da0daa61b25c733adcf1503e9dcd36249648e28592932ab3e68633ba24"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_coal",
+      "resolution": 512,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.08588126479323012,
+        "roughness_min": 0.9399999976158142,
+        "roughness_max": 0.9399999976158142,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 1.0
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/coal_albedo.png",
+          "sha256": "690958097606b778297982f336a742d1bacd3ce81e0caec40ff846a92a57c174"
+        },
+        "normal": {
+          "file": "textures/coal_normal.png",
+          "sha256": "ce075d1cd64610e21c74131933d6615f9f00c332dedd87d23f213165ce25e913"
+        },
+        "orm": {
+          "file": "textures/coal_orm.png",
+          "sha256": "5d3e74c2ac827351278265e62ce7b6c7435472b066bcb5a15445bdba3b8ba65e"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_linen",
+      "resolution": 512,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.1190915210764003,
+        "roughness_min": 0.9100019359588623,
+        "roughness_max": 0.969983822107315,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 0.8399999737739563
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/linen_albedo.png",
+          "sha256": "56eee85b35991027671d15693e682fa2477dbbbd36acbbbd5e195f1e266c1745"
+        },
+        "normal": {
+          "file": "textures/linen_normal.png",
+          "sha256": "f4c969674020276dd299d1c4dbef8c5a568456c3d42b6b8ee8a6862072ae1f6b"
+        },
+        "orm": {
+          "file": "textures/linen_orm.png",
+          "sha256": "377b95764ebbf749dcc0bfac484ffe1f99b409d155a37c183dcb7d87e541f975"
+        }
+      },
+      "water_model": null
+    },
+    {
+      "id": "fabrica01_water",
+      "resolution": 512,
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "occlusion": "surface approximation, not geometric AO; no albedo AO multiplication",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "metrics": {
+        "albedo_variation": 0.08925777194111013,
+        "roughness_min": 0.15000000596046448,
+        "roughness_max": 0.15000000596046448,
+        "metallic_min": 0.0,
+        "metallic_max": 0.0,
+        "ao_min": 1.0
+      },
+      "files": {
+        "albedo": {
+          "file": "textures/water_albedo.png",
+          "sha256": "95465612112946d03e53951f7e5dc09d54135de2cebd9444f607e2eff6627420"
+        },
+        "normal": {
+          "file": "textures/water_normal.png",
+          "sha256": "aea4bd46d71304307d655dff58e3ef5c8a98a3feaccafd9ccd76021c0b25326e"
+        },
+        "orm": {
+          "file": "textures/water_orm.png",
+          "sha256": "1b01dedfb1a51c20dd44705e374839678e34296d9c5b0ba35c67ae849eb008e3"
+        }
+      },
+      "water_model": "opaque surface approximation"
+    },
+    {
+      "id": "fabrica01_oak_contact_wear",
+      "derived_from": "fabrica01_oak",
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "linear_color_multiplier": [
+        1.35,
+        1.35,
+        1.35
+      ],
+      "normal_and_orm": "unchanged existing source textures",
+      "files": {
+        "albedo": {
+          "file": "textures/oak_contact_wear_albedo.png",
+          "sha256": "8b1015330922f694c46b9a550a929380b3293477ee7af6fd5394db6423b6238e"
+        }
+      }
+    },
+    {
+      "id": "fabrica01_cool_ash",
+      "derived_from": "fabrica01_mortar",
+      "method": "original_procedural_photogrammetry_inspired_not_scanned",
+      "license": "Original IMPERATHEN authoring; project owner rights",
+      "albedo_space": "sRGB",
+      "data_space": "linear",
+      "orm_channels": [
+        "AO",
+        "roughness",
+        "metallic"
+      ],
+      "linear_color_multiplier": [
+        1.65,
+        1.75,
+        1.91
+      ],
+      "normal_and_orm": "unchanged existing source textures",
+      "files": {
+        "albedo": {
+          "file": "textures/cool_ash_albedo.png",
+          "sha256": "5e9dc9bd6d9a8e275f68ce4b1e6dde31f2cd38b82c07973457d2953f128895ce"
+        }
+      }
+    }
+  ],
+  "authoring_tests": {
+    "tests": 24,
+    "failures": 0,
+    "records": [
+      {
+        "id": "no_duplicate_asset_ids",
+        "passed": true
+      },
+      {
+        "id": "separate_interactive_tools",
+        "passed": true
+      },
+      {
+        "id": "fabrica01_cross_peen_hammer_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_cross_peen_hammer_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "fabrica01_wooden_mallet_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_wooden_mallet_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "fabrica01_long_tongs_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_long_tongs_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 3
+      },
+      {
+        "id": "fabrica01_cold_chisel_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_cold_chisel_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "fabrica01_round_punch_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_round_punch_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "fabrica01_iron_file_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_iron_file_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "fabrica01_hearth_poker_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_hearth_poker_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "fabrica01_work_knife_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_work_knife_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "finite_geometry_and_tangents",
+        "passed": true,
+        "bad_tangents": [],
+        "nonfinite": []
+      },
+      {
+        "id": "floor_layers_do_not_z_fight",
+        "passed": true,
+        "foundation_top_m": -0.06999999284744263,
+        "mortar_top_m": -0.034999996423721313,
+        "paving_top_design_m": 0.0
+      },
+      {
+        "id": "two_real_bellows_shape_keys",
+        "passed": true
+      },
+      {
+        "id": "bellows_deformation_measured",
+        "passed": true,
+        "maximum_displacement_m": {
+          "fabrica01_bellows_0_leather": 0.25244269426043064,
+          "fabrica01_bellows_1_leather": 0.25244269426043064
+        }
+      },
+      {
+        "id": "bellows_cycle_returns_to_start",
+        "passed": true,
+        "closing_error_m": {
+          "fabrica01_bellows_0_leather": 0.0,
+          "fabrica01_bellows_1_leather": 0.0
+        }
+      },
+      {
+        "id": "bellows_no_keyframe_overshoot",
+        "passed": true,
+        "sampled_frames": 49
+      }
+    ],
+    "collision_acceptance": "SEPARATE_REAL_CHARACTERCORE_GATE_REQUIRED"
+  },
+  "polish": {
+    "revision": 2,
+    "reconstruction_run": "r5_after_lost_uncommitted_r4",
+    "method": "original_procedural_linear_vertex_masks_and_separate_working_props",
+    "not_photogrammetry": true,
+    "coplanar_decal_planes": false,
+    "masks": [
+      {
+        "mesh": "fabrica01_working_floor",
+        "color_attribute": "FabricaWeather",
+        "corners": 24612,
+        "minimum": 0.7988405173050626,
+        "maximum": 1.0,
+        "domain": "CORNER",
+        "encoding": "linear"
+      },
+      {
+        "mesh": "fabrica01_front",
+        "color_attribute": "FabricaWeather",
+        "corners": 3789,
+        "minimum": 0.7547264932189078,
+        "maximum": 0.9992530290816564,
+        "domain": "CORNER",
+        "encoding": "linear"
+      },
+      {
+        "mesh": "fabrica01_front_socle",
+        "color_attribute": "FabricaWeather",
+        "corners": 4752,
+        "minimum": 0.6548609363185153,
+        "maximum": 0.8524287349780599,
+        "domain": "CORNER",
+        "encoding": "linear"
+      },
+      {
+        "mesh": "fabrica01_back",
+        "color_attribute": "FabricaWeather",
+        "corners": 3690,
+        "minimum": 0.6784971773558448,
+        "maximum": 0.9983224737287352,
+        "domain": "CORNER",
+        "encoding": "linear"
+      },
+      {
+        "mesh": "fabrica01_back_socle",
+        "color_attribute": "FabricaWeather",
+        "corners": 4752,
+        "minimum": 0.6417302901815948,
+        "maximum": 0.8515713511201908,
+        "domain": "CORNER",
+        "encoding": "linear"
+      },
+      {
+        "mesh": "fabrica01_left",
+        "color_attribute": "FabricaWeather",
+        "corners": 2949,
+        "minimum": 0.7514401444121797,
+        "maximum": 0.9994068387423866,
+        "domain": "CORNER",
+        "encoding": "linear"
+      },
+      {
+        "mesh": "fabrica01_left_socle",
+        "color_attribute": "FabricaWeather",
+        "corners": 5280,
+        "minimum": 0.6541419418798986,
+        "maximum": 0.8524990240719297,
+        "domain": "CORNER",
+        "encoding": "linear"
+      },
+      {
+        "mesh": "fabrica01_right",
+        "color_attribute": "FabricaWeather",
+        "corners": 2949,
+        "minimum": 0.7551655761972047,
+        "maximum": 0.9998967526876524,
+        "domain": "CORNER",
+        "encoding": "linear"
+      },
+      {
+        "mesh": "fabrica01_right_socle",
+        "color_attribute": "FabricaWeather",
+        "corners": 5280,
+        "minimum": 0.6534460145843936,
+        "maximum": 0.8526240208219561,
+        "domain": "CORNER",
+        "encoding": "linear"
+      },
+      {
+        "mesh": "fabrica01_hearth_and_hood",
+        "color_attribute": "FabricaWeather",
+        "corners": 8682,
+        "minimum": 0.5578243976500034,
+        "maximum": 0.933835817696069,
+        "domain": "CORNER",
+        "encoding": "linear"
+      },
+      {
+        "mesh": "fabrica01_workbench",
+        "color_attribute": "FabricaWeather",
+        "corners": 1644,
+        "minimum": 0.6502794866692462,
+        "maximum": 0.9307407407407406,
+        "domain": "CORNER",
+        "encoding": "linear"
+      }
+    ],
+    "required_vertex_color_meshes": [
+      "fabrica01_working_floor",
+      "fabrica01_front",
+      "fabrica01_front_socle",
+      "fabrica01_back",
+      "fabrica01_back_socle",
+      "fabrica01_left",
+      "fabrica01_left_socle",
+      "fabrica01_right",
+      "fabrica01_right_socle",
+      "fabrica01_hearth_and_hood",
+      "fabrica01_workbench"
+    ],
+    "workbench_grain": {
+      "mesh": "fabrica01_workbench",
+      "correction": "swap_UV_U_V_to_match_existing_oak_U_fibers",
+      "measured_groups": {
+        "vertical_legs": {
+          "tested_corners": 96,
+          "minimum_axis_alignment": 1.0
+        },
+        "long_table_planks": {
+          "tested_corners": 18,
+          "minimum_axis_alignment": 1.0
+        },
+        "long_brace": {
+          "tested_corners": 48,
+          "minimum_axis_alignment": 1.0
+        }
+      }
+    },
+    "new_separate_meshes": [
+      "fabrica01_workpiece_0",
+      "fabrica01_workpiece_1",
+      "fabrica01_workpiece_2",
+      "fabrica01_offcut_tray",
+      "fabrica01_metal_offcuts",
+      "fabrica01_coal_fragments",
+      "fabrica01_ash_fragments"
+    ],
+    "materials": [
+      {
+        "id": "fabrica01_oak_contact_wear",
+        "derived_from": "fabrica01_oak",
+        "method": "original_procedural_photogrammetry_inspired_not_scanned",
+        "license": "Original IMPERATHEN authoring; project owner rights",
+        "albedo_space": "sRGB",
+        "data_space": "linear",
+        "orm_channels": [
+          "AO",
+          "roughness",
+          "metallic"
+        ],
+        "linear_color_multiplier": [
+          1.35,
+          1.35,
+          1.35
+        ],
+        "normal_and_orm": "unchanged existing source textures",
+        "files": {
+          "albedo": {
+            "file": "textures/oak_contact_wear_albedo.png",
+            "sha256": "8b1015330922f694c46b9a550a929380b3293477ee7af6fd5394db6423b6238e"
+          }
+        }
+      },
+      {
+        "id": "fabrica01_cool_ash",
+        "derived_from": "fabrica01_mortar",
+        "method": "original_procedural_photogrammetry_inspired_not_scanned",
+        "license": "Original IMPERATHEN authoring; project owner rights",
+        "albedo_space": "sRGB",
+        "data_space": "linear",
+        "orm_channels": [
+          "AO",
+          "roughness",
+          "metallic"
+        ],
+        "linear_color_multiplier": [
+          1.65,
+          1.75,
+          1.91
+        ],
+        "normal_and_orm": "unchanged existing source textures",
+        "files": {
+          "albedo": {
+            "file": "textures/cool_ash_albedo.png",
+            "sha256": "5e9dc9bd6d9a8e275f68ce4b1e6dde31f2cd38b82c07973457d2953f128895ce"
+          }
+        }
+      }
+    ],
+    "routes_and_equipment_frames": "unchanged; new real engine gate required"
+  },
+  "exported_vertex_colors": [
+    {
+      "mesh": "fabrica01_working_floor",
+      "attribute": "COLOR_0",
+      "vertices": 10854,
+      "minimum": 0.7988405227661133,
+      "maximum": 1.0,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_front",
+      "attribute": "COLOR_0",
+      "vertices": 1491,
+      "minimum": 0.7547264695167542,
+      "maximum": 0.9992530345916748,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_front_socle",
+      "attribute": "COLOR_0",
+      "vertices": 3456,
+      "minimum": 0.6548609137535095,
+      "maximum": 0.8524287343025208,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_back",
+      "attribute": "COLOR_0",
+      "vertices": 1470,
+      "minimum": 0.6784971952438354,
+      "maximum": 0.9983224868774414,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_back_socle",
+      "attribute": "COLOR_0",
+      "vertices": 3456,
+      "minimum": 0.6417303085327148,
+      "maximum": 0.8515713214874268,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_left",
+      "attribute": "COLOR_0",
+      "vertices": 1161,
+      "minimum": 0.751440167427063,
+      "maximum": 0.9994068145751953,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_left_socle",
+      "attribute": "COLOR_0",
+      "vertices": 3840,
+      "minimum": 0.6541419625282288,
+      "maximum": 0.8524990081787109,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_right",
+      "attribute": "COLOR_0",
+      "vertices": 1161,
+      "minimum": 0.7551655769348145,
+      "maximum": 0.999896764755249,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_right_socle",
+      "attribute": "COLOR_0",
+      "vertices": 3840,
+      "minimum": 0.6534460186958313,
+      "maximum": 0.8526239991188049,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_hearth_and_hood",
+      "attribute": "COLOR_0",
+      "vertices": 5925,
+      "minimum": 0.5578243732452393,
+      "maximum": 0.9338358044624329,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_workbench",
+      "attribute": "COLOR_0",
+      "vertices": 1050,
+      "minimum": 0.6502794623374939,
+      "maximum": 0.9307407140731812,
+      "encoding": "linear"
+    }
+  ],
+  "final_export": {
+    "path": "valdora_fabrica_01.glb",
+    "sha256": "3b84a1b61fee7a4f2a9e5f9d9867ca2faac334ec3b721b435efd59aeb2e587e2",
+    "size_bytes": 23721684,
+    "meshes": 80,
+    "primitives": 111,
+    "vertices_sum": 115883,
+    "triangles": 63302,
+    "materials": 24,
+    "pbr_materials": 24,
+    "textures": 72,
+    "images": [
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 349668
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 150424
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 224275
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 347675
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 142718
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 178469
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1165685
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 437016
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 383107
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1157826
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 452102
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 702049
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1314524
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 665392
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 364872
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 351146
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 150822
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 128678
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 181330
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 195755
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 207979
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1107671
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 426413
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 552136
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 349021
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 151232
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 196378
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 188492
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 245487
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 134253
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 350032
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 137197
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 61953
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 572592
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 538663
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 192541
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 414482
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 230956
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 162650
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 26723
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 2004
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 72413
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 198886
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 389264
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 68265
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 236655
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 227665
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 182635
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 207673
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 302513
+      }
+    ],
+    "skins": 0,
+    "animations": 0,
+    "nodes": 133,
+    "scenes": 1,
+    "primitives_with_normals": 111,
+    "primitives_with_uv0": 111,
+    "primitives_with_tangents": 111,
+    "self_contained": true,
+    "external_uris": [],
+    "local_bounds_min": [
+      -4.778718948364258,
+      -0.4099999964237213,
+      -4.824999809265137
+    ],
+    "local_bounds_max": [
+      4.778804779052734,
+      4.846423149108887,
+      4.824999809265137
+    ],
+    "static_binary_gate": true,
+    "character_rig_gate": false
+  },
+  "reusable_tools": [
+    {
+      "path": "fabrica01_cross_peen_hammer.glb",
+      "sha256": "b1f742bc8668a97c8a267d7957d226f514403a783c503d5965017b06218c73cc",
+      "size_bytes": 2948768,
+      "meshes": 1,
+      "primitives": 2,
+      "vertices_sum": 288,
+      "triangles": 132,
+      "materials": 2,
+      "pbr_materials": 2,
+      "textures": 6,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1314524
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 665392
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 364872
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 2,
+      "primitives_with_uv0": 2,
+      "primitives_with_tangents": 2,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.17499999701976776,
+        -0.16999998688697815,
+        -0.03750000149011612
+      ],
+      "local_bounds_max": [
+        0.11999999731779099,
+        0.3174999952316284,
+        0.03750000149011612
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_wooden_mallet.glb",
+      "sha256": "e10b41a521fce117274c99e9a1f66c578fa5713906ed7680949ced3b7e6487a7",
+      "size_bytes": 2357324,
+      "meshes": 1,
+      "primitives": 1,
+      "vertices_sum": 192,
+      "triangles": 88,
+      "materials": 1,
+      "pbr_materials": 1,
+      "textures": 3,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1314524
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 665392
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 364872
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 1,
+      "primitives_with_uv0": 1,
+      "primitives_with_tangents": 1,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.11999999731779099,
+        -0.16999998688697815,
+        -0.03750000149011612
+      ],
+      "local_bounds_max": [
+        0.11999999731779099,
+        0.3174999952316284,
+        0.03750000149011612
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_long_tongs.glb",
+      "sha256": "c62c340caf0d66c19fb9c57cec0c333616ffa8aeeb4a616012f1757d53d94216",
+      "size_bytes": 624240,
+      "meshes": 3,
+      "primitives": 3,
+      "vertices_sum": 672,
+      "triangles": 308,
+      "materials": 1,
+      "pbr_materials": 1,
+      "textures": 3,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 7,
+      "scenes": 1,
+      "primitives_with_normals": 3,
+      "primitives_with_uv0": 3,
+      "primitives_with_tangents": 3,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.05796738341450691,
+        -0.19038456678390503,
+        -0.01850000023841858
+      ],
+      "local_bounds_max": [
+        0.05796738341450691,
+        0.3723529577255249,
+        0.01850000023841858
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_cold_chisel.glb",
+      "sha256": "980f01655c57f4d8b55b0e94acfd8bbe856db84ed9f8ff91dea3f5abe2c913d2",
+      "size_bytes": 597600,
+      "meshes": 1,
+      "primitives": 1,
+      "vertices_sum": 192,
+      "triangles": 88,
+      "materials": 1,
+      "pbr_materials": 1,
+      "textures": 3,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 1,
+      "primitives_with_uv0": 1,
+      "primitives_with_tangents": 1,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.024000000208616257,
+        -0.07000000774860382,
+        -0.013500000350177288
+      ],
+      "local_bounds_max": [
+        0.024000000208616257,
+        0.27300000190734863,
+        0.013500000350177288
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_round_punch.glb",
+      "sha256": "4b53a7ec7cebd185704d3d560c454607612f93ea529ddf75c643572baa745f15",
+      "size_bytes": 597600,
+      "meshes": 1,
+      "primitives": 1,
+      "vertices_sum": 192,
+      "triangles": 88,
+      "materials": 1,
+      "pbr_materials": 1,
+      "textures": 3,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 1,
+      "primitives_with_uv0": 1,
+      "primitives_with_tangents": 1,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.024000000208616257,
+        -0.07000000774860382,
+        -0.013500000350177288
+      ],
+      "local_bounds_max": [
+        0.024000000208616257,
+        0.27300000190734863,
+        0.013500000350177288
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_iron_file.glb",
+      "sha256": "c1635e4f4ff82af8c90781b817a94f271bcef00e53a5b53bd640d3076b1434c3",
+      "size_bytes": 3026692,
+      "meshes": 1,
+      "primitives": 2,
+      "vertices_sum": 1824,
+      "triangles": 836,
+      "materials": 2,
+      "pbr_materials": 2,
+      "textures": 6,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1314524
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 665392
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 364872
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 2,
+      "primitives_with_uv0": 2,
+      "primitives_with_tangents": 2,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.019999999552965164,
+        -0.12999999523162842,
+        -0.019999999552965164
+      ],
+      "local_bounds_max": [
+        0.019999999552965164,
+        0.33000001311302185,
+        0.019999999552965164
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_hearth_poker.glb",
+      "sha256": "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e",
+      "size_bytes": 2948748,
+      "meshes": 1,
+      "primitives": 2,
+      "vertices_sum": 288,
+      "triangles": 132,
+      "materials": 2,
+      "pbr_materials": 2,
+      "textures": 6,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1314524
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 665392
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 364872
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 2,
+      "primitives_with_uv0": 2,
+      "primitives_with_tangents": 2,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.017000000923871994,
+        -0.14000000059604645,
+        -0.017000000923871994
+      ],
+      "local_bounds_max": [
+        0.06801806390285492,
+        0.7446643114089966,
+        0.017000000923871994
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_work_knife.glb",
+      "sha256": "7da8ae76ee5eff4ade66fcce2c1c51de44338853ff1a4415e0487b1e346ba211",
+      "size_bytes": 2940204,
+      "meshes": 1,
+      "primitives": 2,
+      "vertices_sum": 120,
+      "triangles": 56,
+      "materials": 2,
+      "pbr_materials": 2,
+      "textures": 6,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1314524
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 665392
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 364872
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 2,
+      "primitives_with_uv0": 2,
+      "primitives_with_tangents": 2,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.02199999988079071,
+        -0.09000000357627869,
+        -0.013500000350177288
+      ],
+      "local_bounds_max": [
+        0.02199999988079071,
+        0.30000001192092896,
+        0.013500000350177288
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    }
+  ],
+  "animated_bellows": {
+    "path": "fabrica01_double_bellows.glb",
+    "sha256": "ae8dda56a94c5e9ec758fa3fba5c8e579af31dace5e5199edc992ca60e73558d",
+    "size_bytes": 4302336,
+    "meshes": 8,
+    "primitives": 8,
+    "vertices_sum": 1320,
+    "triangles": 744,
+    "materials": 3,
+    "pbr_materials": 3,
+    "textures": 9,
+    "images": [
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1314524
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 665392
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 364872
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 572592
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 538663
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 192541
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 188492
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 245487
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 134253
+      }
+    ],
+    "skins": 0,
+    "animations": 1,
+    "nodes": 13,
+    "scenes": 1,
+    "primitives_with_normals": 8,
+    "primitives_with_uv0": 8,
+    "primitives_with_tangents": 8,
+    "self_contained": true,
+    "external_uris": [],
+    "local_bounds_min": [
+      -0.5537886023521423,
+      -0.03500000014901161,
+      -0.7806842923164368
+    ],
+    "local_bounds_max": [
+      0.5537886023521423,
+      0.8579061627388,
+      1.350000023841858
+    ],
+    "static_binary_gate": true,
+    "character_rig_gate": false,
+    "named_markers": [
+      "Handle_Grip",
+      "Secondary_Grip"
+    ],
+    "animation_channels": 4,
+    "animation_paths": [
+      "rotation",
+      "weights"
+    ]
+  },
+  "review_renders": [
+    {
+      "stage": "textured",
+      "view": "front",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_front.png",
+      "sha256": "4ab4e2845672c29defbc60d6311ebf97e3127e80bbc537ad2cd3d16d21efc021",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": []
+    },
+    {
+      "stage": "textured",
+      "view": "rear",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_rear.png",
+      "sha256": "cad24c018fa6b4e41d7fc11cbe1c8dd2f9d5db10dc3635e6c3800b3389b70564",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": []
+    },
+    {
+      "stage": "textured",
+      "view": "side",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_side.png",
+      "sha256": "8e589f4d24aeae6b53d0b6244267f0b5d7f410ad249430d75fe619d64516aa28",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": []
+    },
+    {
+      "stage": "textured",
+      "view": "three_quarter",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_three_quarter.png",
+      "sha256": "5e666b781b2c731ae2fea6c3335ac5101521c039f48d94ab6001d79c0dc3d80c",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": []
+    },
+    {
+      "stage": "textured",
+      "view": "cutaway",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_cutaway.png",
+      "sha256": "27133178a3193c1ead7b3c735eab2516ab9b01ca3dfe24a2126ad3c03e1f7e74",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": [
+        "fabrica01_front",
+        "fabrica01_front_socle",
+        "fabrica01_front_frames",
+        "fabrica01_front_gable",
+        "fabrica01_door_front_left_leaf",
+        "fabrica01_door_front_right_leaf",
+        "fabrica01_tiled_roof",
+        "fabrica01_roof_edges",
+        "fabrica01_roof_rafters",
+        "fabrica01_raised_smoke_vent",
+        "fabrica01_vent_caps"
+      ]
+    },
+    {
+      "stage": "textured",
+      "view": "rear_cutaway",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_rear_cutaway.png",
+      "sha256": "c20118a0f8c1fc1444ca5f50c279f41e4c4290200033d84d2f66613532dd4c6e",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": [
+        "fabrica01_back",
+        "fabrica01_back_socle",
+        "fabrica01_back_frames",
+        "fabrica01_rear_gable",
+        "fabrica01_door_rear_leaf",
+        "fabrica01_tiled_roof",
+        "fabrica01_roof_edges",
+        "fabrica01_roof_rafters",
+        "fabrica01_raised_smoke_vent",
+        "fabrica01_vent_caps"
+      ]
+    },
+    {
+      "stage": "hot_work_detail",
+      "view": "hot_work_detail",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_hot_work_detail.png",
+      "sha256": "17117a4adede21df89da62c03be15a6f6dea51cc29a96a43be4102332000a314",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "focus_meshes": [
+        "fabrica01_hearth_and_hood",
+        "fabrica01_hearth_charcoal",
+        "fabrica01_bellows_stand",
+        "fabrica01_bellows_0_base",
+        "fabrica01_bellows_0_top",
+        "fabrica01_bellows_0_leather",
+        "fabrica01_bellows_1_base",
+        "fabrica01_bellows_1_top",
+        "fabrica01_bellows_1_leather",
+        "fabrica01_bellows_tuyeres",
+        "fabrica01_anvil_stump",
+        "fabrica01_anvil_block",
+        "fabrica01_coal_fragments",
+        "fabrica01_ash_fragments"
+      ],
+      "context_copies_cropped": [
+        "fabrica01_working_floor",
+        "fabrica01_back",
+        "fabrica01_back_socle"
+      ],
+      "production_geometry_modified": false,
+      "framing": {
+        "focus_bounds_m": [
+          [
+            -3.6952662467956543,
+            -0.6083017587661743,
+            -0.03459298238158226
+          ],
+          [
+            -1.6400001049041748,
+            3.069999933242798,
+            2.5
+          ]
+        ],
+        "projected_occupancy_fraction": [
+          0.413326668053981,
+          0.9433961107080389
+        ],
+        "camera_location_blender_m": [
+          1.5546610355377197,
+          -4.764586925506592,
+          4.387881755828857
+        ],
+        "camera_target_blender_m": [
+          -2.523136854171753,
+          1.1482205390930176,
+          0.9217534065246582
+        ],
+        "focus_distance_m": 7.975197271963156
+      }
+    },
+    {
+      "stage": "workbench_detail",
+      "view": "workbench_detail",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_workbench_detail.png",
+      "sha256": "49cd5e2d06ec2d9e86451ee5f9b67477c43a1a3b8be06cbd85a9d59ea29c0ba7",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "focus_meshes": [
+        "fabrica01_workbench",
+        "fabrica01_tool_rack",
+        "fabrica01_workshop_jug_3",
+        "fabrica01_folded_linen",
+        "fabrica01_nails_and_fittings",
+        "fabrica01_workpiece_0",
+        "fabrica01_workpiece_1",
+        "fabrica01_workpiece_2",
+        "fabrica01_cross_peen_hammer_body",
+        "fabrica01_wooden_mallet_body",
+        "fabrica01_long_tongs_body",
+        "fabrica01_long_tongs_left_arm",
+        "fabrica01_long_tongs_right_arm",
+        "fabrica01_cold_chisel_body",
+        "fabrica01_round_punch_body",
+        "fabrica01_iron_file_body",
+        "fabrica01_work_knife_body"
+      ],
+      "context_copies_cropped": [],
+      "production_geometry_modified": false,
+      "framing": {
+        "focus_bounds_m": [
+          [
+            3.134000062942505,
+            -1.440000057220459,
+            2.9802322387695312e-08
+          ],
+          [
+            4.170000076293945,
+            1.0399999618530273,
+            1.940000057220459
+          ]
+        ],
+        "projected_occupancy_fraction": [
+          0.7491755352925464,
+          0.9433960139511441
+        ],
+        "camera_location_blender_m": [
+          -0.5863256454467773,
+          -2.1533403396606445,
+          2.8635456562042236
+        ],
+        "camera_target_blender_m": [
+          3.619292736053467,
+          -0.26081228256225586,
+          0.8448488116264343
+        ],
+        "focus_distance_m": 5.034285203749929
+      }
+    }
+  ],
+  "blend_sha256": "5946c0283028744fdf7a5b920c251bc4ecb2b5f616ae933656eb986da845c846",
+  "scope": "New standalone workshop family; existing placed village buildings unchanged",
+  "provenance": "Original IMPERATHEN procedural authoring and existing project-owned geometry helpers; no external scan, generation, upload or purchased asset",
+  "acceptance": {
+    "historical": "REVIEW_REQUIRED",
+    "geometry": "PASS",
+    "uv_tangents": "PASS",
+    "pbr_channels": "PASS",
+    "individual_tool_export": "PASS",
+    "bellows_deformation": "PASS",
+    "linear_vertex_color_export": "PASS",
+    "workbench_grain_direction": "PASS",
+    "godot": "SEPARATE_GATE_REQUIRED",
+    "android": "NOT_TESTED",
+    "visual": "NOT_ACCEPTED",
+    "gameplay_inventory_reservations": "NOT_INTEGRATED",
+    "lod": "NOT_YET_AUTHORED"
+  }
+}

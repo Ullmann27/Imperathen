@@ -1,4 +1,20 @@
 # DEV_LOG – Asset First
+## 29.11.2026 – Ursachenbehebung der Dachdarstellung nach echtem Engine-Render
+
+Ausgangspunkt `0160afcb77e1f4e0c851fe5800a69d464da4c580`, CI46276064038. Alle automatischen Schritte dieses Laufs bestanden; der Lead-Integrator erkannte im tatsächlich angesehenen Godot-Bild trotzdem fehlende Dachflächen und ausgefressene helle Flächen. Dieser Widerspruch wurde untersucht und als negativer Referenzfall erhalten, nicht als visuelle Freigabe ausgegeben.
+
+- Die pauschale BMesh-Normalenneuberechnung drehte 3.192 authored Dachpolygone um. 2.132 stark nach innen gerichtete Dreiecke im alten GLB werden durch die neue Artefaktprüfung tatsächlich zurückgewiesen. Der Fehler liegt bereits in Blender vor, nicht erst im Export.
+- `surface_orientation.py` bestimmt Nachbarschaft ohne Produktionsvertices zu verschweißen. Nur eindeutig geschlossene Komponenten erhalten korrigierte Außenorientierung. Offene Flächen und sinnvolle UV-Nähte bleiben erhalten. Neun echte Blender-Regressionsfälle bestehen. Eine begrenzte Reparatur der übernommenen Herd-Polflächen ist gesondert protokolliert.
+- Unabhängige Gegenprobe am alten CI-Sparrenmesh: 609 gerichtete Kantenkonflikte auf 0 reduziert; Vertex-/Face-/Kantenmenge, Materialien, UV-Ecken, zweite UV-Ebene, Corner-Farben und Marker erhalten. Originaldatei unverändert; erneuter Aufruf ändert nichts mehr.
+- Der Ziegelgenerator setzt eine Unterlage voraus. Diese fehlte im neuen Gebäude und wurde als echte geschlossene 26-mm-Bretter mit 2-mm-Fugen ergänzt. Vier tatsächliche Unterseitenstrahlen und die freie Rauchöffnung bestehen. Kein Abschalten der Rückseitenverwerfung als Geometriebehelf.
+- Vollständige Fabrica-Revision3/r6b: 67.267 Dreiecke, 82 Meshes, 113 Surfaces, 24 Materialien, 72 Dateien einschließlich acht neutraler Cycles-Ansichten. 29 Authoring- und 10 Artefaktprüfungen bestanden. GLB 6f8b924a9814571f87da5fa6a3c71729fdd5d5a49083256c8685eb9a00282b0f; BLEND 862f4cc6a5544fadac20357c4a83873e68c6c840b50b21a03c6666694a1659c3.
+- Neue native Godot-Gegenproben prüfen falsche Außenorientierung, gerichtete Kanten, Unterseitenkontakte, Rauchöffnung, technische Bildüberbelichtung, Material-Culling-Verträge und Float64→Vector3-Überlauf. 26 Prüfungen bestanden. Der neue tatsächliche GPU-Lauf bleibt bis zu seinem Abschluss separat offen.
+- Quellaudit des Gesamtdiffs: 40 Dateien, 0 Fehler, 300 ausdrücklich ungelöste Referenzen. Architekturindex weiterhin 276 Runtime-Skripte und aktuell. Der Audit ersetzt keine Engineausführung.
+- C7-/CI3b84-Exporte sind als Produktionskandidaten zurückgezogen, ihre Originalbytes/Fehlerbilder/Tests bleiben erhalten. Alle 209 Mitglieder des CI-Artefakts wurden CRC-/bytegeprüft, in drei vollständige Pakete verteilt und in Drive gesichert; keines davon ist eine visuell abgenommene Schmiede.
+- Ein r6-Render endete extern mit 137 und acht lokale Einzelimporte extern mit 9, bevor Assetchecks liefen. Ursache nicht gesichert; keine behaupteten Assetfehler oder Erfolge. Die vollständige Wiederholung wird im vorhandenen sequenziellen CI-Gate ausgeführt.
+
+Die aktualisierte gemeinsame Quelle erhält denselben isolierten Entwicklungsbranch. Neue Gameplay-Signale, Autoloads, Weltgebäudeänderungen oder zweite Spielautoritäten sind nicht Teil dieses Fixes. Der lokale r6b-Gate bestätigt anschließend 558/558 echte Engineprüfungen auf dem exakt benannten GLB; finale native Suite 26/26. Der GPU-/Innenbildbeleg und die exakten CI-Lieferdateien folgen im SESSION_HANDOFF und Freigaberegister.
+
 ## 29.11.2026 – Fabrica Revision 2, realer Farbimport und wiederhergestellter Workspace
 
 Ausgangsrevision dieses Folgeschritts: `e8384c73bbe09852608955e43937baae44efbcff` auf `feature/aeterna-production-foundation-20261129`, Draft-PR #221. Die Build-Umgebung wurde nach tatsächlichem Reset aus dem gesicherten Commit wiederhergestellt. Der separate Checkpoint `12c7c34a7a18d3624970f8a7142f4031f42fb1af` bewahrt den rekonstruierten Zwischenstand; damalige offene Befunde bleiben dokumentiert.

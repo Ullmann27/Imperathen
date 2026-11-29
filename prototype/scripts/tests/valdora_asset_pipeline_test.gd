@@ -4,6 +4,7 @@ extends SceneTree
 ## Headless resource/physics checks never claim GPU, visuals or Android approval.
 const ActorScene: PackedScene = preload("res://scenes/character_core/imperathen_character.tscn")
 const VertexColorPolicy: Script = preload("res://scripts/visuals/gltf_vertex_colors.gd")
+const ReviewChecks: Script = preload("res://scripts/tests/asset_review_checks.gd")
 const EXPECTED_TRIANGLES: int = 75818
 const EXPECTED_MESHES: int = 116
 const EXPECTED_SURFACES: int = 146
@@ -115,6 +116,10 @@ func _load_contract() -> bool:
 		if not entry is String or (entry as String).is_empty() or unique_names.has(entry):
 			return false
 		unique_names[entry] = true
+	var review_validation: Dictionary = ReviewChecks.validate_contract(_contract)
+	if not bool(review_validation["passed"]):
+		printerr("Invalid authored surface review contract: ", review_validation["errors"])
+		return false
 	return true
 
 func _check(condition: bool, label: String) -> bool:
@@ -203,6 +208,8 @@ func _inspect_and_collide(model: Node3D) -> void:
 			continue
 		var body: StaticBody3D = StaticBody3D.new()
 		body.name = "Solid_" + instance.name
+		body.set_meta("source_mesh", String(instance.name))
+		shape.backface_collision = false
 		body.collision_layer = 1
 		body.collision_mask = 0
 		var collider: CollisionShape3D = CollisionShape3D.new()
@@ -332,10 +339,20 @@ func _run() -> void:
 		_finish()
 		return
 	_stage.add_child(model)
+	var orientation: Dictionary = ReviewChecks.inspect_scene(model, _contract)
+	_report["surface_orientation"] = orientation
+	if not _check(bool(orientation["passed"]), "Declared authored exterior and shared-edge winding survive actual import"):
+		_finish()
+		return
 	_inspect_and_collide(model)
 	_ground()
 	_shader_resource_check()
 	await _frames(6)
+	var roof_rays: Dictionary = ReviewChecks.inspect_roof_space(_stage.get_world_3d().direct_space_state, _contract)
+	_report["roof_rays"] = roof_rays
+	if not _check(bool(roof_rays["passed"]), "Authored underside and smoke-opening rays agree with actual one-sided collision"):
+		_finish()
+		return
 	if _family == "generic":
 		_report["character_routes"] = "NOT_APPLICABLE_GENERIC_IMPORT_GATE"
 		_finish()

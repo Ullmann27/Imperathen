@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "checks": 26,
+  "record": {
+    "name": "native_review_checks",
+    "command": [
+      "/usr/local/bin/godot",
+      "--headless",
+      "--path",
+      "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/engine_qa/roof_diagnostic/native_complete_final/project",
+      "--script",
+      "res://scripts/tests/asset_review_checks_test.gd",
+      "--",
+      "--output",
+      "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/engine_qa/roof_diagnostic/native_complete_final/report.json",
+      "--negative-asset",
+      "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/ci_46276064038/fabrica/valdora_fabrica_01.glb",
+      "--negative-contract",
+      "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/engine_qa/roof_diagnostic/old_ci_review_contract.json",
+      "--negative-image",
+      "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/ci_46276064038/fabrica-gate/compatibility_dry.png"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "elapsed_seconds": 1.027,
+    "log": "native_review_checks.log",
+    "warnings": []
+  },
+  "sources_sha256": {
+    "scripts/tests/asset_review_checks.gd": "975023137a4de7019f243aacb7d81bcc4c0df843a90648e2570e4d0545fc4052",
+    "scripts/tests/asset_review_checks_test.gd": "7dc9f7af12ca8ce101938399679c9449e3fe60b308c95c7bd0a2b0acdcc09507",
+    "scripts/tests/asset_render_materials.gd": "5db58484f34e00d65f5e592296dd52cfa40d5d5abf302a1b79a2f36a9f703fba",
+    "shaders/valdora_prop_mobile.gdshader": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346"
+  },
+  "negative_inputs_sha256": {
+    "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/ci_46276064038/fabrica/valdora_fabrica_01.glb": "3b84a1b61fee7a4f2a9e5f9d9867ca2faac334ec3b721b435efd59aeb2e587e2",
+    "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/engine_qa/roof_diagnostic/old_ci_review_contract.json": "f59905091eac71712ff7a0446a7ad9dae0f51af301cf4ff96536ff2733c43643",
+    "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/ci_46276064038/fabrica-gate/compatibility_dry.png": "d8e3ddef7bf5f59b9d5a8baf550df232fa1c41878538aa8b1d6d64c01cf2b15f"
+  },
+  "all_inputs_unchanged": true,
+  "gpu_render": "NOT_PERFORMED",
+  "visual_acceptance": "NOT_GRANTED"
+}

@@ -44,6 +44,9 @@ jobs:
             /prototype/scripts/domain/melee/melee_core.gd
             /prototype/assets/characters/frontier_legionary_0.glb
             /prototype/scripts/tests/gltf_vertex_colors_test.gd
+            /prototype/scripts/tests/asset_review_checks.gd
+            /prototype/scripts/tests/asset_review_checks_test.gd
+            /prototype/scripts/tests/asset_render_materials.gd
             /prototype/scripts/tests/valdora_asset_pipeline_test.gd
             /prototype/scripts/tests/valdora_asset_render_test.gd
             /prototype/shaders/valdora_prop_mobile.gdshader
@@ -58,7 +61,7 @@ jobs:
           git rev-parse HEAD > artifacts/aeterna-production/source.txt
           git hash-object prototype/assets/characters/frontier_legionary_0.glb > artifacts/aeterna-production/public-fixture-blob.txt
           test "$(cat artifacts/aeterna-production/public-fixture-blob.txt)" = a40e2a1e710dfb809fbecb48b77c640dcdfec6e7
-          git ls-tree -r HEAD tools/art tools/integration art/architecture/valdora_family/family_kit.py art/architecture/valdora_family/family_forge.py tools/check_prototype.py tools/motion_quality_gate.py prototype/scripts/character_core prototype/scripts/visuals/gltf_vertex_colors.gd prototype/import/gltf_vertex_color_post_import.gd prototype/scripts/tests/gltf_vertex_colors_test.gd prototype/scripts/tests/valdora_asset_pipeline_test.gd prototype/scripts/tests/valdora_asset_render_test.gd prototype/shaders/valdora_prop_mobile.gdshader > artifacts/aeterna-production/source-blobs.txt
+          git ls-tree -r HEAD tools/art tools/integration art/architecture/valdora_family/family_kit.py art/architecture/valdora_family/family_forge.py tools/check_prototype.py tools/motion_quality_gate.py prototype/scripts/character_core prototype/scripts/visuals/gltf_vertex_colors.gd prototype/import/gltf_vertex_color_post_import.gd prototype/scripts/tests/gltf_vertex_colors_test.gd prototype/scripts/tests/valdora_asset_pipeline_test.gd prototype/scripts/tests/valdora_asset_render_test.gd prototype/scripts/tests/asset_review_checks.gd prototype/scripts/tests/asset_review_checks_test.gd prototype/scripts/tests/asset_render_materials.gd prototype/shaders/valdora_prop_mobile.gdshader > artifacts/aeterna-production/source-blobs.txt
 
       - name: Install official Godot and Blender after checksum verification
         shell: bash
@@ -201,6 +204,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/art/valdora_taberna01/run_vertex_color_gate.py --godot "$GODOT_BIN" --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/vertex-color-gate" 2>&1 | tee artifacts/aeterna-production/vertex-color-runner.log
+          python3 tools/art/valdora_taberna01/run_review_checks_gate.py --godot "$GODOT_BIN" --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/review-checks-gate" 2>&1 | tee artifacts/aeterna-production/review-checks-runner.log
 
       - name: Verify exact source delivery using isolated Git and ZIP fixtures
         shell: bash
@@ -236,6 +240,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          blender --background --factory-startup --python-exit-code 1 --python tools/art/valdora_fabrica01/test_surface_orientation.py 2>&1 | tee artifacts/aeterna-production/fabrica-surface-tests.log
           blender --background --factory-startup --python-exit-code 1 --python tools/art/valdora_fabrica01/build.py -- --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica" --views front,rear,side,three_quarter,cutaway,rear_cutaway --samples 48 --threads 4 2>&1 | tee artifacts/aeterna-production/fabrica-build.log
           python3 tools/art/valdora_fabrica01/test_outputs.py --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica" 2>&1 | tee artifacts/aeterna-production/fabrica-artifact-tests.log
           xvfb-run -a -s '-screen 0 1280x960x24 -nolisten tcp' python3 tools/art/valdora_taberna01/run_engine_gate.py --godot "$GODOT_BIN" --asset "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica/valdora_fabrica_01.glb" --family building --contract "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica/engine_contract.json" --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica-gate" --render 2>&1 | tee artifacts/aeterna-production/fabrica-engine-runner.log
@@ -314,6 +319,8 @@ jobs:
             artifacts/aeterna-production/source-audit/
             artifacts/aeterna-production/vertex-color-gate/*.json
             artifacts/aeterna-production/vertex-color-gate/*.log
+            artifacts/aeterna-production/review-checks-gate/*.json
+            artifacts/aeterna-production/review-checks-gate/*.log
             artifacts/aeterna-production/taberna/
             artifacts/aeterna-production/taberna-interior/
             artifacts/aeterna-production/taberna-gate/*.json

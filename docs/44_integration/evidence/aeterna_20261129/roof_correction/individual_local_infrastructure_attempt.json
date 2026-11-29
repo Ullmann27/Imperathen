@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "asset_count": 9,
+  "passed_count": 1,
+  "checks": 20,
+  "passed": false,
+  "concurrent_runner_limit": 2,
+  "runner_sha256": "01816114e62b8ea5d694104d1c26ce680b07cab75118e422eaba9bee57afa9a7",
+  "runner_unchanged": true,
+  "assets": [
+    {
+      "asset": "fabrica01_cold_chisel.glb",
+      "sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d",
+      "asset_unchanged": true,
+      "exit_code": 1,
+      "passed": false,
+      "checks": 0,
+      "failures": [],
+      "sources_unchanged": true,
+      "engine_version": "4.7.2.stable.official.ed1daf0bf",
+      "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_cold_chisel/summary.json",
+      "log": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_cold_chisel/launcher.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/tools/art/valdora_taberna01/run_engine_gate.py",
+        "--godot",
+        "/usr/local/bin/godot",
+        "--asset",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/fabrica01_r6b/reusable_assets/fabrica01_cold_chisel.glb",
+        "--family",
+        "generic",
+        "--output",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_cold_chisel",
+        "--timeout",
+        "120"
+      ]
+    },
+    {
+      "asset": "fabrica01_cross_peen_hammer.glb",
+      "sha256": "26d96c31b1dd0b49193bc9c8f5a9acfdecc3c21e855edc572c9c793c17012253",
+      "asset_unchanged": true,
+      "exit_code": 1,
+      "passed": false,
+      "checks": 0,
+      "failures": [],
+      "sources_unchanged": true,
+      "engine_version": "4.7.2.stable.official.ed1daf0bf",
+      "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_cross_peen_hammer/summary.json",
+      "log": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_cross_peen_hammer/launcher.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/tools/art/valdora_taberna01/run_engine_gate.py",
+        "--godot",
+        "/usr/local/bin/godot",
+        "--asset",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/fabrica01_r6b/reusable_assets/fabrica01_cross_peen_hammer.glb",
+        "--family",
+        "generic",
+        "--output",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_cross_peen_hammer",
+        "--timeout",
+        "120"
+      ]
+    },
+    {
+      "asset": "fabrica01_double_bellows.glb",
+      "sha256": "548111668549746c11caa5e5da7d20c22f9393d009666e239439b06212944a78",
+      "asset_unchanged": true,
+      "exit_code": 1,
+      "passed": false,
+      "checks": 0,
+      "failures": [],
+      "sources_unchanged": true,
+      "engine_version": "4.7.2.stable.official.ed1daf0bf",
+      "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_double_bellows/summary.json",
+      "log": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_double_bellows/launcher.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/tools/art/valdora_taberna01/run_engine_gate.py",
+        "--godot",
+        "/usr/local/bin/godot",
+        "--asset",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/fabrica01_r6b/reusable_assets/fabrica01_double_bellows.glb",
+        "--family",
+        "generic",
+        "--output",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_double_bellows",
+        "--timeout",
+        "120"
+      ]
+    },
+    {
+      "asset": "fabrica01_hearth_poker.glb",
+      "sha256": "af3d12cc7187332133686af37d9ce7a153a49d534eecdc8a04e78dfdac245f8f",
+      "asset_unchanged": true,
+      "exit_code": 1,
+      "passed": false,
+      "checks": 0,
+      "failures": [],
+      "sources_unchanged": true,
+      "engine_version": "4.7.2.stable.official.ed1daf0bf",
+      "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_hearth_poker/summary.json",
+      "log": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_hearth_poker/launcher.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/tools/art/valdora_taberna01/run_engine_gate.py",
+        "--godot",
+        "/usr/local/bin/godot",
+        "--asset",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/fabrica01_r6b/reusable_assets/fabrica01_hearth_poker.glb",
+        "--family",
+        "generic",
+        "--output",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_hearth_poker",
+        "--timeout",
+        "120"
+      ]
+    },
+    {
+      "asset": "fabrica01_iron_file.glb",
+      "sha256": "a6c218f28a808f424ab81caa2216c829455b4d9ab91e886069e6869fcbfb83cc",
+      "asset_unchanged": true,
+      "exit_code": 1,
+      "passed": false,
+      "checks": 0,
+      "failures": [],
+      "sources_unchanged": true,
+      "engine_version": "4.7.2.stable.official.ed1daf0bf",
+      "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_iron_file/summary.json",
+      "log": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_iron_file/launcher.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/tools/art/valdora_taberna01/run_engine_gate.py",
+        "--godot",
+        "/usr/local/bin/godot",
+        "--asset",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/fabrica01_r6b/reusable_assets/fabrica01_iron_file.glb",
+        "--family",
+        "generic",
+        "--output",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_iron_file",
+        "--timeout",
+        "120"
+      ]
+    },
+    {
+      "asset": "fabrica01_long_tongs.glb",
+      "sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45",
+      "asset_unchanged": true,
+      "exit_code": 1,
+      "passed": false,
+      "checks": 0,
+      "failures": [],
+      "sources_unchanged": true,
+      "engine_version": "4.7.2.stable.official.ed1daf0bf",
+      "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_long_tongs/summary.json",
+      "log": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_long_tongs/launcher.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/tools/art/valdora_taberna01/run_engine_gate.py",
+        "--godot",
+        "/usr/local/bin/godot",
+        "--asset",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/fabrica01_r6b/reusable_assets/fabrica01_long_tongs.glb",
+        "--family",
+        "generic",
+        "--output",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_long_tongs",
+        "--timeout",
+        "120"
+      ]
+    },
+    {
+      "asset": "fabrica01_round_punch.glb",
+      "sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0",
+      "asset_unchanged": true,
+      "exit_code": 1,
+      "passed": false,
+      "checks": 0,
+      "failures": [],
+      "sources_unchanged": true,
+      "engine_version": "4.7.2.stable.official.ed1daf0bf",
+      "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_round_punch/summary.json",
+      "log": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_round_punch/launcher.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/tools/art/valdora_taberna01/run_engine_gate.py",
+        "--godot",
+        "/usr/local/bin/godot",
+        "--asset",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/fabrica01_r6b/reusable_assets/fabrica01_round_punch.glb",
+        "--family",
+        "generic",
+        "--output",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_round_punch",
+        "--timeout",
+        "120"
+      ]
+    },
+    {
+      "asset": "fabrica01_wooden_mallet.glb",
+      "sha256": "b9a40f2043e4f6e1b323bc6f816388892499f31f1977fce5d6113309509babc1",
+      "asset_unchanged": true,
+      "exit_code": 1,
+      "passed": false,
+      "checks": 0,
+      "failures": [],
+      "sources_unchanged": true,
+      "engine_version": "4.7.2.stable.official.ed1daf0bf",
+      "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_wooden_mallet/summary.json",
+      "log": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_wooden_mallet/launcher.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/tools/art/valdora_taberna01/run_engine_gate.py",
+        "--godot",
+        "/usr/local/bin/godot",
+        "--asset",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/fabrica01_r6b/reusable_assets/fabrica01_wooden_mallet.glb",
+        "--family",
+        "generic",
+        "--output",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_wooden_mallet",
+        "--timeout",
+        "120"
+      ]
+    },
+    {
+      "asset": "fabrica01_work_knife.glb",
+      "sha256": "b613a9e2b6c5d07a4a9261abeaf661cca73ffa07091df78e1b80f88045ff8984",
+      "asset_unchanged": true,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 20,
+      "failures": [],
+      "sources_unchanged": true,
+      "engine_version": "4.7.2.stable.official.ed1daf0bf",
+      "summary": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_work_knife/summary.json",
+      "log": "artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_work_knife/launcher.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/tools/art/valdora_taberna01/run_engine_gate.py",
+        "--godot",
+        "/usr/local/bin/godot",
+        "--asset",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/fabrica01_r6b/reusable_assets/fabrica01_work_knife.glb",
+        "--family",
+        "generic",
+        "--output",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/fabrica01_r6b_individual_gates/fabrica01_work_knife",
+        "--timeout",
+        "120"
+      ]
+    }
+  ],
+  "source_inventory": [
+    {
+      "file": "artifacts/fabrica01_r6b/reusable_assets/fabrica01_cold_chisel.glb",
+      "bytes": 597600,
+      "sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d",
+      "mesh_count": 1,
+      "skin_count": 0,
+      "animations": []
+    },
+    {
+      "file": "artifacts/fabrica01_r6b/reusable_assets/fabrica01_cross_peen_hammer.glb",
+      "bytes": 2948768,
+      "sha256": "26d96c31b1dd0b49193bc9c8f5a9acfdecc3c21e855edc572c9c793c17012253",
+      "mesh_count": 1,
+      "skin_count": 0,
+      "animations": []
+    },
+    {
+      "file": "artifacts/fabrica01_r6b/reusable_assets/fabrica01_double_bellows.glb",
+      "bytes": 4301988,
+      "sha256": "548111668549746c11caa5e5da7d20c22f9393d009666e239439b06212944a78",
+      "mesh_count": 8,
+      "skin_count": 0,
+      "animations": [
+        {
+          "name": "Fabrica01_Bellows_Pump",
+          "sampler_count": 4,
+          "channel_count": 4,
+          "channels": [
+            {
+              "node": "fabrica01_bellows_0_hinge",
+              "target": "rotation",
+              "interpolation": "LINEAR",
+              "input_key_count": 49,
+              "output_element_count": 49,
+              "time_range_seconds": [
+                0.0416666679084301,
+                2.0416667461395264
+              ],
+              "time_monotonic": true,
+              "distinct_output_elements": 18,
+              "first_output": [
+                -0.03998932987451553,
+                0.0,
+                -0.0,
+                0.999200165271759
+              ],
+              "last_output": [
+                -0.03998932987451553,
+                0.0,
+                -0.0,
+                0.999200165271759
+              ],
+              "component_ranges": [
+                [
+                  -0.15438012778759003,
+                  -0.03998932987451553
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  -0.0,
+                  -0.0
+                ],
+                [
+                  0.9880114793777466,
+                  0.999200165271759
+                ]
+              ],
+              "morph_target_names": []
+            },
+            {
+              "node": "fabrica01_bellows_0_leather",
+              "target": "weights",
+              "interpolation": "LINEAR",
+              "input_key_count": 49,
+              "output_element_count": 49,
+              "time_range_seconds": [
+                0.0416666679084301,
+                2.0416667461395264
+              ],
+              "time_monotonic": true,
+              "distinct_output_elements": 21,
+              "first_output": [
+                0.0
+              ],
+              "last_output": [
+                0.0
+              ],
+              "component_ranges": [
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "morph_target_names": [
+                "Bellows_Open"
+              ]
+            },
+            {
+              "node": "fabrica01_bellows_1_hinge",
+              "target": "rotation",
+              "interpolation": "LINEAR",
+              "input_key_count": 49,
+              "output_element_count": 49,
+              "time_range_seconds": [
+                0.0416666679084301,
+                2.0416667461395264
+              ],
+              "time_monotonic": true,
+              "distinct_output_elements": 18,
+              "first_output": [
+                -0.15438012778759003,
+                0.0,
+                -0.0,
+                0.9880114793777466
+              ],
+              "last_output": [
+                -0.15438012778759003,
+                0.0,
+                -0.0,
+                0.9880114793777466
+              ],
+              "component_ranges": [
+                [
+                  -0.15438012778759003,
+                  -0.03998932987451553
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  -0.0,
+                  -0.0
+                ],
+                [
+                  0.9880114793777466,
+                  0.999200165271759
+                ]
+              ],
+              "morph_target_names": []
+            },
+            {
+              "node": "fabrica01_bellows_1_leather",
+              "target": "weights",
+              "interpolation": "LINEAR",
+              "input_key_count": 49,
+              "output_element_count": 49,
+              "time_range_seconds": [
+                0.0416666679084301,
+                2.0416667461395264
+              ],
+              "time_monotonic": true,
+              "distinct_output_elements": 21,
+              "first_output": [
+                1.0
+              ],
+              "last_output": [
+                1.0
+              ],
+              "component_ranges": [
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "morph_target_names": [
+                "Bellows_Open"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "artifacts/fabrica01_r6b/reusable_assets/fabrica01_hearth_poker.glb",
+      "bytes": 2948748,
+      "sha256": "af3d12cc7187332133686af37d9ce7a153a49d534eecdc8a04e78dfdac245f8f",
+      "mesh_count": 1,
+      "skin_count": 0,
+      "animations": []
+    },
+    {
+      "file": "artifacts/fabrica01_r6b/reusable_assets/fabrica01_iron_file.glb",
+      "bytes": 3026692,
+      "sha256": "a6c218f28a808f424ab81caa2216c829455b4d9ab91e886069e6869fcbfb83cc",
+      "mesh_count": 1,
+      "skin_count": 0,
+      "animations": []
+    },
+    {
+      "file": "artifacts/fabrica01_r6b/reusable_assets/fabrica01_long_tongs.glb",
+      "bytes": 624240,
+      "sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45",
+      "mesh_count": 3,
+      "skin_count": 0,
+      "animations": []
+    },
+    {
+      "file": "artifacts/fabrica01_r6b/reusable_assets/fabrica01_round_punch.glb",
+      "bytes": 597600,
+      "sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0",
+      "mesh_count": 1,
+      "skin_count": 0,
+      "animations": []
+    },
+    {
+      "file": "artifacts/fabrica01_r6b/reusable_assets/fabrica01_wooden_mallet.glb",
+      "bytes": 2357324,
+      "sha256": "b9a40f2043e4f6e1b323bc6f816388892499f31f1977fce5d6113309509babc1",
+      "mesh_count": 1,
+      "skin_count": 0,
+      "animations": []
+    },
+    {
+      "file": "artifacts/fabrica01_r6b/reusable_assets/fabrica01_work_knife.glb",
+      "bytes": 2940204,
+      "sha256": "b613a9e2b6c5d07a4a9261abeaf661cca73ffa07091df78e1b80f88045ff8984",
+      "mesh_count": 1,
+      "skin_count": 0,
+      "animations": []
+    }
+  ],
+  "acceptance_scope": "Actual independent Godot generic import/material/geometry/collision gates",
+  "animation_scope": "Decoded GLB keyframe data only; no NPC interaction or gameplay claim",
+  "gpu_render": "NOT_PERFORMED",
+  "android": "NOT_PERFORMED"
+}

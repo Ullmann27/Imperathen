@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "asset_id": "valdora_fabrica_01",
+  "oriented_exterior_meshes": [
+    {
+      "mesh": "fabrica01_tiled_roof",
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "minimum_absolute_dot": 0.5,
+      "minimum_triangles": 100
+    },
+    {
+      "mesh": "fabrica01_raised_smoke_vent",
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "minimum_absolute_dot": 0.5,
+      "minimum_triangles": 100
+    }
+  ],
+  "winding_consistency_meshes": [
+    "fabrica01_tiled_roof",
+    "fabrica01_raised_smoke_vent",
+    "fabrica01_roof_edges",
+    "fabrica01_roof_rafters",
+    "fabrica01_vent_caps",
+    "fabrica01_roof_boarding",
+    "fabrica01_vent_boarding"
+  ],
+  "interior_review": {
+    "position": [
+      0,
+      1.6,
+      2.65
+    ],
+    "target": [
+      1.9,
+      3.7,
+      -0.8
+    ]
+  },
+  "roof_underside_probes": [
+    {
+      "id": "right_front_boarding",
+      "from": [
+        2.5,
+        1.65,
+        2.6
+      ],
+      "to": [
+        2.5,
+        5.2,
+        2.6
+      ],
+      "allowed_meshes": [
+        "fabrica01_roof_boarding"
+      ]
+    },
+    {
+      "id": "left_front_boarding",
+      "from": [
+        -2.5,
+        1.65,
+        2.6
+      ],
+      "to": [
+        -2.5,
+        5.2,
+        2.6
+      ],
+      "allowed_meshes": [
+        "fabrica01_roof_boarding"
+      ]
+    },
+    {
+      "id": "right_rear_boarding",
+      "from": [
+        1.5,
+        1.65,
+        -2.5
+      ],
+      "to": [
+        1.5,
+        5.2,
+        -2.5
+      ],
+      "allowed_meshes": [
+        "fabrica01_roof_boarding"
+      ]
+    },
+    {
+      "id": "raised_cap_boarding",
+      "from": [
+        -2.6,
+        3.7,
+        -2.0
+      ],
+      "to": [
+        -2.6,
+        5.2,
+        -2.0
+      ],
+      "allowed_meshes": [
+        "fabrica01_vent_boarding"
+      ]
+    }
+  ],
+  "roof_opening_probes": [
+    {
+      "id": "smoke_aperture_clear",
+      "from": [
+        -2.6,
+        3.45,
+        -2.3
+      ],
+      "to": [
+        -2.6,
+        4.25,
+        -2.3
+      ]
+    }
+  ],
+  "expected": {
+    "meshes": 82,
+    "surfaces": 113,
+    "triangles": 67267,
+    "materials": 24
+  },
+  "routes": [
+    {
+      "id": "front_to_rear",
+      "start": [
+        0,
+        0.15,
+        5.15
+      ],
+      "waypoints": [
+        [
+          0,
+          0.05,
+          3.55
+        ],
+        [
+          0,
+          0.05,
+          0
+        ],
+        [
+          0,
+          0.05,
+          -3.55
+        ],
+        [
+          0,
+          0.05,
+          -5.05
+        ]
+      ]
+    },
+    {
+      "id": "anvil_work_position",
+      "start": [
+        0,
+        0.15,
+        0.3
+      ],
+      "waypoints": [
+        [
+          -1.1,
+          0.05,
+          0.3
+        ]
+      ]
+    },
+    {
+      "id": "hearth_and_bellows",
+      "start": [
+        0,
+        0.15,
+        -0.8
+      ],
+      "waypoints": [
+        [
+          -1.3,
+          0.05,
+          -0.8
+        ],
+        [
+          -1.25,
+          0.05,
+          -2.05
+        ]
+      ]
+    },
+    {
+      "id": "quench_trough",
+      "start": [
+        0,
+        0.15,
+        2.45
+      ],
+      "waypoints": [
+        [
+          -2.05,
+          0.05,
+          2.45
+        ]
+      ]
+    },
+    {
+      "id": "cold_workbench",
+      "start": [
+        0,
+        0.15,
+        0.2
+      ],
+      "waypoints": [
+        [
+          2.6,
+          0.05,
+          0.2
+        ]
+      ]
+    },
+    {
+      "id": "stock_access",
+      "start": [
+        0,
+        0.15,
+        -2.65
+      ],
+      "waypoints": [
+        [
+          1.55,
+          0.05,
+          -2.65
+        ]
+      ]
+    }
+  ],
+  "wall_control": {
+    "start": [
+      -2.0,
+      0.15,
+      3.42
+    ],
+    "direction": [
+      0,
+      0,
+      1
+    ],
+    "max_displacement_m": 0.8
+  },
+  "required_vertex_color_meshes": [
+    "fabrica01_working_floor",
+    "fabrica01_front",
+    "fabrica01_front_socle",
+    "fabrica01_back",
+    "fabrica01_back_socle",
+    "fabrica01_left",
+    "fabrica01_left_socle",
+    "fabrica01_right",
+    "fabrica01_right_socle",
+    "fabrica01_hearth_and_hood",
+    "fabrica01_workbench"
+  ]
+}

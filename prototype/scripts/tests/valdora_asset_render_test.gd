@@ -3,6 +3,8 @@ extends SceneTree
 ## Compile the candidate on real drawn meshes, capture dry/wet frames and verify
 ## a measurable image change. Software OpenGL is engine evidence, not Adreno QA.
 const VertexColorPolicy: Script = preload("res://scripts/visuals/gltf_vertex_colors.gd")
+const ReviewChecks: Script = preload("res://scripts/tests/asset_review_checks.gd")
+const RenderMaterials: Script = preload("res://scripts/tests/asset_render_materials.gd")
 var _asset: String = ""
 var _output: String = ""
 var _checks: int = 0
@@ -11,6 +13,8 @@ var _stage: Node3D
 var _materials: Array[ShaderMaterial] = []
 var _colored_materials: Array[ShaderMaterial] = []
 var _receipt: Dictionary = {}
+var _contract_path: String = ""
+var _contract: Dictionary = {}
 
 func _initialize() -> void:
 	if OS.get_environment("IMPERATHEN_ISOLATED_TEST") != "1":
@@ -22,10 +26,19 @@ func _initialize() -> void:
 			_asset = arguments[index + 1]
 		elif arguments[index] == "--output":
 			_output = arguments[index + 1]
+		elif arguments[index] == "--contract":
+			_contract_path = arguments[index + 1]
 	if _asset.is_empty() or _output.is_empty():
 		printerr("Requires --asset GLB and --output report directory")
 		quit(2)
 		return
+	if not _contract_path.is_empty():
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(_contract_path))
+		if not parsed is Dictionary or not bool(ReviewChecks.validate_contract(parsed as Dictionary)["passed"]):
+			printerr("Actual render requires a valid authored surface contract")
+			quit(2)
+			return
+		_contract = parsed as Dictionary
 	_run.call_deferred()
 
 func _check(condition: bool, label: String) -> bool:
@@ -92,6 +105,13 @@ func _run() -> void:
 		_finish()
 		return
 	_stage.add_child(model)
+	var orientation: Dictionary = ReviewChecks.inspect_scene(model, _contract)
+	_receipt["surface_orientation"] = orientation
+	if not _contract_path.is_empty():
+		_receipt["contract_sha256"] = FileAccess.get_sha256(_contract_path)
+	if not _check(bool(orientation["passed"]), "Actual rendered model preserves declared exterior and shared-edge winding"):
+		_finish()
+		return
 	var shader: Shader = load("res://shaders/valdora_prop_mobile.gdshader") as Shader
 	if not _check(shader != null, "Actual prop shader resource exists"):
 		_finish()
@@ -103,6 +123,8 @@ func _run() -> void:
 	var bounds: AABB = AABB()
 	var first: bool = true
 	var surfaces: int = 0
+	var visibility_variants: Dictionary = {}
+	var shaders_by_cull_mode: Dictionary = {}
 	for item: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var mesh: MeshInstance3D = item as MeshInstance3D
 		if mesh.mesh == null:
@@ -115,8 +137,18 @@ func _run() -> void:
 			var imported: StandardMaterial3D = mesh.get_active_material(surface) as StandardMaterial3D
 			if not _check(imported != null and imported.albedo_texture != null and imported.normal_texture != null and imported.roughness_texture != null, "Actual imported maps are bound to the candidate shader"):
 				continue
+			var visibility: Dictionary = RenderMaterials.shader_variant(shader, imported)
+			if not _check(bool(visibility["passed"]), "Candidate preserves actual opaque imported material visibility: " + mesh.name + ":" + str(surface)):
+				_finish()
+				return
+			var mode: int = imported.cull_mode
+			if not shaders_by_cull_mode.has(mode):
+				shaders_by_cull_mode[mode] = visibility["shader"]
+				visibility_variants[mode] = (visibility["receipt"] as Dictionary).duplicate(true)
+				visibility_variants[mode]["surfaces"] = 0
+			visibility_variants[mode]["surfaces"] += 1
 			var material: ShaderMaterial = ShaderMaterial.new()
-			material.shader = shader
+			material.shader = shaders_by_cull_mode[mode] as Shader
 			material.set_shader_parameter("albedo_tex", imported.albedo_texture)
 			material.set_shader_parameter("normal_tex", imported.normal_texture)
 			material.set_shader_parameter("orm_tex", imported.roughness_texture)
@@ -138,22 +170,27 @@ func _run() -> void:
 	if not _check(surfaces > 0 and not first, "Candidate shader is assigned to actual nonempty model surfaces"):
 		_finish()
 		return
+	_receipt["material_visibility"] = visibility_variants.values()
+	_receipt["visibility_fixture_adapter"] = {"resource": "res://scripts/tests/asset_render_materials.gd", "sha256": FileAccess.get_sha256("res://scripts/tests/asset_render_materials.gd"), "scope": "Versioned CULL_BACK candidate and derived CULL_DISABLED variant are distinct shader evidence"}
 	var environment_node: WorldEnvironment = WorldEnvironment.new()
 	var environment: Environment = Environment.new()
 	environment.background_mode = Environment.BG_COLOR
 	environment.background_color = Color(0.40, 0.41, 0.42)
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color(0.92, 0.95, 1.0)
-	environment.ambient_light_energy = 0.65
+	environment.ambient_light_color = Color.WHITE
+	environment.ambient_light_energy = 0.35
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	environment.tonemap_exposure = 1.0
+	environment.tonemap_white = 2.0
 	environment_node.environment = environment
 	_stage.add_child(environment_node)
 	var light: DirectionalLight3D = DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-45.0, -35.0, 0.0)
-	light.light_color = Color(1.0, 0.96, 0.90)
-	light.light_energy = 1.2
+	light.light_color = Color.WHITE
+	light.light_energy = 0.65
 	light.shadow_enabled = true
 	_stage.add_child(light)
+	_receipt["neutral_stage"] = {"directional_energy": light.light_energy, "ambient_energy": environment.ambient_light_energy, "light_color": "neutral_white", "tonemap": "FILMIC", "exposure": environment.tonemap_exposure, "white_point": environment.tonemap_white, "material_albedo_modified_for_exposure": false}
 	var camera: Camera3D = Camera3D.new()
 	camera.fov = 40.0
 	camera.near = 0.05
@@ -170,10 +207,34 @@ func _run() -> void:
 		_finish()
 		return
 	var dry_metrics: Dictionary = _image_metrics(dry)
+	var clipping: Dictionary = ReviewChecks.clipping_metrics(dry)
+	dry_metrics["clipping"] = clipping
+	_check(bool(clipping["passed"]), "Neutral technical stage retains highlight detail within explicit clipping bounds")
 	_check(float(dry_metrics["luminance_variance"]) > 0.001 and int(dry_metrics["width"]) >= 640 and int(dry_metrics["height"]) >= 480, "Rendered geometry has visible contrast and required dimensions")
 	var dry_path: String = _output.path_join("compatibility_dry.png")
 	_check(dry.save_png(dry_path) == OK, "Dry frame saved")
 	var images: Array[Dictionary] = [{"path": dry_path.get_file(), "sha256": FileAccess.get_sha256(dry_path)}]
+	if _contract.has("interior_review"):
+		var interior: Dictionary = _contract["interior_review"] as Dictionary
+		var saved_transform: Transform3D = camera.global_transform
+		camera.global_position = ReviewChecks.point(interior["position"])
+		var target: Vector3 = ReviewChecks.point(interior["target"])
+		var direction: Vector3 = (target - camera.global_position).normalized()
+		camera.look_at(target, Vector3.FORWARD if absf(direction.dot(Vector3.UP)) > 0.99 else Vector3.UP)
+		await _frames(5)
+		var inside: Image = root.get_texture().get_image()
+		if not _check(inside != null and not inside.is_empty(), "Authored interior camera returns an actual roof-underside image"):
+			_finish()
+			return
+		var inside_path: String = _output.path_join("compatibility_interior_roof.png")
+		_check(inside.save_png(inside_path) == OK, "Interior roof frame saved for separate visual review")
+		var inside_metrics: Dictionary = _image_metrics(inside)
+		inside_metrics["clipping"] = ReviewChecks.clipping_metrics(inside)
+		_check(bool(inside_metrics["clipping"]["passed"]), "Interior technical frame retains bounded highlights")
+		_check(float(inside_metrics["luminance_variance"]) > 0.001, "Interior frame contains visible tonal detail")
+		_receipt["interior_roof_review"] = {"camera": interior, "metrics": inside_metrics, "visual_acceptance": "REQUIRES_SEPARATE_IMAGE_REVIEW"}
+		images.append({"path": inside_path.get_file(), "sha256": FileAccess.get_sha256(inside_path)})
+		camera.global_transform = saved_transform
 	if not _colored_materials.is_empty():
 		for material: ShaderMaterial in _colored_materials:
 			material.set_shader_parameter("use_vertex_color", false)

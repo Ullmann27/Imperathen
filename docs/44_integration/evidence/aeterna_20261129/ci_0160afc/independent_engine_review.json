@@ -1,0 +1,334 @@
+{
+  "reviewer": "engine_qa",
+  "review_kind": "Read-only inspection of completed CI reports/logs plus independent PNG arithmetic",
+  "run": {
+    "id": 46276064038,
+    "job_id": 141387468983,
+    "url": "https://github.com/Ullmann27/Imperathen/actions/runs/46276064038",
+    "head_sha": "0160afcb77e1f4e0c851fe5800a69d464da4c580",
+    "status": "completed",
+    "conclusion": "success",
+    "observed_successful_step_count": 17,
+    "last_step_number": 31
+  },
+  "artifact": {
+    "id": 15315889241,
+    "size_bytes": 139547793,
+    "reported_sha256": "3a7c59fabe99ace8cf4d1a0fe0d8782d44189220b18095060b9beb225bcfdbc4",
+    "archive_hash_and_crc_verification": "performed separately by parent"
+  },
+  "unit_suites": {
+    "material-tests.log": 27,
+    "recovery-and-build-safety-tests.log": 33,
+    "source-audit/fixtures.log": 24,
+    "source-package-tests.log": 8,
+    "cleanup-tests.log": 26,
+    "cycles-tests.log": 8,
+    "fabrica-artifact-tests.log": 9
+  },
+  "native_vertex_color_regression": {
+    "checks": 48,
+    "processes": 6,
+    "passed": true,
+    "actual_import_flags_before": [
+      false,
+      false,
+      false
+    ],
+    "actual_import_flags_after": [
+      true,
+      false,
+      true
+    ],
+    "linear_color_flags": [
+      false,
+      false,
+      false
+    ]
+  },
+  "engine_resource_physics_gates": {
+    "taberna-gate": {
+      "checks": 606,
+      "passed": true,
+      "failures": [],
+      "sources_unchanged": true,
+      "asset_unchanged": true
+    },
+    "baker-gate": {
+      "checks": 14,
+      "passed": true,
+      "failures": [],
+      "sources_unchanged": true,
+      "asset_unchanged": true
+    },
+    "fabrica-gate": {
+      "checks": 548,
+      "passed": true,
+      "failures": [],
+      "sources_unchanged": true,
+      "asset_unchanged": true
+    }
+  },
+  "actual_compatibility_render_gates": {
+    "taberna-gate": {
+      "passed": true,
+      "checks": 159,
+      "surfaces": 146,
+      "asset_sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "shader_sha256": "377b072fba9e1c7f1979b8735a8cf21dbfbadf4d8f942ad49bb2963131273f15",
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "rendering_method": "gl_compatibility",
+      "resolution": [
+        960,
+        720
+      ],
+      "wetness_difference_reported": 0.0162128721859113,
+      "wetness_difference_recomputed": 0.0162128721859114,
+      "vertex_color_pixel_gate": {
+        "status": "NOT_APPLICABLE_NO_AUTHORED_NONWHITE_COLORS"
+      },
+      "vertex_color_import": {
+        "color_space": "linear_glTF_COLOR_0",
+        "colored_surfaces": 0,
+        "copied_materials": 0,
+        "errors": [],
+        "mutated": false,
+        "passed": true,
+        "repaired_surfaces": 0
+      }
+    },
+    "baker-gate": {
+      "passed": true,
+      "checks": 14,
+      "surfaces": 1,
+      "asset_sha256": "d4fbadced3faf68ecac29a3bbd18aab4b68b114b8458c5b4c50870622c05d1ff",
+      "shader_sha256": "377b072fba9e1c7f1979b8735a8cf21dbfbadf4d8f942ad49bb2963131273f15",
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "rendering_method": "gl_compatibility",
+      "resolution": [
+        960,
+        720
+      ],
+      "wetness_difference_reported": 0.0198059791817947,
+      "wetness_difference_recomputed": 0.019805979181796173,
+      "vertex_color_pixel_gate": {
+        "status": "NOT_APPLICABLE_NO_AUTHORED_NONWHITE_COLORS"
+      },
+      "vertex_color_import": {
+        "color_space": "linear_glTF_COLOR_0",
+        "colored_surfaces": 0,
+        "copied_materials": 0,
+        "errors": [],
+        "mutated": false,
+        "passed": true,
+        "repaired_surfaces": 0
+      }
+    },
+    "fabrica-gate": {
+      "passed": true,
+      "checks": 127,
+      "surfaces": 111,
+      "asset_sha256": "3b84a1b61fee7a4f2a9e5f9d9867ca2faac334ec3b721b435efd59aeb2e587e2",
+      "shader_sha256": "377b072fba9e1c7f1979b8735a8cf21dbfbadf4d8f942ad49bb2963131273f15",
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "rendering_method": "gl_compatibility",
+      "resolution": [
+        960,
+        720
+      ],
+      "wetness_difference_reported": 0.00965547083030737,
+      "wetness_difference_recomputed": 0.009655470830307432,
+      "vertex_color_pixel_gate": {
+        "colored_surfaces": 21,
+        "mean_absolute_difference": 0.00271665456305989,
+        "passed": true,
+        "recomputed_from_pngs": 0.0027166545630597917,
+        "independent_recalculation_passed": true
+      },
+      "vertex_color_import": {
+        "color_space": "linear_glTF_COLOR_0",
+        "colored_surfaces": 21,
+        "copied_materials": 2,
+        "errors": [],
+        "mutated": true,
+        "passed": true,
+        "repaired_surfaces": 5
+      }
+    }
+  },
+  "individual_glbs": {
+    "count": 9,
+    "checks": 188,
+    "passed": true,
+    "assets": [
+      {
+        "asset": "fabrica01_cold_chisel.glb",
+        "sha256": "980f01655c57f4d8b55b0e94acfd8bbe856db84ed9f8ff91dea3f5abe2c913d2",
+        "passed": true,
+        "exit_code": 0,
+        "checks": 14,
+        "unchanged": true,
+        "summary": "fabrica01_cold_chisel/summary.json"
+      },
+      {
+        "asset": "fabrica01_cross_peen_hammer.glb",
+        "sha256": "b1f742bc8668a97c8a267d7957d226f514403a783c503d5965017b06218c73cc",
+        "passed": true,
+        "exit_code": 0,
+        "checks": 19,
+        "unchanged": true,
+        "summary": "fabrica01_cross_peen_hammer/summary.json"
+      },
+      {
+        "asset": "fabrica01_double_bellows.glb",
+        "sha256": "ae8dda56a94c5e9ec758fa3fba5c8e579af31dace5e5199edc992ca60e73558d",
+        "passed": true,
+        "exit_code": 0,
+        "checks": 48,
+        "unchanged": true,
+        "summary": "fabrica01_double_bellows/summary.json"
+      },
+      {
+        "asset": "fabrica01_hearth_poker.glb",
+        "sha256": "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e",
+        "passed": true,
+        "exit_code": 0,
+        "checks": 19,
+        "unchanged": true,
+        "summary": "fabrica01_hearth_poker/summary.json"
+      },
+      {
+        "asset": "fabrica01_iron_file.glb",
+        "sha256": "c1635e4f4ff82af8c90781b817a94f271bcef00e53a5b53bd640d3076b1434c3",
+        "passed": true,
+        "exit_code": 0,
+        "checks": 19,
+        "unchanged": true,
+        "summary": "fabrica01_iron_file/summary.json"
+      },
+      {
+        "asset": "fabrica01_long_tongs.glb",
+        "sha256": "c62c340caf0d66c19fb9c57cec0c333616ffa8aeeb4a616012f1757d53d94216",
+        "passed": true,
+        "exit_code": 0,
+        "checks": 22,
+        "unchanged": true,
+        "summary": "fabrica01_long_tongs/summary.json"
+      },
+      {
+        "asset": "fabrica01_round_punch.glb",
+        "sha256": "4b53a7ec7cebd185704d3d560c454607612f93ea529ddf75c643572baa745f15",
+        "passed": true,
+        "exit_code": 0,
+        "checks": 14,
+        "unchanged": true,
+        "summary": "fabrica01_round_punch/summary.json"
+      },
+      {
+        "asset": "fabrica01_wooden_mallet.glb",
+        "sha256": "e10b41a521fce117274c99e9a1f66c578fa5713906ed7680949ced3b7e6487a7",
+        "passed": true,
+        "exit_code": 0,
+        "checks": 14,
+        "unchanged": true,
+        "summary": "fabrica01_wooden_mallet/summary.json"
+      },
+      {
+        "asset": "fabrica01_work_knife.glb",
+        "sha256": "7da8ae76ee5eff4ade66fcce2c1c51de44338853ff1a4415e0487b1e346ba211",
+        "passed": true,
+        "exit_code": 0,
+        "checks": 19,
+        "unchanged": true,
+        "summary": "fabrica01_work_knife/summary.json"
+      }
+    ]
+  },
+  "source_audit": {
+    "files": 34,
+    "errors": 0,
+    "unresolved": 189,
+    "godot_compilation": "NOT_PERFORMED_BY_THIS_AUDIT"
+  },
+  "fabrica_authoring": {
+    "checks": 24,
+    "passed": true,
+    "actual_neutral_views": 8
+  },
+  "observed_nonfatal_engine_warnings": {
+    "taberna-gate/engine.log": {
+      "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.": 72
+    },
+    "taberna-gate/render.log": {
+      "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.": 1
+    },
+    "baker-gate/render.log": {
+      "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.": 1
+    },
+    "fabrica-gate/engine.log": {
+      "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.": 84
+    },
+    "fabrica-gate/render.log": {
+      "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.": 1
+    }
+  },
+  "inspected_artifacts_sha256": {
+    "taberna-gate/render_report.json": "2d700f028a9d43dbed75954d903338309e7819c73993a4299eab2ab5721db2e7",
+    "taberna-gate/engine_report.json": "878d6aa10f62a05b02070fbfe7d2000176d7b98a209116c0db1ad3d14016a77c",
+    "taberna-gate/summary.json": "2fee5282b1703c6f35a4005bed39ef84aecfac95a7cc08556f30bae509c07e75",
+    "taberna-gate/compatibility_dry.png": "9f2a931027bbdd25051054a4af9366c7fd35a2ae3ecceea55b046317eaa4be35",
+    "taberna-gate/compatibility_wet_dirt.png": "5e1ccf368c16095b235591d842896d4f73bb220ecc8b08a2851b7ef8e2d203d4",
+    "taberna-gate/import.log": "530b506e1263d11d506391c3bd411e07acfc5b03b20f08faa53d5ecc8ad228d9",
+    "taberna-gate/engine.log": "7acbffe5d62d6cc2c3876859024cc9dae0b3d47bace6bbc9ac2a192f13e85305",
+    "taberna-gate/render.log": "a8da71d92a9a7fb303a325b37b807b49574493b1ddf915a6df8634ccfbf30090",
+    "baker-gate/render_report.json": "138adec0f96d53a69156d1e3cca0c72476722906962ce31a7b646335f127c23a",
+    "baker-gate/engine_report.json": "f2b0afcc0af43be2ab67baf9061496ef780a9db3fd1fd05c9fa28a2fcf97c22b",
+    "baker-gate/summary.json": "5b44576ae122c307cb4e4056feca9070ad291bb408d6a08c7402e2b7e1865909",
+    "baker-gate/compatibility_dry.png": "59e5de09d8a9c1ed94fdb94e3ea0904dc5c796758845087d1f32d06c0ad01156",
+    "baker-gate/compatibility_wet_dirt.png": "3f8e46ec8c875257f5bdfd26466722b8a85e454e25f63ddd31554894bf31af77",
+    "baker-gate/import.log": "530b506e1263d11d506391c3bd411e07acfc5b03b20f08faa53d5ecc8ad228d9",
+    "baker-gate/engine.log": "4a388cdbd31ded7df39245700174a635b2f1f15c979b67b067a23b7ce47e86c3",
+    "baker-gate/render.log": "64f7f38167dc65923ccbc16068c606ee3d541101885ee3bf9a6b9ab2d687ecaf",
+    "fabrica-gate/render_report.json": "117b0256467eba4985ae56d044cafbcfaca76bf784980e39c062c11ac0376b50",
+    "fabrica-gate/engine_report.json": "7a8f7b34cdd5a4d772b9dd802cee4e07d6abe73e67ee94770bf2e69d9983c25e",
+    "fabrica-gate/summary.json": "1c15a02455db54d03cf6a6c1a8cdeaf5bbf6586700edd260ec13f4a3713ff0bb",
+    "fabrica-gate/compatibility_dry.png": "d8e3ddef7bf5f59b9d5a8baf550df232fa1c41878538aa8b1d6d64c01cf2b15f",
+    "fabrica-gate/compatibility_wet_dirt.png": "fb542b630fe7062a104d214d872d6467d3b627bb6ceb52820012f291d33573e4",
+    "fabrica-gate/compatibility_vertex_colors_off.png": "a6541fcd6441c7ad23018a492ca1c82609c76638fe39410d12a3a83f3a1956cf",
+    "fabrica-gate/import.log": "530b506e1263d11d506391c3bd411e07acfc5b03b20f08faa53d5ecc8ad228d9",
+    "fabrica-gate/engine.log": "e0715f411ed078459ffca5f4b5f0f725396925b45d0f29f296bd2abb0375ab85",
+    "fabrica-gate/render.log": "157b88945877b818aa6a6afe888cc83259568b791d4667dcee65f0388f2a38fa",
+    "fabrica-individual-gates/summary.json": "c61d773b5d958850c5f051f4f8fc6b7abab4181de88a65001b57a4952a24011c",
+    "fabrica-individual-gates/fabrica01_cold_chisel/summary.json": "230da9c1c5978432ade954583bac60f76cfe2b7652a1f9a5a42e492eea81f5cf",
+    "fabrica-individual-gates/fabrica01_cross_peen_hammer/summary.json": "8c02ae26da2cb2fa9926b2dae3b5007823eb9f318310452b17b1783431cf4676",
+    "fabrica-individual-gates/fabrica01_double_bellows/summary.json": "1f21f642b04bd9e5f8d3d0460b19b69ca0650d5a9c95e19fd957f7f4f5dd3ff8",
+    "fabrica-individual-gates/fabrica01_hearth_poker/summary.json": "c91797a8bff51136d2fceddc5ec16854ec45784e68b728609408c84a82a271a4",
+    "fabrica-individual-gates/fabrica01_iron_file/summary.json": "e4851642b68c9290554e3cca3661b75caf129c4115ed71abde3cf6b2bce127b8",
+    "fabrica-individual-gates/fabrica01_long_tongs/summary.json": "06ec9b488d5fc199fa8faecce88d68484e6a8b64d84ed7405bb028ecf79ae0aa",
+    "fabrica-individual-gates/fabrica01_round_punch/summary.json": "c771e272aed1a5dcfb3a1fb7571c2b9e1bede3d0eb6de023206933315d3ef7cb",
+    "fabrica-individual-gates/fabrica01_wooden_mallet/summary.json": "b8c17cb3bf41fb35a5f8103fb38445c3909501d95f2f8e9857d4a00e0e331f84",
+    "fabrica-individual-gates/fabrica01_work_knife/summary.json": "889b2df8daf8bc49547dc8ad4ca3928cf5db788b57da7143e61b976aee8a0794",
+    "vertex-color-gate/summary.json": "67b2c9985f371a374da8e93d058927a5d844d2f86ec300dba259c55621742407",
+    "vertex-color-gate/configure_report.json": "aaeb32aae9a847d2924592908aad1981e52d6e6b29df3e8672992f9c589bc3c3",
+    "vertex-color-gate/imported_report.json": "38b5de955caff92f379eea832ba760627ca8cc7c3188503af7c1902ef79765b8",
+    "source-audit/report.json": "a3edf8fdebb93397eceaf5911a5defc1f445d9ef69b476718e44b774205b0e40",
+    "fabrica/build_report.json": "e762d727adcd94a5a119884c8c9f5d24d423e345ec3dcc9f3e3a42405df4f83b",
+    "material-tests.log": "7fb76cb6426ae9f32199a7cfcb430a7c0130620f7229e082b8eab24d0c820961",
+    "recovery-and-build-safety-tests.log": "a44bc4e89704e47749e38be8f8a6874f8bd3ec464023673f82c2b8ede8880660",
+    "source-audit/fixtures.log": "29e6caf9c4e2fa3c19d401ee7ef711fb9ee5f194b50c3acd9632a295fd3bb366",
+    "source-package-tests.log": "412da7e25c83b49e35b312374b3e9224284f87ceea62ada6a861195340d1dfbf",
+    "cleanup-tests.log": "1883199b84cc40222fb9488f680c4b6947e39d51b1b744c736b5bc9de10b3b6e",
+    "cycles-tests.log": "e2a6bd18a4bbc3e7879ff72763e5c6e1b110f2f5511bb7b5b90985e20ac7e58a",
+    "fabrica-artifact-tests.log": "e0123106837286eae9ada666ee77e63554b21768b2f88d63d76d672590c26888"
+  },
+  "limitations": [
+    "The graphics context is software OpenGL/llvmpipe, not Adreno or Mali hardware.",
+    "A pixel difference proves shader execution, not historical/AAA visual quality or full gameplay integration.",
+    "No Android device, thermal, battery, GPU-memory, sustained-FPS or signed-APK acceptance performed.",
+    "The static source audit retains 189 explicitly unresolved references and does not claim Godot compilation.",
+    "CI Fabrica bytes have their own reported SHA256; no byte identity with the local r5b source artifact is inferred."
+  ],
+  "source_mutations": false,
+  "git_mutations": false,
+  "review_passed": true
+}

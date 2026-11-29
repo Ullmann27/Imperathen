@@ -38,6 +38,8 @@ FILES = (
     "assets/characters/frontier_legionary_0.glb",
     "scripts/tests/valdora_asset_pipeline_test.gd",
     "scripts/tests/valdora_asset_render_test.gd",
+    "scripts/tests/asset_review_checks.gd",
+    "scripts/tests/asset_render_materials.gd",
     "shaders/valdora_prop_mobile.gdshader",
 )
 # Keep the same fail-closed log policy as the existing project test runner.
@@ -141,7 +143,7 @@ def main() -> int:
     if args.render and len(records) == 2 and all(record["passed"] for record in records):
         records.append(run(engine, project, output, "render", [
             "--fixed-fps", "60", "--script", "res://scripts/tests/valdora_asset_render_test.gd",
-            "--", "--asset", str(asset), "--output", str(output),
+            "--", "--asset", str(asset), "--output", str(output), *contract_arguments,
         ], environment, args.timeout, headless=False))
         render_path = output / "render_report.json"
         if render_path.is_file():

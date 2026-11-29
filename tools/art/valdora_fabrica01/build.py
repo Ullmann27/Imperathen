@@ -133,6 +133,20 @@ def authoring_tests(workshop: Workshop) -> dict:
     mortar_top=max(point.z for point in mortar_points)
     check("floor_layers_do_not_z_fight",foundation_top < mortar_top-.02 and mortar_top < -.02,
           foundation_top_m=foundation_top,mortar_top_m=mortar_top,paving_top_design_m=0.0)
+    for name,at in (("fabrica01_roof_boarding",(2.5,-2.6,1.65)),
+                    ("fabrica01_roof_boarding",(-2.5,-2.6,1.65)),
+                    ("fabrica01_roof_boarding",(1.5,2.5,1.65)),
+                    ("fabrica01_vent_boarding",(-2.6,2.0,3.70))):
+        obj=bpy.data.objects[name]
+        hit,point,normal,index=obj.ray_cast(Vector(at),Vector((0,0,1)),distance=4.0)
+        check("roof_underside_"+name+"_"+str(at),hit and normal.z<-.5,
+              origin_blender=list(at),hit=bool(hit),normal=list(normal),point=list(point))
+    opening_from=Vector((-2.6,2.3,3.45))
+    blocked=[]
+    for name in ("fabrica01_roof_boarding","fabrica01_tiled_roof","fabrica01_roof_rafters"):
+        if bpy.data.objects[name].ray_cast(opening_from,Vector((0,0,1)),distance=.80)[0]:
+            blocked.append(name)
+    check("smoke_aperture_remains_physically_open",not blocked,blocked_by=blocked)
     bags=[obj for obj in workshop.objects if obj.data.shape_keys]
     check("two_real_bellows_shape_keys",len(bags)==2 and all("Bellows_Open" in obj.data.shape_keys.key_blocks for obj in bags))
     bpy.context.scene.frame_set(1)
@@ -261,7 +275,7 @@ def main():
         raise RuntimeError("Requires Blender 4.3+ or 5.x; this run records its actual version")
     output=args.output.resolve()
     output.mkdir(parents=True,exist_ok=False)
-    sources=[HERE/"build.py",HERE/"geometry.py",HERE/"materials.py",HERE/"polish.py",HERE/"detail_review.py",TABERNA_SOURCE,
+    sources=[HERE/"build.py",HERE/"geometry.py",HERE/"materials.py",HERE/"polish.py",HERE/"detail_review.py",HERE/"surface_orientation.py",TABERNA_SOURCE,
              HERE.parent/"valdora_taberna01/build.py",ROOT/"art/architecture/valdora_family/family_kit.py",
              ROOT/"art/architecture/valdora_family/family_forge.py"]
     hashes={str(path.relative_to(ROOT)):shared.sha256(path) for path in sources}
@@ -311,7 +325,7 @@ def main():
     if any(shared.sha256(path)!=hashes[str(path.relative_to(ROOT))] for path in sources):
         raise RuntimeError("An authoring source changed during the build; keep this output as an unaccepted diagnostic")
     report={"schema":"imperathen-fabrica01-production-1","asset_id":ASSET_ID,
-            "revision":2,"reconstruction_run":"r5_after_environment_reset",
+            "revision":3,"reconstruction_run":"r6_authored_surface_orientation_fix",
             "blender_version":bpy.app.version_string,"source_sha256":hashes,
             "geometry":geometry,"materials":material_report,"authoring_tests":authoring,
             "polish":polish,"exported_vertex_colors":exported_colors,

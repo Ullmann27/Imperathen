@@ -99,6 +99,36 @@ Blenders gebündelter Python-Interpreter wird separat nachgewiesen; Ubuntu-Pytho
 
 ## Tatsächlich verbleibende Freigaben
 
+### Dach- und Belichtungsbefund des CI-Stands 0160afc
+
+Der tatsächliche CI-Lauf `46276064038` bestand seine damaligen Import-, Bewegungs- und Shaderfunktionsprüfungen. Die anschließende Sichtprüfung der gespeicherten Compatibility-Bilder lehnte Fabrica wegen fehlender bzw. streifiger Dachflächen ab. Der unabhängige Vergleich mit der gespeicherten BLEND-Datei bestätigte widersprüchlich gerichtete Nachbarflächen bereits im Produktionsmesh. Übereinstimmende Vertexnormalen allein konnten diesen Fehler nicht erkennen. Der technische Render-PASS war deshalb **keine Geometrie- oder Sichtfreigabe**.
+
+`asset_review_checks.gd` prüft jetzt die tatsächlichen importierten Dreiecke über alle Materialflächen: gemeinsame Kanten müssen bei genau zwei Nachbarn entgegengesetzt durchlaufen werden. Deklarierte offene Außenflächen werden zusätzlich gegen ihre autorenseitig festgelegte Welt-Richtung geprüft. `oriented_exterior_meshes` benötigt `mesh`, `direction`, `minimum_absolute_dot` und `minimum_triangles`; `winding_consistency_meshes` enthält eindeutige reale Meshnamen. Der Prüfer verändert weder Winding noch Normalen oder Material-Culling. Nichtmanifold-Kanten werden getrennt berichtet; dies ist kein vollständiger geometrischer Beweis.
+
+Optionale `roof_underside_probes` enthalten eindeutige `id`, `from`, `to` und nicht leere `allowed_meshes`; `roof_opening_probes` benötigen `id`, `from`, `to`. Alle Strahlen verlaufen aufwärts in Godot-Metern und verwenden echte einseitige Meshkollisionen mit `hit_back_faces=false`. Unterseiten müssen den benannten Körper und eine abwärts gerichtete Normale treffen; die Rauchöffnung muss frei bleiben. `interior_review.position` und `.target` erzeugen zusätzlich `compatibility_interior_roof.png` aus dem echten Gebäudeinneren. Vier Strahlen ersetzen keine flächendeckende Dachprüfung; das Innenbild bleibt separat zu sichten.
+
+Der echte r6b-Lauf auf Godot 4.7.2 bestand 558 Assertions gegen GLB-SHA256 `6f8b924a9814571f87da5fa6a3c71729fdd5d5a49083256c8685eb9a00282b0f`: 82 Meshes, 113 Surfaces, 67.267 Dreiecke, alle sieben deklarierten Dachbaugruppen ohne gerichtete Kantenkonflikte, vier bestätigte Unterseiten und eine freie Rauchöffnung. Belege liegen in `artifacts/engine_qa/fabrica01_r6b_complete_gate/`. Dieser Lauf ist ausdrücklich Headless; der anschließende tatsächliche Grafiklauf ist ein eigenes Gate.
+
+### Sichtbarkeit und Shadernachweis je Variante
+
+Der mitgelieferte Fixture-Adapter `prototype/scripts/tests/asset_render_materials.gd` verwendet den vollständigen versionierten `valdora_prop_mobile.gdshader` als gemeinsame Quelle. Er erhält das **tatsächlich importierte** Culling jedes Materials. Der Adapter verändert keine Importmaterialien. Nur bei `CULL_DISABLED` ersetzt er genau die einmal vorhandene `render_mode`-Deklaration; der restliche Shadertext einschließlich aller PBR-Berechnungen bleibt identisch. Transparente und Front-Cull-Materialien werden als nicht unterstützte Kandidaten zurückgewiesen.
+
+| Tatsächliche Familie | Importierte Sichtbarkeit | Geprüfter Shader |
+| --- | --- | --- |
+| Fabrica r6b | 24 einseitige Materialfamilien | Unveränderter versionierter `CULL_BACK`-Kandidat |
+| Taberna | 18 doppelseitige Materialfamilien | Aus derselben Quelle abgeleitete `CULL_DISABLED`-Variante |
+| Baker-Testblatt | Ein doppelseitiges Material | Aus derselben Quelle abgeleitete `CULL_DISABLED`-Variante |
+
+Jeder Renderbericht benennt den Fixture-Adapter mit Dateihash sowie die tatsächlich gezeichneten Varianten, ihre Surfacezahlen und getrennte Shadercode-SHA256-Werte. Ein Render der abgeleiteten Variante beweist nicht, dass der unveränderte einseitige Kandidat doppelseitige Modelle gleich darstellt. Die neuen Geometrieprüfungen laufen vor der Materialzuweisung; ein Fehler im Fabrica-Dach kann damit nicht durch Culling-Abschaltung verdeckt werden.
+
+Die doppelseitige Normalbehandlung kommt aus dem tatsächlichen Godot-4.7.2-Renderer: [material_storage.cpp](https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/gles3/storage/material_storage.cpp) setzt bei `cull_disabled` `DO_SIDE_CHECK`; [scene.glsl](https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/gles3/shaders/scene.glsl) kehrt die rückseitige Normale vor dem Fragmentteil um. Der Kandidat fügt keine zweite Umkehr hinzu.
+
+### Neutrale Prüfbühne und negative Kontrollen
+
+Die alte Fabrica-Aufnahme hatte 76.161 von 691.200 Pixeln mit mindestens einem Kanal ab 254 und 29.602 nahezu weiße Pixel (alle RGB ab 250). Diese breiten Detailverluste sind im neutralen Technikbild unerwünscht. Der neue Bühnenpfad verwendet weißes Richtungslicht 0,65, weißes Umgebungslicht 0,35, Filmic-Tonemapping, Belichtung 1 und Weißpunkt 2; die Materialalbedo wird zur Belichtungskorrektur nicht verändert. Für diese konkrete Bühne gelten höchstens 1 % kanalweise geclippte und 0,1 % nahezu weiße Pixel. Kleine Glanzpunkte bleiben zulässig. Diese Grenzen gelten nicht pauschal für Spielbeleuchtung oder stilistische Abnahme.
+
+`run_review_checks_gate.py` führt echte Godot-Fixtures aus: native Plane-Winding, vollständig invertierte Schale trotz passender Normalen, einzelne verdrehte Nachbarfläche, falsche Normalen, fehlendes Mesh, fehlende Vertragsfelder, endliche JSON-Zahlen mit Float32-Überlauf, reale Unterseiten-/Öffnungsstrahlen sowie erhaltene und nicht unterstützte Materialvarianten. Die Bildkontrollen akzeptieren kleine Glanzpunkte und lehnen weiße bzw. einzelne ausgebrannte Farbkanäle ab. Optional können `--negative-asset`, `--negative-contract` und `--negative-image` unveränderte frühere Fehlerdateien prüfen. Der Lauf mit den tatsächlichen alten CI-Dateien bestand 26 Assertions, gerade weil jene fehlerhaften Dateien zurückgewiesen wurden. Headless-Shader-Ressourcenprüfungen werden dabei ausdrücklich nicht als GPU-Kompilation ausgewiesen.
+
 Der Shaderkandidat wird als Godot-Ressource geladen und seine opt-in Grundeinstellungen werden geprüft. Ein Headless-Lauf mit Dummy-Renderer beweist **keine GPU-Shaderkompilierung und keinen Engine-Render**. Der lokale Xorg-Versuch scheitert an der nicht erlaubten Unix-Socketerzeugung; es wurde keine unsichere Netzwerkfreigabe als Ersatz geöffnet.
 
 Die neutralen Blender-Ansichten wurden geprüft. Materialaufbau, vollständige Raumaufteilung und Einrichtung sind sichtbar. Wiederholte Dach-/Bodenstruktur, teilweise scharfe Möbelkanten und feinere Gebrauchsspuren benötigen weitere Veredelung; deshalb gibt es noch keine AAA-Sichtfreigabe. Die prozedurale AO in den Taberna-Texturen bleibt ausdrücklich eine Oberflächennäherung; das separate neue Cycles-Baking-Werkzeug macht daraus nicht automatisch einen geometrisch gebackenen Taberna-Atlas.

@@ -140,6 +140,33 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual(len({route["id"] for route in contract["routes"]}),6)
         self.assertLessEqual(contract["wall_control"]["max_displacement_m"],.8)
 
+    def test_actual_roof_triangles_face_the_authored_exterior(self):
+        # Positions and triangle indices determine exterior visibility. Stored
+        # normals may agree perfectly with an incorrectly reversed face, so
+        # comparing NORMAL to the cross product alone cannot catch this bug.
+        doc,binary=_parse_glb(self.output/"valdora_fabrica_01.glb")
+        meshes={node["name"]:doc["meshes"][node["mesh"]] for node in doc["nodes"] if "mesh" in node}
+        for name in ("fabrica01_tiled_roof","fabrica01_raised_smoke_vent","fabrica01_roof_edges"):
+            tested=0
+            inverted=0
+            for primitive in meshes[name]["primitives"]:
+                self.assertFalse(doc["materials"][primitive["material"]].get("doubleSided",False))
+                positions=accessor_values(doc,binary,primitive["attributes"]["POSITION"])
+                indices=[int(v[0]) for v in accessor_values(doc,binary,primitive["indices"])]
+                for start in range(0,len(indices),3):
+                    a,b,c=[positions[i] for i in indices[start:start+3]]
+                    u=[b[k]-a[k] for k in range(3)]
+                    v=[c[k]-a[k] for k in range(3)]
+                    cross=(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])
+                    length=math.sqrt(sum(value*value for value in cross))
+                    self.assertGreater(length,1e-12)
+                    up=cross[1]/length
+                    if abs(up)>=.5:
+                        tested+=1
+                        inverted+=int(up<0)
+            self.assertGreater(tested,100,name)
+            self.assertEqual(inverted,0,name)
+
     def test_polish_uses_actual_varying_color0_and_correct_workbench_fibers(self):
         if self.report["revision"]<2:
             self.skipTest("Historical production revision1 contains no polish pass")

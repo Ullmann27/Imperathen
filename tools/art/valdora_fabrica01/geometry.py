@@ -14,6 +14,8 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
+from surface_orientation import collapse_duplicate_face_corners, orient_generated_faces
+
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "art/architecture/valdora_family"))
 from family_kit import Ageing, LAYERS, Mesh, Z, ridge_line, roof_slope, stone_course
@@ -47,6 +49,7 @@ class Workshop:
         self.tools = []
         self.markers = []
         self.repairs = []
+        self.orientation = []
         self.moving = []
         self.bellows_root = None
 
@@ -108,11 +111,14 @@ class Workshop:
             offset += poly.loop_total
         bm = bmesh.new()
         bm.from_mesh(mesh)
-        bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-7)
+        corner_repair = collapse_duplicate_face_corners(
+            bm, allow_degenerate_uv_projection=source.name == "fabrica01_hearth_and_hood")
+        redundant_corners = corner_repair["collapsed_corners_within_same_polygon"]
         degenerate = [face for face in bm.faces if face.calc_area() < 1e-12]
         if degenerate:
             bmesh.ops.delete(bm, geom=degenerate, context="FACES_ONLY")
-        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        orientation = orient_generated_faces(bm)
+        self.orientation.append({"object": source.name, **orientation})
         bmesh.ops.triangulate(bm, faces=list(bm.faces), quad_method="BEAUTY", ngon_method="BEAUTY")
         bm.normal_update()
         for face in bm.faces:
@@ -148,8 +154,10 @@ class Workshop:
         obj["building_id"] = ASSET_ID
         obj["uv_contract"] = "metric_repeat_not_unique_bake_atlas"
         self.objects.append(obj)
-        if degenerate or repaired:
+        if degenerate or repaired or redundant_corners:
             self.repairs.append({"object": source.name, "degenerate_faces_removed": len(degenerate),
+                                 "redundant_corners_collapsed_within_same_polygon": redundant_corners,
+                                 "degenerate_planar_pole_uv_faces_reprojected": corner_repair["degenerate_planar_pole_uv_faces_reprojected"],
                                  "cap_uv_triangles_reprojected": repaired})
         return obj
 
@@ -180,6 +188,7 @@ class Workshop:
                 "roof": "separate tegula/imbrices assemblies with open raised smoke vent",
                 "assemblies": len(self.objects), "reusable_tool_assets": len(self.tools),
                 "moving_components": self.moving, "geometry_repairs": self.repairs,
+                "surface_orientation": self.orientation,
                 "existing_world_replaced": False, "historical_acceptance": "REQUIRES_SPECIALIST_REVIEW",
                 "original_geometry_sources": ["family_kit.Mesh/chamfer_box/beam/lathe", "family_kit.roof_slope/ridge_line", "family_forge.Forge.hearth"],
                 "authored_here": "building layout, openings, furniture, independent tools, bellows mechanism, storage and placement"}
@@ -313,7 +322,7 @@ class Workshop:
         for x in (-4.50,-3.30,-2.10,-.90,.90,2.10,3.30,4.50):
             runs=((-4.48,1.10),(3.55,4.48)) if -3.85<x<-1.35 else ((-4.48,4.48),)
             for a,b in runs:
-                self.beam(rafters,(x,a,height(x)-.02),(x,b,height(x)-.02),.10,.08)
+                self.beam(rafters,(x,a,height(x)-.078),(x,b,height(x)-.078),.10,.08)
         cap = self.mesh("fabrica01_raised_smoke_vent")
         cap_details = self.mesh("fabrica01_vent_caps")
         def cap_height(x):
@@ -322,11 +331,33 @@ class Workshop:
             for y in (1.1, 3.55):
                 self.beam(cap_details, (x, y, height(x) -.10), (x, y, cap_height(x)-.11), .11, .12)
         for y in (1.10,2.32,3.55):
-            self.beam(cap_details,(-4.02,y,cap_height(-4.02)-.05),(-1.15,y,cap_height(-1.15)-.05),.10,.12)
+            self.beam(cap_details,(-4.02,y,cap_height(-4.02)-.10),(-1.15,y,cap_height(-1.15)-.10),.10,.12)
         roof_slope(cap, cap_details, Vector((-4.05, 1.00, 4.48)), Vector((-4.05, 3.65, 4.48)),
                    Vector((-1.12, 1.00, 4.75)), Vector((-1.12, 3.65, 4.75)), self.rng,
                    tile_l=.60, tile_w=.46, sag=.005, layer_mix=.30)
-        for source in (roof, details, rafters, cap, cap_details):
+        # The reused tile primitive deliberately omits its hidden underside.
+        # Closed timber planks provide the actual interior-facing roof; the
+        # four rectangle layout keeps the real smoke opening unobstructed.
+        boarding = self.mesh("fabrica01_roof_boarding")
+        vent_boarding = self.mesh("fabrica01_vent_boarding")
+        def boards(target, x0, x1, y0, y1, z_at):
+            count = max(1, math.ceil((y1-y0)/.235))
+            width = (y1-y0)/count
+            first_uv = len(target.uv)
+            for i in range(count):
+                y = y0+(i+.5)*width
+                a = Vector((x0,y,z_at(x0)-.025))
+                b = Vector((x1,y,z_at(x1)-.025))
+                target.beam(a,b,width-.002,.026,"oak_brown",chamfer=.002,
+                            rnd=((i*17+len(target.faces)*3)%97)/97)
+            # Existing oak image grain follows U; family_kit beam grain is V.
+            target.uv[first_uv:] = [(v,u) for u,v in target.uv[first_uv:]]
+        for rectangle in ((-4.75,0,-4.55,1.10),(-4.75,0,3.55,4.55),
+                          (-4.75,-3.85,1.10,3.55),(-1.35,0,1.10,3.55),
+                          (0,4.75,-4.55,4.55)):
+            boards(boarding,*rectangle,height)
+        boards(vent_boarding,-4.05,-1.12,1.00,3.65,cap_height)
+        for source in (roof, details, rafters, cap, cap_details, boarding, vent_boarding):
             self.emit(source, "07_Roof", pivot=(0, 0, 0))
 
     def hearth(self):
@@ -658,6 +689,21 @@ def engine_contract(binary: dict) -> dict:
     def route(name, start, goals):
         return {"id":name,"start":start,"waypoints":goals}
     return {"schema_version":1,"asset_id":ASSET_ID,
+            "oriented_exterior_meshes":[
+                {"mesh":"fabrica01_tiled_roof","direction":[0,1,0],"minimum_absolute_dot":.5,"minimum_triangles":100},
+                {"mesh":"fabrica01_raised_smoke_vent","direction":[0,1,0],"minimum_absolute_dot":.5,"minimum_triangles":100},
+            ],
+            "winding_consistency_meshes":["fabrica01_tiled_roof","fabrica01_raised_smoke_vent",
+                                           "fabrica01_roof_edges","fabrica01_roof_rafters","fabrica01_vent_caps",
+                                           "fabrica01_roof_boarding","fabrica01_vent_boarding"],
+            "interior_review":{"position":[0,1.60,2.65],"target":[1.90,3.70,-.80]},
+            "roof_underside_probes":[
+                {"id":"right_front_boarding","from":[2.50,1.65,2.60],"to":[2.50,5.20,2.60],"allowed_meshes":["fabrica01_roof_boarding"]},
+                {"id":"left_front_boarding","from":[-2.50,1.65,2.60],"to":[-2.50,5.20,2.60],"allowed_meshes":["fabrica01_roof_boarding"]},
+                {"id":"right_rear_boarding","from":[1.50,1.65,-2.50],"to":[1.50,5.20,-2.50],"allowed_meshes":["fabrica01_roof_boarding"]},
+                {"id":"raised_cap_boarding","from":[-2.60,3.70,-2.00],"to":[-2.60,5.20,-2.00],"allowed_meshes":["fabrica01_vent_boarding"]},
+            ],
+            "roof_opening_probes":[{"id":"smoke_aperture_clear","from":[-2.60,3.45,-2.30],"to":[-2.60,4.25,-2.30]}],
             "expected":{"meshes":binary["meshes"],"surfaces":binary["primitives"],
                         "triangles":binary["triangles"],"materials":binary["materials"]},
             "routes":[
