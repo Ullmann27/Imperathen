@@ -142,9 +142,8 @@ with tempfile.TemporaryDirectory() as td:
     missing_attrs=sum(1 for m in d.get("meshes",[]) for pr in m["primitives"] if not {"POSITION","NORMAL","TANGENT","TEXCOORD_0"}<=set(pr["attributes"]))
     assert missing_attrs==0,missing_attrs
     glb={"bytes":p.stat().st_size,"materials":len(d.get("materials",[])),"images":len(d.get("images",[])),"primitives":primitive_count,"missing_primitive_attributes":missing_attrs,"missing_material_channels":failures,"bad_orm_pack":bad_pack,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
-s.camera=bpy.data.objects["CAM_Exterior"];s.render.engine="BLENDER_EEVEE";s.render.resolution_x=1100;s.render.resolution_y=820;s.render.resolution_percentage=100
-s.render.image_settings.media_type="IMAGE";s.render.image_settings.file_format="PNG"
-target=artifacts.file(name="taberna01_textured_exterior.png",media_type="image/png");s.render.filepath=str(target.path);bpy.ops.render.render(write_still=True);target.publish()
+# No assumption about the Eevee identifier or Blender 5.x-only image APIs.
+render_stage(s, "textured")
 result={"building_id":"valdora_taberna_01","material_count":len(report),"texture_count":sum(m["maps"] for m in report),"material_report":report,"geometry_uv_repairs":repairs,"triangles":sum(len(o.data.loop_triangles) for o in assets),"glb":glb,"texture_method":"original procedural raster texture sets; ORM R is surface occlusion approximation, not Cycles geometry AO","visual_acceptance":"NOT_PERFORMED","godot_acceptance":"NOT_PERFORMED"}
 t=bpy.data.texts.new("IMPERATHEN_TABERNA01_MATERIALS.py");t.write(SOURCE);t.use_fake_user=True
 t=bpy.data.texts.new("IMPERATHEN_TABERNA01_MATERIAL_REPORT.json");t.write(json.dumps(result,indent=2));t.use_fake_user=True

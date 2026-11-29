@@ -1,0 +1,59 @@
+test_disjoint_projection_is_rejected_without_output (__main__.BakeRegression.test_disjoint_projection_is_rejected_without_output) ... FAIL
+test_invalid_atlas_is_rejected_without_bake (__main__.BakeRegression.test_invalid_atlas_is_rejected_without_bake) ... ok
+test_morph_target_is_never_flattened (__main__.BakeRegression.test_morph_target_is_never_flattened) ... ok
+test_real_projection_pbr_export_and_source_preservation (__main__.BakeRegression.test_real_projection_pbr_export_and_source_preservation) ... ERROR
+
+======================================================================
+ERROR: test_real_projection_pbr_export_and_source_preservation (__main__.BakeRegression.test_real_projection_pbr_export_and_source_preservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/imperathen-aeterna-20261129/repo/tools/art/asset_materials/blender_bake_regression.py", line 101, in test_real_projection_pbr_export_and_source_preservation
+    report = bake(args)
+  File "/tmp/imperathen-aeterna-20261129/repo/tools/art/asset_materials/bake_pbr.py", line 341, in bake
+    expected = run_pass("coverage", target_only=True)[:, :, 0] > .99
+               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/imperathen-aeterna-20261129/repo/tools/art/asset_materials/bake_pbr.py", line 316, in run_pass
+    result = bpy.ops.object.bake(type=pass_type)
+  File "/usr/share/blender/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+RuntimeError: Error: Object "SOCKET_RIGHT_HAND" is not enabled for rendering
+
+
+======================================================================
+FAIL: test_disjoint_projection_is_rejected_without_output (__main__.BakeRegression.test_disjoint_projection_is_rejected_without_output)
+----------------------------------------------------------------------
+RuntimeError: Error: Object "SOCKET_RIGHT_HAND" is not enabled for rendering
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/imperathen-aeterna-20261129/repo/tools/art/asset_materials/blender_bake_regression.py", line 133, in test_disjoint_projection_is_rejected_without_output
+    with self.assertRaisesRegex(RuntimeError, "Projection rejected"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Projection rejected" does not match "Error: Object "SOCKET_RIGHT_HAND" is not enabled for rendering
+"
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.258s
+
+FAILED (failures=1, errors=1)
+Traceback (most recent call last):
+  File "/tmp/imperathen-aeterna-20261129/repo/tools/art/asset_materials/blender_bake_regression.py", line 169, in <module>
+    raise RuntimeError("Real Cycles regression failed")
+RuntimeError: Real Cycles regression failed
+
+Error: script failed, file: 'tools/art/asset_materials/blender_bake_regression.py', exiting.
+Info: Saved "miss.blend"
+Error: Object "SOCKET_RIGHT_HAND" is not enabled for rendering
+Info: Saved "invalid_uv.blend"
+Info: Saved "morph.blend"
+Info: Saved "valid.blend"
+Error: Object "SOCKET_RIGHT_HAND" is not enabled for rendering
+Blender 4.3.2
+Read blend: "/tmp/imperathen-aeterna-20261129/bake_regression_v2/miss.blend"
+Read blend: "/tmp/imperathen-aeterna-20261129/bake_regression_v2/invalid_uv.blend"
+Read blend: "/tmp/imperathen-aeterna-20261129/bake_regression_v2/morph.blend"
+Read blend: "/tmp/imperathen-aeterna-20261129/bake_regression_v2/valid.blend"
+
+Blender quit

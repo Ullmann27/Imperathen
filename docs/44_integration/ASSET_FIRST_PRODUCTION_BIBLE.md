@@ -1,6 +1,12 @@
 # IMPERATHEN – ASSET FIRST / Produktionsbibel v1.0
 29.11.2026. Auftraggeber-Vorgaben für neue Assets, technisch präzisiert. Keine Änderung vorhandener platzierter Gebäude, Spielstände, Missionen, Bewegungs- oder Schadensautorität. Bestehende AGENTS.md/Fachverträge bleiben wirksam.
 
+## Tatsächlich ergänzte Produktionswerkzeuge, 29.11.2026
+
+Die konkrete Implementierung und ihre geprüften Grenzen stehen in [AETERNA_PRODUCTION_20261129.md](AETERNA_PRODUCTION_20261129.md). Verbindliche Ausführungsverträge: [Cleanup](ASSET_CLEANUP_CONTRACT.md), `tools/art/asset_materials/README.md`, `tools/art/valdora_taberna01/README.md` und `tools/art/valdora_fabrica01/README.md`. Der neue Cycles-Baker verarbeitet statische opake Metall-/Roughness-Oberflächen; komplexe Principled-Erweiterungen werden ausdrücklich abgewiesen. Skinned Quellen erhalten keine stillschweigende Gewichtsreduktion: mehr als vier positive Boneeinflüsse oder vom aktuellen Blender-Exporter verlorene kleine positive Gewichte sperren den Cleanup-Export. Diese Grenze ersetzt keine zukünftige kontrollierte Rig-/Retopologieproduktion.
+
+Headless-Godot ist für Import, Ressourcen und tatsächliche Kollisionen geeignet; es bestätigt keinen sichtbaren Shader-Render. Die Asset-Prüfung unterscheidet lokale Blender-Render, Engine-Render, Gameplay, Android und finale Sichtfreigabe. Nach jedem abgeschlossenen Abschnitt wird [SESSION_HANDOFF.md](SESSION_HANDOFF.md) aktualisiert. Neue Dateien entstehen im tatsächlichen Workspace; der geprüfte Commit wird zusätzlich als strukturtreues ZIP und exakter Patch bereitgestellt.
+
 ## Produktion
 Asset First: vollständig eingerichtete Gebäudefamilien, Props, Kleidung, Figuren, Ausrüstung, Landschaft und Animationen vor neuen Story-Quests. Vorhandene Story bestimmt Objektbedarf; vorhandene Gebäude erst nach separater Polish-Freigabe austauschen. Jede Familie früh in Godot prüfen, nicht tausende ungetestete Modelle produzieren. Stabile Asset-IDs, Maßstab Meter, Herkunft/Lizenz, Blender-Quelle, tatsächliches GLB, Materialkarten, LODs, Pivot-/Socket-Vertrag, Prüfbericht. Bewegliche Teile, Türen, Dach und Funktionsbereiche separat; Kollision und Navigation. Renderbild ≠ GLB ≠ Laufzeitabnahme.
 

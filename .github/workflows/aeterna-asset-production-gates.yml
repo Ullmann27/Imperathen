@@ -1,0 +1,229 @@
+name: IMPERATHEN asset production and Compatibility gates
+
+'on':
+  workflow_dispatch:
+  push:
+    branches: ['feature/aeterna-production-foundation-20261129']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aeterna-asset-production-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/feature/aeterna-production-foundation-20261129'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GODOT_VERSION: '4.7.2'
+      BLENDER_VERSION: '4.3.2'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - name: Check out only the public production sources and fixture
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /art/architecture/valdora_family/family_kit.py
+            /art/architecture/valdora_family/family_forge.py
+            /prototype/scripts/character_core/
+            /prototype/scripts/visuals/authored_ground.gd
+            /prototype/scenes/character_core/imperathen_character.tscn
+            /prototype/assets/characters/frontier_legionary_0.glb
+            /prototype/scripts/tests/valdora_asset_pipeline_test.gd
+            /prototype/scripts/tests/valdora_asset_render_test.gd
+            /prototype/shaders/valdora_prop_mobile.gdshader
+
+      - name: Install software OpenGL and Python image dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth mesa-utils libgl1 libegl1 libgl1-mesa-dri libxkbcommon0 libxi6 libxrender1 libxxf86vm1 libsm6 libice6 python3-numpy python3-pil
+          mkdir -p artifacts/aeterna-production/toolchains
+          git rev-parse HEAD > artifacts/aeterna-production/source.txt
+          git hash-object prototype/assets/characters/frontier_legionary_0.glb > artifacts/aeterna-production/public-fixture-blob.txt
+          test "$(cat artifacts/aeterna-production/public-fixture-blob.txt)" = a40e2a1e710dfb809fbecb48b77c640dcdfec6e7
+          git ls-tree -r HEAD tools/art art/architecture/valdora_family/family_kit.py art/architecture/valdora_family/family_forge.py tools/check_prototype.py tools/motion_quality_gate.py prototype/scripts/character_core prototype/scripts/tests/valdora_asset_pipeline_test.gd prototype/scripts/tests/valdora_asset_render_test.gd prototype/shaders/valdora_prop_mobile.gdshader > artifacts/aeterna-production/source-blobs.txt
+
+      - name: Install official Godot and Blender after checksum verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aeterna-toolchains/godot" "$RUNNER_TEMP/aeterna-toolchains/blender"
+          godot_base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          godot_archive="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          blender_base="https://download.blender.org/release/Blender4.3"
+          blender_archive="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          curl -fL --retry 3 --connect-timeout 15 --max-time 120 "$godot_base/SHA512-SUMS.txt" -o "$RUNNER_TEMP/aeterna-toolchains/SHA512-SUMS.txt"
+          curl -fL --retry 3 --connect-timeout 15 --max-time 300 "$godot_base/$godot_archive" -o "$RUNNER_TEMP/aeterna-toolchains/$godot_archive"
+          curl -fL --retry 3 --connect-timeout 15 --max-time 120 "$blender_base/blender-${BLENDER_VERSION}.sha256" -o "$RUNNER_TEMP/aeterna-toolchains/blender-${BLENDER_VERSION}.sha256"
+          curl -fL --retry 3 --connect-timeout 15 --max-time 600 "$blender_base/$blender_archive" -o "$RUNNER_TEMP/aeterna-toolchains/$blender_archive"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import shutil
+          location = Path(os.environ['RUNNER_TEMP']) / 'aeterna-toolchains'
+          evidence = Path('artifacts/aeterna-production/toolchains')
+          specifications = [
+              ('sha512', 'SHA512-SUMS.txt', f"Godot_v{os.environ['GODOT_VERSION']}-stable_linux.x86_64.zip"),
+              ('sha256', f"blender-{os.environ['BLENDER_VERSION']}.sha256", f"blender-{os.environ['BLENDER_VERSION']}-linux-x64.tar.xz"),
+          ]
+          receipts = []
+          for algorithm, checksum_name, filename in specifications:
+              entries = [line.split() for line in (location / checksum_name).read_text().splitlines()]
+              expected = [parts[0].lower() for parts in entries if len(parts) == 2 and parts[1].lstrip('*') == filename]
+              length = hashlib.new(algorithm).digest_size * 2
+              if len(expected) != 1 or re.fullmatch(f'[0-9a-f]{{{length}}}', expected[0]) is None:
+                  raise SystemExit(f'Official checksum must uniquely identify {filename}')
+              with (location / filename).open('rb') as stream:
+                  actual = hashlib.file_digest(stream, algorithm).hexdigest()
+              if actual != expected[0]:
+                  raise SystemExit(f'Checksum mismatch: {filename}')
+              receipts.append({'file': filename, 'algorithm': algorithm, 'expected': expected[0], 'actual': actual, 'verified': True})
+              shutil.copy2(location / checksum_name, evidence / checksum_name)
+          (evidence / 'verified_downloads.json').write_text(json.dumps(receipts, indent=2) + '\n')
+          PY
+          unzip -q "$RUNNER_TEMP/aeterna-toolchains/$godot_archive" -d "$RUNNER_TEMP/aeterna-toolchains/godot"
+          tar -xJf "$RUNNER_TEMP/aeterna-toolchains/$blender_archive" -C "$RUNNER_TEMP/aeterna-toolchains/blender"
+          godot_binary="$RUNNER_TEMP/aeterna-toolchains/godot/${godot_archive%.zip}"
+          blender_directory="$RUNNER_TEMP/aeterna-toolchains/blender/blender-${BLENDER_VERSION}-linux-x64"
+          chmod +x "$godot_binary"
+          "$godot_binary" --version | tee artifacts/aeterna-production/toolchains/godot-version.txt
+          "$blender_directory/blender" --version | tee artifacts/aeterna-production/toolchains/blender-version.txt
+          echo "GODOT_BIN=$godot_binary" >> "$GITHUB_ENV"
+          echo "BLENDER_ROOT=$blender_directory" >> "$GITHUB_ENV"
+          echo "$blender_directory" >> "$GITHUB_PATH"
+
+      - name: Verify and provision Blender's own Python image dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          blender --background --factory-startup --python-exit-code 1 --python-expr "import bpy, json, os, sys; from pathlib import Path; Path(os.environ['GITHUB_WORKSPACE'], 'artifacts/aeterna-production/toolchains/blender-python-runtime.json').write_text(json.dumps({'executable': sys.executable, 'prefix': sys.prefix, 'python': list(sys.version_info[:3]), 'blender': bpy.app.version_string}, indent=2) + '\n')" 2>&1 | tee artifacts/aeterna-production/toolchains/blender-python-probe.log
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          evidence = Path('artifacts/aeterna-production/toolchains').resolve()
+          info = json.loads((evidence / 'blender-python-runtime.json').read_text())
+          bundled_root = Path(os.environ['BLENDER_ROOT']).resolve()
+          prefix = Path(info['prefix']).resolve()
+          if not prefix.is_relative_to(bundled_root):
+              raise SystemExit('Blender is not using the checksum-verified bundled Python')
+          candidates = [prefix / 'bin' / f"python{info['python'][0]}.{info['python'][1]}", Path(info['executable'])]
+          interpreter = None
+          for candidate in candidates:
+              candidate = candidate.resolve()
+              if not candidate.name.startswith('python') or not candidate.is_relative_to(bundled_root) or not candidate.is_file():
+                  continue
+              probe = subprocess.run([str(candidate), '-c', 'import json, sys; print(json.dumps({"python": list(sys.version_info[:3]), "prefix": sys.prefix}))'], capture_output=True, text=True, timeout=30)
+              if probe.returncode == 0:
+                  try:
+                      observed = json.loads(probe.stdout)
+                  except json.JSONDecodeError:
+                      continue
+                  if observed['python'] == info['python'] and Path(observed['prefix']).resolve() == prefix:
+                      interpreter = str(candidate)
+                      break
+          if interpreter is None:
+              raise SystemExit('Cannot verify an executable for the actual Blender Python')
+          probe_code = '''import importlib, json
+          result = {}
+          for name in ("numpy", "PIL"):
+              try:
+                  module = importlib.import_module(name)
+                  result[name] = {"version": module.__version__, "path": module.__file__}
+              except ImportError as error:
+                  result[name] = {"missing": True, "error": str(error)}
+          print(json.dumps(result))'''
+          before = json.loads(subprocess.check_output([interpreter, '-c', probe_code], text=True))
+          pins = {'numpy': 'numpy==1.26.4', 'PIL': 'Pillow==11.0.0'}
+          packages = [pins[name] for name, result in before.items() if result.get('missing')]
+          if packages:
+              subprocess.run([interpreter, '-m', 'ensurepip', '--upgrade'], check=True)
+              subprocess.run([interpreter, '-m', 'pip', '--isolated', 'install', '--index-url', 'https://pypi.org/simple', '--disable-pip-version-check', '--only-binary=:all:', '--no-deps', '--report', str(evidence / 'blender-dependency-install.json'), *packages], check=True)
+          after = json.loads(subprocess.check_output([interpreter, '-c', probe_code], text=True))
+          if any(result.get('missing') for result in after.values()):
+              raise SystemExit('Blender Python still lacks required image dependencies')
+          for name, result in after.items():
+              if not Path(result['path']).resolve().is_relative_to(prefix):
+                  raise SystemExit('Dependency imported from outside Blender: ' + name)
+              if before[name].get('missing') and result['version'] != pins[name].split('==')[1]:
+                  raise SystemExit('Pinned dependency version differs: ' + name)
+          (evidence / 'blender-dependencies.json').write_text(json.dumps({'interpreter': interpreter, 'before': before, 'after': after, 'installed_pins': packages}, indent=2) + '\n')
+          PY
+          blender --background --factory-startup --python-exit-code 1 --python-expr "import json, os, numpy, PIL; from pathlib import Path; from PIL import Image; Image.new('RGB', (2, 2)).save(Path(os.environ['GITHUB_WORKSPACE'], 'artifacts/aeterna-production/toolchains/blender-pillow-probe.png')); print('BLENDER_IMAGE_DEPENDENCIES_PASS ' + json.dumps({'numpy': numpy.__version__, 'Pillow': PIL.__version__, 'numpy_path': numpy.__file__, 'pillow_path': PIL.__file__}))" 2>&1 | tee artifacts/aeterna-production/toolchains/blender-dependencies.log
+
+      - name: Test material channels, UV overlap, archive recovery and safe output
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tools/art/asset_materials -p 'test_*.py' -v 2>&1 | tee artifacts/aeterna-production/material-tests.log
+          python3 -m unittest discover -s tools/art/tests -p 'test_*.py' -v 2>&1 | tee artifacts/aeterna-production/recovery-and-build-safety-tests.log
+
+      - name: Test actual Blender cleanup and Cycles high-to-low baking
+        shell: bash
+        run: |
+          set -euo pipefail
+          blender --background --factory-startup --python-exit-code 1 --python tools/art/cleanup_tests/test_cleanup_blender.py 2>&1 | tee artifacts/aeterna-production/cleanup-tests.log
+          blender --background --factory-startup --python-exit-code 1 --python tools/art/asset_materials/blender_bake_regression.py -- --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/cycles" 2>&1 | tee artifacts/aeterna-production/cycles-tests.log
+
+      - name: Reproduce the complete furnished Taberna with neutral review images
+        shell: bash
+        run: |
+          set -euo pipefail
+          blender --background --factory-startup --python-exit-code 1 --python tools/art/valdora_taberna01/build.py -- --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/taberna" 2>&1 | tee artifacts/aeterna-production/taberna-build.log
+          blender --background --factory-startup --python-exit-code 1 --python tools/art/valdora_taberna01/render_interior.py -- --source "$GITHUB_WORKSPACE/artifacts/aeterna-production/taberna/valdora_taberna_01.blend" --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/taberna-interior" 2>&1 | tee artifacts/aeterna-production/taberna-interior.log
+
+      - name: Import actual assets, walk real routes and render the candidate shader
+        shell: bash
+        run: |
+          set -euo pipefail
+          xvfb-run -a -s '-screen 0 1280x960x24 -nolisten tcp' glxinfo -B > artifacts/aeterna-production/toolchains/software-gl.txt
+          xvfb-run -a -s '-screen 0 1280x960x24 -nolisten tcp' python3 tools/art/valdora_taberna01/run_engine_gate.py --godot "$GODOT_BIN" --asset "$GITHUB_WORKSPACE/artifacts/aeterna-production/taberna/valdora_taberna_01.glb" --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/taberna-gate" --render 2>&1 | tee artifacts/aeterna-production/taberna-engine-runner.log
+          xvfb-run -a -s '-screen 0 1280x960x24 -nolisten tcp' python3 tools/art/valdora_taberna01/run_engine_gate.py --godot "$GODOT_BIN" --asset "$GITHUB_WORKSPACE/artifacts/aeterna-production/cycles/valid_baked/bake_fixture_01.glb" --family generic --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/baker-gate" --render 2>&1 | tee artifacts/aeterna-production/baker-engine-runner.log
+
+      - name: Build and verify the complete Fabrica smithy family
+        shell: bash
+        run: |
+          set -euo pipefail
+          blender --background --factory-startup --python-exit-code 1 --python tools/art/valdora_fabrica01/build.py -- --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica" --views front,rear,side,three_quarter,cutaway --samples 24 --threads 4 2>&1 | tee artifacts/aeterna-production/fabrica-build.log
+          xvfb-run -a -s '-screen 0 1280x960x24 -nolisten tcp' python3 tools/art/valdora_taberna01/run_engine_gate.py --godot "$GODOT_BIN" --asset "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica/valdora_fabrica_01.glb" --family building --contract "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica/engine_contract.json" --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica-gate" --render 2>&1 | tee artifacts/aeterna-production/fabrica-engine-runner.log
+
+      - name: Preserve generated public assets and actual acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: imperathen-asset-production-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            artifacts/aeterna-production/*.txt
+            artifacts/aeterna-production/*.log
+            artifacts/aeterna-production/toolchains/
+            artifacts/aeterna-production/taberna/
+            artifacts/aeterna-production/taberna-interior/
+            artifacts/aeterna-production/taberna-gate/*.json
+            artifacts/aeterna-production/taberna-gate/*.log
+            artifacts/aeterna-production/taberna-gate/*.png
+            artifacts/aeterna-production/baker-gate/*.json
+            artifacts/aeterna-production/baker-gate/*.log
+            artifacts/aeterna-production/baker-gate/*.png
+            artifacts/aeterna-production/fabrica/
+            artifacts/aeterna-production/fabrica-gate/*.json
+            artifacts/aeterna-production/fabrica-gate/*.log
+            artifacts/aeterna-production/fabrica-gate/*.png
+            artifacts/aeterna-production/cycles/**/*.json
+            artifacts/aeterna-production/cycles/valid_baked/*.glb
+            artifacts/aeterna-production/cycles/valid_baked/*.png

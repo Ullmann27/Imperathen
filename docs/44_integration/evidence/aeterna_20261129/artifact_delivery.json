@@ -1,0 +1,34 @@
+{
+  "project_folder": "https://drive.google.com/drive/folders/1GU_hg9Fda37OF58rSJ9jiJ4FQV-INRh2",
+  "gallery_folder": "https://drive.google.com/drive/folders/19xmbr7XsrU794roIvENZxRjLgv0A3J_l",
+  "artifacts": [
+    {
+      "name": "valdora_taberna_01.glb",
+      "drive_id": "1GST736z1Cq8qULcxQSBGsyXXQEcACEgv",
+      "sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "bytes": 27904796,
+      "download_after_upload_sha256_matched": true
+    },
+    {
+      "name": "valdora_taberna_01.blend",
+      "drive_id": "1nZHZq3GTWkXOyUVLG4BAVK5SqfOgxV6E",
+      "sha256": "2c7b266a0bd7c9a6c97892914e1b6375462881d5aca31d63c522c5054890de1f",
+      "bytes": 30585974,
+      "download_after_upload_sha256_matched": true
+    }
+  ],
+  "unchanged_original_backups": [
+    {
+      "name": "Valdora_Prop_Atelier_original_revision7.blend",
+      "drive_id": "1itDBAfUeg2C5ocavxmOG9b3omIT9q9g1",
+      "sha256": "f7c03125c20ddaf7ca9719333e3c740cdbeb571800011c09dc061eb97c85b1e6",
+      "bytes": 99039143
+    },
+    {
+      "name": "Taberna01_original_revision2.blend",
+      "drive_id": "1l7c-0Z5fAOIimcgoEMHnOn2DbTliiSGA",
+      "sha256": "4280165a7231480a6176ba9f80772e068c706a40b4a291c5b67c83939ee818f7",
+      "bytes": 30605265
+    }
+  ]
+}

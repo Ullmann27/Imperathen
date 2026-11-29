@@ -1,0 +1,737 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-29T14:04:14.127682+00:00",
+  "baseline_commit": "f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01",
+  "working_branch": "feature/aeterna-production-foundation-20261129",
+  "source_files": [
+    {
+      "path": "tools/art/cleanup_imperial_asset.py",
+      "sha256": "bf7b85a07b46c551fb0bb2163acd26b9a16248348161b80664f670e825fe4e57"
+    },
+    {
+      "path": "tools/art/cleanup_tests/test_cleanup_blender.py",
+      "sha256": "a74560bf7c2a042dec079fbe4af91381977095a48d24a6c312d331b733d2428c"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "sha256": "af50864f422980befb53270d2b49a0596d8414229a1d82d8204cdbe20f91019e"
+    }
+  ],
+  "local_regression": {
+    "command": "blender -b --factory-startup --python-exit-code 1 --python tools/art/cleanup_tests/test_cleanup_blender.py",
+    "exit_code": 0,
+    "blender": "4.3.2",
+    "tests": 26,
+    "failures": 0,
+    "errors": 0,
+    "success": true,
+    "log_sha256": "cd1ab659217b85d2bfc4804fa7ea333459a38b4f3fc8ca8c52099b599e1556f2",
+    "log_relative_path": "artifacts/technical_art/cleanup_packed_branch.log",
+    "draco_export_enabled": false,
+    "optional_draco_library_warning_retained": true
+  },
+  "hosted_5_2_core_probe": {
+    "project_id": "1ad53efa-cbd7-424c-88b0-12e62165db35",
+    "operation_id": "aeterna-cleanup-props-core-readonly-v2",
+    "source_revision": 7,
+    "head_revision_after": 7,
+    "scene_sequence_before": 0,
+    "scene_sequence_after": 0,
+    "blender": "5.2.0 LTS",
+    "tested_source_sha256": "b3c229a5ef3a5172212f18fca6712c724f066c5084e36031a15e6b17abb89444",
+    "scope": "Earlier source revision: actual clean_mesh, pivot, material packing and GLB export on an isolated copy of PRP_valdora_work_table. Later dependency hardening, custom normal protection and GLB importer changes were not tested by this hosted operation.",
+    "status": "succeeded",
+    "source_geometry_unchanged": true,
+    "triangles": 704,
+    "images": 3,
+    "export_sha256": "185571799d22918742b632e5c9f7c528583c0336ca6682db199b25bba54faa1f",
+    "export_persisted": false,
+    "full_cli": "BLOCKED: open_mainfile closes hosted execution channel; local4.3 CLI used instead."
+  },
+  "detected_source_dependency": {
+    "source_label": "roman-adult / Figur.blend",
+    "dependency": "Icosphere",
+    "reference": "FrontierRig.pose.bones[*].custom_shape",
+    "status": "REJECTED_BEFORE_LIBRARY_WRITE",
+    "original_unchanged": true,
+    "resolution": "Use the separately verified Original.glb; RNA disable_bone_shape=true prevents importer-invented editor meshes. The .blend original and authored controls remain untouched.",
+    "superseded_probe": "The pre-hardening v3 .blend candidate included the hidden control datablock and is not approved."
+  },
+  "original_project_inventory": [
+    {
+      "project_id": "1ad53efa-cbd7-424c-88b0-12e62165db35",
+      "revision": 7,
+      "meshes": 16,
+      "base_triangles": 15124,
+      "armatures": 0,
+      "role": "Valdora props"
+    },
+    {
+      "project_id": "caa4fa14-3e9d-450a-a197-c2e975a8ec5a",
+      "revision": 2,
+      "meshes": 116,
+      "base_triangles": 75818,
+      "materials": 18,
+      "packed_images": 54,
+      "role": "Taberna 01"
+    },
+    {
+      "project_id": "a48e7eef-03ae-4eaa-b096-1c57b56ebce8",
+      "revision": 1,
+      "meshes": 72,
+      "base_triangles": 81430,
+      "materials": 14,
+      "images": 0,
+      "armatures": 0,
+      "actions": 0,
+      "shape_keys": 0,
+      "role": "Static Brutus study; not a rigged production character"
+    }
+  ],
+  "independent_restore_review": {
+    "file": "tools/art/restore_meshy_backup.py",
+    "review_only": true,
+    "reviewed_controls": [
+      "private youth exclusion against actual manifest",
+      "foreign project exclusion",
+      "part and ZIP SHA verification",
+      "excluded-member hashes and CRC",
+      "private output checkout guards"
+    ],
+    "concrete_findings": []
+  },
+  "final_asset_acceptance": "NOT_GRANTED: CLEANUP_REVOKED_AND_MATERIAL_GATE_FAILED",
+  "historical_revoked_character_roundtrip": {
+    "source_label": "Owner-restored Figurenatelier 20261127 / roman-adult / Original.glb",
+    "source_sha256_before": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+    "source_sha256_after": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+    "source_unchanged": true,
+    "distribution": "private",
+    "blender": "4.3.2",
+    "exit_code": 0,
+    "export_sha256": "b2718090ba205a0fb31a6d55300b7cb5b36b2d2c34b504cd4f7ff54cd40550fe",
+    "prepared_blend_sha256": "b65508fdaee3539f6cef201b655db5e68c9d93657d13df44455e7710d94c30fd",
+    "meshes": 13,
+    "triangles": 19719,
+    "skins": 1,
+    "bones": [
+      "Pelvis",
+      "Spine",
+      "Head",
+      "Arm_L",
+      "Forearm_L",
+      "Hand_L",
+      "Arm_R",
+      "Forearm_R",
+      "Hand_R",
+      "Thigh_L",
+      "Shin_L",
+      "Foot_L",
+      "Thigh_R",
+      "Shin_R",
+      "Foot_R"
+    ],
+    "rest_matrices_exactly_preserved": true,
+    "mesh_vertices_before": 11020,
+    "mesh_vertices_after": 11020,
+    "shape_keys_by_mesh": {
+      "HeroBody": [
+        "Basis",
+        "Blink_L",
+        "Blink_R",
+        "JawOpen",
+        "Smile",
+        "BrowDown",
+        "CastJaw",
+        "CastBridge",
+        "CastCheeks"
+      ],
+      "HeroHair": [
+        "Basis",
+        "CastHair"
+      ]
+    },
+    "animation_clips": [
+      "attack",
+      "block",
+      "death",
+      "gather",
+      "hit",
+      "idle",
+      "march",
+      "run",
+      "talk",
+      "train",
+      "work"
+    ],
+    "embedded_images": 9,
+    "all_primitives_have_normals_uv0_tangents": true,
+    "manifest_paths_resolve": true,
+    "gates": {
+      "source_isolation": "PASS",
+      "geometry_export": "PASS",
+      "uv_finite": "PASS",
+      "unique_uv_overlap": "NOT_APPLICABLE_REPEAT_UV",
+      "normal_tangent_export": "PASS",
+      "texture_embedding": "PASS",
+      "deformation": "NOT_TESTED",
+      "collision": "NOT_TESTED",
+      "godot_import": "NOT_TESTED",
+      "android_runtime": "NOT_TESTED",
+      "visual_acceptance": "NOT_TESTED",
+      "final_acceptance": "NOT_GRANTED",
+      "skin_weight_preservation": "REVOKED"
+    },
+    "missing_production_rig_features": [
+      "finger bones",
+      "upper-arm twist bones",
+      "forearm twist bones"
+    ],
+    "not_claimed": [
+      "visual approval",
+      "deformation approval",
+      "ARKit compatibility",
+      "Godot render approval",
+      "Android runtime approval"
+    ],
+    "status": "REVOKED_AFTER_EXACT_SKIN_WEIGHT_REVIEW",
+    "revocation_reason": "One original HeroTunic joint weight was silently discarded by the Blender glTF extractor; skin presence, counts and rest matrices did not prove weight preservation.",
+    "previous_acceptance_is_current": false
+  },
+  "historical_regression_before_weight_contract": {
+    "command": "blender -b --factory-startup --python-exit-code 1 --python tools/art/cleanup_tests/test_cleanup_blender.py",
+    "exit_code": 0,
+    "blender": "4.3.2",
+    "tests": 21,
+    "failures": 0,
+    "errors": 0,
+    "success": true,
+    "log_sha256": "c3888c45dece08ba5f0fd3be2dece559961567e1f8e52139592d9918127ab7d1",
+    "optional_draco_library_warning_retained": true,
+    "draco_export_enabled": false
+  },
+  "historical_source_hashes_before_weight_contract": [
+    {
+      "path": "tools/art/cleanup_imperial_asset.py",
+      "sha256": "3f7ccee85594bf924d2d2695fb6f2e0f6f5bdaf8a152d2e68ad90ee963b170cc"
+    },
+    {
+      "path": "tools/art/cleanup_tests/test_cleanup_blender.py",
+      "sha256": "0069e2ad2220c19b2be528d1c7e89389d462b56e5533193ff964b656b1e0270b"
+    }
+  ],
+  "existing_accessor_decoder": {
+    "path": "tools/art/validate_visual_assets.py",
+    "sha256": "4872ed2e564fa804d85399534f9451855a1f324cb3ee69c7940bcc2c82e850c3",
+    "reused_class": "Inspection",
+    "modified": false
+  },
+  "skin_weight_contract": {
+    "maximum_positive_deform_influences": 4,
+    "finite_nonnegative_required": true,
+    "positive_weights_at_or_below_0_0001": "REJECTED_BEFORE_EXPORT",
+    "sum_tolerance": 1e-05,
+    "automatic_reweighting": false,
+    "raw_glb_accessor_gate": "Before Blender import and after export",
+    "five_weight_reproducer": {
+      "blender": "4.3.2",
+      "defaults": {
+        "export_all_influences": false,
+        "export_influence_nb": 4
+      },
+      "source_weight_count": 5,
+      "source_weights": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224
+      ],
+      "export_attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "TANGENT",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "exported_first_joints": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exported_first_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "cleanup_reported_skin_count": 1,
+      "truncation_reproduced": true
+    },
+    "small_weight_reproducer": {
+      "test": "test_actual_small_weight_loss_even_with_all_influences_is_blocked",
+      "source_weights": [
+        0.99995,
+        5e-05
+      ],
+      "export_all_influences": true,
+      "actual_unprotected_first_vertex_weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "protected_export": "REJECTED_BEFORE_FILE_WRITE"
+    },
+    "rna_threshold_override": "NOT_AVAILABLE_IN_INSPECTED_BLENDER_4_3_EXPORTER",
+    "upstream_extractor_path": "io_scene_gltf2/blender/exp/primitive_extract.py",
+    "upstream_extractor_sha256": "af539328c81432c23213e5c1d300b0b1646b528c3b419a5b18bfaa21597ad9ae",
+    "upstream_min_influence": 0.0001,
+    "upstream_modified": false,
+    "invalid_weight_probes": [
+      "Actual Blender vertex-group NaN rejected",
+      "Negative float in actual GLB BIN accessor rejected before import"
+    ]
+  },
+  "current_character_cleanup_gate": {
+    "status": "REJECTED_EXPECTED",
+    "exit_code": 1,
+    "source_sha256": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+    "cleanup_acceptance": "REVOKED_FOR_PREVIOUS_OUTPUT_AND_NOT_GRANTED_FOR_CURRENT_SOURCE",
+    "failure": {
+      "status": "FAILED",
+      "error": "HeroTunic: skin weight contract rejected: 1 positive joint weights <= 0.0001 would be discarded on Blender export",
+      "source_unchanged": true,
+      "details": {
+        "skin_weights": {
+          "mesh": "HeroTunic",
+          "primitive": 0,
+          "vertices": 1137,
+          "positive_deform_influences_max": 4,
+          "positive_deform_influence_histogram": {
+            "1": 97,
+            "2": 547,
+            "3": 459,
+            "4": 34
+          },
+          "all_group_weights_finite_nonnegative": true,
+          "minimum_positive_deform_weight": 4.803941192221828e-05,
+          "deform_weight_sum_min": 0.9999999615829438,
+          "deform_weight_sum_max": 1.0000000442378223,
+          "positive_weights_at_or_below_exporter_threshold": 1,
+          "discarded_weight_examples": [
+            {
+              "vertex": 513,
+              "joint": 12,
+              "weight": 4.803941192221828e-05
+            }
+          ],
+          "automatic_reweighting": false,
+          "source": "actual GLB accessor bytes",
+          "problems": [
+            "1 positive joint weights <= 0.0001 would be discarded on Blender export"
+          ],
+          "ok": false
+        }
+      }
+    },
+    "completion_manifest_issued": false,
+    "output_asset_issued": false,
+    "historical_outputs_marked_with_REVOKED_json": true
+  },
+  "actual_adult_source_weight_inventory": [
+    {
+      "mesh": "HeroBelt",
+      "vertices": 59,
+      "max_positive_deform_influences": 2,
+      "min_positive_weight": 0.29249998927116394,
+      "max_positive_weight": 0.7074999809265137,
+      "min_sum": 0.9999999701976776,
+      "max_sum": 1.0000000596046448,
+      "unweighted_vertices": 0
+    },
+    {
+      "mesh": "HeroBody",
+      "vertices": 7625,
+      "max_positive_deform_influences": 3,
+      "min_positive_weight": 0.00011291501868981868,
+      "max_positive_weight": 1.0,
+      "min_sum": 0.999999925494194,
+      "max_sum": 1.0000000782310963,
+      "unweighted_vertices": 0
+    },
+    {
+      "mesh": "HeroCollarSeam",
+      "vertices": 244,
+      "max_positive_deform_influences": 1,
+      "min_positive_weight": 1.0,
+      "max_positive_weight": 1.0,
+      "min_sum": 1.0,
+      "max_sum": 1.0,
+      "unweighted_vertices": 0
+    },
+    {
+      "mesh": "HeroEyes",
+      "vertices": 350,
+      "max_positive_deform_influences": 1,
+      "min_positive_weight": 1.0,
+      "max_positive_weight": 1.0,
+      "min_sum": 1.0,
+      "max_sum": 1.0,
+      "unweighted_vertices": 0
+    },
+    {
+      "mesh": "HeroHair",
+      "vertices": 1144,
+      "max_positive_deform_influences": 1,
+      "min_positive_weight": 1.0,
+      "max_positive_weight": 1.0,
+      "min_sum": 1.0,
+      "max_sum": 1.0,
+      "unweighted_vertices": 0
+    },
+    {
+      "mesh": "HeroSandal_L",
+      "vertices": 49,
+      "max_positive_deform_influences": 1,
+      "min_positive_weight": 1.0,
+      "max_positive_weight": 1.0,
+      "min_sum": 1.0,
+      "max_sum": 1.0,
+      "unweighted_vertices": 0
+    },
+    {
+      "mesh": "HeroSandal_R",
+      "vertices": 49,
+      "max_positive_deform_influences": 1,
+      "min_positive_weight": 1.0,
+      "max_positive_weight": 1.0,
+      "min_sum": 1.0,
+      "max_sum": 1.0,
+      "unweighted_vertices": 0
+    },
+    {
+      "mesh": "HeroSandalStrap_L",
+      "vertices": 17,
+      "max_positive_deform_influences": 1,
+      "min_positive_weight": 1.0,
+      "max_positive_weight": 1.0,
+      "min_sum": 1.0,
+      "max_sum": 1.0,
+      "unweighted_vertices": 0
+    },
+    {
+      "mesh": "HeroSandalStrap_L.001",
+      "vertices": 17,
+      "max_positive_deform_influences": 1,
+      "min_positive_weight": 1.0,
+      "max_positive_weight": 1.0,
+      "min_sum": 1.0,
+      "max_sum": 1.0,
+      "unweighted_vertices": 0
+    },
+    {
+      "mesh": "HeroSandalStrap_R",
+      "vertices": 17,
+      "max_positive_deform_influences": 1,
+      "min_positive_weight": 1.0,
+      "max_positive_weight": 1.0,
+      "min_sum": 1.0,
+      "max_sum": 1.0,
+      "unweighted_vertices": 0
+    },
+    {
+      "mesh": "HeroSandalStrap_R.001",
+      "vertices": 17,
+      "max_positive_deform_influences": 1,
+      "min_positive_weight": 1.0,
+      "max_positive_weight": 1.0,
+      "min_sum": 1.0,
+      "max_sum": 1.0,
+      "unweighted_vertices": 0
+    },
+    {
+      "mesh": "HeroTunic",
+      "vertices": 1137,
+      "max_positive_deform_influences": 4,
+      "min_positive_weight": 4.803941192221828e-05,
+      "max_positive_weight": 1.0,
+      "min_sum": 0.9999999615829438,
+      "max_sum": 1.0000000442378223,
+      "unweighted_vertices": 0
+    },
+    {
+      "mesh": "HeroTunicSkirt",
+      "vertices": 295,
+      "max_positive_deform_influences": 2,
+      "min_positive_weight": 0.014548092149198055,
+      "max_positive_weight": 1.0,
+      "min_sum": 0.9999999701976776,
+      "max_sum": 1.0000000298023224,
+      "unweighted_vertices": 0
+    }
+  ],
+  "historical_adult_cutoff_loss": [
+    {
+      "file": "Original.glb",
+      "positive_weights": 2704,
+      "positive_at_or_below_exporter_cutoff": 1,
+      "smallest_positive": 4.803941192221828e-05
+    },
+    {
+      "file": "roman_adult_preserved.glb",
+      "positive_weights": 2974,
+      "positive_at_or_below_exporter_cutoff": 0,
+      "smallest_positive": 0.00010424146603327245
+    }
+  ],
+  "unchanged_raw_character_godot_generic_gate": {
+    "engine_version": "4.7.2.stable.official.ed1daf0bf",
+    "asset_sha256": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+    "input_asset_unchanged": true,
+    "production_sources_unchanged": true,
+    "generic_gate_modified": false,
+    "passed": false,
+    "checks": 73,
+    "failures": [
+      "Godot imports albedo and normal: HeroLeather",
+      "Godot imports all ORM channels: HeroLeather",
+      "ORM channel selectors match RGB contract: HeroLeather",
+      "Godot imports all ORM channels: FrontierSkin",
+      "Godot imports all ORM channels: FrontierCloth",
+      "Godot imports albedo and normal: FrontierEye",
+      "Godot imports all ORM channels: FrontierEye",
+      "ORM channel selectors match RGB contract: FrontierEye",
+      "Godot imports all ORM channels: HeroHair",
+      "ORM channel selectors match RGB contract: HeroHair"
+    ],
+    "import_exit_code": 0,
+    "asset_gate_exit_code": 1,
+    "engine_render": "NOT_PERFORMED_HEADLESS_DUMMY",
+    "android": "NOT_PERFORMED",
+    "cleanup_preservation_proof": false
+  },
+  "unchanged_raw_character_godot_resource_probe": {
+    "android": "NOT_PERFORMED",
+    "animation_clips": [
+      "attack",
+      "block",
+      "death",
+      "gather",
+      "hit",
+      "idle",
+      "march",
+      "run",
+      "talk",
+      "train",
+      "work"
+    ],
+    "bone_names": [
+      "Arm_L",
+      "Arm_R",
+      "Foot_L",
+      "Foot_R",
+      "Forearm_L",
+      "Forearm_R",
+      "Hand_L",
+      "Hand_R",
+      "Head",
+      "Pelvis",
+      "Shin_L",
+      "Shin_R",
+      "Spine",
+      "Thigh_L",
+      "Thigh_R"
+    ],
+    "checks": 150,
+    "cleanup_acceptance": "NOT_EVALUATED_RAW_SOURCE_DIAGNOSTIC",
+    "deformation": "NOT_VISUALLY_TESTED",
+    "engine": "4.7.2-stable (official)",
+    "engine_render": "NOT_PERFORMED_HEADLESS",
+    "failures": [],
+    "final_acceptance": "NOT_GRANTED",
+    "meshes": [
+      {
+        "minimum_positive_weight": 0.292484939098358,
+        "morph_names": [],
+        "node": "HeroBelt",
+        "positive_influences_max": 2,
+        "positive_weight_count": 118,
+        "skin_binds": 15,
+        "vertices": 59,
+        "weights_finite_nonnegative": true,
+        "weights_normalized_within_1e_4": true
+      },
+      {
+        "minimum_positive_weight": 0.000106813153252006,
+        "morph_names": [
+          "Blink_L",
+          "Blink_R",
+          "JawOpen",
+          "Smile",
+          "BrowDown",
+          "CastJaw",
+          "CastBridge",
+          "CastCheeks"
+        ],
+        "node": "HeroBody",
+        "positive_influences_max": 3,
+        "positive_weight_count": 9571,
+        "skin_binds": 15,
+        "vertices": 7625,
+        "weights_finite_nonnegative": true,
+        "weights_normalized_within_1e_4": true
+      },
+      {
+        "minimum_positive_weight": 1.0,
+        "morph_names": [],
+        "node": "HeroCollarSeam",
+        "positive_influences_max": 1,
+        "positive_weight_count": 244,
+        "skin_binds": 15,
+        "vertices": 244,
+        "weights_finite_nonnegative": true,
+        "weights_normalized_within_1e_4": true
+      },
+      {
+        "minimum_positive_weight": 1.0,
+        "morph_names": [],
+        "node": "HeroEyes",
+        "positive_influences_max": 1,
+        "positive_weight_count": 350,
+        "skin_binds": 15,
+        "vertices": 350,
+        "weights_finite_nonnegative": true,
+        "weights_normalized_within_1e_4": true
+      },
+      {
+        "minimum_positive_weight": 1.0,
+        "morph_names": [
+          "CastHair"
+        ],
+        "node": "HeroHair",
+        "positive_influences_max": 1,
+        "positive_weight_count": 1144,
+        "skin_binds": 15,
+        "vertices": 1144,
+        "weights_finite_nonnegative": true,
+        "weights_normalized_within_1e_4": true
+      },
+      {
+        "minimum_positive_weight": 1.0,
+        "morph_names": [],
+        "node": "HeroSandal_L",
+        "positive_influences_max": 1,
+        "positive_weight_count": 49,
+        "skin_binds": 15,
+        "vertices": 49,
+        "weights_finite_nonnegative": true,
+        "weights_normalized_within_1e_4": true
+      },
+      {
+        "minimum_positive_weight": 1.0,
+        "morph_names": [],
+        "node": "HeroSandal_R",
+        "positive_influences_max": 1,
+        "positive_weight_count": 49,
+        "skin_binds": 15,
+        "vertices": 49,
+        "weights_finite_nonnegative": true,
+        "weights_normalized_within_1e_4": true
+      },
+      {
+        "minimum_positive_weight": 1.0,
+        "morph_names": [],
+        "node": "HeroSandalStrap_L",
+        "positive_influences_max": 1,
+        "positive_weight_count": 17,
+        "skin_binds": 15,
+        "vertices": 17,
+        "weights_finite_nonnegative": true,
+        "weights_normalized_within_1e_4": true
+      },
+      {
+        "minimum_positive_weight": 1.0,
+        "morph_names": [],
+        "node": "HeroSandalStrap_L_001",
+        "positive_influences_max": 1,
+        "positive_weight_count": 17,
+        "skin_binds": 15,
+        "vertices": 17,
+        "weights_finite_nonnegative": true,
+        "weights_normalized_within_1e_4": true
+      },
+      {
+        "minimum_positive_weight": 1.0,
+        "morph_names": [],
+        "node": "HeroSandalStrap_R",
+        "positive_influences_max": 1,
+        "positive_weight_count": 17,
+        "skin_binds": 15,
+        "vertices": 17,
+        "weights_finite_nonnegative": true,
+        "weights_normalized_within_1e_4": true
+      },
+      {
+        "minimum_positive_weight": 1.0,
+        "morph_names": [],
+        "node": "HeroSandalStrap_R_001",
+        "positive_influences_max": 1,
+        "positive_weight_count": 17,
+        "skin_binds": 15,
+        "vertices": 17,
+        "weights_finite_nonnegative": true,
+        "weights_normalized_within_1e_4": true
+      },
+      {
+        "minimum_positive_weight": 4.5777065679431e-05,
+        "morph_names": [],
+        "node": "HeroTunic",
+        "positive_influences_max": 4,
+        "positive_weight_count": 2704,
+        "skin_binds": 15,
+        "vertices": 1137,
+        "weights_finite_nonnegative": true,
+        "weights_normalized_within_1e_4": true
+      },
+      {
+        "minimum_positive_weight": 0.0145418476313353,
+        "morph_names": [],
+        "node": "HeroTunicSkirt",
+        "positive_influences_max": 2,
+        "positive_weight_count": 415,
+        "skin_binds": 15,
+        "vertices": 295,
+        "weights_finite_nonnegative": true,
+        "weights_normalized_within_1e_4": true
+      }
+    ],
+    "resource_checks_passed": true,
+    "scope": "Unchanged raw-source resource diagnostic; does not validate cleanup output",
+    "source_sha256_after": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+    "source_sha256_before": "6e5c1f3372741fb1613ba5a484e1c014a04b1726a33df61f2dd8bce8b84b29f2",
+    "command": "godot --headless --path <isolated generic-gate project> --script tools/art/cleanup_tests/character_resource_probe.gd -- --asset <unchanged private GLB> --expected <raw GLB resource contract> --report <private diagnostic report>",
+    "exit_code": 0
+  },
+  "weight_gate_regression_before_packed_branch_refactor": {
+    "command": "blender -b --factory-startup --python-exit-code 1 --python tools/art/cleanup_tests/test_cleanup_blender.py",
+    "exit_code": 0,
+    "blender": "4.3.2",
+    "tests": 26,
+    "failures": 0,
+    "errors": 0,
+    "success": true,
+    "log_sha256": "a81fffe1ab85c24816da957de18b9a5b8cfb9f697f95b3505be271a34f0dd381",
+    "draco_export_enabled": false,
+    "optional_draco_library_warning_retained": true
+  },
+  "packed_image_branch_refactor": {
+    "recorded_at_utc": "2026-11-29T14:04:14.127630+00:00",
+    "change": "Only unpacked images enter the preparation branch; already packed image bytes remain untouched. No empty pass block.",
+    "ast_pass_nodes": 0,
+    "existing_regression_suite_only": true,
+    "source_sha256": "bf7b85a07b46c551fb0bb2163acd26b9a16248348161b80664f670e825fe4e57"
+  }
+}
