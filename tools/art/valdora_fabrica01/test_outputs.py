@@ -18,13 +18,21 @@ from inspect_meshy_glb import _parse_glb,inspect_glb
 
 def accessor_values(doc,binary,index):
     accessor=doc["accessors"][index]
-    if accessor["componentType"]!=5126 or "sparse" in accessor:
-        raise ValueError("Expected actual dense float animation accessor")
+    if "sparse" in accessor:
+        raise ValueError("Expected an actual dense accessor")
+    kind=accessor["componentType"]
+    if kind==5126:
+        code,size,divisor="f",4,1.0
+    elif kind in {5121,5123} and accessor.get("normalized"):
+        code,size,divisor=("B",1,255.0) if kind==5121 else ("H",2,65535.0)
+    else:
+        raise ValueError("Unsupported accessor component encoding")
     channels={"SCALAR":1,"VEC2":2,"VEC3":3,"VEC4":4}[accessor["type"]]
     view=doc["bufferViews"][accessor["bufferView"]]
-    stride=view.get("byteStride",channels*4)
+    stride=view.get("byteStride",channels*size)
     start=view.get("byteOffset",0)+accessor.get("byteOffset",0)
-    return [struct.unpack_from("<"+"f"*channels,binary,start+i*stride) for i in range(accessor["count"])]
+    return [tuple(value/divisor for value in struct.unpack_from("<"+code*channels,binary,start+i*stride))
+            for i in range(accessor["count"])]
 
 
 class ArtifactTests(unittest.TestCase):
@@ -130,6 +138,49 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual(len({route["id"] for route in contract["routes"]}),6)
         self.assertLessEqual(contract["wall_control"]["max_displacement_m"],.8)
 
+    def test_polish_uses_actual_varying_color0_and_correct_workbench_fibers(self):
+        if self.report["revision"]<2:
+            self.skipTest("Historical production revision1 contains no polish pass")
+        polish=self.report["polish"]
+        self.assertTrue(polish["not_photogrammetry"])
+        self.assertFalse(polish["coplanar_decal_planes"])
+        required=polish["required_vertex_color_meshes"]
+        self.assertEqual(len(required),11)
+        contract=json.loads((self.output/"engine_contract.json").read_text())
+        self.assertEqual(contract["required_vertex_color_meshes"],required)
+        doc,binary=_parse_glb(self.output/"valdora_fabrica_01.glb")
+        meshes={node["name"]:doc["meshes"][node["mesh"]] for node in doc["nodes"] if "mesh" in node}
+        for name in required:
+            values=[]
+            for primitive in meshes[name]["primitives"]:
+                self.assertIn("COLOR_0",primitive["attributes"])
+                color=accessor_values(doc,binary,primitive["attributes"]["COLOR_0"])
+                values.extend(v for pixel in color for v in pixel[:3])
+            self.assertTrue(all(math.isfinite(v) and 0<=v<=1 for v in values))
+            self.assertGreater(max(values)-min(values),.025,name)
+            self.assertLess(min(values),.93,name)
+        # glTF maps Blender Z to Godot Y and Blender Y to Godot -Z. Check
+        # actual exported tangent directions on leg sides and plank tops.
+        groups={"vertical_legs":[],"long_table_planks":[]}
+        bench=meshes["fabrica01_workbench"]
+        for primitive in bench["primitives"]:
+            attributes=primitive["attributes"]
+            positions=accessor_values(doc,binary,attributes["POSITION"])
+            normals=accessor_values(doc,binary,attributes["NORMAL"])
+            tangents=accessor_values(doc,binary,attributes["TANGENT"])
+            for p,n,t in zip(positions,normals,tangents):
+                # Mesh vertices are relative to the workbench's floor pivot.
+                if .38<p[1]<.77 and abs(n[1])<.01:
+                    groups["vertical_legs"].append(abs(t[1]))
+                elif p[1]>.94 and n[1]>.99:
+                    groups["long_table_planks"].append(abs(t[2]))
+        for group,values in groups.items():
+            self.assertTrue(values,"No actual exported vertices tested: "+group)
+            self.assertGreater(min(values),.97,group)
+        grain=polish["workbench_grain"]["measured_groups"]
+        self.assertEqual(set(grain),{"vertical_legs","long_table_planks","long_brace"})
+        self.assertTrue(all(v["tested_corners"]>0 and v["minimum_axis_alignment"]>.97 for v in grain.values()))
+
     def test_recorded_renders_are_real_neutral_pngs(self):
         for record in self.report["review_renders"]:
             if record["status"]=="NOT_REQUESTED":
@@ -142,6 +193,11 @@ class ArtifactTests(unittest.TestCase):
             self.assertEqual(record["camera_lens_mm"],50)
             self.assertEqual(record["f_stop"],11)
             self.assertEqual(record["renderer"],"CYCLES_CPU")
+            if record.get("framing"):
+                occupied=record["framing"]["projected_occupancy_fraction"]
+                self.assertGreater(max(occupied),.85)
+                self.assertTrue(all(0<v<=1 for v in occupied))
+                self.assertFalse(record["production_geometry_modified"])
 
 
 if __name__=="__main__":
