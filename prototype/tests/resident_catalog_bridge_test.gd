@@ -54,7 +54,25 @@ func _test_skin_surfaces() -> void:
 	_check(body.get_active_material(0) != sources[0] and body.get_active_material(2) != sources[2], "Every named skin surface receives the identity tint")
 	_check(body.get_active_material(1) == cloth and cloth.albedo_color == Color(0.25, 0.42, 0.63), "Existing clothing surface and dye survive skin adaptation")
 	_check(sources[0].albedo_color == Color.WHITE and sources[2].albedo_color == Color.WHITE, "Original shared skin materials stay immutable")
+	# Production lifetime: the shared source still owns its variants when
+	# the mesh instance disappears, and the engine must report no errors.
+	for surface_index: int in [0,2]:
+		var finish := body.get_active_material(surface_index)
+		_check(sources[surface_index].get_meta("legio_surface_finish_" + str(finish.get_instance_id())) == finish, "Multi-surface skin is retained by its authored material")
 	model.free()
+	# Single-surface bodies keep the existing whole-node override contract.
+	var single := Node3D.new()
+	root.add_child(single)
+	var single_body := MeshInstance3D.new()
+	single_body.name = "HeroBody"
+	var single_mesh := ArrayMesh.new()
+	single_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh.surface_get_arrays(0))
+	single_mesh.surface_set_material(0,sources[0])
+	single_body.mesh = single_mesh
+	single.add_child(single_body)
+	Faces.apply(single,1,look)
+	_check(single_body.material_override != null and single_body.get_active_material(0) == single_body.material_override,"Single-surface imported skin uses the original material lifetime contract")
+	single.free()
 
 func _run() -> void:
 	_test_skin_surfaces()

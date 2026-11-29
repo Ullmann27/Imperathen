@@ -251,6 +251,10 @@ func _apply_sample(normalized_time: float) -> void:
 	if reduced_motion:
 		t = 1.0 if shot_id == "player" else 0.5
 	var eased := t * t * (3.0 - 2.0 * t)
+	# Hand framing must observe this exact beat pose, rather than the
+	# previous sample's wrist transform. Other shots retain their order.
+	if shot_id == "duo_hands":
+		_sample_speaker_pose()
 	var start: Vector3
 	var end: Vector3
 	var target_start: Vector3
@@ -484,6 +488,15 @@ func _apply_sample(normalized_time: float) -> void:
 		camera.look_at(target, Vector3.UP)
 	camera.fov = lerpf(fov_start, fov_end, eased)
 	_apply_grade(1.0 - eased if shot_id == "player" else 1.0)
+	if shot_id != "duo_hands":
+		_sample_speaker_pose()
+	if shot_id == "player" and t >= 1.0:
+		# Exact handoff, including any aspect-dependent camera basis. No jump.
+		camera.global_transform = _game_camera.global_transform
+		camera.fov = _game_camera.fov
+
+
+func _sample_speaker_pose() -> void:
 	if is_instance_valid(_speaker):
 		if speaking:
 			_speaker.sample_pose("talk", fposmod(_acting_seconds / 1.7, 1.0))
@@ -492,10 +505,6 @@ func _apply_sample(normalized_time: float) -> void:
 			# A silent pause or reaction: nobody mouths a line.
 			_speaker.reset_motion()
 			_speaker_posed = false
-	if shot_id == "player" and t >= 1.0:
-		# Exact handoff, including any aspect-dependent camera basis. No jump.
-		camera.global_transform = _game_camera.global_transform
-		camera.fov = _game_camera.fov
 
 
 ## Over-the-shoulder and table framings derived from the live figures, with

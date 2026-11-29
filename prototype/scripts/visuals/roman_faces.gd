@@ -71,7 +71,7 @@ static func apply(model: Node3D, seed_value: int, look: Dictionary = {}) -> void
 					continue
 				var finish: ShaderMaterial = ResidentLook.parent_skin(look, surface) if parent else null
 				if finish != null:
-					part.set_surface_override_material(surface_index, finish)
+					_set_skin_material(part, surface_index, finish)
 				else:
 					_apply_skin(part, surface_index, skin_tint)
 		for index in FEATURES.size():
@@ -84,10 +84,35 @@ static func _apply_skin(part: MeshInstance3D, surface_index: int, tint: Color) -
 	if source == null:
 		return
 	var key := "legio_complexion_" + tint.to_html(false)
-	var cached := source.get_meta(key,null) as WeakRef if source.has_meta(key) else null
-	var finish: StandardMaterial3D = cached.get_ref() if cached else null
+	var cached: Variant = source.get_meta(key) if source.has_meta(key) else null
+	var finish: StandardMaterial3D = cached.get_ref() as StandardMaterial3D if cached is WeakRef else cached as StandardMaterial3D
 	if not finish:
 		finish = source.duplicate() as StandardMaterial3D
+		# A duplicated source can copy its metadata. Never retain earlier
+		# material variants through a chain of copied cache entries.
+		for entry: StringName in finish.get_meta_list():
+			if str(entry).begins_with("legio_complexion_") or str(entry).begins_with("legio_surface_finish_"):
+				finish.remove_meta(entry)
 		finish.albedo_color *= tint
 		source.set_meta(key,weakref(finish))
+	_set_skin_material(part, surface_index, finish)
+
+
+static func _set_skin_material(part: MeshInstance3D, surface_index: int, finish: Material) -> void:
+	# Single-surface production skins keep the original safe node override.
+	# In particular this replaces the soldier's previous global colour tint,
+	# and preserves the original atlas contract and teardown ordering.
+	if part.mesh.get_surface_count() == 1:
+		part.material_override = finish
+		return
+	# On genuine multi-surface imports the material is owned by the shared
+	# original surface as well as by the instance. This prevents the renderer
+	# from seeing a freed material RID during instance destruction. The
+	# retention is scoped to the source resource, not a global actor cache.
+	var source := part.mesh.surface_get_material(surface_index)
+	if source == null:
+		return
+	var hold_key := "legio_surface_finish_" + str(finish.get_instance_id())
+	if not source.has_meta(hold_key):
+		source.set_meta(hold_key, finish)
 	part.set_surface_override_material(surface_index, finish)
