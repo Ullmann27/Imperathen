@@ -1,0 +1,1287 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: CharacterCore: original rig contract invalid
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _ready (res://scripts/character_core/character_core.gd:57)
+         [1] _run (res://tests/character_core_phase1_test.gd:84)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:91)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:91)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:91)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:91)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:91)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:91)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:91)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:91)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:91)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:91)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:91)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:91)
+WARNING: CharacterCore: original rig contract invalid
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _ready (res://scripts/character_core/character_core.gd:57)
+         [1] _run (res://tests/character_core_phase1_test.gd:91)
+WARNING: CharacterCore: original rig contract invalid
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _ready (res://scripts/character_core/character_core.gd:57)
+         [1] _run (res://tests/character_core_phase1_test.gd:102)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:109)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:109)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:109)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:109)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:109)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:109)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:109)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:109)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:109)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:109)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:109)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _run (res://tests/character_core_phase1_test.gd:109)
+WARNING: CharacterCore: original rig contract invalid
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _ready (res://scripts/character_core/character_core.gd:57)
+         [1] _run (res://tests/character_core_phase1_test.gd:109)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:117)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:117)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:117)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:117)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:117)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:117)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:117)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:117)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:117)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:117)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:117)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:117)
+CHARACTER_PHASE1_CONTACT Flat floor side=0 error_m=0.00000004029518 normal=(0.0, 1.0, 0.0) surface=(0.126, -0.0, -0.0) animated=(0.126, 0.086007, -0.0) desired=(0.126, 0.0859, -0.0) target=(0.126, 0.0859, -0.0) hip_offset=-0.00470935979838
+CHARACTER_PHASE1_CONTACT Flat floor side=1 error_m=0.00000004029518 normal=(0.0, 1.0, 0.0) surface=(-0.126, -0.0, -0.0) animated=(-0.126, 0.086007, -0.0) desired=(-0.126, 0.0859, -0.0) target=(-0.126, 0.0859, -0.0) hip_offset=-0.00470935979838
+CHARACTER_PHASE1_CONTACT Re-enabled IK side=0 error_m=0.00000007450581 normal=(0.0, 1.0, 0.0) surface=(1.408431, -0.0, -22.00282) animated=(1.408431, 0.08674, -22.00282) desired=(1.408431, 0.0859, -22.00282) target=(1.408431, 0.0859, -22.00282) hip_offset=-0.0054422225454
+CHARACTER_PHASE1_CONTACT Re-enabled IK side=1 error_m=0.00000007450581 normal=(0.0, 1.0, 0.0) surface=(1.408431, -0.0, -22.25481) animated=(1.408431, 0.08674, -22.25481) desired=(1.408431, 0.0859, -22.25481) target=(1.408431, 0.0859, -22.25481) hip_offset=-0.0054422225454
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:199)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:199)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:199)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:199)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:199)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:199)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:199)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:199)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:199)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:199)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:199)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:199)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+CHARACTER_PHASE1_CONTACT After airborne landing side=0 error_m=0.00000003071953 normal=(0.0, 1.0, 0.0) surface=(6.126, -0.0, -0.0) animated=(6.126, 0.086308, -0.0) desired=(6.126, 0.0859, -0.0) target=(6.125999, 0.0859, -0.0) hip_offset=-0.00501071836617
+CHARACTER_PHASE1_CONTACT After airborne landing side=1 error_m=0.00000003071953 normal=(0.0, 1.0, 0.0) surface=(5.874, -0.0, -0.0) animated=(5.874, 0.086308, -0.0) desired=(5.874, 0.0859, -0.0) target=(5.874001, 0.0859, -0.0) hip_offset=-0.00501071836617
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:215)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:215)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:215)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:215)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:215)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:215)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:215)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:215)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:215)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:215)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:215)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:215)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: CharacterCore: dependency removed during movement
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _require_live_runtime (res://scripts/character_core/character_core.gd:298)
+         [1] _physics_process (res://scripts/character_core/character_core.gd:310)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:232)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:232)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:232)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:232)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:232)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:232)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:232)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:232)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:232)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:232)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:232)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:232)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: CharacterCore: dependency removed during movement
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _require_live_runtime (res://scripts/character_core/character_core.gd:298)
+         [1] _physics_process (res://scripts/character_core/character_core.gd:310)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:243)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:243)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:243)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:243)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:243)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:243)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:243)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:243)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:243)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:243)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:243)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:243)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: CharacterCore: dependency removed during movement
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _require_live_runtime (res://scripts/character_core/character_core.gd:298)
+         [1] _physics_process (res://scripts/character_core/character_core.gd:310)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:255)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:255)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:255)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:255)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:255)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:255)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:255)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:255)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:255)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:255)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:255)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:255)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: CharacterCore: dependency removed during movement
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _require_live_runtime (res://scripts/character_core/character_core.gd:298)
+         [1] _physics_process (res://scripts/character_core/character_core.gd:345)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:281)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:281)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:281)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:281)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:281)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:281)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:281)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:281)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:281)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:281)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:281)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:281)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: CharacterCore: dependency removed during movement
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _require_live_runtime (res://scripts/character_core/character_core.gd:298)
+         [1] _physics_process (res://scripts/character_core/character_core.gd:362)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:302)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:302)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:302)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:302)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:302)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:302)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:302)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:302)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:302)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:302)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:302)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:302)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: CharacterCore: dependency removed during movement
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _require_live_runtime (res://scripts/character_core/character_core.gd:298)
+         [1] _physics_process (res://scripts/character_core/character_core.gd:371)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:322)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:322)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:322)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:322)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:322)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:322)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:322)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:322)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:322)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:322)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:322)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:322)
+         [5] _frames (res://tests/character_core_phase1_test.gd:26)
+CHARACTER_PHASE1_STAIR max_y=0.18447604775429 final=(0.0, -0.001619, 0.290316) max_speed=1.46549808979034
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:342)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:342)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:342)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:342)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:342)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:342)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:342)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:342)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:44)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:342)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:45)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:342)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:46)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:342)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:47)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:84)
+         [2] _ready (res://scripts/character_core/character_core.gd:52)
+         [3] _new_actor (res://tests/character_core_phase1_test.gd:45)
+         [4] _run (res://tests/character_core_phase1_test.gd:342)
+CHARACTER_PHASE1_CONTACT Slope side=0 error_m=0.00000010430813 normal=(-0.207912, 0.978148, 0.0) surface=(12.126, 0.580133, -0.0) animated=(12.126, 0.645984, -0.0) desired=(12.10814, 0.664157, -0.0) target=(12.10814, 0.664157, -0.0) hip_offset=-0.04069302662241
+CHARACTER_PHASE1_CONTACT Slope side=1 error_m=0.00000003352761 normal=(-0.207912, 0.978148, 0.0) surface=(11.874, 0.526569, -0.0) animated=(11.874, 0.645984, -0.0) desired=(11.85614, 0.610592, -0.0) target=(11.85614, 0.610592, -0.0) hip_offset=-0.04069302662241
+CHARACTER_PHASE1_RESULT checks=178 failures=0
+CHARACTER_PHASE1_PASS

@@ -1,0 +1,27 @@
+{
+	"agent_height": 1.77999997138977,
+	"agent_max_climb": 0.25,
+	"agent_radius": 0.28999999165535,
+	"approach_ground": "18 x 18 m PlaneMesh at y=0, identical visual and triangle collision",
+	"building_collision_triangles": 75818,
+	"collision_resource_path": "res://assets/taberna_collision.res",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"errors": [],
+	"mesh_instances": 116,
+	"navigation_cell_height": 0.025000000372529,
+	"navigation_cell_size": 0.0500000007450581,
+	"navigation_polygons": 808,
+	"navigation_resource_path": "res://assets/taberna_navigation.res",
+	"scope": "Saved exact-triangle reference collision and offline navigation; mobile optimization unverified",
+	"status": "passed"
+}

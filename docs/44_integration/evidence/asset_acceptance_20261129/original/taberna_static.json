@@ -1,0 +1,10 @@
+{
+  "path": "taberna_r2.glb",
+  "status": "failed",
+  "errors": [
+    "InvalidAsset: Unsupported required extensions: ['KHR_lights_punctual']"
+  ],
+  "warnings": [],
+  "bytes": 26345772,
+  "sha256": "5117c29832c2ca34ca7ac696f33deca8b57726b97fc8130b7141c1f2debf97b6"
+}

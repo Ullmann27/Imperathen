@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "errors": [],
+  "gd_files": [
+    {
+      "path": "tools/art/asset_acceptance/taberna_review/build_scene.gd",
+      "sha256": "9bdffa508e0ffc03a08184f87ecdb90e290d07215acff482553863a681f3c77c",
+      "typed_function_declarations": 3
+    },
+    {
+      "path": "tools/art/asset_acceptance/taberna_review/collision_mesh_builder.gd",
+      "sha256": "b567a3f74be41cc6df1aa5de396d50a490d45ee99f4cb80bbd0e942589e865b1",
+      "typed_function_declarations": 2
+    },
+    {
+      "path": "tools/art/asset_acceptance/taberna_review/review_controller.gd",
+      "sha256": "20025548aee76140ceeb4df127424b03ff3b9583898ac6ff5bebd8fa852a26c8",
+      "typed_function_declarations": 12
+    },
+    {
+      "path": "tools/art/asset_acceptance/taberna_review/verify_ground_contact.gd",
+      "sha256": "58eebc49b8084704ffff017d94021e378a0a2a0cdde2e4f2c9a3eb96965db1d9",
+      "typed_function_declarations": 3
+    },
+    {
+      "path": "tools/art/asset_acceptance/taberna_review/verify_reference_guard.gd",
+      "sha256": "75b2c9141710326300d039d3a6429e6b1c90cadead7b62fdf204dfd55bf2b6ab",
+      "typed_function_declarations": 3
+    },
+    {
+      "path": "tools/art/asset_acceptance/taberna_review/verify_review_scene.gd",
+      "sha256": "e2552cfa22ef1695f12cbf32098e3889c987bd07a87157501c697a9f25264c21",
+      "typed_function_declarations": 3
+    },
+    {
+      "path": "tools/art/asset_acceptance/taberna_review/verify_traversal.gd",
+      "sha256": "fc2dfd2701a609634576bdf91270db2a47531b0b15138088764b01e8008a44e1",
+      "typed_function_declarations": 9
+    }
+  ],
+  "python_files": [
+    {
+      "path": "tools/art/asset_acceptance/audit_taberna_sources.py",
+      "sha256": "499a358836c23771a8c1eceac27aded13396ccdb1cc20b5083060d0a11748f6d"
+    },
+    {
+      "path": "tools/art/asset_acceptance/run_taberna_review.py",
+      "sha256": "3f7d18ef6d53541807ea96182df28fe6a4f20381aa77bdd83e4ff5657a7767f3"
+    }
+  ],
+  "character_methods_used": [
+    "free",
+    "get_bone_world_transform",
+    "get_node",
+    "get_planar_speed",
+    "get_rid",
+    "is_character_ready",
+    "is_on_floor",
+    "request_motion",
+    "stop_motion"
+  ],
+  "character_signals_used": [
+    "command_rejected"
+  ],
+  "character_node_paths_used": [
+    "CollisionShape3D",
+    "NavigationAgent3D"
+  ],
+  "authority_sha256": {
+    "prototype/scripts/character_core/character_core.gd": "eea4b58138f72c29c879039848ab803454df83cb1634b146f388e54481e3efaa",
+    "prototype/scenes/character_core/imperathen_character.tscn": "5baa854dade80376514aae9b6b89ccc16c017f4ddebecf0efe590ecd99b21675",
+    "prototype/scripts/character_core/equipment_component.gd": "a694da1024aeb6377fcdce4d6cdb5275b4cda71fa699537e0a40c9a6d7b7683f",
+    "prototype/scripts/domain/melee/melee_core.gd": "1ec314c4f38f27c0a66c0e7801de46be60d7517e93d5ad4a9fe6ecbdd5a04be3",
+    "prototype/scripts/world/camera_obstruction.gd": "f502744074f65c2208cf40c2ac8d2616ee0ad42a8c1eb69b7991eca997efa40d"
+  },
+  "scope": "Explicit type declarations, forbidden legacy APIs, incomplete-body markers, literal CharacterCore methods/signals/node paths and Python AST",
+  "limits": "This bounded source audit is not a GDScript compiler, proof of all dynamic paths, runtime physics test, GPU test or device test."
+}

@@ -1,0 +1,22 @@
+{
+	"command_accepted": true,
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"final_camera_available": true,
+	"final_navigating": false,
+	"final_ready": true,
+	"initial_camera_available": true,
+	"initial_ready": true,
+	"scope": "Real review PackedScene and controller navigation; headless, no visual or touch-device approval",
+	"status": "passed",
+	"target_distance": 0.0132934795692563
+}

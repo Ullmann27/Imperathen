@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "asset_sha256": "c62ee8379303fe2dfabd0fd0818b4b08fc1b3d683ad5c7f71277c7cc5d9f5af7",
+  "scope": "Conservative static collision proxies for explicit furniture/detail assemblies; original visual meshes and protected structural collision are retained.",
+  "padding_m": 0.001,
+  "maximum_triangles": 14000,
+  "expected_nodes": [
+    "TAB_Bed",
+    "TAB_Bed_001",
+    "TAB_Bed_woven_blanket",
+    "TAB_Bed_woven_blanket_001",
+    "TAB_Bedside_shelf",
+    "TAB_Bedside_shelf_001",
+    "TAB_Bench_00_-1",
+    "TAB_Bench_00_1",
+    "TAB_Bench_01_-1",
+    "TAB_Bench_01_1",
+    "TAB_Bench_02_-1",
+    "TAB_Bench_02_1",
+    "TAB_Bread_dough",
+    "TAB_Cauldron_handles",
+    "TAB_Charcoal_bed",
+    "TAB_Cooking_cauldrons",
+    "TAB_Counter_footrail",
+    "TAB_Counter_lar",
+    "TAB_Counter_panels",
+    "TAB_Counter_recessed_insets",
+    "TAB_Counter_top",
+    "TAB_Door_window_reveals",
+    "TAB_Door_window_reveals_001",
+    "TAB_Door_window_reveals_002",
+    "TAB_Foundation",
+    "TAB_Gable_plaster",
+    "TAB_Guest_cup",
+    "TAB_Guest_cup_001",
+    "TAB_Guest_seat",
+    "TAB_Guest_seat_001",
+    "TAB_Hanging_sign",
+    "TAB_Hearth_back",
+    "TAB_Hearth_base",
+    "TAB_Hearth_side",
+    "TAB_Hearth_worktop",
+    "TAB_Imbrices",
+    "TAB_Kitchen_pottery",
+    "TAB_Kitchen_pottery_painted_band",
+    "TAB_Kitchen_storage",
+    "TAB_Kitchen_water_barrel",
+    "TAB_Lararium_frame",
+    "TAB_Lararium_pediment",
+    "TAB_Lararium_shelf",
+    "TAB_Lararium_votive_figure",
+    "TAB_Mortar_bed",
+    "TAB_Offering_bowl",
+    "TAB_Open_shutters",
+    "TAB_Personal_bowl",
+    "TAB_Personal_bowl_001",
+    "TAB_Porch_header",
+    "TAB_Porch_posts",
+    "TAB_Porch_tiles",
+    "TAB_Post_stone_base",
+    "TAB_Preparation_table",
+    "TAB_Preparation_table_carving",
+    "TAB_Rafters",
+    "TAB_Red_ochre_fresco_band",
+    "TAB_Ridge_beam",
+    "TAB_Ridge_tiles",
+    "TAB_Roof_underlay",
+    "TAB_Room_dividers",
+    "TAB_Service_shelf",
+    "TAB_Shutter_braces",
+    "TAB_Shutter_hardware",
+    "TAB_Sign_emblem",
+    "TAB_Sign_hangers",
+    "TAB_Sills",
+    "TAB_Sills_001",
+    "TAB_Sills_002",
+    "TAB_Sills_003",
+    "TAB_Stone_floor",
+    "TAB_Stored_bowls",
+    "TAB_Stored_cups",
+    "TAB_Stored_jars",
+    "TAB_Stored_jars_painted_band",
+    "TAB_Table_00",
+    "TAB_Table_00_carving",
+    "TAB_Table_00_dishes",
+    "TAB_Table_00_food",
+    "TAB_Table_00_jug",
+    "TAB_Table_00_jug_painted_band",
+    "TAB_Table_00_olives",
+    "TAB_Table_01",
+    "TAB_Table_01_carving",
+    "TAB_Table_01_dishes",
+    "TAB_Table_01_food",
+    "TAB_Table_01_jug",
+    "TAB_Table_01_jug_painted_band",
+    "TAB_Table_01_olives",
+    "TAB_Table_02",
+    "TAB_Table_02_carving",
+    "TAB_Table_02_dishes",
+    "TAB_Table_02_food",
+    "TAB_Table_02_jug",
+    "TAB_Table_02_jug_painted_band",
+    "TAB_Table_02_olives",
+    "TAB_Table_votive_bronze",
+    "TAB_Tegulae",
+    "TAB_Threshold",
+    "TAB_Tie_beams",
+    "TAB_Travel_chest",
+    "TAB_Travel_chest_001",
+    "TAB_Wall_plaster",
+    "TAB_Wall_plaster_001",
+    "TAB_Wall_plaster_002",
+    "TAB_Wall_plaster_003",
+    "TAB_Wall_plaster_004",
+    "TAB_Weathered_base_masonry",
+    "TAB_Weathered_base_masonry_001",
+    "TAB_Weathered_base_masonry_002",
+    "TAB_Weathered_base_masonry_003",
+    "TAB_Window_frames",
+    "TAB_Window_frames_001",
+    "TAB_Wine_barrels",
+    "TAB_Wine_service",
+    "TAB_Wine_service_painted_band"
+  ],
+  "replacements": {
+    "TAB_Bed_woven_blanket": {
+      "kind": "bounds"
+    },
+    "TAB_Bed_woven_blanket_001": {
+      "kind": "bounds"
+    },
+    "TAB_Cauldron_handles": {
+      "kind": "bounds"
+    },
+    "TAB_Charcoal_bed": {
+      "kind": "bounds"
+    },
+    "TAB_Cooking_cauldrons": {
+      "kind": "bounds"
+    },
+    "TAB_Counter_lar": {
+      "kind": "bounds"
+    },
+    "TAB_Guest_cup": {
+      "kind": "bounds"
+    },
+    "TAB_Guest_cup_001": {
+      "kind": "bounds"
+    },
+    "TAB_Imbrices": {
+      "kind": "roof_pitch_bounds",
+      "slope": 0.3580508474576271
+    },
+    "TAB_Kitchen_pottery": {
+      "kind": "bounds"
+    },
+    "TAB_Kitchen_water_barrel": {
+      "kind": "bounds"
+    },
+    "TAB_Lararium_votive_figure": {
+      "kind": "bounds"
+    },
+    "TAB_Offering_bowl": {
+      "kind": "bounds"
+    },
+    "TAB_Personal_bowl": {
+      "kind": "bounds"
+    },
+    "TAB_Personal_bowl_001": {
+      "kind": "bounds"
+    },
+    "TAB_Preparation_table": {
+      "kind": "bounds"
+    },
+    "TAB_Preparation_table_carving": {
+      "kind": "bounds"
+    },
+    "TAB_Ridge_tiles": {
+      "kind": "bounds"
+    },
+    "TAB_Sign_emblem": {
+      "kind": "bounds"
+    },
+    "TAB_Stored_bowls": {
+      "kind": "bounds"
+    },
+    "TAB_Stored_cups": {
+      "kind": "bounds"
+    },
+    "TAB_Stored_jars": {
+      "kind": "bounds"
+    },
+    "TAB_Stored_jars_painted_band": {
+      "kind": "bounds"
+    },
+    "TAB_Table_00": {
+      "kind": "bounds"
+    },
+    "TAB_Table_00_carving": {
+      "kind": "bounds"
+    },
+    "TAB_Table_00_dishes": {
+      "kind": "bounds"
+    },
+    "TAB_Table_00_jug": {
+      "kind": "bounds"
+    },
+    "TAB_Table_00_olives": {
+      "kind": "bounds"
+    },
+    "TAB_Table_01": {
+      "kind": "bounds"
+    },
+    "TAB_Table_01_carving": {
+      "kind": "bounds"
+    },
+    "TAB_Table_01_dishes": {
+      "kind": "bounds"
+    },
+    "TAB_Table_01_jug": {
+      "kind": "bounds"
+    },
+    "TAB_Table_01_olives": {
+      "kind": "bounds"
+    },
+    "TAB_Table_02": {
+      "kind": "bounds"
+    },
+    "TAB_Table_02_carving": {
+      "kind": "bounds"
+    },
+    "TAB_Table_02_dishes": {
+      "kind": "bounds"
+    },
+    "TAB_Table_02_jug": {
+      "kind": "bounds"
+    },
+    "TAB_Table_02_olives": {
+      "kind": "bounds"
+    },
+    "TAB_Table_votive_bronze": {
+      "kind": "bounds"
+    },
+    "TAB_Tegulae": {
+      "kind": "roof_pitch_bounds",
+      "slope": 0.3580508474576271
+    },
+    "TAB_Wine_barrels": {
+      "kind": "bounds"
+    },
+    "TAB_Wine_service": {
+      "kind": "bounds"
+    },
+    "TAB_Wine_service_painted_band": {
+      "kind": "bounds"
+    }
+  },
+  "source_to_imported_node_names": {
+    "TAB_Bed": "TAB_Bed",
+    "TAB_Bed.001": "TAB_Bed_001",
+    "TAB_Bed_woven_blanket": "TAB_Bed_woven_blanket",
+    "TAB_Bed_woven_blanket.001": "TAB_Bed_woven_blanket_001",
+    "TAB_Bedside_shelf": "TAB_Bedside_shelf",
+    "TAB_Bedside_shelf.001": "TAB_Bedside_shelf_001",
+    "TAB_Bench_00_-1": "TAB_Bench_00_-1",
+    "TAB_Bench_00_1": "TAB_Bench_00_1",
+    "TAB_Bench_01_-1": "TAB_Bench_01_-1",
+    "TAB_Bench_01_1": "TAB_Bench_01_1",
+    "TAB_Bench_02_-1": "TAB_Bench_02_-1",
+    "TAB_Bench_02_1": "TAB_Bench_02_1",
+    "TAB_Bread_dough": "TAB_Bread_dough",
+    "TAB_Cauldron_handles": "TAB_Cauldron_handles",
+    "TAB_Charcoal_bed": "TAB_Charcoal_bed",
+    "TAB_Cooking_cauldrons": "TAB_Cooking_cauldrons",
+    "TAB_Counter_footrail": "TAB_Counter_footrail",
+    "TAB_Counter_lar": "TAB_Counter_lar",
+    "TAB_Counter_panels": "TAB_Counter_panels",
+    "TAB_Counter_recessed_insets": "TAB_Counter_recessed_insets",
+    "TAB_Counter_top": "TAB_Counter_top",
+    "TAB_Door_window_reveals": "TAB_Door_window_reveals",
+    "TAB_Door_window_reveals.001": "TAB_Door_window_reveals_001",
+    "TAB_Door_window_reveals.002": "TAB_Door_window_reveals_002",
+    "TAB_Foundation": "TAB_Foundation",
+    "TAB_Gable_plaster": "TAB_Gable_plaster",
+    "TAB_Guest_cup": "TAB_Guest_cup",
+    "TAB_Guest_cup.001": "TAB_Guest_cup_001",
+    "TAB_Guest_seat": "TAB_Guest_seat",
+    "TAB_Guest_seat.001": "TAB_Guest_seat_001",
+    "TAB_Hanging_sign": "TAB_Hanging_sign",
+    "TAB_Hearth_back": "TAB_Hearth_back",
+    "TAB_Hearth_base": "TAB_Hearth_base",
+    "TAB_Hearth_side": "TAB_Hearth_side",
+    "TAB_Hearth_worktop": "TAB_Hearth_worktop",
+    "TAB_Imbrices": "TAB_Imbrices",
+    "TAB_Kitchen_pottery": "TAB_Kitchen_pottery",
+    "TAB_Kitchen_pottery_painted_band": "TAB_Kitchen_pottery_painted_band",
+    "TAB_Kitchen_storage": "TAB_Kitchen_storage",
+    "TAB_Kitchen_water_barrel": "TAB_Kitchen_water_barrel",
+    "TAB_Lararium_frame": "TAB_Lararium_frame",
+    "TAB_Lararium_pediment": "TAB_Lararium_pediment",
+    "TAB_Lararium_shelf": "TAB_Lararium_shelf",
+    "TAB_Lararium_votive_figure": "TAB_Lararium_votive_figure",
+    "TAB_Mortar_bed": "TAB_Mortar_bed",
+    "TAB_Offering_bowl": "TAB_Offering_bowl",
+    "TAB_Open_shutters": "TAB_Open_shutters",
+    "TAB_Personal_bowl": "TAB_Personal_bowl",
+    "TAB_Personal_bowl.001": "TAB_Personal_bowl_001",
+    "TAB_Porch_header": "TAB_Porch_header",
+    "TAB_Porch_posts": "TAB_Porch_posts",
+    "TAB_Porch_tiles": "TAB_Porch_tiles",
+    "TAB_Post_stone_base": "TAB_Post_stone_base",
+    "TAB_Preparation_table": "TAB_Preparation_table",
+    "TAB_Preparation_table_carving": "TAB_Preparation_table_carving",
+    "TAB_Rafters": "TAB_Rafters",
+    "TAB_Red_ochre_fresco_band": "TAB_Red_ochre_fresco_band",
+    "TAB_Ridge_beam": "TAB_Ridge_beam",
+    "TAB_Ridge_tiles": "TAB_Ridge_tiles",
+    "TAB_Roof_underlay": "TAB_Roof_underlay",
+    "TAB_Room_dividers": "TAB_Room_dividers",
+    "TAB_Service_shelf": "TAB_Service_shelf",
+    "TAB_Shutter_braces": "TAB_Shutter_braces",
+    "TAB_Shutter_hardware": "TAB_Shutter_hardware",
+    "TAB_Sign_emblem": "TAB_Sign_emblem",
+    "TAB_Sign_hangers": "TAB_Sign_hangers",
+    "TAB_Sills": "TAB_Sills",
+    "TAB_Sills.001": "TAB_Sills_001",
+    "TAB_Sills.002": "TAB_Sills_002",
+    "TAB_Sills.003": "TAB_Sills_003",
+    "TAB_Stone_floor": "TAB_Stone_floor",
+    "TAB_Stored_bowls": "TAB_Stored_bowls",
+    "TAB_Stored_cups": "TAB_Stored_cups",
+    "TAB_Stored_jars": "TAB_Stored_jars",
+    "TAB_Stored_jars_painted_band": "TAB_Stored_jars_painted_band",
+    "TAB_Table_00": "TAB_Table_00",
+    "TAB_Table_00_carving": "TAB_Table_00_carving",
+    "TAB_Table_00_dishes": "TAB_Table_00_dishes",
+    "TAB_Table_00_food": "TAB_Table_00_food",
+    "TAB_Table_00_jug": "TAB_Table_00_jug",
+    "TAB_Table_00_jug_painted_band": "TAB_Table_00_jug_painted_band",
+    "TAB_Table_00_olives": "TAB_Table_00_olives",
+    "TAB_Table_01": "TAB_Table_01",
+    "TAB_Table_01_carving": "TAB_Table_01_carving",
+    "TAB_Table_01_dishes": "TAB_Table_01_dishes",
+    "TAB_Table_01_food": "TAB_Table_01_food",
+    "TAB_Table_01_jug": "TAB_Table_01_jug",
+    "TAB_Table_01_jug_painted_band": "TAB_Table_01_jug_painted_band",
+    "TAB_Table_01_olives": "TAB_Table_01_olives",
+    "TAB_Table_02": "TAB_Table_02",
+    "TAB_Table_02_carving": "TAB_Table_02_carving",
+    "TAB_Table_02_dishes": "TAB_Table_02_dishes",
+    "TAB_Table_02_food": "TAB_Table_02_food",
+    "TAB_Table_02_jug": "TAB_Table_02_jug",
+    "TAB_Table_02_jug_painted_band": "TAB_Table_02_jug_painted_band",
+    "TAB_Table_02_olives": "TAB_Table_02_olives",
+    "TAB_Table_votive_bronze": "TAB_Table_votive_bronze",
+    "TAB_Tegulae": "TAB_Tegulae",
+    "TAB_Threshold": "TAB_Threshold",
+    "TAB_Tie_beams": "TAB_Tie_beams",
+    "TAB_Travel_chest": "TAB_Travel_chest",
+    "TAB_Travel_chest.001": "TAB_Travel_chest_001",
+    "TAB_Wall_plaster": "TAB_Wall_plaster",
+    "TAB_Wall_plaster.001": "TAB_Wall_plaster_001",
+    "TAB_Wall_plaster.002": "TAB_Wall_plaster_002",
+    "TAB_Wall_plaster.003": "TAB_Wall_plaster_003",
+    "TAB_Wall_plaster.004": "TAB_Wall_plaster_004",
+    "TAB_Weathered_base_masonry": "TAB_Weathered_base_masonry",
+    "TAB_Weathered_base_masonry.001": "TAB_Weathered_base_masonry_001",
+    "TAB_Weathered_base_masonry.002": "TAB_Weathered_base_masonry_002",
+    "TAB_Weathered_base_masonry.003": "TAB_Weathered_base_masonry_003",
+    "TAB_Window_frames": "TAB_Window_frames",
+    "TAB_Window_frames.001": "TAB_Window_frames_001",
+    "TAB_Wine_barrels": "TAB_Wine_barrels",
+    "TAB_Wine_service": "TAB_Wine_service",
+    "TAB_Wine_service_painted_band": "TAB_Wine_service_painted_band"
+  }
+}

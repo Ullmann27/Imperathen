@@ -1,0 +1,5805 @@
+{
+	"capsule_inner_skin_m": 0.002,
+	"case_count": 45,
+	"cases": [
+		{
+			"final": [
+				-0.119988203048706,
+				0.0680661499500275,
+				3.64064407348633
+			],
+			"final_distance": 0.00935602933168411,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.151075005531311,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0680599138140678,
+				"overlap_positions": [],
+				"peak_speed": 1.45450103282928,
+				"samples": 55,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-0.120000004768372,
+							0.143859222531319,
+							4.74998807907104
+						],
+						"speed": 0.000715255853720009
+					},
+					{
+						"frame": 12,
+						"position": [
+							-0.120000004768372,
+							0.150833368301392,
+							4.61773681640625
+						],
+						"speed": 1.08203887939453
+					},
+					{
+						"frame": 24,
+						"position": [
+							-0.120000004768372,
+							0.150833442807198,
+							4.36205291748047
+						],
+						"speed": 1.37569415569305
+					},
+					{
+						"frame": 36,
+						"position": [
+							-0.120000168681145,
+							0.15083821117878,
+							4.07898139953613
+						],
+						"speed": 1.43500316143036
+					},
+					{
+						"frame": 48,
+						"position": [
+							-0.120000146329403,
+							0.0680599138140678,
+							3.82342553138733
+						],
+						"speed": 1.16605269908905
+					}
+				]
+			},
+			"name": "front_entry_lane_-0.12_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-0.119999997317791,
+				1.04999995231628,
+				4.75
+			],
+			"target": [
+				-0.119999997317791,
+				1.04999995231628,
+				3.65000009536743
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-0.120001256465912,
+				0.140384584665298,
+				4.76449584960938
+			],
+			"final_distance": 0.014495849609375,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.654013633728027,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.151348665356636,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0673567950725555,
+				"overlap_positions": [],
+				"peak_speed": 1.44229876995087,
+				"samples": 55,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-0.119999997317791,
+							0.0680697038769722,
+							3.65152788162231
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							-0.119991026818752,
+							0.0680663958191872,
+							3.78508973121643
+						],
+						"speed": 1.08206748962402
+					},
+					{
+						"frame": 24,
+						"position": [
+							-0.119992308318615,
+							0.146364569664001,
+							4.01514148712158
+						],
+						"speed": 1.3251827955246
+					},
+					{
+						"frame": 36,
+						"position": [
+							-0.119995079934597,
+							0.150827571749687,
+							4.29761266708374
+						],
+						"speed": 1.43503177165985
+					},
+					{
+						"frame": 48,
+						"position": [
+							-0.120001390576363,
+							0.150839149951935,
+							4.57322216033936
+						],
+						"speed": 1.19859683513641
+					}
+				]
+			},
+			"name": "front_entry_lane_-0.12_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-0.119999997317791,
+				1.04999995231628,
+				3.65000009536743
+			],
+			"target": [
+				-0.119999997317791,
+				1.04999995231628,
+				4.75
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				0.00189314177259803,
+				0.0680134519934654,
+				3.64071345329285
+			],
+			"final_distance": 0.00947764236479998,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.151072174310684,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0680134519934654,
+				"overlap_positions": [],
+				"peak_speed": 1.45452964305878,
+				"samples": 55,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							0.0,
+							0.143815651535988,
+							4.74998092651367
+						],
+						"speed": 0.00114440906327218
+					},
+					{
+						"frame": 12,
+						"position": [
+							0.0,
+							0.15083321928978,
+							4.61776208877563
+						],
+						"speed": 1.08203887939453
+					},
+					{
+						"frame": 24,
+						"position": [
+							-0.000000331652870499966,
+							0.150935009121895,
+							4.36207818984985
+						],
+						"speed": 1.37572276592255
+					},
+					{
+						"frame": 36,
+						"position": [
+							-0.000000245380334717993,
+							0.150833442807198,
+							4.07900667190552
+						],
+						"speed": 1.43500316143036
+					},
+					{
+						"frame": 48,
+						"position": [
+							0.0000994523579720408,
+							0.0680790320038795,
+							3.82344055175781
+						],
+						"speed": 1.16609811782837
+					}
+				]
+			},
+			"name": "front_entry_lane_+0.00_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				0.0,
+				1.04999995231628,
+				4.75
+			],
+			"target": [
+				0.0,
+				1.04999995231628,
+				3.65000009536743
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-0.00000226887004828313,
+				0.140361860394478,
+				4.76440238952637
+			],
+			"final_distance": 0.0144023895263672,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.656504154205322,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.15133810043335,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0673567950725555,
+				"overlap_positions": [],
+				"peak_speed": 1.44272887706757,
+				"samples": 55,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							0.0000440934745711274,
+							0.0680671408772469,
+							3.65152668952942
+						],
+						"speed": 0.0916338413953781
+					},
+					{
+						"frame": 12,
+						"position": [
+							0.000555684498976916,
+							0.0680646821856499,
+							3.78508186340332
+						],
+						"speed": 1.08205568790436
+					},
+					{
+						"frame": 24,
+						"position": [
+							0.000625662098173052,
+							0.146392777562141,
+							4.01529026031494
+						],
+						"speed": 1.32535481452942
+					},
+					{
+						"frame": 36,
+						"position": [
+							0.000398173870053142,
+							0.150844648480415,
+							4.29775714874268
+						],
+						"speed": 1.43500363826752
+					},
+					{
+						"frame": 48,
+						"position": [
+							0.000155861431267112,
+							0.150833368301392,
+							4.57334089279175
+						],
+						"speed": 1.19822537899017
+					}
+				]
+			},
+			"name": "front_entry_lane_+0.00_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				0.0,
+				1.04999995231628,
+				3.65000009536743
+			],
+			"target": [
+				0.0,
+				1.04999995231628,
+				4.75
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				0.119992047548294,
+				0.0660661607980728,
+				3.64064717292786
+			],
+			"final_distance": 0.00935292616486549,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.151073172688484,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0656801909208298,
+				"overlap_positions": [],
+				"peak_speed": 1.45483005046844,
+				"samples": 55,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							0.120000004768372,
+							0.143819645047188,
+							4.74998331069946
+						],
+						"speed": 0.00100135814864188
+					},
+					{
+						"frame": 12,
+						"position": [
+							0.120000004768372,
+							0.150833547115326,
+							4.61776542663574
+						],
+						"speed": 1.08206748962402
+					},
+					{
+						"frame": 24,
+						"position": [
+							0.119997151196003,
+							0.15083934366703,
+							4.36208486557007
+						],
+						"speed": 1.37569415569305
+					},
+					{
+						"frame": 36,
+						"position": [
+							0.11999799311161,
+							0.150839358568192,
+							4.07901334762573
+						],
+						"speed": 1.43500316143036
+					},
+					{
+						"frame": 48,
+						"position": [
+							0.119999267160892,
+							0.0660599172115326,
+							3.82344436645508
+						],
+						"speed": 1.16610991954803
+					}
+				]
+			},
+			"name": "front_entry_lane_+0.12_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				0.119999997317791,
+				1.04999995231628,
+				4.75
+			],
+			"target": [
+				0.119999997317791,
+				1.04999995231628,
+				3.65000009536743
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				0.119998253881931,
+				0.140463605523109,
+				4.76420068740845
+			],
+			"final_distance": 0.0142006874084473,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.662843883037567,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.151305824518204,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0654427260160446,
+				"overlap_positions": [],
+				"peak_speed": 1.44229876995087,
+				"samples": 55,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							0.119999997317791,
+							0.0660707578063011,
+							3.65152788162231
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							0.119993522763252,
+							0.0660662576556206,
+							3.78508877754211
+						],
+						"speed": 1.08205318450928
+					},
+					{
+						"frame": 24,
+						"position": [
+							0.119994513690472,
+							0.146204590797424,
+							4.01431322097778
+						],
+						"speed": 1.32409560680389
+					},
+					{
+						"frame": 36,
+						"position": [
+							0.119996435940266,
+							0.150844931602478,
+							4.29676532745361
+						],
+						"speed": 1.43500316143036
+					},
+					{
+						"frame": 48,
+						"position": [
+							0.119994938373566,
+							0.150822013616562,
+							4.57253265380859
+						],
+						"speed": 1.20057094097137
+					}
+				]
+			},
+			"name": "front_entry_lane_+0.12_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				0.119999997317791,
+				1.04999995231628,
+				3.65000009536743
+			],
+			"target": [
+				0.119999997317791,
+				1.04999995231628,
+				4.75
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-3.79499673843384,
+				0.000833733531180769,
+				-4.75856637954712
+			],
+			"final_distance": 0.00856638047844172,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.651439845561981,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0689623951911926,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.000816038518678397,
+				"overlap_positions": [],
+				"peak_speed": 1.44118297100067,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-3.79500007629395,
+							0.0688638165593147,
+							-3.65152788162231
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							-3.79500007629395,
+							0.0688656121492386,
+							-3.78508496284485
+						],
+						"speed": 1.08203887939453
+					},
+					{
+						"frame": 24,
+						"position": [
+							-3.79498815536499,
+							0.0688713863492012,
+							-4.04076337814331
+						],
+						"speed": 1.37569415569305
+					},
+					{
+						"frame": 36,
+						"position": [
+							-3.79498624801636,
+							0.000934567535296082,
+							-4.31497383117676
+						],
+						"speed": 1.43500316143036
+					},
+					{
+						"frame": 48,
+						"position": [
+							-3.79499220848083,
+							0.000816038518678397,
+							-4.58698081970215
+						],
+						"speed": 1.15656840801239
+					}
+				]
+			},
+			"name": "rear_entry_lane_-0.12_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-3.79500007629395,
+				1.04999995231628,
+				-3.65000009536743
+			],
+			"target": [
+				-3.79500007629395,
+				1.04999995231628,
+				-4.75
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-3.79499053955078,
+				0.068866141140461,
+				-3.63785409927368
+			],
+			"final_distance": 0.0121459998190403,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.663000583648682,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0693834498524666,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.000375237315893173,
+				"overlap_positions": [],
+				"peak_speed": 1.44229876995087,
+				"samples": 55,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-3.79500007629395,
+							0.000826947798486799,
+							-4.74847221374512
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							-3.79500007629395,
+							0.000833468744531274,
+							-4.61491441726685
+						],
+						"speed": 1.08206748962402
+					},
+					{
+						"frame": 24,
+						"position": [
+							-3.79500007629395,
+							0.000935305724851787,
+							-4.35925102233887
+						],
+						"speed": 1.37569415569305
+					},
+					{
+						"frame": 36,
+						"position": [
+							-3.79498195648193,
+							0.0693834498524666,
+							-4.09721565246582
+						],
+						"speed": 1.42418849468231
+					},
+					{
+						"frame": 48,
+						"position": [
+							-3.79498171806335,
+							0.0688599199056625,
+							-3.82255506515503
+						],
+						"speed": 1.18653762340546
+					}
+				]
+			},
+			"name": "rear_entry_lane_-0.12_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-3.79500007629395,
+				1.04999995231628,
+				-4.75
+			],
+			"target": [
+				-3.79500007629395,
+				1.04999995231628,
+				-3.65000009536743
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-3.6749951839447,
+				0.000838777516037226,
+				-4.75854396820068
+			],
+			"final_distance": 0.00854396913200617,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.652541518211365,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0689489766955376,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.000816215469967574,
+				"overlap_positions": [],
+				"peak_speed": 1.44121158123016,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-3.67499995231628,
+							0.0688638165593147,
+							-3.65152788162231
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							-3.67499995231628,
+							0.0688656121492386,
+							-3.78508520126343
+						],
+						"speed": 1.08203887939453
+					},
+					{
+						"frame": 24,
+						"position": [
+							-3.67498230934143,
+							0.0689489766955376,
+							-4.04076290130615
+						],
+						"speed": 1.37572276592255
+					},
+					{
+						"frame": 36,
+						"position": [
+							-3.67498016357422,
+							0.000933823524974287,
+							-4.31489658355713
+						],
+						"speed": 1.43500316143036
+					},
+					{
+						"frame": 48,
+						"position": [
+							-3.67498850822449,
+							0.000838450156152248,
+							-4.58692216873169
+						],
+						"speed": 1.15676867961884
+					}
+				]
+			},
+			"name": "rear_entry_lane_+0.00_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-3.67499995231628,
+				1.04999995231628,
+				-3.65000009536743
+			],
+			"target": [
+				-3.67499995231628,
+				1.04999995231628,
+				-4.75
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-3.67499279975891,
+				0.068865954875946,
+				-3.63782954216003
+			],
+			"final_distance": 0.0121705550700426,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.650794982910156,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0693548172712326,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.000375237315893173,
+				"overlap_positions": [],
+				"peak_speed": 1.44272816181183,
+				"samples": 55,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-3.67499995231628,
+							0.000826947798486799,
+							-4.74847221374512
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							-3.67499995231628,
+							0.00083896127762273,
+							-4.614914894104
+						],
+						"speed": 1.08203887939453
+					},
+					{
+						"frame": 24,
+						"position": [
+							-3.67499995231628,
+							0.000934643379878253,
+							-4.35923385620117
+						],
+						"speed": 1.37569415569305
+					},
+					{
+						"frame": 36,
+						"position": [
+							-3.67498135566711,
+							0.0693548172712326,
+							-4.0971245765686
+						],
+						"speed": 1.42390239238739
+					},
+					{
+						"frame": 48,
+						"position": [
+							-3.67497730255127,
+							0.0688655972480774,
+							-3.82248187065125
+						],
+						"speed": 1.18630874156952
+					}
+				]
+			},
+			"name": "rear_entry_lane_+0.00_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-3.67499995231628,
+				1.04999995231628,
+				-4.75
+			],
+			"target": [
+				-3.67499995231628,
+				1.04999995231628,
+				-3.65000009536743
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-3.55499744415283,
+				0.000816245330497622,
+				-4.75865459442139
+			],
+			"final_distance": 0.00865459442138672,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 1.95619201660156,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0663716122508049,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.000816140265669674,
+				"overlap_positions": [],
+				"peak_speed": 1.44121158123016,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-3.5550000667572,
+							0.0663697049021721,
+							-3.65152788162231
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							-3.5550000667572,
+							0.0663658156991005,
+							-3.78508567810059
+						],
+						"speed": 1.08203887939453
+					},
+					{
+						"frame": 24,
+						"position": [
+							-3.5550000667572,
+							0.0663716048002243,
+							-4.040771484375
+						],
+						"speed": 1.37572276592255
+					},
+					{
+						"frame": 36,
+						"position": [
+							-3.55498909950256,
+							0.000934004783630371,
+							-4.31526374816895
+						],
+						"speed": 1.43500316143036
+					},
+					{
+						"frame": 48,
+						"position": [
+							-3.5549943447113,
+							0.000821447931230068,
+							-4.58720636367798
+						],
+						"speed": 1.15585315227509
+					}
+				]
+			},
+			"name": "rear_entry_lane_+0.12_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-3.5550000667572,
+				1.04999995231628,
+				-3.65000009536743
+			],
+			"target": [
+				-3.5550000667572,
+				1.04999995231628,
+				-4.75
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-3.55499601364136,
+				0.0663661435246468,
+				-3.63745832443237
+			],
+			"final_distance": 0.0125417718663812,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.653348386287689,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0669756606221199,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.000375237315893173,
+				"overlap_positions": [],
+				"peak_speed": 1.44225585460663,
+				"samples": 55,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-3.5550000667572,
+							0.000827257754281163,
+							-4.74847173690796
+						],
+						"speed": 0.0916957780718803
+					},
+					{
+						"frame": 12,
+						"position": [
+							-3.5550000667572,
+							0.000815867620985955,
+							-4.61491346359253
+						],
+						"speed": 1.08206748962402
+					},
+					{
+						"frame": 24,
+						"position": [
+							-3.5550000667572,
+							0.000934656418394297,
+							-4.35924863815308
+						],
+						"speed": 1.37569415569305
+					},
+					{
+						"frame": 36,
+						"position": [
+							-3.55496764183044,
+							0.0669756606221199,
+							-4.0958571434021
+						],
+						"speed": 1.42590510845184
+					},
+					{
+						"frame": 48,
+						"position": [
+							-3.55498361587524,
+							0.06635981798172,
+							-3.82144784927368
+						],
+						"speed": 1.18333327770233
+					}
+				]
+			},
+			"name": "rear_entry_lane_+0.12_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-3.5550000667572,
+				1.04999995231628,
+				-4.75
+			],
+			"target": [
+				-3.5550000667572,
+				1.04999995231628,
+				-3.65000009536743
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-3.06667828559875,
+				0.0658104866743088,
+				-1.80105304718018
+			],
+			"final_distance": 0.0115414056926966,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0678716599941254,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.065408743917942,
+				"overlap_positions": [],
+				"peak_speed": 1.44117522239685,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-3.0699999332428,
+							0.0678630098700523,
+							-0.691527783870697
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							-3.06999945640564,
+							0.0658481791615486,
+							-0.825119316577911
+						],
+						"speed": 1.08366250991821
+					},
+					{
+						"frame": 24,
+						"position": [
+							-3.06999945640564,
+							0.0659657940268517,
+							-1.08080458641052
+						],
+						"speed": 1.37571561336517
+					},
+					{
+						"frame": 36,
+						"position": [
+							-3.06993412971497,
+							0.065408743917942,
+							-1.36386072635651
+						],
+						"speed": 1.4340945482254
+					},
+					{
+						"frame": 48,
+						"position": [
+							-3.06909370422363,
+							0.0658262595534325,
+							-1.6338609457016
+						],
+						"speed": 1.1346869468689
+					}
+				]
+			},
+			"name": "kitchen_lane_-0.12_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-3.0699999332428,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"target": [
+				-3.0699999332428,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-3.0700044631958,
+				0.0678601264953613,
+				-0.67899751663208
+			],
+			"final_distance": 0.0110024819150567,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.665879786014557,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0681509673595428,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.065230056643486,
+				"overlap_positions": [],
+				"peak_speed": 1.44120299816132,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-3.06989073753357,
+							0.0658578351140022,
+							-1.78848052024841
+						],
+						"speed": 0.091401606798172
+					},
+					{
+						"frame": 12,
+						"position": [
+							-3.06875681877136,
+							0.0658271312713623,
+							-1.65492951869965
+						],
+						"speed": 1.08206105232239
+					},
+					{
+						"frame": 24,
+						"position": [
+							-3.06824421882629,
+							0.0658052042126656,
+							-1.39924371242523
+						],
+						"speed": 1.37571597099304
+					},
+					{
+						"frame": 36,
+						"position": [
+							-3.06870985031128,
+							0.0659715905785561,
+							-1.11617612838745
+						],
+						"speed": 1.43500113487244
+					},
+					{
+						"frame": 48,
+						"position": [
+							-3.06949067115784,
+							0.0659658089280128,
+							-0.846165120601654
+						],
+						"speed": 1.13480138778687
+					}
+				]
+			},
+			"name": "kitchen_lane_-0.12_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-3.0699999332428,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"target": [
+				-3.0699999332428,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-2.95000052452087,
+				0.0657662153244019,
+				-1.80118715763092
+			],
+			"final_distance": 0.0111871957778931,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0678716972470284,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0654302015900612,
+				"overlap_positions": [],
+				"peak_speed": 1.44120442867279,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-2.95000004768372,
+							0.0678630098700523,
+							-0.691527783870697
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							-2.94999933242798,
+							0.0657919570803642,
+							-0.825126469135284
+						],
+						"speed": 1.08354091644287
+					},
+					{
+						"frame": 24,
+						"position": [
+							-2.94999933242798,
+							0.0659716129302979,
+							-1.0808117389679
+						],
+						"speed": 1.3757084608078
+					},
+					{
+						"frame": 36,
+						"position": [
+							-2.9500150680542,
+							0.0654302015900612,
+							-1.36386716365814
+						],
+						"speed": 1.43457400798798
+					},
+					{
+						"frame": 48,
+						"position": [
+							-2.95000243186951,
+							0.0657714158296585,
+							-1.63386642932892
+						],
+						"speed": 1.13470315933228
+					}
+				]
+			},
+			"name": "kitchen_lane_+0.00_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-2.95000004768372,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"target": [
+				-2.95000004768372,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-2.95000290870667,
+				0.0678659230470657,
+				-0.678996622562408
+			],
+			"final_distance": 0.0110033750534058,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.650756359100342,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0681303218007088,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0650173798203468,
+				"overlap_positions": [],
+				"peak_speed": 1.44119727611542,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-2.95000004768372,
+							0.0657689720392227,
+							-1.78847217559814
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							-2.95000004768372,
+							0.0657598301768303,
+							-1.65491497516632
+						],
+						"speed": 1.08205318450928
+					},
+					{
+						"frame": 24,
+						"position": [
+							-2.94999504089355,
+							0.0657596364617348,
+							-1.3992280960083
+						],
+						"speed": 1.37571561336517
+					},
+					{
+						"frame": 36,
+						"position": [
+							-2.95001029968262,
+							0.0659597516059875,
+							-1.11616599559784
+						],
+						"speed": 1.43499600887299
+					},
+					{
+						"frame": 48,
+						"position": [
+							-2.95000720024109,
+							0.0659655928611755,
+							-0.846156358718872
+						],
+						"speed": 1.13477468490601
+					}
+				]
+			},
+			"name": "kitchen_lane_+0.00_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-2.95000004768372,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"target": [
+				-2.95000004768372,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-2.8299925327301,
+				0.0657659396529198,
+				-1.80118632316589
+			],
+			"final_distance": 0.0111863641068339,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.067869558930397,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0654340907931328,
+				"overlap_positions": [],
+				"peak_speed": 1.44120442867279,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-2.82999992370605,
+							0.067869558930397,
+							-0.691527783870697
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							-2.82999920845032,
+							0.0657322406768799,
+							-0.825124204158783
+						],
+						"speed": 1.08342289924622
+					},
+					{
+						"frame": 24,
+						"position": [
+							-2.83001351356506,
+							0.0660455152392387,
+							-1.08080649375916
+						],
+						"speed": 1.37571573257446
+					},
+					{
+						"frame": 36,
+						"position": [
+							-2.8300039768219,
+							0.0654340907931328,
+							-1.36387455463409
+						],
+						"speed": 1.4345668554306
+					},
+					{
+						"frame": 48,
+						"position": [
+							-2.82998323440552,
+							0.0658618360757828,
+							-1.63386654853821
+						],
+						"speed": 1.13466739654541
+					}
+				]
+			},
+			"name": "kitchen_lane_+0.12_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-2.82999992370605,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"target": [
+				-2.82999992370605,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-2.82999897003174,
+				0.067866139113903,
+				-0.678999781608582
+			],
+			"final_distance": 0.0110002160072327,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.663734495639801,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0681190192699432,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0650173798203468,
+				"overlap_positions": [],
+				"peak_speed": 1.44135475158691,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-2.82999992370605,
+							0.0657626539468765,
+							-1.78847217559814
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							-2.82999992370605,
+							0.0657658129930496,
+							-1.65491473674774
+						],
+						"speed": 1.08205318450928
+					},
+					{
+						"frame": 24,
+						"position": [
+							-2.82999634742737,
+							0.0657655894756317,
+							-1.39922845363617
+						],
+						"speed": 1.3757084608078
+					},
+					{
+						"frame": 36,
+						"position": [
+							-2.82999634742737,
+							0.0659715905785561,
+							-1.11617624759674
+						],
+						"speed": 1.43500316143036
+					},
+					{
+						"frame": 48,
+						"position": [
+							-2.82999968528748,
+							0.0659658089280128,
+							-0.84616494178772
+						],
+						"speed": 1.13479614257812
+					}
+				]
+			},
+			"name": "kitchen_lane_+0.12_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-2.82999992370605,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"target": [
+				-2.82999992370605,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-0.17999055981636,
+				0.0682602971792221,
+				-1.80113160610199
+			],
+			"final_distance": 0.0111316479742527,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0688088685274124,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0654427260160446,
+				"overlap_positions": [],
+				"peak_speed": 1.44120442867279,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-0.180000007152557,
+							0.06606425344944,
+							-0.691527724266052
+						],
+						"speed": 0.0916635915637016
+					},
+					{
+						"frame": 12,
+						"position": [
+							-0.180001556873322,
+							0.0671659335494041,
+							-0.82499372959137
+						],
+						"speed": 1.08204960823059
+					},
+					{
+						"frame": 24,
+						"position": [
+							-0.179999485611916,
+							0.0671655833721161,
+							-1.08067893981934
+						],
+						"speed": 1.3757084608078
+					},
+					{
+						"frame": 36,
+						"position": [
+							-0.17999954521656,
+							0.0688088685274124,
+							-1.36366093158722
+						],
+						"speed": 1.4329217672348
+					},
+					{
+						"frame": 48,
+						"position": [
+							-0.179983466863632,
+							0.0682599321007729,
+							-1.63371706008911
+						],
+						"speed": 1.13518238067627
+					}
+				]
+			},
+			"name": "guest_a_lane_-0.12_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-0.180000007152557,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"target": [
+				-0.180000007152557,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-0.180001094937325,
+				0.0660659447312355,
+				-0.678762018680573
+			],
+			"final_distance": 0.0112379789352417,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.665532529354095,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0683289170265198,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0660659447312355,
+				"overlap_positions": [],
+				"peak_speed": 1.44120442867279,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-0.180000007152557,
+							0.0682633295655251,
+							-1.78847229480743
+						],
+						"speed": 0.0916600152850151
+					},
+					{
+						"frame": 12,
+						"position": [
+							-0.180000007152557,
+							0.0682598128914833,
+							-1.65491509437561
+						],
+						"speed": 1.08205318450928
+					},
+					{
+						"frame": 24,
+						"position": [
+							-0.179987251758575,
+							0.0682715177536011,
+							-1.39923417568207
+						],
+						"speed": 1.37571561336517
+					},
+					{
+						"frame": 36,
+						"position": [
+							-0.179991543292999,
+							0.0671655833721161,
+							-1.11612772941589
+						],
+						"speed": 1.43500316143036
+					},
+					{
+						"frame": 48,
+						"position": [
+							-0.179994359612465,
+							0.0671715289354324,
+							-0.846127986907959
+						],
+						"speed": 1.13468170166016
+					}
+				]
+			},
+			"name": "guest_a_lane_-0.12_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-0.180000007152557,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"target": [
+				-0.180000007152557,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-0.0599995329976082,
+				0.0682659521698952,
+				-1.80111515522003
+			],
+			"final_distance": 0.0111151933670044,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0688123628497124,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0654427260160446,
+				"overlap_positions": [],
+				"peak_speed": 1.44131886959076,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-0.0599999986588955,
+							0.06606425344944,
+							-0.691527724266052
+						],
+						"speed": 0.0916635915637016
+					},
+					{
+						"frame": 12,
+						"position": [
+							-0.0600013472139835,
+							0.0671649873256683,
+							-0.82494843006134
+						],
+						"speed": 1.08204960823059
+					},
+					{
+						"frame": 24,
+						"position": [
+							-0.0599960163235664,
+							0.0671657845377922,
+							-1.08063852787018
+						],
+						"speed": 1.37571561336517
+					},
+					{
+						"frame": 36,
+						"position": [
+							-0.0599975101649761,
+							0.0688123628497124,
+							-1.36362314224243
+						],
+						"speed": 1.4330290555954
+					},
+					{
+						"frame": 48,
+						"position": [
+							-0.0599985495209694,
+							0.0682658106088638,
+							-1.63367903232574
+						],
+						"speed": 1.13529682159424
+					}
+				]
+			},
+			"name": "guest_a_lane_+0.00_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-0.0599999986588955,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"target": [
+				-0.0599999986588955,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-0.0599996298551559,
+				0.0660659447312355,
+				-0.678754687309265
+			],
+			"final_distance": 0.0112453103065491,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.662726879119873,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0683422908186913,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0660659447312355,
+				"overlap_positions": [],
+				"peak_speed": 1.44119727611542,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-0.0599999986588955,
+							0.0682633295655251,
+							-1.78847229480743
+						],
+						"speed": 0.0916600152850151
+					},
+					{
+						"frame": 12,
+						"position": [
+							-0.0599999986588955,
+							0.0682658106088638,
+							-1.65491485595703
+						],
+						"speed": 1.08205318450928
+					},
+					{
+						"frame": 24,
+						"position": [
+							-0.0599889792501926,
+							0.0683422908186913,
+							-1.39923179149628
+						],
+						"speed": 1.37570858001709
+					},
+					{
+						"frame": 36,
+						"position": [
+							-0.0599980391561985,
+							0.0671657845377922,
+							-1.11612176895142
+						],
+						"speed": 1.43501031398773
+					},
+					{
+						"frame": 48,
+						"position": [
+							-0.0599864423274994,
+							0.0672568008303642,
+							-0.84612762928009
+						],
+						"speed": 1.13466382026672
+					}
+				]
+			},
+			"name": "guest_a_lane_+0.00_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-0.0599999986588955,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"target": [
+				-0.0599999986588955,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				0.0599986761808395,
+				0.0675541386008263,
+				-1.80110263824463
+			],
+			"final_distance": 0.0111026763916016,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0680808424949646,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.065230056643486,
+				"overlap_positions": [],
+				"peak_speed": 1.44120442867279,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							0.0599999986588955,
+							0.0659628435969353,
+							-0.691527783870697
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							0.059970561414957,
+							0.0657612234354019,
+							-0.825063228607178
+						],
+						"speed": 1.08205318450928
+					},
+					{
+						"frame": 24,
+						"position": [
+							0.0599778331816196,
+							0.0657655894756317,
+							-1.08074843883514
+						],
+						"speed": 1.3757084608078
+					},
+					{
+						"frame": 36,
+						"position": [
+							0.0599700212478638,
+							0.0680808424949646,
+							-1.36357963085175
+						],
+						"speed": 1.43299329280853
+					},
+					{
+						"frame": 48,
+						"position": [
+							0.0599861592054367,
+							0.0675658136606216,
+							-1.63364613056183
+						],
+						"speed": 1.13539695739746
+					}
+				]
+			},
+			"name": "guest_a_lane_+0.12_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				0.0599999986588955,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"target": [
+				0.0599999986588955,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				0.0599435977637768,
+				0.0659659504890442,
+				-0.678761601448059
+			],
+			"final_distance": 0.0112385377287865,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.656690180301666,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.067565806210041,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0657596811652184,
+				"overlap_positions": [],
+				"peak_speed": 1.44120442867279,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							0.0599999986588955,
+							0.0675513222813606,
+							-1.78847217559814
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							0.0599999986588955,
+							0.0675656124949455,
+							-1.65491497516632
+						],
+						"speed": 1.0820460319519
+					},
+					{
+						"frame": 24,
+						"position": [
+							0.0599999986588955,
+							0.0675655975937843,
+							-1.39922976493835
+						],
+						"speed": 1.3757084608078
+					},
+					{
+						"frame": 36,
+						"position": [
+							0.0599959790706635,
+							0.0657655894756317,
+							-1.11607909202576
+						],
+						"speed": 1.43499600887299
+					},
+					{
+						"frame": 48,
+						"position": [
+							0.0599978901445866,
+							0.0657656267285347,
+							-0.846088826656342
+						],
+						"speed": 1.13455295562744
+					}
+				]
+			},
+			"name": "guest_a_lane_+0.12_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				0.0599999986588955,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"target": [
+				0.0599999986588955,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				3.19513511657715,
+				0.0657223761081696,
+				-1.80119049549103
+			],
+			"final_distance": 0.0111913504078984,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0693475604057312,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0650855526328087,
+				"overlap_positions": [],
+				"peak_speed": 1.44120442867279,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							3.1949999332428,
+							0.0673639476299286,
+							-0.691527724266052
+						],
+						"speed": 0.0916635915637016
+					},
+					{
+						"frame": 12,
+						"position": [
+							3.19499850273132,
+							0.0689653009176254,
+							-0.82490861415863
+						],
+						"speed": 1.08205318450928
+					},
+					{
+						"frame": 24,
+						"position": [
+							3.19499850273132,
+							0.0689655989408493,
+							-1.08059394359589
+						],
+						"speed": 1.37571561336517
+					},
+					{
+						"frame": 36,
+						"position": [
+							3.19500374794006,
+							0.0685108229517937,
+							-1.36368274688721
+						],
+						"speed": 1.43584001064301
+					},
+					{
+						"frame": 48,
+						"position": [
+							3.19500255584717,
+							0.0656656101346016,
+							-1.63372099399567
+						],
+						"speed": 1.13516092300415
+					}
+				]
+			},
+			"name": "guest_b_lane_-0.12_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				3.1949999332428,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"target": [
+				3.1949999332428,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				3.19500160217285,
+				0.0673659518361092,
+				-0.678841531276703
+			],
+			"final_distance": 0.0111584663391113,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.65605366230011,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0694592073559761,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0650173798203468,
+				"overlap_positions": [],
+				"peak_speed": 1.44120442867279,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							3.1949999332428,
+							0.0657614469528198,
+							-1.78847217559814
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							3.19498586654663,
+							0.0656598508358002,
+							-1.65490877628326
+						],
+						"speed": 1.0820460319519
+					},
+					{
+						"frame": 24,
+						"position": [
+							3.19498872756958,
+							0.0656655803322792,
+							-1.39922380447388
+						],
+						"speed": 1.3757084608078
+					},
+					{
+						"frame": 36,
+						"position": [
+							3.19501090049744,
+							0.0689655840396881,
+							-1.11644721031189
+						],
+						"speed": 1.43500316143036
+					},
+					{
+						"frame": 48,
+						"position": [
+							3.19500660896301,
+							0.0689656138420105,
+							-0.846374928951263
+						],
+						"speed": 1.13546133041382
+					}
+				]
+			},
+			"name": "guest_b_lane_-0.12_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				3.1949999332428,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"target": [
+				3.1949999332428,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				3.31502223014832,
+				0.0656661540269852,
+				-1.801145195961
+			],
+			"final_distance": 0.011145256459713,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0693417489528656,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0649839639663696,
+				"overlap_positions": [],
+				"peak_speed": 1.44120442867279,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							3.31500005722046,
+							0.0673575103282928,
+							-0.691527783870697
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							3.31499862670898,
+							0.0689653530716896,
+							-0.824914276599884
+						],
+						"speed": 1.08204960823059
+					},
+					{
+						"frame": 24,
+						"position": [
+							3.31499862670898,
+							0.0689598992466927,
+							-1.08059942722321
+						],
+						"speed": 1.3757084608078
+					},
+					{
+						"frame": 36,
+						"position": [
+							3.31500816345215,
+							0.0684321969747543,
+							-1.36369347572327
+						],
+						"speed": 1.43609035015106
+					},
+					{
+						"frame": 48,
+						"position": [
+							3.31500554084778,
+							0.0656598284840584,
+							-1.63373279571533
+						],
+						"speed": 1.13511800765991
+					}
+				]
+			},
+			"name": "guest_b_lane_+0.00_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				3.31500005722046,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"target": [
+				3.31500005722046,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				3.31500124931335,
+				0.0673599541187286,
+				-0.678845286369324
+			],
+			"final_distance": 0.0111547112464905,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.659904658794403,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0694869011640549,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0650173798203468,
+				"overlap_positions": [],
+				"peak_speed": 1.44120442867279,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							3.31500005722046,
+							0.0656639486551285,
+							-1.78847217559814
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							3.31502509117126,
+							0.0657292157411575,
+							-1.65492570400238
+						],
+						"speed": 1.0815817117691
+					},
+					{
+						"frame": 24,
+						"position": [
+							3.31501960754395,
+							0.0656655803322792,
+							-1.39924025535583
+						],
+						"speed": 1.3757084608078
+					},
+					{
+						"frame": 36,
+						"position": [
+							3.31502342224121,
+							0.0689782947301865,
+							-1.11647248268127
+						],
+						"speed": 1.43476724624634
+					},
+					{
+						"frame": 48,
+						"position": [
+							3.31500792503357,
+							0.0689656063914299,
+							-0.846392154693604
+						],
+						"speed": 1.1355185508728
+					}
+				]
+			},
+			"name": "guest_b_lane_+0.00_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				3.31500005722046,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"target": [
+				3.31500005722046,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				3.43500542640686,
+				0.0656599476933479,
+				-1.80113911628723
+			],
+			"final_distance": 0.0111391553655267,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0693312287330627,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0649098232388496,
+				"overlap_positions": [],
+				"peak_speed": 1.44119727611542,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							3.43499994277954,
+							0.0673704519867897,
+							-0.691527783870697
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							3.43499898910522,
+							0.0689650103449821,
+							-0.824920475482941
+						],
+						"speed": 1.08205318450928
+					},
+					{
+						"frame": 24,
+						"position": [
+							3.43501663208008,
+							0.0689654052257538,
+							-1.08061373233795
+						],
+						"speed": 1.37571561336517
+					},
+					{
+						"frame": 36,
+						"position": [
+							3.43501257896423,
+							0.0683954879641533,
+							-1.36370289325714
+						],
+						"speed": 1.43604028224945
+					},
+					{
+						"frame": 48,
+						"position": [
+							3.43501043319702,
+							0.0656654983758926,
+							-1.63373994827271
+						],
+						"speed": 1.13509654998779
+					}
+				]
+			},
+			"name": "guest_b_lane_+0.12_forward",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				3.43499994277954,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"target": [
+				3.43499994277954,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				3.43500709533691,
+				0.0673720166087151,
+				-0.678840637207031
+			],
+			"final_distance": 0.0111593622714281,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.650732934474945,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.069498673081398,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0650173798203468,
+				"overlap_positions": [],
+				"peak_speed": 1.44119727611542,
+				"samples": 54,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							3.43499994277954,
+							0.0656574964523315,
+							-1.78847217559814
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							3.43499994277954,
+							0.0656712204217911,
+							-1.65491509437561
+						],
+						"speed": 1.0820460319519
+					},
+					{
+						"frame": 24,
+						"position": [
+							3.43500852584839,
+							0.0656598135828972,
+							-1.39923298358917
+						],
+						"speed": 1.37571561336517
+					},
+					{
+						"frame": 36,
+						"position": [
+							3.43500709533691,
+							0.0689597874879837,
+							-1.11646890640259
+						],
+						"speed": 1.43500316143036
+					},
+					{
+						"frame": 48,
+						"position": [
+							3.43501615524292,
+							0.0689598172903061,
+							-0.846394717693329
+						],
+						"speed": 1.13552927970886
+					}
+				]
+			},
+			"name": "guest_b_lane_+0.12_reverse",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				3.43499994277954,
+				1.04999995231628,
+				-1.78999996185303
+			],
+			"target": [
+				3.43499994277954,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				1.45000004768372,
+				0.000816043640952557,
+				4.72104454040527
+			],
+			"final_distance": 1.07104444503784,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.000832804944366217,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": -0.000117220391985029,
+				"overlap_positions": [],
+				"peak_speed": 1.23413074016571,
+				"samples": 181,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							1.45000004768372,
+							0.000815972860436887,
+							4.94847202301025
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							1.45000004768372,
+							0.000815870589576662,
+							4.81491470336914
+						],
+						"speed": 1.08206748962402
+					},
+					{
+						"frame": 24,
+						"position": [
+							1.45000004768372,
+							0.000816043640952557,
+							4.72104454040527
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 36,
+						"position": [
+							1.45000004768372,
+							0.000816043640952557,
+							4.72104454040527
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 48,
+						"position": [
+							1.45000004768372,
+							0.000816043640952557,
+							4.72104454040527
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 60,
+						"position": [
+							1.45000004768372,
+							0.000816043640952557,
+							4.72104454040527
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 72,
+						"position": [
+							1.45000004768372,
+							0.000816043640952557,
+							4.72104454040527
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 84,
+						"position": [
+							1.45000004768372,
+							0.000816043640952557,
+							4.72104454040527
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 96,
+						"position": [
+							1.45000004768372,
+							0.000816043640952557,
+							4.72104454040527
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 108,
+						"position": [
+							1.45000004768372,
+							0.000816043640952557,
+							4.72104454040527
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 120,
+						"position": [
+							1.45000004768372,
+							0.000816043640952557,
+							4.72104454040527
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 132,
+						"position": [
+							1.45000004768372,
+							0.000816043640952557,
+							4.72104454040527
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 144,
+						"position": [
+							1.45000004768372,
+							0.000816043640952557,
+							4.72104454040527
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 156,
+						"position": [
+							1.45000004768372,
+							0.000816043640952557,
+							4.72104454040527
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 168,
+						"position": [
+							1.45000004768372,
+							0.000816043640952557,
+							4.72104454040527
+						],
+						"speed": 0.0
+					}
+				]
+			},
+			"name": "front_wall",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": false,
+			"rejections": [],
+			"start": [
+				1.45000004768372,
+				0.0,
+				4.94999980926514
+			],
+			"target": [
+				1.45000004768372,
+				0.0,
+				3.65000009536743
+			],
+			"wall_control": true
+		},
+		{
+			"final": [
+				5.72079658508301,
+				0.000833171885460615,
+				0.0
+			],
+			"final_distance": 1.27079677581787,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 2.83198022842407,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.000838712207041681,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0000243261456489563,
+				"overlap_positions": [],
+				"peak_speed": 1.16818416118622,
+				"samples": 181,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							5.89847230911255,
+							0.000828636286314577,
+							0.0
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							5.76491498947144,
+							0.000821646128315479,
+							0.0
+						],
+						"speed": 1.08203887939453
+					},
+					{
+						"frame": 24,
+						"position": [
+							5.72079658508301,
+							0.000833171885460615,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 36,
+						"position": [
+							5.72079658508301,
+							0.000833171885460615,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 48,
+						"position": [
+							5.72079658508301,
+							0.000833171885460615,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 60,
+						"position": [
+							5.72079658508301,
+							0.000833171885460615,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 72,
+						"position": [
+							5.72079658508301,
+							0.000833171885460615,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 84,
+						"position": [
+							5.72079658508301,
+							0.000833171885460615,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 96,
+						"position": [
+							5.72079658508301,
+							0.000833171885460615,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 108,
+						"position": [
+							5.72079658508301,
+							0.000833171885460615,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 120,
+						"position": [
+							5.72079658508301,
+							0.000833171885460615,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 132,
+						"position": [
+							5.72079658508301,
+							0.000833171885460615,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 144,
+						"position": [
+							5.72079658508301,
+							0.000833171885460615,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 156,
+						"position": [
+							5.72079658508301,
+							0.000833171885460615,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 168,
+						"position": [
+							5.72079658508301,
+							0.000833171885460615,
+							0.0
+						],
+						"speed": 0.0
+					}
+				]
+			},
+			"name": "right_wall",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": false,
+			"rejections": [],
+			"start": [
+				5.90000009536743,
+				0.0,
+				0.0
+			],
+			"target": [
+				4.44999980926514,
+				0.0,
+				0.0
+			],
+			"wall_control": true
+		},
+		{
+			"final": [
+				-5.72089958190918,
+				0.000821901950985193,
+				0.0
+			],
+			"final_distance": 1.27089977264404,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 2.83193612098694,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.00083848595386371,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0000243261456489563,
+				"overlap_positions": [],
+				"peak_speed": 1.16815555095673,
+				"samples": 181,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-5.89847230911255,
+							0.000828636286314577,
+							0.0
+						],
+						"speed": 0.0916671678423882
+					},
+					{
+						"frame": 12,
+						"position": [
+							-5.76491355895996,
+							0.000821822148282081,
+							0.0
+						],
+						"speed": 1.08203887939453
+					},
+					{
+						"frame": 24,
+						"position": [
+							-5.72089958190918,
+							0.000821901950985193,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 36,
+						"position": [
+							-5.72089958190918,
+							0.000821901950985193,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 48,
+						"position": [
+							-5.72089958190918,
+							0.000821901950985193,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 60,
+						"position": [
+							-5.72089958190918,
+							0.000821901950985193,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 72,
+						"position": [
+							-5.72089958190918,
+							0.000821901950985193,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 84,
+						"position": [
+							-5.72089958190918,
+							0.000821901950985193,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 96,
+						"position": [
+							-5.72089958190918,
+							0.000821901950985193,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 108,
+						"position": [
+							-5.72089958190918,
+							0.000821901950985193,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 120,
+						"position": [
+							-5.72089958190918,
+							0.000821901950985193,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 132,
+						"position": [
+							-5.72089958190918,
+							0.000821901950985193,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 144,
+						"position": [
+							-5.72089958190918,
+							0.000821901950985193,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 156,
+						"position": [
+							-5.72089958190918,
+							0.000821901950985193,
+							0.0
+						],
+						"speed": 0.0
+					},
+					{
+						"frame": 168,
+						"position": [
+							-5.72089958190918,
+							0.000821901950985193,
+							0.0
+						],
+						"speed": 0.0
+					}
+				]
+			},
+			"name": "left_wall",
+			"navigation": false,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 0,
+			"reached": false,
+			"rejections": [],
+			"start": [
+				-5.90000009536743,
+				0.0,
+				0.0
+			],
+			"target": [
+				-4.44999980926514,
+				0.0,
+				0.0
+			],
+			"wall_control": true
+		},
+		{
+			"final": [
+				-0.0031494447030127,
+				0.0673437118530273,
+				1.48951375484467
+			],
+			"final_distance": 0.0109489876776934,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 3.0,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.154394075274467,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.000375237315893173,
+				"overlap_positions": [],
+				"peak_speed": 1.45065295696259,
+				"samples": 171,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-0.000000326583972309891,
+							0.00082110776565969,
+							5.39847278594971
+						],
+						"speed": 0.091638557612896
+					},
+					{
+						"frame": 12,
+						"position": [
+							-0.0000288763003482018,
+							0.00082183483755216,
+							5.26491594314575
+						],
+						"speed": 1.08203887939453
+					},
+					{
+						"frame": 24,
+						"position": [
+							-0.0000748125239624642,
+							0.000816135667264462,
+							5.01175308227539
+						],
+						"speed": 1.36053073406219
+					},
+					{
+						"frame": 36,
+						"position": [
+							-0.0000976259398157708,
+							0.147463485598564,
+							4.73899698257446
+						],
+						"speed": 1.38110148906708
+					},
+					{
+						"frame": 48,
+						"position": [
+							-0.0000980175900622271,
+							0.150827839970589,
+							4.45169687271118
+						],
+						"speed": 1.44478785991669
+					},
+					{
+						"frame": 60,
+						"position": [
+							-0.0000928030494833365,
+							0.150839120149612,
+							4.16219091415405
+						],
+						"speed": 1.44893634319305
+					},
+					{
+						"frame": 72,
+						"position": [
+							-0.0000798217733972706,
+							0.0821152776479721,
+							3.88317656517029
+						],
+						"speed": 1.21398913860321
+					},
+					{
+						"frame": 84,
+						"position": [
+							0.000398586271330714,
+							0.0680612772703171,
+							3.59844207763672
+						],
+						"speed": 1.44952487945557
+					},
+					{
+						"frame": 96,
+						"position": [
+							0.000601503241341561,
+							0.0678759440779686,
+							3.30844163894653
+						],
+						"speed": 1.44999492168427
+					},
+					{
+						"frame": 108,
+						"position": [
+							0.00083113822620362,
+							0.0671028718352318,
+							3.01843905448914
+						],
+						"speed": 1.45028162002563
+					},
+					{
+						"frame": 120,
+						"position": [
+							0.00110266101546586,
+							0.0670518726110458,
+							2.72843837738037
+						],
+						"speed": 1.45000994205475
+					},
+					{
+						"frame": 132,
+						"position": [
+							0.00105707056354731,
+							0.0682073161005974,
+							2.43848252296448
+						],
+						"speed": 1.45000553131104
+					},
+					{
+						"frame": 144,
+						"position": [
+							-0.0000957868323894218,
+							0.0681191012263298,
+							2.14848637580872
+						],
+						"speed": 1.44979095458984
+					},
+					{
+						"frame": 156,
+						"position": [
+							-0.000960441364441067,
+							0.067357711493969,
+							1.85849976539612
+						],
+						"speed": 1.44994831085205
+					},
+					{
+						"frame": 168,
+						"position": [
+							-0.00123341183643788,
+							0.067401610314846,
+							1.60760903358459
+						],
+						"speed": 0.959193706512451
+					}
+				]
+			},
+			"name": "front_dining_forward",
+			"navigation": true,
+			"passed": true,
+			"path_endpoint_error": 0.000000886086752416304,
+			"path_points": 26,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				0.0,
+				0.0,
+				5.40000009536743
+			],
+			"target": [
+				0.0,
+				0.0,
+				1.5
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-0.000131173685076647,
+				0.000833177007734776,
+				5.40760278701782
+			],
+			"final_distance": 0.00760382320731878,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 2.32391905784607,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.151397317647934,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.000816012092400342,
+				"overlap_positions": [],
+				"peak_speed": 1.46464335918427,
+				"samples": 171,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-0.0000630561626167037,
+							0.0674690455198288,
+							1.50152516365051
+						],
+						"speed": 0.091587983071804
+					},
+					{
+						"frame": 12,
+						"position": [
+							-0.00083211698802188,
+							0.0674125999212265,
+							1.63508105278015
+						],
+						"speed": 1.08206009864807
+					},
+					{
+						"frame": 24,
+						"position": [
+							-0.0015713555039838,
+							0.0673219189047813,
+							1.89076709747314
+						],
+						"speed": 1.37571275234222
+					},
+					{
+						"frame": 36,
+						"position": [
+							-0.00214651389978826,
+							0.0680340006947517,
+							2.17376685142517
+						],
+						"speed": 1.43497610092163
+					},
+					{
+						"frame": 48,
+						"position": [
+							-0.00231949635781348,
+							0.0680821388959885,
+							2.46236348152161
+						],
+						"speed": 1.44694793224335
+					},
+					{
+						"frame": 60,
+						"position": [
+							-0.00130050396546721,
+							0.067110538482666,
+							2.75205850601196
+						],
+						"speed": 1.44938838481903
+					},
+					{
+						"frame": 72,
+						"position": [
+							-0.000603359891101718,
+							0.0671266093850136,
+							3.04200053215027
+						],
+						"speed": 1.4498827457428
+					},
+					{
+						"frame": 84,
+						"position": [
+							0.0000692979301675223,
+							0.0678880363702774,
+							3.33193731307983
+						],
+						"speed": 1.44996869564056
+					},
+					{
+						"frame": 96,
+						"position": [
+							0.000401532830437645,
+							0.0685295611619949,
+							3.62188649177551
+						],
+						"speed": 1.44899427890778
+					},
+					{
+						"frame": 108,
+						"position": [
+							0.000568577030207962,
+							0.0965390801429749,
+							3.89919018745422
+						],
+						"speed": 1.09791898727417
+					},
+					{
+						"frame": 120,
+						"position": [
+							0.00018081467715092,
+							0.150839418172836,
+							4.17400407791138
+						],
+						"speed": 1.44796454906464
+					},
+					{
+						"frame": 132,
+						"position": [
+							-0.000058426918258192,
+							0.150839075446129,
+							4.46377658843994
+						],
+						"speed": 1.44948017597198
+					},
+					{
+						"frame": 144,
+						"position": [
+							-0.000134776826598682,
+							0.144111409783363,
+							4.75371599197388
+						],
+						"speed": 1.44807803630829
+					},
+					{
+						"frame": 156,
+						"position": [
+							-0.000145638798130676,
+							0.000816012092400342,
+							5.03126525878906
+						],
+						"speed": 1.44996631145477
+					},
+					{
+						"frame": 168,
+						"position": [
+							-0.000137628099764697,
+							0.000832968566101044,
+							5.28578472137451
+						],
+						"speed": 0.986337602138519
+					}
+				]
+			},
+			"name": "front_dining_reverse",
+			"navigation": true,
+			"passed": true,
+			"path_endpoint_error": 0.00934304669499397,
+			"path_points": 26,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				0.0,
+				0.0,
+				1.5
+			],
+			"target": [
+				0.0,
+				0.0,
+				5.40000009536743
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-3.16033816337585,
+				0.0676245987415314,
+				0.294683367013931
+			],
+			"final_distance": 0.0116250747814775,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 2.39123725891113,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0694538950920105,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0655539035797119,
+				"overlap_positions": [],
+				"peak_speed": 1.45236945152283,
+				"samples": 148,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-0.00146199855953455,
+							0.0674177557229996,
+							1.49946761131287
+						],
+						"speed": 0.0933550149202347
+					},
+					{
+						"frame": 12,
+						"position": [
+							-0.126411214470863,
+							0.066465824842453,
+							1.4519864320755
+						],
+						"speed": 1.08205282688141
+					},
+					{
+						"frame": 24,
+						"position": [
+							-0.365428745746613,
+							0.0691598206758499,
+							1.36160337924957
+						],
+						"speed": 1.37571012973785
+					},
+					{
+						"frame": 36,
+						"position": [
+							-0.629933893680573,
+							0.0669598132371902,
+							1.26070153713226
+						],
+						"speed": 1.43500280380249
+					},
+					{
+						"frame": 48,
+						"position": [
+							-0.8995600938797,
+							0.0669657960534096,
+							1.15776920318604
+						],
+						"speed": 1.4469735622406
+					},
+					{
+						"frame": 60,
+						"position": [
+							-1.16999208927155,
+							0.0687655806541443,
+							1.05442917346954
+						],
+						"speed": 1.44908738136292
+					},
+					{
+						"frame": 72,
+						"position": [
+							-1.44087338447571,
+							0.0687658041715622,
+							0.951117515563965
+						],
+						"speed": 1.44977498054504
+					},
+					{
+						"frame": 84,
+						"position": [
+							-1.71193718910217,
+							0.0683386325836182,
+							0.848200023174286
+						],
+						"speed": 1.4493659734726
+					},
+					{
+						"frame": 96,
+						"position": [
+							-1.98280012607574,
+							0.0681656748056412,
+							0.744913518428802
+						],
+						"speed": 1.44955563545227
+					},
+					{
+						"frame": 108,
+						"position": [
+							-2.25371050834656,
+							0.0678946524858475,
+							0.6415656208992
+						],
+						"speed": 1.44976389408112
+					},
+					{
+						"frame": 120,
+						"position": [
+							-2.52469491958618,
+							0.0678716003894806,
+							0.53828889131546
+						],
+						"speed": 1.44998061656952
+					},
+					{
+						"frame": 132,
+						"position": [
+							-2.79575037956238,
+							0.0655657798051834,
+							0.435036718845367
+						],
+						"speed": 1.45000338554382
+					},
+					{
+						"frame": 144,
+						"position": [
+							-3.03679275512695,
+							0.0655942857265472,
+							0.343124985694885
+						],
+						"speed": 1.01342689990997
+					}
+				]
+			},
+			"name": "dining_counter_forward",
+			"navigation": true,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 13,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				0.0,
+				0.0,
+				1.5
+			],
+			"target": [
+				-3.15000009536743,
+				0.0,
+				0.300000011920929
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				0.0102658784016967,
+				0.0676623359322548,
+				1.50463855266571
+			],
+			"final_distance": 0.0112651865929365,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 1.04598736763,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0697930306196213,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0651463940739632,
+				"overlap_positions": [],
+				"peak_speed": 1.45251500606537,
+				"samples": 148,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-3.14856314659119,
+							0.0679202973842621,
+							0.30047020316124
+						],
+						"speed": 0.0907151848077774
+					},
+					{
+						"frame": 12,
+						"position": [
+							-3.02382802963257,
+							0.0656303614377975,
+							0.348324745893478
+						],
+						"speed": 1.08247435092926
+					},
+					{
+						"frame": 24,
+						"position": [
+							-2.78487062454224,
+							0.0655657798051834,
+							0.439298510551453
+						],
+						"speed": 1.37571585178375
+					},
+					{
+						"frame": 36,
+						"position": [
+							-2.5205557346344,
+							0.0678715705871582,
+							0.539974749088287
+						],
+						"speed": 1.43499827384949
+					},
+					{
+						"frame": 48,
+						"position": [
+							-2.25090527534485,
+							0.0679477080702782,
+							0.642610609531403
+						],
+						"speed": 1.44673407077789
+					},
+					{
+						"frame": 60,
+						"position": [
+							-1.98017072677612,
+							0.0681654959917068,
+							0.745678603649139
+						],
+						"speed": 1.44934964179993
+					},
+					{
+						"frame": 72,
+						"position": [
+							-1.70921778678894,
+							0.0681657865643501,
+							0.848873496055603
+						],
+						"speed": 1.44986844062805
+					},
+					{
+						"frame": 84,
+						"position": [
+							-1.43850302696228,
+							0.0688622370362282,
+							0.952332019805908
+						],
+						"speed": 1.4498245716095
+					},
+					{
+						"frame": 96,
+						"position": [
+							-1.16749024391174,
+							0.0687658116221428,
+							1.05550134181976
+						],
+						"speed": 1.44996297359467
+					},
+					{
+						"frame": 108,
+						"position": [
+							-0.896392524242401,
+							0.0669657960534096,
+							1.15864205360413
+						],
+						"speed": 1.4499899148941
+					},
+					{
+						"frame": 120,
+						"position": [
+							-0.625382423400879,
+							0.067023329436779,
+							1.26184725761414
+						],
+						"speed": 1.45014941692352
+					},
+					{
+						"frame": 132,
+						"position": [
+							-0.354535579681396,
+							0.0691598206758499,
+							1.36504936218262
+						],
+						"speed": 1.44999992847443
+					},
+					{
+						"frame": 144,
+						"position": [
+							-0.113497257232666,
+							0.0664715692400932,
+							1.45739471912384
+						],
+						"speed": 1.01417231559753
+					}
+				]
+			},
+			"name": "dining_counter_reverse",
+			"navigation": true,
+			"passed": true,
+			"path_endpoint_error": 0.000000886086752416304,
+			"path_points": 13,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-3.15000009536743,
+				0.0,
+				0.300000011920929
+			],
+			"target": [
+				0.0,
+				0.0,
+				1.5
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-3.25072264671326,
+				0.0683661624789238,
+				-3.41122245788574
+			],
+			"final_distance": 0.0112456055358052,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 2.89885354042053,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0694443807005882,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0657541155815125,
+				"overlap_positions": [],
+				"peak_speed": 1.45155584812164,
+				"samples": 239,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-0.00139371596742421,
+							0.068391464650631,
+							0.299395859241486
+						],
+						"speed": 0.0911416485905647
+					},
+					{
+						"frame": 12,
+						"position": [
+							-0.125405102968216,
+							0.0680540725588799,
+							0.249687179923058
+						],
+						"speed": 1.08205139636993
+					},
+					{
+						"frame": 24,
+						"position": [
+							-0.362816780805588,
+							0.0680657923221588,
+							0.154763042926788
+						],
+						"speed": 1.37571108341217
+					},
+					{
+						"frame": 36,
+						"position": [
+							-0.625652015209198,
+							0.0681657940149307,
+							0.0496703907847404
+						],
+						"speed": 1.43500089645386
+					},
+					{
+						"frame": 48,
+						"position": [
+							-0.893609702587128,
+							0.0681658461689949,
+							-0.057502131909132
+						],
+						"speed": 1.44697272777557
+					},
+					{
+						"frame": 60,
+						"position": [
+							-1.16267156600952,
+							0.0658655911684036,
+							-0.165046274662018
+						],
+						"speed": 1.44938504695892
+					},
+					{
+						"frame": 72,
+						"position": [
+							-1.43194663524628,
+							0.0692598596215248,
+							-0.272039532661438
+						],
+						"speed": 1.44987595081329
+					},
+					{
+						"frame": 84,
+						"position": [
+							-1.70119750499725,
+							0.0666894763708115,
+							-0.379885166883469
+						],
+						"speed": 1.45018804073334
+					},
+					{
+						"frame": 96,
+						"position": [
+							-1.97034192085266,
+							0.0666711181402206,
+							-0.487866461277008
+						],
+						"speed": 1.44999206066132
+					},
+					{
+						"frame": 108,
+						"position": [
+							-2.23941969871521,
+							0.0674657896161079,
+							-0.595916271209717
+						],
+						"speed": 1.44993793964386
+					},
+					{
+						"frame": 120,
+						"position": [
+							-2.49785685539246,
+							0.0674947574734688,
+							-0.724359452724457
+						],
+						"speed": 1.43794107437134
+					},
+					{
+						"frame": 132,
+						"position": [
+							-2.69543695449829,
+							0.0660598278045654,
+							-0.925931036472321
+						],
+						"speed": 1.42128443717957
+					},
+					{
+						"frame": 144,
+						"position": [
+							-2.83536529541016,
+							0.0659715980291367,
+							-1.17485058307648
+						],
+						"speed": 1.43711686134338
+					},
+					{
+						"frame": 156,
+						"position": [
+							-2.94452166557312,
+							0.0657598003745079,
+							-1.44190776348114
+						],
+						"speed": 1.44629275798798
+					},
+					{
+						"frame": 168,
+						"position": [
+							-3.04317545890808,
+							0.0657598003745079,
+							-1.7140851020813
+						],
+						"speed": 1.44892930984497
+					},
+					{
+						"frame": 180,
+						"position": [
+							-3.13026905059814,
+							0.0677662789821625,
+							-1.98975884914398
+						],
+						"speed": 1.4447957277298
+					},
+					{
+						"frame": 192,
+						"position": [
+							-3.18526124954224,
+							0.0677655935287476,
+							-2.27353119850159
+						],
+						"speed": 1.44576275348663
+					},
+					{
+						"frame": 204,
+						"position": [
+							-3.21501088142395,
+							0.0677657797932625,
+							-2.56134700775146
+						],
+						"speed": 1.44813370704651
+					},
+					{
+						"frame": 216,
+						"position": [
+							-3.23093557357788,
+							0.0677657723426819,
+							-2.85068678855896
+						],
+						"speed": 1.44943237304688
+					},
+					{
+						"frame": 228,
+						"position": [
+							-3.24172711372375,
+							0.0683658048510551,
+							-3.13876581192017
+						],
+						"speed": 1.39004421234131
+					}
+				]
+			},
+			"name": "dining_kitchen_forward",
+			"navigation": true,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 32,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				0.0,
+				0.0,
+				0.300000011920929
+			],
+			"target": [
+				-3.25,
+				0.0,
+				-3.40000009536743
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				0.0104861417785287,
+				0.0681145340204239,
+				0.302954822778702
+			],
+			"final_distance": 0.0108944978564978,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.664371907711029,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0697335377335548,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0655363723635674,
+				"overlap_positions": [],
+				"peak_speed": 1.45112431049347,
+				"samples": 239,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-3.24993872642517,
+							0.0683709606528282,
+							-3.39847350120544
+						],
+						"speed": 0.0916693955659866
+					},
+					{
+						"frame": 12,
+						"position": [
+							-3.2446026802063,
+							0.0683655962347984,
+							-3.26507186889648
+						],
+						"speed": 1.08144414424896
+					},
+					{
+						"frame": 24,
+						"position": [
+							-3.23438715934753,
+							0.0683715119957924,
+							-3.00973773002625
+						],
+						"speed": 1.37494707107544
+					},
+					{
+						"frame": 36,
+						"position": [
+							-3.22307825088501,
+							0.0677655711770058,
+							-2.72692728042603
+						],
+						"speed": 1.43486225605011
+					},
+					{
+						"frame": 48,
+						"position": [
+							-3.21082401275635,
+							0.0677714943885803,
+							-2.43863701820374
+						],
+						"speed": 1.44606399536133
+					},
+					{
+						"frame": 60,
+						"position": [
+							-3.17362499237061,
+							0.0677657946944237,
+							-2.15223002433777
+						],
+						"speed": 1.44392085075378
+					},
+					{
+						"frame": 72,
+						"position": [
+							-3.09748411178589,
+							0.0666965991258621,
+							-1.87358236312866
+						],
+						"speed": 1.44725632667542
+					},
+					{
+						"frame": 84,
+						"position": [
+							-3.00005745887756,
+							0.0657715797424316,
+							-1.60087847709656
+						],
+						"speed": 1.44887316226959
+					},
+					{
+						"frame": 96,
+						"position": [
+							-2.89672207832336,
+							0.0665302276611328,
+							-1.33005166053772
+						],
+						"speed": 1.44868564605713
+					},
+					{
+						"frame": 108,
+						"position": [
+							-2.78705263137817,
+							0.0659598186612129,
+							-1.06192803382874
+						],
+						"speed": 1.44608688354492
+					},
+					{
+						"frame": 120,
+						"position": [
+							-2.62089610099792,
+							0.0660162791609764,
+							-0.832333981990814
+						],
+						"speed": 1.41435980796814
+					},
+					{
+						"frame": 132,
+						"position": [
+							-2.38977718353271,
+							0.0674716085195541,
+							-0.667053401470184
+						],
+						"speed": 1.43130683898926
+					},
+					{
+						"frame": 144,
+						"position": [
+							-2.13033437728882,
+							0.0674657896161079,
+							-0.543040335178375
+						],
+						"speed": 1.44385528564453
+					},
+					{
+						"frame": 156,
+						"position": [
+							-1.86238324642181,
+							0.0666654855012894,
+							-0.433693736791611
+						],
+						"speed": 1.44859957695007
+					},
+					{
+						"frame": 168,
+						"position": [
+							-1.59237039089203,
+							0.0666962787508965,
+							-0.328274428844452
+						],
+						"speed": 1.44983351230621
+					},
+					{
+						"frame": 180,
+						"position": [
+							-1.32204878330231,
+							0.0679445117712021,
+							-0.223862588405609
+						],
+						"speed": 1.45092499256134
+					},
+					{
+						"frame": 192,
+						"position": [
+							-1.05207431316376,
+							0.0658655911684036,
+							-0.117869503796101
+						],
+						"speed": 1.44997203350067
+					},
+					{
+						"frame": 204,
+						"position": [
+							-0.782654762268066,
+							0.0682167559862137,
+							-0.0111270295456052
+						],
+						"speed": 1.45029234886169
+					},
+					{
+						"frame": 216,
+						"position": [
+							-0.513132989406586,
+							0.0681429207324982,
+							0.0959180444478989
+						],
+						"speed": 1.44999933242798
+					},
+					{
+						"frame": 228,
+						"position": [
+							-0.245064422488213,
+							0.0680657997727394,
+							0.202502146363258
+						],
+						"speed": 1.39356029033661
+					}
+				]
+			},
+			"name": "dining_kitchen_reverse",
+			"navigation": true,
+			"passed": true,
+			"path_endpoint_error": 0.000000240274005136598,
+			"path_points": 33,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-3.25,
+				0.0,
+				-3.40000009536743
+			],
+			"target": [
+				0.0,
+				0.0,
+				0.300000011920929
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				1.12543284893036,
+				0.0669601261615753,
+				-2.29346823692322
+			],
+			"final_distance": 0.0262581780552864,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.658304512500763,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0688416287302971,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0648805946111679,
+				"overlap_positions": [],
+				"peak_speed": 1.44968891143799,
+				"samples": 140,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							0.000199886751943268,
+							0.0683151707053185,
+							0.298468202352524
+						],
+						"speed": 0.092687763273716
+					},
+					{
+						"frame": 12,
+						"position": [
+							0.0152941001579165,
+							0.067901186645031,
+							0.165686637163162
+						],
+						"speed": 1.08217751979828
+					},
+					{
+						"frame": 24,
+						"position": [
+							0.043387807905674,
+							0.0678657963871956,
+							-0.0884202569723129
+						],
+						"speed": 1.3751585483551
+					},
+					{
+						"frame": 36,
+						"position": [
+							0.074503980576992,
+							0.0659655928611755,
+							-0.369752019643784
+						],
+						"speed": 1.43488991260529
+					},
+					{
+						"frame": 48,
+						"position": [
+							0.106298610568047,
+							0.0659657791256905,
+							-0.656578421592712
+						],
+						"speed": 1.44673776626587
+					},
+					{
+						"frame": 60,
+						"position": [
+							0.138245761394501,
+							0.0657657906413078,
+							-0.944385051727295
+						],
+						"speed": 1.44896638393402
+					},
+					{
+						"frame": 72,
+						"position": [
+							0.171723559498787,
+							0.0657603964209557,
+							-1.2322815656662
+						],
+						"speed": 1.44846987724304
+					},
+					{
+						"frame": 84,
+						"position": [
+							0.214364737272263,
+							0.0675657913088799,
+							-1.50632166862488
+						],
+						"speed": 1.29047405719757
+					},
+					{
+						"frame": 96,
+						"position": [
+							0.354677498340607,
+							0.0675598233938217,
+							-1.70892703533173
+						],
+						"speed": 1.30279099941254
+					},
+					{
+						"frame": 108,
+						"position": [
+							0.598312318325043,
+							0.0683658048510551,
+							-1.83206284046173
+						],
+						"speed": 1.41026043891907
+					},
+					{
+						"frame": 120,
+						"position": [
+							0.848237872123718,
+							0.0654622316360474,
+							-1.94482970237732
+						],
+						"speed": 1.31040096282959
+					},
+					{
+						"frame": 132,
+						"position": [
+							1.02735579013824,
+							0.0668558329343796,
+							-2.12855839729309
+						],
+						"speed": 1.15132915973663
+					}
+				]
+			},
+			"name": "dining_guest_a_forward",
+			"navigation": true,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 28,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				0.0,
+				0.0,
+				0.300000011920929
+			],
+			"target": [
+				1.10000002384186,
+				0.0,
+				-2.29999995231628
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				0.000179720998858102,
+				0.0686987414956093,
+				0.311874687671661
+			],
+			"final_distance": 0.0118760364130139,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.65083384513855,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0686987414956093,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0651154890656471,
+				"overlap_positions": [],
+				"peak_speed": 1.44992280006409,
+				"samples": 141,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							1.09919023513794,
+							0.0669571980834007,
+							-2.29870438575745
+						],
+						"speed": 0.0916695147752762
+					},
+					{
+						"frame": 12,
+						"position": [
+							1.02838981151581,
+							0.0668736547231674,
+							-2.18545198440552
+						],
+						"speed": 1.08231770992279
+					},
+					{
+						"frame": 24,
+						"position": [
+							0.885893583297729,
+							0.0654606372117996,
+							-1.98265945911407
+						],
+						"speed": 1.28798997402191
+					},
+					{
+						"frame": 36,
+						"position": [
+							0.670800387859344,
+							0.068365789949894,
+							-1.82319486141205
+						],
+						"speed": 1.39220094680786
+					},
+					{
+						"frame": 48,
+						"position": [
+							0.425114870071411,
+							0.0675658956170082,
+							-1.72379004955292
+						],
+						"speed": 1.1864413022995
+					},
+					{
+						"frame": 60,
+						"position": [
+							0.247305735945702,
+							0.0675858929753304,
+							-1.58682560920715
+						],
+						"speed": 1.19760465621948
+					},
+					{
+						"frame": 72,
+						"position": [
+							0.16573378443718,
+							0.0675657987594604,
+							-1.34009599685669
+						],
+						"speed": 1.37599813938141
+					},
+					{
+						"frame": 84,
+						"position": [
+							0.132788226008415,
+							0.0657657906413078,
+							-1.05943918228149
+						],
+						"speed": 1.43329274654388
+					},
+					{
+						"frame": 96,
+						"position": [
+							0.109199091792107,
+							0.06625946611166,
+							-0.771963834762573
+						],
+						"speed": 1.44690990447998
+					},
+					{
+						"frame": 108,
+						"position": [
+							0.0836155414581299,
+							0.0659657865762711,
+							-0.483429998159409
+						],
+						"speed": 1.44916176795959
+					},
+					{
+						"frame": 120,
+						"position": [
+							0.0543005242943764,
+							0.0678776875138283,
+							-0.195160612463951
+						],
+						"speed": 1.44937813282013
+					},
+					{
+						"frame": 132,
+						"position": [
+							0.0238423943519592,
+							0.0678657963871956,
+							0.087163545191288
+						],
+						"speed": 1.30024695396423
+					}
+				]
+			},
+			"name": "dining_guest_a_reverse",
+			"navigation": true,
+			"passed": true,
+			"path_endpoint_error": 0.000000240274005136598,
+			"path_points": 28,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				1.10000002384186,
+				0.0,
+				-2.29999995231628
+			],
+			"target": [
+				0.0,
+				0.0,
+				0.300000011920929
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				4.57427835464478,
+				0.0690661445260048,
+				-2.34259629249573
+			],
+			"final_distance": 0.0253819357603788,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.650815069675446,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0698383748531342,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0651107951998711,
+				"overlap_positions": [],
+				"peak_speed": 1.45104908943176,
+				"samples": 507,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							0.000921813829336315,
+							0.0684289038181305,
+							0.301211148500443
+						],
+						"speed": 0.0913221314549446
+					},
+					{
+						"frame": 12,
+						"position": [
+							0.079157717525959,
+							0.0665656104683876,
+							0.409626930952072
+						],
+						"speed": 1.08205139636993
+					},
+					{
+						"frame": 24,
+						"position": [
+							0.227636858820915,
+							0.0665707588195801,
+							0.617781162261963
+						],
+						"speed": 1.37563669681549
+					},
+					{
+						"frame": 36,
+						"position": [
+							0.392012566328049,
+							0.0665599033236504,
+							0.848249554634094
+						],
+						"speed": 1.43500280380249
+					},
+					{
+						"frame": 48,
+						"position": [
+							0.559743285179138,
+							0.0665668696165085,
+							1.08310520648956
+						],
+						"speed": 1.44697546958923
+					},
+					{
+						"frame": 60,
+						"position": [
+							0.728018403053284,
+							0.0665597915649414,
+							1.31894373893738
+						],
+						"speed": 1.44939291477203
+					},
+					{
+						"frame": 72,
+						"position": [
+							0.899315536022186,
+							0.0690655931830406,
+							1.55254483222961
+						],
+						"speed": 1.4490020275116
+					},
+					{
+						"frame": 84,
+						"position": [
+							1.07727801799774,
+							0.0674654766917229,
+							1.7785849571228
+						],
+						"speed": 1.42168986797333
+					},
+					{
+						"frame": 96,
+						"position": [
+							1.27384281158447,
+							0.0651107951998711,
+							1.98642706871033
+						],
+						"speed": 1.44070374965668
+					},
+					{
+						"frame": 108,
+						"position": [
+							1.48853373527527,
+							0.0657657906413078,
+							2.17984366416931
+						],
+						"speed": 1.44766640663147
+					},
+					{
+						"frame": 120,
+						"position": [
+							1.70748054981232,
+							0.067859910428524,
+							2.36944961547852
+						],
+						"speed": 1.44951069355011
+					},
+					{
+						"frame": 132,
+						"position": [
+							1.92785906791687,
+							0.069159634411335,
+							2.55780696868896
+						],
+						"speed": 1.44991135597229
+					},
+					{
+						"frame": 144,
+						"position": [
+							2.14833402633667,
+							0.0677657872438431,
+							2.74622344970703
+						],
+						"speed": 1.4499443769455
+					},
+					{
+						"frame": 156,
+						"position": [
+							2.36793684959412,
+							0.0677715986967087,
+							2.93542909622192
+						],
+						"speed": 1.44904863834381
+					},
+					{
+						"frame": 168,
+						"position": [
+							2.58409404754639,
+							0.0683779194951057,
+							3.09856390953064
+						],
+						"speed": 1.28867971897125
+					},
+					{
+						"frame": 180,
+						"position": [
+							2.8408088684082,
+							0.0660657957196236,
+							3.16756415367126
+						],
+						"speed": 1.38540387153625
+					},
+					{
+						"frame": 192,
+						"position": [
+							3.12389731407166,
+							0.0672709345817566,
+							3.17670106887817
+						],
+						"speed": 1.43471276760101
+					},
+					{
+						"frame": 204,
+						"position": [
+							3.41229367256165,
+							0.0672657936811447,
+							3.16842818260193
+						],
+						"speed": 1.44670116901398
+					},
+					{
+						"frame": 216,
+						"position": [
+							3.70184063911438,
+							0.0671861320734024,
+							3.15950441360474
+						],
+						"speed": 1.44890797138214
+					},
+					{
+						"frame": 228,
+						"position": [
+							3.99121809005737,
+							0.0671655833721161,
+							3.14822793006897
+						],
+						"speed": 1.44215226173401
+					},
+					{
+						"frame": 240,
+						"position": [
+							4.2572340965271,
+							0.0672658011317253,
+							3.09938764572144
+						],
+						"speed": 1.24259519577026
+					},
+					{
+						"frame": 252,
+						"position": [
+							4.41182279586792,
+							0.0673656091094017,
+							2.91766142845154
+						],
+						"speed": 1.28624486923218
+					},
+					{
+						"frame": 264,
+						"position": [
+							4.46247291564941,
+							0.0673754662275314,
+							2.6518816947937
+						],
+						"speed": 1.40135371685028
+					},
+					{
+						"frame": 276,
+						"position": [
+							4.46949338912964,
+							0.0688598304986954,
+							2.36699438095093
+						],
+						"speed": 1.43916606903076
+					},
+					{
+						"frame": 288,
+						"position": [
+							4.46618747711182,
+							0.0688600912690163,
+							2.07803845405579
+						],
+						"speed": 1.44774043560028
+					},
+					{
+						"frame": 300,
+						"position": [
+							4.45995807647705,
+							0.0693715885281563,
+							1.7883403301239
+						],
+						"speed": 1.44954633712769
+					},
+					{
+						"frame": 312,
+						"position": [
+							4.45389127731323,
+							0.0693655759096146,
+							1.49845802783966
+						],
+						"speed": 1.44988608360291
+					},
+					{
+						"frame": 324,
+						"position": [
+							4.45084047317505,
+							0.0674853324890137,
+							1.20856273174286
+						],
+						"speed": 1.44932126998901
+					},
+					{
+						"frame": 336,
+						"position": [
+							4.43376111984253,
+							0.0674657970666885,
+							0.920090079307556
+						],
+						"speed": 1.4405083656311
+					},
+					{
+						"frame": 348,
+						"position": [
+							4.35589504241943,
+							0.0673655867576599,
+							0.643860399723053
+						],
+						"speed": 1.43790781497955
+					},
+					{
+						"frame": 360,
+						"position": [
+							4.23411989212036,
+							0.0673656016588211,
+							0.382525205612183
+						],
+						"speed": 1.44552850723267
+					},
+					{
+						"frame": 372,
+						"position": [
+							4.09724521636963,
+							0.068168468773365,
+							0.12766894698143
+						],
+						"speed": 1.44893407821655
+					},
+					{
+						"frame": 384,
+						"position": [
+							3.95543837547302,
+							0.0681672617793083,
+							-0.125175431370735
+						],
+						"speed": 1.4497697353363
+					},
+					{
+						"frame": 396,
+						"position": [
+							3.8126049041748,
+							0.0665657818317413,
+							-0.377557307481766
+						],
+						"speed": 1.44994950294495
+					},
+					{
+						"frame": 408,
+						"position": [
+							3.67123603820801,
+							0.0665654987096786,
+							-0.630755662918091
+						],
+						"speed": 1.44994938373566
+					},
+					{
+						"frame": 420,
+						"position": [
+							3.56333899497986,
+							0.0689716190099716,
+							-0.897266268730164
+						],
+						"speed": 1.43841111660004
+					},
+					{
+						"frame": 432,
+						"position": [
+							3.51348090171814,
+							0.0689598917961121,
+							-1.18023192882538
+						],
+						"speed": 1.43930006027222
+					},
+					{
+						"frame": 444,
+						"position": [
+							3.5396511554718,
+							0.065688394010067,
+							-1.46163582801819
+						],
+						"speed": 1.40085053443909
+					},
+					{
+						"frame": 456,
+						"position": [
+							3.67656803131104,
+							0.0673655867576599,
+							-1.68434321880341
+						],
+						"speed": 1.29884243011475
+					},
+					{
+						"frame": 468,
+						"position": [
+							3.91653156280518,
+							0.0673599168658257,
+							-1.80425655841827
+						],
+						"speed": 1.39367020130157
+					},
+					{
+						"frame": 480,
+						"position": [
+							4.18301916122437,
+							0.0691054090857506,
+							-1.8975625038147
+						],
+						"speed": 1.37027502059937
+					},
+					{
+						"frame": 492,
+						"position": [
+							4.40055799484253,
+							0.0690655931830406,
+							-2.03961157798767
+						],
+						"speed": 1.34635543823242
+					},
+					{
+						"frame": 504,
+						"position": [
+							4.52625513076782,
+							0.0690716505050659,
+							-2.23917961120605
+						],
+						"speed": 0.921204566955566
+					}
+				]
+			},
+			"name": "dining_guest_b_forward",
+			"navigation": true,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 57,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				0.0,
+				0.0,
+				0.300000011920929
+			],
+			"target": [
+				4.55000019073486,
+				0.0,
+				-2.34999990463257
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-0.00466613052412868,
+				0.0681765899062157,
+				0.290570020675659
+			],
+			"final_distance": 0.0105212880298495,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.650259077548981,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0701638385653496,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0651962012052536,
+				"overlap_positions": [],
+				"peak_speed": 1.45332217216492,
+				"samples": 508,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							4.54939842224121,
+							0.069070465862751,
+							-2.34859585762024
+						],
+						"speed": 0.0916542559862137
+					},
+					{
+						"frame": 12,
+						"position": [
+							4.49161338806152,
+							0.0690655261278152,
+							-2.2284848690033
+						],
+						"speed": 1.08016681671143
+					},
+					{
+						"frame": 24,
+						"position": [
+							4.36198472976685,
+							0.0690655931830406,
+							-2.01708364486694
+						],
+						"speed": 1.24698173999786
+					},
+					{
+						"frame": 36,
+						"position": [
+							4.16015815734863,
+							0.0686598494648933,
+							-1.85707271099091
+						],
+						"speed": 1.35662913322449
+					},
+					{
+						"frame": 48,
+						"position": [
+							3.89766836166382,
+							0.0673656985163689,
+							-1.75993657112122
+						],
+						"speed": 1.42538774013519
+					},
+					{
+						"frame": 60,
+						"position": [
+							3.65357613563538,
+							0.0673655867576599,
+							-1.66347706317902
+						],
+						"speed": 1.23619556427002
+					},
+					{
+						"frame": 72,
+						"position": [
+							3.52661800384521,
+							0.0656539127230644,
+							-1.4435396194458
+						],
+						"speed": 1.3439759016037
+					},
+					{
+						"frame": 84,
+						"position": [
+							3.49348759651184,
+							0.0689655765891075,
+							-1.16925811767578
+						],
+						"speed": 1.40779793262482
+					},
+					{
+						"frame": 96,
+						"position": [
+							3.54547739028931,
+							0.0689653977751732,
+							-0.891623198986053
+						],
+						"speed": 1.42420589923859
+					},
+					{
+						"frame": 108,
+						"position": [
+							3.65912270545959,
+							0.0665654838085175,
+							-0.628726243972778
+						],
+						"speed": 1.44030392169952
+					},
+					{
+						"frame": 120,
+						"position": [
+							3.79553437232971,
+							0.0665658116340637,
+							-0.373948961496353
+						],
+						"speed": 1.44769680500031
+					},
+					{
+						"frame": 132,
+						"position": [
+							3.93827033042908,
+							0.0681716054677963,
+							-0.121932826936245
+						],
+						"speed": 1.44950330257416
+					},
+					{
+						"frame": 144,
+						"position": [
+							4.08220958709717,
+							0.0681655928492546,
+							0.129768967628479
+						],
+						"speed": 1.44987738132477
+					},
+					{
+						"frame": 156,
+						"position": [
+							4.22478818893433,
+							0.0673657953739166,
+							0.382154643535614
+						],
+						"speed": 1.44996869564056
+					},
+					{
+						"frame": 168,
+						"position": [
+							4.35100507736206,
+							0.0674539133906364,
+							0.641390025615692
+						],
+						"speed": 1.43527662754059
+					},
+					{
+						"frame": 180,
+						"position": [
+							4.44058799743652,
+							0.0674658194184303,
+							0.909299612045288
+						],
+						"speed": 1.41216576099396
+					},
+					{
+						"frame": 192,
+						"position": [
+							4.46766567230225,
+							0.067471407353878,
+							1.19276177883148
+						],
+						"speed": 1.4365291595459
+					},
+					{
+						"frame": 204,
+						"position": [
+							4.46908807754517,
+							0.0693657919764519,
+							1.48127460479736
+						],
+						"speed": 1.44694292545319
+					},
+					{
+						"frame": 216,
+						"position": [
+							4.46393346786499,
+							0.0693879649043083,
+							1.77093315124512
+						],
+						"speed": 1.44918549060822
+					},
+					{
+						"frame": 228,
+						"position": [
+							4.45699167251587,
+							0.0688598155975342,
+							2.06080269813538
+						],
+						"speed": 1.44986295700073
+					},
+					{
+						"frame": 240,
+						"position": [
+							4.45216083526611,
+							0.068865492939949,
+							2.35074830055237
+						],
+						"speed": 1.4499499797821
+					},
+					{
+						"frame": 252,
+						"position": [
+							4.44828748703003,
+							0.0673598051071167,
+							2.64067077636719
+						],
+						"speed": 1.44775664806366
+					},
+					{
+						"frame": 264,
+						"position": [
+							4.40310573577881,
+							0.0673654973506927,
+							2.91660761833191
+						],
+						"speed": 1.29969036579132
+					},
+					{
+						"frame": 276,
+						"position": [
+							4.25396394729614,
+							0.0672715231776237,
+							3.09744334220886
+						],
+						"speed": 1.21699774265289
+					},
+					{
+						"frame": 288,
+						"position": [
+							4.00100612640381,
+							0.0671657919883728,
+							3.16179656982422
+						],
+						"speed": 1.3771595954895
+					},
+					{
+						"frame": 300,
+						"position": [
+							3.71855854988098,
+							0.0671752914786339,
+							3.17250204086304
+						],
+						"speed": 1.43330299854279
+					},
+					{
+						"frame": 312,
+						"position": [
+							3.43019390106201,
+							0.067265585064888,
+							3.16774845123291
+						],
+						"speed": 1.4465012550354
+					},
+					{
+						"frame": 324,
+						"position": [
+							3.1406557559967,
+							0.0672739967703819,
+							3.15915203094482
+						],
+						"speed": 1.44938063621521
+					},
+					{
+						"frame": 336,
+						"position": [
+							2.85135078430176,
+							0.0660657808184624,
+							3.14643621444702
+						],
+						"speed": 1.44312560558319
+					},
+					{
+						"frame": 348,
+						"position": [
+							2.57829761505127,
+							0.0688831955194473,
+							3.10281944274902
+						],
+						"speed": 1.34021162986755
+					},
+					{
+						"frame": 360,
+						"position": [
+							2.34373140335083,
+							0.0677715986967087,
+							2.95890474319458
+						],
+						"speed": 1.41133391857147
+					},
+					{
+						"frame": 372,
+						"position": [
+							2.12746167182922,
+							0.0677657872438431,
+							2.77162551879883
+						],
+						"speed": 1.44116187095642
+					},
+					{
+						"frame": 384,
+						"position": [
+							1.91642534732819,
+							0.069159984588623,
+							2.57407140731812
+						],
+						"speed": 1.44816017150879
+					},
+					{
+						"frame": 396,
+						"position": [
+							1.70676374435425,
+							0.0678657963871956,
+							2.3739550113678
+						],
+						"speed": 1.44962871074677
+					},
+					{
+						"frame": 408,
+						"position": [
+							1.49736273288727,
+							0.0657682195305824,
+							2.17334318161011
+						],
+						"speed": 1.44992983341217
+					},
+					{
+						"frame": 420,
+						"position": [
+							1.28733861446381,
+							0.0657657906413078,
+							1.97338545322418
+						],
+						"speed": 1.4499591588974
+					},
+					{
+						"frame": 432,
+						"position": [
+							1.0822172164917,
+							0.0674598217010498,
+							1.76914012432098
+						],
+						"speed": 1.4461817741394
+					},
+					{
+						"frame": 444,
+						"position": [
+							0.886698663234711,
+							0.0690654963254929,
+							1.56011199951172
+						],
+						"speed": 1.43856465816498
+					},
+					{
+						"frame": 456,
+						"position": [
+							0.715587198734283,
+							0.0665597468614578,
+							1.32749211788177
+						],
+						"speed": 1.44718396663666
+					},
+					{
+						"frame": 468,
+						"position": [
+							0.548811256885529,
+							0.0665658116340637,
+							1.09057319164276
+						],
+						"speed": 1.44941866397858
+					},
+					{
+						"frame": 480,
+						"position": [
+							0.383306592702866,
+							0.0675655901432037,
+							0.852597713470459
+						],
+						"speed": 1.44987845420837
+					},
+					{
+						"frame": 492,
+						"position": [
+							0.217978939414024,
+							0.0666095688939095,
+							0.614351570606232
+						],
+						"speed": 1.44926774501801
+					},
+					{
+						"frame": 504,
+						"position": [
+							0.0703484714031219,
+							0.0665656328201294,
+							0.401500642299652
+						],
+						"speed": 1.02262330055237
+					}
+				]
+			},
+			"name": "dining_guest_b_reverse",
+			"navigation": true,
+			"passed": true,
+			"path_endpoint_error": 0.000000240274005136598,
+			"path_points": 57,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				4.55000019073486,
+				0.0,
+				-2.34999990463257
+			],
+			"target": [
+				0.0,
+				0.0,
+				0.300000011920929
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-3.67625117301941,
+				0.000827628246042877,
+				-5.4096531867981
+			],
+			"final_distance": 0.00973384454846382,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 1.99609231948853,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0683709606528282,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.000815868494100869,
+				"overlap_positions": [],
+				"peak_speed": 1.44990658760071,
+				"samples": 94,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-3.25068330764771,
+							0.0683709606528282,
+							-3.40136671066284
+						],
+						"speed": 0.0916753336787224
+					},
+					{
+						"frame": 12,
+						"position": [
+							-3.31041121482849,
+							0.0683658197522163,
+							-3.52082443237305
+						],
+						"speed": 1.08205044269562
+					},
+					{
+						"frame": 24,
+						"position": [
+							-3.4120397567749,
+							0.066401794552803,
+							-3.7546272277832
+						],
+						"speed": 1.37054646015167
+					},
+					{
+						"frame": 36,
+						"position": [
+							-3.49234199523926,
+							0.0663715898990631,
+							-4.02514028549194
+						],
+						"speed": 1.43104135990143
+					},
+					{
+						"frame": 48,
+						"position": [
+							-3.54439210891724,
+							0.000934699783101678,
+							-4.29776525497437
+						],
+						"speed": 1.44499540328979
+					},
+					{
+						"frame": 60,
+						"position": [
+							-3.5833854675293,
+							0.00083266879664734,
+							-4.58460855484009
+						],
+						"speed": 1.44875741004944
+					},
+					{
+						"frame": 72,
+						"position": [
+							-3.6170494556427,
+							0.00081640062853694,
+							-4.87252712249756
+						],
+						"speed": 1.44973921775818
+					},
+					{
+						"frame": 84,
+						"position": [
+							-3.64877319335938,
+							0.000827676558401436,
+							-5.15784502029419
+						],
+						"speed": 1.36031758785248
+					}
+				]
+			},
+			"name": "kitchen_rear_forward",
+			"navigation": true,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 19,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-3.25,
+				0.0,
+				-3.40000009536743
+			],
+			"target": [
+				-3.67499995231628,
+				0.0,
+				-5.40000009536743
+			],
+			"wall_control": false
+		},
+		{
+			"final": [
+				-3.24934005737305,
+				0.0683659464120865,
+				-3.38575339317322
+			],
+			"final_distance": 0.0142619796097279,
+			"grounded_end": true,
+			"grounded_start": true,
+			"interior_route": true,
+			"metrics": {
+				"body_overlaps": 0,
+				"camera_min_planar_distance": 0.796363592147827,
+				"camera_overlaps": 0,
+				"camera_started": true,
+				"camera_unavailable": 0,
+				"invalid_samples": 0,
+				"max_feet_y": 0.0687357559800148,
+				"max_overlap_depth": 0.0,
+				"min_feet_y": 0.0000243261456489563,
+				"overlap_positions": [],
+				"peak_speed": 1.44876885414124,
+				"samples": 95,
+				"trace": [
+					{
+						"frame": 0,
+						"position": [
+							-3.67482280731201,
+							0.0008351348224096,
+							-5.39848279953003
+						],
+						"speed": 0.0916560962796211
+					},
+					{
+						"frame": 12,
+						"position": [
+							-3.65934586524963,
+							0.000827114679850638,
+							-5.26582622528076
+						],
+						"speed": 1.08203411102295
+					},
+					{
+						"frame": 24,
+						"position": [
+							-3.62971687316895,
+							0.000833355763461441,
+							-5.01186466217041
+						],
+						"speed": 1.37572228908539
+					},
+					{
+						"frame": 36,
+						"position": [
+							-3.59693050384521,
+							0.000815919367596507,
+							-4.73083925247192
+						],
+						"speed": 1.43430757522583
+					},
+					{
+						"frame": 48,
+						"position": [
+							-3.56349492073059,
+							0.00086392363300547,
+							-4.44425582885742
+						],
+						"speed": 1.44633340835571
+					},
+					{
+						"frame": 60,
+						"position": [
+							-3.53070902824402,
+							0.0544957928359509,
+							-4.17342519760132
+						],
+						"speed": 1.34456276893616
+					},
+					{
+						"frame": 72,
+						"position": [
+							-3.4627833366394,
+							0.0663598254323006,
+							-3.89558959007263
+						],
+						"speed": 1.44187772274017
+					},
+					{
+						"frame": 84,
+						"position": [
+							-3.35976672172546,
+							0.0663655772805214,
+							-3.62808537483215
+						],
+						"speed": 1.3736515045166
+					}
+				]
+			},
+			"name": "kitchen_rear_reverse",
+			"navigation": true,
+			"passed": true,
+			"path_endpoint_error": 0.0,
+			"path_points": 19,
+			"reached": true,
+			"rejections": [],
+			"start": [
+				-3.67499995231628,
+				0.0,
+				-5.40000009536743
+			],
+			"target": [
+				-3.25,
+				0.0,
+				-3.40000009536743
+			],
+			"wall_control": false
+		}
+	],
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failed_cases": 0,
+	"not_verified": [
+		"GPU pixels",
+		"mobile performance",
+		"campaign integration",
+		"APK"
+	],
+	"physical_samples": 4773,
+	"scope": "Original CharacterCore movement and actual CameraObstruction placements in saved collision/navigation",
+	"status": "passed"
+}

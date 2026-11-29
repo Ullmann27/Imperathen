@@ -1,0 +1,10 @@
+{
+  "path": "props_r7.glb",
+  "status": "failed",
+  "errors": [
+    "InvalidAsset: Unsupported required extensions: ['KHR_lights_punctual']"
+  ],
+  "warnings": [],
+  "bytes": 83768412,
+  "sha256": "b27aa9660c8da361f36d7597beec8956314ef5f2d01ad0142a87b0e06caf9a53"
+}

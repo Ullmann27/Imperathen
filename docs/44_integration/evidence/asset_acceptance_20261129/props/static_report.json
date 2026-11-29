@@ -1,0 +1,814 @@
+{
+  "path": "valdora_props_r7.glb",
+  "status": "passed",
+  "errors": [],
+  "warnings": [],
+  "bytes": 83766936,
+  "sha256": "455c0ef1c12985be275e9f8fe2f1cbd49a72cb12a7db20a72cbfbb89e0e7748a",
+  "triangles_unique_meshes": 15124,
+  "primitives": 16,
+  "meshes": 16,
+  "materials": 16,
+  "material_details": [
+    {
+      "index": 0,
+      "name": "valdora_cooking_pot_Baked_PBR",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 1,
+      "name": "valdora_forge_anvil_Baked_PBR",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 2,
+      "name": "valdora_forge_bellows_Baked_PBR",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 3,
+      "name": "valdora_forging_hammer_Baked_PBR",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 4,
+      "name": "valdora_hand_quern_Baked_PBR",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 5,
+      "name": "valdora_masonry_hearth_Baked_PBR.001",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 6,
+      "name": "valdora_sharpening_bench_Baked_PBR",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 7,
+      "name": "valdora_smith_tongs_Baked_PBR",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 8,
+      "name": "valdora_smith_tool_rack_Baked_PBR",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 9,
+      "name": "valdora_storage_barrel_Baked_PBR",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 10,
+      "name": "valdora_terracotta_amphora_Baked_PBR",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 11,
+      "name": "valdora_terracotta_oil_lamp_Baked_PBR",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 12,
+      "name": "valdora_wicker_basket_Baked_PBR",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 13,
+      "name": "valdora_wood_bed_Baked_PBR",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 14,
+      "name": "valdora_wood_stool_Baked_PBR.001",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    },
+    {
+      "index": 15,
+      "name": "valdora_work_table_Baked_PBR.001",
+      "texture_slots": [
+        "baseColorTexture",
+        "metallicRoughnessTexture",
+        "normalTexture",
+        "occlusionTexture"
+      ],
+      "required_uv_channels": [
+        0
+      ],
+      "has_basecolor_texture": true,
+      "has_normal_texture": true,
+      "has_metallic_roughness_texture": true,
+      "metallic_factor": 1,
+      "roughness_factor": 1
+    }
+  ],
+  "textured_materials": 16,
+  "accessors": 64,
+  "images": [
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 877412,
+      "sha256": "904bc73b5570207f4f8aa56e6bdd33e0924af06b815986a8555ceb543c7f95b1",
+      "index": 0,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 524670,
+      "sha256": "6eac18681421aad2537321981010041a2321b999227701a2ed43e0d951d3de71",
+      "index": 1,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 992590,
+      "sha256": "32e2339d510f4f46aa01f74775701584e335a851b63d857c918e1bf8c78e67ac",
+      "index": 2,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3942101,
+      "sha256": "dd46d3cb01a095d488d346030a534d53dc3bc2389cafff08552f10ad8580ddc6",
+      "index": 3,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1991138,
+      "sha256": "8dcfe47cfec22c7281a4e71d2607be0c9faba74e63645840a2dd39f086c649c0",
+      "index": 4,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 4180757,
+      "sha256": "8345799a8692b32b10db9d47bed98bbe07fab20d785ec410b9a601e660b196bf",
+      "index": 5,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 719755,
+      "sha256": "5cbc4d873708319d3d50c82ed91a99d2fdff6f1bd75065d2c46f55a53ee63d62",
+      "index": 6,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 384783,
+      "sha256": "2225324857f16ff5c779dfa05ea1cfa39fe3b8a5d773d05b5fdc4558e2c14cc6",
+      "index": 7,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 718085,
+      "sha256": "d588053a8235706541a9ec41dd8b034086ffd2c6ddaba66efd41b58008127dbd",
+      "index": 8,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 1176686,
+      "sha256": "e9e3d73165e1ba236e0e87c5713df1a916f812d3489476f79c2eca3ef1071b88",
+      "index": 9,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 555623,
+      "sha256": "8201875f4305024fd08bd77f3d3d2ef36f2d95e993f504de9fd0fcd92cc64631",
+      "index": 10,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 1268391,
+      "sha256": "34d8cc5fed5d90720499dd089eeb8320ea3ad1781bf7b25ca6e91f78fd431d69",
+      "index": 11,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 990808,
+      "sha256": "85c7cbe401197e1119bebd35255404c72888e3d8dd67c106496f611e7e1a04ed",
+      "index": 12,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 496965,
+      "sha256": "392dda7dd75e83b83200356a7a184260dc8744a001573d764979c81e7e55d500",
+      "index": 13,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 1122596,
+      "sha256": "d96560f8887e97b1156c7ab4e497695d011c83862b666c879da0e40d5c282925",
+      "index": 14,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2342385,
+      "sha256": "8dc442113142cb18ad0494273480a857bce672221b36e2cf7deae495bc67bd55",
+      "index": 15,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1417313,
+      "sha256": "d9dec4401420a3c4c0affb600c0c2be58cc0c59be03be161192a137bd46c400c",
+      "index": 16,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3062488,
+      "sha256": "3881467b6e543d6b5975970a0389b40b68ee8cdbca9d8da7f9986d4ef99aab63",
+      "index": 17,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 716535,
+      "sha256": "2b79951646241cc15ce09608ea71f5a4c9060e84239641fb36444acd6ad9ff78",
+      "index": 18,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 460854,
+      "sha256": "f679aca19c6c2354beec95055a431954e706a6c5586b18aee32f1848baa38043",
+      "index": 19,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 775642,
+      "sha256": "3a644b03c064bb54d2d03cf0e8c8d395f186ee855bcbac7540c69ff935875a92",
+      "index": 20,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 769746,
+      "sha256": "20f966440d2418dd49ed3ba3ff24254b398913f0fcdfd8f1a5de21432484b508",
+      "index": 21,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 423889,
+      "sha256": "3291f1c9d14e65e2ee26f7184c33e71d5249bd70755afa5f8a6512d52e8c3225",
+      "index": 22,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 803310,
+      "sha256": "7a73c9736c0ed895c190af9bd6bccf81e73e52b225665f9941f9311de91862eb",
+      "index": 23,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2855144,
+      "sha256": "cec20bdc3c3c78644ee9ad76d1756fe6a4699d03b39bf9435d616625df84e3f2",
+      "index": 24,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1788653,
+      "sha256": "fd3bdca8ac29f8ed893518f85311d5417ef63bc5b37c5ed70d0fff5b2c671dac",
+      "index": 25,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2993815,
+      "sha256": "cf03eede6a0588b94422e871c5cb74cd22260eeaf9d26c8324c9cb3018915b03",
+      "index": 26,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2706644,
+      "sha256": "468465588403bf3d34a9c44c44530999f6734cd5f94b91663e70b0f213139406",
+      "index": 27,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1396511,
+      "sha256": "3d3a117439af9b67e34da87538b6c5a9412f722b7e8cf04de901a952d4858818",
+      "index": 28,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2803715,
+      "sha256": "f375fc1fc2e4dc1162662f24c497ffaa121e3e02055b3b74e1f5b71f1b96fe5d",
+      "index": 29,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3229820,
+      "sha256": "1b671dcf0d6b4856ffdbf77bca55ffbad19a87ead39af7ae2990b6bfeb944735",
+      "index": 30,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1609506,
+      "sha256": "67949bc0787d0ceafb8e9f3981da496d2de06df4bd631fd785a5e80fc24a8d2f",
+      "index": 31,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3681847,
+      "sha256": "0aedec4b7eb8b02718cc5e97caa7a72537e321039a8d6133cf9f84a9409066d7",
+      "index": 32,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 840654,
+      "sha256": "5bc3d89c747120455575b86e649c1225d723ec14771637087184061894e6d163",
+      "index": 33,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 383548,
+      "sha256": "edde93d639eaef8e314d5d73253bdafcb27af1dd5117e80745245ff5232f24bd",
+      "index": 34,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 894969,
+      "sha256": "2ca22ff68f0b963cca935c224e2515202f5765f88075a6ebc5422aa21b03dedf",
+      "index": 35,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 885355,
+      "sha256": "6ac026c83a17c39122355e7a5b1b041f8eedc8d6994023a030cc38325f249e58",
+      "index": 36,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 478212,
+      "sha256": "95b6b5ccffa7de6ec585b2b9a38420b7e5305156471c3d553701897f72d4cb9a",
+      "index": 37,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 907106,
+      "sha256": "a3000b8faee6f04d582704fce7043e70f4d3ee848f9cd487c414afa97d330325",
+      "index": 38,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3561243,
+      "sha256": "ff5ab608950267b52ad0cf83cbd7ebe7a8230638d8ddbed65fa1939a1cf05115",
+      "index": 39,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2219834,
+      "sha256": "12b964d1a7608d0221c8077a26e844ca47a147b806f1a41473600cb81d107f53",
+      "index": 40,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 4185603,
+      "sha256": "1acea8584f454f95631ed701c2ec4c360eda387e16c28cec52917bfd07b55216",
+      "index": 41,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 1180747,
+      "sha256": "685000267638dc8a8c83952b1b72c208d8997f7c3f37ce8c2e02bed2b1f7bfc5",
+      "index": 42,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 687449,
+      "sha256": "926508ee27a0076c22e992177d3d9f6d5fdf78a78c2910ff3999d7a681402935",
+      "index": 43,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 1212129,
+      "sha256": "875d5c235403aebebdbdacad8627a2f79f395827ccfd90e8daed1436a8ac4120",
+      "index": 44,
+      "name": "albedo",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 4502116,
+      "sha256": "6e6d4a4680991c942ee0ebc2657780f130e5f812fd5ffc01ba18890feff207f2",
+      "index": 45,
+      "name": "normal",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2720845,
+      "sha256": "897aece4ff36a44158a01756a45c48ec3d1b8037f2a3dd7269fa62fb60659ce7",
+      "index": 46,
+      "name": "orm",
+      "embedded": true
+    },
+    {
+      "mime_type": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 4660043,
+      "sha256": "f9f03528c79cfbbad0e2568051b4a2345b5cd92fb62e4212907e412fb83d53fe",
+      "index": 47,
+      "name": "albedo",
+      "embedded": true
+    }
+  ],
+  "unique_embedded_image_count": 48,
+  "rgba8_top_level_texture_bytes_estimate": 116391936,
+  "texture_memory_note": "Unique source images at 4 bytes/pixel, without mipmaps; not measured Android VRAM or compressed GPU allocation",
+  "skins": 0,
+  "animations": 0,
+  "default_scene": 0,
+  "mesh_instances": 16,
+  "triangles_with_scene_instances": 15124,
+  "primitive_instances_before_renderer_batching": 16,
+  "submission_note": "Primitive instances are a planning count, not measured draw calls; batching and render passes change submissions",
+  "bounds_m": {
+    "min": [
+      -1.2099999785423279,
+      0.0,
+      -3.1549999713897705
+    ],
+    "max": [
+      3.7200000286102295,
+      1.5399999618530273,
+      0.820000022649765
+    ]
+  },
+  "dimensions_m_xyz": [
+    4.930000007152557,
+    1.5399999618530273,
+    3.9749999940395355
+  ],
+  "coordinate_system": "glTF right-handed, Y up; project front +Z"
+}
