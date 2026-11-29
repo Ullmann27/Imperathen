@@ -14,7 +14,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     env:
       GODOT_VERSION: '4.7.2'
       GODOT_SILENCE_ROOT_WARNING: '1'
@@ -59,6 +59,18 @@ jobs:
           unzip -q "$file"
           chmod +x "${file%.zip}"
           echo "GODOT_BIN=$PWD/${file%.zip}" >> "$GITHUB_ENV"
+      - name: Build and verify the actual authored Marcus, not the legacy fallback
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/architecture/test_index.mjs
+          node tools/architecture/build_index.mjs --check
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri
+          bash tools/characters/install_marcus_blender.sh "$RUNNER_TEMP/marcus-blender"
+          "$RUNNER_TEMP/marcus-blender/blender" -b -t 2 --python-exit-code 1 -P tools/characters/build_marcus.py -- --evidence artifacts/i03-transition/marcus
+          python3 tools/characters/validate_hero.py prototype/assets/characters/marcus_quality_{0,1,2,3}.glb --report artifacts/i03-transition/marcus/validation.json
+          echo "IMPERATHEN_REQUIRE_MARCUS=1" >> "$GITHUB_ENV"
       - name: Run actual I-03 flow including normal I-01 water completion
         shell: bash
         run: |
@@ -74,6 +86,30 @@ jobs:
             echo "::error::Actual Godot import or gameplay error"
             exit 1
           fi
+      - name: Render the same production Main and real carried objects
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/artifacts/i03-transition"
+          state="$(mktemp -d "$RUNNER_TEMP/i03-visual.XXXXXX")"
+          export XDG_DATA_HOME="$state/data" XDG_CONFIG_HOME="$state/config" XDG_CACHE_HOME="$state/cache"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$out/rendered"
+          timeout --kill-after=10s 720s xvfb-run -a -s '-screen 0 1280x720x24' "$GODOT_BIN" --path prototype --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 --fixed-fps 60 --script res://tests/i03_flow_test.gd -- "--capture-dir=$out/rendered" --capture-on-demand --size=1280x720 2>&1 | tee "$out/rendered-flow.log"
+          grep -Fq I03_FLOW_PASS "$out/rendered-flow.log"
+          if grep -Eq 'SCRIPT ERROR:|^ERROR:' "$out/rendered-flow.log"; then exit 1; fi
+          python3 - "$out/rendered" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          report = json.loads((root / "i03-flow-report-1280x720.json").read_text())
+          assert not report["failures"]
+          captures = {entry["id"]: entry for entry in report["captures"]}
+          for name in ("vid-a-coins", "stall-before", "vid-b-coins", "stall-paid", "vid-c-pot"):
+              entry = captures[name]
+              assert entry["width"] == 1280 and entry["height"] == 720
+              assert (root / entry["file"]).stat().st_size > 0
+          PY
       - name: Preserve regression evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
