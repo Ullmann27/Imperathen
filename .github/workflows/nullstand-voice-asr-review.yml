@@ -1,0 +1,126 @@
+name: Nullstand archived German ASR diagnostics
+
+on:
+  push:
+    branches: ['integration/nullstand-four-chats-20261129']
+    paths:
+      - '.github/workflows/nullstand-voice-asr-review.yml'
+      - 'tools/audio/recheck_recovery_asr.py'
+      - 'tools/audio/test_recheck_recovery_asr.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nullstand-archived-asr-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  RAW_RUN: '46293976387'
+  RAW_SOURCE: 'ba78eb001458a10275cbc8b1bc43d969c7bba4d6'
+
+jobs:
+  review:
+    name: Independent ASR (${{ matrix.line }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - line: I-04.apprentice_permission
+            artifact: '15324451125'
+            digest: 'sha256:13958ea8b25b659bf97e432c411d178afed8bd3c6af19a77c62336c857209d52'
+          - line: I-04.smith_trial.result
+            artifact: '15323339169'
+            digest: 'sha256:9dc7f5c7890ae19f5edde6a110e24fbeac2f63f4ac4c3e369429187c1d33ab69'
+          - line: I04_A_SILVANUS
+            artifact: '15323514706'
+            digest: 'sha256:628207aff450751969287e5f0bb925b7ab1324f527f854e72d35c1110309e5e1'
+          - line: I-07.borrow_gear.result
+            artifact: '15324592008'
+            digest: 'sha256:a6744decba64c5c57a920c2b5375f49e5cc8291112e0b1798a2dc52fe7a98c9f'
+    env:
+      LINE_ID: ${{ matrix.line }}
+      ARTIFACT_ID: ${{ matrix.artifact }}
+      ARTIFACT_DIGEST: ${{ matrix.digest }}
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify the exact completed source run and raw artifact identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/asr-review
+          echo "HF_HOME=$RUNNER_TEMP/independent-asr-model" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          import json, os, pathlib, urllib.request
+          base = 'https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY']
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          def fetch(path):
+              return json.load(urllib.request.urlopen(urllib.request.Request(base + path, headers=headers), timeout=60))
+          run = fetch('/actions/runs/' + os.environ['RAW_RUN'])
+          if (run['head_sha'] != os.environ['RAW_SOURCE'] or run['status'] != 'completed'
+                  or run['path'] != '.github/workflows/nullstand-voice-recovery.yml'
+                  or run['head_branch'] != 'integration/nullstand-four-chats-20261129'):
+              raise SystemExit('Unexpected source synthesis run; no ASR review started')
+          artifact = fetch('/actions/artifacts/' + os.environ['ARTIFACT_ID'])
+          expected = 'nullstand-voice-diagnostics-' + os.environ['LINE_ID'] + '-' + os.environ['RAW_RUN']
+          if (artifact['name'] != expected or artifact['expired'] or artifact['digest'] != os.environ['ARTIFACT_DIGEST']
+                  or artifact['workflow_run']['id'] != int(os.environ['RAW_RUN'])
+                  or artifact['workflow_run']['head_sha'] != os.environ['RAW_SOURCE']):
+              raise SystemExit('Archived waveform artifact identity changed')
+          receipt = {'source_run': int(os.environ['RAW_RUN']), 'source_commit': os.environ['RAW_SOURCE'],
+                     'artifact_id': artifact['id'], 'artifact_name': artifact['name'], 'artifact_digest': artifact['digest'],
+                     'review_run': os.environ['GITHUB_RUN_ID'], 'review_source_commit': os.environ['GITHUB_SHA']}
+          pathlib.Path('artifacts/asr-review/artifact-provenance.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46293976387'
+          name: nullstand-voice-diagnostics-${{ matrix.line }}-46293976387
+          path: artifacts/raw-recovery
+      - name: Validate every raw byte and unchanged scoring rule before model loading
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/audio/test_recheck_recovery_asr.py
+          python3 -B tools/audio/test_produce_dialogue_reference.py
+          python3 -B tools/audio/test_voice_contract.py
+          python3 -B tools/audio/recheck_recovery_asr.py \
+            --diagnostics "artifacts/raw-recovery/$LINE_ID" \
+            --report artifacts/asr-review/preflight.json --validate-only
+      - name: Install the free independent CPU recognizer
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-venv
+          python3 -m venv "$RUNNER_TEMP/asr-review-venv"
+          "$RUNNER_TEMP/asr-review-venv/bin/pip" install --disable-pip-version-check \
+            torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          "$RUNNER_TEMP/asr-review-venv/bin/pip" install --disable-pip-version-check \
+            transformers==4.57.3 accelerate==1.11.0 huggingface-hub==0.36.0
+      - name: Transcribe all archived attempts without authored words or voice prompts
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/asr-review-venv/bin/python" -B tools/audio/recheck_recovery_asr.py \
+            --diagnostics "artifacts/raw-recovery/$LINE_ID" \
+            --report artifacts/asr-review/independent-asr.json \
+            2>&1 | tee artifacts/asr-review/independent-asr.log
+      - name: Preserve actual diagnostics without a staging manifest
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nullstand-independent-asr-${{ matrix.line }}-${{ github.run_id }}
+          path: artifacts/asr-review/
+          retention-days: 30
+          if-no-files-found: error

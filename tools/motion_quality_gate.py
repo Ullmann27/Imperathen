@@ -470,7 +470,25 @@ def inspect_static_resource(path: Path, project: Path) -> bool:
         if current in visiting or len(visiting) >= 16:
             return False
         if current.suffix == ".glb":
-            return inspect_static_glb(current)
+            if not inspect_static_glb(current):
+                return False
+            # Keep the existing clip/skin inspection above. A recursively
+            # closed static graph must also own every imported dependency;
+            # no external buffers/images or unreviewed import extensions.
+            with current.open("rb") as source:
+                _, _, _, size, _ = struct.unpack("<4sIIII", source.read(20))
+                document = json.loads(source.read(size))
+            if any(document.get(key) for key in ("extensionsRequired", "extensionsUsed")):
+                return False
+
+            def closed(value):
+                if isinstance(value, dict):
+                    return not any(key in {"uri", "extensions"} for key in value) and all(closed(item) for item in value.values())
+                if isinstance(value, list):
+                    return all(closed(item) for item in value)
+                return True
+
+            return closed(document)
         if current.suffix not in {".tres", ".tscn"}:
             return False
         sections = static_text_sections(current)
@@ -1059,3 +1077,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

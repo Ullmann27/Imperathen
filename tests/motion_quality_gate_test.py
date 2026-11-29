@@ -452,6 +452,17 @@ class StaticBuildingResourceTests(unittest.TestCase):
                 self.shape.write_text(changed)
                 self.assertFalse(GATE.inspect_static_resource(self.scene, self.project))
 
+    def test_glb_dependencies_cannot_escape_the_closed_static_graph(self):
+        for extra in ({"buffers": [{"uri": "../outside.bin"}]},
+                      {"images": [{"uri": "../outside.png"}]},
+                      {"images": [{"uri": "https://example.invalid/outside.png"}]},
+                      {"extensionsRequired": ["UNREVIEWED_import_extension"]},
+                      {"extensionsUsed": ["UNREVIEWED_import_extension"]},
+                      {"nodes": [{"extensions": {"UNREVIEWED_import_extension": {}}}]}):
+            with self.subTest(extra=extra):
+                self.write_glb(extra)
+                self.assertFalse(GATE.inspect_static_resource(self.scene, self.project))
+
     def test_only_finite_complete_triangles_are_accepted(self):
         for data in ('', '0, 0, 0', '0, 0, 0, 1, 0, 0, 0, 0',
                      '0, 0, 0, 1, 0, 0, 0, 0, nan', '0, 0, 0, 1, 0, 0, 0, 0, inf',
