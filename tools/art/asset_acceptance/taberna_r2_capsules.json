@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "asset_sha256": "560f0c8e4fac4fa09d1ea16ef265e6fe81f3dd44013dbbdff65ffd642a06094c",
+  "source": "Taberna 01 revision 2; door coordinates from original geometry.py; Blender (x,y,z) converted to Godot (x,z,-y).",
+  "scope": "Geometric capsule clearance above the 0.15 m threshold; feet 0.16 m, not CharacterCore locomotion or navigation.",
+  "probes": [
+    {
+      "name": "front_entry_lane_-0.12",
+      "from": [
+        -0.12,
+        1.05,
+        4.75
+      ],
+      "to": [
+        -0.12,
+        1.05,
+        3.6500000000000004
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "front_entry_lane_+0.00",
+      "from": [
+        0,
+        1.05,
+        4.75
+      ],
+      "to": [
+        0,
+        1.05,
+        3.6500000000000004
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "front_entry_lane_+0.12",
+      "from": [
+        0.12,
+        1.05,
+        4.75
+      ],
+      "to": [
+        0.12,
+        1.05,
+        3.6500000000000004
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "rear_entry_lane_-0.12",
+      "from": [
+        -3.795,
+        1.05,
+        -3.6500000000000004
+      ],
+      "to": [
+        -3.795,
+        1.05,
+        -4.75
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "rear_entry_lane_+0.00",
+      "from": [
+        -3.675,
+        1.05,
+        -3.6500000000000004
+      ],
+      "to": [
+        -3.675,
+        1.05,
+        -4.75
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "rear_entry_lane_+0.12",
+      "from": [
+        -3.5549999999999997,
+        1.05,
+        -3.6500000000000004
+      ],
+      "to": [
+        -3.5549999999999997,
+        1.05,
+        -4.75
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "kitchen_lane_-0.12",
+      "from": [
+        -3.0700000000000003,
+        1.05,
+        -0.69
+      ],
+      "to": [
+        -3.0700000000000003,
+        1.05,
+        -1.79
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "kitchen_lane_+0.00",
+      "from": [
+        -2.95,
+        1.05,
+        -0.69
+      ],
+      "to": [
+        -2.95,
+        1.05,
+        -1.79
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "kitchen_lane_+0.12",
+      "from": [
+        -2.83,
+        1.05,
+        -0.69
+      ],
+      "to": [
+        -2.83,
+        1.05,
+        -1.79
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "guest_a_lane_-0.12",
+      "from": [
+        -0.18,
+        1.05,
+        -0.69
+      ],
+      "to": [
+        -0.18,
+        1.05,
+        -1.79
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "guest_a_lane_+0.00",
+      "from": [
+        -0.06,
+        1.05,
+        -0.69
+      ],
+      "to": [
+        -0.06,
+        1.05,
+        -1.79
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "guest_a_lane_+0.12",
+      "from": [
+        0.06,
+        1.05,
+        -0.69
+      ],
+      "to": [
+        0.06,
+        1.05,
+        -1.79
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "guest_b_lane_-0.12",
+      "from": [
+        3.195,
+        1.05,
+        -0.69
+      ],
+      "to": [
+        3.195,
+        1.05,
+        -1.79
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "guest_b_lane_+0.00",
+      "from": [
+        3.315,
+        1.05,
+        -0.69
+      ],
+      "to": [
+        3.315,
+        1.05,
+        -1.79
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "guest_b_lane_+0.12",
+      "from": [
+        3.435,
+        1.05,
+        -0.69
+      ],
+      "to": [
+        3.435,
+        1.05,
+        -1.79
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": true
+    },
+    {
+      "name": "front_solid_wall",
+      "from": [
+        1.45,
+        1.05,
+        4.75
+      ],
+      "to": [
+        1.45,
+        1.05,
+        3.6500000000000004
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": false
+    },
+    {
+      "name": "rear_solid_wall",
+      "from": [
+        1.45,
+        1.05,
+        -3.6500000000000004
+      ],
+      "to": [
+        1.45,
+        1.05,
+        -4.75
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": false
+    },
+    {
+      "name": "partition_solid_wall",
+      "from": [
+        1.4,
+        1.05,
+        -0.69
+      ],
+      "to": [
+        1.4,
+        1.05,
+        -1.79
+      ],
+      "radius": 0.29,
+      "height": 1.78,
+      "expected_clear": false
+    }
+  ]
+}

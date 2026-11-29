@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "asset": "valdora_taberna_01",
+  "source_sha256": "1a857237fb733876012d98567e31687ad4cf782d064d313c0968857a042d813f",
+  "coordinate_system": "glTF/Godot Y-up, translations in meters",
+  "reason": "Navigation follow-up: keep every original mesh; open interior routes around table 01 and the kitchen preparation surface.",
+  "translations": [
+    {
+      "node": "TAB_Bench_01_1",
+      "delta_m_gltf": [
+        0.65,
+        0.0,
+        -0.85
+      ]
+    },
+    {
+      "node": "TAB_Bench_01_-1",
+      "delta_m_gltf": [
+        0.65,
+        0.0,
+        -0.85
+      ]
+    },
+    {
+      "node": "TAB_Table_01",
+      "delta_m_gltf": [
+        0.65,
+        0.0,
+        -0.85
+      ]
+    },
+    {
+      "node": "TAB_Table_01_carving",
+      "delta_m_gltf": [
+        0.65,
+        0.0,
+        -0.85
+      ]
+    },
+    {
+      "node": "TAB_Table_01_dishes",
+      "delta_m_gltf": [
+        0.65,
+        0.0,
+        -0.85
+      ]
+    },
+    {
+      "node": "TAB_Table_01_food",
+      "delta_m_gltf": [
+        0.65,
+        0.0,
+        -0.85
+      ]
+    },
+    {
+      "node": "TAB_Table_01_jug",
+      "delta_m_gltf": [
+        0.65,
+        0.0,
+        -0.85
+      ]
+    },
+    {
+      "node": "TAB_Table_01_jug_painted_band",
+      "delta_m_gltf": [
+        0.65,
+        0.0,
+        -0.85
+      ]
+    },
+    {
+      "node": "TAB_Table_01_olives",
+      "delta_m_gltf": [
+        0.65,
+        0.0,
+        -0.85
+      ]
+    },
+    {
+      "node": "TAB_Bread_dough",
+      "delta_m_gltf": [
+        0.1,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "node": "TAB_Kitchen_pottery",
+      "delta_m_gltf": [
+        0.1,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "node": "TAB_Kitchen_pottery_painted_band",
+      "delta_m_gltf": [
+        0.1,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "node": "TAB_Preparation_table",
+      "delta_m_gltf": [
+        0.1,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "node": "TAB_Preparation_table_carving",
+      "delta_m_gltf": [
+        0.1,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

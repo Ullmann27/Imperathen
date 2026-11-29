@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "base_commit": "3f069768eef25a6a83c2692bb553f6d5a75536b7",
+  "source_revision_note": "Exact tested worktree contents are identified by source_sha256; base_commit alone is not this new tooling revision.",
+  "source_sha256": {
+    "prototype/scenes/character_core/imperathen_character.tscn": "5baa854dade80376514aae9b6b89ccc16c017f4ddebecf0efe590ecd99b21675",
+    "prototype/scripts/character_core/character_core.gd": "eea4b58138f72c29c879039848ab803454df83cb1634b146f388e54481e3efaa",
+    "prototype/scripts/character_core/locomotion_graph.gd": "d7b5ba9bb9be1a2d075d0735644790c31faeee7f6e24295e070e154d08ce01c8",
+    "prototype/scripts/character_core/foot_placement.gd": "94f8626aab5e62491db6fa70822c025e9d2c43816dc938638e37b34748bb3ade",
+    "prototype/scripts/character_core/body_pose_modifier.gd": "c6d669ffbac952423475999b969ad3172ceeceee53f432428b0c976a442f4e38",
+    "prototype/scripts/character_core/foot_alignment_modifier.gd": "9bddb52c69d12367387fec4f79646c85145327454f0ba337f1c12497f62d6328",
+    "prototype/scripts/visuals/authored_ground.gd": "d69e4f06062915dad429f4e7cfade05fdd28fc59d8f9390e6108b12bb98513f6",
+    "prototype/scripts/world/camera_obstruction.gd": "f502744074f65c2208cf40c2ac8d2616ee0ad42a8c1eb69b7991eca997efa40d",
+    "prototype/tests/character_core_phase1_test.gd": "1eb15448bfa0f5e16dba8b3d2f78c0aeac5e165d6f1f52aacc9690506e11f019",
+    "tools/art/asset_acceptance/taberna_review/build_scene.gd": "9bdffa508e0ffc03a08184f87ecdb90e290d07215acff482553863a681f3c77c",
+    "tools/art/asset_acceptance/taberna_review/collision_mesh_builder.gd": "b567a3f74be41cc6df1aa5de396d50a490d45ee99f4cb80bbd0e942589e865b1",
+    "tools/art/asset_acceptance/taberna_review/review_controller.gd": "20025548aee76140ceeb4df127424b03ff3b9583898ac6ff5bebd8fa852a26c8",
+    "tools/art/asset_acceptance/taberna_review/taberna_review.tscn": "248d76ba0e29968ab345c0c042f2e52a2499b56404cef9d295e07fd9ab1561ed",
+    "tools/art/asset_acceptance/taberna_review/verify_ground_contact.gd": "58eebc49b8084704ffff017d94021e378a0a2a0cdde2e4f2c9a3eb96965db1d9",
+    "tools/art/asset_acceptance/taberna_review/verify_reference_guard.gd": "75b2c9141710326300d039d3a6429e6b1c90cadead7b62fdf204dfd55bf2b6ab",
+    "tools/art/asset_acceptance/taberna_review/verify_review_scene.gd": "e2552cfa22ef1695f12cbf32098e3889c987bd07a87157501c697a9f25264c21",
+    "tools/art/asset_acceptance/taberna_review/verify_traversal.gd": "fc2dfd2701a609634576bdf91270db2a47531b0b15138088764b01e8008a44e1",
+    "tools/art/asset_acceptance/run_taberna_review.py": "3f7d18ef6d53541807ea96182df28fe6a4f20381aa77bdd83e4ff5657a7767f3",
+    "tools/art/asset_acceptance/run.py": "82f0ea37565d5b0e12b3225d537358b3e4bdff2585980e14a52d34508b6d7bd9",
+    "tools/art/asset_acceptance/taberna_traversal_capsules.json": "25394b85e825cb859c420ea8d3e802dd4806ee695429351a06c82705d2b5e569"
+  },
+  "rig_git_blob": "a40e2a1e710dfb809fbecb48b77c640dcdfec6e7",
+  "rig_sha256": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+  "asset_sha256": "c62ee8379303fe2dfabd0fd0818b4b08fc1b3d683ad5c7f71277c7cc5d9f5af7",
+  "profile_sha256": "25394b85e825cb859c420ea8d3e802dd4806ee695429351a06c82705d2b5e569",
+  "collision_mode": "exact",
+  "scope": "Original CharacterCore in a saved, isolated Taberna collision/navigation scene",
+  "not_verified": [
+    "campaign integration",
+    "physical-device collision performance",
+    "GPU image quality",
+    "Fold7 FPS and thermal behavior",
+    "APK acceptance"
+  ],
+  "stages": {
+    "editor_import": {
+      "returncode": 0,
+      "engine_error_markers": 0,
+      "log": "editor_import.log",
+      "passed": true
+    },
+    "build_scene": {
+      "returncode": 0,
+      "engine_error_markers": 0,
+      "log": "build_scene.log",
+      "passed": true
+    },
+    "reference_guard": {
+      "returncode": 0,
+      "engine_error_markers": 0,
+      "log": "reference_guard.log",
+      "passed": true
+    },
+    "traversal": {
+      "returncode": 0,
+      "engine_error_markers": 0,
+      "log": "traversal.log",
+      "passed": true
+    },
+    "review_scene": {
+      "returncode": 0,
+      "engine_error_markers": 0,
+      "log": "review_scene.log",
+      "passed": true
+    },
+    "ground_contact": {
+      "returncode": 0,
+      "engine_error_markers": 0,
+      "log": "ground_contact.log",
+      "passed": true
+    },
+    "character_core_regression": {
+      "returncode": 0,
+      "engine_error_markers": 0,
+      "log": "character_core_regression.log",
+      "passed": true
+    }
+  }
+}

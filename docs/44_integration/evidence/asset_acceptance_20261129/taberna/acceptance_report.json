@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "asset_name": "valdora_taberna_01_clearance.glb",
+  "asset_sha256": "1a857237fb733876012d98567e31687ad4cf782d064d313c0968857a042d813f",
+  "scope": "Static asset and editor-imported Godot geometry/material/temporary-collision checks",
+  "not_verified": [
+    "GPU shader compilation",
+    "visual acceptance",
+    "production collision/navigation integration",
+    "CharacterCore traversal",
+    "Android GPU/thermal performance",
+    "APK release"
+  ],
+  "source_sha256": {
+    "tools/art/asset_acceptance/run.py": "82f0ea37565d5b0e12b3225d537358b3e4bdff2585980e14a52d34508b6d7bd9",
+    "tools/art/asset_acceptance/verify_import.gd": "7919b2dfa8624c776d2a231e85f3ab00cd25f26cf6573ddf11796d2aa85e0e75",
+    "tools/art/validate_visual_assets.py": "4872ed2e564fa804d85399534f9451855a1f324cb3ee69c7940bcc2c82e850c3",
+    "prototype/shaders/valdora_prop_mobile.gdshader": "bde489cc6672df306e0fc4817aec482dd955fbb47ad1ec4a9f7e8871040e0f56"
+  },
+  "static_status": "passed",
+  "editor_import": {
+    "returncode": 0,
+    "engine_error_markers": 0,
+    "log": "editor_import.log",
+    "passed": true
+  },
+  "engine_check": {
+    "returncode": 0,
+    "engine_error_markers": 0,
+    "log": "godot_check.log",
+    "passed": true
+  },
+  "engine_status": "passed",
+  "engine_errors": []
+}

@@ -208,6 +208,7 @@ func _simulation() -> Dictionary:
 	check(kinds.has("conversation"), "the observed event stream shows a conversation")
 
 	_test_staff_duty_boundary(saved_text)
+	_test_sold_out_replenishment(start)
 	_test_weather_in_transit(saved_text)
 
 	# At night the streets empty, guards stay out.
@@ -421,3 +422,43 @@ func _test_weather_in_transit(saved_text: String) -> void:
 	check(renewed, "all affected walkers make another normal decision after reaching their destination")
 	check(city.audit().ok and restored.audit().ok and _hash(city) == _hash(restored), "arrival decisions and economic conservation are deterministic after reload")
 
+
+
+## Exercise the same replenishment path as a real early-morning stall arrival.
+## A deliberately depleted test fixture uses the audited goods ledger, never
+## edits production stock or treats an order as an already delivered item.
+func _test_sold_out_replenishment(jdn: int) -> void:
+	var city := Life.new()
+	const OPEN_TIME: int = 7 * 3600
+	if not city.found(SEED, jdn, OPEN_TIME):
+		check(false, "Sold-out supply fixture starts")
+		return
+	var number: int = city.business_for_shop("bakery")
+	if number < 0:
+		check(false, "Sold-out supply fixture has a bakery")
+		return
+	var business: Dictionary = city.state.businesses[number]
+	if business.staff.is_empty():
+		check(false, "Sold-out supply fixture has assigned staff")
+		return
+	var prior_stock: int = int(business.stock.bread)
+	check(prior_stock > 0, "The founding bakery has actual bread")
+	city._goods(business, "bread", prior_stock, "sold")
+	var before_money: int = city._money_sum()
+	var before_till: int = int(business.till)
+	var before_flow: Dictionary = city.state.flow.duplicate(true)
+	var vendor: Dictionary = city.state.residents[int(business.staff[0])]
+	city._open_shop(int(business.staff[0]), vendor, OPEN_TIME)
+	var jobs: Array = city.state.jobs.filter(func(job: Dictionary) -> bool: return int(job.business) == number)
+	check(jobs.size() == 1, "An empty morning bakery orders without waiting for noon")
+	check(int(business.stock.bread) == 0 and city.state.flow == before_flow and int(business.till) == before_till, "Ordering alone neither creates bread nor debits the till")
+	city._open_shop(int(business.staff[0]), vendor, OPEN_TIME)
+	check(city.state.jobs.filter(func(job: Dictionary) -> bool: return int(job.business) == number).size() == 1, "Repeated vendor arrival cannot duplicate an outstanding order")
+	if jobs.size() == 1:
+		var job: Dictionary = jobs[0]
+		var delivered: int = int(job.goods.get("bread", 0))
+		check(delivered > 0 and int(job.cost) > 0, "The order carries paid bread")
+		city._deliver(job, OPEN_TIME + 1, -1)
+		check(int(business.stock.bread) == delivered, "Only actual delivery replenishes the shelf")
+		check(not city.state.jobs.has(job), "Delivered job is retired")
+	check(city._money_sum() == before_money and city.audit().ok, "Paid replenishment conserves the money and goods ledgers")

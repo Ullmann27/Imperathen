@@ -1,0 +1,955 @@
+{
+  "schema_version": 1,
+  "source_name": "taberna_r2.glb",
+  "output_name": "valdora_taberna_01.glb",
+  "source_sha256": "5117c29832c2ca34ca7ac696f33deca8b57726b97fc8130b7141c1f2debf97b6",
+  "output_sha256": "560f0c8e4fac4fa09d1ea16ef265e6fe81f3dd44013dbbdff65ffd642a06094c",
+  "binary_sha256": "1a0e80a3fd7601cc3dc68b885a60dedd5b8cf1b9b36ec9fe0bad3a9d0bb5c9a3",
+  "binary_payload_unchanged": true,
+  "source_bytes": 26345772,
+  "output_bytes": 26343116,
+  "removed_camera_components": 3,
+  "removed_light_components": 4,
+  "removed_nodes": [
+    {
+      "index": 0,
+      "name": "CAM_Cutaway"
+    },
+    {
+      "index": 1,
+      "name": "CAM_Exterior"
+    },
+    {
+      "index": 2,
+      "name": "CAM_Gaststube"
+    },
+    {
+      "index": 3,
+      "name": "LGT_Hall_fill"
+    },
+    {
+      "index": 4,
+      "name": "LGT_Kitchen_fill"
+    },
+    {
+      "index": 5,
+      "name": "LGT_Sky_fill"
+    },
+    {
+      "index": 6,
+      "name": "LGT_Sun"
+    }
+  ],
+  "retained_nodes": 116,
+  "preserved_meshes": 116,
+  "static_inspection": {
+    "triangles_unique_meshes": 75818,
+    "primitives": 146,
+    "meshes": 116,
+    "materials": 18,
+    "material_details": [
+      {
+        "index": 0,
+        "name": "TAB_oak",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 1,
+        "name": "TAB_endgrain",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 2,
+        "name": "TAB_linen",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 3,
+        "name": "TAB_redcloth",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 4,
+        "name": "TAB_greencloth",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 5,
+        "name": "TAB_bread",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 6,
+        "name": "TAB_iron",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 7,
+        "name": "TAB_coal",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 8,
+        "name": "TAB_bronze",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 9,
+        "name": "TAB_stone",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 10,
+        "name": "TAB_plaster",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 11,
+        "name": "TAB_cream",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 12,
+        "name": "TAB_brick",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 13,
+        "name": "TAB_tile",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 14,
+        "name": "TAB_clay",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 15,
+        "name": "TAB_pigment",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 16,
+        "name": "TAB_mortar",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      },
+      {
+        "index": 17,
+        "name": "TAB_olive",
+        "texture_slots": [
+          "baseColorTexture",
+          "metallicRoughnessTexture",
+          "normalTexture",
+          "occlusionTexture"
+        ],
+        "required_uv_channels": [
+          0
+        ],
+        "has_basecolor_texture": true,
+        "has_normal_texture": true,
+        "has_metallic_roughness_texture": true,
+        "metallic_factor": 1,
+        "roughness_factor": 1
+      }
+    ],
+    "textured_materials": 18,
+    "accessors": 515,
+    "images": [
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1313994,
+        "sha256": "68dcf03c8912390444d4ce16ea60b890c87658b4cd4a7fb94c518adafc4351a4",
+        "index": 0,
+        "name": "TAB_oak_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 661032,
+        "sha256": "9641b4b0b7a5631f33e49b79f54d427a11f1fdeec30d0458a686a1ad5859b0b2",
+        "index": 1,
+        "name": "TAB_oak_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 382531,
+        "sha256": "8e1d98e58b23e39561acbb761c0c038be1e850bf2c6e815991b6c4429cdf46d3",
+        "index": 2,
+        "name": "TAB_oak_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1483460,
+        "sha256": "49ea627c72ef86503452bb3b43a2998396f7d644de82d32a801864416b4ccdbf",
+        "index": 3,
+        "name": "TAB_endgrain_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 702123,
+        "sha256": "614d02679abc7df7804bd3c78cabd76ff681fe440cfb56f86b16bbf3a5eee230",
+        "index": 4,
+        "name": "TAB_endgrain_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 478276,
+        "sha256": "9a4db700a0b26f44b70b42a19ddcafd16ffaac9aab9f39c6b169d465d875d415",
+        "index": 5,
+        "name": "TAB_endgrain_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 293529,
+        "sha256": "9ed2cbb2ed18eee9fa55faf94250f73ec4502a3aa608b3cd886de5d9438012fb",
+        "index": 6,
+        "name": "TAB_linen_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 948315,
+        "sha256": "558eee5596009278ec03594f34558137365584578def909663e80d616b41c526",
+        "index": 7,
+        "name": "TAB_linen_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 822349,
+        "sha256": "277a7278ca58df9acd4bb7a0479349837b125b097af9410a66bc47cd63febda9",
+        "index": 8,
+        "name": "TAB_linen_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 308927,
+        "sha256": "c0129ce616fac6fc4637adca49ebafde02b8e3cd98f251f094f7b020d1425789",
+        "index": 9,
+        "name": "TAB_redcloth_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 947424,
+        "sha256": "83dc2db516f3ec5da26861c44391b98496c05ed567b48524b4498bf6e9af0e28",
+        "index": 10,
+        "name": "TAB_redcloth_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 599452,
+        "sha256": "ba34dc88bd6d22a3b38082b1cc8deb3b5e49e6cbc92302d72a9f713c1b6409bb",
+        "index": 11,
+        "name": "TAB_redcloth_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 308770,
+        "sha256": "5109b6509eb392061c4b1a92bc1589647fd24f2a1e24e808bdc16784878421b0",
+        "index": 12,
+        "name": "TAB_greencloth_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 947149,
+        "sha256": "bd0132cdf9d22a69b9f5d4ed24b30c43767b0b4bda94404042ff25fb0f73b6f3",
+        "index": 13,
+        "name": "TAB_greencloth_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 633355,
+        "sha256": "f5d254438905faf8c937a196857090bc9533490adf6e5d171f6127569c2a9e49",
+        "index": 14,
+        "name": "TAB_greencloth_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 281327,
+        "sha256": "a3dfeb1bdad66c6f0cfe272ab69577a6baf75e6f9a2620b3c65972796a883ca0",
+        "index": 15,
+        "name": "TAB_bread_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 107514,
+        "sha256": "d1dacf61e2932fd7d52c39654382c80b74c504ce8f373a0a15c600878fcf988d",
+        "index": 16,
+        "name": "TAB_bread_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 141216,
+        "sha256": "e927ee83a3543dfd6b4602626ffae1c37d026c722942633089204d2aa6e2b212",
+        "index": 17,
+        "name": "TAB_bread_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 182629,
+        "sha256": "1db061a8247bfd0cab975ba31a6e0d99f4b4bdd1ae5f8508c7293cca30b56776",
+        "index": 18,
+        "name": "TAB_iron_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 204736,
+        "sha256": "a78a79da19330b6ea5698feb1927cfa9af5c58786a014fd943a4c9270f1c61c4",
+        "index": 19,
+        "name": "TAB_iron_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 208924,
+        "sha256": "79c75ce08b45e2bcf95afe9f9f36a8477e6544675e1fc89cd9705dd1a59c2f43",
+        "index": 20,
+        "name": "TAB_iron_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 270158,
+        "sha256": "7f5cc927f39c2b42c92a50bea1d72613bbaa23bce1cb4c6f416aa29d2c55d62e",
+        "index": 21,
+        "name": "TAB_coal_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 2004,
+        "sha256": "d527135603ec4a4634baff02564a5bb42ba8b04b10b0e80735f9ad2f4f8cdf5e",
+        "index": 22,
+        "name": "TAB_coal_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 62978,
+        "sha256": "a30b5680165b56b210266d51a765d9d3174569bc612368bed1fc6f77aaec9a23",
+        "index": 23,
+        "name": "TAB_coal_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 184181,
+        "sha256": "031197910bce34affe456a199a141fd099d747c23f09a9f8a2afef4d17cc04ae",
+        "index": 24,
+        "name": "TAB_bronze_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 206378,
+        "sha256": "e95dd47ce73b14ac3b7b4b5386aee5ddb6ee445f259cc0c8012546d7e75de1e4",
+        "index": 25,
+        "name": "TAB_bronze_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 307941,
+        "sha256": "21fe0affcd130569510376689b3c6b5567d7bc145c4f8d6d32ede1b099371481",
+        "index": 26,
+        "name": "TAB_bronze_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1146214,
+        "sha256": "efc81e9b700e3ac7cd6c51891b33180419198ec04d8bbd9ad31155714890734e",
+        "index": 27,
+        "name": "TAB_stone_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 433558,
+        "sha256": "56e66a7c5c12a659a231139a4d425dfab8a1ceff4ae6d2c73f8ea819dc03dddf",
+        "index": 28,
+        "name": "TAB_stone_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 722564,
+        "sha256": "19021d6df3718529ba152d18ce02b2e8ee3f7b9c120f92dd8914aca8c9577c78",
+        "index": 29,
+        "name": "TAB_stone_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1120282,
+        "sha256": "1282bc91fb1932c8eadf3eb317b50e4b4602fef068434bc855a8f9ad04f99397",
+        "index": 30,
+        "name": "TAB_plaster_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 416803,
+        "sha256": "605c3021b5dbfb07316cd2039de6b8ef8d5b6f1ad48185ac7923450724e9a960",
+        "index": 31,
+        "name": "TAB_plaster_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 354311,
+        "sha256": "741e3746fc90efa7a406af0d21cf8bca8310c16573facc5e7fa51842d80fe73f",
+        "index": 32,
+        "name": "TAB_plaster_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 189637,
+        "sha256": "1d1754797eb5a5938e1ed8cb075ac2cb1619e862cc4d229fc660d6d4eb7d21b2",
+        "index": 33,
+        "name": "TAB_cream_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 247684,
+        "sha256": "964398b4d8def4818d56b3a1cf344475584522ff2e3979011d3361e268c2ac27",
+        "index": 34,
+        "name": "TAB_cream_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 156894,
+        "sha256": "be633f2e42af0891b19d994b0884dd5beaa86666445c9182131bb65ebcf19416",
+        "index": 35,
+        "name": "TAB_cream_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 344503,
+        "sha256": "3694337b4bcd53cae8a9565ea04770831c5e4056c0faa528866bb36da242e260",
+        "index": 36,
+        "name": "TAB_brick_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 147972,
+        "sha256": "bc9ed877ba1f115010139df0505898484b1166bed5df6e6c075b03acc1997ecc",
+        "index": 37,
+        "name": "TAB_brick_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 211899,
+        "sha256": "1178c19feed73094c71d52b1935c51ff824b8eca43955521b5cc5706091a94fa",
+        "index": 38,
+        "name": "TAB_brick_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1118826,
+        "sha256": "65d0475b3b160e03261ff2458aaf00bcf314e2fb31eb284922740f7b31a0ec6d",
+        "index": 39,
+        "name": "TAB_tile_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 418616,
+        "sha256": "d9fbea6d73877d715c1bf7b033397b0d3c149ba5640659221bf387258518f572",
+        "index": 40,
+        "name": "TAB_tile_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 576728,
+        "sha256": "f998f17559bd8fce12010b92316bedfd2b522440124d62947b02229f23bc50ea",
+        "index": 41,
+        "name": "TAB_tile_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 189594,
+        "sha256": "9c3e96f413772e63ba546a580ec8fb48fa1c1d418b153256f89021628d53e38d",
+        "index": 42,
+        "name": "TAB_clay_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 246322,
+        "sha256": "de5e4e629730f62d3f83f30b4f3879c9d8cec68185c939cba12020a5832e8b97",
+        "index": 43,
+        "name": "TAB_clay_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 136236,
+        "sha256": "482426a1c83561d20204960e4d2398f2ff4cb8fd2073ad196c155ed0030137a0",
+        "index": 44,
+        "name": "TAB_clay_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 188587,
+        "sha256": "e8c74e2da03bfd2cae97a1145d6ae9447376cab1c142b2dc91cad0f96acf76be",
+        "index": 45,
+        "name": "TAB_pigment_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 241945,
+        "sha256": "be6e4d4f71ff2649d00cfc186836eedd8d8fc18d39b0877db80b7f73979bea15",
+        "index": 46,
+        "name": "TAB_pigment_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 126686,
+        "sha256": "9b0ac8b6e2c7f24e972f7150aa8f7458b4f590900f60836c66281dcf9850ec66",
+        "index": 47,
+        "name": "TAB_pigment_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 349052,
+        "sha256": "98356d16c2972b7cca5f9ae4b984f838fb163c45097d9ee8e585b742170438e7",
+        "index": 48,
+        "name": "TAB_mortar_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 140956,
+        "sha256": "a0fdb9aa7d4f64c8f3c31e3e924d59a9d5b094430a496c03c3d2836186a27613",
+        "index": 49,
+        "name": "TAB_mortar_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 171388,
+        "sha256": "b2a879d979c0b0b86bf18c30581b41bcae61e1189a569e6c093f490ed41f2dad",
+        "index": 50,
+        "name": "TAB_mortar_albedo",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 268976,
+        "sha256": "a68f5e4dd34a5f79be58ddb4aacbaf2717f3f020719b514a07d57b2bc74b8cfe",
+        "index": 51,
+        "name": "TAB_olive_normal",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 2004,
+        "sha256": "123a449882a50d6e45c984ed228e11038c09c332a6b3d9a9635f13516a51a6ea",
+        "index": 52,
+        "name": "TAB_olive_orm",
+        "embedded": true
+      },
+      {
+        "mime_type": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 91511,
+        "sha256": "7fc47c531256ed3c8a30f803edadf6526db0ec06f1f6452a7f1807a49c065ba0",
+        "index": 53,
+        "name": "TAB_olive_albedo",
+        "embedded": true
+      }
+    ],
+    "unique_embedded_image_count": 54,
+    "rgba8_top_level_texture_bytes_estimate": 132120576,
+    "texture_memory_note": "Unique source images at 4 bytes/pixel, without mipmaps; not measured Android VRAM or compressed GPU allocation",
+    "skins": 0,
+    "animations": 0,
+    "default_scene": 0,
+    "mesh_instances": 116,
+    "triangles_with_scene_instances": 75818,
+    "primitive_instances_before_renderer_batching": 146,
+    "submission_note": "Primitive instances are a planning count, not measured draw calls; batching and render passes change submissions",
+    "bounds_m": {
+      "min": [
+        -5.650000095367432,
+        -0.3400000035762787,
+        -4.71999979019165
+      ],
+      "max": [
+        5.650000095367432,
+        4.96999979019165,
+        5.349999904632568
+      ]
+    },
+    "dimensions_m_xyz": [
+      11.300000190734863,
+      5.309999793767929,
+      10.069999694824219
+    ],
+    "coordinate_system": "glTF right-handed, Y up; project front +Z"
+  },
+  "warnings": [
+    "Ground pivot review: minimum glTF Y is -0.340000 m, expected near 0"
+  ],
+  "godot_acceptance": "NOT_PERFORMED",
+  "visual_acceptance": "NOT_PERFORMED",
+  "device_acceptance": "NOT_PERFORMED"
+}

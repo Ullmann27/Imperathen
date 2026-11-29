@@ -1,0 +1,25 @@
+$ node tools/architecture/build_index.mjs
+Architecture index: 275 runtime scripts; generated
+Exit: 0
+
+$ node tools/architecture/test_index.mjs
+PASS multiline declarations, private callbacks, annotation, nested classes, inline body, strings
+PASS quoted base types
+PASS actual autoload section only
+PASS runtime inclusion
+PASS test-only exclusion
+PASS regression exclusion
+PASS uid exclusion
+PASS cache exclusion
+PASS deterministic ordering
+PASS no test declarations in index
+PASS signature without body
+PASS Markdown code fence safety
+PASS BOM and CRLF
+PASS incomplete signature fails closed
+ARCHITECTURE_INDEX_TEST_RESULT checks=14 failures=0
+Exit: 0
+
+$ node tools/architecture/build_index.mjs --check
+Architecture index: 275 runtime scripts; verified
+Exit: 0

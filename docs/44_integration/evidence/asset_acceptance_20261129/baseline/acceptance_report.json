@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "asset_name": "valdora_taberna_01.glb",
+  "asset_sha256": "560f0c8e4fac4fa09d1ea16ef265e6fe81f3dd44013dbbdff65ffd642a06094c",
+  "scope": "Static asset and editor-imported Godot geometry/material/temporary-collision checks",
+  "not_verified": [
+    "GPU shader compilation",
+    "visual acceptance",
+    "production collision/navigation integration",
+    "CharacterCore traversal",
+    "Android GPU/thermal performance",
+    "APK release"
+  ],
+  "static_status": "passed",
+  "editor_import": {
+    "returncode": 0,
+    "engine_error_markers": 0,
+    "log": "editor_import.log",
+    "passed": true
+  },
+  "engine_check": {
+    "returncode": 1,
+    "engine_error_markers": 0,
+    "log": "godot_check.log",
+    "passed": false
+  },
+  "engine_status": "failed",
+  "engine_errors": [
+    "rear_entry_lane_-0.12: passage blocked",
+    "rear_entry_lane_+0.00: passage blocked",
+    "rear_entry_lane_+0.12: passage blocked",
+    "guest_a_lane_-0.12: passage blocked",
+    "guest_b_lane_-0.12: passage blocked",
+    "guest_b_lane_+0.00: passage blocked",
+    "guest_b_lane_+0.12: passage blocked"
+  ]
+}
