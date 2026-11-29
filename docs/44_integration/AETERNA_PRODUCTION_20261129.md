@@ -88,7 +88,7 @@ Beide Dateien wurden nach dem Hochladen erneut vollständig heruntergeladen und 
 
 ### Neue Fabrica 01 – Produktionsrevision 1
 
-Die eigenständige 8,8 × 8,4 Meter große Schmiede besitzt zwei echte Durchgänge, acht Fensteröffnungen, ein getrenntes Ziegeldach mit Rauchöffnung, heiße und kalte Arbeitszonen, Esse, Amboss, Kohle, Werkbank, Wasserbecken, Regal, Rohlinge, Brennholz und Beleuchtung. Vorhandene Familien-/Schmiede-Geometrie und die geprüften Taberna-Materialhelfer wurden gezielt weiterverwendet. Die bestehende Nerva-Schmiede wurde nicht überschrieben.
+Die eigenständige 8, 8 × 8,4 Meter große Schmiede besitzt zwei echte Durchgänge, acht Fensteröffnungen, ein getrenntes Ziegeldach mit Rauchöffnung, heiße und kalte Arbeitszonen, Esse, Amboss, Kohle, Werkbank, Wasserbecken, Regal, Rohlinge, Brennholz und Beleuchtung. Vorhandene Familien-/Schmiede-Geometrie und die geprüften Taberna-Materialhelfer wurden gezielt weiterverwendet. Die bestehende Nerva-Schmiede wurde nicht überschrieben.
 
 Acht Werkzeuge liegen als eigene GLBs vor: Kreuzschlaghammer, Holzhammer, lange Zange, Meißel, Runddorn, Feile, Schürhaken und Arbeitsmesser. Jeder Export enthält echte `SOCKET_RIGHT_HAND`, `SOCKET_HIP` und `Handle_Grip`-Rahmen; Hand und Griff stimmen am lokalen Ursprung überein. Der Doppelblasebalg wird zusätzlich separat mit einem kombinierten Clip aus zwei Gelenkrotationen und zwei Morph-Kanälen ausgegeben. Diese Marker und Clips erfinden noch keine autoritative NPC-Arbeitstransaktion.
 
@@ -114,3 +114,13 @@ Lokale Blender-CPU-Render und echte Headless-Godot-Import-/Physikprüfungen sind
 Eine direkte Godot-Editor-MCP-Verbindung ist weiterhin nicht nachgewiesen. Lokale Engine-Binärdateien ersetzen diese für die ausgeführten Tests. Android-Gerät, Adreno-/Mali-Lauf, Installation, Signatur, FPS, Leistungsaufnahme und Temperaturen wurden hier nicht gemessen. Es gibt aus diesem Abschnitt keine neue als fertig ausgegebene APK.
 
 Große Originale und Produktionsdateien liegen im angegebenen Projektziel; Repositoryänderungen enthalten reproduzierbaren Quellcode, Verträge und sanitisierte Prüfbelege. [Auslieferungsregister](evidence/aeterna_20261129/artifact_delivery.json). Es erfolgt kein Merge nach `main`.
+
+## Folgestand: vollständige Fabrica-Veredelung und Quellenlieferung
+
+Der aktuelle Folgestand und die tatsächlichen Befundbehebungen stehen im neuesten [DEV_LOG-Eintrag](ASSET_FIRST_DEV_LOG.md), im [Fabrica-Handoff](../../tools/art/valdora_fabrica01/HANDOFF.md) und im [laufenden SESSION_HANDOFF](SESSION_HANDOFF.md). Fabrica-Produktionsrevision 2/r5b ist ein neuer geprüfter Kandidat mit 63.302 Dreiecken, 80 Meshes, 111 Surfaces und 24 Materialien. 24 Blender-/9 Artefakt-/548 Engineprüfungen sind bestanden; die neun Einzelexporte bestehen weitere 188 Prüfungen. Die frühere r3-Geometrie und ihre Belege werden als historische Revision erhalten.
+
+Der [reale CI-Nachweis auf e8384c7](evidence/aeterna_20261129/ci_e8384c7/ci_run_summary.json) bestätigt erstmals tatsächliches Compatibility-Rendering des ursprünglichen Kandidaten. Der neue opt-in COLOR-Shaderpfad verlangt eine eigene weitere CI-Prüfung. Software-OpenGL ist keine Adreno-/Mali- oder Android-Abnahme. Der Taberna-CI-GLB ist bytegleich zur gesicherten lokalen Datei; bei anderen Läufen werden Nachweise nur ihrem eigenen gemessenen GLB-Hash zugeordnet.
+
+Zwei unmittelbar benachbarte Fabrica-Builds mit identischen JSON-Daten unterschieden sich in genau zwei Binärbytes eines Dach-Tangentenbuffers (maximaler float32-Unterschied ungefähr 0,00010002). [Die Analyse](evidence/aeterna_20261129/fabrica_r5_r5b_binary_variation.json) bewahrt diesen Befund. Deshalb werden keine ungeprüften Zusagen bitidentischer Exportdateien gemacht und unterschiedliche Datei-Hashes niemals als identisch ausgegeben.
+
+Der [statische Quellaudit](evidence/aeterna_20261129/source_diff_audit.json) hat 34 Dateien geprüft, 0 Fehler gefunden und189 Referenzen ausdrücklich nicht statisch aufgelöst. [Sein Vertrag](../../tools/integration/SOURCE_DIFF_AUDIT.md) beschreibt diese Grenze. Die neuen GDScripts wurden zusätzlich tatsächlich in Godot geladen bzw. kompiliert. Der ZIP-Paketer prüft beide Commitseiten auf echte Textdaten, erhält Arbeitskopie und normalen Index, prüft ZIP-CRC/Dateibytes und rekonstruiert über einen isolierten Git-Index exakt den Zielbaum.

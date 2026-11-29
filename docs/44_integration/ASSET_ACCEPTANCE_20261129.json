@@ -1,0 +1,3987 @@
+{
+  "format": "imperathen-asset-acceptance-register",
+  "schema": 1,
+  "date": "2026-11-29",
+  "scope": "documentation_only_no_runtime_registry_or_worldmodel_authority",
+  "catalog_structure_reused": {
+    "format_schema_items": "prototype/assets/city/street_furniture/street_furniture_catalog.json",
+    "existing_ids_preserved": true,
+    "runtime_catalogs_modified": false
+  },
+  "asset_count": 11,
+  "gate_records": 220,
+  "status_definitions": {
+    "pass": "Die ausdrücklich beschriebene Stufe ist für den gebundenen Hash durch vorhandene Nachweise geprüft; keine Übertragung auf andere Renderer/Revisionen.",
+    "partial": "Ein benannter Teil ist belegt; die Stufe ist nicht vollständig freigegeben.",
+    "open": "Die erforderliche Abnahme ist nicht nachgewiesen; kein PASS aus Annahmen oder anderen Assets.",
+    "n_a": "Für die aktuell gelieferte Assetart begründet nicht anwendbar; kein Ersatz für offene relevante Gates."
+  },
+  "gate_definitions": [
+    {
+      "number": 1,
+      "key": "historical_functional",
+      "name": "Historische und funktionale Plausibilität"
+    },
+    {
+      "number": 2,
+      "key": "reference_images",
+      "name": "Referenzbildqualität"
+    },
+    {
+      "number": 3,
+      "key": "geometry",
+      "name": "Geometrie"
+    },
+    {
+      "number": 4,
+      "key": "scale",
+      "name": "Maßstab"
+    },
+    {
+      "number": 5,
+      "key": "material_quality",
+      "name": "Materialqualität"
+    },
+    {
+      "number": 6,
+      "key": "uv",
+      "name": "UV-Prüfung"
+    },
+    {
+      "number": 7,
+      "key": "normals_tangents",
+      "name": "Normalen und Tangenten"
+    },
+    {
+      "number": 8,
+      "key": "pbr_channels",
+      "name": "PBR-Kanalprüfung"
+    },
+    {
+      "number": 9,
+      "key": "pivot_sockets",
+      "name": "Pivot und Sockets"
+    },
+    {
+      "number": 10,
+      "key": "glb_export",
+      "name": "GLB-Export"
+    },
+    {
+      "number": 11,
+      "key": "lod",
+      "name": "LOD-Prüfung"
+    },
+    {
+      "number": 12,
+      "key": "rigging",
+      "name": "Rigging, falls relevant"
+    },
+    {
+      "number": 13,
+      "key": "deformation",
+      "name": "Deformation"
+    },
+    {
+      "number": 14,
+      "key": "collision",
+      "name": "Kollision"
+    },
+    {
+      "number": 15,
+      "key": "godot_import",
+      "name": "Godot-Import"
+    },
+    {
+      "number": 16,
+      "key": "engine_render",
+      "name": "Tatsächlicher Engine-Render"
+    },
+    {
+      "number": 17,
+      "key": "gameplay",
+      "name": "Gameplay-Anbindung"
+    },
+    {
+      "number": 18,
+      "key": "android",
+      "name": "Android-Laufzeitprüfung"
+    },
+    {
+      "number": 19,
+      "key": "visual_acceptance",
+      "name": "Visuelle Abnahme"
+    },
+    {
+      "number": 20,
+      "key": "release",
+      "name": "Freigabe"
+    }
+  ],
+  "excluded_evidence": [
+    {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/ci_e8384c7/fabrica_summary.json",
+      "observed_asset_sha256": "d9ebed498987e6121a88fc0d87fd6be67e001bfdbb09ecd8263d5d321085f62d",
+      "current_asset_sha256": "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
+      "reason": "Alter Fabrica-R3-CI-Hash; Renderpass darf nicht auf r5b C7 übertragen werden."
+    }
+  ],
+  "renderer_scope": {
+    "taberna": {
+      "asset_sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "shader_sha256": "bde489cc6672df306e0fc4817aec482dd955fbb47ad1ec4a9f7e8871040e0f56",
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "rendering_method": "gl_compatibility",
+      "checks": 158
+    },
+    "fabrica_and_individuals": "No exact-hash visible engine render in this evidence snapshot"
+  },
+  "sources": {
+    "binary_valdora_taberna_01": {
+      "repository_path": "artifacts/taberna_drive_restored/valdora_taberna_01.glb",
+      "sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "kind": "actual_glb",
+      "supported_asset_sha256s": [
+        "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376"
+      ],
+      "download_url": "https://drive.google.com/file/d/1GST736z1Cq8qULcxQSBGsyXXQEcACEgv/view",
+      "download_scope": "individual_glb"
+    },
+    "engine_valdora_taberna_01": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/taberna_godot_report.json",
+      "sha256": "4ddf1141a72ad3888d2002a8500e0304a64fceffc400bbd3fb1a91d99ed901f9",
+      "kind": "actual_engine_report",
+      "supported_asset_sha256s": [
+        "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376"
+      ]
+    },
+    "binary_valdora_fabrica_01": {
+      "repository_path": "artifacts/fabrica01_r5b/valdora_fabrica_01.glb",
+      "sha256": "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
+      "kind": "actual_glb",
+      "supported_asset_sha256s": [
+        "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5"
+      ],
+      "download_url": "https://drive.google.com/file/d/1qYp52xMC2yrFQWBv6O_ttCZl8zCMnDxt/view",
+      "download_scope": "individual_glb"
+    },
+    "engine_valdora_fabrica_01": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/fabrica_r5b_engine_report.json",
+      "sha256": "e74ca7d85285dedd2b8d9846e3bc0e811241d6793a0129ef867587b577076188",
+      "kind": "actual_engine_report",
+      "supported_asset_sha256s": [
+        "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5"
+      ]
+    },
+    "binary_fabrica01_cross_peen_hammer": {
+      "repository_path": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_cross_peen_hammer.glb",
+      "sha256": "b1f742bc8668a97c8a267d7957d226f514403a783c503d5965017b06218c73cc",
+      "kind": "actual_glb",
+      "supported_asset_sha256s": [
+        "b1f742bc8668a97c8a267d7957d226f514403a783c503d5965017b06218c73cc"
+      ],
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "engine_fabrica01_cross_peen_hammer": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_cross_peen_hammer_engine.json",
+      "sha256": "b3ccc27db668c5e24dfccfe84f7e453a211da86ae557e4fb48fef87a6a354690",
+      "kind": "actual_engine_report",
+      "supported_asset_sha256s": [
+        "b1f742bc8668a97c8a267d7957d226f514403a783c503d5965017b06218c73cc"
+      ]
+    },
+    "binary_fabrica01_wooden_mallet": {
+      "repository_path": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_wooden_mallet.glb",
+      "sha256": "e10b41a521fce117274c99e9a1f66c578fa5713906ed7680949ced3b7e6487a7",
+      "kind": "actual_glb",
+      "supported_asset_sha256s": [
+        "e10b41a521fce117274c99e9a1f66c578fa5713906ed7680949ced3b7e6487a7"
+      ],
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "engine_fabrica01_wooden_mallet": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_wooden_mallet_engine.json",
+      "sha256": "fe445a56cf369c4db6afb7750d5cb267e2651c48bfae6f0732186235d5e12292",
+      "kind": "actual_engine_report",
+      "supported_asset_sha256s": [
+        "e10b41a521fce117274c99e9a1f66c578fa5713906ed7680949ced3b7e6487a7"
+      ]
+    },
+    "binary_fabrica01_long_tongs": {
+      "repository_path": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_long_tongs.glb",
+      "sha256": "c62c340caf0d66c19fb9c57cec0c333616ffa8aeeb4a616012f1757d53d94216",
+      "kind": "actual_glb",
+      "supported_asset_sha256s": [
+        "c62c340caf0d66c19fb9c57cec0c333616ffa8aeeb4a616012f1757d53d94216"
+      ],
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "engine_fabrica01_long_tongs": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_long_tongs_engine.json",
+      "sha256": "b60cf3211f7bb2beca14bff93fea6ed341c47d4b0542390b370f5a77661f0935",
+      "kind": "actual_engine_report",
+      "supported_asset_sha256s": [
+        "c62c340caf0d66c19fb9c57cec0c333616ffa8aeeb4a616012f1757d53d94216"
+      ]
+    },
+    "binary_fabrica01_cold_chisel": {
+      "repository_path": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_cold_chisel.glb",
+      "sha256": "980f01655c57f4d8b55b0e94acfd8bbe856db84ed9f8ff91dea3f5abe2c913d2",
+      "kind": "actual_glb",
+      "supported_asset_sha256s": [
+        "980f01655c57f4d8b55b0e94acfd8bbe856db84ed9f8ff91dea3f5abe2c913d2"
+      ],
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "engine_fabrica01_cold_chisel": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_cold_chisel_engine.json",
+      "sha256": "4eab7443e6d41aa60ae9e759f9b9ec8b4f63ff4e73dd59bf97908a47b310e498",
+      "kind": "actual_engine_report",
+      "supported_asset_sha256s": [
+        "980f01655c57f4d8b55b0e94acfd8bbe856db84ed9f8ff91dea3f5abe2c913d2"
+      ]
+    },
+    "binary_fabrica01_round_punch": {
+      "repository_path": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_round_punch.glb",
+      "sha256": "4b53a7ec7cebd185704d3d560c454607612f93ea529ddf75c643572baa745f15",
+      "kind": "actual_glb",
+      "supported_asset_sha256s": [
+        "4b53a7ec7cebd185704d3d560c454607612f93ea529ddf75c643572baa745f15"
+      ],
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "engine_fabrica01_round_punch": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_round_punch_engine.json",
+      "sha256": "7ef1d52cc6f627825bf7362762950f2937311a370698ff2a21186d1d29aa9891",
+      "kind": "actual_engine_report",
+      "supported_asset_sha256s": [
+        "4b53a7ec7cebd185704d3d560c454607612f93ea529ddf75c643572baa745f15"
+      ]
+    },
+    "binary_fabrica01_iron_file": {
+      "repository_path": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_iron_file.glb",
+      "sha256": "c1635e4f4ff82af8c90781b817a94f271bcef00e53a5b53bd640d3076b1434c3",
+      "kind": "actual_glb",
+      "supported_asset_sha256s": [
+        "c1635e4f4ff82af8c90781b817a94f271bcef00e53a5b53bd640d3076b1434c3"
+      ],
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "engine_fabrica01_iron_file": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_iron_file_engine.json",
+      "sha256": "15be53393ac9f77ab0d37b3f1ae1ee76a431f5910dcfd75c9f740a5abe54433e",
+      "kind": "actual_engine_report",
+      "supported_asset_sha256s": [
+        "c1635e4f4ff82af8c90781b817a94f271bcef00e53a5b53bd640d3076b1434c3"
+      ]
+    },
+    "binary_fabrica01_hearth_poker": {
+      "repository_path": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_hearth_poker.glb",
+      "sha256": "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e",
+      "kind": "actual_glb",
+      "supported_asset_sha256s": [
+        "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e"
+      ],
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "engine_fabrica01_hearth_poker": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_hearth_poker_engine.json",
+      "sha256": "e385e599cb4678e41a3739315c9d2bdaf9e68fb9dc4dc2807895379215a339e2",
+      "kind": "actual_engine_report",
+      "supported_asset_sha256s": [
+        "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e"
+      ]
+    },
+    "binary_fabrica01_work_knife": {
+      "repository_path": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_work_knife.glb",
+      "sha256": "7da8ae76ee5eff4ade66fcce2c1c51de44338853ff1a4415e0487b1e346ba211",
+      "kind": "actual_glb",
+      "supported_asset_sha256s": [
+        "7da8ae76ee5eff4ade66fcce2c1c51de44338853ff1a4415e0487b1e346ba211"
+      ],
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "engine_fabrica01_work_knife": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_work_knife_engine.json",
+      "sha256": "bf85b8accef94aeaf37d5c843eb63c93248c16e700c0b0ace44a058f021f3a04",
+      "kind": "actual_engine_report",
+      "supported_asset_sha256s": [
+        "7da8ae76ee5eff4ade66fcce2c1c51de44338853ff1a4415e0487b1e346ba211"
+      ]
+    },
+    "binary_fabrica01_double_bellows": {
+      "repository_path": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_double_bellows.glb",
+      "sha256": "ae8dda56a94c5e9ec758fa3fba5c8e579af31dace5e5199edc992ca60e73558d",
+      "kind": "actual_glb",
+      "supported_asset_sha256s": [
+        "ae8dda56a94c5e9ec758fa3fba5c8e579af31dace5e5199edc992ca60e73558d"
+      ],
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "engine_fabrica01_double_bellows": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_double_bellows_engine.json",
+      "sha256": "a26b9fb0b04e2dfa1947329150b1fcc39e626411d30f0980dfb83255b69a18ef",
+      "kind": "actual_engine_report",
+      "supported_asset_sha256s": [
+        "ae8dda56a94c5e9ec758fa3fba5c8e579af31dace5e5199edc992ca60e73558d"
+      ]
+    },
+    "taberna_build": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/taberna_build_report.json",
+      "sha256": "72eab1ff8b0526916f4fb279b2a959cfaa30c9c667ffc72f629685518334077b",
+      "kind": "actual_build_report",
+      "supported_asset_sha256s": [
+        "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376"
+      ]
+    },
+    "taberna_reference": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/taberna_interior_render_receipt.json",
+      "sha256": "ba33aaae6f0f70e441f1f66ac51149becf7e25daa47b1806256d426731405580",
+      "kind": "actual_render_receipt",
+      "supported_asset_sha256s": [
+        "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376"
+      ]
+    },
+    "taberna_ci": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/ci_e8384c7/taberna_summary.json",
+      "sha256": "680e81b5fffb3b9f85ce170ef9a011f9c792de4618d4d9e75415648240a2fda6",
+      "kind": "ci_engine_summary",
+      "supported_asset_sha256s": [
+        "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376"
+      ]
+    },
+    "taberna_ci_render": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/ci_e8384c7/taberna_render_report.json",
+      "sha256": "4eb04c621bfd9ffc647b3bcd6aabd998d3547d45fd42e0867171ecccff9b47aa",
+      "kind": "actual_engine_render",
+      "supported_asset_sha256s": [
+        "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376"
+      ]
+    },
+    "fabrica_build": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/fabrica_r5b_build_report.json",
+      "sha256": "c7950025cddc4b6671bb781bf498a13bedff9642c63eca15ab1731dd6f17f501",
+      "kind": "actual_build_report",
+      "supported_asset_sha256s": [
+        "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
+        "b1f742bc8668a97c8a267d7957d226f514403a783c503d5965017b06218c73cc",
+        "e10b41a521fce117274c99e9a1f66c578fa5713906ed7680949ced3b7e6487a7",
+        "c62c340caf0d66c19fb9c57cec0c333616ffa8aeeb4a616012f1757d53d94216",
+        "980f01655c57f4d8b55b0e94acfd8bbe856db84ed9f8ff91dea3f5abe2c913d2",
+        "4b53a7ec7cebd185704d3d560c454607612f93ea529ddf75c643572baa745f15",
+        "c1635e4f4ff82af8c90781b817a94f271bcef00e53a5b53bd640d3076b1434c3",
+        "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e",
+        "7da8ae76ee5eff4ade66fcce2c1c51de44338853ff1a4415e0487b1e346ba211",
+        "ae8dda56a94c5e9ec758fa3fba5c8e579af31dace5e5199edc992ca60e73558d"
+      ]
+    },
+    "fabrica_production": {
+      "repository_path": "tools/art/valdora_fabrica01/production_evidence.json",
+      "sha256": "965c3033fea1c3e1e6e0b60f2dd9a9c6937c936b331d130c31c032fa07cd0e43",
+      "kind": "compiled_exact_hash_evidence",
+      "supported_asset_sha256s": [
+        "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
+        "b1f742bc8668a97c8a267d7957d226f514403a783c503d5965017b06218c73cc",
+        "e10b41a521fce117274c99e9a1f66c578fa5713906ed7680949ced3b7e6487a7",
+        "c62c340caf0d66c19fb9c57cec0c333616ffa8aeeb4a616012f1757d53d94216",
+        "980f01655c57f4d8b55b0e94acfd8bbe856db84ed9f8ff91dea3f5abe2c913d2",
+        "4b53a7ec7cebd185704d3d560c454607612f93ea529ddf75c643572baa745f15",
+        "c1635e4f4ff82af8c90781b817a94f271bcef00e53a5b53bd640d3076b1434c3",
+        "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e",
+        "7da8ae76ee5eff4ade66fcce2c1c51de44338853ff1a4415e0487b1e346ba211",
+        "ae8dda56a94c5e9ec758fa3fba5c8e579af31dace5e5199edc992ca60e73558d"
+      ]
+    },
+    "fabrica_handoff": {
+      "repository_path": "tools/art/valdora_fabrica01/HANDOFF.md",
+      "sha256": "b2aef30828f8bd246eaf3389998ef35878d6595ad1cbe9ab027a173686238412",
+      "kind": "production_handoff",
+      "supported_asset_sha256s": [
+        "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
+        "b1f742bc8668a97c8a267d7957d226f514403a783c503d5965017b06218c73cc",
+        "e10b41a521fce117274c99e9a1f66c578fa5713906ed7680949ced3b7e6487a7",
+        "c62c340caf0d66c19fb9c57cec0c333616ffa8aeeb4a616012f1757d53d94216",
+        "980f01655c57f4d8b55b0e94acfd8bbe856db84ed9f8ff91dea3f5abe2c913d2",
+        "4b53a7ec7cebd185704d3d560c454607612f93ea529ddf75c643572baa745f15",
+        "c1635e4f4ff82af8c90781b817a94f271bcef00e53a5b53bd640d3076b1434c3",
+        "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e",
+        "7da8ae76ee5eff4ade66fcce2c1c51de44338853ff1a4415e0487b1e346ba211",
+        "ae8dda56a94c5e9ec758fa3fba5c8e579af31dace5e5199edc992ca60e73558d"
+      ]
+    },
+    "individual_gates": {
+      "repository_path": "docs/44_integration/evidence/aeterna_20261129/individual_gates_aggregate.json",
+      "sha256": "8701ef47eb315cb570294983a258c768649c66d6b1a53a753e207c07c2e7531f",
+      "kind": "independent_asset_engine_gates",
+      "supported_asset_sha256s": [
+        "b1f742bc8668a97c8a267d7957d226f514403a783c503d5965017b06218c73cc",
+        "e10b41a521fce117274c99e9a1f66c578fa5713906ed7680949ced3b7e6487a7",
+        "c62c340caf0d66c19fb9c57cec0c333616ffa8aeeb4a616012f1757d53d94216",
+        "980f01655c57f4d8b55b0e94acfd8bbe856db84ed9f8ff91dea3f5abe2c913d2",
+        "4b53a7ec7cebd185704d3d560c454607612f93ea529ddf75c643572baa745f15",
+        "c1635e4f4ff82af8c90781b817a94f271bcef00e53a5b53bd640d3076b1434c3",
+        "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e",
+        "7da8ae76ee5eff4ade66fcce2c1c51de44338853ff1a4415e0487b1e346ba211",
+        "ae8dda56a94c5e9ec758fa3fba5c8e579af31dace5e5199edc992ca60e73558d"
+      ]
+    },
+    "fabrica_authoring": {
+      "repository_path": "tools/art/valdora_fabrica01/geometry.py",
+      "sha256": "1a1cfef3f983275023a5d22746b046c844405b3a061398f1059456c76ed57857",
+      "kind": "authoring_source",
+      "supported_asset_sha256s": [
+        "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
+        "b1f742bc8668a97c8a267d7957d226f514403a783c503d5965017b06218c73cc",
+        "e10b41a521fce117274c99e9a1f66c578fa5713906ed7680949ced3b7e6487a7",
+        "c62c340caf0d66c19fb9c57cec0c333616ffa8aeeb4a616012f1757d53d94216",
+        "980f01655c57f4d8b55b0e94acfd8bbe856db84ed9f8ff91dea3f5abe2c913d2",
+        "4b53a7ec7cebd185704d3d560c454607612f93ea529ddf75c643572baa745f15",
+        "c1635e4f4ff82af8c90781b817a94f271bcef00e53a5b53bd640d3076b1434c3",
+        "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e",
+        "7da8ae76ee5eff4ade66fcce2c1c51de44338853ff1a4415e0487b1e346ba211",
+        "ae8dda56a94c5e9ec758fa3fba5c8e579af31dace5e5199edc992ca60e73558d"
+      ]
+    },
+    "taberna_authoring": {
+      "repository_path": "tools/art/valdora_taberna01/geometry.py",
+      "sha256": "9dc3278e73acce0a6c964bf94060a3d65638801f3c57cff127194d2ddc30efce",
+      "kind": "authoring_source",
+      "supported_asset_sha256s": [
+        "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376"
+      ]
+    }
+  },
+  "items": {
+    "valdora_taberna_01": {
+      "asset_id": "valdora_taberna_01",
+      "name": "Taberna 01 – Gasthaus",
+      "kind": "building",
+      "artifact": "artifacts/taberna_drive_restored/valdora_taberna_01.glb",
+      "sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "bytes": 27904796,
+      "identity": {
+        "source": "nodes[].extras.building_id",
+        "matched_nodes": [
+          "TAB_Foundation",
+          "TAB_Mortar_bed",
+          "TAB_Stone_floor",
+          "TAB_Wall_plaster",
+          "TAB_Door_window_reveals",
+          "TAB_Sills",
+          "TAB_Weathered_base_masonry",
+          "TAB_Open_shutters",
+          "TAB_Shutter_braces",
+          "TAB_Shutter_hardware",
+          "TAB_Wall_plaster.001",
+          "TAB_Door_window_reveals.001",
+          "TAB_Sills.001",
+          "TAB_Weathered_base_masonry.001",
+          "TAB_Wall_plaster.002",
+          "TAB_Window_frames",
+          "TAB_Sills.002",
+          "TAB_Weathered_base_masonry.002",
+          "TAB_Wall_plaster.003",
+          "TAB_Window_frames.001",
+          "TAB_Sills.003",
+          "TAB_Weathered_base_masonry.003",
+          "TAB_Wall_plaster.004",
+          "TAB_Door_window_reveals.002",
+          "TAB_Room_dividers",
+          "TAB_Red_ochre_fresco_band",
+          "TAB_Rafters",
+          "TAB_Tie_beams",
+          "TAB_Ridge_beam",
+          "TAB_Gable_plaster",
+          "TAB_Roof_underlay",
+          "TAB_Tegulae",
+          "TAB_Imbrices",
+          "TAB_Ridge_tiles",
+          "TAB_Table_00",
+          "TAB_Table_00_carving",
+          "TAB_Bench_00_-1",
+          "TAB_Bench_00_1",
+          "TAB_Table_00_dishes",
+          "TAB_Table_00_jug",
+          "TAB_Table_00_jug_painted_band",
+          "TAB_Table_00_food",
+          "TAB_Table_00_olives",
+          "TAB_Table_votive_bronze",
+          "TAB_Table_01",
+          "TAB_Table_01_carving",
+          "TAB_Bench_01_-1",
+          "TAB_Bench_01_1",
+          "TAB_Table_01_dishes",
+          "TAB_Table_01_jug",
+          "TAB_Table_01_jug_painted_band",
+          "TAB_Table_01_food",
+          "TAB_Table_01_olives",
+          "TAB_Table_02",
+          "TAB_Table_02_carving",
+          "TAB_Bench_02_-1",
+          "TAB_Bench_02_1",
+          "TAB_Table_02_dishes",
+          "TAB_Table_02_jug",
+          "TAB_Table_02_jug_painted_band",
+          "TAB_Table_02_food",
+          "TAB_Table_02_olives",
+          "TAB_Counter_panels",
+          "TAB_Counter_recessed_insets",
+          "TAB_Counter_top",
+          "TAB_Counter_footrail",
+          "TAB_Wine_service",
+          "TAB_Wine_service_painted_band",
+          "TAB_Counter_lar",
+          "TAB_Service_shelf",
+          "TAB_Stored_cups",
+          "TAB_Wine_barrels",
+          "TAB_Hearth_base",
+          "TAB_Hearth_worktop",
+          "TAB_Hearth_back",
+          "TAB_Hearth_side",
+          "TAB_Charcoal_bed",
+          "TAB_Cooking_cauldrons",
+          "TAB_Cauldron_handles",
+          "TAB_Preparation_table",
+          "TAB_Preparation_table_carving",
+          "TAB_Kitchen_pottery",
+          "TAB_Kitchen_pottery_painted_band",
+          "TAB_Bread_dough",
+          "TAB_Kitchen_storage",
+          "TAB_Stored_jars",
+          "TAB_Stored_jars_painted_band",
+          "TAB_Stored_bowls",
+          "TAB_Kitchen_water_barrel",
+          "TAB_Bed",
+          "TAB_Bed_woven_blanket",
+          "TAB_Travel_chest",
+          "TAB_Guest_seat",
+          "TAB_Bedside_shelf",
+          "TAB_Personal_bowl",
+          "TAB_Guest_cup",
+          "TAB_Bed.001",
+          "TAB_Bed_woven_blanket.001",
+          "TAB_Travel_chest.001",
+          "TAB_Guest_seat.001",
+          "TAB_Bedside_shelf.001",
+          "TAB_Personal_bowl.001",
+          "TAB_Guest_cup.001",
+          "TAB_Threshold",
+          "TAB_Porch_posts",
+          "TAB_Post_stone_base",
+          "TAB_Porch_header",
+          "TAB_Porch_tiles",
+          "TAB_Hanging_sign",
+          "TAB_Sign_emblem",
+          "TAB_Sign_hangers",
+          "TAB_Lararium_shelf",
+          "TAB_Lararium_frame",
+          "TAB_Lararium_pediment",
+          "TAB_Lararium_votive_figure",
+          "TAB_Offering_bowl"
+        ]
+      },
+      "geometry": {
+        "meshes": 116,
+        "primitives": 146,
+        "triangles": 75818,
+        "materials": 18
+      },
+      "embedded_images": 54,
+      "skins": 0,
+      "animations": [],
+      "morph_primitives": 0,
+      "canonical_markers": [],
+      "import_bounds_m": {
+        "position": [
+          -5.65000009536743,
+          -0.340000003576279,
+          -4.71999979019165
+        ],
+        "size": [
+          11.3000001907349,
+          5.30999994277954,
+          10.0699996948242
+        ]
+      },
+      "engine_checks": 605,
+      "binary_source": "binary_valdora_taberna_01",
+      "engine_source": "engine_valdora_taberna_01",
+      "released": false,
+      "gates": [
+        {
+          "number": 1,
+          "key": "historical_functional",
+          "name": "Historische und funktionale Plausibilität",
+          "status": "open",
+          "basis": "Als Kandidat für die späte Republik entworfen; technische Funktion ersetzt keine historische Detailprüfung.",
+          "evidence": [
+            "taberna_build",
+            "taberna_authoring"
+          ],
+          "remaining": "Historische und vollständige funktionsbezogene Abnahme für 58 v. Chr. fehlt."
+        },
+        {
+          "number": 2,
+          "key": "reference_images",
+          "name": "Referenzbildqualität",
+          "status": "partial",
+          "basis": "Neutrale Gebäudereferenzen tatsächlich gerendert; vollständige Referenzbild-Qualitätsfreigabe fehlt.",
+          "evidence": [
+            "taberna_build",
+            "taberna_reference"
+          ],
+          "remaining": "Gesonderter Vergleich mit freigegebenen Qualitätsreferenzen und vollständige Bildabnahme."
+        },
+        {
+          "number": 3,
+          "key": "geometry",
+          "name": "Geometrie",
+          "status": "pass",
+          "basis": "Tatsächlich 75818 Dreiecke und 116 Meshes; Export-/Import-Geometrieprüfungen bestanden.",
+          "evidence": [
+            "taberna_build",
+            "engine_valdora_taberna_01",
+            "binary_valdora_taberna_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 4,
+          "key": "scale",
+          "name": "Maßstab",
+          "status": "pass",
+          "basis": "Autorierung in Metern bei Einheitenskalierung 1; tatsächliche Import-Bounds und räumliche Lage sind im Bericht gemessen.",
+          "evidence": [
+            "taberna_authoring",
+            "engine_valdora_taberna_01",
+            "binary_valdora_taberna_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 5,
+          "key": "material_quality",
+          "name": "Materialqualität",
+          "status": "partial",
+          "basis": "Eingebettete prozedurale PBR-Materialien sind vorhanden; Materialrealismus und vollständige AAA-Qualität sind nicht freigegeben.",
+          "evidence": [
+            "taberna_build",
+            "engine_valdora_taberna_01"
+          ],
+          "remaining": "Visuelle Materialabnahme einschließlich Faserrichtungen, Wiederholungen, Alterung und Nahansichten."
+        },
+        {
+          "number": 6,
+          "key": "uv",
+          "name": "UV-Prüfung",
+          "status": "pass",
+          "basis": "Tatsächliche TEXCOORD_0-Daten und endliche Tangenten geprüft. Metrisch wiederholende UVs; kein behaupteter eindeutiger High-/Low-Bake-Atlas.",
+          "evidence": [
+            "taberna_build",
+            "engine_valdora_taberna_01",
+            "binary_valdora_taberna_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 7,
+          "key": "normals_tangents",
+          "name": "Normalen und Tangenten",
+          "status": "pass",
+          "basis": "NORMAL und TANGENT auf allen tatsächlichen Primitiven vorhanden; Blender- und Importprüfungen bestanden.",
+          "evidence": [
+            "taberna_build",
+            "engine_valdora_taberna_01",
+            "binary_valdora_taberna_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 8,
+          "key": "pbr_channels",
+          "name": "PBR-Kanalprüfung",
+          "status": "pass",
+          "basis": "Base Color, Tangent-Normal und ORM eingebettet; AO/Roughness/Metallic-Zuordnung und Materialressourcen tatsächlich geprüft. Keine Material-AAA-Freigabe daraus abgeleitet.",
+          "evidence": [
+            "taberna_build",
+            "engine_valdora_taberna_01",
+            "binary_valdora_taberna_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 9,
+          "key": "pivot_sockets",
+          "name": "Pivot und Sockets",
+          "status": "partial",
+          "basis": "Bodenbezogene Baugruppenpivots und unveränderte Weltgeometrie belegt; kein vollständiger Interaktions-/Equipment-Socketvertrag für sämtliche Innenprops.",
+          "evidence": [
+            "taberna_authoring",
+            "taberna_build",
+            "engine_valdora_taberna_01"
+          ],
+          "remaining": "Fehlende Interaktionsanker und nutzungsbezogene Socketverträge separat prüfen."
+        },
+        {
+          "number": 10,
+          "key": "glb_export",
+          "name": "GLB-Export",
+          "status": "pass",
+          "basis": "Tatsächlicher selbstständiger GLB mit eingebetteten Ressourcen und SHA-256 geprüft; keine Renderdatei als Modell ausgegeben.",
+          "evidence": [
+            "binary_valdora_taberna_01",
+            "engine_valdora_taberna_01",
+            "taberna_build"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 11,
+          "key": "lod",
+          "name": "LOD-Prüfung",
+          "status": "open",
+          "basis": "Für diesen tatsächlich ausgelieferten Hash ist keine freigegebene LOD-Kette nachgewiesen.",
+          "evidence": [
+            "binary_valdora_taberna_01",
+            "taberna_build"
+          ],
+          "remaining": "Silhouette, Material-/Socketerhalt, Umschaltung und Zielgerätebudget pro LOD prüfen."
+        },
+        {
+          "number": 12,
+          "key": "rigging",
+          "name": "Rigging, falls relevant",
+          "status": "n_a",
+          "basis": "Kein humanoides oder quadrupedes Skinning/Skelett in diesem Lieferobjekt. Gelenkobjekte und Morphanimation des Blasebalgs werden separat unter Deformation bewertet.",
+          "evidence": [
+            "binary_valdora_taberna_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 13,
+          "key": "deformation",
+          "name": "Deformation",
+          "status": "n_a",
+          "basis": "Gelieferte Variante ist starre Geometrie ohne Haut-/Morphdeformation. Eine spätere Figurinteraktion gehört nicht zu diesem statischen Deformationsgate.",
+          "evidence": [
+            "binary_valdora_taberna_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 14,
+          "key": "collision",
+          "name": "Kollision",
+          "status": "pass",
+          "basis": "Tatsächliche Dreieckskollisionen aller importierten Meshes; normale CharacterCore-Wege und Wand-Negativkontrolle bestanden. Keine optimierte Android-Kollisionskostenfreigabe.",
+          "evidence": [
+            "engine_valdora_taberna_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 15,
+          "key": "godot_import",
+          "name": "Godot-Import",
+          "status": "pass",
+          "basis": "Tatsächlicher Import in Godot 4.7.2 für genau diesen GLB-Hash bestanden; zugehöriger Engine-Gate umfasst 605 Checks.",
+          "evidence": [
+            "engine_valdora_taberna_01",
+            "binary_valdora_taberna_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 16,
+          "key": "engine_render",
+          "name": "Tatsächlicher Engine-Render",
+          "status": "pass",
+          "basis": "Exakt gleicher GLB-Hash: Godot 4.7.2 gl_compatibility unter X11/llvmpipe renderte trockenen und nassen Zustand; 158 Renderchecks bestanden. Software-Renderpfad, keine Android-/Hardwareleistungsaussage.",
+          "evidence": [
+            "taberna_ci",
+            "taberna_ci_render",
+            "binary_valdora_taberna_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 17,
+          "key": "gameplay",
+          "name": "Gameplay-Anbindung",
+          "status": "open",
+          "basis": "Isolierte technische Prüfszene; keine vollständige produktive WorldModel-/Inventar-/Smart-Object-/Kampfanbindung für dieses Lieferobjekt nachgewiesen.",
+          "evidence": [
+            "engine_valdora_taberna_01"
+          ],
+          "remaining": "An vorhandene Autoritäten anbinden und tatsächliche Spielinteraktion einschließlich Abbruch/Speichern/Laden prüfen."
+        },
+        {
+          "number": 18,
+          "key": "android",
+          "name": "Android-Laufzeitprüfung",
+          "status": "open",
+          "basis": "Keine reale Android-Geräteprüfung dieses Lieferobjekts vorhanden; feste Engine-Testschritte sind keine FPS- oder Temperaturmessung.",
+          "evidence": [
+            "engine_valdora_taberna_01"
+          ],
+          "remaining": "Auf Zielgeräten Renderprofile, Laufzeit, Speicher und thermisches Verhalten tatsächlich messen."
+        },
+        {
+          "number": 19,
+          "key": "visual_acceptance",
+          "name": "Visuelle Abnahme",
+          "status": "partial",
+          "basis": "Tatsächliche Referenzansichten vorhanden; vollständige historische/ästhetische AAA-Sichtfreigabe fehlt.",
+          "evidence": [
+            "taberna_build",
+            "taberna_reference"
+          ],
+          "remaining": "Vollständige visuelle Abnahme des gesamten Assets, seiner Materialien und Zielgerätewirkung."
+        },
+        {
+          "number": 20,
+          "key": "release",
+          "name": "Freigabe",
+          "status": "open",
+          "basis": "Produktionskandidat mit getrennten Nachweisen; keine Gesamtfreigabe für historische Startwelt oder Android-Auslieferung.",
+          "evidence": [
+            "taberna_build",
+            "engine_valdora_taberna_01"
+          ],
+          "remaining": "Alle anwendbaren offenen/teilweisen Gates abschließen und nachvollziehbar freigeben."
+        }
+      ],
+      "status_counts": {
+        "open": 5,
+        "partial": 4,
+        "pass": 9,
+        "n_a": 2
+      },
+      "download_url": "https://drive.google.com/file/d/1GST736z1Cq8qULcxQSBGsyXXQEcACEgv/view",
+      "download_scope": "individual_glb"
+    },
+    "valdora_fabrica_01": {
+      "asset_id": "valdora_fabrica_01",
+      "name": "Fabrica 01 – Schmiede",
+      "kind": "building",
+      "artifact": "artifacts/fabrica01_r5b/valdora_fabrica_01.glb",
+      "sha256": "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
+      "bytes": 23721684,
+      "identity": {
+        "source": "nodes[].extras.building_id",
+        "matched_nodes": [
+          "fabrica01_foundation",
+          "fabrica01_working_floor",
+          "fabrica01_threshold_aprons",
+          "fabrica01_front",
+          "fabrica01_front_socle",
+          "fabrica01_front_frames",
+          "fabrica01_front_gable",
+          "fabrica01_door_front_left__Handle_Grip",
+          "fabrica01_door_front_left_leaf",
+          "fabrica01_door_front_left",
+          "fabrica01_door_front_right__Handle_Grip",
+          "fabrica01_door_front_right_leaf",
+          "fabrica01_door_front_right",
+          "fabrica01_back",
+          "fabrica01_back_socle",
+          "fabrica01_back_frames",
+          "fabrica01_rear_gable",
+          "fabrica01_door_rear__Handle_Grip",
+          "fabrica01_door_rear_leaf",
+          "fabrica01_door_rear",
+          "fabrica01_left",
+          "fabrica01_left_socle",
+          "fabrica01_left_frames",
+          "fabrica01_right",
+          "fabrica01_right_socle",
+          "fabrica01_right_frames",
+          "fabrica01_wall_plates_and_ties",
+          "fabrica01_tiled_roof",
+          "fabrica01_roof_edges",
+          "fabrica01_roof_rafters",
+          "fabrica01_raised_smoke_vent",
+          "fabrica01_vent_caps",
+          "fabrica01_hearth_and_hood",
+          "fabrica01_hearth_charcoal",
+          "fabrica01_bellows_0_base",
+          "fabrica01_bellows_0_hinge__Handle_Grip",
+          "fabrica01_bellows_0_top",
+          "fabrica01_bellows_0_hinge",
+          "fabrica01_bellows_0_leather",
+          "fabrica01_bellows_1_base",
+          "fabrica01_bellows_1_hinge__Secondary_Grip",
+          "fabrica01_bellows_1_top",
+          "fabrica01_bellows_1_hinge",
+          "fabrica01_bellows_1_leather",
+          "fabrica01_bellows_stand",
+          "fabrica01_bellows_tuyeres",
+          "fabrica01_bellows",
+          "fabrica01_anvil_block",
+          "fabrica01_anvil_stump",
+          "fabrica01_anvil",
+          "fabrica01_quench_trough",
+          "fabrica01_quench_water",
+          "fabrica01_coal_fragments",
+          "fabrica01_ash_fragments",
+          "fabrica01_workbench",
+          "fabrica01_tool_rack",
+          "fabrica01_stool",
+          "fabrica01_grindstone_crank",
+          "fabrica01_grindstone_frame",
+          "fabrica01_grindstone_wheel",
+          "fabrica01_grindstone",
+          "fabrica01_workshop_jug_0",
+          "fabrica01_workshop_jug_1",
+          "fabrica01_workshop_jug_2",
+          "fabrica01_workshop_jug_3",
+          "fabrica01_folded_linen",
+          "fabrica01_nails_and_fittings",
+          "fabrica01_workpiece_0",
+          "fabrica01_workpiece_1",
+          "fabrica01_workpiece_2",
+          "fabrica01_store_shelves",
+          "fabrica01_bar_stock",
+          "fabrica01_iron_blooms",
+          "fabrica01_firewood",
+          "fabrica01_charcoal_bin",
+          "fabrica01_stored_charcoal",
+          "fabrica01_spare_leather_apron",
+          "fabrica01_offcut_tray",
+          "fabrica01_metal_offcuts",
+          "fabrica01_cross_peen_hammer__Handle_Grip",
+          "fabrica01_cross_peen_hammer__SOCKET_HIP",
+          "fabrica01_cross_peen_hammer__SOCKET_RIGHT_HAND",
+          "fabrica01_cross_peen_hammer_body",
+          "fabrica01_cross_peen_hammer",
+          "fabrica01_wooden_mallet__Handle_Grip",
+          "fabrica01_wooden_mallet__SOCKET_HIP",
+          "fabrica01_wooden_mallet__SOCKET_RIGHT_HAND",
+          "fabrica01_wooden_mallet_body",
+          "fabrica01_wooden_mallet",
+          "fabrica01_long_tongs__Handle_Grip",
+          "fabrica01_long_tongs__SOCKET_HIP",
+          "fabrica01_long_tongs__SOCKET_RIGHT_HAND",
+          "fabrica01_long_tongs_body",
+          "fabrica01_long_tongs_left_arm",
+          "fabrica01_long_tongs_right_arm",
+          "fabrica01_long_tongs",
+          "fabrica01_cold_chisel__Handle_Grip",
+          "fabrica01_cold_chisel__SOCKET_HIP",
+          "fabrica01_cold_chisel__SOCKET_RIGHT_HAND",
+          "fabrica01_cold_chisel_body",
+          "fabrica01_cold_chisel",
+          "fabrica01_round_punch__Handle_Grip",
+          "fabrica01_round_punch__SOCKET_HIP",
+          "fabrica01_round_punch__SOCKET_RIGHT_HAND",
+          "fabrica01_round_punch_body",
+          "fabrica01_round_punch",
+          "fabrica01_iron_file__Handle_Grip",
+          "fabrica01_iron_file__SOCKET_HIP",
+          "fabrica01_iron_file__SOCKET_RIGHT_HAND",
+          "fabrica01_iron_file_body",
+          "fabrica01_iron_file",
+          "fabrica01_hearth_poker__Handle_Grip",
+          "fabrica01_hearth_poker__SOCKET_HIP",
+          "fabrica01_hearth_poker__SOCKET_RIGHT_HAND",
+          "fabrica01_hearth_poker_body",
+          "fabrica01_hearth_poker",
+          "fabrica01_work_knife__Handle_Grip",
+          "fabrica01_work_knife__SOCKET_HIP",
+          "fabrica01_work_knife__SOCKET_RIGHT_HAND",
+          "fabrica01_work_knife_body",
+          "fabrica01_work_knife",
+          "fabrica01_lamp_bracket_0",
+          "fabrica01_oil_lamp_0",
+          "fabrica01_lamp_bracket_1",
+          "fabrica01_oil_lamp_1",
+          "fabrica01_hearth_Stand_Target",
+          "fabrica01_hearth_Interaction_Target",
+          "fabrica01_bellows_Stand_Target",
+          "fabrica01_anvil_Stand_Target",
+          "fabrica01_anvil_Interaction_Target",
+          "fabrica01_quench_Stand_Target",
+          "fabrica01_workbench_Stand_Target",
+          "fabrica01_workbench_Interaction_Target"
+        ]
+      },
+      "geometry": {
+        "meshes": 80,
+        "primitives": 111,
+        "triangles": 63302,
+        "materials": 24
+      },
+      "embedded_images": 50,
+      "skins": 0,
+      "animations": [],
+      "morph_primitives": 2,
+      "canonical_markers": [],
+      "import_bounds_m": {
+        "position": [
+          -4.77871894836426,
+          -0.409999996423721,
+          -5.75749969482422
+        ],
+        "size": [
+          9.55752372741699,
+          5.256422996521,
+          10.5824995040894
+        ]
+      },
+      "engine_checks": 548,
+      "binary_source": "binary_valdora_fabrica_01",
+      "engine_source": "engine_valdora_fabrica_01",
+      "released": false,
+      "gates": [
+        {
+          "number": 1,
+          "key": "historical_functional",
+          "name": "Historische und funktionale Plausibilität",
+          "status": "open",
+          "basis": "Als Kandidat für die späte Republik entworfen; technische Funktion ersetzt keine historische Detailprüfung.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_authoring"
+          ],
+          "remaining": "Historische und vollständige funktionsbezogene Abnahme für 58 v. Chr. fehlt."
+        },
+        {
+          "number": 2,
+          "key": "reference_images",
+          "name": "Referenzbildqualität",
+          "status": "partial",
+          "basis": "Neutrale Gebäudereferenzen tatsächlich gerendert; vollständige Referenzbild-Qualitätsfreigabe fehlt.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production"
+          ],
+          "remaining": "Gesonderter Vergleich mit freigegebenen Qualitätsreferenzen und vollständige Bildabnahme."
+        },
+        {
+          "number": 3,
+          "key": "geometry",
+          "name": "Geometrie",
+          "status": "pass",
+          "basis": "Tatsächlich 63302 Dreiecke und 80 Meshes; Export-/Import-Geometrieprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_valdora_fabrica_01",
+            "binary_valdora_fabrica_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 4,
+          "key": "scale",
+          "name": "Maßstab",
+          "status": "pass",
+          "basis": "Autorierung in Metern bei Einheitenskalierung 1; tatsächliche Import-Bounds und räumliche Lage sind im Bericht gemessen.",
+          "evidence": [
+            "fabrica_authoring",
+            "engine_valdora_fabrica_01",
+            "binary_valdora_fabrica_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 5,
+          "key": "material_quality",
+          "name": "Materialqualität",
+          "status": "partial",
+          "basis": "Eingebettete prozedurale PBR-Materialien sind vorhanden; Materialrealismus und vollständige AAA-Qualität sind nicht freigegeben.",
+          "evidence": [
+            "fabrica_build",
+            "engine_valdora_fabrica_01"
+          ],
+          "remaining": "Visuelle Materialabnahme einschließlich Faserrichtungen, Wiederholungen, Alterung und Nahansichten."
+        },
+        {
+          "number": 6,
+          "key": "uv",
+          "name": "UV-Prüfung",
+          "status": "pass",
+          "basis": "Tatsächliche TEXCOORD_0-Daten und endliche Tangenten geprüft. Metrisch wiederholende UVs; kein behaupteter eindeutiger High-/Low-Bake-Atlas.",
+          "evidence": [
+            "fabrica_build",
+            "engine_valdora_fabrica_01",
+            "binary_valdora_fabrica_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 7,
+          "key": "normals_tangents",
+          "name": "Normalen und Tangenten",
+          "status": "pass",
+          "basis": "NORMAL und TANGENT auf allen tatsächlichen Primitiven vorhanden; Blender- und Importprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_valdora_fabrica_01",
+            "binary_valdora_fabrica_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 8,
+          "key": "pbr_channels",
+          "name": "PBR-Kanalprüfung",
+          "status": "pass",
+          "basis": "Base Color, Tangent-Normal und ORM eingebettet; AO/Roughness/Metallic-Zuordnung und Materialressourcen tatsächlich geprüft. Keine Material-AAA-Freigabe daraus abgeleitet.",
+          "evidence": [
+            "fabrica_build",
+            "engine_valdora_fabrica_01",
+            "binary_valdora_fabrica_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 9,
+          "key": "pivot_sockets",
+          "name": "Pivot und Sockets",
+          "status": "pass",
+          "basis": "Bodenreferenz, getrennte Baugruppen und tatsächlich exportierte Arbeitsanker vorhanden; acht Werkzeug-Griffrahmen unabhängig geprüft.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production",
+            "binary_valdora_fabrica_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 10,
+          "key": "glb_export",
+          "name": "GLB-Export",
+          "status": "pass",
+          "basis": "Tatsächlicher selbstständiger GLB mit eingebetteten Ressourcen und SHA-256 geprüft; keine Renderdatei als Modell ausgegeben.",
+          "evidence": [
+            "binary_valdora_fabrica_01",
+            "engine_valdora_fabrica_01",
+            "fabrica_build"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 11,
+          "key": "lod",
+          "name": "LOD-Prüfung",
+          "status": "open",
+          "basis": "Für diesen tatsächlich ausgelieferten Hash ist keine freigegebene LOD-Kette nachgewiesen.",
+          "evidence": [
+            "binary_valdora_fabrica_01",
+            "fabrica_build"
+          ],
+          "remaining": "Silhouette, Material-/Socketerhalt, Umschaltung und Zielgerätebudget pro LOD prüfen."
+        },
+        {
+          "number": 12,
+          "key": "rigging",
+          "name": "Rigging, falls relevant",
+          "status": "n_a",
+          "basis": "Kein humanoides oder quadrupedes Skinning/Skelett in diesem Lieferobjekt. Gelenkobjekte und Morphanimation des Blasebalgs werden separat unter Deformation bewertet.",
+          "evidence": [
+            "binary_valdora_fabrica_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 13,
+          "key": "deformation",
+          "name": "Deformation",
+          "status": "partial",
+          "basis": "Enthaltene Blasebalg-Baugruppen wurden im Quellstand tatsächlich verformt; der eigene animierte Einzel-GLB ist separat geprüft. Der Hauptgebäude-GLB enthält keinen abgespielten Animationsclip.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production",
+            "binary_valdora_fabrica_01"
+          ],
+          "remaining": "Beweglichen Baugruppenexport im beabsichtigten Gebäude-/Interaktionspfad zusammenführen und dort prüfen."
+        },
+        {
+          "number": 14,
+          "key": "collision",
+          "name": "Kollision",
+          "status": "pass",
+          "basis": "Tatsächliche Dreieckskollisionen aller importierten Meshes; normale CharacterCore-Wege und Wand-Negativkontrolle bestanden. Keine optimierte Android-Kollisionskostenfreigabe.",
+          "evidence": [
+            "engine_valdora_fabrica_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 15,
+          "key": "godot_import",
+          "name": "Godot-Import",
+          "status": "pass",
+          "basis": "Tatsächlicher Import in Godot 4.7.2 für genau diesen GLB-Hash bestanden; zugehöriger Engine-Gate umfasst 548 Checks.",
+          "evidence": [
+            "engine_valdora_fabrica_01",
+            "binary_valdora_fabrica_01"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 16,
+          "key": "engine_render",
+          "name": "Tatsächlicher Engine-Render",
+          "status": "open",
+          "basis": "Für diesen exakten GLB-Hash liegt hier nur der echte Headless-Import vor. Blenderbilder und ein älterer CI-Gebäudehash ersetzen den tatsächlichen Engine-Render nicht.",
+          "evidence": [
+            "engine_valdora_fabrica_01",
+            "binary_valdora_fabrica_01"
+          ],
+          "remaining": "Sichtbaren Engine-/Shader-Render auf exakt diesem Asset samt passender Shaderrevision nachweisen."
+        },
+        {
+          "number": 17,
+          "key": "gameplay",
+          "name": "Gameplay-Anbindung",
+          "status": "open",
+          "basis": "Isolierte technische Prüfszene; keine vollständige produktive WorldModel-/Inventar-/Smart-Object-/Kampfanbindung für dieses Lieferobjekt nachgewiesen.",
+          "evidence": [
+            "engine_valdora_fabrica_01"
+          ],
+          "remaining": "An vorhandene Autoritäten anbinden und tatsächliche Spielinteraktion einschließlich Abbruch/Speichern/Laden prüfen."
+        },
+        {
+          "number": 18,
+          "key": "android",
+          "name": "Android-Laufzeitprüfung",
+          "status": "open",
+          "basis": "Keine reale Android-Geräteprüfung dieses Lieferobjekts vorhanden; feste Engine-Testschritte sind keine FPS- oder Temperaturmessung.",
+          "evidence": [
+            "engine_valdora_fabrica_01"
+          ],
+          "remaining": "Auf Zielgeräten Renderprofile, Laufzeit, Speicher und thermisches Verhalten tatsächlich messen."
+        },
+        {
+          "number": 19,
+          "key": "visual_acceptance",
+          "name": "Visuelle Abnahme",
+          "status": "partial",
+          "basis": "Lead-Integrator sah die tatsächlichen r5b-Detailbilder; nur Werkbank-Faserrichtung und enge Hot-work-Kamera konkret geschlossen. Allgemeine AAA-Sichtfreigabe bleibt offen.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production"
+          ],
+          "remaining": "Vollständige visuelle Abnahme des gesamten Assets, seiner Materialien und Zielgerätewirkung."
+        },
+        {
+          "number": 20,
+          "key": "release",
+          "name": "Freigabe",
+          "status": "open",
+          "basis": "Produktionskandidat mit getrennten Nachweisen; keine Gesamtfreigabe für historische Startwelt oder Android-Auslieferung.",
+          "evidence": [
+            "fabrica_build",
+            "engine_valdora_fabrica_01"
+          ],
+          "remaining": "Alle anwendbaren offenen/teilweisen Gates abschließen und nachvollziehbar freigeben."
+        }
+      ],
+      "status_counts": {
+        "open": 6,
+        "partial": 4,
+        "pass": 9,
+        "n_a": 1
+      },
+      "download_url": "https://drive.google.com/file/d/1qYp52xMC2yrFQWBv6O_ttCZl8zCMnDxt/view",
+      "download_scope": "individual_glb"
+    },
+    "fabrica01_cross_peen_hammer": {
+      "asset_id": "fabrica01_cross_peen_hammer",
+      "name": "Schmiedehammer",
+      "kind": "rigid_tool",
+      "artifact": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_cross_peen_hammer.glb",
+      "sha256": "b1f742bc8668a97c8a267d7957d226f514403a783c503d5965017b06218c73cc",
+      "bytes": 2948768,
+      "identity": {
+        "source": "nodes[].extras.asset_id",
+        "matched_nodes": [
+          "fabrica01_cross_peen_hammer"
+        ]
+      },
+      "geometry": {
+        "meshes": 1,
+        "primitives": 2,
+        "triangles": 132,
+        "materials": 2
+      },
+      "embedded_images": 6,
+      "skins": 0,
+      "animations": [],
+      "morph_primitives": 0,
+      "canonical_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ],
+      "import_bounds_m": {
+        "position": [
+          -0.174999997019768,
+          -0.169999986886978,
+          -0.0375000014901161
+        ],
+        "size": [
+          0.294999986886978,
+          0.487499982118607,
+          0.0750000029802322
+        ]
+      },
+      "engine_checks": 19,
+      "binary_source": "binary_fabrica01_cross_peen_hammer",
+      "engine_source": "engine_fabrica01_cross_peen_hammer",
+      "released": false,
+      "gates": [
+        {
+          "number": 1,
+          "key": "historical_functional",
+          "name": "Historische und funktionale Plausibilität",
+          "status": "open",
+          "basis": "Als Kandidat für die späte Republik entworfen; technische Funktion ersetzt keine historische Detailprüfung.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_authoring"
+          ],
+          "remaining": "Historische und vollständige funktionsbezogene Abnahme für 58 v. Chr. fehlt."
+        },
+        {
+          "number": 2,
+          "key": "reference_images",
+          "name": "Referenzbildqualität",
+          "status": "partial",
+          "basis": "Tatsächliche neutrale Familien-/Werkstattbilder existieren; keine vollständige isolierte Mehransichten-Abnahme dieses Einzelobjekts.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production"
+          ],
+          "remaining": "Gesonderter Vergleich mit freigegebenen Qualitätsreferenzen und vollständige Bildabnahme."
+        },
+        {
+          "number": 3,
+          "key": "geometry",
+          "name": "Geometrie",
+          "status": "pass",
+          "basis": "Tatsächlich 132 Dreiecke und 1 Meshes; Export-/Import-Geometrieprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cross_peen_hammer",
+            "binary_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 4,
+          "key": "scale",
+          "name": "Maßstab",
+          "status": "pass",
+          "basis": "Autorierung in Metern bei Einheitenskalierung 1; tatsächliche Import-Bounds und räumliche Lage sind im Bericht gemessen.",
+          "evidence": [
+            "fabrica_authoring",
+            "engine_fabrica01_cross_peen_hammer",
+            "binary_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 5,
+          "key": "material_quality",
+          "name": "Materialqualität",
+          "status": "partial",
+          "basis": "Eingebettete prozedurale PBR-Materialien sind vorhanden; Materialrealismus und vollständige AAA-Qualität sind nicht freigegeben.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": "Visuelle Materialabnahme einschließlich Faserrichtungen, Wiederholungen, Alterung und Nahansichten."
+        },
+        {
+          "number": 6,
+          "key": "uv",
+          "name": "UV-Prüfung",
+          "status": "pass",
+          "basis": "Tatsächliche TEXCOORD_0-Daten und endliche Tangenten geprüft. Metrisch wiederholende UVs; kein behaupteter eindeutiger High-/Low-Bake-Atlas.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cross_peen_hammer",
+            "binary_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 7,
+          "key": "normals_tangents",
+          "name": "Normalen und Tangenten",
+          "status": "pass",
+          "basis": "NORMAL und TANGENT auf allen tatsächlichen Primitiven vorhanden; Blender- und Importprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cross_peen_hammer",
+            "binary_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 8,
+          "key": "pbr_channels",
+          "name": "PBR-Kanalprüfung",
+          "status": "pass",
+          "basis": "Base Color, Tangent-Normal und ORM eingebettet; AO/Roughness/Metallic-Zuordnung und Materialressourcen tatsächlich geprüft. Keine Material-AAA-Freigabe daraus abgeleitet.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cross_peen_hammer",
+            "binary_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 9,
+          "key": "pivot_sockets",
+          "name": "Pivot und Sockets",
+          "status": "pass",
+          "basis": "Eigenständiger lokaler Griffrahmen mit tatsächlichem SOCKET_RIGHT_HAND, SOCKET_HIP und Handle_Grip; Übereinstimmung und unveränderte Rückplatzierung geprüft.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production",
+            "binary_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 10,
+          "key": "glb_export",
+          "name": "GLB-Export",
+          "status": "pass",
+          "basis": "Tatsächlicher selbstständiger GLB mit eingebetteten Ressourcen und SHA-256 geprüft; keine Renderdatei als Modell ausgegeben.",
+          "evidence": [
+            "binary_fabrica01_cross_peen_hammer",
+            "engine_fabrica01_cross_peen_hammer",
+            "fabrica_build"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 11,
+          "key": "lod",
+          "name": "LOD-Prüfung",
+          "status": "open",
+          "basis": "Für diesen tatsächlich ausgelieferten Hash ist keine freigegebene LOD-Kette nachgewiesen.",
+          "evidence": [
+            "binary_fabrica01_cross_peen_hammer",
+            "fabrica_build"
+          ],
+          "remaining": "Silhouette, Material-/Socketerhalt, Umschaltung und Zielgerätebudget pro LOD prüfen."
+        },
+        {
+          "number": 12,
+          "key": "rigging",
+          "name": "Rigging, falls relevant",
+          "status": "n_a",
+          "basis": "Kein humanoides oder quadrupedes Skinning/Skelett in diesem Lieferobjekt. Gelenkobjekte und Morphanimation des Blasebalgs werden separat unter Deformation bewertet.",
+          "evidence": [
+            "binary_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 13,
+          "key": "deformation",
+          "name": "Deformation",
+          "status": "n_a",
+          "basis": "Gelieferte Variante ist starre Geometrie ohne Haut-/Morphdeformation. Eine spätere Figurinteraktion gehört nicht zu diesem statischen Deformationsgate.",
+          "evidence": [
+            "binary_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 14,
+          "key": "collision",
+          "name": "Kollision",
+          "status": "partial",
+          "basis": "Eigenständiger Generic-Gate erzeugte echte Meshkollisionen. Dies ist kein geprüfter geführter Werkzeugkontakt und kein autoritativer Waffen-Sweep.",
+          "evidence": [
+            "engine_fabrica01_cross_peen_hammer",
+            "individual_gates"
+          ],
+          "remaining": "Nutzungsbezogene Kontakte/Sweeps über die bestehenden Spielautoritäten prüfen."
+        },
+        {
+          "number": 15,
+          "key": "godot_import",
+          "name": "Godot-Import",
+          "status": "pass",
+          "basis": "Tatsächlicher Import in Godot 4.7.2 für genau diesen GLB-Hash bestanden; zugehöriger Engine-Gate umfasst 19 Checks.",
+          "evidence": [
+            "engine_fabrica01_cross_peen_hammer",
+            "binary_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 16,
+          "key": "engine_render",
+          "name": "Tatsächlicher Engine-Render",
+          "status": "open",
+          "basis": "Für diesen exakten GLB-Hash liegt hier nur der echte Headless-Import vor. Blenderbilder und ein älterer CI-Gebäudehash ersetzen den tatsächlichen Engine-Render nicht.",
+          "evidence": [
+            "engine_fabrica01_cross_peen_hammer",
+            "binary_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": "Sichtbaren Engine-/Shader-Render auf exakt diesem Asset samt passender Shaderrevision nachweisen."
+        },
+        {
+          "number": 17,
+          "key": "gameplay",
+          "name": "Gameplay-Anbindung",
+          "status": "open",
+          "basis": "Isolierte technische Prüfszene; keine vollständige produktive WorldModel-/Inventar-/Smart-Object-/Kampfanbindung für dieses Lieferobjekt nachgewiesen.",
+          "evidence": [
+            "engine_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": "An vorhandene Autoritäten anbinden und tatsächliche Spielinteraktion einschließlich Abbruch/Speichern/Laden prüfen."
+        },
+        {
+          "number": 18,
+          "key": "android",
+          "name": "Android-Laufzeitprüfung",
+          "status": "open",
+          "basis": "Keine reale Android-Geräteprüfung dieses Lieferobjekts vorhanden; feste Engine-Testschritte sind keine FPS- oder Temperaturmessung.",
+          "evidence": [
+            "engine_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": "Auf Zielgeräten Renderprofile, Laufzeit, Speicher und thermisches Verhalten tatsächlich messen."
+        },
+        {
+          "number": 19,
+          "key": "visual_acceptance",
+          "name": "Visuelle Abnahme",
+          "status": "open",
+          "basis": "Keine eigenständige vollständige visuelle Abnahme dieses Einzelobjekts dokumentiert; technische Checks und Familienbilder genügen dafür nicht.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": "Separater visueller Review einschließlich tatsächlicher Handhabungsnähe."
+        },
+        {
+          "number": 20,
+          "key": "release",
+          "name": "Freigabe",
+          "status": "open",
+          "basis": "Produktionskandidat mit getrennten Nachweisen; keine Gesamtfreigabe für historische Startwelt oder Android-Auslieferung.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cross_peen_hammer"
+          ],
+          "remaining": "Alle anwendbaren offenen/teilweisen Gates abschließen und nachvollziehbar freigeben."
+        }
+      ],
+      "status_counts": {
+        "open": 7,
+        "partial": 3,
+        "pass": 8,
+        "n_a": 2
+      },
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "fabrica01_wooden_mallet": {
+      "asset_id": "fabrica01_wooden_mallet",
+      "name": "Holzschlägel",
+      "kind": "rigid_tool",
+      "artifact": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_wooden_mallet.glb",
+      "sha256": "e10b41a521fce117274c99e9a1f66c578fa5713906ed7680949ced3b7e6487a7",
+      "bytes": 2357324,
+      "identity": {
+        "source": "nodes[].extras.asset_id",
+        "matched_nodes": [
+          "fabrica01_wooden_mallet"
+        ]
+      },
+      "geometry": {
+        "meshes": 1,
+        "primitives": 1,
+        "triangles": 88,
+        "materials": 1
+      },
+      "embedded_images": 3,
+      "skins": 0,
+      "animations": [],
+      "morph_primitives": 0,
+      "canonical_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ],
+      "import_bounds_m": {
+        "position": [
+          -0.119999997317791,
+          -0.169999986886978,
+          -0.0375000014901161
+        ],
+        "size": [
+          0.239999994635582,
+          0.487499982118607,
+          0.0750000029802322
+        ]
+      },
+      "engine_checks": 14,
+      "binary_source": "binary_fabrica01_wooden_mallet",
+      "engine_source": "engine_fabrica01_wooden_mallet",
+      "released": false,
+      "gates": [
+        {
+          "number": 1,
+          "key": "historical_functional",
+          "name": "Historische und funktionale Plausibilität",
+          "status": "open",
+          "basis": "Als Kandidat für die späte Republik entworfen; technische Funktion ersetzt keine historische Detailprüfung.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_authoring"
+          ],
+          "remaining": "Historische und vollständige funktionsbezogene Abnahme für 58 v. Chr. fehlt."
+        },
+        {
+          "number": 2,
+          "key": "reference_images",
+          "name": "Referenzbildqualität",
+          "status": "partial",
+          "basis": "Tatsächliche neutrale Familien-/Werkstattbilder existieren; keine vollständige isolierte Mehransichten-Abnahme dieses Einzelobjekts.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production"
+          ],
+          "remaining": "Gesonderter Vergleich mit freigegebenen Qualitätsreferenzen und vollständige Bildabnahme."
+        },
+        {
+          "number": 3,
+          "key": "geometry",
+          "name": "Geometrie",
+          "status": "pass",
+          "basis": "Tatsächlich 88 Dreiecke und 1 Meshes; Export-/Import-Geometrieprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_wooden_mallet",
+            "binary_fabrica01_wooden_mallet"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 4,
+          "key": "scale",
+          "name": "Maßstab",
+          "status": "pass",
+          "basis": "Autorierung in Metern bei Einheitenskalierung 1; tatsächliche Import-Bounds und räumliche Lage sind im Bericht gemessen.",
+          "evidence": [
+            "fabrica_authoring",
+            "engine_fabrica01_wooden_mallet",
+            "binary_fabrica01_wooden_mallet"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 5,
+          "key": "material_quality",
+          "name": "Materialqualität",
+          "status": "partial",
+          "basis": "Eingebettete prozedurale PBR-Materialien sind vorhanden; Materialrealismus und vollständige AAA-Qualität sind nicht freigegeben.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_wooden_mallet"
+          ],
+          "remaining": "Visuelle Materialabnahme einschließlich Faserrichtungen, Wiederholungen, Alterung und Nahansichten."
+        },
+        {
+          "number": 6,
+          "key": "uv",
+          "name": "UV-Prüfung",
+          "status": "pass",
+          "basis": "Tatsächliche TEXCOORD_0-Daten und endliche Tangenten geprüft. Metrisch wiederholende UVs; kein behaupteter eindeutiger High-/Low-Bake-Atlas.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_wooden_mallet",
+            "binary_fabrica01_wooden_mallet"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 7,
+          "key": "normals_tangents",
+          "name": "Normalen und Tangenten",
+          "status": "pass",
+          "basis": "NORMAL und TANGENT auf allen tatsächlichen Primitiven vorhanden; Blender- und Importprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_wooden_mallet",
+            "binary_fabrica01_wooden_mallet"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 8,
+          "key": "pbr_channels",
+          "name": "PBR-Kanalprüfung",
+          "status": "pass",
+          "basis": "Base Color, Tangent-Normal und ORM eingebettet; AO/Roughness/Metallic-Zuordnung und Materialressourcen tatsächlich geprüft. Keine Material-AAA-Freigabe daraus abgeleitet.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_wooden_mallet",
+            "binary_fabrica01_wooden_mallet"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 9,
+          "key": "pivot_sockets",
+          "name": "Pivot und Sockets",
+          "status": "pass",
+          "basis": "Eigenständiger lokaler Griffrahmen mit tatsächlichem SOCKET_RIGHT_HAND, SOCKET_HIP und Handle_Grip; Übereinstimmung und unveränderte Rückplatzierung geprüft.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production",
+            "binary_fabrica01_wooden_mallet"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 10,
+          "key": "glb_export",
+          "name": "GLB-Export",
+          "status": "pass",
+          "basis": "Tatsächlicher selbstständiger GLB mit eingebetteten Ressourcen und SHA-256 geprüft; keine Renderdatei als Modell ausgegeben.",
+          "evidence": [
+            "binary_fabrica01_wooden_mallet",
+            "engine_fabrica01_wooden_mallet",
+            "fabrica_build"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 11,
+          "key": "lod",
+          "name": "LOD-Prüfung",
+          "status": "open",
+          "basis": "Für diesen tatsächlich ausgelieferten Hash ist keine freigegebene LOD-Kette nachgewiesen.",
+          "evidence": [
+            "binary_fabrica01_wooden_mallet",
+            "fabrica_build"
+          ],
+          "remaining": "Silhouette, Material-/Socketerhalt, Umschaltung und Zielgerätebudget pro LOD prüfen."
+        },
+        {
+          "number": 12,
+          "key": "rigging",
+          "name": "Rigging, falls relevant",
+          "status": "n_a",
+          "basis": "Kein humanoides oder quadrupedes Skinning/Skelett in diesem Lieferobjekt. Gelenkobjekte und Morphanimation des Blasebalgs werden separat unter Deformation bewertet.",
+          "evidence": [
+            "binary_fabrica01_wooden_mallet"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 13,
+          "key": "deformation",
+          "name": "Deformation",
+          "status": "n_a",
+          "basis": "Gelieferte Variante ist starre Geometrie ohne Haut-/Morphdeformation. Eine spätere Figurinteraktion gehört nicht zu diesem statischen Deformationsgate.",
+          "evidence": [
+            "binary_fabrica01_wooden_mallet"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 14,
+          "key": "collision",
+          "name": "Kollision",
+          "status": "partial",
+          "basis": "Eigenständiger Generic-Gate erzeugte echte Meshkollisionen. Dies ist kein geprüfter geführter Werkzeugkontakt und kein autoritativer Waffen-Sweep.",
+          "evidence": [
+            "engine_fabrica01_wooden_mallet",
+            "individual_gates"
+          ],
+          "remaining": "Nutzungsbezogene Kontakte/Sweeps über die bestehenden Spielautoritäten prüfen."
+        },
+        {
+          "number": 15,
+          "key": "godot_import",
+          "name": "Godot-Import",
+          "status": "pass",
+          "basis": "Tatsächlicher Import in Godot 4.7.2 für genau diesen GLB-Hash bestanden; zugehöriger Engine-Gate umfasst 14 Checks.",
+          "evidence": [
+            "engine_fabrica01_wooden_mallet",
+            "binary_fabrica01_wooden_mallet"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 16,
+          "key": "engine_render",
+          "name": "Tatsächlicher Engine-Render",
+          "status": "open",
+          "basis": "Für diesen exakten GLB-Hash liegt hier nur der echte Headless-Import vor. Blenderbilder und ein älterer CI-Gebäudehash ersetzen den tatsächlichen Engine-Render nicht.",
+          "evidence": [
+            "engine_fabrica01_wooden_mallet",
+            "binary_fabrica01_wooden_mallet"
+          ],
+          "remaining": "Sichtbaren Engine-/Shader-Render auf exakt diesem Asset samt passender Shaderrevision nachweisen."
+        },
+        {
+          "number": 17,
+          "key": "gameplay",
+          "name": "Gameplay-Anbindung",
+          "status": "open",
+          "basis": "Isolierte technische Prüfszene; keine vollständige produktive WorldModel-/Inventar-/Smart-Object-/Kampfanbindung für dieses Lieferobjekt nachgewiesen.",
+          "evidence": [
+            "engine_fabrica01_wooden_mallet"
+          ],
+          "remaining": "An vorhandene Autoritäten anbinden und tatsächliche Spielinteraktion einschließlich Abbruch/Speichern/Laden prüfen."
+        },
+        {
+          "number": 18,
+          "key": "android",
+          "name": "Android-Laufzeitprüfung",
+          "status": "open",
+          "basis": "Keine reale Android-Geräteprüfung dieses Lieferobjekts vorhanden; feste Engine-Testschritte sind keine FPS- oder Temperaturmessung.",
+          "evidence": [
+            "engine_fabrica01_wooden_mallet"
+          ],
+          "remaining": "Auf Zielgeräten Renderprofile, Laufzeit, Speicher und thermisches Verhalten tatsächlich messen."
+        },
+        {
+          "number": 19,
+          "key": "visual_acceptance",
+          "name": "Visuelle Abnahme",
+          "status": "open",
+          "basis": "Keine eigenständige vollständige visuelle Abnahme dieses Einzelobjekts dokumentiert; technische Checks und Familienbilder genügen dafür nicht.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_wooden_mallet"
+          ],
+          "remaining": "Separater visueller Review einschließlich tatsächlicher Handhabungsnähe."
+        },
+        {
+          "number": 20,
+          "key": "release",
+          "name": "Freigabe",
+          "status": "open",
+          "basis": "Produktionskandidat mit getrennten Nachweisen; keine Gesamtfreigabe für historische Startwelt oder Android-Auslieferung.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_wooden_mallet"
+          ],
+          "remaining": "Alle anwendbaren offenen/teilweisen Gates abschließen und nachvollziehbar freigeben."
+        }
+      ],
+      "status_counts": {
+        "open": 7,
+        "partial": 3,
+        "pass": 8,
+        "n_a": 2
+      },
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "fabrica01_long_tongs": {
+      "asset_id": "fabrica01_long_tongs",
+      "name": "Lange Schmiedezange",
+      "kind": "rigid_tool",
+      "artifact": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_long_tongs.glb",
+      "sha256": "c62c340caf0d66c19fb9c57cec0c333616ffa8aeeb4a616012f1757d53d94216",
+      "bytes": 624240,
+      "identity": {
+        "source": "nodes[].extras.asset_id",
+        "matched_nodes": [
+          "fabrica01_long_tongs"
+        ]
+      },
+      "geometry": {
+        "meshes": 3,
+        "primitives": 3,
+        "triangles": 308,
+        "materials": 1
+      },
+      "embedded_images": 3,
+      "skins": 0,
+      "animations": [],
+      "morph_primitives": 0,
+      "canonical_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ],
+      "import_bounds_m": {
+        "position": [
+          -0.0579673834145069,
+          -0.190384566783905,
+          -0.0185000002384186
+        ],
+        "size": [
+          0.115934766829014,
+          0.56273752450943,
+          0.0370000004768372
+        ]
+      },
+      "engine_checks": 22,
+      "binary_source": "binary_fabrica01_long_tongs",
+      "engine_source": "engine_fabrica01_long_tongs",
+      "released": false,
+      "gates": [
+        {
+          "number": 1,
+          "key": "historical_functional",
+          "name": "Historische und funktionale Plausibilität",
+          "status": "open",
+          "basis": "Als Kandidat für die späte Republik entworfen; technische Funktion ersetzt keine historische Detailprüfung.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_authoring"
+          ],
+          "remaining": "Historische und vollständige funktionsbezogene Abnahme für 58 v. Chr. fehlt."
+        },
+        {
+          "number": 2,
+          "key": "reference_images",
+          "name": "Referenzbildqualität",
+          "status": "partial",
+          "basis": "Tatsächliche neutrale Familien-/Werkstattbilder existieren; keine vollständige isolierte Mehransichten-Abnahme dieses Einzelobjekts.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production"
+          ],
+          "remaining": "Gesonderter Vergleich mit freigegebenen Qualitätsreferenzen und vollständige Bildabnahme."
+        },
+        {
+          "number": 3,
+          "key": "geometry",
+          "name": "Geometrie",
+          "status": "pass",
+          "basis": "Tatsächlich 308 Dreiecke und 3 Meshes; Export-/Import-Geometrieprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_long_tongs",
+            "binary_fabrica01_long_tongs"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 4,
+          "key": "scale",
+          "name": "Maßstab",
+          "status": "pass",
+          "basis": "Autorierung in Metern bei Einheitenskalierung 1; tatsächliche Import-Bounds und räumliche Lage sind im Bericht gemessen.",
+          "evidence": [
+            "fabrica_authoring",
+            "engine_fabrica01_long_tongs",
+            "binary_fabrica01_long_tongs"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 5,
+          "key": "material_quality",
+          "name": "Materialqualität",
+          "status": "partial",
+          "basis": "Eingebettete prozedurale PBR-Materialien sind vorhanden; Materialrealismus und vollständige AAA-Qualität sind nicht freigegeben.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_long_tongs"
+          ],
+          "remaining": "Visuelle Materialabnahme einschließlich Faserrichtungen, Wiederholungen, Alterung und Nahansichten."
+        },
+        {
+          "number": 6,
+          "key": "uv",
+          "name": "UV-Prüfung",
+          "status": "pass",
+          "basis": "Tatsächliche TEXCOORD_0-Daten und endliche Tangenten geprüft. Metrisch wiederholende UVs; kein behaupteter eindeutiger High-/Low-Bake-Atlas.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_long_tongs",
+            "binary_fabrica01_long_tongs"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 7,
+          "key": "normals_tangents",
+          "name": "Normalen und Tangenten",
+          "status": "pass",
+          "basis": "NORMAL und TANGENT auf allen tatsächlichen Primitiven vorhanden; Blender- und Importprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_long_tongs",
+            "binary_fabrica01_long_tongs"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 8,
+          "key": "pbr_channels",
+          "name": "PBR-Kanalprüfung",
+          "status": "pass",
+          "basis": "Base Color, Tangent-Normal und ORM eingebettet; AO/Roughness/Metallic-Zuordnung und Materialressourcen tatsächlich geprüft. Keine Material-AAA-Freigabe daraus abgeleitet.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_long_tongs",
+            "binary_fabrica01_long_tongs"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 9,
+          "key": "pivot_sockets",
+          "name": "Pivot und Sockets",
+          "status": "pass",
+          "basis": "Eigenständiger lokaler Griffrahmen mit tatsächlichem SOCKET_RIGHT_HAND, SOCKET_HIP und Handle_Grip; Übereinstimmung und unveränderte Rückplatzierung geprüft.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production",
+            "binary_fabrica01_long_tongs"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 10,
+          "key": "glb_export",
+          "name": "GLB-Export",
+          "status": "pass",
+          "basis": "Tatsächlicher selbstständiger GLB mit eingebetteten Ressourcen und SHA-256 geprüft; keine Renderdatei als Modell ausgegeben.",
+          "evidence": [
+            "binary_fabrica01_long_tongs",
+            "engine_fabrica01_long_tongs",
+            "fabrica_build"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 11,
+          "key": "lod",
+          "name": "LOD-Prüfung",
+          "status": "open",
+          "basis": "Für diesen tatsächlich ausgelieferten Hash ist keine freigegebene LOD-Kette nachgewiesen.",
+          "evidence": [
+            "binary_fabrica01_long_tongs",
+            "fabrica_build"
+          ],
+          "remaining": "Silhouette, Material-/Socketerhalt, Umschaltung und Zielgerätebudget pro LOD prüfen."
+        },
+        {
+          "number": 12,
+          "key": "rigging",
+          "name": "Rigging, falls relevant",
+          "status": "n_a",
+          "basis": "Kein humanoides oder quadrupedes Skinning/Skelett in diesem Lieferobjekt. Gelenkobjekte und Morphanimation des Blasebalgs werden separat unter Deformation bewertet.",
+          "evidence": [
+            "binary_fabrica01_long_tongs"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 13,
+          "key": "deformation",
+          "name": "Deformation",
+          "status": "n_a",
+          "basis": "Gelieferte Variante ist starre Geometrie ohne Haut-/Morphdeformation. Eine spätere Figurinteraktion gehört nicht zu diesem statischen Deformationsgate.",
+          "evidence": [
+            "binary_fabrica01_long_tongs"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 14,
+          "key": "collision",
+          "name": "Kollision",
+          "status": "partial",
+          "basis": "Eigenständiger Generic-Gate erzeugte echte Meshkollisionen. Dies ist kein geprüfter geführter Werkzeugkontakt und kein autoritativer Waffen-Sweep.",
+          "evidence": [
+            "engine_fabrica01_long_tongs",
+            "individual_gates"
+          ],
+          "remaining": "Nutzungsbezogene Kontakte/Sweeps über die bestehenden Spielautoritäten prüfen."
+        },
+        {
+          "number": 15,
+          "key": "godot_import",
+          "name": "Godot-Import",
+          "status": "pass",
+          "basis": "Tatsächlicher Import in Godot 4.7.2 für genau diesen GLB-Hash bestanden; zugehöriger Engine-Gate umfasst 22 Checks.",
+          "evidence": [
+            "engine_fabrica01_long_tongs",
+            "binary_fabrica01_long_tongs"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 16,
+          "key": "engine_render",
+          "name": "Tatsächlicher Engine-Render",
+          "status": "open",
+          "basis": "Für diesen exakten GLB-Hash liegt hier nur der echte Headless-Import vor. Blenderbilder und ein älterer CI-Gebäudehash ersetzen den tatsächlichen Engine-Render nicht.",
+          "evidence": [
+            "engine_fabrica01_long_tongs",
+            "binary_fabrica01_long_tongs"
+          ],
+          "remaining": "Sichtbaren Engine-/Shader-Render auf exakt diesem Asset samt passender Shaderrevision nachweisen."
+        },
+        {
+          "number": 17,
+          "key": "gameplay",
+          "name": "Gameplay-Anbindung",
+          "status": "open",
+          "basis": "Isolierte technische Prüfszene; keine vollständige produktive WorldModel-/Inventar-/Smart-Object-/Kampfanbindung für dieses Lieferobjekt nachgewiesen.",
+          "evidence": [
+            "engine_fabrica01_long_tongs"
+          ],
+          "remaining": "An vorhandene Autoritäten anbinden und tatsächliche Spielinteraktion einschließlich Abbruch/Speichern/Laden prüfen."
+        },
+        {
+          "number": 18,
+          "key": "android",
+          "name": "Android-Laufzeitprüfung",
+          "status": "open",
+          "basis": "Keine reale Android-Geräteprüfung dieses Lieferobjekts vorhanden; feste Engine-Testschritte sind keine FPS- oder Temperaturmessung.",
+          "evidence": [
+            "engine_fabrica01_long_tongs"
+          ],
+          "remaining": "Auf Zielgeräten Renderprofile, Laufzeit, Speicher und thermisches Verhalten tatsächlich messen."
+        },
+        {
+          "number": 19,
+          "key": "visual_acceptance",
+          "name": "Visuelle Abnahme",
+          "status": "open",
+          "basis": "Keine eigenständige vollständige visuelle Abnahme dieses Einzelobjekts dokumentiert; technische Checks und Familienbilder genügen dafür nicht.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_long_tongs"
+          ],
+          "remaining": "Separater visueller Review einschließlich tatsächlicher Handhabungsnähe."
+        },
+        {
+          "number": 20,
+          "key": "release",
+          "name": "Freigabe",
+          "status": "open",
+          "basis": "Produktionskandidat mit getrennten Nachweisen; keine Gesamtfreigabe für historische Startwelt oder Android-Auslieferung.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_long_tongs"
+          ],
+          "remaining": "Alle anwendbaren offenen/teilweisen Gates abschließen und nachvollziehbar freigeben."
+        }
+      ],
+      "status_counts": {
+        "open": 7,
+        "partial": 3,
+        "pass": 8,
+        "n_a": 2
+      },
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "fabrica01_cold_chisel": {
+      "asset_id": "fabrica01_cold_chisel",
+      "name": "Kaltmeißel",
+      "kind": "rigid_tool",
+      "artifact": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_cold_chisel.glb",
+      "sha256": "980f01655c57f4d8b55b0e94acfd8bbe856db84ed9f8ff91dea3f5abe2c913d2",
+      "bytes": 597600,
+      "identity": {
+        "source": "nodes[].extras.asset_id",
+        "matched_nodes": [
+          "fabrica01_cold_chisel"
+        ]
+      },
+      "geometry": {
+        "meshes": 1,
+        "primitives": 1,
+        "triangles": 88,
+        "materials": 1
+      },
+      "embedded_images": 3,
+      "skins": 0,
+      "animations": [],
+      "morph_primitives": 0,
+      "canonical_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ],
+      "import_bounds_m": {
+        "position": [
+          -0.0240000002086163,
+          -0.0700000077486038,
+          -0.0135000003501773
+        ],
+        "size": [
+          0.0480000004172325,
+          0.342999994754791,
+          0.0270000007003546
+        ]
+      },
+      "engine_checks": 14,
+      "binary_source": "binary_fabrica01_cold_chisel",
+      "engine_source": "engine_fabrica01_cold_chisel",
+      "released": false,
+      "gates": [
+        {
+          "number": 1,
+          "key": "historical_functional",
+          "name": "Historische und funktionale Plausibilität",
+          "status": "open",
+          "basis": "Als Kandidat für die späte Republik entworfen; technische Funktion ersetzt keine historische Detailprüfung.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_authoring"
+          ],
+          "remaining": "Historische und vollständige funktionsbezogene Abnahme für 58 v. Chr. fehlt."
+        },
+        {
+          "number": 2,
+          "key": "reference_images",
+          "name": "Referenzbildqualität",
+          "status": "partial",
+          "basis": "Tatsächliche neutrale Familien-/Werkstattbilder existieren; keine vollständige isolierte Mehransichten-Abnahme dieses Einzelobjekts.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production"
+          ],
+          "remaining": "Gesonderter Vergleich mit freigegebenen Qualitätsreferenzen und vollständige Bildabnahme."
+        },
+        {
+          "number": 3,
+          "key": "geometry",
+          "name": "Geometrie",
+          "status": "pass",
+          "basis": "Tatsächlich 88 Dreiecke und 1 Meshes; Export-/Import-Geometrieprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cold_chisel",
+            "binary_fabrica01_cold_chisel"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 4,
+          "key": "scale",
+          "name": "Maßstab",
+          "status": "pass",
+          "basis": "Autorierung in Metern bei Einheitenskalierung 1; tatsächliche Import-Bounds und räumliche Lage sind im Bericht gemessen.",
+          "evidence": [
+            "fabrica_authoring",
+            "engine_fabrica01_cold_chisel",
+            "binary_fabrica01_cold_chisel"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 5,
+          "key": "material_quality",
+          "name": "Materialqualität",
+          "status": "partial",
+          "basis": "Eingebettete prozedurale PBR-Materialien sind vorhanden; Materialrealismus und vollständige AAA-Qualität sind nicht freigegeben.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cold_chisel"
+          ],
+          "remaining": "Visuelle Materialabnahme einschließlich Faserrichtungen, Wiederholungen, Alterung und Nahansichten."
+        },
+        {
+          "number": 6,
+          "key": "uv",
+          "name": "UV-Prüfung",
+          "status": "pass",
+          "basis": "Tatsächliche TEXCOORD_0-Daten und endliche Tangenten geprüft. Metrisch wiederholende UVs; kein behaupteter eindeutiger High-/Low-Bake-Atlas.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cold_chisel",
+            "binary_fabrica01_cold_chisel"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 7,
+          "key": "normals_tangents",
+          "name": "Normalen und Tangenten",
+          "status": "pass",
+          "basis": "NORMAL und TANGENT auf allen tatsächlichen Primitiven vorhanden; Blender- und Importprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cold_chisel",
+            "binary_fabrica01_cold_chisel"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 8,
+          "key": "pbr_channels",
+          "name": "PBR-Kanalprüfung",
+          "status": "pass",
+          "basis": "Base Color, Tangent-Normal und ORM eingebettet; AO/Roughness/Metallic-Zuordnung und Materialressourcen tatsächlich geprüft. Keine Material-AAA-Freigabe daraus abgeleitet.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cold_chisel",
+            "binary_fabrica01_cold_chisel"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 9,
+          "key": "pivot_sockets",
+          "name": "Pivot und Sockets",
+          "status": "pass",
+          "basis": "Eigenständiger lokaler Griffrahmen mit tatsächlichem SOCKET_RIGHT_HAND, SOCKET_HIP und Handle_Grip; Übereinstimmung und unveränderte Rückplatzierung geprüft.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production",
+            "binary_fabrica01_cold_chisel"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 10,
+          "key": "glb_export",
+          "name": "GLB-Export",
+          "status": "pass",
+          "basis": "Tatsächlicher selbstständiger GLB mit eingebetteten Ressourcen und SHA-256 geprüft; keine Renderdatei als Modell ausgegeben.",
+          "evidence": [
+            "binary_fabrica01_cold_chisel",
+            "engine_fabrica01_cold_chisel",
+            "fabrica_build"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 11,
+          "key": "lod",
+          "name": "LOD-Prüfung",
+          "status": "open",
+          "basis": "Für diesen tatsächlich ausgelieferten Hash ist keine freigegebene LOD-Kette nachgewiesen.",
+          "evidence": [
+            "binary_fabrica01_cold_chisel",
+            "fabrica_build"
+          ],
+          "remaining": "Silhouette, Material-/Socketerhalt, Umschaltung und Zielgerätebudget pro LOD prüfen."
+        },
+        {
+          "number": 12,
+          "key": "rigging",
+          "name": "Rigging, falls relevant",
+          "status": "n_a",
+          "basis": "Kein humanoides oder quadrupedes Skinning/Skelett in diesem Lieferobjekt. Gelenkobjekte und Morphanimation des Blasebalgs werden separat unter Deformation bewertet.",
+          "evidence": [
+            "binary_fabrica01_cold_chisel"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 13,
+          "key": "deformation",
+          "name": "Deformation",
+          "status": "n_a",
+          "basis": "Gelieferte Variante ist starre Geometrie ohne Haut-/Morphdeformation. Eine spätere Figurinteraktion gehört nicht zu diesem statischen Deformationsgate.",
+          "evidence": [
+            "binary_fabrica01_cold_chisel"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 14,
+          "key": "collision",
+          "name": "Kollision",
+          "status": "partial",
+          "basis": "Eigenständiger Generic-Gate erzeugte echte Meshkollisionen. Dies ist kein geprüfter geführter Werkzeugkontakt und kein autoritativer Waffen-Sweep.",
+          "evidence": [
+            "engine_fabrica01_cold_chisel",
+            "individual_gates"
+          ],
+          "remaining": "Nutzungsbezogene Kontakte/Sweeps über die bestehenden Spielautoritäten prüfen."
+        },
+        {
+          "number": 15,
+          "key": "godot_import",
+          "name": "Godot-Import",
+          "status": "pass",
+          "basis": "Tatsächlicher Import in Godot 4.7.2 für genau diesen GLB-Hash bestanden; zugehöriger Engine-Gate umfasst 14 Checks.",
+          "evidence": [
+            "engine_fabrica01_cold_chisel",
+            "binary_fabrica01_cold_chisel"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 16,
+          "key": "engine_render",
+          "name": "Tatsächlicher Engine-Render",
+          "status": "open",
+          "basis": "Für diesen exakten GLB-Hash liegt hier nur der echte Headless-Import vor. Blenderbilder und ein älterer CI-Gebäudehash ersetzen den tatsächlichen Engine-Render nicht.",
+          "evidence": [
+            "engine_fabrica01_cold_chisel",
+            "binary_fabrica01_cold_chisel"
+          ],
+          "remaining": "Sichtbaren Engine-/Shader-Render auf exakt diesem Asset samt passender Shaderrevision nachweisen."
+        },
+        {
+          "number": 17,
+          "key": "gameplay",
+          "name": "Gameplay-Anbindung",
+          "status": "open",
+          "basis": "Isolierte technische Prüfszene; keine vollständige produktive WorldModel-/Inventar-/Smart-Object-/Kampfanbindung für dieses Lieferobjekt nachgewiesen.",
+          "evidence": [
+            "engine_fabrica01_cold_chisel"
+          ],
+          "remaining": "An vorhandene Autoritäten anbinden und tatsächliche Spielinteraktion einschließlich Abbruch/Speichern/Laden prüfen."
+        },
+        {
+          "number": 18,
+          "key": "android",
+          "name": "Android-Laufzeitprüfung",
+          "status": "open",
+          "basis": "Keine reale Android-Geräteprüfung dieses Lieferobjekts vorhanden; feste Engine-Testschritte sind keine FPS- oder Temperaturmessung.",
+          "evidence": [
+            "engine_fabrica01_cold_chisel"
+          ],
+          "remaining": "Auf Zielgeräten Renderprofile, Laufzeit, Speicher und thermisches Verhalten tatsächlich messen."
+        },
+        {
+          "number": 19,
+          "key": "visual_acceptance",
+          "name": "Visuelle Abnahme",
+          "status": "open",
+          "basis": "Keine eigenständige vollständige visuelle Abnahme dieses Einzelobjekts dokumentiert; technische Checks und Familienbilder genügen dafür nicht.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cold_chisel"
+          ],
+          "remaining": "Separater visueller Review einschließlich tatsächlicher Handhabungsnähe."
+        },
+        {
+          "number": 20,
+          "key": "release",
+          "name": "Freigabe",
+          "status": "open",
+          "basis": "Produktionskandidat mit getrennten Nachweisen; keine Gesamtfreigabe für historische Startwelt oder Android-Auslieferung.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_cold_chisel"
+          ],
+          "remaining": "Alle anwendbaren offenen/teilweisen Gates abschließen und nachvollziehbar freigeben."
+        }
+      ],
+      "status_counts": {
+        "open": 7,
+        "partial": 3,
+        "pass": 8,
+        "n_a": 2
+      },
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "fabrica01_round_punch": {
+      "asset_id": "fabrica01_round_punch",
+      "name": "Durchschlag",
+      "kind": "rigid_tool",
+      "artifact": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_round_punch.glb",
+      "sha256": "4b53a7ec7cebd185704d3d560c454607612f93ea529ddf75c643572baa745f15",
+      "bytes": 597600,
+      "identity": {
+        "source": "nodes[].extras.asset_id",
+        "matched_nodes": [
+          "fabrica01_round_punch"
+        ]
+      },
+      "geometry": {
+        "meshes": 1,
+        "primitives": 1,
+        "triangles": 88,
+        "materials": 1
+      },
+      "embedded_images": 3,
+      "skins": 0,
+      "animations": [],
+      "morph_primitives": 0,
+      "canonical_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ],
+      "import_bounds_m": {
+        "position": [
+          -0.0240000002086163,
+          -0.0700000077486038,
+          -0.0135000003501773
+        ],
+        "size": [
+          0.0480000004172325,
+          0.342999994754791,
+          0.0270000007003546
+        ]
+      },
+      "engine_checks": 14,
+      "binary_source": "binary_fabrica01_round_punch",
+      "engine_source": "engine_fabrica01_round_punch",
+      "released": false,
+      "gates": [
+        {
+          "number": 1,
+          "key": "historical_functional",
+          "name": "Historische und funktionale Plausibilität",
+          "status": "open",
+          "basis": "Als Kandidat für die späte Republik entworfen; technische Funktion ersetzt keine historische Detailprüfung.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_authoring"
+          ],
+          "remaining": "Historische und vollständige funktionsbezogene Abnahme für 58 v. Chr. fehlt."
+        },
+        {
+          "number": 2,
+          "key": "reference_images",
+          "name": "Referenzbildqualität",
+          "status": "partial",
+          "basis": "Tatsächliche neutrale Familien-/Werkstattbilder existieren; keine vollständige isolierte Mehransichten-Abnahme dieses Einzelobjekts.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production"
+          ],
+          "remaining": "Gesonderter Vergleich mit freigegebenen Qualitätsreferenzen und vollständige Bildabnahme."
+        },
+        {
+          "number": 3,
+          "key": "geometry",
+          "name": "Geometrie",
+          "status": "pass",
+          "basis": "Tatsächlich 88 Dreiecke und 1 Meshes; Export-/Import-Geometrieprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_round_punch",
+            "binary_fabrica01_round_punch"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 4,
+          "key": "scale",
+          "name": "Maßstab",
+          "status": "pass",
+          "basis": "Autorierung in Metern bei Einheitenskalierung 1; tatsächliche Import-Bounds und räumliche Lage sind im Bericht gemessen.",
+          "evidence": [
+            "fabrica_authoring",
+            "engine_fabrica01_round_punch",
+            "binary_fabrica01_round_punch"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 5,
+          "key": "material_quality",
+          "name": "Materialqualität",
+          "status": "partial",
+          "basis": "Eingebettete prozedurale PBR-Materialien sind vorhanden; Materialrealismus und vollständige AAA-Qualität sind nicht freigegeben.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_round_punch"
+          ],
+          "remaining": "Visuelle Materialabnahme einschließlich Faserrichtungen, Wiederholungen, Alterung und Nahansichten."
+        },
+        {
+          "number": 6,
+          "key": "uv",
+          "name": "UV-Prüfung",
+          "status": "pass",
+          "basis": "Tatsächliche TEXCOORD_0-Daten und endliche Tangenten geprüft. Metrisch wiederholende UVs; kein behaupteter eindeutiger High-/Low-Bake-Atlas.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_round_punch",
+            "binary_fabrica01_round_punch"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 7,
+          "key": "normals_tangents",
+          "name": "Normalen und Tangenten",
+          "status": "pass",
+          "basis": "NORMAL und TANGENT auf allen tatsächlichen Primitiven vorhanden; Blender- und Importprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_round_punch",
+            "binary_fabrica01_round_punch"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 8,
+          "key": "pbr_channels",
+          "name": "PBR-Kanalprüfung",
+          "status": "pass",
+          "basis": "Base Color, Tangent-Normal und ORM eingebettet; AO/Roughness/Metallic-Zuordnung und Materialressourcen tatsächlich geprüft. Keine Material-AAA-Freigabe daraus abgeleitet.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_round_punch",
+            "binary_fabrica01_round_punch"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 9,
+          "key": "pivot_sockets",
+          "name": "Pivot und Sockets",
+          "status": "pass",
+          "basis": "Eigenständiger lokaler Griffrahmen mit tatsächlichem SOCKET_RIGHT_HAND, SOCKET_HIP und Handle_Grip; Übereinstimmung und unveränderte Rückplatzierung geprüft.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production",
+            "binary_fabrica01_round_punch"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 10,
+          "key": "glb_export",
+          "name": "GLB-Export",
+          "status": "pass",
+          "basis": "Tatsächlicher selbstständiger GLB mit eingebetteten Ressourcen und SHA-256 geprüft; keine Renderdatei als Modell ausgegeben.",
+          "evidence": [
+            "binary_fabrica01_round_punch",
+            "engine_fabrica01_round_punch",
+            "fabrica_build"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 11,
+          "key": "lod",
+          "name": "LOD-Prüfung",
+          "status": "open",
+          "basis": "Für diesen tatsächlich ausgelieferten Hash ist keine freigegebene LOD-Kette nachgewiesen.",
+          "evidence": [
+            "binary_fabrica01_round_punch",
+            "fabrica_build"
+          ],
+          "remaining": "Silhouette, Material-/Socketerhalt, Umschaltung und Zielgerätebudget pro LOD prüfen."
+        },
+        {
+          "number": 12,
+          "key": "rigging",
+          "name": "Rigging, falls relevant",
+          "status": "n_a",
+          "basis": "Kein humanoides oder quadrupedes Skinning/Skelett in diesem Lieferobjekt. Gelenkobjekte und Morphanimation des Blasebalgs werden separat unter Deformation bewertet.",
+          "evidence": [
+            "binary_fabrica01_round_punch"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 13,
+          "key": "deformation",
+          "name": "Deformation",
+          "status": "n_a",
+          "basis": "Gelieferte Variante ist starre Geometrie ohne Haut-/Morphdeformation. Eine spätere Figurinteraktion gehört nicht zu diesem statischen Deformationsgate.",
+          "evidence": [
+            "binary_fabrica01_round_punch"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 14,
+          "key": "collision",
+          "name": "Kollision",
+          "status": "partial",
+          "basis": "Eigenständiger Generic-Gate erzeugte echte Meshkollisionen. Dies ist kein geprüfter geführter Werkzeugkontakt und kein autoritativer Waffen-Sweep.",
+          "evidence": [
+            "engine_fabrica01_round_punch",
+            "individual_gates"
+          ],
+          "remaining": "Nutzungsbezogene Kontakte/Sweeps über die bestehenden Spielautoritäten prüfen."
+        },
+        {
+          "number": 15,
+          "key": "godot_import",
+          "name": "Godot-Import",
+          "status": "pass",
+          "basis": "Tatsächlicher Import in Godot 4.7.2 für genau diesen GLB-Hash bestanden; zugehöriger Engine-Gate umfasst 14 Checks.",
+          "evidence": [
+            "engine_fabrica01_round_punch",
+            "binary_fabrica01_round_punch"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 16,
+          "key": "engine_render",
+          "name": "Tatsächlicher Engine-Render",
+          "status": "open",
+          "basis": "Für diesen exakten GLB-Hash liegt hier nur der echte Headless-Import vor. Blenderbilder und ein älterer CI-Gebäudehash ersetzen den tatsächlichen Engine-Render nicht.",
+          "evidence": [
+            "engine_fabrica01_round_punch",
+            "binary_fabrica01_round_punch"
+          ],
+          "remaining": "Sichtbaren Engine-/Shader-Render auf exakt diesem Asset samt passender Shaderrevision nachweisen."
+        },
+        {
+          "number": 17,
+          "key": "gameplay",
+          "name": "Gameplay-Anbindung",
+          "status": "open",
+          "basis": "Isolierte technische Prüfszene; keine vollständige produktive WorldModel-/Inventar-/Smart-Object-/Kampfanbindung für dieses Lieferobjekt nachgewiesen.",
+          "evidence": [
+            "engine_fabrica01_round_punch"
+          ],
+          "remaining": "An vorhandene Autoritäten anbinden und tatsächliche Spielinteraktion einschließlich Abbruch/Speichern/Laden prüfen."
+        },
+        {
+          "number": 18,
+          "key": "android",
+          "name": "Android-Laufzeitprüfung",
+          "status": "open",
+          "basis": "Keine reale Android-Geräteprüfung dieses Lieferobjekts vorhanden; feste Engine-Testschritte sind keine FPS- oder Temperaturmessung.",
+          "evidence": [
+            "engine_fabrica01_round_punch"
+          ],
+          "remaining": "Auf Zielgeräten Renderprofile, Laufzeit, Speicher und thermisches Verhalten tatsächlich messen."
+        },
+        {
+          "number": 19,
+          "key": "visual_acceptance",
+          "name": "Visuelle Abnahme",
+          "status": "open",
+          "basis": "Keine eigenständige vollständige visuelle Abnahme dieses Einzelobjekts dokumentiert; technische Checks und Familienbilder genügen dafür nicht.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_round_punch"
+          ],
+          "remaining": "Separater visueller Review einschließlich tatsächlicher Handhabungsnähe."
+        },
+        {
+          "number": 20,
+          "key": "release",
+          "name": "Freigabe",
+          "status": "open",
+          "basis": "Produktionskandidat mit getrennten Nachweisen; keine Gesamtfreigabe für historische Startwelt oder Android-Auslieferung.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_round_punch"
+          ],
+          "remaining": "Alle anwendbaren offenen/teilweisen Gates abschließen und nachvollziehbar freigeben."
+        }
+      ],
+      "status_counts": {
+        "open": 7,
+        "partial": 3,
+        "pass": 8,
+        "n_a": 2
+      },
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "fabrica01_iron_file": {
+      "asset_id": "fabrica01_iron_file",
+      "name": "Feile",
+      "kind": "rigid_tool",
+      "artifact": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_iron_file.glb",
+      "sha256": "c1635e4f4ff82af8c90781b817a94f271bcef00e53a5b53bd640d3076b1434c3",
+      "bytes": 3026692,
+      "identity": {
+        "source": "nodes[].extras.asset_id",
+        "matched_nodes": [
+          "fabrica01_iron_file"
+        ]
+      },
+      "geometry": {
+        "meshes": 1,
+        "primitives": 2,
+        "triangles": 836,
+        "materials": 2
+      },
+      "embedded_images": 6,
+      "skins": 0,
+      "animations": [],
+      "morph_primitives": 0,
+      "canonical_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ],
+      "import_bounds_m": {
+        "position": [
+          -0.0199999995529652,
+          -0.129999995231628,
+          -0.0199999995529652
+        ],
+        "size": [
+          0.0399999991059303,
+          0.46000000834465,
+          0.0399999991059303
+        ]
+      },
+      "engine_checks": 19,
+      "binary_source": "binary_fabrica01_iron_file",
+      "engine_source": "engine_fabrica01_iron_file",
+      "released": false,
+      "gates": [
+        {
+          "number": 1,
+          "key": "historical_functional",
+          "name": "Historische und funktionale Plausibilität",
+          "status": "open",
+          "basis": "Als Kandidat für die späte Republik entworfen; technische Funktion ersetzt keine historische Detailprüfung.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_authoring"
+          ],
+          "remaining": "Historische und vollständige funktionsbezogene Abnahme für 58 v. Chr. fehlt."
+        },
+        {
+          "number": 2,
+          "key": "reference_images",
+          "name": "Referenzbildqualität",
+          "status": "partial",
+          "basis": "Tatsächliche neutrale Familien-/Werkstattbilder existieren; keine vollständige isolierte Mehransichten-Abnahme dieses Einzelobjekts.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production"
+          ],
+          "remaining": "Gesonderter Vergleich mit freigegebenen Qualitätsreferenzen und vollständige Bildabnahme."
+        },
+        {
+          "number": 3,
+          "key": "geometry",
+          "name": "Geometrie",
+          "status": "pass",
+          "basis": "Tatsächlich 836 Dreiecke und 1 Meshes; Export-/Import-Geometrieprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_iron_file",
+            "binary_fabrica01_iron_file"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 4,
+          "key": "scale",
+          "name": "Maßstab",
+          "status": "pass",
+          "basis": "Autorierung in Metern bei Einheitenskalierung 1; tatsächliche Import-Bounds und räumliche Lage sind im Bericht gemessen.",
+          "evidence": [
+            "fabrica_authoring",
+            "engine_fabrica01_iron_file",
+            "binary_fabrica01_iron_file"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 5,
+          "key": "material_quality",
+          "name": "Materialqualität",
+          "status": "partial",
+          "basis": "Eingebettete prozedurale PBR-Materialien sind vorhanden; Materialrealismus und vollständige AAA-Qualität sind nicht freigegeben.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_iron_file"
+          ],
+          "remaining": "Visuelle Materialabnahme einschließlich Faserrichtungen, Wiederholungen, Alterung und Nahansichten."
+        },
+        {
+          "number": 6,
+          "key": "uv",
+          "name": "UV-Prüfung",
+          "status": "pass",
+          "basis": "Tatsächliche TEXCOORD_0-Daten und endliche Tangenten geprüft. Metrisch wiederholende UVs; kein behaupteter eindeutiger High-/Low-Bake-Atlas.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_iron_file",
+            "binary_fabrica01_iron_file"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 7,
+          "key": "normals_tangents",
+          "name": "Normalen und Tangenten",
+          "status": "pass",
+          "basis": "NORMAL und TANGENT auf allen tatsächlichen Primitiven vorhanden; Blender- und Importprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_iron_file",
+            "binary_fabrica01_iron_file"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 8,
+          "key": "pbr_channels",
+          "name": "PBR-Kanalprüfung",
+          "status": "pass",
+          "basis": "Base Color, Tangent-Normal und ORM eingebettet; AO/Roughness/Metallic-Zuordnung und Materialressourcen tatsächlich geprüft. Keine Material-AAA-Freigabe daraus abgeleitet.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_iron_file",
+            "binary_fabrica01_iron_file"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 9,
+          "key": "pivot_sockets",
+          "name": "Pivot und Sockets",
+          "status": "pass",
+          "basis": "Eigenständiger lokaler Griffrahmen mit tatsächlichem SOCKET_RIGHT_HAND, SOCKET_HIP und Handle_Grip; Übereinstimmung und unveränderte Rückplatzierung geprüft.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production",
+            "binary_fabrica01_iron_file"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 10,
+          "key": "glb_export",
+          "name": "GLB-Export",
+          "status": "pass",
+          "basis": "Tatsächlicher selbstständiger GLB mit eingebetteten Ressourcen und SHA-256 geprüft; keine Renderdatei als Modell ausgegeben.",
+          "evidence": [
+            "binary_fabrica01_iron_file",
+            "engine_fabrica01_iron_file",
+            "fabrica_build"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 11,
+          "key": "lod",
+          "name": "LOD-Prüfung",
+          "status": "open",
+          "basis": "Für diesen tatsächlich ausgelieferten Hash ist keine freigegebene LOD-Kette nachgewiesen.",
+          "evidence": [
+            "binary_fabrica01_iron_file",
+            "fabrica_build"
+          ],
+          "remaining": "Silhouette, Material-/Socketerhalt, Umschaltung und Zielgerätebudget pro LOD prüfen."
+        },
+        {
+          "number": 12,
+          "key": "rigging",
+          "name": "Rigging, falls relevant",
+          "status": "n_a",
+          "basis": "Kein humanoides oder quadrupedes Skinning/Skelett in diesem Lieferobjekt. Gelenkobjekte und Morphanimation des Blasebalgs werden separat unter Deformation bewertet.",
+          "evidence": [
+            "binary_fabrica01_iron_file"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 13,
+          "key": "deformation",
+          "name": "Deformation",
+          "status": "n_a",
+          "basis": "Gelieferte Variante ist starre Geometrie ohne Haut-/Morphdeformation. Eine spätere Figurinteraktion gehört nicht zu diesem statischen Deformationsgate.",
+          "evidence": [
+            "binary_fabrica01_iron_file"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 14,
+          "key": "collision",
+          "name": "Kollision",
+          "status": "partial",
+          "basis": "Eigenständiger Generic-Gate erzeugte echte Meshkollisionen. Dies ist kein geprüfter geführter Werkzeugkontakt und kein autoritativer Waffen-Sweep.",
+          "evidence": [
+            "engine_fabrica01_iron_file",
+            "individual_gates"
+          ],
+          "remaining": "Nutzungsbezogene Kontakte/Sweeps über die bestehenden Spielautoritäten prüfen."
+        },
+        {
+          "number": 15,
+          "key": "godot_import",
+          "name": "Godot-Import",
+          "status": "pass",
+          "basis": "Tatsächlicher Import in Godot 4.7.2 für genau diesen GLB-Hash bestanden; zugehöriger Engine-Gate umfasst 19 Checks.",
+          "evidence": [
+            "engine_fabrica01_iron_file",
+            "binary_fabrica01_iron_file"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 16,
+          "key": "engine_render",
+          "name": "Tatsächlicher Engine-Render",
+          "status": "open",
+          "basis": "Für diesen exakten GLB-Hash liegt hier nur der echte Headless-Import vor. Blenderbilder und ein älterer CI-Gebäudehash ersetzen den tatsächlichen Engine-Render nicht.",
+          "evidence": [
+            "engine_fabrica01_iron_file",
+            "binary_fabrica01_iron_file"
+          ],
+          "remaining": "Sichtbaren Engine-/Shader-Render auf exakt diesem Asset samt passender Shaderrevision nachweisen."
+        },
+        {
+          "number": 17,
+          "key": "gameplay",
+          "name": "Gameplay-Anbindung",
+          "status": "open",
+          "basis": "Isolierte technische Prüfszene; keine vollständige produktive WorldModel-/Inventar-/Smart-Object-/Kampfanbindung für dieses Lieferobjekt nachgewiesen.",
+          "evidence": [
+            "engine_fabrica01_iron_file"
+          ],
+          "remaining": "An vorhandene Autoritäten anbinden und tatsächliche Spielinteraktion einschließlich Abbruch/Speichern/Laden prüfen."
+        },
+        {
+          "number": 18,
+          "key": "android",
+          "name": "Android-Laufzeitprüfung",
+          "status": "open",
+          "basis": "Keine reale Android-Geräteprüfung dieses Lieferobjekts vorhanden; feste Engine-Testschritte sind keine FPS- oder Temperaturmessung.",
+          "evidence": [
+            "engine_fabrica01_iron_file"
+          ],
+          "remaining": "Auf Zielgeräten Renderprofile, Laufzeit, Speicher und thermisches Verhalten tatsächlich messen."
+        },
+        {
+          "number": 19,
+          "key": "visual_acceptance",
+          "name": "Visuelle Abnahme",
+          "status": "open",
+          "basis": "Keine eigenständige vollständige visuelle Abnahme dieses Einzelobjekts dokumentiert; technische Checks und Familienbilder genügen dafür nicht.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_iron_file"
+          ],
+          "remaining": "Separater visueller Review einschließlich tatsächlicher Handhabungsnähe."
+        },
+        {
+          "number": 20,
+          "key": "release",
+          "name": "Freigabe",
+          "status": "open",
+          "basis": "Produktionskandidat mit getrennten Nachweisen; keine Gesamtfreigabe für historische Startwelt oder Android-Auslieferung.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_iron_file"
+          ],
+          "remaining": "Alle anwendbaren offenen/teilweisen Gates abschließen und nachvollziehbar freigeben."
+        }
+      ],
+      "status_counts": {
+        "open": 7,
+        "partial": 3,
+        "pass": 8,
+        "n_a": 2
+      },
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "fabrica01_hearth_poker": {
+      "asset_id": "fabrica01_hearth_poker",
+      "name": "Schürhaken",
+      "kind": "rigid_tool",
+      "artifact": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_hearth_poker.glb",
+      "sha256": "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e",
+      "bytes": 2948748,
+      "identity": {
+        "source": "nodes[].extras.asset_id",
+        "matched_nodes": [
+          "fabrica01_hearth_poker"
+        ]
+      },
+      "geometry": {
+        "meshes": 1,
+        "primitives": 2,
+        "triangles": 132,
+        "materials": 2
+      },
+      "embedded_images": 6,
+      "skins": 0,
+      "animations": [],
+      "morph_primitives": 0,
+      "canonical_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ],
+      "import_bounds_m": {
+        "position": [
+          -0.017000000923872,
+          -0.140000000596046,
+          -0.017000000923872
+        ],
+        "size": [
+          0.0850180685520172,
+          0.884664297103882,
+          0.034000001847744
+        ]
+      },
+      "engine_checks": 19,
+      "binary_source": "binary_fabrica01_hearth_poker",
+      "engine_source": "engine_fabrica01_hearth_poker",
+      "released": false,
+      "gates": [
+        {
+          "number": 1,
+          "key": "historical_functional",
+          "name": "Historische und funktionale Plausibilität",
+          "status": "open",
+          "basis": "Als Kandidat für die späte Republik entworfen; technische Funktion ersetzt keine historische Detailprüfung.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_authoring"
+          ],
+          "remaining": "Historische und vollständige funktionsbezogene Abnahme für 58 v. Chr. fehlt."
+        },
+        {
+          "number": 2,
+          "key": "reference_images",
+          "name": "Referenzbildqualität",
+          "status": "partial",
+          "basis": "Tatsächliche neutrale Familien-/Werkstattbilder existieren; keine vollständige isolierte Mehransichten-Abnahme dieses Einzelobjekts.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production"
+          ],
+          "remaining": "Gesonderter Vergleich mit freigegebenen Qualitätsreferenzen und vollständige Bildabnahme."
+        },
+        {
+          "number": 3,
+          "key": "geometry",
+          "name": "Geometrie",
+          "status": "pass",
+          "basis": "Tatsächlich 132 Dreiecke und 1 Meshes; Export-/Import-Geometrieprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_hearth_poker",
+            "binary_fabrica01_hearth_poker"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 4,
+          "key": "scale",
+          "name": "Maßstab",
+          "status": "pass",
+          "basis": "Autorierung in Metern bei Einheitenskalierung 1; tatsächliche Import-Bounds und räumliche Lage sind im Bericht gemessen.",
+          "evidence": [
+            "fabrica_authoring",
+            "engine_fabrica01_hearth_poker",
+            "binary_fabrica01_hearth_poker"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 5,
+          "key": "material_quality",
+          "name": "Materialqualität",
+          "status": "partial",
+          "basis": "Eingebettete prozedurale PBR-Materialien sind vorhanden; Materialrealismus und vollständige AAA-Qualität sind nicht freigegeben.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_hearth_poker"
+          ],
+          "remaining": "Visuelle Materialabnahme einschließlich Faserrichtungen, Wiederholungen, Alterung und Nahansichten."
+        },
+        {
+          "number": 6,
+          "key": "uv",
+          "name": "UV-Prüfung",
+          "status": "pass",
+          "basis": "Tatsächliche TEXCOORD_0-Daten und endliche Tangenten geprüft. Metrisch wiederholende UVs; kein behaupteter eindeutiger High-/Low-Bake-Atlas.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_hearth_poker",
+            "binary_fabrica01_hearth_poker"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 7,
+          "key": "normals_tangents",
+          "name": "Normalen und Tangenten",
+          "status": "pass",
+          "basis": "NORMAL und TANGENT auf allen tatsächlichen Primitiven vorhanden; Blender- und Importprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_hearth_poker",
+            "binary_fabrica01_hearth_poker"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 8,
+          "key": "pbr_channels",
+          "name": "PBR-Kanalprüfung",
+          "status": "pass",
+          "basis": "Base Color, Tangent-Normal und ORM eingebettet; AO/Roughness/Metallic-Zuordnung und Materialressourcen tatsächlich geprüft. Keine Material-AAA-Freigabe daraus abgeleitet.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_hearth_poker",
+            "binary_fabrica01_hearth_poker"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 9,
+          "key": "pivot_sockets",
+          "name": "Pivot und Sockets",
+          "status": "pass",
+          "basis": "Eigenständiger lokaler Griffrahmen mit tatsächlichem SOCKET_RIGHT_HAND, SOCKET_HIP und Handle_Grip; Übereinstimmung und unveränderte Rückplatzierung geprüft.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production",
+            "binary_fabrica01_hearth_poker"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 10,
+          "key": "glb_export",
+          "name": "GLB-Export",
+          "status": "pass",
+          "basis": "Tatsächlicher selbstständiger GLB mit eingebetteten Ressourcen und SHA-256 geprüft; keine Renderdatei als Modell ausgegeben.",
+          "evidence": [
+            "binary_fabrica01_hearth_poker",
+            "engine_fabrica01_hearth_poker",
+            "fabrica_build"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 11,
+          "key": "lod",
+          "name": "LOD-Prüfung",
+          "status": "open",
+          "basis": "Für diesen tatsächlich ausgelieferten Hash ist keine freigegebene LOD-Kette nachgewiesen.",
+          "evidence": [
+            "binary_fabrica01_hearth_poker",
+            "fabrica_build"
+          ],
+          "remaining": "Silhouette, Material-/Socketerhalt, Umschaltung und Zielgerätebudget pro LOD prüfen."
+        },
+        {
+          "number": 12,
+          "key": "rigging",
+          "name": "Rigging, falls relevant",
+          "status": "n_a",
+          "basis": "Kein humanoides oder quadrupedes Skinning/Skelett in diesem Lieferobjekt. Gelenkobjekte und Morphanimation des Blasebalgs werden separat unter Deformation bewertet.",
+          "evidence": [
+            "binary_fabrica01_hearth_poker"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 13,
+          "key": "deformation",
+          "name": "Deformation",
+          "status": "n_a",
+          "basis": "Gelieferte Variante ist starre Geometrie ohne Haut-/Morphdeformation. Eine spätere Figurinteraktion gehört nicht zu diesem statischen Deformationsgate.",
+          "evidence": [
+            "binary_fabrica01_hearth_poker"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 14,
+          "key": "collision",
+          "name": "Kollision",
+          "status": "partial",
+          "basis": "Eigenständiger Generic-Gate erzeugte echte Meshkollisionen. Dies ist kein geprüfter geführter Werkzeugkontakt und kein autoritativer Waffen-Sweep.",
+          "evidence": [
+            "engine_fabrica01_hearth_poker",
+            "individual_gates"
+          ],
+          "remaining": "Nutzungsbezogene Kontakte/Sweeps über die bestehenden Spielautoritäten prüfen."
+        },
+        {
+          "number": 15,
+          "key": "godot_import",
+          "name": "Godot-Import",
+          "status": "pass",
+          "basis": "Tatsächlicher Import in Godot 4.7.2 für genau diesen GLB-Hash bestanden; zugehöriger Engine-Gate umfasst 19 Checks.",
+          "evidence": [
+            "engine_fabrica01_hearth_poker",
+            "binary_fabrica01_hearth_poker"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 16,
+          "key": "engine_render",
+          "name": "Tatsächlicher Engine-Render",
+          "status": "open",
+          "basis": "Für diesen exakten GLB-Hash liegt hier nur der echte Headless-Import vor. Blenderbilder und ein älterer CI-Gebäudehash ersetzen den tatsächlichen Engine-Render nicht.",
+          "evidence": [
+            "engine_fabrica01_hearth_poker",
+            "binary_fabrica01_hearth_poker"
+          ],
+          "remaining": "Sichtbaren Engine-/Shader-Render auf exakt diesem Asset samt passender Shaderrevision nachweisen."
+        },
+        {
+          "number": 17,
+          "key": "gameplay",
+          "name": "Gameplay-Anbindung",
+          "status": "open",
+          "basis": "Isolierte technische Prüfszene; keine vollständige produktive WorldModel-/Inventar-/Smart-Object-/Kampfanbindung für dieses Lieferobjekt nachgewiesen.",
+          "evidence": [
+            "engine_fabrica01_hearth_poker"
+          ],
+          "remaining": "An vorhandene Autoritäten anbinden und tatsächliche Spielinteraktion einschließlich Abbruch/Speichern/Laden prüfen."
+        },
+        {
+          "number": 18,
+          "key": "android",
+          "name": "Android-Laufzeitprüfung",
+          "status": "open",
+          "basis": "Keine reale Android-Geräteprüfung dieses Lieferobjekts vorhanden; feste Engine-Testschritte sind keine FPS- oder Temperaturmessung.",
+          "evidence": [
+            "engine_fabrica01_hearth_poker"
+          ],
+          "remaining": "Auf Zielgeräten Renderprofile, Laufzeit, Speicher und thermisches Verhalten tatsächlich messen."
+        },
+        {
+          "number": 19,
+          "key": "visual_acceptance",
+          "name": "Visuelle Abnahme",
+          "status": "open",
+          "basis": "Keine eigenständige vollständige visuelle Abnahme dieses Einzelobjekts dokumentiert; technische Checks und Familienbilder genügen dafür nicht.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_hearth_poker"
+          ],
+          "remaining": "Separater visueller Review einschließlich tatsächlicher Handhabungsnähe."
+        },
+        {
+          "number": 20,
+          "key": "release",
+          "name": "Freigabe",
+          "status": "open",
+          "basis": "Produktionskandidat mit getrennten Nachweisen; keine Gesamtfreigabe für historische Startwelt oder Android-Auslieferung.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_hearth_poker"
+          ],
+          "remaining": "Alle anwendbaren offenen/teilweisen Gates abschließen und nachvollziehbar freigeben."
+        }
+      ],
+      "status_counts": {
+        "open": 7,
+        "partial": 3,
+        "pass": 8,
+        "n_a": 2
+      },
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "fabrica01_work_knife": {
+      "asset_id": "fabrica01_work_knife",
+      "name": "Arbeitsmesser",
+      "kind": "rigid_tool",
+      "artifact": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_work_knife.glb",
+      "sha256": "7da8ae76ee5eff4ade66fcce2c1c51de44338853ff1a4415e0487b1e346ba211",
+      "bytes": 2940204,
+      "identity": {
+        "source": "nodes[].extras.asset_id",
+        "matched_nodes": [
+          "fabrica01_work_knife"
+        ]
+      },
+      "geometry": {
+        "meshes": 1,
+        "primitives": 2,
+        "triangles": 56,
+        "materials": 2
+      },
+      "embedded_images": 6,
+      "skins": 0,
+      "animations": [],
+      "morph_primitives": 0,
+      "canonical_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ],
+      "import_bounds_m": {
+        "position": [
+          -0.0219999998807907,
+          -0.0900000035762787,
+          -0.0135000003501773
+        ],
+        "size": [
+          0.0439999997615814,
+          0.390000015497208,
+          0.0270000007003546
+        ]
+      },
+      "engine_checks": 19,
+      "binary_source": "binary_fabrica01_work_knife",
+      "engine_source": "engine_fabrica01_work_knife",
+      "released": false,
+      "gates": [
+        {
+          "number": 1,
+          "key": "historical_functional",
+          "name": "Historische und funktionale Plausibilität",
+          "status": "open",
+          "basis": "Als Kandidat für die späte Republik entworfen; technische Funktion ersetzt keine historische Detailprüfung.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_authoring"
+          ],
+          "remaining": "Historische und vollständige funktionsbezogene Abnahme für 58 v. Chr. fehlt."
+        },
+        {
+          "number": 2,
+          "key": "reference_images",
+          "name": "Referenzbildqualität",
+          "status": "partial",
+          "basis": "Tatsächliche neutrale Familien-/Werkstattbilder existieren; keine vollständige isolierte Mehransichten-Abnahme dieses Einzelobjekts.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production"
+          ],
+          "remaining": "Gesonderter Vergleich mit freigegebenen Qualitätsreferenzen und vollständige Bildabnahme."
+        },
+        {
+          "number": 3,
+          "key": "geometry",
+          "name": "Geometrie",
+          "status": "pass",
+          "basis": "Tatsächlich 56 Dreiecke und 1 Meshes; Export-/Import-Geometrieprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_work_knife",
+            "binary_fabrica01_work_knife"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 4,
+          "key": "scale",
+          "name": "Maßstab",
+          "status": "pass",
+          "basis": "Autorierung in Metern bei Einheitenskalierung 1; tatsächliche Import-Bounds und räumliche Lage sind im Bericht gemessen.",
+          "evidence": [
+            "fabrica_authoring",
+            "engine_fabrica01_work_knife",
+            "binary_fabrica01_work_knife"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 5,
+          "key": "material_quality",
+          "name": "Materialqualität",
+          "status": "partial",
+          "basis": "Eingebettete prozedurale PBR-Materialien sind vorhanden; Materialrealismus und vollständige AAA-Qualität sind nicht freigegeben.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_work_knife"
+          ],
+          "remaining": "Visuelle Materialabnahme einschließlich Faserrichtungen, Wiederholungen, Alterung und Nahansichten."
+        },
+        {
+          "number": 6,
+          "key": "uv",
+          "name": "UV-Prüfung",
+          "status": "pass",
+          "basis": "Tatsächliche TEXCOORD_0-Daten und endliche Tangenten geprüft. Metrisch wiederholende UVs; kein behaupteter eindeutiger High-/Low-Bake-Atlas.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_work_knife",
+            "binary_fabrica01_work_knife"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 7,
+          "key": "normals_tangents",
+          "name": "Normalen und Tangenten",
+          "status": "pass",
+          "basis": "NORMAL und TANGENT auf allen tatsächlichen Primitiven vorhanden; Blender- und Importprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_work_knife",
+            "binary_fabrica01_work_knife"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 8,
+          "key": "pbr_channels",
+          "name": "PBR-Kanalprüfung",
+          "status": "pass",
+          "basis": "Base Color, Tangent-Normal und ORM eingebettet; AO/Roughness/Metallic-Zuordnung und Materialressourcen tatsächlich geprüft. Keine Material-AAA-Freigabe daraus abgeleitet.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_work_knife",
+            "binary_fabrica01_work_knife"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 9,
+          "key": "pivot_sockets",
+          "name": "Pivot und Sockets",
+          "status": "pass",
+          "basis": "Eigenständiger lokaler Griffrahmen mit tatsächlichem SOCKET_RIGHT_HAND, SOCKET_HIP und Handle_Grip; Übereinstimmung und unveränderte Rückplatzierung geprüft.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production",
+            "binary_fabrica01_work_knife"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 10,
+          "key": "glb_export",
+          "name": "GLB-Export",
+          "status": "pass",
+          "basis": "Tatsächlicher selbstständiger GLB mit eingebetteten Ressourcen und SHA-256 geprüft; keine Renderdatei als Modell ausgegeben.",
+          "evidence": [
+            "binary_fabrica01_work_knife",
+            "engine_fabrica01_work_knife",
+            "fabrica_build"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 11,
+          "key": "lod",
+          "name": "LOD-Prüfung",
+          "status": "open",
+          "basis": "Für diesen tatsächlich ausgelieferten Hash ist keine freigegebene LOD-Kette nachgewiesen.",
+          "evidence": [
+            "binary_fabrica01_work_knife",
+            "fabrica_build"
+          ],
+          "remaining": "Silhouette, Material-/Socketerhalt, Umschaltung und Zielgerätebudget pro LOD prüfen."
+        },
+        {
+          "number": 12,
+          "key": "rigging",
+          "name": "Rigging, falls relevant",
+          "status": "n_a",
+          "basis": "Kein humanoides oder quadrupedes Skinning/Skelett in diesem Lieferobjekt. Gelenkobjekte und Morphanimation des Blasebalgs werden separat unter Deformation bewertet.",
+          "evidence": [
+            "binary_fabrica01_work_knife"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 13,
+          "key": "deformation",
+          "name": "Deformation",
+          "status": "n_a",
+          "basis": "Gelieferte Variante ist starre Geometrie ohne Haut-/Morphdeformation. Eine spätere Figurinteraktion gehört nicht zu diesem statischen Deformationsgate.",
+          "evidence": [
+            "binary_fabrica01_work_knife"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 14,
+          "key": "collision",
+          "name": "Kollision",
+          "status": "partial",
+          "basis": "Eigenständiger Generic-Gate erzeugte echte Meshkollisionen. Dies ist kein geprüfter geführter Werkzeugkontakt und kein autoritativer Waffen-Sweep.",
+          "evidence": [
+            "engine_fabrica01_work_knife",
+            "individual_gates"
+          ],
+          "remaining": "Nutzungsbezogene Kontakte/Sweeps über die bestehenden Spielautoritäten prüfen."
+        },
+        {
+          "number": 15,
+          "key": "godot_import",
+          "name": "Godot-Import",
+          "status": "pass",
+          "basis": "Tatsächlicher Import in Godot 4.7.2 für genau diesen GLB-Hash bestanden; zugehöriger Engine-Gate umfasst 19 Checks.",
+          "evidence": [
+            "engine_fabrica01_work_knife",
+            "binary_fabrica01_work_knife"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 16,
+          "key": "engine_render",
+          "name": "Tatsächlicher Engine-Render",
+          "status": "open",
+          "basis": "Für diesen exakten GLB-Hash liegt hier nur der echte Headless-Import vor. Blenderbilder und ein älterer CI-Gebäudehash ersetzen den tatsächlichen Engine-Render nicht.",
+          "evidence": [
+            "engine_fabrica01_work_knife",
+            "binary_fabrica01_work_knife"
+          ],
+          "remaining": "Sichtbaren Engine-/Shader-Render auf exakt diesem Asset samt passender Shaderrevision nachweisen."
+        },
+        {
+          "number": 17,
+          "key": "gameplay",
+          "name": "Gameplay-Anbindung",
+          "status": "open",
+          "basis": "Isolierte technische Prüfszene; keine vollständige produktive WorldModel-/Inventar-/Smart-Object-/Kampfanbindung für dieses Lieferobjekt nachgewiesen.",
+          "evidence": [
+            "engine_fabrica01_work_knife"
+          ],
+          "remaining": "An vorhandene Autoritäten anbinden und tatsächliche Spielinteraktion einschließlich Abbruch/Speichern/Laden prüfen."
+        },
+        {
+          "number": 18,
+          "key": "android",
+          "name": "Android-Laufzeitprüfung",
+          "status": "open",
+          "basis": "Keine reale Android-Geräteprüfung dieses Lieferobjekts vorhanden; feste Engine-Testschritte sind keine FPS- oder Temperaturmessung.",
+          "evidence": [
+            "engine_fabrica01_work_knife"
+          ],
+          "remaining": "Auf Zielgeräten Renderprofile, Laufzeit, Speicher und thermisches Verhalten tatsächlich messen."
+        },
+        {
+          "number": 19,
+          "key": "visual_acceptance",
+          "name": "Visuelle Abnahme",
+          "status": "open",
+          "basis": "Keine eigenständige vollständige visuelle Abnahme dieses Einzelobjekts dokumentiert; technische Checks und Familienbilder genügen dafür nicht.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_work_knife"
+          ],
+          "remaining": "Separater visueller Review einschließlich tatsächlicher Handhabungsnähe."
+        },
+        {
+          "number": 20,
+          "key": "release",
+          "name": "Freigabe",
+          "status": "open",
+          "basis": "Produktionskandidat mit getrennten Nachweisen; keine Gesamtfreigabe für historische Startwelt oder Android-Auslieferung.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_work_knife"
+          ],
+          "remaining": "Alle anwendbaren offenen/teilweisen Gates abschließen und nachvollziehbar freigeben."
+        }
+      ],
+      "status_counts": {
+        "open": 7,
+        "partial": 3,
+        "pass": 8,
+        "n_a": 2
+      },
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    },
+    "fabrica01_double_bellows": {
+      "asset_id": "fabrica01_double_bellows",
+      "name": "Doppelblasebalg",
+      "kind": "morph_mechanism",
+      "artifact": "artifacts/fabrica01_r5b/reusable_assets/fabrica01_double_bellows.glb",
+      "sha256": "ae8dda56a94c5e9ec758fa3fba5c8e579af31dace5e5199edc992ca60e73558d",
+      "bytes": 4302336,
+      "identity": {
+        "source": "nodes[].extras.asset_id",
+        "matched_nodes": [
+          "fabrica01_bellows"
+        ]
+      },
+      "geometry": {
+        "meshes": 8,
+        "primitives": 8,
+        "triangles": 744,
+        "materials": 3
+      },
+      "embedded_images": 9,
+      "skins": 0,
+      "animations": [
+        "Fabrica01_Bellows_Pump"
+      ],
+      "morph_primitives": 2,
+      "canonical_markers": [
+        "Handle_Grip",
+        "Secondary_Grip"
+      ],
+      "import_bounds_m": {
+        "position": [
+          -0.553788602352142,
+          0.0400000214576721,
+          -0.780684292316437
+        ],
+        "size": [
+          1.10757720470428,
+          1.17516088485718,
+          1.64916372299194
+        ]
+      },
+      "engine_checks": 48,
+      "binary_source": "binary_fabrica01_double_bellows",
+      "engine_source": "engine_fabrica01_double_bellows",
+      "released": false,
+      "gates": [
+        {
+          "number": 1,
+          "key": "historical_functional",
+          "name": "Historische und funktionale Plausibilität",
+          "status": "open",
+          "basis": "Als Kandidat für die späte Republik entworfen; technische Funktion ersetzt keine historische Detailprüfung.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_authoring"
+          ],
+          "remaining": "Historische und vollständige funktionsbezogene Abnahme für 58 v. Chr. fehlt."
+        },
+        {
+          "number": 2,
+          "key": "reference_images",
+          "name": "Referenzbildqualität",
+          "status": "partial",
+          "basis": "Tatsächliche neutrale Familien-/Werkstattbilder existieren; keine vollständige isolierte Mehransichten-Abnahme dieses Einzelobjekts.",
+          "evidence": [
+            "fabrica_build",
+            "fabrica_production"
+          ],
+          "remaining": "Gesonderter Vergleich mit freigegebenen Qualitätsreferenzen und vollständige Bildabnahme."
+        },
+        {
+          "number": 3,
+          "key": "geometry",
+          "name": "Geometrie",
+          "status": "pass",
+          "basis": "Tatsächlich 744 Dreiecke und 8 Meshes; Export-/Import-Geometrieprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_double_bellows",
+            "binary_fabrica01_double_bellows"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 4,
+          "key": "scale",
+          "name": "Maßstab",
+          "status": "pass",
+          "basis": "Autorierung in Metern bei Einheitenskalierung 1; tatsächliche Import-Bounds und räumliche Lage sind im Bericht gemessen.",
+          "evidence": [
+            "fabrica_authoring",
+            "engine_fabrica01_double_bellows",
+            "binary_fabrica01_double_bellows"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 5,
+          "key": "material_quality",
+          "name": "Materialqualität",
+          "status": "partial",
+          "basis": "Eingebettete prozedurale PBR-Materialien sind vorhanden; Materialrealismus und vollständige AAA-Qualität sind nicht freigegeben.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_double_bellows"
+          ],
+          "remaining": "Visuelle Materialabnahme einschließlich Faserrichtungen, Wiederholungen, Alterung und Nahansichten."
+        },
+        {
+          "number": 6,
+          "key": "uv",
+          "name": "UV-Prüfung",
+          "status": "pass",
+          "basis": "Tatsächliche TEXCOORD_0-Daten und endliche Tangenten geprüft. Metrisch wiederholende UVs; kein behaupteter eindeutiger High-/Low-Bake-Atlas.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_double_bellows",
+            "binary_fabrica01_double_bellows"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 7,
+          "key": "normals_tangents",
+          "name": "Normalen und Tangenten",
+          "status": "pass",
+          "basis": "NORMAL und TANGENT auf allen tatsächlichen Primitiven vorhanden; Blender- und Importprüfungen bestanden.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_double_bellows",
+            "binary_fabrica01_double_bellows"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 8,
+          "key": "pbr_channels",
+          "name": "PBR-Kanalprüfung",
+          "status": "pass",
+          "basis": "Base Color, Tangent-Normal und ORM eingebettet; AO/Roughness/Metallic-Zuordnung und Materialressourcen tatsächlich geprüft. Keine Material-AAA-Freigabe daraus abgeleitet.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_double_bellows",
+            "binary_fabrica01_double_bellows"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 9,
+          "key": "pivot_sockets",
+          "name": "Pivot und Sockets",
+          "status": "partial",
+          "basis": "Lokale Basis und tatsächliche Handle_Grip-/Secondary_Grip-Anker vorhanden; vollständige Körper-/Handkontaktfreigabe fehlt.",
+          "evidence": [
+            "fabrica_build",
+            "binary_fabrica01_double_bellows",
+            "individual_gates"
+          ],
+          "remaining": "Kontakt- und Synchronisationsrahmen mit einer tatsächlichen NPC-Interaktion prüfen."
+        },
+        {
+          "number": 10,
+          "key": "glb_export",
+          "name": "GLB-Export",
+          "status": "pass",
+          "basis": "Tatsächlicher selbstständiger GLB mit eingebetteten Ressourcen und SHA-256 geprüft; keine Renderdatei als Modell ausgegeben.",
+          "evidence": [
+            "binary_fabrica01_double_bellows",
+            "engine_fabrica01_double_bellows",
+            "fabrica_build"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 11,
+          "key": "lod",
+          "name": "LOD-Prüfung",
+          "status": "open",
+          "basis": "Für diesen tatsächlich ausgelieferten Hash ist keine freigegebene LOD-Kette nachgewiesen.",
+          "evidence": [
+            "binary_fabrica01_double_bellows",
+            "fabrica_build"
+          ],
+          "remaining": "Silhouette, Material-/Socketerhalt, Umschaltung und Zielgerätebudget pro LOD prüfen."
+        },
+        {
+          "number": 12,
+          "key": "rigging",
+          "name": "Rigging, falls relevant",
+          "status": "n_a",
+          "basis": "Kein humanoides oder quadrupedes Skinning/Skelett in diesem Lieferobjekt. Gelenkobjekte und Morphanimation des Blasebalgs werden separat unter Deformation bewertet.",
+          "evidence": [
+            "binary_fabrica01_double_bellows"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 13,
+          "key": "deformation",
+          "name": "Deformation",
+          "status": "pass",
+          "basis": "Zwei echte Bellows_Open-Verformungen in Blender gemessen (je maximal 0,252442694 m); exportierter gemeinsamer Clip besitzt zwei Rotations- und zwei Morphkanäle mit je 49 Keys. Kein Humanoidrig und keine NPC-Anbindung behauptet.",
+          "evidence": [
+            "fabrica_build",
+            "individual_gates",
+            "binary_fabrica01_double_bellows"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 14,
+          "key": "collision",
+          "name": "Kollision",
+          "status": "partial",
+          "basis": "Eigenständiger Generic-Gate erzeugte echte Meshkollisionen. Bewegte/deformierte Kontaktvolumina und Handkollision wurden nicht geprüft.",
+          "evidence": [
+            "engine_fabrica01_double_bellows",
+            "individual_gates"
+          ],
+          "remaining": "Kollision in bewegter Mechanik und tatsächlicher Interaktion prüfen."
+        },
+        {
+          "number": 15,
+          "key": "godot_import",
+          "name": "Godot-Import",
+          "status": "pass",
+          "basis": "Tatsächlicher Import in Godot 4.7.2 für genau diesen GLB-Hash bestanden; zugehöriger Engine-Gate umfasst 48 Checks.",
+          "evidence": [
+            "engine_fabrica01_double_bellows",
+            "binary_fabrica01_double_bellows"
+          ],
+          "remaining": null
+        },
+        {
+          "number": 16,
+          "key": "engine_render",
+          "name": "Tatsächlicher Engine-Render",
+          "status": "open",
+          "basis": "Für diesen exakten GLB-Hash liegt hier nur der echte Headless-Import vor. Blenderbilder und ein älterer CI-Gebäudehash ersetzen den tatsächlichen Engine-Render nicht.",
+          "evidence": [
+            "engine_fabrica01_double_bellows",
+            "binary_fabrica01_double_bellows"
+          ],
+          "remaining": "Sichtbaren Engine-/Shader-Render auf exakt diesem Asset samt passender Shaderrevision nachweisen."
+        },
+        {
+          "number": 17,
+          "key": "gameplay",
+          "name": "Gameplay-Anbindung",
+          "status": "open",
+          "basis": "Isolierte technische Prüfszene; keine vollständige produktive WorldModel-/Inventar-/Smart-Object-/Kampfanbindung für dieses Lieferobjekt nachgewiesen.",
+          "evidence": [
+            "engine_fabrica01_double_bellows"
+          ],
+          "remaining": "An vorhandene Autoritäten anbinden und tatsächliche Spielinteraktion einschließlich Abbruch/Speichern/Laden prüfen."
+        },
+        {
+          "number": 18,
+          "key": "android",
+          "name": "Android-Laufzeitprüfung",
+          "status": "open",
+          "basis": "Keine reale Android-Geräteprüfung dieses Lieferobjekts vorhanden; feste Engine-Testschritte sind keine FPS- oder Temperaturmessung.",
+          "evidence": [
+            "engine_fabrica01_double_bellows"
+          ],
+          "remaining": "Auf Zielgeräten Renderprofile, Laufzeit, Speicher und thermisches Verhalten tatsächlich messen."
+        },
+        {
+          "number": 19,
+          "key": "visual_acceptance",
+          "name": "Visuelle Abnahme",
+          "status": "open",
+          "basis": "Keine eigenständige vollständige visuelle Abnahme dieses Einzelobjekts dokumentiert; technische Checks und Familienbilder genügen dafür nicht.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_double_bellows"
+          ],
+          "remaining": "Separater visueller Review einschließlich tatsächlicher Handhabungsnähe."
+        },
+        {
+          "number": 20,
+          "key": "release",
+          "name": "Freigabe",
+          "status": "open",
+          "basis": "Produktionskandidat mit getrennten Nachweisen; keine Gesamtfreigabe für historische Startwelt oder Android-Auslieferung.",
+          "evidence": [
+            "fabrica_build",
+            "engine_fabrica01_double_bellows"
+          ],
+          "remaining": "Alle anwendbaren offenen/teilweisen Gates abschließen und nachvollziehbar freigeben."
+        }
+      ],
+      "status_counts": {
+        "open": 7,
+        "partial": 4,
+        "pass": 8,
+        "n_a": 1
+      },
+      "download_url": "https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view",
+      "download_scope": "contained_in_full_fabrica_package"
+    }
+  },
+  "overall_release": false
+}

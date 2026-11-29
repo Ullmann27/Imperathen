@@ -33,6 +33,7 @@ FILES = (
     "scripts/character_core/foot_alignment_modifier.gd",
     "scripts/character_core/body_pose_modifier.gd",
     "scripts/visuals/authored_ground.gd",
+    "scripts/visuals/gltf_vertex_colors.gd",
     "scenes/character_core/imperathen_character.tscn",
     "assets/characters/frontier_legionary_0.glb",
     "scripts/tests/valdora_asset_pipeline_test.gd",

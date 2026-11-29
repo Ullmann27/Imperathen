@@ -1,78 +1,75 @@
 # IMPERATHEN – SESSION HANDOFF
 
-Stand: 29.11.2026. Dies ist der laufende technische Staffelstab; Belege stehen in `AETERNA_PRODUCTION_20261129.md` und `evidence/aeterna_20261129/`.
+Stand: 29.11.2026. Verbindlicher technischer Staffelstab dieses Asset-Produktionsabschnitts. Vollständige Belege: `AETERNA_PRODUCTION_20261129.md`, neuester `ASSET_FIRST_DEV_LOG.md`-Eintrag und `evidence/aeterna_20261129/`.
 
-## Arbeitsgrundlage
+## Tatsächliche Grundlage und Sicherung
 
-- Repository: `https://github.com/Ullmann27/Imperathen`
-- Basis: `f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01` (PR #219), einschließlich Integrationsbasis #218 `fec7bcbdb46213b1b0ab4b9e6e10edb353891441`.
-- Arbeitsbranch: `feature/aeterna-production-foundation-20261129`.
-- Gesicherter Produktionscommit: `477126320e31547992f757bbb0515077ccf6ee2a`, Baum `e780ec9311f679f9e4232c08edf562b3d049bdc7`; Entwurfs-PR #221 gegen PR219-Assetbranch, nicht main.
-- Aktueller Workspace: `/mnt/data/imperathen_workspace/aeterna_20261129/`. Nach dem Umgebungsneustart ist dies die direkt wiederhergestellte Git-Arbeitskopie; der frühere Symlink wird nicht mehr verwendet.
-- Zwei separate Fixbranches für Jugend-Bodenkontakt und Marktbestände wurden erkannt, sind hier nicht integriert. Exakte Heads stehen im Produktionsbericht.
-- Drei echte Agents arbeiten mit getrenntem Dateibesitz. Keine bezahlte Generierung, kein Main-Merge, keine private Originalfigur im öffentlichen Repository.
+- Repository: https://github.com/Ullmann27/Imperathen
+- Ausgangsbasis PR219: `f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01`; enthält PR218 `fec7bcbdb46213b1b0ab4b9e6e10edb353891441`.
+- Entwicklungsbranch: `feature/aeterna-production-foundation-20261129`; Entwurfs-PR https://github.com/Ullmann27/Imperathen/pull/221 gegen den vorhandenen Asset-Branch. Kein Main-Merge.
+- Erster gesicherter Produktionsstand: `477126320e31547992f757bbb0515077ccf6ee2a`. Letzter vollständig bestandener CI-Stand vor diesem Folgecommit: `e8384c73bbe09852608955e43937baae44efbcff`, Lauf https://github.com/Ullmann27/Imperathen/actions/runs/46272996073.
+- Separater Wiederanlauf-Checkpoint: `checkpoint/aeterna-recovery-20261129`, Commit `12c7c34a7a18d3624970f8a7142f4031f42fb1af`. Seine damaligen offenen Befunde sind in `RECOVERY_CHECKPOINT.md` historisch dokumentiert; er ist keine Freigabe.
+- Aktueller Arbeitsraum: `/mnt/data/imperathen_workspace/aeterna_20261129/`, unmittelbar die wiederhergestellte Git-Arbeitskopie. Downloads unter `/mnt/data/imperathen_workspace/aeterna_exports/`.
+- Die zwei früher inventarisierten separaten Fixbranches für Jugend-Bodenkontakt und Marktbestände sind hier nicht integriert; exakte Heads stehen im Produktionsbericht.
 
-## Abgeschlossene Module und tatsächliche Ergebnisse
+Die ursprüngliche Build-Umgebung fiel tatsächlich aus. Im Ersatzsystem fehlten sowohl der alte `/tmp`-Baum als auch der Workspace-Alias. Der gesicherte GitHub-Stand wurde erneut geklont; die korrigierte Taberna wurde mit identischem SHA256 von Drive wiederhergestellt. Verlorene r4-Dateien wurden nicht als bytegleich wiederhergestellt behauptet. Der neue Fabrica-Lauf heißt r5b und hat neue eigene Hashes.
 
-| Modul | Dateien / Ergebnis | Tatsächliche Prüfung |
+## Abgeschlossene Module mit echten Nachweisen
+
+| Modul | Dateien und Ergebnis | Tatsächliche Prüfungen |
 | --- | --- | --- |
-| Backup-Wiederherstellung | `tools/art/restore_meshy_backup.py`, `tools/art/tests/test_restore_meshy_backup.py` | 29 Regressionen; reales Archiv aus 25 Teilen, 34 GLBs mit Teil-/ZIP-/Modell-SHA256 und CRC wiederhergestellt |
-| Cleanup | `tools/art/cleanup_imperial_asset.py`, `tools/art/cleanup_tests/`, `ASSET_CLEANUP_CONTRACT.md` | 26 echte Blender-Regressionen; Isolation, Pivots, Material-/UV-/LOD-Gates und Schutz vor Gewichtsverlust |
-| PBR / Cycles | `tools/art/asset_materials/` | 27 Python-Tests, 8 echte Blender/Cycles-Regressionen, 13 Godot-Import-/PBR-Prüfungen |
-| Taberna | `tools/art/valdora_taberna01/` | 605/605 echte Godot-Prüfungen; 116 Baugruppen, 75.818 Dreiecke, sechs neutrale Ansichten |
-| Fabrica Produktionsrevision 1, lokaler Lauf r3 | `tools/art/valdora_fabrica01/` | 24 Blender-Checks, 8 Ausgabeprüfungen, 426 Godot-Checks; acht getrennte Werkzeuge und animierter Doppelblasebalg |
-| Zehn Prioritätsfamilien | `PRIORITY_ASSET_PROMPTS.md`, `tools/art/priority_asset_prompts.json` | Vollständige eigenständige Prompts; keine angeblich generierten Figuren |
-| Engine-Prüfstand | `prototype/scripts/tests/valdora_asset_pipeline_test.gd`, `valdora_asset_render_test.gd`, `run_engine_gate.py` | Unveränderter CharacterCore; echte Mesh-Kollisionen; Dummy-Renderer wird abgewiesen |
-| CI | `.github/workflows/aeterna-asset-production-gates.yml` | Erster tatsächlicher GitHub-Lauf 46271383977: Blender-SHA256-Download HTTP403; Tests dort noch nicht erreicht. Bezugsweg wird mit unveränderter Version und zusätzlichem geprüftem Hashpin repariert. |
+| Backup-Rekonstruktion | `tools/art/restore_meshy_backup.py` | 29 Regressionen; reales Archiv aus 25 Teilen, 34 GLBs mit Teil-/ZIP-/Modell-SHA256 und CRC |
+| Cleanup | `tools/art/cleanup_imperial_asset.py`, Cleanup-Vertrag | 26 Blender-Regressionen; Original-/ID-Isolation, Pivots, LOD, Gewichtsverlust wird blockiert |
+| PBR/Cycles | `tools/art/asset_materials/` | 27 Python-Tests, 8 tatsächliche Cycles-Regressionen,13 Godot-PBR-Checks |
+| Taberna | `tools/art/valdora_taberna01/` | 605 Godot-Prüfungen; exakt gleiche GLB-Datei zusätzlich 158 echte Compatibility-Renderchecks im genannten CI-Lauf |
+| Fabrica Revision 2/r5b | `tools/art/valdora_fabrica01/`, eigene vollständige Einrichtung | 24 Blender-,9 Artefakt- und 548 Godot-Prüfungen; acht echte Cycles-Ansichten |
+| Neun separate Fabrica-Exporte | Acht Werkzeuge und animierter Doppelblasebalg | Neun unabhängige Godot-Importe mit 188 Prüfungen; tatsächliche Clip-/Morphdaten inventarisiert |
+| Produktions-Farbimport | `prototype/scripts/visuals/gltf_vertex_colors.gd`, `prototype/import/gltf_vertex_color_post_import.gd` | 48 reale Prüfungen, unabhängig erneut 48; echter EditorScenePostImport und unveränderte Eingabe-GLB |
+| Statischer Quellaudit | `tools/integration/audit_changed_sources.py`, `dump_godot_contracts.gd` | 24 Regressionen; native ClassDB 1.067 Klassen; 34 geänderte Quellen, 0 Fehler, 189 explizit ungelöste Verweise |
+| Quell-ZIP und Patch | `tools/integration/package_source_delta.py` | Acht reale Git-/ZIP-Regressionen; BASE/HEAD-Textprüfung, separater Index rekonstruiert exakten Zielbaum |
+| Zehn Asset-Familien | `PRIORITY_ASSET_PROMPTS.md`, `tools/art/priority_asset_prompts.json` | Vollständige eigenständige Prompts und 31 geprüfte Wiederverwendungspfade; keine angeblich generierten Figuren |
+| Architekturindex | `ARCHITEKTUR_INDEX.md` | Neu erzeugt: 276 Runtime-Skripte; 14 Generatorprüfungen und Aktualitätsprüfung bestanden |
 
-## Verträge, Signale und Pfade
+Der Quellaudit ist ausdrücklich kein Godot-Compiler. Verschachtelte und dynamische Referenzen werden konservativ ungelöst gelassen; ein statisches PASS garantiert weder gültige Aufrufargumente noch Liveinstanzen. Die sieben neuen/geänderten GDScripts wurden zusätzlich tatsächlich durch Godot geladen oder kompiliert.
 
-Keine neuen Gameplay-Signale und keine neuen Autoloads. WorldModel, CharacterCore, EquipmentComponent, MeleeCore und CombatFormula bleiben autoritativ. Maßgebliche tatsächliche Signaturen stehen im regenerierten `ARCHITEKTUR_INDEX.md`.
+## Schnittstellen, Marker und Autoritäten
 
-- CharacterCore-Szene: `prototype/scenes/character_core/imperathen_character.tscn`. Der Engine-Gate instanziiert diese tatsächliche Szene und benutzt ihre Bewegungsbefehle, kein paralleles Bewegungsmodell.
-- Ausrüstung: bestehende `SOCKET_RIGHT_HAND`, `SOCKET_LEFT_HAND`, `SOCKET_HIP`, `SOCKET_BACK`. Die Werkzeugexporte enthalten zusätzlich den geprüften `Handle_Grip`; Zweihand-Blasebalg hat `Secondary_Grip`. Kein neu erfundener Animationskontakt löst Besitz oder Schaden aus.
-- Die Fabrica besitzt vorbereitete Objekt-/Arbeitsanker; noch keine autoritative Smart-Object-Reservierung, NPC-Arbeitsabläufe oder Inventartransaktion im Spiel.
-- Der Blender-/GLB-Export erhält die vorhandene Achsenkonvention; keine blinde Rotation vorhandener Rigs von +Z auf −Z.
+Neue öffentliche Schnittstelle: `GltfVertexColors.apply_to_scene(scene: Node) -> Dictionary`. Sie validiert sämtliche betroffenen Surfaces vor Mutation, kopiert gemeinsame Materialressourcen und normalisiert ausschließlich tatsächliche glTF-Farben auf lineare Albedonutzung. Der Editorhook ist opt-in und benutzt denselben Produktionscode.
 
-## Aktive Befunde – nicht erneut als erledigt ausgeben
+Keine neuen Gameplay-Signale oder Autoloads. WorldModel, CharacterCore, EquipmentComponent, CombatActions, MeleeCore, CombatFormula und RenderProfile behalten ihre Zuständigkeiten. Der Gebäude-Gate verwendet die echte CharacterCore-Szene mit unveränderter 1,78-m-Kapsel und 0,29-m-Radius. Er teleportiert nicht durch die geprüften Wege und entfernt keine störenden Möbelkollisionen.
 
-1. **Adult-Cleanup zurückgezogen:** Blender verwirft positive Gewichte bis 0,0001 und reduziert standardmäßig mehr als vier Einflüsse. Die vorhandene Tunika ist betroffen. Der neue Cleanup sperrt dies vor Export; Original-GLB unverändert. Frühere Derived-Ordner sind `REVOKED`. Keine Finger-/Twist-/Deformationsfreigabe.
-2. **Adult-Materialien:** Direkter Rohimport hat 150/150 Skin-/Morph-/Clip-Ressourcenprüfungen bestanden; der unveränderte PBR-Gate scheitert jedoch mit zehn Materialbefunden. Nicht miteinander verwechseln.
-3. **Grafiklauf lokal blockiert:** Unix-Sockets/X11 nicht verfügbar. Headless-Godot bestätigt Physik und Import, keine Shaderkompilierung. Tatsächliches Compatibility-Rendering soll auf GitHub unter Xvfb laufen.
-4. **Visuelle Endabnahme offen:** Taberna braucht weitere individuelle Oberflächendetails. Fabrica bekommt jetzt Produktionsrevision 2 mit funktionsbezogener Ruß-/Gebrauchsveredelung; r3 bleibt als unveränderter technischer Nachweis erhalten.
-5. Android/Fold7/Mali-/Adreno-, Temperatur-, Installations- und APK-Abnahme nicht erfolgt. Keine erfundenen FPS oder Laufzeitfreigaben.
+Die separaten Werkzeuge behalten `SOCKET_RIGHT_HAND`, `SOCKET_HIP` und `Handle_Grip`; der Doppelblasebalg besitzt `Handle_Grip` und `Secondary_Grip`. Sein Clip `Fabrica01_Bellows_Pump` enthält zwei Rotations- und zwei Morphkanäle mit je 49 Keys. Das erzeugt noch keine NPC-Reservierung, Handkontakttransaktion, Inventarübertragung oder autoritativen Schaden. Importierte Skelett-/Animationspfade bleiben dynamisch geprüft; keine bestehende Rig-Achsenkonvention wurde blind geändert.
 
-## Unmittelbarer nächster Abschnitt
+## Konkrete Fehler und ihre Behandlung
 
-Agent 2 veredelt Fabrica in einer neuen Produktionsrevision. Agent 3 ergänzt den angeforderten Python-Workspace-Audit mit nachgewiesenen Grenzen und echten Gegenproben. Agent 1 entfernt nur einen legitimen Python-`pass`-Zweig durch äquivalente bedingte Bildbehandlung und aktualisiert die vorhandenen Regressionen/Hashes.
+- Taberna: echte Kapsel blieb an der Kochstelle hängen; vollständige Gruppe um 65 cm versetzt. Sockelspalt und schwebende Möbel geometrisch behoben; alter Fehlbeleg erhalten.
+- Farbimport: fünf Fabrica-Materialflags trotz vorhandenem COLOR_0 falsch. Godot 4.7.2-Ursache entspricht https://github.com/godotengine/godot/pull/122315. Produktionsadapter behebt den Befund ohne Enginewechsel oder sRGB-Umweg.
+- Fabrica-Veredelung: Werkbankfasern und zu weite Detailkamera korrigiert. Unnötige Tessellation von 113.813 auf 63.302 Dreiecke reduziert; alle erneuten Prüfungen bestanden.
+- Quellaudit: StringName-Literale und falsche Klassen-/Receiver-Scope-Belege nach unabhängigen Reproducern korrigiert. Unsichere Scopes werden ehrlich ungelöst ausgewiesen.
+- ZIP-Paketer: binäre BASE-Blobs konnten bei Löschung/Ersetzung in den Patch gelangen. Ursache reproduziert und vor jeder Ausgabe blockiert; beide Fehlerlogs und Gegenproben erhalten.
+- CI: erster Lauf 46271383977 stoppte beim Blender-Download mit HTTP 403. Offiziell dokumentierter Mirror plus unabhängiger Hashpin behebt dies; Folge-CI vollständig bestanden.
 
-Root hält den bereits gestagten Fabrica-r3-Stand getrennt vom laufenden r4-Polish, ergänzt Dokumentation und Freigaberegister, prüft den exakten Git-Diff, sichert den isolierten Commit und führt den CI-Lauf aus. Danach folgen geprüfte ZIP-Ausgabe mit exakter Repositorystruktur, exakter Patch, Dateihashes und endgültiges Modul-Handoff. Ein vorbereiteter Workflow oder ein lokaler ZIP-Link gilt nicht als GitHub-Push-Nachweis.
+## Aktuelle Freigabegrenzen
 
-## Dauerhafte Artefakte
+1. **Neuer Farb-Pixeltest:** Shader opt-in COLOR und An/Aus-Bildvergleich sind implementiert und tatsächlich kompiliert. Die GPU-Ausführung dieses neuen Folgecommits ist der unmittelbar nächste Schritt. Der ältere erfolgreiche CI-Lauf wird nicht als Beleg für diesen neuen Pfad ausgegeben.
+2. **Adult-Cleanup zurückgezogen:** ein positiver Tunika-Boneeinfluss ging beim Blender-Export verloren. Neuer Cleanup bricht ab; Original unverändert. Direkter Rohimport bestand 150 Ressourcenchecks, separater PBR-Gate hatte zehn echte Befunde. Kein freigegebenes neues Charaktermodell.
+3. **Visuelle Endabnahme offen:** technische Neutralansichten sind keine AAA-Freigabe. Die zwei gezielten Fabrica-Bildbefunde wurden geschlossen; weitere Materialindividualisierung bleibt nötig. Taberna-Shader-Testbild ist teilweise zu hell.
+4. Historische Detailfreigabe, zusätzliche LODs, optimierte Android-Kollisionen, eigentliche Welt-/Smart-Object-Anbindung und vollständige humanoide Deformation bleiben offen.
+5. Kein Android-/Adreno-/Mali-Gerät, keine Temperatur-/FPS-/Energie- oder Installationsmessung. Keine neue finale APK aus diesem Produktionsabschnitt.
+6. Binäre Exportdateien werden je tatsächlichem Hash beurteilt. Zwischen zwei benachbarten Fabrica-Läufen unterschieden sich zwei Dach-Tangentenbytes bei identischem JSON; keine unbelegte Bitreproduzierbarkeit zusagen.
 
-- Projektproduktion: `https://drive.google.com/drive/folders/1GU_hg9Fda37OF58rSJ9jiJ4FQV-INRh2`
-- Rendergalerie: `https://drive.google.com/drive/folders/19xmbr7XsrU794roIvENZxRjLgv0A3J_l`
-- Taberna-GLB SHA256: `7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376`.
-- Taberna-BLEND SHA256: `2c7b266a0bd7c9a6c97892914e1b6375462881d5aca31d63c522c5054890de1f`.
-- Beide hochgeladenen Produktionsdateien wurden erneut vollständig heruntergeladen und per SHA256 bestätigt. Unveränderte Atelieroriginale sind separat gesichert; private Charakterquellen bleiben getrennt.
+## Dauerhafte Produktionsartefakte
 
-Nach jedem weiteren abgeschlossenen Modul diesen Staffelstab mit tatsächlicher Revision, Ergebnis, offenen Befunden und nächstem konkreten Modul aktualisieren.
+- Projektproduktion: https://drive.google.com/drive/folders/1GU_hg9Fda37OF58rSJ9jiJ4FQV-INRh2
+- Rendergalerie: https://drive.google.com/drive/folders/19xmbr7XsrU794roIvENZxRjLgv0A3J_l
+- Fabrica-Gesamtpaket: https://drive.google.com/file/d/1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C/view
+- Fabrica-GLB: `c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5`.
+- Fabrica-BLEND: `ebd454adb5b357013b4bfb31278a23139f4e23ffb1dda5e681abae2a1eaeaa25`.
+- Taberna-GLB: `7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376`.
+- Taberna-BLEND: `2c7b266a0bd7c9a6c97892914e1b6375462881d5aca31d63c522c5054890de1f`.
 
-## Wiederanlauf nach tatsächlichem Umgebungsreset
+Fabrica-Paket/GLB/BLEND und Taberna-GLB/BLEND wurden nach Upload erneut vollständig heruntergeladen und per SHA256 bestätigt. Die acht neuen neutralen Fabrica-Ansichten liegen in der Galerie. Originalateliers und 34 Rohmodelle sind separat gesichert. Vollständige Dateinachweise stehen in `evidence/aeterna_20261129/artifact_delivery.json`. Keine privaten Charakteroriginale, Fremdprojekte, Signierschlüssel oder Zugangsdaten im öffentlichen Repository.
 
-Die Build-Umgebung fiel während des r4-Polish aus. In der Ersatzumgebung waren sowohl der frühere `/tmp`-Arbeitsbaum als auch der Workspace-Alias tatsächlich nicht vorhanden. Der gesicherte Commit `477126320e31547992f757bbb0515077ccf6ee2a` wurde erneut geklont: 5.234 versionierte Dateien. Godot 4.7.2 und Blender 4.3.2 sind weiterhin vorhanden. Es wird kein verloren gegangener Dateistand als unverändert wiederhergestellt behauptet.
+## Unmittelbar nächster Produktionsabschnitt
 
-Gesicherte Originale, die korrigierte Taberna und 34 verifizierte Meshy-Rohmodelle liegen auf Drive. Sämtliche erneut heruntergeladenen Original-/Taberna-Dateien und das Rohmodell-ZIP stimmten vor dem Reset vollständig mit ihren SHA256-Sollwerten überein.
-
-Noch nicht gesicherte r4-Quellen und Auditänderungen werden anhand der gesicherten Basis und der erhaltenen Agentbefunde neu erstellt und erneut geprüft. Die neue Fabrica-Ausgabe heißt r5; r4-Hashes sind ausschließlich historische Befundreferenzen.
-
-### Offene konkrete Befunde
-
-- Fabrica r4: fünf importierte Materialien nutzten tatsächlich vorhandene lineare COLOR_0-Daten nicht. Godot-4.7.2-Ursache ist im offiziellen PR https://github.com/godotengine/godot/pull/122315 dokumentiert; ein gezielter Produktionsadapter mit echten Gegenproben wird benötigt. Kein Enginewechsel und keine stillschweigende Testausnahme.
-- Werkbank: Faserrichtung an Beinen/Trägern war quer; U/V-Korrektur auf diesem Mesh und engere Esse-Detailkamera sind beauftragt, noch erneut zu bauen.
-- Der erste lokale Quellaudit hatte 17 bestandene Fixtures, aber die unabhängige Prüfung fand zwei echte Lücken: verschachtelte Klassen wurden mit äußeren Verträgen vermischt, StringName-Literale in Signalaufrufen wurden übersprungen. Beide benötigen neue negative Regressionen. Kein audit PASS als vollständige Freigabe.
-- Der neue COLOR-Shaderpfad hatte noch keine tatsächliche GPU-Abnahme.
-
-### Konkrete Fortsetzung und Dateibesitz
-
-Agent 2 rekonstruiert `tools/art/valdora_fabrica01/` mit den gezielten Korrekturen und erzeugt eine neue r5-Ausgabe. Agent 3 rekonstruiert den Quellaudit, behebt beide Prüflücken und implementiert den realen Importadapter. Agent 1 führt die unabhängigen Gegenprüfungen aus. Root besitzt CI-Mirrorreparatur, Gesamthandoff, Freigaberegister, Git-Integration, Drive-Sicherung und ZIP-/Patch-Auslieferung. Änderungen werden in kleinen nachvollziehbaren Checkpoints gesichert; ein Checkpoint bedeutet keine Produktionsfreigabe.
+Den gesamten integrierten Quellenstand committen, tatsächlichen CI-Farbpixeltest einschließlich aller neun Einzelimporte ausführen, Befunde ursächlich beheben. Danach den exakten Commitdelta mit `package_source_delta.py` erzeugen, ZIP/Patch/Manifest prüfen und sichern. Den zugehörigen Stand im 20-Gate-Register sowie hier ergänzen. Anschließend bleiben historische/visuelle Materialabnahme und die vorbereitete Smart-Object-Anbindung konkrete nächste Arbeiten; vorhandene Gameplay-Autoritäten vorher erneut lesen.

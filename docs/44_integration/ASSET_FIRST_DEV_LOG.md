@@ -1,4 +1,19 @@
 # DEV_LOG – Asset First
+## 29.11.2026 – Fabrica Revision 2, realer Farbimport und wiederhergestellter Workspace
+
+Ausgangsrevision dieses Folgeschritts: `e8384c73bbe09852608955e43937baae44efbcff` auf `feature/aeterna-production-foundation-20261129`, Draft-PR #221. Die Build-Umgebung wurde nach tatsächlichem Reset aus dem gesicherten Commit wiederhergestellt. Der separate Checkpoint `12c7c34a7a18d3624970f8a7142f4031f42fb1af` bewahrt den rekonstruierten Zwischenstand; damalige offene Befunde bleiben dokumentiert.
+
+- Fabrica Revision 2 / r5b: 63.302 Dreiecke, 80 Meshes, 111 Surfaces, 24 Materialien; acht technische Cycles-Ansichten. Lokale Ruß-/Staub-/Kontaktmasken und Arbeitsstücke ergänzt, Werkbank-Faserrichtung und echte Perspektivrahmung korrigiert. 24 Blender-Prüfungen und neun Artefaktprüfungen bestanden.
+- Der reale Godot-4.7.2-Import verlor bei fünf Materialien die Nutzung vorhandener COLOR_0-Daten. Ein geprüfter Produktionsadapter und EditorScenePostImport korrigieren ausschließlich die tatsächlichen farbführenden Surfaces mit linearer Interpretation, erhalten gemeinsame Originalmaterialien und brechen bei Fehlern vor Teilmutation ab. 48 eigene und unabhängig erneut 48 echte Prüfungen bestanden.
+- Derselbe unveränderte Fabrica-GLB `c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5` besteht 548 reale Engine-Prüfungen mit sechs CharacterCore-Wegen. Acht eigene Werkzeug-GLBs plus animierter Doppelblasebalg bestehen zusätzlich neun separate Importe mit zusammen 188 Prüfungen. Keine NPC-/Inventarautorität ergänzt.
+- Der erweiterte Shader erhält einen opt-in Farbpfad; der Renderprüfstand misst dessen tatsächlichen An/Aus-Pixelunterschied. GDScript ist tatsächlich kompiliert; der neue Pixelnachweis wartet zu diesem Commitzeitpunkt auf CI.
+- Neuer Quellaudit: 24 Regressionen; echte ClassDB aus Godot 4.7.2 mit 1.067 Klassen. Unzulässige Scope-Belege und StringName-Signalnamen nach unabhängigen Reproducern korrigiert. Gesamtdiff: 34 Quelldateien, 0 statische Fehler, 189 ausdrücklich ungelöste Referenzen. Der Audit ist kein Godot-Compiler.
+- Neuer ZIP-/Patch-Paketer: acht echte Git-/ZIP-Regressionen. Ein unabhängiger Befund zu binären BASE-Blobs wurde mit zwei fehlgeschlagenen Gegenproben reproduziert und behoben; deren Logs bleiben erhalten. Der separate Git-Index muss den exakten Zielbaum rekonstruieren, bevor ein Paket als vollständig ausgegeben wird.
+- Der reparierte CI-Lauf 46272996073 auf e8384c7 bestand vollständig. Tatsächlicher Compatibility-Renderer: X11/llvmpipe, kein Android. Die Taberna ist bytegleich zur lokal geprüften 7eeaf093-Datei: 605 Import-/Physikchecks plus 158 Renderchecks. Fabrica-Revision1 und Baker wurden jeweils unter ihren eigenen tatsächlichen CI-Hashes geprüft.
+- Alle r5b-Produktionsdateien sind gesichert. Paket, GLB und BLEND wurden nach Upload erneut vollständig heruntergeladen; SHA256 stimmt. Die neue Schmiede ersetzt weiterhin kein Weltgebäude. Historische Detailfreigabe, zusätzliche LODs, Smart Objects, Android/Thermik und endgültige visuelle Qualität bleiben getrennt offen.
+
+Neue öffentliche Schnittstelle: `GltfVertexColors.apply_to_scene(scene: Node) -> Dictionary`. Keine neuen Gameplay-Signale oder Autoloads. Index neu erzeugt: 276 Runtime-Skripte, 14 Generatorprüfungen bestanden. Die nächste konkrete Aufgabe ist der neue CI-Farbpixelnachweis auf den integrierten Quellen, danach die exakte Quellpaket-Ausgabe.
+
 ## 29.11.2026 – AETERNA: Wiederherstellung, Produktionswerkzeuge und echte Engine-Gates
 
 Basis `f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01`, isolierter Branch `feature/aeterna-production-foundation-20261129`. Tatsächliche Inventur: 5.188 versionierte Dateien, 276 GDScript-Dateien unter `prototype/scripts/`. Drei echte Agents plus Integrator. Ausführlicher, belegter Stand: [AETERNA_PRODUCTION_20261129.md](AETERNA_PRODUCTION_20261129.md); laufender Staffelstab: [SESSION_HANDOFF.md](SESSION_HANDOFF.md).

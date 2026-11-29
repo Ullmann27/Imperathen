@@ -1,0 +1,2082 @@
+{
+  "schema": "imperathen-fabrica01-evidence-2",
+  "asset_id": "valdora_fabrica_01",
+  "production_revision": 2,
+  "run_id": "fabrica01_r5b",
+  "artifact_root": "artifacts/fabrica01_r5b",
+  "recovery_source_commit": "477126320e31547992f757bbb0515077ccf6ee2a",
+  "reconstruction_notice": "Reconstructed from secured r3 after the uncommitted r4 environment was lost; no r4 byte identity asserted",
+  "blender_version": "4.3.2",
+  "source_sha256": {
+    "tools/art/valdora_fabrica01/build.py": "df969d2e907aa1b9e271d3d8364ddfa0d5fa6e1e048e5235953952970bfcfe04",
+    "tools/art/valdora_fabrica01/geometry.py": "1a1cfef3f983275023a5d22746b046c844405b3a061398f1059456c76ed57857",
+    "tools/art/valdora_fabrica01/materials.py": "1361d992626e8bae4114bf2b3ea49ade55b71b0e022383c44e6a5b4bee64ebc4",
+    "tools/art/valdora_fabrica01/polish.py": "75a27debd4263da4a1b1367d3ddee6f4cfc219855884a35e2d9f2fdb9177fce1",
+    "tools/art/valdora_fabrica01/detail_review.py": "83ddd10c166f754b88f30180e0a440cb6b079c21d5ebf4f9aaae80ba3e9318e2",
+    "tools/art/valdora_taberna01/materials.py": "34a929acf32b47e4ce75d0e1c390675abada3934cfe706207198ea84aebb334f",
+    "tools/art/valdora_taberna01/build.py": "f33fa6b684b1c74b5a806b742c7d4d484eff6d08c71bad0931b88254396cfa76",
+    "art/architecture/valdora_family/family_kit.py": "072736cf78e219527be62149b0bca7aeaec9b537b8183b750e26f5e7667d0861",
+    "art/architecture/valdora_family/family_forge.py": "b0863065abc2890cb39dfe20c39800900c850391ee17a8b0c8edc5ca4bd4b353"
+  },
+  "final_export": {
+    "path": "valdora_fabrica_01.glb",
+    "sha256": "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
+    "size_bytes": 23721684,
+    "meshes": 80,
+    "primitives": 111,
+    "vertices_sum": 115883,
+    "triangles": 63302,
+    "materials": 24,
+    "pbr_materials": 24,
+    "textures": 72,
+    "images": [
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 349668
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 150424
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 224275
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 347675
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 142718
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 178469
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1165685
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 437016
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 383107
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1157826
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 452102
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 702049
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1314524
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 665392
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 364872
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 351146
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 150822
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 128678
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 181330
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 195755
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 207979
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1107671
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 426413
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 552136
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 349021
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 151232
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 196378
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 188492
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 245487
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 134253
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 350032
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 137197
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 61953
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 572592
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 538663
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 192541
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 414482
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 230956
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 162650
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 26723
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 2004
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 72413
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 198886
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 389264
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 68265
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 236655
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 227665
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 182635
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 207673
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 302513
+      }
+    ],
+    "skins": 0,
+    "animations": 0,
+    "nodes": 133,
+    "scenes": 1,
+    "primitives_with_normals": 111,
+    "primitives_with_uv0": 111,
+    "primitives_with_tangents": 111,
+    "self_contained": true,
+    "external_uris": [],
+    "local_bounds_min": [
+      -4.778718948364258,
+      -0.4099999964237213,
+      -4.824999809265137
+    ],
+    "local_bounds_max": [
+      4.778804779052734,
+      4.846423149108887,
+      4.824999809265137
+    ],
+    "static_binary_gate": true,
+    "character_rig_gate": false
+  },
+  "blend": {
+    "file": "valdora_fabrica_01.blend",
+    "sha256": "ebd454adb5b357013b4bfb31278a23139f4e23ffb1dda5e681abae2a1eaeaa25",
+    "bytes": 19786499
+  },
+  "build_report": {
+    "file": "build_report.json",
+    "sha256": "c7950025cddc4b6671bb781bf498a13bedff9642c63eca15ab1731dd6f17f501"
+  },
+  "authoring_tests": {
+    "tests": 24,
+    "failures": 0,
+    "records": [
+      {
+        "id": "no_duplicate_asset_ids",
+        "passed": true
+      },
+      {
+        "id": "separate_interactive_tools",
+        "passed": true
+      },
+      {
+        "id": "fabrica01_cross_peen_hammer_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_cross_peen_hammer_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "fabrica01_wooden_mallet_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_wooden_mallet_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "fabrica01_long_tongs_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_long_tongs_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 3
+      },
+      {
+        "id": "fabrica01_cold_chisel_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_cold_chisel_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "fabrica01_round_punch_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_round_punch_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "fabrica01_iron_file_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_iron_file_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "fabrica01_hearth_poker_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_hearth_poker_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "fabrica01_work_knife_socket",
+        "passed": true,
+        "socket": "SOCKET_RIGHT_HAND",
+        "frame": "Blender Z-up, glTF/Godot Y-up; authored grip at local origin"
+      },
+      {
+        "id": "fabrica01_work_knife_independent_geometry",
+        "passed": true,
+        "mesh_nodes": 1
+      },
+      {
+        "id": "finite_geometry_and_tangents",
+        "passed": true,
+        "bad_tangents": [],
+        "nonfinite": []
+      },
+      {
+        "id": "floor_layers_do_not_z_fight",
+        "passed": true,
+        "foundation_top_m": -0.06999999284744263,
+        "mortar_top_m": -0.034999996423721313,
+        "paving_top_design_m": 0.0
+      },
+      {
+        "id": "two_real_bellows_shape_keys",
+        "passed": true
+      },
+      {
+        "id": "bellows_deformation_measured",
+        "passed": true,
+        "maximum_displacement_m": {
+          "fabrica01_bellows_0_leather": 0.25244269426043064,
+          "fabrica01_bellows_1_leather": 0.25244269426043064
+        }
+      },
+      {
+        "id": "bellows_cycle_returns_to_start",
+        "passed": true,
+        "closing_error_m": {
+          "fabrica01_bellows_0_leather": 0.0,
+          "fabrica01_bellows_1_leather": 0.0
+        }
+      },
+      {
+        "id": "bellows_no_keyframe_overshoot",
+        "passed": true,
+        "sampled_frames": 49
+      }
+    ],
+    "collision_acceptance": "SEPARATE_REAL_CHARACTERCORE_GATE_REQUIRED"
+  },
+  "artifact_tests": {
+    "suite": "fabrica01_actual_artifacts",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "log": "artifacts/fabrica01_r5b_tests2.log",
+    "sha256": "d1953081096f7e95a3a79453d11359e6eb0f708b502f86c604fc6a8c0bd3995d",
+    "test_source_sha256": "64adc95b9d98850f3aefad0d04aa2e74dd1f2060d93e39d6fe9e5fdfa3974c02"
+  },
+  "reusable_tools": [
+    {
+      "path": "fabrica01_cross_peen_hammer.glb",
+      "sha256": "b1f742bc8668a97c8a267d7957d226f514403a783c503d5965017b06218c73cc",
+      "size_bytes": 2948768,
+      "meshes": 1,
+      "primitives": 2,
+      "vertices_sum": 288,
+      "triangles": 132,
+      "materials": 2,
+      "pbr_materials": 2,
+      "textures": 6,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1314524
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 665392
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 364872
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 2,
+      "primitives_with_uv0": 2,
+      "primitives_with_tangents": 2,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.17499999701976776,
+        -0.16999998688697815,
+        -0.03750000149011612
+      ],
+      "local_bounds_max": [
+        0.11999999731779099,
+        0.3174999952316284,
+        0.03750000149011612
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_wooden_mallet.glb",
+      "sha256": "e10b41a521fce117274c99e9a1f66c578fa5713906ed7680949ced3b7e6487a7",
+      "size_bytes": 2357324,
+      "meshes": 1,
+      "primitives": 1,
+      "vertices_sum": 192,
+      "triangles": 88,
+      "materials": 1,
+      "pbr_materials": 1,
+      "textures": 3,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1314524
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 665392
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 364872
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 1,
+      "primitives_with_uv0": 1,
+      "primitives_with_tangents": 1,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.11999999731779099,
+        -0.16999998688697815,
+        -0.03750000149011612
+      ],
+      "local_bounds_max": [
+        0.11999999731779099,
+        0.3174999952316284,
+        0.03750000149011612
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_long_tongs.glb",
+      "sha256": "c62c340caf0d66c19fb9c57cec0c333616ffa8aeeb4a616012f1757d53d94216",
+      "size_bytes": 624240,
+      "meshes": 3,
+      "primitives": 3,
+      "vertices_sum": 672,
+      "triangles": 308,
+      "materials": 1,
+      "pbr_materials": 1,
+      "textures": 3,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 7,
+      "scenes": 1,
+      "primitives_with_normals": 3,
+      "primitives_with_uv0": 3,
+      "primitives_with_tangents": 3,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.05796738341450691,
+        -0.19038456678390503,
+        -0.01850000023841858
+      ],
+      "local_bounds_max": [
+        0.05796738341450691,
+        0.3723529577255249,
+        0.01850000023841858
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_cold_chisel.glb",
+      "sha256": "980f01655c57f4d8b55b0e94acfd8bbe856db84ed9f8ff91dea3f5abe2c913d2",
+      "size_bytes": 597600,
+      "meshes": 1,
+      "primitives": 1,
+      "vertices_sum": 192,
+      "triangles": 88,
+      "materials": 1,
+      "pbr_materials": 1,
+      "textures": 3,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 1,
+      "primitives_with_uv0": 1,
+      "primitives_with_tangents": 1,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.024000000208616257,
+        -0.07000000774860382,
+        -0.013500000350177288
+      ],
+      "local_bounds_max": [
+        0.024000000208616257,
+        0.27300000190734863,
+        0.013500000350177288
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_round_punch.glb",
+      "sha256": "4b53a7ec7cebd185704d3d560c454607612f93ea529ddf75c643572baa745f15",
+      "size_bytes": 597600,
+      "meshes": 1,
+      "primitives": 1,
+      "vertices_sum": 192,
+      "triangles": 88,
+      "materials": 1,
+      "pbr_materials": 1,
+      "textures": 3,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 1,
+      "primitives_with_uv0": 1,
+      "primitives_with_tangents": 1,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.024000000208616257,
+        -0.07000000774860382,
+        -0.013500000350177288
+      ],
+      "local_bounds_max": [
+        0.024000000208616257,
+        0.27300000190734863,
+        0.013500000350177288
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_iron_file.glb",
+      "sha256": "c1635e4f4ff82af8c90781b817a94f271bcef00e53a5b53bd640d3076b1434c3",
+      "size_bytes": 3026692,
+      "meshes": 1,
+      "primitives": 2,
+      "vertices_sum": 1824,
+      "triangles": 836,
+      "materials": 2,
+      "pbr_materials": 2,
+      "textures": 6,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1314524
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 665392
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 364872
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 2,
+      "primitives_with_uv0": 2,
+      "primitives_with_tangents": 2,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.019999999552965164,
+        -0.12999999523162842,
+        -0.019999999552965164
+      ],
+      "local_bounds_max": [
+        0.019999999552965164,
+        0.33000001311302185,
+        0.019999999552965164
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_hearth_poker.glb",
+      "sha256": "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e",
+      "size_bytes": 2948748,
+      "meshes": 1,
+      "primitives": 2,
+      "vertices_sum": 288,
+      "triangles": 132,
+      "materials": 2,
+      "pbr_materials": 2,
+      "textures": 6,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1314524
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 665392
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 364872
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 2,
+      "primitives_with_uv0": 2,
+      "primitives_with_tangents": 2,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.017000000923871994,
+        -0.14000000059604645,
+        -0.017000000923871994
+      ],
+      "local_bounds_max": [
+        0.06801806390285492,
+        0.7446643114089966,
+        0.017000000923871994
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    },
+    {
+      "path": "fabrica01_work_knife.glb",
+      "sha256": "7da8ae76ee5eff4ade66fcce2c1c51de44338853ff1a4415e0487b1e346ba211",
+      "size_bytes": 2940204,
+      "meshes": 1,
+      "primitives": 2,
+      "vertices_sum": 120,
+      "triangles": 56,
+      "materials": 2,
+      "pbr_materials": 2,
+      "textures": 6,
+      "images": [
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1314524
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 665392
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 364872
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 181330
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195755
+        },
+        {
+          "mime_type": "image/png",
+          "embedded": true,
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 207979
+        }
+      ],
+      "skins": 0,
+      "animations": 0,
+      "nodes": 5,
+      "scenes": 1,
+      "primitives_with_normals": 2,
+      "primitives_with_uv0": 2,
+      "primitives_with_tangents": 2,
+      "self_contained": true,
+      "external_uris": [],
+      "local_bounds_min": [
+        -0.02199999988079071,
+        -0.09000000357627869,
+        -0.013500000350177288
+      ],
+      "local_bounds_max": [
+        0.02199999988079071,
+        0.30000001192092896,
+        0.013500000350177288
+      ],
+      "static_binary_gate": true,
+      "character_rig_gate": false,
+      "named_markers": [
+        "Handle_Grip",
+        "SOCKET_HIP",
+        "SOCKET_RIGHT_HAND"
+      ]
+    }
+  ],
+  "animated_bellows": {
+    "path": "fabrica01_double_bellows.glb",
+    "sha256": "ae8dda56a94c5e9ec758fa3fba5c8e579af31dace5e5199edc992ca60e73558d",
+    "size_bytes": 4302336,
+    "meshes": 8,
+    "primitives": 8,
+    "vertices_sum": 1320,
+    "triangles": 744,
+    "materials": 3,
+    "pbr_materials": 3,
+    "textures": 9,
+    "images": [
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1314524
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 665392
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 364872
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 572592
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 538663
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 192541
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 188492
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 245487
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 134253
+      }
+    ],
+    "skins": 0,
+    "animations": 1,
+    "nodes": 13,
+    "scenes": 1,
+    "primitives_with_normals": 8,
+    "primitives_with_uv0": 8,
+    "primitives_with_tangents": 8,
+    "self_contained": true,
+    "external_uris": [],
+    "local_bounds_min": [
+      -0.5537886023521423,
+      -0.03500000014901161,
+      -0.7806842923164368
+    ],
+    "local_bounds_max": [
+      0.5537886023521423,
+      0.8579061627388,
+      1.350000023841858
+    ],
+    "static_binary_gate": true,
+    "character_rig_gate": false,
+    "named_markers": [
+      "Handle_Grip",
+      "Secondary_Grip"
+    ],
+    "animation_channels": 4,
+    "animation_paths": [
+      "rotation",
+      "weights"
+    ]
+  },
+  "vertex_colors": [
+    {
+      "mesh": "fabrica01_working_floor",
+      "attribute": "COLOR_0",
+      "vertices": 10854,
+      "minimum": 0.7988405227661133,
+      "maximum": 1.0,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_front",
+      "attribute": "COLOR_0",
+      "vertices": 1491,
+      "minimum": 0.7547264695167542,
+      "maximum": 0.9992530345916748,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_front_socle",
+      "attribute": "COLOR_0",
+      "vertices": 3456,
+      "minimum": 0.6548609137535095,
+      "maximum": 0.8524287343025208,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_back",
+      "attribute": "COLOR_0",
+      "vertices": 1470,
+      "minimum": 0.6784971952438354,
+      "maximum": 0.9983224868774414,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_back_socle",
+      "attribute": "COLOR_0",
+      "vertices": 3456,
+      "minimum": 0.6417303085327148,
+      "maximum": 0.8515713214874268,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_left",
+      "attribute": "COLOR_0",
+      "vertices": 1161,
+      "minimum": 0.751440167427063,
+      "maximum": 0.9994068145751953,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_left_socle",
+      "attribute": "COLOR_0",
+      "vertices": 3840,
+      "minimum": 0.6541419625282288,
+      "maximum": 0.8524990081787109,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_right",
+      "attribute": "COLOR_0",
+      "vertices": 1161,
+      "minimum": 0.7551655769348145,
+      "maximum": 0.999896764755249,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_right_socle",
+      "attribute": "COLOR_0",
+      "vertices": 3840,
+      "minimum": 0.6534460186958313,
+      "maximum": 0.8526239991188049,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_hearth_and_hood",
+      "attribute": "COLOR_0",
+      "vertices": 5925,
+      "minimum": 0.5578243732452393,
+      "maximum": 0.9338358044624329,
+      "encoding": "linear"
+    },
+    {
+      "mesh": "fabrica01_workbench",
+      "attribute": "COLOR_0",
+      "vertices": 1050,
+      "minimum": 0.6502794623374939,
+      "maximum": 0.9307407140731812,
+      "encoding": "linear"
+    }
+  ],
+  "workbench_grain": {
+    "mesh": "fabrica01_workbench",
+    "correction": "swap_UV_U_V_to_match_existing_oak_U_fibers",
+    "measured_groups": {
+      "vertical_legs": {
+        "tested_corners": 96,
+        "minimum_axis_alignment": 1.0
+      },
+      "long_table_planks": {
+        "tested_corners": 18,
+        "minimum_axis_alignment": 1.0
+      },
+      "long_brace": {
+        "tested_corners": 48,
+        "minimum_axis_alignment": 1.0
+      }
+    }
+  },
+  "review_renders": [
+    {
+      "stage": "textured",
+      "view": "front",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_front.png",
+      "sha256": "f84b51b05d4e2b4128fee66bd37dc4216cb65984b232369df55215f47cc52300",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": []
+    },
+    {
+      "stage": "textured",
+      "view": "rear",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_rear.png",
+      "sha256": "f3fa49cd0c7bba49e9a38b3a6f68e1da0276631150ede9e16799795cf498ee0b",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": []
+    },
+    {
+      "stage": "textured",
+      "view": "side",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_side.png",
+      "sha256": "7b6957d17f61bb9653bcea1ab07e7bbaf3f76e8610efe06270420b2bcd173477",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": []
+    },
+    {
+      "stage": "textured",
+      "view": "three_quarter",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_three_quarter.png",
+      "sha256": "cc30788fab4597623726838abe840048279253d0ed6bb73c8a270044b204eacb",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": []
+    },
+    {
+      "stage": "textured",
+      "view": "cutaway",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_cutaway.png",
+      "sha256": "5da9d6d01c44ce4fda775ad112f8af457deaded2d90787461e1b380f36c519b4",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": [
+        "fabrica01_front",
+        "fabrica01_front_socle",
+        "fabrica01_front_frames",
+        "fabrica01_front_gable",
+        "fabrica01_door_front_left_leaf",
+        "fabrica01_door_front_right_leaf",
+        "fabrica01_tiled_roof",
+        "fabrica01_roof_edges",
+        "fabrica01_roof_rafters",
+        "fabrica01_raised_smoke_vent",
+        "fabrica01_vent_caps"
+      ]
+    },
+    {
+      "stage": "textured",
+      "view": "rear_cutaway",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_rear_cutaway.png",
+      "sha256": "1097c14f4c89eeb47081d72a0f95eaf1ace2125aeafbc88bb354fdecc58fd6c5",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": [
+        "fabrica01_back",
+        "fabrica01_back_socle",
+        "fabrica01_back_frames",
+        "fabrica01_rear_gable",
+        "fabrica01_door_rear_leaf",
+        "fabrica01_tiled_roof",
+        "fabrica01_roof_edges",
+        "fabrica01_roof_rafters",
+        "fabrica01_raised_smoke_vent",
+        "fabrica01_vent_caps"
+      ]
+    },
+    {
+      "stage": "hot_work_detail",
+      "view": "hot_work_detail",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_hot_work_detail.png",
+      "sha256": "4e0c033c7d509927c273772d2388050da0b919ba2a673510202a575055b9cace",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "focus_meshes": [
+        "fabrica01_hearth_and_hood",
+        "fabrica01_hearth_charcoal",
+        "fabrica01_bellows_stand",
+        "fabrica01_bellows_0_base",
+        "fabrica01_bellows_0_top",
+        "fabrica01_bellows_0_leather",
+        "fabrica01_bellows_1_base",
+        "fabrica01_bellows_1_top",
+        "fabrica01_bellows_1_leather",
+        "fabrica01_bellows_tuyeres",
+        "fabrica01_anvil_stump",
+        "fabrica01_anvil_block",
+        "fabrica01_coal_fragments",
+        "fabrica01_ash_fragments"
+      ],
+      "context_copies_cropped": [
+        "fabrica01_working_floor",
+        "fabrica01_back",
+        "fabrica01_back_socle"
+      ],
+      "production_geometry_modified": false,
+      "framing": {
+        "focus_bounds_m": [
+          [
+            -3.6952662467956543,
+            -0.6083017587661743,
+            -0.03459298238158226
+          ],
+          [
+            -1.6400001049041748,
+            3.069999933242798,
+            2.5
+          ]
+        ],
+        "projected_occupancy_fraction": [
+          0.413326668053981,
+          0.9433961107080389
+        ],
+        "camera_location_blender_m": [
+          1.5546610355377197,
+          -4.764586925506592,
+          4.387881755828857
+        ],
+        "camera_target_blender_m": [
+          -2.523136854171753,
+          1.1482205390930176,
+          0.9217534065246582
+        ],
+        "focus_distance_m": 7.975197271963156
+      }
+    },
+    {
+      "stage": "workbench_detail",
+      "view": "workbench_detail",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "fabrica01_workbench_detail.png",
+      "sha256": "d45c6872aface6ac6fa59d92887a24b0930d779f2e016795e6fb6b49d7558d9b",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "focus_meshes": [
+        "fabrica01_workbench",
+        "fabrica01_tool_rack",
+        "fabrica01_workshop_jug_3",
+        "fabrica01_folded_linen",
+        "fabrica01_nails_and_fittings",
+        "fabrica01_workpiece_0",
+        "fabrica01_workpiece_1",
+        "fabrica01_workpiece_2",
+        "fabrica01_cross_peen_hammer_body",
+        "fabrica01_wooden_mallet_body",
+        "fabrica01_long_tongs_body",
+        "fabrica01_long_tongs_left_arm",
+        "fabrica01_long_tongs_right_arm",
+        "fabrica01_cold_chisel_body",
+        "fabrica01_round_punch_body",
+        "fabrica01_iron_file_body",
+        "fabrica01_work_knife_body"
+      ],
+      "context_copies_cropped": [],
+      "production_geometry_modified": false,
+      "framing": {
+        "focus_bounds_m": [
+          [
+            3.134000062942505,
+            -1.440000057220459,
+            2.9802322387695312e-08
+          ],
+          [
+            4.170000076293945,
+            1.0399999618530273,
+            1.940000057220459
+          ]
+        ],
+        "projected_occupancy_fraction": [
+          0.7491755352925464,
+          0.9433960139511441
+        ],
+        "camera_location_blender_m": [
+          -0.5863256454467773,
+          -2.1533403396606445,
+          2.8635456562042236
+        ],
+        "camera_target_blender_m": [
+          3.619292736053467,
+          -0.26081228256225586,
+          0.8448488116264343
+        ],
+        "focus_distance_m": 5.034285203749929
+      }
+    }
+  ],
+  "acceptance": {
+    "historical": "REVIEW_REQUIRED",
+    "geometry": "PASS",
+    "uv_tangents": "PASS",
+    "pbr_channels": "PASS",
+    "individual_tool_export": "PASS",
+    "bellows_deformation": "PASS",
+    "linear_vertex_color_export": "PASS",
+    "workbench_grain_direction": "PASS",
+    "godot": "PASS_ISOLATED_CHARACTERCORE_FIXTURE",
+    "android": "NOT_TESTED",
+    "visual": "NOT_ACCEPTED",
+    "gameplay_inventory_reservations": "NOT_INTEGRATED",
+    "lod": "NOT_YET_AUTHORED"
+  },
+  "engine_evidence": {
+    "status": "PASS",
+    "asset_sha256": "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
+    "engine_version": "4.7.2.stable.official.ed1daf0bf",
+    "checks": 548,
+    "failures": [],
+    "summary": {
+      "file": "artifacts/engine_qa/fabrica01_r5b_fixed/summary.json",
+      "sha256": "65a91f62e1ed926209571031f14bccc2b1f98e5bbcb6eaecc19669374a0d1a20"
+    },
+    "report": {
+      "file": "artifacts/engine_qa/fabrica01_r5b_fixed/engine_report.json",
+      "sha256": "e74ca7d85285dedd2b8d9846e3bc0e811241d6793a0129ef867587b577076188"
+    },
+    "source_sha256": {
+      "scripts/character_core/character_core.gd": "eea4b58138f72c29c879039848ab803454df83cb1634b146f388e54481e3efaa",
+      "scripts/character_core/locomotion_graph.gd": "d7b5ba9bb9be1a2d075d0735644790c31faeee7f6e24295e070e154d08ce01c8",
+      "scripts/character_core/foot_placement.gd": "94f8626aab5e62491db6fa70822c025e9d2c43816dc938638e37b34748bb3ade",
+      "scripts/character_core/foot_alignment_modifier.gd": "9bddb52c69d12367387fec4f79646c85145327454f0ba337f1c12497f62d6328",
+      "scripts/character_core/body_pose_modifier.gd": "c6d669ffbac952423475999b969ad3172ceeceee53f432428b0c976a442f4e38",
+      "scripts/visuals/authored_ground.gd": "d69e4f06062915dad429f4e7cfade05fdd28fc59d8f9390e6108b12bb98513f6",
+      "scripts/visuals/gltf_vertex_colors.gd": "24d4741c60b59937717d03240c88ea60de398f9f791b04a7b03b98a16e8131ea",
+      "scenes/character_core/imperathen_character.tscn": "5baa854dade80376514aae9b6b89ccc16c017f4ddebecf0efe590ecd99b21675",
+      "assets/characters/frontier_legionary_0.glb": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+      "scripts/tests/valdora_asset_pipeline_test.gd": "3aac8d88ab00e5103def650bb48d4c0fddc2d654c3590bc70cdf85cc74e79005",
+      "scripts/tests/valdora_asset_render_test.gd": "6217acc3d8574c27c76ae11ae2310e98f9a5ff31ac68a5ccd489632fa227a06f",
+      "shaders/valdora_prop_mobile.gdshader": "377b072fba9e1c7f1979b8735a8cf21dbfbadf4d8f942ad49bb2963131273f15"
+    },
+    "input_asset_unchanged": true,
+    "contract_unchanged": true,
+    "sources_unchanged": true,
+    "contract_sha256": "645386b5a42f62b7db9f649f1fc19a29303f325eca65717560e1a8ca99ea70ea",
+    "routes": [
+      {
+        "id": "front_to_rear",
+        "legs_reached": 4
+      },
+      {
+        "id": "anvil_work_position",
+        "legs_reached": 1
+      },
+      {
+        "id": "hearth_and_bellows",
+        "legs_reached": 2
+      },
+      {
+        "id": "quench_trough",
+        "legs_reached": 1
+      },
+      {
+        "id": "cold_workbench",
+        "legs_reached": 1
+      },
+      {
+        "id": "stock_access",
+        "legs_reached": 1
+      }
+    ],
+    "wall_control": {
+      "actual_speed": 0.0,
+      "displacement_m": 0.303764343261719,
+      "position": [
+        -1.94210958480835,
+        0.00122496590483934,
+        3.71819710731506
+      ],
+      "start": [
+        -2.0,
+        0.150000005960464,
+        3.42000007629395
+      ]
+    },
+    "vertex_color_import": {
+      "color_space": "linear_glTF_COLOR_0",
+      "colored_surfaces": 21,
+      "copied_materials": 2,
+      "errors": [],
+      "mutated": true,
+      "passed": true,
+      "repaired_surfaces": 5
+    },
+    "required_vertex_colors": [
+      {
+        "colored_surfaces": 2,
+        "maximum_rgb": 1.0,
+        "mesh": "fabrica01_working_floor",
+        "minimum_rgb": 0.796078443527222,
+        "nonwhite": true
+      },
+      {
+        "colored_surfaces": 1,
+        "maximum_rgb": 0.996078431606293,
+        "mesh": "fabrica01_front",
+        "minimum_rgb": 0.752941191196442,
+        "nonwhite": true
+      },
+      {
+        "colored_surfaces": 2,
+        "maximum_rgb": 0.850980401039124,
+        "mesh": "fabrica01_front_socle",
+        "minimum_rgb": 0.650980412960052,
+        "nonwhite": true
+      },
+      {
+        "colored_surfaces": 1,
+        "maximum_rgb": 0.996078431606293,
+        "mesh": "fabrica01_back",
+        "minimum_rgb": 0.678431391716003,
+        "nonwhite": true
+      },
+      {
+        "colored_surfaces": 2,
+        "maximum_rgb": 0.850980401039124,
+        "mesh": "fabrica01_back_socle",
+        "minimum_rgb": 0.639215707778931,
+        "nonwhite": true
+      },
+      {
+        "colored_surfaces": 1,
+        "maximum_rgb": 0.996078431606293,
+        "mesh": "fabrica01_left",
+        "minimum_rgb": 0.749019622802734,
+        "nonwhite": true
+      },
+      {
+        "colored_surfaces": 2,
+        "maximum_rgb": 0.850980401039124,
+        "mesh": "fabrica01_left_socle",
+        "minimum_rgb": 0.650980412960052,
+        "nonwhite": true
+      },
+      {
+        "colored_surfaces": 1,
+        "maximum_rgb": 0.996078431606293,
+        "mesh": "fabrica01_right",
+        "minimum_rgb": 0.752941191196442,
+        "nonwhite": true
+      },
+      {
+        "colored_surfaces": 2,
+        "maximum_rgb": 0.850980401039124,
+        "mesh": "fabrica01_right_socle",
+        "minimum_rgb": 0.650980412960052,
+        "nonwhite": true
+      },
+      {
+        "colored_surfaces": 6,
+        "maximum_rgb": 0.933333337306976,
+        "mesh": "fabrica01_hearth_and_hood",
+        "minimum_rgb": 0.556862771511078,
+        "nonwhite": true
+      },
+      {
+        "colored_surfaces": 1,
+        "maximum_rgb": 0.929411768913269,
+        "mesh": "fabrica01_workbench",
+        "minimum_rgb": 0.647058844566345,
+        "nonwhite": true
+      }
+    ],
+    "engine_render": "NOT_PERFORMED_HEADLESS_DUMMY",
+    "android": "NOT_PERFORMED",
+    "warnings": [
+      "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended."
+    ],
+    "note": "Headless fixed-step checks are not a GPU/Android performance or visual acceptance test"
+  },
+  "binary_reproducibility": "Not asserted across runs; every engine result must bind to its actual GLB SHA256",
+  "retained_diagnostics": [
+    "artifacts/fabrica01_r5_preflight.log",
+    "artifacts/fabrica01_r5_preflight2.log",
+    "artifacts/fabrica01_r5.log",
+    "artifacts/fabrica01_r5b_tests.log"
+  ],
+  "lead_integrator_visual_review": {
+    "actual_detail_images_seen": [
+      "fabrica01_hot_work_detail.png",
+      "fabrica01_workbench_detail.png"
+    ],
+    "specific_findings_closed": [
+      "workbench_fiber_direction",
+      "hot_work_detail_framing"
+    ],
+    "full_visual_aaa_acceptance": false
+  },
+  "individual_asset_engine_gates": {
+    "file": "artifacts/technical_art/fabrica01_individual_gates/aggregate.json",
+    "sha256": "8701ef47eb315cb570294983a258c768649c66d6b1a53a753e207c07c2e7531f",
+    "asset_count": 9,
+    "passed_count": 9,
+    "checks": 188,
+    "runner_sha256": "19130ada22f95a8d2295ef2485fd63d2aeb7563ab414f1fb810ecece815476c6",
+    "runner_unchanged": true,
+    "assets": [
+      {
+        "asset": "fabrica01_cold_chisel.glb",
+        "sha256": "980f01655c57f4d8b55b0e94acfd8bbe856db84ed9f8ff91dea3f5abe2c913d2",
+        "checks": 14,
+        "engine_version": "4.7.2.stable.official.ed1daf0bf",
+        "summary": "artifacts/technical_art/fabrica01_individual_gates/fabrica01_cold_chisel/summary.json"
+      },
+      {
+        "asset": "fabrica01_cross_peen_hammer.glb",
+        "sha256": "b1f742bc8668a97c8a267d7957d226f514403a783c503d5965017b06218c73cc",
+        "checks": 19,
+        "engine_version": "4.7.2.stable.official.ed1daf0bf",
+        "summary": "artifacts/technical_art/fabrica01_individual_gates/fabrica01_cross_peen_hammer/summary.json"
+      },
+      {
+        "asset": "fabrica01_double_bellows.glb",
+        "sha256": "ae8dda56a94c5e9ec758fa3fba5c8e579af31dace5e5199edc992ca60e73558d",
+        "checks": 48,
+        "engine_version": "4.7.2.stable.official.ed1daf0bf",
+        "summary": "artifacts/technical_art/fabrica01_individual_gates/fabrica01_double_bellows/summary.json"
+      },
+      {
+        "asset": "fabrica01_hearth_poker.glb",
+        "sha256": "8bd14026bef7b85d28070b26f70c82e43ee245e5598266f60ac31e2e5e1f893e",
+        "checks": 19,
+        "engine_version": "4.7.2.stable.official.ed1daf0bf",
+        "summary": "artifacts/technical_art/fabrica01_individual_gates/fabrica01_hearth_poker/summary.json"
+      },
+      {
+        "asset": "fabrica01_iron_file.glb",
+        "sha256": "c1635e4f4ff82af8c90781b817a94f271bcef00e53a5b53bd640d3076b1434c3",
+        "checks": 19,
+        "engine_version": "4.7.2.stable.official.ed1daf0bf",
+        "summary": "artifacts/technical_art/fabrica01_individual_gates/fabrica01_iron_file/summary.json"
+      },
+      {
+        "asset": "fabrica01_long_tongs.glb",
+        "sha256": "c62c340caf0d66c19fb9c57cec0c333616ffa8aeeb4a616012f1757d53d94216",
+        "checks": 22,
+        "engine_version": "4.7.2.stable.official.ed1daf0bf",
+        "summary": "artifacts/technical_art/fabrica01_individual_gates/fabrica01_long_tongs/summary.json"
+      },
+      {
+        "asset": "fabrica01_round_punch.glb",
+        "sha256": "4b53a7ec7cebd185704d3d560c454607612f93ea529ddf75c643572baa745f15",
+        "checks": 14,
+        "engine_version": "4.7.2.stable.official.ed1daf0bf",
+        "summary": "artifacts/technical_art/fabrica01_individual_gates/fabrica01_round_punch/summary.json"
+      },
+      {
+        "asset": "fabrica01_wooden_mallet.glb",
+        "sha256": "e10b41a521fce117274c99e9a1f66c578fa5713906ed7680949ced3b7e6487a7",
+        "checks": 14,
+        "engine_version": "4.7.2.stable.official.ed1daf0bf",
+        "summary": "artifacts/technical_art/fabrica01_individual_gates/fabrica01_wooden_mallet/summary.json"
+      },
+      {
+        "asset": "fabrica01_work_knife.glb",
+        "sha256": "7da8ae76ee5eff4ade66fcce2c1c51de44338853ff1a4415e0487b1e346ba211",
+        "checks": 19,
+        "engine_version": "4.7.2.stable.official.ed1daf0bf",
+        "summary": "artifacts/technical_art/fabrica01_individual_gates/fabrica01_work_knife/summary.json"
+      }
+    ],
+    "acceptance_scope": "Actual independent Godot generic import/material/geometry/collision gates",
+    "animation_scope": "Decoded GLB keyframe data only; no NPC interaction or gameplay claim",
+    "gpu_render": "NOT_PERFORMED",
+    "android": "NOT_PERFORMED"
+  }
+}

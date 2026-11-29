@@ -2250,6 +2250,12 @@
 - `static func clear(model: Node3D) -> void`
 - `static func attach(model: Node3D, pieces: Array, detail: int) -> Array[Node3D]`
 
+## prototype/scripts/visuals/gltf_vertex_colors.gd
+
+- `class_name GltfVertexColors`
+- `extends RefCounted`
+- `static func apply_to_scene(scene: Node) -> Dictionary`
+
 ## prototype/scripts/visuals/grove.gd
 
 - `extends Node3D`

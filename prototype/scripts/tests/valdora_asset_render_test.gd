@@ -2,12 +2,14 @@ extends SceneTree
 ## Actual Compatibility render gate. A dummy/headless renderer is rejected.
 ## Compile the candidate on real drawn meshes, capture dry/wet frames and verify
 ## a measurable image change. Software OpenGL is engine evidence, not Adreno QA.
+const VertexColorPolicy: Script = preload("res://scripts/visuals/gltf_vertex_colors.gd")
 var _asset: String = ""
 var _output: String = ""
 var _checks: int = 0
 var _failures: Array[String] = []
 var _stage: Node3D
 var _materials: Array[ShaderMaterial] = []
+var _colored_materials: Array[ShaderMaterial] = []
 var _receipt: Dictionary = {}
 
 func _initialize() -> void:
@@ -83,6 +85,12 @@ func _run() -> void:
 	if not _check(model != null, "Actual imported model instantiates"):
 		_finish()
 		return
+	var color_import: Dictionary = VertexColorPolicy.apply_to_scene(model)
+	_receipt["vertex_color_import"] = color_import
+	if not _check(bool(color_import.get("passed", false)), "Same production glTF color policy applies before actual drawing"):
+		model.free()
+		_finish()
+		return
 	_stage.add_child(model)
 	var shader: Shader = load("res://shaders/valdora_prop_mobile.gdshader") as Shader
 	if not _check(shader != null, "Actual prop shader resource exists"):
@@ -91,7 +99,7 @@ func _run() -> void:
 	var uniforms: Array[String] = []
 	for entry: Dictionary in shader.get_shader_uniform_list():
 		uniforms.append(String(entry.get("name", "")))
-	_check(uniforms.has("albedo_tex") and uniforms.has("normal_tex") and uniforms.has("orm_tex") and uniforms.has("wetness"), "Shader introspection exposes the actual compiled material contract")
+	_check(uniforms.has("albedo_tex") and uniforms.has("normal_tex") and uniforms.has("orm_tex") and uniforms.has("wetness") and uniforms.has("use_vertex_color"), "Shader introspection exposes the actual compiled material contract")
 	var bounds: AABB = AABB()
 	var first: bool = true
 	var surfaces: int = 0
@@ -117,6 +125,13 @@ func _run() -> void:
 			material.set_shader_parameter("wetness", 0.0)
 			material.set_shader_parameter("dirt_strength", 0.0)
 			material.set_shader_parameter("exposed_to_rain", false)
+			material.set_shader_parameter("use_vertex_color", imported.vertex_color_use_as_albedo)
+			var raw_colors: Variant = mesh.mesh.surface_get_arrays(surface)[Mesh.ARRAY_COLOR]
+			if imported.vertex_color_use_as_albedo and raw_colors is PackedColorArray:
+				for color: Color in raw_colors as PackedColorArray:
+					if color.r < 0.999 or color.g < 0.999 or color.b < 0.999:
+						_colored_materials.append(material)
+						break
 			mesh.set_surface_override_material(surface, material)
 			_materials.append(material)
 			surfaces += 1
@@ -158,6 +173,25 @@ func _run() -> void:
 	_check(float(dry_metrics["luminance_variance"]) > 0.001 and int(dry_metrics["width"]) >= 640 and int(dry_metrics["height"]) >= 480, "Rendered geometry has visible contrast and required dimensions")
 	var dry_path: String = _output.path_join("compatibility_dry.png")
 	_check(dry.save_png(dry_path) == OK, "Dry frame saved")
+	var images: Array[Dictionary] = [{"path": dry_path.get_file(), "sha256": FileAccess.get_sha256(dry_path)}]
+	if not _colored_materials.is_empty():
+		for material: ShaderMaterial in _colored_materials:
+			material.set_shader_parameter("use_vertex_color", false)
+		await _frames(5)
+		var uncolored: Image = root.get_texture().get_image()
+		if not _check(uncolored != null and not uncolored.is_empty(), "Vertex-color toggle returns a real image"):
+			_finish()
+			return
+		var uncolored_path: String = _output.path_join("compatibility_vertex_colors_off.png")
+		_check(uncolored.save_png(uncolored_path) == OK, "Vertex-color negative-control frame saved")
+		var color_difference: float = _difference(dry, uncolored)
+		_check(color_difference > 0.00005, "Authored vertex-color opt-in measurably changes actual pixels")
+		_receipt["vertex_color_pixel_gate"] = {"colored_surfaces": _colored_materials.size(), "mean_absolute_difference": color_difference, "passed": color_difference > 0.00005}
+		images.append({"path": uncolored_path.get_file(), "sha256": FileAccess.get_sha256(uncolored_path)})
+		for material: ShaderMaterial in _colored_materials:
+			material.set_shader_parameter("use_vertex_color", true)
+	else:
+		_receipt["vertex_color_pixel_gate"] = {"status": "NOT_APPLICABLE_NO_AUTHORED_NONWHITE_COLORS"}
 	for material: ShaderMaterial in _materials:
 		material.set_shader_parameter("wetness", 1.0)
 		material.set_shader_parameter("exposed_to_rain", true)
@@ -175,7 +209,8 @@ func _run() -> void:
 	_receipt["dry_image_metrics"] = dry_metrics
 	_receipt["wet_image_metrics"] = _image_metrics(wet)
 	_receipt["mean_absolute_pixel_difference"] = difference
-	_receipt["images"] = [{"path": dry_path.get_file(), "sha256": FileAccess.get_sha256(dry_path)}, {"path": wet_path.get_file(), "sha256": FileAccess.get_sha256(wet_path)}]
+	images.append({"path": wet_path.get_file(), "sha256": FileAccess.get_sha256(wet_path)})
+	_receipt["images"] = images
 	_receipt["shader_sha256"] = FileAccess.get_sha256("res://shaders/valdora_prop_mobile.gdshader")
 	_finish()
 

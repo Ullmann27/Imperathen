@@ -1,0 +1,55 @@
+{
+  "review_status": "ALL_PREVIOUS_SCOPE_REPRODUCERS_NOW_UNRESOLVED_WITHOUT_FALSE_PROOFS",
+  "audit_sha256": "32755a9241ec16e3efe8c0347012220176a917bfc24a4353d3f66b54c55c3f19",
+  "source_unchanged": true,
+  "results": [
+    {
+      "fixture": "nested_variable_leak.gd",
+      "findings": [
+        {
+          "path": "artifacts/technical_art/source_audit_independent/nested_variable_leak.gd",
+          "line": 5,
+          "code": "UNRESOLVED_RECEIVER",
+          "severity": "unresolved",
+          "message": "Cannot prove receiver for rig_bound"
+        }
+      ],
+      "proofs": []
+    },
+    {
+      "fixture": "local_alias_leak.gd",
+      "findings": [
+        {
+          "path": "artifacts/technical_art/source_audit_independent/local_alias_leak.gd",
+          "line": 6,
+          "code": "UNRESOLVED_RECEIVER",
+          "severity": "unresolved",
+          "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+        }
+      ],
+      "proofs": [
+        {
+          "path": "artifacts/technical_art/source_audit_independent/local_alias_leak.gd",
+          "line": 3,
+          "kind": "literal_resource",
+          "target": "prototype/scripts/character_core/character_core.gd",
+          "source": "prototype/scripts/character_core/character_core.gd"
+        }
+      ]
+    },
+    {
+      "fixture": "reverse_scope_godot/reverse_scope.gd",
+      "findings": [
+        {
+          "path": "artifacts/technical_art/source_audit_independent/reverse_scope_godot/reverse_scope.gd",
+          "line": 5,
+          "code": "UNRESOLVED_RECEIVER",
+          "severity": "unresolved",
+          "message": "Cannot prove receiver for tree_entered"
+        }
+      ],
+      "proofs": []
+    }
+  ],
+  "limits": "Conservative lexical audit; does not provide Godot runtime acceptance"
+}

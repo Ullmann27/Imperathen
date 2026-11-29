@@ -24,6 +24,48 @@
       "download_after_upload_sha256_matched": true,
       "models": 34,
       "historical_and_runtime_approval": false
+    },
+    {
+      "name": "IMPERATHEN_Valdora_Fabrica01_revision2_r5b_20261129.zip",
+      "drive_id": "1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C",
+      "sha256": "ecb4e72aa5875c50e75655557aa561bc2a2e2c1d810b4ba8b34ee65fa560d99b",
+      "bytes": 83331552,
+      "download_after_upload_sha256_matched": true
+    },
+    {
+      "name": "valdora_fabrica_01.glb",
+      "drive_id": "1qYp52xMC2yrFQWBv6O_ttCZl8zCMnDxt",
+      "sha256": "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
+      "bytes": 23721684,
+      "download_after_upload_sha256_matched": true
+    },
+    {
+      "name": "valdora_fabrica_01.blend",
+      "drive_id": "1OZftc8znT4SsXYMxHZ05DRiRbakpItwJ",
+      "sha256": "ebd454adb5b357013b4bfb31278a23139f4e23ffb1dda5e681abae2a1eaeaa25",
+      "bytes": 19786499,
+      "download_after_upload_sha256_matched": true
+    },
+    {
+      "name": "IMPERATHEN_CI_46272996073_Taberna.zip",
+      "sha256": "6279b4b835f2190eb925b7de2d5c7bc18bf2cf007cb6a0e76ecce7dc767ae13a",
+      "bytes": 54733893,
+      "members": 20,
+      "drive_id": "1yTzxFNRVgHUYOGbUn97s7kiUVcNtbVgh"
+    },
+    {
+      "name": "IMPERATHEN_CI_46272996073_Fabrica_revision1.zip",
+      "sha256": "69a3ac453fa3dd8cedd8ac51a229ad4074e0c30d7576370b4a4fa5ff6176058f",
+      "bytes": 77749859,
+      "members": 76,
+      "drive_id": "1J6z2kTgdslVtZSJLgvzyeRgbNus2jhNF"
+    },
+    {
+      "name": "IMPERATHEN_CI_46272996073_Pruefbelege.zip",
+      "sha256": "8de23e3cec8ce4db404786ee5d41b1dae978034b153e0b6843b61d00b6f3aead",
+      "bytes": 194256,
+      "members": 45,
+      "drive_id": "1eG-kimw-wsFYeY0Qhn5nNPdfyiXaGLIG"
     }
   ],
   "unchanged_original_backups": [
@@ -40,6 +82,119 @@
       "sha256": "4280165a7231480a6176ba9f80772e068c706a40b4a291c5b67c83939ee818f7",
       "bytes": 30605265,
       "download_after_upload_sha256_matched": true
+    }
+  ],
+  "transfer_note": "CI archive exceeded the 100 MiB upload limit. Its contents were repackaged into three independently usable, CRC- and SHA-verified ZIPs; no files were omitted.",
+  "gallery": [
+    {
+      "asset": "valdora_fabrica_01",
+      "revision": 2,
+      "run": "r5b",
+      "view": "front",
+      "drive_id": "12_TNvqI7_QO_CMJ-qp7MDoG3gCxPiijt",
+      "sha256": "f84b51b05d4e2b4128fee66bd37dc4216cb65984b232369df55215f47cc52300",
+      "bytes": 807911,
+      "render": "Cycles CPU 48 samples; technical review only"
+    },
+    {
+      "asset": "valdora_fabrica_01",
+      "revision": 2,
+      "run": "r5b",
+      "view": "rear",
+      "drive_id": "16hlshop8pGun7NLFW6v23LzUlO_FjxQ2",
+      "sha256": "f3fa49cd0c7bba49e9a38b3a6f68e1da0276631150ede9e16799795cf498ee0b",
+      "bytes": 806131,
+      "render": "Cycles CPU 48 samples; technical review only"
+    },
+    {
+      "asset": "valdora_fabrica_01",
+      "revision": 2,
+      "run": "r5b",
+      "view": "side",
+      "drive_id": "1CUMDpJzd6CWzflh3InX2JbVRemaqBHSQ",
+      "sha256": "7b6957d17f61bb9653bcea1ab07e7bbaf3f76e8610efe06270420b2bcd173477",
+      "bytes": 838372,
+      "render": "Cycles CPU 48 samples; technical review only"
+    },
+    {
+      "asset": "valdora_fabrica_01",
+      "revision": 2,
+      "run": "r5b",
+      "view": "three_quarter",
+      "drive_id": "1YO2mjcN90X5oCl2m2aeBMezc0hRTGg7_",
+      "sha256": "cc30788fab4597623726838abe840048279253d0ed6bb73c8a270044b204eacb",
+      "bytes": 906133,
+      "render": "Cycles CPU 48 samples; technical review only"
+    },
+    {
+      "asset": "valdora_fabrica_01",
+      "revision": 2,
+      "run": "r5b",
+      "view": "cutaway",
+      "drive_id": "11wb8iNY5OTZJnzeqNIXrwbIRx2dAR9LR",
+      "sha256": "5da9d6d01c44ce4fda775ad112f8af457deaded2d90787461e1b380f36c519b4",
+      "bytes": 936096,
+      "render": "Cycles CPU 48 samples; technical review only"
+    },
+    {
+      "asset": "valdora_fabrica_01",
+      "revision": 2,
+      "run": "r5b",
+      "view": "rear_cutaway",
+      "drive_id": "18iF_wRWNTa-OcPL6Xn4x5PWWgul-aIoQ",
+      "sha256": "1097c14f4c89eeb47081d72a0f95eaf1ace2125aeafbc88bb354fdecc58fd6c5",
+      "bytes": 913989,
+      "render": "Cycles CPU 48 samples; technical review only"
+    },
+    {
+      "asset": "valdora_fabrica_01",
+      "revision": 2,
+      "run": "r5b",
+      "view": "hot_work_detail",
+      "drive_id": "1Hiq-mkaCD_9TwJ1Lu4xTDpaBYYAtSeqv",
+      "sha256": "4e0c033c7d509927c273772d2388050da0b919ba2a673510202a575055b9cace",
+      "bytes": 1083989,
+      "render": "Cycles CPU 48 samples; technical review only"
+    },
+    {
+      "asset": "valdora_fabrica_01",
+      "revision": 2,
+      "run": "r5b",
+      "view": "workbench_detail",
+      "drive_id": "1I3itSQi3cIv5muNx6bV3GaUszJaVAoHH",
+      "sha256": "d45c6872aface6ac6fa59d92887a24b0930d779f2e016795e6fb6b49d7558d9b",
+      "bytes": 922378,
+      "render": "Cycles CPU 48 samples; technical review only"
+    },
+    {
+      "asset": "valdora_taberna_01",
+      "name": "taberna01_front.png",
+      "drive_id": "16FSHAc3MghhWr56ppRlbAFdnm0iNK5gZ"
+    },
+    {
+      "asset": "valdora_taberna_01",
+      "name": "taberna01_rear.png",
+      "drive_id": "10t-G-nB4ubToRxJnYzgUyhSD1LCX9jbf"
+    },
+    {
+      "asset": "valdora_taberna_01",
+      "name": "taberna01_side.png",
+      "drive_id": "1I5ZiYcaFP7eVG57tYdWMNHvwdJeYB9Ll"
+    },
+    {
+      "asset": "valdora_taberna_01",
+      "name": "taberna01_three_quarter.png",
+      "drive_id": "1QyeJNlBCF_JeJeDfmkXx-s-Na6lb01MA"
+    },
+    {
+      "asset": "valdora_taberna_01",
+      "name": "taberna01_cutaway.png",
+      "drive_id": "1foPe-XegvD6RLX4OA_nclRNeWWS2rApi"
+    },
+    {
+      "asset": "valdora_taberna_01",
+      "name": "taberna01_rear_interior.png",
+      "drive_id": "1oY3KfPjk7UMOiLHfL3JlMVHlqYoSFFG0"
     }
   ]
 }

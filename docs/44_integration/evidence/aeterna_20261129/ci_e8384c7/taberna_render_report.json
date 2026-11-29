@@ -1,0 +1,51 @@
+{
+	"adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+	"android_acceptance": "NOT_PERFORMED",
+	"asset": "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna/valdora_taberna_01.glb",
+	"asset_sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+	"checks": 158,
+	"display_server": "X11",
+	"dry_image_metrics": {
+		"height": 720,
+		"luminance_variance": 0.027167564638527,
+		"mean_luminance": 0.477614333097482,
+		"samples": 43200,
+		"width": 960
+	},
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"engine_render": "PASS",
+	"failures": [],
+	"images": [
+		{
+			"path": "compatibility_dry.png",
+			"sha256": "9f2a931027bbdd25051054a4af9366c7fd35a2ae3ecceea55b046317eaa4be35"
+		},
+		{
+			"path": "compatibility_wet_dirt.png",
+			"sha256": "5e1ccf368c16095b235591d842896d4f73bb220ecc8b08a2851b7ef8e2d203d4"
+		}
+	],
+	"mean_absolute_pixel_difference": 0.0162128721859113,
+	"passed": true,
+	"rendering_method": "gl_compatibility",
+	"shader_sha256": "bde489cc6672df306e0fc4817aec482dd955fbb47ad1ec4a9f7e8871040e0f56",
+	"surfaces_assigned_candidate": 146,
+	"visual_quality_acceptance": "NOT_PERFORMED",
+	"wet_image_metrics": {
+		"height": 720,
+		"luminance_variance": 0.0172567022398254,
+		"mean_luminance": 0.458449472948548,
+		"samples": 43200,
+		"width": 960
+	}
+}

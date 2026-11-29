@@ -1,0 +1,422 @@
+{
+  "base_commit": "e8384c73bbe09852608955e43937baae44efbcff",
+  "staged_file_count": 66,
+  "scanned_files": [
+    {
+      "file": ".github/workflows/aeterna-asset-production-gates.yml",
+      "bytes": 24370,
+      "sha256": "8e81ee569a033d763e7f8b2aa90ae9913d4018018acb6fca708e23b7bc3956f4"
+    },
+    {
+      "file": "ARCHITEKTUR_INDEX.md",
+      "bytes": 151422,
+      "sha256": "fb028a9a9bdda243057c09cb4795883de498409c219cf00440a76c8154ab228b"
+    },
+    {
+      "file": "docs/44_integration/AETERNA_PRODUCTION_20261129.md",
+      "bytes": 18192,
+      "sha256": "280aeec20575f871abd514ae2fe8634f214900ca30b7e56231a6837ac994f93b"
+    },
+    {
+      "file": "docs/44_integration/ASSET_FIRST_DEV_LOG.md",
+      "bytes": 7818,
+      "sha256": "b2e0346142112212ee76dce73cd640581c82ae6236c4eba85bb8b6305c6eb995"
+    },
+    {
+      "file": "docs/44_integration/RECOVERY_CHECKPOINT.md",
+      "bytes": 2471,
+      "sha256": "54605bffa76c0a712c84777540ee71cdf78c0bbea55374e7da9ba42f0384242c"
+    },
+    {
+      "file": "docs/44_integration/SESSION_HANDOFF.md",
+      "bytes": 9877,
+      "sha256": "96b1dfa8f3a4db0af3e4799400d2a92abc418add1f08dd8879413c4ae80c8cc4"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/artifact_delivery.json",
+      "bytes": 3520,
+      "sha256": "b91c24216cdf74b50a1e1673c788c7f52626a20846ff56a20b52a1e4c3282783"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/ci_e8384c7/baker_engine_report.json",
+      "bytes": 1242,
+      "sha256": "6f51fd17b31da826a8ec40fcfc73734f7b49e8fd7149ffb7c0457b224f6bc7fb"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/ci_e8384c7/baker_render_report.json",
+      "bytes": 1492,
+      "sha256": "94aed113416f9578ddaae6e2899d3f7a7742211573af2dd2fd3aec29e46809aa"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/ci_e8384c7/baker_summary.json",
+      "bytes": 4462,
+      "sha256": "2e7f3d6c217196e0d66f2ff2493cf02eb7ea53e55945f88815961f320fdfd2d8"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/ci_e8384c7/ci_run_summary.json",
+      "bytes": 2069,
+      "sha256": "82a65723ce788d118f6db9544389c92060bcb48fe7a0497da3516fb9aff72f80"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/ci_e8384c7/fabrica_engine_report.json",
+      "bytes": 6616,
+      "sha256": "86a8cdc19d97cf0e77174ae137d27791815f6d5e900930415796cdd19e23723e"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/ci_e8384c7/fabrica_render_report.json",
+      "bytes": 1485,
+      "sha256": "c518011125992d3465d2741d5ad4196f233e0f1bba1e9716430b8691a7bac110"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/ci_e8384c7/fabrica_summary.json",
+      "bytes": 4853,
+      "sha256": "811e30d5f9550c638e1e3712a0dd1a901bd13a0ec05a0370b987f81c98a7e2b9"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/ci_e8384c7/taberna_engine_report.json",
+      "bytes": 5539,
+      "sha256": "b68ab3904a2e965adc9cf0675f31659d26bb49560bba277bb66618e9e99d45df"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/ci_e8384c7/taberna_render_report.json",
+      "bytes": 1484,
+      "sha256": "4eb04c621bfd9ffc647b3bcd6aabd998d3547d45fd42e0867171ecccff9b47aa"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/ci_e8384c7/taberna_summary.json",
+      "bytes": 4660,
+      "sha256": "680e81b5fffb3b9f85ce170ef9a011f9c792de4618d4d9e75415648240a2fda6"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/fabrica_r5_r5b_binary_variation.json",
+      "bytes": 185,
+      "sha256": "a42b51c8df8104e9d57538ee62d7b34a1cb90cf23c99d40d3b82e2e4ddd54c02"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/fabrica_r5b_build_report.json",
+      "bytes": 71603,
+      "sha256": "c7950025cddc4b6671bb781bf498a13bedff9642c63eca15ab1731dd6f17f501"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/fabrica_r5b_drive_readback.json",
+      "bytes": 624,
+      "sha256": "107817c6d93d85f70a51a385d6fde563eea1807777737821eb687765172fd3db"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/fabrica_r5b_engine_report.json",
+      "bytes": 8657,
+      "sha256": "e74ca7d85285dedd2b8d9846e3bc0e811241d6793a0129ef867587b577076188"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/fabrica_r5b_godot_summary.json",
+      "bytes": 3729,
+      "sha256": "65a91f62e1ed926209571031f14bccc2b1f98e5bbcb6eaecc19669374a0d1a20"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_cold_chisel_engine.json",
+      "bytes": 1593,
+      "sha256": "4eab7443e6d41aa60ae9e759f9b9ec8b4f63ff4e73dd59bf97908a47b310e498"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_cross_peen_hammer_engine.json",
+      "bytes": 1597,
+      "sha256": "b3ccc27db668c5e24dfccfe84f7e453a211da86ae557e4fb48fef87a6a354690"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_double_bellows_engine.json",
+      "bytes": 1589,
+      "sha256": "a26b9fb0b04e2dfa1947329150b1fcc39e626411d30f0980dfb83255b69a18ef"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_hearth_poker_engine.json",
+      "bytes": 1591,
+      "sha256": "e385e599cb4678e41a3739315c9d2bdaf9e68fb9dc4dc2807895379215a339e2"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_iron_file_engine.json",
+      "bytes": 1590,
+      "sha256": "15be53393ac9f77ab0d37b3f1ae1ee76a431f5910dcfd75c9f740a5abe54433e"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_long_tongs_engine.json",
+      "bytes": 1590,
+      "sha256": "b60cf3211f7bb2beca14bff93fea6ed341c47d4b0542390b370f5a77661f0935"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_round_punch_engine.json",
+      "bytes": 1593,
+      "sha256": "7ef1d52cc6f627825bf7362762950f2937311a370698ff2a21186d1d29aa9891"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_wooden_mallet_engine.json",
+      "bytes": 1592,
+      "sha256": "fe445a56cf369c4db6afb7750d5cb267e2651c48bfae6f0732186235d5e12292"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/individual_fabrica01_work_knife_engine.json",
+      "bytes": 1592,
+      "sha256": "bf85b8accef94aeaf37d5c843eb63c93248c16e700c0b0ace44a058f021f3a04"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/individual_gates_aggregate.json",
+      "bytes": 18113,
+      "sha256": "8701ef47eb315cb570294983a258c768649c66d6b1a53a753e207c07c2e7531f"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/individual_glb_inventory.json",
+      "bytes": 6305,
+      "sha256": "9d423d3fe0f45cbea00397b1f8c9268e033d28e63038864698967bb5eabf32d6"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/source_audit_failed_scope_reproducer.json",
+      "bytes": 1995,
+      "sha256": "cf0ccccaa1cc504ccba71ae2d2afbe70b321f56e2fe2a1463bed52287ea676cf"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/source_audit_independent_scope.json",
+      "bytes": 1817,
+      "sha256": "4602847f4da5a419c9f45e2680d9563976c409de4f7bfe00d32c6844dd189903"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/source_diff_audit.json",
+      "bytes": 70861,
+      "sha256": "c79d301e89ecd6333da6c7c0ce9d370d9dd40bfbc73d6a38f41bfc10af00af32"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/source_package_after_fix.log",
+      "bytes": 1350,
+      "sha256": "9d71a43f81e6a1c6b778c6f55cce2c978f6d273ebcf5e4dcfc0918c54a5cc98f"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/source_package_before_fix.log",
+      "bytes": 2716,
+      "sha256": "6649f393931e57f3c403a086f32c379620cda56b7a42bfc36c0740afe8e95dfa"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/source_package_failed_base_reproducer.json",
+      "bytes": 1920,
+      "sha256": "103a8b1fedc857f3f918e1f6c81043ebf53fe7e994429a14435be245e9ef5330"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/source_package_independent_review.json",
+      "bytes": 852,
+      "sha256": "155ba76ad719de88d4d02fd2c02f085e62450fc6564df4a696c8ad3e42013cc3"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/vertex_color_corrected_import.json",
+      "bytes": 992,
+      "sha256": "38b5de955caff92f379eea832ba760627ca8cc7c3188503af7c1902ef79765b8"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/vertex_color_independent_summary.json",
+      "bytes": 3928,
+      "sha256": "3c00553d4f2f70411b9547c78bb8eb0dee786bb3e79af9c603c0342a033d9bfd"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/vertex_color_raw_import.json",
+      "bytes": 797,
+      "sha256": "aaeb32aae9a847d2924592908aad1981e52d6e6b29df3e8672992f9c589bc3c3"
+    },
+    {
+      "file": "docs/44_integration/evidence/aeterna_20261129/workflow_family_validation.json",
+      "bytes": 2290,
+      "sha256": "c6453fe422a2634ad81be94dd400143c80185031c21a639690bfdee9ee900cd0"
+    },
+    {
+      "file": "prototype/import/gltf_vertex_color_post_import.gd",
+      "bytes": 693,
+      "sha256": "ec44b154ee6468d2199556b65439be1e2c48c4f6a0a66d47b9bc4a24a2b0385a"
+    },
+    {
+      "file": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "bytes": 11085,
+      "sha256": "6f295e00ec4565ae9be2ee5855f2e00ad26124be7fbaf583dc235d21d9985c87"
+    },
+    {
+      "file": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "bytes": 20479,
+      "sha256": "3aac8d88ab00e5103def650bb48d4c0fddc2d654c3590bc70cdf85cc74e79005"
+    },
+    {
+      "file": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "bytes": 11433,
+      "sha256": "4d9d4808ee5209b98405650284f7efed6444603ffbb394683c59442b380b4063"
+    },
+    {
+      "file": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "bytes": 3967,
+      "sha256": "24d4741c60b59937717d03240c88ea60de398f9f791b04a7b03b98a16e8131ea"
+    },
+    {
+      "file": "prototype/shaders/valdora_prop_mobile.gdshader",
+      "bytes": 2842,
+      "sha256": "377b072fba9e1c7f1979b8735a8cf21dbfbadf4d8f942ad49bb2963131273f15"
+    },
+    {
+      "file": "tools/art/valdora_fabrica01/HANDOFF.md",
+      "bytes": 11485,
+      "sha256": "b2aef30828f8bd246eaf3389998ef35878d6595ad1cbe9ab027a173686238412"
+    },
+    {
+      "file": "tools/art/valdora_fabrica01/README.md",
+      "bytes": 11365,
+      "sha256": "62a79ffe5e1d73d1b9d72ebfe4d0b848f9b197ada2a6075b9c75580308cef336"
+    },
+    {
+      "file": "tools/art/valdora_fabrica01/build.py",
+      "bytes": 18276,
+      "sha256": "df969d2e907aa1b9e271d3d8364ddfa0d5fa6e1e048e5235953952970bfcfe04"
+    },
+    {
+      "file": "tools/art/valdora_fabrica01/detail_review.py",
+      "bytes": 11829,
+      "sha256": "83ddd10c166f754b88f30180e0a440cb6b079c21d5ebf4f9aaae80ba3e9318e2"
+    },
+    {
+      "file": "tools/art/valdora_fabrica01/polish.py",
+      "bytes": 14814,
+      "sha256": "75a27debd4263da4a1b1367d3ddee6f4cfc219855884a35e2d9f2fdb9177fce1"
+    },
+    {
+      "file": "tools/art/valdora_fabrica01/production_evidence.json",
+      "bytes": 52870,
+      "sha256": "965c3033fea1c3e1e6e0b60f2dd9a9c6937c936b331d130c31c032fa07cd0e43"
+    },
+    {
+      "file": "tools/art/valdora_fabrica01/test_outputs.py",
+      "bytes": 12179,
+      "sha256": "64adc95b9d98850f3aefad0d04aa2e74dd1f2060d93e39d6fe9e5fdfa3974c02"
+    },
+    {
+      "file": "tools/art/valdora_taberna01/VERTEX_COLOR_IMPORT.md",
+      "bytes": 4378,
+      "sha256": "cc3882eaba4c06a6f48c53af827437198d8de7ca515fe25b03da95510cc93c93"
+    },
+    {
+      "file": "tools/art/valdora_taberna01/run_engine_gate.py",
+      "bytes": 9678,
+      "sha256": "19130ada22f95a8d2295ef2485fd63d2aeb7563ab414f1fb810ecece815476c6"
+    },
+    {
+      "file": "tools/art/valdora_taberna01/run_vertex_color_gate.py",
+      "bytes": 4258,
+      "sha256": "59f9c829ad5d6e07aacfc75cdf7eca8551a6c036021bf581823b9cbfc3584cd9"
+    },
+    {
+      "file": "tools/integration/SOURCE_DIFF_AUDIT.md",
+      "bytes": 4622,
+      "sha256": "c7a6fa9c2df6575df910d855ec3e02850398c65da291e684debbe121dfbb9ee7"
+    },
+    {
+      "file": "tools/integration/audit_changed_sources.py",
+      "bytes": 35963,
+      "sha256": "32755a9241ec16e3efe8c0347012220176a917bfc24a4353d3f66b54c55c3f19"
+    },
+    {
+      "file": "tools/integration/dump_godot_contracts.gd",
+      "bytes": 1539,
+      "sha256": "74c5bdc658db1504328a56d5332e3902b3a7e09d866cdad58ee5b7ba683cc06d"
+    },
+    {
+      "file": "tools/integration/package_source_delta.py",
+      "bytes": 9742,
+      "sha256": "862f213c6abfba275cbcf2ba9ca24792fbd8df616cd3a4b093db0053d97f8867"
+    },
+    {
+      "file": "tools/integration/tests/test_changed_source_audit.py",
+      "bytes": 13369,
+      "sha256": "9e6cd7b8ca4f09b312356c88e0bf99acd636fd277feaf8bd521e57c5ae4d5161"
+    },
+    {
+      "file": "tools/integration/tests/test_package_source_delta.py",
+      "bytes": 6857,
+      "sha256": "7a9b12174c6de958db81b5bd4d53578252288673bd89f660836319d5b48c77ac"
+    }
+  ],
+  "pattern_findings": [],
+  "runtime_count": 276,
+  "index_count": 276,
+  "runtime_index_exact": true,
+  "gltf_interface_present": true,
+  "authorities": [
+    {
+      "file": "prototype/scripts/battle/combat_formula.gd",
+      "unchanged": true,
+      "blob": "eb4def5662bf8040138175ddf003d751ca138956"
+    },
+    {
+      "file": "prototype/scripts/character_core/character_core.gd",
+      "unchanged": true,
+      "blob": "f999532719307357fd309fd387bfa52d13d51cbd"
+    },
+    {
+      "file": "prototype/scripts/character_core/equipment_component.gd",
+      "unchanged": true,
+      "blob": "f9b05ae97fa9dcdc55fbe91f37fc5f6f7e4c0468"
+    },
+    {
+      "file": "prototype/scripts/domain/combat_actions.gd",
+      "unchanged": true,
+      "blob": "0e934d4a38b740581941f61b508e355554cac644"
+    },
+    {
+      "file": "prototype/scripts/domain/melee/melee_core.gd",
+      "unchanged": true,
+      "blob": "4387f11973bca4fa8456839515e998865994b795"
+    },
+    {
+      "file": "prototype/scripts/domain/world_model.gd",
+      "unchanged": true,
+      "blob": "4e44366eba024730bb0565c140e00852aaa6522b"
+    },
+    {
+      "file": "prototype/scripts/rendering/render_profile.gd",
+      "unchanged": true,
+      "blob": "092e34349f9b3bfc36c9531578c0f14c52a291fc"
+    }
+  ],
+  "evidence_top_keys": [
+    "schema",
+    "asset_id",
+    "production_revision",
+    "run_id",
+    "artifact_root",
+    "recovery_source_commit",
+    "reconstruction_notice",
+    "blender_version",
+    "source_sha256",
+    "final_export",
+    "blend",
+    "build_report",
+    "authoring_tests",
+    "artifact_tests",
+    "reusable_tools",
+    "animated_bellows",
+    "vertex_colors",
+    "workbench_grain",
+    "review_renders",
+    "acceptance",
+    "engine_evidence",
+    "binary_reproducibility",
+    "retained_diagnostics",
+    "lead_integrator_visual_review",
+    "individual_asset_engine_gates"
+  ],
+  "evidence_absolute_paths_or_urls": [],
+  "evidence_long_strings": [],
+  "review_status": "NO_CONCRETE_BLOCKING_FINDING_IN_REVIEWED_STAGE",
+  "reviewed_source_count": 18,
+  "source_changes_during_review": [],
+  "project_godot_unchanged": true,
+  "project_godot_blob": "b1a9f9f6b8a5eef76099063ab8dd65cba7db1082",
+  "tests_repeated": false,
+  "material_scope": "Source and integration review; pending CI pixel gate and Android acceptance remain explicit",
+  "manual_review": [
+    "24 initial staged changes reviewed; existing independently tested hashes matched",
+    "Procedural Fabrica polish and temporary detail-render code contain no private asset input",
+    "Production evidence has no absolute machine paths, external download URLs or embedded image data",
+    "CI retains read-only repository permissions, pinned public fixture and complete artifact hash gates",
+    "Runtime index exactly covers all 276 current runtime scripts and the GltfVertexColors signature"
+  ],
+  "architecture_generator_checks": "14 already executed by Lead Integrator; not repeated by this review"
+}

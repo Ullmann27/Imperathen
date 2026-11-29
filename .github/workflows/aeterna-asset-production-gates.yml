@@ -31,13 +31,19 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.gitignore
             /tools/
             /art/architecture/valdora_family/family_kit.py
             /art/architecture/valdora_family/family_forge.py
             /prototype/scripts/character_core/
             /prototype/scripts/visuals/authored_ground.gd
+            /prototype/scripts/visuals/gltf_vertex_colors.gd
+            /prototype/import/gltf_vertex_color_post_import.gd
             /prototype/scenes/character_core/imperathen_character.tscn
+            /prototype/scenes/character_core/equipment_character.tscn
+            /prototype/scripts/domain/melee/melee_core.gd
             /prototype/assets/characters/frontier_legionary_0.glb
+            /prototype/scripts/tests/gltf_vertex_colors_test.gd
             /prototype/scripts/tests/valdora_asset_pipeline_test.gd
             /prototype/scripts/tests/valdora_asset_render_test.gd
             /prototype/shaders/valdora_prop_mobile.gdshader
@@ -52,7 +58,7 @@ jobs:
           git rev-parse HEAD > artifacts/aeterna-production/source.txt
           git hash-object prototype/assets/characters/frontier_legionary_0.glb > artifacts/aeterna-production/public-fixture-blob.txt
           test "$(cat artifacts/aeterna-production/public-fixture-blob.txt)" = a40e2a1e710dfb809fbecb48b77c640dcdfec6e7
-          git ls-tree -r HEAD tools/art art/architecture/valdora_family/family_kit.py art/architecture/valdora_family/family_forge.py tools/check_prototype.py tools/motion_quality_gate.py prototype/scripts/character_core prototype/scripts/tests/valdora_asset_pipeline_test.gd prototype/scripts/tests/valdora_asset_render_test.gd prototype/shaders/valdora_prop_mobile.gdshader > artifacts/aeterna-production/source-blobs.txt
+          git ls-tree -r HEAD tools/art tools/integration art/architecture/valdora_family/family_kit.py art/architecture/valdora_family/family_forge.py tools/check_prototype.py tools/motion_quality_gate.py prototype/scripts/character_core prototype/scripts/visuals/gltf_vertex_colors.gd prototype/import/gltf_vertex_color_post_import.gd prototype/scripts/tests/gltf_vertex_colors_test.gd prototype/scripts/tests/valdora_asset_pipeline_test.gd prototype/scripts/tests/valdora_asset_render_test.gd prototype/shaders/valdora_prop_mobile.gdshader > artifacts/aeterna-production/source-blobs.txt
 
       - name: Install official Godot and Blender after checksum verification
         shell: bash
@@ -176,6 +182,34 @@ jobs:
           python3 -m unittest discover -s tools/art/asset_materials -p 'test_*.py' -v 2>&1 | tee artifacts/aeterna-production/material-tests.log
           python3 -m unittest discover -s tools/art/tests -p 'test_*.py' -v 2>&1 | tee artifacts/aeterna-production/recovery-and-build-safety-tests.log
 
+      - name: Audit the exact source diff with real ClassDB and negative fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_commit=f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01
+          git fetch --no-tags --depth=1 origin "$base_commit"
+          mkdir -p artifacts/aeterna-production/source-audit
+          "$GODOT_BIN" --headless --script tools/integration/dump_godot_contracts.gd -- --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/source-audit/native_contracts.json" 2>&1 | tee artifacts/aeterna-production/source-audit/classdb.log
+          export IMPERATHEN_NATIVE_CONTRACTS="$GITHUB_WORKSPACE/artifacts/aeterna-production/source-audit/native_contracts.json"
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/integration/tests -p test_changed_source_audit.py -v 2>&1 | tee artifacts/aeterna-production/source-audit/fixtures.log
+          python3 tools/integration/audit_changed_sources.py --base "$base_commit" --engine-api "$IMPERATHEN_NATIVE_CONTRACTS" --report artifacts/aeterna-production/source-audit/report.json 2>&1 | tee artifacts/aeterna-production/source-audit/audit.log
+          # This is an actual separate GDScript parser check, not a Python claim.
+          "$GODOT_BIN" --headless --check-only --script tools/art/cleanup_tests/character_resource_probe.gd 2>&1 | tee artifacts/aeterna-production/source-audit/character-probe-compile.log
+
+      - name: Verify production vertex-color policy and actual editor post-import
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/art/valdora_taberna01/run_vertex_color_gate.py --godot "$GODOT_BIN" --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/vertex-color-gate" 2>&1 | tee artifacts/aeterna-production/vertex-color-runner.log
+
+      - name: Verify exact source delivery using isolated Git and ZIP fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tools/integration/package_source_delta.py
+          test -f tools/integration/tests/test_package_source_delta.py
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/integration/tests -p test_package_source_delta.py -v 2>&1 | tee artifacts/aeterna-production/source-package-tests.log
+
       - name: Test actual Blender cleanup and Cycles high-to-low baking
         shell: bash
         run: |
@@ -202,8 +236,69 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          blender --background --factory-startup --python-exit-code 1 --python tools/art/valdora_fabrica01/build.py -- --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica" --views front,rear,side,three_quarter,cutaway --samples 24 --threads 4 2>&1 | tee artifacts/aeterna-production/fabrica-build.log
+          blender --background --factory-startup --python-exit-code 1 --python tools/art/valdora_fabrica01/build.py -- --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica" --views front,rear,side,three_quarter,cutaway,rear_cutaway --samples 48 --threads 4 2>&1 | tee artifacts/aeterna-production/fabrica-build.log
+          python3 tools/art/valdora_fabrica01/test_outputs.py --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica" 2>&1 | tee artifacts/aeterna-production/fabrica-artifact-tests.log
           xvfb-run -a -s '-screen 0 1280x960x24 -nolisten tcp' python3 tools/art/valdora_taberna01/run_engine_gate.py --godot "$GODOT_BIN" --asset "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica/valdora_fabrica_01.glb" --family building --contract "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica/engine_contract.json" --output "$GITHUB_WORKSPACE/artifacts/aeterna-production/fabrica-gate" --render 2>&1 | tee artifacts/aeterna-production/fabrica-engine-runner.log
+
+      - name: Verify all eight review views and exactly nine independent GLB assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          workspace = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          family = workspace / 'artifacts/aeterna-production/fabrica'
+          build = json.loads((family / 'build_report.json').read_text())
+          expected_views = {'front', 'rear', 'side', 'three_quarter', 'cutaway', 'rear_cutaway', 'hot_work_detail', 'workbench_detail'}
+          reviews = build['review_renders']
+          if build['revision'] < 2 or len(reviews) != 8 or {row['view'] for row in reviews} != expected_views:
+              raise SystemExit('The production family requires all six building views and both detail views')
+          if any(row['status'] != 'RENDERED_NOT_VISUALLY_ACCEPTED' or not (family / row['file']).is_file() for row in reviews):
+              raise SystemExit('A required actual render is absent; visual approval is not inferred')
+          asset_directory = family / 'reusable_assets'
+          expected_assets = {
+              'fabrica01_cold_chisel.glb', 'fabrica01_cross_peen_hammer.glb',
+              'fabrica01_double_bellows.glb', 'fabrica01_hearth_poker.glb',
+              'fabrica01_iron_file.glb', 'fabrica01_long_tongs.glb',
+              'fabrica01_round_punch.glb', 'fabrica01_wooden_mallet.glb',
+              'fabrica01_work_knife.glb',
+          }
+          actual = {path.name for path in asset_directory.iterdir() if path.suffix.lower() == '.glb'}
+          if len(actual) != 9 or actual != expected_assets:
+              raise SystemExit('Independent family gate requires exactly the nine named tool/bellows GLBs')
+          evidence = workspace / 'artifacts/aeterna-production/fabrica-individual-gates'
+          evidence.mkdir(parents=True, exist_ok=False)
+          records = []
+          for name in sorted(expected_assets):
+              asset = asset_directory / name
+              if asset.is_symlink() or not asset.is_file() or asset.resolve().parent != asset_directory.resolve():
+                  raise SystemExit('Independent asset must be a regular file in the declared family: ' + name)
+              digest = hashlib.sha256(asset.read_bytes()).hexdigest()
+              output = evidence / asset.stem
+              command = [sys.executable, str(workspace / 'tools/art/valdora_taberna01/run_engine_gate.py'),
+                         '--godot', os.environ['GODOT_BIN'], '--asset', str(asset),
+                         '--family', 'generic', '--output', str(output)]
+              with (evidence / (asset.stem + '-runner.log')).open('w') as log:
+                  result = subprocess.run(command, cwd=workspace, stdout=log, stderr=subprocess.STDOUT, timeout=900)
+              receipt_path = output / 'summary.json'
+              receipt = json.loads(receipt_path.read_text()) if receipt_path.is_file() else {}
+              unchanged = hashlib.sha256(asset.read_bytes()).hexdigest() == digest
+              passed = result.returncode == 0 and receipt.get('passed') is True and receipt.get('asset_sha256') == digest and unchanged
+              records.append({'asset': name, 'sha256': digest, 'passed': passed, 'exit_code': result.returncode,
+                              'checks': receipt.get('checks', 0), 'unchanged': unchanged,
+                              'summary': str(receipt_path.relative_to(evidence))})
+              (evidence / 'summary.json').write_text(json.dumps({'assets': records, 'expected_count': 9,
+                  'completed_count': len(records), 'passed': len(records) == 9 and all(row['passed'] for row in records),
+                  'gpu_render': 'NOT_PERFORMED_INDIVIDUAL_HEADLESS_GATE'}, indent=2) + '\n')
+              print('FABRICA_INDIVIDUAL_GATE', name, 'PASS' if passed else 'FAIL', flush=True)
+          if len(records) != 9 or not all(row['passed'] for row in records):
+              raise SystemExit('At least one actual independent GLB import failed')
+          PY
 
       - name: Preserve generated public assets and actual acceptance evidence
         if: always()
@@ -216,6 +311,9 @@ jobs:
             artifacts/aeterna-production/*.txt
             artifacts/aeterna-production/*.log
             artifacts/aeterna-production/toolchains/
+            artifacts/aeterna-production/source-audit/
+            artifacts/aeterna-production/vertex-color-gate/*.json
+            artifacts/aeterna-production/vertex-color-gate/*.log
             artifacts/aeterna-production/taberna/
             artifacts/aeterna-production/taberna-interior/
             artifacts/aeterna-production/taberna-gate/*.json
@@ -228,6 +326,10 @@ jobs:
             artifacts/aeterna-production/fabrica-gate/*.json
             artifacts/aeterna-production/fabrica-gate/*.log
             artifacts/aeterna-production/fabrica-gate/*.png
+            artifacts/aeterna-production/fabrica-individual-gates/*.json
+            artifacts/aeterna-production/fabrica-individual-gates/*.log
+            artifacts/aeterna-production/fabrica-individual-gates/*/*.json
+            artifacts/aeterna-production/fabrica-individual-gates/*/*.log
             artifacts/aeterna-production/cycles/**/*.json
             artifacts/aeterna-production/cycles/valid_baked/*.glb
             artifacts/aeterna-production/cycles/valid_baked/*.png

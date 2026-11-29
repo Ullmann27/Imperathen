@@ -69,6 +69,59 @@ Texturen werden in GLB und Blenderdatei eingebettet und zusätzlich als PNG
 gesichert. Metrische, wiederholende UVs sind absichtlich kein eindeutiger
 High-/Low-Bake-Atlas.
 
+## Produktionsrevision 2: nachvollziehbare Veredelung
+
+`polish.py` ergänzt lokal begrenzte Ruß- und Hitzespuren an der Esse, eine
+plausible Rauchfahne an der angrenzenden Rückwand, Feuchtigkeit und wechselnde
+Putzalterung am Sockel, Kohlenstaub im Arbeitsbereich sowie abgegriffene
+Werkbankkanten. Elf tatsächlich vorhandene Meshes tragen dafür die lineare
+Farbebene `FabricaWeather`. Der Export wird anhand der realen `COLOR_0`-Bytes
+geprüft; eine ausschließlich in Blender sichtbare Maske reicht nicht aus.
+Schwarze koplanare Decal-Flächen werden nicht erzeugt.
+
+Drei eigenständige Werkstücke, eine Abfalllade mit getrennten Metallresten
+und kleine räumliche Kohle-/Aschefragmente ergänzen die Arbeitsnutzung. Sie
+liegen außerhalb der bestehenden Lauf- und Annäherungswege. Die acht separaten
+Werkzeuge und ihre Griffrahmen bleiben erhalten. Der Ambossstumpf besitzt
+Hirnholz auf seiner oberen Schnittfläche.
+
+Die UV-Konventionen der wiederverwendeten Quellen unterscheiden sich:
+`family_kit` legt Fasern entlang V an, die Taberna-Eichenkarte erzeugt sie
+entlang U. Ausschließlich die Werkbank erhält deshalb einen U/V-Tausch.
+Tatsächliche Tangenten an Beinen, langen Tischplanken und Längsstrebe werden
+gegen ihre tragende Faserrichtung gemessen; der unabhängige Artefakttest
+kontrolliert zusätzlich die exportierten Tangenten der Beine und Tischfläche.
+
+`detail_review.py` rendert die heiße Arbeitszone und die Werkbank aus temporären
+Kopien. Der Perspektiv-Ausschnitt wird an den Arbeitsobjekten bei 50 mm
+berechnet. Beschnittene Kontextkopien von Boden und Rückwand vergrößern den
+Ausschnitt nicht. Originalgeometrie und Export werden dabei nicht verändert.
+Die belegte Bildbelegung und die Kamera stehen im Renderbericht.
+
+Die erste lokale r4-Veredelung ging bei einem Ausführungsumgebungsreset vor
+ihrer Quellsicherung verloren. Produktionsrevision 2 wird deshalb in einem
+neuen Lauf `r5` aus dem gesicherten r3-Quellstand rekonstruiert. Eine
+Byteidentität mit den verlorenen r4-Artefakten wird nicht behauptet. Neue
+SHA-256-Werte und sämtliche Prüfungen müssen aus der tatsächlichen neuen
+Ausgabe stammen.
+
+### Godot 4.7.2 und Vertexfarben
+
+Der erste tatsächliche r4-Engine-Gate stellte auf fünf Surfaces korrekt
+importierte Farbdaten, aber deaktivierte `vertex_color_use_as_albedo`-Flags
+fest. Der offizielle [Godot-Befund #120625](https://github.com/godotengine/godot/issues/120625)
+und [Fix #122315](https://github.com/godotengine/godot/pull/122315/files)
+beschreiben die falsche Reihenfolge von Materialprüfung und `COLOR_0`-Abfrage.
+Der Fix wurde laut [Maintainerkommentar](https://github.com/godotengine/godot/pull/122315)
+für 4.7.3 übernommen. Der vorhandene Projektprüfstand verwendet 4.7.2.
+
+Eine Enginefreigabe erfordert deshalb die reale Wiederholungsprüfung des
+produktiven Importwegs einschließlich korrekter Materialflags und linearer
+Farbinterpretation. Ein erfolgreicher GLB-Binärtest allein schließt diesen
+Fehler nicht aus. Das Materialsuffix `-vcol` ist kein geeigneter Ersatz, weil
+es zusätzlich die sRGB-Auslegung verändert. Aktuelle Adapter- und
+Engineergebnisse werden separat protokolliert.
+
 ## Reproduzierbarer Build
 
 Blender 4.3 oder neuer mit Cycles, NumPy und dem mitgelieferten glTF-Exporter
@@ -91,10 +144,28 @@ nicht überschrieben. Der Build erzeugt:
 - `reusable_assets/` mit acht Werkzeug-GLBs und dem animierten Doppelblasebalg.
 - `textures/` mit sämtlichen tatsächlichen PBR-Kanälen.
 - Sechs neutrale CPU-Cycles-Ansichten bei 5500 K, 50 mm und f/11, darunter zwei Innenraum-Ausschnitte mit ausgeblendeten Wand-/Dachgruppen.
+- Zwei zusätzliche eng gerahmte Detailansichten der heißen Arbeitszone und der Werkbank unter demselben neutralen Referenzstandard.
 - `engine_contract.json`, `build_report.json` und `SHA256SUMS.txt`.
 
 `--render-engine none` ist ausschließlich ein ausdrücklich gekennzeichneter
 technischer Lauf. Er behauptet keine visuelle Prüfung.
+
+## Tatsächlich gesicherter r5b-Nachweis
+
+Der vollständige Lauf r5b erzeugte 63.302 Dreiecke, 80 Meshes, 111 Surfaces
+und 24 Materialien. Er bestand 24 Blender-Prüfungen und neun unabhängige
+Artefakttests. Auf exakt dem Haupt-GLB mit SHA-256 `c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5`
+bestand anschließend der separate Godot-4.7.2-Gate 548 reale Prüfungen,
+einschließlich aller sechs Wege und der verlangten Vertexfarben. Der
+produktive Adapter reparierte fünf Importflags; Originalmaterialien und
+Texturen blieben bewahrt.
+
+Der [Handoff](HANDOFF.md) enthält die vollständigen Dateinamen, tatsächlichen
+Hashes, geschlossenen konkreten Sichtbefunde und verbleibenden Gates. Das
+[maschinenlesbare Produktionsprotokoll](production_evidence.json) ist aus
+den wirklichen r5b-Dateien, Testlogs und dem exakt gebundenen Enginebericht
+erzeugt. Kein früherer r3-/r4- oder anderer CI-GLB wurde als Nachweis für diesen
+Hash übernommen. Headless-Engineprüfungen sind keine GPU-/Android-Abnahme.
 
 ## Echte Prüfungen
 

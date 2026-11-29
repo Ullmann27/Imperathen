@@ -1,0 +1,31 @@
+test_bad_ref_does_not_create_delivery (test_package_source_delta.SourcePackageTests.test_bad_ref_does_not_create_delivery) ... ok
+test_binary_asset_requires_separate_reviewed_delivery (test_package_source_delta.SourcePackageTests.test_binary_asset_requires_separate_reviewed_delivery) ... ok
+test_deleted_binary_source_cannot_leak_through_patch (test_package_source_delta.SourcePackageTests.test_deleted_binary_source_cannot_leak_through_patch) ... FAIL
+test_exact_committed_bytes_patch_tree_modes_and_dirty_worktree_preserved (test_package_source_delta.SourcePackageTests.test_exact_committed_bytes_patch_tree_modes_and_dirty_worktree_preserved) ... ok
+test_existing_output_is_never_overwritten (test_package_source_delta.SourcePackageTests.test_existing_output_is_never_overwritten) ... ok
+test_nul_in_claimed_source_is_rejected (test_package_source_delta.SourcePackageTests.test_nul_in_claimed_source_is_rejected) ... ok
+test_replaced_binary_source_cannot_leak_through_patch (test_package_source_delta.SourcePackageTests.test_replaced_binary_source_cannot_leak_through_patch) ... FAIL
+test_symlink_source_is_rejected_without_following_target (test_package_source_delta.SourcePackageTests.test_symlink_source_is_rejected_without_following_target) ... ok
+
+======================================================================
+FAIL: test_deleted_binary_source_cannot_leak_through_patch (test_package_source_delta.SourcePackageTests.test_deleted_binary_source_cannot_leak_through_patch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/imperathen_workspace/aeterna_20261129/tools/integration/tests/test_package_source_delta.py", line 124, in test_deleted_binary_source_cannot_leak_through_patch
+    with self.assertRaisesRegex(ValueError, "Binary data"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_replaced_binary_source_cannot_leak_through_patch (test_package_source_delta.SourcePackageTests.test_replaced_binary_source_cannot_leak_through_patch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/imperathen_workspace/aeterna_20261129/tools/integration/tests/test_package_source_delta.py", line 133, in test_replaced_binary_source_cannot_leak_through_patch
+    with self.assertRaisesRegex(ValueError, "Binary data"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.224s
+
+FAILED (failures=2)

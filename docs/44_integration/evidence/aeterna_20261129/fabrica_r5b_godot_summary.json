@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "engine_version": "4.7.2.stable.official.ed1daf0bf",
+  "asset": "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/fabrica01_r5b/valdora_fabrica_01.glb",
+  "asset_sha256": "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
+  "family": "building",
+  "contract_sha256": "645386b5a42f62b7db9f649f1fc19a29303f325eca65717560e1a8ca99ea70ea",
+  "contract_unchanged": true,
+  "sources_sha256": {
+    "scripts/character_core/character_core.gd": "eea4b58138f72c29c879039848ab803454df83cb1634b146f388e54481e3efaa",
+    "scripts/character_core/locomotion_graph.gd": "d7b5ba9bb9be1a2d075d0735644790c31faeee7f6e24295e070e154d08ce01c8",
+    "scripts/character_core/foot_placement.gd": "94f8626aab5e62491db6fa70822c025e9d2c43816dc938638e37b34748bb3ade",
+    "scripts/character_core/foot_alignment_modifier.gd": "9bddb52c69d12367387fec4f79646c85145327454f0ba337f1c12497f62d6328",
+    "scripts/character_core/body_pose_modifier.gd": "c6d669ffbac952423475999b969ad3172ceeceee53f432428b0c976a442f4e38",
+    "scripts/visuals/authored_ground.gd": "d69e4f06062915dad429f4e7cfade05fdd28fc59d8f9390e6108b12bb98513f6",
+    "scripts/visuals/gltf_vertex_colors.gd": "24d4741c60b59937717d03240c88ea60de398f9f791b04a7b03b98a16e8131ea",
+    "scenes/character_core/imperathen_character.tscn": "5baa854dade80376514aae9b6b89ccc16c017f4ddebecf0efe590ecd99b21675",
+    "assets/characters/frontier_legionary_0.glb": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+    "scripts/tests/valdora_asset_pipeline_test.gd": "3aac8d88ab00e5103def650bb48d4c0fddc2d654c3590bc70cdf85cc74e79005",
+    "scripts/tests/valdora_asset_render_test.gd": "6217acc3d8574c27c76ae11ae2310e98f9a5ff31ac68a5ccd489632fa227a06f",
+    "shaders/valdora_prop_mobile.gdshader": "377b072fba9e1c7f1979b8735a8cf21dbfbadf4d8f942ad49bb2963131273f15"
+  },
+  "sources_unchanged": true,
+  "input_asset_unchanged": true,
+  "records": [
+    {
+      "name": "import",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/engine_qa/fabrica01_r5b_fixed/project",
+        "--editor",
+        "--import"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.248,
+      "log": "import.log",
+      "warnings": []
+    },
+    {
+      "name": "engine",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/engine_qa/fabrica01_r5b_fixed/project",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://scripts/tests/valdora_asset_pipeline_test.gd",
+        "--",
+        "--asset",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/fabrica01_r5b/valdora_fabrica_01.glb",
+        "--report",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/engine_qa/fabrica01_r5b_fixed/engine_report.json",
+        "--family",
+        "building",
+        "--contract",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/fabrica01_r5b/engine_contract.json"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.377,
+      "log": "engine.log",
+      "warnings": [
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended."
+      ]
+    }
+  ],
+  "engine_report": "engine_report.json",
+  "checks": 548,
+  "failures": [],
+  "engine_render": "NOT_PERFORMED_HEADLESS_DUMMY",
+  "render_report": null,
+  "android": "NOT_PERFORMED",
+  "note": "Fixed-step test duration is not a performance benchmark."
+}

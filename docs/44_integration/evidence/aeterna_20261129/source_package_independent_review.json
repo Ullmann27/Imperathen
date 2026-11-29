@@ -1,0 +1,25 @@
+{
+  "package_source_sha256": "862f213c6abfba275cbcf2ba9ca24792fbd8df616cd3a4b093db0053d97f8867",
+  "source_unchanged": true,
+  "focused_cases": [
+    {
+      "case": "deleted_binary_base",
+      "status": "PASS_REJECTED_BEFORE_OUTPUT",
+      "error": "Binary data in a source-file path: source.json",
+      "output_exists": false
+    },
+    {
+      "case": "replaced_binary_base",
+      "status": "PASS_REJECTED_BEFORE_OUTPUT",
+      "error": "Binary data in a source-file path: source.json",
+      "output_exists": false
+    },
+    {
+      "case": "non_utf8_without_nul_base",
+      "status": "PASS_REJECTED_BEFORE_OUTPUT",
+      "error": "Non-UTF8 data in a source-file path: source.json",
+      "output_exists": false
+    }
+  ],
+  "review_status": "BASE_BLOB_BINARY_RESTRICTION_CONFIRMED; packaging integrity only, no asset or runtime acceptance"
+}

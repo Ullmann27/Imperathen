@@ -3,6 +3,7 @@ extends SceneTree
 ## and moves the existing CharacterCore with its original public legionary rig.
 ## Headless resource/physics checks never claim GPU, visuals or Android approval.
 const ActorScene: PackedScene = preload("res://scenes/character_core/imperathen_character.tscn")
+const VertexColorPolicy: Script = preload("res://scripts/visuals/gltf_vertex_colors.gd")
 const EXPECTED_TRIANGLES: int = 75818
 const EXPECTED_MESHES: int = 116
 const EXPECTED_SURFACES: int = 146
@@ -15,6 +16,7 @@ var _family: String = "taberna"
 var _contract_path: String = ""
 var _contract: Dictionary = {}
 var _report: Dictionary = {}
+var _raw_material_count: int = 0
 
 func _initialize() -> void:
 	if OS.get_environment("IMPERATHEN_ISOLATED_TEST") != "1":
@@ -105,6 +107,14 @@ func _load_contract() -> bool:
 	var limit: float = float(limit_value)
 	if not _json_vector(wall.get("start")).is_finite() or not direction.is_finite() or direction.length() < 0.5 or absf(direction.y) > 0.001 or not is_finite(limit) or limit <= 0.0 or limit > 2.0:
 		return false
+	var colored_meshes: Variant = _contract.get("required_vertex_color_meshes", [])
+	if not colored_meshes is Array:
+		return false
+	var unique_names: Dictionary = {}
+	for entry: Variant in colored_meshes as Array:
+		if not entry is String or (entry as String).is_empty() or unique_names.has(entry):
+			return false
+		unique_names[entry] = true
 	return true
 
 func _check(condition: bool, label: String) -> bool:
@@ -140,6 +150,9 @@ func _inspect_and_collide(model: Node3D) -> void:
 	var collision_count: int = 0
 	var world_bounds: AABB = AABB()
 	var first: bool = true
+	var required_colors: Array = _contract.get("required_vertex_color_meshes", []) as Array
+	var color_receipts: Array[Dictionary] = []
+	var found_colors: Dictionary = {}
 	for item: Node in meshes:
 		var instance: MeshInstance3D = item as MeshInstance3D
 		if not _check(instance.mesh != null, "Imported mesh exists: " + instance.name):
@@ -147,6 +160,11 @@ func _inspect_and_collide(model: Node3D) -> void:
 		var bounds: AABB = instance.global_transform * instance.mesh.get_aabb()
 		world_bounds = bounds if first else world_bounds.merge(bounds)
 		first = false
+		var required_color: bool = required_colors.has(String(instance.name))
+		var color_surfaces: int = 0
+		var nonwhite_color: bool = false
+		var color_low: float = 1.0
+		var color_high: float = 0.0
 		for surface: int in range(instance.mesh.get_surface_count()):
 			surface_count += 1
 			var arrays: Array = instance.mesh.surface_get_arrays(surface)
@@ -161,6 +179,25 @@ func _inspect_and_collide(model: Node3D) -> void:
 			if not _check(material is StandardMaterial3D, "Imported PBR material: " + instance.name):
 				continue
 			unique_materials[material.get_instance_id()] = material
+			if required_color:
+				var raw_color: Variant = arrays[Mesh.ARRAY_COLOR]
+				if raw_color is PackedColorArray and not (raw_color as PackedColorArray).is_empty():
+					color_surfaces += 1
+					var colors: PackedColorArray = raw_color as PackedColorArray
+					var valid_colors: bool = colors.size() == vertices.size()
+					for color: Color in colors:
+						for value: float in [color.r, color.g, color.b, color.a]:
+							valid_colors = valid_colors and is_finite(value) and value >= 0.0 and value <= 1.0
+						nonwhite_color = nonwhite_color or color.r < 0.999 or color.g < 0.999 or color.b < 0.999
+						color_low = minf(color_low, minf(color.r, minf(color.g, color.b)))
+						color_high = maxf(color_high, maxf(color.r, maxf(color.g, color.b)))
+					_check(valid_colors, "Authored normalized COLOR_0 array retained: " + instance.name + ":" + str(surface))
+					var pbr: StandardMaterial3D = material as StandardMaterial3D
+					_check(pbr.vertex_color_use_as_albedo and not pbr.vertex_color_is_srgb, "Actual imported material applies linear vertex colors: " + instance.name + ":" + str(surface))
+		if required_color:
+			_check(color_surfaces > 0 and nonwhite_color and color_high - color_low > 0.001, "Required mesh retains actual variable authored mask: " + instance.name)
+			found_colors[String(instance.name)] = true
+			color_receipts.append({"mesh": String(instance.name), "colored_surfaces": color_surfaces, "nonwhite": nonwhite_color, "minimum_rgb": color_low, "maximum_rgb": color_high})
 		var shape: ConcavePolygonShape3D = instance.mesh.create_trimesh_shape()
 		if not _check(shape != null and shape.get_faces().size() > 0, "Collision comes from actual mesh: " + instance.name):
 			continue
@@ -174,6 +211,8 @@ func _inspect_and_collide(model: Node3D) -> void:
 		_stage.add_child(body)
 		body.global_transform = instance.global_transform
 		collision_count += 1
+	for required: String in required_colors:
+		_check(found_colors.has(required), "Required authored vertex-color mesh exists: " + required)
 	for key: Variant in unique_materials:
 		var material: StandardMaterial3D = unique_materials[key] as StandardMaterial3D
 		_check(material.albedo_texture != null and material.normal_enabled and material.normal_texture != null, "Godot imports albedo and normal: " + material.resource_name)
@@ -185,16 +224,17 @@ func _inspect_and_collide(model: Node3D) -> void:
 		_check(meshes.size() == EXPECTED_MESHES and collision_count == EXPECTED_MESHES, "Every authored assembly has real geometry and collision")
 		_check(surface_count == EXPECTED_SURFACES, "All 146 GLB material primitives imported")
 		_check(triangle_count == EXPECTED_TRIANGLES, "All 75,818 authored triangles imported")
-		_check(unique_materials.size() == 18, "Exactly 18 imported PBR material families")
+		_check(_raw_material_count == 18, "Exactly 18 imported source PBR material families")
 		_check(world_bounds.size.x > 11.0 and world_bounds.size.x < 11.6 and world_bounds.size.y > 5.0 and world_bounds.size.y < 5.5, "Metre scale and Blender Z-up to Godot Y-up preserved")
 	elif _family == "building":
 		var expected: Dictionary = _contract["expected"] as Dictionary
 		_check(meshes.size() == int(expected["meshes"]), "Building contract: actual imported mesh count")
 		_check(surface_count == int(expected["surfaces"]), "Building contract: actual imported material primitive count")
 		_check(triangle_count == int(expected["triangles"]), "Building contract: actual imported triangle count")
-		_check(unique_materials.size() == int(expected["materials"]), "Building contract: actual imported material count")
+		_check(_raw_material_count == int(expected["materials"]), "Building contract: actual imported source material count before preserved color variants")
 
-	_report["import"] = {"meshes": meshes.size(), "surfaces": surface_count, "triangles": triangle_count, "materials": unique_materials.size(), "collision_bodies": collision_count, "bounds_position": _vector(world_bounds.position), "bounds_size": _vector(world_bounds.size)}
+	_report["import"] = {"meshes": meshes.size(), "surfaces": surface_count, "triangles": triangle_count, "source_materials": _raw_material_count, "effective_material_variants": unique_materials.size(), "collision_bodies": collision_count, "bounds_position": _vector(world_bounds.position), "bounds_size": _vector(world_bounds.size)}
+	_report["required_vertex_colors"] = color_receipts
 
 func _vector(value: Vector3) -> Array[float]:
 	return [value.x, value.y, value.z]
@@ -255,6 +295,7 @@ func _shader_resource_check() -> void:
 	material.set_shader_parameter("wetness", 0.0)
 	material.set_shader_parameter("exposed_to_rain", false)
 	material.set_shader_parameter("dirt_strength", 0.0)
+	material.set_shader_parameter("use_vertex_color", false)
 	_check(is_zero_approx(float(material.get_shader_parameter("wetness"))) and not bool(material.get_shader_parameter("exposed_to_rain")), "Opt-in shader remains dry by default")
 	_report["shader"] = {"resource_loaded": true, "gpu_compilation": "NOT_PERFORMED_HEADLESS_DUMMY", "engine_render": "NOT_PERFORMED", "note": "Loading a Shader resource in headless mode does not prove Compatibility or Mobile GPU compilation."}
 
@@ -273,6 +314,21 @@ func _run() -> void:
 		return
 	var model: Node3D = document.generate_scene(state) as Node3D
 	if not _check(model != null, "Actual GLB produces an engine scene"):
+		_finish()
+		return
+	var raw_materials: Dictionary = {}
+	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var instance: MeshInstance3D = node as MeshInstance3D
+		if instance.mesh != null:
+			for surface: int in range(instance.mesh.get_surface_count()):
+				var material: Material = instance.get_active_material(surface)
+				if material != null:
+					raw_materials[material.get_instance_id()] = true
+	_raw_material_count = raw_materials.size()
+	var color_import: Dictionary = VertexColorPolicy.apply_to_scene(model)
+	_report["vertex_color_import"] = color_import
+	if not _check(bool(color_import.get("passed", false)), "Production glTF vertex-color import policy accepts actual surfaces"):
+		model.free()
 		_finish()
 		return
 	_stage.add_child(model)

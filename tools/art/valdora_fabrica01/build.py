@@ -14,6 +14,7 @@ import importlib.util
 import json
 import math
 from pathlib import Path
+import struct
 import sys
 
 import bpy
@@ -24,6 +25,8 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 from geometry import ASSET_ID, Workshop, engine_contract
 from materials import TABERNA_SOURCE, create_materials
+from polish import apply as apply_polish
+from detail_review import render_details
 
 spec = importlib.util.spec_from_file_location("imperathen_taberna_export_contract", HERE.parent / "valdora_taberna01/build.py")
 shared = importlib.util.module_from_spec(spec)
@@ -125,7 +128,8 @@ def authoring_tests(workshop: Workshop) -> dict:
     floor=bpy.data.objects["fabrica01_working_floor"]
     foundation_top=max((foundation.matrix_world@vertex.co).z for vertex in foundation.data.vertices)
     mortar_points=[floor.matrix_world@floor.data.vertices[index].co for poly in floor.data.polygons
-                   if floor.data.materials[poly.material_index].name=="FAB_mortar" for index in poly.vertices]
+                   if floor.data.materials[poly.material_index].name in {"FAB_mortar","FAB_mortar_SurfaceWear"}
+                   for index in poly.vertices]
     mortar_top=max(point.z for point in mortar_points)
     check("floor_layers_do_not_z_fight",foundation_top < mortar_top-.02 and mortar_top < -.02,
           foundation_top_m=foundation_top,mortar_top_m=mortar_top,paving_top_design_m=0.0)
@@ -208,6 +212,47 @@ def save_studio(scene):
     scene.camera=camera
 
 
+def verify_surface_colors(path: Path, required: list[str]) -> list[dict]:
+    """Check actual exported COLOR_0 bytes, never Blender preview metadata."""
+    doc, binary = _parse_glb(path)
+    meshes = {node["name"]: doc["meshes"][node["mesh"]]
+              for node in doc["nodes"] if "mesh" in node}
+    result = []
+    for name in required:
+        if name not in meshes:
+            raise RuntimeError("Weathered mesh missing from GLB: " + name)
+        values = []
+        corner_count = 0
+        for primitive in meshes[name]["primitives"]:
+            if "COLOR_0" not in primitive["attributes"]:
+                raise RuntimeError("GLB lost a required COLOR_0 attribute: " + name)
+            accessor = doc["accessors"][primitive["attributes"]["COLOR_0"]]
+            if "sparse" in accessor or accessor["type"] not in {"VEC3", "VEC4"}:
+                raise RuntimeError("Unsupported color accessor in production export")
+            components = 3 if accessor["type"] == "VEC3" else 4
+            kind = accessor["componentType"]
+            if kind == 5126:
+                code, size, divisor = "f", 4, 1.0
+            elif kind in {5121, 5123} and accessor.get("normalized"):
+                code, size, divisor = ("B", 1, 255.0) if kind == 5121 else ("H", 2, 65535.0)
+            else:
+                raise RuntimeError("Invalid glTF vertex color component encoding")
+            view = doc["bufferViews"][accessor["bufferView"]]
+            start = view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+            stride = view.get("byteStride", components * size)
+            for i in range(accessor["count"]):
+                rgba = struct.unpack_from("<" + code * components, binary, start + i * stride)
+                values.extend(value / divisor for value in rgba[:3])
+            corner_count += accessor["count"]
+        if not values or any(not math.isfinite(value) or value < 0 or value > 1 for value in values):
+            raise RuntimeError("Invalid actual GLB surface colors: " + name)
+        if max(values) - min(values) < .025 or min(values) > .93:
+            raise RuntimeError("GLB surface colors are white or have no intended variation: " + name)
+        result.append({"mesh": name, "attribute": "COLOR_0", "vertices": corner_count,
+                       "minimum": min(values), "maximum": max(values), "encoding": "linear"})
+    return result
+
+
 def main():
     args=arguments()
     if not bpy.app.background or bpy.data.filepath or "--factory-startup" not in sys.argv:
@@ -216,7 +261,7 @@ def main():
         raise RuntimeError("Requires Blender 4.3+ or 5.x; this run records its actual version")
     output=args.output.resolve()
     output.mkdir(parents=True,exist_ok=False)
-    sources=[HERE/"build.py",HERE/"geometry.py",HERE/"materials.py",TABERNA_SOURCE,
+    sources=[HERE/"build.py",HERE/"geometry.py",HERE/"materials.py",HERE/"polish.py",HERE/"detail_review.py",TABERNA_SOURCE,
              HERE.parent/"valdora_taberna01/build.py",ROOT/"art/architecture/valdora_family/family_kit.py",
              ROOT/"art/architecture/valdora_family/family_forge.py"]
     hashes={str(path.relative_to(ROOT)):shared.sha256(path) for path in sources}
@@ -231,11 +276,16 @@ def main():
     materials,material_report=create_materials(output/"textures",args.texture_size)
     workshop=Workshop(materials)
     geometry=workshop.build()
+    polish=apply_polish(workshop,output/"textures")
+    material_report.extend(polish["materials"])
+    geometry["assemblies"]=len(workshop.objects)
     authoring=authoring_tests(workshop)
     objects=list(scene.objects)
     glb=output/(ASSET_ID+".glb")
     binary=export_glb(glb,objects)
+    exported_colors=verify_surface_colors(glb,polish["required_vertex_color_meshes"])
     contract=engine_contract(binary)
+    contract["required_vertex_color_meshes"]=polish["required_vertex_color_meshes"]
     (output/"engine_contract.json").write_text(json.dumps(contract,indent=2)+"\n")
     print("FABRICA01_ENGINE_ASSET_READY "+str(glb),flush=True)
     tool_directory=output/"reusable_assets"
@@ -252,6 +302,7 @@ def main():
             name=record["file"].replace("taberna01_textured_","fabrica01_")
             old.rename(output/name)
             record["file"]=name
+    review.records.extend(render_details(scene,workshop,output,args,shared))
     save_studio(scene)
     bpy.context.preferences.filepaths.save_version=0
     blend=output/(ASSET_ID+".blend")
@@ -260,14 +311,17 @@ def main():
     if any(shared.sha256(path)!=hashes[str(path.relative_to(ROOT))] for path in sources):
         raise RuntimeError("An authoring source changed during the build; keep this output as an unaccepted diagnostic")
     report={"schema":"imperathen-fabrica01-production-1","asset_id":ASSET_ID,
-            "revision":1,"blender_version":bpy.app.version_string,"source_sha256":hashes,
+            "revision":2,"reconstruction_run":"r5_after_environment_reset",
+            "blender_version":bpy.app.version_string,"source_sha256":hashes,
             "geometry":geometry,"materials":material_report,"authoring_tests":authoring,
+            "polish":polish,"exported_vertex_colors":exported_colors,
             "final_export":binary,"reusable_tools":reusable,"animated_bellows":bellows,
             "review_renders":review.records,"blend_sha256":shared.sha256(blend),
             "scope":"New standalone workshop family; existing placed village buildings unchanged",
             "provenance":"Original IMPERATHEN procedural authoring and existing project-owned geometry helpers; no external scan, generation, upload or purchased asset",
             "acceptance":{"historical":"REVIEW_REQUIRED","geometry":"PASS","uv_tangents":"PASS",
                           "pbr_channels":"PASS","individual_tool_export":"PASS","bellows_deformation":"PASS",
+                          "linear_vertex_color_export":"PASS","workbench_grain_direction":"PASS",
                           "godot":"SEPARATE_GATE_REQUIRED","android":"NOT_TESTED","visual":"NOT_ACCEPTED",
                           "gameplay_inventory_reservations":"NOT_INTEGRATED","lod":"NOT_YET_AUTHORED"}}
     (output/"build_report.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
