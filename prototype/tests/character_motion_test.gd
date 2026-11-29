@@ -146,6 +146,7 @@ func _run() -> void:
 	actor.free()
 	_test_live_contact_transitions()
 	_test_lod_crossfade_continuity()
+	_test_single_skeletal_crossfade()
 	_test_first_gait_cycle()
 	_test_noncanonical_rest_axes()
 	print("CHARACTER_MOTION_TEST ", checks, " checks; ", failures.size(), " failed; stance_error_m=", max_stance_error)
@@ -354,3 +355,65 @@ func _check(ok: bool, message: String) -> void:
 	checks += 1
 	if not ok:
 		failures.append(message)
+
+
+func _test_single_skeletal_crossfade() -> void:
+	# Two actual imported residents, same identity/LOD. One samples the
+	# unblended target; the other goes through the production _play path.
+	# A second native blend must not alter the manual crossfade weights.
+	var actor := Person.new()
+	var reference := Person.new()
+	for person: Person in [actor,reference]:
+		root.add_child(person)
+		person.set_process(false)
+		person.configure_resident("italia", 35, "civilian_man", 3, null, "vil:marcellus")
+		person._reload(0)
+		person._check_lod = 10000.0
+	if not _check_ready_crossfade(actor,reference):
+		actor.free()
+		reference.free()
+		return
+	actor.sample_pose("idle",0.37)
+	var rig: Skeleton3D = actor._motion.skeleton
+	var ref_rig: Skeleton3D = reference._motion.skeleton
+	var before_positions: Array[Vector3] = []
+	var before_rotations: Array[Quaternion] = []
+	for bone: int in range(rig.get_bone_count()):
+		before_positions.append(rig.get_bone_pose_position(bone))
+		before_rotations.append(rig.get_bone_pose_rotation(bone))
+	const DURATION: float = 0.20
+	actor._play("work",0.23,DURATION)
+	for dt: float in [0.05,0.05,0.05]:
+		actor._motion.advance(dt)
+		actor.animator.advance(dt)
+		actor.phase = actor.animator.current_animation_position / actor.animator.current_animation_length
+		actor._apply_motion()
+		reference.sample_pose("work",actor.phase)
+		var weight: float = smoothstep(0.0,1.0,1.0-actor._motion._transition_remaining/DURATION)
+		var maximum_position: float = 0.0
+		var maximum_rotation: float = 0.0
+		for bone: int in range(rig.get_bone_count()):
+			var expected_pos: Vector3 = before_positions[bone].lerp(ref_rig.get_bone_pose_position(bone),weight)
+			var expected_rot: Quaternion = before_rotations[bone].slerp(ref_rig.get_bone_pose_rotation(bone),weight)
+			maximum_position = maxf(maximum_position,expected_pos.distance_to(rig.get_bone_pose_position(bone)))
+			maximum_rotation = maxf(maximum_rotation,rad_to_deg(expected_rot.angle_to(rig.get_bone_pose_rotation(bone))))
+		_check(maximum_position < 0.001 and maximum_rotation < 0.1,"A single skeletal crossfade matches the real imported target: %f m / %f deg" % [maximum_position,maximum_rotation])
+	actor._motion.advance(DURATION)
+	actor.animator.advance(0.01)
+	actor.phase = actor.animator.current_animation_position / actor.animator.current_animation_length
+	actor._apply_motion()
+	reference.sample_pose("work",actor.phase)
+	var end_error: float = 0.0
+	for bone: int in range(rig.get_bone_count()):
+		end_error = maxf(end_error,rig.get_bone_pose_position(bone).distance_to(ref_rig.get_bone_pose_position(bone)))
+	_check(actor._motion._transition_remaining==0.0 and end_error<0.001,"Crossfade reaches the unmodified destination without lingering native blend")
+	actor.free()
+	reference.free()
+
+
+func _check_ready_crossfade(actor: Person, reference: Person) -> bool:
+	var ready: bool = actor._motion.available and reference._motion.available and is_instance_valid(actor.animator) and is_instance_valid(reference.animator)
+	if ready:
+		ready = actor.animator.has_animation("work") and reference.animator.has_animation("work") and actor._motion.skeleton.get_bone_count()==reference._motion.skeleton.get_bone_count()
+	_check(ready,"Single crossfade fixture uses a real bound resident work clip")
+	return ready

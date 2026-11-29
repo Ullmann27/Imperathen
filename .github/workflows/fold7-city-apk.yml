@@ -39,7 +39,6 @@ jobs:
       GODOT_SILENCE_ROOT_WARNING: '1'
       IMPERATHEN_ISOLATED_TEST: '1'
       PYTHONDONTWRITEBYTECODE: '1'
-      PRIVATE_MESHY_TEMPLE_URL: ${{ secrets.IMPERATHEN_PRIVATE_MESHY_TEMPLE_URL }}
       UPDATE_KEYSTORE_B64: ${{ secrets.IMPERATHEN_UPDATE_KEYSTORE_B64 }}
       UPDATE_SIGNER_SHA256: ${{ secrets.IMPERATHEN_UPDATE_SIGNER_SHA256 }}
       UPDATE_KEY_ALIAS: ${{ secrets.IMPERATHEN_UPDATE_KEY_ALIAS }}
@@ -63,11 +62,18 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends blender python3-numpy python3-scipy python3-pil ffmpeg
           blender -b --python-expr "import numpy; print('BLENDER_NUMPY_OK',numpy.__version__)"
-      - name: Recover existing Meshy assets for the review catalog (read only)
-        env:
-          MESHY_API_KEY: ${{ secrets.IMPERATHEN_MESHY_API_KEY || secrets.MESHY_API_KEY }}
+      - name: Stage exact owner story models for Android QA
+        shell: bash
         run: |
-          python3 tools/art/recover_meshy_sources.py --report artifacts/city/meshy-recovery.json
+          set -euo pipefail
+          python3 tools/characters/stage_owner_runtime.py --archive "$RUNNER_TEMP/sextus-runtime.zip" --report artifacts/city/sextus-stage.json
+          echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
+          python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "artifacts/city/vibius-stage.json"
+          echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
+      - name: Stage all 19 original-source model families from pinned derivatives
+        shell: bash
+        run: |
+          python3 tools/art/stage_rendered_runtime.py --cache "$RUNNER_TEMP/meshy-rendered" --report artifacts/city/meshy-recovery.json
       - name: Build original city, forum geometry and grounded NPC layout
         shell: bash
         run: |
@@ -91,33 +97,6 @@ jobs:
             --collision prototype/assets/world/roman_city_collision.glb \
             --output artifacts/city/collision-match.json | tee artifacts/city/collision-match.log
           grep -q CITY_COLLISION_MATCH_PASS artifacts/city/collision-match.log
-      - name: Import the original private Meshy temple if secure URL is available
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ -z "$PRIVATE_MESHY_TEMPLE_URL" ]]; then
-            echo "PRIVATE_TEMPLE_NOT_PRESENT: optional QA continues; full release stays blocked."
-            exit 0
-          fi
-          # The signed download link is never recorded in git, stdout, or artifacts.
-          umask 077
-          curl --fail --silent --show-error --location --retry 2 "$PRIVATE_MESHY_TEMPLE_URL" \
-            -o "$RUNNER_TEMP/original-private-temple.glb"
-          blender -b -t 2 --python-exit-code 1 --python tools/world/prepare_private_temple.py -- \
-            --input "$RUNNER_TEMP/original-private-temple.glb" \
-            --output "$RUNNER_TEMP/private-temple" \
-            > artifacts/city/temple-preparation.log 2>&1
-          cp "$RUNNER_TEMP"/private-temple/roman_meshy_temple_*.glb prototype/assets/world/
-          cp "$RUNNER_TEMP/private-temple/temple_review.json" prototype/assets/world/roman_temple_review.json
-          echo "PRIVATE_TEMPLE_LODS_PRESENT: actual privately supplied model; measured bounds in temple_review.json"
-      - name: Stage exact owner story models for Android QA
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 tools/characters/stage_owner_runtime.py --archive "$RUNNER_TEMP/sextus-runtime.zip" --report artifacts/city/sextus-stage.json
-          echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
-          python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "artifacts/city/vibius-stage.json"
-          echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
       - name: Import the user's already rigged original boy without new secrets
         shell: bash
         run: |
@@ -150,7 +129,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/world/check_city_release_assets.py \
-            --prototype prototype --output artifacts/city/city-asset-audit.json
+            --prototype prototype --require-private-temple --output artifacts/city/city-asset-audit.json
       - name: Install official checksum-verified Godot engine and Android templates
         shell: bash
         run: |
@@ -218,6 +197,13 @@ jobs:
           path: artifacts/voice-targeted
           run-id: 46156428119
           github-token: ${{ github.token }}
+      - name: Recover additional accepted German recordings from exact retry run
+        uses: actions/download-artifact@v4
+        with:
+          pattern: german-dialogue-*-46195488078
+          path: artifacts/voice-latest
+          run-id: 46195488078
+          github-token: ${{ github.token }}
       - name: Stage accepted German speech before source fingerprint and export
         shell: bash
         run: |
@@ -245,6 +231,21 @@ jobs:
           p.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n")
           PY
           fi
+          # This newer run overlaps earlier attempts. Revalidate it only
+          # after the authoritative earlier files have been installed;
+          # already-present identities are skipped, never replaced.
+          python3 tools/audio/stage_verified_dialogue.py --authored artifacts/voice/authored.json --candidates artifacts/voice-latest --report artifacts/voice/staged-latest.json --missing artifacts/voice/missing.json
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("artifacts/voice/staged.json")
+          a=json.loads(p.read_text())
+          b=json.loads(p.with_name("staged-latest.json").read_text())
+          rows=a["rows"]+b["rows"]
+          if len({r["line_id"] for r in rows})!=len(rows):
+              raise SystemExit("Duplicate staged recording receipt")
+          a.update(staged=len(rows),remaining_unrecorded=b["remaining_unrecorded"],rows=rows,skipped=a["skipped"]+b["skipped"])
+          p.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n")
+          PY
           "$GODOT_BIN" --headless --path prototype --import --quit
           "$GODOT_BIN" --headless --path prototype --fixed-fps 60 --script res://tests/dialogue_lipsync_test.gd -- "--measure-staged-onsets=$GITHUB_WORKSPACE/artifacts/voice/staged.json" "--onset-output=$GITHUB_WORKSPACE/artifacts/voice/imported-onsets.json" 2>&1 | tee artifacts/voice/imported-onsets.log
           grep -q IMPORTED_VOICE_ONSETS_PASS artifacts/voice/imported-onsets.log
@@ -354,7 +355,13 @@ jobs:
             python3 tools/motion_quality_gate.py --evidence artifacts/engine-checks
           }
           export -f motion_quality
-          for name in city_routes quarter_graph quarter_buildings voice_coverage voice_lipsync real_assets real_walk youth_mocap i02_props city_crowd city_surface portico_walk engine_full motion_quality; do
+          native_core() {
+            node tools/architecture/test_index.mjs
+            node tools/architecture/build_index.mjs --check
+            python3 tools/check_meshy_core_runtime.py --godot "$GODOT_BIN" --report artifacts/city/character-core
+          }
+          export -f native_core
+          for name in city_routes quarter_graph quarter_buildings voice_coverage voice_lipsync real_assets real_walk youth_mocap i02_props city_crowd city_surface portico_walk native_core engine_full motion_quality; do
             gate "$name"
           done
           # A successful export still requires every original gate, including
@@ -426,6 +433,7 @@ jobs:
             --motion-evidence artifacts/engine-checks \
             --abi arm64-v8a --renderer compatibility \
             --output "artifacts/mobile/$APK" --timeout 900 "${args[@]}"
+          python3 tools/verify_rendered_apk_assets.py --apk "artifacts/mobile/$APK" --project prototype --recovery-report artifacts/city/meshy-recovery.json --output artifacts/mobile/asset-payload-inventory.json
           "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --print-certs \
             "artifacts/mobile/$APK" > artifacts/mobile/certificate-proof.txt
           python3 - <<'PY'
@@ -443,15 +451,25 @@ jobs:
           print("ANDROID_ARTIFACT_PREVIEW "+json.dumps(manifest))
           PY
           sha256sum artifacts/mobile/*.apk > artifacts/mobile/SHA256SUMS.txt
-      - name: Upload real APK and exact source-and-engine evidence
-        if: always()
+      - name: Upload validated APK only after all release and payload gates
+        if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: imperathen-fold7-qa-apk-${{ github.run_number }}
+          path: artifacts/mobile/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preserve source-bound diagnostic evidence even when export is blocked
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: imperathen-fold7-gate-evidence-${{ github.run_number }}
           path: |
             artifacts/source-commit.txt
             artifacts/release-gates.tsv
-            artifacts/mobile/
+            artifacts/mobile/*.json
+            artifacts/mobile/*.txt
+            !artifacts/mobile/**/*.apk
             artifacts/city/
             artifacts/engine-checks/
             artifacts/marcus/
@@ -495,6 +513,18 @@ jobs:
           PY
           chmod +x "Godot_v${GODOT_VERSION}-stable_linux.x86_64"
           echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Stage exact owner story models for Android QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/stage_owner_runtime.py --archive "$RUNNER_TEMP/sextus-runtime.zip" --report artifacts/visual/sextus-stage.json
+          echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
+          python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "artifacts/visual/vibius-stage.json"
+          echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
+      - name: Stage all 19 original-source model families from pinned derivatives
+        shell: bash
+        run: |
+          python3 tools/art/stage_rendered_runtime.py --cache "$RUNNER_TEMP/meshy-rendered" --report artifacts/visual/meshy-recovery.json
       - name: Import the user's already rigged original boy without new secrets
         shell: bash
         run: |
@@ -532,6 +562,29 @@ jobs:
           cp "$RUNNER_TEMP/roman-visual/imperathen_roman_test_city.glb" prototype/assets/world/roman_city_test.glb
           cp "$RUNNER_TEMP/roman-visual/roman_city_collision.glb" prototype/assets/world/roman_city_collision.glb
           cp "$RUNNER_TEMP/roman-visual/city_manifest.json" prototype/assets/world/roman_city_manifest.json
+          python3 tools/world/check_city_release_assets.py --prototype prototype --require-private-temple --output artifacts/visual/city-asset-audit.json
+          sha256sum prototype/assets/world/roman_city_test.glb prototype/assets/world/roman_city_collision.glb > artifacts/visual/city-sha256.txt
+          git rev-parse HEAD > artifacts/visual/source-commit.txt
+      - name: Build the distinct authored Marcus family
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tools/characters/install_marcus_blender.sh "$RUNNER_TEMP/marcus-blender"
+          "$RUNNER_TEMP/marcus-blender/blender" -b -t 2 --python-exit-code 1 -P tools/characters/build_marcus.py -- --evidence artifacts/visual/marcus
+          python3 tools/characters/validate_hero.py prototype/assets/characters/marcus_quality_{0,1,2,3}.glb --report artifacts/visual/marcus/validation.json
+          echo "IMPERATHEN_REQUIRE_MARCUS=1" >> "$GITHUB_ENV"
+      - name: Complete native vegetation meshes and distance impostors
+        shell: bash
+        run: bash tools/integration/prepare_vegetation_assets.sh
+      - name: Reconcile three measured kick tracks before functional gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/rebake_melee_kicks.py --godot "$GODOT_BIN" --report artifacts/visual/kick-rebake --apply
+      - name: Import the same staged asset families and validate the visual capture script
+        shell: bash
+        run: |
+          set -euo pipefail
           "$GODOT_BIN" --headless --path prototype --import --quit 2>&1 | tee artifacts/visual/godot-import.log
           # Fail on script compilation before invoking costly rendered captures.
           "$GODOT_BIN" --headless --path prototype --check-only --script res://tests/roman_city_visual_capture.gd 2>&1 | tee artifacts/visual/capture-script-check.log

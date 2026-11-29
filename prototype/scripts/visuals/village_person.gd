@@ -328,7 +328,9 @@ func _legacy_path(level: int) -> String:
 
 func _reload(level: int) -> void:
 	_gaze.restore()
-	level = clampi(level, 0, 3)
+	# Every caller (including resident reconfiguration) must respect the
+	# director's near-rig pin, not just the periodic distance update.
+	level = 0 if _cinematic_detail else clampi(level, 0, 3)
 	var saved_phase := phase
 	var previous_path := active_model_path
 	var contacts := _motion.capture_world_contacts() if body and _motion_identity==identity else {}
@@ -337,6 +339,15 @@ func _reload(level: int) -> void:
 	var previous_detail := detail
 	var path := _path(level)
 	var replacement := _instantiate(path)
+	if not replacement and is_instance_valid(body) and _motion_identity == identity and previous_detail >= 0:
+		# A broken import of another tier is not a request to change the
+		# person. Keep a working instance of the same family and retry via
+		# the normal distance policy; never replace it with a legacy head.
+		var old_suffix := "_%d.glb" % previous_detail
+		var new_suffix := "_%d.glb" % level
+		if previous_path.ends_with(old_suffix) and path.ends_with(new_suffix) and previous_path.trim_suffix(old_suffix) == path.trim_suffix(new_suffix):
+			push_warning("Character LOD unavailable; retaining working model: " + path)
+			return
 	if not replacement and path != _legacy_path(level):
 		path = _legacy_path(level)
 		replacement = _instantiate(path)
@@ -909,9 +920,11 @@ func _play(action: String, normalized: float, blend: float) -> void:
 		name_in_file = "attack" if action == "train" else "idle"
 	if not animator.has_animation(name_in_file): return
 	var animation := _playback_animation(name_in_file, action in LOOPS)
-	# One transition owner on the motion-capture rig; avoid blending the
-	# AnimationPlayer and manual pose transition a second time.
-	animator.play(name_in_file,0.0 if _uses_youth_mocap() else blend)
+	# Every bound CharacterMotion rig already owns the skeletal crossfade.
+	# Let the imported clip produce its unblended destination pose; otherwise
+	# the native mixer and the saved skeletal transition blend it twice.
+	# Rigs without the shared bone adapter retain their native fallback.
+	animator.play(name_in_file,0.0 if _motion.available else blend)
 	animator.seek(phase*animation.length,true)
 	animator.advance(0)
 	_apply_motion()

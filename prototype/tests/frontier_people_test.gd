@@ -74,6 +74,7 @@ func _run() -> void:
 		person.free()
 	_test_material_independence()
 	_test_profiles_and_routes()
+	_test_live_lod_lifecycle()
 	for role: String in Soldier.ROLES:
 		var soldier := Soldier.new()
 		soldier.configure(role, 1)
@@ -127,5 +128,42 @@ func _test_profiles_and_routes() -> void:
 	_check("hero_quality_" in person.active_model_path, "main player retains the existing hero asset")
 	var hair := person.body.find_child("HeroHair", true, false) as MeshInstance3D
 	_check(hair != null and hair.get_active_material(0) == hair.mesh.surface_get_material(0), "resident colour variation does not alter player hair")
+	person.free()
+	camera.free()
+
+func _test_live_lod_lifecycle() -> void:
+	var person := Person.new()
+	root.add_child(person)
+	person.set_process(false)
+	var camera := Camera3D.new()
+	root.add_child(camera)
+	camera.position = Vector3(0, 0, 35)
+	person.configure_resident("italia", 35, "civilian_woman", 0, null, "vil:cassia")
+	person._reload(0)
+	var original_body := person.body
+	var original_path := person.active_model_path
+	var broken_path: String = Person.FRONTIER_PATH % ["civilian_woman", 1]
+	var cached: Variant = Person.scenes.get(broken_path)
+	var plain := Node.new()
+	var invalid_scene := PackedScene.new()
+	_check(invalid_scene.pack(plain) == OK, "Construct invalid non-3D import negative control")
+	plain.free()
+	Person.scenes[broken_path] = invalid_scene
+	person._reload(1)
+	_check(person.body == original_body and person.active_model_path == original_path and person.detail == 0, "Failed same-family tier keeps the exact current actor instead of a legacy replacement")
+	Person.scenes.erase(broken_path)
+	if cached != null:
+		Person.scenes[broken_path] = cached
+	person._reload(1)
+	_check(person.detail == 1 and person.active_model_path == broken_path, "A later valid import can restore normal LOD")
+	person.set_cinematic_detail(true)
+	_check(person.detail == 0, "Cinematic locks the real near rig")
+	person.configure_resident("italia", 36, "civilian_woman", 1, camera, "vil:cassia")
+	_check(person.detail == 0 and person.resident_id == "cassia", "Resident reconfiguration cannot bypass cinematic detail ownership")
+	person._reload(2)
+	_check(person.detail == 0, "Direct reload cannot downgrade a bound cinematic rig")
+	person.set_cinematic_detail(false)
+	person.refresh_lod(camera)
+	_check(person.detail > 0, "Normal distance LOD resumes after film release")
 	person.free()
 	camera.free()
