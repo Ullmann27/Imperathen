@@ -1,0 +1,71 @@
+{
+	"android_acceptance": "NOT_PERFORMED",
+	"asset": "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/fabrica/reusable_assets/fabrica01_wooden_mallet.glb",
+	"asset_sha256": "b9a40f2043e4f6e1b323bc6f816388892499f31f1977fce5d6113309509babc1",
+	"character_routes": "NOT_APPLICABLE_GENERIC_IMPORT_GATE",
+	"checks": 16,
+	"display_server": "headless",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"family": "generic",
+	"gameplay_attachment": "ISOLATED_FIXTURE_ONLY",
+	"import": {
+		"bounds_position": [
+			-0.119999997317791,
+			-0.169999986886978,
+			-0.0375000014901161
+		],
+		"bounds_size": [
+			0.239999994635582,
+			0.487499982118607,
+			0.0750000029802322
+		],
+		"collision_bodies": 1,
+		"effective_material_variants": 1,
+		"meshes": 1,
+		"source_materials": 1,
+		"surfaces": 1,
+		"triangles": 88
+	},
+	"passed": true,
+	"rendering_method": "gl_compatibility",
+	"required_vertex_colors": [],
+	"roof_rays": {
+		"errors": [],
+		"passed": true,
+		"probes": [],
+		"scope": "Authored rays through actual one-sided imported collision; not complete roof coverage"
+	},
+	"shader": {
+		"engine_render": "NOT_PERFORMED",
+		"gpu_compilation": "NOT_PERFORMED_HEADLESS_DUMMY",
+		"note": "Loading a Shader resource in headless mode does not prove Compatibility or Mobile GPU compilation.",
+		"resource_loaded": true
+	},
+	"surface_orientation": {
+		"errors": [],
+		"meshes": [],
+		"passed": true,
+		"scope": "Declared mesh winding and authored exterior direction; not complete geometric or visual acceptance"
+	},
+	"vertex_color_import": {
+		"color_space": "linear_glTF_COLOR_0",
+		"colored_surfaces": 0,
+		"copied_materials": 0,
+		"errors": [],
+		"mutated": false,
+		"passed": true,
+		"repaired_surfaces": 0
+	},
+	"visual_acceptance": "NOT_PERFORMED"
+}

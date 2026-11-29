@@ -1,0 +1,338 @@
+{
+  "schema": "imperathen-independent-ci-visual-review-1",
+  "reviewer": "technical_art_agent",
+  "code_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+  "ci_run": "https://github.com/Ullmann27/Imperathen/actions/runs/46282150368",
+  "method": "Actual direct image inspection plus independent PNG channel counts; existing real CI reports and their input hashes checked. No render or production-source change by reviewer.",
+  "reviewed_image_count": 8,
+  "images": [
+    {
+      "path": "artifacts/ci_46282150368/fabrica-gate/compatibility_dry.png",
+      "sha256": "50d4acc8bc0244edb4898e440cae15b89b4f5334e5b2af2db2c59749e1dbd5ff",
+      "actually_viewed": true,
+      "width": 960,
+      "height": 720,
+      "pixels": 691200,
+      "any_channel_ge_254": 0,
+      "all_channels_ge_250": 0,
+      "minimum_rgb": [
+        0,
+        0,
+        0
+      ],
+      "maximum_rgb": [
+        207,
+        189,
+        159
+      ],
+      "visual_observation": "Durchgehende sichtbare Ziegeldachflächen ohne die früheren großflächigen Backface-Löcher; erhöhte Rauchhaube und tragende Teile sichtbar. Wiederholte Dach-/Putzstruktur bleibt als Look-Development-Grenze erkennbar."
+    },
+    {
+      "path": "artifacts/ci_46282150368/fabrica-gate/compatibility_interior_roof.png",
+      "sha256": "b915be17b0473dd758b0fd67652005c4c0a31d3337ab499be02a6b802cb52cdf",
+      "actually_viewed": true,
+      "width": 960,
+      "height": 720,
+      "pixels": 691200,
+      "any_channel_ge_254": 0,
+      "all_channels_ge_250": 0,
+      "minimum_rgb": [
+        14,
+        6,
+        0
+      ],
+      "maximum_rgb": [
+        88,
+        80,
+        66
+      ],
+      "visual_observation": "Tatsächliche Holzunterseite und Sparren durchgehend sichtbar; im betrachteten Ausschnitt keine Himmelslöcher durch fehlende Unterseiten. Dunkle Prüfansicht mit deutlich wiederholter, überzeichneter Holzmaserung; keine allgemeine Innenraum-Lichtabnahme."
+    },
+    {
+      "path": "artifacts/ci_46282150368/taberna-gate/compatibility_dry.png",
+      "sha256": "4db19255cc053237e36c4ed7bb519d77c7ddcf10693cedf45387efb7c40ab2fb",
+      "actually_viewed": true,
+      "width": 960,
+      "height": 720,
+      "pixels": 691200,
+      "any_channel_ge_254": 0,
+      "all_channels_ge_250": 0,
+      "minimum_rgb": [
+        1,
+        0,
+        0
+      ],
+      "maximum_rgb": [
+        203,
+        164,
+        127
+      ],
+      "visual_observation": "Vorher ausgebrannte warme Dachflächen behalten in dieser Aufnahme sichtbare Farb-/Oberflächendetails. Dach, Front und Sockel sind ablesbar; regelmäßige Wiederholungen bleiben sichtbar."
+    },
+    {
+      "path": "artifacts/ci_46282150368/fabrica/fabrica01_three_quarter.png",
+      "sha256": "19318781f38b07a24ab46c9caedbbe0bd3fd1c7a7ccadfd92179f992b26071be",
+      "actually_viewed": true,
+      "width": 1100,
+      "height": 820,
+      "pixels": 902000,
+      "any_channel_ge_254": 0,
+      "all_channels_ge_250": 0,
+      "minimum_rgb": [
+        0,
+        0,
+        0
+      ],
+      "maximum_rgb": [
+        194,
+        189,
+        185
+      ],
+      "visual_observation": "Blender-Außenansicht bestätigt zusammenhängende Dachsilhouette und erhöhte Haube. Materialflächen sind differenziert, erreichen jedoch noch keine abschließende photorealistische Abnahme."
+    },
+    {
+      "path": "artifacts/ci_46282150368/fabrica/fabrica01_cutaway.png",
+      "sha256": "2161f6108293f9390c1374ec176d51cb31c4c478539e5be06c6955ce64ff7ee3",
+      "actually_viewed": true,
+      "width": 1100,
+      "height": 820,
+      "pixels": 902000,
+      "any_channel_ge_254": 0,
+      "all_channels_ge_250": 0,
+      "minimum_rgb": [
+        0,
+        0,
+        0
+      ],
+      "maximum_rgb": [
+        196,
+        189,
+        185
+      ],
+      "visual_observation": "Funktionale Einteilung mit Esse, Blasebalg, Amboss, Wasserbecken und weiteren Arbeitsbereichen sichtbar. Das ausgeschnittene Dach ist eine erklärte technische Schnittdarstellung, kein Geometriefehler."
+    },
+    {
+      "path": "artifacts/ci_46282150368/fabrica/fabrica01_hot_work_detail.png",
+      "sha256": "d609edec4c7f00502447a37c7bf2ac7f098d8fe9a81d230da9f863e59f07ba26",
+      "actually_viewed": true,
+      "width": 1100,
+      "height": 820,
+      "pixels": 902000,
+      "any_channel_ge_254": 0,
+      "all_channels_ge_250": 0,
+      "minimum_rgb": [
+        0,
+        0,
+        0
+      ],
+      "maximum_rgb": [
+        194,
+        189,
+        185
+      ],
+      "visual_observation": "Esse, Ziegel-/Steinaufbau, Blasebalg und Amboss sind getrennte lesbare Teile. Materialalterung und feinere Kanten-/Leder-/Metallwirkung bleiben Gegenstand der Veredelung."
+    },
+    {
+      "path": "artifacts/ci_46282150368/fabrica/fabrica01_workbench_detail.png",
+      "sha256": "baaefc70408bfd101c36b79be0c3dcf19720f1aa56e1186b603484f39fc89ab4",
+      "actually_viewed": true,
+      "width": 1100,
+      "height": 820,
+      "pixels": 902000,
+      "any_channel_ge_254": 0,
+      "all_channels_ge_250": 0,
+      "minimum_rgb": [
+        1,
+        1,
+        1
+      ],
+      "maximum_rgb": [
+        194,
+        189,
+        185
+      ],
+      "visual_observation": "Werkbank, getrennte Werkzeuge, Halterungen, Gefäß und kleine Arbeitsstücke sichtbar. Holzmaserung und relativ regelmäßige einfache Kanten bleiben als Detailgrenzen erkennbar."
+    },
+    {
+      "path": "artifacts/ci_46282150368/fabrica/fabrica01_rear_cutaway.png",
+      "sha256": "12c94b5a9062f925550718b843d58e396cfab09f2d1ea16cbc142601a91e3b97",
+      "actually_viewed": true,
+      "width": 1100,
+      "height": 820,
+      "pixels": 902000,
+      "any_channel_ge_254": 0,
+      "all_channels_ge_250": 0,
+      "minimum_rgb": [
+        0,
+        0,
+        0
+      ],
+      "maximum_rgb": [
+        196,
+        189,
+        185
+      ],
+      "visual_observation": "Gegenansicht bestätigt die Verteilung der Arbeitsplätze und freie Bewegungsflächen; Bodenplatten wirken weiterhin regelmäßig. Kein Nachweis laufender NPC-Arbeit."
+    }
+  ],
+  "family_results": [
+    {
+      "family": "fabrica",
+      "asset": "artifacts/ci_46282150368/fabrica/valdora_fabrica_01.glb",
+      "asset_sha256": "2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3",
+      "engine_checks": 558,
+      "engine_passed": true,
+      "render_checks": 251,
+      "render_passed": true,
+      "render_report": "artifacts/ci_46282150368/fabrica-gate/render_report.json",
+      "shader_variants": [
+        {
+          "base_code_sha256": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346",
+          "base_resource": "res://shaders/valdora_prop_mobile.gdshader",
+          "candidate_cull_mode": 0,
+          "imported_cull_mode": 0,
+          "normal_handling": "Godot Compatibility DO_SIDE_CHECK; no duplicate manual flip",
+          "only_render_mode_changed": true,
+          "opaque": true,
+          "surfaces": 113,
+          "variant": "versioned_cull_back",
+          "variant_code_sha256": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346"
+        }
+      ],
+      "exposure_control": {
+        "accepted_exposure": 0.300000011920929,
+        "mean_absolute_difference": 0.058237472766861,
+        "passed": true,
+        "reference_clipping": {
+          "all_channels_ge_250": 1024,
+          "any_channel_ge_254": 30357,
+          "clipped_channel_fraction": 0.0439192708333333,
+          "maximum_clipped_channel_fraction": 0.01,
+          "maximum_near_white_fraction": 0.001,
+          "near_white_fraction": 0.00148148148148148,
+          "passed": false,
+          "pixels": 691200,
+          "scope": "Neutral technical stage only; small specular highlights are allowed, broad clipped surfaces are rejected"
+        },
+        "reference_exposure": 1.0,
+        "reference_purpose": "DIAGNOSTIC_ONLY_NOT_AN_ACCEPTED_FRAME"
+      }
+    },
+    {
+      "family": "taberna",
+      "asset": "artifacts/ci_46282150368/taberna/valdora_taberna_01.glb",
+      "asset_sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "engine_checks": 608,
+      "engine_passed": true,
+      "render_checks": 310,
+      "render_passed": true,
+      "render_report": "artifacts/ci_46282150368/taberna-gate/render_report.json",
+      "shader_variants": [
+        {
+          "base_code_sha256": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346",
+          "base_resource": "res://shaders/valdora_prop_mobile.gdshader",
+          "candidate_cull_mode": 2,
+          "imported_cull_mode": 2,
+          "normal_handling": "Godot Compatibility DO_SIDE_CHECK; no duplicate manual flip",
+          "only_render_mode_changed": true,
+          "opaque": true,
+          "surfaces": 146,
+          "variant": "derived_cull_disabled",
+          "variant_code_sha256": "e9fd39c15953fbf57c6b8d5719eaf8cfd7e31b99dcb3fe5f563d51ac74f7f6b9"
+        }
+      ],
+      "exposure_control": {
+        "accepted_exposure": 0.300000011920929,
+        "mean_absolute_difference": 0.0545329520696945,
+        "passed": true,
+        "reference_clipping": {
+          "all_channels_ge_250": 0,
+          "any_channel_ge_254": 44312,
+          "clipped_channel_fraction": 0.0641087962962963,
+          "maximum_clipped_channel_fraction": 0.01,
+          "maximum_near_white_fraction": 0.001,
+          "near_white_fraction": 0.0,
+          "passed": false,
+          "pixels": 691200,
+          "scope": "Neutral technical stage only; small specular highlights are allowed, broad clipped surfaces are rejected"
+        },
+        "reference_exposure": 1.0,
+        "reference_purpose": "DIAGNOSTIC_ONLY_NOT_AN_ACCEPTED_FRAME"
+      }
+    },
+    {
+      "family": "baker",
+      "asset": "artifacts/ci_46282150368/cycles/valid_baked/bake_fixture_01.glb",
+      "asset_sha256": "d4fbadced3faf68ecac29a3bbd18aab4b68b114b8458c5b4c50870622c05d1ff",
+      "engine_checks": 16,
+      "engine_passed": true,
+      "render_checks": 20,
+      "render_passed": true,
+      "render_report": "artifacts/ci_46282150368/baker-gate/render_report.json",
+      "shader_variants": [
+        {
+          "base_code_sha256": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346",
+          "base_resource": "res://shaders/valdora_prop_mobile.gdshader",
+          "candidate_cull_mode": 2,
+          "imported_cull_mode": 2,
+          "normal_handling": "Godot Compatibility DO_SIDE_CHECK; no duplicate manual flip",
+          "only_render_mode_changed": true,
+          "opaque": true,
+          "surfaces": 1,
+          "variant": "derived_cull_disabled",
+          "variant_code_sha256": "e9fd39c15953fbf57c6b8d5719eaf8cfd7e31b99dcb3fe5f563d51ac74f7f6b9"
+        }
+      ],
+      "exposure_control": {
+        "accepted_exposure": 0.300000011920929,
+        "mean_absolute_difference": 0.0223510348583875,
+        "passed": true,
+        "reference_clipping": {
+          "all_channels_ge_250": 0,
+          "any_channel_ge_254": 0,
+          "clipped_channel_fraction": 0.0,
+          "maximum_clipped_channel_fraction": 0.01,
+          "maximum_near_white_fraction": 0.001,
+          "near_white_fraction": 0.0,
+          "passed": true,
+          "pixels": 691200,
+          "scope": "Neutral technical stage only; small specular highlights are allowed, broad clipped surfaces are rejected"
+        },
+        "reference_exposure": 1.0,
+        "reference_purpose": "DIAGNOSTIC_ONLY_NOT_AN_ACCEPTED_FRAME"
+      }
+    }
+  ],
+  "individual_imports": {
+    "expected": 9,
+    "completed": 9,
+    "checks": 206,
+    "passed": true,
+    "scope": "Actual separate headless imports; no individual GPU-render claim"
+  },
+  "prior_exposure_negative_control": {
+    "reference_sha256": "bab0d6a9d3566a207f61e4354f571168542f8116b2732637d7734e1028685521",
+    "prior_failed_image_sha256": "bab0d6a9d3566a207f61e4354f571168542f8116b2732637d7734e1028685521",
+    "byte_identical": true,
+    "diagnostic_only": true
+  },
+  "technical_acceptance": {
+    "roof_orientation_defect": "ACCEPTED_FIXED_IN_REVIEWED_FRAMES_WITH_SEPARATE_GEOMETRY_GATES",
+    "physical_roof_underside": "ACCEPTED_VISIBLE_IN_ACTUAL_ENGINE_INTERIOR_FRAME",
+    "neutral_stage_clipping": "ACCEPTED_ZERO_CLIPPED_PIXELS_IN_ALL_EIGHT_REVIEWED_IMAGES",
+    "full_asset_final_release": "NOT_GRANTED"
+  },
+  "remaining_visual_work": [
+    "Strong repeating procedural wood grain is especially visible on the roof underside.",
+    "Regular roof/floor patterns and some simple furniture/tool edge shapes remain visible.",
+    "Material-specific leather/metal/aged-wood detail and richer localized wear require further refinement.",
+    "The dark interior technical frame is not an in-game lighting or exposure acceptance."
+  ],
+  "scope_limits": [
+    "No blanket claim for unviewed camera positions, all materials under all lighting, or every animation frame.",
+    "Blender technical cutaways intentionally omit structural parts; they are not runtime screenshots.",
+    "No historical 58-BCE specialist sign-off, final AAA quality, LOD/mobile optimization, NPC gameplay or Android/device/thermal acceptance.",
+    "The current CI Fabrica SHA is distinct from the prior local r6b SHA; its own reports bind acceptance.",
+    "Old withdrawn roof exports remain withdrawn."
+  ]
+}

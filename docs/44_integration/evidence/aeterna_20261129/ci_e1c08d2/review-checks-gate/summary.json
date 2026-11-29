@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "checks": 24,
+  "record": {
+    "name": "native_review_checks",
+    "command": [
+      "/home/runner/work/_temp/aeterna-toolchains/godot/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/review-checks-gate/project",
+      "--script",
+      "res://scripts/tests/asset_review_checks_test.gd",
+      "--",
+      "--output",
+      "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/review-checks-gate/report.json"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "elapsed_seconds": 0.243,
+    "log": "native_review_checks.log",
+    "warnings": []
+  },
+  "sources_sha256": {
+    "scripts/tests/asset_review_checks.gd": "975023137a4de7019f243aacb7d81bcc4c0df843a90648e2570e4d0545fc4052",
+    "scripts/tests/asset_review_checks_test.gd": "7dc9f7af12ca8ce101938399679c9449e3fe60b308c95c7bd0a2b0acdcc09507",
+    "scripts/tests/asset_render_materials.gd": "5db58484f34e00d65f5e592296dd52cfa40d5d5abf302a1b79a2f36a9f703fba",
+    "shaders/valdora_prop_mobile.gdshader": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346"
+  },
+  "negative_inputs_sha256": {},
+  "all_inputs_unchanged": true,
+  "gpu_render": "NOT_PERFORMED",
+  "visual_acceptance": "NOT_GRANTED"
+}

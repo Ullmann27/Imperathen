@@ -1,0 +1,42 @@
+{
+  "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+  "ci_run_id": 46282150368,
+  "all_passed": true,
+  "artifacts": [
+    {
+      "group": "Fabrica_revision3",
+      "drive_id": "1Yg_t9DOu-YDZ2bP3UJFWV70Rops1mwO4",
+      "bytes": 85260267,
+      "sha256": "5a74cd9056e30e329c1ac936e31d617830c000bc1db0271dfa1f34bd400d7d31",
+      "full_remote_readback_verified": true
+    },
+    {
+      "group": "Taberna",
+      "drive_id": "13szSmqcvl4A4l0-KQp1RS9X6z6D0zLgI",
+      "bytes": 55117372,
+      "sha256": "9b619e8f8d50c6680a4332c86566711ebbb516bcd5e072ee8be9f71c4f5bd2cc",
+      "full_remote_readback_verified": true
+    },
+    {
+      "group": "Pruefbelege",
+      "drive_id": "1MWWd1zAerfq4Zc9-gu_PDDc-jBTZ5bSs",
+      "bytes": 334555,
+      "sha256": "71b0e086f3294e16b55844583467f63be1585e7c9dbecbefa3bbabdbe6dd7faa",
+      "full_remote_readback_verified": true
+    },
+    {
+      "group": "Fabrica_glb",
+      "drive_id": "14PWr65y6KquuTHdzrdxEz76kgz9K0qJs",
+      "bytes": 24344064,
+      "sha256": "2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3",
+      "full_remote_readback_verified": true
+    },
+    {
+      "group": "Fabrica_blend",
+      "drive_id": "10iyZgydL9Dloo7IQCu2lmw2pDUMunSZC",
+      "bytes": 19722483,
+      "sha256": "a67d8fe67c26d8c75939ad6bce459399a736376627810816f3c417f0c47b57a8",
+      "full_remote_readback_verified": true
+    }
+  ]
+}

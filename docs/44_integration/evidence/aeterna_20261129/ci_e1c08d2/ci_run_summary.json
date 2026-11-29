@@ -1,0 +1,19 @@
+{
+  "run_id": 46282150368,
+  "url": "https://github.com/Ullmann27/Imperathen/actions/runs/46282150368",
+  "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+  "source_tree": "339ca962eb0b91c003b599582906b5ced90f2f67",
+  "job_id": 141406528326,
+  "conclusion": "success",
+  "successful_step_entries": 17,
+  "archive": {
+    "id": 15318821940,
+    "bytes": 140825581,
+    "sha256": "0423192f39308ad5747ffd0e48839df0b1c0683fcafa2c7343bfa281096692e9",
+    "members": 219,
+    "zip_crc_verified": true,
+    "safe_member_paths_verified": true
+  },
+  "renderer_scope": "Godot 4.7.2 gl_compatibility under X11 with software llvmpipe; not Android hardware",
+  "visual_review": "visual_review.json"
+}

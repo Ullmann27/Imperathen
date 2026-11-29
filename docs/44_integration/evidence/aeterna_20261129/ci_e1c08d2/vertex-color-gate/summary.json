@@ -1,0 +1,131 @@
+{
+  "passed": true,
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "records": [
+    {
+      "name": "initial_import",
+      "command": [
+        "/home/runner/work/_temp/aeterna-toolchains/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/vertex-color-gate/project",
+        "--editor",
+        "--import"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 4.396,
+      "log": "initial_import.log",
+      "warnings": []
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/home/runner/work/_temp/aeterna-toolchains/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/vertex-color-gate/project",
+        "--script",
+        "res://scripts/tests/gltf_vertex_colors_test.gd",
+        "--",
+        "--mode",
+        "unit",
+        "--output",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/vertex-color-gate/unit_report.json"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.151,
+      "log": "unit.log",
+      "warnings": []
+    },
+    {
+      "name": "raw_import",
+      "command": [
+        "/home/runner/work/_temp/aeterna-toolchains/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/vertex-color-gate/project",
+        "--editor",
+        "--import"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.214,
+      "log": "raw_import.log",
+      "warnings": []
+    },
+    {
+      "name": "configure",
+      "command": [
+        "/home/runner/work/_temp/aeterna-toolchains/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/vertex-color-gate/project",
+        "--script",
+        "res://scripts/tests/gltf_vertex_colors_test.gd",
+        "--",
+        "--mode",
+        "configure",
+        "--output",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/vertex-color-gate/configure_report.json"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.153,
+      "log": "configure.log",
+      "warnings": []
+    },
+    {
+      "name": "post_import",
+      "command": [
+        "/home/runner/work/_temp/aeterna-toolchains/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/vertex-color-gate/project",
+        "--editor",
+        "--",
+        "--reimport-report",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/vertex-color-gate/post_import_report.json"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.307,
+      "log": "post_import.log",
+      "warnings": []
+    },
+    {
+      "name": "imported",
+      "command": [
+        "/home/runner/work/_temp/aeterna-toolchains/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/vertex-color-gate/project",
+        "--script",
+        "res://scripts/tests/gltf_vertex_colors_test.gd",
+        "--",
+        "--mode",
+        "imported",
+        "--output",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/vertex-color-gate/imported_report.json"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.15,
+      "log": "imported.log",
+      "warnings": []
+    }
+  ],
+  "sources_sha256": {
+    "scripts/visuals/gltf_vertex_colors.gd": "24d4741c60b59937717d03240c88ea60de398f9f791b04a7b03b98a16e8131ea",
+    "import/gltf_vertex_color_post_import.gd": "ec44b154ee6468d2199556b65439be1e2c48c4f6a0a66d47b9bc4a24a2b0385a",
+    "scripts/tests/gltf_vertex_colors_test.gd": "776469f2d755f4f13091abec0b656a7a2cc904ca6676ddbc380c4387f9512587",
+    "scripts/tests/vertex_color_reimport_plugin.gd": "077c1a288754ad061422520b51d8190c43049b4eaf258ecd91133c0e618f778e"
+  },
+  "sources_unchanged": true,
+  "fixture_sha256": "5c3239555bb1edf2c412722e98b8d73e44f684d4cc69f906b6583a4b5780d736",
+  "fixture_unchanged": true,
+  "checks": 56,
+  "gpu_render": "NOT_PERFORMED",
+  "android": "NOT_PERFORMED"
+}

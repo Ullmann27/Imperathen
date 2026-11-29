@@ -30,21 +30,30 @@
       "drive_id": "1IfYkCXdxKoZJusN4-Aawp6ILBhbNeO6C",
       "sha256": "ecb4e72aa5875c50e75655557aa561bc2a2e2c1d810b4ba8b34ee65fa560d99b",
       "bytes": 83331552,
-      "download_after_upload_sha256_matched": true
+      "download_after_upload_sha256_matched": true,
+      "candidate_status": "withdrawn_visual_roof_defect",
+      "current_primary_delivery": false,
+      "withdrawal_evidence": "ci_0160afc/visual_review.json"
     },
     {
       "name": "valdora_fabrica_01.glb",
       "drive_id": "1qYp52xMC2yrFQWBv6O_ttCZl8zCMnDxt",
       "sha256": "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
       "bytes": 23721684,
-      "download_after_upload_sha256_matched": true
+      "download_after_upload_sha256_matched": true,
+      "candidate_status": "withdrawn_visual_roof_defect",
+      "current_primary_delivery": false,
+      "withdrawal_evidence": "ci_0160afc/visual_review.json"
     },
     {
       "name": "valdora_fabrica_01.blend",
       "drive_id": "1OZftc8znT4SsXYMxHZ05DRiRbakpItwJ",
       "sha256": "ebd454adb5b357013b4bfb31278a23139f4e23ffb1dda5e681abae2a1eaeaa25",
       "bytes": 19786499,
-      "download_after_upload_sha256_matched": true
+      "download_after_upload_sha256_matched": true,
+      "candidate_status": "withdrawn_visual_roof_defect",
+      "current_primary_delivery": false,
+      "withdrawal_evidence": "ci_0160afc/visual_review.json"
     },
     {
       "name": "IMPERATHEN_CI_46272996073_Taberna.zip",
@@ -66,6 +75,96 @@
       "bytes": 194256,
       "members": 45,
       "drive_id": "1eG-kimw-wsFYeY0Qhn5nNPdfyiXaGLIG"
+    },
+    {
+      "name": "IMPERATHEN_Valdora_Fabrica01_revision3_r6b_20261129.zip",
+      "drive_id": "1JvblhX15qZ8KQQW0ULnW69fFxu15Puq5",
+      "sha256": "91a34cc213914ba12683347eabc5e0aabee877b98776f2216f90430c16a2ecd4",
+      "bytes": 83165557,
+      "download_after_upload_sha256_matched": true,
+      "candidate_status": "local_revision3_headless_verified_gpu_pending_at_packaging",
+      "readback_receipt": "roof_correction/fabrica_r6b_drive_readback.json"
+    },
+    {
+      "name": "IMPERATHEN_CI_46279408364_failure.zip",
+      "drive_id": "1v1A0J3ev19454eCWDYGB70xhC8SqPBIL",
+      "sha256": "29050d93482ec4d5991aa73fb45ab1bc5192a8b26649150a3b686b09f29a0768",
+      "bytes": 123848,
+      "candidate_status": "retained_failed_reimport_evidence",
+      "download_after_upload_sha256_matched": false
+    },
+    {
+      "name": "IMPERATHEN_CI_46280632004_Tabernabelichtung_Befund.zip",
+      "drive_id": "1ZDtZ0bfg86hM-dqCakTW4u8UkZBIn385",
+      "sha256": "184d65e1bddd61535bba30cdc17c5fc5b7d74d50c45a513ad3ecb6b64ada7176",
+      "bytes": 55149074,
+      "candidate_status": "retained_failed_clipping_evidence",
+      "download_after_upload_sha256_matched": false
+    },
+    {
+      "group": "Fabrica_revision3",
+      "drive_id": "1Yg_t9DOu-YDZ2bP3UJFWV70Rops1mwO4",
+      "bytes": 85260267,
+      "sha256": "5a74cd9056e30e329c1ac936e31d617830c000bc1db0271dfa1f34bd400d7d31",
+      "full_remote_readback_verified": true,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "name": "IMPERATHEN_CI_46282150368_Fabrica_revision3.zip",
+      "current_primary_delivery": true,
+      "download_after_upload_sha256_matched": true,
+      "acceptance_scope": "Technical production candidate. No final historical, AAA, gameplay or Android approval."
+    },
+    {
+      "group": "Taberna",
+      "drive_id": "13szSmqcvl4A4l0-KQp1RS9X6z6D0zLgI",
+      "bytes": 55117372,
+      "sha256": "9b619e8f8d50c6680a4332c86566711ebbb516bcd5e072ee8be9f71c4f5bd2cc",
+      "full_remote_readback_verified": true,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "name": "IMPERATHEN_CI_46282150368_Taberna.zip",
+      "current_primary_delivery": true,
+      "download_after_upload_sha256_matched": true,
+      "acceptance_scope": "Technical production candidate. No final historical, AAA, gameplay or Android approval."
+    },
+    {
+      "group": "Pruefbelege",
+      "drive_id": "1MWWd1zAerfq4Zc9-gu_PDDc-jBTZ5bSs",
+      "bytes": 334555,
+      "sha256": "71b0e086f3294e16b55844583467f63be1585e7c9dbecbefa3bbabdbe6dd7faa",
+      "full_remote_readback_verified": true,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "name": "IMPERATHEN_CI_46282150368_Pruefbelege.zip",
+      "current_primary_delivery": true,
+      "download_after_upload_sha256_matched": true,
+      "acceptance_scope": "Technical production candidate. No final historical, AAA, gameplay or Android approval."
+    },
+    {
+      "group": "Fabrica_glb",
+      "drive_id": "14PWr65y6KquuTHdzrdxEz76kgz9K0qJs",
+      "bytes": 24344064,
+      "sha256": "2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3",
+      "full_remote_readback_verified": true,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "name": "Valdora_Fabrica01_revision3_CI_e1c08d2.glb",
+      "current_primary_delivery": true,
+      "download_after_upload_sha256_matched": true,
+      "acceptance_scope": "Technical production candidate. No final historical, AAA, gameplay or Android approval."
+    },
+    {
+      "group": "Fabrica_blend",
+      "drive_id": "10iyZgydL9Dloo7IQCu2lmw2pDUMunSZC",
+      "bytes": 19722483,
+      "sha256": "a67d8fe67c26d8c75939ad6bce459399a736376627810816f3c417f0c47b57a8",
+      "full_remote_readback_verified": true,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "name": "Valdora_Fabrica01_revision3_CI_e1c08d2.blend",
+      "current_primary_delivery": true,
+      "download_after_upload_sha256_matched": true,
+      "acceptance_scope": "Technical production candidate. No final historical, AAA, gameplay or Android approval."
     }
   ],
   "unchanged_original_backups": [
@@ -94,7 +193,8 @@
       "drive_id": "12_TNvqI7_QO_CMJ-qp7MDoG3gCxPiijt",
       "sha256": "f84b51b05d4e2b4128fee66bd37dc4216cb65984b232369df55215f47cc52300",
       "bytes": 807911,
-      "render": "Cycles CPU 48 samples; technical review only"
+      "render": "Cycles CPU 48 samples; technical review only",
+      "candidate_status": "historical_r5b_visual_roof_defect"
     },
     {
       "asset": "valdora_fabrica_01",
@@ -104,7 +204,8 @@
       "drive_id": "16hlshop8pGun7NLFW6v23LzUlO_FjxQ2",
       "sha256": "f3fa49cd0c7bba49e9a38b3a6f68e1da0276631150ede9e16799795cf498ee0b",
       "bytes": 806131,
-      "render": "Cycles CPU 48 samples; technical review only"
+      "render": "Cycles CPU 48 samples; technical review only",
+      "candidate_status": "historical_r5b_visual_roof_defect"
     },
     {
       "asset": "valdora_fabrica_01",
@@ -114,7 +215,8 @@
       "drive_id": "1CUMDpJzd6CWzflh3InX2JbVRemaqBHSQ",
       "sha256": "7b6957d17f61bb9653bcea1ab07e7bbaf3f76e8610efe06270420b2bcd173477",
       "bytes": 838372,
-      "render": "Cycles CPU 48 samples; technical review only"
+      "render": "Cycles CPU 48 samples; technical review only",
+      "candidate_status": "historical_r5b_visual_roof_defect"
     },
     {
       "asset": "valdora_fabrica_01",
@@ -124,7 +226,8 @@
       "drive_id": "1YO2mjcN90X5oCl2m2aeBMezc0hRTGg7_",
       "sha256": "cc30788fab4597623726838abe840048279253d0ed6bb73c8a270044b204eacb",
       "bytes": 906133,
-      "render": "Cycles CPU 48 samples; technical review only"
+      "render": "Cycles CPU 48 samples; technical review only",
+      "candidate_status": "historical_r5b_visual_roof_defect"
     },
     {
       "asset": "valdora_fabrica_01",
@@ -134,7 +237,8 @@
       "drive_id": "11wb8iNY5OTZJnzeqNIXrwbIRx2dAR9LR",
       "sha256": "5da9d6d01c44ce4fda775ad112f8af457deaded2d90787461e1b380f36c519b4",
       "bytes": 936096,
-      "render": "Cycles CPU 48 samples; technical review only"
+      "render": "Cycles CPU 48 samples; technical review only",
+      "candidate_status": "historical_r5b_visual_roof_defect"
     },
     {
       "asset": "valdora_fabrica_01",
@@ -144,7 +248,8 @@
       "drive_id": "18iF_wRWNTa-OcPL6Xn4x5PWWgul-aIoQ",
       "sha256": "1097c14f4c89eeb47081d72a0f95eaf1ace2125aeafbc88bb354fdecc58fd6c5",
       "bytes": 913989,
-      "render": "Cycles CPU 48 samples; technical review only"
+      "render": "Cycles CPU 48 samples; technical review only",
+      "candidate_status": "historical_r5b_visual_roof_defect"
     },
     {
       "asset": "valdora_fabrica_01",
@@ -154,7 +259,8 @@
       "drive_id": "1Hiq-mkaCD_9TwJ1Lu4xTDpaBYYAtSeqv",
       "sha256": "4e0c033c7d509927c273772d2388050da0b919ba2a673510202a575055b9cace",
       "bytes": 1083989,
-      "render": "Cycles CPU 48 samples; technical review only"
+      "render": "Cycles CPU 48 samples; technical review only",
+      "candidate_status": "historical_r5b_visual_roof_defect"
     },
     {
       "asset": "valdora_fabrica_01",
@@ -164,7 +270,8 @@
       "drive_id": "1I3itSQi3cIv5muNx6bV3GaUszJaVAoHH",
       "sha256": "d45c6872aface6ac6fa59d92887a24b0930d779f2e016795e6fb6b49d7558d9b",
       "bytes": 922378,
-      "render": "Cycles CPU 48 samples; technical review only"
+      "render": "Cycles CPU 48 samples; technical review only",
+      "candidate_status": "historical_r5b_visual_roof_defect"
     },
     {
       "asset": "valdora_taberna_01",
@@ -195,6 +302,163 @@
       "asset": "valdora_taberna_01",
       "name": "taberna01_rear_interior.png",
       "drive_id": "1oY3KfPjk7UMOiLHfL3JlMVHlqYoSFFG0"
+    },
+    {
+      "file": "fabrica-gate/compatibility_dry.png",
+      "name": "Fabrica01_revision3_Godot_Compatibility_aussen.png",
+      "renderer": "Godot 4.7.2 Compatibility llvmpipe",
+      "drive_id": "1nYFhZcTnWNLFd7_l_ak-NWZWy-t8oJnt",
+      "sha256": "50d4acc8bc0244edb4898e440cae15b89b4f5334e5b2af2db2c59749e1dbd5ff",
+      "bytes": 299176,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "final_visual_acceptance": false,
+      "upload_confirmed": true,
+      "individual_image_readback": false,
+      "byte_identical_image_inside_verified_family_package": true
+    },
+    {
+      "file": "fabrica-gate/compatibility_interior_roof.png",
+      "name": "Fabrica01_revision3_Godot_Dachunterseite.png",
+      "renderer": "Godot 4.7.2 Compatibility llvmpipe",
+      "drive_id": "1P3rhb_VuMojdAKjXHy3Hq0jpsWJHhJGu",
+      "sha256": "b915be17b0473dd758b0fd67652005c4c0a31d3337ab499be02a6b802cb52cdf",
+      "bytes": 767986,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "final_visual_acceptance": false,
+      "upload_confirmed": true,
+      "individual_image_readback": false,
+      "byte_identical_image_inside_verified_family_package": true
+    },
+    {
+      "file": "taberna-gate/compatibility_dry.png",
+      "name": "Taberna01_Godot_Compatibility_Belichtungskorrektur.png",
+      "renderer": "Godot 4.7.2 Compatibility llvmpipe",
+      "drive_id": "17Rd4SNYWpscU7vWhAdSeiU-c6mPd-ksV",
+      "sha256": "4db19255cc053237e36c4ed7bb519d77c7ddcf10693cedf45387efb7c40ab2fb",
+      "bytes": 310519,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "final_visual_acceptance": false,
+      "upload_confirmed": true,
+      "individual_image_readback": false,
+      "byte_identical_image_inside_verified_family_package": true
+    },
+    {
+      "file": "fabrica/fabrica01_front.png",
+      "name": "Fabrica01_revision3_Cycles_front.png",
+      "renderer": "Blender 4.3.2 Cycles CPU, 48 samples",
+      "drive_id": "1tIMXuKmXeJXFFSuhpOSR5m8dyhvWw4El",
+      "sha256": "518c1a54ec81f7b0ec371aaaf41889b5c492592e2022b8741b455487e636369e",
+      "bytes": 807640,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "final_visual_acceptance": false,
+      "upload_confirmed": true,
+      "individual_image_readback": false,
+      "byte_identical_image_inside_verified_family_package": true
+    },
+    {
+      "file": "fabrica/fabrica01_rear.png",
+      "name": "Fabrica01_revision3_Cycles_rear.png",
+      "renderer": "Blender 4.3.2 Cycles CPU, 48 samples",
+      "drive_id": "1YXOE1yfubXS1MIF1-WQ8PWaARFLsSOIA",
+      "sha256": "b7d82a4876076f5b18d55ebf6d3a85a13d7f3f26f7bd767fafcc524a025673f7",
+      "bytes": 805918,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "final_visual_acceptance": false,
+      "upload_confirmed": true,
+      "individual_image_readback": false,
+      "byte_identical_image_inside_verified_family_package": true
+    },
+    {
+      "file": "fabrica/fabrica01_side.png",
+      "name": "Fabrica01_revision3_Cycles_side.png",
+      "renderer": "Blender 4.3.2 Cycles CPU, 48 samples",
+      "drive_id": "1lI-5yhuFkkdt7dUL_y8TbvZ71GffFN1h",
+      "sha256": "85b35c9950ef48d0f3a504b45b70c97a51732dd1fd412dd44cc971730330aa14",
+      "bytes": 837072,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "final_visual_acceptance": false,
+      "upload_confirmed": true,
+      "individual_image_readback": false,
+      "byte_identical_image_inside_verified_family_package": true
+    },
+    {
+      "file": "fabrica/fabrica01_three_quarter.png",
+      "name": "Fabrica01_revision3_Cycles_three_quarter.png",
+      "renderer": "Blender 4.3.2 Cycles CPU, 48 samples",
+      "drive_id": "19opsBbD_TFpb6RHMfpGw03tFrGQPqf-g",
+      "sha256": "19318781f38b07a24ab46c9caedbbe0bd3fd1c7a7ccadfd92179f992b26071be",
+      "bytes": 906361,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "final_visual_acceptance": false,
+      "upload_confirmed": true,
+      "individual_image_readback": false,
+      "byte_identical_image_inside_verified_family_package": true
+    },
+    {
+      "file": "fabrica/fabrica01_cutaway.png",
+      "name": "Fabrica01_revision3_Cycles_cutaway.png",
+      "renderer": "Blender 4.3.2 Cycles CPU, 48 samples",
+      "drive_id": "1RrXsjoXNiYlKtlIHzdSyOZwchGxA7biH",
+      "sha256": "2161f6108293f9390c1374ec176d51cb31c4c478539e5be06c6955ce64ff7ee3",
+      "bytes": 935750,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "final_visual_acceptance": false,
+      "upload_confirmed": true,
+      "individual_image_readback": false,
+      "byte_identical_image_inside_verified_family_package": true
+    },
+    {
+      "file": "fabrica/fabrica01_rear_cutaway.png",
+      "name": "Fabrica01_revision3_Cycles_rear_cutaway.png",
+      "renderer": "Blender 4.3.2 Cycles CPU, 48 samples",
+      "drive_id": "18Sv2DOIacplL131N1TDzPzrDyQ2G__8k",
+      "sha256": "12c94b5a9062f925550718b843d58e396cfab09f2d1ea16cbc142601a91e3b97",
+      "bytes": 912993,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "final_visual_acceptance": false,
+      "upload_confirmed": true,
+      "individual_image_readback": false,
+      "byte_identical_image_inside_verified_family_package": true
+    },
+    {
+      "file": "fabrica/fabrica01_hot_work_detail.png",
+      "name": "Fabrica01_revision3_Cycles_hot_work_detail.png",
+      "renderer": "Blender 4.3.2 Cycles CPU, 48 samples",
+      "drive_id": "1EKjOBbP_odzkY8T6p9PnKXQ1HSDbNWeI",
+      "sha256": "d609edec4c7f00502447a37c7bf2ac7f098d8fe9a81d230da9f863e59f07ba26",
+      "bytes": 1084191,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "final_visual_acceptance": false,
+      "upload_confirmed": true,
+      "individual_image_readback": false,
+      "byte_identical_image_inside_verified_family_package": true
+    },
+    {
+      "file": "fabrica/fabrica01_workbench_detail.png",
+      "name": "Fabrica01_revision3_Cycles_workbench_detail.png",
+      "renderer": "Blender 4.3.2 Cycles CPU, 48 samples",
+      "drive_id": "1RKLOvuNCTZoKSl5MS2CG-y7OOfu-L_hz",
+      "sha256": "baaefc70408bfd101c36b79be0c3dcf19720f1aa56e1186b603484f39fc89ab4",
+      "bytes": 922449,
+      "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+      "ci_run_id": 46282150368,
+      "final_visual_acceptance": false,
+      "upload_confirmed": true,
+      "individual_image_readback": false,
+      "byte_identical_image_inside_verified_family_package": true
     }
-  ]
+  ],
+  "scope": "Durable artifact history. Export checksum verification is not visual, gameplay or Android acceptance. Explicit withdrawn variants remain preserved and are not current candidates.",
+  "current_primary_source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+  "current_primary_fabrica_glb_sha256": "2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3"
 }

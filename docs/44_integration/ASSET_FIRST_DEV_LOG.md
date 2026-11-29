@@ -1,4 +1,18 @@
 # DEV_LOG – Asset First
+## 29.11.2026 – Gemeinsamer CI-Abschluss, echter Bildreview und gesicherte Revision 3
+
+Geprüfter Produktionscode: `e1c08d2a16bcf77ae231193a09488c766e02d26d`. Vollständiger Lauf https://github.com/Ullmann27/Imperathen/actions/runs/46282150368: alle 17 tatsächlichen Schritt-Einträge erfolgreich. Das Originalartefakt mit 219 Mitgliedern wurde nach Download gegen GitHubs SHA256 `0423192f39308ad5747ffd0e48839df0b1c0683fcafa2c7343bfa281096692e9`, ZIP-CRC und sichere Pfade geprüft.
+
+- Taberna: 608 echte Import-/Physikchecks und 310 sichtbare Compatibility-Renderchecks. Ihr GLB bleibt bytegleich zu `7eeaf093…`.
+- Fabrica Revision 3: 558 echte Import-/Physikchecks und 251 sichtbare Renderchecks auf dem neuen CI-GLB `2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3`. 67.267 Dreiecke, 82 Meshes, 113 Surfaces und 24 Materialien; sieben Dachgruppen, vier einseitige Unterseitenkontakte, freie Rauchöffnung und sechs CharacterCore-Wege bestätigt.
+- Neun separate aktuelle GLBs: 206 reale Importprüfungen. Der Doppelblasebalg enthält tatsächlich vier bewegte Animationskanäle mit jeweils 49 Keys und zwei deformierende Morphs. Das ist keine behauptete NPC-Arbeits- oder Godot-Playback-Abnahme.
+- Baker: 16 Import- und 20 Renderprüfungen. Produktions-Farbimport/Reimport: 56; native Geometrie-/Clippingkontrollen: 24. Material-, Cleanup-, Archiv-, Paket-, Cycles- und Quellaudit-Regressionssuiten bestanden ebenfalls im selben Lauf.
+- Lead und Technical-Art-Agent sahen die tatsächlichen neuen Außen-/Innenbilder. Die konkrete Dach-/Clippingfehlerfamilie ist im geprüften Umfang geschlossen. Alle akzeptierten trockenen Bilder und die Fabrica-Innenaufnahme haben null geclippte Farbkanalpixel. Die alte Taberna-Fehleraufnahme wird bei Belichtung 1,0 im Vergleichsframe bytegenau reproduziert; ihre Fehlgrenzen bleiben bestehen.
+- Allgemeine visuelle Abnahme bleibt offen: deutlich wiederholte Holzmaserung, Boden-/Ziegelmuster sowie teilweise schematische Material-/Kantendetails sind dokumentiert. Keine AAA-, Gameplay- oder Android-Freigabe.
+- Alle 219 Originalmitglieder wurden bytegleich auf drei eigenständig nutzbare ZIPs verteilt. Diese drei Pakete sowie die separate neue GLB- und BLEND-Datei wurden nach dem Drive-Upload vollständig erneut gelesen und per SHA256 bestätigt. Elf aktuelle echte Bilder sind in der Rendergalerie; das vollständige Familienpaket enthält ihre geprüften Originalbytes.
+
+Dauerhafte Nachweise: `evidence/aeterna_20261129/ci_e1c08d2/`, einschließlich unabhängiger QA, beider Sichtreviews, tatsächlicher Engineberichte, Paketmanifest und Drive-Readback. Aktuelle Downloads und die elf stabilen Asset-IDs mit getrennten 20 Gates stehen im Freigaberegister. Frühere C7-/CI3b84-Varianten bleiben zurückgezogen; lokales 6f8b-r6b bleibt ein eigener Vorläufer, ohne Übertragung fremder Hashnachweise. Die vorliegenden Abschlussänderungen betreffen Dokumentation und Belege, nicht den geprüften Produktionscode. Der exakte Quell-ZIP/Patch wird anschließend aus dem gesicherten Liefercommit hergestellt.
+
 ## 29.11.2026 – Belegte Reimport-Abnahme und begrenzte Neutralbelichtung
 
 Ausgangspunkt `16b861e585cfbf58fa4e74da0ebf6637a2ac49cd`, echter CI-Lauf https://github.com/Ullmann27/Imperathen/actions/runs/46280632004. Der native Reimport besteht nun den gesamten Ablauf mit 56 Checks; die 24 nativen Review-Fixtures und 608 Taberna-Import-/Physikchecks bestehen ebenfalls. Der folgende Render hat genau einen Befund: 44.312 von 691.200 Pixeln überschreiten die vorhandene Kanal-Clippinggrenze; die Fabrica-Stufen wurden dadurch nicht ausgeführt.
