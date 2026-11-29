@@ -1,0 +1,38 @@
+test_any_git_checkout_is_rejected (test_restore_meshy_backup.RestoreBackupTests.test_any_git_checkout_is_rejected) ... ok
+test_archive_limit_stops_assembly (test_restore_meshy_backup.RestoreBackupTests.test_archive_limit_stops_assembly) ... ok
+test_cli_reports_real_failure_without_raw_exception_detail (test_restore_meshy_backup.RestoreBackupTests.test_cli_reports_real_failure_without_raw_exception_detail) ... ok
+test_corrupt_but_hash_pinned_glb_is_not_accepted (test_restore_meshy_backup.RestoreBackupTests.test_corrupt_but_hash_pinned_glb_is_not_accepted) ... ok
+test_duplicate_checksum_filename_refused (test_restore_meshy_backup.RestoreBackupTests.test_duplicate_checksum_filename_refused) ... ok
+test_duplicate_manifest_identity_refused (test_restore_meshy_backup.RestoreBackupTests.test_duplicate_manifest_identity_refused) ... ok
+test_duplicate_zip_member_refused (test_restore_meshy_backup.RestoreBackupTests.test_duplicate_zip_member_refused) ... ok
+test_existing_output_is_preserved (test_restore_meshy_backup.RestoreBackupTests.test_existing_output_is_preserved) ... ok
+test_expanded_limit_stops_before_extracting (test_restore_meshy_backup.RestoreBackupTests.test_expanded_limit_stops_before_extracting) ... ok
+test_explicit_selection_cannot_override_privacy (test_restore_meshy_backup.RestoreBackupTests.test_explicit_selection_cannot_override_privacy) ... ok
+test_external_manifest_must_match_embedded_copy (test_restore_meshy_backup.RestoreBackupTests.test_external_manifest_must_match_embedded_copy) ... ok
+test_full_zip_hash_is_checked_independently (test_restore_meshy_backup.RestoreBackupTests.test_full_zip_hash_is_checked_independently) ... ok
+test_git_worktree_marker_is_rejected (test_restore_meshy_backup.RestoreBackupTests.test_git_worktree_marker_is_rejected) ... ok
+test_historical_failed_download_record_does_not_block_valid_archive (test_restore_meshy_backup.RestoreBackupTests.test_historical_failed_download_record_does_not_block_valid_archive) ... ok
+test_missing_part_refused_without_partial_output (test_restore_meshy_backup.RestoreBackupTests.test_missing_part_refused_without_partial_output) ... ok
+test_model_hash_is_checked_after_valid_zip_hash (test_restore_meshy_backup.RestoreBackupTests.test_model_hash_is_checked_after_valid_zip_hash) ... ok
+test_model_limit_stops_before_extracting (test_restore_meshy_backup.RestoreBackupTests.test_model_limit_stops_before_extracting) ... ok
+test_nonzero_start_sequence_refused (test_restore_meshy_backup.RestoreBackupTests.test_nonzero_start_sequence_refused) ... ok
+test_part_hash_failure_refused (test_restore_meshy_backup.RestoreBackupTests.test_part_hash_failure_refused) ... ok
+test_private_and_foreign_models_are_verified_but_not_exported (test_restore_meshy_backup.RestoreBackupTests.test_private_and_foreign_models_are_verified_but_not_exported) ... ok
+test_publishing_failure_rolls_back_only_new_output (test_restore_meshy_backup.RestoreBackupTests.test_publishing_failure_rolls_back_only_new_output) ... ok
+test_requested_task_must_be_in_this_archive (test_restore_meshy_backup.RestoreBackupTests.test_requested_task_must_be_in_this_archive) ... ok
+test_restores_exact_bytes_and_preserves_originals (test_restore_meshy_backup.RestoreBackupTests.test_restores_exact_bytes_and_preserves_originals) ... ok
+test_selected_public_asset_does_not_export_other_public_assets (test_restore_meshy_backup.RestoreBackupTests.test_selected_public_asset_does_not_export_other_public_assets) ... ok
+test_symlink_part_is_rejected (test_restore_meshy_backup.RestoreBackupTests.test_symlink_part_is_rejected) ... ok
+test_unexpected_extra_part_refused (test_restore_meshy_backup.RestoreBackupTests.test_unexpected_extra_part_refused) ... ok
+test_unknown_zip_member_refused (test_restore_meshy_backup.RestoreBackupTests.test_unknown_zip_member_refused) ... ok
+test_zip_path_traversal_refused (test_restore_meshy_backup.RestoreBackupTests.test_zip_path_traversal_refused) ... ok
+test_zip_symlink_refused (test_restore_meshy_backup.RestoreBackupTests.test_zip_symlink_refused) ... ok
+test_duplicate_views_cannot_overwrite_a_render (test_taberna_build_safety.TabernaBuildSafety.test_duplicate_views_cannot_overwrite_a_render) ... ok
+test_factory_startup_is_required (test_taberna_build_safety.TabernaBuildSafety.test_factory_startup_is_required) ... ok
+test_nonempty_output_is_untouched (test_taberna_build_safety.TabernaBuildSafety.test_nonempty_output_is_untouched) ... ok
+test_opened_original_blend_is_rejected_without_modification (test_taberna_build_safety.TabernaBuildSafety.test_opened_original_blend_is_rejected_without_modification) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 1.446s
+
+OK

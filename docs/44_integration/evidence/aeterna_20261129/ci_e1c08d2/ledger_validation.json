@@ -1,0 +1,47 @@
+{
+  "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+  "ci_run": 46282150368,
+  "asset_count": 11,
+  "gate_records": 220,
+  "status_counts": {
+    "open": 75,
+    "partial": 34,
+    "pass": 91,
+    "n_a": 20
+  },
+  "current_source_hashes_verified": 39,
+  "all_current_binaries_verified": true,
+  "old_fabrica_variants_withdrawn": true,
+  "individual_checks": 206,
+  "files_written": [
+    "tools/art/valdora_fabrica01/production_evidence.json",
+    "tools/art/valdora_fabrica01/HANDOFF.md",
+    "docs/44_integration/ASSET_ACCEPTANCE_20261129.json",
+    "docs/44_integration/ASSET_ACCEPTANCE_20261129.md"
+  ],
+  "final_files": {
+    "docs/44_integration/ASSET_ACCEPTANCE_20261129.json": {
+      "sha256": "5d13ba7b5ed7b7d71051578e047ae907ff090666e9e8154e7913edb7d84d6975",
+      "bytes": 354815
+    },
+    "docs/44_integration/ASSET_ACCEPTANCE_20261129.md": {
+      "sha256": "2fd80451393e4041cfc7d11e50fac371992bf3cb0c309ef16aee6639ded23bc3",
+      "bytes": 122725
+    },
+    "docs/44_integration/SESSION_HANDOFF.md": {
+      "sha256": "d98d53ec88f46b0970be2358ad1ea97f764ceee6d57e0e878cc1bec6d22cacdb",
+      "bytes": 15444
+    },
+    "tools/art/valdora_fabrica01/HANDOFF.md": {
+      "sha256": "08d4c8e186955729f97b45df7bca94611c7f53df45bc2a9358ad7996c7fcba75",
+      "bytes": 10315
+    },
+    "tools/art/valdora_fabrica01/production_evidence.json": {
+      "sha256": "a55a0bf1b410f5e3d2b2d074775b727734d4a5b20f1caf55f3194378b1167b6b",
+      "bytes": 1189288
+    }
+  },
+  "all_markdown_local_links_resolve": true,
+  "all_eleven_gate19_remain_open": true,
+  "recorded_production_sources_unchanged": 10
+}

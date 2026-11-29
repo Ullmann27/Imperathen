@@ -1,0 +1,288 @@
+{
+	"adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+	"android_acceptance": "NOT_PERFORMED",
+	"asset": "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/fabrica/valdora_fabrica_01.glb",
+	"asset_sha256": "2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3",
+	"checks": 251,
+	"contract_sha256": "6c5e8b3a4a4e3768f555739a00098882baf8202138ff62f3d341d30c04a5d96e",
+	"display_server": "X11",
+	"dry_image_metrics": {
+		"clipping": {
+			"all_channels_ge_250": 0,
+			"any_channel_ge_254": 0,
+			"clipped_channel_fraction": 0.0,
+			"maximum_clipped_channel_fraction": 0.01,
+			"maximum_near_white_fraction": 0.001,
+			"near_white_fraction": 0.0,
+			"passed": true,
+			"pixels": 691200,
+			"scope": "Neutral technical stage only; small specular highlights are allowed, broad clipped surfaces are rejected"
+		},
+		"height": 720,
+		"luminance_variance": 0.00555264770176972,
+		"mean_luminance": 0.384888745097854,
+		"samples": 43200,
+		"width": 960
+	},
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"engine_render": "PASS",
+	"exposure_pixel_gate": {
+		"accepted_exposure": 0.300000011920929,
+		"mean_absolute_difference": 0.058237472766861,
+		"passed": true,
+		"reference_clipping": {
+			"all_channels_ge_250": 1024,
+			"any_channel_ge_254": 30357,
+			"clipped_channel_fraction": 0.0439192708333333,
+			"maximum_clipped_channel_fraction": 0.01,
+			"maximum_near_white_fraction": 0.001,
+			"near_white_fraction": 0.00148148148148148,
+			"passed": false,
+			"pixels": 691200,
+			"scope": "Neutral technical stage only; small specular highlights are allowed, broad clipped surfaces are rejected"
+		},
+		"reference_exposure": 1.0,
+		"reference_purpose": "DIAGNOSTIC_ONLY_NOT_AN_ACCEPTED_FRAME"
+	},
+	"failures": [],
+	"images": [
+		{
+			"path": "compatibility_dry.png",
+			"sha256": "50d4acc8bc0244edb4898e440cae15b89b4f5334e5b2af2db2c59749e1dbd5ff"
+		},
+		{
+			"path": "compatibility_reference_exposure_1.png",
+			"purpose": "diagnostic_previous_exposure",
+			"sha256": "bf033b60fe56aa5f387a14d4bbf1b35fc2b7f0efbab2f7683c5ff8b53fa6fbf2"
+		},
+		{
+			"path": "compatibility_interior_roof.png",
+			"sha256": "b915be17b0473dd758b0fd67652005c4c0a31d3337ab499be02a6b802cb52cdf"
+		},
+		{
+			"path": "compatibility_vertex_colors_off.png",
+			"sha256": "5a53abf715a1f28e86ac84e4428067d9f7fd2abf3378fc8854432843407e2785"
+		},
+		{
+			"path": "compatibility_wet_dirt.png",
+			"sha256": "0828bbe16fd130d4c7f3e950b16585e7390a4e7d06ad1143c74ec4117bf8cb04"
+		}
+	],
+	"interior_roof_review": {
+		"camera": {
+			"position": [
+				0.0,
+				1.6,
+				2.65
+			],
+			"target": [
+				1.9,
+				3.7,
+				-0.8
+			]
+		},
+		"metrics": {
+			"clipping": {
+				"all_channels_ge_250": 0,
+				"any_channel_ge_254": 0,
+				"clipped_channel_fraction": 0.0,
+				"maximum_clipped_channel_fraction": 0.01,
+				"maximum_near_white_fraction": 0.001,
+				"near_white_fraction": 0.0,
+				"passed": true,
+				"pixels": 691200,
+				"scope": "Neutral technical stage only; small specular highlights are allowed, broad clipped surfaces are rejected"
+			},
+			"height": 720,
+			"luminance_variance": 0.0020715942434242,
+			"mean_luminance": 0.125691335784302,
+			"samples": 43200,
+			"width": 960
+		},
+		"visual_acceptance": "REQUIRES_SEPARATE_IMAGE_REVIEW"
+	},
+	"material_visibility": [
+		{
+			"base_code_sha256": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346",
+			"base_resource": "res://shaders/valdora_prop_mobile.gdshader",
+			"candidate_cull_mode": 0,
+			"imported_cull_mode": 0,
+			"normal_handling": "Godot Compatibility DO_SIDE_CHECK; no duplicate manual flip",
+			"only_render_mode_changed": true,
+			"opaque": true,
+			"surfaces": 113,
+			"variant": "versioned_cull_back",
+			"variant_code_sha256": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346"
+		}
+	],
+	"mean_absolute_pixel_difference": 0.0071944141854272,
+	"neutral_stage": {
+		"ambient_energy": 0.349999994039536,
+		"directional_energy": 0.649999976158142,
+		"exposure": 0.300000011920929,
+		"light_color": "neutral_white",
+		"material_albedo_modified_for_exposure": false,
+		"tonemap": "FILMIC",
+		"white_point": 2.0
+	},
+	"passed": true,
+	"rendering_method": "gl_compatibility",
+	"shader_sha256": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346",
+	"surface_orientation": {
+		"errors": [],
+		"meshes": [
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 5390,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_tiled_roof",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 118.07970443862,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 20325,
+				"triangles": 16900,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 552,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_raised_smoke_vent",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 11.7135462066802,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 2076,
+				"triangles": 1728,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 0,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_roof_edges",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 0.0,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 690,
+				"triangles": 644,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 0,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_roof_rafters",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 0.0,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 1782,
+				"triangles": 1188,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 0,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_vent_caps",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 0.0,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 462,
+				"triangles": 308,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 0,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_roof_boarding",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 0.0,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 6006,
+				"triangles": 4004,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 0,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_vent_boarding",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 0.0,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 792,
+				"triangles": 528,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			}
+		],
+		"passed": true,
+		"scope": "Declared mesh winding and authored exterior direction; not complete geometric or visual acceptance"
+	},
+	"surfaces_assigned_candidate": 113,
+	"vertex_color_import": {
+		"color_space": "linear_glTF_COLOR_0",
+		"colored_surfaces": 21,
+		"copied_materials": 2,
+		"errors": [],
+		"mutated": true,
+		"passed": true,
+		"repaired_surfaces": 5
+	},
+	"vertex_color_pixel_gate": {
+		"colored_surfaces": 21,
+		"mean_absolute_difference": 0.00248868312757209,
+		"passed": true
+	},
+	"visibility_fixture_adapter": {
+		"resource": "res://scripts/tests/asset_render_materials.gd",
+		"scope": "Versioned CULL_BACK candidate and derived CULL_DISABLED variant are distinct shader evidence",
+		"sha256": "5db58484f34e00d65f5e592296dd52cfa40d5d5abf302a1b79a2f36a9f703fba"
+	},
+	"visual_quality_acceptance": "NOT_PERFORMED",
+	"wet_image_metrics": {
+		"height": 720,
+		"luminance_variance": 0.00757292771565002,
+		"mean_luminance": 0.378002089015768,
+		"samples": 43200,
+		"width": 960
+	}
+}

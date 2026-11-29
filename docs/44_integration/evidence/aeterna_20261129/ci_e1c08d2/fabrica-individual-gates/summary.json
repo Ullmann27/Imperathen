@@ -1,0 +1,89 @@
+{
+  "assets": [
+    {
+      "asset": "fabrica01_cold_chisel.glb",
+      "sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 16,
+      "unchanged": true,
+      "summary": "fabrica01_cold_chisel/summary.json"
+    },
+    {
+      "asset": "fabrica01_cross_peen_hammer.glb",
+      "sha256": "26d96c31b1dd0b49193bc9c8f5a9acfdecc3c21e855edc572c9c793c17012253",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 21,
+      "unchanged": true,
+      "summary": "fabrica01_cross_peen_hammer/summary.json"
+    },
+    {
+      "asset": "fabrica01_double_bellows.glb",
+      "sha256": "548111668549746c11caa5e5da7d20c22f9393d009666e239439b06212944a78",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 50,
+      "unchanged": true,
+      "summary": "fabrica01_double_bellows/summary.json"
+    },
+    {
+      "asset": "fabrica01_hearth_poker.glb",
+      "sha256": "af3d12cc7187332133686af37d9ce7a153a49d534eecdc8a04e78dfdac245f8f",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 21,
+      "unchanged": true,
+      "summary": "fabrica01_hearth_poker/summary.json"
+    },
+    {
+      "asset": "fabrica01_iron_file.glb",
+      "sha256": "a6c218f28a808f424ab81caa2216c829455b4d9ab91e886069e6869fcbfb83cc",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 21,
+      "unchanged": true,
+      "summary": "fabrica01_iron_file/summary.json"
+    },
+    {
+      "asset": "fabrica01_long_tongs.glb",
+      "sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 24,
+      "unchanged": true,
+      "summary": "fabrica01_long_tongs/summary.json"
+    },
+    {
+      "asset": "fabrica01_round_punch.glb",
+      "sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 16,
+      "unchanged": true,
+      "summary": "fabrica01_round_punch/summary.json"
+    },
+    {
+      "asset": "fabrica01_wooden_mallet.glb",
+      "sha256": "b9a40f2043e4f6e1b323bc6f816388892499f31f1977fce5d6113309509babc1",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 16,
+      "unchanged": true,
+      "summary": "fabrica01_wooden_mallet/summary.json"
+    },
+    {
+      "asset": "fabrica01_work_knife.glb",
+      "sha256": "b613a9e2b6c5d07a4a9261abeaf661cca73ffa07091df78e1b80f88045ff8984",
+      "passed": true,
+      "exit_code": 0,
+      "checks": 21,
+      "unchanged": true,
+      "summary": "fabrica01_work_knife/summary.json"
+    }
+  ],
+  "expected_count": 9,
+  "completed_count": 9,
+  "passed": true,
+  "gpu_render": "NOT_PERFORMED_INDIVIDUAL_HEADLESS_GATE"
+}

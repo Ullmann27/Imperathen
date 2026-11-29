@@ -1,0 +1,104 @@
+{
+  "run_id": 46280632004,
+  "source_commit": "16b861e585cfbf58fa4e74da0ebf6637a2ac49cd",
+  "url": "https://github.com/Ullmann27/Imperathen/actions/runs/46280632004",
+  "outcome": "failed",
+  "failure": "Only the new highlight-clipping render gate failed; Fabrica steps were skipped.",
+  "vertex_color_checks_passed": 56,
+  "native_review_checks_passed": 24,
+  "taberna_engine_checks_passed": 608,
+  "taberna_render_checks": 307,
+  "taberna_render_failure_count": 1,
+  "source_zip": {
+    "bytes": 55149074,
+    "sha256": "184d65e1bddd61535bba30cdc17c5fc5b7d74d50c45a513ad3ecb6b64ada7176",
+    "zip_crc_checked": true,
+    "safe_members_checked": 75,
+    "drive_url": "https://drive.google.com/file/d/1ZDtZ0bfg86hM-dqCakTW4u8UkZBIn385/view",
+    "upload_confirmed": true,
+    "post_upload_full_readback": false
+  },
+  "retained_reports": [
+    {
+      "path": "source.txt",
+      "bytes": 41,
+      "sha256": "8daf5b6521b71ee103940cf2e6634d34d7e8c39280df36b754c807d3fe1dbcc4"
+    },
+    {
+      "path": "source-blobs.txt",
+      "bytes": 8586,
+      "sha256": "6dbdd0a7f63ee9d1d04e01d66c59fa1ab40ca3d8e30f322907947c706a4759cf"
+    },
+    {
+      "path": "vertex-color-gate/summary.json",
+      "bytes": 4470,
+      "sha256": "c87332fb29cf2a52eaf4aecad1c721839b3e1c1108dd23e61b3533cce7859700"
+    },
+    {
+      "path": "vertex-color-gate/unit_report.json",
+      "bytes": 361,
+      "sha256": "387051f7d4acdd52f27b9b7b7dc04ac730e7dd2a3ca43b45a277575e81304c4a"
+    },
+    {
+      "path": "vertex-color-gate/configure_report.json",
+      "bytes": 902,
+      "sha256": "1136d591638e4ce901aba86de59d9e3e6e27ba5f584d045722ce1e17431dca7f"
+    },
+    {
+      "path": "vertex-color-gate/imported_report.json",
+      "bytes": 992,
+      "sha256": "38b5de955caff92f379eea832ba760627ca8cc7c3188503af7c1902ef79765b8"
+    },
+    {
+      "path": "vertex-color-gate/post_import_report.json",
+      "bytes": 695,
+      "sha256": "d752fc6a5ece2031a0aeda4759c9abed058b44bb7805bb6d319a5712d5f53e69"
+    },
+    {
+      "path": "review-checks-gate/report.json",
+      "bytes": 352,
+      "sha256": "eb0013c9e9ca1a3d68567b22bfd432f25920baf109f7b2ff688fe74fc9c0be2c"
+    },
+    {
+      "path": "review-checks-gate/summary.json",
+      "bytes": 1305,
+      "sha256": "f4b8b878d4ee36b3cad18090841035aefd439f9c642b552a4bb70999e37beb11"
+    },
+    {
+      "path": "taberna-gate/summary.json",
+      "bytes": 5015,
+      "sha256": "5bf28e33aeb59569a6275a200e9139aac9ecbec7b63681e0c8f7f7685fea36bb"
+    },
+    {
+      "path": "taberna-gate/engine_report.json",
+      "bytes": 6174,
+      "sha256": "84e1206d6f82cd753d7bd8080a6ca5607818e9aa725723b9def4558ed07fcc9a"
+    },
+    {
+      "path": "taberna-gate/render_report.json",
+      "bytes": 3551,
+      "sha256": "1865b6733e19c6a6780662571c58bedda9dc0752ff50dbbf340f8c3478812948"
+    },
+    {
+      "path": "taberna-gate/render.log",
+      "bytes": 534,
+      "sha256": "ef43a278c984a23df659392f5ed04cefc1ca04b8ef14d4cfe6361e63bba4d1f7"
+    },
+    {
+      "path": "source-audit/report.json",
+      "bytes": 114977,
+      "sha256": "f5f09c2bcef424bdf1c64e060fcffe99a948349aa2c6fcf656024975aa533a56"
+    },
+    {
+      "path": "toolchains/godot-version.txt",
+      "bytes": 32,
+      "sha256": "edff16c1721dd4ae989cadf29a01f574ae8d51b118221f664725bd6980bbba5d"
+    },
+    {
+      "path": "toolchains/blender-version.txt",
+      "bytes": 1556,
+      "sha256": "06ff90877cf0a334e86fbf9e81a8b6e0f3a14f6129f8bd7916294dbe1c14f27c"
+    }
+  ],
+  "workspace_recovery": "Second local workspace loss; HEAD16b861 restored from GitHub; this exact CI ZIP downloaded again and SHA256/CRC reverified. No unpublished source edits were lost."
+}

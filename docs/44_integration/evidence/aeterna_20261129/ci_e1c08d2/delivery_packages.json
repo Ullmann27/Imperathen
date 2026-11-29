@@ -1,0 +1,47 @@
+{
+  "ci_run_id": 46282150368,
+  "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+  "original_members": 219,
+  "all_members_preserved_once": true,
+  "packages": [
+    {
+      "group": "Fabrica_revision3",
+      "path": "/mnt/data/imperathen_workspace/aeterna_exports/ci_46282150368/IMPERATHEN_CI_46282150368_Fabrica_revision3.zip",
+      "bytes": 85260267,
+      "sha256": "5a74cd9056e30e329c1ac936e31d617830c000bc1db0271dfa1f34bd400d7d31",
+      "original_members": 129,
+      "zip_members": 130,
+      "zip_crc_verified": true,
+      "all_original_bytes_verified": true,
+      "id": "1Yg_t9DOu-YDZ2bP3UJFWV70Rops1mwO4",
+      "url": "https://drive.google.com/file/d/1Yg_t9DOu-YDZ2bP3UJFWV70Rops1mwO4/view?usp=drivesdk",
+      "full_remote_readback_verified": true
+    },
+    {
+      "group": "Taberna",
+      "path": "/mnt/data/imperathen_workspace/aeterna_exports/ci_46282150368/IMPERATHEN_CI_46282150368_Taberna.zip",
+      "bytes": 55117372,
+      "sha256": "9b619e8f8d50c6680a4332c86566711ebbb516bcd5e072ee8be9f71c4f5bd2cc",
+      "original_members": 20,
+      "zip_members": 21,
+      "zip_crc_verified": true,
+      "all_original_bytes_verified": true,
+      "id": "13szSmqcvl4A4l0-KQp1RS9X6z6D0zLgI",
+      "url": "https://drive.google.com/file/d/13szSmqcvl4A4l0-KQp1RS9X6z6D0zLgI/view?usp=drivesdk",
+      "full_remote_readback_verified": true
+    },
+    {
+      "group": "Pruefbelege",
+      "path": "/mnt/data/imperathen_workspace/aeterna_exports/ci_46282150368/IMPERATHEN_CI_46282150368_Pruefbelege.zip",
+      "bytes": 334555,
+      "sha256": "71b0e086f3294e16b55844583467f63be1585e7c9dbecbefa3bbabdbe6dd7faa",
+      "original_members": 70,
+      "zip_members": 71,
+      "zip_crc_verified": true,
+      "all_original_bytes_verified": true,
+      "id": "1MWWd1zAerfq4Zc9-gu_PDDc-jBTZ5bSs",
+      "url": "https://drive.google.com/file/d/1MWWd1zAerfq4Zc9-gu_PDDc-jBTZ5bSs/view?usp=drivesdk",
+      "full_remote_readback_verified": true
+    }
+  ]
+}
