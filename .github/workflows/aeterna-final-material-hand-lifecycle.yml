@@ -1,7 +1,7 @@
 name: AETERNA material and live hand lifecycle repair
 on:
   push:
-    branches: ['fix/fix/aeterna-final-material-hand-lifecycle-20261129']
+    branches: ['fix/aeterna-final-material-hand-lifecycle-20261129']
 permissions:
   contents: read
 jobs:
