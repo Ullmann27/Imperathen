@@ -891,7 +891,15 @@ func _open_shop(person: int, resident: Dictionary, t: int) -> void:
 	for job: Dictionary in state.jobs.duplicate():
 		if int(job.business) == number and job.state == "open" and t - int(job.t) > 5400 and hour >= float(business.open[0]) + 1.0:
 			_deliver(job, t, -1)
-	if hour >= 11.0:
+	# An empty shelf needs a real supply order even before the usual
+	# midday stock review. Existing jobs, funds and supplier availability
+	# remain authoritative; this never creates stock on opening.
+	var sold_out: bool = false
+	for good: String in economy.business_types[business.type].get("sells", {}):
+		if int(business.stock.get(good, 0)) == 0:
+			sold_out = true
+			break
+	if sold_out or hour >= 11.0:
 		_order(number, t)
 
 
@@ -1230,6 +1238,11 @@ func _shop_arrive(person: int, resident: Dictionary, t: int) -> bool:
 	if quantity > 0 and vendor >= 0 and business_open(number, t) and _pay("hh", int(resident.hh), "biz", number, quantity * unit, "retail"):
 		_goods(business, good, quantity, "sold")
 		business.sold[good] = int(business.sold.get(good, 0)) + quantity
+		# The sale of the last available unit is a real replenishment
+		# trigger. _order deduplicates outstanding shipments and respects
+		# the normal wholesale/import and available-funds rules.
+		if int(business.stock.get(good, 0)) == 0:
+			_order(number, t)
 		resident.bag[good] = int(resident.bag.get(good, 0)) + quantity
 		state.stats.purchases = int(state.stats.purchases) + 1
 		_event(t, "purchase", {"a": person, "b": vendor, "business": number, "at": business.queue, "good": good, "quantity": quantity, "paid": quantity * unit, "discount": discount})

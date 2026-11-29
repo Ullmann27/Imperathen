@@ -66,14 +66,21 @@ func _visit() -> void:
 	if not expect(settled and baker >= 0, "Stadtbetriebe auf dem Kampagnenkalender bereit"):
 		city._request_leave()
 		return
-	for hour in 12:
-		if city.living_city.quote("bakery", "bread").reason.is_empty():
+	# An open business may have sold its last loaf to another resident.
+	# Wait through actual deliveries and the next morning if needed. Do
+	# not inject inventory or bypass the authoritative campaign clock.
+	var waited_hours: int = 0
+	for hour: int in range(36):
+		var current: Dictionary = city.living_city.quote("bakery", "bread")
+		if str(current.get("reason", "")).is_empty() and int(current.get("stock", 0)) > 0:
 			break
 		city._wait_button.pressed.emit()
+		waited_hours += 1
 		if not await _settle(city):
 			break
 	var quote: Dictionary = city.living_city.quote("bakery", "bread")
-	if not expect(quote.reason.is_empty() and int(quote.stock) > 0, "Bäckerei ist laut Arbeitsplan besetzt: " + str(quote)):
+	print("MARKT_VERSORGUNG ", JSON.stringify({"waited_hours":waited_hours,"quote":quote}))
+	if not expect(quote.reason.is_empty() and int(quote.stock) > 0, "Bäckerei ist tatsächlich besetzt und beliefert: " + str(quote)):
 		city._request_leave()
 		return
 	# Wait in engine frames for the presentation search to visit all IDs.
@@ -113,7 +120,8 @@ func _visit() -> void:
 		city._bakery.set_stock(1)
 		expect(city._bakery.loaves.filter(func(loaf): return loaf.visible).size() == 1, "Beim letzten Brot bleibt genau ein Laib ausgestellt")
 		city._update_bakery()
-		expect(city._bakery.loaves.filter(func(loaf): return loaf.visible).size() == 6, "Bei vollem Bestand sind alle sechs Musterlaibe sichtbar")
+		var live_stock: int = int(district.state.businesses[baker].stock.bread)
+		expect(city._bakery.loaves.filter(func(loaf): return loaf.visible).size() == mini(6, live_stock), "Auslage zeigt exakt den wirklichen Bestand bis maximal sechs Musterlaibe")
 	var stock: int = district.state.businesses[baker].stock.bread
 	var till: int = district.state.businesses[baker].till
 	buy.pressed.emit()
