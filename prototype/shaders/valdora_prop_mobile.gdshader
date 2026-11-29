@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode diffuse_burley, specular_schlick_ggx;
+render_mode diffuse_burley, specular_schlick_ggx, cull_back;
 
 // Opt-in material candidate for baked, opaque static props.
 // Requires actual albedo, tangent-space normal and linear ORM textures.
@@ -17,6 +17,8 @@ uniform float normal_strength : hint_range(0.0, 2.0) = 1.0;
 uniform float ao_strength : hint_range(0.0, 1.0) = 1.0;
 uniform float wetness : hint_range(0.0, 1.0) = 0.0;
 uniform bool exposed_to_rain = false;
+// glTF COLOR_0 is already linear; opt in only for verified authored masks.
+uniform bool use_vertex_color = false;
 varying vec3 world_pos;
 varying vec3 world_normal;
 varying float local_height;
@@ -40,6 +42,7 @@ void vertex() {
 }
 void fragment() {
 	vec3 base = texture(albedo_tex, UV).rgb * tint_color;
+	base *= use_vertex_color ? COLOR.rgb : vec3(1.0);
 	vec3 orm = texture(orm_tex, UV).rgb;
 	float macro = value_noise(world_pos.xz * macro_scale + vec2(world_pos.y * 0.13));
 	base *= 1.0 + (macro * 2.0 - 1.0) * macro_strength;

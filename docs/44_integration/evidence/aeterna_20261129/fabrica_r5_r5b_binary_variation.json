@@ -1,0 +1,11 @@
+[
+  {
+    "view": 203,
+    "bytes": 381632,
+    "labels": [
+      "fabrica01_tiled_roof_Mesh:TANGENT"
+    ],
+    "changed_bytes": 2,
+    "float32_abs_max": 0.00010001659393310547
+  }
+]

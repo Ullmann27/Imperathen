@@ -1,0 +1,167 @@
+{
+  "schema": "imperathen-cycles-bake-1",
+  "asset_id": "bake_fixture_01",
+  "source": "Original analytic regression geometry; not a production art asset",
+  "license": "Project owner rights",
+  "original_blend_sha256": "8c7df1ce1113e53a0618b5130cf1bddc729ced2e126f8d842105819bf7dad2cb",
+  "original_unchanged": true,
+  "image_dependencies": [],
+  "blender_version": "4.3.2",
+  "renderer": "CYCLES_CPU",
+  "low_object": "Low",
+  "high_objects": [
+    "High"
+  ],
+  "resolution": [
+    128,
+    128
+  ],
+  "samples": 4,
+  "margin_pixels": 4,
+  "ray_distance_m": 0.2,
+  "ray_extrusion_m": 0.08,
+  "uv": {
+    "contract": "unique_uv_atlas_0_1",
+    "triangles": 2,
+    "total_area": 0.8099999772012235,
+    "nonfinite_triangles": [],
+    "outside_triangles": [],
+    "degenerate_triangles": [],
+    "overlap_pair_count": 0,
+    "overlap_pairs": [],
+    "overlap_diagnostics_truncated": false,
+    "ok": true,
+    "uv_layer": "BakeUV",
+    "texel_coverage": {
+      "resolution": 128,
+      "triangles": 2,
+      "minimum_interior_texel_centres_per_triangle": 1,
+      "unrepresented_triangles": [],
+      "ok": true
+    }
+  },
+  "projection": {
+    "target_texels": 13456,
+    "missed_texels": 0
+  },
+  "normal_convention": "OpenGL +Y",
+  "albedo_color_space": "sRGB",
+  "data_color_space": "linear",
+  "orm_channels": [
+    "AO",
+    "roughness",
+    "metallic"
+  ],
+  "ao_source": "Cycles geometric AO; not multiplied into albedo",
+  "albedo_source": "Principled base color via unlit emission projection",
+  "normal_source": "Cycles high-to-low tangent normal projection",
+  "preserved_markers": [
+    "SOCKET_RIGHT_HAND"
+  ],
+  "material_source": "Actual high-mesh Principled roughness/metallic inputs",
+  "glb": {
+    "path": "bake_fixture_01.glb",
+    "sha256": "d4fbadced3faf68ecac29a3bbd18aab4b68b114b8458c5b4c50870622c05d1ff",
+    "size_bytes": 15548,
+    "meshes": 1,
+    "primitives": 1,
+    "vertices_sum": 4,
+    "triangles": 2,
+    "materials": 1,
+    "pbr_materials": 1,
+    "textures": 3,
+    "images": [
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          128,
+          128
+        ],
+        "bytes": 10618
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          128,
+          128
+        ],
+        "bytes": 2209
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          128,
+          128
+        ],
+        "bytes": 622
+      }
+    ],
+    "skins": 0,
+    "animations": 0,
+    "nodes": 2,
+    "scenes": 1,
+    "primitives_with_normals": 1,
+    "primitives_with_uv0": 1,
+    "primitives_with_tangents": 1,
+    "self_contained": true,
+    "external_uris": [],
+    "local_bounds_min": [
+      -1.0,
+      0.0,
+      -1.0
+    ],
+    "local_bounds_max": [
+      1.0,
+      0.0,
+      1.0
+    ],
+    "static_binary_gate": true,
+    "character_rig_gate": false,
+    "orm_shared_image": true
+  },
+  "files": {
+    "albedo.png": {
+      "sha256": "0336f7795ff798ef68adc644fce26401b63d87e1beaea26eef17b747d51407cb",
+      "bytes": 622
+    },
+    "ao.png": {
+      "sha256": "34fee250c7b208824aca7e8f95049f4dee13c1593e5f1ff4b8b57187ca89dc7b",
+      "bytes": 1277
+    },
+    "bake_fixture_01.blend": {
+      "sha256": "39ee87b70e5ab3952c72c59935ccc6e40d790f71278f8ead23ff13760b90b962",
+      "bytes": 99231
+    },
+    "bake_fixture_01.glb": {
+      "sha256": "d4fbadced3faf68ecac29a3bbd18aab4b68b114b8458c5b4c50870622c05d1ff",
+      "bytes": 15548
+    },
+    "metallic.png": {
+      "sha256": "198381db6788bb28d461c4e75d7e14d3a6c1e8c50fc0af0ab0715c7da782fb85",
+      "bytes": 284
+    },
+    "normal.png": {
+      "sha256": "bebf9a5035640509e7b66e034c0fb6cc73b2fd84a6761dbd108db6603764fb60",
+      "bytes": 10618
+    },
+    "orm.png": {
+      "sha256": "07bbca3f913d7da365ed2c53f4d054245f1434d6bb86f61c5a7f29f7ba031c51",
+      "bytes": 2209
+    },
+    "roughness.png": {
+      "sha256": "d6bb5ae1f345b6f4babd4e5a5554a88ce21f010a9e1cd737454d85c23420ddf8",
+      "bytes": 271
+    }
+  },
+  "acceptance": {
+    "uv": "PASS",
+    "projection": "PASS",
+    "glb_channels": "PASS",
+    "godot": "NOT_TESTED",
+    "visual": "NOT_ACCEPTED",
+    "android": "NOT_TESTED"
+  }
+}

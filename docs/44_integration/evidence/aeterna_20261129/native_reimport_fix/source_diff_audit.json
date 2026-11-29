@@ -1,0 +1,3191 @@
+{
+  "schema_version": 1,
+  "base_commit": "f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01",
+  "head_commit": "3576665fefbc41c9dc0691deab655c161b17dd3d",
+  "scope": "Git base-to-working-tree diff plus nonignored untracked .gd/.tscn/.py files",
+  "passed": true,
+  "source_files_unchanged": true,
+  "checked_files": [
+    {
+      "path": "prototype/import/gltf_vertex_color_post_import.gd",
+      "sha256": "ec44b154ee6468d2199556b65439be1e2c48c4f6a0a66d47b9bc4a24a2b0385a",
+      "language": "gd",
+      "findings": 2
+    },
+    {
+      "path": "prototype/scripts/tests/asset_render_materials.gd",
+      "sha256": "5db58484f34e00d65f5e592296dd52cfa40d5d5abf302a1b79a2f36a9f703fba",
+      "language": "gd",
+      "findings": 0
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "sha256": "975023137a4de7019f243aacb7d81bcc4c0df843a90648e2570e4d0545fc4052",
+      "language": "gd",
+      "findings": 85
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "sha256": "7dc9f7af12ca8ce101938399679c9449e3fe60b308c95c7bd0a2b0acdcc09507",
+      "language": "gd",
+      "findings": 17
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "sha256": "776469f2d755f4f13091abec0b656a7a2cc904ca6676ddbc380c4387f9512587",
+      "language": "gd",
+      "findings": 25
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "sha256": "6e21f6fdb42a3bc105ce08074d2f62bb958a94b939d51b25067dfbc181317921",
+      "language": "gd",
+      "findings": 63
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "sha256": "b0c7f1c73d5424595c2e0975a5d479807607890383894e28ed1b3b9c1f2a19b7",
+      "language": "gd",
+      "findings": 44
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "sha256": "077c1a288754ad061422520b51d8190c43049b4eaf258ecd91133c0e618f778e",
+      "language": "gd",
+      "findings": 11
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "sha256": "24d4741c60b59937717d03240c88ea60de398f9f791b04a7b03b98a16e8131ea",
+      "language": "gd",
+      "findings": 20
+    },
+    {
+      "path": "tools/art/asset_materials/bake_pbr.py",
+      "sha256": "2cbfba6d1654f6188305dac6d70fff99ba1a2d66e4a32ee04d2490bffd9054cf",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/asset_materials/blender_bake_regression.py",
+      "sha256": "58aa4b174ade0062200cf6f5e1c3162d47f03a090047821d26a92b25cb5ff23e",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/asset_materials/prepare_pbr.py",
+      "sha256": "9cd833efb6410c04e75ae2dcc46c1abe3d6adebe6d9000dd816cf3c31dcc325b",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/asset_materials/test_prepare_pbr.py",
+      "sha256": "d6721f7ad95b9424984aaac946ebde3830572ebfa915f978827aabba5c111e9f",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/asset_materials/test_uv_audit.py",
+      "sha256": "1b46c7f49b2eef77f681647d99a20f4c86a4a0ba3815c95a772d5c0ef518546a",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/asset_materials/uv_audit.py",
+      "sha256": "1661b3a0f6c2aa56c76ec5e37716fc47a7f0d8a9ebf1b89fca667fe49bdb279a",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/cleanup_imperial_asset.py",
+      "sha256": "bf7b85a07b46c551fb0bb2163acd26b9a16248348161b80664f670e825fe4e57",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "sha256": "af50864f422980befb53270d2b49a0596d8414229a1d82d8204cdbe20f91019e",
+      "language": "gd",
+      "findings": 38
+    },
+    {
+      "path": "tools/art/cleanup_tests/test_cleanup_blender.py",
+      "sha256": "a74560bf7c2a042dec079fbe4af91381977095a48d24a6c312d331b733d2428c",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/restore_meshy_backup.py",
+      "sha256": "6db0858dcb7d414db170691fe9db8a8fa6d8ee18ec2e4f2bee20807161553594",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/tests/test_restore_meshy_backup.py",
+      "sha256": "5d6b341e7b0f262fea85ccd52a02b8c1634a2fe1d477a6d8e843a5856dc6def6",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/tests/test_taberna_build_safety.py",
+      "sha256": "af5b25d4f4db9257fd9116416599934c1ab353ee45f4efc35a7bc4d5cb2c93c4",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/build.py",
+      "sha256": "edd3cc8bd807d308ff251c8375c75d606037b14721da1be62bd52543537fa5d3",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/detail_review.py",
+      "sha256": "83ddd10c166f754b88f30180e0a440cb6b079c21d5ebf4f9aaae80ba3e9318e2",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/geometry.py",
+      "sha256": "dff4afaec25038fe1120f0572917166615a858b8cb0b272932061f7575859ea6",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/materials.py",
+      "sha256": "1361d992626e8bae4114bf2b3ea49ade55b71b0e022383c44e6a5b4bee64ebc4",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/polish.py",
+      "sha256": "1d837fb59ae78ed62d556b4282acbb701179d82ffbae074e001d137363f2a102",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/surface_orientation.py",
+      "sha256": "c5bf6f47cbfbb18eabebc6e9b3a48a1b5aeb35bf1c2e0bc990b1bdbccd189c98",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/test_outputs.py",
+      "sha256": "3eea8659f87c3114daba607daaffcc17b26a3c160be4887c97fa960d8b02da9d",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/test_surface_orientation.py",
+      "sha256": "45de606f8a7b75205b07193cb961a16b5c94cb9c9161840b14cf6a8110c6343b",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_taberna01/build.py",
+      "sha256": "f33fa6b684b1c74b5a806b742c7d4d484eff6d08c71bad0931b88254396cfa76",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_taberna01/geometry.py",
+      "sha256": "9dc3278e73acce0a6c964bf94060a3d65638801f3c57cff127194d2ddc30efce",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_taberna01/materials.py",
+      "sha256": "34a929acf32b47e4ce75d0e1c390675abada3934cfe706207198ea84aebb334f",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_taberna01/render_interior.py",
+      "sha256": "f1bc2f04291d2b37edb0057e049c46dd71b744f6e72743debd65bb95f8f12b08",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_taberna01/run_engine_gate.py",
+      "sha256": "23bafc4a3fd8c58f30d58e3204b4cb68db0cc9ee6b084c80bc85e7f73a24ef46",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_taberna01/run_review_checks_gate.py",
+      "sha256": "a3f7502844b7495cbc158057bf18d01a1e36c96727fff37ef06c5f391db5dc7c",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/art/valdora_taberna01/run_vertex_color_gate.py",
+      "sha256": "3530c1d5deb4b27aedf9bc35fabe551601cb48410f92c1c177740c69299e5e93",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/integration/audit_changed_sources.py",
+      "sha256": "32755a9241ec16e3efe8c0347012220176a917bfc24a4353d3f66b54c55c3f19",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/integration/dump_godot_contracts.gd",
+      "sha256": "74c5bdc658db1504328a56d5332e3902b3a7e09d866cdad58ee5b7ba683cc06d",
+      "language": "gd",
+      "findings": 6
+    },
+    {
+      "path": "tools/integration/package_source_delta.py",
+      "sha256": "862f213c6abfba275cbcf2ba9ca24792fbd8df616cd3a4b093db0053d97f8867",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/integration/tests/test_changed_source_audit.py",
+      "sha256": "9e6cd7b8ca4f09b312356c88e0bf99acd636fd277feaf8bd521e57c5ae4d5161",
+      "language": "py",
+      "findings": 0
+    },
+    {
+      "path": "tools/integration/tests/test_package_source_delta.py",
+      "sha256": "7a9b12174c6de958db81b5bd4d53578252288673bd89f660836319d5b48c77ac",
+      "language": "py",
+      "findings": 0
+    }
+  ],
+  "findings": [
+    {
+      "path": "prototype/import/gltf_vertex_color_post_import.gd",
+      "line": 11,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/import/gltf_vertex_color_post_import.gd",
+      "line": 12,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 16,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 20,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 27,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 38,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 41,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 42,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 43,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 44,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 45,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 48,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 49,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 51,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 53,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 54,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 56,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 57,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 62,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 62,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 63,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 65,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 70,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 74,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 77,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 78,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 79,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 82,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 83,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 84,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 84,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 84,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 85,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 87,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 89,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 93,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 94,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 97,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 116,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 117,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 118,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 121,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 123,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 123,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 125,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 126,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 127,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 130,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 153,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 157,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 161,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 161,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 162,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 165,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 165,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 165,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 167,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 172,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 172,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 173,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 173,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 174,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 179,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 179,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 179,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 180,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 185,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 189,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 189,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 189,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 192,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 203,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 204,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 205,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 210,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 226,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 228,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 230,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 231,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 254,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 259,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 260,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 261,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 264,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 266,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 267,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks.gd",
+      "line": 279,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 14,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 20,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 20,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 20,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 29,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 37,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 46,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 84,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 114,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 118,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 151,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 155,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 158,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 177,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 189,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 197,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 198,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 15,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 20,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 29,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 35,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 72,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 74,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 75,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 75,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 75,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 83,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 85,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 85,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 85,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 91,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 91,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 109,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 109,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 141,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 143,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 151,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 168,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 168,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 179,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 187,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 188,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 28,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 41,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 41,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 60,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 68,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 69,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 72,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 77,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 81,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 89,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 93,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 94,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 94,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 94,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 100,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 104,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 105,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 109,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 109,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 109,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 111,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 116,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 128,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 158,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 166,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 168,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 181,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 181,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 181,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 182,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 182,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 182,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 182,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 182,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 182,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 182,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 192,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 192,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 205,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 222,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 228,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 229,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 231,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 238,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 243,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 243,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 271,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 274,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 275,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 285,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 311,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 334,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 337,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 365,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 366,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 368,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 369,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 370,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 371,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 372,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 398,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 408,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 409,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 24,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 31,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 31,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 35,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 47,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 62,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 75,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 75,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 75,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 79,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 103,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 110,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 121,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 122,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 122,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 122,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 122,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 122,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 134,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 145,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 165,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 168,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 173,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 199,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 214,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 216,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 217,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 223,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 229,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 236,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 236,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 238,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 246,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 250,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 251,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 251,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 265,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 273,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 273,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 281,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 282,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 283,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 292,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 293,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 20,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 23,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 32,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 37,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 40,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 64,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 72,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 73,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 86,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 94,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 95,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 18,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 20,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 27,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 28,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 36,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 40,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 40,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 41,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 48,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 51,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 57,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 60,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 66,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 67,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 68,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 69,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 78,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 83,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 84,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "line": 84,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 15,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 22,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 22,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 22,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 38,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 45,
+      "code": "UNRESOLVED_NODE_PATH",
+      "severity": "unresolved",
+      "message": "Dynamic path or unknown receiver scene"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 51,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 56,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 64,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 66,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 67,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 81,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 81,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 81,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 81,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 81,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 84,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 84,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 87,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 88,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 119,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 132,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 133,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 137,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 138,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 139,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 140,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 144,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 144,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 147,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 151,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 157,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 160,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 161,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 162,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 175,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 186,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/art/cleanup_tests/character_resource_probe.gd",
+      "line": 187,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/integration/dump_godot_contracts.gd",
+      "line": 7,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/integration/dump_godot_contracts.gd",
+      "line": 13,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/integration/dump_godot_contracts.gd",
+      "line": 17,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/integration/dump_godot_contracts.gd",
+      "line": 20,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/integration/dump_godot_contracts.gd",
+      "line": 21,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    },
+    {
+      "path": "tools/integration/dump_godot_contracts.gd",
+      "line": 31,
+      "code": "UNRESOLVED_RECEIVER",
+      "severity": "unresolved",
+      "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+    }
+  ],
+  "static_proofs": [
+    {
+      "path": "prototype/import/gltf_vertex_color_post_import.gd",
+      "line": 5,
+      "kind": "literal_resource",
+      "target": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/import/gltf_vertex_color_post_import.gd",
+      "line": 10,
+      "kind": "methods",
+      "target": "apply_to_scene",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 2,
+      "kind": "literal_resource",
+      "target": "prototype/scripts/tests/asset_review_checks.gd",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 3,
+      "kind": "literal_resource",
+      "target": "prototype/scripts/tests/asset_render_materials.gd",
+      "source": "prototype/scripts/tests/asset_render_materials.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 62,
+      "kind": "methods",
+      "target": "inspect_scene",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 68,
+      "kind": "methods",
+      "target": "inspect_scene",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 73,
+      "kind": "methods",
+      "target": "inspect_scene",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 78,
+      "kind": "methods",
+      "target": "inspect_scene",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 81,
+      "kind": "methods",
+      "target": "inspect_scene",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 82,
+      "kind": "methods",
+      "target": "validate_contract",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 83,
+      "kind": "methods",
+      "target": "inspect_scene",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 86,
+      "kind": "methods",
+      "target": "validate_contract",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 88,
+      "kind": "methods",
+      "target": "validate_contract",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 89,
+      "kind": "methods",
+      "target": "validate_contract",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 90,
+      "kind": "methods",
+      "target": "validate_contract",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 112,
+      "kind": "methods",
+      "target": "inspect_roof_space",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 117,
+      "kind": "methods",
+      "target": "inspect_roof_space",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 121,
+      "kind": "methods",
+      "target": "inspect_roof_space",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 125,
+      "kind": "literal_resource",
+      "target": "prototype/shaders/valdora_prop_mobile.gdshader",
+      "source": "prototype/shaders/valdora_prop_mobile.gdshader"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 128,
+      "kind": "methods",
+      "target": "shader_variant",
+      "source": "prototype/scripts/tests/asset_render_materials.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 131,
+      "kind": "methods",
+      "target": "shader_variant",
+      "source": "prototype/scripts/tests/asset_render_materials.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 134,
+      "kind": "methods",
+      "target": "shader_variant",
+      "source": "prototype/scripts/tests/asset_render_materials.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 137,
+      "kind": "methods",
+      "target": "shader_variant",
+      "source": "prototype/scripts/tests/asset_render_materials.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 142,
+      "kind": "methods",
+      "target": "clipping_metrics",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 145,
+      "kind": "methods",
+      "target": "clipping_metrics",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 147,
+      "kind": "methods",
+      "target": "clipping_metrics",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 149,
+      "kind": "methods",
+      "target": "clipping_metrics",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 150,
+      "kind": "methods",
+      "target": "clipping_metrics",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 153,
+      "kind": "methods",
+      "target": "clipping_metrics",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/asset_review_checks_test.gd",
+      "line": 174,
+      "kind": "methods",
+      "target": "inspect_scene",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 4,
+      "kind": "literal_resource",
+      "target": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 53,
+      "kind": "methods",
+      "target": "apply_to_scene",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 73,
+      "kind": "methods",
+      "target": "apply_to_scene",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 84,
+      "kind": "methods",
+      "target": "apply_to_scene",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 90,
+      "kind": "methods",
+      "target": "apply_to_scene",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 100,
+      "kind": "methods",
+      "target": "apply_to_scene",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 108,
+      "kind": "methods",
+      "target": "apply_to_scene",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/gltf_vertex_colors_test.gd",
+      "line": 167,
+      "kind": "methods",
+      "target": "apply_to_scene",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 5,
+      "kind": "literal_resource",
+      "target": "prototype/scenes/character_core/imperathen_character.tscn",
+      "source": "prototype/scenes/character_core/imperathen_character.tscn"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 6,
+      "kind": "literal_resource",
+      "target": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 7,
+      "kind": "literal_resource",
+      "target": "prototype/scripts/tests/asset_review_checks.gd",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 119,
+      "kind": "methods",
+      "target": "validate_contract",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 254,
+      "kind": "methods",
+      "target": "is_character_ready",
+      "source": "prototype/scripts/character_core/character_core.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 255,
+      "kind": "methods",
+      "target": "free",
+      "source": "prototype/scripts/character_core/character_core.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 258,
+      "kind": "methods",
+      "target": "is_on_floor",
+      "source": "prototype/scripts/character_core/character_core.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 275,
+      "kind": "methods",
+      "target": "request_motion",
+      "source": "prototype/scripts/character_core/character_core.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 277,
+      "kind": "methods",
+      "target": "is_on_floor",
+      "source": "prototype/scripts/character_core/character_core.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 281,
+      "kind": "methods",
+      "target": "stop_motion",
+      "source": "prototype/scripts/character_core/character_core.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 291,
+      "kind": "methods",
+      "target": "free",
+      "source": "prototype/scripts/character_core/character_core.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 296,
+      "kind": "literal_resource",
+      "target": "prototype/shaders/valdora_prop_mobile.gdshader",
+      "source": "prototype/shaders/valdora_prop_mobile.gdshader"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 335,
+      "kind": "methods",
+      "target": "apply_to_scene",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 342,
+      "kind": "methods",
+      "target": "inspect_scene",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 351,
+      "kind": "methods",
+      "target": "inspect_roof_space",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 387,
+      "kind": "methods",
+      "target": "request_motion",
+      "source": "prototype/scripts/character_core/character_core.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 390,
+      "kind": "methods",
+      "target": "get_planar_speed",
+      "source": "prototype/scripts/character_core/character_core.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 391,
+      "kind": "methods",
+      "target": "get_planar_speed",
+      "source": "prototype/scripts/character_core/character_core.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_pipeline_test.gd",
+      "line": 392,
+      "kind": "methods",
+      "target": "free",
+      "source": "prototype/scripts/character_core/character_core.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 5,
+      "kind": "literal_resource",
+      "target": "prototype/scripts/visuals/gltf_vertex_colors.gd",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 6,
+      "kind": "literal_resource",
+      "target": "prototype/scripts/tests/asset_review_checks.gd",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 7,
+      "kind": "literal_resource",
+      "target": "prototype/scripts/tests/asset_render_materials.gd",
+      "source": "prototype/scripts/tests/asset_render_materials.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 37,
+      "kind": "methods",
+      "target": "validate_contract",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 101,
+      "kind": "methods",
+      "target": "apply_to_scene",
+      "source": "prototype/scripts/visuals/gltf_vertex_colors.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 108,
+      "kind": "methods",
+      "target": "inspect_scene",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 115,
+      "kind": "literal_resource",
+      "target": "prototype/shaders/valdora_prop_mobile.gdshader",
+      "source": "prototype/shaders/valdora_prop_mobile.gdshader"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 140,
+      "kind": "methods",
+      "target": "shader_variant",
+      "source": "prototype/scripts/tests/asset_render_materials.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 210,
+      "kind": "methods",
+      "target": "clipping_metrics",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 220,
+      "kind": "methods",
+      "target": "point",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 221,
+      "kind": "methods",
+      "target": "point",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/valdora_asset_render_test.gd",
+      "line": 232,
+      "kind": "methods",
+      "target": "clipping_metrics",
+      "source": "prototype/scripts/tests/asset_review_checks.gd"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 67,
+      "kind": "signals",
+      "target": "resources_reimporting",
+      "source": "engine_api:EditorFileSystem"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 68,
+      "kind": "signals",
+      "target": "resources_reimported",
+      "source": "engine_api:EditorFileSystem"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 70,
+      "kind": "signals",
+      "target": "resources_reimporting",
+      "source": "engine_api:EditorFileSystem"
+    },
+    {
+      "path": "prototype/scripts/tests/vertex_color_reimport_plugin.gd",
+      "line": 71,
+      "kind": "signals",
+      "target": "resources_reimported",
+      "source": "engine_api:EditorFileSystem"
+    },
+    {
+      "path": "tools/art/asset_materials/bake_pbr.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/asset_materials/bake_pbr.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/asset_materials/blender_bake_regression.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/asset_materials/blender_bake_regression.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/asset_materials/prepare_pbr.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/asset_materials/prepare_pbr.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/asset_materials/test_prepare_pbr.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/asset_materials/test_prepare_pbr.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/asset_materials/test_uv_audit.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/asset_materials/test_uv_audit.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/asset_materials/uv_audit.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/asset_materials/uv_audit.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/cleanup_imperial_asset.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/cleanup_imperial_asset.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/cleanup_tests/test_cleanup_blender.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/cleanup_tests/test_cleanup_blender.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/restore_meshy_backup.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/restore_meshy_backup.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/tests/test_restore_meshy_backup.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/tests/test_restore_meshy_backup.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/tests/test_taberna_build_safety.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/tests/test_taberna_build_safety.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/build.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_fabrica01/build.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/detail_review.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_fabrica01/detail_review.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/geometry.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_fabrica01/geometry.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/materials.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_fabrica01/materials.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/polish.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_fabrica01/polish.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/surface_orientation.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_fabrica01/surface_orientation.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/test_outputs.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_fabrica01/test_outputs.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_fabrica01/test_surface_orientation.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_fabrica01/test_surface_orientation.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_taberna01/build.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_taberna01/build.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_taberna01/geometry.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_taberna01/geometry.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_taberna01/materials.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_taberna01/materials.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_taberna01/render_interior.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_taberna01/render_interior.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_taberna01/run_engine_gate.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_taberna01/run_engine_gate.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_taberna01/run_review_checks_gate.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_taberna01/run_review_checks_gate.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/art/valdora_taberna01/run_vertex_color_gate.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/art/valdora_taberna01/run_vertex_color_gate.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/integration/audit_changed_sources.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/integration/audit_changed_sources.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/integration/package_source_delta.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/integration/package_source_delta.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/integration/tests/test_changed_source_audit.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/integration/tests/test_changed_source_audit.py",
+      "source": "Python 3.12.14"
+    },
+    {
+      "path": "tools/integration/tests/test_package_source_delta.py",
+      "line": 1,
+      "kind": "python_ast_and_compile",
+      "target": "tools/integration/tests/test_package_source_delta.py",
+      "source": "Python 3.12.14"
+    }
+  ],
+  "contracts_sha256": {
+    "artifacts/source-audit/native_api/native_contracts.json": "bf7bdcb342c0e80d0c32cd880fc12b3602f33b6a5f82de0b95597e08a630ce18",
+    "prototype/scripts/character_core/character_core.gd": "eea4b58138f72c29c879039848ab803454df83cb1634b146f388e54481e3efaa",
+    "prototype/scripts/character_core/equipment_component.gd": "a694da1024aeb6377fcdce4d6cdb5275b4cda71fa699537e0a40c9a6d7b7683f",
+    "prototype/scripts/domain/melee/melee_core.gd": "1ec314c4f38f27c0a66c0e7801de46be60d7517e93d5ad4a9fe6ecbdd5a04be3",
+    "prototype/scenes/character_core/imperathen_character.tscn": "5baa854dade80376514aae9b6b89ccc16c017f4ddebecf0efe590ecd99b21675",
+    "prototype/scenes/character_core/equipment_character.tscn": "3e6f58a33c481c10b6c8bcf319379fbdf931effb79994a9429cc8d02c3453836",
+    "prototype/scripts/visuals/gltf_vertex_colors.gd": "24d4741c60b59937717d03240c88ea60de398f9f791b04a7b03b98a16e8131ea",
+    "prototype/scripts/tests/asset_review_checks.gd": "975023137a4de7019f243aacb7d81bcc4c0df843a90648e2570e4d0545fc4052",
+    "prototype/scripts/tests/asset_render_materials.gd": "5db58484f34e00d65f5e592296dd52cfa40d5d5abf302a1b79a2f36a9f703fba"
+  },
+  "engine_api_header": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "python_compiler": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "godot_compilation": "NOT_PERFORMED_BY_THIS_AUDIT",
+  "error_count": 0,
+  "unresolved_count": 311,
+  "limitations": [
+    "Lexical GDScript/TSCN checks do not compile or execute Godot code.",
+    "Dynamic paths, imported subtrees, nested-class receivers and ambiguous provenance remain unresolved.",
+    "Source declarations are not guarantees about live instances.",
+    "Native inheritance requires actual ClassDB metadata.",
+    "Actual Godot import/physics/render gates remain separate mandatory evidence."
+  ]
+}

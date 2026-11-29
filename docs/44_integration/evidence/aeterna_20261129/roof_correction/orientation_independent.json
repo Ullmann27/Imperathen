@@ -1,0 +1,276 @@
+{
+  "blender_version": "4.3.2",
+  "source_sha256": {
+    "artifacts/ci_46276064038/fabrica/valdora_fabrica_01.blend": "5946c0283028744fdf7a5b920c251bc4ecb2b5f616ae933656eb986da845c846",
+    "tools/art/valdora_fabrica01/surface_orientation.py": "c5bf6f47cbfbb18eabebc6e9b3a48a1b5aeb35bf1c2e0bc990b1bdbccd189c98",
+    "tools/art/valdora_fabrica01/geometry.py": "dff4afaec25038fe1120f0572917166615a858b8cb0b272932061f7575859ea6",
+    "tools/art/valdora_fabrica01/polish.py": "1d837fb59ae78ed62d556b4282acbb701179d82ffbae074e001d137363f2a102",
+    "tools/art/valdora_fabrica01/test_surface_orientation.py": "45de606f8a7b75205b07193cb961a16b5c94cb9c9161840b14cf6a8110c6343b"
+  },
+  "scope": "Read-only source; BMesh copies only; no output .blend/GLB or rendering.",
+  "closed_actual_ci_rafters": {
+    "status": "PASS",
+    "before": {
+      "vertices": 2273,
+      "faces": 1188,
+      "geometric_edges": 1782,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "same_direction_shared_edges": 609
+    },
+    "after": {
+      "vertices": 2273,
+      "faces": 1188,
+      "geometric_edges": 1782,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "same_direction_shared_edges": 0
+    },
+    "correction": {
+      "method": "exact_coordinate_adjacency_analysis_no_welding",
+      "production_vertices_merged": 0,
+      "faces_before": 1188,
+      "faces_after": 1188,
+      "flipped_faces": 441,
+      "closed_components": 27,
+      "preserved_open_or_ambiguous_components": 0,
+      "components": [
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 19,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.07342349100144929
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 19,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.07342349422591117
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 17,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.07342379156943935
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 17,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.0734237915318469
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 14,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.07342371344687611
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 17,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.0734237155217367
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 18,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.0734237274955376
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 22,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.07342372888463918
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 18,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.07342370254203463
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 21,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.07342371570484829
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 14,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.07342363600279593
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 15,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.07342363415349003
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 22,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.07342378899314402
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 22,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.07342378858569039
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 17,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.07342349298414774
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 19,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.07342349100144929
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 16,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.35488810556489625
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 10,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.06758514985328172
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 17,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.042065959113945915
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 9,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.006958495100055491
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 17,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.04206595909454336
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 11,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.006958495032752883
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 10,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.06758498819165955
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 14,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.067584988186051
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 18,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.06758493515250545
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 18,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.06758493523011566
+        },
+        {
+          "faces": 44,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "flipped_faces": 10,
+          "policy": "closed_component_outward_volume",
+          "signed_volume_after_m3": 0.06758514985328172
+        }
+      ]
+    },
+    "per_face_two_uv_layers_color_and_material_preserved": true,
+    "original_source_mesh_unchanged": true,
+    "idempotent": true
+  },
+  "open_rejected_ci_roof": {
+    "status": "PASS",
+    "preserved_components": 765,
+    "flipped_faces": 0,
+    "original_source_mesh_unchanged": true,
+    "limit": "Preserves the rejected old open roof unchanged; this does not repair its bad winding."
+  },
+  "meaningful_duplicate_uv_rejection": {
+    "status": "PASS",
+    "rejected": "Coincident corners have meaningful different UVs; refusing collapse",
+    "unchanged": true
+  },
+  "status": "PASS",
+  "original_file_and_sources_unchanged": true,
+  "marker_transforms_unchanged": true,
+  "visual_acceptance": "NOT_EVALUATED; old CI render remains rejected"
+}

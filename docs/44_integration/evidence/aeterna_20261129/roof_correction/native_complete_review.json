@@ -1,0 +1,135 @@
+{
+	"actual_old_asset": {
+		"errors": [
+			"Surface orientation rejected: fabrica01_roof_edges",
+			"Surface orientation rejected: fabrica01_roof_rafters",
+			"Surface orientation rejected: fabrica01_vent_caps",
+			"Surface orientation rejected: fabrica01_tiled_roof",
+			"Surface orientation rejected: fabrica01_raised_smoke_vent"
+		],
+		"meshes": [
+			{
+				"degenerate_triangles": 0,
+				"errors": [
+					"Invalid triangle/normal/shared-edge orientation"
+				],
+				"exterior_triangles": 0,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_roof_edges",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 0.0,
+				"passed": false,
+				"same_direction_shared_edges": 156,
+				"shared_edges": 690,
+				"triangles": 644,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [
+					"Invalid triangle/normal/shared-edge orientation"
+				],
+				"exterior_triangles": 0,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_roof_rafters",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 0.0,
+				"passed": false,
+				"same_direction_shared_edges": 609,
+				"shared_edges": 1782,
+				"triangles": 1188,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [
+					"Invalid triangle/normal/shared-edge orientation"
+				],
+				"exterior_triangles": 0,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_vent_caps",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 0.0,
+				"passed": false,
+				"same_direction_shared_edges": 178,
+				"shared_edges": 462,
+				"triangles": 308,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [
+					"Invalid triangle/normal/shared-edge orientation",
+					"Declared exterior shell has insufficient samples or inward-facing exposed triangles"
+				],
+				"exterior_triangles": 5390,
+				"inward_exterior_triangles": 2132,
+				"inward_projected_area_m2": 49.5963905186578,
+				"mesh": "fabrica01_tiled_roof",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 68.4833138526413,
+				"passed": false,
+				"same_direction_shared_edges": 4611,
+				"shared_edges": 20325,
+				"triangles": 16900,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [
+					"Invalid triangle/normal/shared-edge orientation",
+					"Declared exterior shell has insufficient samples or inward-facing exposed triangles"
+				],
+				"exterior_triangles": 552,
+				"inward_exterior_triangles": 234,
+				"inward_projected_area_m2": 5.11262229594005,
+				"mesh": "fabrica01_raised_smoke_vent",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 6.60092387859464,
+				"passed": false,
+				"same_direction_shared_edges": 487,
+				"shared_edges": 2076,
+				"triangles": 1728,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			}
+		],
+		"passed": false,
+		"scope": "Declared mesh winding and authored exterior direction; not complete geometric or visual acceptance"
+	},
+	"actual_old_asset_sha256": "3b84a1b61fee7a4f2a9e5f9d9867ca2faac334ec3b721b435efd59aeb2e587e2",
+	"actual_old_image": {
+		"all_channels_ge_250": 29602,
+		"any_channel_ge_254": 76161,
+		"clipped_channel_fraction": 0.110186631944444,
+		"maximum_clipped_channel_fraction": 0.01,
+		"maximum_near_white_fraction": 0.001,
+		"near_white_fraction": 0.0428269675925926,
+		"passed": false,
+		"pixels": 691200,
+		"scope": "Neutral technical stage only; small specular highlights are allowed, broad clipped surfaces are rejected"
+	},
+	"checks": 26,
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"gpu_render": "NOT_PERFORMED",
+	"passed": true,
+	"visual_acceptance": "NOT_GRANTED"
+}

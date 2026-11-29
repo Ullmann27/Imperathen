@@ -1,0 +1,34 @@
+{
+  "passed": false,
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "records": [
+    {
+      "name": "initial_import",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/engine_qa/vertex_reimport_diagnostic/after_native_serial/project",
+        "--editor",
+        "--import"
+      ],
+      "exit_code": -9,
+      "passed": false,
+      "elapsed_seconds": 2.523,
+      "log": "initial_import.log",
+      "warnings": []
+    }
+  ],
+  "sources_sha256": {
+    "scripts/visuals/gltf_vertex_colors.gd": "24d4741c60b59937717d03240c88ea60de398f9f791b04a7b03b98a16e8131ea",
+    "import/gltf_vertex_color_post_import.gd": "ec44b154ee6468d2199556b65439be1e2c48c4f6a0a66d47b9bc4a24a2b0385a",
+    "scripts/tests/gltf_vertex_colors_test.gd": "776469f2d755f4f13091abec0b656a7a2cc904ca6676ddbc380c4387f9512587",
+    "scripts/tests/vertex_color_reimport_plugin.gd": "cdf33b656b1eebbc4b9705728a29e722e7e2a26e38cc9d74fedc85a8ee510976"
+  },
+  "sources_unchanged": true,
+  "fixture_sha256": null,
+  "fixture_unchanged": false,
+  "checks": 0,
+  "gpu_render": "NOT_PERFORMED",
+  "android": "NOT_PERFORMED"
+}

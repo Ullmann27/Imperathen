@@ -1,0 +1,8 @@
+{
+  "input": "artifacts/ci_46276064038/fabrica/valdora_fabrica_01.glb",
+  "input_sha256": "3b84a1b61fee7a4f2a9e5f9d9867ca2faac334ec3b721b435efd59aeb2e587e2",
+  "expected_rejection_observed": true,
+  "tests": 1,
+  "failures": 1,
+  "errors": 0
+}

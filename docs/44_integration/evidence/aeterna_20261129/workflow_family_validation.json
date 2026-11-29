@@ -1,0 +1,74 @@
+{
+  "workflow_sha256": "8e81ee569a033d763e7f8b2aa90ae9913d4018018acb6fca708e23b7bc3956f4",
+  "yaml_pass": true,
+  "mirror_pin_preserved": true,
+  "steps": [
+    {
+      "name": "Install software OpenGL and Python image dependencies",
+      "bash_pass": true,
+      "compiled_python_sha256": []
+    },
+    {
+      "name": "Install official Godot and Blender after checksum verification",
+      "bash_pass": true,
+      "compiled_python_sha256": [
+        "269f237b01ac86f2b112e4f5325a755c7ee9cef36d603b85fa8d760b19eae1f5"
+      ]
+    },
+    {
+      "name": "Verify and provision Blender's own Python image dependencies",
+      "bash_pass": true,
+      "compiled_python_sha256": [
+        "bf7e5bc1cfe3c59f9b3d3ec1826b44cceb3ed631bfaade29766dc58f0688449b"
+      ]
+    },
+    {
+      "name": "Test material channels, UV overlap, archive recovery and safe output",
+      "bash_pass": true,
+      "compiled_python_sha256": []
+    },
+    {
+      "name": "Audit the exact source diff with real ClassDB and negative fixtures",
+      "bash_pass": true,
+      "compiled_python_sha256": []
+    },
+    {
+      "name": "Verify production vertex-color policy and actual editor post-import",
+      "bash_pass": true,
+      "compiled_python_sha256": []
+    },
+    {
+      "name": "Verify exact source delivery using isolated Git and ZIP fixtures",
+      "bash_pass": true,
+      "compiled_python_sha256": []
+    },
+    {
+      "name": "Test actual Blender cleanup and Cycles high-to-low baking",
+      "bash_pass": true,
+      "compiled_python_sha256": []
+    },
+    {
+      "name": "Reproduce the complete furnished Taberna with neutral review images",
+      "bash_pass": true,
+      "compiled_python_sha256": []
+    },
+    {
+      "name": "Import actual assets, walk real routes and render the candidate shader",
+      "bash_pass": true,
+      "compiled_python_sha256": []
+    },
+    {
+      "name": "Build and verify the complete Fabrica smithy family",
+      "bash_pass": true,
+      "compiled_python_sha256": []
+    },
+    {
+      "name": "Verify all eight review views and exactly nine independent GLB assets",
+      "bash_pass": true,
+      "compiled_python_sha256": [
+        "31c09b47a9275e88cf6be876d5cfd31405b20035bd7d05473f8e01ce4339893d"
+      ]
+    }
+  ],
+  "ci_execution": "NOT_PERFORMED"
+}

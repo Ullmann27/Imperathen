@@ -1,0 +1,200 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna/valdora_taberna_01.blend"
+Fra:1 Mem:49.54M (Peak 49.54M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Foundation
+Fra:1 Mem:49.54M (Peak 49.54M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Mortar_bed
+Fra:1 Mem:49.76M (Peak 49.76M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Wall_plaster
+Fra:1 Mem:49.78M (Peak 49.78M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Door_window_reveals
+Fra:1 Mem:49.85M (Peak 49.85M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Sills
+Fra:1 Mem:49.92M (Peak 49.92M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Weathered_base_masonry
+Fra:1 Mem:50.30M (Peak 50.30M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Offering_bowl
+Fra:1 Mem:50.46M (Peak 50.46M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Lararium_votive_figure
+Fra:1 Mem:50.64M (Peak 50.64M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Open_shutters
+Fra:1 Mem:50.65M (Peak 50.65M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Shutter_braces
+Fra:1 Mem:50.67M (Peak 50.67M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Shutter_hardware
+Fra:1 Mem:50.69M (Peak 50.69M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Wall_plaster.002
+Fra:1 Mem:50.72M (Peak 50.72M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Window_frames
+Fra:1 Mem:50.78M (Peak 50.78M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Sills.002
+Fra:1 Mem:50.75M (Peak 50.78M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Weathered_base_masonry.002
+Fra:1 Mem:50.74M (Peak 50.78M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Lararium_pediment
+Fra:1 Mem:50.79M (Peak 50.79M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Wall_plaster.003
+Fra:1 Mem:50.79M (Peak 50.79M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Lararium_frame
+Fra:1 Mem:50.82M (Peak 50.82M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Lararium_shelf
+Fra:1 Mem:50.83M (Peak 50.83M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Sign_hangers
+Fra:1 Mem:50.84M (Peak 50.84M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Window_frames.001
+Fra:1 Mem:50.92M (Peak 50.92M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Sign_emblem
+Fra:1 Mem:51.01M (Peak 51.01M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Sills.003
+Fra:1 Mem:51.01M (Peak 51.01M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Weathered_base_masonry.003
+Fra:1 Mem:51.15M (Peak 51.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Hanging_sign
+Fra:1 Mem:51.15M (Peak 51.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Porch_tiles
+Fra:1 Mem:51.21M (Peak 51.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Porch_header
+Fra:1 Mem:51.18M (Peak 51.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Wall_plaster.004
+Fra:1 Mem:51.18M (Peak 51.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Post_stone_base
+Fra:1 Mem:51.20M (Peak 51.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Porch_posts
+Fra:1 Mem:51.20M (Peak 51.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Threshold
+Fra:1 Mem:51.20M (Peak 51.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Guest_cup.001
+Fra:1 Mem:51.21M (Peak 51.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Door_window_reveals.002
+Fra:1 Mem:51.31M (Peak 51.31M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Room_dividers
+Fra:1 Mem:51.31M (Peak 51.31M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Red_ochre_fresco_band
+Fra:1 Mem:51.32M (Peak 51.32M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_00
+Fra:1 Mem:51.44M (Peak 51.44M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_00_carving
+Fra:1 Mem:51.64M (Peak 51.64M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Personal_bowl.001
+Fra:1 Mem:51.76M (Peak 51.76M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Bench_00_-1
+Fra:1 Mem:51.78M (Peak 51.78M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Bench_00_1
+Fra:1 Mem:51.80M (Peak 51.80M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_00_dishes
+Fra:1 Mem:51.79M (Peak 51.80M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_00_jug
+Fra:1 Mem:51.88M (Peak 51.88M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Bedside_shelf.001
+Fra:1 Mem:51.94M (Peak 51.94M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Guest_seat.001
+Fra:1 Mem:52.12M (Peak 52.12M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Travel_chest.001
+Fra:1 Mem:52.15M (Peak 52.15M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Bed_woven_blanket.001
+Fra:1 Mem:52.29M (Peak 52.29M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Bed.001
+Fra:1 Mem:52.33M (Peak 52.33M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_00_jug_painted_band
+Fra:1 Mem:52.28M (Peak 52.33M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_00_food
+Fra:1 Mem:52.32M (Peak 52.33M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_00_olives
+Fra:1 Mem:52.41M (Peak 52.41M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Guest_cup
+Fra:1 Mem:52.45M (Peak 52.45M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_votive_bronze
+Fra:1 Mem:52.46M (Peak 52.46M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_01
+Fra:1 Mem:52.69M (Peak 52.69M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_01_carving
+Fra:1 Mem:52.95M (Peak 52.95M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Personal_bowl
+Fra:1 Mem:53.11M (Peak 53.11M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Bedside_shelf
+Fra:1 Mem:53.12M (Peak 53.12M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Guest_seat
+Fra:1 Mem:53.13M (Peak 53.14M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Bench_01_-1
+Fra:1 Mem:53.15M (Peak 53.15M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Travel_chest
+Fra:1 Mem:53.17M (Peak 53.17M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Bench_01_1
+Fra:1 Mem:53.17M (Peak 53.17M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_01_dishes
+Fra:1 Mem:53.23M (Peak 53.23M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Bed_woven_blanket
+Fra:1 Mem:53.28M (Peak 53.28M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_01_jug
+Fra:1 Mem:53.59M (Peak 53.59M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_01_jug_painted_band
+Fra:1 Mem:53.62M (Peak 53.62M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Bed
+Fra:1 Mem:53.66M (Peak 53.66M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_01_food
+Fra:1 Mem:53.71M (Peak 53.71M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Kitchen_water_barrel
+Fra:1 Mem:53.78M (Peak 53.78M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_01_olives
+Fra:1 Mem:53.88M (Peak 53.88M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_02
+Fra:1 Mem:53.93M (Peak 53.93M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_02_carving
+Fra:1 Mem:54.04M (Peak 54.04M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Bench_02_-1
+Fra:1 Mem:54.12M (Peak 54.12M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Bench_02_1
+Fra:1 Mem:54.40M (Peak 54.40M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_02_dishes
+Fra:1 Mem:54.55M (Peak 54.55M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_02_jug
+Fra:1 Mem:54.72M (Peak 54.72M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_02_jug_painted_band
+Fra:1 Mem:54.76M (Peak 54.76M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Stored_bowls
+Fra:1 Mem:54.76M (Peak 54.76M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_02_food
+Fra:1 Mem:54.90M (Peak 54.90M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Table_02_olives
+Fra:1 Mem:54.98M (Peak 54.98M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Counter_panels
+Fra:1 Mem:55.02M (Peak 55.02M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Counter_recessed_insets
+Fra:1 Mem:55.11M (Peak 55.11M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Counter_top
+Fra:1 Mem:55.13M (Peak 55.13M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Counter_footrail
+Fra:1 Mem:55.13M (Peak 55.13M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Wine_service
+Fra:1 Mem:55.19M (Peak 55.19M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Wine_service_painted_band
+Fra:1 Mem:55.38M (Peak 55.38M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Counter_lar
+Fra:1 Mem:55.76M (Peak 55.76M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Service_shelf
+Fra:1 Mem:55.93M (Peak 55.93M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Stored_cups
+Fra:1 Mem:56.37M (Peak 56.37M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Stored_jars_painted_band
+Fra:1 Mem:56.65M (Peak 56.65M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Wine_barrels
+Fra:1 Mem:57.20M (Peak 57.20M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Stored_jars
+Fra:1 Mem:58.19M (Peak 58.19M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Hearth_base
+Fra:1 Mem:58.19M (Peak 58.19M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Hearth_worktop
+Fra:1 Mem:58.19M (Peak 58.19M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Hearth_back
+Fra:1 Mem:58.20M (Peak 58.20M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Hearth_side
+Fra:1 Mem:58.20M (Peak 58.20M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Charcoal_bed
+Fra:1 Mem:58.37M (Peak 58.37M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Cooking_cauldrons
+Fra:1 Mem:58.42M (Peak 58.42M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Preparation_table
+Fra:1 Mem:59.00M (Peak 59.00M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Preparation_table_carving
+Fra:1 Mem:59.00M (Peak 59.00M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Kitchen_pottery
+Fra:1 Mem:58.90M (Peak 59.00M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Kitchen_storage
+Fra:1 Mem:59.02M (Peak 59.02M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Bread_dough
+Fra:1 Mem:59.19M (Peak 59.19M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TAB_Kitchen_pottery_painted_band
+Fra:1 Mem:59.23M (Peak 59.23M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:58.83M (Peak 59.23M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading TAB_tile_orm
+Fra:1 Mem:58.83M (Peak 59.23M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading TAB_stone_orm
+Fra:1 Mem:74.85M (Peak 82.85M) | Time:00:00.03 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading TAB_tile_normal
+Fra:1 Mem:78.85M (Peak 86.86M) | Time:00:00.04 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading TAB_mortar_albedo
+Fra:1 Mem:83.86M (Peak 86.86M) | Time:00:00.04 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading TAB_mortar_normal
+Fra:1 Mem:88.86M (Peak 96.87M) | Time:00:00.04 | Mem:13.00M, Peak:13.00M | Scene, ViewLayer | Updating Images | Loading TAB_mortar_orm
+Fra:1 Mem:81.85M (Peak 96.87M) | Time:00:00.05 | Mem:17.00M, Peak:17.00M | Scene, ViewLayer | Updating Images | Loading TAB_plaster_albedo
+Fra:1 Mem:85.85M (Peak 96.87M) | Time:00:00.05 | Mem:18.00M, Peak:18.00M | Scene, ViewLayer | Updating Images | Loading TAB_plaster_normal
+Fra:1 Mem:89.85M (Peak 96.87M) | Time:00:00.05 | Mem:19.00M, Peak:19.00M | Scene, ViewLayer | Updating Images | Loading TAB_plaster_orm
+Fra:1 Mem:93.85M (Peak 101.86M) | Time:00:00.05 | Mem:23.00M, Peak:23.00M | Scene, ViewLayer | Updating Images | Loading TAB_tile_albedo
+Fra:1 Mem:101.86M (Peak 109.87M) | Time:00:00.06 | Mem:27.00M, Peak:27.00M | Scene, ViewLayer | Updating Images | Loading TAB_oak_albedo
+Fra:1 Mem:101.85M (Peak 109.87M) | Time:00:00.07 | Mem:31.00M, Peak:31.00M | Scene, ViewLayer | Updating Images | Loading TAB_oak_normal
+Fra:1 Mem:113.86M (Peak 121.87M) | Time:00:00.07 | Mem:35.00M, Peak:35.00M | Scene, ViewLayer | Updating Images | Loading TAB_oak_orm
+Fra:1 Mem:109.86M (Peak 121.87M) | Time:00:00.07 | Mem:39.00M, Peak:39.00M | Scene, ViewLayer | Updating Images | Loading TAB_greencloth_orm
+Fra:1 Mem:113.86M (Peak 121.87M) | Time:00:00.08 | Mem:43.00M, Peak:43.00M | Scene, ViewLayer | Updating Images | Loading TAB_endgrain_albedo
+Fra:1 Mem:133.87M (Peak 141.88M) | Time:00:00.09 | Mem:47.00M, Peak:47.00M | Scene, ViewLayer | Updating Images | Loading TAB_greencloth_normal
+Fra:1 Mem:121.85M (Peak 141.88M) | Time:00:00.09 | Mem:55.00M, Peak:55.00M | Scene, ViewLayer | Updating Images | Loading TAB_endgrain_orm
+Fra:1 Mem:129.86M (Peak 141.88M) | Time:00:00.10 | Mem:59.00M, Peak:59.00M | Scene, ViewLayer | Updating Images | Loading TAB_iron_albedo
+Fra:1 Mem:130.86M (Peak 141.88M) | Time:00:00.10 | Mem:63.00M, Peak:63.00M | Scene, ViewLayer | Updating Images | Loading TAB_greencloth_albedo
+Fra:1 Mem:134.86M (Peak 141.88M) | Time:00:00.11 | Mem:64.00M, Peak:64.00M | Scene, ViewLayer | Updating Images | Loading TAB_iron_normal
+Fra:1 Mem:135.86M (Peak 143.87M) | Time:00:00.11 | Mem:68.00M, Peak:68.00M | Scene, ViewLayer | Updating Images | Loading TAB_iron_orm
+Fra:1 Mem:136.86M (Peak 143.87M) | Time:00:00.11 | Mem:69.00M, Peak:69.00M | Scene, ViewLayer | Updating Images | Loading TAB_pigment_albedo
+Fra:1 Mem:137.86M (Peak 143.87M) | Time:00:00.12 | Mem:70.00M, Peak:70.00M | Scene, ViewLayer | Updating Images | Loading TAB_pigment_normal
+Fra:1 Mem:148.87M (Peak 156.88M) | Time:00:00.12 | Mem:74.00M, Peak:74.00M | Scene, ViewLayer | Updating Images | Loading TAB_pigment_orm
+Fra:1 Mem:147.86M (Peak 156.88M) | Time:00:00.12 | Mem:75.00M, Peak:75.00M | Scene, ViewLayer | Updating Images | Loading TAB_clay_albedo
+Fra:1 Mem:148.86M (Peak 156.88M) | Time:00:00.12 | Mem:76.00M, Peak:76.00M | Scene, ViewLayer | Updating Images | Loading TAB_clay_normal
+Fra:1 Mem:141.86M (Peak 156.88M) | Time:00:00.12 | Mem:80.00M, Peak:80.00M | Scene, ViewLayer | Updating Images | Loading TAB_redcloth_orm
+Fra:1 Mem:147.86M (Peak 156.88M) | Time:00:00.12 | Mem:81.00M, Peak:81.00M | Scene, ViewLayer | Updating Images | Loading TAB_clay_orm
+Fra:1 Mem:146.86M (Peak 156.88M) | Time:00:00.12 | Mem:82.00M, Peak:82.00M | Scene, ViewLayer | Updating Images | Loading TAB_cream_albedo
+Fra:1 Mem:147.86M (Peak 156.88M) | Time:00:00.13 | Mem:83.00M, Peak:83.00M | Scene, ViewLayer | Updating Images | Loading TAB_cream_normal
+Fra:1 Mem:148.86M (Peak 156.88M) | Time:00:00.13 | Mem:84.00M, Peak:84.00M | Scene, ViewLayer | Updating Images | Loading TAB_cream_orm
+Fra:1 Mem:149.86M (Peak 156.88M) | Time:00:00.13 | Mem:85.00M, Peak:85.00M | Scene, ViewLayer | Updating Images | Loading TAB_bread_albedo
+Fra:1 Mem:150.86M (Peak 156.88M) | Time:00:00.13 | Mem:86.00M, Peak:86.00M | Scene, ViewLayer | Updating Images | Loading TAB_bread_normal
+Fra:1 Mem:151.86M (Peak 156.88M) | Time:00:00.13 | Mem:87.00M, Peak:87.00M | Scene, ViewLayer | Updating Images | Loading TAB_bread_orm
+Fra:1 Mem:152.86M (Peak 156.88M) | Time:00:00.13 | Mem:88.00M, Peak:88.00M | Scene, ViewLayer | Updating Images | Loading TAB_olive_albedo
+Fra:1 Mem:153.86M (Peak 156.88M) | Time:00:00.14 | Mem:89.00M, Peak:89.00M | Scene, ViewLayer | Updating Images | Loading TAB_olive_normal
+Fra:1 Mem:154.86M (Peak 156.88M) | Time:00:00.14 | Mem:90.00M, Peak:90.00M | Scene, ViewLayer | Updating Images | Loading TAB_olive_orm
+Fra:1 Mem:155.86M (Peak 156.88M) | Time:00:00.14 | Mem:91.00M, Peak:91.00M | Scene, ViewLayer | Updating Images | Loading TAB_bronze_albedo
+Fra:1 Mem:156.86M (Peak 157.87M) | Time:00:00.14 | Mem:92.00M, Peak:92.00M | Scene, ViewLayer | Updating Images | Loading TAB_bronze_normal
+Fra:1 Mem:157.86M (Peak 158.87M) | Time:00:00.14 | Mem:93.00M, Peak:93.00M | Scene, ViewLayer | Updating Images | Loading TAB_bronze_orm
+Fra:1 Mem:160.86M (Peak 167.87M) | Time:00:00.14 | Mem:97.00M, Peak:97.00M | Scene, ViewLayer | Updating Images | Loading TAB_redcloth_normal
+Fra:1 Mem:162.86M (Peak 167.87M) | Time:00:00.14 | Mem:98.00M, Peak:98.00M | Scene, ViewLayer | Updating Images | Loading TAB_brick_albedo
+Fra:1 Mem:163.86M (Peak 167.87M) | Time:00:00.15 | Mem:99.00M, Peak:99.00M | Scene, ViewLayer | Updating Images | Loading TAB_brick_normal
+Fra:1 Mem:164.86M (Peak 167.87M) | Time:00:00.15 | Mem:100.00M, Peak:100.00M | Scene, ViewLayer | Updating Images | Loading TAB_brick_orm
+Fra:1 Mem:165.86M (Peak 167.87M) | Time:00:00.15 | Mem:101.00M, Peak:101.00M | Scene, ViewLayer | Updating Images | Loading TAB_coal_albedo
+Fra:1 Mem:166.86M (Peak 167.87M) | Time:00:00.15 | Mem:102.00M, Peak:102.00M | Scene, ViewLayer | Updating Images | Loading TAB_coal_normal
+Fra:1 Mem:169.86M (Peak 171.87M) | Time:00:00.15 | Mem:103.00M, Peak:103.00M | Scene, ViewLayer | Updating Images | Loading TAB_coal_orm
+Fra:1 Mem:168.86M (Peak 171.87M) | Time:00:00.15 | Mem:104.00M, Peak:104.00M | Scene, ViewLayer | Updating Images | Loading TAB_linen_albedo
+Fra:1 Mem:172.86M (Peak 173.87M) | Time:00:00.15 | Mem:105.00M, Peak:105.00M | Scene, ViewLayer | Updating Images | Loading TAB_linen_normal
+Fra:1 Mem:176.86M (Peak 184.87M) | Time:00:00.16 | Mem:109.00M, Peak:109.00M | Scene, ViewLayer | Updating Images | Loading TAB_redcloth_albedo
+Fra:1 Mem:180.86M (Peak 184.87M) | Time:00:00.16 | Mem:110.00M, Peak:110.00M | Scene, ViewLayer | Updating Images | Loading TAB_linen_orm
+Fra:1 Mem:180.33M (Peak 196.87M) | Time:00:00.18 | Mem:126.00M, Peak:126.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:180.33M (Peak 196.87M) | Time:00:00.18 | Mem:126.00M, Peak:126.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:180.33M (Peak 196.87M) | Time:00:00.18 | Mem:126.00M, Peak:126.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:180.33M (Peak 196.87M) | Time:00:00.18 | Mem:126.00M, Peak:126.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:180.43M (Peak 196.87M) | Time:00:00.18 | Mem:126.01M, Peak:126.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:180.43M (Peak 196.87M) | Time:00:00.18 | Mem:126.01M, Peak:126.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:180.43M (Peak 196.87M) | Time:00:00.18 | Mem:126.01M, Peak:126.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:180.43M (Peak 196.87M) | Time:00:00.18 | Mem:126.01M, Peak:126.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:180.43M (Peak 196.87M) | Time:00:00.18 | Mem:126.01M, Peak:126.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:180.43M (Peak 196.87M) | Time:00:00.18 | Mem:126.01M, Peak:126.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:180.45M (Peak 196.87M) | Time:00:00.18 | Mem:126.04M, Peak:126.04M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:180.45M (Peak 196.87M) | Time:00:00.18 | Mem:126.04M, Peak:126.04M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:180.45M (Peak 196.87M) | Time:00:00.18 | Mem:126.04M, Peak:126.04M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:180.45M (Peak 196.87M) | Time:00:00.18 | Mem:126.04M, Peak:126.04M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:181.33M (Peak 196.87M) | Time:00:00.18 | Mem:126.04M, Peak:126.04M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:185.71M (Peak 196.87M) | Time:00:00.19 | Mem:126.05M, Peak:126.05M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:185.67M (Peak 196.87M) | Time:00:00.19 | Mem:130.38M, Peak:130.38M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:185.67M (Peak 196.87M) | Time:00:00.19 | Mem:130.38M, Peak:130.38M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:185.67M (Peak 196.87M) | Time:00:00.19 | Mem:132.14M, Peak:132.14M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:185.67M (Peak 196.87M) | Time:00:00.19 | Mem:134.05M, Peak:135.82M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:185.67M (Peak 196.87M) | Time:00:00.19 | Mem:134.05M, Peak:135.82M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:187.73M (Peak 196.87M) | Time:00:00.19 | Mem:134.05M, Peak:135.82M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:187.73M (Peak 196.87M) | Time:00:00.19 | Mem:136.11M, Peak:136.11M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:187.73M (Peak 196.87M) | Time:00:00.19 | Mem:136.11M, Peak:136.11M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:187.73M (Peak 196.87M) | Time:00:00.19 | Mem:136.12M, Peak:136.12M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:187.73M (Peak 196.87M) | Time:00:00.19 | Mem:136.12M, Peak:136.12M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:187.73M (Peak 196.87M) | Time:00:00.19 | Mem:136.12M, Peak:136.12M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:187.73M (Peak 196.87M) | Time:00:00.19 | Mem:136.20M, Peak:136.20M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:187.73M (Peak 196.87M) | Time:00:00.19 | Mem:136.20M, Peak:136.20M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:187.73M (Peak 196.87M) | Time:00:00.19 | Mem:136.20M, Peak:136.20M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:187.73M (Peak 196.87M) | Time:00:00.19 | Mem:136.20M, Peak:136.20M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:187.74M (Peak 196.87M) | Time:00:00.19 | Mem:136.12M, Peak:136.20M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:187.74M (Peak 196.87M) | Time:00:00.19 | Mem:136.20M, Peak:136.20M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:187.74M (Peak 196.87M) | Time:00:00.19 | Mem:136.20M, Peak:136.20M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:187.74M (Peak 196.87M) | Time:00:00.19 | Mem:136.20M, Peak:136.20M | Scene, ViewLayer | Sample 0/64
+Fra:1 Mem:235.83M (Peak 235.83M) | Time:00:00.63 | Remaining:00:27.41 | Mem:184.28M, Peak:184.28M | Scene, ViewLayer | Sample 1/64
+Fra:1 Mem:257.20M (Peak 299.92M) | Time:00:25.77 | Mem:184.28M, Peak:184.28M | Scene, ViewLayer | Sample 64/64
+Fra:1 Mem:257.20M (Peak 299.92M) | Time:00:25.77 | Mem:184.28M, Peak:184.28M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna-interior/taberna01_textured_rear_cutaway.png'
+Time: 00:25.93 (Saving: 00:00.15)
+
+TABERNA_INTERIOR_REVIEW_PASS source_unchanged=true
+
+Blender quit

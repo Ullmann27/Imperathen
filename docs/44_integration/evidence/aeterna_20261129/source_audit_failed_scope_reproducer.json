@@ -1,0 +1,54 @@
+{
+  "audit_sha256": "cc92add52bb4d1da5ec03629d959fec37664ef4004ded49d13543795d7737c71",
+  "results": [
+    {
+      "case": "nested_variable_leak",
+      "findings": [
+        {
+          "path": "artifacts/technical_art/source_audit_independent/nested_variable_leak.gd",
+          "line": 5,
+          "code": "UNRESOLVED_RECEIVER",
+          "severity": "unresolved",
+          "message": "Cannot prove receiver for rig_bound"
+        }
+      ],
+      "proofs": []
+    },
+    {
+      "case": "local_alias_leak",
+      "findings": [
+        {
+          "path": "artifacts/technical_art/source_audit_independent/local_alias_leak.gd",
+          "line": 6,
+          "code": "UNRESOLVED_RECEIVER",
+          "severity": "unresolved",
+          "message": "Receiver declaration is ambiguous or outside the current lexical scope"
+        }
+      ],
+      "proofs": [
+        {
+          "path": "artifacts/technical_art/source_audit_independent/local_alias_leak.gd",
+          "line": 3,
+          "kind": "literal_resource",
+          "target": "prototype/scripts/character_core/character_core.gd",
+          "source": "prototype/scripts/character_core/character_core.gd"
+        }
+      ]
+    },
+    {
+      "case": "reverse_outer_field_inside_nested_method",
+      "findings": [],
+      "proofs": [
+        {
+          "path": "artifacts/technical_art/source_audit_independent/reverse_scope_godot/reverse_scope.gd",
+          "line": 5,
+          "kind": "signals",
+          "target": "tree_entered",
+          "source": "engine_api:Node"
+        }
+      ],
+      "godot_returncode": 1,
+      "godot_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSCRIPT ERROR: Parse Error: Identifier \"outer_node\" not declared in the current scope.\n          at: GDScript::reload (res://reverse_scope.gd:5)\nERROR: Failed to load script \"res://reverse_scope.gd\" with error \"Parse error\".\n   at: load (modules/gdscript/gdscript_resource_format.cpp:46)\n"
+    }
+  ]
+}

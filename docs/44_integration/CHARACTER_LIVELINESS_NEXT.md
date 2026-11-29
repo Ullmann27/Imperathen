@@ -1,4 +1,15 @@
 # Nächster Charakterabschnitt – lebendige, kampfbereite Menschen
+
+## Verifizierter Bestand und aktuelle Sperren, 29.11.2026
+
+Das Figurenatelier wurde mit CRC und zehn Dateihashes wiederhergestellt. Die Erwachsenen-Rohquelle enthält 13 Meshes mit Skin, 15 Bones, elf benannte Clips sowie acht Körper- und einen Haarmorph. Die zusätzliche direkte Godot-Ressourcenprüfung besteht 150/150 Checks. Finger-/Twist-Bones und ARKit-Freigabe sind damit nicht vorhanden. Das Brutus-Atelier Revision 1 besitzt dagegen keine Armature, Actions, Shape Keys oder Texturbilder und bleibt eine statische Studie.
+
+Ein zunächst technisch bestandener Blender-Roundtrip wurde nach konkreter Gewichtsprüfung zurückgezogen: Der Exporter entfernt positive Einflüsse bis einschließlich 0,0001 und reduziert standardmäßig mehr als vier. Eine reale Tunika-Influence ist betroffen. `cleanup_imperial_asset.py` erkennt beide Fälle vor Ausgabe; die Originalquelle wird nicht umgewichtet. Der unveränderte Godot-Materialgate meldet zudem zehn tatsächliche Materialbefunde an fünf Materialfamilien. Ressourcenprüfung, Gewichtserhalt und Materialfreigabe dürfen nicht miteinander gleichgesetzt werden. Aktueller Beleg: `tools/art/cleanup_tests/validation_20261129.json`.
+
+Unmittelbare Voraussetzung der weiteren Charakterproduktion ist ein nachgewiesener Weg zum vollständigen Gewichtserhalt zusammen mit vorhandenen PBR-Kanälen. Danach anatomische Finger-/Twist-Erweiterung auf einer kontrollierten Kopie und echte Deformationsaufnahmen; keine automatische Ersetzung des funktionierenden Basisskeletts. Diese Arbeit ist nicht durch neue Kampf-Platzhaltermodule ersetzbar.
+
+## Weiterhin gültiger Produktionsauftrag
+
 Auftrag 29.11.2026, vor Rendering: neutrale A-/T-Pose, vollständige Hände/Zehen im Bild, getrennte 5 Finger, leere Hände, modulare Kleidung/Rüstungen/Waffen, kurze Basiskleidung, Augen separat und neutrale Lider, Mundhöhle/Zähne, De-Lit 5500 K. Maßstab und Identität zwischen Front-/Seiten-/Rückansichten konstant. Keine pauschale Körperlöschung; Twist-Bones und tatsächliche Testdeformationen für Bogen, beidhändige Aktionen und Kleidungstausch.
 Renderqualität ist nicht Rigging-Abnahme. Mixamo/AccuRIG oder alternative Tools nur als kontrollierte Kandidaten; humanoide BoneMap und eigene Retarget-/Deformationstests. Skinned Kleidung nicht als starr an Einzelknochen befestigtes Mesh.
 ## Lebenssimulation und Animation

@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "sources": [
+    {
+      "source": "tools/art/valdora_fabrica01/surface_orientation.py",
+      "sha256": "c5bf6f47cbfbb18eabebc6e9b3a48a1b5aeb35bf1c2e0bc990b1bdbccd189c98",
+      "same_as_r6b_build": true,
+      "same_as_review": true
+    },
+    {
+      "source": "tools/art/valdora_fabrica01/geometry.py",
+      "sha256": "dff4afaec25038fe1120f0572917166615a858b8cb0b272932061f7575859ea6",
+      "same_as_r6b_build": true,
+      "same_as_review": true
+    },
+    {
+      "source": "tools/art/valdora_fabrica01/polish.py",
+      "sha256": "1d837fb59ae78ed62d556b4282acbb701179d82ffbae074e001d137363f2a102",
+      "same_as_r6b_build": true,
+      "same_as_review": true
+    }
+  ]
+}

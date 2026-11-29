@@ -1,0 +1,58 @@
+[
+  {
+    "case": "deleted_binary_base",
+    "unexpected_acceptance": true,
+    "contains_git_binary_patch": true,
+    "base_utf8_and_nul_invalid": true,
+    "zip_member_count": 4,
+    "receipt": {
+      "base_commit": "bea43724475de37a79726b9ba094a377db4ed35b",
+      "head_commit": "e116e9194d852bc10adce425f970d867806fa79a",
+      "head_tree": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+      "source_files": 1,
+      "zip_members": 3,
+      "patch_reconstructed_exact_head_tree": true,
+      "zip_crc_and_bytes_verified": true,
+      "artifacts": [
+        {
+          "name": "IMPERATHEN_AETERNA_e116e9194d85_source.zip",
+          "bytes": 1126,
+          "sha256": "189b67dd2d2947ad3c1f6a9120a2011f47af975dddb596372ccb0e20bc2a4ab3"
+        },
+        {
+          "name": "IMPERATHEN_AETERNA_e116e9194d85.patch",
+          "bytes": 257,
+          "sha256": "a9d238a91f3cabba4aaec6bdf8b9b867b626373c634fa37c30d5048e3eefc33a"
+        }
+      ]
+    }
+  },
+  {
+    "case": "replaced_binary_base",
+    "unexpected_acceptance": true,
+    "contains_git_binary_patch": true,
+    "base_utf8_and_nul_invalid": true,
+    "zip_member_count": 4,
+    "receipt": {
+      "base_commit": "bea43724475de37a79726b9ba094a377db4ed35b",
+      "head_commit": "3d16492cd1d74b50327b61d3abe326fb7e55a08f",
+      "head_tree": "a6bcce4c4e1026ef88205ad3e043c7929750a6f8",
+      "source_files": 1,
+      "zip_members": 4,
+      "patch_reconstructed_exact_head_tree": true,
+      "zip_crc_and_bytes_verified": true,
+      "artifacts": [
+        {
+          "name": "IMPERATHEN_AETERNA_3d16492cd1d7_source.zip",
+          "bytes": 1342,
+          "sha256": "8410d76f40cbe7c5795cbdfef5ca586d6dbe02b25bfc08a5a1ca5fd6b2ababae"
+        },
+        {
+          "name": "IMPERATHEN_AETERNA_3d16492cd1d7.patch",
+          "bytes": 244,
+          "sha256": "81a343737b3779a787fc8c042823e3b11e5ec50bde6ccc32974a66811949b4b7"
+        }
+      ]
+    }
+  }
+]

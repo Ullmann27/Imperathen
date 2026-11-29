@@ -1,0 +1,77 @@
+test_actual_five_weight_truncation_is_reproduced_and_blocked (__main__.CleanupTests.test_actual_five_weight_truncation_is_reproduced_and_blocked) ... INFO Draco mesh compression is available, use library at /home/runner/work/_temp/aeterna-toolchains/blender/blender-4.3.2-linux-x64/4.3/python/lib/python3.11/site-packages/libextern_draco.so
+16:08:11 | INFO: Starting glTF 2.0 export
+16:08:11 | INFO: Extracting primitive: Cube
+16:08:11 | INFO: Primitives created: 1
+16:08:11 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+16:08:11 | INFO: Finished glTF 2.0 export in 0.006337404251098633 s
+ok
+test_actual_small_weight_loss_even_with_all_influences_is_blocked (__main__.CleanupTests.test_actual_small_weight_loss_even_with_all_influences_is_blocked) ... 
+16:08:11 | INFO: Starting glTF 2.0 export
+16:08:11 | INFO: Extracting primitive: Cube
+16:08:11 | INFO: Primitives created: 1
+16:08:11 | INFO: Finished glTF 2.0 export in 0.005538225173950195 s
+ok
+test_authored_custom_normals_keep_the_baked_tangent_basis (__main__.CleanupTests.test_authored_custom_normals_keep_the_baked_tangent_basis) ... ok
+test_authored_grip_and_secondary_marker_required (__main__.CleanupTests.test_authored_grip_and_secondary_marker_required) ... ok
+test_custom_property_pointer_cannot_leak_unselected_geometry (__main__.CleanupTests.test_custom_property_pointer_cannot_leak_unselected_geometry) ... ok
+test_degenerate_faces_removed_only_when_explicit (__main__.CleanupTests.test_degenerate_faces_removed_only_when_explicit) ... ok
+test_duplicate_merge_uses_world_metre_tolerance (__main__.CleanupTests.test_duplicate_merge_uses_world_metre_tolerance) ... ok
+test_four_weights_preserved_and_nonbone_groups_do_not_count (__main__.CleanupTests.test_four_weights_preserved_and_nonbone_groups_do_not_count) ... 
+16:08:11 | INFO: Starting glTF 2.0 export
+16:08:11 | INFO: Extracting primitive: Cube
+16:08:11 | INFO: Primitives created: 1
+16:08:11 | INFO: Finished glTF 2.0 export in 0.0056819915771484375 s
+ok
+test_full_job_preserves_original_and_exports_only_selected_asset (__main__.CleanupTests.test_full_job_preserves_original_and_exports_only_selected_asset) ... 
+Info: Saved "original.blend"
+Warning: Library file, loading empty scene
+Info: Saved "fixture_asset.blend"
+16:08:11 | INFO: Starting glTF 2.0 export
+16:08:11 | INFO: Extracting primitive: Cube.002
+16:08:11 | INFO: Primitives created: 1
+16:08:11 | INFO: Finished glTF 2.0 export in 0.0063190460205078125 s
+ok
+test_ground_pivot_does_not_move_geometry_or_marker (__main__.CleanupTests.test_ground_pivot_does_not_move_geometry_or_marker) ... ok
+test_implicit_mesh_ancestor_cannot_leak_private_body (__main__.CleanupTests.test_implicit_mesh_ancestor_cannot_leak_private_body) ... ok
+test_instanced_collection_cannot_leak_unselected_geometry (__main__.CleanupTests.test_instanced_collection_cannot_leak_unselected_geometry) ... ok
+test_isolated_copy_preserves_rig_rest_weights_and_shapes (__main__.CleanupTests.test_isolated_copy_preserves_rig_rest_weights_and_shapes) ... ok
+test_localization_is_an_explicit_whole_asset_translation (__main__.CleanupTests.test_localization_is_an_explicit_whole_asset_translation) ... ok
+test_lod_keeps_mesh_surface_within_measured_limit (__main__.CleanupTests.test_lod_keeps_mesh_surface_within_measured_limit) ... ok
+test_lod_rejects_surface_loss_above_explicit_tolerance (__main__.CleanupTests.test_lod_rejects_surface_loss_above_explicit_tolerance) ... ok
+test_loose_vertices_and_small_islands_are_preserved_by_default (__main__.CleanupTests.test_loose_vertices_and_small_islands_are_preserved_by_default) ... ok
+test_material_object_pointer_cannot_leak_unselected_geometry (__main__.CleanupTests.test_material_object_pointer_cannot_leak_unselected_geometry) ... ok
+test_missing_selectors_and_invalid_character_policy_fail (__main__.CleanupTests.test_missing_selectors_and_invalid_character_policy_fail) ... ok
+test_morph_and_vertex_weights_survive_and_prohibit_topology (__main__.CleanupTests.test_morph_and_vertex_weights_survive_and_prohibit_topology) ... ok
+test_nonfinite_blender_weight_is_rejected_without_mutation (__main__.CleanupTests.test_nonfinite_blender_weight_is_rejected_without_mutation) ... ok
+test_packed_fileless_image_is_not_destructively_repacked (__main__.CleanupTests.test_packed_fileless_image_is_not_destructively_repacked) ... ok
+test_raw_negative_glb_weight_is_rejected_before_blender_import (__main__.CleanupTests.test_raw_negative_glb_weight_is_rejected_before_blender_import) ... 
+Warning: Library file, loading empty scene
+16:08:12 | INFO: Starting glTF 2.0 export
+16:08:12 | INFO: Extracting primitive: Cube
+16:08:12 | INFO: Primitives created: 1
+16:08:12 | INFO: Finished glTF 2.0 export in 0.004904747009277344 s
+ok
+test_real_glb_preserves_skin_morphs_and_named_animation (__main__.CleanupTests.test_real_glb_preserves_skin_morphs_and_named_animation) ... 
+16:08:12 | INFO: Starting glTF 2.0 export
+16:08:12 | INFO: Extracting primitive: Cube
+16:08:12 | INFO: Primitives created: 1
+16:08:12 | INFO: Finished glTF 2.0 export in 0.008548259735107422 s
+
+16:08:12 | INFO: Data are loaded, start creating Blender stuff
+16:08:12 | INFO: Blender create Mesh node Cube
+16:08:12 | INFO: glTF import finished in 0.00s
+ok
+test_static_transform_bake_preserves_world_and_child (__main__.CleanupTests.test_static_transform_bake_preserves_world_and_child) ... ok
+test_unique_uv_overlap_reuses_shared_baker_gate (__main__.CleanupTests.test_unique_uv_overlap_reuses_shared_baker_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.963s
+
+OK
+IMPERATHEN_CLEANUP_TEST_RESULT {"blender": "4.3.2", "tests": 26, "failures": 0, "errors": 0, "success": true}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/tmp/imperathen-cleanup-test-kx4vc2mw/original.blend"
+Read blend: "/tmp/imperathen-cleanup-test-kx4vc2mw/output/.cleanup-xbzw5iyl/fixture_asset/isolated_source.blend"
+Read blend: "/tmp/imperathen-cleanup-rig-q4vamds2/copy.blend"
+
+Blender quit

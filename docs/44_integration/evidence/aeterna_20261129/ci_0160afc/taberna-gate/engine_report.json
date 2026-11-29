@@ -1,0 +1,279 @@
+{
+	"android_acceptance": "NOT_PERFORMED",
+	"asset": "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna/valdora_taberna_01.glb",
+	"asset_sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+	"checks": 606,
+	"display_server": "headless",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"family": "taberna",
+	"gameplay_attachment": "ISOLATED_FIXTURE_ONLY",
+	"import": {
+		"bounds_position": [
+			-5.65000009536743,
+			-0.340000003576279,
+			-4.71999979019165
+		],
+		"bounds_size": [
+			11.3000001907349,
+			5.30999994277954,
+			10.0699996948242
+		],
+		"collision_bodies": 116,
+		"effective_material_variants": 18,
+		"meshes": 116,
+		"source_materials": 18,
+		"surfaces": 146,
+		"triangles": 75818
+	},
+	"passed": true,
+	"rendering_method": "gl_compatibility",
+	"required_vertex_colors": [],
+	"routes": [
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						0.000473373249405995,
+						0.0681012868881226,
+						0.167321115732193
+					],
+					"goal": [
+						0.0,
+						0.100000001490116,
+						0.200000002980232
+					],
+					"grounded_samples": 228,
+					"reached": true,
+					"remaining_planar_m": 0.0326823145151138,
+					"start": [
+						0.0,
+						0.000363274477422237,
+						5.5
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "front_entry"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						-2.94999718666077,
+						0.0657718554139137,
+						-1.83298861980438
+					],
+					"goal": [
+						-2.95000004768372,
+						0.100000001490116,
+						-1.79999995231628
+					],
+					"grounded_samples": 76,
+					"reached": true,
+					"remaining_planar_m": 0.0329886674880981,
+					"start": [
+						-2.95000004768372,
+						0.0678020790219307,
+						-0.150000005960464
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "kitchen_entry"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						0.124071337282658,
+						0.0675485879182816,
+						-1.83747506141663
+					],
+					"goal": [
+						0.119999997317791,
+						0.100000001490116,
+						-1.79999995231628
+					],
+					"grounded_samples": 77,
+					"reached": true,
+					"remaining_planar_m": 0.0376956164836884,
+					"start": [
+						-0.0599999986588955,
+						0.0673554688692093,
+						-0.150000005960464
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "guest_a_entry"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						3.34973216056824,
+						0.0673661082983017,
+						-0.747739315032959
+					],
+					"goal": [
+						3.31500005722046,
+						0.100000001490116,
+						-0.75
+					],
+					"grounded_samples": 114,
+					"reached": true,
+					"remaining_planar_m": 0.0348055996000767,
+					"start": [
+						1.03730154037476,
+						0.0683975666761398,
+						-0.548706650733948
+					]
+				},
+				{
+					"end": [
+						3.43184089660645,
+						0.065666101872921,
+						-1.83890783786774
+					],
+					"goal": [
+						3.4300000667572,
+						0.100000001490116,
+						-1.79999995231628
+					],
+					"grounded_samples": 52,
+					"reached": true,
+					"remaining_planar_m": 0.0389514081180096,
+					"start": [
+						3.34973216056824,
+						0.0673661082983017,
+						-0.747739315032959
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "guest_b_entry"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						-3.67500329017639,
+						0.0688658952713013,
+						-3.66376209259033
+					],
+					"goal": [
+						-3.67499995231628,
+						0.100000001490116,
+						-3.70000004768372
+					],
+					"grounded_samples": 67,
+					"reached": true,
+					"remaining_planar_m": 0.0362379550933838,
+					"start": [
+						-3.67499995231628,
+						0.000363274477422237,
+						-5.09999990463257
+					]
+				},
+				{
+					"end": [
+						-3.2763204574585,
+						0.0663661062717438,
+						-3.70171785354614
+					],
+					"goal": [
+						-3.29999995231628,
+						0.100000001490116,
+						-3.70000004768372
+					],
+					"grounded_samples": 24,
+					"reached": true,
+					"remaining_planar_m": 0.0237417202442884,
+					"start": [
+						-3.67500329017639,
+						0.0688658952713013,
+						-3.66376209259033
+					]
+				},
+				{
+					"end": [
+						-3.30100774765015,
+						0.0668660849332809,
+						-1.81427943706512
+					],
+					"goal": [
+						-3.29999995231628,
+						0.100000001490116,
+						-1.85000002384186
+					],
+					"grounded_samples": 85,
+					"reached": true,
+					"remaining_planar_m": 0.035734798759222,
+					"start": [
+						-3.2763204574585,
+						0.0663661062717438,
+						-3.70171785354614
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "rear_kitchen_entry"
+		}
+	],
+	"shader": {
+		"engine_render": "NOT_PERFORMED",
+		"gpu_compilation": "NOT_PERFORMED_HEADLESS_DUMMY",
+		"note": "Loading a Shader resource in headless mode does not prove Compatibility or Mobile GPU compilation.",
+		"resource_loaded": true
+	},
+	"vertex_color_import": {
+		"color_space": "linear_glTF_COLOR_0",
+		"colored_surfaces": 0,
+		"copied_materials": 0,
+		"errors": [],
+		"mutated": false,
+		"passed": true,
+		"repaired_surfaces": 0
+	},
+	"visual_acceptance": "NOT_PERFORMED",
+	"wall_control": {
+		"actual_speed": 0.0,
+		"displacement_m": 0.479578018188477,
+		"position": [
+			-5.72042179107666,
+			0.00083967432146892,
+			0.0
+		],
+		"start": [
+			-6.19999980926514,
+			0.200000002980232,
+			0.0
+		]
+	}
+}

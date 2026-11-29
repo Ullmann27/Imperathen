@@ -1,4 +1,7 @@
 # Render-Mastertemplate – IMPERATHEN
+
+Die zehn konkreten eigenständigen Produktionsprompts stehen in [PRIORITY_ASSET_PROMPTS.md](PRIORITY_ASSET_PROMPTS.md) und als identischer maschinenlesbarer Auftrag in `tools/art/priority_asset_prompts.json`. Die angeführten IDs sind geplante Produktionsobjekte, keine erzeugten Assets. Tatsächliche Blender-Kontrollrender werden über die Gebäudegeneratoren mit 50-mm-Kamera, f/11 und ca. 5500 K erzeugt und getrennt von Godot-/Android-Gates protokolliert. Ein Cutaway muss zusätzlich verdeckte Funktionsräume nachweisbar zeigen; bei Taberna wurde deshalb eine rückseitige Innenansicht ergänzt. Blender-Render bleiben visuelle Belege des Modells, keine GPU-/Mobile-Abnahme.
+
 Eingaben pro Auftrag: ASSET_ID, Objekt/Gebäude/Charakter, Funktion, Maße in Metern, Sozialstatus, Epoche/Region, Varianten, nötige bewegliche Teile. Nicht feststehende Angaben als Designentscheidungen dokumentieren.
 
 Create an original photorealistic 3D production reference for IMPERATHEN, 58 BC, late Roman Republic, northern Italy near Aquileia. Premium historical open-world material quality, no copied assets. Complete object in frame, 50 mm perspective, f/11-equivalent sharpness, neutral studio background, soft diffuse daylight around 5500 K. No cinematic grading, hard shadows, baked lighting, plastic or toy-like appearance.

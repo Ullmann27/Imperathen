@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 from PIL import Image
-from prepare_pbr import blend_seams, normal_map, parser, prepare, digest
+from prepare_pbr import blend_seams, normal_map, parser, prepare, digest, pack_orm
 
 
 class MaterialTests(unittest.TestCase):
@@ -92,6 +92,53 @@ class MaterialTests(unittest.TestCase):
     def test_reject_conflicting_inference(self):
         with self.assertRaises(ValueError): self.run_prepare("--height",str(self.albedo),"--infer-relief")
         self.assertFalse(self.output.exists())
+
+    def test_preserve_authored_normal_instead_of_flattening(self):
+        path = self.root / "authored_normal.png"
+        Image.new("RGB", (128, 128), (128, 204, 230)).save(path)
+        report = self.run_prepare("--normal-map", str(path), "--seam-width", "0")
+        normal = np.asarray(Image.open(self.output / "normal.png"))
+        self.assertGreater(int(normal[40, 40, 1]), 200)
+        self.assertEqual(report["normal_source"], "supplied_normal_map")
+        self.assertEqual(report["input_sha256"]["normal"], digest(path))
+
+    def test_directx_normal_green_is_converted_once(self):
+        path = self.root / "directx_normal.png"
+        Image.new("RGB", (128, 128), (128, 51, 230)).save(path)
+        self.run_prepare("--normal-map", str(path), "--normal-convention", "directx")
+        normal = np.asarray(Image.open(self.output / "normal.png"))
+        self.assertGreater(int(normal[40, 40, 1]), 200)
+
+    def test_reject_conflicting_normal_inputs(self):
+        with self.assertRaises(ValueError):
+            self.run_prepare("--normal-map", str(self.albedo), "--infer-relief")
+        self.assertFalse(self.output.exists())
+
+    def test_reject_invalid_normal_and_dimension(self):
+        path = self.root / "invalid_normal.png"
+        Image.new("RGB", (128, 128), (128, 128, 128)).save(path)
+        with self.assertRaises(ValueError):
+            self.run_prepare("--normal-map", str(path))
+        Image.new("RGB", (256, 256), (128, 128, 255)).save(path)
+        with self.assertRaises(ValueError):
+            self.run_prepare("--normal-map", str(path))
+        self.assertFalse(self.output.exists())
+
+    def test_orm_rejects_nonfinite_or_incompatible_maps(self):
+        a = np.ones((4, 4), dtype=np.float32)
+        with self.assertRaises(ValueError): pack_orm(a, a * np.nan, a)
+        with self.assertRaises(ValueError): pack_orm(a, a * 2, a)
+        with self.assertRaises(ValueError): pack_orm(a, a[:2], a)
+
+    def test_ao_never_multiplies_albedo(self):
+        self.run_prepare("--seam-width", "0")
+        before = np.asarray(Image.open(self.output / "albedo.png")).copy()
+        self.output = self.root / "with_ao"
+        self.args[self.args.index("--output") + 1] = str(self.output)
+        ao = self.root / "dark_ao.png"
+        Image.new("L", (128, 128), 10).save(ao)
+        self.run_prepare("--ao", str(ao), "--seam-width", "0")
+        np.testing.assert_array_equal(before, np.asarray(Image.open(self.output / "albedo.png")))
 
 
 if __name__ == "__main__": unittest.main()

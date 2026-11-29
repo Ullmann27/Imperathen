@@ -1,0 +1,71 @@
+{
+	"android_acceptance": "NOT_PERFORMED",
+	"asset": "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/fabrica/reusable_assets/fabrica01_iron_file.glb",
+	"asset_sha256": "a6c218f28a808f424ab81caa2216c829455b4d9ab91e886069e6869fcbfb83cc",
+	"character_routes": "NOT_APPLICABLE_GENERIC_IMPORT_GATE",
+	"checks": 21,
+	"display_server": "headless",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"family": "generic",
+	"gameplay_attachment": "ISOLATED_FIXTURE_ONLY",
+	"import": {
+		"bounds_position": [
+			-0.0199999995529652,
+			-0.129999995231628,
+			-0.0199999995529652
+		],
+		"bounds_size": [
+			0.0399999991059303,
+			0.46000000834465,
+			0.0399999991059303
+		],
+		"collision_bodies": 1,
+		"effective_material_variants": 2,
+		"meshes": 1,
+		"source_materials": 2,
+		"surfaces": 2,
+		"triangles": 836
+	},
+	"passed": true,
+	"rendering_method": "gl_compatibility",
+	"required_vertex_colors": [],
+	"roof_rays": {
+		"errors": [],
+		"passed": true,
+		"probes": [],
+		"scope": "Authored rays through actual one-sided imported collision; not complete roof coverage"
+	},
+	"shader": {
+		"engine_render": "NOT_PERFORMED",
+		"gpu_compilation": "NOT_PERFORMED_HEADLESS_DUMMY",
+		"note": "Loading a Shader resource in headless mode does not prove Compatibility or Mobile GPU compilation.",
+		"resource_loaded": true
+	},
+	"surface_orientation": {
+		"errors": [],
+		"meshes": [],
+		"passed": true,
+		"scope": "Declared mesh winding and authored exterior direction; not complete geometric or visual acceptance"
+	},
+	"vertex_color_import": {
+		"color_space": "linear_glTF_COLOR_0",
+		"colored_surfaces": 0,
+		"copied_materials": 0,
+		"errors": [],
+		"mutated": false,
+		"passed": true,
+		"repaired_surfaces": 0
+	},
+	"visual_acceptance": "NOT_PERFORMED"
+}

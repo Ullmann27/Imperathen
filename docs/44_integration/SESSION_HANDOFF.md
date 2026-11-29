@@ -1,0 +1,102 @@
+# IMPERATHEN – aktueller Session-Handoff
+
+Stand: 29.11.2026. **Der vollständige Produktions-CI auf `e1c08d2` ist bestanden.** Taberna und die aktuelle Fabrica-Variante wurden tatsächlich in Godot importiert, kollisionsgeprüft und sichtbar gerendert; alle neun Fabrica-Einzelexporte bestanden eigene Importprüfungen. Die konkrete Fehlerfamilie aus Dachorientierung, fehlender Dachunterseite und überbelichteter Prüfbühne ist geschlossen. Historische, vollständige Material-/AAA-, Gameplay-, LOD- und Android-Abnahme bleiben offen.
+
+## 1. Gemeinsame Quelle und Arbeitsraum
+
+| Bezug | Tatsächlicher Stand |
+| --- | --- |
+| Repository | [Ullmann27/Imperathen](https://github.com/Ullmann27/Imperathen) |
+| Ausgangsbasis dieses Produktionsabschnitts | PR #219, `f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01`; enthält PR-218-Grundlage `fec7bcbdb46213b1b0ab4b9e6e10edb353891441` |
+| Entwicklungsbranch | `feature/aeterna-production-foundation-20261129` |
+| Entwurfs-PR | [#221](https://github.com/Ullmann27/Imperathen/pull/221), gegen den bestehenden Asset-Branch; kein Main-Merge |
+| Tatsächlich geprüfter Produktionsquellstand | `e1c08d2a16bcf77ae231193a09488c766e02d26d` |
+| Vollständig bestandener CI-Lauf | [46282150368](https://github.com/Ullmann27/Imperathen/actions/runs/46282150368) |
+| CI-Archiv | 219 Originalmitglieder, 140.825.581 Byte, SHA-256 `0423192f39308ad5747ffd0e48839df0b1c0683fcafa2c7343bfa281096692e9`; CRC und sichere Mitgliedpfade geprüft |
+| Arbeitskopie | `/mnt/data/imperathen_workspace/aeterna_20261129/` |
+| Aktuelle Originalartefakte | `artifacts/ci_46282150368/` |
+| Dauerhafte Textbelege im Repository | `docs/44_integration/evidence/aeterna_20261129/ci_e1c08d2/` |
+
+Die abschließenden Dokumentationsänderungen tragen diese Ergebnisse nach; sie verändern keine Generatoren oder getesteten Binärdateien. [CI-Nachweis](evidence/aeterna_20261129/ci_e1c08d2/ci_run_summary.json). Der [unabhängige QA-Review](evidence/aeterna_20261129/ci_e1c08d2/independent_qa_review.json) prüfte tatsächliche Binärdateien, Berichtszuordnungen und Pixel ohne Quellenänderung. Zwei früher inventarisierte separate Fixbranches für Jugend-Bodenkontakt und Marktbestände sind weiterhin nicht als integriert ausgewiesen; Herkunft und Umfang stehen im [Produktionsbericht](AETERNA_PRODUCTION_20261129.md).
+
+## 2. Aktuelle Hashes und tatsächliche Engine-Ergebnisse
+
+| Lieferobjekt | Primärer SHA-256 | Tatsächliche aktuelle Prüfungen |
+| --- | --- | --- |
+| Taberna 01, Haupt-GLB | `7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376` | 608 Import-/Physikchecks und 310 sichtbare Renderchecks bestanden |
+| Fabrica 01, Haupt-GLB | `2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3` | 558 Import-/Physikchecks und 251 sichtbare Renderchecks bestanden |
+| Fabrica 01, editierbare Blenderdatei | `a67d8fe67c26d8c75939ad6bce459399a736376627810816f3c417f0c47b57a8` | Tatsächliche CI-Datei, SHA- und Größenvergleich nach Drive-Rückdownload bestanden |
+| Fabrica 01, Enginevertrag | `6c5e8b3a4a4e3768f555739a00098882baf8202138ff62f3d341d30c04a5d96e` | Auf genau den aktuellen GLB angewendet |
+| Acht Werkzeuge und Doppelblasebalg | Neun eigene Hashes im [Register](ASSET_ACCEPTANCE_20261129.json) | 9/9 eigene Imports bestanden; zusammen 206 Checks, davon 50 am Blasebalg; keine individuellen sichtbaren Engine-Render |
+
+Taberna enthält unverändert 75.818 Dreiecke, 116 Meshes, 146 Surfaces, 18 Materialien und 54 eingebettete Bilder. Fabrica enthält 67.267 Dreiecke, 82 Meshes, 113 Surfaces und 24 Materialien. Ihre 29 Authoringprüfungen, zehn tatsächlichen Artefaktprüfungen und neun Blender-Oberflächenregressionen bestanden im aktuellen CI. Acht neutrale CPU-Cycles-Bilder wurden tatsächlich gerendert: 1100 × 820, 48 Samples, 5500 K, 50 mm, f/11. [Fabrica-Buildbericht](evidence/aeterna_20261129/ci_e1c08d2/fabrica/build_report.json).
+
+Der Fabrica-Enginegate prüft alle sechs CharacterCore-Wege mit zehn Abschnitten, reale Wandkollision, sieben Dachgruppen ohne gerichtete Kantenkonflikte, drei einseitige Kontakte an den Hauptdachbrettern, einen Kontakt an der Haubenunterseite und den freien Rauchweg. Die Wandbewegung stoppte bei 0,314369142 m Verschiebung und tatsächlicher Geschwindigkeit 0 m/s. Die Kapsel ist 1,78 m hoch bei 0,29 m Radius; Möbel und Stationen bleiben kollidierbar. [Vollständiger Enginebericht](evidence/aeterna_20261129/ci_e1c08d2/fabrica-gate/engine_report.json).
+
+## 3. Sichtbarer Engine-Render und geschlossene konkrete Befunde
+
+Beide Gebäude wurden mit Godot 4.7.2 unter `gl_compatibility`, X11 und **Software-llvmpipe** tatsächlich gerendert. Das ist keine Android-Hardware- oder Leistungsabnahme. Der Basis-Shader trägt SHA-256 `8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346`.
+
+Fabrica bleibt auf allen 113 Surfaces bei `CULL_BACK`; die Dachkorrektur verwendet keine doppelseitige Kaschierung. Taberna erhält auf 146 Surfaces ihre tatsächliche doppelseitige Importkonvention über die gesondert gehashte Shaderableitung `e9fd39c15953fbf57c6b8d5719eaf8cfd7e31b99dcb3fe5f563d51ac74f7f6b9`. Die Materialkonventionen werden nicht gleichgesetzt. [Taberna-Renderbericht](evidence/aeterna_20261129/ci_e1c08d2/taberna-gate/render_report.json), [Fabrica-Renderbericht](evidence/aeterna_20261129/ci_e1c08d2/fabrica-gate/render_report.json).
+
+Die neutrale Prüfbühne verwendet Belichtung 0,30. Materialalbedo, Lichtenergien, Renderer und die Clippinggrenzen 0,01 beziehungsweise 0,001 blieben unverändert. Beide Gebäudeaußenbilder und die Fabrica-Dachinnenansicht enthalten **null geclippte beziehungsweise nahezu weiße Pixel**. Der zusätzliche tatsächliche Kontrollrender bei 1,0 bleibt als nicht freigegebene Diagnose samt ursprünglichem Clipping erhalten. Der Farb-an/Farb-aus-Vergleich zeigt die Wirkung der 21 tatsächlichen Farb-Surfaces nach fünf reparierten Importflags; Fabrica-Pixeldifferenz 0,00248868312757209.
+
+Der Lead-Integrator sah die tatsächlichen Außen-, Dachinnen-, Cutaway- und Detailbilder. Die zuvor fehlenden äußeren Dachflächen sind vorhanden, die reale Holzunterseite ist sichtbar, und die konkreten Clippingbefunde sind geschlossen. **Gate19 bleibt offen:** zu starke regelmäßige Holzmaserung, sichtbare Boden-/Ziegelwiederholung und schematische Kanten-/Materialdetails benötigen weitere Veredelung. [Gesonderter tatsächlicher Bildreview](evidence/aeterna_20261129/ci_e1c08d2/visual_review.json).
+
+## 4. Dauerhafte Lieferung und vollständiger Rückdownload
+
+| Inhalt | Download | SHA-256 |
+| --- | --- | --- |
+| Fabrica-Familie, 129 Original-CI-Mitglieder plus Manifest | [Vollständiges Paket, 85.260.267 Byte](https://drive.google.com/file/d/1Yg_t9DOu-YDZ2bP3UJFWV70Rops1mwO4/view) | `5a74cd9056e30e329c1ac936e31d617830c000bc1db0271dfa1f34bd400d7d31` |
+| Taberna-Familie, 55.117.372 Byte | [Vollständiges Paket](https://drive.google.com/file/d/13szSmqcvl4A4l0-KQp1RS9X6z6D0zLgI/view) | `9b619e8f8d50c6680a4332c86566711ebbb516bcd5e072ee8be9f71c4f5bd2cc` |
+| Weitere Original-CI-Prüfbelege, 334.555 Byte | [Belegpaket](https://drive.google.com/file/d/1MWWd1zAerfq4Zc9-gu_PDDc-jBTZ5bSs/view) | `71b0e086f3294e16b55844583467f63be1585e7c9dbecbefa3bbabdbe6dd7faa` |
+| Aktueller Fabrica-Haupt-GLB | [Einzeldatei](https://drive.google.com/file/d/14PWr65y6KquuTHdzrdxEz76kgz9K0qJs/view) | `2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3` |
+| Aktuelle Fabrica-Blenderdatei | [Einzeldatei](https://drive.google.com/file/d/10iyZgydL9Dloo7IQCu2lmw2pDUMunSZC/view) | `a67d8fe67c26d8c75939ad6bce459399a736376627810816f3c417f0c47b57a8` |
+
+Alle drei Pakete sowie beide Fabrica-Einzeldateien wurden nach Upload **vollständig erneut gelesen und anhand Größe und SHA-256 bestätigt**. [Readback-Beleg](evidence/aeterna_20261129/ci_e1c08d2/drive_readback.json). Die unveränderte [einzelne Taberna-GLB](https://drive.google.com/file/d/1GST736z1Cq8qULcxQSBGsyXXQEcACEgv/view) bleibt ebenfalls verfügbar.
+
+Das [Abnahmeregister](ASSET_ACCEPTANCE_20261129.md) enthält unverändert **elf stabile Asset-IDs und 220 getrennte Gate-Einträge: 91 pass, 34 partial, 75 open und 20 n_a**. Kein Asset hat eine Gesamtfreigabe. Historische Exportvarianten sind ausdrücklich als solche erhalten; sie erzeugen keine zusätzlichen Produktionseinheiten.
+
+## 5. Ursachenbehebung und erhaltene Fehlergeschichte
+
+Die falsche Fabrica-Dachorientierung entstand bereits vor dem Export: Der Akkumulator erzeugt je Face getrennte Vertices mit definierter Außenrichtung. Die frühere pauschale BMesh-Normalenneuberechnung behandelte Facetten als offene Einzelinseln und kehrte sie um. Normale und Dreiecksorientierung stimmten danach miteinander überein, waren jedoch gemeinsam falsch ausgerichtet. Ein reiner Normalen-/Kreuzprodukttest genügte deshalb nicht.
+
+`surface_orientation.py` verwendet jetzt einen exakten Koordinaten-Adjazenzgraphen ausschließlich zur Analyse. Nur eindeutig geschlossene Komponenten erhalten eine über konsistente Kanten und signiertes Volumen belegte Außenrichtung. Offene Schalen, UV-Nähte und mehrdeutige Kontakte bleiben erhalten; es gibt keine globale Verschweißung. Echte geschlossene 26-mm-Holzbretter ergänzen die zuvor fehlende Dachunterseite bei freier Rauchöffnung. Der unabhängige Blender-Gegenversuch korrigierte am alten Sparrenmesh 609 gerichtete Kantenwidersprüche auf null, bei erhaltenen Vertices, Faces, UV-Ecken, Farben und Markern. [Quellen- und Prüfgeschichte](../../tools/art/valdora_fabrica01/HANDOFF.md).
+
+| Historische Variante | Status und Abgrenzung |
+| --- | --- |
+| Lokal r5b `c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5` | **withdrawn_visual_roof_defect**; 548 frühere Enginechecks bleiben historische Beobachtungen, damaliges Gate16 offen |
+| CI0160 `3b84a1b61fee7a4f2a9e5f9d9867ca2faac334ec3b721b435efd59aeb2e587e2` | **withdrawn_visual_roof_defect**; damalige Render-Funktionsprüfungen bestanden, tatsächliche Dach-Sichtprüfung fehlgeschlagen |
+| Lokal r6b `6f8b924a9814571f87da5fa6a3c71729fdd5d5a49083256c8685eb9a00282b0f` | Eigener 558-Checks-Headless-Nachweis; damaliger sichtbarer Render offen. Durch aktuelle CI-Variante ersetzt, kein rückwirkend übertragenes Render-PASS |
+| Älterer CI-r3 `d9ebed498987e6121a88fc0d87fd6be67e001bfdbb09ecd8263d5d321085f62d` | Historischer Export; keine Belegübertragung auf heutige Dateien |
+
+C7 und CI3b84 teilen alle 63.302 orientierten Position-Dreiecke. Fehlerbilder und semantischer Vergleich bleiben erhalten; die alte Dachprobe wird vom neuen Test tatsächlich abgewiesen. Der lokale r6b-Lauf ist weiterhin in seinem eigenen [historischen Paket](https://drive.google.com/file/d/1JvblhX15qZ8KQQW0ULnW69fFxu15Puq5/view) mit eigenem Readback-Beleg gesichert.
+
+Der spätere CI-Lauf auf `16b861e585cfbf58fa4e74da0ebf6637a2ac49cd` scheiterte am neu hinzugefügten Taberna-Belichtungsgate: 307 Prüfungen, genau ein Fehler, Clipping 0,0641087962962963 bei Grenze 0,01. Seine nachfolgenden Fabrica-Prüfungen liefen nicht. Das vollständige [CI16-Fehlerpaket](https://drive.google.com/file/d/1ZDtZ0bfg86hM-dqCakTW4u8UkZBIn385/view), [Receipt](evidence/aeterna_20261129/ci_16b861_failed/receipt.json) und fehlerhafte Originalbilder bleiben erhalten. Der aktuelle erfolgreiche Lauf hat die Belichtung ursächlich korrigiert; keine Grenze wurde gelockert und kein fehlgeschlagener Test gelöscht.
+
+## 6. Weitere vorhandene Produktionsgrundlagen
+
+| Modul | Tatsächlich gesicherter Umfang und Grenze |
+| --- | --- |
+| Backup-Rekonstruktion | `restore_meshy_backup.py`; 29 Recovery-Regressionen, reales Archiv aus 25 Teilen mit SHA-256/CRC und 34 einzeln geprüften GLBs; Fremdprojekt und privater Junge ausgeschlossen |
+| Cleanup | `cleanup_imperial_asset.py`; aktueller CI bestätigt 26 Blender-Regressionen; Original-/ID-Isolation, Pivots, LOD und Blockierung nachgewiesenen Gewichtsverlusts |
+| PBR/Baking | `tools/art/asset_materials/`; 27 Python- und acht echte Cycles-Regressionen im aktuellen CI; deklarierte opake Metall-/Roughness-Materialgrenze |
+| Build-/Recovery-Schutz | Aktueller CI: 33 kombinierte Regressionen, darunter die 29 Recovery-Fälle |
+| Quell-ZIP/Patch | `package_source_delta.py`; acht echte Git-/ZIP-Regressionen; beide Commitseiten auf Text geprüft, separater Index schützt den normalen Git-Index |
+| Produktions-Farbimport | Gemeinsamer produktiver Adapter plus opt-in `EditorScenePostImport`; 56 Prüfungen einschließlich echtem erzwungenem Editor-Reimport |
+| Native Review-Proben | 24 echte Positiv-/Negativprüfungen zu Außenrichtung, Kanten, Cullingkonvention und Clipping |
+| Statischer Quellaudit | 41 Dateien, 0 Fehler, 314 ausdrücklich ungelöste Verweise im aktuellen CI; kein Compilerersatz und keine Freigabe dieser Verweise |
+| Zehn Prioritätsfamilien | Vollständige [Renderprompts](PRIORITY_ASSET_PROMPTS.md) und `priority_asset_prompts.json`; keine Behauptung erzeugter Figuren aus diesen Prompts |
+| Inventur und Atelierquellen | Drive-/Meshy-/Higgsfield-Bestände mit Herkunfts- und Hashbelegen im [Produktionsbericht](AETERNA_PRODUCTION_20261129.md); Brutus bleibt eine statische Studie ohne nachgewiesenes Produktionsrig |
+
+Der Erwachsenen-Cleanup-Kandidat bleibt wegen des tatsächlich nachgewiesenen Verlusts eines positiven Tunika-Boneeinflusses zurückgezogen. Der neue Cleanup blockiert diesen Export. Originalkörper und Rohmodelle bleiben unverändert; Ressourcen- oder Rohimportprüfungen sind keine vollständige Charakter-/Rig-/Deformationsfreigabe.
+
+## 7. Architektur und nächste zulässige Arbeit
+
+WorldModel, CharacterCore, EquipmentComponent, CombatActions, MeleeCore, CombatFormula und RenderProfile behalten ihre Zuständigkeiten. Kein neues Autoload, keine zweite Save-Autorität und keine Ersetzung bestehender Weltgebäude. `GltfVertexColors.apply_to_scene(scene: Node) -> Dictionary` bleibt der gemeinsame Produktionsadapter; er validiert vor Mutation und schützt gemeinsame Originalmaterialien. Die opt-in Reimportprüfung nutzt tatsächliche Engine-Ereignisse ohne Cachelöschung.
+
+Die acht Werkzeuge verwenden `SOCKET_RIGHT_HAND`, `SOCKET_HIP` und `Handle_Grip`. Der Blasebalg hat `Handle_Grip`/`Secondary_Grip` und vier tatsächliche Animationskanäle zu je 49 Keys. Die Marker autorisieren weder Besitztransaktionen noch NPC-Reservierungen oder Kampfschaden. Generische Kollisionen bestätigen keinen Waffen-Sweep.
+
+Der nächste konkrete Assetabschnitt ist die gezielte Materialveredelung der beobachteten Holz-, Boden-, Ziegel- und Kantendetails auf einer neuen isolierten Kopie. Ein geänderter Export benötigt erneut eigene technische und sichtbare Prüfungen. Parallel offene Freigaben: historische Eignung für 58 v. Chr., LODs, mobile Kollisionskosten, echte Welt-/Smart-Object-Anbindung, vollständige Charakterdeformation und Android-Geräteabnahme. Für diesen Abschluss werden keine neuen Produktionsmodule eröffnet.
+
+Der Lead-Integrator sichert den abschließenden Dokumentationscommit sowie den mit dem vorhandenen Paketer geprüften Quellen-Delta. Kein Main-Merge. Aus diesem Abschnitt folgen keine behaupteten Adreno-/Mali-, Temperatur-, FPS-, Energie-, Installations- oder Signaturmessungen und keine als final ausgegebene neue APK. Externe Prozessabbrüche mit 137 beziehungsweise Signal9 bleiben mit ungesicherter Ursache dokumentiert. Private Charakteroriginale, Fremdprojekte, Zugangsdaten und Signierschlüssel bleiben außerhalb des öffentlichen Repositorys.

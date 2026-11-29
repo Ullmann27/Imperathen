@@ -1,0 +1,76 @@
+{
+  "observed_ci_failures": [
+    "Serialized post-import material preserves linear COLOR_0: ColoredSingle",
+    "Serialized post-import material preserves linear COLOR_0: ColoredSecond",
+    "Editor actually invoked production EditorScenePostImport",
+    "Serialized production policy receipt reports valid transaction",
+    "Runtime import policy agrees with editor-imported result"
+  ],
+  "local_unmodified_runner": {
+    "passed": false,
+    "checks": 48,
+    "report": "before/summary.json"
+  },
+  "native_plugin_probe": {
+    "exit_code": 0,
+    "log": "editor_plugin_reimport.log",
+    "native_event": "res://fixtures/vertex_color_fixture.glb",
+    "serialized_policy_receipt": {
+      "passed": true,
+      "colored_surfaces": 2,
+      "repaired_surfaces": 2
+    },
+    "prototype_probe_not_full_runner": true
+  },
+  "local_full_runner_attempts": [
+    {
+      "name": "initial_import",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/engine_qa/vertex_reimport_diagnostic/after_native/project",
+        "--editor",
+        "--import"
+      ],
+      "exit_code": -9,
+      "passed": false,
+      "elapsed_seconds": 2.132,
+      "log": "initial_import.log",
+      "warnings": []
+    },
+    {
+      "name": "initial_import",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/engine_qa/vertex_reimport_diagnostic/after_native_serial/project",
+        "--editor",
+        "--import"
+      ],
+      "exit_code": -9,
+      "passed": false,
+      "elapsed_seconds": 2.523,
+      "log": "initial_import.log",
+      "warnings": []
+    }
+  ],
+  "full_changed_runner": "NOT_COMPLETED_INITIAL_EDITOR_EXTERNALLY_KILLED",
+  "next_required_gate": "Complete six-process runner in CI; then actual asset/Compatibility render stages",
+  "sources_sha256": {
+    "prototype/scripts/tests/vertex_color_reimport_plugin.gd": "077c1a288754ad061422520b51d8190c43049b4eaf258ecd91133c0e618f778e",
+    "prototype/scripts/tests/gltf_vertex_colors_test.gd": "776469f2d755f4f13091abec0b656a7a2cc904ca6676ddbc380c4387f9512587",
+    "tools/art/valdora_taberna01/run_vertex_color_gate.py": "3530c1d5deb4b27aedf9bc35fabe551601cb48410f92c1c177740c69299e5e93",
+    ".github/workflows/aeterna-asset-production-gates.yml": "c0ecc23a2e56adff0dedaf208ce1d07be906f0d8da5da93535df139dc583b447",
+    "tools/art/valdora_taberna01/VERTEX_COLOR_IMPORT.md": "1389788eeba4148673510dd6874ebb64a72fb45a21b724a96396146b2aa72865"
+  },
+  "syntax": {
+    "workflow_yaml": "PASS",
+    "workflow_bash": "PASS",
+    "python_ast_and_compile": "PASS"
+  },
+  "cache_files_deleted_or_edited": false,
+  "timestamp_wait_or_forgery": false,
+  "exact_original_ci_timestamps": "NOT_ARCHIVED"
+}

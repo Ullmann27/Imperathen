@@ -1,0 +1,16 @@
+test_actual_roof_triangles_face_the_authored_exterior (__main__.ArtifactTests.test_actual_roof_triangles_face_the_authored_exterior) ... ok
+test_all_eight_tools_have_canonical_independent_grips (__main__.ArtifactTests.test_all_eight_tools_have_canonical_independent_grips) ... ok
+test_all_saved_checksums_match_actual_bytes (__main__.ArtifactTests.test_all_saved_checksums_match_actual_bytes) ... ok
+test_bellows_glb_contains_real_changing_rotation_and_morph_channels (__main__.ArtifactTests.test_bellows_glb_contains_real_changing_rotation_and_morph_channels) ... ok
+test_build_authoring_checks_really_record_deformation_and_source_safety (__main__.ArtifactTests.test_build_authoring_checks_really_record_deformation_and_source_safety) ... ok
+test_complete_glb_has_embedded_channels_and_real_geometry (__main__.ArtifactTests.test_complete_glb_has_embedded_channels_and_real_geometry) ... ok
+test_contract_uses_exact_export_counts_and_six_furnished_routes (__main__.ArtifactTests.test_contract_uses_exact_export_counts_and_six_furnished_routes) ... ok
+test_original_provenance_is_explicit (__main__.ArtifactTests.test_original_provenance_is_explicit) ... ok
+test_polish_uses_actual_varying_color0_and_correct_workbench_fibers (__main__.ArtifactTests.test_polish_uses_actual_varying_color0_and_correct_workbench_fibers) ... ok
+test_recorded_renders_are_real_neutral_pngs (__main__.ArtifactTests.test_recorded_renders_are_real_neutral_pngs) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.287s
+
+OK
+{"suite": "fabrica01_actual_artifacts", "tests": 10, "failures": 0, "errors": 0}

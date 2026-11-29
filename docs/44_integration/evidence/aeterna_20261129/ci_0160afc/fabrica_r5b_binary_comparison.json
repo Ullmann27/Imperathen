@@ -1,0 +1,345 @@
+{
+  "local_sha256": "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
+  "ci_sha256": "3b84a1b61fee7a4f2a9e5f9d9867ca2faac334ec3b721b435efd59aeb2e587e2",
+  "json_equal": true,
+  "json_bytes_equal": true,
+  "bin_lengths": [
+    23571296,
+    23571296
+  ],
+  "changed_binary_bytes": 112508,
+  "changed_buffer_views": [
+    {
+      "buffer_view": 8,
+      "changed_bytes": 295,
+      "uses": [
+        {
+          "mesh": "fabrica01_working_floor_Mesh",
+          "primitive": 0,
+          "attribute": "POSITION"
+        }
+      ],
+      "max_absolute_float_difference": 8.48799991607666
+    },
+    {
+      "buffer_view": 9,
+      "changed_bytes": 144,
+      "uses": [
+        {
+          "mesh": "fabrica01_working_floor_Mesh",
+          "primitive": 0,
+          "attribute": "NORMAL"
+        }
+      ],
+      "max_absolute_float_difference": 1.0
+    },
+    {
+      "buffer_view": 10,
+      "changed_bytes": 267,
+      "uses": [
+        {
+          "mesh": "fabrica01_working_floor_Mesh",
+          "primitive": 0,
+          "attribute": "TEXCOORD_0"
+        }
+      ],
+      "max_absolute_float_difference": 5.305000066757202
+    },
+    {
+      "buffer_view": 11,
+      "changed_bytes": 99,
+      "uses": [
+        {
+          "mesh": "fabrica01_working_floor_Mesh",
+          "primitive": 0,
+          "attribute": "TANGENT"
+        }
+      ],
+      "max_absolute_float_difference": 2.0
+    },
+    {
+      "buffer_view": 13,
+      "changed_bytes": 119,
+      "uses": [],
+      "max_absolute_float_difference": 1.9285748465855663e-39
+    },
+    {
+      "buffer_view": 17,
+      "changed_bytes": 28424,
+      "uses": [
+        {
+          "mesh": "fabrica01_working_floor_Mesh",
+          "primitive": 1,
+          "attribute": "POSITION"
+        }
+      ],
+      "max_absolute_float_difference": 8.249717712402344
+    },
+    {
+      "buffer_view": 18,
+      "changed_bytes": 23970,
+      "uses": [
+        {
+          "mesh": "fabrica01_working_floor_Mesh",
+          "primitive": 1,
+          "attribute": "NORMAL"
+        }
+      ],
+      "max_absolute_float_difference": 2.0
+    },
+    {
+      "buffer_view": 19,
+      "changed_bytes": 19485,
+      "uses": [
+        {
+          "mesh": "fabrica01_working_floor_Mesh",
+          "primitive": 1,
+          "attribute": "TEXCOORD_0"
+        }
+      ],
+      "max_absolute_float_difference": 7.346275329589844
+    },
+    {
+      "buffer_view": 20,
+      "changed_bytes": 13757,
+      "uses": [
+        {
+          "mesh": "fabrica01_working_floor_Mesh",
+          "primitive": 1,
+          "attribute": "TANGENT"
+        }
+      ],
+      "max_absolute_float_difference": 2.0
+    },
+    {
+      "buffer_view": 21,
+      "changed_bytes": 8956,
+      "uses": [
+        {
+          "mesh": "fabrica01_working_floor_Mesh",
+          "primitive": 1,
+          "attribute": "COLOR_0"
+        }
+      ],
+      "max_absolute_float_difference": 0.20115947723388672
+    },
+    {
+      "buffer_view": 22,
+      "changed_bytes": 13462,
+      "uses": [],
+      "max_absolute_float_difference": 8.124647418921867e-16
+    },
+    {
+      "buffer_view": 203,
+      "changed_bytes": 4,
+      "uses": [
+        {
+          "mesh": "fabrica01_tiled_roof_Mesh",
+          "primitive": 0,
+          "attribute": "TANGENT"
+        }
+      ],
+      "max_absolute_float_difference": 0.00010001659393310547
+    },
+    {
+      "buffer_view": 263,
+      "changed_bytes": 360,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 2,
+          "attribute": "POSITION"
+        }
+      ],
+      "max_absolute_float_difference": 1.0799999237060547
+    },
+    {
+      "buffer_view": 264,
+      "changed_bytes": 129,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 2,
+          "attribute": "NORMAL"
+        }
+      ],
+      "max_absolute_float_difference": 2.0
+    },
+    {
+      "buffer_view": 265,
+      "changed_bytes": 273,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 2,
+          "attribute": "TEXCOORD_0"
+        }
+      ],
+      "max_absolute_float_difference": 5.699999809265137
+    },
+    {
+      "buffer_view": 266,
+      "changed_bytes": 129,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 2,
+          "attribute": "TANGENT"
+        }
+      ],
+      "max_absolute_float_difference": 2.0
+    },
+    {
+      "buffer_view": 267,
+      "changed_bytes": 414,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 2,
+          "attribute": "COLOR_0"
+        }
+      ],
+      "max_absolute_float_difference": 0.15077608823776245
+    },
+    {
+      "buffer_view": 268,
+      "changed_bytes": 162,
+      "uses": [],
+      "max_absolute_float_difference": 1.9285748465855663e-39
+    },
+    {
+      "buffer_view": 269,
+      "changed_bytes": 346,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 3,
+          "attribute": "POSITION"
+        }
+      ],
+      "max_absolute_float_difference": 1.5549998879432678
+    },
+    {
+      "buffer_view": 270,
+      "changed_bytes": 287,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 3,
+          "attribute": "NORMAL"
+        }
+      ],
+      "max_absolute_float_difference": 1.9959639310836792
+    },
+    {
+      "buffer_view": 271,
+      "changed_bytes": 276,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 3,
+          "attribute": "TEXCOORD_0"
+        }
+      ],
+      "max_absolute_float_difference": 2.337499976158142
+    },
+    {
+      "buffer_view": 272,
+      "changed_bytes": 104,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 3,
+          "attribute": "TANGENT"
+        }
+      ],
+      "max_absolute_float_difference": 2.0
+    },
+    {
+      "buffer_view": 273,
+      "changed_bytes": 346,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 3,
+          "attribute": "COLOR_0"
+        }
+      ],
+      "max_absolute_float_difference": 0.20261651277542114
+    },
+    {
+      "buffer_view": 274,
+      "changed_bytes": 158,
+      "uses": [],
+      "max_absolute_float_difference": 1.377553461846833e-39
+    },
+    {
+      "buffer_view": 278,
+      "changed_bytes": 132,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 4,
+          "attribute": "POSITION"
+        }
+      ],
+      "max_absolute_float_difference": 0.4759998321533203
+    },
+    {
+      "buffer_view": 279,
+      "changed_bytes": 24,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 4,
+          "attribute": "NORMAL"
+        }
+      ],
+      "max_absolute_float_difference": 2.0
+    },
+    {
+      "buffer_view": 280,
+      "changed_bytes": 90,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 4,
+          "attribute": "TEXCOORD_0"
+        }
+      ],
+      "max_absolute_float_difference": 6.335702180862427
+    },
+    {
+      "buffer_view": 281,
+      "changed_bytes": 24,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 4,
+          "attribute": "TANGENT"
+        }
+      ],
+      "max_absolute_float_difference": 2.0
+    },
+    {
+      "buffer_view": 282,
+      "changed_bytes": 216,
+      "uses": [
+        {
+          "mesh": "fabrica01_hearth_and_hood_Mesh",
+          "primitive": 4,
+          "attribute": "COLOR_0"
+        }
+      ],
+      "max_absolute_float_difference": 0.15538066625595093
+    },
+    {
+      "buffer_view": 283,
+      "changed_bytes": 56,
+      "uses": [],
+      "max_absolute_float_difference": 1.1020427694774664e-39
+    }
+  ],
+  "acceptance_transfer": false,
+  "scope": "CI render applies to CI SHA only; explicit independent CI checks completed."
+}

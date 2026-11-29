@@ -73,6 +73,37 @@ def normal_map(height: np.ndarray, relief: float) -> np.ndarray:
     return v * 0.5 + 0.5
 
 
+def read_normal_map(path: Path, convention: str = "opengl") -> np.ndarray:
+    """Read an authored tangent normal as data, without an sRGB conversion."""
+    with Image.open(path) as im:
+        w, h = im.size
+        if w != h or w not in (128, 256, 512, 1024, 2048):
+            raise ValueError(f"{path.name}: expected square 128–2048 power-of-two image")
+        if im.mode not in ("RGB", "RGBA"):
+            raise ValueError(f"{path.name}: tangent normals require RGB or opaque RGBA")
+        if "A" in im.getbands() and im.getchannel("A").getextrema() != (255, 255):
+            raise ValueError(f"{path.name}: transparency is not supported")
+        vector = np.asarray(im.convert("RGB"), dtype=np.float32) / 127.5 - 1.0
+    if convention not in ("opengl", "directx"):
+        raise ValueError("normal convention must be opengl or directx")
+    if convention == "directx":
+        vector[:, :, 1] *= -1.0
+    length = np.linalg.norm(vector, axis=2, keepdims=True)
+    if np.any(length < .9) or np.any(length > 1.1) or np.any(vector[:, :, 2] < -.02):
+        raise ValueError(f"{path.name}: invalid tangent-space unit vectors")
+    return vector / length
+
+
+def pack_orm(ao: np.ndarray, roughness: np.ndarray, metallic: np.ndarray) -> np.ndarray:
+    """Pack already linear scalar maps without modifying albedo or baking AO twice."""
+    maps = (ao, roughness, metallic)
+    if ao.ndim != 2 or any(a.shape != ao.shape for a in maps):
+        raise ValueError("ORM maps require matching two-dimensional shapes")
+    if any(not np.all(np.isfinite(a)) or np.any(a < 0) or np.any(a > 1) for a in maps):
+        raise ValueError("ORM channels must contain finite values in [0,1]")
+    return np.stack(maps, axis=2)
+
+
 def write_png(path: Path, a: np.ndarray) -> None:
     if not np.all(np.isfinite(a)):
         raise ValueError("nonfinite texture values")
@@ -97,7 +128,12 @@ def prepare(args: argparse.Namespace) -> dict:
         raise ValueError("height and infer-relief are mutually exclusive")
     if args.roughness_map and args.infer_roughness:
         raise ValueError("roughness-map and infer-roughness are mutually exclusive")
-    paths = {"albedo": args.albedo, "height": args.height, "ao": args.ao, "roughness": args.roughness_map, "metallic": args.metallic_map}
+    supplied_normal = getattr(args, "normal_map", None)
+    normal_convention = getattr(args, "normal_convention", "opengl")
+    if supplied_normal and (args.height or args.infer_relief):
+        raise ValueError("normal-map cannot be combined with height or infer-relief")
+    paths = {"albedo": args.albedo, "height": args.height, "normal": supplied_normal,
+             "ao": args.ao, "roughness": args.roughness_map, "metallic": args.metallic_map}
     input_hashes = {k: digest(v) for k, v in paths.items() if v is not None}
     raw = read_map(args.albedo, True)
     shape = raw.shape[:2]
@@ -117,9 +153,20 @@ def prepare(args: argparse.Namespace) -> dict:
     if args.infer_roughness:
         # Explicit heuristic, not a measured physical roughness map.
         r = np.clip(rough + .25 * (.5 - luma), .05, 1.0)
-    orm = np.stack((data(args.ao, 1.0), r, data(args.metallic_map, metal)), axis=2)
+    orm = pack_orm(data(args.ao, 1.0), r, data(args.metallic_map, metal))
+    if supplied_normal:
+        vector = read_normal_map(supplied_normal, normal_convention)
+        if vector.shape[:2] != shape:
+            raise ValueError("normal-map dimensions differ from albedo")
+        vector = blend_seams(vector, args.seam_width)
+        lengths = np.linalg.norm(vector, axis=2, keepdims=True)
+        if np.any(lengths < 1e-6):
+            raise ValueError("opposed seam normals cannot be averaged safely")
+        normal = vector / lengths * .5 + .5
+    else:
+        normal = normal_map(height, relief)
     srgb = np.where(albedo <= .0031308, albedo * 12.92, 1.055 * albedo ** (1 / 2.4) - .055)
-    maps = {"albedo": srgb, "normal": normal_map(height, relief), "orm": orm}
+    maps = {"albedo": srgb, "normal": normal, "orm": orm}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix=".pbr-", dir=args.output.parent))
     try:
@@ -132,7 +179,8 @@ def prepare(args: argparse.Namespace) -> dict:
             raise RuntimeError("An input changed during processing")
         report = {"version": 1, "source": args.source, "license": args.license, "input_sha256": input_hashes,
                   "resolution": list(shape), "seam_width": args.seam_width, "relief": relief,
-                  "normal_source": "height_map" if args.height else "albedo_luma_heuristic" if args.infer_relief else "flat",
+                  "normal_source": "supplied_normal_map" if supplied_normal else "height_map" if args.height else "albedo_luma_heuristic" if args.infer_relief else "flat",
+                  "normal_input_convention": normal_convention if supplied_normal else None,
                   "roughness_source": "map" if args.roughness_map else "albedo_heuristic" if args.infer_roughness else "constant",
                   "roughness_default": rough, "metallic_source": "map" if args.metallic_map else "constant", "metallic_default": metal,
                   "ao_source": "map" if args.ao else "neutral_white_not_baked", "orm_channels": ["AO", "roughness", "metallic"],
@@ -156,8 +204,9 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--source", required=True)
     p.add_argument("--license", required=True)
-    for name in ("height", "ao", "roughness-map", "metallic-map"):
+    for name in ("height", "ao", "roughness-map", "metallic-map", "normal-map"):
         p.add_argument(f"--{name}", type=Path)
+    p.add_argument("--normal-convention", choices=("opengl", "directx"), default="opengl")
     p.add_argument("--roughness", type=float, default=.78)
     p.add_argument("--metallic", type=float, default=0.0)
     p.add_argument("--relief", type=float, default=.003)

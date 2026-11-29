@@ -1,0 +1,46 @@
+{
+  "reviewer_role": "technical_art_agent",
+  "source_commit_before_fix": "16b861e585cfbf58fa4e74da0ebf6637a2ac49cd",
+  "reviewed_render_script_sha256": "76640deca25fbbc9cc06db025763169a78ffa602ac545a2a9af2ca42494dc74d",
+  "new_source_findings": [],
+  "confirmed": {
+    "clipped_pixels_any_rgb": 44312,
+    "clipped_red": 44312,
+    "clipped_green": 5173,
+    "clipped_blue": 0,
+    "near_white_pixels": 0,
+    "tab_tile_albedo_rgb_ranges": [
+      [
+        107,
+        198
+      ],
+      [
+        59,
+        116
+      ],
+      [
+        38,
+        75
+      ]
+    ],
+    "all_base_color_factors": 1,
+    "pbr_channels_separated": true,
+    "source_materials_unchanged": true,
+    "light_energies_unchanged": true,
+    "clipping_thresholds_unchanged": true,
+    "exposure_restored_before_followup_images": true
+  },
+  "simplified_diffuse_model": {
+    "exposure_1_srgb_sum": 1.5098839,
+    "exposure_0_30_srgb_sum": 0.9592298,
+    "limitation": "Analytical reference only; no proof of actual BRDF or rendered pixels."
+  },
+  "primary_source_commit": "ed1daf0bf001b61586d9930840f2f1394092c079",
+  "primary_sources": [
+    "https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/gles3/shaders/scene.glsl",
+    "https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/gles3/rasterizer_scene_gles3.cpp",
+    "https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/gles3/shaders/tonemap_inc.glsl"
+  ],
+  "actual_new_ci_render": "PENDING",
+  "actual_new_visual_review": "PENDING"
+}

@@ -126,20 +126,21 @@ wall_y("05_Right",5.2,-4.03,4.03,[(-2.2,-1.15,1.23,2.28),(2.2,3.2,1.38,2.22)])
 wall_x("06_Partitions",1.24,-5.02,5.02,[(-3.5,-2.40,.08,2.19),(-.62,.50,.08,2.19),(2.78,3.85,.08,2.19)])
 for x in (-1.71,1.69):box("06_Partitions","Room_dividers","plaster",(x,2.71,1.58),(.22,2.59,3.0))
 # Stone lower courses on exterior walls only, with clearance at doors.
+# The bottom course reaches foundation Z=0; no 81 mm floating black slit.
 for col,y,intervals in [("02_Front",-4.385,[(-5.3,-.82),(.82,5.3)]),("03_Back",4.385,[(-5.3,-4.24),(-3.11,5.3)])]:
  for a,b in intervals:
   for j in range(3):
    start=a
    while start<b-.06:
     w=min(random.uniform(.23,.48),b-start)
-    box(col,"Weathered_base_masonry","stone",(start+w/2,y,.16+j*.17),(w-.013,.09,.158))
+    box(col,"Weathered_base_masonry","stone",(start+w/2,y,.16+j*.17-(.0405 if j==0 else 0)),(w-.013,.09,.239 if j==0 else .158))
     start+=w
 for col,x in [("04_Left",-5.385),("05_Right",5.385)]:
  for j in range(3):
   start=-4.03
   while start<3.98:
    w=min(random.uniform(.24,.48),4.03-start)
-   box(col,"Weathered_base_masonry","stone",(x,start+w/2,.16+j*.17),(.09,w-.012,.158));start+=w
+   box(col,"Weathered_base_masonry","stone",(x,start+w/2,.16+j*.17-(.0405 if j==0 else 0)),(.09,w-.012,.239 if j==0 else .158));start+=w
 # Pigment bands on interior walls; bounded away from door openings.
 for x0,x1 in [(-5.0,-3.54),(-2.36,-.66),(.54,2.74),(3.89,5.0)]:
  for z in (.69,2.65):
@@ -377,6 +378,18 @@ for (col,label),g in groups.items():
  pivot=Vector(((mn.x+mx.x)/2,(mn.y+mx.y)/2,mn.z))
  for v in me.vertices:v.co-=pivot
  ob.location=pivot;ob["assembly"]=label;ob["building_id"]="valdora_taberna_01";me.update()
+ # Preserve furniture-to-content offsets while resting feet on the actual
+ # highest authored paving elevation (0.0685 m instead of floating at 0.08 m).
+ if col in {"08_Dining","09_Counter","10_Kitchen","11_Guest_A","12_Guest_B"}:
+  ob.location.z-=.0115
+  ob["floor_contact_revision"]="paving_contact_v1"
+ # Actual CharacterCore capsule traversal found that the historical placement
+ # blocked the back kitchen door although the structural-only rays were clear.
+ # Move the entire hearth, cookware and charcoal together, keeping local pivots,
+ # UVs and assembly identity intact and a walkable corridor behind the hearth.
+ if col=="10_Kitchen" and label in {"Hearth_base","Hearth_worktop","Hearth_back","Hearth_side","Charcoal_bed","Cooking_cauldrons","Cauldron_handles"}:
+  ob.location.y-=.65
+  ob["placement_revision"]="rear_kitchen_access_v1"
 # Camera and light rig.
 world=bpy.data.worlds.new("Taberna warm daylight");world.use_nodes=True;world.node_tree.nodes["Background"].inputs[0].default_value=(.35,.42,.50,1);world.node_tree.nodes["Background"].inputs[1].default_value=.32;s.world=world
 def camera(name,at,target,lens=45,ortho=None):
@@ -396,14 +409,12 @@ light("LGT_Sun","SUN",(-6,-8,10),2.3,(1,.84,.66),(0,0,0))
 light("LGT_Sky_fill","POINT",(2,-7,7),1100,(.72,.83,1),radius=2)
 light("LGT_Hall_fill","POINT",(0,-1.5,2.75),140,(1,.82,.59),radius=1.2)
 light("LGT_Kitchen_fill","POINT",(-3.5,3.0,2.65),105,(1,.66,.37),radius=.6)
-s.render.engine="BLENDER_EEVEE";s.render.resolution_x=960;s.render.resolution_y=720;s.render.resolution_percentage=100
-s.render.image_settings.media_type="IMAGE";s.render.image_settings.file_format="PNG"
-s.view_settings.view_transform="AgX"
-target=artifacts.file(name="taberna01_exterior_blockout.png",media_type="image/png");s.render.filepath=str(target.path);bpy.ops.render.render(write_still=True);target.publish()
+# Rendering is owned by the version-checked reproduction wrapper.
+render_stage(s, "blockout")
 stats={}
 for c in collections.values():
  objs=[o for o in c.objects if o.type=="MESH"]
  for o in objs:o.data.calc_loop_triangles()
  stats[c.name]={"assemblies":len(objs),"triangles":sum(len(o.data.loop_triangles) for o in objs)}
 textblock=bpy.data.texts.new("IMPERATHEN_TABERNA01_SOURCE.py");textblock.write(SOURCE);textblock.use_fake_user=True
-result={"building_id":"valdora_taberna_01","floor_plan_m":[10.7,8.7],"entry_clear_width_m":1.56,"room_doors_clear_width_m":[1.10,1.12,1.07],"static_assemblies":sum(v["assemblies"] for v in stats.values()),"triangles":sum(v["triangles"] for v in stats.values()),"collections":stats,"rooms":["dining","counter","kitchen","guest_a","guest_b"],"materials":len(mats),"texture_status":"flat material blockout; texture phase separate","runtime_acceptance":"NOT_PERFORMED"}
+result={"building_id":"valdora_taberna_01","floor_plan_m":[10.7,8.7],"entry_clear_width_m":1.56,"room_doors_clear_width_m":[1.10,1.12,1.07],"static_assemblies":sum(v["assemblies"] for v in stats.values()),"triangles":sum(v["triangles"] for v in stats.values()),"collections":stats,"rooms":["dining","counter","kitchen","guest_a","guest_b"],"materials":len(mats),"texture_status":"flat material blockout; texture phase separate","runtime_acceptance":"NOT_PERFORMED","layout_adjustments":[{"id":"rear_kitchen_access_v1","affected":"complete hearth assembly","blender_translation_m":[0,-.65,0],"reason":"real CharacterCore capsule route blocked by original hearth"},{"id":"foundation_contact_v1","affected":"lowest exterior masonry course","reason":"extend existing stones to Z=0 to close observed 81 mm gap"},{"id":"paving_contact_v1","affected":"complete indoor furniture groups and contents","blender_translation_m":[0,0,-.0115],"reason":"rest authored furniture on the highest actual paving surface"}]}

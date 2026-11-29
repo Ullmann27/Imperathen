@@ -1,0 +1,51 @@
+{
+	"adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+	"android_acceptance": "NOT_PERFORMED",
+	"asset": "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/valid_baked/bake_fixture_01.glb",
+	"asset_sha256": "d4fbadced3faf68ecac29a3bbd18aab4b68b114b8458c5b4c50870622c05d1ff",
+	"checks": 13,
+	"display_server": "X11",
+	"dry_image_metrics": {
+		"height": 720,
+		"luminance_variance": 0.00536107774755457,
+		"mean_luminance": 0.409931501179996,
+		"samples": 43200,
+		"width": 960
+	},
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"engine_render": "PASS",
+	"failures": [],
+	"images": [
+		{
+			"path": "compatibility_dry.png",
+			"sha256": "59e5de09d8a9c1ed94fdb94e3ea0904dc5c796758845087d1f32d06c0ad01156"
+		},
+		{
+			"path": "compatibility_wet_dirt.png",
+			"sha256": "3f8e46ec8c875257f5bdfd26466722b8a85e454e25f63ddd31554894bf31af77"
+		}
+	],
+	"mean_absolute_pixel_difference": 0.0198059791817947,
+	"passed": true,
+	"rendering_method": "gl_compatibility",
+	"shader_sha256": "bde489cc6672df306e0fc4817aec482dd955fbb47ad1ec4a9f7e8871040e0f56",
+	"surfaces_assigned_candidate": 1,
+	"visual_quality_acceptance": "NOT_PERFORMED",
+	"wet_image_metrics": {
+		"height": 720,
+		"luminance_variance": 0.00115858114397291,
+		"mean_luminance": 0.411059240123343,
+		"samples": 43200,
+		"width": 960
+	}
+}

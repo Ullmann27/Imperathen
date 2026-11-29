@@ -1,0 +1,165 @@
+test_disjoint_projection_is_rejected_without_output (__main__.BakeRegression.test_disjoint_projection_is_rejected_without_output) ... Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/miss.blend"
+Fra:1 Mem:11.73M (Peak 12.37M) | Time:498880:08:12.58 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | Low
+Fra:1 Mem:11.74M (Peak 12.37M) | Time:498880:08:12.58 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:11.88M (Peak 12.37M) | Time:498880:08:12.58 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:11.87M (Peak 12.37M) | Time:498880:08:12.58 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_coverage
+Fra:1 Mem:12.68M (Peak 13.66M) | Time:498880:08:12.60 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.74M (Peak 13.66M) | Time:498880:08:12.60 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.74M (Peak 13.66M) | Time:498880:08:12.60 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_coverage
+ok
+test_invalid_atlas_is_rejected_without_bake (__main__.BakeRegression.test_invalid_atlas_is_rejected_without_bake) ... ok
+test_morph_target_is_never_flattened (__main__.BakeRegression.test_morph_target_is_never_flattened) ... ok
+test_object_linked_materials_use_effective_surface (__main__.BakeRegression.test_object_linked_materials_use_effective_surface) ... Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/invalid_uv.blend"
+Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/morph.blend"
+Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/object_slots.blend"
+Fra:1 Mem:11.81M (Peak 14.53M) | Time:498880:08:12.73 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | Low
+Fra:1 Mem:11.81M (Peak 14.53M) | Time:498880:08:12.73 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:11.95M (Peak 14.53M) | Time:498880:08:12.73 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:11.95M (Peak 14.53M) | Time:498880:08:12.73 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_coverage
+Fra:1 Mem:12.75M (Peak 14.53M) | Time:498880:08:12.75 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.82M (Peak 14.53M) | Time:498880:08:12.75 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.81M (Peak 14.53M) | Time:498880:08:12.75 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_coverage
+Fra:1 Mem:12.75M (Peak 14.60M) | Time:498880:08:12.77 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.82M (Peak 14.60M) | Time:498880:08:12.77 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.81M (Peak 14.60M) | Time:498880:08:12.77 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_albedo
+Fra:1 Mem:12.65M (Peak 14.60M) | Time:498880:08:12.78 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.73M (Peak 14.60M) | Time:498880:08:12.78 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.73M (Peak 14.60M) | Time:498880:08:12.78 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_normal
+Fra:1 Mem:12.65M (Peak 14.60M) | Time:498880:08:12.79 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.73M (Peak 14.60M) | Time:498880:08:12.79 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.73M (Peak 14.60M) | Time:498880:08:12.79 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_ao
+Fra:1 Mem:12.75M (Peak 14.60M) | Time:498880:08:12.82 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.82M (Peak 14.60M) | Time:498880:08:12.82 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.81M (Peak 14.60M) | Time:498880:08:12.82 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_roughness
+Fra:1 Mem:12.75M (Peak 14.60M) | Time:498880:08:12.83 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.82M (Peak 14.60M) | Time:498880:08:12.83 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.81M (Peak 14.60M) | Time:498880:08:12.83 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_metallic
+Info: Saved "miss.blend"
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Saved "invalid_uv.blend"
+Info: Saved "morph.blend"
+Info: Saved "object_slots.blend"
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Warning: Library file, loading empty scene
+Info: Saved "bake_fixture_01.blend"
+INFO Draco mesh compression is available, use library at /home/runner/work/_temp/aeterna-toolchains/blender/blender-4.3.2-linux-x64/4.3/python/lib/python3.11/site-packages/libextern_draco.so
+16:08:12 | INFO: Starting glTF 2.0 export
+16:08:12 | INFO: Extracting primitive: LowMesh.003
+16:08:12 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:08:12 | INFO: Primitives created: 1
+16:08:12 | INFO: Finished glTF 2.0 export in 0.00833439826965332 s
+ok
+test_real_projection_pbr_export_and_source_preservation (__main__.BakeRegression.test_real_projection_pbr_export_and_source_preservation) ... Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/.bake-1y4gwnv2/bake_fixture_01.blend"
+Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/valid.blend"
+Fra:1 Mem:11.74M (Peak 14.60M) | Time:498880:08:12.93 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | Low
+Fra:1 Mem:11.74M (Peak 14.60M) | Time:498880:08:12.93 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:11.88M (Peak 14.60M) | Time:498880:08:12.93 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:11.87M (Peak 14.60M) | Time:498880:08:12.93 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_coverage
+Fra:1 Mem:12.68M (Peak 14.60M) | Time:498880:08:12.95 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:12.95 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:12.95 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_coverage
+Fra:1 Mem:12.68M (Peak 14.60M) | Time:498880:08:12.97 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:12.97 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:12.97 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_albedo
+Fra:1 Mem:12.57M (Peak 14.60M) | Time:498880:08:12.98 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.66M (Peak 14.60M) | Time:498880:08:12.98 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.65M (Peak 14.60M) | Time:498880:08:12.98 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_normal
+Fra:1 Mem:12.57M (Peak 14.60M) | Time:498880:08:12.99 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.66M (Peak 14.60M) | Time:498880:08:12.99 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.65M (Peak 14.60M) | Time:498880:08:12.99 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_ao
+Fra:1 Mem:12.68M (Peak 14.60M) | Time:498880:08:13.01 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:13.01 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:13.01 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_roughness
+Fra:1 Mem:12.68M (Peak 14.60M) | Time:498880:08:13.03 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:13.03 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:13.03 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_metallic
+
+Info: Saved "valid.blend"
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Warning: Library file, loading empty scene
+Info: Saved "bake_fixture_01.blend"
+16:08:13 | INFO: Starting glTF 2.0 export
+16:08:13 | INFO: Extracting primitive: LowMesh.003
+16:08:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:08:13 | INFO: Primitives created: 1
+16:08:13 | INFO: Finished glTF 2.0 export in 0.008510828018188477 s
+ok
+test_selected_uv_is_the_only_exported_atlas (__main__.BakeRegression.test_selected_uv_is_the_only_exported_atlas) ... Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/.bake-92wxeazf/bake_fixture_01.blend"
+Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/multiple_uv.blend"
+Fra:1 Mem:11.74M (Peak 14.60M) | Time:498880:08:13.11 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | Low
+Fra:1 Mem:11.74M (Peak 14.60M) | Time:498880:08:13.11 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:11.88M (Peak 14.60M) | Time:498880:08:13.11 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:11.87M (Peak 14.60M) | Time:498880:08:13.11 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_coverage
+Fra:1 Mem:12.68M (Peak 14.60M) | Time:498880:08:13.13 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:13.13 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:13.13 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_coverage
+Fra:1 Mem:12.68M (Peak 14.60M) | Time:498880:08:13.14 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:13.14 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:13.14 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_albedo
+Fra:1 Mem:12.57M (Peak 14.60M) | Time:498880:08:13.15 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.66M (Peak 14.60M) | Time:498880:08:13.15 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.65M (Peak 14.60M) | Time:498880:08:13.15 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_normal
+Fra:1 Mem:12.57M (Peak 14.60M) | Time:498880:08:13.16 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.66M (Peak 14.60M) | Time:498880:08:13.16 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.65M (Peak 14.60M) | Time:498880:08:13.16 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_ao
+Fra:1 Mem:12.68M (Peak 14.60M) | Time:498880:08:13.19 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:13.19 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:13.19 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_roughness
+Fra:1 Mem:12.68M (Peak 14.60M) | Time:498880:08:13.20 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | High
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:13.20 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:12.74M (Peak 14.60M) | Time:498880:08:13.20 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading BAKE_metallic
+
+Info: Saved "multiple_uv.blend"
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Warning: Library file, loading empty scene
+Info: Saved "bake_fixture_01.blend"
+16:08:13 | INFO: Starting glTF 2.0 export
+16:08:13 | INFO: Extracting primitive: LowMesh.003
+16:08:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:08:13 | INFO: Primitives created: 1
+16:08:13 | INFO: Finished glTF 2.0 export in 0.008069992065429688 s
+ok
+test_unrasterized_unprojected_face_is_rejected (__main__.BakeRegression.test_unrasterized_unprojected_face_is_rejected) ... ok
+test_unsupported_shading_is_rejected_explicitly (__main__.BakeRegression.test_unsupported_shading_is_rejected_explicitly) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.963s
+
+OK
+
+Info: Saved "tiny_island.blend"
+Info: Saved "transmission.blend"
+Info: Saved "coat.blend"
+Info: Saved "emission.blend"
+Info: Saved "subsurface.blend"
+Info: Saved "specular.blend"
+CYCLES_PBR_REGRESSION_PASS tests=8
+Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/.bake-oezptnq6/bake_fixture_01.blend"
+Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/tiny_island.blend"
+Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/transmission.blend"
+Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/coat.blend"
+Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/emission.blend"
+Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/subsurface.blend"
+Read blend: "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/cycles/specular.blend"
+
+Blender quit
