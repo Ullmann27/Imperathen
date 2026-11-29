@@ -58,7 +58,7 @@ func _test_skin_surfaces() -> void:
 	# the mesh instance disappears, and the engine must report no errors.
 	for surface_index: int in [0,2]:
 		var finish := body.get_active_material(surface_index)
-		_check(sources[surface_index].get_meta("legio_surface_finish_" + str(finish.get_instance_id())) == finish, "Multi-surface skin is retained by its authored material")
+		_check(sources[surface_index].get_meta("legio_surface_finish_" + str(finish.get_instance_id()).replace("-", "n")) == finish, "Multi-surface skin is retained by its authored material")
 	model.free()
 	# Single-surface bodies keep the existing whole-node override contract.
 	var single := Node3D.new()

@@ -112,7 +112,7 @@ static func _set_skin_material(part: MeshInstance3D, surface_index: int, finish:
 	var source := part.mesh.surface_get_material(surface_index)
 	if source == null:
 		return
-	var hold_key := "legio_surface_finish_" + str(finish.get_instance_id())
+	var hold_key := "legio_surface_finish_" + str(finish.get_instance_id()).replace("-", "n")
 	if not source.has_meta(hold_key):
 		source.set_meta(hold_key, finish)
 	part.set_surface_override_material(surface_index, finish)
