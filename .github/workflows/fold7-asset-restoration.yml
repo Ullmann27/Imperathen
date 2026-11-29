@@ -175,6 +175,13 @@ jobs:
           path: artifacts/voice-targeted
           run-id: 46156428119
           github-token: ${{ github.token }}
+      - name: Recover additional accepted German recordings from exact retry run
+        uses: actions/download-artifact@v4
+        with:
+          pattern: german-dialogue-*-46195488078
+          path: artifacts/voice-latest
+          run-id: 46195488078
+          github-token: ${{ github.token }}
       - name: Stage accepted German speech before source fingerprint and export
         shell: bash
         run: |
@@ -202,6 +209,21 @@ jobs:
           p.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n")
           PY
           fi
+          # This newer run overlaps earlier attempts. Revalidate it only
+          # after the authoritative earlier files have been installed;
+          # already-present identities are skipped, never replaced.
+          python3 tools/audio/stage_verified_dialogue.py --authored artifacts/voice/authored.json --candidates artifacts/voice-latest --report artifacts/voice/staged-latest.json --missing artifacts/voice/missing.json
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("artifacts/voice/staged.json")
+          a=json.loads(p.read_text())
+          b=json.loads(p.with_name("staged-latest.json").read_text())
+          rows=a["rows"]+b["rows"]
+          if len({r["line_id"] for r in rows})!=len(rows):
+              raise SystemExit("Duplicate staged recording receipt")
+          a.update(staged=len(rows),remaining_unrecorded=b["remaining_unrecorded"],rows=rows,skipped=a["skipped"]+b["skipped"])
+          p.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n")
+          PY
           "$GODOT_BIN" --headless --path prototype --import --quit
           "$GODOT_BIN" --headless --path prototype --fixed-fps 60 --script res://tests/dialogue_lipsync_test.gd -- "--measure-staged-onsets=$GITHUB_WORKSPACE/artifacts/voice/staged.json" "--onset-output=$GITHUB_WORKSPACE/artifacts/voice/imported-onsets.json" 2>&1 | tee artifacts/voice/imported-onsets.log
           grep -q IMPORTED_VOICE_ONSETS_PASS artifacts/voice/imported-onsets.log
