@@ -1,0 +1,850 @@
+{
+	"agent_height": 1.77999997138977,
+	"agent_max_climb": 0.25,
+	"agent_radius": 0.28999999165535,
+	"approach_ground": "18 x 18 m PlaneMesh at y=0, identical visual and triangle collision",
+	"building_collision_triangles": 13564,
+	"collision_reduction": {
+		"collision_triangles": 13564,
+		"errors": [],
+		"maximum_triangles": 14000,
+		"mode": "conservative",
+		"padding_m": 0.001,
+		"parts": [
+			{
+				"kind": "exact",
+				"name": "TAB_Bed",
+				"source_triangles": 240,
+				"source_triangles_enclosed": true,
+				"triangles": 240
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Bed_001",
+				"source_triangles": 240,
+				"source_triangles_enclosed": true,
+				"triangles": 240
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Bed_woven_blanket",
+				"source_triangles": 512,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Bed_woven_blanket_001",
+				"source_triangles": 512,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Bedside_shelf",
+				"source_triangles": 36,
+				"source_triangles_enclosed": true,
+				"triangles": 36
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Bedside_shelf_001",
+				"source_triangles": 36,
+				"source_triangles_enclosed": true,
+				"triangles": 36
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Bench_00_1",
+				"source_triangles": 84,
+				"source_triangles_enclosed": true,
+				"triangles": 84
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Bench_00_-1",
+				"source_triangles": 84,
+				"source_triangles_enclosed": true,
+				"triangles": 84
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Bench_01_1",
+				"source_triangles": 84,
+				"source_triangles_enclosed": true,
+				"triangles": 84
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Bench_01_-1",
+				"source_triangles": 84,
+				"source_triangles_enclosed": true,
+				"triangles": 84
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Bench_02_1",
+				"source_triangles": 84,
+				"source_triangles_enclosed": true,
+				"triangles": 84
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Bench_02_-1",
+				"source_triangles": 84,
+				"source_triangles_enclosed": true,
+				"triangles": 84
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Bread_dough",
+				"source_triangles": 244,
+				"source_triangles_enclosed": true,
+				"triangles": 244
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Cauldron_handles",
+				"source_triangles": 408,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Charcoal_bed",
+				"source_triangles": 1040,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Cooking_cauldrons",
+				"source_triangles": 572,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Counter_footrail",
+				"source_triangles": 12,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Counter_lar",
+				"source_triangles": 1068,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Counter_panels",
+				"source_triangles": 36,
+				"source_triangles_enclosed": true,
+				"triangles": 36
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Counter_recessed_insets",
+				"source_triangles": 108,
+				"source_triangles_enclosed": true,
+				"triangles": 108
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Counter_top",
+				"source_triangles": 12,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Door_window_reveals",
+				"source_triangles": 108,
+				"source_triangles_enclosed": true,
+				"triangles": 108
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Door_window_reveals_001",
+				"source_triangles": 108,
+				"source_triangles_enclosed": true,
+				"triangles": 108
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Door_window_reveals_002",
+				"source_triangles": 108,
+				"source_triangles_enclosed": true,
+				"triangles": 108
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Foundation",
+				"source_triangles": 12,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Gable_plaster",
+				"source_triangles": 16,
+				"source_triangles_enclosed": true,
+				"triangles": 16
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Guest_cup",
+				"source_triangles": 520,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Guest_cup_001",
+				"source_triangles": 520,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Guest_seat",
+				"source_triangles": 84,
+				"source_triangles_enclosed": true,
+				"triangles": 84
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Guest_seat_001",
+				"source_triangles": 84,
+				"source_triangles_enclosed": true,
+				"triangles": 84
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Hanging_sign",
+				"source_triangles": 12,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Hearth_back",
+				"source_triangles": 12,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Hearth_base",
+				"source_triangles": 12,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Hearth_side",
+				"source_triangles": 24,
+				"source_triangles_enclosed": true,
+				"triangles": 24
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Hearth_worktop",
+				"source_triangles": 12,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "roof_pitch_bounds",
+				"name": "TAB_Imbrices",
+				"source_triangles": 8064,
+				"source_triangles_enclosed": true,
+				"triangles": 24
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Kitchen_pottery",
+				"source_triangles": 1406,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Kitchen_pottery_painted_band",
+				"source_triangles": 216,
+				"source_triangles_enclosed": true,
+				"triangles": 216
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Kitchen_storage",
+				"source_triangles": 72,
+				"source_triangles_enclosed": true,
+				"triangles": 72
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Kitchen_water_barrel",
+				"source_triangles": 1452,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Lararium_frame",
+				"source_triangles": 24,
+				"source_triangles_enclosed": true,
+				"triangles": 24
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Lararium_pediment",
+				"source_triangles": 12,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Lararium_shelf",
+				"source_triangles": 12,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Lararium_votive_figure",
+				"source_triangles": 1068,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Mortar_bed",
+				"source_triangles": 12,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Offering_bowl",
+				"source_triangles": 380,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Open_shutters",
+				"source_triangles": 192,
+				"source_triangles_enclosed": true,
+				"triangles": 192
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Personal_bowl",
+				"source_triangles": 380,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Personal_bowl_001",
+				"source_triangles": 380,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Porch_header",
+				"source_triangles": 12,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Porch_posts",
+				"source_triangles": 24,
+				"source_triangles_enclosed": true,
+				"triangles": 24
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Porch_tiles",
+				"source_triangles": 132,
+				"source_triangles_enclosed": true,
+				"triangles": 132
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Post_stone_base",
+				"source_triangles": 24,
+				"source_triangles_enclosed": true,
+				"triangles": 24
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Preparation_table",
+				"source_triangles": 1628,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Preparation_table_carving",
+				"source_triangles": 576,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Rafters",
+				"source_triangles": 168,
+				"source_triangles_enclosed": true,
+				"triangles": 168
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Red_ochre_fresco_band",
+				"source_triangles": 96,
+				"source_triangles_enclosed": true,
+				"triangles": 96
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Ridge_beam",
+				"source_triangles": 12,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Ridge_tiles",
+				"source_triangles": 448,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Roof_underlay",
+				"source_triangles": 24,
+				"source_triangles_enclosed": true,
+				"triangles": 24
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Room_dividers",
+				"source_triangles": 24,
+				"source_triangles_enclosed": true,
+				"triangles": 24
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Service_shelf",
+				"source_triangles": 72,
+				"source_triangles_enclosed": true,
+				"triangles": 72
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Shutter_braces",
+				"source_triangles": 96,
+				"source_triangles_enclosed": true,
+				"triangles": 96
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Shutter_hardware",
+				"source_triangles": 96,
+				"source_triangles_enclosed": true,
+				"triangles": 96
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Sign_emblem",
+				"source_triangles": 492,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Sign_hangers",
+				"source_triangles": 56,
+				"source_triangles_enclosed": true,
+				"triangles": 56
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Sills",
+				"source_triangles": 24,
+				"source_triangles_enclosed": true,
+				"triangles": 24
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Sills_001",
+				"source_triangles": 24,
+				"source_triangles_enclosed": true,
+				"triangles": 24
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Sills_002",
+				"source_triangles": 24,
+				"source_triangles_enclosed": true,
+				"triangles": 24
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Sills_003",
+				"source_triangles": 24,
+				"source_triangles_enclosed": true,
+				"triangles": 24
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Stone_floor",
+				"source_triangles": 3600,
+				"source_triangles_enclosed": true,
+				"triangles": 3600
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Stored_bowls",
+				"source_triangles": 1520,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Stored_cups",
+				"source_triangles": 4160,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Stored_jars",
+				"source_triangles": 4104,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Stored_jars_painted_band",
+				"source_triangles": 864,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_00",
+				"source_triangles": 1628,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_00_carving",
+				"source_triangles": 576,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_00_dishes",
+				"source_triangles": 900,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Table_00_food",
+				"source_triangles": 244,
+				"source_triangles_enclosed": true,
+				"triangles": 244
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_00_jug",
+				"source_triangles": 1026,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Table_00_jug_painted_band",
+				"source_triangles": 216,
+				"source_triangles_enclosed": true,
+				"triangles": 216
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_00_olives",
+				"source_triangles": 336,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_01",
+				"source_triangles": 1628,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_01_carving",
+				"source_triangles": 576,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_01_dishes",
+				"source_triangles": 900,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Table_01_food",
+				"source_triangles": 244,
+				"source_triangles_enclosed": true,
+				"triangles": 244
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_01_jug",
+				"source_triangles": 1026,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Table_01_jug_painted_band",
+				"source_triangles": 216,
+				"source_triangles_enclosed": true,
+				"triangles": 216
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_01_olives",
+				"source_triangles": 336,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_02",
+				"source_triangles": 1628,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_02_carving",
+				"source_triangles": 576,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_02_dishes",
+				"source_triangles": 900,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Table_02_food",
+				"source_triangles": 244,
+				"source_triangles_enclosed": true,
+				"triangles": 244
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_02_jug",
+				"source_triangles": 1026,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Table_02_jug_painted_band",
+				"source_triangles": 216,
+				"source_triangles_enclosed": true,
+				"triangles": 216
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_02_olives",
+				"source_triangles": 336,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Table_votive_bronze",
+				"source_triangles": 1068,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "roof_pitch_bounds",
+				"name": "TAB_Tegulae",
+				"source_triangles": 8064,
+				"source_triangles_enclosed": true,
+				"triangles": 24
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Threshold",
+				"source_triangles": 12,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Tie_beams",
+				"source_triangles": 84,
+				"source_triangles_enclosed": true,
+				"triangles": 84
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Travel_chest",
+				"source_triangles": 120,
+				"source_triangles_enclosed": true,
+				"triangles": 120
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Travel_chest_001",
+				"source_triangles": 120,
+				"source_triangles_enclosed": true,
+				"triangles": 120
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Wall_plaster",
+				"source_triangles": 108,
+				"source_triangles_enclosed": true,
+				"triangles": 108
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Wall_plaster_001",
+				"source_triangles": 108,
+				"source_triangles_enclosed": true,
+				"triangles": 108
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Wall_plaster_002",
+				"source_triangles": 84,
+				"source_triangles_enclosed": true,
+				"triangles": 84
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Wall_plaster_003",
+				"source_triangles": 84,
+				"source_triangles_enclosed": true,
+				"triangles": 84
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Wall_plaster_004",
+				"source_triangles": 84,
+				"source_triangles_enclosed": true,
+				"triangles": 84
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Weathered_base_masonry",
+				"source_triangles": 960,
+				"source_triangles_enclosed": true,
+				"triangles": 960
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Weathered_base_masonry_001",
+				"source_triangles": 996,
+				"source_triangles_enclosed": true,
+				"triangles": 996
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Weathered_base_masonry_002",
+				"source_triangles": 816,
+				"source_triangles_enclosed": true,
+				"triangles": 816
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Weathered_base_masonry_003",
+				"source_triangles": 792,
+				"source_triangles_enclosed": true,
+				"triangles": 792
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Window_frames",
+				"source_triangles": 72,
+				"source_triangles_enclosed": true,
+				"triangles": 72
+			},
+			{
+				"kind": "exact",
+				"name": "TAB_Window_frames_001",
+				"source_triangles": 72,
+				"source_triangles_enclosed": true,
+				"triangles": 72
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Wine_barrels",
+				"source_triangles": 2904,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Wine_service",
+				"source_triangles": 4638,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			},
+			{
+				"kind": "bounds",
+				"name": "TAB_Wine_service_painted_band",
+				"source_triangles": 648,
+				"source_triangles_enclosed": true,
+				"triangles": 12
+			}
+		],
+		"source_triangles": 75818
+	},
+	"collision_resource_path": "res://assets/taberna_collision.res",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"errors": [],
+	"mesh_instances": 116,
+	"navigation_cell_height": 0.025000000372529,
+	"navigation_cell_size": 0.0500000007450581,
+	"navigation_polygons": 606,
+	"navigation_resource_path": "res://assets/taberna_navigation.res",
+	"reference_triangles": 75818,
+	"scope": "Saved static collision and offline navigation; physical device performance remains unverified",
+	"status": "passed"
+}

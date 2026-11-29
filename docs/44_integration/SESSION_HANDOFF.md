@@ -1,24 +1,27 @@
-# SESSION_HANDOFF — Taberna-Unterstützung, 29.11.2026
+# SESSION_HANDOFF — Taberna-Kollision, 29.11.2026
 
-## Branch und Grundlage
-Bestehender Draft PR #220, `fix/aeterna-support-validation-20261129`. Elternrevision dieses Folgepakets: `3b25036a63d0cb9bd3d68c1e6011ea1551528113`, Asset-Basis #219 `f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01`. Ergebnisrevision: der Commit, der diese Datei und die dokumentierten Quellhashes enthält; beim Fortsetzen den tatsächlichen Remote-Head abfragen. Keine Änderung unter `prototype/`, kein Main-Merge.
+## Aktueller Entwicklungszweig
+Bestehender Draft PR #220, `fix/aeterna-support-validation-20261129`. Elternrevision dieses Kollisionspakets: `3f069768eef25a6a83c2692bb553f6d5a75536b7`; darunter `3b25036a63d0cb9bd3d68c1e6011ea1551528113`, Asset-Basis #219 `f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01`. Ergebnisrevision ist der Commit mit dieser Datei und den aktuellen Quellhashes; vor Fortsetzung tatsächlichen Remote-Head prüfen. Keine Änderungen unter `prototype/`, kein Main-Merge.
 
-## Abgeschlossene Module
-1. Hashgeprüfte Wiederherstellung des gesicherten Taberna-Pakets und neue Möbelkorrektur: zusätzliche 14 Translationen, insgesamt 35; `traversal_layout.json` und `traversal_from_clearance_layout.json`, neuer Export SHA-256 `c62ee8379303fe2dfabd0fd0818b4b08fc1b3d683ad5c7f71277c7cc5d9f5af7`.
-2. `build_scene.gd`: gespeicherte Gebäudekollision aus 75.818 Originaldreiecken, endlicher Dreiecksboden, gebackenes NavMesh mit 808 Polygonen.
-3. `verify_traversal.gd`: 45/45 echte Bewegungsfälle, 4.773 Physik-/Kameraproben, keine gemeldeten Überschneidungen; Originalfigur und Originalkamerasolver.
-4. `review_controller.gd`, `taberna_review.tscn`, `verify_review_scene.gd`: bedienbare Prüfszene und bestandener Headless-Raumkommando-Test.
-5. `verify_ground_contact.gd`: gleicher Bodenstand mit drei Formen; Boxvergleich 7,409 mm Untertritt, verwendeter Dreiecksboden 0 mm.
-6. `run_taberna_review.py`, `audit_taberna_sources.py`, `taberna_traversal_capsules.json`: reproduzierbarer isolierter Import/Build/Prüflauf, begrenzter Typ-/Signal-/Pfadaudit; 178/178 bestehende CharacterCore-Checks, 15+3 statische Kapselproben, 18 Python-Tests, 14 Indexprüfungen bestanden.
+## Abgeschlossenes Kollisionsmodul
+- `tools/art/valdora_taberna01/collision_profile.json`: exakt an GLB SHA-256 `c62ee8379303fe2dfabd0fd0818b4b08fc1b3d683ad5c7f71277c7cc5d9f5af7` gebunden, 116 reale Importnamen mit Quellnamenszuordnung, 43 vereinfachte und 73 exakt erhaltene Baugruppen, 1 mm Proxy-Rand, Zielgrenze 14.000 Dreiecke.
+- `collision_mesh_builder.gd`: konservative Quader für benannte Möbel/Details, getrennte geneigte Hüllkörper für beide Dachseiten; keine Löschung sichtbarer Geometrie. 13.564 statt 75.818 Kollisionsdreiecke; einzelne zusammengefasste statische Gebäudekollision.
+- `build_scene.gd`: optionaler Reduktionsmodus, gespeicherte reduzierte Kollision/NavMesh/Weltszene; vollständige Referenz-Ressource getrennt vom ausgelieferten Szenenbaum.
+- `verify_traversal.gd`: dieselben 45 Bewegungsfälle und Grenzen; zusätzliche unabhängige Prüfung gegen volle Originalgeometrie auf Layer 20.
+- `verify_reference_guard.gd`: echte Negativkontrolle; absichtlich fehlende physische Wand wird durchquert, Referenz meldet 41 Überschneidungsstichproben.
+- `run_taberna_review.py`: optional `--collision-profile`; Standard bleibt vollständige Referenzkollision; sieben Engine-Stufen einschließlich Negativkontrolle.
 
-## Signale, Nodes und Autoritäten
-Keine neuen Gameplay-Signale, Sockets, Bone-Masks oder Animationsereignisse. Verwendet: CharacterCore `command_rejected`, `request_motion`, `stop_motion`, `is_character_ready`, `get_planar_speed`, `get_bone_world_transform`. Originalszene `scenes/character_core/imperathen_character.tscn`; `CollisionShape3D`, `RigRoot/OriginalRig`, `AnimationTree`, `FootPlacement`, `NavigationAgent3D`. Originalrig SHA-256 `03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31`. Weltkollision Layer 1, Figur Layer 2 / Maske 1. Keine konkurrierenden WorldModel-, CharacterCore-, EquipmentComponent-, MeleeCore-, CombatFormula- oder RenderProfile-Änderungen.
+## Tatsächliche neue Nachweise
+`collision_20261129/reference_final` und `collision_20261129/reduced_final`: alle sieben Engine-Stufen bestanden. Jeweils 45/45 Bewegungsfälle, 4.773 Stichproben, 0 gemeldete Kapsel-/Kameraüberschneidungen, 178/178 originale CharacterCore-Checks. Alle 20 gemeinsamen Quelldateien identisch. Größte Endpositionsdifferenz 1,2 mm. NavMesh 808 → 606 Polygone; Kollisionsdatei 555.078 → 84.582 Bytes. Sieben neue/fortgeführte GDScript-Dateien und zwei Python-Werkzeuge im Quellaudit bestanden. Diese Zahlen ersetzen keine Geräte-FPS- oder Temperaturmessung. Rohlogs und Vergleich: `evidence/taberna_collision_20261129/`; vollständige Anleitung: `TABERNA_COLLISION_20261129.md`. Ältere Asset- und Begehungsbelege bleiben erhalten.
 
-## Belege und Wiederanlauf
-Vollständige Anleitung: `TABERNA_TRAVERSAL_20261129.md`; neue Rohbelege: `evidence/taberna_traversal_20261129/`. Maßgeblich ist der komplett neu ausgeführte Lauf `recovery_03`. Die vor dem Umgebungsverlust beobachteten alten Laufwerte sind keine ersatzweise archivierten Nachweise; der damals abgebrochene Abschlusslauf bleibt unbekannt. Neue Quellen und Tests sind vollständig wiederhergestellt. Quellhashes stehen in `review_receipt.json` und `source_audit.json`.
+## Verträge
+Originalszene `scenes/character_core/imperathen_character.tscn` und Originalrig SHA-256 `03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31` erhalten. `request_motion`, `stop_motion`, `is_character_ready`, `get_planar_speed`, `get_bone_world_transform`, vorhandenes Signal `command_rejected`; keine neuen Gameplay-Signale/Sockets/Animationsevents. Welt-Layer 1, Figur Layer 2 / Maske 1. Layer 20 (524288) existiert ausschließlich im Prüfer und beeinflusst keine Bewegung/Kameraplatzierung. WorldModel, CharacterCore, EquipmentComponent, CombatActions, MeleeCore, CombatFormula und RenderProfile unverändert.
+
+## Sichtprüfung: konkreter offener Befund
+Die native Godot-4.7.2-Oberfläche wurde geöffnet. Die vorhandenen Projektpfade wurden im verfügbaren UI-Importablauf nicht importiert; kein Taberna-Viewport wurde angezeigt. Ein eigener Xorg-Dummy-Versuch scheiterte an lokalen Sockets. Ursache des UI-Importproblems nicht nachgewiesen. Nicht als bestandene Sichtprüfung darstellen. Details: `visual_review_status.json`.
 
 ## Nächstes konkretes Modul
-Die erzeugte Prüfszene sichtbar begehen (Tastatur und Touch), danach vereinfachte Gebäudekollision erstellen und mit identischen unveränderten 45 Bewegungsfällen vergleichen. Erst anschließend reale Adreno/Mali-/Fold7-Messung und Anbindung an die bestehende Weltpräsentation prüfen. Die genaue Dreieckskollision ist eine Referenz, kein mobiles Performance-Budget. Schmiede-/Kampfmodule bleiben getrennte bestehende Aufträge und wurden in diesem Unterstützungsblock nicht als geliefert ausgegeben.
+Arbeitsfähigen Import des erzeugten Projekts in den sichtbaren Editor herstellen; anschließend sechs Raumziele, manuelle Bewegung und Kamera ansehen. Danach echtes Multitouch, Adreno/Mali/Fold7-Physikkosten und Temperatur prüfen. Bestehende Kampagnenpräsentation erst auf gemeinsamer Revision anbinden. Keine neue Bewegungs-/Schadensautorität anlegen.
 
-## Offen
-GPU-Bild-/Shaderabnahme, Multitouch auf Gerät, optimierte Kollision, LOD/Streaming, Android-GPU/Temperatur, gemeinsame Kampagnenrevision und APK-Abnahme. Vorhandene unbenannte BlendSpace-Punkte erzeugen weiterhin Enginewarnungen; keine neue Animationsautorität angelegt.
+## Weiter offen
+Sicht-/GPU-/Multitouch-Abnahme, Gerätebudget, LOD/Streaming, gemeinsame Kampagnenintegration und APK. Schmiede-Werkstatt und Phase-5-Kampfmodule sind getrennte bestehende Aufträge; dieser ergänzende Kollisionsblock beansprucht deren Abschluss nicht.

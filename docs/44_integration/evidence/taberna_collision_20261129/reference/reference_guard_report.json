@@ -1,0 +1,20 @@
+{
+	"character_ready": true,
+	"deliberately_missing_physical_wall_crossed": true,
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"final_z": 2.27207350730896,
+	"initial_clear": true,
+	"reference_overlap_samples": 41,
+	"scope": "Negative control proves the reference layer detects omitted physical obstacles and does not block actor motion",
+	"status": "passed"
+}

@@ -1,5 +1,7 @@
 # Taberna 01 — CharacterCore, Kollision und Navigation
 
+Nachfolger desselben Tages: [Reduzierte statische Kollision](TABERNA_COLLISION_20261129.md). Die folgenden Messwerte dokumentieren den ursprünglichen vollständigen Kollisionsprüfstand; der Nachfolger vergleicht ihn mit einem getrennt aktivierbaren reduzierten Kandidaten.
+
 29.11.2026. Ergänzender, tatsächlich ausgeführter Prüfblock im bestehenden Draft-PR #220. Basis dieses Nachfolgers: `3b25036a63d0cb9bd3d68c1e6011ea1551528113`; gemeinsame Asset-Basis #219: `f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01`. Keine Änderung an `prototype/`, kein Ersatz der Kampagnenwelt und keine zusätzliche Agent-Pipeline.
 
 ## Ergebnis

@@ -3,6 +3,7 @@ extends SceneTree
 
 const CHARACTER: PackedScene = preload("res://scenes/character_core/imperathen_character.tscn")
 const CameraSolver = preload("res://scripts/world/camera_obstruction.gd")
+const REFERENCE_LAYER: int = 1 << 19
 var _world: Node3D
 var _camera: Camera3D
 var _cases: Array[Dictionary] = []
@@ -47,7 +48,7 @@ func _sample(actor: CharacterCore, solver: CameraSolver, metrics: Dictionary) ->
 	query.shape = inner
 	query.transform = capsule_node.global_transform
 	query.margin = 0.0
-	query.collision_mask = 1
+	query.collision_mask = 1 | REFERENCE_LAYER
 	query.collide_with_areas = false
 	query.exclude = [actor.get_rid()]
 	var space: PhysicsDirectSpaceState3D = _world.get_world_3d().direct_space_state
@@ -164,6 +165,22 @@ func _run() -> void:
 		return
 	_world = saved.instantiate() as Node3D
 	root.add_child(_world)
+	# Validation-only reference layer never participates in CharacterCore motion
+	# or camera placement. It independently detects missed visual geometry.
+	var reference: ConcavePolygonShape3D = load("res://assets/taberna_reference_collision.res") as ConcavePolygonShape3D
+	if reference == null or reference.get_faces().size() != 75818 * 3:
+		push_error("Independent full-detail reference collision is missing")
+		_world.free()
+		quit(1)
+		return
+	var reference_body: StaticBody3D = StaticBody3D.new()
+	reference_body.name = "ValidationReference"
+	reference_body.collision_layer = REFERENCE_LAYER
+	reference_body.collision_mask = 0
+	_world.add_child(reference_body)
+	var reference_shape: CollisionShape3D = CollisionShape3D.new()
+	reference_shape.shape = reference
+	reference_body.add_child(reference_shape)
 	_camera = Camera3D.new()
 	_world.add_child(_camera)
 	_camera.current = true
@@ -199,6 +216,7 @@ func _run() -> void:
 	var report: Dictionary = {"status": "passed" if failures == 0 and _cases.size() == 45 else "failed",
 		"engine": Engine.get_version_info(), "cases": _cases, "case_count": _cases.size(),
 		"failed_cases": failures, "physical_samples": samples, "capsule_inner_skin_m": 0.002,
+		"independent_reference_triangles": 75818, "reference_layer_mask": REFERENCE_LAYER,
 		"scope": "Original CharacterCore movement and actual CameraObstruction placements in saved collision/navigation",
 		"not_verified": ["GPU pixels", "mobile performance", "campaign integration", "APK"]}
 	var file: FileAccess = FileAccess.open("res://traversal_report.json", FileAccess.WRITE)

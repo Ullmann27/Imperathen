@@ -1,8 +1,9 @@
 extends SceneTree
-## Offline build. Exact source triangles are retained as a diagnostic collision
-## baseline; this is not a mobile-optimized production collision budget.
+## Offline build. Defaults to exact collision; an explicit profile enables
+## conservative proxies. Full-detail validation geometry stays separate.
 
 const CHARACTER: PackedScene = preload("res://scenes/character_core/imperathen_character.tscn")
+const CollisionBuilder = preload("res://collision_mesh_builder.gd")
 var _errors: Array[String] = []
 
 
@@ -32,18 +33,43 @@ func _run() -> void:
 	world.add_child(visual)
 	visual.owner = world
 	var faces: PackedVector3Array = PackedVector3Array()
+	var entries: Array[Dictionary] = []
 	var meshes: int = 0
 	for node: Node in visual.find_children("*", "MeshInstance3D", true, false):
 		var instance: MeshInstance3D = node as MeshInstance3D
 		if instance.mesh == null:
 			continue
 		meshes += 1
+		var mesh_faces: PackedVector3Array = PackedVector3Array()
 		for vertex: Vector3 in instance.mesh.get_faces():
-			faces.append(instance.global_transform * vertex)
+			mesh_faces.append(instance.global_transform * vertex)
+		faces.append_array(mesh_faces)
+		entries.append({"name": String(instance.name), "faces": mesh_faces})
 	if meshes != 116 or faces.size() != 75818 * 3:
 		_errors.append("Unexpected Taberna geometry: %d meshes, %d triangles" % [meshes, faces.size() / 3])
+	var reference: ConcavePolygonShape3D = ConcavePolygonShape3D.new()
+	reference.set_faces(faces)
+	_save(reference, "res://assets/taberna_reference_collision.res")
+	var collision_faces: PackedVector3Array = faces
+	var reduction: Dictionary = {"mode": "exact", "source_triangles": faces.size() / 3,
+		"collision_triangles": faces.size() / 3, "parts": []}
+	if FileAccess.file_exists("res://collision_profile.json"):
+		var profile: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://collision_profile.json")) as Dictionary
+		var builder: CollisionBuilder = CollisionBuilder.new()
+		var built: Dictionary = builder.build(entries, profile)
+		for error: Variant in built.errors:
+			_errors.append(String(error))
+		if not _errors.is_empty():
+			push_error("Collision profile rejected: " + str(_errors))
+			world.free()
+			quit(1)
+			return
+		collision_faces = built.faces as PackedVector3Array
+		built.erase("faces")
+		reduction = built
+		reduction.mode = "conservative"
 	var collision: ConcavePolygonShape3D = ConcavePolygonShape3D.new()
-	collision.set_faces(faces)
+	collision.set_faces(collision_faces)
 	_save(collision, "res://assets/taberna_collision.res")
 	var body: StaticBody3D = StaticBody3D.new()
 	body.name = "BuildingCollision"
@@ -95,8 +121,8 @@ func _run() -> void:
 	navigation.region_merge_size = 2.0
 	actor.free()
 	var source: NavigationMeshSourceGeometryData3D = NavigationMeshSourceGeometryData3D.new()
-	source.add_faces(faces, Transform3D.IDENTITY)
-	source.add_mesh(ground_mesh, Transform3D.IDENTITY)
+	source.add_faces(collision_faces, Transform3D.IDENTITY)
+	source.add_faces(ground_mesh.get_faces(), Transform3D.IDENTITY)
 	NavigationServer3D.bake_from_source_geometry_data(navigation, source)
 	if navigation.get_polygon_count() == 0:
 		_errors.append("Navigation bake produced no polygons")
@@ -113,13 +139,14 @@ func _run() -> void:
 		_save(scene, "res://assets/taberna_world.tscn")
 	var report: Dictionary = {
 		"status": "passed" if _errors.is_empty() else "failed", "engine": Engine.get_version_info(),
-		"errors": _errors, "mesh_instances": meshes, "building_collision_triangles": faces.size() / 3,
+		"errors": _errors, "mesh_instances": meshes, "building_collision_triangles": collision_faces.size() / 3,
+		"reference_triangles": faces.size() / 3, "collision_reduction": reduction,
 		"navigation_polygons": navigation.get_polygon_count(), "navigation_cell_size": navigation.cell_size,
 		"navigation_cell_height": navigation.cell_height, "agent_radius": navigation.agent_radius,
 		"agent_height": navigation.agent_height, "agent_max_climb": navigation.agent_max_climb,
 		"collision_resource_path": collision.resource_path, "navigation_resource_path": navigation.resource_path,
 		"approach_ground": "18 x 18 m PlaneMesh at y=0, identical visual and triangle collision",
-		"scope": "Saved exact-triangle reference collision and offline navigation; mobile optimization unverified"
+		"scope": "Saved static collision and offline navigation; physical device performance remains unverified"
 	}
 	var file: FileAccess = FileAccess.open("res://build_report.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(report, "\t") + "\n")

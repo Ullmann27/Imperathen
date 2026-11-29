@@ -43,10 +43,14 @@ def git_text(*args: str) -> str:
                           stdout=subprocess.PIPE).stdout.strip()
 
 
-def prepare(asset: Path, rig: Path, output: Path, profile: Path) -> dict[str, Any]:
+def prepare(asset: Path, rig: Path, output: Path, profile: Path, collision_profile: Path | None = None) -> dict[str, Any]:
     expected = json.loads(profile.read_text(encoding="utf-8"))
     if expected["asset_sha256"] != sha(asset):
         raise ValueError("The traversal profile does not match the exact asset SHA-256")
+    if collision_profile is not None:
+        collision = json.loads(collision_profile.read_text(encoding="utf-8"))
+        if collision.get("asset_sha256") != sha(asset):
+            raise ValueError("Collision profile does not match the exact asset SHA-256")
     rig_blob = git_text("rev-parse", f"HEAD:prototype/{RIG}")
     if git_text("hash-object", str(rig)) != rig_blob:
         raise ValueError("Rig bytes differ from the original rig on the current branch")
@@ -73,6 +77,9 @@ def prepare(asset: Path, rig: Path, output: Path, profile: Path) -> dict[str, An
             hashes[str(source.relative_to(REPO))] = sha(source)
     for source in (Path(__file__), HERE / "run.py", profile):
         hashes[str(source.resolve().relative_to(REPO))] = sha(source)
+    if collision_profile is not None:
+        shutil.copyfile(collision_profile, project / "collision_profile.json")
+        hashes[str(collision_profile.resolve().relative_to(REPO))] = sha(collision_profile)
     (project / "assets/characters").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(rig, project / RIG)
     shutil.copyfile(asset, project / "assets/valdora_taberna_01.glb")
@@ -91,22 +98,24 @@ def prepare(asset: Path, rig: Path, output: Path, profile: Path) -> dict[str, An
         "source_revision_note": "Exact tested worktree contents are identified by source_sha256; base_commit alone is not this new tooling revision.",
         "source_sha256": hashes, "rig_git_blob": rig_blob, "rig_sha256": sha(rig),
         "asset_sha256": sha(asset), "profile_sha256": sha(profile),
+        "collision_mode": "conservative" if collision_profile is not None else "exact",
         "scope": "Original CharacterCore in a saved, isolated Taberna collision/navigation scene",
-        "not_verified": ["campaign integration", "optimized Android collision", "GPU image quality",
+        "not_verified": ["campaign integration", "physical-device collision performance", "GPU image quality",
                          "Fold7 FPS and thermal behavior", "APK acceptance"],
     }
 
 
-def run(asset: Path, rig: Path, output: Path, profile: Path, godot: str) -> dict[str, Any]:
+def run(asset: Path, rig: Path, output: Path, profile: Path, godot: str, collision_profile: Path | None = None) -> dict[str, Any]:
     executable = shutil.which(godot)
     if executable is None:
         raise FileNotFoundError(godot)
-    report = prepare(asset.resolve(strict=True), rig.resolve(strict=True), output, profile)
+    report = prepare(asset.resolve(strict=True), rig.resolve(strict=True), output, profile, collision_profile)
     project = output / "project"
     base = [executable, "--headless", "--path", str(project)]
     stages = [
         ("editor_import", ["--editor", "--import"]),
         ("build_scene", ["--script", "res://build_scene.gd"]),
+        ("reference_guard", ["--fixed-fps", "60", "--script", "res://verify_reference_guard.gd"]),
         ("traversal", ["--fixed-fps", "60", "--script", "res://verify_traversal.gd"]),
         ("review_scene", ["--fixed-fps", "60", "--script", "res://verify_review_scene.gd"]),
         ("ground_contact", ["--fixed-fps", "60", "--script", "res://verify_ground_contact.gd"]),
@@ -132,7 +141,7 @@ def run(asset: Path, rig: Path, output: Path, profile: Path, godot: str) -> dict
         if not result["passed"]:
             return report
     report["status"] = "passed"
-    for name in ("build_report", "traversal_report", "review_scene_report", "ground_contact_report"):
+    for name in ("build_report", "reference_guard_report", "traversal_report", "review_scene_report", "ground_contact_report"):
         path = project / f"{name}.json"
         if not path.is_file():
             report["status"] = "failed"
@@ -152,9 +161,10 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--profile", type=Path, default=HERE / "taberna_traversal_capsules.json")
     parser.add_argument("--godot", default="godot")
+    parser.add_argument("--collision-profile", type=Path, help="Optional source-hash-bound conservative collision profile")
     args = parser.parse_args()
     try:
-        report = run(args.asset, args.rig, args.output.resolve(), args.profile, args.godot)
+        report = run(args.asset, args.rig, args.output.resolve(), args.profile, args.godot, args.collision_profile)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         parser.exit(2, f"TABERNA_REVIEW_ERROR: {exc}\n")
     print(f"TABERNA_REVIEW_{report['status'].upper()} {args.output}")

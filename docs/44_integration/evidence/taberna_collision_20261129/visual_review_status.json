@@ -1,0 +1,18 @@
+{
+  "status": "blocked",
+  "observed": "Godot 4.7.2 Project Manager opened; both supplied project paths remained invalid in the available UI import flow. No Taberna viewport was displayed.",
+  "paths_attempted": [
+    "/mnt/data/imperathen_workspace/taberna_support_runs/recovery_03/project/project.godot",
+    "/mnt/data/imperathen_workspace/taberna_view"
+  ],
+  "native_application": "org.godotengine.Godot.desktop",
+  "local_display_attempt": "Xorg dummy server could not establish local listening sockets. No escalation was requested.",
+  "not_claimed": [
+    "rendered scene validation",
+    "physical touch-device validation",
+    "GPU shader validation",
+    "FPS",
+    "thermals"
+  ],
+  "next": "Restore a working scene import into the visible editor, then inspect all six room targets."
+}
