@@ -1,0 +1,42 @@
+{
+  "source": "/tmp/imperathen-aeterna-20261129/engine_qa/taberna_verified/valdora_taberna_01.blend",
+  "source_sha256": "2c7b266a0bd7c9a6c97892914e1b6375462881d5aca31d63c522c5054890de1f",
+  "source_unchanged": true,
+  "blender": "4.3.2",
+  "renders": [
+    {
+      "stage": "textured",
+      "view": "rear_cutaway",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "taberna01_textured_rear_cutaway.png",
+      "sha256": "ac06697f106cd37f71b2bd47e5aebb65691e7ab1be094f1c8876c855dfe9d05d",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1400,
+        1000
+      ],
+      "samples": 64,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": [
+        "TAB_Wall_plaster.001",
+        "TAB_Door_window_reveals.001",
+        "TAB_Sills.001",
+        "TAB_Weathered_base_masonry.001",
+        "TAB_Rafters",
+        "TAB_Tie_beams",
+        "TAB_Ridge_beam",
+        "TAB_Gable_plaster",
+        "TAB_Roof_underlay",
+        "TAB_Tegulae",
+        "TAB_Imbrices",
+        "TAB_Ridge_tiles"
+      ]
+    }
+  ],
+  "geometry_reexported": false,
+  "visual_acceptance": "NOT_PERFORMED",
+  "recipe_sha256": "f1bc2f04291d2b37edb0057e049c46dd71b744f6e72743debd65bb95f8f12b08",
+  "renderer_source_sha256": "f33fa6b684b1c74b5a806b742c7d4d484eff6d08c71bad0931b88254396cfa76"
+}

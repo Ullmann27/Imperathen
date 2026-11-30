@@ -1,0 +1,14 @@
+{
+  "source_revision": "784076c8d5f315aeff24aedfca62aff3a50ef875",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "resource_gate": {
+    "checks": 55,
+    "failures": [],
+    "renderer": "gl_compatibility"
+  },
+  "visible_render": {
+    "status": "FAILED",
+    "reason": "render.log: errors, exit=1"
+  },
+  "android_device": "NOT_TESTED"
+}

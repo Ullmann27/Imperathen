@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "scope": "Same movement cases and source hashes; structural reduction, not device performance",
+  "shared_source_files": 20,
+  "identical_shared_sources": true,
+  "reference_triangles": 75818,
+  "reduced_triangles": 13564,
+  "triangle_reduction_percent": 82.10978923210848,
+  "exact_assemblies": 73,
+  "bounded_assemblies": 43,
+  "maximum_triangles": 14000,
+  "largest_final_position_delta_m": 0.0011993176398743062,
+  "modes": {
+    "reference": {
+      "cases": 45,
+      "samples": 4773,
+      "body_overlaps": 0,
+      "camera_overlaps": 0,
+      "camera_unavailable": 0,
+      "navigation_polygons": 808,
+      "negative_control_detections": 41,
+      "collision_file_bytes": 555078,
+      "navigation_file_bytes": 8167,
+      "scene_file_bytes": 1634
+    },
+    "reduced": {
+      "cases": 45,
+      "samples": 4773,
+      "body_overlaps": 0,
+      "camera_overlaps": 0,
+      "camera_unavailable": 0,
+      "navigation_polygons": 606,
+      "negative_control_detections": 41,
+      "collision_file_bytes": 84582,
+      "navigation_file_bytes": 6070,
+      "scene_file_bytes": 1635
+    }
+  }
+}

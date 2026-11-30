@@ -1,0 +1,466 @@
+[
+	{
+		"name": "TAB_Bed",
+		"triangles": 240
+	},
+	{
+		"name": "TAB_Bed_001",
+		"triangles": 240
+	},
+	{
+		"name": "TAB_Bed_woven_blanket",
+		"triangles": 512
+	},
+	{
+		"name": "TAB_Bed_woven_blanket_001",
+		"triangles": 512
+	},
+	{
+		"name": "TAB_Bedside_shelf",
+		"triangles": 36
+	},
+	{
+		"name": "TAB_Bedside_shelf_001",
+		"triangles": 36
+	},
+	{
+		"name": "TAB_Bench_00_1",
+		"triangles": 84
+	},
+	{
+		"name": "TAB_Bench_00_-1",
+		"triangles": 84
+	},
+	{
+		"name": "TAB_Bench_01_1",
+		"triangles": 84
+	},
+	{
+		"name": "TAB_Bench_01_-1",
+		"triangles": 84
+	},
+	{
+		"name": "TAB_Bench_02_1",
+		"triangles": 84
+	},
+	{
+		"name": "TAB_Bench_02_-1",
+		"triangles": 84
+	},
+	{
+		"name": "TAB_Bread_dough",
+		"triangles": 244
+	},
+	{
+		"name": "TAB_Cauldron_handles",
+		"triangles": 408
+	},
+	{
+		"name": "TAB_Charcoal_bed",
+		"triangles": 1040
+	},
+	{
+		"name": "TAB_Cooking_cauldrons",
+		"triangles": 572
+	},
+	{
+		"name": "TAB_Counter_footrail",
+		"triangles": 12
+	},
+	{
+		"name": "TAB_Counter_lar",
+		"triangles": 1068
+	},
+	{
+		"name": "TAB_Counter_panels",
+		"triangles": 36
+	},
+	{
+		"name": "TAB_Counter_recessed_insets",
+		"triangles": 108
+	},
+	{
+		"name": "TAB_Counter_top",
+		"triangles": 12
+	},
+	{
+		"name": "TAB_Door_window_reveals",
+		"triangles": 108
+	},
+	{
+		"name": "TAB_Door_window_reveals_001",
+		"triangles": 108
+	},
+	{
+		"name": "TAB_Door_window_reveals_002",
+		"triangles": 108
+	},
+	{
+		"name": "TAB_Foundation",
+		"triangles": 12
+	},
+	{
+		"name": "TAB_Gable_plaster",
+		"triangles": 16
+	},
+	{
+		"name": "TAB_Guest_cup",
+		"triangles": 520
+	},
+	{
+		"name": "TAB_Guest_cup_001",
+		"triangles": 520
+	},
+	{
+		"name": "TAB_Guest_seat",
+		"triangles": 84
+	},
+	{
+		"name": "TAB_Guest_seat_001",
+		"triangles": 84
+	},
+	{
+		"name": "TAB_Hanging_sign",
+		"triangles": 12
+	},
+	{
+		"name": "TAB_Hearth_back",
+		"triangles": 12
+	},
+	{
+		"name": "TAB_Hearth_base",
+		"triangles": 12
+	},
+	{
+		"name": "TAB_Hearth_side",
+		"triangles": 24
+	},
+	{
+		"name": "TAB_Hearth_worktop",
+		"triangles": 12
+	},
+	{
+		"name": "TAB_Imbrices",
+		"triangles": 8064
+	},
+	{
+		"name": "TAB_Kitchen_pottery",
+		"triangles": 1406
+	},
+	{
+		"name": "TAB_Kitchen_pottery_painted_band",
+		"triangles": 216
+	},
+	{
+		"name": "TAB_Kitchen_storage",
+		"triangles": 72
+	},
+	{
+		"name": "TAB_Kitchen_water_barrel",
+		"triangles": 1452
+	},
+	{
+		"name": "TAB_Lararium_frame",
+		"triangles": 24
+	},
+	{
+		"name": "TAB_Lararium_pediment",
+		"triangles": 12
+	},
+	{
+		"name": "TAB_Lararium_shelf",
+		"triangles": 12
+	},
+	{
+		"name": "TAB_Lararium_votive_figure",
+		"triangles": 1068
+	},
+	{
+		"name": "TAB_Mortar_bed",
+		"triangles": 12
+	},
+	{
+		"name": "TAB_Offering_bowl",
+		"triangles": 380
+	},
+	{
+		"name": "TAB_Open_shutters",
+		"triangles": 192
+	},
+	{
+		"name": "TAB_Personal_bowl",
+		"triangles": 380
+	},
+	{
+		"name": "TAB_Personal_bowl_001",
+		"triangles": 380
+	},
+	{
+		"name": "TAB_Porch_header",
+		"triangles": 12
+	},
+	{
+		"name": "TAB_Porch_posts",
+		"triangles": 24
+	},
+	{
+		"name": "TAB_Porch_tiles",
+		"triangles": 132
+	},
+	{
+		"name": "TAB_Post_stone_base",
+		"triangles": 24
+	},
+	{
+		"name": "TAB_Preparation_table",
+		"triangles": 1628
+	},
+	{
+		"name": "TAB_Preparation_table_carving",
+		"triangles": 576
+	},
+	{
+		"name": "TAB_Rafters",
+		"triangles": 168
+	},
+	{
+		"name": "TAB_Red_ochre_fresco_band",
+		"triangles": 96
+	},
+	{
+		"name": "TAB_Ridge_beam",
+		"triangles": 12
+	},
+	{
+		"name": "TAB_Ridge_tiles",
+		"triangles": 448
+	},
+	{
+		"name": "TAB_Roof_underlay",
+		"triangles": 24
+	},
+	{
+		"name": "TAB_Room_dividers",
+		"triangles": 24
+	},
+	{
+		"name": "TAB_Service_shelf",
+		"triangles": 72
+	},
+	{
+		"name": "TAB_Shutter_braces",
+		"triangles": 96
+	},
+	{
+		"name": "TAB_Shutter_hardware",
+		"triangles": 96
+	},
+	{
+		"name": "TAB_Sign_emblem",
+		"triangles": 492
+	},
+	{
+		"name": "TAB_Sign_hangers",
+		"triangles": 56
+	},
+	{
+		"name": "TAB_Sills",
+		"triangles": 24
+	},
+	{
+		"name": "TAB_Sills_001",
+		"triangles": 24
+	},
+	{
+		"name": "TAB_Sills_002",
+		"triangles": 24
+	},
+	{
+		"name": "TAB_Sills_003",
+		"triangles": 24
+	},
+	{
+		"name": "TAB_Stone_floor",
+		"triangles": 3600
+	},
+	{
+		"name": "TAB_Stored_bowls",
+		"triangles": 1520
+	},
+	{
+		"name": "TAB_Stored_cups",
+		"triangles": 4160
+	},
+	{
+		"name": "TAB_Stored_jars",
+		"triangles": 4104
+	},
+	{
+		"name": "TAB_Stored_jars_painted_band",
+		"triangles": 864
+	},
+	{
+		"name": "TAB_Table_00",
+		"triangles": 1628
+	},
+	{
+		"name": "TAB_Table_00_carving",
+		"triangles": 576
+	},
+	{
+		"name": "TAB_Table_00_dishes",
+		"triangles": 900
+	},
+	{
+		"name": "TAB_Table_00_food",
+		"triangles": 244
+	},
+	{
+		"name": "TAB_Table_00_jug",
+		"triangles": 1026
+	},
+	{
+		"name": "TAB_Table_00_jug_painted_band",
+		"triangles": 216
+	},
+	{
+		"name": "TAB_Table_00_olives",
+		"triangles": 336
+	},
+	{
+		"name": "TAB_Table_01",
+		"triangles": 1628
+	},
+	{
+		"name": "TAB_Table_01_carving",
+		"triangles": 576
+	},
+	{
+		"name": "TAB_Table_01_dishes",
+		"triangles": 900
+	},
+	{
+		"name": "TAB_Table_01_food",
+		"triangles": 244
+	},
+	{
+		"name": "TAB_Table_01_jug",
+		"triangles": 1026
+	},
+	{
+		"name": "TAB_Table_01_jug_painted_band",
+		"triangles": 216
+	},
+	{
+		"name": "TAB_Table_01_olives",
+		"triangles": 336
+	},
+	{
+		"name": "TAB_Table_02",
+		"triangles": 1628
+	},
+	{
+		"name": "TAB_Table_02_carving",
+		"triangles": 576
+	},
+	{
+		"name": "TAB_Table_02_dishes",
+		"triangles": 900
+	},
+	{
+		"name": "TAB_Table_02_food",
+		"triangles": 244
+	},
+	{
+		"name": "TAB_Table_02_jug",
+		"triangles": 1026
+	},
+	{
+		"name": "TAB_Table_02_jug_painted_band",
+		"triangles": 216
+	},
+	{
+		"name": "TAB_Table_02_olives",
+		"triangles": 336
+	},
+	{
+		"name": "TAB_Table_votive_bronze",
+		"triangles": 1068
+	},
+	{
+		"name": "TAB_Tegulae",
+		"triangles": 8064
+	},
+	{
+		"name": "TAB_Threshold",
+		"triangles": 12
+	},
+	{
+		"name": "TAB_Tie_beams",
+		"triangles": 84
+	},
+	{
+		"name": "TAB_Travel_chest",
+		"triangles": 120
+	},
+	{
+		"name": "TAB_Travel_chest_001",
+		"triangles": 120
+	},
+	{
+		"name": "TAB_Wall_plaster",
+		"triangles": 108
+	},
+	{
+		"name": "TAB_Wall_plaster_001",
+		"triangles": 108
+	},
+	{
+		"name": "TAB_Wall_plaster_002",
+		"triangles": 84
+	},
+	{
+		"name": "TAB_Wall_plaster_003",
+		"triangles": 84
+	},
+	{
+		"name": "TAB_Wall_plaster_004",
+		"triangles": 84
+	},
+	{
+		"name": "TAB_Weathered_base_masonry",
+		"triangles": 960
+	},
+	{
+		"name": "TAB_Weathered_base_masonry_001",
+		"triangles": 996
+	},
+	{
+		"name": "TAB_Weathered_base_masonry_002",
+		"triangles": 816
+	},
+	{
+		"name": "TAB_Weathered_base_masonry_003",
+		"triangles": 792
+	},
+	{
+		"name": "TAB_Window_frames",
+		"triangles": 72
+	},
+	{
+		"name": "TAB_Window_frames_001",
+		"triangles": 72
+	},
+	{
+		"name": "TAB_Wine_barrels",
+		"triangles": 2904
+	},
+	{
+		"name": "TAB_Wine_service",
+		"triangles": 4638
+	},
+	{
+		"name": "TAB_Wine_service_painted_band",
+		"triangles": 648
+	}
+]

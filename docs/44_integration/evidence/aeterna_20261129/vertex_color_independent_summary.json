@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "records": [
+    {
+      "name": "initial_import",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/vertex_color_independent/project",
+        "--editor",
+        "--import"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.321,
+      "log": "initial_import.log",
+      "warnings": []
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/vertex_color_independent/project",
+        "--script",
+        "res://scripts/tests/gltf_vertex_colors_test.gd",
+        "--",
+        "--mode",
+        "unit",
+        "--output",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/vertex_color_independent/unit_report.json"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.142,
+      "log": "unit.log",
+      "warnings": []
+    },
+    {
+      "name": "raw_import",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/vertex_color_independent/project",
+        "--editor",
+        "--import"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.701,
+      "log": "raw_import.log",
+      "warnings": []
+    },
+    {
+      "name": "configure",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/vertex_color_independent/project",
+        "--script",
+        "res://scripts/tests/gltf_vertex_colors_test.gd",
+        "--",
+        "--mode",
+        "configure",
+        "--output",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/vertex_color_independent/configure_report.json"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.144,
+      "log": "configure.log",
+      "warnings": []
+    },
+    {
+      "name": "post_import",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/vertex_color_independent/project",
+        "--editor",
+        "--import"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.478,
+      "log": "post_import.log",
+      "warnings": []
+    },
+    {
+      "name": "imported",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/vertex_color_independent/project",
+        "--script",
+        "res://scripts/tests/gltf_vertex_colors_test.gd",
+        "--",
+        "--mode",
+        "imported",
+        "--output",
+        "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/technical_art/vertex_color_independent/imported_report.json"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.14,
+      "log": "imported.log",
+      "warnings": []
+    }
+  ],
+  "sources_sha256": {
+    "scripts/visuals/gltf_vertex_colors.gd": "24d4741c60b59937717d03240c88ea60de398f9f791b04a7b03b98a16e8131ea",
+    "import/gltf_vertex_color_post_import.gd": "ec44b154ee6468d2199556b65439be1e2c48c4f6a0a66d47b9bc4a24a2b0385a",
+    "scripts/tests/gltf_vertex_colors_test.gd": "6f295e00ec4565ae9be2ee5855f2e00ad26124be7fbaf583dc235d21d9985c87"
+  },
+  "sources_unchanged": true,
+  "fixture_sha256": "5c3239555bb1edf2c412722e98b8d73e44f684d4cc69f906b6583a4b5780d736",
+  "fixture_unchanged": true,
+  "checks": 48,
+  "gpu_render": "NOT_PERFORMED",
+  "android": "NOT_PERFORMED"
+}

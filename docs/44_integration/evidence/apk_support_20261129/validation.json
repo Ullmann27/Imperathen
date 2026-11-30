@@ -1,0 +1,41 @@
+{
+  "source_base_commit": "e5e1ae6b356655cd76c1e8cfd09aa74cb9b923eb",
+  "source_base_tree": "ecab54eea7f85375151f0c7b964b6e78c236c1b5",
+  "android_python_tests": {
+    "command": "python -B -m unittest discover -s tests -p android_*_test.py -v",
+    "tests": 287,
+    "exit_code": 0,
+    "log_sha256": "6685a51bc1d0319ab72749fc735b963094c86deea5546ae0d79ba269e3ff83d6"
+  },
+  "architecture_index": {
+    "runtime_scripts": 278,
+    "test_checks": 14,
+    "failures": 0,
+    "current": true
+  },
+  "workflow_shell_blocks_checked": 35,
+  "voice_stage": {
+    "scope": "Offline pinned archive provenance, exact source scripts and actual existing ffmpeg/ffprobe staging; no final APK or full-engine acceptance",
+    "pins_verified": true,
+    "actual_new_lines": 4,
+    "unchanged_existing_lines": 171,
+    "current_catalogue_lines": 175,
+    "already_present_lines_skipped_without_replacement": 4,
+    "source_scripts_match": true,
+    "run_id": 46300809848,
+    "source_commit": "e5e1ae6b356655cd76c1e8cfd09aa74cb9b923eb",
+    "listening_approved": false,
+    "physical_device_approved": false,
+    "api_metadata_test_mode": "replayed already verified immutable metadata; no new live query"
+  },
+  "files_sha256": {
+    ".github/workflows/fold7-city-apk.yml": "8339b488c02edfbdd1e3d9bdd4840859c5ec166a0461b4d4889b1eeab7f8ce32",
+    "tools/build_android_prototype.py": "5378c3819390fa7f40dcca67e79a21a214400a3467326b61123740bd7f82a3c9",
+    "tools/validate_android_apk.py": "3db21a1365a09cd64c855da750c8b1385682821a673040cc823bcb1021f7b645",
+    "tools/integration/stage_nullstand_build_inputs.py": "141955665377b660a05e9ae6fc7bdc062e2b93af4ab96b45a6f7e1b12516702c",
+    "tests/android_authored_dialogue_payload_test.py": "50dcda97199f29679cf5710a1e12ac1fa52dd7dadefd62afd0f7a79adbc1c749",
+    "tests/android_nullstand_build_inputs_test.py": "ab40e85cc2fb50a03a84a40b49712153b23ff61ccf89cc7bc476e88ebc165dcf",
+    "tests/android_workplace_payload_test.py": "d66148fa7bedacfb34c964a49d23f59bf39d0281c0796b043e88278fffb32270"
+  },
+  "scope": "Build and static APK validation code, Python regression fixtures, and exact existing voice artifact staging. No new complete APK, device, motion or visual approval."
+}
