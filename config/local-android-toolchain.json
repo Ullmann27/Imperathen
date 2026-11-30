@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "repository": "Ullmann27/Imperathen",
+  "godot_version": "4.7.2.stable",
+  "godot_engine": {
+    "url": "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip",
+    "bytes": 77860424,
+    "sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+    "sha512": "9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65"
+  },
+  "godot_templates": {
+    "url": "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz",
+    "bytes": 1281349702,
+    "sha256": "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011",
+    "sha512": "ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079"
+  },
+  "jdk": {
+    "version": "17.0.21.1+2",
+    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+    "bytes": 193630735,
+    "sha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4"
+  },
+  "android_sdk_installer": "tools/ci/android_sdk_direct.py",
+  "android_sdk_lock": "config/android-sdk-packages.lock.json",
+  "android_platform": "android-35",
+  "android_build_tools": "35.0.1",
+  "gradle_required": false,
+  "ndk_required": false
+}

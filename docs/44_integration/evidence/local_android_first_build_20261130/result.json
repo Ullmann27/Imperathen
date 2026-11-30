@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "schema": "imperathen.cloud-workflow/v1",
+  "provider": "local_chatgpt",
+  "ci_control_commit": null,
+  "ci_run": false,
+  "local_execution_id": "1ec6a463-bdaa-4a39-ae2c-835a4d0283c1",
+  "same_commit_dual_platform_acceptance": false,
+  "repository": "Ullmann27/Imperathen",
+  "product_source_commit": "9d91f9d20a87213b051153daf7221f4961c13789",
+  "product_source_tree": "0c75cba118cf7fa5adf5de91d97e13522a41ebed",
+  "github_commit_tree_readback": true,
+  "tracked_bytes_verified": true,
+  "source_tree_entries_sha256": "480d9b5ac6b9df2333d90cfcc33e6f316ef2f7ec61bc42716ddd2beace59906d",
+  "source_entry_count": 6015,
+  "materialized_git_inputs": {
+    "lfs": [],
+    "submodules": []
+  },
+  "tool_source_sha256": {
+    "tools/ci/cloud_workflow.py": "47016f1ef285ae1b9ca33c9b366a28f1b8474aade9e365f7c077c13836e1c1cb",
+    "tools/ci/gitlab_nullstand.py": "3b4ab2fcceb267479c6f2ef911c166e264af68d149eee94b1f5447c77a34b7da",
+    "tools/ci/source_parity.py": "c2809e0a8a8e6b03e2f26ecb66d35ca50a697b5d626d2d9e45f4424b0c81ae90"
+  },
+  "external_inputs_complete": false,
+  "created_at_utc": "2026-11-30T09:49:23.802564+00:00",
+  "release_approved": false,
+  "physical_device_test": "not_run",
+  "recipe": "release",
+  "workflow": ".github/workflows/fold7-city-apk.yml",
+  "workflow_sha256": "7844e1b4ff7a0f1480c09e0480d17d18df22101ebf563d62871d88021857da29",
+  "job": "real-city-arm64-qa-apk",
+  "passed": false,
+  "steps": [
+    {
+      "index": 0,
+      "name": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "canonical_github_source_verified",
+      "elapsed_seconds": 0.0
+    },
+    {
+      "index": 1,
+      "name": "Require integrated Nullstand runtime sources before starting production",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.215
+    },
+    {
+      "index": 2,
+      "name": "Stage only the exact reviewed Taberna and Fabrica originals",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 13.812
+    },
+    {
+      "index": 3,
+      "name": "Document immutable source and run isolated QA package tests",
+      "status": "failed",
+      "exit_code": 1,
+      "error": "ValueError: Original workflow step exited 1",
+      "elapsed_seconds": 1.722
+    },
+    {
+      "index": 4,
+      "name": "Install Blender and verified glTF dependencies",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 5,
+      "name": "Stage exact owner story models for Android QA",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 6,
+      "name": "Stage all 19 original-source model families from pinned derivatives",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 7,
+      "name": "Build original city, forum geometry and grounded NPC layout",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 8,
+      "name": "Import the user's already rigged original boy without new secrets",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 9,
+      "name": "Retarget recorded human walk run and unarmed combat onto the exact original youth",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 10,
+      "name": "Static audit of exact Roman city asset bytes and private blockers",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 11,
+      "name": "Install official checksum-verified Godot engine and Android templates",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 12,
+      "name": "Build the distinct authored Marcus family",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 13,
+      "name": "Complete native vegetation meshes and distance impostors",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 14,
+      "name": "Bake original workplace collisions and routes before source fingerprints",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 15,
+      "name": "Reconcile three measured kick tracks before functional gates",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 16,
+      "name": "Recover exact German dialogue artifacts for the combined source",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 17,
+      "name": "Recover available seven-line retry results (no paid generation)",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 18,
+      "name": "Recover targeted Sextus retry if available",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 19,
+      "name": "Recover additional accepted German recordings from exact retry run",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 20,
+      "name": "Fetch four source-bound voices only after their pinned runtime proof passes",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 21,
+      "name": "Stage accepted German speech before source fingerprint and export",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 22,
+      "name": "Real Godot world and all independent release gates on one source",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 23,
+      "name": "Verify Android-safe vegetation in a real Compatibility framebuffer",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 24,
+      "name": "Pin Android SDK, JDK17 and prepare isolated signing identity",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 25,
+      "name": "Build validated ARM64 Android APK without replacing installed app",
+      "status": "skipped_after_required_failure"
+    },
+    {
+      "index": 26,
+      "name": "Upload validated APK only after all release and payload gates",
+      "status": "provider_artifact_collection_required",
+      "is_upload_or_release_confirmation": false
+    },
+    {
+      "index": 27,
+      "name": "Preserve source-bound diagnostic evidence even when export is blocked",
+      "status": "provider_artifact_collection_required",
+      "is_upload_or_release_confirmation": false
+    }
+  ],
+  "scope": "supplemental canonical-source execution; not a dual-platform acceptance",
+  "toolchain_receipt_sha256": "0710b037f9bdb341eb0a7513eb1703ff39d455ddcf7eaa894e5644f8eea4f4c8",
+  "toolchain_unchanged_after_execution": true
+}

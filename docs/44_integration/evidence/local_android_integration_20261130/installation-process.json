@@ -1,0 +1,89 @@
+{
+  "source_commit": "96d0d4df77672dd650cd86484d6a970417503f36",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/home/agent/imperathen-toolchain-source-96d0d4d/tools/ci/bootstrap_local_android.py",
+    "--provider",
+    "local",
+    "--tool-root",
+    "/home/agent/imperathen-android-toolchain-20261130",
+    "--download-cache",
+    "/home/agent/imperathen-tool-downloads-20261130",
+    "--receipt",
+    "/home/agent/imperathen-toolchain-checks-20261130/toolchain.json",
+    "--components",
+    "engine",
+    "jdk",
+    "sdk",
+    "templates"
+  ],
+  "started_utc": "2026-11-30T09:26:59.525227+00:00",
+  "preflight": {
+    "mem_available_bytes": 9515507712,
+    "home_free_bytes": 5225267200
+  },
+  "stop_below": {
+    "mem_available_bytes": 1500000000,
+    "home_free_bytes": 700000000
+  },
+  "samples": [
+    {
+      "utc": "2026-11-30T09:26:59.525781+00:00",
+      "mem_available_bytes": 9515507712,
+      "home_free_bytes": 5225267200
+    },
+    {
+      "utc": "2026-11-30T09:27:09.527780+00:00",
+      "mem_available_bytes": 9500241920,
+      "home_free_bytes": 5225259008
+    },
+    {
+      "utc": "2026-11-30T09:27:19.530577+00:00",
+      "mem_available_bytes": 9283985408,
+      "home_free_bytes": 5078835200
+    },
+    {
+      "utc": "2026-11-30T09:27:29.532778+00:00",
+      "mem_available_bytes": 9217662976,
+      "home_free_bytes": 4949860352
+    },
+    {
+      "utc": "2026-11-30T09:27:39.535265+00:00",
+      "mem_available_bytes": 8781639680,
+      "home_free_bytes": 4564631552
+    },
+    {
+      "utc": "2026-11-30T09:27:49.541695+00:00",
+      "mem_available_bytes": 8616972288,
+      "home_free_bytes": 4423278592
+    },
+    {
+      "utc": "2026-11-30T09:27:59.546006+00:00",
+      "mem_available_bytes": 8562421760,
+      "home_free_bytes": 4388675584
+    },
+    {
+      "utc": "2026-11-30T09:28:09.547901+00:00",
+      "mem_available_bytes": 8229003264,
+      "home_free_bytes": 4044742656
+    },
+    {
+      "utc": "2026-11-30T09:28:19.549591+00:00",
+      "mem_available_bytes": 7906766848,
+      "home_free_bytes": 3732267008
+    },
+    {
+      "utc": "2026-11-30T09:28:29.551442+00:00",
+      "mem_available_bytes": 7555928064,
+      "home_free_bytes": 3362119680
+    }
+  ],
+  "pid": 6,
+  "exit_code": 0,
+  "finished_utc": "2026-11-30T09:28:37.555820+00:00",
+  "final_resources": {
+    "mem_available_bytes": 8264491008,
+    "home_free_bytes": 4191199232
+  }
+}

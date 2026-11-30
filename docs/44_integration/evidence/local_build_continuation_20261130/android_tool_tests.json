@@ -1,0 +1,67 @@
+{
+  "scope": "isolated Python Android tool tests on fully materialized current sources; no Godot, APK or device acceptance",
+  "source_commit": "ae9321e4779555e9b10c69d1fd42231945e1c98e",
+  "source_tree": "a01056f99b51a9ecd5efed2a769fa5337a303b6a",
+  "source_root": "/tmp/imperathen-local-retry-ae9321e",
+  "started_at_utc": "2026-11-30T10:23:32.352628+00:00",
+  "runs": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "android_package_isolation_test.py",
+        "-v"
+      ],
+      "log": "/tmp/imperathen-local-retry-package-isolation-20261130.log",
+      "before": {
+        "tmp_free_bytes": 2972450816,
+        "home_free_bytes": 2704527360,
+        "available_ram_bytes": 3275943936
+      },
+      "capacity_stop": null,
+      "exit_code": 0,
+      "after": {
+        "tmp_free_bytes": 2972446720,
+        "home_free_bytes": 2704527360,
+        "available_ram_bytes": 3261444096
+      },
+      "sha256": "dd747afd67b80df7414359865c482cdaa227a1cb95411bb8900a0748fafe3227"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "android_*_test.py",
+        "-v"
+      ],
+      "log": "/tmp/imperathen-local-retry-android-20261130.log",
+      "before": {
+        "tmp_free_bytes": 2972446720,
+        "home_free_bytes": 2704527360,
+        "available_ram_bytes": 3261444096
+      },
+      "capacity_stop": null,
+      "exit_code": 0,
+      "after": {
+        "tmp_free_bytes": 2972393472,
+        "home_free_bytes": 2704527360,
+        "available_ram_bytes": 3277586432
+      },
+      "sha256": "8be4512c457d12cd6ee6f461d184f81cf7b037e0200cf63204d9c5d7b0c03269"
+    }
+  ],
+  "source_status_after": "",
+  "completed_at_utc": "2026-11-30T10:23:33.970999+00:00"
+}

@@ -1,0 +1,16 @@
+test_diagnostic_collection_excludes_packages_and_rejects_symlink_escape (canonical_source_test.CandidatePublicationTest.test_diagnostic_collection_excludes_packages_and_rejects_symlink_escape) ... ok
+test_failed_stale_foreign_or_release_claimed_execution_is_rejected (canonical_source_test.CandidatePublicationTest.test_failed_stale_foreign_or_release_claimed_execution_is_rejected) ... ok
+test_missing_or_failed_required_step_prevents_publication (canonical_source_test.CandidatePublicationTest.test_missing_or_failed_required_step_prevents_publication) ... ok
+test_partial_failed_job_never_calls_apk_verification (canonical_source_test.CandidatePublicationTest.test_partial_failed_job_never_calls_apk_verification) ... ok
+test_publication_io_reads_actual_bytes_without_claiming_an_apk_test (canonical_source_test.CandidatePublicationTest.test_publication_io_reads_actual_bytes_without_claiming_an_apk_test) ... ok
+test_actual_fresh_checkout_binds_full_commit_and_tree (canonical_source_test.FreshCheckoutTest.test_actual_fresh_checkout_binds_full_commit_and_tree) ... ok
+test_ambiguous_short_or_foreign_ref_output_is_rejected (canonical_source_test.FreshCheckoutTest.test_ambiguous_short_or_foreign_ref_output_is_rejected) ... ok
+test_real_ci_identity_is_unchanged_and_credentials_are_not_forwarded (canonical_source_test.FreshCheckoutTest.test_real_ci_identity_is_unchanged_and_credentials_are_not_forwarded) ... ok
+test_same_tree_new_commit_during_fetch_is_rejected (canonical_source_test.FreshCheckoutTest.test_same_tree_new_commit_during_fetch_is_rejected) ... ok
+test_stale_checkout_and_failed_materialization_cannot_be_reused (canonical_source_test.FreshCheckoutTest.test_stale_checkout_and_failed_materialization_cannot_be_reused) ... ok
+test_new_jobs_are_explicitly_manual_and_existing_release_dag_is_unchanged (canonical_source_test.PipelineBoundaryTest.test_new_jobs_are_explicitly_manual_and_existing_release_dag_is_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.272s
+
+OK

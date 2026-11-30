@@ -1,0 +1,20 @@
+{
+  "receipt": "/home/agent/imperathen-host-checks-20261130/toolchain-with-host-tools.json",
+  "receipt_sha256": "0710b037f9bdb341eb0a7513eb1703ff39d455ddcf7eaa894e5644f8eea4f4c8",
+  "declared_file_count": 11808,
+  "system_tools": {
+    "blender": "/usr/bin/blender",
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "/usr/bin/python3": "/usr/bin/python3.13",
+    "xvfb-run": "/home/agent/imperathen-host-tools-20261130/usr/bin/xvfb-run",
+    "Xvfb": "/home/agent/imperathen-host-tools-20261130/usr/bin/Xvfb",
+    "xauth": "/usr/bin/xauth",
+    "glxinfo": "/home/agent/imperathen-host-tools-20261130/usr/bin/glxinfo.x86_64-linux-gnu"
+  },
+  "old_receipt_unchanged": true,
+  "old_receipt_sha256": "f9b3acfd3404192339d3fe127e1e22b852d1331c5925685a89054f60ad720c2c",
+  "framebuffer_probe_passed": false,
+  "socket_errno": 1,
+  "framebuffer_scope": "infrastructure blocked; local AF_UNIX socket creation denied"
+}

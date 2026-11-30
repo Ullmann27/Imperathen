@@ -6,6 +6,8 @@ var _player: AnimationPlayer
 var _playback: AnimationNodeStateMachinePlayback
 const UPPER_STATES: Array[StringName] = [&"ClipA",&"ClipB"]
 const UPPER_FADE_SECONDS: float = 0.14
+const CALIBRATED_MILITARY_FAMILIES: Array[String] = ["unit_legacy_gladiator",
+	"unit_legacy_mail_soldier","unit_legacy_roman_legionary_segmentata"]
 var _upper_nodes: Array[AnimationNodeAnimation] = []
 var _upper_playback: AnimationNodeStateMachinePlayback
 var _upper_active_clip: StringName = &"idle"
@@ -44,14 +46,28 @@ func configure(tree: AnimationTree, player: AnimationPlayer, skeleton: Skeleton3
 	space.max_space = Vector2(1.0,sprint)
 	space.x_label = "Turn"
 	space.y_label = "Ground speed m/s"
+	var march_rate: float = 1.0
+	var run_rate: float = 1.0
+	if _has_authored_gait_profile(player):
+		space.sync_mode = AnimationNodeBlendSpace2D.SYNC_MODE_CYCLIC_MUTABLE
+		# These original sources share the documented .56/.40 stance windows.
+		# Read their actual imported curves once; never change the player's
+		# clock, bone poses, body speeds or the contact classifier to calibrate.
+		var march_speed: float = _authored_stance_speed(skeleton,&"march",0.56)
+		var running_speed: float = _authored_stance_speed(skeleton,&"run",0.40)
+		if march_speed <= 0.0 or running_speed <= 0.0:
+			push_warning("CharacterCore: original military gait calibration failed")
+			return false
+		march_rate = walk/march_speed
+		run_rate = run/running_speed
 	# Stationary left/right use the real idle pose plus alternating procedural
 	# IK steps. Moving curves blend the same authored march/run family.
 	# Sprint is the original run retimed, not a purported new mocap take.
 	for turn: float in [-1.0,0.0,1.0]:
 		space.add_blend_point(_clip(&"idle",1.0,true),Vector2(turn,0.0))
-		space.add_blend_point(_clip(&"march",1.0,true),Vector2(turn,walk))
-		space.add_blend_point(_clip(&"run",1.0,true),Vector2(turn,run))
-		space.add_blend_point(_clip(&"run",sprint/run,true),Vector2(turn,sprint))
+		space.add_blend_point(_clip(&"march",march_rate,true),Vector2(turn,walk))
+		space.add_blend_point(_clip(&"run",run_rate,true),Vector2(turn,run))
+		space.add_blend_point(_clip(&"run",run_rate*sprint/run,true),Vector2(turn,sprint))
 	var machine: AnimationNodeStateMachine = AnimationNodeStateMachine.new()
 	machine.add_node(&"Locomotion",space,Vector2(120,100))
 	machine.add_node(&"Airborne",_clip(&"idle",1.0,true),Vector2(350,100))
@@ -123,6 +139,95 @@ func configure(tree: AnimationTree, player: AnimationPlayer, skeleton: Skeleton3
 	_upper_playback.start(UPPER_STATES[0],true)
 	tree.advance(0.0)
 	return true
+
+func _has_authored_gait_profile(player: AnimationPlayer) -> bool:
+	var cursor: Node = player
+	while cursor != null:
+		for family: String in CALIBRATED_MILITARY_FAMILIES:
+			for level: int in range(4):
+				if cursor.scene_file_path == "res://assets/meshy/characters/%s_%d.glb" % [family,level]:
+					return true
+		cursor = cursor.get_parent()
+	return false
+
+func _source_ankle(skeleton: Skeleton3D, animation: Animation, foot: int,
+		time: float, tracks: Array[Dictionary]) -> Vector3:
+	var poses: Array[Transform3D] = []
+	for bone: int in range(skeleton.get_bone_count()):
+		var rest: Transform3D = skeleton.get_bone_rest(bone)
+		var position: Vector3 = rest.origin
+		var rotation: Quaternion = rest.basis.get_rotation_quaternion()
+		var scale: Vector3 = rest.basis.get_scale()
+		var binding: Dictionary = tracks[bone]
+		if binding.has(Animation.TYPE_POSITION_3D):
+			position = animation.position_track_interpolate(int(binding[Animation.TYPE_POSITION_3D]),time)
+		if binding.has(Animation.TYPE_ROTATION_3D):
+			rotation = animation.rotation_track_interpolate(int(binding[Animation.TYPE_ROTATION_3D]),time)
+		if binding.has(Animation.TYPE_SCALE_3D):
+			scale = animation.scale_track_interpolate(int(binding[Animation.TYPE_SCALE_3D]),time)
+		if not position.is_finite() or not rotation.is_finite() or not scale.is_finite():
+			return Vector3.INF
+		var pose: Transform3D = Transform3D(Basis(rotation)*Basis.from_scale(scale),position)
+		var parent: int = skeleton.get_bone_parent(bone)
+		if parent >= bone:
+			return Vector3.INF
+		poses.append(poses[parent]*pose if parent >= 0 else pose)
+	return skeleton.global_basis*poses[foot].origin
+
+func _authored_stance_speed(skeleton: Skeleton3D, clip: StringName, stance: float) -> float:
+	var animation: Animation = _player.get_animation(clip)
+	if animation == null or not is_finite(animation.length) or animation.length <= 0.0:
+		return 0.0
+	var anim_root: Node = _player.get_node_or_null(_player.root_node)
+	var tracks: Array[Dictionary] = []
+	for bone: int in range(skeleton.get_bone_count()):
+		tracks.append({})
+	for track: int in range(animation.get_track_count()):
+		var path: NodePath = animation.track_get_path(track)
+		if path.get_subname_count() != 1 or anim_root.get_node_or_null(NodePath(String(path.get_concatenated_names()))) != skeleton:
+			continue
+		var bone: int = skeleton.find_bone(String(path.get_subname(0)))
+		if bone >= 0:
+			tracks[bone][animation.track_get_type(track)] = track
+	var velocities: Array[Vector3] = []
+	for side: String in ["R","L"]:
+		var foot: int = skeleton.find_bone("Foot_"+side)
+		if foot < 0:
+			return 0.0
+		var times: Array[float] = []
+		var points: Array[Vector3] = []
+		var mean_time: float = 0.0
+		var mean_point: Vector3 = Vector3.ZERO
+		for sample: int in range(5):
+			var phase: float = lerpf(0.08,stance-0.08,float(sample)/4.0)+(0.5 if side=="L" else 0.0)
+			var time: float = phase*animation.length
+			var point: Vector3 = _source_ankle(skeleton,animation,foot,time,tracks)
+			if not point.is_finite():
+				return 0.0
+			times.append(time)
+			points.append(point)
+			mean_time += time/5.0
+			mean_point += point/5.0
+		var slope: Vector3 = Vector3.ZERO
+		var variance: float = 0.0
+		for sample: int in range(5):
+			var time: float = times[sample]-mean_time
+			slope += (points[sample]-mean_point)*time
+			variance += time*time
+		if variance <= 0.0:
+			return 0.0
+		slope /= variance
+		for sample: int in range(5):
+			if points[sample].distance_to(mean_point+slope*(times[sample]-mean_time)) > 0.005:
+				return 0.0
+		slope.y = 0.0
+		if not slope.is_finite() or slope.length() < 0.25:
+			return 0.0
+		velocities.append(slope)
+	# An incompatible curve is rejected, never assigned a guessed global rate.
+	if velocities[0].normalized().dot(velocities[1].normalized()) < 0.99 or absf(velocities[0].length()-velocities[1].length()) > 0.02*velocities[0].length():
+		return 0.0
+	return (velocities[0].length()+velocities[1].length())*0.5
 
 func _clip(name: StringName, rate: float, looped: bool) -> AnimationNodeAnimation:
 	var node: AnimationNodeAnimation = AnimationNodeAnimation.new()
