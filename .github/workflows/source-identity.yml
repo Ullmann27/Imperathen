@@ -3,7 +3,7 @@ name: Common GitHub and GitLab source identity
 on:
   workflow_dispatch:
   push:
-    branches: ['integration/**', 'feature/github-gitlab-standard-*']
+    branches: ['integration/**']
     paths:
       - 'AGENTS.md'
       - 'docs/00_governance/DUAL_PLATFORM_SOURCE_IDENTITY.md'
