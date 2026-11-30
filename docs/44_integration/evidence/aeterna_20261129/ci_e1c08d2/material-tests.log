@@ -1,0 +1,32 @@
+test_ao_never_multiplies_albedo (test_prepare_pbr.MaterialTests.test_ao_never_multiplies_albedo) ... ok
+test_directx_normal_green_is_converted_once (test_prepare_pbr.MaterialTests.test_directx_normal_green_is_converted_once) ... ok
+test_exact_edges_and_untouched_interior (test_prepare_pbr.MaterialTests.test_exact_edges_and_untouched_interior) ... ok
+test_flat_normal (test_prepare_pbr.MaterialTests.test_flat_normal) ... ok
+test_inference_is_labeled (test_prepare_pbr.MaterialTests.test_inference_is_labeled) ... ok
+test_no_overwrite (test_prepare_pbr.MaterialTests.test_no_overwrite) ... ok
+test_normal_unit_length (test_prepare_pbr.MaterialTests.test_normal_unit_length) ... ok
+test_orm_and_provenance (test_prepare_pbr.MaterialTests.test_orm_and_provenance) ... ok
+test_orm_rejects_nonfinite_or_incompatible_maps (test_prepare_pbr.MaterialTests.test_orm_rejects_nonfinite_or_incompatible_maps) ... ok
+test_preserve_authored_normal_instead_of_flattening (test_prepare_pbr.MaterialTests.test_preserve_authored_normal_instead_of_flattening) ... ok
+test_reject_colored_data (test_prepare_pbr.MaterialTests.test_reject_colored_data) ... ok
+test_reject_conflicting_inference (test_prepare_pbr.MaterialTests.test_reject_conflicting_inference) ... ok
+test_reject_conflicting_normal_inputs (test_prepare_pbr.MaterialTests.test_reject_conflicting_normal_inputs) ... ok
+test_reject_invalid_normal_and_dimension (test_prepare_pbr.MaterialTests.test_reject_invalid_normal_and_dimension) ... ok
+test_reject_mismatch (test_prepare_pbr.MaterialTests.test_reject_mismatch) ... ok
+test_reject_nan (test_prepare_pbr.MaterialTests.test_reject_nan) ... ok
+test_reject_transparency (test_prepare_pbr.MaterialTests.test_reject_transparency) ... ok
+test_supplied_ao (test_prepare_pbr.MaterialTests.test_supplied_ao) ... ok
+test_adjacent_triangles_and_reversed_winding_are_legal (test_uv_audit.UvAuditTests.test_adjacent_triangles_and_reversed_winding_are_legal) ... ok
+test_contained_and_crossing_triangles_are_detected (test_uv_audit.UvAuditTests.test_contained_and_crossing_triangles_are_detected) ... ok
+test_diagnostic_cap_never_weakens_rejection (test_uv_audit.UvAuditTests.test_diagnostic_cap_never_weakens_rejection) ... ok
+test_empty_and_disjoint_atlases (test_uv_audit.UvAuditTests.test_empty_and_disjoint_atlases) ... ok
+test_higher_resolution_can_resolve_a_small_island (test_uv_audit.UvAuditTests.test_higher_resolution_can_resolve_a_small_island) ... ok
+test_identical_triangles_are_rejected (test_uv_audit.UvAuditTests.test_identical_triangles_are_rejected) ... ok
+test_invalid_and_tiling_uvs_are_not_bake_atlases (test_uv_audit.UvAuditTests.test_invalid_and_tiling_uvs_are_not_bake_atlases) ... ok
+test_pixel_edges_do_not_count_as_interior_coverage (test_uv_audit.UvAuditTests.test_pixel_edges_do_not_count_as_interior_coverage) ... ok
+test_tiny_positive_area_island_does_not_escape_raster_gate (test_uv_audit.UvAuditTests.test_tiny_positive_area_island_does_not_escape_raster_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.109s
+
+OK

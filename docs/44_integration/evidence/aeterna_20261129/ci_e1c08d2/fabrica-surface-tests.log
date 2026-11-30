@@ -1,0 +1,15 @@
+test_closed_inverted_solid_becomes_outward_without_welding_uv_seams (__main__.SurfaceOrientationTests.test_closed_inverted_solid_becomes_outward_without_welding_uv_seams) ... ok
+test_degenerate_planar_pole_uv_requires_explicit_projection (__main__.SurfaceOrientationTests.test_degenerate_planar_pole_uv_requires_explicit_projection) ... ok
+test_meaningful_distinct_uvs_are_rejected_before_mutation (__main__.SurfaceOrientationTests.test_meaningful_distinct_uvs_are_rejected_before_mutation) ... ok
+test_nearby_opposing_sheets_do_not_merge_or_face_global_up (__main__.SurfaceOrientationTests.test_nearby_opposing_sheets_do_not_merge_or_face_global_up) ... ok
+test_non_manifold_touching_solids_keep_original_corners (__main__.SurfaceOrientationTests.test_non_manifold_touching_solids_keep_original_corners) ... ok
+test_one_inverted_closed_face_is_repaired (__main__.SurfaceOrientationTests.test_one_inverted_closed_face_is_repaired) ... ok
+test_only_exact_redundant_corners_inside_same_polygon_are_collapsed (__main__.SurfaceOrientationTests.test_only_exact_redundant_corners_inside_same_polygon_are_collapsed) ... ok
+test_open_tile_keeps_exact_authored_winding_and_uvs (__main__.SurfaceOrientationTests.test_open_tile_keeps_exact_authored_winding_and_uvs) ... ok
+test_vertex_touch_does_not_merge_independent_solids (__main__.SurfaceOrientationTests.test_vertex_touch_does_not_merge_independent_solids) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.014s
+
+OK
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)

@@ -1,0 +1,1087 @@
+{
+  "building_id": "valdora_taberna_01",
+  "blender_version": "4.3.2",
+  "source_sha256": {
+    "build.py": "f33fa6b684b1c74b5a806b742c7d4d484eff6d08c71bad0931b88254396cfa76",
+    "geometry.py": "9dc3278e73acce0a6c964bf94060a3d65638801f3c57cff127194d2ddc30efce",
+    "materials.py": "34a929acf32b47e4ce75d0e1c390675abada3934cfe706207198ea84aebb334f"
+  },
+  "geometry.py": {
+    "building_id": "valdora_taberna_01",
+    "floor_plan_m": [
+      10.7,
+      8.7
+    ],
+    "entry_clear_width_m": 1.56,
+    "room_doors_clear_width_m": [
+      1.1,
+      1.12,
+      1.07
+    ],
+    "static_assemblies": 116,
+    "triangles": 75818,
+    "collections": {
+      "01_Foundation": {
+        "assemblies": 3,
+        "triangles": 3624
+      },
+      "02_Front": {
+        "assemblies": 7,
+        "triangles": 1584
+      },
+      "03_Back": {
+        "assemblies": 4,
+        "triangles": 1236
+      },
+      "04_Left": {
+        "assemblies": 4,
+        "triangles": 996
+      },
+      "05_Right": {
+        "assemblies": 4,
+        "triangles": 972
+      },
+      "06_Partitions": {
+        "assemblies": 4,
+        "triangles": 312
+      },
+      "07_Roof": {
+        "assemblies": 8,
+        "triangles": 16880
+      },
+      "08_Dining": {
+        "assemblies": 28,
+        "triangles": 16350
+      },
+      "09_Counter": {
+        "assemblies": 10,
+        "triangles": 13658
+      },
+      "10_Kitchen": {
+        "assemblies": 17,
+        "triangles": 14162
+      },
+      "11_Guest_A": {
+        "assemblies": 7,
+        "triangles": 1892
+      },
+      "12_Guest_B": {
+        "assemblies": 7,
+        "triangles": 1892
+      },
+      "13_Exterior": {
+        "assemblies": 8,
+        "triangles": 764
+      },
+      "14_Decor": {
+        "assemblies": 5,
+        "triangles": 1496
+      },
+      "15_Lighting": {
+        "assemblies": 0,
+        "triangles": 0
+      }
+    },
+    "rooms": [
+      "dining",
+      "counter",
+      "kitchen",
+      "guest_a",
+      "guest_b"
+    ],
+    "materials": 20,
+    "texture_status": "flat material blockout; texture phase separate",
+    "runtime_acceptance": "NOT_PERFORMED",
+    "layout_adjustments": [
+      {
+        "id": "rear_kitchen_access_v1",
+        "affected": "complete hearth assembly",
+        "blender_translation_m": [
+          0,
+          -0.65,
+          0
+        ],
+        "reason": "real CharacterCore capsule route blocked by original hearth"
+      },
+      {
+        "id": "foundation_contact_v1",
+        "affected": "lowest exterior masonry course",
+        "reason": "extend existing stones to Z=0 to close observed 81 mm gap"
+      },
+      {
+        "id": "paving_contact_v1",
+        "affected": "complete indoor furniture groups and contents",
+        "blender_translation_m": [
+          0,
+          0,
+          -0.0115
+        ],
+        "reason": "rest authored furniture on the highest actual paving surface"
+      }
+    ]
+  },
+  "materials.py": {
+    "building_id": "valdora_taberna_01",
+    "material_count": 18,
+    "texture_count": 54,
+    "material_report": [
+      {
+        "material": "TAB_bread",
+        "resolution": 512,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.15277126100148078,
+          "roughness_min": 0.9399999976158142,
+          "roughness_max": 0.9399999976158142,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.7006074899431465
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_brick",
+        "resolution": 512,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.1545257566106434,
+          "roughness_min": 0.840024938583374,
+          "roughness_max": 1.0,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.7333953924988201
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_bronze",
+        "resolution": 512,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.13777931000775376,
+          "roughness_min": 0.43000000296224394,
+          "roughness_max": 0.8200000023841858,
+          "metallic_min": 0.23680000305175777,
+          "metallic_max": 0.7400000095367432,
+          "ao_min": 0.86
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_clay",
+        "resolution": 512,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.14644069102592405,
+          "roughness_min": 0.600484344959259,
+          "roughness_max": 0.8415044164285064,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.8201493225008462
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_coal",
+        "resolution": 512,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.07918353424797155,
+          "roughness_min": 0.949999988079071,
+          "roughness_max": 0.949999988079071,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 1.0
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_cream",
+        "resolution": 512,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.11147091559909551,
+          "roughness_min": 0.6294729994237422,
+          "roughness_max": 0.8711137795448304,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.8200695109244716
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_endgrain",
+        "resolution": 1024,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.20478191024944192,
+          "roughness_min": 0.7950381630659104,
+          "roughness_max": 0.9738515817066234,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.8800000000000222
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_greencloth",
+        "resolution": 1024,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.12313110771339346,
+          "roughness_min": 0.8700057983398437,
+          "roughness_max": 0.9299939036369324,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.8399999737739563
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_iron",
+        "resolution": 512,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.13099630926215441,
+          "roughness_min": 0.4400024837573468,
+          "roughness_max": 0.8299999928474426,
+          "metallic_min": 0.2623999977111816,
+          "metallic_max": 0.8199999928474426,
+          "ao_min": 0.86
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_linen",
+        "resolution": 1024,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.11971752961572893,
+          "roughness_min": 0.8900015580654145,
+          "roughness_max": 0.9499976062774658,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.8399999737739563
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_mortar",
+        "resolution": 512,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.1728355207032118,
+          "roughness_min": 0.9000020384788513,
+          "roughness_max": 1.0,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.69319882515823
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_oak",
+        "resolution": 1024,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.19346503937951207,
+          "roughness_min": 0.7250683068565656,
+          "roughness_max": 0.9048896473741456,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.8800000000025268
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_olive",
+        "resolution": 512,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.07991127083365857,
+          "roughness_min": 0.7599999904632568,
+          "roughness_max": 0.7599999904632568,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 1.0
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_pigment",
+        "resolution": 512,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.1326208059075471,
+          "roughness_min": 0.7787858819961547,
+          "roughness_max": 0.98,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.8200811902793098
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_plaster",
+        "resolution": 1024,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.10880003078431875,
+          "roughness_min": 0.810003137588501,
+          "roughness_max": 0.9727527462612543,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.672461441531239
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_redcloth",
+        "resolution": 1024,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.12224461485987327,
+          "roughness_min": 0.8600014233589173,
+          "roughness_max": 0.9199980938434601,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.8399999737739563
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_stone",
+        "resolution": 1024,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.14756161659139375,
+          "roughness_min": 0.8600270104408264,
+          "roughness_max": 1.0,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.6848770651968263
+        },
+        "packed": true
+      },
+      {
+        "material": "TAB_tile",
+        "resolution": 1024,
+        "maps": 3,
+        "metrics": {
+          "albedo_variation": 0.1531146655290042,
+          "roughness_min": 0.7800101017951966,
+          "roughness_max": 0.9407128580039686,
+          "metallic_min": 0.0,
+          "metallic_max": 0.0,
+          "ao_min": 0.6966616461232158
+        },
+        "packed": true
+      }
+    ],
+    "geometry_uv_repairs": [
+      {
+        "object": "TAB_Table_00_dishes",
+        "uv_triangles_repaired": 40,
+        "degenerate_faces_removed": 0
+      },
+      {
+        "object": "TAB_Table_01_dishes",
+        "uv_triangles_repaired": 40,
+        "degenerate_faces_removed": 0
+      },
+      {
+        "object": "TAB_Table_02_dishes",
+        "uv_triangles_repaired": 40,
+        "degenerate_faces_removed": 0
+      },
+      {
+        "object": "TAB_Wine_service",
+        "uv_triangles_repaired": 120,
+        "degenerate_faces_removed": 0
+      },
+      {
+        "object": "TAB_Stored_cups",
+        "uv_triangles_repaired": 320,
+        "degenerate_faces_removed": 0
+      },
+      {
+        "object": "TAB_Wine_barrels",
+        "uv_triangles_repaired": 1024,
+        "degenerate_faces_removed": 0
+      },
+      {
+        "object": "TAB_Cooking_cauldrons",
+        "uv_triangles_repaired": 64,
+        "degenerate_faces_removed": 0
+      },
+      {
+        "object": "TAB_Kitchen_water_barrel",
+        "uv_triangles_repaired": 512,
+        "degenerate_faces_removed": 0
+      },
+      {
+        "object": "TAB_Guest_cup",
+        "uv_triangles_repaired": 40,
+        "degenerate_faces_removed": 0
+      },
+      {
+        "object": "TAB_Guest_cup.001",
+        "uv_triangles_repaired": 40,
+        "degenerate_faces_removed": 0
+      }
+    ],
+    "triangles": 75818,
+    "glb": {
+      "bytes": 27892832,
+      "materials": 18,
+      "images": 54,
+      "primitives": 146,
+      "missing_primitive_attributes": 0,
+      "missing_material_channels": [],
+      "bad_orm_pack": [],
+      "sha256": "b82642f3548ea6c7274dbfd522be1758218f0a1d90f4f01bf6d528f169dbbdb2"
+    },
+    "texture_method": "original procedural raster texture sets; ORM R is surface occlusion approximation, not Cycles geometry AO",
+    "visual_acceptance": "NOT_PERFORMED",
+    "godot_acceptance": "NOT_PERFORMED"
+  },
+  "final_export": {
+    "path": "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna/valdora_taberna_01.glb",
+    "sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+    "size_bytes": 27904796,
+    "meshes": 116,
+    "primitives": 146,
+    "vertices_sum": 95159,
+    "triangles": 75818,
+    "materials": 18,
+    "pbr_materials": 18,
+    "textures": 54,
+    "images": [
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1146214
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 433558
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 722564
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 349052
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 140956
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 171388
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1120282
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 416803
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 354311
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1313994
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 661032
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 382531
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1483460
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 702123
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 478276
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 182629
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 204736
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 208924
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 188587
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 241945
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 126686
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 1118826
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 418616
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 576728
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 189594
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 246322
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 136236
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 189637
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 247684
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 156894
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 281327
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 107514
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 141216
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 268976
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 2004
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 91511
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 184181
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 206378
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 307941
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 344503
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 147972
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 211899
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 270158
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 2004
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 62978
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 293529
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 948315
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 822349
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 308927
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 947424
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 599452
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 308770
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 947149
+      },
+      {
+        "mime_type": "image/png",
+        "embedded": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 633355
+      }
+    ],
+    "skins": 0,
+    "animations": 0,
+    "nodes": 116,
+    "scenes": 1,
+    "primitives_with_normals": 146,
+    "primitives_with_uv0": 146,
+    "primitives_with_tangents": 146,
+    "self_contained": true,
+    "external_uris": [],
+    "local_bounds_min": [
+      -5.650000095367432,
+      0.0,
+      -4.71999979019165
+    ],
+    "local_bounds_max": [
+      5.650000095367432,
+      3.0,
+      4.71999979019165
+    ],
+    "static_binary_gate": true,
+    "character_rig_gate": false
+  },
+  "review_renders": [
+    {
+      "stage": "blockout",
+      "status": "NOT_REQUESTED"
+    },
+    {
+      "stage": "textured",
+      "view": "front",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "taberna01_textured_front.png",
+      "sha256": "f7562756772e512990104f841ff15a1b56e93dcad260e2784bf733b6cedf217b",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": []
+    },
+    {
+      "stage": "textured",
+      "view": "rear",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "taberna01_textured_rear.png",
+      "sha256": "c5f33f5b33981eb60d65850ffc87ab3c0f733ec50cad8e2266e511c72aabf58f",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": []
+    },
+    {
+      "stage": "textured",
+      "view": "side",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "taberna01_textured_side.png",
+      "sha256": "49b0deb33553b8096e45bb89b48a2c6b662419b0105cbc1c1654eee42c35cd7b",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": []
+    },
+    {
+      "stage": "textured",
+      "view": "three_quarter",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "taberna01_textured_three_quarter.png",
+      "sha256": "94413eef1b7e842395be02f3242ced8b071e5f843ce838771adad6cb8dfc9c80",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": []
+    },
+    {
+      "stage": "textured",
+      "view": "cutaway",
+      "status": "RENDERED_NOT_VISUALLY_ACCEPTED",
+      "file": "taberna01_textured_cutaway.png",
+      "sha256": "fe7c621a9f8a89fee54a05b305649167c453ad490597314627ca15dc576d7121",
+      "renderer": "CYCLES_CPU",
+      "resolution": [
+        1100,
+        820
+      ],
+      "samples": 48,
+      "camera_lens_mm": 50.0,
+      "f_stop": 11.0,
+      "lighting_kelvin": 5500,
+      "hidden_for_cutaway": [
+        "TAB_Wall_plaster",
+        "TAB_Door_window_reveals",
+        "TAB_Sills",
+        "TAB_Weathered_base_masonry",
+        "TAB_Open_shutters",
+        "TAB_Shutter_braces",
+        "TAB_Shutter_hardware",
+        "TAB_Rafters",
+        "TAB_Tie_beams",
+        "TAB_Ridge_beam",
+        "TAB_Gable_plaster",
+        "TAB_Roof_underlay",
+        "TAB_Tegulae",
+        "TAB_Imbrices",
+        "TAB_Ridge_tiles"
+      ]
+    }
+  ],
+  "godot_acceptance": "NOT_PERFORMED",
+  "android_acceptance": "NOT_PERFORMED",
+  "visual_acceptance": "NOT_PERFORMED",
+  "historical_baseline": {
+    "source": "hosted_revision2_report.json",
+    "assembly_count_matches": true,
+    "triangle_count_matches": true,
+    "materials_match": true,
+    "embedded_image_count_matches": true
+  },
+  "blend_sha256": "23f261d3abe892179e4196a9ca7e180231d5376ad7654ed10b04c31cf1f4ef40"
+}
