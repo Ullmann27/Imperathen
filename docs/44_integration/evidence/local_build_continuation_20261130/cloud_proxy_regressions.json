@@ -1,0 +1,19 @@
+{
+  "scope": "full cloud adapter regression suite; no APK or game acceptance",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "cloud_workflow_test.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "adapter_sha256": "accb6d8d486317e3ae9e3689c41cc7f7fbc10b509b39ac60575b61666db690ec",
+  "test_sha256": "92412495e2cc0db85075762208ace5a4e8ac4b13151ef0d77e0ad46bf5583146",
+  "log_sha256": "973934af95004ca5d970dd3715579fb60ab0cb02f5f53e2508b003b6af4982f3"
+}

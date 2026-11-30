@@ -1,0 +1,23 @@
+{
+  "scope": "HEAD only on exact pinned Sextus source through the corrected actual job environment; no archive-byte, APK or game acceptance",
+  "observed_at_utc": "2026-11-30T10:33:06.394626+00:00",
+  "adapter_sha256": "accb6d8d486317e3ae9e3689c41cc7f7fbc10b509b39ac60575b61666db690ec",
+  "child_exit_code": 0,
+  "proxy_route_changed": false,
+  "proxy_values_recorded": false,
+  "head_response": {
+    "method": "HEAD",
+    "request_host": "d2ol7oe51mr4n9.cloudfront.net",
+    "request_path": "/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/ae0d8775-458c-4af1-91f9-b86d4cf49dbe.zip",
+    "expected_bytes": 9113619,
+    "downloaded_payload_bytes": 0,
+    "http_status": 200,
+    "reachable": true,
+    "response_headers": {
+      "content-type": "application/octet-stream",
+      "content-length": "9113619",
+      "x-cache": "Hit from cloudfront"
+    },
+    "unrelated_secret_present": false
+  }
+}

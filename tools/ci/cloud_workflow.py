@@ -57,6 +57,9 @@ RECIPES = {
 }
 SAFE_ENV = {
     "PATH", "HOME", "LANG", "LC_ALL", "TZ", "TMPDIR", "SSL_CERT_FILE", "SSL_CERT_DIR",
+    # Keep the host's existing network route without selecting or logging proxies.
+    "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
+    "http_proxy", "https_proxy", "all_proxy", "no_proxy",
     "JAVA_HOME", "JAVA_HOME_17_X64", "ANDROID_HOME", "ANDROID_SDK_ROOT",
     "CI", "GITLAB_CI", "CI_PROJECT_ID", "CI_PROJECT_DIR", "CI_PROJECT_URL", "CI_API_V4_URL",
     "CI_COMMIT_SHA", "CI_COMMIT_REF_NAME", "CI_PIPELINE_ID", "CI_PIPELINE_URL", "CI_JOB_ID", "CI_JOB_URL",

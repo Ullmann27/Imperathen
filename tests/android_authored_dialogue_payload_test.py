@@ -128,6 +128,13 @@ class AuthoredDialogueCoverageTest(unittest.TestCase):
                 self.assertFalse(args.output.exists())
 
     def test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk(self):
+        # Keep the synthetic version valid so these cases reach the dialogue gate.
+        presets = BUILDER.read_config(ROOT / "prototype/export_presets.cfg")
+        section = next(section for section in presets.sections()
+                       if BUILDER.unquote(presets.get(section, "name", fallback='""')) == BUILDER.PRESET)
+        options = presets[section + ".options"]
+        version = {"version_code": options.getint("version/code"),
+                   "version_name": BUILDER.unquote(options["version/name"])}
         for mode in ("mutate_source", "missing_coverage", "wrong_coverage_hash"):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory(prefix="imperathen-voice-promotion-") as temporary:
                 root = Path(temporary)
@@ -142,7 +149,8 @@ class AuthoredDialogueCoverageTest(unittest.TestCase):
                 args = Namespace(motion_evidence=root / "evidence", renderer="compatibility", timeout=5,
                                  output=output, abi="arm64-v8a", authored_dialogue=authored)
                 toolchain = {"project": str(project), "source_sha256": BUILDER.source_fingerprint(project),
-                             "godot": "godot", "sdk_root": str(root / "sdk"), "validator": "validator.py"}
+                             "godot": "godot", "sdk_root": str(root / "sdk"), "validator": "validator.py",
+                             **version}
                 proof = {"source_commit": "a" * 40, "source_fingerprint": "b" * 64}
 
                 def run(command, environment, label, **kwargs):
@@ -161,6 +169,7 @@ class AuthoredDialogueCoverageTest(unittest.TestCase):
                                          else hashlib.sha256(original).hexdigest()}}]
                         Path(command[command.index("--report") + 1]).write_text(json.dumps({
                             "overall_status": "pass", "checks": checks,
+                            "manifest": {**version, "version_code": str(version["version_code"])},
                             "apk": {"sha256": BUILDER.file_sha256(apk)}}))
                     return ""
 

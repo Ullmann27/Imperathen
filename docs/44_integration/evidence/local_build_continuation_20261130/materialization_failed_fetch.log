@@ -1,0 +1,3 @@
+fatal: write error: No space left on device
+fatal: fetch-pack: invalid index-pack output
+fatal: could not fetch c40a9dcf087112bfdf7611e8a9e3b1fc67bd0f91 from promisor remote

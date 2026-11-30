@@ -1,0 +1,22 @@
+{
+  "command": [
+    "git",
+    "sparse-checkout",
+    "disable"
+  ],
+  "cwd": "/tmp/imperathen-local-retry-ae9321e",
+  "before": {
+    "tmp_free_bytes": 4100206592,
+    "home_free_bytes": 2704453632,
+    "available_ram_bytes": 3879763968
+  },
+  "started_at_utc": "2026-11-30T10:19:34.093500+00:00",
+  "stopped_for_capacity": null,
+  "exit_code": 128,
+  "after": {
+    "tmp_free_bytes": 4100202496,
+    "home_free_bytes": 2704453632,
+    "available_ram_bytes": 5616259072
+  },
+  "completed_at_utc": "2026-11-30T10:20:31.508679+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "source_commit": "9d91f9d20a87213b051153daf7221f4961c13789",
+  "source_tree": "0c75cba118cf7fa5adf5de91d97e13522a41ebed",
+  "command": [
+    "python3",
+    "-B",
+    "tools/ci/cloud_workflow.py",
+    "--provider",
+    "local",
+    "--source-root",
+    "/home/agent/imperathen-canonical-local-9d91f9d",
+    "--expected-source-sha",
+    "9d91f9d20a87213b051153daf7221f4961c13789",
+    "--recipe",
+    "release",
+    "--kind",
+    "build",
+    "--toolchain-receipt",
+    "/home/agent/imperathen-host-checks-20261130/toolchain-with-host-tools.json",
+    "--output",
+    "/tmp/imperathen-local-release-9d91f9d"
+  ],
+  "started_at_utc": "2026-11-30T09:48:51.047068+00:00",
+  "completed_at_utc": "2026-11-30T09:49:45.069250+00:00",
+  "exit_code": 1,
+  "capacity_stop": null,
+  "minimum_memory_available_bytes": 2318221312,
+  "minimum_home_free_bytes": 2768764928,
+  "log": "/tmp/imperathen-local-release-9d91f9d.runner.log"
+}
