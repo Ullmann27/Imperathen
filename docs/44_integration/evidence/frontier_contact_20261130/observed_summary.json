@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "scope": "Bounded extraction of actual native receipts; full raw reports remain in the retained workspace pending byte backup",
+  "production_runtime_changed": false,
+  "frontier_product_accepted": false,
+  "accepted_military_checkpoint": "91797c9ae35824a8b1ceae469bf4140357d24a55",
+  "isolated_sources": {
+    "foot_placement": "e4692a6519c444ca96c3a366db8cd3e30b2c30660c3e078ac6beb80f57204854",
+    "foot_alignment": "b4a06a02f496cbaaeb5bf95012a936d22bcbea2b84dd23f59aab1c6df3460547",
+    "locomotion_graph": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca",
+    "character_core": "fcc8539d634a9697a8752ac415b533f1c3cb655557fc2452db2f1c25c9d47162",
+    "skin_observer": "2358f8ce00d164be90bd6e363dbe84ac064f130baf9ca1248ce13d294477ac12",
+    "frontier_probe": "64e8be698ef3d13e6673b2e955b3d7c48bc7874db6c64d8acece7ba703d8435c"
+  },
+  "actual_physical_probe": {
+    "receipt": "frontier_physical_sole.json",
+    "bytes": 66655,
+    "sha256": "51e0980eaffb548456024aece3e0a7cc23d31b326d3c92373409712c5a61027d",
+    "log_sha256": "70cb2fb3d1b879f769dcebcb6e2cac480ae5a112505c60b1fc21b3df22124566",
+    "native_exit_code": 1,
+    "checks": 1013,
+    "failing_checks": 37,
+    "passed": false,
+    "unchanged_limits": {
+      "max_support_slip_m": 0.015,
+      "max_sole_penetration_m": 0.01,
+      "max_linear_speed_m_s": 12,
+      "max_angular_speed_deg_s": 2400
+    },
+    "phases": [
+      {
+        "name": "idle",
+        "max_geometric_support_slip_m": 0,
+        "max_sole_penetration_m": 0,
+        "max_linear_speed_m_s": 0.0399394577834755,
+        "max_angular_speed_deg_s": 12.3350535027573
+      },
+      {
+        "name": "march",
+        "max_geometric_support_slip_m": 0.248276263475418,
+        "max_sole_penetration_m": 0.00601226091384888,
+        "max_linear_speed_m_s": 19.4340294599533,
+        "max_angular_speed_deg_s": 9178.79561499286,
+        "witness": {
+          "observed_frame": 93,
+          "phase_frame": 33,
+          "side": 1,
+          "authored_lift_m": 0.00350150093436241,
+          "authored_skin_low_m": 0.000851061195135117,
+          "authored_pose_receipt_error_m": 0,
+          "release_offset": [
+            1.21429565069775e-7,
+            0,
+            0.706201076507568
+          ],
+          "locked": false,
+          "body_speed_m_s": 1.42443525791168,
+          "pelvis_offset_m": -0.143146396593379,
+          "solved_ankle": [
+            -0.126000016927719,
+            0.0892784669995308,
+            -0.247070461511612
+          ],
+          "animated_ankle": [
+            -0.12600015103817,
+            0.0895084217190742,
+            -0.953271865844727
+          ]
+        }
+      },
+      {
+        "name": "run",
+        "max_geometric_support_slip_m": 0.276004314422607,
+        "max_sole_penetration_m": 0.00236238539218903,
+        "max_linear_speed_m_s": 38.6552309989929,
+        "max_angular_speed_deg_s": 10609.6839095041,
+        "witness": {
+          "observed_frame": 310,
+          "phase_frame": 10,
+          "side": 1,
+          "authored_lift_m": 0.0165730677545071,
+          "authored_skin_low_m": 0.000149771571159363,
+          "authored_pose_receipt_error_m": 0,
+          "release_offset": [
+            0.000784378440584987,
+            0,
+            0.12528420984745
+          ],
+          "locked": false,
+          "body_speed_m_s": 2.36666655540466,
+          "pelvis_offset_m": -0.18
+        }
+      },
+      {
+        "name": "sprint",
+        "max_geometric_support_slip_m": 0.0000572204626223538,
+        "max_sole_penetration_m": 0.00015702098608017,
+        "max_linear_speed_m_s": 41.4820790290833,
+        "max_angular_speed_deg_s": 9824.36241911442
+      },
+      {
+        "name": "stop",
+        "max_geometric_support_slip_m": 1.04308128356934e-7,
+        "max_sole_penetration_m": 1.78813934326172e-7,
+        "max_linear_speed_m_s": 16.783874630928,
+        "max_angular_speed_deg_s": 7249.01691633307
+      }
+    ],
+    "inference": "Original pitched Frontier shoe can remain within the unchanged 1-mm physical contact margin while its ankle has lifted above it. Current ankle-only release is not evidence of true sole clearance. This diagnosis does not establish a successful geometry correction."
+  },
+  "actual_support_probe_comparison": {
+    "core_sha256": "45292630f1480931fc504580a017e297a4dea1532d649499be7c13be249d7516",
+    "graph_sha256": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca",
+    "graph_only": {
+      "receipt": "frontier_graph_only.json",
+      "bytes": 3400913,
+      "sha256": "202ec06fbdd9785b3fe5e0f954c1611161e9bbe35ad9d7bd5c22fae33cc36fdb",
+      "producer_checks": 46,
+      "producer_failures": 0,
+      "product_accepted": false,
+      "flat_slip_m": 0.247562274336815,
+      "slope_slip_m": 0.611670255661011,
+      "step_slip_m": 0.322215497493744
+    },
+    "support_probe": {
+      "receipt": "frontier_support_probe.json",
+      "bytes": 3401279,
+      "sha256": "c9e72adf66b7bb36af49e642d03d42e7d1e38a7641c006dff31862b5523ccc4b",
+      "producer_checks": 46,
+      "producer_failures": 0,
+      "product_accepted": false,
+      "flat_slip_m": 0.247562274336815,
+      "slope_slip_m": 0.000122589175589383,
+      "step_slip_m": 0.694450616836548
+    }
+  }
+}
