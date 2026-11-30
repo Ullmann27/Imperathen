@@ -1,0 +1,161 @@
+{
+  "subjects": [
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_0.glb",
+      "sha256": "40f987d6e7e2e1d8d64e67fd745c406e5fc920688e63a31816d9272566aaab6b",
+      "measurements": {
+        "60": {
+          "max_sole_penetration_m": 0.0,
+          "max_sole_slip_m": 0.008390290757439177,
+          "max_hull_penetration_m": 0.0,
+          "max_contact_slip_m": 0.008488627786446488
+        },
+        "120": {
+          "max_sole_penetration_m": 0.0,
+          "max_sole_slip_m": 0.008468269875496924,
+          "max_hull_penetration_m": 0.0,
+          "max_contact_slip_m": 0.00850897448094158
+        }
+      },
+      "passed": true
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_1.glb",
+      "sha256": "5ab41c1b069dc885b76803bca2f2dd1e94647baf1fdf3ef81d2c4915c9d9ea77",
+      "measurements": {
+        "60": {
+          "max_sole_penetration_m": 0.0,
+          "max_sole_slip_m": 0.008699957223058613,
+          "max_hull_penetration_m": 0.0,
+          "max_contact_slip_m": 0.008888702921891908
+        },
+        "120": {
+          "max_sole_penetration_m": 0.0,
+          "max_sole_slip_m": 0.008780725835433947,
+          "max_hull_penetration_m": 0.0,
+          "max_contact_slip_m": 0.00882341151365443
+        }
+      },
+      "passed": true
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_2.glb",
+      "sha256": "29b6651b9deaf2e69b688121539cf4308c54de0c31a468e0c0e6f4d18dbf7103",
+      "measurements": {
+        "60": {
+          "max_sole_penetration_m": 6.6400988933093714e-09,
+          "max_sole_slip_m": 0.00865463348586482,
+          "max_hull_penetration_m": 6.6400988933093714e-09,
+          "max_contact_slip_m": 0.00865463348586482
+        },
+        "120": {
+          "max_sole_penetration_m": 6.6400988933093714e-09,
+          "max_sole_slip_m": 0.008596712325442946,
+          "max_hull_penetration_m": 6.6400988933093714e-09,
+          "max_contact_slip_m": 0.008596712325442946
+        }
+      },
+      "passed": true
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_3.glb",
+      "sha256": "6ab2a1f145d3b41e8458ade621a128029bb86ddaeecce1a161e2cf3b0f327971",
+      "measurements": {
+        "60": {
+          "max_sole_penetration_m": 1.09069189097033e-09,
+          "max_sole_slip_m": 0.00428768254498287,
+          "max_hull_penetration_m": 1.09069189097033e-09,
+          "max_contact_slip_m": 0.00428768254498287
+        },
+        "120": {
+          "max_sole_penetration_m": 1.09069189097033e-09,
+          "max_sole_slip_m": 0.004368567334672358,
+          "max_hull_penetration_m": 1.09069189097033e-09,
+          "max_contact_slip_m": 0.004368567334672358
+        }
+      },
+      "passed": true
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_civil_0.glb",
+      "sha256": "51f5896532294a576dcc2c8445eebea0015d29be15b15e0c8c896ca96200346b",
+      "measurements": {
+        "60": {
+          "max_sole_penetration_m": 0.0,
+          "max_sole_slip_m": 0.008390290757439177,
+          "max_hull_penetration_m": 0.0,
+          "max_contact_slip_m": 0.008488627786446488
+        },
+        "120": {
+          "max_sole_penetration_m": 0.0,
+          "max_sole_slip_m": 0.008468269875496924,
+          "max_hull_penetration_m": 0.0,
+          "max_contact_slip_m": 0.00850897448094158
+        }
+      },
+      "passed": true
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_civil_1.glb",
+      "sha256": "e02d00c592f4ecefa6c1a33a15a3d692b8436991cd3b1449381ec3f3e3185958",
+      "measurements": {
+        "60": {
+          "max_sole_penetration_m": 0.0,
+          "max_sole_slip_m": 0.008699957223058613,
+          "max_hull_penetration_m": 0.0,
+          "max_contact_slip_m": 0.008888702921891908
+        },
+        "120": {
+          "max_sole_penetration_m": 0.0,
+          "max_sole_slip_m": 0.008780725835433947,
+          "max_hull_penetration_m": 0.0,
+          "max_contact_slip_m": 0.00882341151365443
+        }
+      },
+      "passed": true
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_civil_2.glb",
+      "sha256": "6a04c4fe4496eae33c6a231573c348d5486b54dad72efb27cb8ec6fd561c4f38",
+      "measurements": {
+        "60": {
+          "max_sole_penetration_m": 6.6400988933093714e-09,
+          "max_sole_slip_m": 0.008654642234751996,
+          "max_hull_penetration_m": 6.6400988933093714e-09,
+          "max_contact_slip_m": 0.008654642234751996
+        },
+        "120": {
+          "max_sole_penetration_m": 6.6400988933093714e-09,
+          "max_sole_slip_m": 0.008596721262470988,
+          "max_hull_penetration_m": 6.6400988933093714e-09,
+          "max_contact_slip_m": 0.008596721262470988
+        }
+      },
+      "passed": true
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_civil_3.glb",
+      "sha256": "352edb69a01b56dd922f88f3d8e8f1e246df76ad48afcc8e76ee98fe3128e9fc",
+      "measurements": {
+        "60": {
+          "max_sole_penetration_m": 1.09069189097033e-09,
+          "max_sole_slip_m": 0.00428768254498287,
+          "max_hull_penetration_m": 1.09069189097033e-09,
+          "max_contact_slip_m": 0.00428768254498287
+        },
+        "120": {
+          "max_sole_penetration_m": 1.09069189097033e-09,
+          "max_sole_slip_m": 0.004368567334672358,
+          "max_hull_penetration_m": 1.09069189097033e-09,
+          "max_contact_slip_m": 0.004368567334672358
+        }
+      },
+      "passed": true
+    }
+  ],
+  "floor_limit_m": 0.01,
+  "slip_limit_m": 0.015,
+  "passed": true,
+  "source_mutation": false,
+  "release_approved": false
+}

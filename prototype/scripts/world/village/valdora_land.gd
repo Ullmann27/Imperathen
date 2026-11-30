@@ -52,7 +52,11 @@ static func east_track_z(x: float) -> float:
 
 
 static func west_track_z(x: float) -> float:
-	return BRIDGE_Z + .14 * sin(x * .43) + 3.0 * sin((x - WEST_BRIDGE_X) * .03) * smoothstep(-WEST_BRIDGE_X, -WEST_BRIDGE_X + 14.0, -x)
+	# Leave the bridge ramp south of the reserved dry-bank workplace junction.
+	# Rejoin the original westward line before the open landscape; the broad
+	# tread stays between the workplace approaches and the western household.
+	var junction_bend: float = smoothstep(33.5, 36.0, -x) * (1.0 - smoothstep(40.0, 58.0, -x))
+	return BRIDGE_Z + .14 * sin(x * .43) + 3.0 * sin((x - WEST_BRIDGE_X) * .03) * smoothstep(-WEST_BRIDGE_X, -WEST_BRIDGE_X + 14.0, -x) + 3.2 * junction_bend
 
 
 ## Lateral distance to the nearest landscape track centre line, INF where no

@@ -1,0 +1,206 @@
+{
+  "models": [
+    {
+      "path": "assets/meshy/characters/unit_legacy_blacksmith_0.glb",
+      "sha256": "9087d2b653bde81b6a3542d30561884fabc6b83b9070219922a2dd39e90f0a8d",
+      "md5": "265d11acfdd2efdace65f06b5d3280d0",
+      "native_source_md5": "265d11acfdd2efdace65f06b5d3280d0",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_blacksmith_0.glb-ffb97767f79f46997e52752f7c341703.scn",
+      "native_scene_sha256": "77f309e1be2440ca2b1e5e3c6047a3a1d518d8b85213fc6a8a7f9add9a077642",
+      "import_sha256": "5656e4f4219e39af7817d0325798f661b1fd480d2b7d4f54bcbd3a90e33ed53d"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_blacksmith_1.glb",
+      "sha256": "b0fd3b707dc099fc26c0b09d719b1a29708304de9aeb9caefed672055dee1996",
+      "md5": "c8552c1201c24e90df2d3bdaa8ba6b21",
+      "native_source_md5": "c8552c1201c24e90df2d3bdaa8ba6b21",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_blacksmith_1.glb-08bd399ff66529cc816823e1298447ec.scn",
+      "native_scene_sha256": "5b94ea7852707200970adaffdd0a1d0f7bdaddc4dff35c490f5c810c071d15a9",
+      "import_sha256": "8b7ad49141d9d214634f443f07e1fdcee2ce274d4a31a7656d08612128e8b3a3"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_blacksmith_2.glb",
+      "sha256": "74350801003b757b615507b98d34f003cf7d1396bb0460424bb0421eae152b00",
+      "md5": "b8092db2d97d9d2806f101c86f3a5850",
+      "native_source_md5": "b8092db2d97d9d2806f101c86f3a5850",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_blacksmith_2.glb-b3f88ae71d6f5e523ee615ef6cdde214.scn",
+      "native_scene_sha256": "fce81025f8eadf614672ea9aa36145a9b8a78ab626ee1e4f418d4190fa187cd8",
+      "import_sha256": "b01816fe2d2d0ef4c9831793c86f33f44177cd2af7b26ce49e43b2521e6591ec"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_blacksmith_3.glb",
+      "sha256": "df96173a9ee3f46805cf6d96324e7dadfd32fe994107529fb0e267f19b1495eb",
+      "md5": "d40dbbca24e090b1cf9e5238ad0c7ef4",
+      "native_source_md5": "d40dbbca24e090b1cf9e5238ad0c7ef4",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_blacksmith_3.glb-0cd9d20b9ec78da4f48e35049febc95c.scn",
+      "native_scene_sha256": "b53e5ac454100cdfa9c1d00677aa0261d2c4366d8e2142ff0dc901f9b917350d",
+      "import_sha256": "6086322d223eda2c8cb3b2d91a8fcfc48b44da588eaa5e8cbdd61e826cde94f9"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_gladiator_0.glb",
+      "sha256": "85dc66b0f0162955d8d17e90f6c8722697e10bca1fa7495eaf27d5f09cb47123",
+      "md5": "8bed8d71a3e9d52fec90b62b3257f85b",
+      "native_source_md5": "8bed8d71a3e9d52fec90b62b3257f85b",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_gladiator_0.glb-ceba1e855e091ac1f2b33632b50df41a.scn",
+      "native_scene_sha256": "b44bb57990d0aae7b0bc0e3a4d3852bc94555a6c74e7c6b9f021bfd57d30a3cc",
+      "import_sha256": "7de9f57e95b87bc9e8d9e129915c3cb6ad62da7dc879a0df3a0c6d001ab32ee2"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_gladiator_1.glb",
+      "sha256": "f2ade0ca0ef8732022fe38165dd4392c769ceab6101d2afcc1726f1dcdac5d8b",
+      "md5": "478f04e6a42566acf74f9001f25006c2",
+      "native_source_md5": "478f04e6a42566acf74f9001f25006c2",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_gladiator_1.glb-3c3183b9b61ef9c578cd97d3fb3281af.scn",
+      "native_scene_sha256": "f0769c46bf391343cea2470030eab7b5287b90b155cdd2790cab1ec6e23d1ef4",
+      "import_sha256": "ad97bea3cd72587662d8d5905fda654354fa41ce42574c1e4644c3924a533839"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_gladiator_2.glb",
+      "sha256": "92686b8cc50f0d98f53052ef72363dfb23ab9f7bcb8b95861ce366d9b6a712ae",
+      "md5": "0b32f3f9a42b4909b703e55ee4448d41",
+      "native_source_md5": "0b32f3f9a42b4909b703e55ee4448d41",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_gladiator_2.glb-a055c774c8baf437c2ddf1322884b0d2.scn",
+      "native_scene_sha256": "c135ca21459aae3cda184c48f9a6a25adcc6fcb7c8279cbb3f97ce2ad8416c63",
+      "import_sha256": "0fdbc7aa64bc021b53913680e263d2d36c14a7dea8c657131a20af310cf8376f"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_gladiator_3.glb",
+      "sha256": "94b080281e00e07fa2ed0c0a695aaed3c49e4f78d4e9532540e1c5e6d5f650fb",
+      "md5": "4f29553feb5892b88f1682cf3498e8f6",
+      "native_source_md5": "4f29553feb5892b88f1682cf3498e8f6",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_gladiator_3.glb-f06f95d10b94480bc03718692cb35db7.scn",
+      "native_scene_sha256": "2b7d7e389659023ef23873babadb2faa3dc4da70e1f898d186be47a6b35eea52",
+      "import_sha256": "183028423e65f12c2a50a1378713c0a98d5c679e444285d0b8b8314f2735ee76"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_mail_soldier_0.glb",
+      "sha256": "08c2a0c4da2d5e07442290f29a2153057cf45edc61fc462faf63085ac8ad8543",
+      "md5": "d9787ff127d8e51aac13c8cc70d9a2e1",
+      "native_source_md5": "d9787ff127d8e51aac13c8cc70d9a2e1",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_mail_soldier_0.glb-c23eb7ea8821b853f3b027b191d83a80.scn",
+      "native_scene_sha256": "f1ccc2d8074491828f73afa42d50189e3176096a3fb294613d7b01e41e783860",
+      "import_sha256": "3cf7dd4c62b623cf887056aacebf5e0e1344e168c91bc0813e9d540bb4d396d4"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_mail_soldier_1.glb",
+      "sha256": "4ba5fc09681e12a3ec891e34288fa3c082c3b786f8943f4200d3696d3dab0a82",
+      "md5": "e09ba37f39213a3269a439cfef796d91",
+      "native_source_md5": "e09ba37f39213a3269a439cfef796d91",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_mail_soldier_1.glb-384e6459616a311f7297545a3d612043.scn",
+      "native_scene_sha256": "012f7650ca864a6e356701b856a5131dfa2228f9db096c241f606f38a7919562",
+      "import_sha256": "e9b7bd1bbeaa4723d7f196a6e27b5cbe6516b995c12a715045cafc0e329d30b3"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_mail_soldier_2.glb",
+      "sha256": "0dc844d049cc272a54a41ad2be4cf24c6d70d490cb131c3dfc7045e92d37ab18",
+      "md5": "fdb44f64f8df30cd52d534bae924c675",
+      "native_source_md5": "fdb44f64f8df30cd52d534bae924c675",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_mail_soldier_2.glb-7e0414b5ebb312f1df6f27978a3e72c0.scn",
+      "native_scene_sha256": "8e616e609780dd00d82dc034566bdb182f68064e8e69ea05298c003b23e1029f",
+      "import_sha256": "8efabb7b84112ae08367396f33780677eb563c2a1d3452c6aae94e6756793d36"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_mail_soldier_3.glb",
+      "sha256": "c66720ad8f4abceca95a9dcc59d451f28570b2f7013410281ea3d7d7ba135d51",
+      "md5": "bc5e9b17d116a95041078fb4c01901b2",
+      "native_source_md5": "bc5e9b17d116a95041078fb4c01901b2",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_mail_soldier_3.glb-b68ac8050973c1428d86b3e2f7a0f355.scn",
+      "native_scene_sha256": "3f123faf7ec8aef312f0e9a3d3ce448e587f59ddca9424a5ca22e205723f2acb",
+      "import_sha256": "e26e0342d29dae32af11fefa7aee28c6a2a85ff0d8913568084575075c161b1e"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_0.glb",
+      "sha256": "5abe84a09fe50b63c599b6236ccb0304800700e0b7c6baf1b10614424f363510",
+      "md5": "8a491d91628ec9745ac00996865fe1a8",
+      "native_source_md5": "8a491d91628ec9745ac00996865fe1a8",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_roman_legionary_segmentata_0.glb-c91f6694c9c1453d2fea8095ab2315a8.scn",
+      "native_scene_sha256": "0f086d2b9f9ccd631b2852e445075668afef4e3b1049208baacbcb28d02332e2",
+      "import_sha256": "5a71558dd7d728ecf2e0a9d5342dfcec0f88e8e1e14387a3931b8da554cf0e2d"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_1.glb",
+      "sha256": "850476a5f83bcade108ef6400dc94201325846257ce3ebf61d12180b5c75685f",
+      "md5": "30b0d9db9a51a035eaa0817609f4b264",
+      "native_source_md5": "30b0d9db9a51a035eaa0817609f4b264",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_roman_legionary_segmentata_1.glb-ca203596d075165ee708c18bf9ff45a0.scn",
+      "native_scene_sha256": "0e3a0d57c0aae6864f3d92b1f32f40178ac635a9ab5d88c718af1f6d7beb927c",
+      "import_sha256": "fd98a910c1b29e0dd676f1d0c4eeb390c68fceaa853b78fd04fe24cf374472b8"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_2.glb",
+      "sha256": "1c786533f698d8ff2f8767dc1b478b88d341a8e2686c0010f691e9e56f6d7cba",
+      "md5": "6c4b9a525b1a9f3f9ecc3b9716591773",
+      "native_source_md5": "6c4b9a525b1a9f3f9ecc3b9716591773",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_roman_legionary_segmentata_2.glb-9b27aeac6a5d5917b92e115fb1236495.scn",
+      "native_scene_sha256": "55a94b1e1ac7b5a104db174317ed7c570d902aabd7b92251b23bd9edf21e4f5a",
+      "import_sha256": "1462cc4eb5257e1ae910bd806a0f49f5efeac1bb7a34f38c2f075fb8ad43da8b"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_3.glb",
+      "sha256": "c0e57b979402cde4f066399981050210dd132577d5d6226bd0a5b92e07d35298",
+      "md5": "c98fe7e8318d8b722cf2136d60dd8902",
+      "native_source_md5": "c98fe7e8318d8b722cf2136d60dd8902",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_roman_legionary_segmentata_3.glb-cf93ee4ea0d0da9b619554c627c2d994.scn",
+      "native_scene_sha256": "48e85364b298b25f382ff3c95d80765d8405c173828effe25b590ee162ab24c4",
+      "import_sha256": "d60d2b1adb2d3db3cfbe63b2d913a50f7009a991cfc1337cd97f3c5d70627874"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_tunic_villager_0.glb",
+      "sha256": "38def67d17497244ea9b066f137480c106f97c40a55e833861253c5e4dece9b0",
+      "md5": "4c3e5d2de4738f568e21a1329b73d7ae",
+      "native_source_md5": "4c3e5d2de4738f568e21a1329b73d7ae",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_tunic_villager_0.glb-ebf4048145e5254ce65745c3dbbabfd7.scn",
+      "native_scene_sha256": "a01a2354148b134bbdfa92342fff4efdf88aeddc9f3d0627aab35a09c7538bb6",
+      "import_sha256": "f3f91f364cfd867a20f1acde2c492fd4515e98c53567da41c5fe4f0823d46682"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_tunic_villager_1.glb",
+      "sha256": "dd92e8f710dab8a06582586a4a8be96ee9bc0975f305244a3fdb790e88caa487",
+      "md5": "85439b3ba4cdb6c8a0d5175a0531478a",
+      "native_source_md5": "85439b3ba4cdb6c8a0d5175a0531478a",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_tunic_villager_1.glb-8a5fc88351bf60a16f7ed7d547622fa1.scn",
+      "native_scene_sha256": "328598abb700f917e30078bd7b5700d46461062676722c5e392138aa9e83a2d8",
+      "import_sha256": "a28074d6a793840ff5204fc8fe25dea98da661d529468de781bea1e93dc59395"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_tunic_villager_2.glb",
+      "sha256": "51a40cf1fc1532f257a4f95402da2c8be717e41342aae5d369756560cf2a010c",
+      "md5": "21b5d99cc85b58f5e51186fbd7c09a3e",
+      "native_source_md5": "21b5d99cc85b58f5e51186fbd7c09a3e",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_tunic_villager_2.glb-b41a9286bd02b0b3672f6323de1816af.scn",
+      "native_scene_sha256": "d37a6db0321bc96de0cc46b3bbd94586aaeee8e8325732d697aaf78e29733057",
+      "import_sha256": "4fb20c0494808e9772b50a83d064870dca1fa2987c83e594133efaf2fb81992d"
+    },
+    {
+      "path": "assets/meshy/characters/unit_legacy_tunic_villager_3.glb",
+      "sha256": "18277372f3b3bf56665e1461b57e6b2b422820aac464151a0012a223d62d5c86",
+      "md5": "52ebc400432b4be2ab63fbae2d0130ef",
+      "native_source_md5": "52ebc400432b4be2ab63fbae2d0130ef",
+      "native_source_matches": true,
+      "native_scene": ".godot/imported/unit_legacy_tunic_villager_3.glb-31208caae7ab8bf0f405072ba7df61f9.scn",
+      "native_scene_sha256": "cb3b62f1659ccde47fc67e9237664f346a31bc49bba8086cc0c756df79aebd07",
+      "import_sha256": "fea4c72b5475682d47eccd506ba589addfe193448b6ac20f70b358a404ecfdc8"
+    }
+  ],
+  "all_20_bound": true,
+  "import_log": "additional-import-bounded.log"
+}

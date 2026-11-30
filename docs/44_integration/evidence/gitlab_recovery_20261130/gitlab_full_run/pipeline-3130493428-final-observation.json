@@ -1,0 +1,1832 @@
+{
+  "schema_version": 1,
+  "observation_scope": "Read-only connector traces and job metadata; this receipt is not the downloaded original artifact JSON.",
+  "observed_poll_started_at": "2026-11-30T05:57:29.931Z",
+  "project_id": 89577832,
+  "pipeline_id": 3130493428,
+  "source_commit": "f63fec7e14ee73ae656d6b585795e4df6bbb094f",
+  "branch": "integration/nullstand-complete-20261130",
+  "pipeline_status": "failed",
+  "pipeline_url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3130493428",
+  "jobs": [
+    {
+      "id": 18474714741,
+      "name": "nullstand-report",
+      "status": "failed",
+      "started_at": "2026-11-30T05:55:09.282Z",
+      "finished_at": "2026-11-30T05:56:18.186Z",
+      "duration_seconds": 68.904601,
+      "failure_reason": "script_failure",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/jobs/18474714741"
+    },
+    {
+      "id": 18474714740,
+      "name": "nullstand-visual",
+      "status": "success",
+      "started_at": "2026-11-30T04:44:29.244Z",
+      "finished_at": "2026-11-30T05:05:52.477Z",
+      "duration_seconds": 1283.232894,
+      "failure_reason": null,
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/jobs/18474714740"
+    },
+    {
+      "id": 18474714739,
+      "name": "nullstand-apk",
+      "status": "failed",
+      "started_at": "2026-11-30T04:44:29.132Z",
+      "finished_at": "2026-11-30T05:55:07.793Z",
+      "duration_seconds": 4238.660643,
+      "failure_reason": "script_failure",
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/jobs/18474714739"
+    },
+    {
+      "id": 18474714738,
+      "name": "nullstand-source-contract",
+      "status": "success",
+      "started_at": "2026-11-30T04:43:21.038Z",
+      "finished_at": "2026-11-30T04:44:27.596Z",
+      "duration_seconds": 66.558168,
+      "failure_reason": null,
+      "url": "https://gitlab.com/Ullmann27/Imperathen/-/jobs/18474714738"
+    }
+  ],
+  "build_engine_check_count": 185,
+  "build_engine_passed_count": 183,
+  "build_engine_failed_count": 2,
+  "failed_engine_checks": [
+    {
+      "timestamp_utc": "2026-11-30T05:28:39.450128Z",
+      "check": "world",
+      "passed": false,
+      "exit_code": 1
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:38:46.248124Z",
+      "check": "village_landscape",
+      "passed": false,
+      "exit_code": 1
+    }
+  ],
+  "all_engine_checks": [
+    {
+      "timestamp_utc": "2026-11-30T05:07:43.732400Z",
+      "check": "import",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:07:48.934832Z",
+      "check": "domain",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:07:49.486091Z",
+      "check": "combat_actions",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:07:54.414439Z",
+      "check": "combat_model",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:07:57.015398Z",
+      "check": "melee_tracks",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:22.393603Z",
+      "check": "melee_core",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:24.716522Z",
+      "check": "melee_visual_contact",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:25.546843Z",
+      "check": "melee_feedback",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:26.099077Z",
+      "check": "melee_camera",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:26.931092Z",
+      "check": "melee_weapons",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:27.483113Z",
+      "check": "village_economy",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:31.668384Z",
+      "check": "commerce_transaction",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:35.667140Z",
+      "check": "city_trade",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:37.525273Z",
+      "check": "horse_commerce",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:37.889676Z",
+      "check": "horse_rig",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:39.468144Z",
+      "check": "mount_controller",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:41.513008Z",
+      "check": "valdora_politics",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:41.877568Z",
+      "check": "political_offices",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:08:42.240050Z",
+      "check": "political_persons",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:09:50.212485Z",
+      "check": "political_reference_playthrough",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:09:52.817192Z",
+      "check": "city_market_bridge",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:09:59.891953Z",
+      "check": "city_campaign_trade",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:10:23.464519Z",
+      "check": "campaign_market_visit",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:10:33.697648Z",
+      "check": "quarter_street_walk",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:10:35.740971Z",
+      "check": "resident_footwear",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:11:08.210785Z",
+      "check": "city_life",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:11:10.162439Z",
+      "check": "city_inventory_ui",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:11:11.086910Z",
+      "check": "city_character_detail",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:11:14.528836Z",
+      "check": "city_support",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:11:14.987346Z",
+      "check": "city_exploration_detail",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:11:15.258055Z",
+      "check": "city_viva_props",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:11:17.019781Z",
+      "check": "village_life",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:11:25.296717Z",
+      "check": "village_model",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:11:52.916362Z",
+      "check": "village_childhood",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:11:55.705998Z",
+      "check": "npc_behavior",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:11:57.940816Z",
+      "check": "npc_social_memory",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:12:09.398321Z",
+      "check": "npc_physical_conversation",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:12:22.160149Z",
+      "check": "team_b_integration",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:12:43.288033Z",
+      "check": "npc_behavior_world",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:13:51.839917Z",
+      "check": "raid_route_world_a",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:14:54.254138Z",
+      "check": "raid_route_world_b",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:16:06.063444Z",
+      "check": "raid_route_world_c",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:16:38.167444Z",
+      "check": "raid_route_world_d",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:17:05.806697Z",
+      "check": "raid_strike_timing",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:17:08.692155Z",
+      "check": "unarmed_combat",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:17:26.925689Z",
+      "check": "childhood_integration",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:17:55.834116Z",
+      "check": "locomotion_regression",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:18:00.581170Z",
+      "check": "npc_behavior_ui",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:18:00.947614Z",
+      "check": "world_stream_plan",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:18:03.177765Z",
+      "check": "regional_terrain",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:18:07.180514Z",
+      "check": "frontier_story",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:18:10.527027Z",
+      "check": "frontier_people",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:18:11.919694Z",
+      "check": "resident_catalog_bridge",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:18:16.198491Z",
+      "check": "owner_story",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:18:21.315482Z",
+      "check": "meshy_core",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:18:22.711934Z",
+      "check": "recovered_population_perf",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:18:34.730960Z",
+      "check": "frontier_population",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:18:43.472141Z",
+      "check": "settlement_geometry",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:18:56.049547Z",
+      "check": "village_collision",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:20:13.708435Z",
+      "check": "authored_workplaces",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:20:48.048316Z",
+      "check": "village_backdrop",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:20:56.437010Z",
+      "check": "house_interiors",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:20:57.551174Z",
+      "check": "operation_prima_art",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:20:59.412282Z",
+      "check": "genesis_mission_event_batch",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:21:00.246230Z",
+      "check": "character_phase1",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:21:02.578889Z",
+      "check": "character_phase2",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:21:26.747669Z",
+      "check": "frontier_integration",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:22:22.673188Z",
+      "check": "village_experience",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:22:25.463641Z",
+      "check": "village_panels",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:22:36.827077Z",
+      "check": "village_nameplates",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:22:38.784072Z",
+      "check": "opening_story",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:22:39.057262Z",
+      "check": "combat_sfx",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:22:53.415640Z",
+      "check": "opening_voice",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:23:07.486552Z",
+      "check": "live_npc_voice",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:23:21.555110Z",
+      "check": "mission_result_voice",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:23:23.898975Z",
+      "check": "dialogue_lipsync",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:23:25.575467Z",
+      "check": "i00_stage",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:23:25.846632Z",
+      "check": "campaign_bible",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:23:29.845990Z",
+      "check": "band1_alignment",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:23:32.361457Z",
+      "check": "i01_slice",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:24:00.230822Z",
+      "check": "i01_flow",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:24:04.614292Z",
+      "check": "i03_slice",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:24:28.673394Z",
+      "check": "i03_flow",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:24:33.047073Z",
+      "check": "i04_slice",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:24:56.842269Z",
+      "check": "i04_flow",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:24:58.887778Z",
+      "check": "mission_bridge_data",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:25:00.185384Z",
+      "check": "companion_navigation",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:25:04.930363Z",
+      "check": "companion_turn_motion",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:25:41.499114Z",
+      "check": "companion_follow",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:25:44.572008Z",
+      "check": "chapter_abilities",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:25:47.641920Z",
+      "check": "band1_expansion",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:25:49.594932Z",
+      "check": "opening_props",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:25:51.360181Z",
+      "check": "opening_director",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:25:51.726212Z",
+      "check": "opening_overlay",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:26:11.447764Z",
+      "check": "opening_flow",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:26:14.611575Z",
+      "check": "ui",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:26:17.307000Z",
+      "check": "roman_menu",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:26:34.078599Z",
+      "check": "world_workshop_entry",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:26:37.432507Z",
+      "check": "world_expansion",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:26:40.501784Z",
+      "check": "roman_hud",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:26:43.199720Z",
+      "check": "camera_collision",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:26:43.471840Z",
+      "check": "runtime_display_lifecycle",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:26:43.743721Z",
+      "check": "fold7_graphics_policy",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:26:44.015193Z",
+      "check": "render_profile",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:27:04.649170Z",
+      "check": "render_bench_views",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:27:07.717791Z",
+      "check": "touch_controls",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:27:19.271609Z",
+      "check": "action_adapter",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:28:26.874939Z",
+      "check": "action_world",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:28:39.450128Z",
+      "check": "world",
+      "passed": false,
+      "exit_code": 1
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:29:06.413340Z",
+      "check": "integration",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:29:08.552759Z",
+      "check": "battle_rules",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:29:09.010184Z",
+      "check": "troop_catalog",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:29:16.171993Z",
+      "check": "battle_command",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:29:19.984985Z",
+      "check": "gear_market",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:29:22.864785Z",
+      "check": "gear_visuals",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:29:23.230141Z",
+      "check": "combat_formula",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:29:25.462705Z",
+      "check": "valley_orders",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:29:26.760854Z",
+      "check": "soldier_visuals",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:29:29.923091Z",
+      "check": "soldier_gait",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:29:31.125432Z",
+      "check": "tribal_lod_contract",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:29:34.676642Z",
+      "check": "formation_stride_contact",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:29:55.519771Z",
+      "check": "formation_agents",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:30:31.620368Z",
+      "check": "formation_levels",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:30:53.592972Z",
+      "check": "village_people",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:31:03.355624Z",
+      "check": "youth_outfit_skin",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:31:07.170976Z",
+      "check": "youth_outfit",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:31:07.445099Z",
+      "check": "meshy_registry",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:31:10.977029Z",
+      "check": "meshy_characters",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:31:14.417841Z",
+      "check": "meshy_equipment",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:31:18.696302Z",
+      "check": "character_motion",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:31:43.341110Z",
+      "check": "lod_contact_history",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:31:44.918106Z",
+      "check": "service_gear",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:31:47.152476Z",
+      "check": "natural_motion",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:31:48.918546Z",
+      "check": "cc0_runtime_gestures",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:31:49.757132Z",
+      "check": "village_static_art",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:31:52.452881Z",
+      "check": "hero_faces",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:31:52.723866Z",
+      "check": "facial_lifecycle",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:10.576157Z",
+      "check": "hero_cloth_grounding",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:12.898366Z",
+      "check": "village_scenery",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:24.266524Z",
+      "check": "village_look",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:24.726112Z",
+      "check": "route_fire",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:26.678424Z",
+      "check": "resident_activity",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:32.165999Z",
+      "check": "atrium",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:32.624550Z",
+      "check": "seasons",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:33.365849Z",
+      "check": "world_calendar",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:35.783967Z",
+      "check": "era_registry",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:37.453911Z",
+      "check": "colosseum_era_gate",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:39.031151Z",
+      "check": "colosseum_walkthrough",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:57.950070Z",
+      "check": "colosseum_city_integration",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:58.316297Z",
+      "check": "mission_timeline",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:32:58.682188Z",
+      "check": "time_jump_contract",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:33:37.741271Z",
+      "check": "tribal_world",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:33:42.764993Z",
+      "check": "tribal_save",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:33:45.554796Z",
+      "check": "tribal_atlas",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:33:47.880090Z",
+      "check": "party_transactions",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:34:22.032336Z",
+      "check": "party_world",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:34:40.678577Z",
+      "check": "party_city",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:34:58.384950Z",
+      "check": "party_ui",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:35:15.151617Z",
+      "check": "adult_path",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:35:19.430716Z",
+      "check": "valley_muster",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:35:38.591578Z",
+      "check": "legio_objects",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:35:52.751834Z",
+      "check": "party_reconciliation",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:36:12.216626Z",
+      "check": "regional_freight",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:36:14.636631Z",
+      "check": "waystation_workshop_assets",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:36:18.172510Z",
+      "check": "legio_art",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:36:29.538189Z",
+      "check": "city_watch",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:37:22.026617Z",
+      "check": "waystation_journey",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:37:50.875478Z",
+      "check": "party_aftermath",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:37:55.994158Z",
+      "check": "party_conversations",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:37:58.132489Z",
+      "check": "campaign_allegiance",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:38:10.222760Z",
+      "check": "world_state",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:38:23.731692Z",
+      "check": "figure_gallery",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:38:24.097164Z",
+      "check": "landscape",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:38:46.248124Z",
+      "check": "village_landscape",
+      "passed": false,
+      "exit_code": 1
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:38:52.851646Z",
+      "check": "vegetation",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:39:09.860445Z",
+      "check": "vegetation_safe",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:39:15.626632Z",
+      "check": "valdora_house_family",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:39:21.392575Z",
+      "check": "regional_workers",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:39:26.505118Z",
+      "check": "motion_skin_measurement",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:39:26.966478Z",
+      "check": "motion_mesh_clearance",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:39:41.590363Z",
+      "check": "main_scene",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:54:10.254267Z",
+      "check": "motion_measurement",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:54:14.810664Z",
+      "check": "youth_mocap",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:54:36.388000Z",
+      "check": "youth_motion_constraints",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:54:49.801432Z",
+      "check": "marcus_character",
+      "passed": true,
+      "exit_code": 0
+    }
+  ],
+  "independent_release_gates": [
+    {
+      "timestamp_utc": "2026-11-30T05:05:46.270424Z",
+      "gate": "city_routes",
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:05:56.419665Z",
+      "gate": "quarter_graph",
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:06:13.080798Z",
+      "gate": "quarter_buildings",
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:06:13.160113Z",
+      "gate": "voice_coverage",
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:06:23.142680Z",
+      "gate": "voice_lipsync",
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:06:24.545391Z",
+      "gate": "real_assets",
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:06:29.391957Z",
+      "gate": "real_walk",
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:06:33.949138Z",
+      "gate": "youth_mocap",
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:06:37.765773Z",
+      "gate": "i02_props",
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:06:38.040474Z",
+      "gate": "city_crowd",
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:06:56.556968Z",
+      "gate": "city_surface",
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:07:02.987844Z",
+      "gate": "portico_walk",
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:07:31.021690Z",
+      "gate": "native_core",
+      "exit_code": 0
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:54:54.217601Z",
+      "gate": "engine_full",
+      "exit_code": 1
+    },
+    {
+      "timestamp_utc": "2026-11-30T05:55:04.959514Z",
+      "gate": "motion_quality",
+      "exit_code": 1
+    }
+  ],
+  "motion_summary": {
+    "blockers": 540,
+    "measured_assets": 100,
+    "inventory_blockers": 0,
+    "motion_blockers": 540,
+    "measurement_process_passed": true,
+    "numerical_or_visual_release_approved": false,
+    "note": "Blocker count includes per-family/per-asset/scenario numerical exceedances, unresolved measurement obligations, missing exact-source visual approvals and failed engine evidence; it is not a count of independent production defects."
+  },
+  "motion_gate_original_lines": [
+    "2026-11-30T05:55:04.947910Z 01O MOTION_GATE_BLOCKER Engine evidence is missing, failed or belongs to different source bytes/revision",
+    "2026-11-30T05:55:04.947915Z 01O MOTION_GATE_BLOCKER An engine check did not pass: world",
+    "2026-11-30T05:55:04.947916Z 01O MOTION_GATE_BLOCKER An engine check did not pass: village_landscape",
+    "2026-11-30T05:55:04.947917Z 01O MOTION_GATE_BLOCKER hero: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.947917Z 01O MOTION_GATE_BLOCKER marcus: unresolved: Independent visual approval of the newly generated face, hair and clothing on all four LODs and the physical Fold7 remains outstanding.",
+    "2026-11-30T05:55:04.947918Z 01O MOTION_GATE_BLOCKER marcus: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.947919Z 01O MOTION_GATE_BLOCKER original_youth: max_support_slip_m=0.238872 exceeds 0.015",
+    "2026-11-30T05:55:04.947919Z 01O MOTION_GATE_BLOCKER original_youth: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947920Z 01O MOTION_GATE_BLOCKER original_youth: skin_edge_violations=157 exceeds 0",
+    "2026-11-30T05:55:04.947920Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_0.glb/attack_guard_reaction: skin_edge_violations=84 exceeds 0",
+    "2026-11-30T05:55:04.947921Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_0.glb/attack_guard_reaction: max_support_slip_m=0.177504 exceeds 0.015",
+    "2026-11-30T05:55:04.947921Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_0.glb/attack_guard_reaction: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947922Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_0.glb/contact_and_weight: max_support_slip_m=0.177504 exceeds 0.015",
+    "2026-11-30T05:55:04.947922Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_0.glb/work_interact: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947923Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_0.glb/idle_talk: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947923Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_0.glb/walk_run_stop: max_support_slip_m=0.0282116 exceeds 0.015",
+    "2026-11-30T05:55:04.947924Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_0.glb/walk_run_stop: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947924Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_1.glb/attack_guard_reaction: skin_edge_violations=73 exceeds 0",
+    "2026-11-30T05:55:04.947925Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_1.glb/attack_guard_reaction: max_support_slip_m=0.177404 exceeds 0.015",
+    "2026-11-30T05:55:04.947926Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_1.glb/attack_guard_reaction: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.947926Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_1.glb/contact_and_weight: max_support_slip_m=0.177404 exceeds 0.015",
+    "2026-11-30T05:55:04.947927Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_1.glb/work_interact: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.947927Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_1.glb/idle_talk: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.947928Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_1.glb/walk_run_stop: max_support_slip_m=0.027944 exceeds 0.015",
+    "2026-11-30T05:55:04.947928Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_1.glb/walk_run_stop: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.947929Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_2.glb/attack_guard_reaction: max_support_slip_m=0.19009 exceeds 0.015",
+    "2026-11-30T05:55:04.947949Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_2.glb/attack_guard_reaction: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947950Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_2.glb/contact_and_weight: max_support_slip_m=0.19009 exceeds 0.015",
+    "2026-11-30T05:55:04.947951Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_2.glb/work_interact: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947951Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_2.glb/idle_talk: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947952Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_2.glb/walk_run_stop: max_support_slip_m=0.0267369 exceeds 0.015",
+    "2026-11-30T05:55:04.947952Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_2.glb/walk_run_stop: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947953Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_3.glb/attack_guard_reaction: max_support_slip_m=0.238872 exceeds 0.015",
+    "2026-11-30T05:55:04.947953Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_3.glb/attack_guard_reaction: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.947954Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_3.glb/contact_and_weight: max_support_slip_m=0.238872 exceeds 0.015",
+    "2026-11-30T05:55:04.947954Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_3.glb/work_interact: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.947955Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_3.glb/idle_talk: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.947955Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_3.glb/walk_run_stop: max_support_slip_m=0.0197073 exceeds 0.015",
+    "2026-11-30T05:55:04.947956Z 01O MOTION_GATE_BLOCKER original_youth/assets/characters/hero_meshy_italia_3.glb/walk_run_stop: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.947956Z 01O MOTION_GATE_BLOCKER original_youth runtime: skeletal sampling reported errors",
+    "2026-11-30T05:55:04.947957Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_loop_seam_m=0.0690743 exceeds 0.03",
+    "2026-11-30T05:55:04.947957Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_loop_seam_deg=27.3092 exceeds 12",
+    "2026-11-30T05:55:04.947958Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947958Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947959Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947959Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947959Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947960Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947960Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_angular_speed_deg_s=8193.35 exceeds 2400",
+    "2026-11-30T05:55:04.947961Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947961Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947962Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_linear_speed_m_s=15.8494 exceeds 12",
+    "2026-11-30T05:55:04.947962Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_angular_speed_deg_s=3184.32 exceeds 2400",
+    "2026-11-30T05:55:04.947962Z 01O MOTION_GATE_BLOCKER original_youth runtime: skeletal sampling reported errors",
+    "2026-11-30T05:55:04.947963Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_loop_seam_m=0.0690743 exceeds 0.03",
+    "2026-11-30T05:55:04.947969Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_loop_seam_deg=27.3092 exceeds 12",
+    "2026-11-30T05:55:04.947969Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947969Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947970Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947970Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947971Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947971Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947972Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_angular_speed_deg_s=8193.35 exceeds 2400",
+    "2026-11-30T05:55:04.947972Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947972Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947973Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_linear_speed_m_s=15.8494 exceeds 12",
+    "2026-11-30T05:55:04.947973Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_angular_speed_deg_s=3184.32 exceeds 2400",
+    "2026-11-30T05:55:04.947974Z 01O MOTION_GATE_BLOCKER original_youth runtime: skeletal sampling reported errors",
+    "2026-11-30T05:55:04.947974Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_loop_seam_m=0.0690743 exceeds 0.03",
+    "2026-11-30T05:55:04.947974Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_loop_seam_deg=27.3092 exceeds 12",
+    "2026-11-30T05:55:04.947975Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947975Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947976Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947976Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947976Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947977Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947977Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_angular_speed_deg_s=8193.35 exceeds 2400",
+    "2026-11-30T05:55:04.947978Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947978Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947979Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_linear_speed_m_s=15.8494 exceeds 12",
+    "2026-11-30T05:55:04.947979Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_angular_speed_deg_s=3184.32 exceeds 2400",
+    "2026-11-30T05:55:04.947979Z 01O MOTION_GATE_BLOCKER original_youth runtime: skeletal sampling reported errors",
+    "2026-11-30T05:55:04.947980Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_loop_seam_m=0.0690743 exceeds 0.03",
+    "2026-11-30T05:55:04.947980Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_loop_seam_deg=27.3092 exceeds 12",
+    "2026-11-30T05:55:04.947981Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947981Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947981Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947982Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947982Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947983Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947983Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_angular_speed_deg_s=8193.35 exceeds 2400",
+    "2026-11-30T05:55:04.947984Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947989Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.947989Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_linear_speed_m_s=15.8494 exceeds 12",
+    "2026-11-30T05:55:04.947990Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_angular_speed_deg_s=3184.32 exceeds 2400",
+    "2026-11-30T05:55:04.947990Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_linear_speed_m_s=15.8494 exceeds 12",
+    "2026-11-30T05:55:04.947990Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_angular_speed_deg_s=8193.35 exceeds 2400",
+    "2026-11-30T05:55:04.947991Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_loop_seam_m=0.0690743 exceeds 0.03",
+    "2026-11-30T05:55:04.947991Z 01O MOTION_GATE_BLOCKER original_youth runtime: max_loop_seam_deg=27.3092 exceeds 12",
+    "2026-11-30T05:55:04.947992Z 01O MOTION_GATE_BLOCKER original_youth runtime: frozen_required_clips=32 exceeds 0",
+    "2026-11-30T05:55:04.947992Z 01O MOTION_GATE_BLOCKER original_youth: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.947993Z 01O MOTION_GATE_BLOCKER civil_youth: max_support_slip_m=0.238872 exceeds 0.015",
+    "2026-11-30T05:55:04.947993Z 01O MOTION_GATE_BLOCKER civil_youth: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947993Z 01O MOTION_GATE_BLOCKER civil_youth: skin_edge_violations=12 exceeds 0",
+    "2026-11-30T05:55:04.947994Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_0.glb/attack_guard_reaction: skin_edge_violations=12 exceeds 0",
+    "2026-11-30T05:55:04.947994Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_0.glb/attack_guard_reaction: max_support_slip_m=0.177504 exceeds 0.015",
+    "2026-11-30T05:55:04.947995Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_0.glb/attack_guard_reaction: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947995Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_0.glb/contact_and_weight: max_support_slip_m=0.177504 exceeds 0.015",
+    "2026-11-30T05:55:04.947996Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_0.glb/work_interact: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947997Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_0.glb/idle_talk: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947997Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_0.glb/walk_run_stop: max_support_slip_m=0.0282116 exceeds 0.015",
+    "2026-11-30T05:55:04.947998Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_0.glb/walk_run_stop: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.947998Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_1.glb/attack_guard_reaction: max_support_slip_m=0.177404 exceeds 0.015",
+    "2026-11-30T05:55:04.947999Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_1.glb/attack_guard_reaction: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.947999Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_1.glb/contact_and_weight: max_support_slip_m=0.177404 exceeds 0.015",
+    "2026-11-30T05:55:04.948000Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_1.glb/work_interact: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.948000Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_1.glb/idle_talk: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.948001Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_1.glb/walk_run_stop: max_support_slip_m=0.027944 exceeds 0.015",
+    "2026-11-30T05:55:04.948001Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_1.glb/walk_run_stop: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.948007Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_2.glb/attack_guard_reaction: max_support_slip_m=0.19009 exceeds 0.015",
+    "2026-11-30T05:55:04.948007Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_2.glb/attack_guard_reaction: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.948008Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_2.glb/contact_and_weight: max_support_slip_m=0.19009 exceeds 0.015",
+    "2026-11-30T05:55:04.948008Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_2.glb/work_interact: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.948009Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_2.glb/idle_talk: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.948009Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_2.glb/walk_run_stop: max_support_slip_m=0.0267369 exceeds 0.015",
+    "2026-11-30T05:55:04.948010Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_2.glb/walk_run_stop: max_transition_position_jump_m=0.0631008 exceeds 0.06",
+    "2026-11-30T05:55:04.948010Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_3.glb/attack_guard_reaction: max_support_slip_m=0.238872 exceeds 0.015",
+    "2026-11-30T05:55:04.948011Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_3.glb/attack_guard_reaction: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.948012Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_3.glb/contact_and_weight: max_support_slip_m=0.238872 exceeds 0.015",
+    "2026-11-30T05:55:04.948012Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_3.glb/work_interact: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.948013Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_3.glb/idle_talk: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.948013Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_3.glb/walk_run_stop: max_support_slip_m=0.0197073 exceeds 0.015",
+    "2026-11-30T05:55:04.948014Z 01O MOTION_GATE_BLOCKER civil_youth/assets/characters/hero_meshy_italia_civil_3.glb/walk_run_stop: max_transition_position_jump_m=0.0631007 exceeds 0.06",
+    "2026-11-30T05:55:04.948014Z 01O MOTION_GATE_BLOCKER civil_youth runtime: skeletal sampling reported errors",
+    "2026-11-30T05:55:04.948015Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_loop_seam_m=0.0690743 exceeds 0.03",
+    "2026-11-30T05:55:04.948015Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_loop_seam_deg=27.3092 exceeds 12",
+    "2026-11-30T05:55:04.948016Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948016Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948016Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948017Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948017Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948018Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948018Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_angular_speed_deg_s=8193.35 exceeds 2400",
+    "2026-11-30T05:55:04.948018Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948019Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948019Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_linear_speed_m_s=15.8494 exceeds 12",
+    "2026-11-30T05:55:04.948020Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_angular_speed_deg_s=3184.32 exceeds 2400",
+    "2026-11-30T05:55:04.948020Z 01O MOTION_GATE_BLOCKER civil_youth runtime: skeletal sampling reported errors",
+    "2026-11-30T05:55:04.948025Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_loop_seam_m=0.0690743 exceeds 0.03",
+    "2026-11-30T05:55:04.948025Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_loop_seam_deg=27.3092 exceeds 12",
+    "2026-11-30T05:55:04.948026Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948026Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948027Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948027Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948027Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948028Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948028Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_angular_speed_deg_s=8193.35 exceeds 2400",
+    "2026-11-30T05:55:04.948029Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948029Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948029Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_linear_speed_m_s=15.8494 exceeds 12",
+    "2026-11-30T05:55:04.948030Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_angular_speed_deg_s=3184.32 exceeds 2400",
+    "2026-11-30T05:55:04.948030Z 01O MOTION_GATE_BLOCKER civil_youth runtime: skeletal sampling reported errors",
+    "2026-11-30T05:55:04.948031Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_loop_seam_m=0.0690743 exceeds 0.03",
+    "2026-11-30T05:55:04.948031Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_loop_seam_deg=27.3092 exceeds 12",
+    "2026-11-30T05:55:04.948031Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948032Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948032Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948033Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948033Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948033Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948034Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_angular_speed_deg_s=8193.35 exceeds 2400",
+    "2026-11-30T05:55:04.948034Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948035Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948035Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_linear_speed_m_s=15.8494 exceeds 12",
+    "2026-11-30T05:55:04.948035Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_angular_speed_deg_s=3184.32 exceeds 2400",
+    "2026-11-30T05:55:04.948036Z 01O MOTION_GATE_BLOCKER civil_youth runtime: skeletal sampling reported errors",
+    "2026-11-30T05:55:04.948036Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_loop_seam_m=0.0690743 exceeds 0.03",
+    "2026-11-30T05:55:04.948037Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_loop_seam_deg=27.3092 exceeds 12",
+    "2026-11-30T05:55:04.948037Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948037Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948038Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948038Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948039Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948039Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948039Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_angular_speed_deg_s=8193.35 exceeds 2400",
+    "2026-11-30T05:55:04.948044Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948045Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948045Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_linear_speed_m_s=15.8494 exceeds 12",
+    "2026-11-30T05:55:04.948045Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_angular_speed_deg_s=3184.32 exceeds 2400",
+    "2026-11-30T05:55:04.948046Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_linear_speed_m_s=15.8494 exceeds 12",
+    "2026-11-30T05:55:04.948046Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_angular_speed_deg_s=8193.35 exceeds 2400",
+    "2026-11-30T05:55:04.948047Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_loop_seam_m=0.0690743 exceeds 0.03",
+    "2026-11-30T05:55:04.948047Z 01O MOTION_GATE_BLOCKER civil_youth runtime: max_loop_seam_deg=27.3092 exceeds 12",
+    "2026-11-30T05:55:04.948048Z 01O MOTION_GATE_BLOCKER civil_youth runtime: frozen_required_clips=32 exceeds 0",
+    "2026-11-30T05:55:04.948048Z 01O MOTION_GATE_BLOCKER civil_youth: unresolved: Dark surface discontinuities at the right elbow and wrist, visible in the independent Godot close-up, remain open.",
+    "2026-11-30T05:55:04.948049Z 01O MOTION_GATE_BLOCKER civil_youth: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.948049Z 01O MOTION_GATE_BLOCKER frontier_people: max_support_slip_m=0.0162648 exceeds 0.015",
+    "2026-11-30T05:55:04.948049Z 01O MOTION_GATE_BLOCKER frontier_people: skin_edge_violations=92 exceeds 0",
+    "2026-11-30T05:55:04.948050Z 01O MOTION_GATE_BLOCKER frontier_people/assets/characters/frontier_civilian_man_3.glb/attack_guard_reaction: max_support_slip_m=0.0162647 exceeds 0.015",
+    "2026-11-30T05:55:04.948050Z 01O MOTION_GATE_BLOCKER frontier_people/assets/characters/frontier_civilian_man_3.glb/contact_and_weight: max_support_slip_m=0.0162647 exceeds 0.015",
+    "2026-11-30T05:55:04.948051Z 01O MOTION_GATE_BLOCKER frontier_people/assets/characters/frontier_civilian_woman_1.glb/attack_guard_reaction: skin_edge_violations=46 exceeds 0",
+    "2026-11-30T05:55:04.948051Z 01O MOTION_GATE_BLOCKER frontier_people/assets/characters/frontier_civilian_woman_1.glb/contact_and_weight: skin_edge_violations=46 exceeds 0",
+    "2026-11-30T05:55:04.948052Z 01O MOTION_GATE_BLOCKER frontier_people/assets/characters/frontier_civilian_woman_3.glb/attack_guard_reaction: max_support_slip_m=0.0162637 exceeds 0.015",
+    "2026-11-30T05:55:04.948053Z 01O MOTION_GATE_BLOCKER frontier_people/assets/characters/frontier_civilian_woman_3.glb/contact_and_weight: max_support_slip_m=0.0162637 exceeds 0.015",
+    "2026-11-30T05:55:04.948053Z 01O MOTION_GATE_BLOCKER frontier_people/assets/characters/frontier_elder_3.glb/attack_guard_reaction: max_support_slip_m=0.0162648 exceeds 0.015",
+    "2026-11-30T05:55:04.948054Z 01O MOTION_GATE_BLOCKER frontier_people/assets/characters/frontier_elder_3.glb/contact_and_weight: max_support_slip_m=0.0162648 exceeds 0.015",
+    "2026-11-30T05:55:04.948054Z 01O MOTION_GATE_BLOCKER frontier_people: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.948055Z 01O MOTION_GATE_BLOCKER legacy_people: max_support_slip_m=0.0379947 exceeds 0.015",
+    "2026-11-30T05:55:04.948055Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/heavy_2.glb/combat_fallback: max_support_slip_m=0.0171119 exceeds 0.015",
+    "2026-11-30T05:55:04.948056Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/heavy_2.glb/contact_and_weight: max_support_slip_m=0.0171119 exceeds 0.015",
+    "2026-11-30T05:55:04.948056Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/heavy_3.glb/combat_fallback: max_support_slip_m=0.0326254 exceeds 0.015",
+    "2026-11-30T05:55:04.948057Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/heavy_3.glb/contact_and_weight: max_support_slip_m=0.0326254 exceeds 0.015",
+    "2026-11-30T05:55:04.948057Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/officer_3.glb/combat_fallback: max_support_slip_m=0.0326254 exceeds 0.015",
+    "2026-11-30T05:55:04.948058Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/officer_3.glb/contact_and_weight: max_support_slip_m=0.0326254 exceeds 0.015",
+    "2026-11-30T05:55:04.948062Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/spear_2.glb/combat_fallback: max_support_slip_m=0.0171119 exceeds 0.015",
+    "2026-11-30T05:55:04.948063Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/spear_2.glb/contact_and_weight: max_support_slip_m=0.0171119 exceeds 0.015",
+    "2026-11-30T05:55:04.948063Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/spear_3.glb/combat_fallback: max_support_slip_m=0.0326254 exceeds 0.015",
+    "2026-11-30T05:55:04.948064Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/spear_3.glb/contact_and_weight: max_support_slip_m=0.0326254 exceeds 0.015",
+    "2026-11-30T05:55:04.948064Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/villager_0.glb/combat_fallback: max_support_slip_m=0.0379947 exceeds 0.015",
+    "2026-11-30T05:55:04.948065Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/villager_0.glb/contact_and_weight: max_support_slip_m=0.0379947 exceeds 0.015",
+    "2026-11-30T05:55:04.948066Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/villager_1.glb/combat_fallback: max_support_slip_m=0.0365595 exceeds 0.015",
+    "2026-11-30T05:55:04.948066Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/villager_1.glb/contact_and_weight: max_support_slip_m=0.0365595 exceeds 0.015",
+    "2026-11-30T05:55:04.948067Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/villager_2.glb/combat_fallback: max_support_slip_m=0.0348627 exceeds 0.015",
+    "2026-11-30T05:55:04.948067Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/villager_2.glb/contact_and_weight: max_support_slip_m=0.0348627 exceeds 0.015",
+    "2026-11-30T05:55:04.948068Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/villager_3.glb/combat_fallback: max_support_slip_m=0.0366624 exceeds 0.015",
+    "2026-11-30T05:55:04.948068Z 01O MOTION_GATE_BLOCKER legacy_people/assets/village_characters/villager_3.glb/contact_and_weight: max_support_slip_m=0.0366624 exceeds 0.015",
+    "2026-11-30T05:55:04.948069Z 01O MOTION_GATE_BLOCKER legacy_people: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.948069Z 01O MOTION_GATE_BLOCKER meshy_people: max_support_slip_m=1.97023 exceeds 0.015",
+    "2026-11-30T05:55:04.948070Z 01O MOTION_GATE_BLOCKER meshy_people: max_sole_penetration_m=0.0137498 exceeds 0.01",
+    "2026-11-30T05:55:04.948070Z 01O MOTION_GATE_BLOCKER meshy_people: max_transition_position_jump_m=0.309573 exceeds 0.06",
+    "2026-11-30T05:55:04.948070Z 01O MOTION_GATE_BLOCKER meshy_people: max_transition_rotation_jump_deg=36.4803 exceeds 20",
+    "2026-11-30T05:55:04.948071Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_blacksmith_0.glb/attack_guard_reaction: max_sole_penetration_m=0.0107279 exceeds 0.01",
+    "2026-11-30T05:55:04.948071Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_blacksmith_0.glb/contact_and_weight: max_sole_penetration_m=0.0107279 exceeds 0.01",
+    "2026-11-30T05:55:04.948072Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_blacksmith_1.glb/attack_guard_reaction: max_sole_penetration_m=0.0107279 exceeds 0.01",
+    "2026-11-30T05:55:04.948072Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_blacksmith_1.glb/contact_and_weight: max_sole_penetration_m=0.0107279 exceeds 0.01",
+    "2026-11-30T05:55:04.948073Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_blacksmith_3.glb/attack_guard_reaction: max_sole_penetration_m=0.0137498 exceeds 0.01",
+    "2026-11-30T05:55:04.948074Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_blacksmith_3.glb/contact_and_weight: max_sole_penetration_m=0.0137498 exceeds 0.01",
+    "2026-11-30T05:55:04.948074Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_0.glb/contact_and_weight: max_support_slip_m=1.92151 exceeds 0.015",
+    "2026-11-30T05:55:04.948075Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_0.glb/walk_run_stop: max_support_slip_m=1.92151 exceeds 0.015",
+    "2026-11-30T05:55:04.948080Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_0.glb/work_interact: max_support_slip_m=0.514995 exceeds 0.015",
+    "2026-11-30T05:55:04.948080Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_0.glb/attack_guard_reaction: max_transition_rotation_jump_deg=36.4802 exceeds 20",
+    "2026-11-30T05:55:04.948081Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_0.glb/attack_guard_reaction: max_support_slip_m=0.514995 exceeds 0.015",
+    "2026-11-30T05:55:04.948081Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_0.glb/attack_guard_reaction: max_transition_position_jump_m=0.309573 exceeds 0.06",
+    "2026-11-30T05:55:04.948082Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_1.glb/contact_and_weight: max_support_slip_m=1.9215 exceeds 0.015",
+    "2026-11-30T05:55:04.948083Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_1.glb/walk_run_stop: max_support_slip_m=1.9215 exceeds 0.015",
+    "2026-11-30T05:55:04.948083Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_1.glb/work_interact: max_support_slip_m=0.514997 exceeds 0.015",
+    "2026-11-30T05:55:04.948084Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_1.glb/attack_guard_reaction: max_transition_rotation_jump_deg=36.4802 exceeds 20",
+    "2026-11-30T05:55:04.948084Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_1.glb/attack_guard_reaction: max_support_slip_m=0.514997 exceeds 0.015",
+    "2026-11-30T05:55:04.948085Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_1.glb/attack_guard_reaction: max_transition_position_jump_m=0.309573 exceeds 0.06",
+    "2026-11-30T05:55:04.948085Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_2.glb/contact_and_weight: max_support_slip_m=1.9215 exceeds 0.015",
+    "2026-11-30T05:55:04.948086Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_2.glb/walk_run_stop: max_support_slip_m=1.9215 exceeds 0.015",
+    "2026-11-30T05:55:04.948091Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_2.glb/work_interact: max_support_slip_m=0.51489 exceeds 0.015",
+    "2026-11-30T05:55:04.948092Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_2.glb/attack_guard_reaction: max_transition_rotation_jump_deg=36.4802 exceeds 20",
+    "2026-11-30T05:55:04.948092Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_2.glb/attack_guard_reaction: max_support_slip_m=0.51489 exceeds 0.015",
+    "2026-11-30T05:55:04.948093Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_2.glb/attack_guard_reaction: max_transition_position_jump_m=0.309573 exceeds 0.06",
+    "2026-11-30T05:55:04.948093Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_3.glb/contact_and_weight: max_support_slip_m=1.92154 exceeds 0.015",
+    "2026-11-30T05:55:04.948094Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_3.glb/walk_run_stop: max_support_slip_m=1.92154 exceeds 0.015",
+    "2026-11-30T05:55:04.948095Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_3.glb/work_interact: max_support_slip_m=0.51476 exceeds 0.015",
+    "2026-11-30T05:55:04.948095Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_3.glb/attack_guard_reaction: max_transition_rotation_jump_deg=36.4802 exceeds 20",
+    "2026-11-30T05:55:04.948096Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_3.glb/attack_guard_reaction: max_support_slip_m=0.51476 exceeds 0.015",
+    "2026-11-30T05:55:04.948096Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_gladiator_3.glb/attack_guard_reaction: max_transition_position_jump_m=0.309573 exceeds 0.06",
+    "2026-11-30T05:55:04.948097Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_0.glb/contact_and_weight: max_support_slip_m=1.92121 exceeds 0.015",
+    "2026-11-30T05:55:04.948102Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_0.glb/walk_run_stop: max_support_slip_m=1.92121 exceeds 0.015",
+    "2026-11-30T05:55:04.948103Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_0.glb/work_interact: max_support_slip_m=0.51638 exceeds 0.015",
+    "2026-11-30T05:55:04.948103Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_0.glb/attack_guard_reaction: max_transition_rotation_jump_deg=36.4802 exceeds 20",
+    "2026-11-30T05:55:04.948104Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_0.glb/attack_guard_reaction: max_support_slip_m=0.51638 exceeds 0.015",
+    "2026-11-30T05:55:04.948104Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_0.glb/attack_guard_reaction: max_transition_position_jump_m=0.298665 exceeds 0.06",
+    "2026-11-30T05:55:04.948105Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_1.glb/contact_and_weight: max_support_slip_m=1.92121 exceeds 0.015",
+    "2026-11-30T05:55:04.948105Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_1.glb/walk_run_stop: max_support_slip_m=1.92121 exceeds 0.015",
+    "2026-11-30T05:55:04.948106Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_1.glb/work_interact: max_support_slip_m=0.516391 exceeds 0.015",
+    "2026-11-30T05:55:04.948107Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_1.glb/attack_guard_reaction: max_transition_rotation_jump_deg=36.4802 exceeds 20",
+    "2026-11-30T05:55:04.948107Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_1.glb/attack_guard_reaction: max_support_slip_m=0.516391 exceeds 0.015",
+    "2026-11-30T05:55:04.948108Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_1.glb/attack_guard_reaction: max_transition_position_jump_m=0.298665 exceeds 0.06",
+    "2026-11-30T05:55:04.948108Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_2.glb/contact_and_weight: max_support_slip_m=1.92121 exceeds 0.015",
+    "2026-11-30T05:55:04.948109Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_2.glb/walk_run_stop: max_support_slip_m=1.92121 exceeds 0.015",
+    "2026-11-30T05:55:04.948109Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_2.glb/work_interact: max_support_slip_m=0.516406 exceeds 0.015",
+    "2026-11-30T05:55:04.948110Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_2.glb/attack_guard_reaction: max_transition_rotation_jump_deg=36.4802 exceeds 20",
+    "2026-11-30T05:55:04.948110Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_2.glb/attack_guard_reaction: max_support_slip_m=0.516406 exceeds 0.015",
+    "2026-11-30T05:55:04.948111Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_2.glb/attack_guard_reaction: max_transition_position_jump_m=0.298665 exceeds 0.06",
+    "2026-11-30T05:55:04.948112Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_3.glb/contact_and_weight: max_support_slip_m=1.92118 exceeds 0.015",
+    "2026-11-30T05:55:04.948112Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_3.glb/walk_run_stop: max_support_slip_m=1.92118 exceeds 0.015",
+    "2026-11-30T05:55:04.948113Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_3.glb/work_interact: max_support_slip_m=0.516432 exceeds 0.015",
+    "2026-11-30T05:55:04.948113Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_3.glb/attack_guard_reaction: max_transition_rotation_jump_deg=36.4802 exceeds 20",
+    "2026-11-30T05:55:04.948114Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_3.glb/attack_guard_reaction: max_support_slip_m=0.516432 exceeds 0.015",
+    "2026-11-30T05:55:04.948119Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_mail_soldier_3.glb/attack_guard_reaction: max_transition_position_jump_m=0.298665 exceeds 0.06",
+    "2026-11-30T05:55:04.948119Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_0.glb/contact_and_weight: max_support_slip_m=1.97023 exceeds 0.015",
+    "2026-11-30T05:55:04.948120Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_0.glb/walk_run_stop: max_support_slip_m=1.97023 exceeds 0.015",
+    "2026-11-30T05:55:04.948121Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_0.glb/work_interact: max_support_slip_m=0.517129 exceeds 0.015",
+    "2026-11-30T05:55:04.948121Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_0.glb/attack_guard_reaction: max_transition_rotation_jump_deg=36.4803 exceeds 20",
+    "2026-11-30T05:55:04.948122Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_0.glb/attack_guard_reaction: max_support_slip_m=0.517129 exceeds 0.015",
+    "2026-11-30T05:55:04.948200Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_0.glb/attack_guard_reaction: max_transition_position_jump_m=0.30699 exceeds 0.06",
+    "2026-11-30T05:55:04.948201Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_1.glb/contact_and_weight: max_support_slip_m=1.97023 exceeds 0.015",
+    "2026-11-30T05:55:04.948202Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_1.glb/walk_run_stop: max_support_slip_m=1.97023 exceeds 0.015",
+    "2026-11-30T05:55:04.948202Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_1.glb/work_interact: max_support_slip_m=0.517125 exceeds 0.015",
+    "2026-11-30T05:55:04.948203Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_1.glb/attack_guard_reaction: max_transition_rotation_jump_deg=36.4803 exceeds 20",
+    "2026-11-30T05:55:04.948204Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_1.glb/attack_guard_reaction: max_support_slip_m=0.517125 exceeds 0.015",
+    "2026-11-30T05:55:04.948204Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_1.glb/attack_guard_reaction: max_transition_position_jump_m=0.30699 exceeds 0.06",
+    "2026-11-30T05:55:04.948205Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_2.glb/contact_and_weight: max_support_slip_m=1.92125 exceeds 0.015",
+    "2026-11-30T05:55:04.948205Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_2.glb/walk_run_stop: max_support_slip_m=1.92125 exceeds 0.015",
+    "2026-11-30T05:55:04.948206Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_2.glb/work_interact: max_support_slip_m=0.51714 exceeds 0.015",
+    "2026-11-30T05:55:04.948206Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_2.glb/attack_guard_reaction: max_transition_rotation_jump_deg=36.4803 exceeds 20",
+    "2026-11-30T05:55:04.948207Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_2.glb/attack_guard_reaction: max_support_slip_m=0.51714 exceeds 0.015",
+    "2026-11-30T05:55:04.948208Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_2.glb/attack_guard_reaction: max_transition_position_jump_m=0.30699 exceeds 0.06",
+    "2026-11-30T05:55:04.948208Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_3.glb/contact_and_weight: max_support_slip_m=1.92124 exceeds 0.015",
+    "2026-11-30T05:55:04.948209Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_3.glb/walk_run_stop: max_support_slip_m=1.92124 exceeds 0.015",
+    "2026-11-30T05:55:04.948214Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_3.glb/work_interact: max_support_slip_m=0.516126 exceeds 0.015",
+    "2026-11-30T05:55:04.948215Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_3.glb/attack_guard_reaction: max_transition_rotation_jump_deg=36.4803 exceeds 20",
+    "2026-11-30T05:55:04.948216Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_3.glb/attack_guard_reaction: max_support_slip_m=0.516126 exceeds 0.015",
+    "2026-11-30T05:55:04.948216Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_roman_legionary_segmentata_3.glb/attack_guard_reaction: max_transition_position_jump_m=0.30699 exceeds 0.06",
+    "2026-11-30T05:55:04.948217Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_tunic_villager_0.glb/attack_guard_reaction: max_support_slip_m=0.0160896 exceeds 0.015",
+    "2026-11-30T05:55:04.948217Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_tunic_villager_0.glb/contact_and_weight: max_support_slip_m=0.0160896 exceeds 0.015",
+    "2026-11-30T05:55:04.948218Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_tunic_villager_1.glb/attack_guard_reaction: max_support_slip_m=0.0160896 exceeds 0.015",
+    "2026-11-30T05:55:04.948219Z 01O MOTION_GATE_BLOCKER meshy_people/assets/meshy/characters/unit_legacy_tunic_villager_1.glb/contact_and_weight: max_support_slip_m=0.0160896 exceeds 0.015",
+    "2026-11-30T05:55:04.948219Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.030412 exceeds 0.03",
+    "2026-11-30T05:55:04.948220Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0307289 exceeds 0.03",
+    "2026-11-30T05:55:04.948220Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.5744 exceeds 12",
+    "2026-11-30T05:55:04.948220Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948221Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.5744 exceeds 12",
+    "2026-11-30T05:55:04.948221Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948222Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948222Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.030412 exceeds 0.03",
+    "2026-11-30T05:55:04.948222Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0307286 exceeds 0.03",
+    "2026-11-30T05:55:04.948223Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.5744 exceeds 12",
+    "2026-11-30T05:55:04.948223Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948224Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.5744 exceeds 12",
+    "2026-11-30T05:55:04.948224Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948224Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948225Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.030412 exceeds 0.03",
+    "2026-11-30T05:55:04.948225Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0307288 exceeds 0.03",
+    "2026-11-30T05:55:04.948226Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.5744 exceeds 12",
+    "2026-11-30T05:55:04.948226Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948226Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.5744 exceeds 12",
+    "2026-11-30T05:55:04.948227Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948227Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948228Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0304119 exceeds 0.03",
+    "2026-11-30T05:55:04.948232Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0307289 exceeds 0.03",
+    "2026-11-30T05:55:04.948233Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.5744 exceeds 12",
+    "2026-11-30T05:55:04.948233Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948234Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.5744 exceeds 12",
+    "2026-11-30T05:55:04.948234Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948235Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948235Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0304856 exceeds 0.03",
+    "2026-11-30T05:55:04.948235Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0308252 exceeds 0.03",
+    "2026-11-30T05:55:04.948236Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=17.9199 exceeds 12",
+    "2026-11-30T05:55:04.948236Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948237Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=17.9199 exceeds 12",
+    "2026-11-30T05:55:04.948237Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948237Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948238Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0304856 exceeds 0.03",
+    "2026-11-30T05:55:04.948238Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0308252 exceeds 0.03",
+    "2026-11-30T05:55:04.948239Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=17.9199 exceeds 12",
+    "2026-11-30T05:55:04.948239Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948239Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=17.9199 exceeds 12",
+    "2026-11-30T05:55:04.948240Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948240Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948241Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0304856 exceeds 0.03",
+    "2026-11-30T05:55:04.948241Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0308253 exceeds 0.03",
+    "2026-11-30T05:55:04.948241Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=17.9199 exceeds 12",
+    "2026-11-30T05:55:04.948242Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948242Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=17.9199 exceeds 12",
+    "2026-11-30T05:55:04.948243Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948243Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948243Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0304857 exceeds 0.03",
+    "2026-11-30T05:55:04.948244Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.030825 exceeds 0.03",
+    "2026-11-30T05:55:04.948244Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=17.9199 exceeds 12",
+    "2026-11-30T05:55:04.948245Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948245Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=17.9199 exceeds 12",
+    "2026-11-30T05:55:04.948245Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948246Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948246Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0305477 exceeds 0.03",
+    "2026-11-30T05:55:04.948246Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.030854 exceeds 0.03",
+    "2026-11-30T05:55:04.948247Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.4194 exceeds 12",
+    "2026-11-30T05:55:04.948252Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948252Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.4194 exceeds 12",
+    "2026-11-30T05:55:04.948253Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948253Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948253Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0305477 exceeds 0.03",
+    "2026-11-30T05:55:04.948254Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.030854 exceeds 0.03",
+    "2026-11-30T05:55:04.948254Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.4194 exceeds 12",
+    "2026-11-30T05:55:04.948255Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948255Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.4194 exceeds 12",
+    "2026-11-30T05:55:04.948255Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948256Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948256Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0305477 exceeds 0.03",
+    "2026-11-30T05:55:04.948257Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0308538 exceeds 0.03",
+    "2026-11-30T05:55:04.948257Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.4194 exceeds 12",
+    "2026-11-30T05:55:04.948257Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948258Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.4194 exceeds 12",
+    "2026-11-30T05:55:04.948258Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948259Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948259Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.0305477 exceeds 0.03",
+    "2026-11-30T05:55:04.948259Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.030854 exceeds 0.03",
+    "2026-11-30T05:55:04.948260Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.4194 exceeds 12",
+    "2026-11-30T05:55:04.948260Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948261Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.4194 exceeds 12",
+    "2026-11-30T05:55:04.948261Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948261Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=1 exceeds 0",
+    "2026-11-30T05:55:04.948262Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_linear_speed_m_s=18.5744 exceeds 12",
+    "2026-11-30T05:55:04.948262Z 01O MOTION_GATE_BLOCKER meshy_people runtime: max_loop_seam_m=0.030854 exceeds 0.03",
+    "2026-11-30T05:55:04.948263Z 01O MOTION_GATE_BLOCKER meshy_people runtime: frozen_required_clips=36 exceeds 0",
+    "2026-11-30T05:55:04.948263Z 01O MOTION_GATE_BLOCKER meshy_people: unresolved: Complete world-space foot-contact and transition acceptance for both Meshy rigs remains open.",
+    "2026-11-30T05:55:04.948264Z 01O MOTION_GATE_BLOCKER meshy_people: unresolved: The twenty newly inventoried staged derivatives require their actual owner-specific VillagePerson (Sextus/Vibius) or MeshyCore CharacterCore (mail soldier/segmentata/gladiator) production adapters for complete 60 Hz contact, transition, LOD, skin and source-bound visual evidence; the earlier eight Meshy resources do not cover them. Existing owner/phase checks alone are not complete motion approval.",
+    "2026-11-30T05:55:04.948265Z 01O MOTION_GATE_BLOCKER meshy_people: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.948265Z 01O MOTION_GATE_BLOCKER battle_rigs: max_support_slip_m=0.151087 exceeds 0.015",
+    "2026-11-30T05:55:04.948266Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/germanic_warriors/forest_skirmisher_0.glb/attack_guard_reaction: max_support_slip_m=0.151087 exceeds 0.015",
+    "2026-11-30T05:55:04.948271Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/germanic_warriors/forest_skirmisher_0.glb/contact_and_weight: max_support_slip_m=0.151087 exceeds 0.015",
+    "2026-11-30T05:55:04.948271Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/germanic_warriors/forest_skirmisher_1.glb/attack_guard_reaction: max_support_slip_m=0.10687 exceeds 0.015",
+    "2026-11-30T05:55:04.948272Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/germanic_warriors/forest_skirmisher_1.glb/contact_and_weight: max_support_slip_m=0.10687 exceeds 0.015",
+    "2026-11-30T05:55:04.948272Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/germanic_warriors/forest_spear_0.glb/attack_guard_reaction: max_support_slip_m=0.0459312 exceeds 0.015",
+    "2026-11-30T05:55:04.948273Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/germanic_warriors/forest_spear_0.glb/contact_and_weight: max_support_slip_m=0.0459312 exceeds 0.015",
+    "2026-11-30T05:55:04.948273Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/germanic_warriors/forest_spear_1.glb/attack_guard_reaction: max_support_slip_m=0.0297294 exceeds 0.015",
+    "2026-11-30T05:55:04.948274Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/germanic_warriors/forest_spear_1.glb/contact_and_weight: max_support_slip_m=0.0297294 exceeds 0.015",
+    "2026-11-30T05:55:04.948275Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/germanic_warriors/forest_swordsman_0.glb/attack_guard_reaction: max_support_slip_m=0.0372184 exceeds 0.015",
+    "2026-11-30T05:55:04.948275Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/germanic_warriors/forest_swordsman_0.glb/contact_and_weight: max_support_slip_m=0.0372184 exceeds 0.015",
+    "2026-11-30T05:55:04.948276Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/germanic_warriors/forest_swordsman_1.glb/attack_guard_reaction: max_support_slip_m=0.0297362 exceeds 0.015",
+    "2026-11-30T05:55:04.948276Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/germanic_warriors/forest_swordsman_1.glb/contact_and_weight: max_support_slip_m=0.0297362 exceeds 0.015",
+    "2026-11-30T05:55:04.948277Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/archer_mid.glb/attack_guard_reaction: max_support_slip_m=0.0197246 exceeds 0.015",
+    "2026-11-30T05:55:04.948277Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/archer_mid.glb/contact_and_weight: max_support_slip_m=0.0197246 exceeds 0.015",
+    "2026-11-30T05:55:04.948278Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/archer_near.glb/attack_guard_reaction: max_support_slip_m=0.018517 exceeds 0.015",
+    "2026-11-30T05:55:04.948278Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/archer_near.glb/contact_and_weight: max_support_slip_m=0.018517 exceeds 0.015",
+    "2026-11-30T05:55:04.948279Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/heavy_mid.glb/attack_guard_reaction: max_support_slip_m=0.0197246 exceeds 0.015",
+    "2026-11-30T05:55:04.948279Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/heavy_mid.glb/contact_and_weight: max_support_slip_m=0.0197246 exceeds 0.015",
+    "2026-11-30T05:55:04.948280Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/heavy_near.glb/attack_guard_reaction: max_support_slip_m=0.018517 exceeds 0.015",
+    "2026-11-30T05:55:04.948280Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/heavy_near.glb/contact_and_weight: max_support_slip_m=0.018517 exceeds 0.015",
+    "2026-11-30T05:55:04.948281Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/officer_mid.glb/attack_guard_reaction: max_support_slip_m=0.0166921 exceeds 0.015",
+    "2026-11-30T05:55:04.948281Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/officer_mid.glb/contact_and_weight: max_support_slip_m=0.0166921 exceeds 0.015",
+    "2026-11-30T05:55:04.948282Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/officer_near.glb/attack_guard_reaction: max_support_slip_m=0.0150125 exceeds 0.015",
+    "2026-11-30T05:55:04.948283Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/officer_near.glb/contact_and_weight: max_support_slip_m=0.0150125 exceeds 0.015",
+    "2026-11-30T05:55:04.948283Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/spear_mid.glb/attack_guard_reaction: max_support_slip_m=0.0197246 exceeds 0.015",
+    "2026-11-30T05:55:04.948288Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/spear_mid.glb/contact_and_weight: max_support_slip_m=0.0197246 exceeds 0.015",
+    "2026-11-30T05:55:04.948289Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/spear_near.glb/attack_guard_reaction: max_support_slip_m=0.018517 exceeds 0.015",
+    "2026-11-30T05:55:04.948289Z 01O MOTION_GATE_BLOCKER battle_rigs/assets/soldiers/spear_near.glb/contact_and_weight: max_support_slip_m=0.018517 exceeds 0.015",
+    "2026-11-30T05:55:04.948290Z 01O MOTION_GATE_BLOCKER battle_rigs: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.948290Z 01O MOTION_GATE_BLOCKER distant_ranks: max_lod_pose_jump_m=0.0406519 exceeds 0.04",
+    "2026-11-30T05:55:04.948291Z 01O MOTION_GATE_BLOCKER distant_ranks/assets/germanic_warriors/forest_skirmisher_far.glb/near_far_transition: max_lod_pose_jump_m=0.0406519 exceeds 0.04",
+    "2026-11-30T05:55:04.948291Z 01O MOTION_GATE_BLOCKER distant_ranks: unresolved: Measured contact/phase/reaction and visible-distance acceptance of the distant-rank shader remains open.",
+    "2026-11-30T05:55:04.948292Z 01O MOTION_GATE_BLOCKER distant_ranks: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.948292Z 01O MOTION_GATE_BLOCKER regional_workers: unresolved: Complete task/contact acceptance of every exported regional worker remains open.",
+    "2026-11-30T05:55:04.948293Z 01O MOTION_GATE_BLOCKER regional_workers: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.948293Z 01O MOTION_GATE_BLOCKER service_gear: runtime sampling reported errors",
+    "2026-11-30T05:55:04.948294Z 01O MOTION_GATE_BLOCKER service_gear: max_unintended_penetration_m=0.389812 exceeds 0.01",
+    "2026-11-30T05:55:04.948294Z 01O MOTION_GATE_BLOCKER service_gear: invalid 60 Hz sample for assets/weapons/gladius_lod0.glb/clearance",
+    "2026-11-30T05:55:04.948294Z 01O MOTION_GATE_BLOCKER service_gear/assets/weapons/gladius_lod0.glb/clearance: max_unintended_penetration_m=0.280241 exceeds 0.01",
+    "2026-11-30T05:55:04.948295Z 01O MOTION_GATE_BLOCKER service_gear: invalid 60 Hz sample for assets/weapons/scutum_lod0.glb/clearance",
+    "2026-11-30T05:55:04.948295Z 01O MOTION_GATE_BLOCKER service_gear/assets/weapons/scutum_lod0.glb/clearance: max_unintended_penetration_m=0.389812 exceeds 0.01",
+    "2026-11-30T05:55:04.948296Z 01O MOTION_GATE_BLOCKER service_gear: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.948296Z 01O MOTION_GATE_BLOCKER meshy_gear: incomplete measured subjects, frames or required motion scenarios",
+    "2026-11-30T05:55:04.948297Z 01O MOTION_GATE_BLOCKER meshy_gear: runtime sampling reported errors",
+    "2026-11-30T05:55:04.948297Z 01O MOTION_GATE_BLOCKER meshy_gear: max_unintended_penetration_m=0.426846 exceeds 0.01",
+    "2026-11-30T05:55:04.948298Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_roman_signum_0.glb/clearance: max_unintended_penetration_m=0.308857 exceeds 0.01",
+    "2026-11-30T05:55:04.948298Z 01O MOTION_GATE_BLOCKER meshy_gear: invalid 60 Hz sample for assets/meshy/equipment/gear_roman_signum_1.glb/clearance",
+    "2026-11-30T05:55:04.948299Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_roman_signum_1.glb/clearance: max_unintended_penetration_m=0.313044 exceeds 0.01",
+    "2026-11-30T05:55:04.948299Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_germanic_hand_axe_0.glb/clearance: max_unintended_penetration_m=0.39878 exceeds 0.01",
+    "2026-11-30T05:55:04.948300Z 01O MOTION_GATE_BLOCKER meshy_gear: invalid 60 Hz sample for assets/meshy/equipment/gear_germanic_round_shield_0.glb/clearance",
+    "2026-11-30T05:55:04.948300Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_germanic_round_shield_0.glb/clearance: max_unintended_penetration_m=0.426305 exceeds 0.01",
+    "2026-11-30T05:55:04.948301Z 01O MOTION_GATE_BLOCKER meshy_gear: invalid 60 Hz sample for assets/meshy/equipment/weap_germanic_hand_axe_1.glb/clearance",
+    "2026-11-30T05:55:04.948301Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_germanic_hand_axe_1.glb/clearance: max_unintended_penetration_m=0.398017 exceeds 0.01",
+    "2026-11-30T05:55:04.948302Z 01O MOTION_GATE_BLOCKER meshy_gear: invalid 60 Hz sample for assets/meshy/equipment/gear_germanic_round_shield_1.glb/clearance",
+    "2026-11-30T05:55:04.948307Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_germanic_round_shield_1.glb/clearance: max_unintended_penetration_m=0.426846 exceeds 0.01",
+    "2026-11-30T05:55:04.948307Z 01O MOTION_GATE_BLOCKER meshy_gear: missing actual samples for 100 required subject/scenario pairs",
+    "2026-11-30T05:55:04.948308Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_roman_cavalry_lance_1.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.948308Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_roman_scutum_0.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.948309Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_germanic_spear_0.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.948645Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_sling_1.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.948760Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_roman_scutum_2.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.948766Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_sling_2.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.948807Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_roman_cavalry_oval_shield_0.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.948848Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_roman_spatha_2.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.948873Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_roman_scutum_1.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.948950Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_roman_pugio_1.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949002Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_roman_spatha_1.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949023Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_roman_cavalry_lance_0.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949073Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_roman_cavalry_lance_2.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949099Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_roman_pugio_2.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949174Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_germanic_spear_1.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949208Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_roman_spatha_0.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949239Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_roman_gladius_pompeii_2.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949262Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_roman_pilum_0.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949309Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_germanic_spear_2.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949355Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_roman_gladius_pompeii_1.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949366Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_roman_pugio_0.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949460Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_roman_pilum_1.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949493Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_roman_pilum_2.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949505Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/weap_roman_gladius_pompeii_0.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949547Z 01O MOTION_GATE_BLOCKER meshy_gear/assets/meshy/equipment/gear_sling_0.glb: profile metrics were not all measured for this subject",
+    "2026-11-30T05:55:04.949597Z 01O MOTION_GATE_BLOCKER meshy_gear: unresolved: The 25 previously unregistered market-equipment derivatives require source-bound runtime socket/clearance/transition samples on their actual GearVisuals and EquipmentComponent paths; existing Meshy axe/signum samples do not cover them.",
+    "2026-11-30T05:55:04.949696Z 01O MOTION_GATE_BLOCKER meshy_gear: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.949728Z 01O MOTION_GATE_BLOCKER village_navigation: max_support_slip_m=0.185431 exceeds 0.015",
+    "2026-11-30T05:55:04.949787Z 01O MOTION_GATE_BLOCKER village_navigation: max_transition_position_jump_m=0.168484 exceeds 0.06",
+    "2026-11-30T05:55:04.949825Z 01O MOTION_GATE_BLOCKER village_navigation: max_transition_rotation_jump_deg=23.6602 exceeds 20",
+    "2026-11-30T05:55:04.949877Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/walk_run_stop: max_transition_rotation_jump_deg=23.3617 exceeds 20",
+    "2026-11-30T05:55:04.949923Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/walk_run_stop: max_support_slip_m=0.185431 exceeds 0.015",
+    "2026-11-30T05:55:04.950004Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/walk_run_stop: max_transition_position_jump_m=0.153807 exceeds 0.06",
+    "2026-11-30T05:55:04.950023Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/dialogue_transition: max_transition_position_jump_m=0.0905422 exceeds 0.06",
+    "2026-11-30T05:55:04.950095Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/world_displacement: max_transition_rotation_jump_deg=21.0457 exceeds 20",
+    "2026-11-30T05:55:04.950136Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/world_displacement: max_transition_position_jump_m=0.168484 exceeds 0.06",
+    "2026-11-30T05:55:04.950189Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/contact_and_weight: max_transition_rotation_jump_deg=21.0457 exceeds 20",
+    "2026-11-30T05:55:04.950237Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/contact_and_weight: max_transition_position_jump_m=0.168484 exceeds 0.06",
+    "2026-11-30T05:55:04.950282Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/collision: max_transition_rotation_jump_deg=21.0457 exceeds 20",
+    "2026-11-30T05:55:04.950328Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/collision: max_transition_position_jump_m=0.168484 exceeds 0.06",
+    "2026-11-30T05:55:04.950368Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/walk_run_stop: max_transition_rotation_jump_deg=21.0457 exceeds 20",
+    "2026-11-30T05:55:04.950433Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/walk_run_stop: max_transition_position_jump_m=0.168484 exceeds 0.06",
+    "2026-11-30T05:55:04.950435Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/walk_run_stop: max_transition_position_jump_m=0.0654391 exceeds 0.06",
+    "2026-11-30T05:55:04.950494Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/world_displacement: max_transition_rotation_jump_deg=23.6602 exceeds 20",
+    "2026-11-30T05:55:04.950528Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/world_displacement: max_transition_position_jump_m=0.164426 exceeds 0.06",
+    "2026-11-30T05:55:04.950826Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/contact_and_weight: max_transition_rotation_jump_deg=23.6602 exceeds 20",
+    "2026-11-30T05:55:04.950827Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/contact_and_weight: max_transition_position_jump_m=0.164426 exceeds 0.06",
+    "2026-11-30T05:55:04.950839Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/collision: max_transition_rotation_jump_deg=23.6602 exceeds 20",
+    "2026-11-30T05:55:04.950840Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/collision: max_transition_position_jump_m=0.164426 exceeds 0.06",
+    "2026-11-30T05:55:04.950840Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/walk_run_stop: max_transition_rotation_jump_deg=23.6602 exceeds 20",
+    "2026-11-30T05:55:04.950841Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/walk_run_stop: max_transition_position_jump_m=0.164426 exceeds 0.06",
+    "2026-11-30T05:55:04.950841Z 01O MOTION_GATE_BLOCKER village_navigation/family:village_navigation/walk_run_stop: max_transition_position_jump_m=0.0934816 exceeds 0.06",
+    "2026-11-30T05:55:04.950842Z 01O MOTION_GATE_BLOCKER village_navigation: unresolved: City walking and occupants (city_support_district.gd, city_exploration.gd, city_ambient_people.gd, city_exploration_crowd.gd) drive VillagePerson/CharacterBody3D or imported clips outside the village, but no world-motion fixture measures their contact, collision or transitions yet.",
+    "2026-11-30T05:55:04.950843Z 01O MOTION_GATE_BLOCKER village_navigation: unresolved: CityResidentView streams saved adults using real collision and locomotion. The market visit verifies their identities and count. Individual resident foot trajectories, turns, contacts and animation transitions still require measured and reviewed sequences.",
+    "2026-11-30T05:55:04.950844Z 01O MOTION_GATE_BLOCKER village_navigation: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.950844Z 01O MOTION_GATE_BLOCKER raid_motion: max_transition_position_jump_m=0.0739092 exceeds 0.06",
+    "2026-11-30T05:55:04.950845Z 01O MOTION_GATE_BLOCKER raid_motion/family:raid_motion/world_displacement: max_transition_position_jump_m=0.0739092 exceeds 0.06",
+    "2026-11-30T05:55:04.950845Z 01O MOTION_GATE_BLOCKER raid_motion/family:raid_motion/contact_and_weight: max_transition_position_jump_m=0.0739092 exceeds 0.06",
+    "2026-11-30T05:55:04.950846Z 01O MOTION_GATE_BLOCKER raid_motion/family:raid_motion/collision: max_transition_position_jump_m=0.0638504 exceeds 0.06",
+    "2026-11-30T05:55:04.950846Z 01O MOTION_GATE_BLOCKER raid_motion: unresolved: Routed raid bodies, step-off, blows, flinch and guard are measured at 60 Hz. Open: the swing leg of the shared march gait travels up to 0.073 m per frame at the 1.2 m/s raid pace and the shared standing recovery step after a head-on stop up to 0.071 m (limit 0.06 m); exact-source visual acceptance.",
+    "2026-11-30T05:55:04.950847Z 01O MOTION_GATE_BLOCKER raid_motion: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.950848Z 01O MOTION_GATE_BLOCKER cinematic_people: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.950848Z 01O MOTION_GATE_BLOCKER horse_and_other_animals: actual family measurements are missing (no producer output)",
+    "2026-11-30T05:55:04.950849Z 01O MOTION_GATE_BLOCKER horse_and_other_animals: unresolved: The four flat-ground clips require full transition, terrain contact and close deformation acceptance.",
+    "2026-11-30T05:55:04.950849Z 01O MOTION_GATE_BLOCKER horse_and_other_animals: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.950850Z 01O MOTION_GATE_BLOCKER mounted_units: actual family measurements are missing (no producer output)",
+    "2026-11-30T05:55:04.950850Z 01O MOTION_GATE_BLOCKER mounted_units: unresolved: The city trial has a verified seat and safe dismount. Authored boarding motion, hand-to-rein contact and slope acceptance remain open.",
+    "2026-11-30T05:55:04.950851Z 01O MOTION_GATE_BLOCKER mounted_units: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.950851Z 01O MOTION_GATE_BLOCKER rolling_machines: actual family measurements are missing (no producer output)",
+    "2026-11-30T05:55:04.950852Z 01O MOTION_GATE_BLOCKER rolling_machines: unresolved: RegionalWaystation drives the real AnimatableBody wagon, loaded sacks and rotating wheels from RegionalFreight. Full measured rolling-distance, ground, axle and speed-change acceptance plus visual review remains outstanding.",
+    "2026-11-30T05:55:04.950858Z 01O MOTION_GATE_BLOCKER rolling_machines: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.950858Z 01O MOTION_GATE_BLOCKER articulated_equipment: actual family measurements are missing (no producer output)",
+    "2026-11-30T05:55:04.950859Z 01O MOTION_GATE_BLOCKER articulated_equipment: unresolved: I01WaterMotion rotates the imported windlass and crank and moves the original bucket/rope. Full joint/limit/operator/clearance/velocity measurements and source-bound visual review remain outstanding.",
+    "2026-11-30T05:55:04.950860Z 01O MOTION_GATE_BLOCKER articulated_equipment: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.950860Z 01O MOTION_GATE_BLOCKER held_story_objects: actual family measurements are missing (no producer output)",
+    "2026-11-30T05:55:04.950860Z 01O MOTION_GATE_BLOCKER held_story_objects: unresolved: The production I01/I02/I03/I04 and resident hand-prop paths are registered, but complete 60 Hz attachment/clearance/transition measurements and source-bound visual review remain outstanding.",
+    "2026-11-30T05:55:04.950861Z 01O MOTION_GATE_BLOCKER held_story_objects: exact-source visual review missing or duplicated",
+    "2026-11-30T05:55:04.950862Z 01O MOTION_GATE_BLOCKER character_core_adapters: actual family measurements are missing (no producer output)",
+    "2026-11-30T05:55:04.950862Z 01O MOTION_GATE_BLOCKER character_core_adapters: unresolved: The shipped CharacterCore scenes use native collision locomotion, AnimationTree and foot modifiers. Their own complete source-bound world-motion/contact/transition samples and visual review remain outstanding; VillagePerson evidence is not a substitute.",
+    "2026-11-30T05:55:04.950863Z 01O MOTION_GATE_BLOCKER character_core_adapters: exact-source visual review missing or duplicated"
+  ],
+  "gate_summary_original_lines": [
+    "2026-11-30T05:54:10.254267Z 01O PASS motion_measurement: exit=0",
+    "2026-11-30T05:54:54.217601Z 01O engine_full\t1",
+    "2026-11-30T05:55:04.950864Z 01O MOTION_QUALITY_GATE_BLOCKED blockers= 540 measured_assets= 100 inventory_blockers= 0 motion_blockers= 540",
+    "2026-11-30T05:55:04.959514Z 01O motion_quality\t1",
+    "2026-11-30T05:55:04.991079Z 01O GITLAB_NULLSTAND_STEP_FAILURE build 22: ValueError: Original workflow step exited 1",
+    "2026-11-30T05:55:05.325074Z 01O GITLAB_NULLSTAND_BLOCKED build"
+  ],
+  "printed_report_summary": {
+    "source_commit": "f63fec7e14ee73ae656d6b585795e4df6bbb094f",
+    "technical_jobs_passed": false,
+    "release_approved": false,
+    "pending_acceptance": [
+      "actual Android installation/execution",
+      "physical Fold7 20-minute acceptance"
+    ],
+    "historical_voice_inputs_are_not_current_test_results": true
+  },
+  "apk_export_step_reached": false,
+  "local_engine_started": false,
+  "source_mutated": false,
+  "pipeline_mutated": false
+}

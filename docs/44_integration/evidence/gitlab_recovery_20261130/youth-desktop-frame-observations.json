@@ -1,0 +1,199 @@
+{
+  "scope": "Ten personally inspected actual Godot desktop frame captures of the corrected LOD0 youth outfits. This records an observation, not full motion/naturalness/device approval.",
+  "observed_at_utc": "2026-11-30T03:55:53.522397+00:00",
+  "reviewer": "ChatGPT root",
+  "frames": [
+    {
+      "capture": "render-armoured",
+      "frame": "shot-00-run.png",
+      "bytes": 159182,
+      "sha256": "8ff5df7588939dfbc1b1f8a5d0f136ad1b0d8f4ff48fcb2168e0867b153c0fa3"
+    },
+    {
+      "capture": "render-armoured",
+      "frame": "shot-01-unarmed.png",
+      "bytes": 165480,
+      "sha256": "2a31834a4cf28b33b02fdef22036dd5287ed85901ab34ab661957f84028c3e07"
+    },
+    {
+      "capture": "render-armoured",
+      "frame": "shot-02-unarmed.png",
+      "bytes": 156416,
+      "sha256": "1fd1e3159a171b5609d7f23fa7d6da72103cfaa68d438762aacd74373cb14f32"
+    },
+    {
+      "capture": "render-armoured",
+      "frame": "shot-03-death.png",
+      "bytes": 145088,
+      "sha256": "9340584f03710822c6004fd0e1a560495bc2d2e6caa46a2223edac928c02c7c5"
+    },
+    {
+      "capture": "render-armoured",
+      "frame": "frames/frame-000193.jpg",
+      "bytes": 134787,
+      "sha256": "5b2b2b4a19f5ac93b21ea328ddd8d3e53782b51709bdc83065bd7497d055c963"
+    },
+    {
+      "capture": "render-civil",
+      "frame": "shot-00-run.png",
+      "bytes": 148636,
+      "sha256": "82ad102940648d232039c16ce5bab4ba1fa620d9aaae4246bdc629d79a8622e5"
+    },
+    {
+      "capture": "render-civil",
+      "frame": "shot-01-unarmed.png",
+      "bytes": 156346,
+      "sha256": "4b6a5748829677c02fb4441dd1919b6130661f610a909576dea373e4c0725b94"
+    },
+    {
+      "capture": "render-civil",
+      "frame": "shot-02-unarmed.png",
+      "bytes": 150626,
+      "sha256": "976dbfbf2d91dca9011df07796fa74a14e590d40d2d034467fa68ecd5a1e1104"
+    },
+    {
+      "capture": "render-civil",
+      "frame": "shot-03-death.png",
+      "bytes": 141596,
+      "sha256": "3a125dd532a4b53ed6f8fe2aca76e3df633b687d79e70ed906cb3b9abba1296b"
+    },
+    {
+      "capture": "render-civil",
+      "frame": "frames/frame-000193.jpg",
+      "bytes": 133970,
+      "sha256": "6191ea6aa7093a1f1c42005984de380293ad06dfab268110ec25b6e9133d1d47"
+    }
+  ],
+  "render_reports": {
+    "render-armoured": {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "android_device_test": false,
+      "batch": "youth-critical-armoured",
+      "engine": "4.7.2-stable (official)",
+      "errors": [],
+      "family": "original_youth",
+      "fixture_kind": "person",
+      "fixture_scope": "Production presentation and explicitly staged world paths; no domain, Android or naturalness approval is inferred",
+      "frame_count": 194,
+      "measured_fps": false,
+      "observed_resources": [
+        "assets/characters/hero_meshy_italia_0.glb"
+      ],
+      "playback_fps": 30,
+      "rendered_segments": [
+        {
+          "action": "run",
+          "completed": true,
+          "first_frame": 0,
+          "frame_count": 60,
+          "label": "Tunika beim Lauf"
+        },
+        {
+          "action": "unarmed",
+          "completed": true,
+          "first_frame": 60,
+          "frame_count": 41,
+          "label": "Tunika beim Frontkick"
+        },
+        {
+          "action": "unarmed",
+          "completed": true,
+          "first_frame": 101,
+          "frame_count": 45,
+          "label": "Tunika beim Sidekick"
+        },
+        {
+          "action": "death",
+          "completed": true,
+          "first_frame": 146,
+          "frame_count": 48,
+          "label": "Beidseitiger Bodenkontakt beim Fallen"
+        }
+      ],
+      "renderer": "gl_compatibility",
+      "requested_scenarios": [
+        "run",
+        "front_kick",
+        "side_kick",
+        "death_fall"
+      ],
+      "schema_version": 1,
+      "simulation_hz": 60,
+      "source_fingerprint": "8fe32774c250c72a9294b1be565965112bac3274cbbcdb0fa91e2e31c74f6354",
+      "status": "captured_unreviewed",
+      "subjects_requested": [
+        "assets/characters/hero_meshy_italia_0.glb"
+      ]
+    },
+    "render-civil": {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "android_device_test": false,
+      "batch": "youth-critical-civil",
+      "engine": "4.7.2-stable (official)",
+      "errors": [],
+      "family": "civil_youth",
+      "fixture_kind": "person",
+      "fixture_scope": "Production presentation and explicitly staged world paths; no domain, Android or naturalness approval is inferred",
+      "frame_count": 194,
+      "measured_fps": false,
+      "observed_resources": [
+        "assets/characters/hero_meshy_italia_civil_0.glb"
+      ],
+      "playback_fps": 30,
+      "rendered_segments": [
+        {
+          "action": "run",
+          "completed": true,
+          "first_frame": 0,
+          "frame_count": 60,
+          "label": "Tunika beim Lauf"
+        },
+        {
+          "action": "unarmed",
+          "completed": true,
+          "first_frame": 60,
+          "frame_count": 41,
+          "label": "Tunika beim Frontkick"
+        },
+        {
+          "action": "unarmed",
+          "completed": true,
+          "first_frame": 101,
+          "frame_count": 45,
+          "label": "Tunika beim Sidekick"
+        },
+        {
+          "action": "death",
+          "completed": true,
+          "first_frame": 146,
+          "frame_count": 48,
+          "label": "Beidseitiger Bodenkontakt beim Fallen"
+        }
+      ],
+      "renderer": "gl_compatibility",
+      "requested_scenarios": [
+        "run",
+        "front_kick",
+        "side_kick",
+        "death_fall"
+      ],
+      "schema_version": 1,
+      "simulation_hz": 60,
+      "source_fingerprint": "8fe32774c250c72a9294b1be565965112bac3274cbbcdb0fa91e2e31c74f6354",
+      "status": "captured_unreviewed",
+      "subjects_requested": [
+        "assets/characters/hero_meshy_italia_civil_0.glb"
+      ]
+    }
+  },
+  "observations": [
+    "The viewed images contain the original armoured youth and the civil derivative during run, front kick, side kick, mid-fall and final fall.",
+    "Visible lower-tunic geometry and grounded final fall are present in the inspected views.",
+    "Exposed-arm seams and material transitions are not resolved by these distant full-body views; the separate civil-arm close-up requirement remains open."
+  ],
+  "release_approved": false,
+  "complete_family_review": false,
+  "android_device_test": false,
+  "historical_dirty_source_snapshot": true,
+  "source_revision_note": "Native/CPU reports bind exact asset SHA256 and tested producer bytes. They predate the final common GitLab integration and cannot stand in for its whole-tree acceptance."
+}

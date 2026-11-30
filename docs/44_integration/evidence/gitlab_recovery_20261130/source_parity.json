@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scope": "exact_source_tree_migration_only",
+  "repository": "Ullmann27/Imperathen",
+  "source_provider": "GitHub",
+  "source_commit": "d9cad7507ecd55beb8718e42c954c8b30d295785",
+  "target_provider": "GitLab",
+  "target_project_id": 89577832,
+  "target_branch": "integration/nullstand-complete-20261130",
+  "target_commit": "8bb252a42987a434f831ffece3fe4eec337a532d",
+  "source_entries": 6216,
+  "source_files": 5706,
+  "comparison": {
+    "method": "recursive Git tree path, object SHA, mode and type comparison",
+    "missing": 0,
+    "modified": 0,
+    "unexpected": 0,
+    "truncated": false
+  },
+  "restored_files": 260,
+  "result": "PASS",
+  "apk_built": false,
+  "full_integration_accepted": false,
+  "open_items": [
+    "authored workplace runtime reconstruction",
+    "fresh shared Godot regression and motion acceptance",
+    "voice staging and full coverage",
+    "Android export, APK contents, signing and device verification"
+  ]
+}

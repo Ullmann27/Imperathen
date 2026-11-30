@@ -1,0 +1,39 @@
+{
+  "scope": "static_resource_graph_only_no_engine_execution",
+  "timestamp_utc": "2026-11-30T04:16:17.093210+00:00",
+  "base_head": "e651910b48ad314c94a16dfe3539c4ecd1b214ed",
+  "checker_sha256": "5855808c4be2801abc8881ea1471f323d3a1edbd9a174e1bf6cb75a96359c716",
+  "files": [
+    {
+      "path": "prototype/assets/architecture/workplaces/valdora_taberna_01.glb",
+      "sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "passed": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/valdora_taberna_01.tscn",
+      "sha256": "d29e7281695af686d36208dec15756455d17e3085786df65aef2756d437a2cd8",
+      "passed": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/valdora_taberna_01_collision.tres",
+      "sha256": "c850b95ed6dc305f1d5d53ab7b6162cca5e90bb44e57a2de380fedbff9840f10",
+      "passed": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/valdora_fabrica_01.glb",
+      "sha256": "2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3",
+      "passed": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/valdora_fabrica_01.tscn",
+      "sha256": "e5f25edbbce027725577f47aa0c53aa09e7e3a9852cb29701923b107f52841e8",
+      "passed": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/valdora_fabrica_01_collision.tres",
+      "sha256": "41425d792b8fa043349a3e1765bba9376c6a577df0479ebced41e4b84b0d284b",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

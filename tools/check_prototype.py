@@ -28,7 +28,9 @@ FAILURE = re.compile(r"SCRIPT ERROR:|Parse Error:|^ERROR:|^USER ERROR:", re.MULT
 
 def run_check(engine, name, arguments, marker, environment, report):
     started = time.monotonic()
-    timeout = {"import": 600, "vegetation_safe": 360, "motion_measurement": 2400, "formation_agents": 600, "formation_levels": 600, "character_phase1": 420, "character_phase2": 420, "world_workshop_entry": 240, "world_expansion": 240, "waystation_workshop_assets": 240, "waystation_journey": 240}.get(name, 120)
+    # The full authored-world traversal took 164.74 s in the unaccelerated
+    # native run. Its process budget must not truncate the unchanged checks.
+    timeout = {"import": 600, "vegetation_safe": 360, "motion_measurement": 2400, "formation_agents": 600, "formation_levels": 600, "meshy_core": 420, "authored_workplaces": 300, "character_phase1": 420, "character_phase2": 420, "world_workshop_entry": 240, "world_expansion": 240, "waystation_workshop_assets": 240, "waystation_journey": 240}.get(name, 120)
     try:
         result = subprocess.run([engine, "--headless", "--path", str(PROJECT), *arguments],
                                 cwd=ROOT, env=environment, text=True, encoding="utf-8",
@@ -137,16 +139,19 @@ def main():
             ("frontier_people", ["--fixed-fps", "60", "--script", "res://tests/frontier_people_test.gd"], "FRONTIER_PEOPLE_PASS"),
             ("resident_catalog_bridge", ["--fixed-fps", "60", "--script", "res://tests/resident_catalog_bridge_test.gd"], "RESIDENT_CATALOG_BRIDGE_PASS"),
             ("owner_story", ["--fixed-fps", "60", "--script", "res://tests/meshy_owner_story_test.gd"], "MESHY_OWNER_STORY_PASS"),
+            ("meshy_core", ["--fixed-fps", "60", "--script", "res://tests/meshy_character_core_test.gd"], "MESHY_CORE_PASS"),
             ("recovered_population_perf", ["--script", "res://tests/recovered_population_perf_test.gd"], "RECOVERED_POPULATION_PERF_PASS"),
             ("frontier_population", ["--fixed-fps", "60", "--script", "res://tests/frontier_population_test.gd"], "FRONTIER_POPULATION_OK"),
             ("settlement_geometry", ["--fixed-fps", "60", "--script", "res://tests/settlement_geometry_test.gd"], "SETTLEMENT_GEOMETRY_PASS"),
             ("village_collision", ["--fixed-fps", "60", "--script", "res://tests/village_collision_test.gd"], "VILLAGE_COLLISION_PASS"),
+            ("authored_workplaces", ["--fixed-fps", "60", "--script", "res://tests/authored_workplaces_test.gd"], "AUTHORED_WORKPLACES_PASS"),
             ("village_backdrop", ["--fixed-fps", "60", "--script", "res://tests/village_backdrop_test.gd"], "VILLAGE_BACKDROP_PASS"),
             ("house_interiors", ["--fixed-fps", "60", "--script", "res://tests/house_interiors_test.gd"], "HOUSE_INTERIORS_PASS"),
             ("operation_prima_art", ["--fixed-fps", "60", "--script", "res://tests/operation_prima_art_test.gd"], "OPERATION_PRIMA_ART_PASS"),
             ("genesis_mission_event_batch", ["--script", "res://tests/genesis_mission_event_batch_test.gd"], "GENESIS_MISSION_BATCH_PASS"),
             ("character_phase1", ["--fixed-fps", "60", "--script", "res://tests/character_core_phase1_test.gd"], "CHARACTER_PHASE1_PASS"),
             ("character_phase2", ["--fixed-fps", "60", "--script", "res://tests/character_equipment_phase2_test.gd"], "CHARACTER_PHASE2_PASS"),
+            ("character_upper_transition", ["--fixed-fps", "60", "--script", "res://tests/core_upper_transition_test.gd", "--", "--all-lods", f"--receipt={report / 'core-upper-transition.json'}"], "CORE_UPPER_PASS"),
             ("frontier_integration", ["--fixed-fps", "60", "--script", "res://tests/frontier_integration_test.gd"], "FRONTIER_INTEGRATION_PASS"),
             ("village_experience", ["--fixed-fps", "60", "--script", "res://tests/village_experience_test.gd"], "VILLAGE_EXPERIENCE_PASS"),
             ("village_panels", ["--fixed-fps", "60", "--script", "res://tests/village_panel_test.gd"], "VILLAGE_PANEL_PASS"),
@@ -200,6 +205,8 @@ def main():
             ("valley_orders", ["--fixed-fps", "60", "--script", "res://tests/valley_orders_test.gd"], "failures=0 smallest_row_px="),
             ("soldier_visuals", ["--script", "res://tests/soldier_visual_test.gd"], "0 failed"),
             ("soldier_gait", ["--fixed-fps", "60", "--script", "res://tests/soldier_gait_test.gd"], "failures=0"),
+            ("tribal_lod_contract", ["--fixed-fps", "60", "--script", "res://tests/tribal_lod_contract_test.gd"], "TRIBAL_LOD_PASS"),
+            ("formation_stride_contact", ["--fixed-fps", "60", "--script", "res://tests/formation_stride_contact_test.gd"], "FORMATION_STRIDE_PASS"),
             ("formation_agents", ["--fixed-fps", "60", "--script", "res://tests/formation_agents_test.gd"], "FORMATION_AGENTS_PASS"),
             ("formation_levels", ["--fixed-fps", "60", "--script", "res://tests/formation_agents_test.gd", "++", "large"], "FORMATION_AGENTS_PASS"),
             ("village_people", ["--fixed-fps", "60", "--script", "res://tests/village_person_test.gd"], "checks, 0 failed"),
@@ -268,6 +275,10 @@ def main():
         if original_motion_manifest.is_file() or (args.only and "youth_mocap" in args.only):
             checks.insert(-1, ("youth_mocap", ["--fixed-fps", "60", "--script",
                                              "res://tests/youth_mocap_test.gd"], "YOUTH_MOCAP_RUNTIME_PASS"))
+        if original_motion_manifest.is_file() or (args.only and "youth_motion_constraints" in args.only):
+            checks.insert(-1, ("youth_motion_constraints", ["--fixed-fps", "60", "--script",
+                         "res://tests/youth_motion_constraints_test.gd", "--",
+                         str(report / "youth-motion-constraints.json")], "YOUTH_NATIVE_CONSTRAINT_PASS"))
         if args.only:
             # Explicit additional playable-snapshot checks. The complete
             # production suite retains its independent release workflow gates.

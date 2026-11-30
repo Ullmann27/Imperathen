@@ -1,0 +1,1012 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-30T05:28:59.089216+00:00",
+  "scope": "Read-only source-contract and producer inspection; no new engine/test/gate execution; no inferred CI or release approval",
+  "source_root": "/home/agent/imperathen_nullstand_20261130",
+  "source_commit": "9eec9d9a05191fee65881306d1ff0853911ba3da",
+  "source_files_unchanged_during_capture": true,
+  "counts": {
+    "families_total": 24,
+    "active_families": 21,
+    "support_families": 2,
+    "static_families": 1,
+    "review_records": 0,
+    "families_with_open_requirements": 14,
+    "open_requirements": 16,
+    "active_families_without_measurement_producer": 6
+  },
+  "explicit_physical_fold7_family_ids": [
+    "marcus"
+  ],
+  "physical_requirement_scope": "The inspected quality/motion_contract.json; no universal physical-device field is imposed by review_errors",
+  "universal_user_confirmation_required_by_review_schema": false,
+  "reviewer_identity_type_verified_by_validator": false,
+  "actual_source_bound_visual_review_required_for_all_active_families": true,
+  "motion_recorder_success_implies_numeric_acceptance": false,
+  "engine_suite_success_implies_release_approval": false,
+  "missing_family_producer_ids": [
+    "articulated_equipment",
+    "character_core_adapters",
+    "held_story_objects",
+    "horse_and_other_animals",
+    "mounted_units",
+    "rolling_machines"
+  ],
+  "producer_presence_is_not_a_pass": true,
+  "families": [
+    {
+      "id": "hero",
+      "profile": "human",
+      "status": "active",
+      "contract_line": 7,
+      "resource_count": 4,
+      "required_checks": [
+        "character_motion",
+        "natural_motion",
+        "cc0_runtime_gestures",
+        "locomotion_regression",
+        "action_world",
+        "camera_collision",
+        "motion_skin_measurement",
+        "hero_cloth_grounding",
+        "melee_tracks",
+        "melee_visual_contact"
+      ],
+      "review_scope": [
+        "idle_talk",
+        "walk_run_stop",
+        "attack_guard_reaction",
+        "work_interact",
+        "lod_transition",
+        "contact_and_weight"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_quality_measurement.gd",
+        "function": "_person_family",
+        "dispatch_line": 694
+      }
+    },
+    {
+      "id": "marcus",
+      "profile": "human",
+      "status": "active",
+      "contract_line": 39,
+      "resource_count": 4,
+      "required_checks": [
+        "marcus_character",
+        "village_people",
+        "natural_motion",
+        "locomotion_regression",
+        "motion_skin_measurement"
+      ],
+      "review_scope": [
+        "idle_talk",
+        "walk_run_stop",
+        "attack_guard_reaction",
+        "work_interact",
+        "lod_transition",
+        "contact_and_weight"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": true,
+      "open_requirements": [
+        {
+          "line": 64,
+          "text": "Independent visual approval of the newly generated face, hair and clothing on all four LODs and the physical Fold7 remains outstanding."
+        }
+      ],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_quality_measurement.gd",
+        "function": "_person_family",
+        "dispatch_line": 694
+      }
+    },
+    {
+      "id": "original_youth",
+      "profile": "human",
+      "status": "active",
+      "contract_line": 68,
+      "resource_count": 4,
+      "required_checks": [
+        "youth_mocap",
+        "village_people",
+        "locomotion_regression",
+        "action_world",
+        "motion_skin_measurement"
+      ],
+      "review_scope": [
+        "idle_talk",
+        "walk_run_stop",
+        "attack_guard_reaction",
+        "work_interact",
+        "lod_transition",
+        "contact_and_weight"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_quality_measurement.gd",
+        "function": "_person_family",
+        "dispatch_line": 694
+      }
+    },
+    {
+      "id": "civil_youth",
+      "profile": "human",
+      "status": "active",
+      "contract_line": 95,
+      "resource_count": 4,
+      "required_checks": [
+        "youth_mocap",
+        "village_people",
+        "locomotion_regression",
+        "action_world",
+        "motion_skin_measurement",
+        "youth_outfit",
+        "youth_outfit_skin",
+        "campaign_market_visit"
+      ],
+      "review_scope": [
+        "idle_talk",
+        "walk_run_stop",
+        "attack_guard_reaction",
+        "work_interact",
+        "lod_transition",
+        "contact_and_weight"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [
+        {
+          "line": 123,
+          "text": "Dark surface discontinuities at the right elbow and wrist, visible in the independent Godot close-up, remain open."
+        }
+      ],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_quality_measurement.gd",
+        "function": "_person_family",
+        "dispatch_line": 694
+      }
+    },
+    {
+      "id": "frontier_people",
+      "profile": "human",
+      "status": "active",
+      "contract_line": 127,
+      "resource_count": 28,
+      "required_checks": [
+        "frontier_people",
+        "natural_motion",
+        "village_people",
+        "npc_behavior_world",
+        "resident_footwear",
+        "resident_catalog_bridge"
+      ],
+      "review_scope": [
+        "idle_talk",
+        "walk_run_stop",
+        "work_interact",
+        "contact_and_weight",
+        "lod_transition",
+        "military_equipment"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_quality_measurement.gd",
+        "function": "_person_family",
+        "dispatch_line": 694
+      }
+    },
+    {
+      "id": "legacy_people",
+      "profile": "human",
+      "status": "active",
+      "contract_line": 393,
+      "resource_count": 10,
+      "required_checks": [
+        "village_people",
+        "natural_motion",
+        "locomotion_regression"
+      ],
+      "review_scope": [
+        "idle_talk",
+        "walk_run_stop",
+        "work_interact",
+        "contact_and_weight",
+        "lod_transition",
+        "combat_fallback"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_quality_measurement.gd",
+        "function": "_person_family",
+        "dispatch_line": 694
+      }
+    },
+    {
+      "id": "meshy_people",
+      "profile": "human",
+      "status": "active",
+      "contract_line": 424,
+      "resource_count": 28,
+      "required_checks": [
+        "meshy_characters",
+        "meshy_equipment",
+        "npc_behavior_world",
+        "melee_tracks",
+        "owner_story",
+        "character_phase1",
+        "character_phase2"
+      ],
+      "review_scope": [
+        "idle_talk",
+        "walk_run_stop",
+        "attack_guard_reaction",
+        "contact_and_weight",
+        "lod_transition",
+        "skin_deformation"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [
+        {
+          "line": 475,
+          "text": "Complete world-space foot-contact and transition acceptance for both Meshy rigs remains open."
+        },
+        {
+          "line": 476,
+          "text": "The twenty newly inventoried staged derivatives require their actual owner-specific VillagePerson (Sextus/Vibius) or MeshyCore CharacterCore (mail soldier/segmentata/gladiator) production adapters for complete 60 Hz contact, transition, LOD, skin and source-bound visual evidence; the earlier eight Meshy resources do not cover them. Existing owner/phase checks alone are not complete motion approval."
+        }
+      ],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_quality_measurement.gd",
+        "function": "_person_family",
+        "dispatch_line": 694
+      }
+    },
+    {
+      "id": "battle_rigs",
+      "profile": "human",
+      "status": "active",
+      "contract_line": 480,
+      "resource_count": 14,
+      "required_checks": [
+        "soldier_gait",
+        "soldier_visuals",
+        "frontier_people",
+        "formation_agents",
+        "formation_levels",
+        "melee_tracks",
+        "tribal_lod_contract",
+        "formation_stride_contact"
+      ],
+      "review_scope": [
+        "march_run_retreat",
+        "formation",
+        "attack_guard_reaction",
+        "contact_and_weight",
+        "lod_transition"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_quality_measurement.gd",
+        "function": "_battle_family",
+        "dispatch_line": 696
+      }
+    },
+    {
+      "id": "distant_ranks",
+      "profile": "crowd",
+      "status": "active",
+      "contract_line": 519,
+      "resource_count": 7,
+      "required_checks": [
+        "soldier_visuals",
+        "soldier_gait",
+        "battle_rules",
+        "formation_agents",
+        "formation_levels",
+        "tribal_lod_contract",
+        "formation_stride_contact"
+      ],
+      "review_scope": [
+        "stride_contact_at_visible_distance",
+        "formation",
+        "combat_reaction",
+        "near_far_transition"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [
+        {
+          "line": 547,
+          "text": "Measured contact/phase/reaction and visible-distance acceptance of the distant-rank shader remains open."
+        }
+      ],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_world_measurement.gd",
+        "function": "measure",
+        "dispatch_line": 158
+      }
+    },
+    {
+      "id": "regional_workers",
+      "profile": "human",
+      "status": "active",
+      "contract_line": 551,
+      "resource_count": 3,
+      "required_checks": [
+        "landscape",
+        "regional_workers"
+      ],
+      "review_scope": [
+        "idle_talk",
+        "walk_run_stop",
+        "work_interact",
+        "contact_and_weight"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [
+        {
+          "line": 570,
+          "text": "Complete task/contact acceptance of every exported regional worker remains open."
+        }
+      ],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_quality_measurement.gd",
+        "function": "_person_family",
+        "dispatch_line": 694
+      }
+    },
+    {
+      "id": "service_gear",
+      "profile": "attached",
+      "status": "active",
+      "contract_line": 574,
+      "resource_count": 2,
+      "required_checks": [
+        "service_gear",
+        "character_motion",
+        "combat_actions",
+        "combat_model",
+        "motion_mesh_clearance",
+        "melee_tracks",
+        "melee_visual_contact"
+      ],
+      "review_scope": [
+        "grip_socket",
+        "attack_guard_reaction",
+        "clearance",
+        "lod_transition"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_equipment_measurement.gd",
+        "function": "measure",
+        "dispatch_line": 160
+      }
+    },
+    {
+      "id": "meshy_gear",
+      "profile": "attached",
+      "status": "active",
+      "contract_line": 599,
+      "resource_count": 31,
+      "required_checks": [
+        "meshy_equipment",
+        "meshy_characters",
+        "motion_mesh_clearance",
+        "melee_tracks",
+        "melee_visual_contact",
+        "gear_visuals",
+        "character_phase2"
+      ],
+      "review_scope": [
+        "grip_socket",
+        "attack_guard_reaction",
+        "clearance",
+        "lod_transition"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [
+        {
+          "line": 651,
+          "text": "The 25 previously unregistered market-equipment derivatives require source-bound runtime socket/clearance/transition samples on their actual GearVisuals and EquipmentComponent paths; existing Meshy axe/signum samples do not cover them."
+        }
+      ],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_equipment_measurement.gd",
+        "function": "measure",
+        "dispatch_line": 160
+      }
+    },
+    {
+      "id": "village_navigation",
+      "profile": "human_world",
+      "status": "active",
+      "contract_line": 655,
+      "resource_count": 0,
+      "required_checks": [
+        "npc_behavior_world",
+        "locomotion_regression",
+        "village_collision",
+        "action_world",
+        "companion_navigation",
+        "companion_follow",
+        "camera_collision",
+        "quarter_street_walk",
+        "campaign_market_visit",
+        "dialogue_lipsync"
+      ],
+      "review_scope": [
+        "world_displacement",
+        "collision",
+        "walk_run_stop",
+        "dialogue_transition",
+        "contact_and_weight"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [
+        {
+          "line": 679,
+          "text": "City walking and occupants (city_support_district.gd, city_exploration.gd, city_ambient_people.gd, city_exploration_crowd.gd) drive VillagePerson/CharacterBody3D or imported clips outside the village, but no world-motion fixture measures their contact, collision or transitions yet."
+        },
+        {
+          "line": 680,
+          "text": "CityResidentView streams saved adults using real collision and locomotion. The market visit verifies their identities and count. Individual resident foot trajectories, turns, contacts and animation transitions still require measured and reviewed sequences."
+        }
+      ],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_world_measurement.gd",
+        "function": "measure",
+        "dispatch_line": 170
+      }
+    },
+    {
+      "id": "raid_motion",
+      "profile": "human_world",
+      "status": "active",
+      "contract_line": 684,
+      "resource_count": 0,
+      "required_checks": [
+        "combat_model",
+        "action_adapter",
+        "npc_behavior_world",
+        "raid_route_world_a",
+        "raid_route_world_b",
+        "raid_route_world_c",
+        "raid_route_world_d",
+        "raid_strike_timing"
+      ],
+      "review_scope": [
+        "world_displacement",
+        "collision",
+        "attack_guard_reaction",
+        "walk_run_stop",
+        "contact_and_weight"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [
+        {
+          "line": 706,
+          "text": "Routed raid bodies, step-off, blows, flinch and guard are measured at 60 Hz. Open: the swing leg of the shared march gait travels up to 0.073 m per frame at the 1.2 m/s raid pace and the shared standing recovery step after a head-on stop up to 0.071 m (limit 0.06 m); exact-source visual acceptance."
+        }
+      ],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_world_measurement.gd",
+        "function": "measure",
+        "dispatch_line": 171
+      }
+    },
+    {
+      "id": "cinematic_people",
+      "profile": "human_world",
+      "status": "active",
+      "contract_line": 710,
+      "resource_count": 0,
+      "required_checks": [
+        "i00_stage",
+        "opening_flow",
+        "opening_director",
+        "dialogue_lipsync"
+      ],
+      "review_scope": [
+        "cinematic_body_motion",
+        "formation",
+        "dialogue_transition",
+        "contact_and_weight"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [],
+      "measurement_producer": {
+        "status": "present_not_acceptance",
+        "path": "prototype/tests/motion_world_measurement.gd",
+        "function": "measure",
+        "dispatch_line": 158
+      }
+    },
+    {
+      "id": "animation_support",
+      "profile": "support",
+      "status": "support",
+      "contract_line": 729,
+      "resource_count": 6,
+      "required_checks": [
+        "cc0_runtime_gestures",
+        "character_motion"
+      ],
+      "review_scope": [],
+      "review_required": false,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [],
+      "measurement_producer": {
+        "status": "family_runtime_measurement_not_required_for_nonactive_status"
+      }
+    },
+    {
+      "id": "mode_entry_scenes",
+      "profile": "support",
+      "status": "support",
+      "contract_line": 748,
+      "resource_count": 6,
+      "required_checks": [],
+      "review_scope": [],
+      "review_required": false,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [],
+      "measurement_producer": {
+        "status": "family_runtime_measurement_not_required_for_nonactive_status"
+      }
+    },
+    {
+      "id": "static_environment",
+      "profile": "static",
+      "status": "static",
+      "contract_line": 764,
+      "resource_count": 180,
+      "required_checks": [],
+      "review_scope": [],
+      "review_required": false,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [],
+      "measurement_producer": {
+        "status": "family_runtime_measurement_not_required_for_nonactive_status"
+      }
+    },
+    {
+      "id": "horse_and_other_animals",
+      "profile": "animal",
+      "status": "active",
+      "contract_line": 954,
+      "resource_count": 1,
+      "required_checks": [
+        "horse_rig"
+      ],
+      "review_scope": [
+        "species_gaits",
+        "hoof_paw_contact",
+        "turn_stop",
+        "body_head_tail",
+        "skin_deformation"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [
+        {
+          "line": 971,
+          "text": "The four flat-ground clips require full transition, terrain contact and close deformation acceptance."
+        }
+      ],
+      "measurement_producer": {
+        "status": "missing_family_output",
+        "raw_clip_output_exists": true,
+        "trace": "Main dispatcher and its equipment/world producers have no output branch for this family."
+      }
+    },
+    {
+      "id": "mounted_units",
+      "profile": "rider",
+      "status": "active",
+      "contract_line": 975,
+      "resource_count": 0,
+      "required_checks": [
+        "mount_controller"
+      ],
+      "review_scope": [
+        "mount_dismount",
+        "seat_stability",
+        "reins_and_stirrups",
+        "horse_rider_phase",
+        "contact_and_weight"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [
+        {
+          "line": 990,
+          "text": "The city trial has a verified seat and safe dismount. Authored boarding motion, hand-to-rein contact and slope acceptance remain open."
+        }
+      ],
+      "measurement_producer": {
+        "status": "missing_family_output",
+        "raw_clip_output_exists": false,
+        "trace": "Main dispatcher and its equipment/world producers have no output branch for this family."
+      }
+    },
+    {
+      "id": "rolling_machines",
+      "profile": "wheeled",
+      "status": "active",
+      "contract_line": 994,
+      "resource_count": 3,
+      "required_checks": [
+        "waystation_journey",
+        "waystation_workshop_assets"
+      ],
+      "review_scope": [
+        "rolling_contact",
+        "push_pull",
+        "turn_stop",
+        "axle_ground",
+        "load_inertia"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [
+        {
+          "line": 1014,
+          "text": "RegionalWaystation drives the real AnimatableBody wagon, loaded sacks and rotating wheels from RegionalFreight. Full measured rolling-distance, ground, axle and speed-change acceptance plus visual review remains outstanding."
+        }
+      ],
+      "measurement_producer": {
+        "status": "missing_family_output",
+        "raw_clip_output_exists": false,
+        "trace": "Main dispatcher and its equipment/world producers have no output branch for this family."
+      }
+    },
+    {
+      "id": "articulated_equipment",
+      "profile": "articulated",
+      "status": "active",
+      "contract_line": 1018,
+      "resource_count": 1,
+      "required_checks": [
+        "i01_flow"
+      ],
+      "review_scope": [
+        "mechanical_joint_limits",
+        "moving_parts",
+        "clearance",
+        "inertia",
+        "synchronized_operator"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [
+        {
+          "line": 1035,
+          "text": "I01WaterMotion rotates the imported windlass and crank and moves the original bucket/rope. Full joint/limit/operator/clearance/velocity measurements and source-bound visual review remain outstanding."
+        }
+      ],
+      "measurement_producer": {
+        "status": "missing_family_output",
+        "raw_clip_output_exists": false,
+        "trace": "Main dispatcher and its equipment/world producers have no output branch for this family."
+      }
+    },
+    {
+      "id": "held_story_objects",
+      "profile": "attached",
+      "status": "active",
+      "contract_line": 1039,
+      "resource_count": 8,
+      "required_checks": [
+        "i01_flow",
+        "i03_flow",
+        "i04_flow",
+        "npc_behavior_world"
+      ],
+      "review_scope": [
+        "grip_socket",
+        "carry_pickup_place",
+        "clearance",
+        "lod_transition"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [
+        {
+          "line": 1065,
+          "text": "The production I01/I02/I03/I04 and resident hand-prop paths are registered, but complete 60 Hz attachment/clearance/transition measurements and source-bound visual review remain outstanding."
+        }
+      ],
+      "measurement_producer": {
+        "status": "missing_family_output",
+        "raw_clip_output_exists": false,
+        "trace": "Main dispatcher and its equipment/world producers have no output branch for this family."
+      }
+    },
+    {
+      "id": "character_core_adapters",
+      "profile": "human_world",
+      "status": "active",
+      "contract_line": 1069,
+      "resource_count": 3,
+      "required_checks": [
+        "character_phase1",
+        "character_phase2"
+      ],
+      "review_scope": [
+        "world_displacement",
+        "collision",
+        "walk_run_stop",
+        "terrain_ik",
+        "equipment_transition"
+      ],
+      "review_required": true,
+      "registered_review_count": 0,
+      "explicit_physical_fold7_requirement": false,
+      "open_requirements": [
+        {
+          "line": 1089,
+          "text": "The shipped CharacterCore scenes use native collision locomotion, AnimationTree and foot modifiers. Their own complete source-bound world-motion/contact/transition samples and visual review remain outstanding; VillagePerson evidence is not a substitute."
+        }
+      ],
+      "measurement_producer": {
+        "status": "missing_family_output",
+        "raw_clip_output_exists": false,
+        "trace": "Main dispatcher and its equipment/world producers have no output branch for this family."
+      }
+    }
+  ],
+  "validator_locations": [
+    {
+      "path": "tools/motion_quality_gate.py",
+      "function": "review_errors",
+      "line": 960,
+      "purpose": "Exactly one approved source-bound review and capture coverage per active family"
+    },
+    {
+      "path": "tools/motion_quality_gate.py",
+      "function": "capture_errors",
+      "line": 930,
+      "purpose": "Decode actual movement video bytes"
+    },
+    {
+      "path": "tools/motion_quality_gate.py",
+      "function": "family_sample_errors",
+      "line": 1102,
+      "purpose": "Reject missing family producer output"
+    },
+    {
+      "path": "tools/motion_quality_gate.py",
+      "function": "family_sample_errors",
+      "line": 1149,
+      "purpose": "Require registered subject/scenario coverage"
+    },
+    {
+      "path": "tools/motion_quality_gate.py",
+      "function": "family_sample_errors",
+      "line": 1158,
+      "purpose": "Require actual production rig clips for human/animal profiles"
+    },
+    {
+      "path": "tools/motion_quality_gate.py",
+      "function": "evaluate",
+      "line": 1258,
+      "purpose": "Every remaining open requirement blocks acceptance"
+    },
+    {
+      "path": "tools/motion_quality_gate.py",
+      "function": "require_export",
+      "line": 1280,
+      "purpose": "Re-evaluate identical successful motion-gate.json before normal export"
+    },
+    {
+      "path": "tools/motion_quality_gate.py",
+      "function": "source_fingerprint",
+      "line": 357,
+      "purpose": "Contract itself belongs to production fingerprint"
+    },
+    {
+      "path": "tools/check_prototype.py",
+      "line": 269,
+      "purpose": "Recorder group uses MOTION_MEASURED marker"
+    },
+    {
+      "path": "prototype/tests/motion_quality_measurement.gd",
+      "function": "_run",
+      "line": 707,
+      "purpose": "Recorder exits successfully when fatal is empty; numerical acceptance separate"
+    },
+    {
+      "path": "tools/build_android_prototype.py",
+      "line": 337,
+      "purpose": "Normal build selects require_export; isolated test snapshot remains separate"
+    },
+    {
+      "path": "tools/android_test_snapshot_evidence.py",
+      "function": "require_test_snapshot",
+      "line": 67,
+      "purpose": "Snapshot explicitly release_approved=false"
+    },
+    {
+      "path": "tools/motion_quality_gate.py",
+      "function": "evaluate",
+      "line": 1208,
+      "purpose": "Reject diagnostic or incomplete measurement checkpoints"
+    },
+    {
+      "path": "tools/motion_quality_gate.py",
+      "function": "evaluate",
+      "line": 1224,
+      "purpose": "Require exact measured active rig asset inventory"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "quality/motion_contract.json",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/quality/motion_contract.json",
+      "bytes": 60880,
+      "sha256_before": "16f1cf1e6d86fbd6d4229130fedcb24375dcb38987bb8a7815af584c1bfbb51c",
+      "sha256_after": "16f1cf1e6d86fbd6d4229130fedcb24375dcb38987bb8a7815af584c1bfbb51c"
+    },
+    {
+      "path": "quality/motion_reviews.json",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/quality/motion_reviews.json",
+      "bytes": 43,
+      "sha256_before": "0603210bd7c5fc38fb772183d2d0a3ff41e11d66031dbc9e70f59b5727ea2679",
+      "sha256_after": "0603210bd7c5fc38fb772183d2d0a3ff41e11d66031dbc9e70f59b5727ea2679"
+    },
+    {
+      "path": "tools/motion_quality_gate.py",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/tools/motion_quality_gate.py",
+      "bytes": 71329,
+      "sha256_before": "5855808c4be2801abc8881ea1471f323d3a1edbd9a174e1bf6cb75a96359c716",
+      "sha256_after": "5855808c4be2801abc8881ea1471f323d3a1edbd9a174e1bf6cb75a96359c716"
+    },
+    {
+      "path": "tools/check_prototype.py",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/tools/check_prototype.py",
+      "bytes": 33463,
+      "sha256_before": "be03b6be3662d85d91ba84ca5cc5e51e96d2ad3d3343f52c08a11166159d9e77",
+      "sha256_after": "be03b6be3662d85d91ba84ca5cc5e51e96d2ad3d3343f52c08a11166159d9e77"
+    },
+    {
+      "path": "tools/build_android_prototype.py",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/tools/build_android_prototype.py",
+      "bytes": 29910,
+      "sha256_before": "5378c3819390fa7f40dcca67e79a21a214400a3467326b61123740bd7f82a3c9",
+      "sha256_after": "5378c3819390fa7f40dcca67e79a21a214400a3467326b61123740bd7f82a3c9"
+    },
+    {
+      "path": "tools/android_test_snapshot_evidence.py",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/tools/android_test_snapshot_evidence.py",
+      "bytes": 3846,
+      "sha256_before": "13cd91c0ff9ce368cf559e6831f1fd6fc5ce6e5813161b531b1d41e7e8738e62",
+      "sha256_after": "13cd91c0ff9ce368cf559e6831f1fd6fc5ce6e5813161b531b1d41e7e8738e62"
+    },
+    {
+      "path": "prototype/tests/motion_quality_measurement.gd",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/prototype/tests/motion_quality_measurement.gd",
+      "bytes": 34498,
+      "sha256_before": "751af0b7a78859ed756e3e259c5be30ec65fba2ce4f1ee07362a8f7709bcf4b3",
+      "sha256_after": "751af0b7a78859ed756e3e259c5be30ec65fba2ce4f1ee07362a8f7709bcf4b3"
+    },
+    {
+      "path": "prototype/tests/motion_equipment_measurement.gd",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/prototype/tests/motion_equipment_measurement.gd",
+      "bytes": 10368,
+      "sha256_before": "b8327368f6617bf307891f8d5a9d13c05b7075767867c42a69b1459f593e09ac",
+      "sha256_after": "b8327368f6617bf307891f8d5a9d13c05b7075767867c42a69b1459f593e09ac"
+    },
+    {
+      "path": "prototype/tests/motion_world_measurement.gd",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/prototype/tests/motion_world_measurement.gd",
+      "bytes": 28432,
+      "sha256_before": "780d1916af4618d287f56fe6536835c6e0ddf3412d125046f4d9da6df5bcec66",
+      "sha256_after": "780d1916af4618d287f56fe6536835c6e0ddf3412d125046f4d9da6df5bcec66"
+    },
+    {
+      "path": "prototype/tests/motion_quality_review.gd",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/prototype/tests/motion_quality_review.gd",
+      "bytes": 27625,
+      "sha256_before": "20f4fc676530788b9896d464fc697b55222e2692254775aa872b754f4aed6df9",
+      "sha256_after": "20f4fc676530788b9896d464fc697b55222e2692254775aa872b754f4aed6df9"
+    },
+    {
+      "path": "tools/characters/capture_motion_quality.py",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/tools/characters/capture_motion_quality.py",
+      "bytes": 11573,
+      "sha256_before": "83fb02bbc09730b1fea2b9fbe02de5ebc3fb9301967458e7982e2f372b848e84",
+      "sha256_after": "83fb02bbc09730b1fea2b9fbe02de5ebc3fb9301967458e7982e2f372b848e84"
+    },
+    {
+      "path": "tools/fold7_physical_qa.py",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/tools/fold7_physical_qa.py",
+      "bytes": 9137,
+      "sha256_before": "8ec819b852f3a58ed145775ec78ef57c13c9cbb2afd705ceaede200f418eace5",
+      "sha256_after": "8ec819b852f3a58ed145775ec78ef57c13c9cbb2afd705ceaede200f418eace5"
+    },
+    {
+      "path": "tools/render/fold7_render_bench.py",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/tools/render/fold7_render_bench.py",
+      "bytes": 6494,
+      "sha256_before": "8b0a858d7088b585652686ecd733229d528e9f9922c20f86c187ddcd7af5e042",
+      "sha256_after": "8b0a858d7088b585652686ecd733229d528e9f9922c20f86c187ddcd7af5e042"
+    },
+    {
+      "path": "prototype/tests/fold7_graphics_policy_test.gd",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/prototype/tests/fold7_graphics_policy_test.gd",
+      "bytes": 7455,
+      "sha256_before": "773a9e4b116abca601b438df9ab5c66f97c80b5ae56a3a778b929c776046901e",
+      "sha256_after": "773a9e4b116abca601b438df9ab5c66f97c80b5ae56a3a778b929c776046901e"
+    },
+    {
+      "path": ".github/workflows/android-prototype.yml",
+      "absolute_path": "/home/agent/imperathen_nullstand_20261130/.github/workflows/android-prototype.yml",
+      "bytes": 12085,
+      "sha256_before": "e727601bb459142c6e72a300fa80411a003e3e3eb3f73fb6d8e2b541e81a04fc",
+      "sha256_after": "e727601bb459142c6e72a300fa80411a003e3e3eb3f73fb6d8e2b541e81a04fc"
+    }
+  ],
+  "report": {
+    "path": "/home/agent/imperathen_checks_20261130/release-contract-audit/RELEASE_CONTRACT_AUDIT_20261130.md",
+    "bytes": 21013,
+    "sha256": "2fcaced8e445cde1005b1ebed494602bdf090617b80cf54269d2fea5a8b77747"
+  }
+}

@@ -429,6 +429,26 @@
         "assets/meshy/characters/unit_germanic_axe_fighter_1.glb",
         "assets/meshy/characters/unit_germanic_axe_fighter_2.glb",
         "assets/meshy/characters/unit_germanic_axe_fighter_3.glb",
+        "assets/meshy/characters/unit_legacy_blacksmith_0.glb",
+        "assets/meshy/characters/unit_legacy_blacksmith_1.glb",
+        "assets/meshy/characters/unit_legacy_blacksmith_2.glb",
+        "assets/meshy/characters/unit_legacy_blacksmith_3.glb",
+        "assets/meshy/characters/unit_legacy_gladiator_0.glb",
+        "assets/meshy/characters/unit_legacy_gladiator_1.glb",
+        "assets/meshy/characters/unit_legacy_gladiator_2.glb",
+        "assets/meshy/characters/unit_legacy_gladiator_3.glb",
+        "assets/meshy/characters/unit_legacy_mail_soldier_0.glb",
+        "assets/meshy/characters/unit_legacy_mail_soldier_1.glb",
+        "assets/meshy/characters/unit_legacy_mail_soldier_2.glb",
+        "assets/meshy/characters/unit_legacy_mail_soldier_3.glb",
+        "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_0.glb",
+        "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_1.glb",
+        "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_2.glb",
+        "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_3.glb",
+        "assets/meshy/characters/unit_legacy_tunic_villager_0.glb",
+        "assets/meshy/characters/unit_legacy_tunic_villager_1.glb",
+        "assets/meshy/characters/unit_legacy_tunic_villager_2.glb",
+        "assets/meshy/characters/unit_legacy_tunic_villager_3.glb",
         "assets/meshy/characters/unit_roman_signifer_0.glb",
         "assets/meshy/characters/unit_roman_signifer_1.glb",
         "assets/meshy/characters/unit_roman_signifer_2.glb",
@@ -438,7 +458,10 @@
         "meshy_characters",
         "meshy_equipment",
         "npc_behavior_world",
-        "melee_tracks"
+        "melee_tracks",
+        "owner_story",
+        "character_phase1",
+        "character_phase2"
       ],
       "review_scope": [
         "idle_talk",
@@ -449,7 +472,8 @@
         "skin_deformation"
       ],
       "open_requirements": [
-        "Complete world-space foot-contact and transition acceptance for both Meshy rigs remains open."
+        "Complete world-space foot-contact and transition acceptance for both Meshy rigs remains open.",
+        "The twenty newly inventoried staged derivatives require their actual owner-specific VillagePerson (Sextus/Vibius) or MeshyCore CharacterCore (mail soldier/segmentata/gladiator) production adapters for complete 60 Hz contact, transition, LOD, skin and source-bound visual evidence; the earlier eight Meshy resources do not cover them. Existing owner/phase checks alone are not complete motion approval."
       ]
     },
     {
@@ -457,6 +481,12 @@
       "profile": "human",
       "status": "active",
       "resources": [
+        "assets/germanic_warriors/forest_skirmisher_0.glb",
+        "assets/germanic_warriors/forest_skirmisher_1.glb",
+        "assets/germanic_warriors/forest_spear_0.glb",
+        "assets/germanic_warriors/forest_spear_1.glb",
+        "assets/germanic_warriors/forest_swordsman_0.glb",
+        "assets/germanic_warriors/forest_swordsman_1.glb",
         "assets/soldiers/archer_mid.glb",
         "assets/soldiers/archer_near.glb",
         "assets/soldiers/heavy_mid.glb",
@@ -472,7 +502,9 @@
         "frontier_people",
         "formation_agents",
         "formation_levels",
-        "melee_tracks"
+        "melee_tracks",
+        "tribal_lod_contract",
+        "formation_stride_contact"
       ],
       "review_scope": [
         "march_run_retreat",
@@ -488,6 +520,9 @@
       "profile": "crowd",
       "status": "active",
       "resources": [
+        "assets/germanic_warriors/forest_skirmisher_far.glb",
+        "assets/germanic_warriors/forest_spear_far.glb",
+        "assets/germanic_warriors/forest_swordsman_far.glb",
         "assets/soldiers/archer_far.glb",
         "assets/soldiers/heavy_far.glb",
         "assets/soldiers/officer_far.glb",
@@ -498,7 +533,9 @@
         "soldier_gait",
         "battle_rules",
         "formation_agents",
-        "formation_levels"
+        "formation_levels",
+        "tribal_lod_contract",
+        "formation_stride_contact"
       ],
       "review_scope": [
         "stride_contact_at_visible_distance",
@@ -565,17 +602,44 @@
       "resources": [
         "assets/meshy/equipment/gear_germanic_round_shield_0.glb",
         "assets/meshy/equipment/gear_germanic_round_shield_1.glb",
+        "assets/meshy/equipment/gear_roman_cavalry_lance_0.glb",
+        "assets/meshy/equipment/gear_roman_cavalry_lance_1.glb",
+        "assets/meshy/equipment/gear_roman_cavalry_lance_2.glb",
+        "assets/meshy/equipment/gear_roman_cavalry_oval_shield_0.glb",
+        "assets/meshy/equipment/gear_roman_scutum_0.glb",
+        "assets/meshy/equipment/gear_roman_scutum_1.glb",
+        "assets/meshy/equipment/gear_roman_scutum_2.glb",
         "assets/meshy/equipment/gear_roman_signum_0.glb",
         "assets/meshy/equipment/gear_roman_signum_1.glb",
+        "assets/meshy/equipment/gear_sling_0.glb",
+        "assets/meshy/equipment/gear_sling_1.glb",
+        "assets/meshy/equipment/gear_sling_2.glb",
         "assets/meshy/equipment/weap_germanic_hand_axe_0.glb",
-        "assets/meshy/equipment/weap_germanic_hand_axe_1.glb"
+        "assets/meshy/equipment/weap_germanic_hand_axe_1.glb",
+        "assets/meshy/equipment/weap_germanic_spear_0.glb",
+        "assets/meshy/equipment/weap_germanic_spear_1.glb",
+        "assets/meshy/equipment/weap_germanic_spear_2.glb",
+        "assets/meshy/equipment/weap_roman_gladius_pompeii_0.glb",
+        "assets/meshy/equipment/weap_roman_gladius_pompeii_1.glb",
+        "assets/meshy/equipment/weap_roman_gladius_pompeii_2.glb",
+        "assets/meshy/equipment/weap_roman_pilum_0.glb",
+        "assets/meshy/equipment/weap_roman_pilum_1.glb",
+        "assets/meshy/equipment/weap_roman_pilum_2.glb",
+        "assets/meshy/equipment/weap_roman_pugio_0.glb",
+        "assets/meshy/equipment/weap_roman_pugio_1.glb",
+        "assets/meshy/equipment/weap_roman_pugio_2.glb",
+        "assets/meshy/equipment/weap_roman_spatha_0.glb",
+        "assets/meshy/equipment/weap_roman_spatha_1.glb",
+        "assets/meshy/equipment/weap_roman_spatha_2.glb"
       ],
       "required_checks": [
         "meshy_equipment",
         "meshy_characters",
         "motion_mesh_clearance",
         "melee_tracks",
-        "melee_visual_contact"
+        "melee_visual_contact",
+        "gear_visuals",
+        "character_phase2"
       ],
       "review_scope": [
         "grip_socket",
@@ -583,7 +647,9 @@
         "clearance",
         "lod_transition"
       ],
-      "open_requirements": []
+      "open_requirements": [
+        "The 25 previously unregistered market-equipment derivatives require source-bound runtime socket/clearance/transition samples on their actual GearVisuals and EquipmentComponent paths; existing Meshy axe/signum samples do not cover them."
+      ]
     },
     {
       "id": "village_navigation",
@@ -599,7 +665,8 @@
         "companion_follow",
         "camera_collision",
         "quarter_street_walk",
-        "campaign_market_visit"
+        "campaign_market_visit",
+        "dialogue_lipsync"
       ],
       "review_scope": [
         "world_displacement",
@@ -647,7 +714,8 @@
       "required_checks": [
         "i00_stage",
         "opening_flow",
-        "opening_director"
+        "opening_director",
+        "dialogue_lipsync"
       ],
       "review_scope": [
         "cinematic_body_motion",
@@ -682,6 +750,7 @@
       "status": "support",
       "resources": [
         "scenes/city_support_district.tscn",
+        "scenes/materials/cc0_foundation_review.tscn",
         "scenes/roman_material_lab/material_preview.tscn",
         "scenes/viva_country/country_walk.tscn",
         "scenes/viva_roma/closeup_lab.tscn",
@@ -698,7 +767,6 @@
       "resources": [
         "assets/architecture/atrium_house.glb",
         "assets/architecture/frontier_house.glb",
-        "assets/architecture/village_well.glb",
         "assets/architecture/valdora/valdora_forge.glb",
         "assets/architecture/valdora/valdora_t1_daub.glb",
         "assets/architecture/valdora/valdora_t1_rubble.glb",
@@ -708,10 +776,18 @@
         "assets/architecture/valdora/valdora_t2_render.glb",
         "assets/architecture/valdora/valdora_t3_portico.glb",
         "assets/architecture/valdora/valdora_t3_upper.glb",
-        "assets/city/street_furniture/street_furniture.glb",
+        "assets/architecture/workplaces/valdora_fabrica_01.glb",
+        "assets/architecture/workplaces/valdora_fabrica_01.tscn",
+        "assets/architecture/workplaces/valdora_fabrica_01_collision.tres",
+        "assets/architecture/workplaces/valdora_taberna_01.glb",
+        "assets/architecture/workplaces/valdora_taberna_01.tscn",
+        "assets/architecture/workplaces/valdora_taberna_01_collision.tres",
+        "assets/cinematic/i00_vexillum.glb",
         "assets/city/bakery/market_bakery.glb",
+        "assets/city/street_furniture/street_furniture.glb",
         "assets/city_detail/architecture/city_architecture_library.glb",
         "assets/frontier_hut.glb",
+        "assets/interiors/interior_kit.glb",
         "assets/landscape/han_house.glb",
         "assets/landscape/oak_far.glb",
         "assets/landscape/oak_mid.glb",
@@ -725,13 +801,97 @@
         "assets/landscape/wa_house.glb",
         "assets/landscape/wa_store.glb",
         "assets/landscape/wood_longhouse.glb",
+        "assets/legio/ancestor_bust.glb",
+        "assets/legio/chest_handle.glb",
+        "assets/legio/healer_parcel.glb",
+        "assets/legio/household_denar.glb",
+        "assets/legio/kitchen_parcel.glb",
+        "assets/legio/split_kindling.glb",
+        "assets/legio/valdora_keepsake.glb",
+        "assets/legio/watch_wood_shield.glb",
+        "assets/meshy/mounts/mount_legacy_bay_horse_0.glb",
+        "assets/meshy/mounts/mount_legacy_bay_horse_1.glb",
+        "assets/meshy/mounts/mount_legacy_bay_horse_2.glb",
+        "assets/meshy/props/resource_clay_0.glb",
+        "assets/meshy/props/resource_clay_1.glb",
+        "assets/meshy/props/resource_clay_2.glb",
+        "assets/meshy/props/resource_copper_ore_0.glb",
+        "assets/meshy/props/resource_copper_ore_1.glb",
+        "assets/meshy/props/resource_copper_ore_2.glb",
+        "assets/meshy/props/resource_firewood_0.glb",
+        "assets/meshy/props/resource_firewood_1.glb",
+        "assets/meshy/props/resource_firewood_2.glb",
+        "assets/meshy/props/resource_iron_ore_0.glb",
+        "assets/meshy/props/resource_iron_ore_1.glb",
+        "assets/meshy/props/resource_iron_ore_2.glb",
+        "assets/meshy/props/resource_limestone_0.glb",
+        "assets/meshy/props/resource_limestone_1.glb",
+        "assets/meshy/props/resource_limestone_2.glb",
+        "assets/meshy/recovery/armor_roman_muscle_cuirass_0.glb",
+        "assets/meshy/recovery/armor_roman_muscle_cuirass_1.glb",
+        "assets/meshy/recovery/gear_roman_four_horn_saddle_0.glb",
+        "assets/meshy/recovery/gear_roman_four_horn_saddle_1.glb",
+        "assets/meshy/recovery/historical_caesar_58bce_candidate_0.glb",
+        "assets/meshy/recovery/historical_caesar_58bce_candidate_1.glb",
+        "assets/meshy/recovery/historical_caesar_image_0.glb",
+        "assets/meshy/recovery/historical_caesar_image_1.glb",
+        "assets/meshy/recovery/mount_ancient_cavalry_horse_0.glb",
+        "assets/meshy/recovery/mount_ancient_cavalry_horse_1.glb",
+        "assets/meshy/recovery/resource_galena_0.glb",
+        "assets/meshy/recovery/resource_galena_1.glb",
+        "assets/meshy/recovery/unit_germanic_light_spearman_0.glb",
+        "assets/meshy/recovery/unit_germanic_light_spearman_1.glb",
+        "assets/meshy/recovery/unit_germanic_mounted_retainer_0.glb",
+        "assets/meshy/recovery/unit_germanic_mounted_retainer_1.glb",
+        "assets/meshy/recovery/unit_roman_aux_archer_0.glb",
+        "assets/meshy/recovery/unit_roman_aux_archer_1.glb",
+        "assets/meshy/recovery/unit_roman_heavy_cavalry_rider_0.glb",
+        "assets/meshy/recovery/unit_roman_heavy_cavalry_rider_1.glb",
+        "assets/meshy/recovery/unit_roman_light_cavalry_rider_0.glb",
+        "assets/meshy/recovery/unit_roman_light_cavalry_rider_1.glb",
+        "assets/meshy/recovery/weap_crossbow_concept_0.glb",
+        "assets/meshy/recovery/weap_crossbow_concept_1.glb",
+        "assets/meshy/recovery/weap_roman_aux_bow_0.glb",
+        "assets/meshy/recovery/weap_roman_aux_bow_1.glb",
         "assets/monuments/colosseum/colosseum_arena.glb",
         "assets/monuments/colosseum/colosseum_collision.glb",
         "assets/monuments/colosseum/colosseum_far.glb",
         "assets/monuments/colosseum/colosseum_modules.glb",
         "assets/monuments/colosseum/colosseum_structure.glb",
         "assets/operation_prima/table_bread.glb",
+        "assets/politics/council/valdora_council.glb",
+        "assets/politics/council/valdora_council_collision.glb",
+        "assets/politics/suedweg/suedweg_bohlen.glb",
+        "assets/politics/suedweg/suedweg_ersatzbohlen.glb",
+        "assets/roman_quarter/fountain/fontana.glb",
+        "assets/roman_quarter/north_junction/roman_north_junction.glb",
+        "assets/roman_quarter/north_junction/roman_north_junction_collision.glb",
         "assets/roman_quarter/paving/paving.glb",
+        "assets/roman_quarter/stable/stable.glb",
+        "assets/roman_quarter/stable/stable_collision.tscn",
+        "assets/roman_quarter/tablet/wax_tablet.glb",
+        "assets/roman_quarter/workshop/roman_narrow_domus.glb",
+        "assets/roman_quarter/workshop/roman_narrow_domus_collision.glb",
+        "assets/roman_quarter/workshop/roman_workshop.glb",
+        "assets/roman_quarter/workshop/roman_workshop_collision.glb",
+        "assets/vegetation/acer_campestre.glb",
+        "assets/vegetation/acer_campestre_arbustum.glb",
+        "assets/vegetation/alnus_glutinosa.glb",
+        "assets/vegetation/carpinus_betulus.glb",
+        "assets/vegetation/corylus_avellana.glb",
+        "assets/vegetation/crataegus_monogyna.glb",
+        "assets/vegetation/fraxinus_angustifolia.glb",
+        "assets/vegetation/herb_cards.glb",
+        "assets/vegetation/populus_nigra.glb",
+        "assets/vegetation/prunus_spinosa.glb",
+        "assets/vegetation/quercus_cerris.glb",
+        "assets/vegetation/quercus_robur.glb",
+        "assets/vegetation/salix_alba.glb",
+        "assets/vegetation/salix_alba_pollard.glb",
+        "assets/vegetation/sambucus_nigra.glb",
+        "assets/vegetation/ulmus_minor.glb",
+        "assets/vegetation/vitis_arbustum.glb",
+        "assets/vegetation/vitis_stake.glb",
         "assets/village/market.glb",
         "assets/village/palisade_bay.glb",
         "assets/village/palisade_silhouette.glb",
@@ -754,6 +914,16 @@
         "assets/world/road_landmarks/old_quarry_collision.glb",
         "assets/world/roman_city_collision.glb",
         "assets/world/roman_city_test.glb",
+        "assets/world/roman_meshy_temple_0.glb",
+        "assets/world/roman_meshy_temple_1.glb",
+        "assets/world/roman_meshy_temple_2.glb",
+        "assets/world/waystation/freight_table.glb",
+        "assets/world/waystation/road_inn.glb",
+        "assets/world/waystation/stall.glb",
+        "assets/world/waystation/storehouse.glb",
+        "assets/world/waystation/trough.glb",
+        "assets/world/waystation/verge.glb",
+        "assets/world/waystation/willow.glb",
         "assets/world_expansion/architecture/basalt_road_lod0.glb",
         "assets/world_expansion/architecture/basalt_road_lod1.glb",
         "assets/world_expansion/architecture/basalt_road_lod2.glb",
@@ -823,9 +993,16 @@
     {
       "id": "rolling_machines",
       "profile": "wheeled",
-      "status": "inactive",
-      "resources": [],
-      "required_checks": [],
+      "status": "active",
+      "resources": [
+        "assets/world/waystation/cart.glb",
+        "assets/world/waystation/cart_wheel.glb",
+        "assets/world/waystation/grain_load.glb"
+      ],
+      "required_checks": [
+        "waystation_journey",
+        "waystation_workshop_assets"
+      ],
       "review_scope": [
         "rolling_contact",
         "push_pull",
@@ -833,14 +1010,20 @@
         "axle_ground",
         "load_inertia"
       ],
-      "open_requirements": []
+      "open_requirements": [
+        "RegionalWaystation drives the real AnimatableBody wagon, loaded sacks and rotating wheels from RegionalFreight. Full measured rolling-distance, ground, axle and speed-change acceptance plus visual review remains outstanding."
+      ]
     },
     {
       "id": "articulated_equipment",
       "profile": "articulated",
-      "status": "inactive",
-      "resources": [],
-      "required_checks": [],
+      "status": "active",
+      "resources": [
+        "assets/architecture/village_well.glb"
+      ],
+      "required_checks": [
+        "i01_flow"
+      ],
       "review_scope": [
         "mechanical_joint_limits",
         "moving_parts",
@@ -848,14 +1031,94 @@
         "inertia",
         "synchronized_operator"
       ],
-      "open_requirements": []
+      "open_requirements": [
+        "I01WaterMotion rotates the imported windlass and crank and moves the original bucket/rope. Full joint/limit/operator/clearance/velocity measurements and source-bound visual review remain outstanding."
+      ]
+    },
+    {
+      "id": "held_story_objects",
+      "profile": "attached",
+      "status": "active",
+      "resources": [
+        "assets/legio/cup_julia.glb",
+        "assets/legio/cup_player.glb",
+        "assets/legio/cup_silvanus.glb",
+        "assets/legio/gate_letter.glb",
+        "assets/legio/neighbour_basket.glb",
+        "assets/legio/sextus_tablet.glb",
+        "assets/legio/transport_amphora.glb",
+        "assets/legio/water_pitcher.glb"
+      ],
+      "required_checks": [
+        "i01_flow",
+        "i03_flow",
+        "i04_flow",
+        "npc_behavior_world"
+      ],
+      "review_scope": [
+        "grip_socket",
+        "carry_pickup_place",
+        "clearance",
+        "lod_transition"
+      ],
+      "open_requirements": [
+        "The production I01/I02/I03/I04 and resident hand-prop paths are registered, but complete 60 Hz attachment/clearance/transition measurements and source-bound visual review remain outstanding."
+      ]
+    },
+    {
+      "id": "character_core_adapters",
+      "profile": "human_world",
+      "status": "active",
+      "resources": [
+        "scenes/character_core/equipment_character.tscn",
+        "scenes/character_core/imperathen_character.tscn",
+        "scenes/character_core/phase1_review.tscn"
+      ],
+      "required_checks": [
+        "character_phase1",
+        "character_phase2"
+      ],
+      "review_scope": [
+        "world_displacement",
+        "collision",
+        "walk_run_stop",
+        "terrain_ik",
+        "equipment_transition"
+      ],
+      "open_requirements": [
+        "The shipped CharacterCore scenes use native collision locomotion, AnimationTree and foot modifiers. Their own complete source-bound world-motion/contact/transition samples and visual review remain outstanding; VillagePerson evidence is not a substitute."
+      ]
     }
   ],
   "runtime_scripts": [
+    "assets/operation_prima/breakfast_bread.gd",
+    "assets/roman_quarter/fountain/fontana_import.gd",
+    "import/gltf_vertex_color_post_import.gd",
+    "scripts/audio/audio_buses.gd",
+    "scripts/audio/combat_sfx.gd",
+    "scripts/audio/dialogue_player.gd",
+    "scripts/audio/face_driver.gd",
+    "scripts/audio/npc_voices.gd",
+    "scripts/audio/procedural_test_head.gd",
+    "scripts/audio/voice_lines.gd",
     "scripts/battle/battle_model.gd",
     "scripts/battle/formation_slots.gd",
+    "scripts/battle/soldier_life.gd",
     "scripts/battle/valley_field.gd",
+    "scripts/battle/valley_muster.gd",
+    "scripts/character_core/armor_piece_resource.gd",
+    "scripts/character_core/body_pose_modifier.gd",
+    "scripts/character_core/character_core.gd",
+    "scripts/character_core/equipment_component.gd",
+    "scripts/character_core/foot_alignment_modifier.gd",
+    "scripts/character_core/foot_placement.gd",
+    "scripts/character_core/locomotion_graph.gd",
+    "scripts/character_core/meshy_core_adapter.gd",
+    "scripts/character_core/phase1_review.gd",
+    "scripts/cinematic/i00_camp_scenery.gd",
     "scripts/cinematic/i00_stage.gd",
+    "scripts/cinematic/i00_vexillum.gd",
+    "scripts/cinematic/i00_vexillum.gdshader",
     "scripts/cinematic/opening_checkpoint.gd",
     "scripts/cinematic/opening_director.gd",
     "scripts/city_support_district.gd",
@@ -863,17 +1126,42 @@
     "scripts/city_trade.gd",
     "scripts/city_trade_catalog.gd",
     "scripts/domain/calendar_ageing_participant.gd",
+    "scripts/domain/campaign_allegiance.gd",
+    "scripts/domain/city_anchors.gd",
+    "scripts/domain/city_barks.gd",
     "scripts/domain/city_checkpoint.gd",
+    "scripts/domain/city_life.gd",
+    "scripts/domain/city_population.gd",
+    "scripts/domain/city_streets.gd",
     "scripts/domain/combat_actions.gd",
+    "scripts/domain/gear_market.gd",
+    "scripts/domain/local_weather.gd",
+    "scripts/domain/melee/combat_impact_hub.gd",
+    "scripts/domain/melee/combat_impacts.gd",
+    "scripts/domain/melee/melee_ai.gd",
+    "scripts/domain/melee/melee_core.gd",
+    "scripts/domain/melee/melee_damage.gd",
+    "scripts/domain/melee/melee_feedback.gd",
+    "scripts/domain/melee/melee_geometry.gd",
+    "scripts/domain/melee/melee_ranged.gd",
+    "scripts/domain/melee/melee_track_data.gd",
+    "scripts/domain/melee/melee_tracks.gd",
+    "scripts/domain/melee/weapon_catalog.gd",
     "scripts/domain/npc_behavior.gd",
     "scripts/domain/npc_social_memory.gd",
+    "scripts/domain/party_conversations.gd",
+    "scripts/domain/person_registry.gd",
     "scripts/domain/raid_route.gd",
     "scripts/domain/raider_strike.gd",
+    "scripts/domain/regional_freight.gd",
     "scripts/domain/time_jump_contract.gd",
+    "scripts/domain/travel_party.gd",
     "scripts/domain/tribal_world.gd",
     "scripts/domain/unarmed_combat.gd",
+    "scripts/domain/valdora_politics.gd",
     "scripts/domain/village_economy.gd",
     "scripts/domain/world_model.gd",
+    "scripts/domain/world_state.gd",
     "scripts/formation/formation_agents.gd",
     "scripts/formation/formation_levels.gd",
     "scripts/formation/troop_motion.gd",
@@ -882,13 +1170,20 @@
     "scripts/monuments/colosseum_showcase.gd",
     "scripts/monuments/era_gate.gd",
     "scripts/monuments/monument_materials.gd",
+    "scripts/rendering/cc0_foundation_review.gd",
+    "scripts/rendering/cc0_material_library.gd",
     "scripts/rendering/city_architecture_detail.gd",
     "scripts/rendering/city_character_detail.gd",
     "scripts/rendering/city_exploration_detail_adapter.gd",
+    "scripts/rendering/city_fountain_water.gd",
     "scripts/rendering/city_surface_microdetail.gd",
     "scripts/rendering/city_viva_closeup_props.gd",
+    "scripts/rendering/confirmed_impact_camera.gd",
+    "scripts/rendering/fire_flame.gdshader",
     "scripts/rendering/fold7_quality_policy.gd",
+    "scripts/rendering/render_bench.gd",
     "scripts/rendering/render_profile.gd",
+    "scripts/rendering/route_fire_lights.gd",
     "scripts/rendering/sun_shaft.gdshader",
     "scripts/rendering/village_look.gd",
     "scripts/rendering/village_surfaces.gd",
@@ -902,6 +1197,10 @@
     "scripts/story/frontier_chapter.gd",
     "scripts/story/i01_film.gd",
     "scripts/story/i01_three_cups.gd",
+    "scripts/story/i03_film.gd",
+    "scripts/story/i03_shortcut.gd",
+    "scripts/story/i04_film.gd",
+    "scripts/story/i04_workshop.gd",
     "scripts/story/life_path_policy.gd",
     "scripts/story/mission_cinematics.gd",
     "scripts/story/mission_data.gd",
@@ -917,15 +1216,28 @@
     "scripts/tactics/valley_hud.gd",
     "scripts/tactics/valley_landscape.gd",
     "scripts/tactics/valley_scene.gd",
+    "scripts/tests/asset_render_materials.gd",
+    "scripts/tests/asset_review_checks.gd",
+    "scripts/tests/asset_review_checks_test.gd",
+    "scripts/tests/cc0_materials_test.gd",
     "scripts/tests/city_architecture_detail_test.gd",
+    "scripts/tests/gltf_vertex_colors_test.gd",
+    "scripts/tests/valdora_asset_pipeline_test.gd",
+    "scripts/tests/valdora_asset_render_test.gd",
+    "scripts/tests/vertex_color_reimport_plugin.gd",
     "scripts/ui/android_graphics_probe.gd",
     "scripts/ui/android_village_diagnostics.gd",
     "scripts/ui/combat_action.gd",
+    "scripts/ui/document_reader.gd",
     "scripts/ui/figure_gallery.gd",
     "scripts/ui/game_ui.gd",
     "scripts/ui/imperial_fx.gd",
     "scripts/ui/imperial_intro.gd",
     "scripts/ui/opening_overlay.gd",
+    "scripts/ui/party_panel.gd",
+    "scripts/ui/party_portrait.gd",
+    "scripts/ui/regional_map.gd",
+    "scripts/ui/roman_hud/city_route_chart.gd",
     "scripts/ui/roman_hud/codex.gd",
     "scripts/ui/roman_hud/compass_ribbon.gd",
     "scripts/ui/roman_hud/dialogue_stage.gd",
@@ -944,24 +1256,60 @@
     "scripts/ui/ui_smoke.gd",
     "scripts/ui/village_life_panel.gd",
     "scripts/ui/village_navigation.gd",
+    "scripts/vegetation/safe_bark.gdshader",
+    "scripts/vegetation/safe_card.gdshader",
+    "scripts/vegetation/safe_grass.gdshader",
+    "scripts/vegetation/safe_impostor.gdshader",
+    "scripts/vegetation/safe_leaf.gdshader",
+    "scripts/vegetation/vegetation_bark.gdshader",
+    "scripts/vegetation/vegetation_card.gdshader",
+    "scripts/vegetation/vegetation_ecology.gd",
+    "scripts/vegetation/vegetation_field.gd",
+    "scripts/vegetation/vegetation_grass.gd",
+    "scripts/vegetation/vegetation_grass.gdshader",
+    "scripts/vegetation/vegetation_ground.gd",
+    "scripts/vegetation/vegetation_impostor.gdshader",
+    "scripts/vegetation/vegetation_leaf.gdshader",
+    "scripts/vegetation/vegetation_library.gd",
+    "scripts/vegetation/vegetation_safe.gd",
+    "scripts/vegetation/vegetation_wind.gdshaderinc",
     "scripts/visuals/authored_ground.gd",
     "scripts/visuals/canopy_wind.gdshader",
     "scripts/visuals/cc0_gestures.gd",
     "scripts/visuals/character_motion.gd",
     "scripts/visuals/facial_motion.gd",
     "scripts/visuals/far_ranks.gd",
+    "scripts/visuals/gear_visuals.gd",
+    "scripts/visuals/gltf_vertex_colors.gd",
     "scripts/visuals/grove.gd",
     "scripts/visuals/hand_pose.gd",
+    "scripts/visuals/head_gaze.gd",
+    "scripts/visuals/marcus_model.gd",
+    "scripts/visuals/melee_camera.gd",
+    "scripts/visuals/melee_impact_audio.gd",
+    "scripts/visuals/melee_impact_fx.gd",
+    "scripts/visuals/melee_pose.gd",
+    "scripts/visuals/melee_presenter.gd",
     "scripts/visuals/meshy_asset_registry.gd",
     "scripts/visuals/meshy_character_registry.gd",
     "scripts/visuals/meshy_equipment.gd",
     "scripts/visuals/meshy_loadout_registry.gd",
+    "scripts/visuals/meshy_world_props.gd",
     "scripts/visuals/natural_motion.gd",
+    "scripts/visuals/party_gear.gd",
+    "scripts/visuals/pose_dress.gd",
     "scripts/visuals/practice_gear.gd",
     "scripts/visuals/resident_footwear.gd",
+    "scripts/visuals/resident_identity.gd",
+    "scripts/visuals/resident_look.gd",
+    "scripts/visuals/roman_faces.gd",
     "scripts/visuals/service_gear.gd",
+    "scripts/visuals/social_focus.gd",
     "scripts/visuals/soldier_visual.gd",
+    "scripts/visuals/valley_rider.gd",
+    "scripts/visuals/valley_tribal_soldier.gd",
     "scripts/visuals/village_person.gd",
+    "scripts/visuals/workplace_stock.gd",
     "scripts/visuals/youth_sole_contact.gd",
     "scripts/viva_country/country_field.gd",
     "scripts/viva_country/country_scenery.gd",
@@ -974,25 +1322,54 @@
     "scripts/world/city_exploration.gd",
     "scripts/world/city_exploration_crowd.gd",
     "scripts/world/city_exploration_state.gd",
+    "scripts/world/city_life_session.gd",
     "scripts/world/city_market_bridge.gd",
     "scripts/world/city_market_signage.gd",
+    "scripts/world/city_party_visit.gd",
     "scripts/world/city_resident_view.gd",
     "scripts/world/city_riding_trial.gd",
     "scripts/world/city_training.gd",
+    "scripts/world/city_watch_patrol.gd",
     "scripts/world/companion_world.gd",
     "scripts/world/game_world.gd",
+    "scripts/world/land/far_relief.gd",
+    "scripts/world/land/far_relief.gdshader",
+    "scripts/world/land/land_surface.gd",
+    "scripts/world/land/land_surface.gdshaderinc",
+    "scripts/world/land/terrain.gdshader",
     "scripts/world/mount_controller.gd",
     "scripts/world/mounted_rider_pose.gd",
     "scripts/world/player_action_world.gd",
+    "scripts/world/regional_footpath.gd",
+    "scripts/world/regional_quarry.gd",
     "scripts/world/regional_terrain.gd",
     "scripts/world/regional_village.gd",
+    "scripts/world/regional_waystation.gd",
+    "scripts/world/roman_quarter.gd",
+    "scripts/world/village/architecture/valdora_house.gdshader",
+    "scripts/world/village/architecture/valdora_house_family.gd",
+    "scripts/world/village/architecture/valdora_paving.gd",
+    "scripts/world/village/architecture/valdora_paving.gdshader",
+    "scripts/world/village/authored_workplace_catalog.gd",
+    "scripts/world/village/authored_workplaces.gd",
     "scripts/world/village/backdrop_hills.gd",
+    "scripts/world/village/breakfast_acting.gd",
     "scripts/world/village/breeze.gdshader",
+    "scripts/world/village/brook.gd",
     "scripts/world/village/clouds.gdshader",
     "scripts/world/village/drizzle.gdshader",
     "scripts/world/village/frontier_dressing.gd",
     "scripts/world/village/ground.gdshader",
+    "scripts/world/village/house_interiors.gd",
+    "scripts/world/village/household_designs.gd",
+    "scripts/world/village/i01_props.gd",
+    "scripts/world/village/i01_water_motion.gd",
+    "scripts/world/village/i02_props.gd",
+    "scripts/world/village/i03_props.gd",
+    "scripts/world/village/i04_props.gd",
+    "scripts/world/village/interior_kit.gd",
     "scripts/world/village/lime_plaster.gdshader",
+    "scripts/world/village/mission_route.gd",
     "scripts/world/village/opening_props.gd",
     "scripts/world/village/settlement_dressing.gd",
     "scripts/world/village/valdora_land.gd",
@@ -1014,138 +1391,132 @@
     "scripts/world_expansion/settlement_view.gd",
     "shaders/drifting_fog.gdshader",
     "shaders/imperial_metal.gdshader",
+    "shaders/interior_flame.gdshader",
     "shaders/intro_backdrop.gdshader",
     "shaders/legion_silhouette.gdshader",
     "shaders/menu_grade.gdshader",
     "shaders/rank_stride.gdshader",
-    "shaders/roman_backdrop.gdshader",
-    "shaders/roman_banner.gdshader",
-    "shaders/torch_flame.gdshader",
-    "shaders/viva_country/blades.gdshader",
-    "shaders/viva_country/soil.gdshader",
-    "shaders/viva_roma_ground.gdshader",
-    "shaders/world_expansion/ground_detail.gdshader",
-    "shaders/world_expansion/vegetation_wind.gdshader",
-    "scripts/domain/melee/combat_impact_hub.gd",
-    "scripts/domain/melee/combat_impacts.gd",
-    "scripts/domain/melee/melee_ai.gd",
-    "scripts/domain/melee/melee_core.gd",
-    "scripts/domain/melee/melee_damage.gd",
-    "scripts/domain/melee/melee_feedback.gd",
-    "scripts/domain/melee/melee_geometry.gd",
-    "scripts/domain/melee/melee_ranged.gd",
-    "scripts/domain/melee/melee_track_data.gd",
-    "scripts/domain/melee/melee_tracks.gd",
-    "scripts/domain/melee/weapon_catalog.gd",
-    "scripts/visuals/melee_camera.gd",
-    "scripts/visuals/melee_impact_audio.gd",
-    "scripts/visuals/melee_impact_fx.gd",
-    "scripts/visuals/melee_pose.gd",
-    "scripts/visuals/melee_presenter.gd",
-    "scripts/visuals/resident_identity.gd",
-    "scripts/visuals/resident_look.gd",
     "shaders/resident_eye.gdshader",
     "shaders/resident_hair.gdshader",
     "shaders/resident_hair_cards.gdshader",
     "shaders/resident_skin.gdshader",
-    "scripts/visuals/marcus_model.gd",
-    "scripts/vegetation/vegetation_safe.gd",
-    "scripts/vegetation/safe_bark.gdshader",
-    "scripts/vegetation/safe_leaf.gdshader",
-    "scripts/vegetation/safe_card.gdshader",
-    "scripts/vegetation/safe_grass.gdshader",
-    "scripts/vegetation/safe_impostor.gdshader"
+    "shaders/roman_backdrop.gdshader",
+    "shaders/roman_banner.gdshader",
+    "shaders/torch_flame.gdshader",
+    "shaders/valdora_prop_mobile.gdshader",
+    "shaders/viva_country/blades.gdshader",
+    "shaders/viva_country/soil.gdshader",
+    "shaders/viva_roma_ground.gdshader",
+    "shaders/world_expansion/ground_detail.gdshader",
+    "shaders/world_expansion/vegetation_wind.gdshader"
   ],
   "procedural_owners": {
-    "scripts/world/village_life_world.gd": [
-      "raid_motion",
+    "scripts/audio/dialogue_player.gd": [
+      "cinematic_people",
       "village_navigation"
     ],
-    "scripts/world/village/village_population.gd": [
+    "scripts/audio/face_driver.gd": [
+      "cinematic_people",
       "village_navigation"
     ],
-    "scripts/world/game_world.gd": [
-      "hero",
-      "original_youth",
-      "village_navigation",
-      "raid_motion"
+    "scripts/character_core/body_pose_modifier.gd": [
+      "character_core_adapters",
+      "meshy_people"
     ],
-    "scripts/world/player_action_world.gd": [
-      "hero",
-      "original_youth",
-      "service_gear"
+    "scripts/character_core/character_core.gd": [
+      "character_core_adapters",
+      "meshy_people"
     ],
-    "scripts/world/village/frontier_dressing.gd": [
-      "static_environment",
-      "rolling_machines"
+    "scripts/character_core/equipment_component.gd": [
+      "character_core_adapters",
+      "meshy_gear"
     ],
-    "scripts/visuals/far_ranks.gd": [
-      "distant_ranks"
+    "scripts/character_core/foot_alignment_modifier.gd": [
+      "character_core_adapters",
+      "meshy_people"
     ],
-    "shaders/rank_stride.gdshader": [
-      "distant_ranks"
+    "scripts/character_core/foot_placement.gd": [
+      "character_core_adapters",
+      "meshy_people"
     ],
-    "scripts/tactics/valley_scene.gd": [
-      "battle_rigs",
-      "distant_ranks"
+    "scripts/character_core/locomotion_graph.gd": [
+      "character_core_adapters",
+      "meshy_people"
+    ],
+    "scripts/character_core/meshy_core_adapter.gd": [
+      "character_core_adapters",
+      "meshy_people"
+    ],
+    "scripts/character_core/phase1_review.gd": [
+      "character_core_adapters"
     ],
     "scripts/cinematic/i00_stage.gd": [
       "cinematic_people"
     ],
-    "scripts/visuals/village_person.gd": [
-      "hero",
-      "original_youth",
-      "frontier_people",
-      "legacy_people",
-      "meshy_people",
-      "service_gear",
-      "meshy_gear",
-      "marcus"
+    "scripts/cinematic/i00_vexillum.gd": [
+      "static_environment"
     ],
-    "scripts/world/companion_world.gd": [
-      "village_navigation"
-    ],
-    "scripts/story/companion_follow.gd": [
-      "village_navigation"
-    ],
-    "scripts/world/camera_obstruction.gd": [
-      "hero",
-      "village_navigation"
+    "scripts/cinematic/i00_vexillum.gdshader": [
+      "static_environment"
     ],
     "scripts/city_support_district.gd": [
       "hero",
       "village_navigation"
     ],
-    "scripts/world/city_exploration.gd": [
+    "scripts/rendering/fire_flame.gdshader": [
+      "static_environment"
+    ],
+    "scripts/rendering/route_fire_lights.gd": [
+      "static_environment"
+    ],
+    "scripts/story/companion_follow.gd": [
+      "village_navigation"
+    ],
+    "scripts/tactics/valley_scene.gd": [
+      "battle_rigs",
+      "distant_ranks",
+      "mounted_units",
+      "horse_and_other_animals"
+    ],
+    "scripts/vegetation/vegetation_bark.gdshader": [
+      "static_environment"
+    ],
+    "scripts/vegetation/vegetation_card.gdshader": [
+      "static_environment"
+    ],
+    "scripts/vegetation/vegetation_field.gd": [
+      "static_environment"
+    ],
+    "scripts/vegetation/vegetation_grass.gd": [
+      "static_environment"
+    ],
+    "scripts/vegetation/vegetation_grass.gdshader": [
+      "static_environment"
+    ],
+    "scripts/vegetation/vegetation_impostor.gdshader": [
+      "static_environment"
+    ],
+    "scripts/vegetation/vegetation_leaf.gdshader": [
+      "static_environment"
+    ],
+    "scripts/vegetation/vegetation_wind.gdshaderinc": [
+      "static_environment"
+    ],
+    "scripts/visuals/far_ranks.gd": [
+      "distant_ranks"
+    ],
+    "scripts/visuals/gear_visuals.gd": [
+      "meshy_gear"
+    ],
+    "scripts/visuals/head_gaze.gd": [
       "hero",
-      "village_navigation",
-      "mounted_units"
-    ],
-    "scripts/world/city_ambient_people.gd": [
-      "village_navigation"
-    ],
-    "scripts/world/city_exploration_crowd.gd": [
-      "village_navigation"
-    ],
-    "scripts/world/city_riding_trial.gd": [
-      "horse_and_other_animals",
-      "mounted_units"
-    ],
-    "scripts/world/mount_controller.gd": [
-      "mounted_units"
-    ],
-    "scripts/world/mounted_rider_pose.gd": [
-      "mounted_units"
-    ],
-    "scripts/visuals/youth_sole_contact.gd": [
-      "hero",
-      "original_youth"
-    ],
-    "scripts/world/city_resident_view.gd": [
-      "village_navigation"
-    ],
-    "scripts/visuals/resident_footwear.gd": [
-      "frontier_people"
+      "marcus",
+      "original_youth",
+      "civil_youth",
+      "frontier_people",
+      "legacy_people",
+      "meshy_people",
+      "regional_workers"
     ],
     "scripts/visuals/melee_pose.gd": [
       "hero",
@@ -1160,6 +1531,160 @@
       "meshy_people",
       "meshy_gear",
       "battle_rigs"
+    ],
+    "scripts/visuals/party_gear.gd": [
+      "held_story_objects"
+    ],
+    "scripts/visuals/pose_dress.gd": [
+      "frontier_people"
+    ],
+    "scripts/visuals/resident_footwear.gd": [
+      "frontier_people"
+    ],
+    "scripts/visuals/roman_faces.gd": [
+      "frontier_people",
+      "mounted_units"
+    ],
+    "scripts/visuals/social_focus.gd": [
+      "hero",
+      "marcus",
+      "original_youth",
+      "civil_youth",
+      "frontier_people",
+      "legacy_people",
+      "meshy_people",
+      "regional_workers"
+    ],
+    "scripts/visuals/valley_rider.gd": [
+      "mounted_units",
+      "horse_and_other_animals"
+    ],
+    "scripts/visuals/valley_tribal_soldier.gd": [
+      "battle_rigs",
+      "distant_ranks"
+    ],
+    "scripts/visuals/village_person.gd": [
+      "hero",
+      "original_youth",
+      "frontier_people",
+      "legacy_people",
+      "meshy_people",
+      "service_gear",
+      "meshy_gear",
+      "marcus",
+      "civil_youth",
+      "held_story_objects"
+    ],
+    "scripts/visuals/youth_sole_contact.gd": [
+      "hero",
+      "original_youth"
+    ],
+    "scripts/world/camera_obstruction.gd": [
+      "hero",
+      "village_navigation"
+    ],
+    "scripts/world/city_ambient_people.gd": [
+      "village_navigation"
+    ],
+    "scripts/world/city_exploration.gd": [
+      "hero",
+      "village_navigation",
+      "mounted_units"
+    ],
+    "scripts/world/city_exploration_crowd.gd": [
+      "village_navigation"
+    ],
+    "scripts/world/city_party_visit.gd": [
+      "village_navigation"
+    ],
+    "scripts/world/city_resident_view.gd": [
+      "village_navigation"
+    ],
+    "scripts/world/city_riding_trial.gd": [
+      "horse_and_other_animals",
+      "mounted_units"
+    ],
+    "scripts/world/city_watch_patrol.gd": [
+      "village_navigation",
+      "battle_rigs",
+      "meshy_people",
+      "character_core_adapters"
+    ],
+    "scripts/world/companion_world.gd": [
+      "village_navigation"
+    ],
+    "scripts/world/game_world.gd": [
+      "hero",
+      "original_youth",
+      "village_navigation",
+      "raid_motion"
+    ],
+    "scripts/world/mount_controller.gd": [
+      "mounted_units"
+    ],
+    "scripts/world/mounted_rider_pose.gd": [
+      "mounted_units"
+    ],
+    "scripts/world/player_action_world.gd": [
+      "hero",
+      "original_youth",
+      "service_gear"
+    ],
+    "scripts/world/regional_waystation.gd": [
+      "rolling_machines",
+      "horse_and_other_animals"
+    ],
+    "scripts/world/village/breakfast_acting.gd": [
+      "frontier_people",
+      "cinematic_people"
+    ],
+    "scripts/world/village/frontier_dressing.gd": [
+      "static_environment",
+      "rolling_machines"
+    ],
+    "scripts/world/village/i01_props.gd": [
+      "held_story_objects",
+      "original_youth",
+      "civil_youth",
+      "cinematic_people"
+    ],
+    "scripts/world/village/i01_water_motion.gd": [
+      "articulated_equipment"
+    ],
+    "scripts/world/village/i02_props.gd": [
+      "held_story_objects",
+      "original_youth",
+      "civil_youth",
+      "cinematic_people"
+    ],
+    "scripts/world/village/i03_props.gd": [
+      "held_story_objects",
+      "original_youth",
+      "civil_youth",
+      "cinematic_people"
+    ],
+    "scripts/world/village/i04_props.gd": [
+      "held_story_objects",
+      "original_youth",
+      "civil_youth",
+      "cinematic_people"
+    ],
+    "scripts/world/village/village_population.gd": [
+      "village_navigation"
+    ],
+    "scripts/world/village_life_world.gd": [
+      "raid_motion",
+      "village_navigation",
+      "held_story_objects"
+    ],
+    "shaders/interior_flame.gdshader": [
+      "static_environment"
+    ],
+    "shaders/rank_stride.gdshader": [
+      "distant_ranks"
+    ],
+    "shaders/valdora_prop_mobile.gdshader": [
+      "static_environment"
     ]
   }
 }

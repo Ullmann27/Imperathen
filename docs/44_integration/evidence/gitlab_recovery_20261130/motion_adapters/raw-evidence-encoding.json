@@ -1,0 +1,12 @@
+{
+  "encoding": "gzip",
+  "source": "additional-native.json",
+  "source_bytes": 5185310,
+  "source_sha256": "116b4618fc3d8dd267db6aaaf99fb62430993c2e1255b80ee8bb5e021993f60a",
+  "stored_file": "additional-native.json.gz",
+  "stored_bytes": 460988,
+  "stored_sha256": "07894f63f3708c75bb258be18e3388f555c61d0587aa85571bf0a53bc6cc40b5",
+  "roundtrip_byte_identity": true,
+  "contains_original_model_bytes": false,
+  "release_approved": false
+}

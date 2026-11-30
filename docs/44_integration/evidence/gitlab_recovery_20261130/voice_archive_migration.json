@@ -1,0 +1,18 @@
+{
+  "scope": "original voice archive and metadata migration",
+  "project_id": 89577832,
+  "branch": "asset-payload/nullstand-voices-20261130",
+  "commit": "2957b2203c808814bc9ef20be7f3343e66b1db06",
+  "pipeline_id": 3130226339,
+  "job_id": 18473378394,
+  "archive_count": 32,
+  "metadata_count": 10,
+  "total_bytes": 14155546,
+  "status": "PASS",
+  "validation": "each source file hashed before upload and all 42 registry files fully downloaded and SHA256 verified",
+  "job_log_markers": [
+    "2026-11-30T03:18:58.767275Z 01O VOICE_INPUT_PUBLICATION_PASS 42 14155546"
+  ],
+  "new_audio_acceptance": false,
+  "apk_built": false
+}

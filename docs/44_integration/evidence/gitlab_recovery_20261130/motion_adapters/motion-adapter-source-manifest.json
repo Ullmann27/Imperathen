@@ -1,0 +1,20 @@
+{
+  "captured_utc": "2026-11-30T04:37:27.704769+00:00",
+  "source_commit_at_handoff": "e651910b48ad314c94a16dfe3539c4ecd1b214ed",
+  "tested_commit": "e651910b48ad314c94a16dfe3539c4ecd1b214ed",
+  "native_test_fingerprint": "5376ad76b9216dc1f2861bb240007b476538e38a3ae549426ea316779da29b6e",
+  "files": {
+    "prototype/tests/motion_battle_sources.gd": "febee5debc9faa6ddde0e1dbfe28f313a671df4421a65967980346ff425860eb",
+    "prototype/tests/motion_core_sources.gd": "aef9feaee313eea6fbb91f30a75349e15fb76e047518ab31a2851e15796ec632",
+    "prototype/tests/motion_core_loops.gd": "fffc411cacc7f2b9f15e28512a51bbad9f820d3174c8e620d1d5c4eb46de73f7",
+    "prototype/tests/motion_core_observer.gd": "9383ea156a2840fc14a945fe0cc3039b37daaa3aeb13d299e51dda9b935d0e74",
+    "prototype/tests/motion_core_measurement.gd": "7098a641d4f85a24e1391b5399bbe16ad9003b3d64816b3af5431339e7913f3b",
+    "prototype/tests/motion_quality_measurement.gd": "751af0b7a78859ed756e3e259c5be30ec65fba2ce4f1ee07362a8f7709bcf4b3",
+    "prototype/tests/motion_quality_review.gd": "20f4fc676530788b9896d464fc697b55222e2692254775aa872b754f4aed6df9",
+    "prototype/tests/motion_world_measurement.gd": "780d1916af4618d287f56fe6536835c6e0ddf3412d125046f4d9da6df5bcec66",
+    "tools/check_prototype.py": "be03b6be3662d85d91ba84ca5cc5e51e96d2ad3d3343f52c08a11166159d9e77"
+  },
+  "private_asset_files_in_source_scope": false,
+  "runtime_scripts_changed_by_this_pass": false,
+  "release_approved": false
+}

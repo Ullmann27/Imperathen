@@ -1,0 +1,101 @@
+{
+  "scope": "Read-only structural inventory and source-graph classification; no engine run, no numerical motion acceptance, no visual approval",
+  "checked_at_utc": "2026-11-30T04:02:44.244790+00:00",
+  "git_head": "e651910b48ad314c94a16dfe3539c4ecd1b214ed",
+  "working_tree_sources": {
+    "quality/motion_contract.json": "16f1cf1e6d86fbd6d4229130fedcb24375dcb38987bb8a7815af584c1bfbb51c",
+    "tools/motion_quality_gate.py": "5855808c4be2801abc8881ea1471f323d3a1edbd9a174e1bf6cb75a96359c716",
+    "tests/motion_quality_gate_test.py": "d539a237ca03dcbe8e3baa863bc64dd7348603bcb6d959f5227d628161ab4d68"
+  },
+  "workplace_resources": [
+    {
+      "path": "assets/architecture/workplaces/valdora_taberna_01.glb",
+      "sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "static_graph_pass": true
+    },
+    {
+      "path": "assets/architecture/workplaces/valdora_taberna_01.tscn",
+      "sha256": "4818ff76e12481c3653c0598eaf0884f2e3e388d78ed4bd1d7bd9a72204ae3ae",
+      "static_graph_pass": true
+    },
+    {
+      "path": "assets/architecture/workplaces/valdora_taberna_01_collision.tres",
+      "sha256": "d09cd1c0f8ac740950376674166bb1e31308d2b65316ddfb8dbf8e94e62aa078",
+      "static_graph_pass": true
+    },
+    {
+      "path": "assets/architecture/workplaces/valdora_fabrica_01.glb",
+      "sha256": "2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3",
+      "static_graph_pass": true
+    },
+    {
+      "path": "assets/architecture/workplaces/valdora_fabrica_01.tscn",
+      "sha256": "1ea4f1d7c4fb68ff3a7629fb326dbcf756f9330fb2e6cab0ccc3c15ffe3ac7f7",
+      "static_graph_pass": true
+    },
+    {
+      "path": "assets/architecture/workplaces/valdora_fabrica_01_collision.tres",
+      "sha256": "41425d792b8fa043349a3e1765bba9376c6a577df0479ebced41e4b84b0d284b",
+      "static_graph_pass": true
+    }
+  ],
+  "family_count": 24,
+  "runtime_scripts": 318,
+  "procedural_owners": 66,
+  "inventory_failures": [
+    "Registered runtime resource missing: assets/characters/marcus_quality_0.glb",
+    "Registered runtime resource missing: assets/characters/marcus_quality_1.glb",
+    "Registered runtime resource missing: assets/characters/marcus_quality_2.glb",
+    "Registered runtime resource missing: assets/characters/marcus_quality_3.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/armor_roman_muscle_cuirass_0.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/armor_roman_muscle_cuirass_1.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/gear_roman_four_horn_saddle_0.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/gear_roman_four_horn_saddle_1.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/historical_caesar_58bce_candidate_0.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/historical_caesar_58bce_candidate_1.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/historical_caesar_image_0.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/historical_caesar_image_1.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/mount_ancient_cavalry_horse_0.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/mount_ancient_cavalry_horse_1.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/resource_galena_0.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/resource_galena_1.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/unit_germanic_light_spearman_0.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/unit_germanic_light_spearman_1.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/unit_germanic_mounted_retainer_0.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/unit_germanic_mounted_retainer_1.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/unit_roman_aux_archer_0.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/unit_roman_aux_archer_1.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/unit_roman_heavy_cavalry_rider_0.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/unit_roman_heavy_cavalry_rider_1.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/unit_roman_light_cavalry_rider_0.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/unit_roman_light_cavalry_rider_1.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/weap_crossbow_concept_0.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/weap_crossbow_concept_1.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/weap_roman_aux_bow_0.glb",
+    "Registered runtime resource missing: assets/meshy/recovery/weap_roman_aux_bow_1.glb",
+    "Registered runtime resource missing: assets/world/roman_meshy_temple_0.glb",
+    "Registered runtime resource missing: assets/world/roman_meshy_temple_1.glb",
+    "Registered runtime resource missing: assets/world/roman_meshy_temple_2.glb"
+  ],
+  "nonstaging_inventory_failures": [],
+  "expected_staging_missing": 33,
+  "release_approved": false,
+  "unit_test_result": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest tests.motion_quality_gate_test -q",
+    "tests_run": 40,
+    "exit_code": 0,
+    "result": "PASS",
+    "scope": "Python gate/parser regressions only; no Godot, motion capture, physical device or release approval"
+  },
+  "unchanged_d9cad_acceptance_rules": {
+    "numeric_limit_and_original_mandatory_definition_ast_equal": true,
+    "original_required_checks_removed": [],
+    "original_review_scopes_removed": [],
+    "original_open_requirements_removed": [],
+    "village_navigation_family_sentinel_preserved": true
+  },
+  "source_references": [
+    "https://github.com/godotengine/godot/blob/master/scene/resources/resource_format_text.cpp",
+    "https://docs.godotengine.org/en/4.7/engine_details/file_formats/tscn.html"
+  ]
+}

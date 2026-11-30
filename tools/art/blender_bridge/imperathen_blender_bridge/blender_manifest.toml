@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "imperathen_blender_bridge"
+version = "0.3.0"
+name = "IMPERATHEN GitHub Blender Bridge"
+tagline = "Load bounded IMPERATHEN scene jobs from GitHub"
+maintainer = "IMPERATHEN project"
+type = "add-on"
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+[permissions]
+network = "Read structured scene jobs from the IMPERATHEN GitHub branch"

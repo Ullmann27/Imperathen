@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+IMPERATHEN_VEGETATION_RENDER_PATH animated_world_space trees=2337 card_chunks=785
+ROUTE_FIRE_SITES 31 ValdoraRouteFires
+AUTHORED_WORKPLACE_GEOMETRY valdora_taberna_01 vertices=227454 colored_surfaces=0
+AUTHORED_WORKPLACE_GEOMETRY valdora_fabrica_01 vertices=201801 colored_surfaces=21
+AUTHORED_WORKPLACE_NAVIGATION static_memory_delta_bytes=5788728 prepare_microseconds=2774
+AUTHORED_WORKPLACE_ROOM valdora_taberna_01 index=0 reached=true
+AUTHORED_WORKPLACE_ROOM valdora_taberna_01 index=1 reached=true
+AUTHORED_WORKPLACES_FAIL valdora_taberna_01 room 2 uses its front doorway and interior corridor
+AUTHORED_WORKPLACE_ROOM valdora_taberna_01 index=3 reached=true
+AUTHORED_WORKPLACE_ROOM valdora_taberna_01 index=4 reached=true
+AUTHORED_WORKPLACE_ROOM valdora_fabrica_01 index=0 reached=true
+AUTHORED_WORKPLACE_ROOM valdora_fabrica_01 index=1 reached=true
+AUTHORED_WORKPLACE_ROOM valdora_fabrica_01 index=2 reached=true
+AUTHORED_WORKPLACE_ROOM valdora_fabrica_01 index=3 reached=true
+AUTHORED_WORKPLACES_FAIL valdora_fabrica_01 room 4 route: actual floor supports the body
+AUTHORED_WORKPLACE_ROOM valdora_fabrica_01 index=4 reached=true
+AUTHORED_WORKPLACES_FAIL valdora_fabrica_01 room 5 route: actual floor supports the body
+AUTHORED_WORKPLACE_ROOM valdora_fabrica_01 index=5 reached=true
+AUTHORED_WORKPLACES_FAIL Existing resident exits the workplace and physically crosses the raised west bridge: octavia
+AUTHORED_WORKPLACES_RESULT checks=2999 failures=4 walked_metres=68.85 max_speed=1.476
+AUTHORED_WORKPLACES_FAIL

@@ -1,0 +1,21 @@
+{
+  "status": "OFFLINE_REVIEW_NO_CONCRETE_SEMANTIC_BLOCKER_FOUND",
+  "reviewer": "/root/source_integration_audit",
+  "recorded_utc": "2026-11-30T05:08:48.163436+00:00",
+  "method": "Independent read-only review; no Godot invocation; no file modification by reviewer.",
+  "reviewed_files": {
+    "prototype/scripts/character_core/locomotion_graph.gd": "461f4e6d78b529ae450cbcbc230ac5183657d122bfc35da817a5959d6287efe8",
+    "prototype/tests/core_upper_transition_test.gd": "915b04b0f8194372dbc4c948fe2845048bf10d1c0cec131f08b549eaab760a16"
+  },
+  "findings": [
+    "clear followed by set of the same clip retains restart_pending until application.",
+    "Repeated positive hold intents change target weight without restarting the clip.",
+    "No contributing clip node is rewritten while get_fading_from_node is nonempty.",
+    "Latest intent supersedes a pending intent; returning to the currently active clip without clear cancels the alternate request.",
+    "The regression records actual native start/fade times and first/adjacent evaluated poses after skeleton_updated, including same-clip replay, holds, superseded intent and cancel."
+  ],
+  "limitations": [
+    "No GDScript parser or engine execution was performed.",
+    "Native state and blend behavior still requires the planned Godot 4.7.2 tests."
+  ]
+}

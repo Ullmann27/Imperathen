@@ -7,6 +7,7 @@ const Model = preload("res://scripts/domain/world_model.gd")
 const Stage = preload("res://scripts/cinematic/i00_stage.gd")
 const Ranks = preload("res://scripts/visuals/far_ranks.gd")
 const Soldier = preload("res://scripts/visuals/soldier_visual.gd")
+const BattleSources = preload("res://tests/motion_battle_sources.gd")
 const Childhood = preload("res://scripts/story/village_childhood.gd")
 const I03Support = preload("res://tests/i03_support.gd")
 const Life = preload("res://scripts/story/village_life.gd")
@@ -500,11 +501,22 @@ func _cinematic() -> Dictionary:
 
 func _distant() -> Dictionary:
 	var family := _family()
-	family["fixture_notes"] = "CPU evaluation of production rank_stride equations on actual imported far vertices. GPU rendering requires independent visual review."
-	for role: String in Soldier.ROLES:
-		var subject := "assets/soldiers/%s_far.glb" % role
-		var mesh := Soldier.far_mesh(role)
-		var vertices: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	family["fixture_notes"] = "CPU evaluation of production rank_stride equations on actual Roman and Tribal far vertices, paired with their production near adapters. GPU rendering requires independent visual review."
+	family["source_bindings"] = {}
+	for subject: String in BattleSources.far_paths():
+		var source := BattleSources.describe(subject)
+		var mesh := BattleSources.far_mesh(subject)
+		if mesh == null or mesh.get_surface_count() == 0:
+			family.errors.append("Original far mesh is missing: " + subject)
+			continue
+		var vertices := PackedVector3Array()
+		for surface in mesh.get_surface_count():
+			vertices.append_array(mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX])
+		if vertices.is_empty():
+			family.errors.append("Original far mesh has no actual vertices: " + subject)
+			continue
+		family.source_bindings[subject] = {"far_source":"res://"+subject,
+			"source_sha256":FileAccess.get_sha256("res://"+subject),"vertices":vertices.size()}
 		var stance_sample := {"count":0,"finite":true,"metrics":{"max_visible_contact_slip_m":0.0,"max_root_step_m":0.0,"max_transition_rotation_jump_deg":0.0}}
 		for gait: String in Ranks.STANCE:
 			var stride: float = Soldier.STRIDES[gait]
@@ -523,6 +535,9 @@ func _distant() -> Dictionary:
 						stance_sample.metrics.max_visible_contact_slip_m = maxf(stance_sample.metrics.max_visible_contact_slip_m,point.distance_to(anchors[index]))
 					stance_sample.metrics.max_root_step_m = maxf(stance_sample.metrics.max_root_step_m,float(Ranks.STANCE[gait])*stride/60.0)
 					stance_sample.count += 1
+				if anchors.is_empty():
+					stance_sample.finite = false
+					family.errors.append("Original far sole region is empty: %s %s %s" % [subject,gait,side])
 		_add(family,subject,"stride_contact_at_visible_distance",stance_sample)
 		var turn := {"count":0,"finite":true,"metrics":{"max_root_step_m":0.0,"max_transition_rotation_jump_deg":0.0}}
 		var start := Transform3D(Basis(Vector3.UP,deg_to_rad(170)),Vector3(0,.1,0))
@@ -545,13 +560,28 @@ func _distant() -> Dictionary:
 				reaction.count += 1
 		_add(family,subject,"combat_reaction",reaction)
 		# Compare the visible sole surfaces through the actual near-to-far swap.
-		var near := Soldier.new()
-		near.role = role
-		near.detail = 1
+		var near := BattleSources.create_distant_near(subject)
+		if near == null:
+			family.errors.append("Production near adapter is missing: " + subject)
+			continue
 		_tree.root.add_child(near)
-		var rig: Skeleton3D = near.find_children("*","Skeleton3D",true,false)[0]
+		near.set_process(false)
+		var rigs := near.find_children("*","Skeleton3D",true,false)
+		var expected := near._body_scene()
+		if expected == null or near._body == null or near._body.scene_file_path != expected.resource_path or rigs.size()!=1 or near.player==null:
+			family.errors.append("Exact production near rig is unavailable: " + subject)
+			near.free()
+			continue
+		var rig := rigs[0] as Skeleton3D
+		family.source_bindings[subject]["near_source"] = near._body.scene_file_path
+		family.source_bindings[subject]["near_adapter"] = near.get_script().resource_path
+		var to_root := near.global_transform.affine_inverse()*rig.global_transform
 		var lod := {"count":0,"finite":true,"metrics":{"max_lod_pose_jump_m":0.0},"worst":{}}
 		for gait: String in Ranks.STANCE:
+			# The production owner refuses a near/far switch during a blend.
+			# Compare identical established gait phases, as the independent
+			# formation_stride_contact regression does, not a previous clip.
+			near.reset_presentation()
 			for frame in 61:
 				var phase := float(frame)/60.0
 				near.present(gait,phase,DT)
@@ -560,13 +590,13 @@ func _distant() -> Dictionary:
 					var bone := rig.find_bone("Foot_"+side)
 					var binding := rig.get_bone_global_pose(bone)*rig.get_bone_global_rest(bone).affine_inverse()
 					for depth in [-.065,.175]:
-						var sole := binding*Vector3(-.126 if side == "R" else .126,.011,depth)
+						var sole := to_root*(binding*Vector3(-.126 if side == "R" else .126,.011,depth))
 						var closest := INF
 						for vertex: Vector3 in vertices:
 							if vertex.y > .10 or absf(vertex.x) > .205 or vertex.x*(-1 if side == "R" else 1) <= 0: continue
 							closest = minf(closest,sole.distance_to(Ranks.deformed_vertex(vertex,Ranks.gait_data(gait,phase,phase),1.0)))
 						lod.finite = bool(lod.finite) and is_finite(closest)
-						_maximum(lod,"max_lod_pose_jump_m",closest,{"role":role,"gait":gait,"frame":frame,"phase":phase,"foot":side,"sole_depth":depth})
+						_maximum(lod,"max_lod_pose_jump_m",closest,{"family":source.family,"role":near.role,"gait":gait,"frame":frame,"phase":phase,"foot":side,"sole_depth":depth})
 				lod.count += 1
 		_add(family,subject,"near_far_transition",lod)
 		near.free()

@@ -1,0 +1,18 @@
+{
+  "override_text": "[editor]\nimport/use_multiple_threads=false\n\n[threading]\nworker_pool/max_threads=1\n",
+  "override_sha256": "a04c96ff585c32dba8aa61566062d0a43837b4cd9591fd8cbed7945d34293498",
+  "parallel_engine": false,
+  "settings_readback_exit": 0,
+  "settings_readback": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nBOUNDED_IMPORT_SETTINGS {\"multiple_import_threads\":false,\"worker_pool_maximum\":1}\n",
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "/home/agent/imperathen_nullstand_20261130/prototype",
+    "--editor",
+    "--import"
+  ],
+  "exit_code": 0,
+  "seconds": 28.14,
+  "temporary_override_removed": true
+}

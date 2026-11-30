@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "repository": "Ullmann27/Imperathen",
+  "source_sha": "d9cad7507ecd55beb8718e42c954c8b30d295785",
+  "captured_at": "2026-11-30T03:15:54Z",
+  "provenance_mode": "pinned_original_github_api_snapshot",
+  "responses": {
+    "/actions/artifacts/15263230958/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15263230958.zip",
+      "bytes": 2842574,
+      "sha256": "9c7ca9193a412c3a8954d9c006a41e94633d9580f4eaac154a6e1f0798a9260b"
+    },
+    "/actions/artifacts/15260563013/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15260563013.zip",
+      "bytes": 1906,
+      "sha256": "5bb2bb93996dd939a0cb0244425d9a8d3148f252479c0b0ab269115560b770bb"
+    },
+    "/actions/artifacts/15260287468/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15260287468.zip",
+      "bytes": 69427,
+      "sha256": "f0b3d0ea1c2a2f73617a722b433fbb539443133e8af44f8c54d2497876cdfb31"
+    },
+    "/actions/artifacts/15260136336/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15260136336.zip",
+      "bytes": 408013,
+      "sha256": "58cd3fa39c60ee6e1da1544b000e3b978045bf5cefc0e902e01715ee7d45a2bd"
+    },
+    "/actions/artifacts/15260116320/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15260116320.zip",
+      "bytes": 318677,
+      "sha256": "1d73168b94320f8ef4d552d64b3c0adb3efd41ad121f04ec5dc9b8d454c61195"
+    },
+    "/actions/artifacts/15259847998/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15259847998.zip",
+      "bytes": 124166,
+      "sha256": "a36a8719e33c0a2066ba7ab79bdc314c4824ee7c7369cd1572e1425a0742be1d"
+    },
+    "/actions/artifacts/15259737803/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15259737803.zip",
+      "bytes": 1456706,
+      "sha256": "2c363e8feac2f6490f5f978cc2a8113cbcac65160272b4faa9379b22660df497"
+    },
+    "/actions/artifacts/15259565457/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15259565457.zip",
+      "bytes": 1131889,
+      "sha256": "ca4e6372a0fd8debb4d9b531a877f59d5b940f3a8eb01e86046a17d242a5e75a"
+    },
+    "/actions/artifacts/15259228451/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15259228451.zip",
+      "bytes": 807601,
+      "sha256": "07d7803572f77e58f676805661b72c54f02e731ec98ce0200514faeb8560d167"
+    },
+    "/actions/artifacts/15258994940/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15258994940.zip",
+      "bytes": 240539,
+      "sha256": "5de99e9a910b19ccdd3076dcb904889ee053c9d2e156c64267d60c88ea4286d6"
+    },
+    "/actions/artifacts/15258636659/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15258636659.zip",
+      "bytes": 352170,
+      "sha256": "3a8c7a1a7c3d07a3f10db9c615fe00b9de949f6a0507a7d51980da55fe2bd73e"
+    },
+    "/actions/artifacts/15258524242/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15258524242.zip",
+      "bytes": 434856,
+      "sha256": "e0a729a66c0dbf1c31329512fb34c1c2e551e76bdbc2bfd4e0a6352ec69c2377"
+    },
+    "/actions/artifacts/15268430668/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15268430668.zip",
+      "bytes": 2268,
+      "sha256": "170c3e9151a21699257c440321dd60e470a6a789f4b496da531c754d68d3365b"
+    },
+    "/actions/artifacts/15266689125/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15266689125.zip",
+      "bytes": 1920,
+      "sha256": "328855db2a38751f03cd7e42843de93185e007acd3016e44cb87ccefeec0ea4e"
+    },
+    "/actions/artifacts/15266443902/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15266443902.zip",
+      "bytes": 2408,
+      "sha256": "3be7295b29881c5a107a872d9030c811636181900c9588f57baef4b69586f663"
+    },
+    "/actions/artifacts/15265407894/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15265407894.zip",
+      "bytes": 35612,
+      "sha256": "e2cf4abb7eec94ca40bb1d04a2f0e39b1d69926b15c8a1936355c701346f63ae"
+    },
+    "/actions/artifacts/15265307441/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15265307441.zip",
+      "bytes": 2113,
+      "sha256": "5f6f842dc17d55be7cd33e8e517a5141a83f515f58faac595d50d9aa5b044ebb"
+    },
+    "/actions/artifacts/15268038160/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15268038160.zip",
+      "bytes": 85551,
+      "sha256": "f8169bce1ca61e20d2f7b2178b9b2b8aa9eb32ca9a808f584a29d286be02f351"
+    },
+    "/actions/artifacts/15286869495/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15286869495.zip",
+      "bytes": 72348,
+      "sha256": "af7460c4eef64d8683af4ccb1562bb8077d4436586660f262b00f1756d489363"
+    },
+    "/actions/artifacts/15286627610/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15286627610.zip",
+      "bytes": 1429301,
+      "sha256": "2077728fb526f7f73c1f38737508bc688f24d926c6de90038a13d0e03c29cf46"
+    },
+    "/actions/artifacts/15286402602/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15286402602.zip",
+      "bytes": 408323,
+      "sha256": "1a246c7130c9aa5244850bd1ec454bc1bbe1131dbcd446d9924b0ab639ea59e9"
+    },
+    "/actions/artifacts/15286397709/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15286397709.zip",
+      "bytes": 69701,
+      "sha256": "4920dd6b5b3e3a177cc725b96d392352fe173d078996b9d167ff2a217b566984"
+    },
+    "/actions/artifacts/15286307534/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15286307534.zip",
+      "bytes": 124235,
+      "sha256": "6050cf6daf34dc479c320d11a9e607e8b4f7b088a28659d35118c904455c1a2b"
+    },
+    "/actions/artifacts/15285914061/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15285914061.zip",
+      "bytes": 7232,
+      "sha256": "49b41091a7157ce20a66d3083f212ffb257b8e1a913d12e1c05088360f3b24d2"
+    },
+    "/actions/artifacts/15285401059/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15285401059.zip",
+      "bytes": 435228,
+      "sha256": "2eef873e078426cb817f02ac0967229ac4c0403369bb4cff14d5ea0f3ad24d9b"
+    },
+    "/actions/artifacts/15284974988/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15284974988.zip",
+      "bytes": 353640,
+      "sha256": "c833bc205b43f40d9bbfad4e02232eaafe939aa96af29c313b15f57b1f468325"
+    },
+    "/actions/artifacts/15284959577/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15284959577.zip",
+      "bytes": 807992,
+      "sha256": "291154dd08eadeac81806bbf21d04890f023389f8f52ca9ea1fdc25445a16ae2"
+    },
+    "/actions/artifacts/15284898960/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15284898960.zip",
+      "bytes": 240833,
+      "sha256": "9e072cad60cc254617831287075d8828c85a5818f8ded0fa4ef6c4a1d0834a26"
+    },
+    "/actions/artifacts/15284244895/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15284244895.zip",
+      "bytes": 1132185,
+      "sha256": "99d71206835719f1c0368d59c4968e836a129540b5c9de5e7ff815c097c186bb"
+    },
+    "/actions/artifacts/15284051852/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15284051852.zip",
+      "bytes": 352061,
+      "sha256": "0cb37f13853ccfc5844e0b56ca26d50e163180492a6fe6d58c999d787187becc"
+    },
+    "/actions/artifacts/15325967585/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15325967585.zip",
+      "bytes": 282104,
+      "sha256": "c3d146de545a939e7b670b951762ebf8f2ae97d644b5746c9c32886c433c0006"
+    },
+    "/actions/artifacts/15325699676/zip": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/15325699676.zip",
+      "bytes": 30111,
+      "sha256": "8669f7bc6c8fd33170f273fd571ba280449c5869cc63e1a8b6e57013c0c7a7a7"
+    },
+    "/actions/runs/46131134266/artifacts?per_page=100": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/artifacts-46131134266.json",
+      "bytes": 9737,
+      "sha256": "dd89770fe8a7a5875cc1d7bf057eeefc83b479f947d903f020d774580b5a0ecf"
+    },
+    "/actions/runs/46147196180/artifacts?per_page=100": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/artifacts-46147196180.json",
+      "bytes": 4487,
+      "sha256": "3ea9f81d744ea3bd4fde0acce44dd4c2ed7e8c271abc2b117aa22e0e47eab0f6"
+    },
+    "/actions/runs/46156428119/artifacts?per_page=100": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/artifacts-46156428119.json",
+      "bytes": 781,
+      "sha256": "5dcbeabef5f7458f5783b50e52a36c136e4cf420f29b6998006f551327ce9b8c"
+    },
+    "/actions/runs/46195488078/artifacts?per_page=100": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/artifacts-46195488078.json",
+      "bytes": 9553,
+      "sha256": "9cb6253e6f21b57868e2a6da7dc10e4c72721e69b40d12dd9bea8d0ecf91cd3c"
+    },
+    "/actions/runs/46300809848/artifacts?per_page=100": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/artifacts-46300809848.json",
+      "bytes": 1532,
+      "sha256": "0f41bbecd534b0c1d7955879aff2e1a297e4b2595e26ea85134d86306ae6d06f"
+    },
+    "/actions/runs/46131134266": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/run-46131134266.json",
+      "bytes": 13439,
+      "sha256": "52885c32cc9a0ccf114f3c6d42960fbb3ccc8d43394d5710efa62373682bfd2c"
+    },
+    "/actions/runs/46147196180": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/run-46147196180.json",
+      "bytes": 13076,
+      "sha256": "0cf1743684a17bc470c155b41e6c779d619b1b636d76c3ad5d18acd64c3d29e8"
+    },
+    "/actions/runs/46156428119": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/run-46156428119.json",
+      "bytes": 12998,
+      "sha256": "ae11f0a8de2eef5496fd6cfd439871f8470bde46b4c2ae66c408521066873a69"
+    },
+    "/actions/runs/46195488078": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/run-46195488078.json",
+      "bytes": 13598,
+      "sha256": "35142e136dd64f7cafe9650f109121527888e4c43f7c4f6134267fe2c66f7c3f"
+    },
+    "/actions/runs/46300809848": {
+      "url": "https://gitlab.com/api/v4/projects/89577832/packages/generic/imperathen-voice-inputs/20261130-d9cad750/run-46300809848.json",
+      "bytes": 12655,
+      "sha256": "729d757cd2e3eecfece4a541f5137deb53edf6d131c662ee0ceb67e7dce68a22"
+    }
+  }
+}

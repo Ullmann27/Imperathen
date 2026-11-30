@@ -4,6 +4,8 @@ extends SceneTree
 
 const Person = preload("res://scripts/visuals/village_person.gd")
 const Soldier = preload("res://scripts/visuals/soldier_visual.gd")
+const BattleSources = preload("res://tests/motion_battle_sources.gd")
+const CoreSources = preload("res://tests/motion_core_sources.gd")
 const Motion = preload("res://scripts/visuals/character_motion.gd")
 const Model = preload("res://scripts/domain/world_model.gd")
 const World = preload("res://scripts/world/game_world.gd")
@@ -16,12 +18,7 @@ const Valley = preload("res://scripts/tactics/valley_scene.gd")
 class SourcePerson extends Person:
 	var exact_source := ""
 	func _path(_level: int) -> String:
-		return exact_source
-
-class SourceSoldier extends Soldier:
-	var exact_source := ""
-	func _body_scene() -> PackedScene:
-		return load(exact_source) as PackedScene
+		return super._path(_level) if exact_source.is_empty() else exact_source
 
 var plan: Dictionary = {}
 var slots: Array[Dictionary] = []
@@ -34,6 +31,7 @@ var output := ""
 var surface: HBoxContainer
 var frame_count := 0
 var world_fixture: Dictionary = {}
+var needs_physics_frames := false
 
 
 func _initialize() -> void:
@@ -82,6 +80,15 @@ func _run() -> void:
 	await process_frame
 	await physics_frame
 	await physics_frame
+	if needs_physics_frames:
+		for warmup in 90:
+			await physics_frame
+			for slot: Dictionary in slots:
+				if bool(slot.get("core",false)) and not slot.actor.advance_external_tick(1.0/60.0):
+					errors.append("CharacterCore rejected its native warmup clock")
+		if not errors.is_empty():
+			_finish()
+			return
 	var elapsed := 0.0
 	var limit := float(plan.get("limit_seconds", 0.0))
 	for segment: Dictionary in segments:
@@ -91,16 +98,26 @@ func _run() -> void:
 		var frames := maxi(1, ceili(available * 30.0))
 		var first := frame_count
 		_enter_segment(segment)
+		if not errors.is_empty():
+			_finish()
+			return
 		for frame in frames:
 			var local_time := float(frame) / 30.0
 			heading.text = "%s · %s\n%.2f s · 60-Hz-Bewegung / 30 Bilder pro Sekunde" % [str(plan.family), str(segment.label), elapsed + local_time]
 			for substep in 2:
+				# CharacterBody movement and native IK consume a real physics
+				# frame. Advance each existing core exactly once in that frame.
+				if needs_physics_frames:
+					await physics_frame
 				var t := local_time + float(substep) / 60.0
 				if not world_fixture.is_empty():
 					_tick_world(segment, t, 1.0 / 60.0)
 				else:
 					for slot: Dictionary in slots:
 						_tick_person(slot, segment, t, 1.0 / 60.0)
+				if not errors.is_empty():
+					_finish()
+					return
 			await RenderingServer.frame_post_draw
 			var image := root.get_texture().get_image()
 			if image == null or image.is_empty() or image.save_jpg(output.path_join("frames/frame-%06d.jpg" % frame_count), .97) != OK:
@@ -207,18 +224,38 @@ func _build_people() -> void:
 			slot["player"] = player
 			slot["raw"] = true
 		elif str(plan.family)=="battle_rigs":
-			var actor := SourceSoldier.new()
-			actor.exact_source = "res://"+path
-			actor.role = path.get_file().split("_")[0]
-			actor.detail = 0 if path.ends_with("_near.glb") else 1
+			var actor := BattleSources.create_rig(path)
+			if actor == null:
+				errors.append("Registered battle source has no production adapter: " + path)
+				continue
 			stage.add_child(actor)
 			actor.set_process(false)
+			if actor._body == null or actor._body.scene_file_path != "res://" + path:
+				errors.append("Battle presentation loaded a different model: " + path)
 			slot["actor"] = actor
 			slot["raw"] = false
 			slot["soldier"] = true
 			slot["paths"] = paths
 			slot["index"] = index
 			slot["last_clip"] = ""
+		elif CoreSources.uses_core(path):
+			var actor := CoreSources.instantiate(path)
+			if actor == null:
+				errors.append("Existing CharacterCore adapter rejected source: " + path)
+				continue
+			CoreSources.add_floor(stage)
+			actor.position.y = .05
+			stage.add_child(actor)
+			actor.set_physics_process(false)
+			var model := actor.get_node_or_null("RigRoot/OriginalRig") as Node3D
+			if not actor.is_character_ready() or model == null or model.scene_file_path != "res://"+path:
+				errors.append("Exact CharacterCore source did not bind: " + path)
+			slot["actor"] = actor
+			slot["raw"] = false
+			slot["core"] = true
+			slot["paths"] = paths
+			slot["index"] = index
+			needs_physics_frames = true
 		else:
 			var actor := SourcePerson.new()
 			actor.exact_source = "res://" + path
@@ -253,6 +290,10 @@ func _configure(actor: SourcePerson, path: String) -> void:
 		var appearance := stem.trim_prefix("frontier_")
 		appearance = appearance.substr(0, appearance.length() - 2)
 		actor.configure_resident("italia", 32, appearance, 0)
+	elif CoreSources.uses_owner(path):
+		actor.exact_source = ""
+		if not CoreSources.configure_owner(actor,path):
+			errors.append("Actual story owner rejected registered source: " + path)
 	elif path.contains("meshy/characters/"):
 		var identity := stem.substr(0, stem.length() - 2)
 		actor.configure_resident("germania" if "germanic" in identity else "italia", 32,
@@ -296,6 +337,18 @@ func _build_segments() -> void:
 		_append("lod",3.2,"Produktiver Nah-Mittel-Wechsel")
 		_append("death",2.0,"Fallbewegung")
 		return
+	if needs_physics_frames:
+		_append("idle",2.0,"CharacterCore: Stand mit nativer Fußbindung")
+		_append("talk",2.0,"CharacterCore: gefilterte Gesprächsebene")
+		_append("march",3.0,"CharacterCore: körperliche Gehbewegung")
+		_append("run",2.0,"CharacterCore: Tempowechsel zum Lauf")
+		_append("stop",2.0,"CharacterCore: tatsächliches Abbremsen")
+		_append("work",2.0,"CharacterCore: gefilterte Arbeitsebene")
+		_append("block",1.5,"CharacterCore: gefilterte Abwehrhaltung")
+		_append("attack",2.0,"CharacterCore: gefilterter Angriff")
+		_append("hit",1.2,"CharacterCore: gefilterte Trefferreaktion")
+		_append("lod",3.2,"Gleichzeitiger Vergleich der vier ursprünglichen LODs")
+		return
 	_append("idle", 2.0, "Stand, Atmung und Blick")
 	_append("talk", 2.0, "Gespräch und Gewichtsverlagerung")
 	_append("march", 3.0, "Anlaufen und Gehen über sichtbares Bodengitter")
@@ -322,6 +375,10 @@ func _enter_segment(segment: Dictionary) -> void:
 	for slot: Dictionary in slots:
 		var actor: Variant = slot.actor
 		slot.lod_choice = -1
+		if bool(slot.get("core",false)):
+			if not CoreSources.command(actor,String(segment.action)):
+				errors.append("CharacterCore rejected actual command: " + String(segment.action))
+			continue
 		if bool(slot.get("soldier",false)):
 			continue
 		if bool(slot.raw):
@@ -351,7 +408,10 @@ func _tick_person(slot: Dictionary, segment: Dictionary, t: float, delta: float)
 	var desired := 1.45 if action in ["march", "lod"] else (3.8 if action == "run" else 0.0)
 	if action=="retreat": desired = 1.8
 	slot.speed = move_toward(float(slot.speed), desired, delta * 3.0)
-	if bool(slot.get("soldier",false)):
+	if bool(slot.get("core",false)):
+		if not actor.advance_external_tick(delta):
+			errors.append("CharacterCore lost its native runtime during " + action)
+	elif bool(slot.get("soldier",false)):
 		_tick_soldier(slot,action,t,delta)
 	elif bool(slot.raw):
 		var player: AnimationPlayer = slot.player
@@ -371,12 +431,14 @@ func _tick_person(slot: Dictionary, segment: Dictionary, t: float, delta: float)
 			var choice := (int(t / .8) + int(slot.index)) % paths.size()
 			if choice != int(slot.lod_choice):
 				slot.lod_choice = choice
-				actor.exact_source = "res://" + str(paths[choice])
+				actor.exact_source = "" if CoreSources.uses_owner(str(paths[choice])) else "res://" + str(paths[choice])
 				actor._reload(int(str(paths[choice]).get_basename().right(1)) if str(paths[choice]).get_basename().right(1).is_valid_int() else choice)
 				actor._check_lod = 100000.0
+				if actor.active_model_path != "res://" + str(paths[choice]):
+					errors.append("Production person LOD selection loaded a different source: " + str(paths[choice]))
 				_observe_resources(actor, str(paths[choice]))
 		actor._process(delta)
-	var target: Vector3 = actor.position + Vector3(0, .85 if bool(slot.raw) or bool(slot.get("soldier",false)) else -.05, 0)
+	var target: Vector3 = actor.position + Vector3(0, .85 if bool(slot.raw) or bool(slot.get("soldier",false)) or bool(slot.get("core",false)) else -.05, 0)
 	var camera: Camera3D = slot.camera
 	var angle := .5 if action != "lod" else .5 + .2 * sin(t * 2.0)
 	if bool(slot.raw) or bool(slot.get("soldier",false)):
@@ -386,7 +448,7 @@ func _tick_person(slot: Dictionary, segment: Dictionary, t: float, delta: float)
 
 
 func _tick_soldier(slot: Dictionary, action: String, t: float, delta: float) -> void:
-	var actor: SourceSoldier = slot.actor
+	var actor: Soldier = slot.actor
 	var clip := "march" if action=="lod" else action
 	if action=="stop": clip = "march" if float(slot.speed)>.06 else "idle"
 	var gait := Soldier.STRIDES.has(clip)
@@ -408,8 +470,8 @@ func _tick_soldier(slot: Dictionary, action: String, t: float, delta: float) -> 
 		var choice := (int(t/.8)+int(slot.index))%paths.size()
 		if choice!=int(slot.lod_choice):
 			slot.lod_choice = choice
-			actor.exact_source = "res://"+str(paths[choice])
-			actor.set_detail(0 if str(paths[choice]).ends_with("_near.glb") else 1)
+			if not BattleSources.switch_lod(actor, str(paths[choice])):
+				errors.append("Production battle LOD selection failed: " + str(paths[choice]))
 			_observe_resources(actor,str(paths[choice]))
 	actor.present(clip,float(slot.phase),delta)
 
@@ -594,6 +656,7 @@ func _finish() -> void:
 		"subjects_requested": plan.subjects, "observed_resources": observed_resources,
 		"requested_scenarios": plan.requested_scenarios, "rendered_segments": shown,
 		"fixture_kind": plan.kind,
+		"character_core_scope": "Existing core physics and native IK; action clips use its public filtered upper-body layer. LODs are compared simultaneously, not swapped at runtime. This API has no full-body fall command." if needs_physics_frames else "not_used",
 		"fixture_scope": "Production presentation and explicitly staged world paths; no domain, Android or naturalness approval is inferred",
 		"errors": errors}, "  ") + "\n")
 	file.close()

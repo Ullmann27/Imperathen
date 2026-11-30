@@ -1,5 +1,32 @@
 # Arbeitsauftrag für Agenten – IMPERATHEN
 
+## Verbindliche Plattformführung und Abnahme – 30.11.2026
+
+GitHub ist das führende Entwicklungsrepository; GitLab prüft den identischen Commit und sämtliche erforderlichen Eingänge in einer frischen zweiten Umgebung. Vor jeder Änderung [den verbindlichen Entwicklungsstandard](docs/engineering/GITHUB_GITLAB_STANDARD.md) und [den aktuellen Synchronisierungsnachweis](docs/44_integration/GITHUB_GITLAB_CONVERGENCE_20261130.md) lesen. Bestätigte GitLab-Reparaturen per nachvollziehbarem GitHub-PR zurückführen, danach denselben Stand auf beiden Plattformen prüfen. Keine getrennten Hauptentwicklungsstände, kein Force-Push, keine Löschung wertvoller Zweige, keine Überschreibung paralleler Arbeit, keine eigenmächtigen Rechte-/Tarifänderungen. Produktfehler, Infrastrukturprobleme und Berechtigungsfehler getrennt belegen. Quellmetadaten, ein erfolgreicher Bau oder alte Artefakte ersetzen keine vollständige Funktions-, Ressourcen-, Signatur- und Geräteabnahme. Kostenpflichtige Dienste benötigen eine gesonderte Freigabe. Bestehende Motion-/Asset-/Audio-/APK-Gates bleiben unverändert streng.
+
+## Verbindlicher GitHub-/GitLab-Qualitätsstandard – 30.11.2026
+
+Auf ausdrücklichen Auftrag von Heinz gilt ab jetzt für jede beauftragte Entwicklung der in [docs/DUAL_PLATFORM_RELEASE_STANDARD.md](docs/DUAL_PLATFORM_RELEASE_STANDARD.md) beschriebene Ablauf.
+
+- GitHub ist die führende Quelle. Bestätigte GitLab-Reparaturen werden nach GitHub zurückgeführt; GitLab ist eine zusätzliche unabhängige Prüf- und Buildumgebung.
+- Vor Integration alle relevanten Zweige, exakte Commits, Originalressourcen und Abhängigkeiten vergleichen und sichern. Keine bestehenden Repositories, Zweige, Assets oder Reparaturen ohne vollständigen Inhalts- und Abhängigkeitsnachweis löschen oder überschreiben. Kein Force-Push.
+- Den vollständigen gemeinsamen Quellstand zuerst auf GitHub prüfen, danach **denselben Git-Commit und denselben Tree** unverändert nach GitLab übertragen und dort mit frischem Checkout, neuem Import und denselben verbindlichen Prüffällen erneut prüfen. Gleicher Dateibaum bei verschiedenen Commit-IDs ist eine Inhaltsgleichheit, kein Nachweis identischer Commit-Provenienz.
+- Produktfehler, Unterschiede der Buildbedingungen, zusätzliche GitLab-Prüfbefunde und Infrastruktur-/Berechtigungsfehler getrennt dokumentieren. Fehlender Runner, fehlende Berechtigungen, übersprungene Gates oder Billingblockaden ergeben niemals eine Freigabe.
+- Jede Reparatur verändert den Kandidaten. Danach die betroffenen Nachweise erneuern und die vollständige finale Abnahme auf der gemeinsamen neuen Revision durchführen. Keine Testgrenze senken, kein fehlerhaftes Gate löschen.
+- Vor APK-Auslieferung Quellcommit, Ressourcen, eingebetteten nativen Pin/PCK, Versionsidentität, SHA-256 und tatsächliche Signatur prüfen. Alte APKs nicht umbenennen oder als neue Integration ausgeben.
+- Bestehende Spiel-, Daten-, Besitzer-, Signatur-, Kosten- und Main-Schutzregeln gelten weiter. Dieser Zusatz autorisiert keine Schlüsselausgabe, keinen Kontenwechsel, keine Installation und keinen Main-Merge.
+- Der Status der technischen Verankerung und der Status einer konkreten Produktabnahme sind verschieden. Ein gespeicherter Standard oder ein bestandener Vertragstest bedeutet keine bestandene Spiel-, PCK-, APK- oder Geräteprüfung.
+
+
+### Ausführbare Ergänzung des Quellvergleichs
+
+`tools/ci/source_identity.mjs` und [die technische Anleitung](docs/00_governance/DUAL_PLATFORM_SOURCE_IDENTITY.md)
+prüfen Commit, Tree und tatsächliche versionierte Dateibytes einschließlich LFS-Nutzdaten.
+Der kleine GitHub-Workflow führt diese Prüfung aus; `.gitlab/ci/source-standard.yml` ist der
+lokale Zusatz für die erhaltene GitLab-Rootkonfiguration. Die GitLab-Migration und deren
+bestehende Buildjobs werden nicht ersetzt. Diese Quellbelege ergänzen den gemeinsamen
+`game.dual-ci-provenance/v1`-Vertrag; sie sind selbst keine Produkt- oder Releasefreigabe.
+
 ## Asset-First-Produktionsstandard – 29.11.2026
 
 Für neue Assets gilt [die Produktionsbibel](docs/44_integration/ASSET_FIRST_PRODUCTION_BIBLE.md) mit [Render-Mastertemplate](docs/44_integration/ASSET_RENDER_MASTER_TEMPLATE.md) und [Charakter-Nachfolge](docs/44_integration/CHARACTER_LIVELINESS_NEXT.md). Vorhandene platzierte Gebäude, Runtime- und Save-Autoritäten bleiben erhalten. Die Standardwerte sind Prüfziele, keine ungetesteten Freigaben. Der [Asset-DEV_LOG](docs/44_integration/ASSET_FIRST_DEV_LOG.md) hält Nachweise und Blocker fest.

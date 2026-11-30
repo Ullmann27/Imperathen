@@ -2910,6 +2910,26 @@
 - `func build(region: Node3D) -> void`
 - `func set_quality(next: String) -> void`
 
+## prototype/scripts/world/village/authored_workplace_catalog.gd
+
+- `extends RefCounted`
+- `static func layout_translations(id: String) -> Dictionary`
+- `static func site(id: String) -> Dictionary`
+- `static func source_path(id: String) -> String`
+- `static func scene_path(id: String) -> String`
+- `static func collision_path(id: String) -> String`
+- `static func resident_site(id: String) -> String`
+- `static func world_point(item: Dictionary, local_point: Vector3) -> Vector3`
+- `static func reserved(point: Vector2, margin: float = 0.0) -> bool`
+- `static func road(point: Vector2, margin: float = 0.0) -> bool`
+
+## prototype/scripts/world/village/authored_workplaces.gd
+
+- `extends Node3D`
+- `func build() -> bool`
+- `func site_node(id: String) -> Node3D`
+- `func set_quality(profile: String) -> void`
+
 ## prototype/scripts/world/village/backdrop_hills.gd
 
 - `extends RefCounted`
@@ -3087,8 +3107,8 @@
 - `extends RefCounted`
 - `static func resident(id: String) -> Dictionary`
 - `static func house_footprint(home: Dictionary, margin := 0.0) -> Rect2`
-- `static func reserved(p: Vector2, margin := 0.0) -> bool`
-- `static func road(p: Vector2) -> bool`
+- `static func reserved(p: Vector2, margin: float = 0.0, include_workplaces: bool = true) -> bool`
+- `static func road(p: Vector2, include_workplaces: bool = true) -> bool`
 - `static func pose_at(item: Dictionary, seconds: float, index: int) -> Dictionary`
 
 ## prototype/scripts/world/village/village_local_navigation.gd
@@ -3100,6 +3120,7 @@
 ## prototype/scripts/world/village/village_population.gd
 
 - `extends Node3D`
+- `func request_restore() -> void`
 - `func sync_behavior(data: Dictionary) -> void`
 - `func behavior_observations() -> Dictionary`
 - `func show_origin(id: String, time: float, recruited_count: int) -> void`

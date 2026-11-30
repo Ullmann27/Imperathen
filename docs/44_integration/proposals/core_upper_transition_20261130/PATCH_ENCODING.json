@@ -1,0 +1,38 @@
+[
+  {
+    "original": "complete.patch",
+    "original_bytes": 29495,
+    "original_sha256": "b68537515165d9bbb16e34ed497292baac452c118b1fd43f5446520ccab995ed",
+    "stored_as": "complete.patch.gz",
+    "stored_sha256": "452da64d450853802f36dbd7829f6bab873f7fedbd926e5b83c452d66253a301",
+    "encoding": "gzip",
+    "byte_identical_roundtrip": true
+  },
+  {
+    "original": "observation.patch",
+    "original_bytes": 4877,
+    "original_sha256": "b6880b61aa82c9f6840123b92f280d643b455cac1293c9667587b0111f2ba8b0",
+    "stored_as": "observation.patch.gz",
+    "stored_sha256": "34e981fd6530e47e85f996b50a01e9c3274fd382de2a5cb1b60e1d81ed5d0c37",
+    "encoding": "gzip",
+    "byte_identical_roundtrip": true
+  },
+  {
+    "original": "production.patch",
+    "original_bytes": 5743,
+    "original_sha256": "39c3e4169db50dfcb31b63bee12404ddf9f625faf2feb988fc43db3a11b4af47",
+    "stored_as": "production.patch.gz",
+    "stored_sha256": "30eb9da3c55daa1037c8d1cd8bfe9eb6b6f965c963beb94fa4f847d8ccd8c6ec",
+    "encoding": "gzip",
+    "byte_identical_roundtrip": true
+  },
+  {
+    "original": "regression.patch",
+    "original_bytes": 18875,
+    "original_sha256": "c92a072235a15a80cc0c74079b4cba8908e47f22385410617f77024caf595f24",
+    "stored_as": "regression.patch.gz",
+    "stored_sha256": "5736ec7ffef01efa6b96d4d877024c637e4b6042d229c427b9337ddc63c6a44b",
+    "encoding": "gzip",
+    "byte_identical_roundtrip": true
+  }
+]
