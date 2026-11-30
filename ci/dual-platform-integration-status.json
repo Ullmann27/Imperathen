@@ -1,0 +1,21 @@
+{
+  "schema": "game.dual-ci-adoption/v1",
+  "repository": "Ullmann27/Imperathen",
+  "status": "publication-enforced-acceptance-blocked",
+  "source_of_record": "github",
+  "independent_provider": "gitlab",
+  "gitlab_projects": [
+    89577832
+  ],
+  "publication_entrypoints": [
+    "tools/publish_village_download.py"
+  ],
+  "blockers": [
+    "The recorded Godot 4.7.2 toolchain still requires an independently verified executable SHA256 before ci/dual-platform-policy.json can authorize release.",
+    "The current prototype build creates a new debug signing key per run; no stable accepted signer has been established for an update-safe dual-platform release.",
+    "Both complete provider proof archives for the same final integrated product commit have not been produced and verified."
+  ],
+  "completed_connections": [
+    "Separate workflow_dispatch completion for finished GitHub/GitLab runs, original archive binding and delegation to the existing constrained publisher."
+  ]
+}
