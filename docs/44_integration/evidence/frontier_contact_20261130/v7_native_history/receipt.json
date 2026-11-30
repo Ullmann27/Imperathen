@@ -1,0 +1,53 @@
+{
+  "scope": "Complete original nine-command producer/history wiring regression; no product or release acceptance",
+  "checks": 123,
+  "product_accepted": false,
+  "native_exit_code": 0,
+  "native_error_count": 0,
+  "native_error_lines": [],
+  "native_clean": true,
+  "execution_status": "passed_native_execution",
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v7_native_history.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 1483185,
+      "raw_sha256": "4ebb190f0e16ace7884db729131e5d97dcc589f87b248c7bc0715c1079982cf7",
+      "bytes": 259530,
+      "sha256": "edd52bf740c3b266f5517120c5b74fe1dccacbc35149a50c38acccccf828732c",
+      "git_blob_sha": "0c1c35c76c5e8ee4219a52a4eadc0efa958690b5",
+      "base64_length": 346040
+    },
+    {
+      "name": "v7_native_history.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 8263,
+      "raw_sha256": "6a26786be17ec0bf62d71619b79d886faa0be8b2206d0131e0496c479eed6782",
+      "bytes": 572,
+      "sha256": "fa3b408f6369af5d63c910881d963e1274c2e22261640e37c904e59e589ac56b",
+      "git_blob_sha": "73514a65d2f7abde1f30a685b6b12cddfd86ad80",
+      "base64_length": 764
+    },
+    {
+      "name": "v7_native_history.execution.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 91723,
+      "raw_sha256": "23e200bdd3d2c2de41a724bcaa8892ae0021c2e42d410473b0d2ae8d60f775f0",
+      "bytes": 34705,
+      "sha256": "356a249834a5582f6f829a091db23163e627f78328dfcb09328503e477068636",
+      "git_blob_sha": "295fd87f94cae6f3650f5eeb51388aba4c6de799",
+      "base64_length": 46276
+    },
+    {
+      "name": "v7_native_history.execution.start.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 45788,
+      "raw_sha256": "091a952e357fc5e3bc292168567b73b9149df7aad50c7005039d5bb0e7fb4c60",
+      "bytes": 17411,
+      "sha256": "2b1cc9aca9261302a91fd7f8e259ad6442eee280a2c85ad800b7ded8037993d8",
+      "git_blob_sha": "870a523b8e772d1c8bcd50a6bca84b10a7b10ae9",
+      "base64_length": 23216
+    }
+  ]
+}
