@@ -1,0 +1,254 @@
+# DIAGNOSTIC BRANCH ONLY: no product checkout, installation, build or acceptance.
+# The Azure route is documented for Ubuntu 24.04 by Microsoft:
+# https://learn.microsoft.com/en-us/azure/virtual-machines/linux/create-upload-ubuntu
+# Its availability from this GitLab runner is deliberately not presumed.
+workflow:
+  rules:
+    - if: '$CI_PROJECT_ID == "89577832" && $CI_COMMIT_BRANCH == "fix/nullstand-gitlab-apt-network-probe-20261130" && ($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api")'
+      when: always
+    - when: never
+
+stages: [diagnose]
+
+apt-network-probe:
+  stage: diagnose
+  image: ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+  tags: [saas-linux-small-amd64]
+  needs: []
+  dependencies: []
+  before_script: []
+  after_script: []
+  timeout: 12 minutes
+  retry: 0
+  interruptible: true
+  resource_group: imperathen-apt-network-probe
+  variables:
+    GIT_STRATEGY: none
+    GIT_CHECKOUT: "false"
+    GIT_SUBMODULE_STRATEGY: none
+    GIT_LFS_SKIP_SMUDGE: "1"
+    LC_ALL: C
+  rules:
+    - when: manual
+      allow_failure: true
+  artifacts:
+    access: developer
+    when: always
+    expire_in: 30 days
+    name: 'imperathen-apt-network-$CI_COMMIT_SHORT_SHA-$CI_PIPELINE_ID-$CI_JOB_ID'
+    paths:
+      - artifacts/apt-network-probe/
+  script:
+    - |
+      set -euo pipefail
+      export LC_ALL=C
+      umask 022
+      : "${CI_PROJECT_DIR:?Missing actual GitLab working directory}"
+      export IMPERATHEN_APT_ARTIFACTS="$CI_PROJECT_DIR/artifacts/apt-network-probe"
+      if [[ -e "$IMPERATHEN_APT_ARTIFACTS" ]]; then
+        printf 'Refusing pre-existing diagnostic evidence directory\n' >&2
+        exit 1
+      fi
+      mkdir -p "$IMPERATHEN_APT_ARTIFACTS"
+      trap 'probe_rc=$?; printf "exit_code\t%s\nfinished_utc\t%s\nproduct_execution\tfalse\nrelease_approved\tfalse\n" "$probe_rc" "$(date -u +%FT%TZ)" > "$IMPERATHEN_APT_ARTIFACTS/completion.tsv"' EXIT
+      [[ "${CI_PROJECT_ID:-}" == 89577832 ]]
+      [[ "${CI_COMMIT_SHA:-}" =~ ^[0-9a-f]{40}$ ]]
+      [[ "${CI_JOB_ID:-}" =~ ^[1-9][0-9]*$ ]]
+      [[ "${CI_PIPELINE_ID:-}" =~ ^[1-9][0-9]*$ ]]
+      [[ "${CI_COMMIT_BRANCH:-}" == fix/nullstand-gitlab-apt-network-probe-20261130 ]]
+      printf 'schema\timperathen.apt-network-probe/v1\nstarted_utc\t%s\ncontroller_commit\t%s\nproject_id\t%s\npipeline_id\t%s\njob_id\t%s\nconfigured_image\t%s\nobserved_job_image\t%s\nproduct_checkout\tfalse\nproduct_execution\tfalse\npackage_installation\tfalse\nrelease_approved\tfalse\n' \
+        "$(date -u +%FT%TZ)" "$CI_COMMIT_SHA" "$CI_PROJECT_ID" "$CI_PIPELINE_ID" "$CI_JOB_ID" \
+        'ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b' \
+        "${CI_JOB_IMAGE:-unavailable}" > "$IMPERATHEN_APT_ARTIFACTS/context.tsv"
+      for command_name in apt-get apt-cache dpkg dpkg-deb dpkg-query sha256sum stat timeout awk sort wc mktemp find xargs chmod chown cp cmp; do
+        command -v "$command_name" > /dev/null
+      done
+      cp /etc/os-release "$IMPERATHEN_APT_ARTIFACTS/os-release.txt"
+      [[ "$(awk -F= '$1 == "ID" {gsub(/"/, "", $2); print $2}' /etc/os-release)" == ubuntu ]]
+      [[ "$(awk -F= '$1 == "VERSION_ID" {gsub(/"/, "", $2); print $2}' /etc/os-release)" == 24.04 ]]
+      [[ "$(dpkg --print-architecture)" == amd64 ]]
+      apt-get --version > "$IMPERATHEN_APT_ARTIFACTS/apt-version.txt"
+      dpkg-query -W -f='${Package}\t${Version}\n' apt ubuntu-keyring > "$IMPERATHEN_APT_ARTIFACTS/base-packages.tsv"
+      export IMPERATHEN_APT_KEYRING=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+      [[ -f "$IMPERATHEN_APT_KEYRING" && -s "$IMPERATHEN_APT_KEYRING" ]]
+      sha256sum "$IMPERATHEN_APT_KEYRING" > "$IMPERATHEN_APT_ARTIFACTS/keyring-before.sha256"
+      find /etc/apt -maxdepth 2 -type f \( -name '*.list' -o -name '*.sources' \) -print0 \
+        | sort -z | xargs -0 -r sha256sum > "$IMPERATHEN_APT_ARTIFACTS/system-sources-before.sha256"
+      if [[ -s /etc/ssl/certs/ca-certificates.crt ]]; then
+        sha256sum /etc/ssl/certs/ca-certificates.crt > "$IMPERATHEN_APT_ARTIFACTS/existing-ca-bundle.sha256"
+      else
+        printf 'No existing system CA bundle observed; no HTTPS route attempted.\n' > "$IMPERATHEN_APT_ARTIFACTS/existing-ca-bundle.txt"
+      fi
+      export IMPERATHEN_APT_WORK_ROOT
+      IMPERATHEN_APT_WORK_ROOT="$(mktemp -d /tmp/imperathen-apt-network.XXXXXXXX)"
+      chmod 0755 "$IMPERATHEN_APT_WORK_ROOT"
+
+      # The parent bounds this entire function to 300 seconds in a fresh Bash.
+      # APT and dpkg-deb are real system tools; no package is ever installed.
+      probe_route() {
+        set -euo pipefail
+        local route="$1" archive_uri security_uri
+        case "$route" in
+          original)
+            archive_uri=http://archive.ubuntu.com/ubuntu/
+            security_uri=http://security.ubuntu.com/ubuntu/
+            ;;
+          azure)
+            archive_uri=http://azure.archive.ubuntu.com/ubuntu/
+            security_uri=http://azure.archive.ubuntu.com/ubuntu/
+            ;;
+          *) printf 'Unexpected diagnostic route\n' >&2; return 2 ;;
+        esac
+        local work="$IMPERATHEN_APT_WORK_ROOT/$route"
+        local evidence="$IMPERATHEN_APT_ARTIFACTS/$route"
+        [[ ! -e "$work" ]]
+        mkdir -p "$work/lists/partial" "$work/empty-sourceparts" "$work/cache/archives/partial" "$work/downloads" "$evidence"
+        # Only our fresh temporary directories change owner. Preserve APT's
+        # ordinary unprivileged download sandbox instead of disabling it.
+        chown _apt "$work/lists/partial" "$work/cache/archives/partial" "$work/downloads"
+        printf 'setup\n' > "$evidence/phase.txt"
+        sha256sum --check "$IMPERATHEN_APT_ARTIFACTS/keyring-before.sha256" > "$evidence/keyring-before-check.txt"
+        printf 'Types: deb\nURIs: %s\nSuites: noble noble-updates noble-backports\nComponents: main restricted universe multiverse\nArchitectures: amd64\nSigned-By: %s\n\nTypes: deb\nURIs: %s\nSuites: noble-security\nComponents: main restricted universe multiverse\nArchitectures: amd64\nSigned-By: %s\n' \
+          "$archive_uri" "$IMPERATHEN_APT_KEYRING" "$security_uri" "$IMPERATHEN_APT_KEYRING" > "$evidence/ubuntu.sources"
+        local -a apt_options=(
+          -o "Dir::Etc::sourcelist=$evidence/ubuntu.sources"
+          -o "Dir::Etc::sourceparts=$work/empty-sourceparts"
+          -o "Dir::State::lists=$work/lists"
+          -o "Dir::Cache::archives=$work/cache/archives"
+          -o "Dir::Cache::pkgcache=$work/cache/pkgcache.bin"
+          -o "Dir::Cache::srcpkgcache=$work/cache/srcpkgcache.bin"
+          -o Acquire::Retries=1
+          -o Acquire::http::Timeout=20
+          -o Acquire::https::Timeout=20
+          -o Acquire::http::AllowRedirect=false
+          -o Acquire::https::AllowRedirect=false
+          -o APT::Get::AllowUnauthenticated=false
+          -o Acquire::AllowInsecureRepositories=false
+          -o Acquire::AllowDowngradeToInsecureRepositories=false
+          -o Acquire::Check-Date=true
+          -o Acquire::Check-Valid-Until=true
+          -o Acquire::https::Verify-Peer=true
+          -o Acquire::https::Verify-Host=true
+        )
+        printf '%s\n' "${apt_options[@]}" > "$evidence/apt-options.txt"
+        printf 'signed_update\n' > "$evidence/phase.txt"
+        timeout --signal=TERM --kill-after=5s 180s \
+          apt-get "${apt_options[@]}" --error-on=any update -q > "$evidence/apt-update.log" 2>&1
+        local suite
+        for suite in noble noble-updates noble-backports noble-security; do
+          local -a releases=("$work/lists/"*"_dists_${suite}_InRelease")
+          [[ ${#releases[@]} -eq 1 && -s "${releases[0]}" ]]
+          cp "${releases[0]}" "$evidence/$suite-InRelease"
+          sha256sum "$evidence/$suite-InRelease" >> "$evidence/authenticated-inrelease.sha256"
+          awk '/^(Origin|Label|Suite|Codename|Date|Valid-Until):/ {print}' "${releases[0]}" > "$evidence/$suite-release-fields.txt"
+        done
+        find "$work/lists" -maxdepth 1 -type f ! -name lock -print0 \
+          | sort -z | xargs -0 -r sha256sum > "$evidence/authenticated-index-files.sha256"
+        printf 'authenticated_package_metadata\n' > "$evidence/phase.txt"
+        # Exact versions from QA job 18487963845's Ign:113/114/115 records.
+        # Ign is a download-attempt observation, not a final package failure.
+        local -a packages=(libraw1394-11 libavc1394-0 libunibreak5)
+        local -a versions=(2.1.2-2build3 0.5.4-5build3 5.1-2build1)
+        local -a requests=()
+        local index package version
+        for index in 0 1 2; do
+          package="${packages[$index]}"
+          version="${versions[$index]}"
+          requests+=("$package:amd64=$version")
+          apt-cache "${apt_options[@]}" policy "$package:amd64" > "$evidence/$package-policy.txt"
+          apt-cache "${apt_options[@]}" show "$package:amd64=$version" > "$work/$package-metadata.txt"
+          awk -v requested_package="$package" -v requested_version="$version" '
+            BEGIN {RS=""; FS="\n"; OFS="\t"}
+            {
+              p=v=a=s=h=f=""
+              for (i=1; i<=NF; i++) {
+                if ($i ~ /^Package: /) p=substr($i,10)
+                if ($i ~ /^Version: /) v=substr($i,10)
+                if ($i ~ /^Architecture: /) a=substr($i,15)
+                if ($i ~ /^Size: /) s=substr($i,7)
+                if ($i ~ /^SHA256: /) h=substr($i,9)
+                if ($i ~ /^Filename: /) f=substr($i,11)
+              }
+              if (p==requested_package && v==requested_version && a=="amd64" && f!="")
+                print p,v,a,s,h,f
+            }
+          ' "$work/$package-metadata.txt" | sort -u > "$evidence/$package-authenticated-metadata.tsv"
+          [[ "$(wc -l < "$evidence/$package-authenticated-metadata.tsv")" -eq 1 ]]
+          local mp mv ma expected_bytes expected_sha filename
+          IFS=$'\t' read -r mp mv ma expected_bytes expected_sha filename < "$evidence/$package-authenticated-metadata.tsv"
+          [[ "$mp" == "$package" && "$mv" == "$version" && "$ma" == amd64 ]]
+          [[ "$expected_bytes" =~ ^[1-9][0-9]*$ && "$expected_sha" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$filename" == pool/* && "$filename" != *..* && "$filename" != *$'\t'* ]]
+        done
+        printf 'package_download\n' > "$evidence/phase.txt"
+        (
+          cd "$work/downloads"
+          timeout --signal=TERM --kill-after=5s 90s \
+            apt-get "${apt_options[@]}" download "${requests[@]}" > "$evidence/apt-download.log" 2>&1
+        )
+        printf 'package_byte_verification\n' > "$evidence/phase.txt"
+        local -a downloaded=("$work/downloads/"*.deb)
+        [[ ${#downloaded[@]} -eq 3 ]]
+        printf 'package\tversion\tarchitecture\texpected_bytes\tactual_bytes\texpected_sha256\tactual_sha256\tindex_filename\n' > "$evidence/package-proof.tsv"
+        for index in 0 1 2; do
+          package="${packages[$index]}"
+          version="${versions[$index]}"
+          local mp mv ma expected_bytes expected_sha filename actual_bytes actual_sha unused
+          IFS=$'\t' read -r mp mv ma expected_bytes expected_sha filename < "$evidence/$package-authenticated-metadata.tsv"
+          local deb="$work/downloads/${package}_${version}_amd64.deb"
+          [[ -f "$deb" && ! -L "$deb" ]]
+          actual_bytes="$(stat -c %s "$deb")"
+          read -r actual_sha unused < <(sha256sum "$deb")
+          [[ "$actual_bytes" == "$expected_bytes" && "$actual_sha" == "$expected_sha" ]]
+          [[ "$(dpkg-deb -f "$deb" Package)" == "$package" ]]
+          [[ "$(dpkg-deb -f "$deb" Version)" == "$version" ]]
+          [[ "$(dpkg-deb -f "$deb" Architecture)" == amd64 ]]
+          printf '%s\t%s\tamd64\t%s\t%s\t%s\t%s\t%s\n' "$package" "$version" \
+            "$expected_bytes" "$actual_bytes" "$expected_sha" "$actual_sha" "$filename" >> "$evidence/package-proof.tsv"
+        done
+        printf 'keyring_immutability\n' > "$evidence/phase.txt"
+        sha256sum --check "$IMPERATHEN_APT_ARTIFACTS/keyring-before.sha256" > "$evidence/keyring-after-check.txt"
+        printf 'verified\n' > "$evidence/phase.txt"
+      }
+      export -f probe_route
+      declare -f probe_route | sha256sum > "$IMPERATHEN_APT_ARTIFACTS/executed-route-function.sha256"
+      printf 'route\texit_code\tphase\tverified\n' > "$IMPERATHEN_APT_ARTIFACTS/routes.tsv"
+      failed_routes=0
+      verified_routes=0
+      for route in original azure; do
+        mkdir -p "$IMPERATHEN_APT_ARTIFACTS/$route"
+        printf 'not_started\n' > "$IMPERATHEN_APT_ARTIFACTS/$route/phase.txt"
+        if timeout --signal=TERM --kill-after=5s 300s bash -c 'probe_route "$1"' apt-network-probe "$route" \
+          > "$IMPERATHEN_APT_ARTIFACTS/$route/route.log" 2>&1; then
+          route_rc=0
+        else
+          route_rc=$?
+        fi
+        phase="$(cat "$IMPERATHEN_APT_ARTIFACTS/$route/phase.txt")"
+        if [[ "$route_rc" -eq 0 && "$phase" == verified ]]; then
+          verified_routes=$((verified_routes + 1))
+          printf '%s\t0\tverified\ttrue\n' "$route" >> "$IMPERATHEN_APT_ARTIFACTS/routes.tsv"
+          printf 'APT_ROUTE_VERIFIED %s; signed fresh indices and all three exact package bytes\n' "$route"
+          printf 'APT_ROUTE_BYTE_PROOF_BEGIN %s\n' "$route"
+          cat "$IMPERATHEN_APT_ARTIFACTS/keyring-before.sha256" \
+            "$IMPERATHEN_APT_ARTIFACTS/$route/authenticated-inrelease.sha256" \
+            "$IMPERATHEN_APT_ARTIFACTS/$route/package-proof.tsv"
+          printf 'APT_ROUTE_BYTE_PROOF_END %s\n' "$route"
+        else
+          failed_routes=$((failed_routes + 1))
+          printf '%s\t%s\t%s\tfalse\n' "$route" "$route_rc" "$phase" >> "$IMPERATHEN_APT_ARTIFACTS/routes.tsv"
+          printf 'APT_ROUTE_FAILED %s exit=%s phase=%s\n' "$route" "$route_rc" "$phase" >&2
+        fi
+      done
+      sha256sum --check "$IMPERATHEN_APT_ARTIFACTS/keyring-before.sha256" > "$IMPERATHEN_APT_ARTIFACTS/keyring-after-check.txt"
+      find /etc/apt -maxdepth 2 -type f \( -name '*.list' -o -name '*.sources' \) -print0 \
+        | sort -z | xargs -0 -r sha256sum > "$IMPERATHEN_APT_ARTIFACTS/system-sources-after.sha256"
+      cmp "$IMPERATHEN_APT_ARTIFACTS/system-sources-before.sha256" "$IMPERATHEN_APT_ARTIFACTS/system-sources-after.sha256"
+      if [[ "$verified_routes" -eq 2 ]]; then
+        cmp "$IMPERATHEN_APT_ARTIFACTS/original/package-proof.tsv" "$IMPERATHEN_APT_ARTIFACTS/azure/package-proof.tsv"
+      fi
+      printf 'verified_routes\t%s\nfailed_routes\t%s\noriginal_keyring_unchanged\ttrue\nsystem_source_files_unchanged\ttrue\nproduct_execution\tfalse\nrelease_approved\tfalse\n' \
+        "$verified_routes" "$failed_routes" > "$IMPERATHEN_APT_ARTIFACTS/summary.tsv"
+      # Keep every failed route a failure, including signature/metadata failures.
+      # A verified alternate remains explicitly visible even if the control fails.
+      [[ "$failed_routes" -eq 0 ]]
