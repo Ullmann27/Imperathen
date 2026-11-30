@@ -28,7 +28,7 @@ FAILURE = re.compile(r"SCRIPT ERROR:|Parse Error:|^ERROR:|^USER ERROR:", re.MULT
 
 def run_check(engine, name, arguments, marker, environment, report):
     started = time.monotonic()
-    timeout = {"import": 600, "vegetation_safe": 360, "motion_measurement": 2400, "formation_agents": 600, "formation_levels": 600}.get(name, 120)
+    timeout = {"import": 600, "vegetation_safe": 360, "motion_measurement": 2400, "formation_agents": 600, "formation_levels": 600, "character_phase1": 420, "character_phase2": 420, "world_workshop_entry": 240, "world_expansion": 240, "waystation_workshop_assets": 240, "waystation_journey": 240}.get(name, 120)
     try:
         result = subprocess.run([engine, "--headless", "--path", str(PROJECT), *arguments],
                                 cwd=ROOT, env=environment, text=True, encoding="utf-8",
@@ -143,6 +143,10 @@ def main():
             ("village_collision", ["--fixed-fps", "60", "--script", "res://tests/village_collision_test.gd"], "VILLAGE_COLLISION_PASS"),
             ("village_backdrop", ["--fixed-fps", "60", "--script", "res://tests/village_backdrop_test.gd"], "VILLAGE_BACKDROP_PASS"),
             ("house_interiors", ["--fixed-fps", "60", "--script", "res://tests/house_interiors_test.gd"], "HOUSE_INTERIORS_PASS"),
+            ("operation_prima_art", ["--fixed-fps", "60", "--script", "res://tests/operation_prima_art_test.gd"], "OPERATION_PRIMA_ART_PASS"),
+            ("genesis_mission_event_batch", ["--script", "res://tests/genesis_mission_event_batch_test.gd"], "GENESIS_MISSION_BATCH_PASS"),
+            ("character_phase1", ["--fixed-fps", "60", "--script", "res://tests/character_core_phase1_test.gd"], "CHARACTER_PHASE1_PASS"),
+            ("character_phase2", ["--fixed-fps", "60", "--script", "res://tests/character_equipment_phase2_test.gd"], "CHARACTER_PHASE2_PASS"),
             ("frontier_integration", ["--fixed-fps", "60", "--script", "res://tests/frontier_integration_test.gd"], "FRONTIER_INTEGRATION_PASS"),
             ("village_experience", ["--fixed-fps", "60", "--script", "res://tests/village_experience_test.gd"], "VILLAGE_EXPERIENCE_PASS"),
             ("village_panels", ["--fixed-fps", "60", "--script", "res://tests/village_panel_test.gd"], "VILLAGE_PANEL_PASS"),
@@ -150,6 +154,8 @@ def main():
             ("opening_story", ["--script", "res://tests/opening_story_test.gd"], "OPENING_STORY_PASS"),
             ("combat_sfx", ["--fixed-fps", "60", "--script", "res://tests/combat_sfx_test.gd"], "COMBAT_SFX_PASS"),
             ("opening_voice", ["--fixed-fps", "60", "--script", "res://tests/opening_voice_test.gd"], "OPENING_VOICE_PASS"),
+            ("live_npc_voice", ["--fixed-fps", "60", "--script", "res://tests/live_npc_voice_test.gd"], "LIVE_NPC_VOICE_PASS"),
+            ("mission_result_voice", ["--fixed-fps", "60", "--script", "res://tests/mission_result_voice_test.gd"], "MISSION_RESULT_VOICE_PASS"),
             ("dialogue_lipsync", ["--fixed-fps", "60", "--script", "res://tests/dialogue_lipsync_test.gd"], "DIALOGUE_LIPSYNC_PASS"),
             ("i00_stage", ["--script", "res://tests/i00_stage_test.gd"], "I00_STAGE_PASS"),
             ("campaign_bible", ["--script", "res://tests/campaign_bible_test.gd"], "CAMPAIGN_BIBLE_TEST"),
@@ -159,6 +165,7 @@ def main():
             ("i03_slice", ["--script", "res://tests/i03_slice_test.gd"], "I03_SLICE_PASS"),
             ("i03_flow", ["--fixed-fps", "60", "--script", "res://tests/i03_flow_test.gd"], "I03_FLOW_PASS"),
             ("i04_slice", ["--script", "res://tests/i04_slice_test.gd"], "I04_SLICE_PASS"),
+            ("i04_flow", ["--fixed-fps", "60", "--script", "res://tests/i04_flow_test.gd"], "I04_FLOW_PASS"),
             ("mission_bridge_data", ["--script", "res://tests/mission_bridge_data_test.gd"], "MISSION_BRIDGE_DATA_PASS"),
             ("companion_navigation", ["--fixed-fps", "60", "--script", "res://tests/companion_navigation_test.gd"], "COMPANION_NAVIGATION_PASS"),
             ("companion_turn_motion", ["--fixed-fps", "60", "--script", "res://tests/companion_turn_motion_test.gd"], "COMPANION_TURN_MOTION_PASS"),
@@ -171,6 +178,8 @@ def main():
             ("opening_flow", ["--fixed-fps", "60", "--script", "res://tests/opening_flow_test.gd"], "OPENING_FLOW_PASS"),
             ("ui", ["--fixed-fps", "60", "--script", "res://scripts/ui/ui_smoke.gd"], "UI_SMOKE_PASS"),
             ("roman_menu", ["--fixed-fps", "60", "--script", "res://tests/roman_menu_test.gd"], "ROMAN_MENU_PASS"),
+            ("world_workshop_entry", ["--fixed-fps", "60", "--script", "res://tests/world_workshop_entry_test.gd"], "WORLD_WORKSHOP_ENTRY_PASS"),
+            ("world_expansion", ["--fixed-fps", "60", "--script", "res://tests/world_expansion_environment_test.gd"], "WORLD_EXPANSION_TESTS"),
             ("roman_hud", ["--fixed-fps", "60", "--script", "res://tests/roman_hud_test.gd"], "ROMAN_HUD_PASS"),
             ("camera_collision", ["--fixed-fps", "60", "--script", "res://tests/camera_collision_test.gd"], "CAMERA_COLLISION_PASS"),
             ("runtime_display_lifecycle", ["--fixed-fps", "60", "--script", "res://tests/runtime_display_lifecycle_test.gd"], "RUNTIME_DISPLAY_LIFECYCLE_PASS"),
@@ -206,6 +215,7 @@ def main():
             ("cc0_runtime_gestures", ["--fixed-fps", "60", "--script", "res://tests/cc0_runtime_gestures_test.gd"], "CC0_GESTURES_PASS"),
             ("village_static_art", ["--script", "res://tests/village_static_art_test.gd"], "checks, 0 failed"),
             ("hero_faces", ["--fixed-fps", "60", "--script", "res://tests/hero_face_test.gd"], "checks, 0 failed"),
+            ("facial_lifecycle", ["--fixed-fps", "60", "--script", "res://tests/facial_motion_lifecycle_test.gd"], "FACIAL_LOD_PASS"),
             ("hero_cloth_grounding", ["--fixed-fps", "60", "--script", "res://tests/hero_cloth_grounding_test.gd"], "checks; 0 failed"),
             ("village_scenery", ["--script", str(ROOT / "art/village/verify.gd")], "VILLAGE_SCENERY errors []"),
             ("village_look", ["--script", "res://tests/village_look_test.gd"], "VILLAGE_LOOK_PASS"),
@@ -232,6 +242,7 @@ def main():
             ("legio_objects", ["--fixed-fps", "60", "--script", "res://tests/legio_objects_test.gd"], "failures=0"),
             ("party_reconciliation", ["--fixed-fps", "60", "--script", "res://tests/party_reconciliation_test.gd"], "failures=0"),
             ("regional_freight", ["--fixed-fps", "60", "--script", "res://tests/regional_freight_test.gd"], "REGIONAL_FREIGHT"),
+            ("waystation_workshop_assets", ["--fixed-fps", "60", "--script", "res://tests/waystation_workshop_assets_test.gd"], "WAYSTATION_WORKSHOP_ASSETS_PASS"),
             ("legio_art", ["--fixed-fps", "60", "--script", "res://tests/legio_art_test.gd"], "failures=0"),
             ("city_watch", ["--fixed-fps", "60", "--script", "res://tests/city_watch_test.gd"], "\"failures\":[]"),
             ("waystation_journey", ["--fixed-fps", "60", "--script", "res://tests/waystation_journey_test.gd"], "CAMPAIGN_MARKET_VISIT_PASS"),
@@ -258,6 +269,12 @@ def main():
             checks.insert(-1, ("youth_mocap", ["--fixed-fps", "60", "--script",
                                              "res://tests/youth_mocap_test.gd"], "YOUTH_MOCAP_RUNTIME_PASS"))
         if args.only:
+            # Explicit additional playable-snapshot checks. The complete
+            # production suite retains its independent release workflow gates.
+            checks.extend([
+                ("qa_city_routes", ["--fixed-fps","60","--script","res://tests/roman_city_routes_test.gd"], "ROMAN_CITY_ROUTES_PASS"),
+                ("qa_real_walk", ["--fixed-fps","60","--script","res://tests/roman_city_real_walk_test.gd"], "ROMAN_CITY_REAL_WALK_PASS"),
+            ])
             unknown = set(args.only) - {entry[0] for entry in checks}
             if unknown:
                 parser.error("Unknown check groups: " + ", ".join(sorted(unknown)))

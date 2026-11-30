@@ -28,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
+from ground_youth_fall import ground_final_youth
 ORIGINAL_MANIFEST = ROOT / "docs/28_city_sandbox/original-youth-runtime.json"
 
 
@@ -58,17 +59,22 @@ def main() -> int:
         subprocess.run([sys.executable, str(HERE / "build_youth_civil_outfit.py"), "--input", str(args.source),
                         "--output", str(src), "--report", str(build_report)], check=True)
         subprocess.run([sys.executable, str(HERE / "retarget_accad_youth.py"), "--archive", str(args.accad_archive),
-                        "--input", str(src), "--output", str(retargeted), "--report", str(motion_report)], check=True)
+                        "--input", str(src), "--output", str(retargeted), "--report", str(motion_report), "--defer-death-grounding"], check=True)
         arms_report = work / "youth-civil-arms.json"
         subprocess.run([sys.executable, str(HERE / "clear_youth_civil_arms.py"), "--input", str(retargeted),
                         "--output", str(mocap), "--report", str(arms_report)], check=True)
         characters = args.prototype / "assets/characters"
         installed = []
+        final_motion = json.loads(motion_report.read_text(encoding="utf-8"))
         for level in range(4):
             target = characters / f"hero_meshy_italia_civil_{level}.glb"
-            shutil.copyfile(mocap / f"hero_meshy_italia_{level}.glb", target)
+            source = mocap / f"hero_meshy_italia_{level}.glb"
+            final_motion["lods"][level]["death_grounding"] = ground_final_youth(source)
+            shutil.copyfile(source, target)
+            final_motion["lods"][level]["installed_sha256"] = digest(target)
             installed.append({"path": str(target.relative_to(ROOT)) if target.is_relative_to(ROOT) else str(target),
                               "sha256": digest(target), "bytes": target.stat().st_size})
+        motion_report.write_text(json.dumps(final_motion, indent=2) + "\n", encoding="utf-8")
         shutil.copyfile(motion_report, args.prototype / "assets/animations/accad_youth_civil_motion.json")
         report = json.loads(build_report.read_text(encoding="utf-8"))
         report["installed"] = installed

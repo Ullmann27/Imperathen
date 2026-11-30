@@ -23,6 +23,7 @@ import tempfile
 from datetime import datetime, timezone
 
 from motion_quality_gate import require_export, digest as gate_digest
+from android_test_snapshot_evidence import require_test_snapshot
 from android_signing_identity import (SigningIdentityError, expected_certificate,
                                       verify_signing_identity)
 
@@ -295,6 +296,11 @@ def configure_copy(project: Path, toolchain: dict, renderer: str = "compatibilit
         # app can coexist with an existing signed installation.
         config.set(options, "package/unique_name", json.dumps(QA_PACKAGE))
         config.set(options, "package/name", json.dumps("IMPERATHEN QA"))
+        # Godot also discovers regression scripts nested under scripts/.
+        preset = toolchain["preset_section"]
+        filters = json.loads(config.get(preset, "exclude_filter")).split(",")
+        if "scripts/tests/*" not in filters:
+            config.set(preset, "exclude_filter", json.dumps(",".join([*filters, "scripts/tests/*"])))
     config.set(options, "custom_template/debug", json.dumps(str(Path(toolchain["template_dir"]) / "android_debug.apk")))
     release = Path(toolchain["template_dir"]) / "android_release.apk"
     if release.is_file():
@@ -323,8 +329,15 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
     if Path(toolchain["project"]).resolve() != (REPOSITORY / "prototype").resolve():
         raise BuildError("Motion Quality Gate requires the verified repository project; alternate project export refused.")
     evidence = args.motion_evidence.expanduser().resolve()
-    proof = require_export(REPOSITORY, evidence)
-    proof_hash = gate_digest(evidence / "motion-gate.json")
+    test_snapshot = getattr(args, "test_snapshot", False)
+    if test_snapshot and (not getattr(args, "qa_package", False)
+                          or toolchain.get("expected_signer_sha256")
+                          or environment.get("IMPERATHEN_EXPECTED_SIGNER_SHA256")):
+        raise BuildError("A functional test snapshot requires the isolated QA package and no production signer pin.")
+    proof_reader = require_test_snapshot if test_snapshot else require_export
+    proof_file = evidence / ("validation_report.json" if test_snapshot else "motion-gate.json")
+    proof = proof_reader(REPOSITORY, evidence)
+    proof_hash = gate_digest(proof_file)
     verify_build_source(toolchain, proof, environment, args.renderer)
     package_id = QA_PACKAGE if getattr(args, "qa_package", False) else PACKAGE
     output_name = f"IMPERATHEN-{args.abi}-qa-debug.apk" if getattr(args, "qa_package", False) else f"IMPERATHEN-{args.abi}-debug.apk"
@@ -333,8 +346,26 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         raise BuildError("Die Ausgabedatei muss die Endung .apk besitzen.")
     if inside(output, Path(toolchain["project"])):
         raise BuildError("Die APK-Ausgabe muss außerhalb des importierten Godot-Projekts liegen.")
+    authored_input = getattr(args, "authored_dialogue", None)
+    authored_bytes = None
+    authored_sha256 = None
+    if authored_input is not None:
+        authored_input = authored_input.expanduser().resolve()
+        if not authored_input.is_file() or not 0 < authored_input.stat().st_size <= 16 * 1024**2:
+            raise BuildError("The exact runtime dialogue export is missing or exceeds its bounded size.")
+        authored_bytes = authored_input.read_bytes()
+        authored_sha256 = hashlib.sha256(authored_bytes).hexdigest()
+        authored_document = json.loads(authored_bytes)
+        if (not isinstance(authored_document, dict)
+                or not isinstance(authored_document.get("lines"), list) or not authored_document["lines"]):
+            raise BuildError("The exact runtime dialogue export has no authored lines.")
     with tempfile.TemporaryDirectory(prefix="imperathen-android-build-") as temporary_name:
         temporary = Path(temporary_name)
+        dialogue_arguments: list[str] = []
+        if authored_bytes is not None:
+            authored_copy = temporary / "authored-dialogue.json"
+            authored_copy.write_bytes(authored_bytes)
+            dialogue_arguments = ["--authored-dialogue", str(authored_copy)]
         project = temporary / "project"
         shutil.copytree(toolchain["project"], project,
                         ignore=shutil.ignore_patterns(".godot", ".git", "android", "*.tmp", "*.bak"))
@@ -360,13 +391,19 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
              "--sdk-root", toolchain["sdk_root"], "--source-root", toolchain["project"], "--expected-package", package_id,
              "--expected-abi", args.abi, "--report", str(verification),
              "--aapt", str(build_tools / "aapt"), "--apksigner", str(build_tools / "apksigner"),
-             "--zipalign", str(build_tools / "zipalign")],
+             "--zipalign", str(build_tools / "zipalign"), *dialogue_arguments],
             environment, "APK, Signatur, Manifest und ABI prüfen", timeout=args.timeout)
         if not verification.is_file():
             raise BuildError("Der APK-Prüfläufer hat keinen Prüfbericht erzeugt.")
         report = json.loads(verification.read_text(encoding="utf-8"))
         if report.get("overall_status") != "pass":
             raise BuildError("Der APK-Prüfbericht meldet keinen vollständigen statischen Erfolg.")
+        if authored_sha256 is not None:
+            coverage = [check for check in report.get("checks", [])
+                        if check.get("id") == "authored_dialogue_coverage"]
+            if (len(coverage) != 1 or coverage[0].get("status") != "pass"
+                    or coverage[0].get("evidence", {}).get("authored_export_sha256") != authored_sha256):
+                raise BuildError("The APK report does not prove coverage of the exact runtime dialogue export.")
         checksum = file_sha256(apk)
         if report.get("apk", {}).get("sha256") != checksum:
             raise BuildError("Prüfbericht und tatsächlich erzeugte APK besitzen unterschiedliche Prüfsummen.")
@@ -379,8 +416,11 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         if signing_identity["apk_sha256"] != checksum:
             raise BuildError("Signaturidentität und statischer Prüfbericht beschreiben verschiedene APK-Bytes.")
         # A failed build never promotes an old or unverified APK as a new result.
-        if require_export(REPOSITORY, evidence) != proof or gate_digest(evidence / "motion-gate.json") != proof_hash:
-            raise BuildError("Movement evidence changed during export.")
+        if proof_reader(REPOSITORY, evidence) != proof or gate_digest(proof_file) != proof_hash:
+            raise BuildError("Build acceptance evidence changed during export.")
+        if authored_input is not None and (not authored_input.is_file()
+                                          or file_sha256(authored_input) != authored_sha256):
+            raise BuildError("The exact runtime dialogue export changed during APK export.")
         verify_build_source(toolchain, proof, environment, args.renderer)
         atomic_copy(apk, output)
         atomic_copy(verification, output.with_suffix(".validation.json"))
@@ -389,12 +429,18 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         atomic_copy(sha_file, output.with_suffix(".apk.sha256"))
         build_report = {key: value for key, value in toolchain.items()
                         if key not in {"preset_section", "validator"}}
+        build_report["authored_dialogue_sha256"] = authored_sha256
         build_report["package"] = package_id
         build_report["update_compatible_with_installed_imperathen"] = (
             False if getattr(args, "qa_package", False) else "requires_actual_signer_match_and_device_install")
-        build_report.update({"motion_gate_sha256": proof_hash, "motion_source_fingerprint": proof["source_fingerprint"],
+        build_report.update({"motion_gate_sha256": None if test_snapshot else proof_hash,
+                             "test_snapshot_evidence_sha256": proof_hash if test_snapshot else None,
+                             "release_approved": False if test_snapshot else "motion_gate_passed_device_qa_pending",
+                             "motion_source_fingerprint": proof["source_fingerprint"],
                              "source_commit": proof["source_commit"],
-                             "requested_renderer": args.renderer, "status": "verified_debug_apk", "created_utc": datetime.now(timezone.utc).isoformat(),
+                             "requested_renderer": args.renderer,
+                             "status": "verified_test_snapshot_apk" if test_snapshot else "verified_debug_apk",
+                             "created_utc": datetime.now(timezone.utc).isoformat(),
                              "apk": output.name, "apk_sha256": checksum, "apk_size_bytes": output.stat().st_size,
                              "signing": "externally_supplied_debug_key", "device_test": "not_run_by_build_tool",
                              "signing_identity": signing_identity,
@@ -402,7 +448,7 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         manifest = temporary / "build.json"
         manifest.write_text(json.dumps(build_report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         atomic_copy(manifest, output.with_suffix(".build.json"))
-    print(f"ANDROID_BUILD_PASS {output}", flush=True)
+    print(f"{'ANDROID_TEST_SNAPSHOT_PASS' if test_snapshot else 'ANDROID_BUILD_PASS'} {output}", flush=True)
     print(f"SHA256 {checksum}", flush=True)
     return output
 
@@ -419,11 +465,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--expected-signer-sha256", help="Public expected certificate SHA-256; otherwise IMPERATHEN_EXPECTED_SIGNER_SHA256. A mismatch blocks APK promotion.")
     parser.add_argument("--qa-package", action="store_true",
                         help="Export only to at.heinz.imperathen.qa, a separate install that never replaces the original package.")
+    parser.add_argument("--test-snapshot", action="store_true",
+                        help="Explicit functional QA-only snapshot; requires --qa-package and exact passed core engine logs. No release approval.")
     parser.add_argument("--abi", choices=ABIS, default="arm64-v8a")
     parser.add_argument("--renderer", choices=("compatibility", "mobile"), default="compatibility")
     parser.add_argument("--output", type=Path, help="Destination .apk; previous file remains untouched on export failure")
     parser.add_argument("--motion-evidence", type=Path, default=REPOSITORY / "artifacts/engine-checks",
                         help="Source-bound passed motion gate, measurement and engine evidence; required for export")
+    parser.add_argument("--authored-dialogue", type=Path,
+                        help="Exact dialogue export from the tested runtime; verifies complete APK voice identities before promotion")
     parser.add_argument("--check", action="store_true", help="Check local prerequisites without exporting")
     parser.add_argument("--timeout", type=int, default=300, help="Per-tool timeout in seconds")
     return parser.parse_args()

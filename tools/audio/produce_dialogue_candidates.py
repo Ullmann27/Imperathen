@@ -21,6 +21,28 @@ TOOLS = ROOT / "tools/audio"
 ALIASES = {"chronik": "narrator", "wachmann": "severus"}
 MAX_WER = 0.12
 
+# Exact authored words; only delivery punctuation changes. The repeated
+# Whisper failures are concentrated at the compound boundary Körbe/Kohle
+# and the profession Holzfäller. Do not normalize these errors away.
+SEXTUS_LINE = "Dann nimm dieses Wachstäfelchen. Fabius ist der Holzfäller. Sag ihm, ich brauche bis zum Markttag zwei Körbe Kohle."
+SEXTUS_PROSODY = [
+    "Dann nimm dieses Wachstäfelchen! Fabius ist der Holzfäller! Sag ihm, ich brauche bis zum Markttag zwei Körbe, Kohle.",
+    "Dann nimm dieses Wachstäfelchen. Fabius ist der Holzfäller! Sag ihm: ich brauche bis zum Markttag zwei Körbe ... Kohle.",
+    "Dann nimm dieses Wachstäfelchen! Fabius ist der Holzfäller. Sag ihm, ich brauche bis zum Markttag zwei Körbe; Kohle.",
+    "Dann nimm dieses Wachstäfelchen. Fabius ist der Holzfäller. Sag ihm: ich brauche bis zum Markttag zwei Körbe Kohle!",
+]
+
+def prosody_words(text):
+    return re.findall(r"[a-zäöü0-9']+", text.lower().replace("ß", "ss"))
+
+def exact_sextus_variants(line):
+    if (line["line_id"] != "I04_A_REACT_MESSAGE" or line["speaker_id"] != "sextus"
+            or prosody_words(line["text"]) != prosody_words(SEXTUS_LINE)):
+        return []
+    if any(prosody_words(value) != prosody_words(line["text"]) for value in SEXTUS_PROSODY):
+        raise ValueError("Sextus prosody changed an authored word")
+    return list(SEXTUS_PROSODY)
+
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -82,6 +104,26 @@ def verify(row, field, checksum, directory):
     return path
 
 
+def select_reference(manifest, speaker_id, line_id=None, expected_sha256=None):
+    """Reuse an eligible shipped voice; an explicit pin must never fall back."""
+    if (line_id is None) != (expected_sha256 is None):
+        raise ValueError("Reference line ID and SHA-256 must be supplied together")
+    if expected_sha256 is not None and not re.fullmatch(r"[0-9a-f]{64}", expected_sha256):
+        raise ValueError("Invalid reference SHA-256")
+    candidates = [row for row in manifest["lines"] if row["speaker_id"] == speaker_id
+                  and row.get("model", "").startswith("Qwen/")
+                  and 3 <= row.get("duration_s", 0) <= 20
+                  and row.get("asr_wer", 1) <= MAX_WER and row.get("asr_text")]
+    if line_id is not None:
+        matching = [row for row in manifest["lines"] if row["line_id"] == line_id]
+        if len(matching) != 1 or matching[0] not in candidates:
+            raise ValueError("Pinned reference is missing, ambiguous or ineligible: " + line_id)
+        if matching[0].get("sha256") != expected_sha256:
+            raise ValueError("Pinned reference checksum differs: " + line_id)
+        return matching[0]
+    return min(candidates, key=lambda row: (row["asr_wer"], abs(row["duration_s"] - 9))) if candidates else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--speaker", required=True)
@@ -90,15 +132,23 @@ def main():
     ap.add_argument("--work", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--attempts", type=int, default=8)
+    ap.add_argument("--segmented", action="store_true")
+    ap.add_argument("--seed-offset", type=int, default=0)
+    ap.add_argument("--line-id", help="Only retry this exact authored identity")
+    ap.add_argument("--reference-line-id", help="Reuse only this existing accepted synthetic recording")
+    ap.add_argument("--reference-sha256", help="Require the exact reference Ogg SHA-256; use with --reference-line-id")
     a = ap.parse_args()
     if not 1 <= a.attempts <= 32:
         ap.error("attempts must be 1–32")
+    if not 0 <= a.seed_offset <= 1000000:
+        ap.error("seed-offset out of bounds")
     cast = load(TOOLS / "voice_cast.json")
     if a.speaker not in cast["speakers"]:
         ap.error("Speaker not present in the established synthetic cast")
     manifest = load(AUDIO / "manifest.json")
     if manifest.get("language") != "de":
         raise ValueError("German manifest required")
+    reference = select_reference(manifest, a.speaker, a.reference_line_id, a.reference_sha256)
     registry = load(AUDIO / "voice_registry.json")["speakers"]
     if a.speaker not in registry:
         raise ValueError("Registered fictional voice missing")
@@ -130,7 +180,7 @@ def main():
         if identity in seen:
             continue
         seen.add(identity)
-        if line["speaker_id"] != a.speaker:
+        if line["speaker_id"] != a.speaker or (a.line_id and line["line_id"] != a.line_id):
             continue
         key = (line["speaker_id"], line["text_key"])
         if key in existing:
@@ -152,7 +202,13 @@ def main():
             raise ValueError("Unsafe or duplicate line ID " + lid)
         used_ids.add(lid)
         line["line_id"] = lid
+        if a.segmented:
+            variants = exact_sextus_variants(line)
+            if variants:
+                line["synthesis_variants"] = variants
         wanted.append(line)
+    if a.line_id and not wanted and report["already_recorded"] != 1:
+        raise ValueError("Requested exact line not found or not valid")
     report["requested"] = wanted
     save(out / "report.json", report)
     if not wanted:
@@ -162,12 +218,8 @@ def main():
             raise SystemExit(1)
         return
 
-    candidates = [row for row in manifest["lines"] if row["speaker_id"] == a.speaker
-                  and row.get("model", "").startswith("Qwen/")
-                  and 3 <= row.get("duration_s", 0) <= 20
-                  and row.get("asr_wer", 1) <= MAX_WER and row.get("asr_text")]
-    if candidates:
-        row = min(candidates, key=lambda r: (r["asr_wer"], abs(r["duration_s"] - 9)))
+    if reference is not None:
+        row = reference
         src = verify(row, "file", "sha256", AUDIO)
         wav = work / "refs" / (a.speaker + ".wav")
         subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", str(src),
@@ -190,12 +242,15 @@ def main():
     save(work / "wanted.json", {"lines": wanted})
     save(out / "report.json", report)
 
-    subprocess.run([sys.executable, "-I", str(TOOLS / "generate_voices.py"), "--strict",
-                    "--continue-on-rejected", "--attempts", str(a.attempts), "--lines", str(work / "wanted.json"),
-                    "--cast", str(work / "cast.json"), "--work", str(work), "--out", str(stage), "--only", a.speaker],
-                   check=True)
+    command = [sys.executable, "-I", str(TOOLS / "generate_voices.py"), "--strict",
+               "--continue-on-rejected", "--attempts", str(a.attempts), "--seed-offset", str(a.seed_offset),
+               "--lines", str(work / "wanted.json"), "--cast", str(work / "cast.json"),
+               "--work", str(work), "--out", str(stage), "--only", a.speaker]
+    if a.segmented:
+        command.append("--segmented")
+    subprocess.run(command,check=True)
     refs = load(work / "refs.json")
-    if not candidates:
+    if reference is None:
         ref = refs[a.speaker]
         lo, hi = cast["speakers"][a.speaker]["f0_target"]
         f0 = ref.get("metrics", {}).get("f0_median_hz")
@@ -210,7 +265,8 @@ def main():
     meta = load(meta_path) if meta_path.exists() else {}
     fields = ("line_id", "kind", "speaker_id", "text", "text_key", "spoken_text", "file", "sha256",
               "visemes", "visemes_sha256", "duration_s", "model", "voice_design_model", "reference_seed",
-              "reference_audio_sha256", "reference_line_id", "seed", "post", "asr_wer", "asr_text", "lufs_integrated", "alignment")
+              "reference_audio_sha256", "reference_line_id", "seed", "post", "asr_wer", "asr_text", "lufs_integrated", "alignment",
+              "generation_mode", "generation_phrases", "segment_seeds")
     accepted = []
     for request in wanted:
         lid = request["line_id"]
@@ -243,6 +299,7 @@ def main():
             report["accepted"].append(lid)
         except (ValueError, KeyError, OSError) as exc:
             report["rejected"].append({"line_id": lid, "reason": str(exc)})
+            print(f"GERMAN_CANDIDATE_REJECTION {lid}: {type(exc).__name__}: {exc}", flush=True)
     save(out / "manifest.fragment.json", {"language": "de", "lines": accepted})
     save(out / "report.json", report)
     print(f"GERMAN_CANDIDATE {a.speaker}: accepted={len(accepted)} requested={len(wanted)} rejected={len(report['rejected'])}")
