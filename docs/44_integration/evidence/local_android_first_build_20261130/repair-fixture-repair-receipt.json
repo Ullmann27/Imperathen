@@ -1,0 +1,59 @@
+{
+  "repository": "Ullmann27/Imperathen",
+  "original_failure_log": "/tmp/imperathen-local-release-9d91f9d/logs/03.log",
+  "baseline_test_sha256": "50dcda97199f29679cf5710a1e12ac1fa52dd7dadefd62afd0f7a79adbc1c749",
+  "builder_sha256": "213fae7bb7e5b8d4c4ac588f7795227c39c5800ce27b3fc66fb6f3e14ac5f3ed",
+  "preset_sha256": "2ae54b80b8305b4cb19af05a315ffb4b7cfa07f85fe0d931d097988f7a7d2e61",
+  "negative_version_tests_sha256": "2406cbcfeb601233fce813d9bed40c661ea37715e3d5d839b9c1e6ea9de32669",
+  "scope": "only synthetic dialogue builder fixture; production source untouched",
+  "changed_file": "tests/android_authored_dialogue_payload_test.py",
+  "changed_sha256": "600a192517d8c7315bd1437061e300819c1b154145a4525675c02e650fcb850e",
+  "patch_sha256": "e88fe08dfc95d53017fe5f2ccead5174ff66920869d66c2e57438b492341ea71",
+  "tests": [
+    {
+      "test_file": "android_authored_dialogue_payload_test.py",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "/tmp/imperathen-android-fixture-patch/tests/android_authored_dialogue_payload_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "/tmp/imperathen-android-fixture-patch/checks/android_authored_dialogue_payload_test.log",
+      "log_sha256": "948284bcae5f41fdca823bdd6d6dc29cd1bba0be6f504bed3a4ceecda662e988"
+    },
+    {
+      "test_file": "android_version_identity_test.py",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "/tmp/imperathen-android-fixture-patch/tests/android_version_identity_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "/tmp/imperathen-android-fixture-patch/checks/android_version_identity_test.log",
+      "log_sha256": "93e0d42dcfbf72064ba091b5754978fd66414df12618e2a00541933df77a98c1"
+    },
+    {
+      "test_file": "android_signing_identity_test.py",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "/tmp/imperathen-android-fixture-patch/tests/android_signing_identity_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "/tmp/imperathen-android-fixture-patch/checks/android_signing_identity_test.log",
+      "log_sha256": "e5ea186ae71d3d6b3a74d275bd407b212d33693270fd370078dff991d930fda8"
+    }
+  ],
+  "production_source_unchanged": true,
+  "original_version_negatives_unchanged": true,
+  "game_or_apk_acceptance": false
+}

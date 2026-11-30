@@ -139,3 +139,37 @@ Der GitHub-Lauf startete laut Check-Annotation wegen einer Kontosperre im
 Abrechnungsbereich nicht. Diese historischen Infrastrukturbelege ersetzen keinen
 neuen Bau dieses gemeinsamen Standes. Der nächste Schritt ist der tatsächliche
 quellgebundene Bau und die erneute native Spielprüfung.
+
+
+## Erster tatsächlicher Bauversuch und Fixture-Reparatur
+
+Der zusätzliche gemeinsame GitHub-Commit ist
+`9d91f9d20a87213b051153daf7221f4961c13789` mit Tree
+`0c75cba118cf7fa5adf5de91d97e13522a41ebed`, gesichert in Draft-PR #229.
+Commitobjekt, vollständiger Tree und alle fünf geordneten Eltern wurden über
+GitHub zurückgelesen. Ein eigener frischer vollständiger Checkout enthielt
+6.015 geprüfte Git-Einträge. Der vorhandene lokale Adapter führte am 30.11.2026
+von 09:48:51 bis 09:49:45 UTC das unveränderte `release/build`-Rezept aus.
+
+Quellenprüfung, Nullstand-Preflight und die exakt gepinnten Taberna-/Fabrica-
+Eingänge bestanden. Der nächste Schritt führte 298 Android-Tests aus und
+stoppte korrekt bei drei Fehlern. Die vorhandene Dialog-Promotionfixture enthielt
+weder Versionsfelder im simulierten Toolchain-Datensatz noch den dekodierten
+Manifestblock. Daher erreichte sie nach der neuen Versionskontrolle nicht mehr
+die beabsichtigten drei Dialogfehlerfälle. Es handelte sich nicht um einen
+nachgewiesenen Fehler einer realen APK-Version.
+
+Die enge Reparatur betrifft ausschließlich
+`tests/android_authored_dialogue_payload_test.py`: Sie bindet ihre synthetische
+Version an die tatsächlich benannte Android-Exportvorgabe und liefert dieselben
+Daten als dekodierten Manifestblock. `verify_version_identity`, Produktionscode,
+Signaturprüfung und sämtliche negativen Versionstests bleiben unverändert.
+Die drei ursprünglichen Fehler wurden vor der Korrektur reproduziert; danach
+bestanden 11 Dialog-, vier Versions- und 22 Signaturtests. Die Dialogsuite wurde
+auch nach Übernahme in die gemeinsame Integration erneut mit 11/11 bestätigt.
+
+Die unveränderten Fehlprotokolle, Source-/Toolchainbindung, tatsächliche Laufzeit
+und Reparaturbelege liegen unter `evidence/local_android_first_build_20261130/`.
+Der Ressourcenwächter musste nicht eingreifen; der Toolchain-Beleg war nach dem
+Versuch unverändert. Es wurde vor Engineprüfungen und APK-Export angehalten.
+Dieser Versuch ist daher kein APK-Build-Erfolg und keine Veröffentlichung.

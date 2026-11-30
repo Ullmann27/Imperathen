@@ -1,0 +1,58 @@
+test_authored_hash_mismatch_and_wrong_language_fail (__main__.AuthoredDialogueCoverageTest.test_authored_hash_mismatch_and_wrong_language_fail) ... ok
+test_builder_rejects_bad_dialogue_input_before_running_engine (__main__.AuthoredDialogueCoverageTest.test_builder_rejects_bad_dialogue_input_before_running_engine) ... ok
+test_catalogue_duplicates_are_not_accepted_as_coverage (__main__.AuthoredDialogueCoverageTest.test_catalogue_duplicates_are_not_accepted_as_coverage) ... ok
+test_consistently_missing_whole_recording_fails (__main__.AuthoredDialogueCoverageTest.test_consistently_missing_whole_recording_fails) ... ok
+test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk (__main__.AuthoredDialogueCoverageTest.test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk) ... 
+  test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk (__main__.AuthoredDialogueCoverageTest.test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk) (mode='mutate_source') ... FAIL
+  test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk (__main__.AuthoredDialogueCoverageTest.test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk) (mode='missing_coverage') ... FAIL
+  test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk (__main__.AuthoredDialogueCoverageTest.test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk) (mode='wrong_coverage_hash') ... FAIL
+test_different_subtitle_cannot_keep_an_old_text_hash (__main__.AuthoredDialogueCoverageTest.test_different_subtitle_cannot_keep_an_old_text_hash) ... ok
+test_exact_runtime_export_passes_and_records_input_digest (__main__.AuthoredDialogueCoverageTest.test_exact_runtime_export_passes_and_records_input_digest) ... ok
+test_missing_empty_and_malformed_expected_exports_fail_closed (__main__.AuthoredDialogueCoverageTest.test_missing_empty_and_malformed_expected_exports_fail_closed) ... ok
+test_runtime_aliases_can_share_the_same_exact_recording (__main__.AuthoredDialogueCoverageTest.test_runtime_aliases_can_share_the_same_exact_recording) ... ok
+test_same_words_spoken_by_wrong_person_fail (__main__.AuthoredDialogueCoverageTest.test_same_words_spoken_by_wrong_person_fail) ... ok
+test_uninspected_pck_is_incomplete (__main__.AuthoredDialogueCoverageTest.test_uninspected_pck_is_incomplete) ... ok
+
+======================================================================
+FAIL: test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk (__main__.AuthoredDialogueCoverageTest.test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk) (mode='mutate_source')
+----------------------------------------------------------------------
+authored_dialogue_android_builder.BuildError: Die tatsächliche APK-Version stimmt nicht mit dem geprüften Quellpreset überein.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/124f9c7fe0af/imperathen-local-build/tests/android_authored_dialogue_payload_test.py", line 177, in test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk
+    with self.assertRaisesRegex(BUILDER.BuildError, "runtime dialogue export"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "runtime dialogue export" does not match "Die tatsächliche APK-Version stimmt nicht mit dem geprüften Quellpreset überein."
+
+======================================================================
+FAIL: test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk (__main__.AuthoredDialogueCoverageTest.test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk) (mode='missing_coverage')
+----------------------------------------------------------------------
+authored_dialogue_android_builder.BuildError: Die tatsächliche APK-Version stimmt nicht mit dem geprüften Quellpreset überein.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/124f9c7fe0af/imperathen-local-build/tests/android_authored_dialogue_payload_test.py", line 177, in test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk
+    with self.assertRaisesRegex(BUILDER.BuildError, "runtime dialogue export"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "runtime dialogue export" does not match "Die tatsächliche APK-Version stimmt nicht mit dem geprüften Quellpreset überein."
+
+======================================================================
+FAIL: test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk (__main__.AuthoredDialogueCoverageTest.test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk) (mode='wrong_coverage_hash')
+----------------------------------------------------------------------
+authored_dialogue_android_builder.BuildError: Die tatsächliche APK-Version stimmt nicht mit dem geprüften Quellpreset überein.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/124f9c7fe0af/imperathen-local-build/tests/android_authored_dialogue_payload_test.py", line 177, in test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk
+    with self.assertRaisesRegex(BUILDER.BuildError, "runtime dialogue export"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "runtime dialogue export" does not match "Die tatsächliche APK-Version stimmt nicht mit dem geprüften Quellpreset überein."
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.010s
+
+FAILED (failures=3)
