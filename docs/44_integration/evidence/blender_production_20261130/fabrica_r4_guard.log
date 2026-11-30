@@ -1,0 +1,283 @@
+ERROR Draco mesh compression is not available because library could not be found at /usr/bin/4.3/python/lib/python3.13/site-packages/libextern_draco.so
+03:54:55 | INFO: Starting glTF 2.0 export
+03:54:55 | INFO: Extracting primitive: fabrica01_foundation_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_working_floor_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_threshold_aprons_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_front_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_front_socle_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_front_frames_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_front_gable_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_door_front_left_leaf_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_door_front_right_leaf_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_back_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_back_socle_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_back_frames_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_rear_gable_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_door_rear_leaf_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_left_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_left_socle_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_left_frames_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_right_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_right_socle_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_right_frames_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_wall_plates_and_ties_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_tiled_roof_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_roof_edges_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 3
+03:54:55 | INFO: Extracting primitive: fabrica01_roof_rafters_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_raised_smoke_vent_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_vent_caps_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_roof_boarding_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_vent_boarding_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_hearth_and_hood_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 6
+03:54:55 | INFO: Extracting primitive: fabrica01_hearth_charcoal_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_bellows_0_base_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_bellows_0_top_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_bellows_0_leather_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_bellows_1_base_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_bellows_1_top_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_bellows_1_leather_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_bellows_stand_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_bellows_tuyeres_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_anvil_block_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_anvil_stump_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_quench_trough_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_quench_water_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_coal_fragments_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_ash_fragments_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_workbench_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_tool_rack_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_stool_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_grindstone_crank_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_grindstone_frame_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_grindstone_wheel_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_workshop_jug_0_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_workshop_jug_1_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_workshop_jug_2_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_workshop_jug_3_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_folded_linen_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_nails_and_fittings_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_workpiece_0_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_workpiece_1_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_workpiece_2_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_store_shelves_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_bar_stock_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_iron_blooms_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_firewood_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_charcoal_bin_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_stored_charcoal_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_spare_leather_apron_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_offcut_tray_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_metal_offcuts_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_cross_peen_hammer_body_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_wooden_mallet_body_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_long_tongs_body_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_long_tongs_left_arm_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_long_tongs_right_arm_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_cold_chisel_body_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_round_punch_body_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_iron_file_body_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_hearth_poker_body_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_work_knife_body_Mesh
+03:54:55 | INFO: Primitives created: 2
+03:54:55 | INFO: Extracting primitive: fabrica01_lamp_bracket_0_Mesh
+03:54:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_oil_lamp_0_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_lamp_bracket_1_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Extracting primitive: fabrica01_oil_lamp_1_Mesh
+03:54:55 | INFO: Primitives created: 1
+03:54:55 | INFO: Finished glTF 2.0 export in 0.7550947666168213 s
+
+03:54:56 | INFO: Starting glTF 2.0 export
+03:54:56 | INFO: Extracting primitive: fabrica01_cross_peen_hammer_body_Mesh
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | INFO: Primitives created: 2
+03:54:56 | INFO: Finished glTF 2.0 export in 0.022141695022583008 s
+
+03:54:56 | INFO: Starting glTF 2.0 export
+03:54:56 | INFO: Extracting primitive: fabrica01_wooden_mallet_body_Mesh
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Finished glTF 2.0 export in 0.014484882354736328 s
+
+03:54:56 | INFO: Starting glTF 2.0 export
+03:54:56 | INFO: Extracting primitive: fabrica01_long_tongs_body_Mesh
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Extracting primitive: fabrica01_long_tongs_left_arm_Mesh
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Extracting primitive: fabrica01_long_tongs_right_arm_Mesh
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Finished glTF 2.0 export in 0.010079383850097656 s
+
+03:54:56 | INFO: Starting glTF 2.0 export
+03:54:56 | INFO: Extracting primitive: fabrica01_cold_chisel_body_Mesh
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Finished glTF 2.0 export in 0.007760047912597656 s
+
+03:54:56 | INFO: Starting glTF 2.0 export
+03:54:56 | INFO: Extracting primitive: fabrica01_round_punch_body_Mesh
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Finished glTF 2.0 export in 0.0075778961181640625 s
+
+03:54:56 | INFO: Starting glTF 2.0 export
+03:54:56 | INFO: Extracting primitive: fabrica01_iron_file_body_Mesh
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | INFO: Primitives created: 2
+03:54:56 | INFO: Finished glTF 2.0 export in 0.02081894874572754 s
+
+03:54:56 | INFO: Starting glTF 2.0 export
+03:54:56 | INFO: Extracting primitive: fabrica01_hearth_poker_body_Mesh
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | INFO: Primitives created: 2
+03:54:56 | INFO: Finished glTF 2.0 export in 0.02079629898071289 s
+
+03:54:56 | INFO: Starting glTF 2.0 export
+03:54:56 | INFO: Extracting primitive: fabrica01_work_knife_body_Mesh
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | INFO: Primitives created: 2
+03:54:56 | INFO: Finished glTF 2.0 export in 0.01974797248840332 s
+
+03:54:56 | INFO: Starting glTF 2.0 export
+03:54:56 | INFO: Extracting primitive: fabrica01_bellows_0_base_Mesh
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Extracting primitive: fabrica01_bellows_0_top_Mesh
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Extracting primitive: fabrica01_bellows_0_leather_Mesh
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Extracting primitive: fabrica01_bellows_1_base_Mesh
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Extracting primitive: fabrica01_bellows_1_top_Mesh
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Extracting primitive: fabrica01_bellows_1_leather_Mesh
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Extracting primitive: fabrica01_bellows_stand_Mesh
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Extracting primitive: fabrica01_bellows_tuyeres_Mesh
+03:54:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:54:56 | INFO: Primitives created: 1
+03:54:56 | INFO: Finished glTF 2.0 export in 0.045795440673828125 s
+Traceback (most recent call last):
+  File "/workspace/scratch/f3ac3c74816c/Imperathen/tools/art/valdora_fabrica01/refine_revision4.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/scratch/f3ac3c74816c/Imperathen/tools/art/valdora_fabrica01/refine_revision4.py", line 167, in main
+    raise AssertionError('Export altered source geometry or animation')
+AssertionError: Export altered source geometry or animation
+
+Error: script failed, file: 'Imperathen/tools/art/valdora_fabrica01/refine_revision4.py', exiting.
+
+Blender 4.3.2
+Read blend: "/workspace/scratch/f3ac3c74816c/work/original/fabrica_revision3/fabrica/valdora_fabrica_01.blend"
+
+Blender quit

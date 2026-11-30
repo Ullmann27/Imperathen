@@ -1,0 +1,37 @@
+{
+  "revision": 4,
+  "asset_sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31",
+  "blend_sha256": "b1156b1fe17147ba26350ecdffe5086971a3373ee16bf766ebd105aab8bb4590",
+  "technical": {
+    "authoring_checks": 29,
+    "blender_readback": true,
+    "godot_import_physics_checks": 558,
+    "godot_render_checks": 251,
+    "failures": 0
+  },
+  "visual_review": {
+    "inspected": [
+      "fabrica01_r4_three_quarter.png",
+      "fabrica01_r4_cutaway.png",
+      "fabrica01_r4_rear_cutaway.png",
+      "fabrica01_hot_work_detail.png",
+      "fabrica01_workbench_detail.png",
+      "godot_evidence/compatibility_interior_roof.png"
+    ],
+    "wood_revision": "Fine grain and wear visible; regular high-contrast procedural waves removed; rack and bench grain follow longitudinal members.",
+    "remaining": [
+      "floor and masonry repetition",
+      "schematic plaster cracks and clay/metal finish",
+      "dark interior stage lighting",
+      "historical reconstruction review",
+      "LOD and Android",
+      "gameplay placement"
+    ],
+    "overall_asset_visual_acceptance": "NOT_FINAL"
+  },
+  "android_device_test": false,
+  "apk_built": false,
+  "world_building_replaced": false,
+  "source_basis": "e5e1ae6b356655cd76c1e8cfd09aa74cb9b923eb",
+  "drive_folder": "https://drive.google.com/drive/folders/1zF5SVh2-spihKgTEIssEgaj8K7Qgyods"
+}

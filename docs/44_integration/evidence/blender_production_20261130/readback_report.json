@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "blender": "4.3.2",
+  "source_blend_geometry_markers_actions_match": true,
+  "all_used_images_packed": true,
+  "main_glb_reimported_meshes": 82,
+  "main_glb_triangles": 67267,
+  "main_bounds_max_error_m": 4.76837158203125e-07,
+  "individual_reimports": [
+    {
+      "file": "fabrica01_cold_chisel.glb",
+      "socket_and_handle_imported": true
+    },
+    {
+      "file": "fabrica01_cross_peen_hammer.glb",
+      "socket_and_handle_imported": true
+    },
+    {
+      "file": "fabrica01_double_bellows.glb",
+      "measured_morph_displacement_m": {
+        "fabrica01_bellows_0_leather": 0.25244269426043064,
+        "fabrica01_bellows_1_leather": 0.25244269426043064
+      },
+      "cycle_error_m": {
+        "fabrica01_bellows_0_leather": 0.0,
+        "fabrica01_bellows_1_leather": 0.0
+      }
+    },
+    {
+      "file": "fabrica01_hearth_poker.glb",
+      "socket_and_handle_imported": true
+    },
+    {
+      "file": "fabrica01_iron_file.glb",
+      "socket_and_handle_imported": true
+    },
+    {
+      "file": "fabrica01_long_tongs.glb",
+      "socket_and_handle_imported": true
+    },
+    {
+      "file": "fabrica01_round_punch.glb",
+      "socket_and_handle_imported": true
+    },
+    {
+      "file": "fabrica01_wooden_mallet.glb",
+      "socket_and_handle_imported": true
+    },
+    {
+      "file": "fabrica01_work_knife.glb",
+      "socket_and_handle_imported": true
+    }
+  ],
+  "asset_sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31",
+  "blend_sha256": "b1156b1fe17147ba26350ecdffe5086971a3373ee16bf766ebd105aab8bb4590"
+}

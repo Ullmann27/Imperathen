@@ -1,0 +1,895 @@
+ERROR Draco mesh compression is not available because library could not be found at /usr/bin/4.3/python/lib/python3.13/site-packages/libextern_draco.so
+03:55:44 | INFO: Starting glTF 2.0 export
+03:55:44 | INFO: Extracting primitive: fabrica01_foundation_Mesh
+03:55:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:44 | INFO: Primitives created: 1
+03:55:44 | INFO: Extracting primitive: fabrica01_working_floor_Mesh
+03:55:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_threshold_aprons_Mesh
+03:55:44 | INFO: Primitives created: 1
+03:55:44 | INFO: Extracting primitive: fabrica01_front_Mesh
+03:55:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:44 | INFO: Primitives created: 1
+03:55:44 | INFO: Extracting primitive: fabrica01_front_socle_Mesh
+03:55:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_front_frames_Mesh
+03:55:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_front_gable_Mesh
+03:55:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:44 | INFO: Primitives created: 1
+03:55:44 | INFO: Extracting primitive: fabrica01_door_front_left_leaf_Mesh
+03:55:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_door_front_right_leaf_Mesh
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_back_Mesh
+03:55:44 | INFO: Primitives created: 1
+03:55:44 | INFO: Extracting primitive: fabrica01_back_socle_Mesh
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_back_frames_Mesh
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_rear_gable_Mesh
+03:55:44 | INFO: Primitives created: 1
+03:55:44 | INFO: Extracting primitive: fabrica01_door_rear_leaf_Mesh
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_left_Mesh
+03:55:44 | INFO: Primitives created: 1
+03:55:44 | INFO: Extracting primitive: fabrica01_left_socle_Mesh
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_left_frames_Mesh
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_right_Mesh
+03:55:44 | INFO: Primitives created: 1
+03:55:44 | INFO: Extracting primitive: fabrica01_right_socle_Mesh
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_right_frames_Mesh
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_wall_plates_and_ties_Mesh
+03:55:44 | INFO: Primitives created: 1
+03:55:44 | INFO: Extracting primitive: fabrica01_tiled_roof_Mesh
+03:55:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_roof_edges_Mesh
+03:55:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:44 | INFO: Primitives created: 3
+03:55:44 | INFO: Extracting primitive: fabrica01_roof_rafters_Mesh
+03:55:44 | INFO: Primitives created: 1
+03:55:44 | INFO: Extracting primitive: fabrica01_raised_smoke_vent_Mesh
+03:55:44 | INFO: Primitives created: 2
+03:55:44 | INFO: Extracting primitive: fabrica01_vent_caps_Mesh
+03:55:44 | INFO: Primitives created: 1
+03:55:44 | INFO: Extracting primitive: fabrica01_roof_boarding_Mesh
+03:55:44 | INFO: Primitives created: 1
+03:55:44 | INFO: Extracting primitive: fabrica01_vent_boarding_Mesh
+03:55:44 | INFO: Primitives created: 1
+03:55:44 | INFO: Extracting primitive: fabrica01_hearth_and_hood_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 6
+03:55:45 | INFO: Extracting primitive: fabrica01_hearth_charcoal_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_0_base_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_0_top_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_0_leather_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_1_base_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_1_top_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_1_leather_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_stand_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_tuyeres_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_anvil_block_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_anvil_stump_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Extracting primitive: fabrica01_quench_trough_Mesh
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Extracting primitive: fabrica01_quench_water_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_coal_fragments_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_ash_fragments_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_workbench_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_tool_rack_Mesh
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Extracting primitive: fabrica01_stool_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_grindstone_crank_Mesh
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Extracting primitive: fabrica01_grindstone_frame_Mesh
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Extracting primitive: fabrica01_grindstone_wheel_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_workshop_jug_0_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_workshop_jug_1_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_workshop_jug_2_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_workshop_jug_3_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_folded_linen_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_nails_and_fittings_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_workpiece_0_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_workpiece_1_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_workpiece_2_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_store_shelves_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bar_stock_Mesh
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Extracting primitive: fabrica01_iron_blooms_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_firewood_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_charcoal_bin_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_stored_charcoal_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_spare_leather_apron_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_offcut_tray_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_metal_offcuts_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_cross_peen_hammer_body_Mesh
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Extracting primitive: fabrica01_wooden_mallet_body_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_long_tongs_body_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_long_tongs_left_arm_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_long_tongs_right_arm_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_cold_chisel_body_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_round_punch_body_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_iron_file_body_Mesh
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Extracting primitive: fabrica01_hearth_poker_body_Mesh
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Extracting primitive: fabrica01_work_knife_body_Mesh
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Extracting primitive: fabrica01_lamp_bracket_0_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_oil_lamp_0_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_lamp_bracket_1_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_oil_lamp_1_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Finished glTF 2.0 export in 0.7633707523345947 s
+
+03:55:45 | INFO: Starting glTF 2.0 export
+03:55:45 | INFO: Extracting primitive: fabrica01_cross_peen_hammer_body_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Finished glTF 2.0 export in 0.017714262008666992 s
+
+03:55:45 | INFO: Starting glTF 2.0 export
+03:55:45 | INFO: Extracting primitive: fabrica01_wooden_mallet_body_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Finished glTF 2.0 export in 0.012189865112304688 s
+
+03:55:45 | INFO: Starting glTF 2.0 export
+03:55:45 | INFO: Extracting primitive: fabrica01_long_tongs_body_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_long_tongs_left_arm_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_long_tongs_right_arm_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Finished glTF 2.0 export in 0.01044774055480957 s
+
+03:55:45 | INFO: Starting glTF 2.0 export
+03:55:45 | INFO: Extracting primitive: fabrica01_cold_chisel_body_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Finished glTF 2.0 export in 0.007873296737670898 s
+
+03:55:45 | INFO: Starting glTF 2.0 export
+03:55:45 | INFO: Extracting primitive: fabrica01_round_punch_body_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Finished glTF 2.0 export in 0.00763249397277832 s
+
+03:55:45 | INFO: Starting glTF 2.0 export
+03:55:45 | INFO: Extracting primitive: fabrica01_iron_file_body_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Finished glTF 2.0 export in 0.020572423934936523 s
+
+03:55:45 | INFO: Starting glTF 2.0 export
+03:55:45 | INFO: Extracting primitive: fabrica01_hearth_poker_body_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Finished glTF 2.0 export in 0.020001649856567383 s
+
+03:55:45 | INFO: Starting glTF 2.0 export
+03:55:45 | INFO: Extracting primitive: fabrica01_work_knife_body_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 2
+03:55:45 | INFO: Finished glTF 2.0 export in 0.02004384994506836 s
+
+03:55:45 | INFO: Starting glTF 2.0 export
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_0_base_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_0_top_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_0_leather_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_1_base_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_1_top_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_1_leather_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_stand_Mesh
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Extracting primitive: fabrica01_bellows_tuyeres_Mesh
+03:55:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:55:45 | INFO: Primitives created: 1
+03:55:45 | INFO: Finished glTF 2.0 export in 0.04669618606567383 s
+Blender 4.3.2
+Read blend: "/workspace/scratch/f3ac3c74816c/work/original/fabrica_revision3/fabrica/valdora_fabrica_01.blend"
+Fra:1 Mem:169.60M (Peak 169.60M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_foundation
+Fra:1 Mem:169.60M (Peak 169.60M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_front_socle
+Fra:1 Mem:169.61M (Peak 169.61M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_front_frames
+Fra:1 Mem:169.61M (Peak 169.61M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_front_gable
+Fra:1 Mem:171.66M (Peak 171.66M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_oil_lamp_1
+Fra:1 Mem:172.40M (Peak 172.40M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_door_front_left_leaf
+Fra:1 Mem:173.25M (Peak 173.25M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_door_front_right_leaf
+Fra:1 Mem:173.38M (Peak 173.38M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_back
+Fra:1 Mem:173.43M (Peak 173.45M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_back_socle
+Fra:1 Mem:173.61M (Peak 173.61M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_back_frames
+Fra:1 Mem:173.60M (Peak 173.61M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_lamp_bracket_1
+Fra:1 Mem:173.71M (Peak 173.71M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_rear_gable
+Fra:1 Mem:173.75M (Peak 173.75M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_oil_lamp_0
+Fra:1 Mem:173.98M (Peak 173.98M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_door_rear_leaf
+Fra:1 Mem:176.36M (Peak 176.38M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_lamp_bracket_0
+Fra:1 Mem:176.40M (Peak 176.40M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_work_knife_body
+Fra:1 Mem:176.45M (Peak 176.45M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_hearth_poker_body
+Fra:1 Mem:176.46M (Peak 176.46M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_iron_file_body
+Fra:1 Mem:176.49M (Peak 176.49M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_left
+Fra:1 Mem:176.50M (Peak 176.50M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_round_punch_body
+Fra:1 Mem:176.82M (Peak 176.82M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_cold_chisel_body
+Fra:1 Mem:176.93M (Peak 176.93M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_left_socle
+Fra:1 Mem:176.77M (Peak 176.93M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_long_tongs_body
+Fra:1 Mem:176.90M (Peak 176.93M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_left_frames
+Fra:1 Mem:176.73M (Peak 176.93M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_long_tongs_right_arm
+Fra:1 Mem:177.06M (Peak 177.06M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_long_tongs_left_arm
+Fra:1 Mem:176.78M (Peak 177.06M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_wooden_mallet_body
+Fra:1 Mem:176.83M (Peak 177.06M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_right
+Fra:1 Mem:177.55M (Peak 177.55M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_right_socle
+Fra:1 Mem:177.54M (Peak 177.55M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_cross_peen_hammer_body
+Fra:1 Mem:178.68M (Peak 178.68M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_metal_offcuts
+Fra:1 Mem:178.72M (Peak 178.72M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_right_frames
+Fra:1 Mem:179.10M (Peak 179.10M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_wall_plates_and_ties
+Fra:1 Mem:179.00M (Peak 179.10M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_offcut_tray
+Fra:1 Mem:179.13M (Peak 179.13M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_tiled_roof
+Fra:1 Mem:179.15M (Peak 179.15M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_spare_leather_apron
+Fra:1 Mem:179.15M (Peak 179.15M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_roof_edges
+Fra:1 Mem:179.15M (Peak 179.15M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_stored_charcoal
+Fra:1 Mem:179.41M (Peak 179.41M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_roof_rafters
+Fra:1 Mem:180.06M (Peak 180.06M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_charcoal_bin
+Fra:1 Mem:180.79M (Peak 180.79M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_raised_smoke_vent
+Fra:1 Mem:181.03M (Peak 181.03M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_vent_caps
+Fra:1 Mem:186.46M (Peak 186.71M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_roof_boarding
+Fra:1 Mem:186.48M (Peak 186.71M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_firewood
+Fra:1 Mem:188.25M (Peak 188.25M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_vent_boarding
+Fra:1 Mem:188.32M (Peak 188.32M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_iron_blooms
+Fra:1 Mem:188.78M (Peak 188.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bar_stock
+Fra:1 Mem:188.27M (Peak 188.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_store_shelves
+Fra:1 Mem:188.69M (Peak 188.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workpiece_2
+Fra:1 Mem:188.69M (Peak 188.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workpiece_1
+Fra:1 Mem:188.61M (Peak 188.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workpiece_0
+Fra:1 Mem:186.92M (Peak 188.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_nails_and_fittings
+Fra:1 Mem:187.18M (Peak 188.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_hearth_and_hood
+Fra:1 Mem:187.13M (Peak 188.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_folded_linen
+Fra:1 Mem:187.33M (Peak 188.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workshop_jug_3
+Fra:1 Mem:187.54M (Peak 188.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workshop_jug_2
+Fra:1 Mem:189.23M (Peak 189.23M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_hearth_charcoal
+Fra:1 Mem:189.16M (Peak 189.23M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workshop_jug_1
+Fra:1 Mem:190.49M (Peak 190.49M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workshop_jug_0
+Fra:1 Mem:189.22M (Peak 190.49M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_grindstone_crank
+Fra:1 Mem:189.31M (Peak 190.49M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_grindstone_wheel
+Fra:1 Mem:189.83M (Peak 190.49M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_stand
+Fra:1 Mem:190.08M (Peak 190.49M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_grindstone_frame
+Fra:1 Mem:190.64M (Peak 190.64M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_stool
+Fra:1 Mem:190.63M (Peak 190.64M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_0_base
+Fra:1 Mem:190.63M (Peak 190.64M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_tool_rack
+Fra:1 Mem:190.75M (Peak 190.75M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_0_top
+Fra:1 Mem:190.77M (Peak 190.77M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workbench
+Fra:1 Mem:190.86M (Peak 190.86M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_0_leather
+Fra:1 Mem:191.11M (Peak 191.11M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_1_base
+Fra:1 Mem:191.16M (Peak 191.16M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_1_top
+Fra:1 Mem:190.29M (Peak 191.16M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_1_leather
+Fra:1 Mem:190.29M (Peak 191.16M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_tuyeres
+Fra:1 Mem:190.25M (Peak 191.16M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_anvil_stump
+Fra:1 Mem:190.24M (Peak 191.16M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_anvil_block
+Fra:1 Mem:190.20M (Peak 191.16M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_quench_trough
+Fra:1 Mem:190.15M (Peak 191.16M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_ash_fragments
+Fra:1 Mem:190.24M (Peak 191.16M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_quench_water
+Fra:1 Mem:190.68M (Peak 191.16M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_coal_fragments
+Fra:1 Mem:185.79M (Peak 191.50M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Initializing
+Fra:1 Mem:185.45M (Peak 191.50M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_damp_albedo
+Fra:1 Mem:185.45M (Peak 191.50M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_damp_normal
+Fra:1 Mem:185.45M (Peak 191.50M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_damp_orm
+Fra:1 Mem:185.45M (Peak 191.50M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_mortar_orm
+Fra:1 Mem:185.45M (Peak 191.50M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_albedo
+Fra:1 Mem:205.47M (Peak 206.45M) | Time:00:00.04 | Mem:2.00M, Peak:2.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_normal
+Fra:1 Mem:210.47M (Peak 211.47M) | Time:00:00.04 | Mem:3.00M, Peak:3.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_bronze_albedo
+Fra:1 Mem:215.47M (Peak 216.47M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_linen_orm
+Fra:1 Mem:216.47M (Peak 217.47M) | Time:00:00.04 | Mem:5.00M, Peak:5.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_linen_normal
+Fra:1 Mem:217.47M (Peak 218.47M) | Time:00:00.04 | Mem:6.00M, Peak:6.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_linen_albedo
+Fra:1 Mem:218.47M (Peak 219.47M) | Time:00:00.04 | Mem:7.00M, Peak:7.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_R4_Wood_contact_albedo
+Fra:1 Mem:225.47M (Peak 226.47M) | Time:00:00.04 | Mem:8.00M, Peak:8.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_orm
+Fra:1 Mem:229.47M (Peak 233.47M) | Time:00:00.04 | Mem:12.00M, Peak:12.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_cool_ash_albedo
+Fra:1 Mem:230.47M (Peak 233.47M) | Time:00:00.04 | Mem:13.00M, Peak:13.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_albedo
+Fra:1 Mem:233.47M (Peak 233.47M) | Time:00:00.04 | Mem:14.00M, Peak:14.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_normal
+Fra:1 Mem:244.47M (Peak 245.47M) | Time:00:00.04 | Mem:15.00M, Peak:15.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_water_orm
+Fra:1 Mem:245.47M (Peak 246.47M) | Time:00:00.04 | Mem:16.00M, Peak:16.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_orm
+Fra:1 Mem:248.47M (Peak 248.47M) | Time:00:00.04 | Mem:17.00M, Peak:17.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_water_normal
+Fra:1 Mem:253.47M (Peak 254.47M) | Time:00:00.04 | Mem:18.00M, Peak:18.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_water_albedo
+Fra:1 Mem:254.47M (Peak 255.47M) | Time:00:00.04 | Mem:19.00M, Peak:19.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_endgrain_orm
+Fra:1 Mem:255.47M (Peak 256.47M) | Time:00:00.04 | Mem:20.00M, Peak:20.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_endgrain_normal
+Fra:1 Mem:256.47M (Peak 257.47M) | Time:00:00.04 | Mem:21.00M, Peak:21.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_endgrain_albedo
+Fra:1 Mem:257.47M (Peak 258.47M) | Time:00:00.05 | Mem:22.00M, Peak:22.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_leather_orm
+Fra:1 Mem:260.47M (Peak 260.47M) | Time:00:00.05 | Mem:23.00M, Peak:23.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_R4_Wood_albedo
+Fra:1 Mem:268.47M (Peak 272.47M) | Time:00:00.05 | Mem:27.00M, Peak:27.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_leather_normal
+Fra:1 Mem:272.47M (Peak 276.47M) | Time:00:00.05 | Mem:31.00M, Peak:31.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_leather_albedo
+Fra:1 Mem:276.47M (Peak 280.47M) | Time:00:00.05 | Mem:35.00M, Peak:35.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_coal_orm
+Fra:1 Mem:277.47M (Peak 280.47M) | Time:00:00.05 | Mem:36.00M, Peak:36.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_coal_normal
+Fra:1 Mem:278.47M (Peak 280.47M) | Time:00:00.05 | Mem:37.00M, Peak:37.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_coal_albedo
+Fra:1 Mem:279.47M (Peak 280.47M) | Time:00:00.05 | Mem:38.00M, Peak:38.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_clay_orm
+Fra:1 Mem:280.47M (Peak 281.47M) | Time:00:00.06 | Mem:39.00M, Peak:39.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_clay_normal
+Fra:1 Mem:281.47M (Peak 282.47M) | Time:00:00.06 | Mem:40.00M, Peak:40.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_clay_albedo
+Fra:1 Mem:279.47M (Peak 283.47M) | Time:00:00.06 | Mem:44.00M, Peak:44.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_R4_Wood_normal
+Fra:1 Mem:283.47M (Peak 287.47M) | Time:00:00.06 | Mem:48.00M, Peak:48.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_R4_Wood_orm
+Fra:1 Mem:282.47M (Peak 287.47M) | Time:00:00.06 | Mem:49.00M, Peak:49.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_tile_old_orm
+Fra:1 Mem:283.47M (Peak 287.47M) | Time:00:00.06 | Mem:53.00M, Peak:53.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_aged_albedo
+Fra:1 Mem:289.47M (Peak 290.47M) | Time:00:00.06 | Mem:54.00M, Peak:54.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_aged_normal
+Fra:1 Mem:290.47M (Peak 291.47M) | Time:00:00.06 | Mem:55.00M, Peak:55.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_aged_orm
+Fra:1 Mem:291.47M (Peak 292.47M) | Time:00:00.06 | Mem:56.00M, Peak:56.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_iron_albedo
+Fra:1 Mem:289.47M (Peak 293.47M) | Time:00:00.07 | Mem:60.00M, Peak:60.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_iron_normal
+Fra:1 Mem:290.47M (Peak 293.47M) | Time:00:00.07 | Mem:61.00M, Peak:61.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_iron_orm
+Fra:1 Mem:291.47M (Peak 293.47M) | Time:00:00.07 | Mem:62.00M, Peak:62.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_tile_albedo
+Fra:1 Mem:295.47M (Peak 299.47M) | Time:00:00.07 | Mem:66.00M, Peak:66.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_tile_normal
+Fra:1 Mem:302.47M (Peak 303.47M) | Time:00:00.07 | Mem:67.00M, Peak:67.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_tile_orm
+Fra:1 Mem:306.47M (Peak 310.47M) | Time:00:00.07 | Mem:71.00M, Peak:71.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_tile_old_albedo
+Fra:1 Mem:307.47M (Peak 310.47M) | Time:00:00.07 | Mem:72.00M, Peak:72.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_tile_old_normal
+Fra:1 Mem:278.35M (Peak 310.47M) | Time:00:00.09 | Mem:98.00M, Peak:98.00M | Fabrica01_Bellows_Pump, ViewLayer | Waiting for render to start
+Fra:1 Mem:278.35M (Peak 310.47M) | Time:00:00.09 | Mem:98.00M, Peak:98.00M | Fabrica01_Bellows_Pump, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:278.35M (Peak 310.47M) | Time:00:00.09 | Mem:98.00M, Peak:98.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene
+Fra:1 Mem:278.35M (Peak 310.47M) | Time:00:00.09 | Mem:98.00M, Peak:98.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Shaders
+Fra:1 Mem:278.45M (Peak 310.47M) | Time:00:00.09 | Mem:98.02M, Peak:98.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Procedurals
+Fra:1 Mem:278.45M (Peak 310.47M) | Time:00:00.09 | Mem:98.02M, Peak:98.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Background
+Fra:1 Mem:278.45M (Peak 310.47M) | Time:00:00.09 | Mem:98.02M, Peak:98.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Camera
+Fra:1 Mem:278.45M (Peak 310.47M) | Time:00:00.09 | Mem:98.02M, Peak:98.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:278.45M (Peak 310.47M) | Time:00:00.09 | Mem:98.02M, Peak:98.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Objects
+Fra:1 Mem:278.45M (Peak 310.47M) | Time:00:00.09 | Mem:98.02M, Peak:98.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:278.47M (Peak 310.47M) | Time:00:00.09 | Mem:98.04M, Peak:98.04M | Fabrica01_Bellows_Pump, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:278.47M (Peak 310.47M) | Time:00:00.09 | Mem:98.04M, Peak:98.04M | Fabrica01_Bellows_Pump, ViewLayer | Updating Particle Systems
+Fra:1 Mem:278.47M (Peak 310.47M) | Time:00:00.09 | Mem:98.04M, Peak:98.04M | Fabrica01_Bellows_Pump, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:278.47M (Peak 310.47M) | Time:00:00.09 | Mem:98.04M, Peak:98.04M | Fabrica01_Bellows_Pump, ViewLayer | Updating Meshes
+Fra:1 Mem:279.50M (Peak 310.47M) | Time:00:00.10 | Mem:98.04M, Peak:98.04M | Fabrica01_Bellows_Pump, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:286.65M (Peak 310.47M) | Time:00:00.11 | Mem:98.05M, Peak:98.05M | Fabrica01_Bellows_Pump, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:286.62M (Peak 310.47M) | Time:00:00.11 | Mem:105.16M, Peak:105.16M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:286.62M (Peak 310.47M) | Time:00:00.11 | Mem:105.16M, Peak:105.16M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:286.62M (Peak 310.47M) | Time:00:00.12 | Mem:107.22M, Peak:107.22M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:286.62M (Peak 310.47M) | Time:00:00.12 | Mem:109.45M, Peak:111.51M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:286.62M (Peak 310.47M) | Time:00:00.12 | Mem:109.45M, Peak:111.51M | Fabrica01_Bellows_Pump, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:109.45M, Peak:111.51M | Fabrica01_Bellows_Pump, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:114.68M, Peak:114.68M | Fabrica01_Bellows_Pump, ViewLayer | Updating Objects Flags
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:114.68M, Peak:114.68M | Fabrica01_Bellows_Pump, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:114.68M, Peak:114.68M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:114.68M, Peak:114.68M | Fabrica01_Bellows_Pump, ViewLayer | Updating Camera Volume
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:114.68M, Peak:114.68M | Fabrica01_Bellows_Pump, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:114.76M, Peak:114.76M | Fabrica01_Bellows_Pump, ViewLayer | Updating Lights
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:114.76M, Peak:114.76M | Fabrica01_Bellows_Pump, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:114.76M, Peak:114.76M | Fabrica01_Bellows_Pump, ViewLayer | Updating Integrator
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:114.76M, Peak:114.76M | Fabrica01_Bellows_Pump, ViewLayer | Updating Film
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:114.68M, Peak:114.76M | Fabrica01_Bellows_Pump, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:114.76M, Peak:114.76M | Fabrica01_Bellows_Pump, ViewLayer | Updating Baking
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:114.76M, Peak:114.76M | Fabrica01_Bellows_Pump, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:291.85M (Peak 310.47M) | Time:00:00.13 | Mem:114.76M, Peak:114.76M | Fabrica01_Bellows_Pump, ViewLayer | Sample 0/96
+Fra:1 Mem:357.80M (Peak 357.80M) | Time:00:00.53 | Remaining:00:38.63 | Mem:180.69M, Peak:180.69M | Fabrica01_Bellows_Pump, ViewLayer | Sample 1/96
+Fra:1 Mem:357.80M (Peak 357.80M) | Time:00:13.10 | Remaining:00:02.59 | Mem:180.69M, Peak:180.69M | Fabrica01_Bellows_Pump, ViewLayer | Sample 80/96
+Fra:1 Mem:387.10M (Peak 445.69M) | Time:00:14.32 | Mem:180.69M, Peak:180.69M | Fabrica01_Bellows_Pump, ViewLayer | Sample 96/96
+Fra:1 Mem:387.10M (Peak 445.69M) | Time:00:14.32 | Mem:180.69M, Peak:180.69M | Fabrica01_Bellows_Pump, ViewLayer | Finished
+Saved: '/workspace/scratch/f3ac3c74816c/work/deliverables/fabrica_revision4/taberna01_r4_three_quarter.png'
+Time: 00:14.53 (Saving: 00:00.20)
+
+Fra:1 Mem:171.76M (Peak 171.76M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_foundation
+Fra:1 Mem:171.76M (Peak 171.76M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_rear_gable
+Fra:1 Mem:171.99M (Peak 171.99M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_door_rear_leaf
+Fra:1 Mem:172.79M (Peak 172.79M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_left
+Fra:1 Mem:173.19M (Peak 173.19M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_left_socle
+Fra:1 Mem:173.35M (Peak 173.35M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_oil_lamp_1
+Fra:1 Mem:172.78M (Peak 173.35M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_left_frames
+Fra:1 Mem:176.06M (Peak 176.06M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_lamp_bracket_1
+Fra:1 Mem:175.56M (Peak 176.06M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_oil_lamp_0
+Fra:1 Mem:175.82M (Peak 176.06M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_right_socle
+Fra:1 Mem:175.62M (Peak 176.06M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_right_frames
+Fra:1 Mem:175.67M (Peak 176.06M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_wall_plates_and_ties
+Fra:1 Mem:176.78M (Peak 176.78M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_lamp_bracket_0
+Fra:1 Mem:176.80M (Peak 176.80M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_hearth_and_hood
+Fra:1 Mem:176.91M (Peak 176.91M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_work_knife_body
+Fra:1 Mem:177.07M (Peak 177.07M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_hearth_poker_body
+Fra:1 Mem:177.13M (Peak 177.13M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_hearth_charcoal
+Fra:1 Mem:177.13M (Peak 177.13M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_stand
+Fra:1 Mem:177.21M (Peak 177.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_0_base
+Fra:1 Mem:177.17M (Peak 177.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_iron_file_body
+Fra:1 Mem:177.23M (Peak 177.23M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_0_top
+Fra:1 Mem:177.32M (Peak 177.32M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_0_leather
+Fra:1 Mem:177.54M (Peak 177.54M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_1_base
+Fra:1 Mem:177.27M (Peak 177.54M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_1_top
+Fra:1 Mem:177.00M (Peak 177.54M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_1_leather
+Fra:1 Mem:177.36M (Peak 177.54M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_tuyeres
+Fra:1 Mem:177.36M (Peak 177.54M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_anvil_stump
+Fra:1 Mem:177.47M (Peak 177.54M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_anvil_block
+Fra:1 Mem:177.70M (Peak 177.70M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_quench_trough
+Fra:1 Mem:178.02M (Peak 178.02M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_quench_water
+Fra:1 Mem:178.04M (Peak 178.04M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_coal_fragments
+Fra:1 Mem:178.15M (Peak 178.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_ash_fragments
+Fra:1 Mem:177.99M (Peak 178.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workbench
+Fra:1 Mem:178.50M (Peak 178.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_round_punch_body
+Fra:1 Mem:178.63M (Peak 178.63M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_tool_rack
+Fra:1 Mem:179.07M (Peak 179.07M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_cold_chisel_body
+Fra:1 Mem:178.67M (Peak 179.07M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_long_tongs_body
+Fra:1 Mem:179.47M (Peak 179.47M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_stool
+Fra:1 Mem:179.50M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_long_tongs_right_arm
+Fra:1 Mem:179.48M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_grindstone_frame
+Fra:1 Mem:177.89M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_long_tongs_left_arm
+Fra:1 Mem:177.80M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_grindstone_wheel
+Fra:1 Mem:177.74M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_grindstone_crank
+Fra:1 Mem:178.23M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_wooden_mallet_body
+Fra:1 Mem:178.30M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workshop_jug_0
+Fra:1 Mem:178.45M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_cross_peen_hammer_body
+Fra:1 Mem:178.64M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workshop_jug_1
+Fra:1 Mem:178.52M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workshop_jug_2
+Fra:1 Mem:178.45M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_metal_offcuts
+Fra:1 Mem:178.01M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workshop_jug_3
+Fra:1 Mem:178.01M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_folded_linen
+Fra:1 Mem:178.00M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_nails_and_fittings
+Fra:1 Mem:177.98M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_offcut_tray
+Fra:1 Mem:178.59M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workpiece_1
+Fra:1 Mem:178.57M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workpiece_2
+Fra:1 Mem:178.57M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_store_shelves
+Fra:1 Mem:178.60M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bar_stock
+Fra:1 Mem:178.90M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_iron_blooms
+Fra:1 Mem:178.90M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_firewood
+Fra:1 Mem:178.93M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_spare_leather_apron
+Fra:1 Mem:179.34M (Peak 179.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_stored_charcoal
+Fra:1 Mem:179.56M (Peak 181.80M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Initializing
+Fra:1 Mem:179.28M (Peak 181.80M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_damp_albedo
+Fra:1 Mem:179.28M (Peak 181.80M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_bronze_orm
+Fra:1 Mem:183.28M (Peak 183.28M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_damp_normal
+Fra:1 Mem:183.28M (Peak 183.28M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_mortar_orm
+Fra:1 Mem:183.28M (Peak 183.28M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_albedo
+Fra:1 Mem:192.29M (Peak 192.29M) | Time:00:00.01 | Mem:1.00M, Peak:1.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_bronze_normal
+Fra:1 Mem:201.29M (Peak 202.29M) | Time:00:00.01 | Mem:2.00M, Peak:2.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_bronze_albedo
+Fra:1 Mem:202.29M (Peak 203.29M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_normal
+Fra:1 Mem:209.29M (Peak 209.29M) | Time:00:00.01 | Mem:4.00M, Peak:4.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_orm
+Fra:1 Mem:216.29M (Peak 217.29M) | Time:00:00.01 | Mem:5.00M, Peak:5.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_albedo
+Fra:1 Mem:223.29M (Peak 224.29M) | Time:00:00.01 | Mem:6.00M, Peak:6.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_normal
+Fra:1 Mem:230.29M (Peak 231.29M) | Time:00:00.01 | Mem:7.00M, Peak:7.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_linen_orm
+Fra:1 Mem:230.29M (Peak 231.29M) | Time:00:00.01 | Mem:9.00M, Peak:9.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_orm
+Fra:1 Mem:230.29M (Peak 231.29M) | Time:00:00.01 | Mem:9.00M, Peak:9.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_R4_Wood_albedo
+Fra:1 Mem:245.29M (Peak 246.29M) | Time:00:00.01 | Mem:10.00M, Peak:10.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_linen_normal
+Fra:1 Mem:246.29M (Peak 247.29M) | Time:00:00.01 | Mem:11.00M, Peak:11.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_linen_albedo
+Fra:1 Mem:247.29M (Peak 248.29M) | Time:00:00.01 | Mem:12.00M, Peak:12.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_R4_Wood_contact_albedo
+Fra:1 Mem:251.29M (Peak 255.29M) | Time:00:00.01 | Mem:16.00M, Peak:16.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_R4_Wood_normal
+Fra:1 Mem:255.29M (Peak 259.29M) | Time:00:00.01 | Mem:20.00M, Peak:20.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_R4_Wood_orm
+Fra:1 Mem:259.29M (Peak 263.29M) | Time:00:00.01 | Mem:24.00M, Peak:24.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_aged_albedo
+Fra:1 Mem:257.29M (Peak 263.29M) | Time:00:00.01 | Mem:28.00M, Peak:28.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_aged_normal
+Fra:1 Mem:258.29M (Peak 263.29M) | Time:00:00.01 | Mem:29.00M, Peak:29.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_aged_orm
+Fra:1 Mem:258.29M (Peak 263.29M) | Time:00:00.01 | Mem:31.00M, Peak:31.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_iron_albedo
+Fra:1 Mem:260.29M (Peak 263.29M) | Time:00:00.01 | Mem:31.00M, Peak:31.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_iron_normal
+Fra:1 Mem:261.29M (Peak 263.29M) | Time:00:00.01 | Mem:32.00M, Peak:32.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_iron_orm
+Fra:1 Mem:259.29M (Peak 263.29M) | Time:00:00.01 | Mem:36.00M, Peak:36.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_clay_albedo
+Fra:1 Mem:260.29M (Peak 263.29M) | Time:00:00.01 | Mem:37.00M, Peak:37.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_clay_normal
+Fra:1 Mem:261.29M (Peak 263.29M) | Time:00:00.01 | Mem:38.00M, Peak:38.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_clay_orm
+Fra:1 Mem:262.29M (Peak 263.29M) | Time:00:00.01 | Mem:39.00M, Peak:39.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_tile_old_albedo
+Fra:1 Mem:263.29M (Peak 264.29M) | Time:00:00.01 | Mem:40.00M, Peak:40.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_tile_old_normal
+Fra:1 Mem:264.29M (Peak 265.29M) | Time:00:00.01 | Mem:41.00M, Peak:41.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_tile_old_orm
+Fra:1 Mem:262.29M (Peak 265.29M) | Time:00:00.01 | Mem:45.00M, Peak:45.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_coal_albedo
+Fra:1 Mem:263.29M (Peak 265.29M) | Time:00:00.01 | Mem:46.00M, Peak:46.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_coal_normal
+Fra:1 Mem:261.29M (Peak 265.29M) | Time:00:00.01 | Mem:50.00M, Peak:50.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_coal_orm
+Fra:1 Mem:261.29M (Peak 265.29M) | Time:00:00.01 | Mem:51.00M, Peak:51.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_leather_albedo
+Fra:1 Mem:269.29M (Peak 270.29M) | Time:00:00.01 | Mem:52.00M, Peak:52.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_leather_normal
+Fra:1 Mem:272.29M (Peak 272.29M) | Time:00:00.01 | Mem:53.00M, Peak:53.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_leather_orm
+Fra:1 Mem:283.29M (Peak 284.29M) | Time:00:00.01 | Mem:54.00M, Peak:54.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_endgrain_albedo
+Fra:1 Mem:284.29M (Peak 285.29M) | Time:00:00.01 | Mem:55.00M, Peak:55.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_endgrain_normal
+Fra:1 Mem:285.29M (Peak 286.29M) | Time:00:00.01 | Mem:56.00M, Peak:56.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_endgrain_orm
+Fra:1 Mem:286.29M (Peak 287.29M) | Time:00:00.01 | Mem:57.00M, Peak:57.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_water_albedo
+Fra:1 Mem:284.29M (Peak 288.29M) | Time:00:00.01 | Mem:61.00M, Peak:61.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_cool_ash_albedo
+Fra:1 Mem:285.29M (Peak 288.29M) | Time:00:00.01 | Mem:62.00M, Peak:62.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_water_normal
+Fra:1 Mem:286.29M (Peak 288.29M) | Time:00:00.01 | Mem:63.00M, Peak:63.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_water_orm
+Fra:1 Mem:260.74M (Peak 288.29M) | Time:00:00.01 | Mem:86.00M, Peak:86.00M | Fabrica01_Bellows_Pump, ViewLayer | Waiting for render to start
+Fra:1 Mem:260.74M (Peak 288.29M) | Time:00:00.02 | Mem:86.00M, Peak:86.00M | Fabrica01_Bellows_Pump, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:260.74M (Peak 288.29M) | Time:00:00.02 | Mem:86.00M, Peak:86.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene
+Fra:1 Mem:260.74M (Peak 288.29M) | Time:00:00.02 | Mem:86.00M, Peak:86.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Shaders
+Fra:1 Mem:260.84M (Peak 288.29M) | Time:00:00.02 | Mem:86.02M, Peak:86.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Procedurals
+Fra:1 Mem:260.84M (Peak 288.29M) | Time:00:00.02 | Mem:86.02M, Peak:86.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Background
+Fra:1 Mem:260.84M (Peak 288.29M) | Time:00:00.02 | Mem:86.02M, Peak:86.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Camera
+Fra:1 Mem:260.84M (Peak 288.29M) | Time:00:00.02 | Mem:86.02M, Peak:86.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:260.84M (Peak 288.29M) | Time:00:00.02 | Mem:86.02M, Peak:86.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Objects
+Fra:1 Mem:260.84M (Peak 288.29M) | Time:00:00.02 | Mem:86.02M, Peak:86.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:260.85M (Peak 288.29M) | Time:00:00.02 | Mem:86.03M, Peak:86.03M | Fabrica01_Bellows_Pump, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:260.85M (Peak 288.29M) | Time:00:00.02 | Mem:86.03M, Peak:86.03M | Fabrica01_Bellows_Pump, ViewLayer | Updating Particle Systems
+Fra:1 Mem:260.85M (Peak 288.29M) | Time:00:00.02 | Mem:86.03M, Peak:86.03M | Fabrica01_Bellows_Pump, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:260.85M (Peak 288.29M) | Time:00:00.02 | Mem:86.03M, Peak:86.03M | Fabrica01_Bellows_Pump, ViewLayer | Updating Meshes
+Fra:1 Mem:261.43M (Peak 288.29M) | Time:00:00.02 | Mem:86.03M, Peak:86.03M | Fabrica01_Bellows_Pump, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:265.77M (Peak 288.29M) | Time:00:00.02 | Mem:86.04M, Peak:86.04M | Fabrica01_Bellows_Pump, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:265.74M (Peak 288.29M) | Time:00:00.02 | Mem:90.34M, Peak:90.34M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:265.74M (Peak 288.29M) | Time:00:00.02 | Mem:90.34M, Peak:90.34M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:265.74M (Peak 288.29M) | Time:00:00.02 | Mem:91.50M, Peak:91.50M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:265.74M (Peak 288.29M) | Time:00:00.02 | Mem:92.76M, Peak:93.91M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:265.74M (Peak 288.29M) | Time:00:00.02 | Mem:92.76M, Peak:93.91M | Fabrica01_Bellows_Pump, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:268.64M (Peak 288.29M) | Time:00:00.02 | Mem:92.76M, Peak:93.91M | Fabrica01_Bellows_Pump, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:268.64M (Peak 288.29M) | Time:00:00.02 | Mem:95.66M, Peak:95.66M | Fabrica01_Bellows_Pump, ViewLayer | Updating Objects Flags
+Fra:1 Mem:268.64M (Peak 288.29M) | Time:00:00.02 | Mem:95.66M, Peak:95.66M | Fabrica01_Bellows_Pump, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:268.64M (Peak 288.29M) | Time:00:00.02 | Mem:95.66M, Peak:95.66M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images
+Fra:1 Mem:268.64M (Peak 288.29M) | Time:00:00.02 | Mem:95.66M, Peak:95.66M | Fabrica01_Bellows_Pump, ViewLayer | Updating Camera Volume
+Fra:1 Mem:268.64M (Peak 288.29M) | Time:00:00.02 | Mem:95.66M, Peak:95.66M | Fabrica01_Bellows_Pump, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:268.64M (Peak 288.29M) | Time:00:00.02 | Mem:95.74M, Peak:95.74M | Fabrica01_Bellows_Pump, ViewLayer | Updating Lights
+Fra:1 Mem:268.64M (Peak 288.29M) | Time:00:00.02 | Mem:95.74M, Peak:95.74M | Fabrica01_Bellows_Pump, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:268.64M (Peak 288.29M) | Time:00:00.02 | Mem:95.74M, Peak:95.74M | Fabrica01_Bellows_Pump, ViewLayer | Updating Integrator
+Fra:1 Mem:268.64M (Peak 288.29M) | Time:00:00.02 | Mem:95.74M, Peak:95.74M | Fabrica01_Bellows_Pump, ViewLayer | Updating Film
+Fra:1 Mem:268.64M (Peak 288.29M) | Time:00:00.02 | Mem:95.66M, Peak:95.74M | Fabrica01_Bellows_Pump, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:268.64M (Peak 288.29M) | Time:00:00.02 | Mem:95.74M, Peak:95.74M | Fabrica01_Bellows_Pump, ViewLayer | Updating Baking
+Fra:1 Mem:268.64M (Peak 288.29M) | Time:00:00.02 | Mem:95.74M, Peak:95.74M | Fabrica01_Bellows_Pump, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:268.65M (Peak 288.29M) | Time:00:00.02 | Mem:95.74M, Peak:95.74M | Fabrica01_Bellows_Pump, ViewLayer | Sample 0/96
+Fra:1 Mem:334.59M (Peak 334.59M) | Time:00:00.31 | Remaining:00:27.19 | Mem:161.68M, Peak:161.68M | Fabrica01_Bellows_Pump, ViewLayer | Sample 1/96
+Fra:1 Mem:334.59M (Peak 334.59M) | Time:00:12.87 | Remaining:00:02.57 | Mem:161.68M, Peak:161.68M | Fabrica01_Bellows_Pump, ViewLayer | Sample 80/96
+Fra:1 Mem:363.89M (Peak 422.48M) | Time:00:14.62 | Mem:161.68M, Peak:161.68M | Fabrica01_Bellows_Pump, ViewLayer | Sample 96/96
+Fra:1 Mem:363.89M (Peak 422.48M) | Time:00:14.62 | Mem:161.68M, Peak:161.68M | Fabrica01_Bellows_Pump, ViewLayer | Finished
+Saved: '/workspace/scratch/f3ac3c74816c/work/deliverables/fabrica_revision4/taberna01_r4_cutaway.png'
+Time: 00:14.74 (Saving: 00:00.11)
+
+Fra:1 Mem:171.79M (Peak 171.79M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_foundation
+Fra:1 Mem:171.79M (Peak 171.79M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_front_gable
+Fra:1 Mem:172.18M (Peak 172.18M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_door_front_left_leaf
+Fra:1 Mem:172.45M (Peak 172.45M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_door_front_right_leaf
+Fra:1 Mem:173.15M (Peak 173.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_oil_lamp_1
+Fra:1 Mem:173.23M (Peak 173.23M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_left
+Fra:1 Mem:175.00M (Peak 175.03M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_left_socle
+Fra:1 Mem:175.60M (Peak 175.60M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_lamp_bracket_1
+Fra:1 Mem:175.80M (Peak 175.80M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_oil_lamp_0
+Fra:1 Mem:176.03M (Peak 176.03M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_left_frames
+Fra:1 Mem:175.69M (Peak 176.03M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_right
+Fra:1 Mem:176.15M (Peak 176.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_right_socle
+Fra:1 Mem:176.14M (Peak 176.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_lamp_bracket_0
+Fra:1 Mem:176.82M (Peak 176.82M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_work_knife_body
+Fra:1 Mem:176.84M (Peak 176.84M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_hearth_poker_body
+Fra:1 Mem:176.95M (Peak 176.95M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_right_frames
+Fra:1 Mem:177.06M (Peak 177.06M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_wall_plates_and_ties
+Fra:1 Mem:177.35M (Peak 177.35M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_iron_file_body
+Fra:1 Mem:177.70M (Peak 177.70M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_hearth_and_hood
+Fra:1 Mem:177.50M (Peak 177.70M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_hearth_charcoal
+Fra:1 Mem:177.51M (Peak 177.70M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_stand
+Fra:1 Mem:177.75M (Peak 177.75M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_0_base
+Fra:1 Mem:177.77M (Peak 177.77M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_0_top
+Fra:1 Mem:177.54M (Peak 177.77M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_round_punch_body
+Fra:1 Mem:176.89M (Peak 177.77M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_0_leather
+Fra:1 Mem:176.84M (Peak 177.77M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_1_base
+Fra:1 Mem:176.29M (Peak 177.77M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_1_top
+Fra:1 Mem:176.61M (Peak 177.77M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_cold_chisel_body
+Fra:1 Mem:178.28M (Peak 178.28M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_long_tongs_body
+Fra:1 Mem:178.18M (Peak 178.28M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_1_leather
+Fra:1 Mem:178.14M (Peak 178.28M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_long_tongs_right_arm
+Fra:1 Mem:178.55M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bellows_tuyeres
+Fra:1 Mem:176.78M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_anvil_stump
+Fra:1 Mem:177.22M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_long_tongs_left_arm
+Fra:1 Mem:177.45M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_anvil_block
+Fra:1 Mem:177.41M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_quench_trough
+Fra:1 Mem:177.44M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_wooden_mallet_body
+Fra:1 Mem:177.76M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_quench_water
+Fra:1 Mem:177.75M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_cross_peen_hammer_body
+Fra:1 Mem:177.93M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_coal_fragments
+Fra:1 Mem:177.31M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_metal_offcuts
+Fra:1 Mem:177.52M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_ash_fragments
+Fra:1 Mem:177.55M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workbench
+Fra:1 Mem:177.82M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_offcut_tray
+Fra:1 Mem:178.49M (Peak 178.55M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_spare_leather_apron
+Fra:1 Mem:178.63M (Peak 178.63M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_stored_charcoal
+Fra:1 Mem:178.70M (Peak 178.70M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_tool_rack
+Fra:1 Mem:178.72M (Peak 178.72M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_stool
+Fra:1 Mem:178.85M (Peak 178.85M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_grindstone_frame
+Fra:1 Mem:178.95M (Peak 178.95M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_grindstone_wheel
+Fra:1 Mem:179.64M (Peak 179.64M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_grindstone_crank
+Fra:1 Mem:179.61M (Peak 179.64M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workshop_jug_0
+Fra:1 Mem:180.13M (Peak 180.13M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workshop_jug_1
+Fra:1 Mem:180.26M (Peak 180.26M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workshop_jug_2
+Fra:1 Mem:180.29M (Peak 180.29M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_charcoal_bin
+Fra:1 Mem:181.32M (Peak 181.32M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workshop_jug_3
+Fra:1 Mem:181.58M (Peak 181.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_folded_linen
+Fra:1 Mem:180.84M (Peak 181.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_nails_and_fittings
+Fra:1 Mem:180.43M (Peak 181.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workpiece_0
+Fra:1 Mem:180.91M (Peak 181.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workpiece_1
+Fra:1 Mem:181.06M (Peak 181.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_workpiece_2
+Fra:1 Mem:181.09M (Peak 181.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_store_shelves
+Fra:1 Mem:181.27M (Peak 181.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_bar_stock
+Fra:1 Mem:181.30M (Peak 181.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_iron_blooms
+Fra:1 Mem:181.12M (Peak 181.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Synchronizing object | fabrica01_firewood
+Fra:1 Mem:179.68M (Peak 181.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Initializing
+Fra:1 Mem:179.39M (Peak 181.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_damp_albedo
+Fra:1 Mem:179.39M (Peak 181.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_damp_normal
+Fra:1 Mem:180.39M (Peak 181.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_damp_orm
+Fra:1 Mem:184.39M (Peak 184.39M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_mortar_albedo
+Fra:1 Mem:185.39M (Peak 185.39M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_mortar_orm
+Fra:1 Mem:192.40M (Peak 193.39M) | Time:00:00.01 | Mem:1.00M, Peak:1.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_albedo
+Fra:1 Mem:199.40M (Peak 200.40M) | Time:00:00.01 | Mem:2.00M, Peak:2.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_bronze_normal
+Fra:1 Mem:200.40M (Peak 201.40M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_normal
+Fra:1 Mem:203.40M (Peak 204.40M) | Time:00:00.01 | Mem:4.00M, Peak:4.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_orm
+Fra:1 Mem:214.40M (Peak 215.40M) | Time:00:00.01 | Mem:5.00M, Peak:5.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_albedo
+Fra:1 Mem:221.40M (Peak 222.40M) | Time:00:00.01 | Mem:6.00M, Peak:6.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_bronze_albedo
+Fra:1 Mem:222.40M (Peak 223.40M) | Time:00:00.01 | Mem:7.00M, Peak:7.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_normal
+Fra:1 Mem:229.40M (Peak 230.40M) | Time:00:00.01 | Mem:8.00M, Peak:8.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_stone_orm
+Fra:1 Mem:229.40M (Peak 230.40M) | Time:00:00.01 | Mem:8.00M, Peak:8.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_R4_Wood_albedo
+Fra:1 Mem:240.40M (Peak 240.40M) | Time:00:00.01 | Mem:9.00M, Peak:9.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_linen_orm
+Fra:1 Mem:241.40M (Peak 242.40M) | Time:00:00.01 | Mem:10.00M, Peak:10.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_linen_normal
+Fra:1 Mem:239.40M (Peak 243.40M) | Time:00:00.01 | Mem:14.00M, Peak:14.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_R4_Wood_normal
+Fra:1 Mem:246.40M (Peak 247.40M) | Time:00:00.01 | Mem:15.00M, Peak:15.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_linen_albedo
+Fra:1 Mem:247.40M (Peak 248.40M) | Time:00:00.01 | Mem:16.00M, Peak:16.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_R4_Wood_contact_albedo
+Fra:1 Mem:251.40M (Peak 255.40M) | Time:00:00.01 | Mem:20.00M, Peak:20.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_R4_Wood_orm
+Fra:1 Mem:255.40M (Peak 259.40M) | Time:00:00.01 | Mem:24.00M, Peak:24.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_aged_albedo
+Fra:1 Mem:253.40M (Peak 259.40M) | Time:00:00.01 | Mem:28.00M, Peak:28.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_aged_normal
+Fra:1 Mem:250.40M (Peak 259.40M) | Time:00:00.01 | Mem:33.00M, Peak:33.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_plaster_aged_orm
+Fra:1 Mem:251.40M (Peak 259.40M) | Time:00:00.01 | Mem:33.00M, Peak:33.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_iron_albedo
+Fra:1 Mem:253.40M (Peak 259.40M) | Time:00:00.01 | Mem:34.00M, Peak:34.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_iron_normal
+Fra:1 Mem:254.40M (Peak 259.40M) | Time:00:00.01 | Mem:35.00M, Peak:35.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_iron_orm
+Fra:1 Mem:254.40M (Peak 259.40M) | Time:00:00.01 | Mem:36.00M, Peak:36.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_clay_albedo
+Fra:1 Mem:255.40M (Peak 259.40M) | Time:00:00.01 | Mem:37.00M, Peak:37.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_clay_normal
+Fra:1 Mem:257.40M (Peak 259.40M) | Time:00:00.01 | Mem:38.00M, Peak:38.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_clay_orm
+Fra:1 Mem:255.40M (Peak 259.40M) | Time:00:00.01 | Mem:42.00M, Peak:42.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_tile_old_albedo
+Fra:1 Mem:252.40M (Peak 259.40M) | Time:00:00.01 | Mem:47.00M, Peak:47.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_tile_old_normal
+Fra:1 Mem:252.40M (Peak 259.40M) | Time:00:00.01 | Mem:47.00M, Peak:47.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_tile_old_orm
+Fra:1 Mem:255.40M (Peak 259.40M) | Time:00:00.01 | Mem:48.00M, Peak:48.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_coal_albedo
+Fra:1 Mem:256.40M (Peak 259.40M) | Time:00:00.01 | Mem:49.00M, Peak:49.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_coal_normal
+Fra:1 Mem:257.40M (Peak 259.40M) | Time:00:00.01 | Mem:50.00M, Peak:50.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_coal_orm
+Fra:1 Mem:257.40M (Peak 259.40M) | Time:00:00.01 | Mem:52.00M, Peak:52.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_leather_albedo
+Fra:1 Mem:255.40M (Peak 259.40M) | Time:00:00.01 | Mem:54.00M, Peak:54.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_endgrain_albedo
+Fra:1 Mem:280.40M (Peak 281.40M) | Time:00:00.01 | Mem:55.00M, Peak:55.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_endgrain_normal
+Fra:1 Mem:281.40M (Peak 282.40M) | Time:00:00.01 | Mem:56.00M, Peak:56.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_endgrain_orm
+Fra:1 Mem:284.40M (Peak 285.40M) | Time:00:00.01 | Mem:57.00M, Peak:57.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_water_albedo
+Fra:1 Mem:285.40M (Peak 286.40M) | Time:00:00.01 | Mem:58.00M, Peak:58.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_water_normal
+Fra:1 Mem:283.40M (Peak 286.40M) | Time:00:00.01 | Mem:62.00M, Peak:62.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_cool_ash_albedo
+Fra:1 Mem:284.40M (Peak 286.40M) | Time:00:00.01 | Mem:63.00M, Peak:63.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images | Loading FAB_water_orm
+Fra:1 Mem:260.82M (Peak 286.40M) | Time:00:00.03 | Mem:86.00M, Peak:86.00M | Fabrica01_Bellows_Pump, ViewLayer | Waiting for render to start
+Fra:1 Mem:260.82M (Peak 286.40M) | Time:00:00.03 | Mem:86.00M, Peak:86.00M | Fabrica01_Bellows_Pump, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:260.82M (Peak 286.40M) | Time:00:00.03 | Mem:86.00M, Peak:86.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene
+Fra:1 Mem:260.82M (Peak 286.40M) | Time:00:00.03 | Mem:86.00M, Peak:86.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Shaders
+Fra:1 Mem:260.92M (Peak 286.40M) | Time:00:00.03 | Mem:86.02M, Peak:86.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Procedurals
+Fra:1 Mem:260.92M (Peak 286.40M) | Time:00:00.03 | Mem:86.02M, Peak:86.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Background
+Fra:1 Mem:260.92M (Peak 286.40M) | Time:00:00.03 | Mem:86.02M, Peak:86.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Camera
+Fra:1 Mem:260.92M (Peak 286.40M) | Time:00:00.03 | Mem:86.02M, Peak:86.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:260.92M (Peak 286.40M) | Time:00:00.03 | Mem:86.02M, Peak:86.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Objects
+Fra:1 Mem:260.92M (Peak 286.40M) | Time:00:00.03 | Mem:86.02M, Peak:86.02M | Fabrica01_Bellows_Pump, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:260.93M (Peak 286.40M) | Time:00:00.03 | Mem:86.03M, Peak:86.03M | Fabrica01_Bellows_Pump, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:260.93M (Peak 286.40M) | Time:00:00.03 | Mem:86.03M, Peak:86.03M | Fabrica01_Bellows_Pump, ViewLayer | Updating Particle Systems
+Fra:1 Mem:260.93M (Peak 286.40M) | Time:00:00.03 | Mem:86.03M, Peak:86.03M | Fabrica01_Bellows_Pump, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:260.93M (Peak 286.40M) | Time:00:00.03 | Mem:86.03M, Peak:86.03M | Fabrica01_Bellows_Pump, ViewLayer | Updating Meshes
+Fra:1 Mem:261.52M (Peak 286.40M) | Time:00:00.03 | Mem:86.03M, Peak:86.03M | Fabrica01_Bellows_Pump, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:265.90M (Peak 286.40M) | Time:00:00.03 | Mem:86.04M, Peak:86.04M | Fabrica01_Bellows_Pump, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:265.87M (Peak 286.40M) | Time:00:00.03 | Mem:90.39M, Peak:90.39M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:265.87M (Peak 286.40M) | Time:00:00.03 | Mem:90.39M, Peak:90.39M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:265.87M (Peak 286.40M) | Time:00:00.03 | Mem:91.55M, Peak:91.55M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:265.87M (Peak 286.40M) | Time:00:00.03 | Mem:92.83M, Peak:94.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:265.87M (Peak 286.40M) | Time:00:00.03 | Mem:92.83M, Peak:94.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:268.80M (Peak 286.40M) | Time:00:00.04 | Mem:92.83M, Peak:94.00M | Fabrica01_Bellows_Pump, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:268.80M (Peak 286.40M) | Time:00:00.04 | Mem:95.76M, Peak:95.76M | Fabrica01_Bellows_Pump, ViewLayer | Updating Objects Flags
+Fra:1 Mem:268.80M (Peak 286.40M) | Time:00:00.04 | Mem:95.76M, Peak:95.76M | Fabrica01_Bellows_Pump, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:268.80M (Peak 286.40M) | Time:00:00.04 | Mem:95.76M, Peak:95.76M | Fabrica01_Bellows_Pump, ViewLayer | Updating Images
+Fra:1 Mem:268.80M (Peak 286.40M) | Time:00:00.04 | Mem:95.76M, Peak:95.76M | Fabrica01_Bellows_Pump, ViewLayer | Updating Camera Volume
+Fra:1 Mem:268.80M (Peak 286.40M) | Time:00:00.04 | Mem:95.76M, Peak:95.76M | Fabrica01_Bellows_Pump, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:268.80M (Peak 286.40M) | Time:00:00.04 | Mem:95.84M, Peak:95.84M | Fabrica01_Bellows_Pump, ViewLayer | Updating Lights
+Fra:1 Mem:268.80M (Peak 286.40M) | Time:00:00.04 | Mem:95.84M, Peak:95.84M | Fabrica01_Bellows_Pump, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:268.80M (Peak 286.40M) | Time:00:00.04 | Mem:95.84M, Peak:95.84M | Fabrica01_Bellows_Pump, ViewLayer | Updating Integrator
+Fra:1 Mem:268.80M (Peak 286.40M) | Time:00:00.04 | Mem:95.84M, Peak:95.84M | Fabrica01_Bellows_Pump, ViewLayer | Updating Film
+Fra:1 Mem:268.81M (Peak 286.40M) | Time:00:00.04 | Mem:95.76M, Peak:95.84M | Fabrica01_Bellows_Pump, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:268.81M (Peak 286.40M) | Time:00:00.04 | Mem:95.85M, Peak:95.85M | Fabrica01_Bellows_Pump, ViewLayer | Updating Baking
+Fra:1 Mem:268.81M (Peak 286.40M) | Time:00:00.04 | Mem:95.85M, Peak:95.85M | Fabrica01_Bellows_Pump, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:268.81M (Peak 286.40M) | Time:00:00.04 | Mem:95.85M, Peak:95.85M | Fabrica01_Bellows_Pump, ViewLayer | Sample 0/96
+Fra:1 Mem:334.76M (Peak 334.76M) | Time:00:00.25 | Remaining:00:20.30 | Mem:161.78M, Peak:161.78M | Fabrica01_Bellows_Pump, ViewLayer | Sample 1/96
+Fra:1 Mem:334.76M (Peak 334.76M) | Time:00:12.71 | Remaining:00:02.53 | Mem:161.78M, Peak:161.78M | Fabrica01_Bellows_Pump, ViewLayer | Sample 80/96
+Fra:1 Mem:364.05M (Peak 422.65M) | Time:00:14.63 | Mem:161.78M, Peak:161.78M | Fabrica01_Bellows_Pump, ViewLayer | Sample 96/96
+Fra:1 Mem:364.05M (Peak 422.65M) | Time:00:14.63 | Mem:161.78M, Peak:161.78M | Fabrica01_Bellows_Pump, ViewLayer | Finished
+Saved: '/workspace/scratch/f3ac3c74816c/work/deliverables/fabrica_revision4/taberna01_r4_rear_cutaway.png'
+Time: 00:14.74 (Saving: 00:00.11)
+
+Fra:1 Mem:200.40M (Peak 200.40M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_back_socle.001
+Fra:1 Mem:200.61M (Peak 200.61M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_back.001
+Fra:1 Mem:200.73M (Peak 200.73M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_working_floor.001
+Fra:1 Mem:201.09M (Peak 201.09M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_hearth_and_hood.001
+Fra:1 Mem:201.76M (Peak 202.30M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_ash_fragments.001
+Fra:1 Mem:202.37M (Peak 202.37M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_hearth_charcoal.001
+Fra:1 Mem:202.38M (Peak 202.38M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_bellows_0_base.001
+Fra:1 Mem:202.75M (Peak 202.75M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_bellows_0_top.001
+Fra:1 Mem:202.93M (Peak 202.92M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_bellows_1_top.001
+Fra:1 Mem:203.03M (Peak 203.03M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_bellows_tuyeres.001
+Fra:1 Mem:203.10M (Peak 203.10M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_anvil_stump.001
+Fra:1 Mem:203.17M (Peak 203.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_anvil_block.001
+Fra:1 Mem:203.16M (Peak 203.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_coal_fragments.001
+Fra:1 Mem:202.58M (Peak 203.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Initializing
+Fra:1 Mem:202.49M (Peak 203.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_stone_damp_albedo
+Fra:1 Mem:202.49M (Peak 203.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_stone_orm
+Fra:1 Mem:202.49M (Peak 203.17M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_mortar_albedo
+Fra:1 Mem:241.50M (Peak 241.50M) | Time:00:00.00 | Mem:1.00M, Peak:1.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_mortar_normal
+Fra:1 Mem:242.50M (Peak 243.50M) | Time:00:00.00 | Mem:2.00M, Peak:2.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_mortar_orm
+Fra:1 Mem:243.50M (Peak 244.50M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_clay_albedo
+Fra:1 Mem:244.50M (Peak 245.50M) | Time:00:00.00 | Mem:4.00M, Peak:4.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_clay_normal
+Fra:1 Mem:245.50M (Peak 246.50M) | Time:00:00.00 | Mem:5.00M, Peak:5.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_clay_orm
+Fra:1 Mem:243.50M (Peak 247.50M) | Time:00:00.00 | Mem:9.00M, Peak:9.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_R4_Wood_albedo
+Fra:1 Mem:242.50M (Peak 247.50M) | Time:00:00.00 | Mem:10.00M, Peak:10.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_R4_Wood_normal
+Fra:1 Mem:257.50M (Peak 258.50M) | Time:00:00.00 | Mem:11.00M, Peak:11.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_R4_Wood_orm
+Fra:1 Mem:264.50M (Peak 265.50M) | Time:00:00.00 | Mem:12.00M, Peak:12.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_tile_old_albedo
+Fra:1 Mem:265.50M (Peak 266.50M) | Time:00:00.00 | Mem:13.00M, Peak:13.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_tile_old_normal
+Fra:1 Mem:266.50M (Peak 267.50M) | Time:00:00.00 | Mem:14.00M, Peak:14.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_tile_old_orm
+Fra:1 Mem:267.50M (Peak 268.50M) | Time:00:00.00 | Mem:15.00M, Peak:15.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_coal_albedo
+Fra:1 Mem:268.50M (Peak 269.50M) | Time:00:00.00 | Mem:16.00M, Peak:16.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_coal_normal
+Fra:1 Mem:269.50M (Peak 270.50M) | Time:00:00.00 | Mem:17.00M, Peak:17.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_coal_orm
+Fra:1 Mem:267.50M (Peak 271.50M) | Time:00:00.00 | Mem:21.00M, Peak:21.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_plaster_normal
+Fra:1 Mem:274.50M (Peak 275.50M) | Time:00:00.00 | Mem:22.00M, Peak:22.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_leather_albedo
+Fra:1 Mem:281.50M (Peak 282.50M) | Time:00:00.00 | Mem:23.00M, Peak:23.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_leather_normal
+Fra:1 Mem:285.50M (Peak 289.50M) | Time:00:00.00 | Mem:27.00M, Peak:27.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_leather_orm
+Fra:1 Mem:289.50M (Peak 293.50M) | Time:00:00.00 | Mem:31.00M, Peak:31.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_endgrain_albedo
+Fra:1 Mem:290.50M (Peak 293.50M) | Time:00:00.00 | Mem:32.00M, Peak:32.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_endgrain_normal
+Fra:1 Mem:288.50M (Peak 293.50M) | Time:00:00.00 | Mem:36.00M, Peak:36.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_plaster_albedo
+Fra:1 Mem:291.50M (Peak 293.50M) | Time:00:00.00 | Mem:37.00M, Peak:37.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_endgrain_orm
+Fra:1 Mem:296.50M (Peak 297.50M) | Time:00:00.00 | Mem:38.00M, Peak:38.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_iron_albedo
+Fra:1 Mem:294.50M (Peak 298.50M) | Time:00:00.00 | Mem:42.00M, Peak:42.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_iron_normal
+Fra:1 Mem:292.50M (Peak 298.50M) | Time:00:00.00 | Mem:46.00M, Peak:46.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_iron_orm
+Fra:1 Mem:293.50M (Peak 298.50M) | Time:00:00.00 | Mem:47.00M, Peak:47.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images | Loading FAB_cool_ash_albedo
+Fra:1 Mem:270.75M (Peak 298.50M) | Time:00:00.01 | Mem:70.00M, Peak:70.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Waiting for render to start
+Fra:1 Mem:270.76M (Peak 298.50M) | Time:00:00.01 | Mem:70.00M, Peak:70.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:270.76M (Peak 298.50M) | Time:00:00.01 | Mem:70.00M, Peak:70.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Scene
+Fra:1 Mem:270.76M (Peak 298.50M) | Time:00:00.01 | Mem:70.00M, Peak:70.00M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Shaders
+Fra:1 Mem:270.85M (Peak 298.50M) | Time:00:00.01 | Mem:70.01M, Peak:70.01M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Procedurals
+Fra:1 Mem:270.85M (Peak 298.50M) | Time:00:00.01 | Mem:70.01M, Peak:70.01M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Background
+Fra:1 Mem:270.85M (Peak 298.50M) | Time:00:00.01 | Mem:70.01M, Peak:70.01M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Camera
+Fra:1 Mem:270.85M (Peak 298.50M) | Time:00:00.01 | Mem:70.01M, Peak:70.01M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:270.85M (Peak 298.50M) | Time:00:00.01 | Mem:70.01M, Peak:70.01M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Objects
+Fra:1 Mem:270.85M (Peak 298.50M) | Time:00:00.01 | Mem:70.01M, Peak:70.01M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:270.85M (Peak 298.50M) | Time:00:00.01 | Mem:70.02M, Peak:70.02M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:270.85M (Peak 298.50M) | Time:00:00.01 | Mem:70.02M, Peak:70.02M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Particle Systems
+Fra:1 Mem:270.85M (Peak 298.50M) | Time:00:00.01 | Mem:70.02M, Peak:70.02M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:270.85M (Peak 298.50M) | Time:00:00.01 | Mem:70.02M, Peak:70.02M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Meshes
+Fra:1 Mem:271.00M (Peak 298.50M) | Time:00:00.01 | Mem:70.02M, Peak:70.02M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:272.18M (Peak 298.50M) | Time:00:00.01 | Mem:70.02M, Peak:70.02M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:272.17M (Peak 298.50M) | Time:00:00.01 | Mem:71.18M, Peak:71.18M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:272.17M (Peak 298.50M) | Time:00:00.01 | Mem:71.18M, Peak:71.18M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:272.17M (Peak 298.50M) | Time:00:00.01 | Mem:71.48M, Peak:71.48M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:272.17M (Peak 298.50M) | Time:00:00.01 | Mem:71.81M, Peak:72.11M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:272.17M (Peak 298.50M) | Time:00:00.01 | Mem:71.81M, Peak:72.11M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:71.81M, Peak:72.11M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:72.56M, Peak:72.56M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Objects Flags
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:72.56M, Peak:72.56M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:72.56M, Peak:72.56M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Images
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:72.56M, Peak:72.56M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Camera Volume
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:72.56M, Peak:72.56M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:72.64M, Peak:72.64M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Lights
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:72.64M, Peak:72.64M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:72.64M, Peak:72.64M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Integrator
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:72.64M, Peak:72.64M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Film
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:72.56M, Peak:72.64M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:72.64M, Peak:72.64M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Baking
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:72.64M, Peak:72.64M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:272.92M (Peak 298.50M) | Time:00:00.01 | Mem:72.64M, Peak:72.64M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Sample 0/96
+Fra:1 Mem:338.87M (Peak 338.87M) | Time:00:00.40 | Remaining:00:37.30 | Mem:138.57M, Peak:138.57M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Sample 1/96
+Fra:1 Mem:338.87M (Peak 338.87M) | Time:00:21.24 | Remaining:00:04.24 | Mem:138.57M, Peak:138.57M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Sample 80/96
+Fra:1 Mem:368.16M (Peak 426.76M) | Time:00:23.65 | Mem:138.57M, Peak:138.57M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Sample 96/96
+Fra:1 Mem:368.16M (Peak 426.76M) | Time:00:23.65 | Mem:138.57M, Peak:138.57M | Fabrica01_hot_work_detail_Temporary, ViewLayer | Finished
+Saved: '/workspace/scratch/f3ac3c74816c/work/deliverables/fabrica_revision4/fabrica01_hot_work_detail.png'
+Time: 00:23.84 (Saving: 00:00.18)
+
+Fra:1 Mem:227.66M (Peak 227.66M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_workbench.001
+Fra:1 Mem:227.67M (Peak 227.67M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_folded_linen.001
+Fra:1 Mem:227.86M (Peak 227.86M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_workpiece_0.001
+Fra:1 Mem:227.90M (Peak 227.90M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_work_knife_body.001
+Fra:1 Mem:228.38M (Peak 228.38M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_workpiece_1.001
+Fra:1 Mem:228.41M (Peak 228.41M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_workpiece_2.001
+Fra:1 Mem:228.51M (Peak 228.51M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_iron_file_body.001
+Fra:1 Mem:228.52M (Peak 228.52M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_cross_peen_hammer_body.001
+Fra:1 Mem:228.59M (Peak 228.59M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_wooden_mallet_body.001
+Fra:1 Mem:229.05M (Peak 229.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_long_tongs_body.001
+Fra:1 Mem:228.51M (Peak 229.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_long_tongs_left_arm.001
+Fra:1 Mem:228.60M (Peak 229.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_cold_chisel_body.001
+Fra:1 Mem:228.82M (Peak 229.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Synchronizing object | fabrica01_round_punch_body.001
+Fra:1 Mem:228.57M (Peak 229.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Initializing
+Fra:1 Mem:228.50M (Peak 229.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Images | Loading FAB_R4_Wood_contact_albedo
+Fra:1 Mem:228.50M (Peak 229.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Images | Loading FAB_R4_Wood_normal
+Fra:1 Mem:228.50M (Peak 229.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Images | Loading FAB_R4_Wood_albedo
+Fra:1 Mem:228.50M (Peak 229.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Images | Loading FAB_iron_albedo
+Fra:1 Mem:232.50M (Peak 232.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Images | Loading FAB_iron_normal
+Fra:1 Mem:266.50M (Peak 266.50M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Images | Loading FAB_iron_orm
+Fra:1 Mem:267.51M (Peak 268.50M) | Time:00:00.00 | Mem:1.00M, Peak:1.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Images | Loading FAB_clay_albedo
+Fra:1 Mem:268.51M (Peak 269.51M) | Time:00:00.00 | Mem:2.00M, Peak:2.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Images | Loading FAB_linen_normal
+Fra:1 Mem:269.51M (Peak 270.51M) | Time:00:00.00 | Mem:3.00M, Peak:3.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Images | Loading FAB_clay_normal
+Fra:1 Mem:268.51M (Peak 271.51M) | Time:00:00.00 | Mem:5.00M, Peak:5.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Images | Loading FAB_linen_albedo
+Fra:1 Mem:268.51M (Peak 271.51M) | Time:00:00.00 | Mem:6.00M, Peak:6.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Images | Loading FAB_clay_orm
+Fra:1 Mem:252.54M (Peak 271.51M) | Time:00:00.00 | Mem:25.00M, Peak:25.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Waiting for render to start
+Fra:1 Mem:252.54M (Peak 271.51M) | Time:00:00.00 | Mem:25.00M, Peak:25.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:252.54M (Peak 271.51M) | Time:00:00.00 | Mem:25.00M, Peak:25.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Scene
+Fra:1 Mem:252.54M (Peak 271.51M) | Time:00:00.00 | Mem:25.00M, Peak:25.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Shaders
+Fra:1 Mem:252.63M (Peak 271.51M) | Time:00:00.00 | Mem:25.00M, Peak:25.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Procedurals
+Fra:1 Mem:252.63M (Peak 271.51M) | Time:00:00.00 | Mem:25.00M, Peak:25.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Background
+Fra:1 Mem:252.63M (Peak 271.51M) | Time:00:00.00 | Mem:25.00M, Peak:25.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Camera
+Fra:1 Mem:252.63M (Peak 271.51M) | Time:00:00.00 | Mem:25.00M, Peak:25.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:252.63M (Peak 271.51M) | Time:00:00.00 | Mem:25.00M, Peak:25.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Objects
+Fra:1 Mem:252.63M (Peak 271.51M) | Time:00:00.00 | Mem:25.00M, Peak:25.00M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:252.63M (Peak 271.51M) | Time:00:00.00 | Mem:25.01M, Peak:25.01M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:252.63M (Peak 271.51M) | Time:00:00.00 | Mem:25.01M, Peak:25.01M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Particle Systems
+Fra:1 Mem:252.63M (Peak 271.51M) | Time:00:00.00 | Mem:25.01M, Peak:25.01M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:252.63M (Peak 271.51M) | Time:00:00.00 | Mem:25.01M, Peak:25.01M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Meshes
+Fra:1 Mem:252.70M (Peak 271.51M) | Time:00:00.00 | Mem:25.01M, Peak:25.01M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:253.16M (Peak 271.51M) | Time:00:00.00 | Mem:25.01M, Peak:25.01M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:253.15M (Peak 271.51M) | Time:00:00.00 | Mem:25.46M, Peak:25.46M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:253.15M (Peak 271.51M) | Time:00:00.00 | Mem:25.46M, Peak:25.46M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:253.15M (Peak 271.51M) | Time:00:00.00 | Mem:25.60M, Peak:25.60M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:253.15M (Peak 271.51M) | Time:00:00.01 | Mem:25.76M, Peak:25.90M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:253.15M (Peak 271.51M) | Time:00:00.01 | Mem:25.76M, Peak:25.90M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:25.76M, Peak:25.90M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:26.15M, Peak:26.15M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Objects Flags
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:26.15M, Peak:26.15M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:26.15M, Peak:26.15M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Images
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:26.15M, Peak:26.15M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Camera Volume
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:26.15M, Peak:26.15M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:26.23M, Peak:26.23M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Lights
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:26.23M, Peak:26.23M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:26.23M, Peak:26.23M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Integrator
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:26.23M, Peak:26.23M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Film
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:26.15M, Peak:26.23M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:26.23M, Peak:26.23M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Baking
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:26.23M, Peak:26.23M | Fabrica01_workbench_detail_Temporary, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:253.54M (Peak 271.51M) | Time:00:00.01 | Mem:26.23M, Peak:26.23M | Fabrica01_workbench_detail_Temporary, ViewLayer | Sample 0/96
+Fra:1 Mem:319.49M (Peak 319.49M) | Time:00:00.17 | Remaining:00:15.83 | Mem:92.16M, Peak:92.16M | Fabrica01_workbench_detail_Temporary, ViewLayer | Sample 1/96
+Fra:1 Mem:319.49M (Peak 319.49M) | Time:00:09.56 | Remaining:00:01.91 | Mem:92.16M, Peak:92.16M | Fabrica01_workbench_detail_Temporary, ViewLayer | Sample 80/96
+Fra:1 Mem:348.78M (Peak 407.38M) | Time:00:10.14 | Mem:92.16M, Peak:92.16M | Fabrica01_workbench_detail_Temporary, ViewLayer | Sample 96/96
+Fra:1 Mem:348.78M (Peak 407.38M) | Time:00:10.14 | Mem:92.16M, Peak:92.16M | Fabrica01_workbench_detail_Temporary, ViewLayer | Finished
+Saved: '/workspace/scratch/f3ac3c74816c/work/deliverables/fabrica_revision4/fabrica01_workbench_detail.png'
+Time: 00:10.26 (Saving: 00:00.11)
+
+
+Info: Saved "valdora_fabrica_01_r4.blend"
+FABRICA_R4_PASS {"meshes": 82, "primitives": 113, "triangles": 67267, "materials": 24, "sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31"}
+
+Blender quit
