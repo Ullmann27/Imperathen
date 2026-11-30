@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-29",
+  "drive_files": 448,
+  "part_files": 444,
+  "archive_sequences": 8,
+  "missing_parts": 0,
+  "unexpected_parts": 0,
+  "source_tasks": 101,
+  "downloaded_models": 99,
+  "categories": {
+    "imperathen/text-to-3d": 58,
+    "other/image-to-3d": 28,
+    "imperathen/image-to-3d": 13
+  },
+  "restored_archive": "meshy_imperathen_text_zu_3d_3von3.zip",
+  "restored_archive_sha256": "15ed228874abe8648f38b09281841cc17a4ab8d425829eee149c6bb690886676",
+  "verified_parts": 25,
+  "verified_models": 34,
+  "crc": "PASS",
+  "models_with_skin": 0,
+  "models_with_animations": 0,
+  "models_with_images": 10,
+  "triangle_range": [
+    1390,
+    29531
+  ],
+  "atelier": {
+    "archive_sha256": "25bd9e662fe26b892bcd4e8c2a41e91be5e4fe4e534dcfe52952d68e400bee80",
+    "zip_crc": "PASS",
+    "receipt_file_hashes": "10/10 PASS",
+    "models": [
+      "roman-adult",
+      "roman-elder"
+    ],
+    "each_rig_joints": 15,
+    "each_animations": 11,
+    "visual_acceptance": false
+  },
+  "qa_video": {
+    "date": "2026-11-25",
+    "duration_seconds": 34.5223,
+    "width": 1080,
+    "height": 1200,
+    "review": "7 samples at 5-second spacing; not current build evidence",
+    "findings": [
+      "Broad very bright unvaried ground surfaces",
+      "A sharply rectangular paved area with high-contrast grid",
+      "Repeated similar house facades",
+      "Large monumental amphitheatre requires historical world separation",
+      "Sparse environmental props in sampled area"
+    ],
+    "runtime_fps_claim": null
+  },
+  "privacy": "Private original youth and other-project models excluded. No original manifest, signed URL or raw private model included in this repository.",
+  "acceptance": {
+    "bytes_and_backup_integrity": "PASS for chosen archive and10 atelier files",
+    "historical_approval": "NOT PERFORMED; many source prompts explicitly AD100",
+    "runtime_import": "NOT PERFORMED",
+    "android_runtime": "NOT PERFORMED",
+    "visual_approval": "NOT APPROVED"
+  }
+}

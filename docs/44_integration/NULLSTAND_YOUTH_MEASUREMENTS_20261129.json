@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "evidence_status": "Reconstructed from tool outputs still present in the conversation after the local filesystem reset. Full raw logs and generated candidate files were not durably saved and are no longer available.",
+  "scope": "Existing original-youth civilian and armoured runtime derivatives; no Meshy generation or paid service",
+  "observed_before_reset": {
+    "initial_attempt": {
+      "result": "SIGKILL in build_youth_civil_outfit.py before runtime staging",
+      "seconds": 3.412,
+      "max_child_rss_kib": 789000,
+      "concurrent_load_reported_by_parent": true
+    },
+    "exclusive_attempt": {
+      "civil_pipeline_exit": 0,
+      "civil_pipeline_seconds": 143.489,
+      "armoured_pipeline_exit": 0,
+      "armoured_pipeline_seconds": 31.021,
+      "civil_geometry_gate_exit": 0,
+      "civil_geometry_gate_seconds": 83.234,
+      "total_seconds": 257.775,
+      "max_child_rss_kib": 877316
+    },
+    "fall_measurement": {
+      "sample_hz": 60,
+      "original_limit_m": 0.015,
+      "original_floor_limit_m": 0.01,
+      "all_hull_penetration_m": 0,
+      "civil_sole_slip_m": [
+        0.027947762439016925,
+        0.02492366987946923,
+        0.02986816497355935,
+        0.03477846701446278
+      ],
+      "armoured_sole_slip_m": [
+        0.027947762439016925,
+        0.02492366987946923,
+        0.02986816497355935,
+        0.034778463979208474
+      ],
+      "release_gate_passed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "final_geometry": {
+      "criterion": "posed edge > 7 * rest length + 0.03 m; original tool thresholds preserved",
+      "civilian_gate_passed": true,
+      "frames_per_lod": [
+        1335,
+        1335,
+        1335,
+        1335
+      ],
+      "civilian_skin_edge_violations": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "civilian_body_through_garment_m": [
+        0.0007051143941857798,
+        0,
+        0.00559477510145202,
+        0.006230735476750794
+      ],
+      "civilian_limb_into_garment_m": [
+        0.0027009034406541912,
+        0.0020621709268332927,
+        0.0009996362897084518,
+        0
+      ],
+      "sole_delta_against_armoured_m": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "armoured_skin_edge_violations": [
+        356,
+        194,
+        0,
+        0
+      ],
+      "armoured_worst_edges": [
+        {
+          "lod": 0,
+          "clip": "side_kick",
+          "vertices": [
+            18987,
+            19822
+          ],
+          "excess_m": 0.03746932192352947,
+          "rest_m": 0.0038287180111715616
+        },
+        {
+          "lod": 1,
+          "clip": "side_kick",
+          "vertices": [
+            11357,
+            11614
+          ],
+          "excess_m": 0.03484527835995064,
+          "rest_m": 0.003416287472945761
+        }
+      ]
+    },
+    "diagnostic_staging": {
+      "status": "Eight candidates were staged only after explicit parent authorization as UNAPPROVED diagnostic payload",
+      "glbs": 8,
+      "glb_bytes": 26251204,
+      "release_approved": false
+    },
+    "contact_anchor_experiment": {
+      "fixture": "Final armoured LOD 3, original death Pelvis sampler restored in memory, then same solver with varied anchor retention",
+      "peak_rss_kib": 54296,
+      "baseline_sole_slip_m": 0.034778463979208474,
+      "extra_keyframes": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "sole_slip_m": 0.03477845483855478,
+      "conclusion": "No material improvement. No source fix applied from this experiment.",
+      "note": "Differences below 1e-8 m are floating point noise, not improvement."
+    }
+  },
+  "static_cause_observations": {
+    "fall": "Current ground_death_clip.solve changes only Pelvis translation. Retaining contact anchors longer did not remove the residual. The relative foot/leg pose requires investigation.",
+    "side_kick": "Worst final armoured edge joins vertices in the lower garment between the legs, with sharply different blended Thigh/Shin weights. The wide kick deforms this seam. No hand/weapon edge is implicated by this measured worst pair.",
+    "lod0_vertices": [
+      {
+        "id": 18987,
+        "position": [
+          -0.02652917429804802,
+          0.556183397769928,
+          0.12730051577091217
+        ],
+        "weights": {
+          "Thigh_L": 0.43065428733825684,
+          "Thigh_R": 0.2567474842071533,
+          "Shin_L": 0.19171452522277832,
+          "Shin_R": 0.12088370323181152
+        }
+      },
+      {
+        "id": 19822,
+        "position": [
+          -0.028654109686613083,
+          0.559037446975708,
+          0.12871406972408295
+        ],
+        "weights": {
+          "Thigh_R": 0.40241801738739014,
+          "Thigh_L": 0.29466739296913147,
+          "Shin_R": 0.16934716701507568,
+          "Shin_L": 0.1335674226284027
+        }
+      }
+    ]
+  },
+  "sources": {
+    "original_youth_manifest": "docs/28_city_sandbox/original-youth-runtime.json",
+    "accad_url": "https://accad.ohio-state.edu/sites/accad.osu.edu/files/Male2_bvh.zip",
+    "accad_bytes": 7242625,
+    "accad_sha256": "f30dc56f8557d4b9f1bd6b8b0c4218c076471de0a9c1a20f3bc4a8b776cc14b1",
+    "current_source_hash_receipt": "The local per-file hash receipt was lost in the reset; no unverified source hash is reconstructed."
+  },
+  "constraints_for_fix": {
+    "preserve_original_vertices_and_weights": true,
+    "preserve_clip_durations": true,
+    "preserve_domain_hit_times_and_damage": true,
+    "no_disabled_clips": true,
+    "no_reduced_gates": true,
+    "owner_paths": [
+      "tools/characters/ground_youth_fall.py",
+      "tools/characters/retarget_accad_youth.py",
+      "tools/characters/test_youth_motion_constraints.py"
+    ],
+    "source_edits_before_reset": false,
+    "new_engine_acceptance": false,
+    "physical_device_acceptance": false
+  },
+  "runtime_state_after_reset": "Local candidates and original full logs lost; nothing in this report is a post-reset engine result."
+}

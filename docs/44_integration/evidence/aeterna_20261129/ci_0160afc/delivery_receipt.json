@@ -1,0 +1,34 @@
+{
+  "original_artifact_id": 15315889241,
+  "original_artifact_sha256": "3a7c59fabe99ace8cf4d1a0fe0d8782d44189220b18095060b9beb225bcfdbc4",
+  "all_209_members_preserved_and_byte_verified": true,
+  "packages": [
+    {
+      "path": "/mnt/data/imperathen_workspace/aeterna_exports/ci_46276064038/IMPERATHEN_CI_46276064038_Taberna.zip",
+      "bytes": 54173002,
+      "sha256": "04d038a6d02c7277b4d1df0101450b66c176722ebe447e19dc67e1443507fe5e",
+      "source_members": 11,
+      "drive_url": "https://drive.google.com/file/d/1fgWs3hHeASDoxwTpUcCFvh7Ht-8zuXT6/view",
+      "upload_confirmed": true,
+      "post_upload_readback_verified": false
+    },
+    {
+      "path": "/mnt/data/imperathen_workspace/aeterna_exports/ci_46276064038/IMPERATHEN_CI_46276064038_Fabrica_VISUAL_DEFECT.zip",
+      "bytes": 83416189,
+      "sha256": "868f09726e68a6dbe1caefcac6e24206f32a396ab92dd395f09c7f776af051aa",
+      "source_members": 72,
+      "drive_url": "https://drive.google.com/file/d/1RiPuNMjA1AiAYUBYstRIy09ltB4GdrdK/view",
+      "upload_confirmed": true,
+      "post_upload_readback_verified": false
+    },
+    {
+      "path": "/mnt/data/imperathen_workspace/aeterna_exports/ci_46276064038/IMPERATHEN_CI_46276064038_Pruefbelege.zip",
+      "bytes": 1845266,
+      "sha256": "f02973a21170cbcc9a9184a718857245c640ad946001f4a58b0cf16e0f8e2fba",
+      "source_members": 126,
+      "drive_url": "https://drive.google.com/file/d/1FzhPLF6EdGd0WScLFbOjXODSEQpHEPxP/view",
+      "upload_confirmed": true,
+      "post_upload_readback_verified": false
+    }
+  ]
+}
