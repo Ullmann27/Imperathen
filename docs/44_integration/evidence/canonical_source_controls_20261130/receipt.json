@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "scope": "small local transport/provenance/recipe controls, not engine/APK/CI acceptance",
+  "observed_at_utc": "2026-11-30T09:12:57.932539+00:00",
+  "checkout_head": "d680784f82e721242ed079dd3d9e6c80c18232c1",
+  "uncommitted_integration_inputs": true,
+  "tests": [
+    {
+      "suite": "canonical_source_test.py",
+      "exit_code": 0,
+      "tests": 11,
+      "log": "canonical_source_test.py.log",
+      "log_sha256": "3085c4f16cdb2732a0c5234f7831eabf7a637359c0b2c4dc8566ac1fb0c8980f"
+    },
+    {
+      "suite": "cloud_workflow_test.py",
+      "exit_code": 0,
+      "tests": 22,
+      "log": "cloud_workflow_test.py.log",
+      "log_sha256": "45054bf22dda66cbf36ac8c927b4e2fca90d2d781b8c39e3958073f70a46115c"
+    },
+    {
+      "suite": "cloud_candidate_status_test.py",
+      "exit_code": 0,
+      "tests": 7,
+      "log": "cloud_candidate_status_test.py.log",
+      "log_sha256": "b508a7df83696e6cad93cbdcc67b7fde8e23879b91ff965e4f5558b88bd2c461"
+    }
+  ],
+  "test_count": 40,
+  "syntax_checks": [
+    "Python AST",
+    "YAML parse",
+    "Docker RUN shell bash -n"
+  ],
+  "inputs": {
+    "tools/ci/cloud_workflow.py": {
+      "bytes": 33162,
+      "sha256": "47016f1ef285ae1b9ca33c9b366a28f1b8474aade9e365f7c077c13836e1c1cb"
+    },
+    "tests/cloud_workflow_test.py": {
+      "bytes": 21961,
+      "sha256": "c1c9674e21b23ba6c8845a9ba2e4fa57983680f25c0b69865c17f50ee0924755"
+    },
+    "tools/ci/canonical_source.py": {
+      "bytes": 17441,
+      "sha256": "8f2b84e2d51437ae98e760dd1b0ecb3d2977a6924fb5245cf6b91931b7a1699a"
+    },
+    "tests/canonical_source_test.py": {
+      "bytes": 14201,
+      "sha256": "2e4661b5fe6f60c77bc1e2e81411452507aff8391a9b8fe222be354b8906f67a"
+    },
+    "tools/ci/source_parity.py": {
+      "bytes": 18914,
+      "sha256": "c2809e0a8a8e6b03e2f26ecb66d35ca50a697b5d626d2d9e45f4424b0c81ae90"
+    },
+    "tools/ci/gitlab_nullstand.py": {
+      "bytes": 30618,
+      "sha256": "3b4ab2fcceb267479c6f2ef911c166e264af68d149eee94b1f5447c77a34b7da"
+    },
+    "tools/ci/record_test_candidate_status.py": {
+      "bytes": 5644,
+      "sha256": "0f03b584eb62d666b860f09d8ee642efc33bf768e58c07a2d073d46c38e54518"
+    },
+    "tests/cloud_candidate_status_test.py": {
+      "bytes": 5963,
+      "sha256": "859f4d24bcfed66747da99c8d1e977481f2375edca3e4f6406e48d1659c73d54"
+    },
+    "tools/android_test_snapshot_evidence.py": {
+      "bytes": 3846,
+      "sha256": "13cd91c0ff9ce368cf559e6831f1fd6fc5ce6e5813161b531b1d41e7e8738e62"
+    },
+    "tools/motion_quality_gate.py": {
+      "bytes": 71329,
+      "sha256": "5855808c4be2801abc8881ea1471f323d3a1edbd9a174e1bf6cb75a96359c716"
+    },
+    ".github/workflows/fold7-playable-snapshot.yml": {
+      "bytes": 23323,
+      "sha256": "e3e5b5d6e312e3ddd32991d4dce21ce815e7f2d8bcca78854c55edc9c144ac0d"
+    },
+    ".github/workflows/fold7-city-apk.yml": {
+      "bytes": 43502,
+      "sha256": "7844e1b4ff7a0f1480c09e0480d17d18df22101ebf563d62871d88021857da29"
+    },
+    ".gitlab-ci.yml": {
+      "bytes": 3629,
+      "sha256": "13c3be02876d68cd6200bbb1786784894f62884aec311615315205c57b619db6"
+    },
+    ".gitlab/ci/canonical-source.yml": {
+      "bytes": 1878,
+      "sha256": "da46f2aefdd6525af7af1975b14527abe0b419746e3c413891589f983d446321"
+    },
+    "infra/render/Dockerfile": {
+      "bytes": 3234,
+      "sha256": "e79fabc4d3778af1e6960d490b608a4884448b7a69347f7de4fbebad452b4f70"
+    },
+    "config/local-android-toolchain.json": {
+      "bytes": 1460,
+      "sha256": "fbd172f94a7f2e5abf64097e4445f70f4695f591275171bead84e632a14d4db1"
+    },
+    "config/android-sdk-packages.lock.json": {
+      "bytes": 1353,
+      "sha256": "ab0cfa7b7ae387a8350157d684a328349e2f844e3448fb48829fee2124119cfc"
+    },
+    "tools/ci/bootstrap_local_android.py": {
+      "bytes": 11483,
+      "sha256": "4660cef7eba3c2e1f1519648f0f1c52830567202c886839268a1251ac57ea376"
+    },
+    "tools/ci/android_sdk_direct.py": {
+      "bytes": 5274,
+      "sha256": "a616c937c3871e537b8a2e73151fd6ef980ee3dbb7a7d260823d49d347d49c2e"
+    }
+  },
+  "gitlab_jobs_executed": false,
+  "render_build_executed": false,
+  "apk_built": false,
+  "release_approved": false,
+  "same_commit_dual_platform_acceptance": false
+}

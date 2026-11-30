@@ -152,6 +152,12 @@ def main():
             ("character_phase1", ["--fixed-fps", "60", "--script", "res://tests/character_core_phase1_test.gd"], "CHARACTER_PHASE1_PASS"),
             ("character_phase2", ["--fixed-fps", "60", "--script", "res://tests/character_equipment_phase2_test.gd"], "CHARACTER_PHASE2_PASS"),
             ("character_upper_transition", ["--fixed-fps", "60", "--script", "res://tests/core_upper_transition_test.gd", "--", "--all-lods", f"--receipt={report / 'core-upper-transition.json'}"], "CORE_UPPER_PASS"),
+            ("character_gait_calibration", ["--fixed-fps", "60", "--script", "res://tests/core_gait_calibration_test.gd", "--", f"--receipt={report / 'core-gait-calibration.json'}"], "CORE_GAIT_CALIBRATION_PASS"),
+            ("character_contact", ["--fixed-fps", "60", "--script", "res://tests/core_contact_test.gd", "--", f"--receipt={report / 'core-contact.json'}"], "CORE_CONTACT_PASS"),
+            ("motion_core_transition", ["--fixed-fps", "60", "--script", "res://tests/motion_core_transition_test.gd", "--", f"--receipt={report / 'core-transition.json'}"], "CORE_TRANSITION_PASS"),
+            ("motion_core_history", ["--fixed-fps", "60", "--script", "res://tests/motion_core_history_test.gd", "--", f"--receipt={report / 'motion-core-history.json'}"], "CORE_HISTORY_WIRING_PASS"),
+            ("motion_core_loop", ["--fixed-fps", "60", "--script", "res://tests/motion_core_loop_test.gd", "--", f"--receipt={report / 'motion-core-loop.json'}"], "CORE_LOOP_PASS"),
+            ("character_core_adapters", ["--fixed-fps", "60", "--script", "res://tests/motion_character_core_adapters_test.gd"], "CHARACTER_CORE_ADAPTER_PASS"),
             ("frontier_integration", ["--fixed-fps", "60", "--script", "res://tests/frontier_integration_test.gd"], "FRONTIER_INTEGRATION_PASS"),
             ("village_experience", ["--fixed-fps", "60", "--script", "res://tests/village_experience_test.gd"], "VILLAGE_EXPERIENCE_PASS"),
             ("village_panels", ["--fixed-fps", "60", "--script", "res://tests/village_panel_test.gd"], "VILLAGE_PANEL_PASS"),
@@ -305,6 +311,9 @@ def main():
                 isolated["IMPERATHEN_MOTION_CONTRACT"] = str(ROOT / "quality/motion_contract.json")
                 isolated["IMPERATHEN_MOTION_REPORT"] = str(report / "motion-measurements.json")
                 isolated["IMPERATHEN_MOTION_SOURCE"] = measured_fingerprint
+            if name == "character_core_adapters":
+                isolated["IMPERATHEN_MOTION_CONTRACT"] = str(ROOT / "quality/motion_contract.json")
+                isolated["IMPERATHEN_CHARACTER_ADAPTER_REPORT"] = str(report / "character-core-adapters.json")
             record = run_check(engine, name, arguments, marker, isolated, report)
             if name == "import":
                 # Import may create deterministic metadata on a fresh checkout.

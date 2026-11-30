@@ -1,0 +1,9 @@
+{
+  "family": "AF_UNIX",
+  "type": "SOCK_STREAM",
+  "path": "/home/agent/imperathen-host-checks-20261130/native-socket-diagnostic.sock",
+  "scope": "one exact local socket diagnostic; no alternate transport attempted",
+  "error_type": "PermissionError",
+  "errno": 1,
+  "error": "[Errno 1] Operation not permitted"
+}

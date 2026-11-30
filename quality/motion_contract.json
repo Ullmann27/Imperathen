@@ -461,7 +461,14 @@
         "melee_tracks",
         "owner_story",
         "character_phase1",
-        "character_phase2"
+        "character_phase2",
+        "character_upper_transition",
+        "character_gait_calibration",
+        "character_contact",
+        "motion_core_transition",
+        "motion_core_history",
+        "motion_core_loop",
+        "character_core_adapters"
       ],
       "review_scope": [
         "idle_talk",
@@ -1076,7 +1083,14 @@
       ],
       "required_checks": [
         "character_phase1",
-        "character_phase2"
+        "character_phase2",
+        "character_upper_transition",
+        "character_gait_calibration",
+        "character_contact",
+        "motion_core_transition",
+        "motion_core_history",
+        "motion_core_loop",
+        "character_core_adapters"
       ],
       "review_scope": [
         "world_displacement",

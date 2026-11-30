@@ -1,0 +1,17 @@
+test_existing_draft_for_another_source_is_never_modified (android_village_publication_test.DraftReleaseLookupTest.test_existing_draft_for_another_source_is_never_modified) ... ok
+test_existing_draft_is_uploaded_and_published_without_another_post (android_village_publication_test.DraftReleaseLookupTest.test_existing_draft_is_uploaded_and_published_without_another_post) ... ok
+test_existing_draft_with_different_apk_bytes_is_never_modified (android_village_publication_test.DraftReleaseLookupTest.test_existing_draft_with_different_apk_bytes_is_never_modified) ... ok
+test_explicit_missing_release_allows_initial_creation (android_village_publication_test.DraftReleaseLookupTest.test_explicit_missing_release_allows_initial_creation) ... ok
+test_lookup_errors_never_look_like_an_absent_release (android_village_publication_test.DraftReleaseLookupTest.test_lookup_errors_never_look_like_an_absent_release) ... ok
+test_pending_tag_uses_confirmed_release_id (android_village_publication_test.DraftReleaseLookupTest.test_pending_tag_uses_confirmed_release_id) ... ok
+test_missing_provider_proofs_stop_before_any_github_operation (android_village_publication_test.DualPlatformPublicationBoundaryTest.test_missing_provider_proofs_stop_before_any_github_operation) ... PUBLICATION BLOCKED: Both DUAL_PLATFORM_GITHUB_EVIDENCE and DUAL_PLATFORM_GITLAB_EVIDENCE are required; no release was authorized
+ok
+test_blank_matching_hashes_and_hidden_fatal_errors_are_rejected (android_village_publication_test.StrictMotionPublicationTest.test_blank_matching_hashes_and_hidden_fatal_errors_are_rejected) ... ok
+test_failed_or_missing_family_cannot_publish_even_with_matching_hashes (android_village_publication_test.StrictMotionPublicationTest.test_failed_or_missing_family_cannot_publish_even_with_matching_hashes) ... ok
+test_publisher_rejects_ambiguous_evidence_json (android_village_publication_test.StrictMotionPublicationTest.test_publisher_rejects_ambiguous_evidence_json) ... ok
+test_strict_publication_checks_full_evidence_hash_chain (android_village_publication_test.StrictMotionPublicationTest.test_strict_publication_checks_full_evidence_hash_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.041s
+
+OK

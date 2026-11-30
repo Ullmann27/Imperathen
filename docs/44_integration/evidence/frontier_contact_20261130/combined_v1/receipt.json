@@ -1,0 +1,133 @@
+{
+  "scope": "Combined actual sole geometry and correct original rig orientation; unchanged physical product gates",
+  "native_exit_code": 1,
+  "checks": 1018,
+  "failures": [
+    "frontier_legionary/0/march: no real skin-edge tearing",
+    "frontier_legionary/0/march: unchanged 15-mm existing locked skin-contact bound",
+    "frontier_legionary/0/march: existing 40-mm intended ankle contact bound",
+    "frontier_legionary/0/run: no real skin-edge tearing"
+  ],
+  "product_accepted": false,
+  "phase_metrics": [
+    {
+      "phase": "idle",
+      "max_geometric_support_slip_m": 0,
+      "max_pre_ik_sole_receipt_error_m": 0,
+      "max_sole_penetration_m": 1.11758708953857e-8,
+      "max_linear_speed_m_s": 0.0399394577834755,
+      "max_angular_speed_deg_s": 12.3350535027573,
+      "max_locked_goal_error_m": 5.78320538124899e-8,
+      "geometric_support_frames": [
+        60,
+        60
+      ],
+      "locked_support_frames": [
+        60,
+        60
+      ]
+    },
+    {
+      "phase": "march",
+      "max_geometric_support_slip_m": 0.000810783763881773,
+      "max_pre_ik_sole_receipt_error_m": 5.34579157829285e-7,
+      "max_sole_penetration_m": 0.00064527615904808,
+      "max_linear_speed_m_s": 7.27049946784973,
+      "max_angular_speed_deg_s": 1137.14760812221,
+      "max_locked_goal_error_m": 0.0651386678218842,
+      "geometric_support_frames": [
+        141,
+        153
+      ],
+      "locked_support_frames": [
+        141,
+        154
+      ]
+    },
+    {
+      "phase": "run",
+      "max_geometric_support_slip_m": 0.000790468999184668,
+      "max_pre_ik_sole_receipt_error_m": 5.36441802978516e-7,
+      "max_sole_penetration_m": 0.000594556331634521,
+      "max_linear_speed_m_s": 7.60858118534088,
+      "max_angular_speed_deg_s": 1130.71766803756,
+      "max_locked_goal_error_m": 4.80778965084028e-7,
+      "geometric_support_frames": [
+        109,
+        101
+      ],
+      "locked_support_frames": [
+        109,
+        101
+      ]
+    },
+    {
+      "phase": "sprint",
+      "max_geometric_support_slip_m": 0.000591617135796696,
+      "max_pre_ik_sole_receipt_error_m": 5.36441802978516e-7,
+      "max_sole_penetration_m": 0.00046263262629509,
+      "max_linear_speed_m_s": 7.9945296049118,
+      "max_angular_speed_deg_s": 1073.41907448654,
+      "max_locked_goal_error_m": 2.98023223876953e-7,
+      "geometric_support_frames": [
+        100,
+        98
+      ],
+      "locked_support_frames": [
+        100,
+        98
+      ]
+    },
+    {
+      "phase": "stop",
+      "max_geometric_support_slip_m": 0.000698368938174099,
+      "max_pre_ik_sole_receipt_error_m": 5.32716512680054e-7,
+      "max_sole_penetration_m": 0.000458627939224243,
+      "max_linear_speed_m_s": 7.31424406170845,
+      "max_angular_speed_deg_s": 1025.23724668492,
+      "max_locked_goal_error_m": 2.68634494204889e-7,
+      "geometric_support_frames": [
+        107,
+        94
+      ],
+      "locked_support_frames": [
+        107,
+        94
+      ]
+    }
+  ],
+  "files": [
+    {
+      "name": "combined_v1.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 66597,
+      "raw_sha256": "7ce89acb4302d7966f82c34a99a7da677de219775a7f7d5cdeb538609f132431",
+      "bytes": 9178,
+      "sha256": "1b63f2d0d3c0f8fbc1037566f713ec6b133660ffd2df1dfc44dabcdb38d41fd6",
+      "git_blob_sha": "19b393d5ca3a40ac7cd0a28a97ad95e0b1b1e79f"
+    },
+    {
+      "name": "combined_v1.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 8656,
+      "raw_sha256": "dc757f76aaa9eabf585a27de1f96dc65706cf49f7ea6d30b1e4a889267d2cafe",
+      "bytes": 639,
+      "sha256": "d73a045d531d35c699d50138f63c4d648406e3115f459dc9950a47cf4ac92d6f",
+      "git_blob_sha": "e1068b04ad937b2ebdc1bcae2b2fd99767c88942"
+    },
+    {
+      "name": "sources.json",
+      "encoding": "utf-8",
+      "bytes": 923,
+      "sha256": "672722fdcc1272c2267b07ccfd91321931f2375c757e0b26e3b728c7e3130383",
+      "git_blob_sha": "dc39239af74646aaeba9ff87b6c3c7f511db33dd"
+    },
+    {
+      "name": "core_contact_frontier_probe.gd",
+      "encoding": "utf-8",
+      "bytes": 23973,
+      "sha256": "04585c6472bb454f82248fa8372726b5c8c9400008b63e7e6ff5ad6634b9ec1d",
+      "git_blob_sha": "574f095d6e77ba01dea02d26f11e643fa4e9ab4f"
+    }
+  ]
+}

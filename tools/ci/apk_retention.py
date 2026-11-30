@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""Keep five newest verified IMPERATHEN APKs after complete delivery readback.
+"""Local IMPERATHEN APK cache and complete-download transport checks.
 
-Linux-only managed store. Never scan or delete source/output directories. Remote
+The five local copies are ordered by build time, not release publication time.
+This cache is not the authoritative published-version inventory and cannot grant
+product release approval. The existing GitHub Release publisher and its common
+retention policy remain authoritative; this tool has no publisher connection.
+Legacy retention-schema stores are rejected without migration or deletion.
+
+Linux-only managed cache. Never scan or delete source/output directories. Remote
 Library deletion is a guarded plan for the authenticated ChatGPT connector,
 never a claimed Python-side deletion. No private signing key is read.
 """
@@ -27,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from android_signing_identity import verify_signing_identity, SigningIdentityError
 
 PROJECT = "IMPERATHEN"
-SCHEMA = "imperathen.apk-retention/v1"
+SCHEMA = "imperathen.apk-local-cache/v1"
 MARKER = "store.json"
 LEDGER = "ledger.json"
 LOCK = "store.lock"
@@ -118,7 +124,7 @@ def regular(fd: int, *, exclusive_link: bool = False) -> None:
 def source_file(path: Path):
     path_parts(path)
     with directory(path.parent) as parent:
-        fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=parent)
+        fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
         try:
             regular(fd)
             yield fd
@@ -324,7 +330,7 @@ class Store:
     @contextmanager
     def _file(self, name: str):
         require(name == Path(name).name and name not in {"", ".", ".."}, "Unsafe managed filename")
-        fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=self.fd)
+        fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=self.fd)
         try:
             regular(fd, exclusive_link=True)
             yield fd
@@ -544,6 +550,7 @@ class Store:
 
     def result(self, status: str) -> dict:
         return {"schema": SCHEMA, "project": PROJECT, "status": status, "keep": KEEP,
+                "scope": "local_cache_and_transport", "release_inventory_authority": False,
                 "retained": self._ordered(), "pending_transaction": self.state["transaction"] is not None,
                 "pending_local_evictions": self.state["pending_evictions"],
                 "remote_delete_plan": self.state["remote_delete_plan"],

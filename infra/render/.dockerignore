@@ -1,0 +1,6 @@
+# The source is fetched once inside the build at its exact canonical commit.
+# Never send keys, other project files, assets or a local import cache as context.
+**
+!Dockerfile
+!.dockerignore
+

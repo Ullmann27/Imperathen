@@ -1,0 +1,9 @@
+test_exact_compiled_version_accepts_integer_or_sdk_decimal_text (android_version_identity_test.AndroidVersionIdentityTests.test_exact_compiled_version_accepts_integer_or_sdk_decimal_text) ... ok
+test_invalid_source_build_number_is_never_inferred (android_version_identity_test.AndroidVersionIdentityTests.test_invalid_source_build_number_is_never_inferred) ... ok
+test_missing_undecoded_or_boolean_version_fails_closed (android_version_identity_test.AndroidVersionIdentityTests.test_missing_undecoded_or_boolean_version_fails_closed) ... ok
+test_old_build_or_other_name_blocks_promotion (android_version_identity_test.AndroidVersionIdentityTests.test_old_build_or_other_name_blocks_promotion) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

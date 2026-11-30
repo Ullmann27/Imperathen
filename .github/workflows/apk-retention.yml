@@ -1,0 +1,53 @@
+name: Verified APK retention contracts
+on:
+  push:
+    branches: ["feature/chatgpt-apk-retention-*", "integration/**"]
+    paths:
+      - "tools/apk_retention.py"
+      - "tools/ci/apk_retention.py"
+      - "tools/publish_village_download.py"
+      - "tools/require_dual_platform_release.py"
+      - "tools/verify_dual_platform_provenance.py"
+      - "tests/*apk_retention*test.py"
+      - "tests/android_village_publication_test.py"
+      - "tools/tests/test_*dual_platform*.py"
+      - "config/apk-retention.json"
+      - ".github/workflows/apk-retention.yml"
+  pull_request:
+    paths:
+      - "tools/apk_retention.py"
+      - "tools/ci/apk_retention.py"
+      - "tools/publish_village_download.py"
+      - "tools/require_dual_platform_release.py"
+      - "tools/verify_dual_platform_provenance.py"
+      - "tests/*apk_retention*test.py"
+      - "tests/android_village_publication_test.py"
+      - "tools/tests/test_*dual_platform*.py"
+      - "config/apk-retention.json"
+      - ".github/workflows/apk-retention.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apk-retention-contracts-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contracts:
+    name: Retention and publication boundaries (synthetic fixtures)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check FIFO, interruptions, concurrency and publisher order
+        run: |
+          python3 -B -W error::ResourceWarning -m unittest discover -s tests -p '*apk_retention*test.py' -v
+          python3 -B -W error::ResourceWarning -m unittest discover -s tests -p 'android_village_publication_test.py' -v
+          python3 -B -W error::ResourceWarning -m unittest discover -s tools/tests -p 'test_require_dual_platform_release.py' -v
+          python3 -B -W error::ResourceWarning -m unittest discover -s tools/tests -p 'test_dual_platform_provenance.py' -v
+      - name: Record scope
+        run: |
+          printf '%s\n' 'Only offline contract fixtures were tested. No real APK was built, approved, published or deleted.' >> "$GITHUB_STEP_SUMMARY"
