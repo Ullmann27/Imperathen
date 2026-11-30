@@ -11,7 +11,9 @@ import copy
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import threading
@@ -452,6 +454,27 @@ class RetentionTest(unittest.TestCase):
         self.assertEqual(self.deleted(), [])
         self.assertIsNone(self.server.named(6, R.CONFIRMATION_NAME))
 
+    def test_foreign_cohort_arriving_after_prune_intent_blocks_delete(self):
+        self.seed()
+        self.add(6)
+        owner = self
+
+        class InterleavedTransport(Transport):
+            def upload_asset(self, release_id, name, content):
+                result = super().upload_asset(release_id, name, content)
+                if name == R.PRUNE_NAME and release_id == 1:
+                    owner.add(7, certificate="d" * 64)
+                    owner.server.events.append(("foreign_cohort_created", 7))
+                return result
+
+        with self.assertRaisesRegex(R.RetentionError, "Multiple managed signing cohorts"):
+            R.finalize_publication(InterleavedTransport(self.server), release_id=6,
+                                   expected_marker=self.markers[6])
+        self.assertIn(("foreign_cohort_created", 7), self.server.events)
+        self.assertEqual(self.deleted(), [])
+        self.assertIsNotNone(self.server.named(1, R.PRUNE_NAME))
+        self.assertEqual(sorted(self.server.apk_ids()), [1, 2, 3, 4, 5, 6, 7])
+
     def test_foreign_live_asset_id_is_never_deleted(self):
         self.seed()
         self.add(6)
@@ -507,6 +530,37 @@ class RetentionTest(unittest.TestCase):
             R.prepare_marker(folder, **args)
         with self.assertRaisesRegex(R.RetentionError, "Unsafe"):
             R.prepare_marker(folder, **{**args, "apk_name": "../outside.apk"})
+        self.assertFalse((folder / R.MARKER_NAME).exists())
+
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "FIFO file type requires POSIX")
+    def test_fifo_input_is_rejected_without_waiting_for_writer(self):
+        folder, args = self.fixture(1)
+        build = folder / "build.json"
+        build.unlink()
+        os.mkfifo(build)
+        child = """
+import json
+from pathlib import Path
+import sys
+sys.path.insert(0, sys.argv[1])
+import apk_retention as R
+try:
+    R.prepare_marker(Path(sys.argv[2]), **json.loads(sys.argv[3]))
+except R.RetentionError as exc:
+    print(str(exc))
+    sys.exit(0 if 'not a regular file' in str(exc) else 3)
+sys.exit(4)
+"""
+        try:
+            result = subprocess.run(
+                [sys.executable, "-c", child, str(Path(R.__file__).resolve().parent),
+                 str(folder), json.dumps(args)],
+                capture_output=True, text=True, timeout=2, check=False,
+            )
+        except subprocess.TimeoutExpired:
+            self.fail("FIFO input blocked instead of being rejected as a non-regular file")
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        self.assertIn("not a regular file", result.stdout)
         self.assertFalse((folder / R.MARKER_NAME).exists())
 
     def test_parallel_confirmation_of_same_release_is_idempotent(self):
