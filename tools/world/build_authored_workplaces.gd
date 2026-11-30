@@ -3,8 +3,10 @@ extends SceneTree
 ## Runtime instantiates these PackedScenes; it never rebuilds mesh collision.
 
 const Catalog = preload("res://scripts/world/village/authored_workplace_catalog.gd")
+const FABRICA_MANIFEST: String = Catalog.DIRECTORY + "fabrica_r4_manifest.json"
 var _errors: Array[String] = []
 var _sites: Array[Dictionary] = []
+var _fabrica_resources: Array[Dictionary] = []
 
 
 func _initialize() -> void:
@@ -21,7 +23,8 @@ func _run() -> void:
 	if _errors.is_empty():
 		for item: Dictionary in Catalog.SITES:
 			_bake(item)
-	var passed: bool = _errors.is_empty() and _sites.size() == Catalog.SITES.size()
+		_validate_fabrica_resources()
+	var passed: bool = _errors.is_empty() and _sites.size() == Catalog.SITES.size() and _fabrica_resources.size() == 9
 	_write_manifest(passed)
 	passed = passed and _errors.is_empty()
 	for error: String in _errors:
@@ -153,9 +156,80 @@ func _write_manifest(passed: bool) -> void:
 	file.store_string(JSON.stringify({
 		"schema_version": 1, "scope": "offline_exact_authored_geometry_bake",
 		"passed": passed, "errors": _errors, "sites": _sites,
+		"fabrica_r4": {"manifest_sha256": FileAccess.get_sha256(FABRICA_MANIFEST), "files": _fabrica_resources},
 		"engine_version": Engine.get_version_info()["string"],
 	}, "\t", true, true) + "\n")
 	file.close()
+
+
+func _validate_fabrica_resources() -> void:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(FABRICA_MANIFEST))
+	if not parsed is Dictionary or int(parsed.get("revision", 0)) != 4:
+		_errors.append("Missing Fabrica R4 source manifest")
+		return
+	var manifest: Dictionary = parsed
+	var files: Array = manifest.get("files", [])
+	if files.size() != 10:
+		_errors.append("Fabrica R4 manifest must contain ten original resources")
+		return
+	var seen: Dictionary = {}
+	for value: Variant in files:
+		if not value is Dictionary:
+			_errors.append("Invalid Fabrica R4 resource record")
+			return
+		var item: Dictionary = value
+		var id: String = String(item.get("id", ""))
+		if seen.has(id):
+			_errors.append("Duplicate Fabrica R4 resource: " + id)
+			return
+		seen[id] = true
+		if id == "valdora_fabrica_01":
+			continue
+		var source: String = "res://" + String(item.get("path", "")).trim_prefix("prototype/")
+		if not source.begins_with(Catalog.DIRECTORY + "fabrica_r4/") or not FileAccess.file_exists(source) or FileAccess.get_sha256(source) != String(item.get("sha256", "")):
+			_errors.append("Missing or changed reusable Fabrica R4 original: " + id)
+			continue
+		var packed: PackedScene = load(source) as PackedScene
+		if packed == null:
+			_errors.append("Reusable Fabrica R4 resource has no native import: " + id)
+			continue
+		var instance: Node3D = packed.instantiate() as Node3D
+		if instance == null:
+			_errors.append("Reusable Fabrica R4 root is not Node3D: " + id)
+			continue
+		var before: int = _errors.size()
+		var triangles: int = 0
+		var surfaces: int = 0
+		var meshes: Array[Node] = instance.find_children("*", "MeshInstance3D", true, false)
+		if instance is MeshInstance3D:
+			meshes.push_front(instance)
+		for node: Node in meshes:
+			var mesh: MeshInstance3D = node as MeshInstance3D
+			if mesh.mesh == null:
+				_errors.append("Empty reusable Fabrica R4 mesh: " + id)
+				continue
+			triangles += mesh.mesh.get_faces().size() / 3
+			surfaces += mesh.mesh.get_surface_count()
+		if meshes.size() != int(item.get("meshes", 0)) or surfaces != int(item.get("surfaces", 0)) or triangles != int(item.get("triangles", 0)):
+			_errors.append("Reusable Fabrica R4 geometry differs: " + id)
+		for marker: String in item.get("required_markers", []):
+			var matches: Array[Node] = instance.find_children(marker, "Node3D", true, false)
+			if matches.size() != 1:
+				_errors.append("Reusable Fabrica R4 grip is missing or ambiguous: " + id + "/" + marker)
+		var clips: Array[String] = []
+		for node: Node in instance.find_children("*", "AnimationPlayer", true, false):
+			var player: AnimationPlayer = node as AnimationPlayer
+			for clip: String in player.get_animation_list():
+				if player.get_animation(clip).length > 0.0:
+					clips.append(clip)
+		for clip: String in item.get("animations", []):
+			if clips.count(clip) != 1:
+				_errors.append("Reusable Fabrica R4 animation is missing or ambiguous: " + id + "/" + clip)
+		if _errors.size() == before:
+			_fabrica_resources.append({"id": id, "source": source, "source_sha256": FileAccess.get_sha256(source),
+				"meshes": meshes.size(), "surfaces": surfaces, "triangles": triangles,
+				"required_markers": item.get("required_markers", []), "animations": item.get("animations", []), "passed": true})
+		instance.free()
 
 
 func _validate_packed_layout(scene: PackedScene, layout: Array[Dictionary], id: String) -> bool:

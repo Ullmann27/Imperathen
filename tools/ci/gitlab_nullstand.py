@@ -257,14 +257,16 @@ class SnapshotAPI:
 
 
 def stage_workplaces(root: Path, module) -> dict:
-    payload = {}
+    payload = module.fabrica_payload(root)
     for name, (checksum, size) in module.WORKPLACE_FILES.items():
         relative = "prototype/assets/architecture/workplaces/" + name
-        if not (root / relative).exists():
+        if not (root / relative).exists() and relative not in payload:
             url = "https://raw.githubusercontent.com/" + REPOSITORY + "/" + WORKPLACE_SOURCE + "/" + relative
             payload[name] = fetch_exact(url, size, checksum)
     result = module.stage_workplace_files(root, payload)
-    return {"public_payload_source_commit": WORKPLACE_SOURCE, "origin": "exact_public_payload_or_verified_checkout", **result}
+    return {"taberna_public_payload_source_commit": WORKPLACE_SOURCE,
+            "fabrica_origin": "committed_r4_production_parts",
+            "origin": "exact_public_payload_or_verified_checkout", **result}
 
 
 def download_artifacts(root: Path, module, api: SnapshotAPI, arguments: dict) -> dict:

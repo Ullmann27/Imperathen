@@ -1,0 +1,58 @@
+{
+  "schema": "imperathen.fabrica-r4-integration-checkpoint/v1",
+  "observed_at_utc": "2026-11-30T11:24:17.498704+00:00",
+  "base_commit": "033c143c7049b450bca1e0bc9fd2b57e933f9353",
+  "payload_commit": "bed753e3b6ae52bc378d5979030c9075210d9f2b",
+  "source_sha256": {
+    "tools/integration/stage_nullstand_build_inputs.py": "b46fc0470632df58eb3b9c456ccae4ddbd9cd39ba06493960e9c5c8303b9fc62",
+    "tools/ci/gitlab_nullstand.py": "b9cf4940dabd6537efa06401eaa9946e8571d9e35a8eee914b2b15dee031fd2a",
+    "tools/validate_android_apk.py": "0f31a2b2eaab25169cf8bb8af019cf0da33871034fb036d188f74ac853f019af",
+    "tools/world/build_authored_workplaces.gd": "f83c31e0c7acace1d09b6e51cbc358e623b75f7207f366e547f36ef7b09d0a9f",
+    "tools/check_prototype.py": "d2c292848af3603ffbb5e459ef68c7cf742eb4d4d98cdbb66429b0e4dccb65b0",
+    "prototype/scripts/world/village/authored_workplace_catalog.gd": "1f5d66bd7633e1812f3875f694f7aa72cfd2e7baaa35fd72309b1a052dccd13e",
+    "prototype/tests/fabrica_r4_runtime_test.gd": "2aab5c71dd29d69126206f170d9ae89b1b075b2bfece47f54661a9a2093a54c5",
+    "prototype/assets/architecture/workplaces/fabrica_r4_manifest.json": "839db869e1f5f647671feb74ed40d2ac14110a149790691ab81b2d95108c5f00",
+    "tests/android_fabrica_r4_payload_test.py": "eb60cd8f136494196dde74b1f6a67c3cbdb1e9c91eb8764348e45e39aeacf591"
+  },
+  "tool_tests": {
+    "android": {
+      "passed": true,
+      "tests": 317,
+      "new_r4_tests": 19,
+      "log": "android-final-regressions.log"
+    },
+    "controllers": {
+      "passed": true,
+      "tests": 54,
+      "log": "controller-regressions.log"
+    },
+    "architecture": {
+      "passed": true,
+      "tests": 14,
+      "runtime_scripts": 280
+    }
+  },
+  "native_gdscript_compilation": {
+    "passed": true,
+    "programs": 2,
+    "receipt": "native-compile-process.json"
+  },
+  "native_import": {
+    "all_passed": false,
+    "completed_original_imports": 6,
+    "following_import_exit_code": -9,
+    "receipt": "native-final-process.json"
+  },
+  "actual_native_stamp_semantics": "actual-import-stamp-binding.json",
+  "inherited_prior_checkpoint_files": [
+    "blender-readback.log",
+    "blender-readback-process.json",
+    "native-building-retry-process.json"
+  ],
+  "complete_native_bake_accepted": false,
+  "native_workplace_runtime_accepted": false,
+  "render_accepted": false,
+  "android_accepted": false,
+  "release_approved": false,
+  "zero_stand_approved": false
+}

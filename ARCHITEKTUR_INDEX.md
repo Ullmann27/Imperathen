@@ -2928,6 +2928,7 @@
 - `extends Node3D`
 - `func build() -> bool`
 - `func site_node(id: String) -> Node3D`
+- `func set_active(enabled: bool) -> void`
 - `func set_quality(profile: String) -> void`
 
 ## prototype/scripts/world/village/backdrop_hills.gd

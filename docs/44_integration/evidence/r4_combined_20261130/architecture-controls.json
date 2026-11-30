@@ -1,0 +1,34 @@
+{
+  "scope": "architecture inventory; not native acceptance",
+  "results": [
+    {
+      "command": [
+        "node",
+        "tools/architecture/build_index.mjs"
+      ],
+      "exit_code": 0,
+      "stdout": "Architecture index: 280 runtime scripts; generated\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "tools/architecture/test_index.mjs"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS multiline declarations, private callbacks, annotation, nested classes, inline body, strings\nPASS quoted base types\nPASS actual autoload section only\nPASS runtime inclusion\nPASS test-only exclusion\nPASS regression exclusion\nPASS uid exclusion\nPASS cache exclusion\nPASS deterministic ordering\nPASS no test declarations in index\nPASS signature without body\nPASS Markdown code fence safety\nPASS BOM and CRLF\nPASS incomplete signature fails closed\nARCHITECTURE_INDEX_TEST_RESULT checks=14 failures=0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "tools/architecture/build_index.mjs",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "Architecture index: 280 runtime scripts; verified\n",
+      "stderr": ""
+    }
+  ],
+  "release_approved": false
+}

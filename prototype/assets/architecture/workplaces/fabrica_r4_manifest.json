@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "asset_id": "valdora_fabrica_01",
+  "revision": 4,
+  "source_pull_request": 224,
+  "authoring_source_commit": "9e707d4e9f66a41d77eeb697fc600d20ec394a7b",
+  "predecessor_sha256": "2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3",
+  "archive": {
+    "name": "IMPERATHEN_Fabrica01_R4_20261130.zip",
+    "drive_file_id": "18-dXXIabO0mZliEdpG9zaAbKadyPR8RB",
+    "bytes": 99823086,
+    "sha256": "b228d47bc762d325d5af24abe404ac7052872f905f5b2a9e560948ec61c0c399"
+  },
+  "source_blend": {
+    "archive_member": "fabrica_revision4/valdora_fabrica_01_r4.blend",
+    "bytes": 21455867,
+    "sha256": "b1156b1fe17147ba26350ecdffe5086971a3373ee16bf766ebd105aab8bb4590"
+  },
+  "materials": {
+    "geometry_source": "original_Fabrica_R3_preserved",
+    "wood": {
+      "source": "https://polyhaven.com/a/fine_grained_wood",
+      "author": "Rob Tuytel",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "source_sha256": {
+        "albedo": "7a6e7e5ef713c7bf657e30fb1aa53b00ce77682ac189f090ef7f066ce694690a",
+        "normal": "09270d596a64ffcbaf343be1779fedeac9e1b94ab6c88d84394662137d9e569a",
+        "orm": "eacea681097c8b735c734f07546cbddc4af805a5d681def6eb1d5059b696457b"
+      },
+      "texture_width_m": 0.6,
+      "rotation": "90 degrees CCW in pixel space; tangent normal XY mapped to (-Y,X)",
+      "albedo_transform": "linear light; 10 percent neutral desaturation; multiplier 1.25",
+      "contact_albedo_multiplier": 1.35,
+      "roughness_metallic_ao": "unchanged source values; AO neutral white",
+      "files": {
+        "albedo": {
+          "file": "wood_albedo.png",
+          "sha256": "bcbf5a0fc6b70cc2a936e426d026286114d4682413ced30619e9db6d69f0d9ad"
+        },
+        "normal": {
+          "file": "wood_normal.png",
+          "sha256": "fcfc443a92b443fce7dc60fc081d6335232c14c3f3040198ffb86429d8428b9c"
+        },
+        "orm": {
+          "file": "wood_orm.png",
+          "sha256": "cbec11b1869275d02fcdb480119659ea35e36f7bdd321da2eea2a05d8432ed3b"
+        },
+        "contact_albedo": {
+          "file": "wood_contact_albedo.png",
+          "sha256": "dcd053822b1a7838e6a545c95b5c9fb7be9407bd03de03159affa4d2232e69fe"
+        }
+      },
+      "tree_species": "not certified; existing FAB_oak IDs retained for compatibility"
+    },
+    "embedded_texture_bindings_required": true
+  },
+  "files": [
+    {
+      "id": "valdora_fabrica_01",
+      "role": "building",
+      "path": "prototype/assets/architecture/workplaces/valdora_fabrica_01.glb",
+      "archive_member": "fabrica_revision4/valdora_fabrica_01_r4.glb",
+      "bytes": 26173932,
+      "sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31",
+      "meshes": 82,
+      "surfaces": 113,
+      "triangles": 67267,
+      "materials": 24,
+      "required_markers": [],
+      "animations": [],
+      "parts": [
+        {
+          "repository_path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part000",
+          "offset": 0,
+          "bytes": 2097144,
+          "sha256": "1a1e73ec81c5e1e46058408138aa2324b7047be63fd6701f7ea707cdc1b67563",
+          "git_blob_sha": "d2a9ac9a4e6c7fe0df94e85e545d7e2effe839ed"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part001",
+          "offset": 2097144,
+          "bytes": 2097144,
+          "sha256": "9106f58f7577b9aedf160d3dbd7e5eb94517bddf45b1c1d79486eb839531b909",
+          "git_blob_sha": "1130df85f194fa3ec61394445747b6e5c08ced62"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part002",
+          "offset": 4194288,
+          "bytes": 2097144,
+          "sha256": "69377dbfaa2c6b5d9b823477a03786cc72a59c119bb6c51073767d35855ef8c2",
+          "git_blob_sha": "67c294cb177de5ab445df3b855c5ca590c308f86"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part003",
+          "offset": 6291432,
+          "bytes": 2097144,
+          "sha256": "03e6d75ac4c1612ecaf195fc2440eae294b370ad93dbbde49443d13452eb86f7",
+          "git_blob_sha": "6d7f312a64bd2493bcf54c5c3dae508a52fcc1bc"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part004",
+          "offset": 8388576,
+          "bytes": 2097144,
+          "sha256": "d76be151717eb50062f7e1aa7a8655762524cb62c8f9246dc15ec96c967e914c",
+          "git_blob_sha": "bc64304e81b8592e29cc789252b2e12884fed07f"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part005",
+          "offset": 10485720,
+          "bytes": 2097144,
+          "sha256": "0587842750ea2185177d345b9dd65b82ee507048d6a13ce75b8040ae8edc8fda",
+          "git_blob_sha": "0579c825293910acbe77d318e6044892dede2be1"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part006",
+          "offset": 12582864,
+          "bytes": 2097144,
+          "sha256": "f87211828cf915c8829d5ab6732d17f2ed6c41ac132d7024d4512ab62fe4c67c",
+          "git_blob_sha": "64500dd6372a6a44457e1afccc6d46648f9c8cf8"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part007",
+          "offset": 14680008,
+          "bytes": 2097144,
+          "sha256": "20936fc4032f3981f80adb892ce7d4ba9deae687cd026081f0c87cee36afa95e",
+          "git_blob_sha": "c3c7b8fb268e128722358ebd660550820188e20f"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part008",
+          "offset": 16777152,
+          "bytes": 2097144,
+          "sha256": "f3fe2d0624682aaebf2c5a51447bf01165b1a96264b12ea207e62f4ee3421420",
+          "git_blob_sha": "46931d1957775df9ef410d257d9a19e4a04a7dfd"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part009",
+          "offset": 18874296,
+          "bytes": 2097144,
+          "sha256": "a9d1dc26921556c35ad9a2aff0d64e94c62941770f4675e3188a1c2b41f903e2",
+          "git_blob_sha": "18da1f21bfc9b1c0d492c773ba87678b355c7548"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part010",
+          "offset": 20971440,
+          "bytes": 2097144,
+          "sha256": "7e611f60f49b45bdcd9209c17bccf30d0c8a6049c78c26c5301a1f9bd0bc9168",
+          "git_blob_sha": "c6e79d39c7dde0fe19dcc97e1acf1330e2f33736"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part011",
+          "offset": 23068584,
+          "bytes": 2097144,
+          "sha256": "8f39bf5191abe97cfd41cac5a6144480bdb4f054c3c22cce7ff13cc8351f286c",
+          "git_blob_sha": "ed102e3b2276ef01fdd235e2d3f93ee066a068b8"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part012",
+          "offset": 25165728,
+          "bytes": 1008204,
+          "sha256": "0001723e78d0a4775813e319c2d3894f333dd655520faa1c801e9927134047fa",
+          "git_blob_sha": "9dc94f993de8180bdc67d728a843993e35d6cd81"
+        }
+      ]
+    },
+    {
+      "id": "fabrica01_cold_chisel",
+      "role": "tool",
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb",
+      "archive_member": "fabrica_revision4/reusable_assets/fabrica01_cold_chisel.glb",
+      "bytes": 597600,
+      "sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d",
+      "meshes": 1,
+      "surfaces": 1,
+      "triangles": 88,
+      "materials": 1,
+      "required_markers": [
+        "SOCKET_RIGHT_HAND",
+        "SOCKET_HIP",
+        "Handle_Grip"
+      ],
+      "animations": [],
+      "parts": [
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_cold_chisel.glb.part000",
+          "offset": 0,
+          "bytes": 597600,
+          "sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d",
+          "git_blob_sha": "2fa1b7f053d08ec7d23f4de988a88e552c5bcf6a"
+        }
+      ]
+    },
+    {
+      "id": "fabrica01_cross_peen_hammer",
+      "role": "tool",
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb",
+      "archive_member": "fabrica_revision4/reusable_assets/fabrica01_cross_peen_hammer.glb",
+      "bytes": 3604628,
+      "sha256": "988a9ae3db7719b6fa4405f0d9cfbbbabf25949e4a026e5a02874626781c83e8",
+      "meshes": 1,
+      "surfaces": 2,
+      "triangles": 132,
+      "materials": 2,
+      "required_markers": [
+        "SOCKET_RIGHT_HAND",
+        "SOCKET_HIP",
+        "Handle_Grip"
+      ],
+      "animations": [],
+      "parts": [
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_cross_peen_hammer.glb.part000",
+          "offset": 0,
+          "bytes": 2097144,
+          "sha256": "79fa52ec77f35ca83ae9d4efad6fc4b38d2e85af48502be9c44f9cae8dc36d9b",
+          "git_blob_sha": "fd85a56dd182ba07c80c1a2e2f0512885459585c"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_cross_peen_hammer.glb.part001",
+          "offset": 2097144,
+          "bytes": 1507484,
+          "sha256": "24736f517efb6121de1666ceff0c073236b65114dec77b6bfc345a28e7af0e2a",
+          "git_blob_sha": "588891acc2b96490003921037c40407b3bc66e6d"
+        }
+      ]
+    },
+    {
+      "id": "fabrica01_double_bellows",
+      "role": "bellows",
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb",
+      "archive_member": "fabrica_revision4/reusable_assets/fabrica01_double_bellows.glb",
+      "bytes": 4957848,
+      "sha256": "8504bcfe37d919e3370d5857de9d2de8a90c85a0e819eb84459db8b0da12aac5",
+      "meshes": 8,
+      "surfaces": 8,
+      "triangles": 744,
+      "materials": 3,
+      "required_markers": [
+        "Handle_Grip",
+        "Secondary_Grip"
+      ],
+      "animations": [
+        "Fabrica01_Bellows_Pump"
+      ],
+      "parts": [
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_double_bellows.glb.part000",
+          "offset": 0,
+          "bytes": 2097144,
+          "sha256": "f8d38a775cd7f79fb37bbefd77b629c7d028d29c8b8234f3f010bbdc05f70bdf",
+          "git_blob_sha": "8a2515d59d6ef513d36e0cee52435fd2d47543eb"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_double_bellows.glb.part001",
+          "offset": 2097144,
+          "bytes": 2097144,
+          "sha256": "367a67ae08d78f6130db4bdf2a17c4f6edb256cf70f3e4abc7b33fd83fd2eca0",
+          "git_blob_sha": "601386a1b29d3f7a6b4b3478e23aa79dad1f1b3b"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_double_bellows.glb.part002",
+          "offset": 4194288,
+          "bytes": 763560,
+          "sha256": "0f7ffe13d7b68459cab840cb760539d6e45dc514272553a9e1f484586f67f5c7",
+          "git_blob_sha": "adc5475c7a9ea5d0f8e8933860d3e5377f6dae69"
+        }
+      ]
+    },
+    {
+      "id": "fabrica01_hearth_poker",
+      "role": "tool",
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb",
+      "archive_member": "fabrica_revision4/reusable_assets/fabrica01_hearth_poker.glb",
+      "bytes": 3604608,
+      "sha256": "595712cf6e77aca474c69cf2255ed0ce24e42b83da44a0dcd518a9cafb1a71b4",
+      "meshes": 1,
+      "surfaces": 2,
+      "triangles": 132,
+      "materials": 2,
+      "required_markers": [
+        "SOCKET_RIGHT_HAND",
+        "SOCKET_HIP",
+        "Handle_Grip"
+      ],
+      "animations": [],
+      "parts": [
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_hearth_poker.glb.part000",
+          "offset": 0,
+          "bytes": 2097144,
+          "sha256": "44d2ed8fb7f28bbb5bb3fa50979c053cb3583ea23e77aadb8fd4d6882218d2b9",
+          "git_blob_sha": "507c7f33af880973ef06873de883640c4057091a"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_hearth_poker.glb.part001",
+          "offset": 2097144,
+          "bytes": 1507464,
+          "sha256": "01b9b7b17ca45328fae6ce3acb4b9a81f5e95a7dd2c1850bf6c1d8693dcc1bfb",
+          "git_blob_sha": "b5474e7094c68e1da45f3b1e35e26e732a7a2644"
+        }
+      ]
+    },
+    {
+      "id": "fabrica01_iron_file",
+      "role": "tool",
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb",
+      "archive_member": "fabrica_revision4/reusable_assets/fabrica01_iron_file.glb",
+      "bytes": 3682556,
+      "sha256": "5ffca361ac445364cc6b49454ae90f9cbb4a376cde0f5bf1e2cb08df9fc286ea",
+      "meshes": 1,
+      "surfaces": 2,
+      "triangles": 836,
+      "materials": 2,
+      "required_markers": [
+        "SOCKET_RIGHT_HAND",
+        "SOCKET_HIP",
+        "Handle_Grip"
+      ],
+      "animations": [],
+      "parts": [
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_iron_file.glb.part000",
+          "offset": 0,
+          "bytes": 2097144,
+          "sha256": "c106c94663ee186e724180b50faf43a7e55950db82c38b29919720b02dc8ae87",
+          "git_blob_sha": "035d18b2554313e493d48af49f29172f0e0a4ca7"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_iron_file.glb.part001",
+          "offset": 2097144,
+          "bytes": 1585412,
+          "sha256": "eb29826d2e8e1ea4d075bf8fef30b212abddb0084de519d55198b10e6b90b4bb",
+          "git_blob_sha": "94253230e7e159026e611e483f780efa9dbfabd3"
+        }
+      ]
+    },
+    {
+      "id": "fabrica01_long_tongs",
+      "role": "tool",
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb",
+      "archive_member": "fabrica_revision4/reusable_assets/fabrica01_long_tongs.glb",
+      "bytes": 624240,
+      "sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45",
+      "meshes": 3,
+      "surfaces": 3,
+      "triangles": 308,
+      "materials": 1,
+      "required_markers": [
+        "SOCKET_RIGHT_HAND",
+        "SOCKET_HIP",
+        "Handle_Grip"
+      ],
+      "animations": [],
+      "parts": [
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_long_tongs.glb.part000",
+          "offset": 0,
+          "bytes": 624240,
+          "sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45",
+          "git_blob_sha": "cd2ceaed0511d67d6521e07370e8b6ee645caea2"
+        }
+      ]
+    },
+    {
+      "id": "fabrica01_round_punch",
+      "role": "tool",
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb",
+      "archive_member": "fabrica_revision4/reusable_assets/fabrica01_round_punch.glb",
+      "bytes": 597600,
+      "sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0",
+      "meshes": 1,
+      "surfaces": 1,
+      "triangles": 88,
+      "materials": 1,
+      "required_markers": [
+        "SOCKET_RIGHT_HAND",
+        "SOCKET_HIP",
+        "Handle_Grip"
+      ],
+      "animations": [],
+      "parts": [
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_round_punch.glb.part000",
+          "offset": 0,
+          "bytes": 597600,
+          "sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0",
+          "git_blob_sha": "cdbad39b3c3170ed3dd9164b693382584049fae8"
+        }
+      ]
+    },
+    {
+      "id": "fabrica01_wooden_mallet",
+      "role": "tool",
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb",
+      "archive_member": "fabrica_revision4/reusable_assets/fabrica01_wooden_mallet.glb",
+      "bytes": 3013188,
+      "sha256": "007604d07496f13669fbc60a0632f9cb6c7df6ed8592b3dec2e621e45d61fa08",
+      "meshes": 1,
+      "surfaces": 1,
+      "triangles": 88,
+      "materials": 1,
+      "required_markers": [
+        "SOCKET_RIGHT_HAND",
+        "SOCKET_HIP",
+        "Handle_Grip"
+      ],
+      "animations": [],
+      "parts": [
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_wooden_mallet.glb.part000",
+          "offset": 0,
+          "bytes": 2097144,
+          "sha256": "b26fb69ad1b21243a32dc8c19f30803bd137bf1b2e388ab34c2753bc1a5565e4",
+          "git_blob_sha": "7bae08df6fa55f8ee95cec3dca2d268d30f4a23d"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_wooden_mallet.glb.part001",
+          "offset": 2097144,
+          "bytes": 916044,
+          "sha256": "ca6539b3c27b576396188f21a2ec005ca212c3514306ce3f8dc8e4f6a0a73ffe",
+          "git_blob_sha": "746a04b368907fdf812bbd108a40e00dfd7b05e3"
+        }
+      ]
+    },
+    {
+      "id": "fabrica01_work_knife",
+      "role": "tool",
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb",
+      "archive_member": "fabrica_revision4/reusable_assets/fabrica01_work_knife.glb",
+      "bytes": 3596064,
+      "sha256": "6878391d5ad998194fdaace5718ca1409ce4a73c279c5af0af9d3314144cd099",
+      "meshes": 1,
+      "surfaces": 2,
+      "triangles": 56,
+      "materials": 2,
+      "required_markers": [
+        "SOCKET_RIGHT_HAND",
+        "SOCKET_HIP",
+        "Handle_Grip"
+      ],
+      "animations": [],
+      "parts": [
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_work_knife.glb.part000",
+          "offset": 0,
+          "bytes": 2097144,
+          "sha256": "2733374c0271113fb74d880189347c129668be582895b8888e0fb3c597aedc08",
+          "git_blob_sha": "bb0fa14be6949e414a975689558403424fcaf71a"
+        },
+        {
+          "repository_path": "production_payloads/fabrica_r4/fabrica01_work_knife.glb.part001",
+          "offset": 2097144,
+          "bytes": 1498920,
+          "sha256": "a05237a3c55f4d33186288fd8d98e4f441cc6df1e654a6bf05f903b38187fcca",
+          "git_blob_sha": "ce67cf3626450d03c91d270ad21496d9d2c601d2"
+        }
+      ]
+    }
+  ],
+  "runtime_scope": {
+    "building": "existing_authored_workplace_projection_and_exact_static_collision",
+    "parts": "original_reusable_resources_with_grip_and_animation_contracts",
+    "save_authority": "unchanged_existing_WorldModel",
+    "render_or_android_acceptance": false
+  }
+}

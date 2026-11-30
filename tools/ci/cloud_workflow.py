@@ -51,7 +51,7 @@ RECIPES = {
     },
     "playable-snapshot": {
         "path": ".github/workflows/fold7-playable-snapshot.yml",
-        "sha256": "e3e5b5d6e312e3ddd32991d4dce21ce815e7f2d8bcca78854c55edc9c144ac0d",
+        "sha256": "5c1f1b9ad0c9595fa200fa2d6e8e882b517e250484a66fab0bc4033fea9d001c",
         "jobs": {"build": "real-city-arm64-qa-apk"},
         "execution_blocker": None,
     },
@@ -307,7 +307,8 @@ def prerequisites(toolchain: dict, names: tuple[str, ...], environment: dict) ->
     return observed
 
 
-def marcus_blender_step(step: dict, root: Path, environment: dict, toolchain: dict) -> tuple[str, dict]:
+def marcus_blender_step(step: dict, root: Path, environment: dict, toolchain: dict,
+                       *, allow_installer_fallback: bool = False) -> tuple[str, dict] | None:
     """Reuse a verified host installation, retaining the exact authored export and validation."""
     script = step.get("run", "")
     original_hash = hashlib.sha256(script.encode()).hexdigest()
@@ -324,7 +325,13 @@ def marcus_blender_step(step: dict, root: Path, environment: dict, toolchain: di
     observed = prerequisites(toolchain, ("blender",), environment)
     executable = observed["blender"]["path"]
     version = probe([executable, "--version"], environment)
-    require(version.splitlines()[0:1] == ["Blender 4.3.2"], "Marcus requires exactly Blender 4.3.2")
+    banner = version.splitlines()[0:1]
+    if (allow_installer_fallback and banner != ["Blender 4.3.2"] and len(banner) == 1
+            and re.fullmatch(r"Blender [0-9]+\.[0-9]+\.[0-9]+", banner[0])):
+        # A verified distribution Blender can serve other recipe steps. Marcus
+        # still runs the unchanged official 4.3.2 installer on this host.
+        return None
+    require(banner == ["Blender 4.3.2"], "Marcus requires exactly Blender 4.3.2")
     expression = (
         "import bpy,numpy,json,io_scene_gltf2; "
         "bpy.ops.preferences.addon_enable(module='io_scene_gltf2'); "
@@ -373,7 +380,7 @@ def infrastructure_step(step: dict, root: Path, environment: dict, toolchain: di
     title = step.get("name")
     script = step.get("run", "")
     if title == "Build the distinct authored Marcus family":
-        return marcus_blender_step(step, root, environment, toolchain)
+        return marcus_blender_step(step, root, environment, toolchain, allow_installer_fallback=True)
     evidence = {"original_step_sha256": hashlib.sha256(script.encode()).hexdigest(),
                 "toolchain_receipt_sha256": toolchain["receipt_sha256"], "product_gate_removed": False}
     if title == "Install official checksum-verified Godot engine and Android templates":

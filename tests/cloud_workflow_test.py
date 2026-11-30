@@ -159,7 +159,7 @@ class RecipeExecutionTest(unittest.TestCase):
         self.assertEqual(len(visual["steps"]), 16)
         self.assertIn("motion_quality", "\n".join(s.get("run", "") for s in build["steps"]))
         snapshot_spec, snapshot = CI.recipe(ROOT, "playable-snapshot", "build", execute=True)
-        self.assertEqual(snapshot_spec["sha256"], "e3e5b5d6e312e3ddd32991d4dce21ce815e7f2d8bcca78854c55edc9c144ac0d")
+        self.assertEqual(snapshot_spec["sha256"], "5c1f1b9ad0c9595fa200fa2d6e8e882b517e250484a66fab0bc4033fea9d001c")
         self.assertEqual(len(snapshot["steps"]), 30)
         self.assertEqual(snapshot["steps"][:22], build["steps"][:22])
         self.assertIn("--only import motion_measurement", snapshot["steps"][24]["run"])
@@ -549,7 +549,41 @@ class MarcusBlenderReuseTest(unittest.TestCase):
             with self.subTest(version=version, changes=changes), patch.object(
                     CI, "probe", side_effect=self.observations(version, {**self.runtime, **changes})):
                 with self.assertRaisesRegex(ValueError, "Blender 4.3.2|Marcus.*capability"):
+                    CI.marcus_blender_step(self.step, self.root, self.environment, self.toolchain)
+
+    def test_distribution_blender_executes_the_unchanged_official_marcus_step(self):
+        toolchain = json.loads(json.dumps(self.toolchain))
+        toolchain["toolchain"] = {"java_home": str(self.base / "unused-jdk"),
+                                  "android_sdk_root": str(self.base / "unused-sdk")}
+        spec = {"path": "explicit-adapter-fixture", "sha256": "b" * 64,
+                "jobs": {"visual": "fixture"}}
+        job = {"timeout-minutes": 1, "steps": [self.step]}
+        report = self.base / "original-installer-dispatch"
+        with patch.object(CI, "recipe", return_value=(spec, job)), \
+                patch.object(CI.LEGACY, "source_module"), \
+                patch.object(CI, "probe", return_value="Blender 4.0.2\nbuild type: Release") as observed, \
+                patch.object(CI.LEGACY, "execute_shell", return_value=0) as shell, \
+                patch.object(CI, "toolchain_receipt", return_value=toolchain):
+            code = CI.run_job(self.root, "release", "visual",
+                              {"product_source_commit": "a" * 40, "release_approved": False},
+                              report, self.environment, toolchain)
+        self.assertEqual(code, 0)
+        shell.assert_called_once()
+        self.assertEqual(shell.call_args.args[0], self.step["run"])
+        self.assertIn('bash tools/characters/install_marcus_blender.sh "$RUNNER_TEMP/marcus-blender"',
+                      shell.call_args.args[0])
+        self.assertIn("validate_hero.py", shell.call_args.args[0])
+        observed.assert_called_once_with([str(self.binary), "--version"], shell.call_args.args[2])
+        result = json.loads((report / "result.json").read_text())
+        self.assertNotIn("infrastructure_translation", result["steps"][0])
+        self.assertFalse(result["release_approved"])
+
+    def test_unrecognized_version_does_not_hide_a_failed_reuse_probe(self):
+        for version in ("", "Blender 4.3.2 RC", "not a Blender version"):
+            with self.subTest(version=version), patch.object(CI, "probe", return_value=version) as observed:
+                with self.assertRaisesRegex(ValueError, "Marcus requires exactly Blender 4.3.2"):
                     self.translate()
+                observed.assert_called_once()
 
     def test_failed_or_ambiguous_capability_probe_is_rejected(self):
         for observation in ("", "IMPERATHEN_MARCUS_BLENDER_PROBE {}", "\n".join(self.observations()[1:] * 2)):

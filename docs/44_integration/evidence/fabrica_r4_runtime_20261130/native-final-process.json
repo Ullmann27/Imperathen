@@ -1,0 +1,149 @@
+[
+  {
+    "name": "r4-final-import-00",
+    "command": [
+      "godot",
+      "--headless",
+      "--path",
+      "/home/agent/imperathen-fabrica-r4-verified-runtime-20261130/project",
+      "--editor",
+      "--import"
+    ],
+    "exit_code": 0,
+    "seconds": 3.732,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "peak_rss_kib": 668540,
+    "minimum_host_available_kib": 1412272,
+    "timed_out": false,
+    "log_passed": true
+  },
+  {
+    "name": "r4-final-import-01",
+    "command": [
+      "godot",
+      "--headless",
+      "--path",
+      "/home/agent/imperathen-fabrica-r4-verified-runtime-20261130/project",
+      "--editor",
+      "--import"
+    ],
+    "exit_code": 0,
+    "seconds": 3.133,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "peak_rss_kib": 668584,
+    "minimum_host_available_kib": 1381844,
+    "timed_out": false,
+    "log_passed": true
+  },
+  {
+    "name": "r4-final-import-02",
+    "command": [
+      "godot",
+      "--headless",
+      "--path",
+      "/home/agent/imperathen-fabrica-r4-verified-runtime-20261130/project",
+      "--editor",
+      "--import"
+    ],
+    "exit_code": 0,
+    "seconds": 3.22,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "peak_rss_kib": 668524,
+    "minimum_host_available_kib": 1392540,
+    "timed_out": false,
+    "log_passed": true
+  },
+  {
+    "name": "r4-final-import-03",
+    "command": [
+      "godot",
+      "--headless",
+      "--path",
+      "/home/agent/imperathen-fabrica-r4-verified-runtime-20261130/project",
+      "--editor",
+      "--import"
+    ],
+    "exit_code": 0,
+    "seconds": 3.427,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "peak_rss_kib": 721748,
+    "minimum_host_available_kib": 1298852,
+    "timed_out": false,
+    "log_passed": true
+  },
+  {
+    "name": "r4-final-import-04",
+    "command": [
+      "godot",
+      "--headless",
+      "--path",
+      "/home/agent/imperathen-fabrica-r4-verified-runtime-20261130/project",
+      "--editor",
+      "--import"
+    ],
+    "exit_code": 0,
+    "seconds": 4.125,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "peak_rss_kib": 694440,
+    "minimum_host_available_kib": 1292424,
+    "timed_out": false,
+    "log_passed": true
+  },
+  {
+    "name": "r4-final-import-05",
+    "command": [
+      "godot",
+      "--headless",
+      "--path",
+      "/home/agent/imperathen-fabrica-r4-verified-runtime-20261130/project",
+      "--editor",
+      "--import"
+    ],
+    "exit_code": 0,
+    "seconds": 4.43,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "peak_rss_kib": 704428,
+    "minimum_host_available_kib": 1299132,
+    "timed_out": false,
+    "log_passed": true
+  },
+  {
+    "name": "r4-final-import-06",
+    "command": [
+      "godot",
+      "--headless",
+      "--path",
+      "/home/agent/imperathen-fabrica-r4-verified-runtime-20261130/project",
+      "--editor",
+      "--import"
+    ],
+    "exit_code": -9,
+    "seconds": 2.31,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "peak_rss_kib": 664844,
+    "minimum_host_available_kib": 1179488,
+    "timed_out": false,
+    "log_passed": true
+  }
+]

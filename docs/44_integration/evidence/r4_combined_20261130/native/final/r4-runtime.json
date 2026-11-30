@@ -1,0 +1,31 @@
+{
+	"android_accepted": false,
+	"checks": 31,
+	"engine_version": "4.7.2-stable (official)",
+	"failures": [],
+	"full_world_accepted": false,
+	"manifest_sha256": "839db869e1f5f647671feb74ed40d2ac14110a149790691ab81b2d95108c5f00",
+	"metrics": {
+		"bellows": {
+			"clip_seconds": 2.0416667461395264,
+			"morph_weight_ranges": [
+				0.9950810670852661,
+				0.9950810791924596
+			],
+			"sample_count": 9
+		},
+		"valdora_fabrica_01": {
+			"max_collision_error_m": 1.9073486328125e-06,
+			"triangles": 67267
+		},
+		"valdora_taberna_01": {
+			"max_collision_error_m": 1.922192041092785e-06,
+			"triangles": 75818
+		}
+	},
+	"passed": true,
+	"release_approved": false,
+	"render_accepted": false,
+	"schema_version": 1,
+	"scope": "fabrica_r4_native_workplace_projection"
+}

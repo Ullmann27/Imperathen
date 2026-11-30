@@ -38,7 +38,7 @@ const SITES: Array[Dictionary] = [
 	{
 		"id": "valdora_fabrica_01", "title": "Fabrica", "resident": "nerva",
 		"meshes": 82, "triangles": 67267, "at": FABRICA_ORIGIN, "yaw": 0.0, "footprint": Vector2(9.20, 8.80), "navigation_cell": 0.125,
-		"source_sha256": "2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3",
+		"source_sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31",
 		"entry": Vector3(0.0, 0.0, 5.40), "work": Vector3(-1.10, 0.0, 0.30),
 		"interior": Vector3(0.0, 0.0, 0.30),
 		"wall_from": Vector3(-2.0, 0.0, 3.42), "wall_to": Vector3(-2.0, 0.0, 4.72),

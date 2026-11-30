@@ -1,0 +1,40 @@
+[
+  {
+    "name": "builder",
+    "command": [
+      "godot",
+      "--headless",
+      "--path",
+      "/home/agent/imperathen-fabrica-r4-verified-runtime-20261130/project",
+      "--check-only",
+      "--script",
+      "res://tools/build_authored_workplaces.gd"
+    ],
+    "exit_code": 0,
+    "seconds": 0.315,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "peak_child_rss_kib": 62420
+  },
+  {
+    "name": "probe",
+    "command": [
+      "godot",
+      "--headless",
+      "--path",
+      "/home/agent/imperathen-fabrica-r4-verified-runtime-20261130/project",
+      "--check-only",
+      "--script",
+      "res://tests/fabrica_r4_runtime_test.gd"
+    ],
+    "exit_code": 0,
+    "seconds": 0.166,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "peak_child_rss_kib": 62492
+  }
+]

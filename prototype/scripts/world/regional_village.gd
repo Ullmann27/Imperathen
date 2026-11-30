@@ -97,6 +97,7 @@ func show_origin(id: String) -> void:
 		add_child(authored_workplaces)
 		authored_workplaces.build()
 		authored_workplaces.set_quality(quality)
+		authored_workplaces.set_active(active)
 	else:
 		# A communal timber-lined water point for the regional encounter.
 		var wood := Art.material(Color("#785538"))
@@ -133,6 +134,8 @@ func show_origin(id: String) -> void:
 
 func set_active(enabled: bool) -> void:
 	active = enabled
+	if is_instance_valid(authored_workplaces):
+		authored_workplaces.set_active(enabled)
 	if is_instance_valid(worker_figure):
 		worker_figure.set_process(enabled)
 		if not enabled:

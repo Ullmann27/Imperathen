@@ -1,0 +1,19 @@
+[
+  {
+    "name": "r4-import-disk",
+    "command": [
+      "godot",
+      "--headless",
+      "--path",
+      "/home/agent/imperathen-fabrica-r4-native-continuation-20261130",
+      "--editor",
+      "--import"
+    ],
+    "exit_code": -9,
+    "seconds": 1.22,
+    "cpu_affinity": [
+      0,
+      1
+    ]
+  }
+]

@@ -17,6 +17,8 @@ REQUIRED_CHECKS = {
     "marcus_character": "MARCUS_CHARACTER_PASS",
     "campaign_bible": "CAMPAIGN_BIBLE_TEST",
     "world_workshop_entry": "WORLD_WORKSHOP_ENTRY_PASS",
+    "fabrica_r4_runtime": "FABRICA_R4_RUNTIME PASS",
+    "authored_workplace_bellows": "AUTHORED_WORKPLACE_BELLOWS PASS",
     "live_npc_voice": "LIVE_NPC_VOICE_PASS",
     "mission_result_voice": "MISSION_RESULT_VOICE_PASS",
     "dialogue_lipsync": "DIALOGUE_LIPSYNC_PASS",
