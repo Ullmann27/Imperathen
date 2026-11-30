@@ -1,9 +1,13 @@
+include:
+  - local: .gitlab/ci/dual-platform-provenance.yml
+  - local: .gitlab/ci/source-standard.yml
+
 # The original full fold7-city-apk workflow remains the authoritative gate set.
 # Migration commits can use [skip ci]; main is intentionally excluded.
 workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: '$CI_COMMIT_BRANCH =~ /^(integration\/nullstand-complete-|fix\/nullstand-gitlab-)/'
+    - if: '$CI_COMMIT_BRANCH =~ /^(integration\/nullstand-complete-|integration\/github-gitlab-quality-|fix\/nullstand-gitlab-)/'
     - when: never
 
 stages: [contract, validate, report]
@@ -32,6 +36,7 @@ variables:
     name: 'imperathen-$CI_JOB_NAME-$CI_COMMIT_SHORT_SHA-$CI_PIPELINE_ID'
     paths:
       - artifacts/gitlab/
+      - artifacts/source-provenance/
       - artifacts/source-commit.txt
       - artifacts/release-gates.tsv
       - artifacts/mobile/*.json
@@ -54,6 +59,9 @@ variables:
 
 nullstand-source-contract:
   stage: contract
+  needs:
+    - job: dual-platform-source-provenance
+      artifacts: true
   extends: .evidence
   timeout: 15 minutes
   before_script:
@@ -72,6 +80,8 @@ nullstand-apk:
   variables:
     IMPERATHEN_CI_JOB_KIND: build
   needs:
+    - job: dual-platform-source-provenance
+      artifacts: true
     - job: nullstand-source-contract
       artifacts: false
   before_script:
@@ -86,6 +96,8 @@ nullstand-visual:
   variables:
     IMPERATHEN_CI_JOB_KIND: visual
   needs:
+    - job: dual-platform-source-provenance
+      artifacts: true
     - job: nullstand-source-contract
       artifacts: false
   before_script:
@@ -111,4 +123,5 @@ nullstand-report:
     when: always
     expire_in: 30 days
     paths:
-      - artifacts/gitlab/PIPELINE_STATUS.json
+      - artifacts/gitlab/
+      - artifacts/source-provenance/PIPELINE_STATUS.json

@@ -31,7 +31,7 @@ SOURCE_SHA = "d9cad7507ecd55beb8718e42c954c8b30d295785"
 REPOSITORY = "Ullmann27/Imperathen"
 PROJECT_ID = "89577832"
 WORKFLOW = ".github/workflows/fold7-city-apk.yml"
-WORKFLOW_SHA256 = "8339b488c02edfbdd1e3d9bdd4840859c5ec166a0461b4d4889b1eeab7f8ce32"
+WORKFLOW_SHA256 = "7844e1b4ff7a0f1480c09e0480d17d18df22101ebf563d62871d88021857da29"
 WORKPLACE_SOURCE = "0a03eabc017ae9efad03f25adec10de4c4d9f0b0"
 LOCK = "tools/ci/gitlab_inputs.lock.json"
 JOBS = {"build": "real-city-arm64-qa-apk", "visual": "actual-city-visual-review"}
@@ -147,7 +147,7 @@ def source_receipt(root: Path, *, require_ci: bool = True) -> dict:
     subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "."], cwd=root, check=True)
     workflow(root)
     lock_path = root / LOCK
-    return {"source_commit": revision, "upstream_source_commit": SOURCE_SHA,
+    return {"source_commit": revision, "historical_input_source_commit": SOURCE_SHA,
             "workflow": WORKFLOW, "workflow_sha256": WORKFLOW_SHA256,
             "input_lock_sha256": file_digest(regular(root, LOCK)) if lock_path.exists() else None,
             "pipeline_id": os.environ.get("CI_PIPELINE_ID"), "job_id": os.environ.get("CI_JOB_ID"),

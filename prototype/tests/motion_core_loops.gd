@@ -10,6 +10,9 @@ var _properties := {}
 var _checked_properties := false
 var _frame := 0
 var _active_streams: Array[String] = []
+var _upper_current_state: StringName = &""
+var _upper_activation: int = 0
+var _upper_stream_ids: Dictionary = {}
 
 
 func _encode(pose: Array[Transform3D]) -> Array:
@@ -55,24 +58,34 @@ func _complete(key: String, edge: Dictionary, after: Dictionary) -> void:
 		"length_s":b.length,"positions_s":[a.position,b.position,c.position,d.position],
 		"max_loop_seam_m":seam_m,"max_loop_seam_deg":seam_deg,
 		"raw_adjacent_step_m":raw_step_m,"raw_adjacent_step_deg":raw_step_deg,
+		"source_contributing":[a.contributing,b.contributing,c.contributing,d.contributing],
 		"actual_rig_poses":[_encode(a.pose),_encode(b.pose),_encode(c.pose),_encode(d.pose)]})
 
 
-func _sample_stream(key: String, position: float, length: float, pose: Array[Transform3D]) -> void:
+func _sample_stream(key: String, position: float, length: float, pose: Array[Transform3D], contributing: bool = true) -> void:
+	if not contributing and not _streams.has(key):
+		return
 	if not is_finite(position) or not is_finite(length) or length <= 0.0:
 		errors.append("Native graph exposes no finite loop timeline: " + key)
 		return
 	if not _streams.has(key):
 		_streams[key] = {"history":[],"pending":{},"wraps":0}
-	_active_streams.append(key)
+	if contributing:
+		_active_streams.append(key)
 	var state: Dictionary = _streams[key]
-	var point := {"position":position,"length":length,"pose":pose,"frame":_frame}
+	var point := {"position":position,"length":length,"pose":pose,"frame":_frame,"contributing":contributing}
 	if not state.pending.is_empty():
 		if absf(float(state.pending.after.length)-length)<.000001:
 			_complete(key,state.pending,point)
 			state.wraps += 1
 		state.pending = {}
 	var history: Array = state.history
+	# A fading stream may cease contributing immediately after a real wrap.
+	# Its fourth final rig pose is still observable. Keep that real sample,
+	# disclose the ended contribution, then discard its stale clock history.
+	if not contributing:
+		history.clear()
+		return
 	if history.size() == 2:
 		var before: Dictionary = history[1]
 		# A BlendSpace selecting a different clip length is an actual blend,
@@ -84,6 +97,36 @@ func _sample_stream(key: String, position: float, length: float, pose: Array[Tra
 					"alpha":clampf((length-float(before.position))/advance,0.0,1.0)}
 		history.pop_front()
 	history.append(point)
+
+
+func _sample_upper_machine(tree: AnimationTree, machine: AnimationNodeStateMachine, pose: Array[Transform3D]) -> void:
+	var playback: AnimationNodeStateMachinePlayback = tree.get("parameters/UpperClip/playback") as AnimationNodeStateMachinePlayback
+	if playback == null:
+		errors.append("Existing core has no native upper-body state playback")
+		return
+	var current: StringName = playback.get_current_node()
+	var fading: StringName = playback.get_fading_from_node()
+	if current != _upper_current_state:
+		_upper_activation += 1
+		_upper_stream_ids[current] = "upper:%s:%d" % [current,_upper_activation]
+		_upper_current_state = current
+	var weighted: bool = float(tree.get("parameters/UpperBody/blend_amount"))>.00001
+	for state: StringName in machine.get_node_list():
+		var node: AnimationNodeAnimation = machine.get_node(state) as AnimationNodeAnimation
+		if node == null or node.loop_mode == Animation.LOOP_NONE:
+			continue
+		var contributing: bool = weighted and (state == current or state == fading)
+		if not contributing and not _upper_stream_ids.has(state):
+			continue
+		if not _upper_stream_ids.has(state):
+			_upper_activation += 1
+			_upper_stream_ids[state] = "upper:%s:%d" % [state,_upper_activation]
+		var parameter: String = "parameters/UpperClip/%s/" % state
+		if not _properties.has(parameter+"current_position") or not _properties.has(parameter+"current_length"):
+			errors.append("Native upper-body state has no observed timeline: "+String(state))
+			continue
+		_sample_stream(String(_upper_stream_ids[state])+":"+String(node.animation),
+			float(tree.get(parameter+"current_position")),float(tree.get(parameter+"current_length")),pose,contributing)
 
 
 func sample(actor: CharacterCore, pose: Array[Transform3D]) -> void:
@@ -100,6 +143,9 @@ func sample(actor: CharacterCore, pose: Array[Transform3D]) -> void:
 			_properties[String(property.name)] = true
 		_checked_properties = true
 	var graph := tree.tree_root as AnimationNodeBlendTree
+	var upper_machine: AnimationNodeStateMachine = graph.get_node("UpperClip") as AnimationNodeStateMachine if graph != null else null
+	if upper_machine != null:
+		_sample_upper_machine(tree,upper_machine,pose)
 	var upper := graph.get_node("UpperClip") as AnimationNodeAnimation if graph != null else null
 	if upper != null and upper.loop_mode != Animation.LOOP_NONE and float(tree.get("parameters/UpperBody/blend_amount"))>.00001:
 		if not _properties.has("parameters/UpperClip/current_position") or not _properties.has("parameters/UpperClip/current_length"):

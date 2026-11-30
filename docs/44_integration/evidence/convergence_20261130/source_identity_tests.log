@@ -1,0 +1,18 @@
+✔ two independent checkouts of one source produce identical manifests (57.722315ms)
+✔ dirty tracked resource is rejected (16.777721ms)
+✔ untracked runtime resource is rejected (19.111063ms)
+✔ an exact source SHA is mandatory (15.078642ms)
+✔ committed LFS pointers cannot stand in for assets (29.471281ms)
+✔ symlink contents are recorded without reading their target (37.122525ms)
+✔ different commits cannot be approved by equal file claims (30.023352ms)
+✔ edited, truncated and duplicated manifests fail validation (26.671917ms)
+✔ separate GitLab source change is rejected even with a rehashed manifest (60.527441ms)
+✔ CLI compares files and refuses to overwrite an earlier receipt (250.342475ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 606.532526

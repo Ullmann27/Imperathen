@@ -1,0 +1,74 @@
+Blender 4.3.2
+Fra:1 Mem:11.10M (Peak 12.89M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | proof_table_top
+Fra:1 Mem:11.10M (Peak 12.89M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | proof_leg_rr
+Fra:1 Mem:11.18M (Peak 12.89M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:10.61M (Peak 12.89M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:10.61M (Peak 12.89M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:10.61M (Peak 12.89M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:10.61M (Peak 12.89M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:10.70M (Peak 12.89M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:10.70M (Peak 12.89M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:10.70M (Peak 12.89M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:10.70M (Peak 12.89M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:10.70M (Peak 12.89M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:10.70M (Peak 12.89M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:10.70M (Peak 12.89M) | Time:00:00.00 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:10.70M (Peak 12.89M) | Time:00:00.00 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:10.70M (Peak 12.89M) | Time:00:00.00 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:10.70M (Peak 12.89M) | Time:00:00.00 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:10.71M (Peak 12.89M) | Time:00:00.00 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:10.72M (Peak 12.89M) | Time:00:00.00 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:10.72M (Peak 12.89M) | Time:00:00.00 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:10.72M (Peak 12.89M) | Time:00:00.00 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:10.72M (Peak 12.89M) | Time:00:00.00 | Mem:0.04M, Peak:0.04M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:10.72M (Peak 12.89M) | Time:00:00.00 | Mem:0.08M, Peak:0.11M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:10.72M (Peak 12.89M) | Time:00:00.00 | Mem:0.08M, Peak:0.11M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:10.75M (Peak 12.89M) | Time:00:00.00 | Mem:0.08M, Peak:0.11M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:10.75M (Peak 12.89M) | Time:00:00.00 | Mem:0.12M, Peak:0.12M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:10.75M (Peak 12.89M) | Time:00:00.00 | Mem:0.12M, Peak:0.12M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:10.75M (Peak 12.89M) | Time:00:00.00 | Mem:0.12M, Peak:0.12M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:10.75M (Peak 12.89M) | Time:00:00.00 | Mem:0.12M, Peak:0.12M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:10.75M (Peak 12.89M) | Time:00:00.00 | Mem:0.12M, Peak:0.12M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:10.75M (Peak 12.89M) | Time:00:00.00 | Mem:0.20M, Peak:0.20M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:10.75M (Peak 12.89M) | Time:00:00.00 | Mem:0.20M, Peak:0.20M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:10.75M (Peak 12.89M) | Time:00:00.00 | Mem:0.20M, Peak:0.20M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:10.75M (Peak 12.89M) | Time:00:00.00 | Mem:0.20M, Peak:0.20M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:10.76M (Peak 12.89M) | Time:00:00.00 | Mem:0.12M, Peak:0.20M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:10.76M (Peak 12.89M) | Time:00:00.00 | Mem:0.20M, Peak:0.20M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:10.76M (Peak 12.89M) | Time:00:00.00 | Mem:0.20M, Peak:0.20M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:10.76M (Peak 12.89M) | Time:00:00.00 | Mem:0.20M, Peak:0.20M | Scene, ViewLayer | Sample 0/32
+Fra:1 Mem:27.26M (Peak 27.26M) | Time:00:00.06 | Remaining:00:01.90 | Mem:16.68M, Peak:16.68M | Scene, ViewLayer | Sample 1/32
+Fra:1 Mem:34.59M (Peak 49.24M) | Time:00:00.82 | Mem:16.68M, Peak:16.68M | Scene, ViewLayer | Sample 32/32
+Fra:1 Mem:34.59M (Peak 49.24M) | Time:00:00.82 | Mem:16.68M, Peak:16.68M | Scene, ViewLayer | Finished
+Saved: '/workspace/scratch/f3ac3c74816c/work/deliverables/bridge_test/bridge_test.png'
+Time: 00:00.95 (Saving: 00:00.13)
+
+CONTINUUM KI Bridge bereit. 3D-Ansicht > Seitenleiste > Continuum KI
+ERROR Draco mesh compression is not available because library could not be found at /usr/bin/4.3/python/lib/python3.13/site-packages/libextern_draco.so
+03:51:10 | INFO: Starting glTF 2.0 export
+03:51:10 | INFO: Extracting primitive: Cube.001
+03:51:10 | INFO: Primitives created: 1
+03:51:10 | INFO: Extracting primitive: Cube.002
+03:51:10 | INFO: Primitives created: 1
+03:51:10 | INFO: Extracting primitive: Cube.003
+03:51:10 | INFO: Primitives created: 1
+03:51:10 | INFO: Extracting primitive: Cube.004
+03:51:10 | INFO: Primitives created: 1
+03:51:10 | INFO: Extracting primitive: Cube.005
+03:51:10 | INFO: Primitives created: 1
+03:51:10 | INFO: Finished glTF 2.0 export in 0.014809608459472656 s
+
+Info: Saved "imperathen_bridge_test.blend"
+addon_utils.disable: bl_ext.continuum_recovery.continuum_blender_bridge not enabled
+addon_utils.disable: bl_ext.continuum_recovery.imperathen_blender_bridge not enabled
+03:51:10 | INFO: Data are loaded, start creating Blender stuff
+03:51:10 | INFO: Blender create Mesh node Cube.001
+03:51:10 | INFO: Blender create Mesh node Cube.002
+03:51:10 | INFO: Blender create Mesh node Cube.003
+03:51:10 | INFO: Blender create Mesh node Cube.004
+03:51:10 | INFO: Blender create Mesh node Cube.005
+03:51:10 | INFO: glTF import finished in 0.01s
+IMPERATHEN_BRIDGE_PASS {"passed": true, "job_id": "imperathen-bridge-proof-20261130-01", "github_url": "https://raw.githubusercontent.com/Ullmann27/Imperathen/refs/heads/feature/imperathen-blender-production-20261130/tools/art/blender_bridge/jobs/current.json", "downloaded_json_sha256": "33b729d8d6052a1dab2b46aa282c60eb177de44a268a0a651ad44e95f94a5411", "operator_status": "Erstellt: IMPERATHEN_JOB_imperathen-bridge-proof-20261130-01", "blender_version": "4.3.2", "created_meshes": 5, "created_lights": 1, "duplicate_rejected": true, "changed_id_payload_rejected": true, "invalid_jobs_rejected": ["cross_project", "object_limit", "light_limit", "untrusted_kind", "byte_limit"], "blend_reopened": true, "glb_reimported_meshes": 5, "render": "Cycles CPU / 32 samples / 800x600 / AgX", "device_scope": "local Linux only; no Android access claimed", "files": {"imperathen_bridge_test.blend": "af8b20de2a26adb16667af79972e48d6c7b8745b36b3aed36181c430e3612672", "imperathen_bridge_test.glb": "41ea66c4921106af0ed6f6ba26f35fd1ed1bfc6c93d9c1c0641033993f202d2a", "bridge_test.png": "79013ca3e2a0196469a0c57c125223004b989b679aada6c8bc1bff072d029764"}}
+Read blend: "/workspace/scratch/f3ac3c74816c/work/deliverables/bridge_test/imperathen_bridge_test.blend"
+
+Blender quit
