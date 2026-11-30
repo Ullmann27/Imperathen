@@ -9,9 +9,8 @@ const Motion = preload("res://scripts/visuals/character_motion.gd")
 const SkinMeasurement = preload("res://tests/motion_skin_measurement.gd")
 const EquipmentMeasurement = preload("res://tests/motion_equipment_measurement.gd")
 const WorldMeasurement = preload("res://tests/motion_world_measurement.gd")
+const ClipPolicy = preload("res://tests/motion_clip_policy.gd")
 const HZ := 60.0
-const LOOPS := ["idle","march","run","talk","work","retreat","wall","testudo","block"]
-const MOTION_REQUIRED := ["idle","march","run","talk","work","gather","train","attack","hit","death","shoot","retreat"]
 const HUMAN_JOINTS := ["Pelvis","Spine","Head","Arm_L","Forearm_L","Hand_L","Arm_R","Forearm_R","Hand_R","Thigh_L","Shin_L","Foot_L","Thigh_R","Shin_R","Foot_R"]
 var records: Dictionary = {}
 var family_metrics: Dictionary = {}
@@ -179,7 +178,7 @@ func _sample(rig: Skeleton3D, sampler: Callable, name: String, seconds: float, l
 		"contact_samples":contact_counts,"errors":errors}
 
 
-func _raw_asset(path: String) -> void:
+func _raw_asset(path: String, profile: String) -> void:
 	var entry := {"finite":true,"sample_count":0,"metrics":_metrics(),"clips":[],"errors":[]}
 	records[path] = entry
 	var resource := "res://" + path
@@ -204,8 +203,7 @@ func _raw_asset(path: String) -> void:
 	var rig := rigs[0] as Skeleton3D
 	var player := players[0] as AnimationPlayer
 	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-	if not player.has_animation("idle") or not player.has_animation("march"):
-		entry.errors.append("Required idle/march clips are absent")
+	entry.errors.append_array(ClipPolicy.validation_errors(profile, path, player.get_animation_list()))
 	for clip_name: String in player.get_animation_list():
 		if clip_name == "RESET":
 			continue
@@ -220,7 +218,11 @@ func _raw_asset(path: String) -> void:
 		var sampler := func(phase: float) -> void:
 			player.seek(phase*seconds,true)
 			player.advance(0)
-		var data := _sample(rig,sampler,clip_name,seconds,clip_name in LOOPS,clip_name in MOTION_REQUIRED)
+		# The captured youth block is a one-shot, not a soldier guard loop.
+		# Every raw clip still has segment, velocity and non-frozen checks.
+		var loop: bool = ClipPolicy.loop_expected(profile, path, clip_name)
+		var data := _sample(rig,sampler,clip_name,seconds,loop,ClipPolicy.must_move(profile, path, clip_name))
+		data["loop_expected"] = loop
 		clip.loop_mode=original_loop
 		entry.clips.append(data)
 		entry.sample_count+=int(data.sample_count)
@@ -335,6 +337,29 @@ func _runtime_transitions(actor: Person, measured: Dictionary, subject: String) 
 			actor._process(1.0/HZ)
 			for pose: Transform3D in _pose(rig): finite = finite and pose.is_finite()
 			samples += 1
+	if actor._uses_youth_mocap() and actor.animator.has_animation("block"):
+		actor.reset_motion()
+		var before_guard := _world_pose(rig)
+		actor.cue("block")
+		var entry := _discontinuity(before_guard,_world_pose(rig))
+		measured.transition_boundaries.append({"subject":subject,"from":"idle","to":"block","metrics":entry})
+		_merge(metrics,entry)
+		# Sample the entire action, then inspect the exact timed return to idle.
+		var guard_seconds: float = actor.animator.get_animation("block").length
+		var guard_frames := maxi(2,ceili(guard_seconds*HZ))
+		for frame in range(guard_frames-1):
+			actor._process(guard_seconds/float(guard_frames))
+			for pose: Transform3D in _pose(rig): finite = finite and pose.is_finite()
+			samples += 1
+		var before_return := _world_pose(rig)
+		actor._process(guard_seconds/float(guard_frames)+.0001)
+		var exit := _discontinuity(before_return,_world_pose(rig))
+		measured.transition_boundaries.append({"subject":subject,"from":"block","to":actor.clip,"metrics":exit})
+		_merge(metrics,exit)
+		finite = finite and actor.clip == "idle"
+		for pose: Transform3D in _pose(rig): finite = finite and pose.is_finite()
+		samples += 1
+		_observe(measured,subject,"attack_guard_reaction",samples,finite,metrics)
 	_observe(measured,subject,"walk_run_stop",samples,finite,metrics)
 	_observe(measured,subject,"idle_talk",samples,finite,metrics)
 	_observe(measured,subject,"work_interact",samples,finite,metrics)
@@ -346,6 +371,11 @@ func _live_person_clip(actor: Person, action: String, skin: RefCounted) -> Dicti
 	# contact must observe the production driver, including its transition and
 	# world-foot solver, instead of the sample_pose preview shortcut.
 	actor.position = Vector3(0,.9,0)
+	# This fixture measures actual skin vertices against the explicit y=0
+	# plane. Feed the original youth the same known support that both live
+	# world controllers provide; otherwise it only measures its uncorrected
+	# visual pose, not the actual production grounding path.
+	actor.youth_ground_floor_y = 0.0 if actor._uses_youth_mocap() else INF
 	actor.reset_motion()
 	# Every authored travelling cycle is observed with actual root travel. The
 	# company retreat advances 1.48 m per cycle; the battle fixture drives the
@@ -382,8 +412,10 @@ func _live_person_clip(actor: Person, action: String, skin: RefCounted) -> Dicti
 	if action in ["idle","talk","work","march","run","retreat"]:
 		contact["supported"] = Callable(actor,"world_foot_supported")
 		contact["require_both_feet"] = true
-	var result := _sample(actor._motion.skeleton,sampler,action,seconds,action in LOOPS,
+	var loop := action in LOOPS and not (actor._uses_youth_mocap() and action == "block")
+	var result := _sample(actor._motion.skeleton,sampler,action,seconds,loop,
 		action in MOTION_REQUIRED,skin,contact)
+	result["loop_expected"] = loop
 	result["base_animation"] = source_clip
 	result["playback"] = "Production VillagePerson._process at live speed, with world-foot solver and actual imported skin"
 	result["speed_m_s"] = speed
@@ -440,6 +472,9 @@ func _person_family(family: Dictionary) -> void:
 				var duration: float = Motion.TIMING[action].z
 				var sampler := func(phase: float) -> void:
 					actor.position = Vector3(0,.9,0)
+					actor.youth_ground_floor_y = 0.0 if actor._uses_youth_mocap() else INF
+					# Advance the existing blend clock just as the real actor does.
+					# This is a fixed-step sampler, not a second animation owner.
 					actor.sample_combat(action,phase)
 				var clip := _sample(rig,sampler,"unarmed:"+action,duration,false,true,skin,{"gait":false})
 				_record_clip(measured,path,clip)
@@ -621,7 +656,7 @@ func _run() -> void:
 			family.resources = [only_subject]
 		if family.status=="active" and family.profile in ["human","animal"]:
 			for path: String in family.resources:
-				_raw_asset(path)
+				_raw_asset(path, family.profile)
 		if family.id in ["hero", "marcus", "original_youth", "civil_youth", "frontier_people", "legacy_people", "meshy_people", "regional_workers"]:
 			await _person_family(family)
 		elif family.id=="battle_rigs":

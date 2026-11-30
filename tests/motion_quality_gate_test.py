@@ -230,6 +230,21 @@ class MotionGateTests(unittest.TestCase):
         hidden["scenario_samples"][0]["metrics"]["max_support_slip_m"] = .01
         self.assertTrue(any("aggregate" in error for error in GATE.family_sample_errors(family, hidden)))
 
+    def test_missing_family_producer_is_distinct_from_malformed_subjects(self):
+        family, measured = self.family_fixture()
+        for key, profile in (("horse_and_other_animals", "animal"), ("mounted_units", "rider")):
+            candidate = dict(family, id=key, profile=profile)
+            errors = GATE.family_sample_errors(candidate, {})
+            self.assertEqual(errors, [f"{key}: actual family measurements are missing (no producer output)"])
+            self.assertTrue(GATE.family_sample_errors(candidate, None))
+        malformed = copy.deepcopy(measured)
+        malformed["subjects"] = None
+        self.assertEqual(GATE.family_sample_errors(family, malformed), ["hero.subjects must be an array"])
+        empty = copy.deepcopy(measured)
+        empty["subjects"] = []
+        errors = GATE.family_sample_errors(family, empty)
+        self.assertTrue(any("incomplete measured subjects" in error for error in errors))
+
     def test_evaluate_rejects_fatal_errors_failed_checks_and_evidence_changes(self):
         family, measured_family = self.family_fixture()
         with tempfile.TemporaryDirectory() as work:
@@ -320,6 +335,184 @@ class MotionGateTests(unittest.TestCase):
             texture.write_bytes(b"modified independently")
             with self.assertRaisesRegex(ValueError, "differs from its embedded"):
                 GATE.derived_texture_inputs(project, set())
+
+
+    def test_duplicate_embedded_image_names_bind_to_distinct_godot_outputs(self):
+        with tempfile.TemporaryDirectory() as work:
+            project = Path(work)
+            source = project / "assets/meshy/characters/unit_fixture_0.glb"
+            source.parent.mkdir(parents=True)
+            images = [b"original diffuse bytes", b"original packed material bytes", b"original normals bytes"]
+            binary = bytearray()
+            views = []
+            for image in images:
+                views.append({"buffer": 0, "byteOffset": len(binary), "byteLength": len(image)})
+                binary.extend(image)
+                binary.extend(b"\0" * (-len(binary) % 4))
+            document = {"asset": {"version": "2.0"}, "buffers": [{"byteLength": len(binary)}],
+                        "bufferViews": views,
+                        "images": [{"bufferView": i, "mimeType": "image/jpeg", "name": "OriginalMeshyMap"}
+                                   for i in range(len(images))]}
+            payload = json.dumps(document).encode()
+            payload += b" " * (-len(payload) % 4)
+            source.write_bytes(struct.pack("<4sIIII", b"glTF", 2, 28 + len(payload) + len(binary), len(payload), 0x4E4F534A)
+                               + payload + struct.pack("<II", len(binary), 0x004E4942) + binary)
+            textures = [source.with_name(source.stem + "_OriginalMeshyMap" + (f"_{i}" if i else "") + ".jpg")
+                        for i in range(len(images))]
+            for i, texture in enumerate(textures):
+                texture.write_bytes(images[i])
+                texture.with_name(texture.name+".import").write_text('[remap]\nuid="uid://fresh"\n[params]\ncompress/mode=2\n')
+            actual = GATE.derived_texture_inputs(project, set())
+            for texture in textures:
+                self.assertIn(texture, actual)
+                self.assertIsNone(actual[texture])
+                self.assertIn(b"compress/mode=2", actual[texture.with_name(texture.name+".import")])
+            # Independently tracked bytes remain fingerprinted; altered
+            # extraction outputs must never qualify as derived.
+            tracked = {textures[1].relative_to(project).as_posix()}
+            self.assertNotIn(textures[1], GATE.derived_texture_inputs(project, tracked))
+            textures[1].write_bytes(images[0])
+            with self.assertRaisesRegex(ValueError, "differs from its embedded"):
+                GATE.derived_texture_inputs(project, set())
+
+class StaticBuildingResourceTests(unittest.TestCase):
+    SHAPE = ('[gd_resource type="ConcavePolygonShape3D" format=3]\n\n[resource]\n'
+             'data = PackedVector3Array(0, 0, 0, 1, 0, 0, 0, 0, 1)\nbackface_collision = true\n')
+    SCENE = ('[gd_scene load_steps=3 format=3]\n'
+             '[ext_resource type="PackedScene" path="res://building.glb" id="1_visual"]\n'
+             '[ext_resource type="Shape3D" path="res://collision.tres" id="2_collision"]\n'
+             '[node name="Building" type="Node3D"]\n'
+             '[node name="Visuals" parent="." instance=ExtResource("1_visual")]\n'
+             '[node name="Solid" type="StaticBody3D" parent="."]\ncollision_mask = 0\n'
+             '[node name="Collision" type="CollisionShape3D" parent="Solid"]\nshape = ExtResource("2_collision")\n'
+             '[node name="Entrance" type="Marker3D" parent="."]\n'
+             'transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)\n')
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.project = Path(self.temporary.name)
+        self.glb = self.project / "building.glb"
+        self.shape = self.project / "collision.tres"
+        self.scene = self.project / "building.tscn"
+        self.write_glb()
+        self.shape.write_text(self.SHAPE)
+        self.scene.write_text(self.SCENE)
+
+    def write_glb(self, extra=None):
+        # Structural fixture only; not a model or visual acceptance receipt.
+        document = {"asset": {"version": "2.0"}, **(extra or {})}
+        payload = json.dumps(document).encode()
+        payload += b" " * (-len(payload) % 4)
+        self.glb.write_bytes(struct.pack("<4sIIII", b"glTF", 2, 20 + len(payload), len(payload), 0x4E4F534A) + payload)
+
+    @staticmethod
+    def wrapper(target):
+        return ('[gd_scene load_steps=2 format=3]\n'
+                f'[ext_resource type="PackedScene" path="res://{target}" id="1_static"]\n'
+                '[node name="Root" type="Node3D"]\n'
+                '[node name="Nested" type="Node3D" parent="." instance=ExtResource("1_static")]\n')
+
+    def test_static_geometry_collision_and_nested_scene_pass(self):
+        outer = self.project / "outer.tscn"
+        outer.write_text(self.wrapper("building.tscn"))
+        for path in (self.glb, self.shape, self.scene, outer):
+            with self.subTest(path=path.name):
+                self.assertTrue(GATE.inspect_static_resource(path, self.project))
+
+    def test_scripts_animations_skeletons_and_unknown_nodes_are_rejected(self):
+        for changed in (
+                self.SCENE.replace('type="Marker3D"', 'type="AnimationPlayer"'),
+                self.SCENE.replace('type="Marker3D"', 'type="Skeleton3D"'),
+                self.SCENE.replace('type="StaticBody3D"', 'type="RigidBody3D"'),
+                self.SCENE.replace('collision_mask = 0', 'script = ExtResource("1_visual")'),
+                self.SCENE.replace('collision_mask = 0', 'constant_linear_velocity = Vector3(1, 0, 0)'),
+                self.SCENE.replace('type="Shape3D"', 'type="Script"'),
+                self.SCENE + '[sub_resource type="Animation" id="hidden"]\n',
+                self.SCENE + '[connection signal="ready" from="." to="." method="move"]\n'):
+            with self.subTest(scene=changed):
+                self.scene.write_text(changed)
+                self.assertFalse(GATE.inspect_static_resource(self.scene, self.project))
+
+    def test_hidden_skin_or_animation_in_referenced_glb_is_rejected(self):
+        for extra in ({"skins": [{}]}, {"animations": [{}]}):
+            with self.subTest(extra=extra):
+                self.write_glb(extra)
+                self.assertFalse(GATE.inspect_static_resource(self.scene, self.project))
+
+    def test_shape_cannot_embed_resources_scripts_or_other_types(self):
+        for changed in (
+                self.SHAPE.replace('type="ConcavePolygonShape3D"', 'type="Resource"'),
+                self.SHAPE + 'script = ExtResource("1")\n',
+                self.SHAPE + '[sub_resource type="Script" id="1"]\n',
+                self.SHAPE.replace('[resource]', '[ext_resource type="Script" path="res://move.gd" id="1"]\n[resource]'),
+                self.SHAPE.replace('backface_collision = true', 'backface_collision = 1'),
+                self.SHAPE + 'data = PackedVector3Array(0, 0, 0, 1, 0, 0, 0, 0, 1)\n'):
+            with self.subTest(shape=changed):
+                self.shape.write_text(changed)
+                self.assertFalse(GATE.inspect_static_resource(self.scene, self.project))
+
+    def test_glb_dependencies_cannot_escape_the_closed_static_graph(self):
+        for extra in ({"buffers": [{"uri": "../outside.bin"}]},
+                      {"images": [{"uri": "../outside.png"}]},
+                      {"images": [{"uri": "https://example.invalid/outside.png"}]},
+                      {"extensionsRequired": ["UNREVIEWED_import_extension"]},
+                      {"extensionsUsed": ["UNREVIEWED_import_extension"]},
+                      {"nodes": [{"extensions": {"UNREVIEWED_import_extension": {}}}]}):
+            with self.subTest(extra=extra):
+                self.write_glb(extra)
+                self.assertFalse(GATE.inspect_static_resource(self.scene, self.project))
+
+    def test_only_finite_complete_triangles_are_accepted(self):
+        for data in ('', '0, 0, 0', '0, 0, 0, 1, 0, 0, 0, 0',
+                     '0, 0, 0, 1, 0, 0, 0, 0, nan', '0, 0, 0, 1, 0, 0, 0, 0, inf',
+                     '0, 0, 0, 1, 0, 0, 0, 0, 1e999', '0, 0, 0, 1, 0, 0, 0, 0, true'):
+            with self.subTest(data=data):
+                self.shape.write_text(self.SHAPE.replace('0, 0, 0, 1, 0, 0, 0, 0, 1', data))
+                self.assertFalse(GATE.inspect_static_resource(self.shape, self.project))
+
+    def test_scene_transform_references_and_parents_must_be_valid(self):
+        for changed in (
+                self.SCENE.replace('name="Building" type="Node3D"', 'name="Building"'),
+                self.SCENE.replace('name="Entrance" type="Marker3D"', 'name="Entrance"'),
+                self.SCENE.replace('name="Visuals"', 'name="Visuals" type="AnimationPlayer"'),
+                self.SCENE.replace('load_steps=3', 'load_steps=2'),
+                self.SCENE.replace('id="2_collision"', 'id="1_visual"'),
+                self.SCENE.replace('shape = ExtResource("2_collision")', 'shape = ExtResource("1_visual")'),
+                self.SCENE.replace('shape = ExtResource("2_collision")', 'shape = SubResource("2_collision")'),
+                self.SCENE.replace('parent="Solid"', 'parent="Missing"'),
+                self.SCENE.replace('parent="Solid"', 'parent="."'),
+                self.SCENE.replace('instance=ExtResource("1_visual")', 'instance=ExtResource("missing")'),
+                self.SCENE.replace('0, 0, 5.5)', '0, 0, 1e999)'),
+                self.SCENE.replace('type="Marker3D"', 'type="Marker3D" type="Node3D"')):
+            with self.subTest(scene=changed):
+                self.scene.write_text(changed)
+                self.assertFalse(GATE.inspect_static_resource(self.scene, self.project))
+
+    def test_resource_paths_cannot_escape_or_follow_symlinks(self):
+        alias = self.project / "alias.glb"
+        alias.symlink_to(self.glb)
+        for target in ('res://../building.glb', 'res://nested/../building.glb', 'res://./building.glb',
+                       'res://alias.glb', 'user://building.glb', '/tmp/building.glb', 'res://building.res'):
+            with self.subTest(target=target):
+                self.scene.write_text(self.SCENE.replace('res://building.glb', target))
+                self.assertFalse(GATE.inspect_static_resource(self.scene, self.project))
+        self.assertFalse(GATE.inspect_static_resource(self.project / '..' / self.project.name / 'building.glb', self.project))
+
+    def test_cycles_and_excessive_recursion_are_rejected(self):
+        self.scene.write_text(self.wrapper('other.tscn'))
+        (self.project / 'other.tscn').write_text(self.wrapper('building.tscn'))
+        self.assertFalse(GATE.inspect_static_resource(self.scene, self.project))
+        for i in range(17):
+            target = f'deep_{i+1}.tscn' if i < 16 else 'building.glb'
+            (self.project / f'deep_{i}.tscn').write_text(self.wrapper(target))
+        self.assertFalse(GATE.inspect_static_resource(self.project / 'deep_0.tscn', self.project))
+
+    def test_binary_or_unrecognized_resource_formats_remain_blocked(self):
+        for name in ('collision.res', 'unknown.scn', 'unknown.gltf'):
+            path = self.project / name
+            path.write_bytes(b'not an inspected static resource')
+            self.assertFalse(GATE.inspect_static_resource(path, self.project))
 
 
 if __name__ == "__main__":

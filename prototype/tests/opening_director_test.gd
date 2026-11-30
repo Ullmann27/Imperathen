@@ -195,6 +195,66 @@ func _run() -> void:
 		var aim := (expected - director.camera.global_position).normalized()
 		_check((-director.camera.global_basis.z).normalized().dot(aim) > 0.999, "Mission close tracks the real eye line over the cut")
 	director.finish()
+	# Reproduce the close-range cut where the old authored camera intersects
+	# the other live actor. Both screen direction and eye aim must survive.
+	speaking.global_position = Vector3(0,0.9,0)
+	listener.global_position = Vector3(0,0.9,1.30)
+	speaking.eyes = speaking.global_position + Vector3.UP*0.42
+	listener.eyes = listener.global_position + Vector3.UP*0.36
+	director.mission_actor_id = "julia"
+	for id: String in ["duo_close","duo_react","mission_dialogue","mission_reaction","i01_close_speaker","i01_react_boy"]:
+		for t: float in [0.0,0.5,1.0]:
+			var state: Dictionary = director.sample(id,t,0.0)
+			var pos: Vector3 = state.position
+			var pos_2d := Vector2(pos.x,pos.z)
+			for figure: Node3D in [speaking,listener]:
+				var centre := Vector2(figure.global_position.x,figure.global_position.z)
+				_check(centre.distance_to(pos_2d)>=0.559, "Close lens stays out of the live actor: "+id)
+			var is_reverse := id in ["duo_react","mission_reaction","i01_react_boy"]
+			var subject_eye := listener.eyes if is_reverse else speaking.eyes
+			var other := speaking.global_position if is_reverse else listener.global_position
+			var eye_2d := Vector2(subject_eye.x,subject_eye.z)
+			var other_2d := Vector2(other.x,other.z)
+			_check(Geometry2D.get_closest_point_to_segment(other_2d,eye_2d,pos_2d).distance_to(other_2d)>=0.359, "Close sightline avoids the other actor: "+id)
+	director.finish()
+	# The hand insert must follow the actual imported-style skeleton, with
+	# enough clearance from both actors even at close conversation distances.
+	var model := Node3D.new()
+	model.name = "Model"
+	speaking.add_child(model)
+	var rig := Skeleton3D.new()
+	model.add_child(rig)
+	rig.add_bone("Hand_L")
+	rig.add_bone("Hand_R")
+	rig.set_bone_pose_position(0, Vector3(-0.15, 0.12, 0.24))
+	rig.set_bone_pose_position(1, Vector3(0.13, 0.18, 0.32))
+	rig.force_update_all_bone_transforms()
+	var hand_centre := rig.global_transform * ((rig.get_bone_global_pose(0).origin + rig.get_bone_global_pose(1).origin) * 0.5)
+	_check(Vector3(director._duo_framing("duo_hands")[2]).is_equal_approx(hand_centre), "Hand insert targets live skeletal hands")
+	var speaker_before := speaking.global_position
+	for separation: float in [0.8, 1.0, 1.3]:
+		listener.global_position = speaking.global_position + Vector3.BACK * separation
+		var listener_before := listener.global_position
+		for fraction: float in [0.0, 0.5, 1.0]:
+			var hand_state: Dictionary = director.sample("duo_hands", fraction, 0.0)
+			var lens_position: Vector3 = hand_state.position
+			var lens_2d := Vector2(lens_position.x, lens_position.z)
+			for figure: Node3D in [speaking, listener]:
+				var centre := Vector2(figure.global_position.x, figure.global_position.z)
+				_check(centre.distance_to(lens_2d) >= 0.559, "Hand insert lens stays outside both actors")
+			# The existing dialogue director intentionally turns speakers
+			# towards each other. Read the actual world-space pose after that
+			# orientation and the current beat, not the pre-cut coordinate.
+			var live_hands := rig.global_transform * ((rig.get_bone_global_pose(0).origin + rig.get_bone_global_pose(1).origin) * 0.5)
+			_check((-director.camera.global_basis.z).normalized().dot((live_hands-lens_position).normalized()) > 0.999, "Hand insert aims at the live hands")
+		_check(listener.global_position.is_equal_approx(listener_before) and speaking.global_position.is_equal_approx(speaker_before), "Hand insert never translates the actors")
+	hand_centre = rig.global_transform * ((rig.get_bone_global_pose(0).origin + rig.get_bone_global_pose(1).origin) * 0.5)
+	rig.set_bone_pose_position(1, Vector3(0.23, 0.38, 0.32))
+	rig.force_update_all_bone_transforms()
+	_check(Vector3(director._duo_framing("duo_hands")[2]).distance_to(hand_centre) > 0.08, "Hand insert follows a changed bone pose")
+	model.free()
+	_check(Vector3(director._duo_framing("duo_hands")[2]).is_finite(), "Unloaded hand rig retains a finite fallback")
+	director.finish()
 	speaking.eyes = Vector3.INF
 	_check(Vector3(director._duo_framing("duo_close")[2]).is_equal_approx(speaking.global_position + Vector3.UP * 0.42), "Invalid eye anchor retains the authored finite fallback")
 	listener.eyes = Vector3.INF

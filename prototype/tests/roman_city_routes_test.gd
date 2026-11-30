@@ -11,6 +11,10 @@ extends SceneTree
 ##   stopped by a market counter and by a tree trunk.
 ## Headless physics on real imported assets. Not an FPS or device measurement.
 const City = preload("res://scripts/world/city_exploration.gd")
+const Calendar := preload("res://scripts/domain/world_calendar.gd")
+# Test the actual dated walled city, not the Republican campaign start.
+# Campaign-era absence is independently checked by surface_visibility.
+const GATE_ERA := 271
 const PROFILES := ["low", "balanced", "high", "very_high"]
 const BODY_RADIUS := 0.24
 # The sweep body spans 0.30-1.50 m above the ground: everything the player
@@ -35,7 +39,10 @@ const ROUTES := {
 	"east_gate_through":[Vector3(380.0, 0.0, 65.0), Vector3(440.0, 0.0, 65.0)],
 	"north_gate_through":[Vector3(-100.0, 0.0, -290.0), Vector3(-100.0, 0.0, -350.0)],
 	"south_gate_through":[Vector3(-100.0, 0.0, 290.0), Vector3(-100.0, 0.0, 350.0)],
-	"forum_piazza_east_west":[Vector3(-72.0, 0.0, -10.0), Vector3(50.0, 0.0, -10.0)],
+	# The integrated NorthJunction contains the original Apotheca at x=18.88.
+	# Preserve the same endpoints, but cross the actual public space south
+	# of the quarter instead of expecting a route through its solid walls.
+	"forum_piazza_east_west":[Vector3(-72.0, 0.0, -10.0), Vector3(15.0, 0.0, -10.0), Vector3(15.0, 0.0, 9.0), Vector3(42.0, 0.0, 9.0), Vector3(42.0, 0.0, -10.0), Vector3(50.0, 0.0, -10.0)],
 	"forum_piazza_to_main_street":[Vector3(-30.0, 0.0, -30.0), Vector3(-30.0, 0.0, 65.0)],
 	"forum_to_north_south_street":[Vector3(-13.0, 0.0, 40.0), Vector3(-100.0, 0.0, 40.0)],
 	"market_row_front_west":[Vector3(-392.0, 0.0, 51.5), Vector3(-108.0, 0.0, 51.5)],
@@ -118,6 +125,8 @@ func _run() -> void:
 		var scene := City.new()
 		scene.persist = false
 		scene.profile = profile
+		scene.world_jdn = Calendar.first_day_of_year(GATE_ERA)
+		_check(Calendar.year_of(scene.world_jdn) == GATE_ERA, profile+": dated full-city route fixture")
 		root.add_child(scene)
 		await _frames(8)
 		_check(scene.city_available, profile+": actual RomanCity GLB and collision are loaded")
@@ -140,7 +149,7 @@ func _run() -> void:
 				identical = false
 	_check(identical, "routes, wall, obstacles and kerbs are identical in all tested profiles")
 	print("ROMAN_CITY_ROUTES_RESULT "+JSON.stringify({"checks":checks, "failures":failures.slice(0, 20),
-		"failure_count":failures.size(), "passed":failures.is_empty(), "profiles_tested":profiles, "profiles":report,
+		"failure_count":failures.size(), "passed":failures.is_empty(), "profiles_tested":profiles, "profiles":report, "fixture_year":GATE_ERA,
 		"sweep_body_m":{"radius":BODY_RADIUS, "from":SWEEP_LOW, "to":SWEEP_HIGH}, "android_device":false, "fps_measured":false}))
 	print("ROMAN_CITY_ROUTES_PASS" if failures.is_empty() else "ROMAN_CITY_ROUTES_FAIL")
 	quit(0 if failures.is_empty() else 1)
@@ -150,29 +159,72 @@ func _routes(scene: Node3D, profile: String) -> Dictionary:
 	var shape := _body()
 	var result := {}
 	for route: String in ROUTES:
-		var from: Vector3 = ROUTES[route][0]
-		var to: Vector3 = ROUTES[route][1]
-		var free := _sweep(scene, shape, from, to)
-		var blocked_at := from.lerp(to, free)
-		_check(free >= 1.0, "%s: %s is free for a walking body (blocked after %.1f m at x %.1f z %.1f)" % [
-			profile, route, free*from.distance_to(to), blocked_at.x, blocked_at.z])
-		# The floor under the route is continuous: no hole and no riser above the step limit.
-		var length := from.distance_to(to)
+		var points: Array = ROUTES[route]
+		var free := true
+		var length := 0.0
+		var covered := 0.0
+		var blocked_at: Vector3 = points[0]
 		var previous := NAN
 		var worst := 0.0
 		var holes := 0
-		var samples := int(ceil(length/0.05))
-		for i in samples+1:
-			var y := _floor_y(scene, from.lerp(to, float(i)/samples))
-			if is_nan(y):
-				holes += 1
-				continue
-			if not is_nan(previous):
-				worst = maxf(worst, absf(y-previous))
-			previous = y
-		_check(holes == 0, "%s: %s has floor collision along its whole length (%d of %d samples without floor)" % [profile, route, holes, samples+1])
+		var total_samples := 0
+		for leg in range(points.size() - 1):
+			var from: Vector3 = points[leg]
+			var to: Vector3 = points[leg + 1]
+			var leg_length := from.distance_to(to)
+			var fraction := _sweep(scene, shape, from, to)
+			if free:
+				covered += fraction * leg_length
+				blocked_at = from.lerp(to, fraction)
+				free = fraction >= 1.0
+			length += leg_length
+			var samples := int(ceil(leg_length / 0.05))
+			for i in samples + 1:
+				if leg > 0 and i == 0:
+					continue
+				total_samples += 1
+				var y := _floor_y(scene, from.lerp(to, float(i) / samples))
+				if is_nan(y):
+					holes += 1
+					continue
+				if not is_nan(previous):
+					worst = maxf(worst, absf(y - previous))
+				previous = y
+		_check(free, "%s: %s is free for a walking body (blocked after %.1f m at x %.1f z %.1f)" % [
+			profile, route, covered, blocked_at.x, blocked_at.z])
+		_check(holes == 0, "%s: %s has floor collision along its whole length (%d of %d samples without floor)" % [profile, route, holes, total_samples])
 		_check(worst <= City.MAX_STEP, "%s: %s has no riser above the %.2f m step limit (max %.3f m)" % [profile, route, City.MAX_STEP, worst])
-		result[route] = {"length_m":snappedf(length, 0.1), "free":free >= 1.0, "max_riser_m":snappedf(worst, 0.001), "floor_holes":holes}
+		result[route] = {"length_m": snappedf(length, 0.1), "free": free, "max_riser_m": snappedf(worst, 0.001), "floor_holes": holes}
+	# Negative control: never make the real pharmacy wall non-solid to pass
+	# the old straight-line fixture. Its imported rear wall begins at x=18.88;
+	# a radius-0.24 capsule must meet it at approximately x=18.64.
+	var direct_from := Vector3(-72.0, 0.0, -10.0)
+	var direct_to := Vector3(50.0, 0.0, -10.0)
+	var fraction := _sweep(scene, shape, direct_from, direct_to)
+	var contact := direct_from.lerp(direct_to, fraction)
+	_check(fraction < 1.0 and absf(contact.x - 18.64) <= 0.15, profile + ": the original Apotheca blocks the old direct crossing")
+	# ConcavePolygonShape3D is a surface, not a solid volume. An overlap
+	# centered inside a thin wall can report no hit. Identify the first
+	# actual wall surface with rays approaching it from the unobstructed side.
+	var found := true
+	var collider_names: Array[String] = []
+	for height: float in [0.55, 0.90, 1.25]:
+		var query := PhysicsRayQueryParameters3D.create(Vector3(18.35, height, -10.0), Vector3(19.35, height, -10.0), 1, [scene.player.get_rid()])
+		query.hit_back_faces = true
+		var hit: Dictionary = scene.get_world_3d().direct_space_state.intersect_ray(query)
+		var name_in_scene := ""
+		var exact := false
+		if not hit.is_empty():
+			var collider := hit.get("collider") as StaticBody3D
+			if is_instance_valid(collider):
+				name_in_scene = String(collider.name)
+				var surface: Vector3 = hit.position
+				exact = name_in_scene.begins_with("QuarterCollision_NorthJunction_") and name_in_scene.contains("Apotheca") and absf(surface.x - 18.88) <= 0.05
+		collider_names.append(name_in_scene)
+		_check(exact, "%s: actual imported Apotheca wall at height %.2f (first collider %s)" % [profile, height, name_in_scene])
+		found = found and exact
+	print("ROMAN_CITY_FORUM_CONTACT ", profile, " x=", contact.x, " colliders=", collider_names)
+	result["forum_straight_wall"] = {"blocked": fraction < 1.0, "source_verified": found}
 	return result
 
 
@@ -305,6 +357,16 @@ func _walk(scene: Node3D, start: Vector3, axis: Vector2, frames: int, stop: Call
 			highest_floor = maxf(highest_floor, floor_y)
 		if stop.call(position):
 			break
+	if not stop.call(scene.player.global_position):
+		var motion := Vector3(axis.x, 0.0, axis.y).normalized()*0.08
+		var hit := KinematicCollision3D.new()
+		if scene.player.test_move(scene.player.global_transform, motion, hit, scene.player.safe_margin, false):
+			var collider := hit.get_collider() as Node
+			print("ROMAN_CITY_BLOCKING_CONTACT ", JSON.stringify({
+				"collider": String(collider.name) if is_instance_valid(collider) else "",
+				"body_position": str(scene.player.global_position), "position": str(hit.get_position()),
+				"normal": str(hit.get_normal()), "travel": str(hit.get_travel()),
+				"remainder": str(hit.get_remainder())}))
 	scene._touch_move = Vector2.ZERO
 	await _frames(30)
 	return {"end":scene.player.global_position, "highest_floor":highest_floor, "largest_lift":largest_lift}
@@ -320,6 +382,8 @@ func _controller(scene: Node3D) -> Dictionary:
 	_check(out.largest_lift <= City.MAX_STEP+0.01, "controller: no frame lifts the body above the step limit on the kerb (%.3f m)" % out.largest_lift)
 	var back: Dictionary = await _walk(scene, out.end, Vector2(0, 1), 600, func(p: Vector3) -> bool: return p.z >= 61.0)
 	_check(back.end.z >= 60.7, "controller: player walks back over the kerb onto the street (z %.2f)" % back.end.z)
+	_check(absf(back.highest_floor-KERB_TOP) < 0.01, "controller: returning player stands on the unchanged kerb crown")
+	_check(back.largest_lift <= City.MAX_STEP+0.01, "controller: returning player remains within step limit")
 	result["kerb"] = {"out_z":snappedf(out.end.z, 0.01), "back_z":snappedf(back.end.z, 0.01), "highest_floor_m":snappedf(out.highest_floor, 0.001),
 		"largest_frame_lift_m":snappedf(maxf(out.largest_lift, back.largest_lift), 0.001)}
 	# 2. Straight at the counter of a market anchor stall.
