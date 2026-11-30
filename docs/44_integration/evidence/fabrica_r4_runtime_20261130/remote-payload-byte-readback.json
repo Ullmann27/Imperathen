@@ -1,0 +1,295 @@
+{
+  "schema": "imperathen.fabrica-r4-remote-readback/v1",
+  "source_commit": "bed753e3b6ae52bc378d5979030c9075210d9f2b",
+  "observed_at_utc": "2026-11-30T11:07:45.366913+00:00",
+  "files": [
+    {
+      "path": "prototype/assets/architecture/workplaces/valdora_fabrica_01.glb",
+      "bytes": 26173932,
+      "sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31",
+      "parts": [
+        {
+          "path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part000",
+          "bytes": 2097144,
+          "sha256": "1a1e73ec81c5e1e46058408138aa2324b7047be63fd6701f7ea707cdc1b67563",
+          "git_blob_sha": "d2a9ac9a4e6c7fe0df94e85e545d7e2effe839ed",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part001",
+          "bytes": 2097144,
+          "sha256": "9106f58f7577b9aedf160d3dbd7e5eb94517bddf45b1c1d79486eb839531b909",
+          "git_blob_sha": "1130df85f194fa3ec61394445747b6e5c08ced62",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part002",
+          "bytes": 2097144,
+          "sha256": "69377dbfaa2c6b5d9b823477a03786cc72a59c119bb6c51073767d35855ef8c2",
+          "git_blob_sha": "67c294cb177de5ab445df3b855c5ca590c308f86",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part003",
+          "bytes": 2097144,
+          "sha256": "03e6d75ac4c1612ecaf195fc2440eae294b370ad93dbbde49443d13452eb86f7",
+          "git_blob_sha": "6d7f312a64bd2493bcf54c5c3dae508a52fcc1bc",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part004",
+          "bytes": 2097144,
+          "sha256": "d76be151717eb50062f7e1aa7a8655762524cb62c8f9246dc15ec96c967e914c",
+          "git_blob_sha": "bc64304e81b8592e29cc789252b2e12884fed07f",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part005",
+          "bytes": 2097144,
+          "sha256": "0587842750ea2185177d345b9dd65b82ee507048d6a13ce75b8040ae8edc8fda",
+          "git_blob_sha": "0579c825293910acbe77d318e6044892dede2be1",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part006",
+          "bytes": 2097144,
+          "sha256": "f87211828cf915c8829d5ab6732d17f2ed6c41ac132d7024d4512ab62fe4c67c",
+          "git_blob_sha": "64500dd6372a6a44457e1afccc6d46648f9c8cf8",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part007",
+          "bytes": 2097144,
+          "sha256": "20936fc4032f3981f80adb892ce7d4ba9deae687cd026081f0c87cee36afa95e",
+          "git_blob_sha": "c3c7b8fb268e128722358ebd660550820188e20f",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part008",
+          "bytes": 2097144,
+          "sha256": "f3fe2d0624682aaebf2c5a51447bf01165b1a96264b12ea207e62f4ee3421420",
+          "git_blob_sha": "46931d1957775df9ef410d257d9a19e4a04a7dfd",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part009",
+          "bytes": 2097144,
+          "sha256": "a9d1dc26921556c35ad9a2aff0d64e94c62941770f4675e3188a1c2b41f903e2",
+          "git_blob_sha": "18da1f21bfc9b1c0d492c773ba87678b355c7548",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part010",
+          "bytes": 2097144,
+          "sha256": "7e611f60f49b45bdcd9209c17bccf30d0c8a6049c78c26c5301a1f9bd0bc9168",
+          "git_blob_sha": "c6e79d39c7dde0fe19dcc97e1acf1330e2f33736",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part011",
+          "bytes": 2097144,
+          "sha256": "8f39bf5191abe97cfd41cac5a6144480bdb4f054c3c22cce7ff13cc8351f286c",
+          "git_blob_sha": "ed102e3b2276ef01fdd235e2d3f93ee066a068b8",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/valdora_fabrica_01_r4.glb.part012",
+          "bytes": 1008204,
+          "sha256": "0001723e78d0a4775813e319c2d3894f333dd655520faa1c801e9927134047fa",
+          "git_blob_sha": "9dc94f993de8180bdc67d728a843993e35d6cd81",
+          "readback": true
+        }
+      ],
+      "assembly_verified": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb",
+      "bytes": 597600,
+      "sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d",
+      "parts": [
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_cold_chisel.glb.part000",
+          "bytes": 597600,
+          "sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d",
+          "git_blob_sha": "2fa1b7f053d08ec7d23f4de988a88e552c5bcf6a",
+          "readback": true
+        }
+      ],
+      "assembly_verified": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb",
+      "bytes": 3604628,
+      "sha256": "988a9ae3db7719b6fa4405f0d9cfbbbabf25949e4a026e5a02874626781c83e8",
+      "parts": [
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_cross_peen_hammer.glb.part000",
+          "bytes": 2097144,
+          "sha256": "79fa52ec77f35ca83ae9d4efad6fc4b38d2e85af48502be9c44f9cae8dc36d9b",
+          "git_blob_sha": "fd85a56dd182ba07c80c1a2e2f0512885459585c",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_cross_peen_hammer.glb.part001",
+          "bytes": 1507484,
+          "sha256": "24736f517efb6121de1666ceff0c073236b65114dec77b6bfc345a28e7af0e2a",
+          "git_blob_sha": "588891acc2b96490003921037c40407b3bc66e6d",
+          "readback": true
+        }
+      ],
+      "assembly_verified": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb",
+      "bytes": 4957848,
+      "sha256": "8504bcfe37d919e3370d5857de9d2de8a90c85a0e819eb84459db8b0da12aac5",
+      "parts": [
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_double_bellows.glb.part000",
+          "bytes": 2097144,
+          "sha256": "f8d38a775cd7f79fb37bbefd77b629c7d028d29c8b8234f3f010bbdc05f70bdf",
+          "git_blob_sha": "8a2515d59d6ef513d36e0cee52435fd2d47543eb",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_double_bellows.glb.part001",
+          "bytes": 2097144,
+          "sha256": "367a67ae08d78f6130db4bdf2a17c4f6edb256cf70f3e4abc7b33fd83fd2eca0",
+          "git_blob_sha": "601386a1b29d3f7a6b4b3478e23aa79dad1f1b3b",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_double_bellows.glb.part002",
+          "bytes": 763560,
+          "sha256": "0f7ffe13d7b68459cab840cb760539d6e45dc514272553a9e1f484586f67f5c7",
+          "git_blob_sha": "adc5475c7a9ea5d0f8e8933860d3e5377f6dae69",
+          "readback": true
+        }
+      ],
+      "assembly_verified": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb",
+      "bytes": 3604608,
+      "sha256": "595712cf6e77aca474c69cf2255ed0ce24e42b83da44a0dcd518a9cafb1a71b4",
+      "parts": [
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_hearth_poker.glb.part000",
+          "bytes": 2097144,
+          "sha256": "44d2ed8fb7f28bbb5bb3fa50979c053cb3583ea23e77aadb8fd4d6882218d2b9",
+          "git_blob_sha": "507c7f33af880973ef06873de883640c4057091a",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_hearth_poker.glb.part001",
+          "bytes": 1507464,
+          "sha256": "01b9b7b17ca45328fae6ce3acb4b9a81f5e95a7dd2c1850bf6c1d8693dcc1bfb",
+          "git_blob_sha": "b5474e7094c68e1da45f3b1e35e26e732a7a2644",
+          "readback": true
+        }
+      ],
+      "assembly_verified": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb",
+      "bytes": 3682556,
+      "sha256": "5ffca361ac445364cc6b49454ae90f9cbb4a376cde0f5bf1e2cb08df9fc286ea",
+      "parts": [
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_iron_file.glb.part000",
+          "bytes": 2097144,
+          "sha256": "c106c94663ee186e724180b50faf43a7e55950db82c38b29919720b02dc8ae87",
+          "git_blob_sha": "035d18b2554313e493d48af49f29172f0e0a4ca7",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_iron_file.glb.part001",
+          "bytes": 1585412,
+          "sha256": "eb29826d2e8e1ea4d075bf8fef30b212abddb0084de519d55198b10e6b90b4bb",
+          "git_blob_sha": "94253230e7e159026e611e483f780efa9dbfabd3",
+          "readback": true
+        }
+      ],
+      "assembly_verified": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb",
+      "bytes": 624240,
+      "sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45",
+      "parts": [
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_long_tongs.glb.part000",
+          "bytes": 624240,
+          "sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45",
+          "git_blob_sha": "cd2ceaed0511d67d6521e07370e8b6ee645caea2",
+          "readback": true
+        }
+      ],
+      "assembly_verified": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb",
+      "bytes": 597600,
+      "sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0",
+      "parts": [
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_round_punch.glb.part000",
+          "bytes": 597600,
+          "sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0",
+          "git_blob_sha": "cdbad39b3c3170ed3dd9164b693382584049fae8",
+          "readback": true
+        }
+      ],
+      "assembly_verified": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb",
+      "bytes": 3013188,
+      "sha256": "007604d07496f13669fbc60a0632f9cb6c7df6ed8592b3dec2e621e45d61fa08",
+      "parts": [
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_wooden_mallet.glb.part000",
+          "bytes": 2097144,
+          "sha256": "b26fb69ad1b21243a32dc8c19f30803bd137bf1b2e388ab34c2753bc1a5565e4",
+          "git_blob_sha": "7bae08df6fa55f8ee95cec3dca2d268d30f4a23d",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_wooden_mallet.glb.part001",
+          "bytes": 916044,
+          "sha256": "ca6539b3c27b576396188f21a2ec005ca212c3514306ce3f8dc8e4f6a0a73ffe",
+          "git_blob_sha": "746a04b368907fdf812bbd108a40e00dfd7b05e3",
+          "readback": true
+        }
+      ],
+      "assembly_verified": true
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb",
+      "bytes": 3596064,
+      "sha256": "6878391d5ad998194fdaace5718ca1409ce4a73c279c5af0af9d3314144cd099",
+      "parts": [
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_work_knife.glb.part000",
+          "bytes": 2097144,
+          "sha256": "2733374c0271113fb74d880189347c129668be582895b8888e0fb3c597aedc08",
+          "git_blob_sha": "bb0fa14be6949e414a975689558403424fcaf71a",
+          "readback": true
+        },
+        {
+          "path": "production_payloads/fabrica_r4/fabrica01_work_knife.glb.part001",
+          "bytes": 1498920,
+          "sha256": "a05237a3c55f4d33186288fd8d98e4f441cc6df1e654a6bf05f903b38187fcca",
+          "git_blob_sha": "ce67cf3626450d03c91d270ad21496d9d2c601d2",
+          "readback": true
+        }
+      ],
+      "assembly_verified": true
+    }
+  ],
+  "file_count": 10,
+  "parts": 29,
+  "bytes": 50452264,
+  "passed": true,
+  "scope": "full remote binary byte readback and exact reconstruction; no runtime or Android acceptance"
+}

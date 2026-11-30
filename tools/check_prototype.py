@@ -145,6 +145,7 @@ def main():
             ("settlement_geometry", ["--fixed-fps", "60", "--script", "res://tests/settlement_geometry_test.gd"], "SETTLEMENT_GEOMETRY_PASS"),
             ("village_collision", ["--fixed-fps", "60", "--script", "res://tests/village_collision_test.gd"], "VILLAGE_COLLISION_PASS"),
             ("authored_workplaces", ["--fixed-fps", "60", "--script", "res://tests/authored_workplaces_test.gd"], "AUTHORED_WORKPLACES_PASS"),
+            ("fabrica_r4_runtime", ["--fixed-fps", "60", "--script", "res://tests/fabrica_r4_runtime_test.gd"], "FABRICA_R4_RUNTIME PASS"),
             ("village_backdrop", ["--fixed-fps", "60", "--script", "res://tests/village_backdrop_test.gd"], "VILLAGE_BACKDROP_PASS"),
             ("house_interiors", ["--fixed-fps", "60", "--script", "res://tests/house_interiors_test.gd"], "HOUSE_INTERIORS_PASS"),
             ("operation_prima_art", ["--fixed-fps", "60", "--script", "res://tests/operation_prima_art_test.gd"], "OPERATION_PRIMA_ART_PASS"),

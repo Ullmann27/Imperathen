@@ -425,6 +425,16 @@ AUTHORED_WORKPLACE_RESOURCES = (
     *(WORKPLACE_DIRECTORY + identity + "_collision.tres" for identity in WORKPLACE_IDS),
     VALDORA_WALK_GRID,
 )
+FABRICA_R4_MANIFEST = WORKPLACE_DIRECTORY + "fabrica_r4_manifest.json"
+FABRICA_R4_IDS = (
+    "fabrica01_cold_chisel", "fabrica01_cross_peen_hammer", "fabrica01_double_bellows",
+    "fabrica01_hearth_poker", "fabrica01_iron_file", "fabrica01_long_tongs",
+    "fabrica01_round_punch", "fabrica01_wooden_mallet", "fabrica01_work_knife",
+)
+FABRICA_R4_RESOURCES = (
+    FABRICA_R4_MANIFEST,
+    *(WORKPLACE_DIRECTORY + "fabrica_r4/" + identity + ".glb" for identity in FABRICA_R4_IDS),
+)
 CC0_MATERIAL_RESOURCES = (
     "scripts/rendering/cc0_material_library.gd",
     "assets/cc0_foundation/catalog.json",
@@ -437,6 +447,7 @@ VOICE_RUNTIME = ("scripts/audio/voice_lines.gd", "scripts/audio/dialogue_player.
 
 FEATURE_RESOURCE_GROUPS = (
     ("authored_workplace_content", AUTHORED_WORKPLACE_RESOURCES),
+    ("fabrica_r4_content", FABRICA_R4_RESOURCES),
     ("cc0_material_content", CC0_MATERIAL_RESOURCES),
     ("world_workshop_content", WORLD_WORKSHOP_RESOURCES),
     ("native_character_core_content", CHARACTER_CORE_RESOURCES),
@@ -714,6 +725,105 @@ def inspect_workplace_payload(archive: zipfile.ZipFile, names: set[str], report:
               hash_scope="Raw JSON and direct payloads are compared; transformed payload hashes are recorded. Not a device or motion acceptance.")
 
 
+def inspect_fabrica_r4_payload(archive: zipfile.ZipFile, names: set[str], report: dict,
+                               source_root: Path, *, packed_only: bool = False) -> None:
+    """Bind all original R4 building/tool inputs to the actual exported resources."""
+    if not any((source_root / resource).is_file() or resolve_resource(archive, names, resource)["entry"]
+               for resource in FABRICA_R4_RESOURCES):
+        return
+    if packed_only:
+        add_check(report, "fabrica_r4_provenance", "incomplete",
+                  "Packed PCK Fabrica R4 bytes cannot be inspected by the ZIP validator.")
+        return
+    errors: list[str] = []
+    incomplete: list[str] = []
+    payloads: list[dict] = []
+    try:
+        entry = "assets/" + FABRICA_R4_MANIFEST
+        if entry not in names or not 0 < archive.getinfo(entry).file_size <= 256 * 1024:
+            raise ValueError("Missing or oversized raw Fabrica R4 manifest")
+        raw = archive.read(entry)
+        local_manifest = source_root / FABRICA_R4_MANIFEST
+        if local_manifest.is_file() and raw != local_manifest.read_bytes():
+            errors.append("Exported Fabrica R4 manifest differs from staged source")
+        manifest = json.loads(raw)
+        rows = manifest.get("files") if isinstance(manifest, dict) else None
+        expected_ids = {"valdora_fabrica_01", *FABRICA_R4_IDS}
+        if (not isinstance(manifest, dict) or manifest.get("schema_version") != 1
+                or manifest.get("asset_id") != "valdora_fabrica_01" or manifest.get("revision") != 4
+                or not isinstance(rows, list) or len(rows) != len(expected_ids)
+                or not all(isinstance(row, dict) for row in rows)
+                or {row.get("id") for row in rows} != expected_ids):
+            raise ValueError("Fabrica R4 manifest must bind all ten unique original resources")
+        for row in rows:
+            identity = row["id"]
+            resource = (WORKPLACE_DIRECTORY + ("" if identity == "valdora_fabrica_01" else "fabrica_r4/")
+                        + identity + ".glb")
+            checksum, size = row.get("sha256"), row.get("bytes")
+            if (row.get("path") != "prototype/" + resource or type(size) is not int or size <= 0
+                    or not isinstance(checksum, str) or not re.fullmatch(r"[a-f0-9]{64}", checksum)):
+                raise ValueError("Invalid Fabrica R4 original identity: " + identity)
+            local = source_root / resource
+            if local.is_file() and (local.stat().st_size != size or sha256_file(local) != checksum):
+                errors.append("Stale Fabrica R4 original receipt: " + resource)
+            resolved = resolve_resource(archive, names, resource)
+            record_payload_hash(archive, resolved)
+            if resolved["mode"] == "direct" and "assets/" + resource + ".import" in names:
+                # Godot may ship a raw original together with its import. The
+                # raw file cannot conceal an unrelated active compiled target.
+                raw_original = dict(resolved)
+                if raw_original["sha256"] != checksum or raw_original["size_bytes"] != size:
+                    errors.append("Exported raw Fabrica R4 original differs from receipt: " + resource)
+                resolved = resolve_resource(archive, names - {"assets/" + resource}, resource)
+                record_payload_hash(archive, resolved)
+                resolved["raw_original"] = raw_original
+            payloads.append(resolved)
+            if resolved["entry"] is None:
+                errors.append("Missing original Fabrica R4 exported resource: " + resource)
+            elif resolved["mode"] == "direct" and (resolved["sha256"] != checksum or resolved["size_bytes"] != size):
+                errors.append("Exported raw Fabrica R4 original differs from receipt: " + resource)
+            elif resolved["mode"] == "remapped":
+                imported = source_root / (resource + ".import")
+                if not local.is_file() or not imported.is_file():
+                    incomplete.append("Native source import identity is unavailable: " + resource)
+                    continue
+                metadata = imported.read_text(encoding="utf-8")
+                paths = re.findall(r'^\s*path(?:\.[\w.-]+)?\s*=\s*"res://([^"\r\n]+)"', metadata, re.MULTILINE)
+                source_paths = re.findall(r'^\s*source_file\s*=\s*"res://([^"\r\n]+)"', metadata, re.MULTILINE)
+                target = str(resolved["entry"])[len("assets/"):]
+                relative = PurePosixPath(target)
+                if (source_paths != [resource] or target not in paths or relative.is_absolute()
+                        or ".." in relative.parts or "\\" in target or relative.as_posix() != target):
+                    errors.append("Exported Fabrica R4 remap differs from its native source import: " + resource)
+                    continue
+                native = source_root / relative
+                if not native.is_file() or not native.resolve().is_relative_to(source_root.resolve()):
+                    incomplete.append("Native imported Fabrica R4 payload is unavailable: " + resource)
+                    continue
+                stamp = native.with_suffix(".md5")
+                if not stamp.is_file():
+                    incomplete.append("Native Fabrica R4 import freshness stamp is unavailable: " + resource)
+                    continue
+                fingerprints = stamp.read_text(encoding="utf-8")
+                source_md5 = re.findall(r'^\s*source_md5\s*=\s*"([a-f0-9]{32})"', fingerprints, re.MULTILINE)
+                dest_md5 = re.findall(r'^\s*dest_md5\s*=\s*"([a-f0-9]{32})"', fingerprints, re.MULTILINE)
+                with local.open("rb") as stream:
+                    current_source_md5 = hashlib.file_digest(stream, "md5").hexdigest()
+                with native.open("rb") as stream:
+                    current_dest_md5 = hashlib.file_digest(stream, "md5").hexdigest()
+                if source_md5 != [current_source_md5] or dest_md5 != [current_dest_md5]:
+                    errors.append("Stale native Fabrica R4 import source or destination stamp: " + resource)
+                    continue
+                if native.stat().st_size != resolved["size_bytes"] or sha256_file(native) != resolved["sha256"]:
+                    errors.append("Exported Fabrica R4 compiled payload differs from the native source import: " + resource)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        errors.append(str(error))
+    add_check(report, "fabrica_r4_provenance", "fail" if errors else "incomplete" if incomplete else "pass",
+              "Fabrica R4 building and all nine reusable originals must match their source-bound inventory.",
+              resources=payloads, errors=errors, incomplete=incomplete,
+              hash_scope="Raw originals are bound to the R4 manifest; compiled exports must match the current native source import and its remap. Not a device or visual acceptance.")
+
+
 def inspect_voice_payload(archive: zipfile.ZipFile, names: set[str], report: dict, source_root: Path,
                           *, packed_only: bool = False) -> None:
     """Compare every staged catalogue row against its actual exported audio and viseme bytes.
@@ -974,6 +1084,7 @@ def inspect_zip(apk: Path, report: dict, expected_abi: str, source_root: Path,
                           resources=payloads, missing_resources=missing_payloads,
                           hash_scope="SHA-256 of actual exported APK payloads and import remaps; not a device runtime claim.")
             inspect_workplace_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))
+            inspect_fabrica_r4_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))
             inspect_voice_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))
             if authored_dialogue is not None:
                 inspect_authored_dialogue(archive, names, report, authored_dialogue,

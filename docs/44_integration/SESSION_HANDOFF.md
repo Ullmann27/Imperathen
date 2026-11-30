@@ -121,3 +121,12 @@ Aktualisierung nach ausdrücklicher Nutzerfreigabe: Der vollständige geprüfte 
 Die neuen gemeinsamen Quellen enthalten jetzt zusätzlich den getrennten Marktnachschub-Fix (`0e84f727`), den Jugend-Bodenkontakt-Fix (`40d2aa95`) und die Taberna-Begehungs-/Kollisionswerkzeuge aus PR #220 (`13cd375`). Die vollständige historische Übergabe dieses letzteren Zweigs bleibt unter [TABERNA_SUPPORT_HANDOFF_20261129.md](TABERNA_SUPPORT_HANDOFF_20261129.md) erhalten. Historische Einzeltests sind keine neue gemeinsame Laufzeit- oder Gerätefreigabe.
 
 Die lokale erste Prüfung wurde wegen vollem Arbeitsdatenträger unterbrochen; anschließend wurde die Ausführungsumgebung nicht verfügbar. Die Quellen werden über die vorhandene GitHub-Verbindung auf einem eigenen Integrationszweig gesichert. Neue CI-Nachweise sind gesondert zu prüfen. Kein Main-Merge und keine behauptete Nullstand-/APK-Gesamtfreigabe.
+# Fortsetzung 30.11.2026: Fabrica R4
+
+Die verbindliche R4-Anbindung und ihre noch offene native Schlussprüfung stehen
+in [FABRICA_R4_RUNTIME_BINDING_20261130.md](FABRICA_R4_RUNTIME_BINDING_20261130.md).
+Die zehn Original-GLBs sind über 29 vollständig zurückgelesene GitHub-Teile
+reproduzierbar. Katalog, beide Materialisierungswege, nativer Workplace-Baker und
+APK-Herkunftsprüfung sind angebunden. Der neue fokussierte Test ist Teil des
+vorhandenen vollständigen Prototyp-Prüfers. Lokale SIGKILL-Importabbrüche bleiben
+offene Infrastrukturbelege; sie sind keine native R4-/APK-/Nullstandfreigabe.

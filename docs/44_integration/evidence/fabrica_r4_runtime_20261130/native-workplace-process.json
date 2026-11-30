@@ -1,0 +1,15 @@
+[
+  {
+    "name": "r4-import",
+    "command": [
+      "godot",
+      "--headless",
+      "--path",
+      "/tmp/imperathen-fabrica-r4-native-continuation-20261130",
+      "--editor",
+      "--import"
+    ],
+    "exit_code": -9,
+    "seconds": 15.78
+  }
+]

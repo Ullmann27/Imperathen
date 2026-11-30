@@ -1,0 +1,20 @@
+[
+  {
+    "name": "import fabrica01_round_punch.glb",
+    "command": [
+      "godot",
+      "--headless",
+      "--path",
+      "/home/agent/imperathen-fabrica-r4-serial-import-20261130/project",
+      "--editor",
+      "--import"
+    ],
+    "exit_code": -9,
+    "seconds": 1.92,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "peak_child_rss_kib": 498680
+  }
+]

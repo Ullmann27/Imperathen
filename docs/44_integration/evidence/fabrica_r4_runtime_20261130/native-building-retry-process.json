@@ -1,0 +1,25 @@
+{
+  "command": [
+    "python3",
+    "tools/art/valdora_taberna01/run_engine_gate.py",
+    "--asset",
+    "/tmp/imperathen-fabrica-r4-inputs-20261130/fabrica_revision4/valdora_fabrica_01_r4.glb",
+    "--family",
+    "building",
+    "--contract",
+    "/tmp/imperathen-fabrica-r4-inputs-20261130/fabrica_revision4/engine_contract.json",
+    "--output",
+    "/home/agent/imperathen-fabrica-r4-engine-20261130-retry",
+    "--godot",
+    "godot",
+    "--timeout",
+    "360"
+  ],
+  "exit_code": 0,
+  "seconds": 6.658540759999596,
+  "peak_child_rss_kib": 711512,
+  "cpu_affinity": [
+    0,
+    1
+  ]
+}
