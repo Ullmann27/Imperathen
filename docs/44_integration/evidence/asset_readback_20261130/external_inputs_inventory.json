@@ -1,0 +1,100 @@
+{
+  "source_commit": "6cb237a996b33658c3c6b275ad8e1ae68008d006",
+  "runtime_archives": [
+    {
+      "label": "A",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/ca73ab5b-c7a2-4927-9c4f-16d424081585.zip",
+      "bytes": 69203324,
+      "sha256": "1aced3fda49b22d87ee2fb382c4b728bcccf05ee239bfa17ff249ed644e8a2e2",
+      "families": [
+        "unit_legacy_gladiator",
+        "unit_legacy_mail_soldier",
+        "unit_legacy_roman_legionary_segmentata",
+        "gear_roman_four_horn_saddle",
+        "weap_roman_aux_bow",
+        "weap_crossbow_concept",
+        "resource_galena"
+      ],
+      "purpose": "rendered_model_derivatives"
+    },
+    {
+      "label": "B",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/f98356f6-1b95-4b5a-b260-3373f97a5290.zip",
+      "bytes": 90187869,
+      "sha256": "6804034d47ce92d8c3fa4e5c2a4e2836552d547afcb3e41724d247dc88606d83",
+      "families": [
+        "unit_germanic_mounted_retainer",
+        "unit_germanic_light_spearman",
+        "unit_roman_aux_archer",
+        "unit_roman_light_cavalry_rider",
+        "unit_roman_heavy_cavalry_rider",
+        "mount_ancient_cavalry_horse",
+        "historical_caesar_58bce_candidate"
+      ],
+      "purpose": "rendered_model_derivatives"
+    },
+    {
+      "label": "C",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/eae9c5b9-7a06-40e7-9df6-50a8324bbbc4.zip",
+      "bytes": 66957226,
+      "sha256": "9748f7c8a915e1012730137a0924f67cc7d0a0870c95e444b11c4656ee6a68c4",
+      "families": [
+        "historical_caesar_image",
+        "armor_roman_muscle_cuirass",
+        "building_roman_imperial_temple"
+      ],
+      "purpose": "rendered_model_derivatives"
+    },
+    {
+      "label": "R",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/97e83c39-a813-47f0-be10-7275d94464de.zip",
+      "bytes": 42565639,
+      "sha256": "ba0d6877c7382b4eeb51d784360c49724452d5b644a2a9636e9702f22996fc72",
+      "families": [
+        "unit_legacy_mail_soldier",
+        "unit_legacy_roman_legionary_segmentata",
+        "unit_legacy_gladiator"
+      ],
+      "purpose": "rendered_model_derivatives"
+    },
+    {
+      "label": "original_youth_runtime",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/27c27e24-1c91-47fd-93d2-1b2b4e750e66.zip",
+      "bytes": 4563165,
+      "sha256": "d70e0ba665c16f520d8c859c5c6285a61cbc3375682e21625c3ec70bc1fb47e1",
+      "purpose": "Optimized runtime derivatives authorized for the game; original private Meshy source and signed source URL are not included."
+    },
+    {
+      "label": "sextus",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/ae0d8775-458c-4af1-91f9-b86d4cf49dbe.zip",
+      "bytes": 9113619,
+      "sha256": "b34a1fb301fa494fbb0f315ec33787ed2d2b4ac6e56f3041c0665413aab914fe",
+      "purpose": "rigged_story_character",
+      "asset": "unit_legacy_blacksmith"
+    },
+    {
+      "label": "vibius",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/a221a72c-78a8-49c5-b0f4-536a3e14dd24.zip",
+      "bytes": 9641307,
+      "sha256": "c7a942df0fad9218998ac15a4bb7d512eb9f58b092e1f34717b831686b20026f",
+      "purpose": "rigged_story_character",
+      "asset": "unit_legacy_tunic_villager"
+    }
+  ],
+  "voice_lock_metadata": {
+    "blob": "f44617fb274e18b8b35f525e1f1c3681b0975933",
+    "sha256": "0b0a9f3ad0007bdbdff649d4f99d24220d9e3719528413424eede7051b7b141f",
+    "files": 42,
+    "bytes": 14155546
+  },
+  "compiler": {
+    "godot": "4.7.2",
+    "sdk_platform": "android-35",
+    "build_tools": "35.0.1",
+    "jdk_major": 17,
+    "commandlinetools_bytes": 181052239,
+    "commandlinetools_sha256": "0877a1d048fe4a24efe2eff536ca4223f7adeb58648bb81909d33c446918cfa8"
+  },
+  "runtime_archives_are_embedded_in_git": false,
+  "actual_registry_verification_file": "voice_registry_readback_20261130.json"
+}

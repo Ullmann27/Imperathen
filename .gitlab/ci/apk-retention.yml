@@ -6,6 +6,7 @@ apk-retention-contracts:
   rules:
     - changes:
         - tools/apk_retention.py
+        - tools/ci/apk_retention.py
         - tools/publish_village_download.py
         - tools/require_dual_platform_release.py
         - tools/verify_dual_platform_provenance.py

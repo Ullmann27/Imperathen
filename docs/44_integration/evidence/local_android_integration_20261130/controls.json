@@ -1,0 +1,83 @@
+{
+  "schema": "imperathen.local-android-integration-controls/v1",
+  "observed_at_utc": "2026-11-30T09:42:37.918428+00:00",
+  "source_parents": [
+    "b9d796891260046212e60824b842b5c780692ee2",
+    "edb0645666527a051dcd444ffeea600594fa1035",
+    "96d0d4df77672dd650cd86484d6a970417503f36",
+    "8c9198dd94a2fe91ae825987a6a7afd32b81161a",
+    "aedf9eec9823a6acf975ba32d15e2effe4895b17"
+  ],
+  "controls": [
+    {
+      "log": "allapk_retentionalltest.py.log",
+      "tests": 73,
+      "passed": true,
+      "sha256": "2ba216713036ade0de54fbbbaaa18aff0d82f4597c14c604d7322b4afc1312aa"
+    },
+    {
+      "log": "android_signing_identity_test.py.log",
+      "tests": 22,
+      "passed": true,
+      "sha256": "8b4da631ce3de9ca9ed6948c97c01af8619064b5de14efd86ae92a15b0937f81"
+    },
+    {
+      "log": "android_toolchain_archive_test.py.log",
+      "tests": 6,
+      "passed": true,
+      "sha256": "f46466621fc889af2c3f3b78c6d06d133ef13aebcc930696accb1aa92a7df78a"
+    },
+    {
+      "log": "android_version_identity_test.py.log",
+      "tests": 4,
+      "passed": true,
+      "sha256": "f78a10c256a393855d6148d8eed1887c4bfb07d8ffad48bf2aa825b54f551aed"
+    },
+    {
+      "log": "android_village_publication_test.py.log",
+      "tests": 11,
+      "passed": true,
+      "sha256": "e93783b41ff821ac61ea26541e2780d3a0c194f2f2ab8f1dd15c0447f26b4af2"
+    },
+    {
+      "log": "canonical_source_test.py.log",
+      "tests": 11,
+      "passed": true,
+      "sha256": "5ffd357c274d70176b5444144a34769e31084be35c61c7d34036808a83867396"
+    },
+    {
+      "log": "cloud_candidate_status_test.py.log",
+      "tests": 7,
+      "passed": true,
+      "sha256": "b508a7df83696e6cad93cbdcc67b7fde8e23879b91ff965e4f5558b88bd2c461"
+    },
+    {
+      "log": "cloud_workflow_test.py.log",
+      "tests": 22,
+      "passed": true,
+      "sha256": "b475602feb7ca70c189a137b74f4a2137c00f8e47cb1929f89862e7072fb824b"
+    },
+    {
+      "log": "test_dual_platform_provenance.py.log",
+      "tests": 21,
+      "passed": true,
+      "sha256": "49e13747bfc00195069dcc7549b2a1cbeccd2017bb81c55b4278e8ebfe943a69"
+    },
+    {
+      "log": "test_require_dual_platform_release.py.log",
+      "tests": 25,
+      "passed": true,
+      "sha256": "583ed2a18f4ca4d543e56a84ee8bf4abefe5642ac6552ff4bfb7ddeee7593203"
+    }
+  ],
+  "tests": 202,
+  "architecture_index": {
+    "runtime_scripts": 280,
+    "generator_regressions": 14,
+    "passed": true
+  },
+  "scope": "Synthetic tooling controls on combined source; no new native game acceptance, APK export, publication, deletion, or device run",
+  "apk_built": false,
+  "release_approved": false,
+  "live_apks_deleted": 0
+}

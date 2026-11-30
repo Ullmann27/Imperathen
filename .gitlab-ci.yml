@@ -2,6 +2,7 @@ include:
   - local: .gitlab/ci/apk-retention.yml
   - local: .gitlab/ci/dual-platform-provenance.yml
   - local: .gitlab/ci/source-standard.yml
+  - local: .gitlab/ci/canonical-source.yml
 
 # The original full fold7-city-apk workflow remains the authoritative gate set.
 # Migration commits can use [skip ci]; main is intentionally excluded.

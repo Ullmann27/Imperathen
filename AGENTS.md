@@ -1,5 +1,26 @@
 # Arbeitsauftrag für Agenten – IMPERATHEN
 
+## Plattformübergreifende Produktion und fünf aktuelle APKs – jüngster Auftrag 30.11.2026
+
+Verbindlich gilt [CLOUD_ANDROID_PRODUCTION.md](docs/engineering/CLOUD_ANDROID_PRODUCTION.md)
+ergänzend zu den erhaltenen Standards. Dieser Auftrag betrifft ausschließlich
+IMPERATHEN. GitHub führt; GitLab prüft unabhängig; die lokale ChatGPT-/Codex-Linuxumgebung
+und ein eindeutig diesem Projekt zugeordneter Render-Dienst sind zusätzliche Bauorte,
+soweit tatsächlich verfügbar und ohne unfreigegebene Kosten. Quellen, Originalressourcen,
+Spielstände, Produktionssignatur und parallele Arbeiten erhalten.
+
+Der neueste ausdrückliche Nutzerauftrag erlaubt bei belegten offenen Pflichtnachweisen
+einen klar gekennzeichneten Testkandidaten mit separater QA-Paketkennung. Das präzisiert
+die ältere Regel gegen Zwischenlieferungen unten: keine Behauptung einer Gesamtfreigabe,
+kein automatischer Ersatz eines roten Releasebaus und keine abgeschwächten Tests.
+Die unveränderten Fehlerbefunde und noch offenen Geräteprüfungen werden mitgeliefert.
+
+Höchstens fünf erfolgreich geprüfte und tatsächlich abrufbare IMPERATHEN-APKs aufbewahren.
+Erst nach vollständiger Speicherung und Byte-Readback der sechsten darf die älteste
+verwaltete APK entfernt werden. Fehlerhafte neue Bauten verdrängen keine brauchbare
+Version. Kleine Herkunftsnachweise erhalten. Keine Löschung von Quellzweigen, Assets,
+Signierschlüsseln, fremden Projekten oder ungeprüft zugeordneten Dateien.
+
 ## APK-Bau und fünf aufbewahrte Fassungen – 30.11.2026
 
 Heinz beauftragt den APK-Bau in der verfügbaren ChatGPT-Ausführungsumgebung und eine rollierende Aufbewahrung von fünf erfolgreich geprüften APK-Fassungen. GitHub bleibt die führende Quelle und der zentrale Downloadbestand; GitLab bleibt unabhängige Prüfplattform. Die Regel bedeutet Wiederholung nach einer neuen erfolgreichen Veröffentlichung, keinen dauernden zeitgesteuerten Neubau.

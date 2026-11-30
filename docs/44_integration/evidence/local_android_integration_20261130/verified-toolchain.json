@@ -1,0 +1,130 @@
+{
+  "repository": "Ullmann27/Imperathen",
+  "source_commit": "96d0d4df77672dd650cd86484d6a970417503f36",
+  "observed_utc": "2026-11-30T09:29:36.630899+00:00",
+  "verified": true,
+  "toolchain_receipt": "/home/agent/imperathen-toolchain-checks-20261130/toolchain.json",
+  "toolchain_receipt_sha256": "f9b3acfd3404192339d3fe127e1e22b852d1331c5925685a89054f60ad720c2c",
+  "toolchain": {
+    "godot_bin": "/home/agent/imperathen-android-toolchain-20261130/engine/godot",
+    "java_home": "/home/agent/imperathen-android-toolchain-20261130/jdk",
+    "template_dir": "/home/agent/imperathen-android-toolchain-20261130/templates",
+    "android_sdk_root": "/home/agent/imperathen-android-toolchain-20261130/sdk"
+  },
+  "toolchain_lock_sha256": "fbd172f94a7f2e5abf64097e4445f70f4695f591275171bead84e632a14d4db1",
+  "versions": {
+    "godot": {
+      "command": [
+        "/home/agent/imperathen-android-toolchain-20261130/engine/godot",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "4.7.2.stable.official.ed1daf0bf",
+      "seconds": 0.024
+    },
+    "java": {
+      "command": [
+        "/home/agent/imperathen-android-toolchain-20261130/jdk/bin/java",
+        "-version"
+      ],
+      "exit_code": 0,
+      "output": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+      "seconds": 0.03
+    },
+    "javac": {
+      "command": [
+        "/home/agent/imperathen-android-toolchain-20261130/jdk/bin/javac",
+        "-version"
+      ],
+      "exit_code": 0,
+      "output": "javac 17.0.21.1",
+      "seconds": 0.093
+    },
+    "keytool": {
+      "command": [
+        "/home/agent/imperathen-android-toolchain-20261130/jdk/bin/keytool",
+        "-help"
+      ],
+      "exit_code": 0,
+      "output": "Key and Certificate Management Tool\n\nCommands:\n\n -certreq            Generates a certificate request\n -changealias        Changes an entry's alias\n -delete             Deletes an entry\n -exportcert         Exports certificate\n -genkeypair         Generates a key pair\n -genseckey          Generates a secret key\n -gencert            Generates certificate from a certificate request\n -importcert         Imports a certificate or a certificate chain\n -importpass         Imports a password\n -importkeystore     Imports one or all entries from another keystore\n -keypasswd          Changes the key password of an entry\n -list               Lists entries in a keystore\n -printcert          Prints the content of a certificate\n -printcertreq       Prints the content of a certificate request\n -printcrl           Prints the content of a CRL file\n -storepasswd        Changes the store password of a keystore\n -showinfo           Displays security-related information\n\nUse \"keytool -?, -h, or --help\" for this help message\nUse \"keytool -command_name --help\" for usage of command_name.\nUse the -conf <url> option to specify a pre-configured options file.",
+      "seconds": 0.091
+    },
+    "apksigner": {
+      "command": [
+        "/home/agent/imperathen-android-toolchain-20261130/sdk/build-tools/35.0.1/apksigner",
+        "version"
+      ],
+      "exit_code": 0,
+      "output": "0.9",
+      "seconds": 0.073
+    },
+    "aapt": {
+      "command": [
+        "/home/agent/imperathen-android-toolchain-20261130/sdk/build-tools/35.0.1/aapt",
+        "version"
+      ],
+      "exit_code": 0,
+      "output": "Android Asset Packaging Tool, v0.2-12874835",
+      "seconds": 0.004
+    },
+    "adb": {
+      "command": [
+        "/home/agent/imperathen-android-toolchain-20261130/sdk/platform-tools/adb",
+        "version"
+      ],
+      "exit_code": 0,
+      "output": "Android Debug Bridge version 1.0.41\nVersion 37.0.3-16887417\nInstalled as /home/agent/imperathen-android-toolchain-20261130/sdk/platform-tools/adb\nRunning on Linux 6.18.57 (x86_64)",
+      "seconds": 0.002
+    }
+  },
+  "components": {
+    "engine": {
+      "files": 1,
+      "file_bytes": 146414384,
+      "unchanged_full_sha256_readback": true
+    },
+    "jdk": {
+      "files": 454,
+      "file_bytes": 334282535,
+      "unchanged_full_sha256_readback": true
+    },
+    "sdk": {
+      "files": 11342,
+      "file_bytes": 278705532,
+      "unchanged_full_sha256_readback": true
+    },
+    "templates": {
+      "files": 3,
+      "file_bytes": 232064071,
+      "unchanged_full_sha256_readback": true
+    }
+  },
+  "all_declared_files_rehashed": 11805,
+  "templates": {
+    "android_debug.apk": {
+      "bytes": 127260725,
+      "sha256": "59e0073f0fa59f552684a861d8f4266b0b34b488a140d6657eac7dd70d1a0a0d",
+      "arm64_libraries": [
+        "lib/arm64-v8a/libc++_shared.so",
+        "lib/arm64-v8a/libgodot_android.so"
+      ]
+    },
+    "android_release.apk": {
+      "bytes": 104803333,
+      "sha256": "6d1bb2cfa126a1b1c87e064a35b3cbd181bef0ec784dec1efd1d64dffa8be6cb",
+      "arm64_libraries": [
+        "lib/arm64-v8a/libc++_shared.so",
+        "lib/arm64-v8a/libgodot_android.so"
+      ]
+    }
+  },
+  "system_engine_equals_pinned_engine": true,
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "archives_remaining": 0,
+  "resources_after_verification": {
+    "home_free_bytes": 4191178752,
+    "mem_available_bytes": 8315547648
+  },
+  "build_executed": false,
+  "release_approved": false
+}

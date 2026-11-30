@@ -47,6 +47,7 @@ var _yaw_rate: float = 0.0
 var _speed_multiplier: float = 1.0
 var _step_remaining: float = 0.0
 var _step_direction: Vector3 = Vector3.ZERO
+var _step_target_height: float = -INF
 
 func _ready() -> void:
 	_valid = _bind_rig()
@@ -206,13 +207,42 @@ func _step_probe_distance() -> float:
 func _walkable_landing(from: Transform3D, distance: float, hit: KinematicCollision3D) -> bool:
 	return test_move(from,Vector3.DOWN*distance,hit,safe_margin,false) and hit.get_normal().dot(Vector3.UP)>=cos(floor_max_angle)
 
-func _continue_step(horizontal: Vector3) -> bool:
+func _reset_step() -> void:
+	_step_remaining = 0.0
+	_step_target_height = -INF
+
+func _continue_step(horizontal: Vector3, delta: float) -> bool:
 	if horizontal.length_squared()<0.000001 or horizontal.normalized().dot(_step_direction)<0.95:
-		_step_remaining = 0.0
+		_reset_step()
 		return false
 	var origin: Transform3D = global_transform
+	if is_finite(_step_target_height) and origin.origin.y < _step_target_height-0.00001:
+		# Validate the whole remaining headroom and the original landing each
+		# tick, then climb continuously at no more than the normal walk speed.
+		# Collision geometry, rather than a root-position snap, controls entry.
+		var remaining_lift: Vector3 = Vector3.UP*(_step_target_height-origin.origin.y)
+		var raised: Transform3D = origin
+		raised.origin += remaining_lift
+		var look: Vector3 = horizontal.normalized()*_step_remaining
+		if test_move(origin,remaining_lift,null,safe_margin,false) or test_move(raised,look,null,safe_margin,false):
+			_reset_step()
+			return false
+		var ahead: Transform3D = raised
+		ahead.origin += look
+		var landing: KinematicCollision3D = KinematicCollision3D.new()
+		if not _walkable_landing(ahead,0.045,landing):
+			_reset_step()
+			return false
+		var rise: float = minf(remaining_lift.y,minf(walk_speed*delta,horizontal.length()))
+		var next: Transform3D = origin
+		next.origin += Vector3.UP*rise
+		if not test_move(next,horizontal,null,safe_margin,false):
+			next.origin += horizontal
+			_step_remaining = maxf(0.0,_step_remaining-horizontal.length())
+		global_position = next.origin
+		return true
 	if test_move(origin,horizontal,null,safe_margin,false):
-		_step_remaining = 0.0
+		_reset_step()
 		return false
 	var next: Transform3D = origin
 	next.origin += horizontal
@@ -220,26 +250,25 @@ func _continue_step(horizontal: Vector3) -> bool:
 	if _walkable_landing(next,0.045,landing):
 		next.origin += landing.get_travel()
 		global_position = next.origin
-		_step_remaining = 0.0
+		_reset_step()
 		return true
-	# The body is still entering the verified stair. Revalidate the top
-	# and entire forward corridor each tick, including dynamic obstacles.
+	# Revalidate the walkable top and entire forward corridor every tick.
 	var look: Vector3 = horizontal.normalized()*_step_remaining
 	var ahead: Transform3D = next
 	if _step_remaining<=0.0 or test_move(next,look,null,safe_margin,false):
-		_step_remaining = 0.0
+		_reset_step()
 		return false
 	ahead.origin += look
 	if not _walkable_landing(ahead,0.045,landing):
-		_step_remaining = 0.0
+		_reset_step()
 		return false
 	global_position = next.origin
 	_step_remaining = maxf(0.0,_step_remaining-horizontal.length())
 	return true
 
-func _try_step_up(horizontal: Vector3) -> bool:
+func _try_step_up(horizontal: Vector3, delta: float) -> bool:
 	if _step_remaining>0.0:
-		return _continue_step(horizontal)
+		return _continue_step(horizontal,delta)
 	if not _grounded or step_height<=0.0 or horizontal.length_squared()<0.000001:
 		return false
 	var origin: Transform3D = global_transform
@@ -275,10 +304,10 @@ func _try_step_up(horizontal: Vector3) -> bool:
 	entry.origin += actual_lift
 	if test_move(entry,horizontal,null,safe_margin,false):
 		return false
-	global_position = entry.origin+horizontal
-	_step_remaining = probe
+	_step_remaining = probe+horizontal.length()
 	_step_direction = horizontal.normalized()
-	return true
+	_step_target_height = entry.origin.y
+	return _continue_step(horizontal,delta)
 
 # Signals and native animation/skeleton evaluation can invoke listeners
 # synchronously. A listener may remove a dependency during this very tick.
@@ -327,9 +356,9 @@ func _physics_process(delta: float) -> void:
 	_yaw_rate = wrapf(global_rotation.y-old_yaw,-PI,PI)/delta
 	velocity.x = current.x
 	velocity.z = current.z
-	velocity.y = -0.5 if _grounded else velocity.y-gravity*delta
+	velocity.y = 0.0 if _grounded else velocity.y-gravity*delta
 	var before: Vector3 = global_position
-	var stepped: bool = _try_step_up(current*delta)
+	var stepped: bool = _try_step_up(current*delta,delta)
 	if stepped:
 		# The validated volume sweeps already resolved this tick's motion.
 		# A second move_and_slide would pull the capsule back off the edge.

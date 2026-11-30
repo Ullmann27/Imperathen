@@ -1,0 +1,70 @@
+{
+  "core_before": "45292630f1480931fc504580a017e297a4dea1532d649499be7c13be249d7516",
+  "core_after": "fcc8539d634a9697a8752ac415b533f1c3cb655557fc2452db2f1c25c9d47162",
+  "patch": "- velocity.y = -0.5 if _grounded else velocity.y-gravity*delta\n+ velocity.y = 0.0 if _grounded else velocity.y-gravity*delta",
+  "regression_test_sha256": "429d6c9a4b933a47d891bdab7c5e3a3cc4ee14291d69135650bc9d71977c4949",
+  "baseline": {
+    "checks": 69,
+    "failures": 1,
+    "seam_m": 0.0418970175087452,
+    "raw_sha256": "15f5a678c4f8e519a85a26eef923787c1a33e2c3df6c18381f3a245cb05e51de"
+  },
+  "candidate": {
+    "checks": 69,
+    "failures": 0,
+    "seam_m": 0.0285574831068516,
+    "raw_sha256": "6ad3433c73578f74255545264120051576a6d738f4b64bde1c84ce6dafafb2a1",
+    "original_nine_command_gate_errors": []
+  },
+  "actual_ground_height": {
+    "before_min_m": -0.00751166278496385,
+    "before_max_m": 0.000845333619508892,
+    "max_one_tick_delta_m": 0.008350418996997181,
+    "after_constant_m": 0.000106768682599068
+  },
+  "bestandschecks": [
+    [
+      "phase1",
+      187
+    ],
+    [
+      "phase2",
+      117
+    ],
+    [
+      "meshy_core",
+      1821
+    ],
+    [
+      "upper_12",
+      141398
+    ],
+    [
+      "phase2_gladiator",
+      117
+    ],
+    [
+      "phase2_mail",
+      117
+    ],
+    [
+      "phase2_segmentata",
+      117
+    ],
+    [
+      "gait",
+      8584
+    ]
+  ],
+  "arithmetic_fault_controls": {
+    "scope": "copies of four actual engine poses, never labelled native production frames",
+    "plus_7cm_seam_m": 0.0708150565624237,
+    "minus_7cm_seam_m": 0.0708150565624237,
+    "plus_20degrees_seam_deg": 20.0000199087534
+  },
+  "source_readback": "All292 baseline files identical except Core; Graphbe8887 Foot9e25 unchanged",
+  "audit": "/workspace/scratch/474b79265092/audit/gitlab/core-loop-frontier-20261130",
+  "product_accepted": false,
+  "evidence_availability": "Exact source bytes and the older gait/transition/stair proof bundle were recovered from independently verified Cloudstore bytes. Latest local all11/ground-loop raw archives disappeared with a later executor snapshot reset; their hashes and actual observed results remain recorded, but they are not claimed to be available in this commit.",
+  "runtime_dependency": "Requires separately preserved FootPlacement9e25ea712a245554a3a8bc778a960ebc8601acde4f6be11dd5d978885d36409c and FootAlignmentb4a06a02f496cbaaeb5bf95012a936d22bcbea2b84dd23f59aab1c6df3460547 for the tested source composition."
+}
