@@ -345,6 +345,19 @@
       ]
     }
   ],
+  "label": "entry_chain",
+  "raw_log_sha256": "c2ea844d4f7a3355c5299c5bda8b9a598f8053d8e9bc37beec5b00de4fb85374",
+  "raw_bytes": 9797,
+  "native_error_count": 4,
+  "native_error_lines": [
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+  ],
+  "execution_status": "failed_native_execution",
+  "native_clean": false,
+  "acceptance_note": "Original native JSON assertion counters are preserved as measurements. Raw SCRIPT ERROR makes this execution failed; it is not accepted.",
   "files": [
     {
       "name": "entry_chain.json.gz",

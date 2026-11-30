@@ -15,6 +15,23 @@
   "product_accepted": false,
   "native_exit_code": 0,
   "phase_metrics": [],
+  "label": "v6_visibility_fixed",
+  "raw_log_sha256": "20adeffd127726c7ddf826e4efd964fc993428e4454c875c05830ed0a1bd6c71",
+  "raw_bytes": 19426,
+  "native_error_count": 8,
+  "native_error_lines": [
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+  ],
+  "execution_status": "failed_native_execution",
+  "native_clean": false,
+  "acceptance_note": "Original native JSON assertion counters are preserved as measurements. Raw SCRIPT ERROR makes this execution failed; it is not accepted.",
   "files": [
     {
       "name": "v6_visibility_fixed.json.gz",

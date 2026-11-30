@@ -145,6 +145,19 @@
     }
   ],
   "native_exit_code": 1,
+  "label": "physical_release_v2",
+  "raw_log_sha256": "11839bba180ec9ba538b9ed4d8387b414fc3e23b727af59db6a99fb3defae08b",
+  "raw_bytes": 9797,
+  "native_error_count": 4,
+  "native_error_lines": [
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+  ],
+  "execution_status": "failed_native_execution",
+  "native_clean": false,
+  "acceptance_note": "Original native JSON assertion counters are preserved as measurements. Raw SCRIPT ERROR makes this execution failed; it is not accepted.",
   "files": [
     {
       "name": "physical_release_v2.json.gz",

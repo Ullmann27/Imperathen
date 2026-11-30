@@ -352,6 +352,19 @@
       "walking_both_feet_clear_frames": 0
     }
   ],
+  "label": "v5_unified_gladiator_lod0",
+  "raw_log_sha256": "d97274a25ed759a3431248839eceb17e1c39374a1284cd490f627cfd4b8dedc7",
+  "raw_bytes": 9418,
+  "native_error_count": 4,
+  "native_error_lines": [
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+  ],
+  "execution_status": "failed_native_execution",
+  "native_clean": false,
+  "acceptance_note": "Original native JSON assertion counters are preserved as measurements. Raw SCRIPT ERROR makes this execution failed; it is not accepted.",
   "files": [
     {
       "name": "v5_unified_gladiator_lod0.json.gz",
