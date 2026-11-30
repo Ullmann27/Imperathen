@@ -196,6 +196,12 @@ def preflight(args: argparse.Namespace) -> tuple[dict, dict[str, str]]:
         raise BuildError("Dieser Bauweg benötigt die vorgebaute APK-Vorlage ohne Gradle.")
     if not preset_config.getboolean(options, "package/signed", fallback=False):
         raise BuildError("Eine installierbare APK muss signiert werden.")
+    version_code = preset_config.get(options, "version/code", fallback="")
+    version_name = unquote(preset_config.get(options, "version/name", fallback='""'))
+    if (not re.fullmatch(r"[1-9][0-9]{0,9}", version_code)
+            or int(version_code) > 2_100_000_000 or not version_name
+            or len(version_name) > 100 or any(ord(character) < 32 for character in version_name)):
+        raise BuildError("Android-Version und Buildnummer müssen im Quellpreset eindeutig festgelegt sein.")
     sdk_value = args.sdk_root or environment.get("ANDROID_HOME") or environment.get("ANDROID_SDK_ROOT")
     if not sdk_value:
         raise BuildError("Android-SDK fehlt: --sdk-root oder ANDROID_HOME angeben.")
@@ -237,6 +243,7 @@ def preflight(args: argparse.Namespace) -> tuple[dict, dict[str, str]]:
         "build_tools": BUILD_TOOLS, "sdk_platform": PLATFORM,
         "template_dir": str(templates), "template_sha256": file_sha256(templates / "android_debug.apk"),
         "package": PACKAGE, "preset": PRESET, "preset_section": preset_section,
+        "version_code": int(version_code), "version_name": version_name,
         "abi": args.abi, "orientation": orientation, "validator": str(validator),
         "source_sha256": source_fingerprint(project),
         "expected_signer_sha256": expected_signer,
@@ -325,6 +332,19 @@ def atomic_copy(source: Path, destination: Path) -> None:
         temporary.unlink(missing_ok=True)
 
 
+def verify_version_identity(toolchain: dict, validation: dict) -> None:
+    """A freshly decoded Android manifest must match the committed export preset."""
+    expected = toolchain.get("version_code")
+    name = toolchain.get("version_name")
+    actual = validation.get("manifest", {})
+    if (type(expected) is not int or not 1 <= expected <= 2_100_000_000
+            or not isinstance(name, str) or not name
+            or not isinstance(actual, dict) or type(actual.get("version_code")) not in (str, int)
+            or str(actual.get("version_code")) != str(expected)
+            or actual.get("version_name") != name):
+        raise BuildError("Die tatsächliche APK-Version stimmt nicht mit dem geprüften Quellpreset überein.")
+
+
 def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]) -> Path:
     if Path(toolchain["project"]).resolve() != (REPOSITORY / "prototype").resolve():
         raise BuildError("Motion Quality Gate requires the verified repository project; alternate project export refused.")
@@ -398,6 +418,7 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         report = json.loads(verification.read_text(encoding="utf-8"))
         if report.get("overall_status") != "pass":
             raise BuildError("Der APK-Prüfbericht meldet keinen vollständigen statischen Erfolg.")
+        verify_version_identity(toolchain, report)
         if authored_sha256 is not None:
             coverage = [check for check in report.get("checks", [])
                         if check.get("id") == "authored_dialogue_coverage"]
