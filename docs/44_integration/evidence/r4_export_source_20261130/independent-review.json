@@ -1,0 +1,71 @@
+{
+  "schema": "imperathen.android-export-source-independent-review/v1",
+  "observed_at_utc": "2026-11-30T12:34:38.885043+00:00",
+  "reviewer": "remote_recovery",
+  "review_method": "read-only full targeted diff and adjacent production control flow",
+  "baseline_product_commit": "43369f34f3e4c8b9df267759aca92c94a2b4fffd",
+  "reviewed_files": [
+    {
+      "path": "tools/build_android_prototype.py",
+      "bytes": 34250,
+      "sha256": "2400c813a33f1bf3c3c106b5b0bd1809b2474147c1fbb50b208a5482f2459e38",
+      "git_blob": "3598804f404e23184fe3e0769706b7bda3dddfd5"
+    },
+    {
+      "path": "tests/android_validation_diagnostics_test.py",
+      "bytes": 11049,
+      "sha256": "c362e1c53a03d676c3d417232fbb7073e8a744b453d93849fe1096ef9b081d61",
+      "git_blob": "8f9808b884f3da4351af9ffa3a911b2c24bc58f1"
+    }
+  ],
+  "conclusion": "No concrete blocking defect identified in the two-file change.",
+  "production_findings": [
+    "Validator source-root is the same isolated project path passed to the native import and Android export commands.",
+    "The approved original project is copied and checked before configuration; the expected configured copy receives its own existing source_fingerprint value.",
+    "The configured copy is fingerprinted again after native import/export and again immediately before APK promotion.",
+    "No fingerprint exclusions were widened: .uid and .import remain covered; .godot is the existing generated-cache exclusion.",
+    "Original source revalidation, version identity, exact APK digest, signer identity, approval evidence, authored dialogue binding and promotion checks remain intact.",
+    "Full retained validator report, redacted log, bounded stdout summary and preservation of previous successful output remain intact."
+  ],
+  "regression_review": {
+    "actual_dispatch_path_test": "Checks that the builder passes one copied path to import, export and validator, distinct from the approved original.",
+    "prevalidation_mutations": [
+      "assets/original.glb",
+      "fixture.gd",
+      "metadata.json",
+      "project.godot"
+    ],
+    "late_mutation_test": "test_source_change_after_successful_validation_stops_promotion",
+    "late_mutation_behavior": "A synthetic passing validator subprocess reaches a mocked signer, which changes fixture.gd in the export copy. The test requires the exact second-guard error and unchanged existing APK/build/validation outputs.",
+    "test_scope": "Builder control-flow regressions with explicit synthetic engine/APK/signing fixtures; the validator subprocess and on-disk source mutations are real.",
+    "reviewer_executed_tests": false,
+    "test_execution_evidence_owner": "fabrica_integration"
+  },
+  "independently_checked_native_export_evidence": [
+    {
+      "path": "/workspace/scratch/50b99d04bd22/imperathen-r4-export-proof-20261130/evidence/equal-settings-export-proof.json",
+      "bytes": 30207,
+      "sha256": "4620d6994c7ed814e3dc90647bada4e7a8fead7b981c26afdc9b07cee60fea5a",
+      "git_blob": "ce11a128ff5144d1ebbcdda81ec69b3db317bb58"
+    },
+    {
+      "path": "/workspace/scratch/50b99d04bd22/imperathen-r4-export-proof-20261130/evidence/independent-export-byte-readback.json",
+      "bytes": 3802,
+      "sha256": "1cc9d644c5875fe23fdc33c371feb02ba4b74ac903310b6fe8022dfe206e987d",
+      "git_blob": "f885c475b33e206d6c70ce49d6fec2a73bd7cfa4"
+    }
+  ],
+  "native_evidence_scope": "Previous read-only verification of a real Android data-only archive: all 11 original GLBs equal, all 11 generated scene payloads changed after fresh import, archive entries equal the actual exporting cache; original validator failed with the old cache and passed with the actual exporting cache.",
+  "limitations": [
+    "This review does not execute a new full product APK build or the forthcoming GitLab job.",
+    "The real native archive experiment is a focused Android data export, not full-world, physical-device, visual, signing or release acceptance.",
+    "The full next pipeline must independently demonstrate that every configured product source file remains unchanged through its own import and export.",
+    "The new checks intentionally remain strict for .uid/.import mutations; no generated-source exception was added."
+  ],
+  "remote_mutations_performed": false,
+  "ref_changes_performed": false,
+  "jobs_started": false,
+  "full_product_apk_accepted": false,
+  "physical_device_accepted": false,
+  "release_approved": false
+}

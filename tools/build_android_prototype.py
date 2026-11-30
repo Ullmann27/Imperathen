@@ -409,12 +409,15 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
             # Preserve the unchanged production method signature for legacy
             # motion-quality and signer-promotion regression fixtures.
             configure_copy(project, toolchain, args.renderer)
+        export_source_sha256 = source_fingerprint(project)
         write_isolated_settings(temporary, toolchain, environment)
         apk = temporary / "IMPERATHEN.apk"
         run([toolchain["godot"], "--headless", "--path", str(project), "--editor", "--import"],
             environment, "Projekt und Assets importieren", timeout=args.timeout)
         run([toolchain["godot"], "--headless", "--path", str(project), "--export-debug", PRESET, str(apk)],
             environment, f"Android-{args.abi}-APK exportieren", timeout=args.timeout)
+        if source_fingerprint(project) != export_source_sha256:
+            raise BuildError("The configured export source changed during Godot import or export.")
         if not apk.is_file() or apk.stat().st_size == 0:
             raise BuildError("Godot hat keine nichtleere APK erzeugt.")
         verification = temporary / "validation.json"
@@ -426,8 +429,10 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
                                          dir=output.parent, delete=False) as diagnostic:
             validation_log = Path(diagnostic.name)
         try:
+            # Fresh Godot imports can serialize different compiled bytes from
+            # identical originals. Bind the APK to the exact exporting cache.
             run([sys.executable, toolchain["validator"], "--apk", str(apk),
-                 "--sdk-root", toolchain["sdk_root"], "--source-root", toolchain["project"], "--expected-package", package_id,
+                 "--sdk-root", toolchain["sdk_root"], "--source-root", str(project), "--expected-package", package_id,
                  "--expected-abi", args.abi, "--report", str(verification),
                  "--aapt", str(build_tools / "aapt"), "--apksigner", str(build_tools / "apksigner"),
                  "--zipalign", str(build_tools / "zipalign"), *dialogue_arguments],
@@ -482,6 +487,8 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
                                           or file_sha256(authored_input) != authored_sha256):
             raise BuildError("The exact runtime dialogue export changed during APK export.")
         verify_build_source(toolchain, proof, environment, args.renderer)
+        if source_fingerprint(project) != export_source_sha256:
+            raise BuildError("The configured export source changed before APK promotion.")
         atomic_copy(apk, output)
         atomic_copy(verification, output.with_suffix(".validation.json"))
         sha_file = temporary / "artifact.sha256"

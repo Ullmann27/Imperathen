@@ -1,0 +1,105 @@
+{
+  "schema": "imperathen.r4-export-source-fix/v1",
+  "observed_at_utc": "2026-11-30T12:39:11.619587+00:00",
+  "canonical_base_commit": "43369f34f3e4c8b9df267759aca92c94a2b4fffd",
+  "canonical_base_tree": "b322c085102630dda34cf4e713e44d61308cae1e",
+  "local_base_note": "The local verification commit has separate metadata but exactly the canonical base tree. The published fix is parented directly to canonical 43369f34.",
+  "cause": "The Android builder reimports an isolated project without its .godot cache but previously validated exported compiled R4 bytes against the earlier source-project cache. Equal source fingerprints and project settings produced different .scn bytes for all eleven actual GLBs.",
+  "fix": "Bind the configured export-copy fingerprint before the engine and require it unchanged before validation and promotion; supply that exact exporting project to the unchanged validator. Original source, gate, signature, diagnostic and previous-output protections remain.",
+  "source_sha256": {
+    "tools/build_android_prototype.py": "2400c813a33f1bf3c3c106b5b0bd1809b2474147c1fbb50b208a5482f2459e38",
+    "tests/android_validation_diagnostics_test.py": "c362e1c53a03d676c3d417232fbb7073e8a744b453d93849fe1096ef9b081d61",
+    "tools/validate_android_apk.py": "0f31a2b2eaab25169cf8bb8af019cf0da33871034fb036d188f74ac853f019af"
+  },
+  "tests_executed": 348,
+  "native_manifest_cases": 9,
+  "skipped_tests": 0,
+  "actual_export_negative_cases": 6,
+  "actual_export_archive_sha256": "0c8433b19a3d1315030e01c4b99a3d4c6bc57d79321bdf965505d3c0d4e8077c",
+  "equal_settings_source_files": 338,
+  "equal_settings_source_fingerprint": "2cd408549a0274139b3b44ec89baaa768274442d73fa7adec34f92fac06a26c9",
+  "independent_review": "independent-review.json",
+  "files": [
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/actual-compiled-manifest-controls.json",
+      "bytes": 92111,
+      "sha256": "9c1bff460f88a1855cbdbe339d6745807a45b2952cbdf3edb3b64d0f8f0f774d"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/android-regressions-final.json",
+      "bytes": 64259,
+      "sha256": "51b8049af8b74aa3dfbcc23ffdb97cecebcfda8c5e9564dae85ecdb4e7c75843"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/independent-review.json",
+      "bytes": 4442,
+      "sha256": "1ba72b99495de570b7cbe2208baac4c41da483db50b94e52450a8f8d5b06b1b4"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/initial-focused-regressions.json",
+      "bytes": 6188,
+      "sha256": "d4746af3325c3409ae3d4e00a1a0180ed9d333dda94e1cd4a4eb36198cb99848"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/native-export/final/actual-export-negative-controls.json",
+      "bytes": 42400,
+      "sha256": "2020c1e010cb12fe72ecae77b14ab47dd3e240a3c5564da6eb159a82bc839cde"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/native-export/final/equal-settings-android-export.json",
+      "bytes": 59998,
+      "sha256": "5865d2c8834af9054911cceb3cd72bdb3fc01407443f457244daddcd1dc13f64"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/native-export/final/equal-settings-export-proof.json",
+      "bytes": 30207,
+      "sha256": "4620d6994c7ed814e3dc90647bada4e7a8fead7b981c26afdc9b07cee60fea5a"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/native-export/final/equal-settings-import.json",
+      "bytes": 60467,
+      "sha256": "0262604b873f61f1968e06403cfe1376a1780476c353f100cfd43bdbe455a22a"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/native-export/final/equal-settings-source-inventory.json",
+      "bytes": 101028,
+      "sha256": "8a5d0b28ee1dc0eab3dbed58aee846b1804349a12de4e1151bf572ac685599e6"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/native-export/final/independent-export-byte-readback.json",
+      "bytes": 3802,
+      "sha256": "1cc9d644c5875fe23fdc33c371feb02ba4b74ac903310b6fe8022dfe206e987d"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/native-export/initial/android-data-export.json",
+      "bytes": 59983,
+      "sha256": "f603dafec08d077b4fc2e3ad52f12e36fecb4d1aa8df786d17a5d98c55f76712"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/native-export/initial/context.json",
+      "bytes": 8225,
+      "sha256": "26b8f06b21610d3557e2249666d53c0fd2aa4341576eea7de84ac9ca6a9a7734"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/native-export/initial/exported-payload-first-comparison.json",
+      "bytes": 15529,
+      "sha256": "fa980fe4d40dd8a31a0fea9f9f0b01fab52e5f8e9f1f2dc4c925dc9f6618f55f"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/native-export/initial/fresh-import-comparison.json",
+      "bytes": 10083,
+      "sha256": "b859d09f43919275e19ad63e26770b6e68062a3ee3af38d42d5a314d5d933f92"
+    },
+    {
+      "path": "docs/44_integration/evidence/r4_export_source_20261130/native-export/initial/fresh-import.json",
+      "bytes": 60460,
+      "sha256": "d26faa1c19414d1a4cba90e531e01bc2bd771df38fbc45df9f3a5704cf49db7e"
+    }
+  ],
+  "runtime_interfaces_changed": false,
+  "architecture_index_changed": false,
+  "full_source_ci_accepted": false,
+  "game_accepted": false,
+  "apk_built": false,
+  "release_approved": false
+}

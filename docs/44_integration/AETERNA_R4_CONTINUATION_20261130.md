@@ -119,12 +119,13 @@ erfolgreiche Gruppen mit ihren tatsächlichen Logs. Ein alter 20-Gruppen-Bericht
 oder ein PASS-Marker neben einem nativen Fehler reicht nicht aus. Die vorhandenen
 CharacterCore-, Bewegungs-, Dialog-, Signatur- und Ressourcengates bleiben erhalten.
 
-Der neue Versionsstand ist `0.8.0-cloud-20261130.2`, Code `2026113002`.
+Der nachfolgend geplante Versionsstand ist `0.8.0-cloud-20261130.3`, Code `2026113003`.
+Der vorherige, gezielt abgebrochene Versuch trug `.2` / `2026113002`.
 Ein ausdrücklich angeforderter Prüfbau verwendet weiterhin ausschließlich
 `at.heinz.imperathen.qa`. Die reguläre App und ihre Signatur werden nicht ersetzt.
 Die Original-Releasepipeline und ihre Grenzen werden nicht abgeschwächt.
 
-Die abschließende gemeinsame Python-Prüfung umfasst 345 Androidfälle und 117
+Die gemeinsame Python-Prüfung der Revision `43369f34` umfasste 345 Androidfälle und 117
 Probe-/Controller-/Cloud-/GitLab-Fälle: **462 bestanden, keine übersprungenen Fälle**.
 Darin wurden alle neun AAPT2-/apkanalyzer-Manifestfälle tatsächlich unter dem
 gepinnten JDK ausgeführt. Die 18 erfassten Quellfingerprints sowie sämtliche
@@ -132,6 +133,67 @@ Werkzeugbytes und ihre Receipt-Hashes blieben während des Laufs unverändert.
 Die 14 Architekturtests und die Aktualitätsprüfung des 280-Skripte-Inventars sind
 ebenfalls bestanden. Diese Werkzeug-/Vertragsprüfungen sind keine APK- oder
 Geräteabnahme. [Endgültiger Python-/Werkzeugnachweis](evidence/r4_combined_20261130/python-sdk-final-closure.json).
+
+## Nachfolgende unabhängige Ausführung und belegter Exportfehler
+
+Die gemeinsame GitHub-Revision `43369f34f3e4c8b9df267759aca92c94a2b4fffd`
+mit Tree `b322c085102630dda34cf4e713e44d61308cae1e` wurde anschließend vom
+GitLab-Steuercommit `bccf254ffe092d5293c7d36fb3f095894e067977` frisch ausgecheckt.
+Alle sechs ergänzten Controllerdateien wurden vollständig zwischen beiden
+Plattformen zurückgelesen. Das bestätigt diese Controllerinhalte, keine identische
+Git-Commit-Provenienz des gesamten Repositorys.
+
+Der ergänzende [native R4-Job 18487055142](https://gitlab.com/Ullmann27/Imperathen/-/jobs/18487055142)
+bestand am 30. November 2026 um 12:17:41 UTC. Er führte den frischen Originalimport,
+Baker, R4-Laufzeittest und Live-Blasebalg-Test aus. Die native Prüfarchiv-Metadaten
+und der PASS-Trace wurden gelesen; das private Archiv selbst wurde nicht heruntergeladen.
+
+Der gleichzeitig gestartete [QA-Job 18487055139](https://gitlab.com/Ullmann27/Imperathen/-/jobs/18487055139)
+wurde bewusst abgebrochen. Ein zusätzlicher tatsächlicher Android-Datenexport
+reproduzierte vor seinem Abschluss einen Fehler im APK-Herkunftsvergleich:
+Bei identischen Rohquellen, `project.godot`, Exportpreset und Quellfingerprint
+erzeugte ein frischer Import andere kompilierte Szenenbytes. Die bestehende
+R4-Prüfung lehnte den echten Export beim Vergleich gegen den Cache der ursprünglichen
+Arbeitskopie ab; gegen die tatsächlich exportierte Kopie bestand dieselbe Prüfung.
+Der Export war ein Datenarchiv, keine Android-APK und keine Geräteabnahme.
+
+Die Pipeline wurde deshalb am 30. November 2026 um 12:20 UTC gezielt gestoppt.
+Die SIGTERM-Meldung des laufenden Retarget-Prozesses ist Folge dieses externen
+Abbruchs. Sie ist kein nachgewiesener neuer Bewegungsfehler. Der zuvor bestandene
+native Job bleibt erhalten. Die [vollständige externe Beobachtung](evidence/r4_export_source_20261130/preceding-independent-ci.json)
+bindet die exakten Job- und Controllerzustände, gelesenen Tracezeilen und Grenzen.
+
+### Konkrete Korrektur und erneute Android-Prüfung
+
+Der Builder übergibt dem unveränderten Paketvalidator jetzt die tatsächliche
+Exportkopie als `--source-root`. Die Kopie wird zuerst gegen die genehmigte
+Originalquelle geprüft und dann für das zugelassene QA-Paket konfiguriert. Ihr
+bestehender vollständiger Quellfingerprint wird nach dieser Konfiguration erfasst,
+nach dem nativen Import/Export erneut geprüft und unmittelbar vor Übernahme der
+APK noch einmal verglichen. `.uid` und `.import` bleiben dabei erfasst; keine
+bestehende Ausnahme wurde erweitert. Originalquelle, Version, Signatur, Dialog-
+und Abnahmebelege werden weiterhin mit den bisherigen Gates geprüft.
+
+Die geänderten Builder-/Diagnostikfälle prüfen den tatsächlich übergebenen
+Import-, Export- und Validatorpfad. Vier veränderte Rohquelltypen müssen vor
+Validierung scheitern; eine weitere Änderung nach erfolgreicher synthetischer
+Validierung muss unmittelbar vor Übernahme scheitern. Eine vorhandene APK samt
+Belegen bleibt in sämtlichen Fehlerfällen unverändert.
+
+Die nachfolgende [Android-Prüfung](evidence/r4_export_source_20261130/android-regressions-final.json)
+bestand **348 Fälle, keine übersprungenen Fälle**, darunter alle neun tatsächlichen
+SDK-Manifestfälle. Ein zusätzlicher [nativer Exportnachweis](evidence/r4_export_source_20261130/native-export/final/equal-settings-export-proof.json)
+und seine [sechs Kontrollen](evidence/r4_export_source_20261130/native-export/final/actual-export-negative-controls.json)
+verwenden tatsächlich von Godot exportierte Daten. Die vier absichtlich beschädigten
+Varianten werden abgewiesen; unveränderte und anschließend wiederhergestellte
+Exportbytes bestehen. Der produktive Ressourcenvalidator ist unverändert.
+
+Die 338 vom vorhandenen Fingerprint erfassten Dateien des gleich konfigurierten
+nativen Prüfstands blieben über Import und Datenexport vollständig unverändert.
+Das bestätigt den begrenzten Prüfstand; der folgende vollständige QA-Bau muss
+dieselben Grenzen am gesamten Produkt selbst erfüllen. Der [unabhängige Review](evidence/r4_export_source_20261130/independent-review.json)
+bindet die beiden finalen Quelldateien und trennt statische Prüfung, synthetische
+Steuerflussfälle und tatsächliche native Exportbytes ausdrücklich.
 
 ## Getrennte Reviewperspektiven und Freigabegrenzen
 

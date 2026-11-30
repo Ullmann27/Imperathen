@@ -1,0 +1,128 @@
+{
+  "source_commit": "43369f34f3e4c8b9df267759aca92c94a2b4fffd",
+  "source_tree": "b322c085102630dda34cf4e713e44d61308cae1e",
+  "original_fixture": "/tmp/imperathen-live-native-final-20261130/fixture/prototype",
+  "isolated_export_project": "/workspace/scratch/50b99d04bd22/imperathen-r4-export-proof-20261130/isolated-export-project",
+  "engine": "/tmp/imperathen-engine-resume/engine/godot",
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "builder_sha256": "6ccea97c467ba6be5e5495ce081cde18b5d8ad44e228e301c64c8e4825a437eb",
+  "validator_sha256": "0f31a2b2eaab25169cf8bb8af019cf0da33871034fb036d188f74ac853f019af",
+  "export_presets_sha256": "36927f72d03eac02f290ba67a7fb4788b35359e89942c7c763c7a576a28d9cb4",
+  "original_imports": [
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb",
+      "source_sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d",
+      "source_bytes": 597600,
+      "metadata_sha256": "6e3be47503f3f2625af38c805b7e731b407e7a521aab5dacf003002c32ecd4cf",
+      "compiled_path": ".godot/imported/fabrica01_cold_chisel.glb-8618729cb1a4d452b73c6bac63d43d2d.scn",
+      "compiled_bytes": 4638,
+      "compiled_sha256": "1ddcc438a0b4f9c935ea55e8bc5b34e95f207b1420040c0a2d3f167ce9ea9e15",
+      "stamp_sha256": "24ac74c45ddbc032beedaa5dfb429459781c9b644765befba261563d92b35f86"
+    },
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb",
+      "source_sha256": "988a9ae3db7719b6fa4405f0d9cfbbbabf25949e4a026e5a02874626781c83e8",
+      "source_bytes": 3604628,
+      "metadata_sha256": "8a142de3733bf876c1ff9169153d3fa03a2b473fdeb7c609797bb056ecf0abf3",
+      "compiled_path": ".godot/imported/fabrica01_cross_peen_hammer.glb-4e63a1455e17c25a2d52816a37258b7d.scn",
+      "compiled_bytes": 6105,
+      "compiled_sha256": "6351126bf32d4a9aac97c638f611c7ae28e4e88e02148573c1b8e965792f222e",
+      "stamp_sha256": "6176df6e5f577872c546b4562ce8556b29d3bb3d6304bed8ea06668fc0cab1d1"
+    },
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb",
+      "source_sha256": "8504bcfe37d919e3370d5857de9d2de8a90c85a0e819eb84459db8b0da12aac5",
+      "source_bytes": 4957848,
+      "metadata_sha256": "e2d65f8a4a84e5e83194bd76d0b166037de350371e877ade2d8fcf8aa297816c",
+      "compiled_path": ".godot/imported/fabrica01_double_bellows.glb-635b700b968a896e48e711a56a770379.scn",
+      "compiled_bytes": 28430,
+      "compiled_sha256": "4d9d5f59173c8d82c15f554d8663b9795a34273ba8d26b8a204dbe589907ec6e",
+      "stamp_sha256": "b29020d39e71ec6f34dfe1edbd56a28af8051a1e6341fd6c185c991bd91311c6"
+    },
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb",
+      "source_sha256": "595712cf6e77aca474c69cf2255ed0ce24e42b83da44a0dcd518a9cafb1a71b4",
+      "source_bytes": 3604608,
+      "metadata_sha256": "1c1abfbc91b24f828b2b4ae55e781eb91c7ff4728550ecb1ead1498e1dc2358b",
+      "compiled_path": ".godot/imported/fabrica01_hearth_poker.glb-d702f351a1beaaba34cfa33318f62069.scn",
+      "compiled_bytes": 6073,
+      "compiled_sha256": "d5275e26f38f88122177267a56660e769d9a2f2bddcdad28180222f47fd21f90",
+      "stamp_sha256": "5dce21a6fcb29700a659aed245319c5c3fd0d7e0cd86baea6fd8a4953138d61a"
+    },
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb",
+      "source_sha256": "5ffca361ac445364cc6b49454ae90f9cbb4a376cde0f5bf1e2cb08df9fc286ea",
+      "source_bytes": 3682556,
+      "metadata_sha256": "db256d986c78fbebbdf13c380ea07e2ed9babb728df2360d6072cbcf120b7ac3",
+      "compiled_path": ".godot/imported/fabrica01_iron_file.glb-86a74f1f1b26508cf2b51f886a98be40.scn",
+      "compiled_bytes": 23861,
+      "compiled_sha256": "a1c79c33f7c2e536922603662d3c8676977366d2bf842f22c1e9f20aa7ecb4e1",
+      "stamp_sha256": "faf1c92e279b5a07831b0f649bb7bd58decf0bb3e25e823c2053143e8a043057"
+    },
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb",
+      "source_sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45",
+      "source_bytes": 624240,
+      "metadata_sha256": "ca2794a742956ed5e6e9cea82c3fe67a7cfbdf8ba7c015a68e9df7c07162668d",
+      "compiled_path": ".godot/imported/fabrica01_long_tongs.glb-49f11de5ff93f35be3a2f018d865ca00.scn",
+      "compiled_bytes": 12607,
+      "compiled_sha256": "f278eb12a01b6af07c8cf2bc1ffc723a160df2723a195e52fa1e73c0945cefd0",
+      "stamp_sha256": "197b07ea084e3066cf5361b96b1279a44229477464a5e2b019cb158ec6791b45"
+    },
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb",
+      "source_sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0",
+      "source_bytes": 597600,
+      "metadata_sha256": "5a0936acd3da958fab826ca71840d3ee2491b84d9ed86e496d54adc78cba5df0",
+      "compiled_path": ".godot/imported/fabrica01_round_punch.glb-dc38d95170ba17f733b823a005eeaccc.scn",
+      "compiled_bytes": 4645,
+      "compiled_sha256": "e708e6c21b50c28e21d1a209729598bc9f5ed407beb01ccc659c912e89f65ea7",
+      "stamp_sha256": "17dbe0216c56a748ec1f9bef64e4bbacb367cd4229b6f422d4b7ba8abad6f378"
+    },
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb",
+      "source_sha256": "007604d07496f13669fbc60a0632f9cb6c7df6ed8592b3dec2e621e45d61fa08",
+      "source_bytes": 3013188,
+      "metadata_sha256": "39ae6d6a323191ad3adc90ca8edb4a70e78b05fcb702826ae275cf3f4cf80d60",
+      "compiled_path": ".godot/imported/fabrica01_wooden_mallet.glb-a09ac47f07868e8e0e2eca8bb97b7d27.scn",
+      "compiled_bytes": 4829,
+      "compiled_sha256": "995e23dbf3f67097968a3ff789443ca82084221d3814187c4487961031cb8d2c",
+      "stamp_sha256": "a4460cb86dd7ecbcc2f612768bac5edae1cbde3f514cd1341432bad21b108670"
+    },
+    {
+      "source": "assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb",
+      "source_sha256": "6878391d5ad998194fdaace5718ca1409ce4a73c279c5af0af9d3314144cd099",
+      "source_bytes": 3596064,
+      "metadata_sha256": "e5b7cfd770ecb0d32cb8666c855c0c32c3e14f61f3a8beecc4b9ea81be539184",
+      "compiled_path": ".godot/imported/fabrica01_work_knife.glb-5035a5081136e61bbd2435ac97f46a30.scn",
+      "compiled_bytes": 4208,
+      "compiled_sha256": "5218060ff08b21ce15715ba2c37d716213f665941147088a00f42bdbc7f8170a",
+      "stamp_sha256": "e428c14419c3bc95215115c5bc74f2bacf11c1026b3baee3c8adb05b052bcf3b"
+    },
+    {
+      "source": "assets/architecture/workplaces/valdora_fabrica_01.glb",
+      "source_sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31",
+      "source_bytes": 26173932,
+      "metadata_sha256": "e004c26bac682c12b70544fa52ceea3411e4ab6df354b726a775e457ed6431ae",
+      "compiled_path": ".godot/imported/valdora_fabrica_01.glb-b3ad34239b6de5d9b2bb2f675ee99217.scn",
+      "compiled_bytes": 2238660,
+      "compiled_sha256": "06850227b0639b2480ac05a6ce15c2ee826d08ec673244bcbd53cfc31faba965",
+      "stamp_sha256": "3e08349ba22efd99eb7d6fef352affd5a0e78415c5eceaa2b2b7c8cf4149ce66"
+    },
+    {
+      "source": "assets/architecture/workplaces/valdora_taberna_01.glb",
+      "source_sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "source_bytes": 27904796,
+      "metadata_sha256": "b51092540c33a69e605b0110c562b195a0e81c7b7a4972da0998c1f04addc1a4",
+      "compiled_path": ".godot/imported/valdora_taberna_01.glb-1b57d0ab5eaa285b169bc014f23f66d3.scn",
+      "compiled_bytes": 1980724,
+      "compiled_sha256": "0260dbd70724f19df42a4ab4dedb630fec0dbe02f6bda1ee9f80fd6cfb6b1dc3",
+      "stamp_sha256": "c2c0608f0095d8e4a977e73b71ee975857e0fbb4e3b1db25378a074bd77c11bf"
+    }
+  ],
+  "scope": "actual eleven-GLB Godot Android data-only export; no game APK",
+  "project_configuration": "config_version=5\n\n[application]\nconfig/name=\"IMPERATHEN supplemental Fabrica R4 native probe\"\n\n[physics]\ncommon/physics_ticks_per_second=60\n\n[rendering]\ntextures/vram_compression/import_etc2_astc=true\nrenderer/rendering_method=\"gl_compatibility\"\nrenderer/rendering_method.mobile=\"gl_compatibility\"\n",
+  "game_accepted": false,
+  "apk_built": false,
+  "release_approved": false
+}
