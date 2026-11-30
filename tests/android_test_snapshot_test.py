@@ -44,7 +44,7 @@ class TestSnapshotEvidence(unittest.TestCase):
             with mock.patch.object(gate,"source_commit",return_value="c"*40), mock.patch.object(gate,"source_fingerprint",return_value="b"*64):
                 with self.assertRaisesRegex(ValueError,"stale"):
                     gate.require_test_snapshot(root,d)
-    def test_original_twenty_groups_cannot_omit_r4_runtime_checks(self):
+    def test_required_snapshot_cannot_omit_r4_runtime_checks(self):
         with tempfile.TemporaryDirectory() as work:
             root=Path(work);d=self.make_evidence(root)
             path=d/"validation_report.json"
@@ -52,11 +52,32 @@ class TestSnapshotEvidence(unittest.TestCase):
             omitted={"fabrica_r4_runtime","authored_workplace_bellows"}
             report["checks"]=[row for row in report["checks"] if row["check"] not in omitted]
             report["selected_checks"]=[name for name in report["selected_checks"] if name not in omitted]
-            self.assertEqual(len(report["checks"]),20)
+            self.assertEqual(len(report["checks"]),24)
             path.write_text(json.dumps(report))
             with mock.patch.object(gate,"source_commit",return_value="a"*40), mock.patch.object(gate,"source_fingerprint",return_value="b"*64):
                 with self.assertRaisesRegex(ValueError,"Incomplete or unexpected"):
                     gate.require_test_snapshot(root,d)
+    def test_missing_camera_group_blocks_snapshot_export(self):
+        for name in ("opening_director","opening_well_camera","camera_collision","camera_shoulder_framing"):
+            with self.subTest(check=name), tempfile.TemporaryDirectory() as work:
+                self.assertIn(name,gate.REQUIRED_CHECKS)
+                root=Path(work);d=self.make_evidence(root)
+                path=d/"validation_report.json"
+                report=json.loads(path.read_text())
+                report["checks"]=[row for row in report["checks"] if row["check"]!=name]
+                report["selected_checks"].remove(name)
+                path.write_text(json.dumps(report))
+                with mock.patch.object(gate,"source_commit",return_value="a"*40), mock.patch.object(gate,"source_fingerprint",return_value="b"*64):
+                    with self.assertRaisesRegex(ValueError,"Incomplete or unexpected"):
+                        gate.require_test_snapshot(root,d)
+    def test_native_camera_error_cannot_be_masked_by_pass_marker(self):
+        for name in ("opening_director","opening_well_camera","camera_collision","camera_shoulder_framing"):
+            with self.subTest(check=name), tempfile.TemporaryDirectory() as work:
+                root=Path(work);d=self.make_evidence(root)
+                (d/(name+".log")).write_text(gate.REQUIRED_CHECKS[name]+"\nSCRIPT ERROR: native assertion failed\n")
+                with mock.patch.object(gate,"source_commit",return_value="a"*40), mock.patch.object(gate,"source_fingerprint",return_value="b"*64):
+                    with self.assertRaisesRegex(ValueError,"Invalid functional log"):
+                        gate.require_test_snapshot(root,d)
     def test_native_r4_error_cannot_be_masked_by_pass_marker(self):
         for name in ("fabrica_r4_runtime","authored_workplace_bellows"):
             with self.subTest(check=name), tempfile.TemporaryDirectory() as work:

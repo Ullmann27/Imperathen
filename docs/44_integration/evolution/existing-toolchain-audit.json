@@ -1,0 +1,33 @@
+{
+  "schema": "imperathen.existing-toolchain-audit/v1",
+  "tool_root": "/home/agent/imperathen-android-toolchain",
+  "legacy_path_resolves_to_new_root": true,
+  "lock_matches": true,
+  "complete": false,
+  "components": {
+    "engine": {
+      "pin_matches": true,
+      "files_checked": 1,
+      "bytes_checked": 146414384,
+      "failures": [],
+      "verified": true
+    },
+    "jdk": {
+      "pin_matches": true,
+      "files_checked": 454,
+      "bytes_checked": 334282535,
+      "failures": [],
+      "verified": true
+    },
+    "templates": {
+      "pin_matches": true,
+      "files_checked": 3,
+      "bytes_checked": 232064071,
+      "failures": [],
+      "verified": true
+    }
+  },
+  "apk_build_started": false,
+  "sdk_present": false,
+  "sdk_blocker": "write_stdin failed: Unified exec process failed: network approval was cancelled before a decision was returned"
+}

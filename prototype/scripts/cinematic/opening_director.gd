@@ -253,7 +253,7 @@ func _apply_sample(normalized_time: float) -> void:
 	var eased := t * t * (3.0 - 2.0 * t)
 	# Hand framing must observe this exact beat pose, rather than the
 	# previous sample's wrist transform. Other shots retain their order.
-	if shot_id == "duo_hands":
+	if shot_id in ["duo_hands", "well"]:
 		_sample_speaker_pose()
 	var start: Vector3
 	var end: Vector3
@@ -327,10 +327,17 @@ func _apply_sample(normalized_time: float) -> void:
 			fov_end = 49.0
 		"well":
 			var anchor := _anchor("companion")
+			var figure := _well_figure()
 			start = anchor + Vector3(3.4, 1.85, -3.4)
 			end = anchor + Vector3(2.5, 1.55, -2.9)
 			target_start = anchor + Vector3(-0.5, 0.86, 0.0)
 			target_end = anchor + Vector3(-0.25, 0.90, 0.0)
+			if is_instance_valid(figure):
+				# The well speaker uses the same live rig contract as dialogue.
+				# Preserve the authored travel; frame the actual child's eye line.
+				var face := _face_anchor(figure, figure.global_position + Vector3.UP * 0.42)
+				target_start = face - Vector3.UP * 0.25
+				target_end = face - Vector3.UP * 0.18
 			fov_start = 49.0
 			fov_end = 45.0
 		"plot":
@@ -401,7 +408,7 @@ func _apply_sample(normalized_time: float) -> void:
 		var handle_b := ground + Vector3(-3.0, 1.9, 3.3)
 		camera.global_position = start.bezier_interpolate(handle_a, handle_b, end, eased)
 	var target := target_start.lerp(target_end, eased)
-	if shot_id in ["mission_dialogue","mission_reaction"] or shot_id in I01_SHOTS or shot_id in DUO_SHOTS:
+	if shot_id in ["mission_dialogue","mission_reaction","well"] or shot_id in I01_SHOTS or shot_id in DUO_SHOTS:
 		# First protect the authored placement against scenery. Close shots
 		# additionally need actor clearance: the scenery mask does not include
 		# the live dialogue cast and the old point ray could place a lens inside
@@ -416,15 +423,17 @@ func _apply_sample(normalized_time: float) -> void:
 			var shortened := hit-direction*0.16
 			if shortened.distance_to(target)>0.26:
 				camera.global_position = shortened
-		if shot_id in ["mission_dialogue","mission_reaction","duo_close","duo_react","duo_hands","i01_close_speaker","i01_react_julia","i01_react_boy"]:
+		if shot_id in ["mission_dialogue","mission_reaction","duo_close","duo_react","duo_hands","i01_close_speaker","i01_react_julia","i01_react_boy","well"]:
 			var subject_id := mission_actor_id
-			if shot_id in ["mission_reaction","duo_react","i01_react_boy"]:
+			if shot_id == "well":
+				subject_id = "marcus"
+			elif shot_id in ["mission_reaction","duo_react","i01_react_boy"]:
 				subject_id = "player"
 			elif shot_id == "i01_react_julia":
 				subject_id = "julia"
 			elif shot_id == "i01_close_speaker" and subject_id not in ["julia","silvanus"]:
 				subject_id = "silvanus"
-			var subject := _mission_figure(subject_id)
+			var subject := _well_figure() if shot_id == "well" else _mission_figure(subject_id)
 			var partner := _mission_figure("player" if subject_id != "player" else mission_actor_id)
 			if shot_id == "i01_react_boy" and mission_actor_id not in ["julia","silvanus"]:
 				partner = _mission_figure("silvanus")
@@ -479,6 +488,13 @@ func _apply_sample(normalized_time: float) -> void:
 				query.hit_from_inside = true
 				if not space.intersect_ray(query).is_empty():
 					continue
+				if shot_id == "well" and is_instance_valid(subject):
+					# A clear torso ray alone can leave a low canopy over the face.
+					var eyes := _face_anchor(subject, target)
+					var eye_query := PhysicsRayQueryParameters3D.create(eyes, candidate, 1)
+					eye_query.hit_from_inside = true
+					if not space.intersect_ray(eye_query).is_empty():
+						continue
 				clearance.transform = Transform3D(Basis.IDENTITY,candidate)
 				if not space.intersect_shape(clearance,1).is_empty():
 					continue
@@ -488,7 +504,7 @@ func _apply_sample(normalized_time: float) -> void:
 		camera.look_at(target, Vector3.UP)
 	camera.fov = lerpf(fov_start, fov_end, eased)
 	_apply_grade(1.0 - eased if shot_id == "player" else 1.0)
-	if shot_id != "duo_hands":
+	if shot_id not in ["duo_hands", "well"]:
 		_sample_speaker_pose()
 	if shot_id == "player" and t >= 1.0:
 		# Exact handoff, including any aspect-dependent camera basis. No jump.
@@ -688,6 +704,15 @@ func _mission_figure(actor_id: String) -> Node3D:
 	return null
 
 
+func _well_figure() -> Node3D:
+	var figure := _mission_figure("marcus")
+	# Legacy review worlds predate the public cast lookup. Never override an
+	# authoritative absence with an independently created or hidden stand-in.
+	if is_instance_valid(_world) and not _world.has_method("get_cinematic_figure"):
+		figure = _world.get_node_or_null("Marcus/Figure") as Node3D
+	return figure if is_instance_valid(figure) and figure.is_visible_in_tree() else null
+
+
 func _face_mission_pair(actor_id: String) -> void:
 	var npc := _mission_figure(actor_id)
 	var player := _mission_figure("player")
@@ -717,8 +742,10 @@ func prepare_cinematic_cast(next_shot: String, actor_id: String) -> void:
 		ids = ["player", "julia", "silvanus"]
 	elif next_shot in DUO_SHOTS or next_shot in ["mission_dialogue", "mission_reaction"]:
 		ids = ["player", actor_id]
+	elif next_shot == "well":
+		ids = ["marcus"]
 	for id: String in ids:
-		var figure := _mission_figure(id)
+		var figure := _well_figure() if next_shot == "well" else _mission_figure(id)
 		if is_instance_valid(figure) and figure.has_method("set_cinematic_detail") and not _cinematic_cast.has(figure):
 			figure.set_cinematic_detail(true)
 			_cinematic_cast.append(figure)
@@ -748,7 +775,7 @@ func _change_speaker(next_shot: String) -> void:
 		_face_mission_pair(pair_actor)
 		_speaker = line_figure
 		return
-	if next_shot == shot_id and _speaker_actor == mission_actor_id and (is_instance_valid(_speaker) or next_shot in ["mission_dialogue","mission_reaction"]):
+	if next_shot == shot_id and _speaker_actor == mission_actor_id and (is_instance_valid(_speaker) or next_shot in ["mission_dialogue","mission_reaction"]) and (next_shot != "well" or _speaker == _well_figure()):
 		return
 	_release_speaker()
 	_speaker_actor = mission_actor_id
@@ -771,7 +798,7 @@ func _change_speaker(next_shot: String) -> void:
 			if is_instance_valid(figure) and figure.has_method("sample_pose") and figure.has_method("reset_motion"):
 				_speaker = figure
 	elif next_shot == "well":
-		var figure := _world.get_node_or_null("Marcus/Figure") as Node3D
+		var figure := _well_figure()
 		if figure and figure.has_method("sample_pose") and figure.has_method("reset_motion"):
 			_speaker = figure
 

@@ -201,8 +201,13 @@ func _run() -> void:
 	await _walk("Krug -> Brunnen", to_well)
 	await _capture("04-brunnen")
 	await _interact("Wasser schöpfen")
-	for i in 410:
+	var water_elapsed := 0.0
+	while game.world.i01_props.jug_animating() and water_elapsed < 35.0:
 		await process_frame
+		water_elapsed += STEP
+	check(not game.world.i01_props.jug_animating(), "Die vollständige Brunneninteraktion endet innerhalb des Bewegungsbudgets")
+	check(str(game.world.i01_props.get_meta("well_approach_failure","" )).is_empty(), "Alle Bedienplätze wurden physisch erreicht")
+	_phase("Brunnen bedienen und Krug aufnehmen",water_elapsed,"interaction")
 	await _capture("04b-gefuellter-krug")
 	await _walk("Brunnen -> Tisch", from_well)
 	await _interact("Becher füllen")

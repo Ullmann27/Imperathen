@@ -1,0 +1,185 @@
+{
+  "schema": "imperathen.qa-key-metadata-search/v1",
+  "observed_date": "2026-11-30",
+  "scope": "Bounded project-name and known-project-folder metadata searches; no archive contents, secrets or passwords fetched",
+  "result": "No reusable QA private-key or encrypted-recovery source located in observed results",
+  "exhaustive_archive_content_audit": false,
+  "new_signing_key_generated": false,
+  "searches": [
+    {
+      "query_record": "qa-drive-search-0",
+      "status": "fulfilled",
+      "files": [
+        {
+          "name": "IMPERATHEN_rekonstruiert_20261129",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null
+        },
+        {
+          "name": "Imperathen – Meshy-Sicherung 2026-11-26",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null
+        },
+        {
+          "name": "Imperathen Projekt Rome",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null
+        }
+      ],
+      "next_page_token_present": false
+    },
+    {
+      "query_record": "qa-drive-search-1",
+      "status": "fulfilled",
+      "files": [],
+      "next_page_token_present": false
+    },
+    {
+      "query_record": "qa-drive-search-2",
+      "status": "fulfilled",
+      "files": [],
+      "next_page_token_present": false
+    },
+    {
+      "query_record": "qa-drive-folder-180v26OVUFF1A5PolK0b0Wzzahk4XB62x",
+      "status": "fulfilled",
+      "files": [],
+      "next_page_token_present": false
+    },
+    {
+      "query_record": "qa-drive-folder-1T7zP9lNEbm6Y9dA77zn4JJxLgEjCgmHb",
+      "status": "fulfilled",
+      "files": [
+        {
+          "name": "IMPERATHEN_rekonstruiert_20261129",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null
+        },
+        {
+          "name": "meshy_imperathen_bild_zu_3d_3von4.zip.teil059",
+          "mime_type": "text/plain",
+          "bytes": 3000000
+        },
+        {
+          "name": "meshy_imperathen_bild_zu_3d_4von4.zip.teil047",
+          "mime_type": "text/plain",
+          "bytes": 3000000
+        },
+        {
+          "name": "PRUEFSUMMEN_TEILE.sha256",
+          "mime_type": "text/plain",
+          "bytes": 49689
+        },
+        {
+          "name": "PRUEFSUMMEN_ZIPS.sha256",
+          "mime_type": "text/plain",
+          "bytes": 831
+        },
+        {
+          "name": "LIESMICH.md",
+          "mime_type": "text/markdown",
+          "bytes": 1982
+        }
+      ],
+      "next_page_token_present": false
+    },
+    {
+      "query_record": "qa-drive-folder-1WsSAYrhbCr0mHRM0R6JxAV5go26HzE2N",
+      "status": "fulfilled",
+      "files": [
+        {
+          "name": "AETERNA_Produktion_20261129",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null
+        },
+        {
+          "name": "Rendergalerie – 27.11.2026",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null
+        }
+      ],
+      "next_page_token_present": false
+    },
+    {
+      "query_record": "qa-drive-archive-0",
+      "status": "fulfilled",
+      "files": [
+        {
+          "name": "Fabrica01_Revision4_Blender_20261130",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null
+        },
+        {
+          "name": "IMPERATHEN_AETERNA_675736e33c4c.patch",
+          "mime_type": "text/plain",
+          "bytes": 8263568
+        },
+        {
+          "name": "Originale_unveraendert",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null
+        }
+      ],
+      "next_page_token_present": false
+    },
+    {
+      "query_record": "qa-drive-archive-1",
+      "status": "fulfilled",
+      "files": [],
+      "next_page_token_present": false
+    },
+    {
+      "query_record": "qa-drive-archive-2",
+      "status": "fulfilled",
+      "files": [
+        {
+          "name": "Imperathen – Meshy-Sicherung 2026-11-26",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null
+        }
+      ],
+      "next_page_token_present": false
+    },
+    {
+      "query_record": "qa-drive-nested-0",
+      "status": "fulfilled",
+      "files": [
+        {
+          "name": "IMPERATHEN_Blender_Production_9e707d4.patch",
+          "mime_type": "text/plain",
+          "bytes": 308547
+        }
+      ],
+      "next_page_token_present": false
+    },
+    {
+      "query_record": "qa-drive-nested-1",
+      "status": "fulfilled",
+      "files": [],
+      "next_page_token_present": false
+    },
+    {
+      "query_record": "qa-drive-final-0",
+      "status": "fulfilled",
+      "files": [],
+      "next_page_token_present": false
+    },
+    {
+      "query_record": "qa-drive-final-1",
+      "status": "fulfilled",
+      "files": [],
+      "next_page_token_present": false
+    }
+  ],
+  "known_names_searched": [
+    "qa-debug.jks",
+    "android-debug-keystore.cms",
+    "android_signing_recovery_public.crt",
+    "imperathen-debug.keystore",
+    "imperathen-debug.keystore.cms",
+    "android_signing_recovery_private.pem",
+    "imperathen-qa.jks"
+  ],
+  "repository_metadata_result": "Existing android_signing_recovery_public.crt; no private JKS/keystore/P12/PFX or encrypted CMS payload found in current tracked/source paths",
+  "github_artifact_collection_metadata": "Connector rejected collection endpoint as unsupported; no archive absence inferred from that error"
+}

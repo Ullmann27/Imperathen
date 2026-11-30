@@ -49,6 +49,8 @@ func _process(_delta: float) -> bool:
 		return true
 	_done = true
 	_bake_youth()
+	_bake_youth("civil")
+	_bake_youth("armoured")
 	_bake_legionary()
 	_bake_axe_fighter()
 	_bake_spearman()
@@ -138,34 +140,56 @@ func _body(actor: Node3D, model: Node3D, ground: float, mass: float, extra: Dict
 
 # --- kits ---------------------------------------------------------------
 
-func _bake_youth() -> void:
+func _bake_youth(outfit: String = "") -> void:
 	var p := _hero(12, false)
+	var kit_id := "youth_unarmed"
+	if not outfit.is_empty():
+		if not p.configure_meshy_youth(true, outfit) or p.youth_outfit != outfit:
+			printerr("The original youth outfit is required to measure its actual combat clips: " + outfit)
+			quit(2)
+			return
+		kit_id = "youth_" + outfit
 	var skeleton := Probe.skeleton_of(p.body)
 	var head_axis := skeleton.get_bone_global_rest(skeleton.find_bone("Head")).basis.inverse() * Vector3(0, 0, 1)
 	var strikes := {
 		"fist_l":Probe.skin_strike(p.body, "Hand_L", Vector3.ZERO, "HandGrip"),
 		"fist_r":Probe.skin_strike(p.body, "Hand_R", Vector3.ZERO, "HandGrip"),
+		"elbow_l":Probe.skin_joint_strike(p.body, "Forearm_L", "Hand_L"),
+		"elbow_r":Probe.skin_joint_strike(p.body, "Forearm_R", "Hand_R"),
 		"foot_r":Probe.skin_strike(p.body, "Foot_R", Vector3.ZERO),
 		"head":Probe.skin_strike(p.body, "Head", head_axis)}
-	_kits.youth_unarmed = _body(p, p.body, 0.9, 40.0, {"rig":"hero_quality (age 12, body scale 1.0)", "armor":"linen", "shield":"", "weapon":"fist",
-		"adult_scale":1.14})
+	_kits[kit_id] = _body(p, p.body, 0.9, 40.0, {"rig":p.active_model_path, "armor":"linen", "shield":"", "weapon":"fist",
+		"adult_scale":1.14 if outfit.is_empty() else 1.0})
 	for id: String in Combat.TECHNIQUES:
 		if Combat.is_armed(id):
 			continue
 		var key := "fist_l" if id.ends_with("left") else "fist_r"
 		if id.ends_with("kick"):
 			key = "foot_r"
+		elif id.begins_with("elbow"):
+			key = "elbow_l" if id.ends_with("left") else "elbow_r"
 		elif id == "headbutt":
 			key = "head"
 		var strike: Dictionary = strikes[key]
 		var duration := float(Combat.TECHNIQUES[id].duration)
-		var family := "fist" if key.begins_with("fist") else ("foot" if key == "foot_r" else "head")
-		_measure("youth_unarmed", id, duration, family, float(strike.radius), p, 0.9,
-			func(t: float): p.sample_combat(id, t / duration),
+		var family := "elbow" if key.begins_with("elbow") else ("fist" if key.begins_with("fist") else ("foot" if key == "foot_r" else "head"))
+		if not outfit.is_empty():
+			p.cancel_action()
+			p._motion.advance(0.3)
+			p.sample_pose("idle", 0.0)
+		_measure(kit_id, id, duration, family, float(strike.radius), p, 0.9,
+			func(t: float):
+				# Manual measurement must advance the same transition clock as
+				# production; otherwise imported attacks stay at blend weight 0.
+				p._motion.advance(0.0 if t == 0.0 else 1.0 / FPS)
+				p.sample_combat(id, t / duration),
 			func() -> Array:
 				var xf := Probe.bone_in(p, skeleton, strike.bone)
 				return [_actor_point(p, 0.9, xf, strike.base), _actor_point(p, 0.9, xf, strike.tip)],
 			Callable(), skeleton)
+	if not outfit.is_empty():
+		p.queue_free()
+		return
 	# Adult unarmed is the same pose on the 1.14 body; verify the scale claim.
 	var adult := _hero(18, false)
 	var askel := Probe.skeleton_of(adult.body)
@@ -334,7 +358,8 @@ func _measure(kit: String, id: String, duration: float, family: String, radius: 
 	var hands: Array[Vector3] = []
 	for f in n + 1:
 		sample.call(f / FPS)
-		hands.append(_actor_point(actor, ground, Probe.bone_in(actor, skeleton, "Hand_R" if family != "foot" and not id.ends_with("left") else ("Foot_R" if family == "foot" else "Hand_L")), Vector3.ZERO))
+		var driving_bone := "Foot_R" if family == "foot" else (("Forearm_" if family == "elbow" else "Hand_") + ("L" if id.ends_with("left") else "R"))
+		hands.append(_actor_point(actor, ground, Probe.bone_in(actor, skeleton, driving_bone), Vector3.ZERO))
 		var seg: Array = strike_fn.call()
 		bases.append(seg[0])
 		tips.append(seg[1])

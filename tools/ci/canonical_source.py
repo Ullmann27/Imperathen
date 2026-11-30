@@ -29,7 +29,7 @@ CANONICAL_REF = "refs/heads/integration/github-gitlab-quality-local-apk-20261130
 RELEASE_MODES = {"release-build": "build", "release-visual": "visual"}
 DIAGNOSTIC_DIRECTORIES = (
     "test-snapshot", "snapshot-core", "snapshot-motion", "city", "voice", "marcus",
-    "kick-rebake", "engine-checks", "mobile", "visual",
+    "kick-rebake", "engine-checks", "mobile", "visual", "signing-recovery",
 )
 DIAGNOSTIC_SUFFIXES = {".json", ".txt", ".log", ".tsv", ".png", ".webp", ".sha256"}
 
@@ -117,8 +117,14 @@ def run_control(command: list[str], root: Path, environment: dict, log: Path, ti
 
 
 def collect_diagnostics(root: Path, output: Path) -> dict:
-    """Retain actual small evidence files, never keys, arbitrary archives or raw APKs."""
+    """Retain diagnostics and the narrowly verified encrypted QA recovery bundle."""
     collected, omitted = [], []
+    recovery = None
+    encrypted_backup = None
+    if (root / "artifacts/signing-recovery").exists():
+        helper = CI._module("canonical_qa_recovery", root / "tools/ci/qa_signing_backup.py")
+        recovery = helper.validate(root)
+        encrypted_backup = root / "artifacts/signing-recovery/qa-keystore.cms"
     candidates = [root / "artifacts/source-commit.txt", root / "artifacts/release-gates.tsv"]
     for directory in DIAGNOSTIC_DIRECTORIES:
         parent = root / "artifacts" / directory
@@ -134,7 +140,7 @@ def collect_diagnostics(root: Path, output: Path) -> dict:
         relative = source.relative_to(root).as_posix()
         CI.require(source.is_file() and not source.is_symlink() and source.resolve().is_relative_to(root.resolve()),
                    "Diagnostic path escapes the actual product evidence")
-        if source.suffix.lower() not in DIAGNOSTIC_SUFFIXES:
+        if source.suffix.lower() not in DIAGNOSTIC_SUFFIXES and source != encrypted_backup:
             omitted.append({"path": relative, "reason": "not a diagnostic file type",
                             "bytes": source.stat().st_size})
             continue
@@ -146,7 +152,8 @@ def collect_diagnostics(root: Path, output: Path) -> dict:
         CI.require(CI.sha256(target) == digest, "Diagnostic copy differs")
         collected.append({"path": relative, "bytes": source.stat().st_size, "sha256": digest})
     value = {"files": collected, "omitted_files": omitted,
-             "scope": "diagnostic files only; not a complete asset or key archive"}
+             "scope": "diagnostics and verified encrypted QA recovery only; no plaintext keys or raw APKs",
+             "encrypted_qa_recovery": recovery}
     CI.LEGACY.write_json(output / "diagnostic-files.json", value)
     return value
 
@@ -351,7 +358,7 @@ def execute(mode: str, incoming: dict[str, str]) -> int:
         manifest["workflow"] = spec["path"]
         manifest["workflow_sha256"] = spec["sha256"]
         for pattern in ("cloud_workflow_test.py", "cloud_candidate_status_test.py", "canonical_source_test.py",
-                        "gitlab_candidate_package_test.py", "apk_registry_retention_test.py"):
+                        "gitlab_candidate_package_test.py", "apk_registry_retention_test.py", "qa_signing_backup_test.py"):
             CI.LEGACY.regular(root, "tests/" + pattern)
             log = output / "controls" / (pattern + ".log")
             run_control([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests",

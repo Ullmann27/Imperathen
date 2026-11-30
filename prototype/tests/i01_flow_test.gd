@@ -332,13 +332,13 @@ func _test_hud_and_props() -> void:
 	actor._reload((actor.detail + 1) % 4)
 	# The fixed fixture positions the capsule above the floor. Inspect the
 	# next stable hand pose after it lands and the replacement enters the rig.
-	await frames(120)
+	check(await _wait_water_phase(props,"raise_bucket"), "Physical approach reaches the windlass lift")
 	check(props.get_meta("well_visual_bound",false), "Real imported bucket and rope are bound")
 	await capture("well-rope-lift")
-	await frames(145)
+	check(await _wait_water_phase(props,"pour_into_jug"), "The actual bucket transfer reaches pouring")
 	await capture("well-bucket-pour")
-	await frames(160)
-	check(not props.jug_animating(),"Well lift and filling have completed")
+	check(await _wait_water_phase(props,""),"Well lift and filling have completed")
+	check(str(props.get_meta("well_approach_failure","" )).is_empty(), "The water action completed without a blocked approach")
 	check(is_instance_valid(carried_jug) and props.jug_node() == carried_jug
 		and carried_jug.get_parent() == props and props.full_jug_carried(),
 		"The filled jug survives a second model replacement and remains in two-hand carry")
@@ -368,6 +368,18 @@ func _test_hud_and_props() -> void:
 	check(not props.cinematic_pour_focus().is_finite(), "Finished pour releases the dynamic camera focus")
 	for owner: String in I01.CUPS:
 		check(props._water[owner].visible,"Filled water remains visible in "+owner)
+
+
+func _wait_water_phase(props: Node3D, phase: String) -> bool:
+	# Follow the production state instead of the old hardcoded 6.6 s movie.
+	# The budget includes real collision-driven movement between stations.
+	for frame in 2100:
+		if not props.jug_animating():
+			return phase.is_empty()
+		if not phase.is_empty() and str(props.get_meta("well_phase","")) == phase:
+			return true
+		await frames(1)
+	return false
 
 
 func _check_live_pour_focus(props, owner: String) -> void:

@@ -1,0 +1,44 @@
+{
+  "schema": "imperathen.workplace-materialization/v1",
+  "source_base": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+  "first_attempt": "Blocked before bake: eleven runtime originals absent; R4 committed parts were present",
+  "first_import": "Terminated SIGKILL (-9) while importing Taberna; no SCRIPT/Parse/ERROR lines; cause not conclusively measured",
+  "resumed_import": {
+    "exit_code": 0,
+    "script_parse_error_count": 0,
+    "log": "artifacts/evolution/assets/workplaces/import-before-retry.log"
+  },
+  "final_steps": {
+    "bake": {
+      "exit_code": 0,
+      "script_parse_error_count": 0,
+      "log": "artifacts/evolution/assets/workplaces/bake.log",
+      "log_sha256": "f267748e304c02c2b13866610c1a84662ef03e0f1feb4bbe45222ac5c4562010"
+    },
+    "verify": {
+      "exit_code": 0,
+      "script_parse_error_count": 0,
+      "log": "artifacts/evolution/assets/workplaces/verify.log",
+      "log_sha256": "57d3a50f4958df1bfdea2b05914e79d47bf1a92552cc4c69d2831f95301a27a1"
+    },
+    "import-after": {
+      "exit_code": 0,
+      "script_parse_error_count": 0,
+      "log": "artifacts/evolution/assets/workplaces/import-after.log",
+      "log_sha256": "93545d668c11a487754065ef5bba24315aeb601b7e2b837cc2581d992bcd0197"
+    },
+    "route-grid": {
+      "exit_code": 0,
+      "script_parse_error_count": 0,
+      "log": "artifacts/evolution/assets/workplaces/route-grid.log",
+      "log_sha256": "8a8713325a8c557b44efbb4f59c0ed2fa247bf2d4b46bc2351061af7932571a1"
+    }
+  },
+  "apk_built": false,
+  "visual_acceptance": false,
+  "android_device_test": false,
+  "runtime_scenes": [
+    "valdora_fabrica_01.tscn",
+    "valdora_taberna_01.tscn"
+  ]
+}

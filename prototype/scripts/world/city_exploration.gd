@@ -125,6 +125,7 @@ var _trade_button: Button
 var _bag_button: Button
 var market := CityMarketBridge.new()
 var _actions: HBoxContainer
+var _techniques: OptionButton
 var _tablet_dialog := AcceptDialog.new()
 
 func _ready() -> void:
@@ -144,6 +145,9 @@ func _ready() -> void:
 		_route_fires.name = "CityRouteFires"
 		add_child(_route_fires)
 		_route_fires.configure(RouteFires.city_candidates(), profile)
+	training.avatar_origin = figure.home
+	training.avatar_age = figure.age
+	training.avatar_childhood = campaign != null and campaign.data.get("village", {}).has("childhood")
 	add_child(training)
 	if campaign == null:
 		_build_ambient_people()
@@ -651,6 +655,14 @@ func _build_ui() -> void:
 	_actions.add_child(_button("Übungshieb",func(): perform_action("attack")))
 	_actions.add_child(_button("Deckung",func(): perform_action("block")))
 	_safe.add_child(_actions)
+	_techniques = OptionButton.new()
+	_techniques.name = "TrainingTechniques"
+	_techniques.custom_minimum_size = Vector2(328, 48)
+	_techniques.add_theme_font_size_override("font_size", 18)
+	_techniques.focus_mode = Control.FOCUS_NONE
+	_techniques.item_selected.connect(_select_training_technique)
+	_safe.add_child(_techniques)
+	_refresh_training_techniques()
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.06,0.08,0.08,0.96)
 	style.set_content_margin_all(22)
@@ -694,6 +706,39 @@ func _button(caption: String,callback: Callable) -> Button:
 	button.pressed.connect(callback)
 	return button
 
+
+func _refresh_training_techniques() -> void:
+	if not is_instance_valid(_techniques):
+		return
+	_techniques.clear()
+	var state: Dictionary = training.state()
+	for entry: Dictionary in state.get("techniques", []):
+		var id: String = str(entry.id)
+		if CombatActions.is_armed(id):
+			continue
+		var unlocked: bool = bool(entry.available)
+		var caption: String = str(entry.label)
+		if not unlocked:
+			caption += " · ab %d Treffern" % int(entry.practice)
+		var index: int = _techniques.item_count
+		_techniques.add_item(caption)
+		_techniques.set_item_metadata(index, id)
+		_techniques.set_item_disabled(index, not unlocked)
+		if id == training.selected_technique:
+			_techniques.select(index)
+	_techniques.disabled = not training.available
+
+
+func _select_training_technique(index: int) -> void:
+	if index < 0 or index >= _techniques.item_count:
+		return
+	var id: String = str(_techniques.get_item_metadata(index))
+	if training.select_technique(id):
+		_catalog_status = "%s · kontrolliert am Übungspfahl trainieren" % str(CombatActions.TECHNIQUES[id].label)
+		_update_status()
+	_refresh_training_techniques()
+
+
 func _layout_ui() -> void:
 	var safe := SafeArea.for_viewport(get_viewport())
 	_safe.position = safe.position+Vector2(12,12)
@@ -709,6 +754,8 @@ func _layout_ui() -> void:
 	_pad.size = Vector2(178,178)
 	_pad.position = Vector2(0,_safe.size.y-182)
 	_actions.position = Vector2(maxf(0,_safe.size.x-328),_safe.size.y-(250 if portrait else 82))
+	_techniques.position = _actions.position - Vector2(0, 56)
+	_techniques.size.x = minf(328.0, _safe.size.x)
 	_pause_panel.size = Vector2(minf(460,_safe.size.x),minf(430,_safe.size.y-16))
 	_pause_panel.position = (_safe.size-_pause_panel.size)*0.5
 
@@ -724,10 +771,12 @@ func _physics_process(delta: float) -> void:
 	var combat_state: Dictionary = training.state()
 	if bool(combat_event.get("practice",false)):
 		_catalog_status = "Kontrollierter Treffer am Übungspfahl: %d" % int(combat_state.get("practice_hits",0))
+		_refresh_training_techniques()
 		_update_status()
+	_techniques.disabled = not training.available or _action_left > 0.0
 	if not str(combat_state.get("technique","")).is_empty():
 		figure.sample_combat(str(combat_state.technique),float(combat_state.progress))
-	elif figure.clip == "jab_right":
+	elif figure.clip in figure.CharacterMotion.TECHNIQUES:
 		figure.cancel_action()
 	var axis := _touch_move
 	axis.x += float(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT))-float(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT))
@@ -1136,8 +1185,8 @@ func perform_action(action: String) -> void:
 	# CityTraining, not from a cosmetic button or frame-rate-based timer.
 	# Preserve measured velocity: the physics solver brakes over time.
 	if action == "attack":
-		figure.sample_combat("jab_right",0.0)
-		_action_left = float(CombatActions.TECHNIQUES["jab_right"].duration)
+		figure.sample_combat(training.selected_technique,0.0)
+		_action_left = float(CombatActions.TECHNIQUES[training.selected_technique].duration)
 	else:
 		figure.cue("block")
 		_action_left = float(training.state().get("guard_remaining",0.85))
@@ -1176,6 +1225,7 @@ func set_paused(value: bool) -> void:
 	_pad.visible = not paused
 	_look.visible = not paused
 	_actions.visible = not paused
+	_techniques.visible = not paused
 	_toolbar.visible = not paused
 	_trade_bar.visible = not paused
 	if paused:

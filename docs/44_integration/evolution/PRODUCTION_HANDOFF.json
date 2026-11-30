@@ -1,0 +1,80 @@
+{
+  "schema": "imperathen.evolution-production-handoff/v1",
+  "remote_mutations": false,
+  "apk_build_started": false,
+  "real_signing_key_generated": false,
+  "production_edits": [
+    {
+      "path": ".gitlab/ci/canonical-source.yml",
+      "bytes": 3192,
+      "sha256": "aa3281c35db03e015087a604a2bc8da6428dead56c4ed5800f5a7f1982e25ea5"
+    },
+    {
+      "path": "tools/ci/apk_registry_retention.py",
+      "bytes": 50285,
+      "sha256": "78fc6dc8774a21de2bf757bb096a9f86113e503292e1e9d3b75a7e921ac5b252"
+    },
+    {
+      "path": "tests/apk_registry_retention_test.py",
+      "bytes": 42798,
+      "sha256": "8965304a39fcbd12791fd5acc22a5c713705c636840686151e892e070206bcb2"
+    },
+    {
+      "path": "tools/ci/canonical_source.py",
+      "bytes": 28299,
+      "sha256": "f9cba615e958b0928d0d7176e5f4b834b4faef6dd3dee257ab633cb0ec7e15cf"
+    },
+    {
+      "path": "tests/canonical_source_test.py",
+      "bytes": 44480,
+      "sha256": "89e6adb19f55a39aa436d91721b711b03b85f904320c8e4188548f1699830800"
+    },
+    {
+      "path": ".github/workflows/fold7-playable-snapshot.yml",
+      "bytes": 23663,
+      "sha256": "ab65e4218df4c73c0ee6ee06d22258bc555f8d43793274ee1f150e316234710c"
+    },
+    {
+      "path": "tools/ci/cloud_workflow.py",
+      "bytes": 38979,
+      "sha256": "f235bac46838beb0efb26abbb1341c2957702e6c62d625b539e0c7d0b8194141"
+    },
+    {
+      "path": "tests/cloud_workflow_test.py",
+      "bytes": 36900,
+      "sha256": "74c1d39f9721bdf1b50fe9f89fce89f8c667d361a04175cc8f889f1027ea900d"
+    },
+    {
+      "path": "tools/ci/qa_signing_backup.py",
+      "bytes": 7512,
+      "sha256": "baad0b63a6adad006c1fcbcf39ae44392492d79e4e317c2cd2de078472b4c9b6"
+    },
+    {
+      "path": "tests/qa_signing_backup_test.py",
+      "bytes": 8801,
+      "sha256": "4cfcc1f21b812c8a8c8ee955362867e761352c04feff5604dd7bcbdc4a43de10"
+    }
+  ],
+  "imported_branch_commit": "3a8dabceaf6a14831fb5303f9ffc25237be5e493",
+  "import_receipt": "docs/44_integration/evolution/imported-camera-branch-3a8.json",
+  "imported_game_world_two_lines": "Mission agent confirmed integrated",
+  "tests": {
+    "command": "python3 -B -W error::ResourceWarning -m unittest tests.qa_signing_backup_test tests.android_test_snapshot_test tests.cloud_workflow_test tests.canonical_source_test tests.apk_registry_retention_test -v",
+    "passed": 121,
+    "elapsed_seconds": 2.255,
+    "log": "docs/44_integration/evolution/qa-signing-recovery-regressions.log",
+    "scope": "Python production/transport regressions and OpenSSL encryption of known non-key fixture bytes; no APK or private recovery acceptance"
+  },
+  "controller_base_commit": "f88d3b1026958920cd92715b32c705a1ba88cceb",
+  "proposed_controller_ref": "integration/github-gitlab-quality-r6-evolution-20261130",
+  "proposed_controller_yaml": "docs/44_integration/evolution/gitlab-r5-controller-artifact-repair.yml",
+  "generated_asset_effects_are_new_features": false,
+  "runtime_materialization_receipts": [
+    "asset-materialization.json",
+    "asset-city-catalog-materialization-delta.json",
+    "asset-observed-source-deformations.json",
+    "workplace-materialization-sequence.json"
+  ],
+  "full_ref_review": "ALL_BRANCH_REVIEW_20261130.md",
+  "single_build_runbook": "SINGLE_BUILD_RUNBOOK_20261130.md"
+}

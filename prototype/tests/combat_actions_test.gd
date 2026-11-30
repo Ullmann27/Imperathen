@@ -3,8 +3,8 @@ extends SceneTree
 const Combat = preload("res://scripts/domain/combat_actions.gd")
 const Tracks = preload("res://scripts/domain/melee/melee_tracks.gd")
 const Geo = preload("res://scripts/domain/melee/melee_geometry.gd")
-const RAIDER_RADIUS := 0.2046
-const RAIDER_HEIGHT := 1.7045
+const RAIDER_RADIUS := 0.2029
+const RAIDER_HEIGHT := 1.6704
 var checks := 0
 var failures: Array[String] = []
 
@@ -256,7 +256,7 @@ func _test_service_equipment() -> void:
 	data.player.role = "trainee"
 	_check(not Combat.available(data,"thrust"),"Age alone does not commission a soldier")
 	_commission(data)
-	_check(Combat.service_gear(data) and Combat.view(data).techniques.size()==15,"Completed adult training exposes five sword actions")
+	_check(Combat.service_gear(data) and Combat.view(data).techniques.size()==17,"Completed adult training exposes twelve unarmed and five sword actions")
 	data.village.raid.enemies[0].z = -1.4
 	var expected := _oracle_frame("thrust", 1.0, Vector2.ZERO, 0.0, Vector2(0.0, -1.4), RAIDER_RADIUS, RAIDER_HEIGHT)
 	_check(_attack(data,"thrust").ok,"Issued gladius uses existing action transaction")
@@ -399,7 +399,7 @@ func _test_legacy_and_presentation() -> void:
 	_check(not _attack(legacy).ok and _snapshot(legacy) == before, "New combat cannot mutate a legacy save implicitly")
 	var data := _fixture()
 	var readout := Combat.view(data)
-	_check(readout.techniques.size() == 10 and readout.phase == "idle", "Presentation exposes all ten techniques and real phase")
+	_check(readout.techniques.size() == 12 and readout.phase == "idle", "Presentation exposes all twelve unarmed techniques and real phase")
 	_check(is_equal_approx(float(readout.techniques[0].contact_peak), int(Combat.measured("jab_left").peak) / 60.0), "Presentation exposes the measured jab peak")
 	readout.stamina = 0.0
 	readout.techniques[0].damage = 10000

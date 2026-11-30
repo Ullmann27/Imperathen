@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+OPENING_WELL_CAMERA_FAIL: Visible well speaker is detail-locked: (1280, 720)
+OPENING_WELL_CAMERA_FAIL: Visible well speaker is detail-locked: (1180, 1312)
+OPENING_WELL_CAMERA_FAIL: Selected well view has an unobstructed eye line
+OPENING_WELL_CAMERA_FAIL: Well shot rejects an overlapping authored lens
+OPENING_WELL_CAMERA_FAIL: Lens recovery retains the subject eye line
+OPENING_WELL_CAMERA_FAIL: Hidden Marcus is not posed as an active speaker
+OPENING_WELL_CAMERA_RESULT checks=40 failures=6
+OPENING_WELL_CAMERA_FAILED

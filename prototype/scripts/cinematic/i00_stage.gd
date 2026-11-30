@@ -6,11 +6,15 @@ extends Node3D
 ## The legion blocks have no collision, AI, inventory, morale or combat authority.
 
 const Person = preload("res://scripts/visuals/village_person.gd")
-const Ranks = preload("res://scripts/visuals/far_ranks.gd")
 const Art = preload("res://scripts/world/village_art.gd")
 const Vexillum := preload("res://scripts/cinematic/i00_vexillum.gd")
 const CampScenery := preload("res://scripts/cinematic/i00_camp_scenery.gd")
 const MESHY_SIGNIFER := "unit_roman_signifer"
+## The whole formation is inside the film camera's mid-ground. The old far
+## silhouettes had neither a real skeleton nor the legionaries' equipment.
+## Keep the 54 authored slots, sharing the existing imported LOD resources.
+const RANK_LODS := [0, 1, 1, 2, 2, 2]
+const RANK_HZ := [30.0, 24.0, 20.0, 15.0, 15.0, 12.0]
 
 const OFFSET := Vector3(180.0, 0.0, 160.0)
 const ANCHORS := {
@@ -29,10 +33,10 @@ var _wood: StandardMaterial3D
 var _legions: Node3D
 var _legion_clock := 0.0
 var _wind_clock := 0.0
-var _pose_tick := 0.0
 var _presentation_paused := false
 var _standards: Array[Node3D] = []
 var _foreground: Array[Node3D] = []
+var _formation: Array[Node3D] = []
 
 
 func ensure_built() -> void:
@@ -88,13 +92,9 @@ func _standard(at: Vector3) -> void:
 
 
 func _build_legions() -> void:
-	# Nine detailed front-row rigs REPLACE nine former far silhouettes.
-	# The remaining 45 share the existing animated formation batch.
-	_legions = Ranks.new()
+	_legions = Node3D.new()
 	_legions.name = "LegionBlocks"
 	add_child(_legions)
-	var transforms: Array = []
-	var phases: Array = []
 	for block in 3:
 		var center_x := -9.0+float(block)*9.0
 		for row in 6:
@@ -102,33 +102,34 @@ func _build_legions() -> void:
 				var at := Vector3(center_x+float(column-1)*.92,0,-8.0-float(row)*1.28)
 				var slot: int = block*18+row*3+column
 				var phase := fposmod(float(slot+1)*.381966,1.0)
-				if row == 0:
-					_foreground_soldier(at, slot, block == 0 and column == 1, phase)
-				else:
-					transforms.append(Transform3D(Basis.IDENTITY,at))
-					phases.append(Ranks.gait_data("idle",phase,phase+1.0))
-	_legions.sync({"spear":transforms},{"spear":phases})
-	_legions.set_step_fraction(0.0)
+				_rank_soldier(at, slot, row, block == 0 and row == 0 and column == 1, phase)
 
 
-func _foreground_soldier(at: Vector3, slot: int, signifer: bool, phase: float) -> void:
+func _rank_soldier(at: Vector3, slot: int, row: int, signifer: bool, phase: float) -> void:
 	var figure := Person.new()
-	figure.name = "FrontRank_%02d" % slot
+	figure.name = ("FrontRank_" if row == 0 else "Legionary_") + "%02d" % slot
 	figure.position = at+Vector3.UP*.90
-	figure.rotation.y = PI
-	figure.detail = 0
-	figure.set_cinematic_detail(true)
-	add_child(figure)
+	# A small fixed stance yaw and individual breathing tempo remove the
+	# duplicated-pose look without moving planted roots or adding fake steps.
+	figure.rotation.y = PI + deg_to_rad(lerpf(-1.5, 1.5, fposmod(float(slot+1)*.618034,1.0)))
+	figure.detail = RANK_LODS[row]
+	figure.set_cinematic_detail(row == 0)
+	_legions.add_child(figure)
 	figure.configure_resident("italia", 29+slot%13, "legionary", slot+31)
 	if signifer:
 		figure.configure_meshy(MESHY_SIGNIFER)
 	figure.set_meta("i00_slot",slot)
 	figure.set_meta("i00_phase",phase)
 	figure.set_meta("i00_source",figure.active_model_path)
+	figure.set_meta("i00_row",row)
+	figure.set_meta("i00_tempo",lerpf(.91,1.09,fposmod(float(slot+1)*.754877666,1.0)))
+	figure.set_meta("i00_next_pose",(1.0-phase)/RANK_HZ[row])
 	figure.set_process(false)
 	figure.set_physics_process(false)
 	figure.sample_pose("idle",phase)
-	_foreground.append(figure)
+	_formation.append(figure)
+	if row == 0:
+		_foreground.append(figure)
 
 
 func set_presentation_paused(value: bool) -> void:
@@ -143,16 +144,19 @@ func set_presentation_paused(value: bool) -> void:
 func _process(delta: float) -> void:
 	if not _built or not is_visible_in_tree() or _presentation_paused or not is_finite(delta) or delta <= 0.0:
 		return
-	_legion_clock = fposmod(_legion_clock+delta,2.0)
+	# Monotonic time avoids a phase jump every two seconds for distinct tempi.
+	_legion_clock += delta
 	_wind_clock = fposmod(_wind_clock+delta,40.0)
-	_legions.set_step_fraction(_legion_clock/2.0)
 	for standard: Node3D in _standards:
 		standard.call("sample_wind",_wind_clock)
-	_pose_tick += delta
-	if _pose_tick >= 1.0/30.0:
-		_pose_tick = fposmod(_pose_tick,1.0/30.0)
-		for figure: Node3D in _foreground:
-			figure.call("sample_pose","idle",fposmod(_legion_clock/2.0+float(figure.get_meta("i00_phase")),1.0))
+	for figure: Node3D in _formation:
+		if _legion_clock < float(figure.get_meta("i00_next_pose")):
+			continue
+		var row := int(figure.get_meta("i00_row"))
+		figure.set_meta("i00_next_pose",_legion_clock+1.0/RANK_HZ[row])
+		var tempo := float(figure.get_meta("i00_tempo"))
+		var phase := fposmod(_legion_clock*.5*tempo+float(figure.get_meta("i00_phase")),1.0)
+		figure.call("sample_pose","idle",phase)
 
 
 func _build_commanders() -> void:

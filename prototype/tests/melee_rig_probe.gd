@@ -178,6 +178,32 @@ static func skin_strike(model: Node3D, bone: String, axis_hint: Vector3, morph: 
 	return {"bone":bone, "base":base, "tip":tip, "radius":lateral[int(lateral.size() * 0.90)], "vertices":verts.size()}
 
 
+## The elbow/knee contact is the proximal joint, not the whole lower limb.
+## Measure its cap from the actual skin near the joint origin. Treating a
+## forearm as a fist would silently grant the reach of the wrist instead.
+static func skin_joint_strike(model: Node3D, bone: String, child: String) -> Dictionary:
+	var skeleton: Skeleton3D = skeleton_of(model)
+	var mesh: MeshInstance3D = body_mesh(model)
+	var vertices: PackedVector3Array = bone_vertices(mesh, skeleton, bone)
+	var segment: Vector3 = skeleton.get_bone_rest(skeleton.find_bone(child)).origin
+	var axis: Vector3 = segment.normalized()
+	var cap_length: float = segment.length() * 0.20
+	var radii: Array[float] = []
+	for vertex: Vector3 in vertices:
+		var along: float = vertex.dot(axis)
+		if absf(along) <= cap_length:
+			radii.append((vertex - axis * along).length())
+	if radii.is_empty():
+		push_error("The original skin has no measured joint cap for " + bone)
+		return {}
+	radii.sort()
+	# The elbow is the striking tip. The cap extends back towards the hand
+	# along the proximal forearm; a folded forearm must not be timed at its
+	# inward end instead of the visible leading joint.
+	return {"bone":bone, "base":axis * cap_length, "tip":Vector3.ZERO,
+		"radius":radii[int(radii.size() * 0.90)], "vertices":radii.size()}
+
+
 static func prop_blade(prop: Node3D) -> Dictionary:
 	var verts := prop_vertices(prop)
 	var tip := -INF

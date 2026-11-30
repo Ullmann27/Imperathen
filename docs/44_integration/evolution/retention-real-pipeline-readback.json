@@ -1,0 +1,18 @@
+{
+  "scope": "real read-only pipeline metadata through repaired production Client; no APK acceptance or rotation",
+  "code_sha256": "78fc6dc8774a21de2bf757bb096a9f86113e503292e1e9d3b75a7e921ac5b252",
+  "project_id": 89577832,
+  "package_id": 78582540,
+  "expected_controller": "f88d3b1026958920cd92715b32c705a1ba88cceb",
+  "pipelines": [
+    {
+      "id": 3133151518,
+      "project_id": 89577832,
+      "sha": "f88d3b1026958920cd92715b32c705a1ba88cceb",
+      "ref": "integration/github-gitlab-quality-r5-delivery-20261130",
+      "status": "failed",
+      "web_url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3133151518"
+    }
+  ],
+  "expected_controller_found": true
+}

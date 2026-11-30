@@ -73,9 +73,9 @@ func show_origin(id: String) -> void:
 		_static_collision(atrium,"atrium")
 		var well := _add_scene("res://assets/architecture/village_well.glb",Vector3(-7,0,6))
 		water_well = well
-		for i in 10:
-			var a := TAU*i/10.0
-			Art.box_collider(well,Vector3(.55,.80,.22),Vector3(sin(a)*.82,.40,cos(a)*.82)).rotation.y = a
+		var well_motion := preload("res://scripts/world/village/i01_water_motion.gd")
+		well_motion.configure_operating_geometry(well)
+		well_motion.configure_ring_collision(well)
 		frontier_details = Dressing.new()
 		frontier_details.name = "FrontierDetails"
 		add_child(frontier_details)

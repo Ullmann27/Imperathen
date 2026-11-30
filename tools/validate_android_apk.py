@@ -472,6 +472,11 @@ FEATURE_RESOURCE_GROUPS = (
         *(f"assets/characters/hero_meshy_italia_civil_{level}.glb" for level in range(4)),
         "assets/animations/accad_youth_civil_motion.json",
     )),
+    ("shared_humanoid_locomotion_content", (
+        "assets/animations/shared_humanoid_gaits.json",
+        "scripts/visuals/character_motion.gd",
+        "scripts/visuals/head_gaze.gd",
+    )),
     ("colosseum_runtime_content", (
         "scripts/monuments/colosseum.gd",
         "assets/monuments/colosseum/colosseum_layout.json",
@@ -498,6 +503,7 @@ FEATURE_RESOURCE_GROUPS = (
     ("world_state_content", WORLD_STATE_RESOURCES),
 )
 FEATURE_ACTIVATION_RESOURCES = {
+    "shared_humanoid_locomotion_content": ("assets/animations/shared_humanoid_gaits.json",),
     "authored_workplace_content": AUTHORED_WORKPLACE_MARKERS,
     "cc0_material_content": (CC0_MATERIAL_RESOURCES[0],),
     "world_workshop_content": ("scenes/world_expansion/preview.tscn", "scripts/world_expansion/preview.gd"),
@@ -1083,6 +1089,16 @@ def inspect_zip(apk: Path, report: dict, expected_abi: str, source_root: Path,
                           required_by_source=required_by_source, detected_in_archive=detected_in_archive,
                           resources=payloads, missing_resources=missing_payloads,
                           hash_scope="SHA-256 of actual exported APK payloads and import remaps; not a device runtime claim.")
+                if identifier == "shared_humanoid_locomotion_content":
+                    profile = "assets/animations/shared_humanoid_gaits.json"
+                    original = source_root / profile
+                    exported = next(item for item in payloads if item["source"] == profile)
+                    source_hash = hashlib.sha256(original.read_bytes()).hexdigest() if original.is_file() else None
+                    matches = source_hash is not None and exported.get("sha256") == source_hash
+                    add_check(report, "shared_humanoid_locomotion_source_match",
+                              "pass" if matches else "fail" if source_hash is not None else "incomplete",
+                              "The actual Android gait profile must match the measured source bytes exactly.",
+                              resource=profile, source_sha256=source_hash, apk_sha256=exported.get("sha256"))
             inspect_workplace_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))
             inspect_fabrica_r4_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))
             inspect_voice_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from contextlib import ExitStack, redirect_stderr, redirect_stdout
 import copy
+import glob
 import importlib.util
 import io
 import json
@@ -237,7 +238,7 @@ class CandidatePublicationTest(unittest.TestCase):
             (root / "tests").mkdir()
             for name in ("cloud_workflow_test.py", "cloud_candidate_status_test.py",
                          "canonical_source_test.py", "gitlab_candidate_package_test.py",
-                         "apk_registry_retention_test.py"):
+                         "apk_registry_retention_test.py", "qa_signing_backup_test.py"):
                 (root / "tests" / name).write_text("# handoff fixture; not executed\n")
             return {"resolved_commit": self.receipt["product_source_commit"],
                     "resolved_tree": self.receipt["product_source_tree"]}
@@ -505,6 +506,31 @@ class ReleaseContractTest(unittest.TestCase):
         for suffix in ("jks", "keystore", "p12", "env"):
             self.assertIn("artifacts/**/*." + suffix, template["artifacts"]["exclude"])
 
+    def test_large_candidates_are_excluded_but_their_receipts_survive(self):
+        # Exercise the actual inherited artifact patterns against both paths.
+        # The recovery controller once uploaded a 1.16-GB APK in this ZIP and
+        # lost all job diagnostics to GitLab's HTTP 413 response.
+        config = yaml.safe_load((ROOT / ".gitlab/ci/canonical-source.yml").read_text())
+        inherited = config[".canonical-source-manual"]["artifacts"]
+        cases = (("candidate", "verified-candidate"),
+                 ("release-build", "verified-release-candidate"))
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for mode, directory in cases:
+                path = root / "artifacts" / ("canonical-source-" + mode) / directory
+                path.mkdir(parents=True)
+                (path / "IMPERATHEN.apk").write_bytes(b"synthetic APK filename fixture")
+                (path / "IMPERATHEN.build.json").write_text("{}\n")
+                (path / "certificate-proof.txt").write_text("synthetic certificate fixture\n")
+            excluded = {str(Path(path).relative_to(root))
+                        for pattern in inherited["exclude"]
+                        for path in glob.glob(str(root / pattern), recursive=True)}
+            for mode, directory in cases:
+                parent = "artifacts/canonical-source-" + mode + "/" + directory
+                self.assertIn(parent + "/IMPERATHEN.apk", excluded)
+                self.assertNotIn(parent + "/IMPERATHEN.build.json", excluded)
+                self.assertNotIn(parent + "/certificate-proof.txt", excluded)
+
 
 class ReleaseEvidenceTest(unittest.TestCase):
     def setUp(self):
@@ -607,7 +633,7 @@ class ReleaseDispatchTest(unittest.TestCase):
             for relative in ("tools/ci/canonical_source.py", ".github/workflows/fold7-city-apk.yml",
                              "tests/cloud_workflow_test.py", "tests/cloud_candidate_status_test.py",
                              "tests/canonical_source_test.py", "tests/gitlab_candidate_package_test.py",
-                             "tests/apk_registry_retention_test.py"):
+                             "tests/apk_registry_retention_test.py", "tests/qa_signing_backup_test.py"):
                 target = root / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / relative, target)

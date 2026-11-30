@@ -165,6 +165,8 @@ func setup(state: Dictionary) -> void:
 	_shown_health = -1
 	_shown_work = -1.0
 	_build_scene()
+	if is_instance_valid(i01_props):
+		i01_props.cancel_water_presentation()
 	for actor in get_tree().get_nodes_in_group("village_people"):
 		if is_ancestor_of(actor): actor.reset_motion()
 	set_build_mode(false)
@@ -338,6 +340,8 @@ func set_active(active: bool) -> void:
 			_figure.youth_ground_floor_y = INF
 	regional.set_active(active)
 	_active = active
+	if is_instance_valid(i01_props):
+		i01_props.set_world_active(active)
 	if active:
 		set_menu_flight(false)
 	population.set_active(active)
@@ -1402,22 +1406,31 @@ func _at_active_work_station() -> bool:
 
 func _move_player(delta: float) -> void:
 	var axis := _movement_axis()
-	if is_instance_valid(i01_props) and i01_props.water_interaction_active():
+	var water_active: bool = is_instance_valid(i01_props) and i01_props.water_interaction_active()
+	var water_motion: Dictionary = {}
+	if water_active:
 		axis = Vector2.ZERO
+		water_motion = i01_props.water_approach_motion(_player.global_position, delta)
+		_dodge_remaining = 0.0
 	var direction := Vector3(axis.x, 0, axis.y).rotated(Vector3.UP, _camera_yaw)
+	if not water_motion.is_empty():
+		direction = water_motion.direction
 	var focus: Control = get_viewport().gui_get_focus_owner()
 	var editing_text := focus is LineEdit or focus is TextEdit
 	var running := _running or (not editing_text and Input.is_physical_key_pressed(KEY_SHIFT))
 	var full_family_jug: bool = is_instance_valid(i01_props) and i01_props.full_jug_carried()
-	if full_family_jug:
+	if full_family_jug or water_active:
 		running = false
 	var top_speed := (CHILD_RUN_SPEED if int(_state.get("player", {}).get("age", 12)) < 18 else PLAYER_SPEED) if running else WALK_SPEED
 	if full_family_jug:
 		top_speed *= 0.76
+	if not water_motion.is_empty():
+		top_speed = minf(top_speed, float(water_motion.speed))
 	var in_action := CombatActions.busy(_actions.state)
 	var previous_yaw := _figure.rotation.y
-	if direction.length_squared() > 0.01 and not in_action:
-		var desired_yaw := atan2(-direction.x, -direction.z)
+	var facing: Vector3 = water_motion.get("facing", direction)
+	if facing.length_squared() > 0.01 and not in_action:
+		var desired_yaw := atan2(-facing.x, -facing.z)
 		_figure.rotation.y = rotate_toward(_figure.rotation.y, desired_yaw, delta * (5.5 if running else 4.2))
 		var alignment := maxf(0.0, Vector3.FORWARD.rotated(Vector3.UP, _figure.rotation.y).dot(direction.normalized()))
 		top_speed *= lerpf(0.3, 1.0, alignment)
@@ -1586,6 +1599,8 @@ func _update_camera(delta: float) -> void:
 			return
 		_camera.global_position = placement
 		_camera_initialized = true
+		if normal_shoulder:
+			target = CameraObstruction.shoulder_target(collision_anchor,desired,placement,target)
 	elif not _camera_initialized:
 		_camera.global_position = desired
 		_camera_initialized = true

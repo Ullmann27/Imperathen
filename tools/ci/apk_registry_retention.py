@@ -176,10 +176,11 @@ class Client:
             raw = response.read(MAX_JSON + 1)
             return parse_json(raw), dict(response.headers)
 
-    def pages(self, endpoint: str, parameters: dict | None = None) -> list[dict]:
+    def pages(self, endpoint: str, parameters: dict | None = None, *, page_size: int = 100) -> list[dict]:
+        require(type(page_size) is int and 1 <= page_size <= 100, "Invalid metadata page size")
         result, seen = [], set()
         for page in range(1, 101):
-            query = urllib.parse.urlencode({**(parameters or {}), "per_page": 100, "page": page})
+            query = urllib.parse.urlencode({**(parameters or {}), "per_page": page_size, "page": page})
             values, headers = self.json(endpoint + "?" + query)
             require(isinstance(values, list) and all(isinstance(v, dict) for v in values), "Malformed paginated metadata")
             for value in values:
@@ -190,7 +191,7 @@ class Client:
             following = headers.get("X-Next-Page") or headers.get("x-next-page")
             if following:
                 require(str(following) == str(page + 1), "Nonsequential pagination is not accepted")
-            elif len(values) < 100:
+            elif len(values) < page_size:
                 return result
         raise RegistryError("Registry pagination is incomplete")
 
@@ -220,7 +221,9 @@ class Client:
 
     def pipelines(self, package_id: int) -> list[dict]:
         require(positive(package_id), "Invalid package ID")
-        return self.pages(BASE + "/packages/" + str(package_id) + "/pipelines")
+        # Unlike package/file listings this GitLab endpoint caps per_page at
+        # 20. A larger value is rejected before provenance can be checked.
+        return self.pages(BASE + "/packages/" + str(package_id) + "/pipelines", page_size=20)
 
     def current_job(self) -> dict:
         if not self.token:

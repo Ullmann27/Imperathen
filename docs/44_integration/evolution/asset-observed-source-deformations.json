@@ -1,0 +1,58 @@
+[
+  {
+    "log": "youth-civil.log",
+    "lod": 0,
+    "remaining_overstretched_edges": 13,
+    "status": "unresolved_surface_deformation",
+    "max_excess_m": 0.1240791097613701
+  },
+  {
+    "log": "youth-civil.log",
+    "lod": 1,
+    "remaining_overstretched_edges": 29,
+    "status": "unresolved_surface_deformation",
+    "max_excess_m": 0.09599710184287974
+  },
+  {
+    "log": "youth-civil.log",
+    "lod": 2,
+    "remaining_overstretched_edges": 7,
+    "status": "unresolved_surface_deformation",
+    "max_excess_m": 0.03760707997470829
+  },
+  {
+    "log": "youth-civil.log",
+    "lod": 3,
+    "remaining_overstretched_edges": 0,
+    "status": "measured_no_large_edge_spikes",
+    "max_excess_m": 0.0
+  },
+  {
+    "log": "youth-mocap.log",
+    "lod": 0,
+    "remaining_overstretched_edges": 2925,
+    "status": "unresolved_surface_deformation",
+    "max_excess_m": 0.6737249586851617
+  },
+  {
+    "log": "youth-mocap.log",
+    "lod": 1,
+    "remaining_overstretched_edges": 1710,
+    "status": "unresolved_surface_deformation",
+    "max_excess_m": 0.6886851369010238
+  },
+  {
+    "log": "youth-mocap.log",
+    "lod": 2,
+    "remaining_overstretched_edges": 737,
+    "status": "unresolved_surface_deformation",
+    "max_excess_m": 0.6589220062326728
+  },
+  {
+    "log": "youth-mocap.log",
+    "lod": 3,
+    "remaining_overstretched_edges": 140,
+    "status": "unresolved_surface_deformation",
+    "max_excess_m": 0.5031525074961204
+  }
+]

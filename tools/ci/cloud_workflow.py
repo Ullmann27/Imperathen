@@ -51,7 +51,7 @@ RECIPES = {
     },
     "playable-snapshot": {
         "path": ".github/workflows/fold7-playable-snapshot.yml",
-        "sha256": "5c1f1b9ad0c9595fa200fa2d6e8e882b517e250484a66fab0bc4033fea9d001c",
+        "sha256": "ab65e4218df4c73c0ee6ee06d22258bc555f8d43793274ee1f150e316234710c",
         "jobs": {"build": "real-city-arm64-qa-apk"},
         "execution_blocker": None,
     },
@@ -445,6 +445,10 @@ def verify_candidate(root: Path, receipt: dict, name: str) -> dict:
                 and build.get("update_compatible_with_installed_imperathen") is False
                 and bool(SHA256.fullmatch(build.get("test_snapshot_evidence_sha256", ""))),
                 "Snapshot identity/approval boundary changed")
+        recovery = _module("snapshot_qa_recovery", root / "tools/ci/qa_signing_backup.py").validate(
+            root, receipt["product_source_commit"])
+        require(signing["signer_certificates_sha256"] == [recovery["qa_signer_sha256"]],
+                "Snapshot APK signer differs from the preserved encrypted QA key")
         delivery = LEGACY.read_json(LEGACY.regular(root, "artifacts/mobile/DELIVERY_STATUS.json").read_bytes())
         gate_path = LEGACY.regular(root, "artifacts/snapshot-motion/motion-gate.json")
         gate = LEGACY.read_json(gate_path.read_bytes())

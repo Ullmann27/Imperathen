@@ -4,10 +4,19 @@ extends RefCounted
 ## restored after the action or scene interruption.
 const Art = preload("res://scripts/world/village_art.gd")
 const BUCKET_PARTS := ["Well_Bucket_Staves", "Well_Bucket_Base", "Well_Bucket_Hoops", "Well_Bucket_Handle"]
-const BASE := Vector3(.13,.3725,.10)
-const AXLE := Vector3(.13,1.68,.103)
+## The original asset's 2.16 m ring and 2.12 m crank apex cannot be operated
+## by the actual 1.50 m child rig. Calibrate the existing mesh assembly once,
+## including collision callers, instead of stretching character bones.
+const FOOTPRINT := .53
+const RIM_HEIGHT := .62
+const AXLE_HEIGHT := 1.30
+const CRANK_RADIUS := .16
+const SOURCE_BASE := Vector3(.13,.3725,.10)
+const BASE := Vector3(.13*FOOTPRINT,.3725,.10*FOOTPRINT)
+const AXLE := Vector3(.13*FOOTPRINT,AXLE_HEIGHT-.06,.103*FOOTPRINT)
+const CRANK_CENTRE := Vector3(1.56*FOOTPRINT,AXLE_HEIGHT,0.0)
 const BUCKET_HANDLE := Vector3(0,.4275,0)
-const BUCKET_LIP := Vector3(0,.3075,0)
+const BUCKET_LIP := Vector3(0,.3075,.17)
 const STREAM_NEAR_DISTANCE := 8.0
 const STREAM_FAR_DISTANCE := 18.0
 const STREAM_MIN_STRENGTH := .001
@@ -22,6 +31,58 @@ var bucket_surface: MeshInstance3D
 var root: Node3D
 var _rope_was_visible := true
 var _active := false
+
+
+static func configure_operating_geometry(model: Node3D) -> void:
+	if not is_instance_valid(model) or model.has_meta("child_operable_well"):
+		return
+	var original_from_world := model.global_transform.affine_inverse()
+	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		var part := String(mesh.name)
+		# The production optimizer renames static nodes village_well_00..06.
+		# Their original mesh/material identity survives the import; node
+		# names alone would lower collision while leaving the stone too tall.
+		var mesh_name := mesh.mesh.resource_name if mesh.mesh != null else ""
+		if mesh_name.contains("Well_Cut_Stone"):
+			part = "Well_Cut_Stone"
+		elif mesh_name.contains("Well_Damp_Stone"):
+			part = "Well_Damp_Stone"
+		elif mesh.mesh != null:
+			for surface in mesh.mesh.get_surface_count():
+				var material := mesh.mesh.surface_get_material(surface)
+				if material != null and material.resource_name == "ARCH_Well_Water":
+					part = "Well_Still_Water"
+					break
+		var adjustment := Transform3D(Basis.from_scale(Vector3(FOOTPRINT,.75,FOOTPRINT)),Vector3.ZERO)
+		if part.begins_with("Well_Bucket_"):
+			# Retain the useful bucket volume and its real handle dimensions.
+			adjustment = Transform3D(Basis.IDENTITY,BASE-SOURCE_BASE)
+		elif part.begins_with("Well_Cut_Stone") or part.begins_with("Well_Damp_Stone"):
+			adjustment.basis = Basis.from_scale(Vector3(FOOTPRINT,RIM_HEIGHT/1.05,FOOTPRINT))
+		elif part.begins_with("Well_Still_Water"):
+			adjustment.basis = Basis.from_scale(Vector3(FOOTPRINT,1.0,FOOTPRINT))
+		elif part.begins_with("Well_Crank"):
+			var ratio := CRANK_RADIUS/.38
+			adjustment = Transform3D(Basis.from_scale(Vector3(FOOTPRINT,ratio,ratio)),Vector3(0,AXLE_HEIGHT-1.74*ratio,0))
+		elif part.begins_with("Well_Winding_Axle") or part.begins_with("Well_Axle_Rope_Stop") or part.begins_with("Well_Wound_Rope"):
+			adjustment = Transform3D(Basis.from_scale(Vector3(FOOTPRINT,1.0,1.0)),Vector3(0,AXLE_HEIGHT-1.74,0))
+		elif part.begins_with("Well_Hanging_Rope"):
+			var low := BASE.y+BUCKET_HANDLE.y
+			var length := AXLE.y-low
+			adjustment = Transform3D(Basis.from_scale(Vector3(FOOTPRINT,length,FOOTPRINT)),Vector3(0,low-.68*length,0))
+		mesh.global_transform = model.global_transform*adjustment*(original_from_world*mesh.global_transform)
+	model.set_meta("child_operable_well", true)
+
+
+static func configure_ring_collision(model: Node3D) -> void:
+	if not is_instance_valid(model) or model.has_meta("child_operable_collision"):
+		return
+	for i in 12:
+		var angle := TAU*float(i)/12.0
+		Art.box_collider(model,Vector3(.51*FOOTPRINT,RIM_HEIGHT,.25*FOOTPRINT),
+			Vector3(sin(angle)*.92*FOOTPRINT,RIM_HEIGHT*.5,cos(angle)*.92*FOOTPRINT)).rotation.y = angle
+	model.set_meta("child_operable_collision", true)
 
 func setup(parent: Node3D) -> void:
 	root = parent
@@ -81,6 +142,7 @@ func bind_well() -> bool:
 	well = current
 	if not is_instance_valid(well):
 		return false
+	configure_operating_geometry(well)
 	var base := well.global_transform*Transform3D(Basis.IDENTITY,BASE)
 	for id: String in BUCKET_PARTS:
 		var node := well.find_child(id+"*",true,false) as Node3D
@@ -97,7 +159,7 @@ func bind_well() -> bool:
 	if not is_instance_valid(crank):
 		parts.clear()
 		return false
-	var pivot := well.global_transform*Transform3D(Basis.IDENTITY,Vector3(0,1.74,0))
+	var pivot := well.global_transform*Transform3D(Basis.IDENTITY,Vector3(0,AXLE_HEIGHT,0))
 	for pattern: String in ["Well_Winding_Axle*","Well_Axle_Rope_Stop*","Well_Wound_Rope*","Well_Crank*"]:
 		var matches := well.find_children(pattern,"Node3D",true,false)
 		if matches.is_empty():
@@ -119,16 +181,26 @@ func windlass(lift_m: float) -> Vector3:
 	_active = true
 	var angle := lift_m/.105
 	var rotation := Basis(Vector3.RIGHT,angle)
-	var pivot := well.global_transform*Transform3D(rotation,Vector3(0,1.74,0))
+	var pivot := well.global_transform*Transform3D(rotation,Vector3(0,AXLE_HEIGHT,0))
 	for part: Dictionary in winding_parts:
 		var node: Node3D = part.node
 		if is_instance_valid(node):
 			node.global_transform = pivot*part.offset
-	return well.to_global(Vector3(1.56,1.74,0)+rotation*Vector3(0,-.38,0)) if is_instance_valid(crank) else Vector3.INF
+	return well.to_global(CRANK_CENTRE+rotation*Vector3(0,-CRANK_RADIUS,0)) if is_instance_valid(crank) else Vector3.INF
 
 
 func bucket_base() -> Transform3D:
 	return well.global_transform*Transform3D(Basis.IDENTITY,BASE) if is_instance_valid(well) else Transform3D.IDENTITY
+
+
+func windlass_for_bucket(pose: Transform3D) -> Vector3:
+	if not bind_well() or not _finite_transform(pose):
+		return Vector3.INF
+	var anchor := well.to_global(AXLE)
+	var rest_length := anchor.distance_to(bucket_base()*BUCKET_HANDLE)
+	# Pulling the suspended bucket towards the rim also feeds the real rope
+	# from the spindle. Its length must not stretch while the axle is frozen.
+	return windlass(rest_length-anchor.distance_to(pose*BUCKET_HANDLE))
 
 func bucket_at(pose: Transform3D, filled: float, tilt: float = 0.0) -> void:
 	if not _finite_transform(pose) or not is_finite(filled) or not is_finite(tilt):

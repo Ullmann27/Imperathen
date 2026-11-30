@@ -1,0 +1,361 @@
+{
+  "source_commit": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+  "scope": "materialization through unchanged production scripts; no visual acceptance",
+  "models": [
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_0.glb",
+      "bytes": 6220124,
+      "sha256": "40f987d6e7e2e1d8d64e67fd745c406e5fc920688e63a31816d9272566aaab6b",
+      "static_binary_gate": true,
+      "character_rig_gate": true,
+      "skin_joint_counts": [
+        35
+      ],
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "triangles": 34607
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_1.glb",
+      "bytes": 3510372,
+      "sha256": "5ab41c1b069dc885b76803bca2f2dd1e94647baf1fdf3ef81d2c4915c9d9ea77",
+      "static_binary_gate": true,
+      "character_rig_gate": true,
+      "skin_joint_counts": [
+        35
+      ],
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "triangles": 17286
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_2.glb",
+      "bytes": 1831288,
+      "sha256": "29b6651b9deaf2e69b688121539cf4308c54de0c31a468e0c0e6f4d18dbf7103",
+      "static_binary_gate": true,
+      "character_rig_gate": true,
+      "skin_joint_counts": [
+        35
+      ],
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "triangles": 6465
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_3.glb",
+      "bytes": 1289336,
+      "sha256": "6ab2a1f145d3b41e8458ade621a128029bb86ddaeecce1a161e2cf3b0f327971",
+      "static_binary_gate": true,
+      "character_rig_gate": true,
+      "skin_joint_counts": [
+        35
+      ],
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "triangles": 2331
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_civil_0.glb",
+      "bytes": 7445660,
+      "sha256": "51f5896532294a576dcc2c8445eebea0015d29be15b15e0c8c896ca96200346b",
+      "static_binary_gate": true,
+      "character_rig_gate": true,
+      "skin_joint_counts": [
+        35
+      ],
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "triangles": 30038
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_civil_1.glb",
+      "bytes": 3847352,
+      "sha256": "e02d00c592f4ecefa6c1a33a15a3d692b8436991cd3b1449381ec3f3e3185958",
+      "static_binary_gate": true,
+      "character_rig_gate": true,
+      "skin_joint_counts": [
+        35
+      ],
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "triangles": 14754
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_civil_2.glb",
+      "bytes": 1925372,
+      "sha256": "6a04c4fe4496eae33c6a231573c348d5486b54dad72efb27cb8ec6fd561c4f38",
+      "static_binary_gate": true,
+      "character_rig_gate": true,
+      "skin_joint_counts": [
+        35
+      ],
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "triangles": 4863
+    },
+    {
+      "path": "prototype/assets/characters/hero_meshy_italia_civil_3.glb",
+      "bytes": 1219388,
+      "sha256": "352edb69a01b56dd922f88f3d8e8f1e246df76ad48afcc8e76ee98fe3128e9fc",
+      "static_binary_gate": true,
+      "character_rig_gate": true,
+      "skin_joint_counts": [
+        35
+      ],
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "triangles": 1608
+    },
+    {
+      "path": "prototype/assets/characters/marcus_quality_0.glb",
+      "bytes": 15301508,
+      "sha256": "65756ee748d11ffa75b4d957c7edd99cf8514847707ded9eafd223f710ae0460",
+      "static_binary_gate": true,
+      "character_rig_gate": true,
+      "skin_joint_counts": [
+        17
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "triangles": 32820
+    },
+    {
+      "path": "prototype/assets/characters/marcus_quality_1.glb",
+      "bytes": 6441884,
+      "sha256": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0",
+      "static_binary_gate": true,
+      "character_rig_gate": true,
+      "skin_joint_counts": [
+        17
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "triangles": 16465
+    },
+    {
+      "path": "prototype/assets/characters/marcus_quality_2.glb",
+      "bytes": 3255576,
+      "sha256": "fe11aff89c8bc81f8e6649234bb88b743ccafa0044a6f63c72577a35d4faecc2",
+      "static_binary_gate": true,
+      "character_rig_gate": true,
+      "skin_joint_counts": [
+        17
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "triangles": 7297
+    },
+    {
+      "path": "prototype/assets/characters/marcus_quality_3.glb",
+      "bytes": 1061152,
+      "sha256": "7eaead16a12e2150a99490914ce960d3bbb764a3afea9caf357ae095e17250e1",
+      "static_binary_gate": true,
+      "character_rig_gate": true,
+      "skin_joint_counts": [
+        17
+      ],
+      "animation_names": [
+        "idle",
+        "march",
+        "run",
+        "gather",
+        "talk",
+        "train",
+        "work",
+        "block",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "triangles": 2908
+    }
+  ],
+  "engine_import_performed_by_this_agent": false,
+  "original_youth_archive_sha256": "d70e0ba665c16f520d8c859c5c6285a61cbc3375682e21625c3ec70bc1fb47e1",
+  "accad_archive_sha256": "f30dc56f8557d4b9f1bd6b8b0c4218c076471de0a9c1a20f3bc4a8b776cc14b1"
+}

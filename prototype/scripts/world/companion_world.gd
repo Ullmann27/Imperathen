@@ -123,6 +123,25 @@ func advance(delta: float) -> void:
 		var available := Story.available(data, id)
 		var recovering: bool = not available and membership.get("status", "") == "active" and membership.order == "home" and body.get_meta("companion_controlled", false)
 		if not available and station == "home" and not recovering:
+			if id == "marcus":
+				# Acquaintance gates party orders, not gravity or an embodied
+				# child. The old early return left his capsule suspended at its
+				# reset height until I-03 assigned the first errand. Keep his
+				# authored lane station and the existing physical controller.
+				var before := body.global_position
+				controllers[id].move(body, world.to_global(home(id)), delta, 0.85, 0.15)
+				var moved := body.global_position - before
+				var measured := Vector2(moved.x, moved.z).length() / maxf(delta, 0.0001)
+				var figure: Node3D = body.get_node("Figure")
+				figure.drive(measured)
+				body.set_meta("companion_mode", "home")
+				body.set_meta("activity", "march" if measured > 0.05 else "rest")
+				# Brief attention uses the same visibility/range/occlusion gate;
+				# it neither meets the companion nor advances a story event.
+				if body.global_position.distance_to(player) < 3.0:
+					figure.set_gaze_target(world._figure)
+				else:
+					figure.clear_gaze_target()
 			continue
 		var night_call: bool = id in ["silvanus", "julia", "sextus"] and (night == "pending" or str(step.get("id", "")) in ["family_evening", "night_rest", "i11_forge", "i12_father"])
 		if night == "pending" and not night_call:

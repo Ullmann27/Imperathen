@@ -13,12 +13,20 @@ const TARGET_SELECTION_MARGIN := 0.15
 var available := false
 var model
 var dummy: Node3D
+var selected_technique: String = TECHNIQUE
+var avatar_origin: String = "italia"
+var avatar_age: int = 12
+var avatar_childhood: bool = false
 
 
 func _ready() -> void:
 	name = "CityTraining"
 	model = Model.new()
-	model.new_game("italia", true, true)
+	# The tour displays the armoured youth; campaign visitors keep their actual
+	# outfit/age. This private sandbox carries no campaign progression or save.
+	model.new_game("italia", true, avatar_childhood, true)
+	model.data.origin_id = avatar_origin
+	model.data.player.age = avatar_age
 	available = Combat.enabled(model.data)
 	if ResourceLoader.exists(DUMMY, "PackedScene"):
 		var packed := load(DUMMY) as PackedScene
@@ -52,13 +60,20 @@ func execute_attack(position: Vector3, yaw: float) -> Dictionary:
 	var delta := Vector2(PRACTICE_WORLD.x-position.x,PRACTICE_WORLD.z-position.z)
 	# Select only a plausible target. The measured swept strike remains the
 	# sole authority for contact, facing, and any awarded training progress.
-	var reach := float(Combat.measured(TECHNIQUE).reach) * Combat.strike_scale(model.data, TECHNIQUE)
+	var reach := float(Combat.measured(selected_technique, model.data).reach) * Combat.strike_scale(model.data, selected_technique)
 	var target_id := "practice" if delta.length() <= reach + Combat.PRACTICE_RADIUS + TARGET_SELECTION_MARGIN and delta.length() >= Combat.MIN_CONTACT_DISTANCE else "air"
 	var result: Dictionary = Combat.execute(model.data,"village_unarmed_attack",{
-		"technique":TECHNIQUE,"target_id":target_id,
+		"technique":selected_technique,"target_id":target_id,
 		"facing_x":forward.x,"facing_z":forward.z
 	})
 	return result
+
+
+func select_technique(technique: String) -> bool:
+	if not available or Combat.busy(model.data) or not Combat.available(model.data, technique) or Combat.is_armed(technique):
+		return false
+	selected_technique = technique
+	return true
 
 
 func execute_block() -> Dictionary:

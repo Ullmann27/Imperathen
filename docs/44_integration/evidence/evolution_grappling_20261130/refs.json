@@ -1,0 +1,242 @@
+{
+  "scope": "selected combat and CharacterCore refs, targeted existing authority/pose/library files",
+  "records": [
+    {
+      "ref": "origin/feat/melee-combat-core-20261126",
+      "files": [
+        {
+          "path": "prototype/scripts/domain/combat_actions.gd",
+          "status": "unavailable",
+          "reason": "fatal: bad object origin/feat/melee-combat-core-20261126:prototype/scripts/domain/combat_actions.gd\n"
+        },
+        {
+          "path": "prototype/scripts/visuals/character_motion.gd",
+          "status": "unavailable",
+          "reason": "fatal: bad object origin/feat/melee-combat-core-20261126:prototype/scripts/visuals/character_motion.gd\n"
+        },
+        {
+          "path": "prototype/assets/animations/hero_cc0_retarget_report.json",
+          "status": "read",
+          "sha256": "6c3eb6b8de96a7c8e49f92a8d3825ff1a95dfe354838ab916733f7373f40e27e",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "ref": "origin/feature/chat-a-movement-combat-20261123",
+      "files": [
+        {
+          "path": "prototype/scripts/domain/combat_actions.gd",
+          "status": "unavailable",
+          "reason": "fatal: bad object origin/feature/chat-a-movement-combat-20261123:prototype/scripts/domain/combat_actions.gd\n"
+        },
+        {
+          "path": "prototype/scripts/visuals/character_motion.gd",
+          "status": "unavailable",
+          "reason": "fatal: bad object origin/feature/chat-a-movement-combat-20261123:prototype/scripts/visuals/character_motion.gd\n"
+        },
+        {
+          "path": "prototype/assets/animations/hero_cc0_retarget_report.json",
+          "status": "unavailable",
+          "reason": "fatal: path 'prototype/assets/animations/hero_cc0_retarget_report.json' exists on disk, but not in 'origin/feature/chat-a-movement-combat-20261123'\n"
+        }
+      ]
+    },
+    {
+      "ref": "origin/feature/combat-weapon-tests-20261122",
+      "files": [
+        {
+          "path": "prototype/scripts/domain/combat_actions.gd",
+          "status": "unavailable",
+          "reason": "fatal: path 'prototype/scripts/domain/combat_actions.gd' exists on disk, but not in 'origin/feature/combat-weapon-tests-20261122'\n"
+        },
+        {
+          "path": "prototype/scripts/visuals/character_motion.gd",
+          "status": "unavailable",
+          "reason": "fatal: path 'prototype/scripts/visuals/character_motion.gd' exists on disk, but not in 'origin/feature/combat-weapon-tests-20261122'\n"
+        },
+        {
+          "path": "prototype/assets/animations/hero_cc0_retarget_report.json",
+          "status": "unavailable",
+          "reason": "fatal: path 'prototype/assets/animations/hero_cc0_retarget_report.json' exists on disk, but not in 'origin/feature/combat-weapon-tests-20261122'\n"
+        }
+      ]
+    },
+    {
+      "ref": "origin/integration/motion-combat-cc0-20261124",
+      "files": [
+        {
+          "path": "prototype/scripts/domain/combat_actions.gd",
+          "status": "unavailable",
+          "reason": "fatal: bad object origin/integration/motion-combat-cc0-20261124:prototype/scripts/domain/combat_actions.gd\n"
+        },
+        {
+          "path": "prototype/scripts/visuals/character_motion.gd",
+          "status": "unavailable",
+          "reason": "fatal: bad object origin/integration/motion-combat-cc0-20261124:prototype/scripts/visuals/character_motion.gd\n"
+        },
+        {
+          "path": "prototype/assets/animations/hero_cc0_retarget_report.json",
+          "status": "read",
+          "sha256": "6c3eb6b8de96a7c8e49f92a8d3825ff1a95dfe354838ab916733f7373f40e27e",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "ref": "origin/fix/aeterna-measured-combat-targets-20261127",
+      "files": [
+        {
+          "path": "prototype/scripts/domain/combat_actions.gd",
+          "status": "unavailable",
+          "reason": "fatal: bad object origin/fix/aeterna-measured-combat-targets-20261127:prototype/scripts/domain/combat_actions.gd\n"
+        },
+        {
+          "path": "prototype/scripts/visuals/character_motion.gd",
+          "status": "read",
+          "sha256": "fc8296a7a9627b1efd828dc5afae861ce93aa55ab318bc87fe4f7b33e7b81799",
+          "matches": []
+        },
+        {
+          "path": "prototype/assets/animations/hero_cc0_retarget_report.json",
+          "status": "read",
+          "sha256": "6c3eb6b8de96a7c8e49f92a8d3825ff1a95dfe354838ab916733f7373f40e27e",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "ref": "origin/feature/team-a-character-gameplay-20261124",
+      "files": [
+        {
+          "path": "prototype/scripts/domain/combat_actions.gd",
+          "status": "unavailable",
+          "reason": "fatal: bad object origin/feature/team-a-character-gameplay-20261124:prototype/scripts/domain/combat_actions.gd\n"
+        },
+        {
+          "path": "prototype/scripts/visuals/character_motion.gd",
+          "status": "unavailable",
+          "reason": "fatal: bad object origin/feature/team-a-character-gameplay-20261124:prototype/scripts/visuals/character_motion.gd\n"
+        },
+        {
+          "path": "prototype/assets/animations/hero_cc0_retarget_report.json",
+          "status": "read",
+          "sha256": "6c3eb6b8de96a7c8e49f92a8d3825ff1a95dfe354838ab916733f7373f40e27e",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "ref": "origin/feature/aeterna-character-core-phase1-20261128",
+      "files": [
+        {
+          "path": "prototype/scripts/domain/combat_actions.gd",
+          "status": "unavailable",
+          "reason": "fatal: bad object origin/feature/aeterna-character-core-phase1-20261128:prototype/scripts/domain/combat_actions.gd\n"
+        },
+        {
+          "path": "prototype/scripts/visuals/character_motion.gd",
+          "status": "read",
+          "sha256": "fc8296a7a9627b1efd828dc5afae861ce93aa55ab318bc87fe4f7b33e7b81799",
+          "matches": []
+        },
+        {
+          "path": "prototype/assets/animations/hero_cc0_retarget_report.json",
+          "status": "read",
+          "sha256": "6c3eb6b8de96a7c8e49f92a8d3825ff1a95dfe354838ab916733f7373f40e27e",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "ref": "origin/feature/aeterna-character-equipment-phase2-20261128",
+      "files": [
+        {
+          "path": "prototype/scripts/domain/combat_actions.gd",
+          "status": "unavailable",
+          "reason": "fatal: bad object origin/feature/aeterna-character-equipment-phase2-20261128:prototype/scripts/domain/combat_actions.gd\n"
+        },
+        {
+          "path": "prototype/scripts/visuals/character_motion.gd",
+          "status": "read",
+          "sha256": "fc8296a7a9627b1efd828dc5afae861ce93aa55ab318bc87fe4f7b33e7b81799",
+          "matches": []
+        },
+        {
+          "path": "prototype/assets/animations/hero_cc0_retarget_report.json",
+          "status": "read",
+          "sha256": "6c3eb6b8de96a7c8e49f92a8d3825ff1a95dfe354838ab916733f7373f40e27e",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "ref": "origin/feature/aeterna-production-foundation-20261129",
+      "files": [
+        {
+          "path": "prototype/scripts/domain/combat_actions.gd",
+          "status": "read",
+          "sha256": "7d8938d30dfa0b94be055bcc5b14340319874465ee0233420b398bd3c5cc9f60",
+          "matches": []
+        },
+        {
+          "path": "prototype/scripts/visuals/character_motion.gd",
+          "status": "read",
+          "sha256": "fc8296a7a9627b1efd828dc5afae861ce93aa55ab318bc87fe4f7b33e7b81799",
+          "matches": []
+        },
+        {
+          "path": "prototype/assets/animations/hero_cc0_retarget_report.json",
+          "status": "read",
+          "sha256": "6c3eb6b8de96a7c8e49f92a8d3825ff1a95dfe354838ab916733f7373f40e27e",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "ref": "origin/feature/hoplite-operation-prima-i01",
+      "files": [
+        {
+          "path": "prototype/scripts/domain/combat_actions.gd",
+          "status": "unavailable",
+          "reason": "fatal: bad object origin/feature/hoplite-operation-prima-i01:prototype/scripts/domain/combat_actions.gd\n"
+        },
+        {
+          "path": "prototype/scripts/visuals/character_motion.gd",
+          "status": "read",
+          "sha256": "fc8296a7a9627b1efd828dc5afae861ce93aa55ab318bc87fe4f7b33e7b81799",
+          "matches": []
+        },
+        {
+          "path": "prototype/assets/animations/hero_cc0_retarget_report.json",
+          "status": "read",
+          "sha256": "6c3eb6b8de96a7c8e49f92a8d3825ff1a95dfe354838ab916733f7373f40e27e",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "ref": "origin/integration/aeterna-final-20261128",
+      "files": [
+        {
+          "path": "prototype/scripts/domain/combat_actions.gd",
+          "status": "read",
+          "sha256": "7d8938d30dfa0b94be055bcc5b14340319874465ee0233420b398bd3c5cc9f60",
+          "matches": []
+        },
+        {
+          "path": "prototype/scripts/visuals/character_motion.gd",
+          "status": "read",
+          "sha256": "fc8296a7a9627b1efd828dc5afae861ce93aa55ab318bc87fe4f7b33e7b81799",
+          "matches": []
+        },
+        {
+          "path": "prototype/assets/animations/hero_cc0_retarget_report.json",
+          "status": "read",
+          "sha256": "6c3eb6b8de96a7c8e49f92a8d3825ff1a95dfe354838ab916733f7373f40e27e",
+          "matches": []
+        }
+      ]
+    }
+  ]
+}

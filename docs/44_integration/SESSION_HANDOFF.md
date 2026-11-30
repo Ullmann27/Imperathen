@@ -1,5 +1,80 @@
 # IMPERATHEN – aktueller Session-Handoff
 
+## AETERNA EVOLUTION – laufender Integrationsstand, 30.11.2026
+
+**Dieser Abschnitt ist ein gesicherter Arbeitsstand, keine Abnahme und kein Nullstand.**
+Ausgangspunkt ist die tatsächlich ausgelieferte QA-Version `0.8.0-cloud-20261130.4`
+mit Produktcommit `bd4b711560ca798d6163f2f30682d41ebef2606a`. Der neue Arbeitszweig
+heißt `feature/aeterna-evolution-p0-20261130`; Main bleibt unverändert. Eine neue
+APK ist zu diesem Zeitpunkt noch nicht erzeugt oder als installiert geprüft.
+
+Die Untersuchung aller 305 erreichbaren GitHub-Refs ist in
+[der Branchmatrix](evolution/ALL_BRANCH_REVIEW_20261130.md) festgehalten. Der echte
+Nachfolger `3a8dabceaf6a14831fb5303f9ffc25237be5e493` wurde nach Dateivergleich
+übernommen: lebende Figuren-/Augenanker für die Brunnenkamera, Sicht- und
+Schulterabstandsprüfung sowie zugehörige Gates. Historische Testprotokolle dieses
+Branches sind ausdrücklich keine neuen Prüfungen des gemeinsamen Standes.
+
+### Implementiert und gezielt gemessen
+
+- Gemeinsame, beinlängenabhängige Fortbewegung aus vorhandenen aufgezeichneten
+  Gängen; bewegtes statt eingefrorenes Übergangsziel; engere Kurven mit passender
+  Schrittlänge; korrigierte Blickpriorität und Physik des noch unbekannten Marcus.
+  Die abgeschlossene Kurvenmatrix enthält 72 Fälle bei 30/60/120 Hz und maximal
+  1,888 mm gemessene Standfußdrift bei unveränderter 15-mm-Grenze. Die Kapsel-/Sohlen-
+  Korrektur des unbekannten Marcus ergab 0,56 mm Abstand der Hautsohle zum Boden.
+- Originalbrunnen, Bedienplätze und Handziele sind auf die tatsächliche kindliche
+  Anatomie abgestimmt. Das bestehende Missionssystem und die einzige
+  `move_and_slide()`-Autorität bleiben erhalten. Die gezielten finalen Wasserchecks
+  bestanden mit 36/36 Interaktions-, 54/54 Asset-/Vertex- und 29/29 Effektprüfungen.
+  Maximaler voller Wrist-Kontaktfehler: 2,652 mm; echter Eimerfreigang: 37,367 mm.
+  Details und erhaltene fehlgeschlagene Zwischenprüfungen:
+  [Wasserbericht](../19_motion_combat/AETERNA_EVOLUTION_WATER.md).
+- Eigenständige linke/rechte Ellenbogenposen und echte Technikenauswahl in der
+  bestehenden Arena-/Kampfautorität sind implementiert. Die frühe generische
+  Kontakt-/Arena-Prüfung bestand, anschließend wurde jedoch ein grundlegender
+  Fehler gefunden: Originalzivil-/Rüstungsmodelle nutzten bisher Kontaktkurven
+  des Ersatzrigs. Eigene Profile und ihre gemeinsame Ressourcenauswahl sind
+  implementiert; die endgültige Messung läuft noch.
+- Die Original-ACCAD-Schläge wurden bisher an der schrägen Hüftstellung statt
+  ihrer Schlagrichtung ausgerichtet. Der Retargeter nutzt nun das aufgezeichnete
+  Schlagziel und erhält die Fußausrichtung. Neue zivile und gerüstete Derivate
+  wurden aus den unveränderten gepinnten Quellen erzeugt. Laufzeit-, Haut- und
+  Kontaktprüfungen auf diesen neuen Derivaten sind noch abzuschließen.
+- APK-Prüfung und alle Exportfilter verlangen das tatsächlich verwendete neue
+  Gangprofil. Zwölf synthetische Paketregressionen bestanden, einschließlich
+  fehlender und veralteter Profilbytes. Das ist noch kein Beleg einer neuen APK.
+- Reproduzierte Registry-Paginierungs- und Artefaktgrößenfehler sind korrigiert.
+  Eine eng begrenzte verschlüsselte QA-Key-Sicherung ist vor Tempcleanup ergänzt.
+  121 Produktionsregressionen bestanden vor den noch laufenden Ergänzungen der
+  neuen Gameplay-Gates. [Einmaliger Buildweg](evolution/SINGLE_BUILD_RUNBOOK_20261130.md).
+
+### Offene Arbeiten dieser Runde
+
+1. Eintritt aus tatsächlicher Fortbewegung gegen gebackene Original-Kontaktkurven
+   messen. Ein visueller Becken-/Fußsolve darf die autoritative Treffergeometrie
+   nicht unbemerkt verschieben. Danach alle 45 Technik-/Rig-Kurven neu messen.
+2. Originalrig-LOD-/Skin-, Kamera- und zusammenhängende I-01-bis-Marcus-Prüfung
+   ausführen; Prolog mit tatsächlich vorhandenen Legionärrigs weiterentwickeln.
+3. Den lokalen Importabschluss eindeutig prüfen: mehrere Läufe endeten mit
+   SIGKILL, der letzte nach gemeldeten abgeschlossenen Reimport-Schritten. Eine
+   abschließende Ursache ist nicht bewiesen; kein erfolgreicher Importexit wird
+   daraus abgeleitet. Lokale grafische Aufnahme ist hier nicht verfügbar.
+4. Neue Gameplay-Gates und echte gerenderte Aufnahmen in den vorhandenen einen
+   Snapshot-Produktionsweg integrieren; Architekturindex und gemeinsamen Diff
+   erneut prüfen, dann getesteten Integrationsref für einen GitLab-Bau festhalten.
+5. Tatsächliche APK und Recovery-Belege zurückladen, Hash/Größe/Signatur/ARM64 und
+   Ressourcen prüfen und die Originaldatei unabhängig sichern. Kein reales
+   Fold7-Gerät ist in dieser Sitzung nachgewiesen.
+
+Clinch/Grappling ist nach aktueller Quellen- und Clipprüfung noch nicht als
+integriertes System vorhanden. Ein statischer Trainingspfahl ersetzt keinen
+synchronisierten humanoiden Partner. Weitere große Welt-, Tier-, Material- und
+Langzeitsysteme bleiben offen; eine kompilierbare APK würde sie nicht abschließen.
+Die neueren Produktionsschritte ändern diese ehrliche Abgrenzung nur mit eigenen
+Belegen. Alle nachfolgenden historischen Abschnitte bleiben erhalten.
+
+
 ## Neuer Asset-Abschnitt 30.11.2026: Blender-Bridge und Fabrica R4
 
 Die ursprüngliche Continuum-Bridge wurde in isoliertem lokalem Blender 4.3.2 tatsächlich installiert und mit ihrer Originalinbox geprüft. Ein eigener IMPERATHEN-Kanal und ein neuer GitHub-Testauftrag funktionieren ebenfalls. Fabrica 01 R4 verfeinert 35 Holzbaugruppen der gesicherten R3-Quelle; 82 Meshes, 67.267 Dreiecke, Marker, Vertexmasken und Animation bleiben erhalten. Fünf neue Cycles-Ansichten, tatsächlicher Readback aller zehn GLBs, 558 Godot-Import-/Physik- und 251 Renderprüfungen bestanden. Quellenbranch `feature/imperathen-blender-production-20261130`, Basis dieser isolierten Aufgabe `e5e1ae6b356655cd76c1e8cfd09aa74cb9b923eb`.

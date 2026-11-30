@@ -578,10 +578,11 @@
 - `static func advance(data: Dictionary, delta: float, sight_check: Callable = Callable(), apply_hit: Callable = Callable()) -> Dictionary`
 - `static func interrupt(data: Dictionary) -> bool`
 - `static func busy(data: Dictionary) -> bool`
-- `static func phase(id: String, elapsed: float) -> String`
+- `static func phase(id: String, elapsed: float, data: Dictionary = {}) -> String`
 - `static func hit_damage(data: Dictionary, technique: String, _contact_frame: int) -> int`
-- `static func measured(id: String) -> Dictionary`
-- `static func strike_kit(id: String) -> String`
+- `static func measured(id: String, data: Dictionary = {}) -> Dictionary`
+- `static func strike_kit(id: String, data: Dictionary = {}) -> String`
+- `static func aim_dot(id: String, data: Dictionary = {}) -> float`
 - `static func strike_scale(data: Dictionary, id: String) -> float`
 - `static func view(data: Dictionary) -> Dictionary`
 - `static func validate(data: Dictionary) -> String`
@@ -2214,24 +2215,27 @@
 - `extends RefCounted`
 - `static func playback_animation(source: Animation, mode: Animation.LoopMode) -> Animation`
 - `func bind(model: Node3D, is_civilian: bool, actor_identity: String = "") -> void`
-- `func capture_transition(seconds: float) -> void`
+- `func capture_transition(seconds: float, follow_motion: bool = false) -> void`
 - `func advance(delta: float) -> void`
 - `func capture_lod_transition() -> Dictionary`
 - `func restore_lod_transition(state: Dictionary) -> bool`
 - `func reset_world_contacts() -> void`
 - `func world_foot_supported(side: String) -> bool`
+- `func capture_authored_support() -> Dictionary`
+- `func stabilize_authored_support(anchors: Dictionary, lifted_side: String = "") -> void`
 - `func capture_world_contacts() -> Dictionary`
 - `func restore_world_contacts(state: Dictionary) -> void`
 - `func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false) -> void`
-- `func gait_stride(action: String, metres_per_second: float) -> float`
-- `func locomotion(action: String, phase: float, metres_per_second: float, turn_rate: float = 0.0) -> void`
+- `func gait_stride(action: String, metres_per_second: float, turn_rate: float = 0.0) -> float`
+- `func locomotion(action: String, phase: float, metres_per_second: float, turn_rate: float = 0.0, curve_turn_rate: float = INF) -> void`
 - `func imported_ambient(action: String, phase: float) -> void`
 - `func imported_work(phase: float) -> void`
 - `func combat(technique: String, progress: float) -> void`
 - `func armed_pose(action: String, progress: float, has_shield: bool) -> bool`
 - `func blend_transition() -> void`
 - `func carry_left() -> void`
-- `func reach_world_wrist(side: String, target: Vector3, world_basis: Basis) -> float`
+- `func reach_world_wrist(side: String, target: Vector3, world_basis: Basis, weight: float = 1.0) -> float`
+- `func water_upper_body(lean_degrees: float) -> void`
 
 ## prototype/scripts/visuals/facial_motion.gd
 
@@ -2507,7 +2511,7 @@
 - `static func youth_outfit_installed(outfit: String) -> bool`
 - `func youth_path(level: int) -> String`
 - `func configure_resident(origin: String, years: int, new_appearance: String, variation: int = 0, camera: Camera3D = null, actor_uid: String = "", city_role: String = "", city_wealth: int = -1) -> void`
-- `func drive(metres_per_second: float, turn_radians_per_second: float = 0.0) -> void`
+- `func drive(metres_per_second: float, turn_radians_per_second: float = INF) -> void`
 - `func set_equipment(sword: bool, shield: bool = false) -> void`
 - `func set_service_gear(enabled: bool) -> void`
 - `func set_market_gear(pieces: Array) -> void`
@@ -2530,7 +2534,7 @@
 - `func sample_pose(action: String, normalized: float) -> void`
 - `func set_jug_carry(enabled: bool) -> void`
 - `func set_resident_prop(kind: String) -> void`
-- `func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis) -> void`
+- `func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0) -> void`
 - `func set_cinematic_detail(enabled: bool) -> void`
 - `func refresh_lod(camera: Camera3D) -> void`
 - `func gaze_anchor() -> Vector3`
@@ -2551,6 +2555,8 @@
 ## prototype/scripts/visuals/youth_outfit.gd
 
 - `extends RefCounted`
+- `static func installed(outfit: String) -> bool`
+- `static func runtime_outfit(origin: String, years: int, requested: String) -> String`
 - `static func for_state(state: Dictionary) -> String`
 
 ## prototype/scripts/visuals/youth_sole_contact.gd
@@ -2595,6 +2601,7 @@
 
 - `extends RefCounted`
 - `func reset() -> void`
+- `static func shoulder_target(anchor: Vector3, wanted: Vector3, placed: Vector3, authored_target: Vector3) -> Vector3`
 - `func place(space: PhysicsDirectSpaceState3D, anchor: Vector3, wanted: Vector3, previous: Vector3, smoothing: float, excluded: Array[RID] = [], minimum_planar_distance: float = 0.0) -> Vector3`
 
 ## prototype/scripts/world/city_ambient_people.gd
@@ -2707,6 +2714,7 @@
 
 - `extends Node3D`
 - `func execute_attack(position: Vector3, yaw: float) -> Dictionary`
+- `func select_technique(technique: String) -> bool`
 - `func execute_block() -> Dictionary`
 - `func tick(delta: float, observed_position: Vector3 = Vector3.INF) -> Dictionary`
 - `func state() -> Dictionary`
@@ -2995,6 +3003,9 @@
 ## prototype/scripts/world/village/i01_props.gd
 
 - `extends Node3D`
+- `func set_world_active(active: bool) -> void`
+- `func cancel_water_presentation() -> void`
+- `func water_approach_motion(from: Vector3, delta: float) -> Dictionary`
 - `func begin_jug_action(action: String) -> void`
 - `func jug_in_hand() -> bool`
 - `func full_jug_carried() -> bool`
@@ -3014,10 +3025,13 @@
 ## prototype/scripts/world/village/i01_water_motion.gd
 
 - `extends RefCounted`
+- `static func configure_operating_geometry(model: Node3D) -> void`
+- `static func configure_ring_collision(model: Node3D) -> void`
 - `func setup(parent: Node3D) -> void`
 - `func bind_well() -> bool`
 - `func windlass(lift_m: float) -> Vector3`
 - `func bucket_base() -> Transform3D`
+- `func windlass_for_bucket(pose: Transform3D) -> Vector3`
 - `func bucket_at(pose: Transform3D, filled: float, tilt: float = 0.0) -> void`
 - `func water_between(start: Vector3, finish: Vector3, strength: float) -> void`
 - `func clear_stream() -> void`

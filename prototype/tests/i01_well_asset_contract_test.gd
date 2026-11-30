@@ -48,6 +48,31 @@ func _run() -> void:
 		quit(1)
 		return
 	_check(motion.parts.size() == Water.BUCKET_PARTS.size(), "Every bucket component has a separate transform")
+	var outer_bucket_radius := 0.0
+	for part: Dictionary in motion.parts:
+		var mesh := part.node as MeshInstance3D
+		for vertex: Vector3 in mesh.mesh.get_faces():
+			var local := first.to_local(mesh.to_global(vertex))
+			outer_bucket_radius = maxf(outer_bucket_radius,Vector2(local.x,local.z).length())
+	_check(outer_bucket_radius < .60*Water.FOOTPRINT-.025, "Every actual bucket vertex clears the inner stone ring by at least 25 mm: "+str(.60*Water.FOOTPRINT-outer_bucket_radius))
+	var stone: MeshInstance3D
+	for node: MeshInstance3D in first.find_children("*","MeshInstance3D",true,false):
+		if node.mesh != null and node.mesh.resource_name.contains("Well_Cut_Stone"):
+			stone = node
+			break
+	_check(is_instance_valid(stone), "The optimized import retains the original stone mesh identity")
+	if not is_instance_valid(stone):
+		world.free()
+		quit(1)
+		return
+	var rim_top := -INF
+	for vertex: Vector3 in stone.mesh.get_faces():
+		rim_top = maxf(rim_top,first.to_local(stone.to_global(vertex)).y)
+	_check(absf(rim_top-Water.RIM_HEIGHT)<.0001, "The actual stone vertices match the shared collision height")
+	var before_calibration := stone.transform
+	Water.configure_operating_geometry(first)
+	_check(stone.transform.is_equal_approx(before_calibration), "Repeated binding never scales the calibrated geometry twice")
+	print("I01_WELL_GEOMETRY rim_height_m=%.6f bucket_ring_clearance_m=%.6f" % [rim_top,.60*Water.FOOTPRINT-outer_bucket_radius])
 	var original_bucket: Dictionary = {}
 	var original_winding: Dictionary = {}
 	for part: Dictionary in motion.parts:

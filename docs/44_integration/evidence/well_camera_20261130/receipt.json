@@ -1,0 +1,54 @@
+{
+  "schema": "imperathen.well-camera-regression/v1",
+  "recorded_utc": "2026-11-30T20:25:19.586962+00:00",
+  "base_commit": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+  "engine_version": "4.7.2.stable.official.ed1daf0bf",
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "final_worktree_files": [
+    {
+      "path": "prototype/scripts/cinematic/opening_director.gd",
+      "bytes": 43447,
+      "sha256": "e1d9b443c76970f31d3ee721d13ba595bd271afc443390473d96e76943c0f45e"
+    },
+    {
+      "path": "prototype/tests/opening_well_camera_test.gd",
+      "bytes": 6520,
+      "sha256": "f57895ec01cef69bcd2f6ea16091c224134ab6b293b300fabbed9ad95972c4f3"
+    },
+    {
+      "path": "prototype/tests/opening_director_test.gd",
+      "bytes": 14853,
+      "sha256": "db2fd918fef0310f894b7153bddd979918e539c190609e9669281807c22cb101"
+    }
+  ],
+  "baseline": {
+    "test": "prototype/tests/opening_well_camera_test.gd",
+    "checks": 40,
+    "failures": 6,
+    "exit_code": 1,
+    "log": "baseline.log"
+  },
+  "fixed": {
+    "test": "prototype/tests/opening_well_camera_test.gd",
+    "checks": 40,
+    "failures": 0,
+    "exit_code": 0,
+    "log": "fixed.log"
+  },
+  "existing_regression": {
+    "test": "prototype/tests/opening_director_test.gd",
+    "checks": 455,
+    "failures": 0,
+    "exit_code": 0,
+    "log": "opening-director.log"
+  },
+  "scope": "Actual complete director script and native headless physics; original preload and exercised dynamic assets. Fixture actors supply the documented gaze/detail/pose interface.",
+  "limitations": [
+    "No full mission playthrough",
+    "No framebuffer or visual art acceptance",
+    "No Android or physical Fold7 run",
+    "No whole-project motion or APK acceptance",
+    "Bounded candidate search does not certify every possible enclosed scene"
+  ],
+  "exploratory_run": "The first full-director run had missing dynamic assets and was not accepted. The exact original GLBs and face image were then supplied; the final log is clean."
+}

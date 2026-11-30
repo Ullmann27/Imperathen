@@ -20,9 +20,17 @@ const JUG_BENCH := Vector3(1.93, 0.515, 0.18)
 const JUG_HAND := Vector3(0.0, -0.34, 0.06)
 # Measured from water_pitcher.glb: handle is on +X; rim is 0.389 m high.
 const JUG_GRIP := Vector3(.168,.28,0)
-const JUG_SUPPORT := Vector3(-.085,.055,0)
+const JUG_SUPPORT := Vector3(-.149,.173,0)
 const JUG_MOUTH := Vector3(0,.389,0)
-const WELL_DURATION := 6.6
+const WELL_DURATION := 15.2
+## The crank is on the well's +X side. Reach it around the stone ring; the
+## player controller remains the only owner of collision and translation.
+const WELL_OPERATOR := Vector3(.82, 0.0, .22)
+const WELL_CRANK_OPERATOR := Vector3(1.08, 0.0, .16)
+const WELL_STATION_CHANGES := [1.1, 5.9, 11.5, 13.4]
+const WELL_APPROACH_RADIUS := .92
+const WELL_APPROACH_SPEED := 1.25
+const WELL_APPROACH_TIMEOUT := 18.0
 const POUR_DURATION := 6.6
 const POUR_START := 0.45
 const POUR_CUP_SPAN := 1.75
@@ -53,6 +61,87 @@ var _jug_clock := 0.0
 var _jug_duration := .32
 var _jug_from := Transform3D.IDENTITY
 var _jug_goal := Transform3D.IDENTITY
+var _world_active := true
+var _well_ready := false
+var _well_approach_clock := 0.0
+var _well_arrival_time := 0.0
+var _well_started := false
+
+
+func _well_operator_at(seconds: float) -> Vector3:
+	return WELL_CRANK_OPERATOR if (seconds >= 1.1 and seconds < 5.9) or (seconds >= 11.5 and seconds < 13.4) else WELL_OPERATOR
+
+
+func set_world_active(active: bool) -> void:
+	_world_active = active
+
+
+## Loading another save or leaving the scene cancels presentation only.
+## The saved mission state is authoritative and sync_state settles its prop.
+func cancel_water_presentation() -> void:
+	_water_motion.finish()
+	_jug_action = ""
+	_jug_pending = ""
+	_film_pour = false
+	_well_ready = false
+	_well_approach_clock = 0.0
+	_well_arrival_time = 0.0
+	_well_started = false
+	if is_instance_valid(_jug):
+		_jug.global_transform = _jug_goal
+		_jug.visible = visible and _jug_mode != "away"
+
+
+## A request to GameWorld's existing movement authority, never a teleport or
+## a second move_and_slide. The arc stays outside the imported stone ring.
+func water_approach_motion(from: Vector3, delta: float) -> Dictionary:
+	if _jug_action != "i01_well" or _well_ready or not _world_active:
+		return {}
+	if not _water_motion.bind_well() or not from.is_finite():
+		set_meta("well_approach_failure", "missing_well")
+		cancel_water_presentation()
+		return {}
+	_well_approach_clock += maxf(delta, 0.0)
+	if _well_approach_clock >= WELL_APPROACH_TIMEOUT:
+		# An obstructed operator station must not trap the player forever.
+		# Preserve the completed mission command and settle the carried prop.
+		set_meta("well_approach_failure", "blocked_operator_station")
+		cancel_water_presentation()
+		return {}
+	var well: Node3D = _water_motion.well
+	var local := well.to_local(from)
+	local.y = 0.0
+	var operator := _well_operator_at(_jug_clock)
+	var target := operator
+	var radius := maxf(WELL_APPROACH_RADIUS, operator.length())
+	var angle := atan2(local.z, local.x) if local.length() > .001 else 0.0
+	var target_angle := atan2(operator.z, operator.x)
+	var turn := angle_difference(angle, target_angle)
+	if local.length() < radius - .08:
+		target = Vector3(cos(angle), 0.0, sin(angle)) * radius
+	elif absf(turn) > .16:
+		var next_angle := angle + clampf(turn, -.28, .28)
+		target = Vector3(cos(next_angle), 0.0, sin(next_angle)) * radius
+	var to := well.to_global(target) - from
+	to.y = 0.0
+	var remaining := (Vector2(local.x, local.z) - Vector2(operator.x, operator.z)).length()
+	var facing := well.global_basis * Vector3.LEFT
+	facing.y = 0.0
+	facing = facing.normalized()
+	if remaining < .006:
+		to = Vector3.ZERO
+		var forward := -_carrier.global_basis.z.normalized() if is_instance_valid(_carrier) else facing
+		_well_arrival_time = _well_arrival_time + maxf(delta, 0.0) if forward.dot(facing) > .997 else 0.0
+		if _well_arrival_time >= .12:
+			_well_ready = true
+			if not _well_started:
+				_jug_from = _jug_goal
+				_well_started = true
+			set_meta("well_approach_failure", "")
+	else:
+		_well_arrival_time = 0.0
+	return {"direction":to.normalized(), "speed":minf(WELL_APPROACH_SPEED, to.length() * 3.0),
+		"facing":facing if remaining < .007 else to.normalized()}
 
 func begin_jug_action(action: String) -> void:
 	if action in ["i01_take_jug","i01_well","i01_park_jug","i01_pour","fill_water","father_morning","i07_water_fetch","i07_water_bring"]:
@@ -172,10 +261,7 @@ func sync_state(state: Dictionary, figure: Node3D) -> void:
 	_full_jug = false
 	_family_carry = false
 	if not enabled:
-		_water_motion.finish()
-		_film_pour = false
-		_jug_action = ""
-		_jug_pending = ""
+		cancel_water_presentation()
 		_jug_mode = ""
 		_jug.hide()
 		set_process(false)
@@ -209,9 +295,7 @@ func sync_state(state: Dictionary, figure: Node3D) -> void:
 	elif watch_water == "complete" and child.get("gear","") == "loaned":
 		next_mode = "gate"
 	if next_mode != _jug_mode and _jug_pending.is_empty():
-		_jug_action = ""
-		_water_motion.finish()
-		_film_pour = false
+		cancel_water_presentation()
 	_jug_mode = next_mode
 	_holding_jug = next_mode == "hand"
 	if _holding_jug:
@@ -232,6 +316,10 @@ func sync_state(state: Dictionary, figure: Node3D) -> void:
 		_jug_action = _jug_pending
 		_jug_pending = ""
 		_jug_clock = 0.0
+		_well_ready = false
+		_well_approach_clock = 0.0
+		_well_arrival_time = 0.0
+		_well_started = false
 		_jug_duration = POUR_DURATION if _jug_action == "i01_pour" else WELL_DURATION if _jug_action == "i01_well" else .32
 		_jug_from = prior
 		if _holding_jug and (_jug_action == "i07_water_fetch" or not prior_visible or prior.origin.distance_to(_jug_goal.origin) > 1.25):
@@ -293,8 +381,25 @@ func _place(item: Node3D, at: Vector3, basis: Basis) -> void:
 func _process(delta: float) -> void:
 	_sync_hands()
 	if jug_animating():
-		if not _film_pour:
-			_jug_clock += maxf(delta,0.0)
+		if _jug_action == "i01_well" and not _well_ready:
+			# During the collision-driven approach the empty vessel stays in
+			# the live hand; neither the bucket nor the timeline runs ahead.
+			if not _well_started:
+				_jug.global_transform = _jug_goal
+				_grip(_jug.global_transform, false)
+			else:
+				_sample_well(_jug_clock)
+			return
+		if not _film_pour and _world_active:
+			var next := _jug_clock+maxf(delta,0.0)
+			if _jug_action == "i01_well":
+				for boundary: float in WELL_STATION_CHANGES:
+					if _jug_clock < boundary and next >= boundary:
+						next = boundary
+						_well_ready = false
+						_well_arrival_time = 0.0
+						break
+			_jug_clock = next
 		_sample_water_action()
 	elif _family_carry and _holding_jug:
 		_grip(_jug.global_transform,_full_jug)
@@ -346,72 +451,182 @@ func _grip(pose: Transform3D, support: bool) -> void:
 	_wrists(pose*JUG_GRIP-palm,pose*JUG_SUPPORT-palm if support else Vector3.INF,pose.basis)
 
 
-func _wrists(left: Vector3, right: Vector3, basis: Basis) -> void:
+func _wrists(left: Vector3, right: Vector3, basis: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0) -> void:
 	if not is_instance_valid(_carrier) or not _carrier.has_method("apply_water_wrists"):
 		return
 	_solving_grip = true
-	_carrier.apply_water_wrists(left,right,basis)
+	_carrier.apply_water_wrists(left,right,basis,weights,lean_degrees)
 	_solving_grip = false
 
 
 func _sample_well(seconds: float) -> void:
 	if not _water_motion.bind_well():
-		# Missing imported parts are a QA failure, not a fabricated replacement.
-		_jug.global_transform = _jug_from.interpolate_with(_jug_goal,smoothstep(0,1,seconds/WELL_DURATION))
 		set_meta("well_visual_bound",false)
+		cancel_water_presentation()
 		return
 	set_meta("well_visual_bound",true)
-	var well := _water_motion.well
-	var center := well.global_position
-	var outward := _carrier.global_position-center if is_instance_valid(_carrier) else Vector3.RIGHT
-	outward.y = 0
-	outward = outward.normalized() if outward.length()>.01 else Vector3.RIGHT
-	var jar_at := center+outward*.85+Vector3.UP*1.05
-	var jar_pose := Transform3D(Basis.IDENTITY,jar_at)
+	var well: Node3D = _water_motion.well
+	var basis := well.global_basis.orthonormalized()
+	var jar_basis := basis*Basis(Vector3.UP,-PI*.5)
+	var jar_pose := Transform3D(jar_basis,well.to_global(Vector3(.46,WaterMotion.RIM_HEIGHT,.18)))
 	var base := _water_motion.bucket_base()
-	var raised := base
-	raised.origin.y = center.y+1.08
 	var lowered := base
-	lowered.origin.y = center.y+.09
+	# The real imported water surface is at 0.085 m. Immerse the bucket lip,
+	# wait for filling, then lift. A bucket above the water cannot fill itself.
+	lowered.origin = well.to_global(Vector3(WaterMotion.BASE.x,-.24,WaterMotion.BASE.z))
+	var pickup := base
+	pickup.origin = well.to_global(Vector3(WaterMotion.BASE.x,.635,WaterMotion.BASE.z))
 	var bucket := base
 	var amount := 0.0
 	var tilt := 0.0
+	var lean := 0.0
+	var left := Vector3.INF
+	var right := Vector3.INF
+	var weights := Vector2.ONE
+	var grip_basis := jar_basis
+	var phase := "place_jug"
+	var palm := jar_basis*Vector3(0,0,.035)
+	var jug_left := jar_pose*JUG_GRIP-palm
+	var bucket_grip := Vector3(.12,.4275,0)
+	var bucket_second := Vector3(-.08,.4275,0)
+	var bucket_support := Vector3(-.17,.15,0)
+	var ready_pose := Transform3D(jar_basis,well.to_global(Vector3(.51,.82,.18)))
 	_water_motion.clear_stream()
-	if seconds < .75:
-		_jug.global_transform = _jug_from.interpolate_with(jar_pose,smoothstep(0,.75,seconds))
-		_grip(_jug.global_transform,false)
-		bucket = base.interpolate_with(lowered,smoothstep(0,.75,seconds))
-	elif seconds < 3.15:
-		_jug.global_transform = jar_pose
-		var lift := smoothstep(.75,3.15,seconds)
-		bucket = lowered.interpolate_with(raised,lift)
+	_jug.global_transform = jar_pose
+	if seconds < .8:
+		var t := smoothstep(0,.8,seconds)
+		_jug.global_transform = _jug_from.interpolate_with(jar_pose,t)
+		left = _jug.global_transform*JUG_GRIP-_jug.global_transform.basis*Vector3(0,0,.035)
+		lean = 12.0*t
+	elif seconds < 1.1:
+		phase = "release_jug"
+		var t := smoothstep(.8,1.1,seconds)
+		left = jug_left
+		weights.x = 1.0-t
+		lean = 12.0*(1.0-t)
+	elif seconds < 1.5:
+		phase = "reach_crank"
+		weights.y = smoothstep(1.1,1.5,seconds)
+	elif seconds < 2.5:
+		phase = "lower_bucket"
+		bucket = base.interpolate_with(lowered,smoothstep(1.5,2.5,seconds))
+	elif seconds < 3.2:
+		phase = "fill_bucket"
+		bucket = lowered
+		amount = smoothstep(2.5,3.2,seconds)
+	elif seconds < 5.3:
+		phase = "raise_bucket"
+		bucket = lowered.interpolate_with(pickup,smoothstep(3.2,5.3,seconds))
 		amount = 1.0
-		# Animate the existing windlass, not a fictitious rope in empty air.
-		# Reach residual is retained for visual QA; long arms are never invented.
-		var crank_contact := _water_motion.windlass(bucket.origin.y-lowered.origin.y)
-		if crank_contact.is_finite():
-			_wrists(Vector3.INF,crank_contact,Basis.IDENTITY)
-	elif seconds < 5.35:
-		_jug.global_transform = jar_pose
-		var phase := (seconds-3.15)/2.2
-		var rotate := smoothstep(.20,.42,phase)*(1.0-smoothstep(.70,.88,phase))
-		tilt = rotate*1.05
-		var facing := Basis(Vector3.UP,atan2(outward.x,outward.z))
-		var basis := facing*Basis(Vector3.RIGHT,tilt)
-		var lip := jar_pose*JUG_MOUTH+Vector3.UP*.15-outward*.04
-		var aimed := Transform3D(basis,lip-basis*WaterMotion.BUCKET_LIP)
-		var reach := smoothstep(0,.22,phase)*(1.0-smoothstep(.86,1,phase))
-		bucket = raised.interpolate_with(aimed,reach)
-		var flow := smoothstep(.42,.47,phase)*(1.0-smoothstep(.64,.70,phase))
-		amount = 1.0-smoothstep(.43,.68,phase)
+	elif seconds < 5.9:
+		phase = "release_crank"
+		bucket = pickup
+		amount = 1.0
+		weights.y = 1.0-smoothstep(5.3,5.9,seconds)
+	elif seconds < 6.7:
+		phase = "reach_bucket"
+		bucket = pickup
+		amount = 1.0
+		var t := smoothstep(5.9,6.7,seconds)
+		lean = 55.0*t
+		right = bucket*bucket_grip
+		weights.y = t
+		grip_basis = basis
+	elif seconds < 7.5:
+		phase = "recover_bucket"
+		var t := smoothstep(6.7,7.5,seconds)
+		bucket = pickup.interpolate_with(ready_pose,t)
+		amount = 1.0
+		lean = lerpf(55.0,25.0,t)
+		right = bucket*bucket_grip
+		left = bucket*bucket_second
+		weights.x = t
+		grip_basis = bucket.basis
+	elif seconds < 7.9:
+		phase = "support_bucket"
+		var t := smoothstep(7.5,7.9,seconds)
+		bucket = ready_pose
+		amount = 1.0
+		lean = 25.0
+		left = bucket*bucket_second.lerp(Vector3(.08,.4275,0),t)
+		right = bucket*bucket_grip.lerp(bucket_support,t)
+		grip_basis = bucket.basis
+	elif seconds < 9.7:
+		phase = "pour_into_jug"
+		var t := (seconds-7.9)/1.8
+		var turn := smoothstep(0,.26,t)*(1.0-smoothstep(.72,1.0,t))
+		tilt = turn*1.05
+		var tilted := jar_basis*Basis(Vector3.RIGHT,tilt)
+		var lip := jar_pose*JUG_MOUTH+Vector3.UP*.10
+		var aimed := Transform3D(tilted,lip-tilted*WaterMotion.BUCKET_LIP)
+		bucket = ready_pose.interpolate_with(aimed,turn)
+		lean = 25.0
+		amount = 1.0-smoothstep(.28,.70,t)
+		var flow := smoothstep(.27,.34,t)*(1.0-smoothstep(.65,.72,t))
 		_water_motion.water_between(bucket*WaterMotion.BUCKET_LIP,jar_pose*JUG_MOUTH,flow)
-		_wrists(bucket*WaterMotion.BUCKET_HANDLE,bucket*Vector3(-.12,.17,0),bucket.basis)
+		left = bucket*Vector3(.08,.4275,0)
+		right = bucket*bucket_support
+		grip_basis = bucket.basis
+	elif seconds < 10.1:
+		phase = "return_grip"
+		var t := smoothstep(9.7,10.1,seconds)
+		bucket = ready_pose
+		lean = 25.0
+		left = bucket*Vector3(.08,.4275,0).lerp(bucket_second,t)
+		right = bucket*bucket_support.lerp(bucket_grip,t)
+		grip_basis = bucket.basis
+	elif seconds < 10.9:
+		phase = "return_bucket"
+		var t := smoothstep(10.1,10.9,seconds)
+		bucket = ready_pose.interpolate_with(pickup,t)
+		lean = lerpf(25.0,55.0,t)
+		right = bucket*bucket_grip
+		left = bucket*bucket_second
+		weights.x = 1.0-t
+		grip_basis = bucket.basis
+	elif seconds < 11.5:
+		phase = "release_bucket"
+		bucket = pickup
+		var t := smoothstep(10.9,11.5,seconds)
+		lean = 55.0*(1.0-t)
+		right = bucket*bucket_grip
+		weights.y = 1.0-t
+		grip_basis = basis
+	elif seconds < 11.9:
+		phase = "reach_crank"
+		bucket = pickup
+		weights.y = smoothstep(11.5,11.9,seconds)
+	elif seconds < 12.8:
+		phase = "secure_bucket"
+		bucket = pickup.interpolate_with(base,smoothstep(11.9,12.8,seconds))
+	elif seconds < 13.4:
+		phase = "release_crank"
+		weights.y = 1.0-smoothstep(12.8,13.4,seconds)
+	elif seconds < 14.0:
+		phase = "grasp_full_jug"
+		var t := smoothstep(13.4,14.0,seconds)
+		left = jug_left
+		weights.x = t
+		lean = 20.0*t
 	else:
-		var retreat := smoothstep(5.35,WELL_DURATION,seconds)
-		bucket = raised.interpolate_with(base,retreat)
-		_jug.global_transform = jar_pose.interpolate_with(_jug_goal,retreat)
-		_grip(_jug.global_transform,true)
+		phase = "lift_full_jug"
+		var t := smoothstep(14.0,WELL_DURATION,seconds)
+		_jug.global_transform = jar_pose.interpolate_with(_jug_goal,t)
+		var held := _jug.global_transform
+		var held_palm := held.basis*Vector3(0,0,.035)
+		left = held*JUG_GRIP-held_palm
+		right = (held*JUG_SUPPORT-held_palm)
+		weights.y = t
+		grip_basis = held.basis
+		lean = 20.0*(1.0-t)
+	var crank := _water_motion.windlass_for_bucket(bucket)
+	if phase in ["reach_crank","lower_bucket","fill_bucket","raise_bucket","secure_bucket","release_crank"]:
+		right = crank
+		grip_basis = basis
+	_wrists(left,right,grip_basis,weights,lean)
 	_water_motion.bucket_at(bucket,amount,tilt)
+	set_meta("well_phase",phase)
+	set_meta("well_contact_targets",{"left":left,"right":right,"weights":weights,"lean":lean})
 
 
 func _cup_mouth(owner: String) -> Vector3:

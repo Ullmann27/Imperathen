@@ -100,7 +100,7 @@ static func run(tree: SceneTree, check: Callable) -> void:
 	check.call(player.clip == "march" and _angle(player) > 12.0 and absf(_angle(player)) <= 42.0, "Walking gaze retains march and bounds")
 	player.drive(3.8)
 	_tick(player, 0.5)
-	check.call(player.clip == "run" and player._gaze._saved.is_empty(), "Sprint owns the unmodified animation pose")
+	check.call(player.clip == "run" and absf(_angle(player)) < 3.0, "Running returns smoothly to travel direction even with an old dialog target")
 	player.sample_combat("jab_right", 0.4)
 	check.call(player._gaze._saved.is_empty(), "Combat samples clear gaze before authoring the pose")
 	player._process(1.0 / 60.0)
@@ -110,6 +110,17 @@ static func run(tree: SceneTree, check: Callable) -> void:
 	player.drive(0.0)
 	_tick(player, 0.8)
 	check.call(absf(_angle(player)) < 3.0, "Idle recovers after combat")
+	player.set_ambient_gaze(true)
+	first.position = Vector3(-0.9, 0, -1.5)
+	player.drive(1.45)
+	_tick(player, 0.8)
+	var moving_yaw := 0.0
+	for i in 420:
+		_tick(player, 1.0 / 60.0)
+		moving_yaw = maxf(moving_yaw, absf(_angle(player)))
+	check.call(player._social_focus.target() == null and moving_yaw < 3.0, "Unfocused walking keeps the route in view and never restarts an ambient sideways glance")
+	player.set_ambient_gaze(false)
+	player.drive(0.0)
 	# The private Meshy youth still has no independently weighted globes.
 	check.call(player._gaze.eyes.is_empty(), "Private youth uses honest head-only fallback")
 	check.call(first._gaze.eyes.size() == 2, "Marcus binds the two independently weighted eyeballs")

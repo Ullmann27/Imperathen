@@ -160,7 +160,7 @@ func _chest_motion(yaw: float, pitch: float) -> void:
 
 func apply(delta: float, actor_basis: Basis, point: Vector3, action: String, enabled: bool, natural_scan: bool = false, upper_body: bool = false) -> void:
 	restore()
-	if not available() or not enabled or action not in ["idle", "march", "talk"] or not is_finite(delta) or delta < 0.0:
+	if not available() or not enabled or action not in ["idle", "march", "run", "talk"] or not is_finite(delta) or delta < 0.0:
 		_initialized = false
 		_free_time = 0.0
 		return
@@ -176,7 +176,7 @@ func apply(delta: float, actor_basis: Basis, point: Vector3, action: String, ena
 	if focused:
 		_free_time = 0.0
 		goal = angles_for(point - anchor, actor_basis)
-	elif natural_scan:
+	elif natural_scan and action in ["idle", "talk"]:
 		_free_time += delta
 		# Brief glances with dwell and smooth return, not a constant rotating head.
 		# Preserve immediate neutral after a conversation or combat.

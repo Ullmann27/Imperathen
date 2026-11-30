@@ -30,7 +30,10 @@
       - artifacts/canonical-source-candidate/
     exclude:
       # Large checked QA snapshots use the fixed Generic Registry with full GET readback.
-      - artifacts/canonical-source-candidate/**/*.apk
+      # Cover both QA and full-recipe candidates. Receipt JSON/text remains
+      # in the small job artifact; verified APK bytes stay in their registry
+      # or independent original-file backup, never the size-limited ZIP.
+      - artifacts/**/*.apk
       - artifacts/**/*.jks
       - artifacts/**/*.keystore
       - artifacts/**/*.p12
