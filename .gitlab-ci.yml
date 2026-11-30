@@ -1,6 +1,9 @@
 # Standalone CI file for a new isolated branch based on ops/gitlab-sync-20261128.
 # Commit this content as .gitlab-ci.yml on that branch; do not replace main.
-# Public GitHub reads only. No deploy key, CI_JOB_TOKEN Git push or ref mutation.
+# Public GitHub reads; complete large files go to this project's Generic Package
+# Registry using the normal CI_JOB_TOKEN GET/PUT interface. Artifact receipts
+# include the whole-file SHA-256 readback and versioned download URL.
+# No deploy key, CI_JOB_TOKEN Git push, project setting or ref mutation.
 workflow:
   rules:
     - if: '$CI_COMMIT_BRANCH != "main" && ($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api")'
@@ -40,7 +43,7 @@ public-repository-bundle:
   script:
     - python3 -B tools/integration/snapshot_public_github.py bundle
   artifacts:
-    name: "imperathen-complete-public-git-bundle-$CI_PIPELINE_IID"
+    name: "imperathen-public-bundle-proof-$CI_PIPELINE_IID"
     when: always
     expire_in: 30 days
     access: developer
@@ -53,7 +56,7 @@ public-source-archive:
   script:
     - python3 -B tools/integration/snapshot_public_github.py source
   artifacts:
-    name: "imperathen-source-d9cad750-$CI_PIPELINE_IID"
+    name: "imperathen-source-d9cad750-proof-$CI_PIPELINE_IID"
     when: always
     expire_in: 30 days
     access: developer

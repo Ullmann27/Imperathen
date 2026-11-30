@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only public GitHub snapshot; produce verified GitLab job artifacts.
+"""Read public GitHub; publish verified complete files to GitLab packages.
 
 No Git push, project setting, authentication workaround or main-branch change.
 This helper deliberately needs only Python's standard library, Git and gzip.
@@ -13,15 +13,20 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import tempfile
+import urllib.error
+import urllib.request
+from urllib.parse import urlsplit
 
 
 REPOSITORY = "https://github.com/Ullmann27/Imperathen.git"
 SOURCE_REF = "refs/heads/fix/nullstand-apk-build-20261129"
 SOURCE_SHA = "d9cad7507ecd55beb8718e42c954c8b30d295785"
-LIMIT = 950_000_000  # Below GitLab.com's 1 GB compressed job-artifact limit.
+LIMIT = 4_900_000_000  # Below GitLab.com's documented 5 GB generic-file limit.
+PROJECT_ID = "89577832"
+API_ROOT = "https://gitlab.com/api/v4"
+PACKAGE = "imperathen-public-source-snapshot"
 
 
 def run(command: list[str], cwd: Path | None = None, *, capture: bool = False):
@@ -59,22 +64,80 @@ def save(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
 
 
-def deliver(source: Path, output: Path, expected: str) -> Path:
-    """Copy across runner filesystems without ever exposing a partial artifact."""
-    output.mkdir(parents=True, exist_ok=True)
-    destination = output / source.name
-    if destination.exists():
-        raise ValueError("Refusing to replace an existing snapshot artifact")
-    with tempfile.NamedTemporaryFile(prefix=".snapshot-copy-", dir=output.parent, delete=False) as stream:
-        temporary = Path(stream.name)
+class PackageRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, fp, code, message, headers, newurl):
+        if request.get_method() != "GET" or urlsplit(newurl).scheme != "https":
+            raise ValueError("Unexpected package upload or insecure download redirect")
+        redirected = super().redirect_request(request, fp, code, message, headers, newurl)
+        if redirected is not None and urlsplit(newurl).netloc != "gitlab.com":
+            for header in ("Job-token", "Private-token", "Authorization"):
+                redirected.remove_header(header)
+        return redirected
+
+
+def registry_target(filename: str) -> tuple[str, str]:
+    pipeline = os.environ.get("CI_PIPELINE_ID", "")
+    if (os.environ.get("GITLAB_CI") != "true" or os.environ.get("CI_PROJECT_ID") != PROJECT_ID
+            or os.environ.get("CI_API_V4_URL") != API_ROOT or not re.fullmatch(r"[1-9][0-9]*", pipeline)
+            or not os.environ.get("CI_JOB_TOKEN") or not re.fullmatch(r"[A-Za-z0-9_.-]+", filename)):
+        raise ValueError("Authorized GitLab project/job context is required for package publication")
+    version = "d9cad750-pipeline-" + pipeline
+    return f"{API_ROOT}/projects/{PROJECT_ID}/packages/generic/{PACKAGE}/{version}/{filename}", version
+
+
+def registry_readback(opener, url: str, token: str, expected_size: int) -> dict | None:
+    request = urllib.request.Request(url, headers={"JOB-TOKEN": token, "Accept-Encoding": "identity"})
     try:
-        shutil.copyfile(source, temporary)
-        if digest(temporary) != expected:
-            raise ValueError("Snapshot artifact copy differs from its verified source")
-        temporary.replace(destination)
-    finally:
-        temporary.unlink(missing_ok=True)
-    return destination
+        response = opener.open(request, timeout=180)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise ValueError("Package readback HTTP " + str(error.code)) from None
+    checksum = hashlib.sha256()
+    count = 0
+    with response:
+        if response.status != 200:
+            raise ValueError("Unexpected package readback HTTP status")
+        while chunk := response.read(1024 * 1024):
+            count += len(chunk)
+            if count > expected_size:
+                raise ValueError("Package readback is larger than the verified complete file")
+            checksum.update(chunk)
+    return {"bytes": count, "sha256": checksum.hexdigest()}
+
+
+def publish_registry_file(source: Path, expected: str) -> dict:
+    """Stream one complete file, then read back and hash every remote byte."""
+    url, version = registry_target(source.name)
+    size = source.stat().st_size
+    if not 0 < size <= LIMIT or digest(source) != expected:
+        raise ValueError("Complete package file exceeds its size limit or changed before upload")
+    token = os.environ["CI_JOB_TOKEN"]
+    opener = urllib.request.build_opener(PackageRedirect())
+    wanted = {"bytes": size, "sha256": expected}
+    existing = registry_readback(opener, url, token, size)
+    status = "reused_identical_file"
+    if existing is not None and existing != wanted:
+        raise ValueError("Refusing to replace a different file in this pipeline's package version")
+    if existing is None:
+        with source.open("rb") as stream:
+            request = urllib.request.Request(url, data=stream, method="PUT", headers={
+                "JOB-TOKEN": token, "Content-Type": "application/octet-stream", "Content-Length": str(size)})
+            try:
+                with opener.open(request, timeout=180) as response:
+                    if response.status != 201:
+                        raise ValueError("Package upload did not return HTTP 201 Created")
+                    response.read(4096)
+            except urllib.error.HTTPError as error:
+                raise ValueError("Package upload HTTP " + str(error.code)) from None
+        status = "created"
+        existing = registry_readback(opener, url, token, size)
+    if existing != wanted:
+        raise ValueError("Remote package size/SHA-256 readback does not match the complete verified file")
+    return {"project_id": PROJECT_ID, "package": PACKAGE, "version": version,
+            "filename": source.name, "download_url": url, "upload_status": status,
+            "readback_bytes": size, "readback_sha256": expected, "readback_verified": True,
+            "authentication": "CI_JOB_TOKEN used only for package-registry GET/PUT"}
 
 
 def reference_snapshot(output: Path) -> None:
@@ -105,8 +168,9 @@ def public_bundle(output: Path, manifest: Path) -> None:
     expected = expected_refs(manifest)
     report = {"kind": "complete_public_git_bundle", "source_sha": SOURCE_SHA,
               "ref_manifest_sha256": digest(manifest), "limit_bytes": LIMIT,
-              "passed": False, "remote_mutated": False}
+              "passed": False, "remote_git_refs_mutated": False}
     try:
+        registry_target("IMPERATHEN-public-refs.bundle")
         if remote_refs() != expected:
             raise ValueError("Public refs changed after the inventory job")
         with tempfile.TemporaryDirectory(prefix="imperathen-public-bundle-") as temporary:
@@ -128,9 +192,11 @@ def public_bundle(output: Path, manifest: Path) -> None:
             report.update(bytes=bundle.stat().st_size, sha256=digest(bundle), ref_count=len(bundle_refs),
                           mirror_fsck_passed=True, bundle_verify_passed=True, exact_refs=True)
             if bundle.stat().st_size > LIMIT:
-                raise ValueError("Verified bundle exceeds the 950 MB artifact budget; no partial bundle is delivered")
-            destination = deliver(bundle, output, report["sha256"])
-            (output / "SHA256SUMS.txt").write_text(report["sha256"] + "  " + destination.name + "\n")
+                raise ValueError("Verified complete bundle exceeds the generic-package file budget")
+            report["registry"] = publish_registry_file(bundle, report["sha256"])
+            output.mkdir(parents=True, exist_ok=True)
+            (output / "SHA256SUMS.txt").write_text(report["sha256"] + "  " + bundle.name + "\n")
+            (output / "DOWNLOAD_URL.txt").write_text(report["registry"]["download_url"] + "\n")
             report["passed"] = True
             print("PUBLIC_GIT_BUNDLE_PASS", report["bytes"], report["ref_count"], flush=True)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
@@ -144,8 +210,9 @@ def source_archive(output: Path, manifest: Path) -> None:
     expected = expected_refs(manifest)
     report = {"kind": "exact_tracked_source_archive", "source_ref": SOURCE_REF,
               "source_sha": SOURCE_SHA, "ref_manifest_sha256": digest(manifest),
-              "limit_bytes": LIMIT, "passed": False, "remote_mutated": False}
+              "limit_bytes": LIMIT, "passed": False, "remote_git_refs_mutated": False}
     try:
+        registry_target("IMPERATHEN-source-" + SOURCE_SHA + ".tar.gz")
         with tempfile.TemporaryDirectory(prefix="imperathen-public-source-") as temporary:
             work = Path(temporary)
             checkout = work / "source.git"
@@ -178,10 +245,12 @@ def source_archive(output: Path, manifest: Path) -> None:
                           source_tree=run(["git", "rev-parse", SOURCE_SHA + "^{tree}"], checkout, capture=True).stdout.strip(),
                           tracked_entries=len(inventory.splitlines()), source_fsck_passed=True, gzip_verified=True)
             if archive.stat().st_size > LIMIT:
-                raise ValueError("Source archive exceeds the 950 MB artifact budget; no partial archive is delivered")
-            destination = deliver(archive, output, report["sha256"])
+                raise ValueError("Complete source archive exceeds the generic-package file budget")
+            report["registry"] = publish_registry_file(archive, report["sha256"])
+            output.mkdir(parents=True, exist_ok=True)
             (output / "source-tree.txt").write_text(inventory)
-            (output / "SHA256SUMS.txt").write_text(report["sha256"] + "  " + destination.name + "\n")
+            (output / "SHA256SUMS.txt").write_text(report["sha256"] + "  " + archive.name + "\n")
+            (output / "DOWNLOAD_URL.txt").write_text(report["registry"]["download_url"] + "\n")
             report["passed"] = True
             print("PUBLIC_SOURCE_ARCHIVE_PASS", report["bytes"], SOURCE_SHA, flush=True)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
