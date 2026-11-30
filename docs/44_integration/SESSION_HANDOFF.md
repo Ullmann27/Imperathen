@@ -1,5 +1,12 @@
 # IMPERATHEN – aktueller Session-Handoff
 
+## Neuer Asset-Abschnitt 30.11.2026: Blender-Bridge und Fabrica R4
+
+Die ursprüngliche Continuum-Bridge wurde in isoliertem lokalem Blender 4.3.2 tatsächlich installiert und mit ihrer Originalinbox geprüft. Ein eigener IMPERATHEN-Kanal und ein neuer GitHub-Testauftrag funktionieren ebenfalls. Fabrica 01 R4 verfeinert 35 Holzbaugruppen der gesicherten R3-Quelle; 82 Meshes, 67.267 Dreiecke, Marker, Vertexmasken und Animation bleiben erhalten. Fünf neue Cycles-Ansichten, tatsächlicher Readback aller zehn GLBs, 558 Godot-Import-/Physik- und 251 Renderprüfungen bestanden. Quellenbranch `feature/imperathen-blender-production-20261130`, Basis dieser isolierten Aufgabe `e5e1ae6b356655cd76c1e8cfd09aa74cb9b923eb`.
+
+Dateien, Hashes, konkrete Ausführung und Prüfgrenzen: [BLENDER_PRODUCTION_20261130.md](BLENDER_PRODUCTION_20261130.md). Nächste Materialaufgabe: Boden/Stein, Putz, Ton/Metall; finale Sicht-, Historik-, LOD-, Gameplay- und Android-Abnahme offen. Kein Weltgebäude ersetzt, keine neue APK, keine Änderung der nachstehenden gemeinsamen Integrations-/Buildarbeiten. Android-Blender wurde nicht ferngesteuert.
+
+
 Stand: 29.11.2026. **Der vollständige Produktions-CI auf `e1c08d2` ist bestanden.** Taberna und die aktuelle Fabrica-Variante wurden tatsächlich in Godot importiert, kollisionsgeprüft und sichtbar gerendert; alle neun Fabrica-Einzelexporte bestanden eigene Importprüfungen. Die konkrete Fehlerfamilie aus Dachorientierung, fehlender Dachunterseite und überbelichteter Prüfbühne ist geschlossen. Historische, vollständige Material-/AAA-, Gameplay-, LOD- und Android-Abnahme bleiben offen.
 
 ## 1. Gemeinsame Quelle und Arbeitsraum

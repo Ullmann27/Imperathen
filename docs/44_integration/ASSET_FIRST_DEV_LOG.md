@@ -1,4 +1,13 @@
 # DEV_LOG – Asset First
+
+## 30.11.2026 – geprüfter Blender-Kanal und Fabrica R4
+
+Originaler GitHub→Continuum-Operator real ausgeführt: 25 Einträge, 109 Objekte/96 Meshes, Duplikatschutz bestätigt. Eigener IMPERATHEN-Adapter v0.3.0: veröffentlichter Testjob mit fünf Meshes und einem Licht, Cycles-Render, BLEND-/GLB-Readback, Größen-/Projektgrenzen geprüft. Die Originalinbox wurde nicht geändert.
+
+Fabrica-R3-Quelle hashgebunden weiterentwickelt: 35 Holzbaugruppen mit vorhandener CC0-Holzquelle, metrischer Faserrichtung und transformierten Tangentennormalen. 29 Authoringprüfungen; sämtliche zehn GLBs erneut importiert, Blasebalgverformung 0,252442694 m pro Lederkörper, zyklische Rückkehr exakt. Haupt-GLB `3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31`, BLEND `b1156b1fe17147ba26350ecdffe5086971a3373ee16bf766ebd105aab8bb4590`. Fünf 1600×1200-Cycles-Ansichten und reale Godot-4.7.2-Gates: 558 Import-/Physikchecks und 251 Renderchecks bestanden. Export-Rundungsabweichung an drei Werkzeugwurzeln durch exakte Restaurierung der Transformkanäle behoben; Diagnose erhalten.
+
+Materialpolitur an Stein/Putz/Ton bleibt offen, ebenso finale historische/visuelle Abnahme, LOD, Weltintegration und Android. Keine neue Runtime-Autorität, keine APK und kein Main-Merge. Vollständige Nachweise: [BLENDER_PRODUCTION_20261130.md](BLENDER_PRODUCTION_20261130.md).
+
 ## 29.11.2026 – Gemeinsamer CI-Abschluss, echter Bildreview und gesicherte Revision 3
 
 Geprüfter Produktionscode: `e1c08d2a16bcf77ae231193a09488c766e02d26d`. Vollständiger Lauf https://github.com/Ullmann27/Imperathen/actions/runs/46282150368: alle 17 tatsächlichen Schritt-Einträge erfolgreich. Das Originalartefakt mit 219 Mitgliedern wurde nach Download gegen GitHubs SHA256 `0423192f39308ad5747ffd0e48839df0b1c0683fcafa2c7343bfa281096692e9`, ZIP-CRC und sichere Pfade geprüft.
