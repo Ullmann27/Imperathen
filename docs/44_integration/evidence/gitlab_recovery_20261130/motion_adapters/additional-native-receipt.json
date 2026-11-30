@@ -1,0 +1,39 @@
+{
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "/home/agent/imperathen_nullstand_20261130/prototype",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "/home/agent/imperathen_checks_20261130/motion/additional_runtime_probe.gd",
+    "--",
+    "/home/agent/imperathen_checks_20261130/motion/additional-native.json",
+    "/home/agent/imperathen_checks_20261130/motion/additional-contract.json",
+    "5376ad76b9216dc1f2861bb240007b476538e38a3ae549426ea316779da29b6e"
+  ],
+  "source_commit": "e651910b48ad314c94a16dfe3539c4ecd1b214ed",
+  "source_fingerprint_before": "5376ad76b9216dc1f2861bb240007b476538e38a3ae549426ea316779da29b6e",
+  "source_sha256": {
+    "prototype/tests/motion_core_sources.gd": "aef9feaee313eea6fbb91f30a75349e15fb76e047518ab31a2851e15796ec632",
+    "prototype/tests/motion_core_loops.gd": "fffc411cacc7f2b9f15e28512a51bbad9f820d3174c8e620d1d5c4eb46de73f7",
+    "prototype/tests/motion_core_observer.gd": "9383ea156a2840fc14a945fe0cc3039b37daaa3aeb13d299e51dda9b935d0e74",
+    "prototype/tests/motion_core_measurement.gd": "7098a641d4f85a24e1391b5399bbe16ad9003b3d64816b3af5431339e7913f3b",
+    "prototype/tests/motion_quality_measurement.gd": "751af0b7a78859ed756e3e259c5be30ec65fba2ce4f1ee07362a8f7709bcf4b3",
+    "prototype/tests/motion_quality_review.gd": "20f4fc676530788b9896d464fc697b55222e2692254775aa872b754f4aed6df9",
+    "prototype/tests/motion_skin_measurement.gd": "2358f8ce00d164be90bd6e363dbe84ac064f130baf9ca1248ce13d294477ac12",
+    "prototype/scripts/character_core/character_core.gd": "eea4b58138f72c29c879039848ab803454df83cb1634b146f388e54481e3efaa",
+    "prototype/scripts/character_core/meshy_core_adapter.gd": "8614cff48c92fbd17cebc8a12300f6a190a9e80d76410e3f194b472f0195e05b",
+    "prototype/scripts/character_core/locomotion_graph.gd": "d7b5ba9bb9be1a2d075d0735644790c31faeee7f6e24295e070e154d08ce01c8",
+    "prototype/scripts/character_core/foot_placement.gd": "94f8626aab5e62491db6fa70822c025e9d2c43816dc938638e37b34748bb3ade",
+    "prototype/scripts/visuals/village_person.gd": "d84db7a13fc9cccee33924870e854ae3529cdda253adfb1449a5a20c9e294566",
+    "prototype/scripts/visuals/meshy_character_registry.gd": "b4476c17daed56f276ecb3c23ddc3a916e9941fa61c497e04ea83ce4bdd426f3"
+  },
+  "scope": "All 20 registered recovered original rigs, diagnostic subset, no release approval",
+  "release_approved": false,
+  "exit_code": 0,
+  "seconds": 90.568,
+  "source_sha256_unchanged": true,
+  "source_fingerprint_after": "5376ad76b9216dc1f2861bb240007b476538e38a3ae549426ea316779da29b6e"
+}

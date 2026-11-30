@@ -1,0 +1,33 @@
+{
+  "raw_sources": 20,
+  "raw_clip_count": 220,
+  "raw_sample_count": 15220,
+  "native_subjects": 20,
+  "native_clips": 196,
+  "core_clips": 108,
+  "owner_clips": 88,
+  "classified_family_sample_count": 70508,
+  "actual_runtime_sample_count": 18996,
+  "sampling_errors": [],
+  "raw_asset_error_count": 0,
+  "family_gate_error_count": 173,
+  "source_binding_exact": true,
+  "native_ankle_receipt_max_error_m": 0.0,
+  "observed_native_loop_wraps": 156,
+  "family_metrics": {
+    "max_sole_penetration_m": 0.013749785721302,
+    "max_support_slip_m": 1.97022724151611,
+    "max_transition_position_jump_m": 0.309573113918304,
+    "max_transition_rotation_jump_deg": 36.4802691683753,
+    "skin_edge_violations": 0
+  },
+  "runtime_rig_metrics": {
+    "frozen_required_clips": 36,
+    "max_angular_speed_deg_s": 2188.81615010252,
+    "max_linear_speed_m_s": 18.5743868350983,
+    "max_loop_seam_deg": 4.2767250832376,
+    "max_loop_seam_m": 0.030854020267725,
+    "max_segment_error_m": 7.15255737304688e-07
+  },
+  "gate_passed": false
+}
