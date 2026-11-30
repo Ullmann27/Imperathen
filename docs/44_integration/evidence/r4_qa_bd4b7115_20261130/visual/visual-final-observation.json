@@ -1,0 +1,224 @@
+{
+  "schema": "imperathen.visual-ci-observation/v1",
+  "observed_at_utc": "2026-11-30T14:17:23.631786+00:00",
+  "scope": "Read-only observation of the one existing complete canonical visual job; no new job, retry, source/ref/permission change, or local product execution.",
+  "project_id": 89577832,
+  "pipeline_id": 3132810692,
+  "job_id": 18490444493,
+  "job_name": "canonical-source-release-visual",
+  "job_url": "https://gitlab.com/Ullmann27/Imperathen/-/jobs/18490444493",
+  "job_status": "success",
+  "started_at": "2026-11-30T13:49:53.285Z",
+  "finished_at": "2026-11-30T14:14:09.335Z",
+  "duration_seconds": 1456.05016,
+  "controller_commit": "e9418cdba5cea41711785749e27629e9254bceb7",
+  "controller_ref": "integration/github-gitlab-quality-r4-apt-20261130",
+  "product_commit_read_in_both_native_render_reports": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+  "expected_product_tree_from_frozen_parent_context": "640953bca90846de5c4d1bcfa2d97030c7097c26",
+  "product_source_json_directly_read": false,
+  "product_tree_directly_read_from_job_artifact": false,
+  "full_source_fingerprint_directly_read_from_job_artifact": false,
+  "recipe_source_path": ".github/workflows/fold7-city-apk.yml",
+  "reviewed_recipe_sha256": "7844e1b4ff7a0f1480c09e0480d17d18df22101ebf563d62871d88021857da29",
+  "bootstrap": {
+    "first_azure_index_line": "2026-11-30T13:50:33.451755Z 01O Get:1 http://azure.archive.ubuntu.com/ubuntu noble InRelease [256 kB]",
+    "actual_download_summaries": [
+      "2026-11-30T13:50:35.181407Z 01O Fetched 34.3 MB in 2s (18.2 MB/s)",
+      "2026-11-30T13:50:39.236315Z 01O Fetched 49.1 MB in 1s (39.3 MB/s)",
+      "2026-11-30T13:51:01.189006Z 01O Fetched 286 MB in 12s (23.0 MB/s)"
+    ],
+    "first_product_invocation": "2026-11-30T13:51:33.493468Z 01O \u001b[32;1m$ python3 -B tools/ci/canonical_source.py release-visual\u001b[0;m",
+    "completed_before_product_execution": true
+  },
+  "actual_workflow_steps": [
+    "2026-11-30T13:53:37.375650Z 01O IMPERATHEN_CLOUD_STEP release/visual/0: actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+    "2026-11-30T13:53:37.375921Z 01O IMPERATHEN_CLOUD_STEP release/visual/1: Require integrated Nullstand runtime sources before starting production",
+    "2026-11-30T13:53:37.693765Z 01O IMPERATHEN_CLOUD_STEP release/visual/2: Stage only the exact reviewed Taberna and Fabrica originals",
+    "2026-11-30T13:53:38.224541Z 01O IMPERATHEN_CLOUD_STEP release/visual/3: Real framebuffer rendering setup",
+    "2026-11-30T13:53:40.108723Z 01O IMPERATHEN_CLOUD_STEP release/visual/4: Stage exact owner story models for Android QA",
+    "2026-11-30T13:53:40.977512Z 01O IMPERATHEN_CLOUD_STEP release/visual/5: Stage all 19 original-source model families from pinned derivatives",
+    "2026-11-30T13:53:46.010851Z 01O IMPERATHEN_CLOUD_STEP release/visual/6: Import the user's already rigged original boy without new secrets",
+    "2026-11-30T13:53:46.376918Z 01O IMPERATHEN_CLOUD_STEP release/visual/7: Retarget recorded human walk run and unarmed combat onto the exact original youth",
+    "2026-11-30T13:59:47.972946Z 01O IMPERATHEN_CLOUD_STEP release/visual/8: Build exact original city and import visual scene",
+    "2026-11-30T14:00:15.566766Z 01O IMPERATHEN_CLOUD_STEP release/visual/9: Build the distinct authored Marcus family",
+    "2026-11-30T14:01:25.616833Z 01O IMPERATHEN_CLOUD_STEP release/visual/10: Complete native vegetation meshes and distance impostors",
+    "2026-11-30T14:03:06.584971Z 01O IMPERATHEN_CLOUD_STEP release/visual/11: Bake original workplace collisions and routes before source fingerprints",
+    "2026-11-30T14:12:08.985244Z 01O IMPERATHEN_CLOUD_STEP release/visual/12: Reconcile three measured kick tracks before functional gates",
+    "2026-11-30T14:12:27.730314Z 01O IMPERATHEN_CLOUD_STEP release/visual/13: Import the same staged asset families and validate the visual capture script",
+    "2026-11-30T14:12:39.137468Z 01O IMPERATHEN_CLOUD_STEP release/visual/14: Capture High and Very High actual Godot city at same three viewpoints"
+  ],
+  "actual_native_markers": [
+    "2026-11-30T14:10:18.732475Z 01O AUTHORED_WORKPLACES_BUILD PASS sites=2 errors=0",
+    "2026-11-30T14:10:18.981689Z 01O NULLSTAND_WORKPLACE_BAKE_VERIFIED",
+    "2026-11-30T14:10:42.090711Z 01O VALDORA_ROUTE_GRID samples=46689 blocked=5525",
+    "2026-11-30T14:12:08.813723Z 01O AUTHORED_WORKPLACES_RESULT checks=2477 failures=0 walked_metres=78.83 max_speed=1.474",
+    "2026-11-30T14:12:08.814201Z 01O AUTHORED_WORKPLACES_PASS",
+    "2026-11-30T14:12:27.713663Z 01O MELEE_KICKS_REBAKE_PASS {\"front_kick\": {\"windup\": 0.06666666666666667, \"active\": 0.4666666666666667, \"reach\": 1.0169000000000001, \"start\": 4, \"peak\": 25, \"end\": 31, \"support_slip_m\": 0.0, \"bone_speed_m_s\": 3.2115}, \"side_kick\": {\"windup\": 0.08333333333333333, \"active\": 0.5333333333333333, \"reach\": 1.0863, \"start\": 5, \"peak\": 29, \"end\": 36, \"support_slip_m\": 0.0, \"bone_speed_m_s\": 3.1421}, \"high_kick\": {\"windup\": 0.08333333333333333, \"active\": 0.6333333333333333, \"reach\": 1.0413000000000001, \"start\": 5, \"peak\": 29, \"end\": 42, \"support_slip_m\": 0.0, \"bone_speed_m_s\": 3.5133}}",
+    "2026-11-30T14:13:25.601554Z 01O ROMAN_CITY_VISUAL_TEARDOWN {\"render_frames_drained\":5,\"scene_freed\":true}",
+    "2026-11-30T14:13:59.686843Z 01O ROMAN_CITY_VISUAL_TEARDOWN {\"render_frames_drained\":5,\"scene_freed\":true}",
+    "2026-11-30T14:14:04.467112Z 01O IMPERATHEN_CLOUD_TECHNICAL_JOB_PASS"
+  ],
+  "renderer_reports_from_original_trace": [
+    {
+      "trace_timestamp_utc": "2026-11-30T14:13:25.601756Z",
+      "failures": [],
+      "mortar_surfaces_tuned": 1,
+      "physical_fold7": false,
+      "quality_profile": "high",
+      "real_rendered_frames": [
+        {
+          "bytes": 913017,
+          "file": "high_market.png",
+          "max_sampled_luma": 0.99068313781023,
+          "min_sampled_luma": 0.019057255628705,
+          "scene": "market",
+          "sha256": "505f35822d7dc6cc693aa697e5aa24574b5ff96d2658a7f9761cdbd4c173e8e6"
+        },
+        {
+          "bytes": 1047358,
+          "file": "high_forum.png",
+          "max_sampled_luma": 0.996319215905666,
+          "min_sampled_luma": 0.019057255628705,
+          "scene": "forum",
+          "sha256": "a734c42a53a30fda7d29e12401dc6ead6906bc39880c3ba7eed30a33e9bc3d1e"
+        },
+        {
+          "bytes": 970992,
+          "file": "high_masonry.png",
+          "max_sampled_luma": 0.918989808750152,
+          "min_sampled_luma": 0.019057255628705,
+          "scene": "masonry",
+          "sha256": "07d2fd4636e5954e0aa90af7456098cb4ec8b386a6ba38fc7d83ba88f82f73a3"
+        }
+      ],
+      "renderer": "gl_compatibility",
+      "run_id": "",
+      "source": "Godot 4.7.2 real GL Compatibility framebuffer using Xvfb, not an AI concept image",
+      "source_revision": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+      "status": "pass",
+      "visible_art_review": "required"
+    },
+    {
+      "trace_timestamp_utc": "2026-11-30T14:13:59.686862Z",
+      "failures": [],
+      "mortar_surfaces_tuned": 1,
+      "physical_fold7": false,
+      "quality_profile": "very_high",
+      "real_rendered_frames": [
+        {
+          "bytes": 912866,
+          "file": "very_high_market.png",
+          "max_sampled_luma": 0.99068313781023,
+          "min_sampled_luma": 0.019057255628705,
+          "scene": "market",
+          "sha256": "f2b0f492c73e7b8248d2be6897b2fe1daf047405c0f52e0ef9a4fc4d1a3e8a01"
+        },
+        {
+          "bytes": 1044164,
+          "file": "very_high_forum.png",
+          "max_sampled_luma": 0.996319215905666,
+          "min_sampled_luma": 0.019057255628705,
+          "scene": "forum",
+          "sha256": "c40024873ba044fb898630985a99ea1cec3723d3c66e21ad52d7abf1b8f302be"
+        },
+        {
+          "bytes": 970210,
+          "file": "very_high_masonry.png",
+          "max_sampled_luma": 0.918989808750152,
+          "min_sampled_luma": 0.019057255628705,
+          "scene": "masonry",
+          "sha256": "89e7dae5c484a278cf52c35683cfddfb4149bfdf7ffb76e761db560856c41f39"
+        }
+      ],
+      "renderer": "gl_compatibility",
+      "run_id": "",
+      "source": "Godot 4.7.2 real GL Compatibility framebuffer using Xvfb, not an AI concept image",
+      "source_revision": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+      "status": "pass",
+      "visible_art_review": "required"
+    }
+  ],
+  "artifact_metadata_from_gitlab": [
+    {
+      "file_type": "archive",
+      "size": 7668113,
+      "filename": "imperathen-canonical-canonical-source-release-visual-3132810692-18490444493.zip",
+      "file_format": "zip"
+    },
+    {
+      "file_type": "metadata",
+      "size": 2357,
+      "filename": "metadata.gz",
+      "file_format": "gzip"
+    }
+  ],
+  "artifact_access": {
+    "url": "https://gitlab.com/Ullmann27/Imperathen/-/jobs/18490444493/artifacts/download",
+    "scope": "unauthenticated read of the existing job artifact; no permission or token changes",
+    "observed_at_utc": "2026-11-30T14:15:20Z",
+    "downloaded": false,
+    "http_status": 404,
+    "content_type": "text/html; charset=utf-8"
+  },
+  "scope_limits": {
+    "png_bytes_downloaded": false,
+    "png_bytes_locally_hashed": false,
+    "images_visually_inspected": false,
+    "visible_art_review": "required",
+    "physical_fold7_test": false,
+    "apk_build_or_acceptance": false,
+    "full_motion_gate_acceptance": false,
+    "release_approved": false,
+    "same_commit_dual_platform_acceptance": false
+  },
+  "native_error_lines": [],
+  "trace_truncation_markers": [],
+  "trace": {
+    "file": "visual-trace.redacted.log",
+    "bytes": 2455664,
+    "sha256": "530878b14a4b73eae322afb6183495979db4414df7aa4fba4385d304924a273b",
+    "segments": 34,
+    "sequential_byte_offsets_contiguous": true,
+    "contains_utf8_replacement_characters": false,
+    "includes_runner_start_and_success_end": true,
+    "empty_trace_api_data_responses_preserved_without_advancing_cursor": 4,
+    "original_bytes": 2455650,
+    "original_sha256": "cfe6c37ed25963166936f2bac57cd2c45b88526f9b5324504260aac07d83cfd2",
+    "collection_offset_integrity_applies_to": "Original trace before its single credential redaction; mapping is in manifest.json.",
+    "observation_index_retained_privately": true
+  },
+  "local_reconstruction_only": "The original trace was concatenated from authenticated connector reads at contiguous byte offsets. The public copy differs only by the documented token redaction. PNG hashes and sizes are actual runner-reported values; no PNG byte readback was available.",
+  "preceding_retarget_review_markers": [
+    "2026-11-30T13:54:24.061581Z 01O YOUTH_SURFACE_REVIEW 0 {\"pose_samples\": 140, \"surfaces\": [{\"vertices\": 13484, \"edges\": 24756, \"changed_vertices\": 0, \"before_edges\": 13, \"after_edges\": 13, \"before_max_excess_m\": 0.1240791097613701, \"after_max_excess_m\": 0.1240791097613701, \"initial_candidate_vertices\": 0, \"confident_garment_vertices\": 127, \"remaining_arm_weight_on_confident_vertices\": 1.0000000894069672, \"new_overstretched_edges\": 0}, {\"vertices\": 185, \"edges\": 39, \"changed_vertices\": 0, \"before_edges\": 0, \"after_edges\": 0, \"before_max_excess_m\": 0.0, \"after_max_excess_m\": 0.0, \"initial_candidate_vertices\": 0, \"confident_garment_vertices\": 0, \"remaining_arm_weight_on_confident_vertices\": 0.0, \"new_overstretched_edges\": 0}, {\"vertices\": 7935, \"edges\": 22938, \"changed_vertices\": 0, \"before_edges\": 0, \"after_edges\": 0, \"before_max_excess_m\": 0.0, \"after_max_excess_m\": 0.0, \"initial_candidate_vertices\": 0, \"confident_garment_vertices\": 0, \"remaining_arm_weight_on_confident_vertices\": 0.0, \"new_overstretched_edges\": 0}], \"changed_vertices\": 0, \"remaining_overstretched_edges\": 13, \"status\": \"unresolved_surface_deformation\"}",
+    "2026-11-30T13:54:36.899283Z 01O YOUTH_SURFACE_REVIEW 1 {\"pose_samples\": 140, \"surfaces\": [{\"vertices\": 8326, \"edges\": 13542, \"changed_vertices\": 0, \"before_edges\": 7, \"after_edges\": 7, \"before_max_excess_m\": 0.09599710184287968, \"after_max_excess_m\": 0.09599710184287968, \"initial_candidate_vertices\": 0, \"confident_garment_vertices\": 72, \"remaining_arm_weight_on_confident_vertices\": 1.0000000747386366, \"new_overstretched_edges\": 0}, {\"vertices\": 149, \"edges\": 35, \"changed_vertices\": 0, \"before_edges\": 0, \"after_edges\": 0, \"before_max_excess_m\": 0.0, \"after_max_excess_m\": 0.0, \"initial_candidate_vertices\": 0, \"confident_garment_vertices\": 0, \"remaining_arm_weight_on_confident_vertices\": 0.0, \"new_overstretched_edges\": 0}, {\"vertices\": 3860, \"edges\": 10975, \"changed_vertices\": 0, \"before_edges\": 22, \"after_edges\": 22, \"before_max_excess_m\": 0.014669699269099876, \"after_max_excess_m\": 0.014669699269099876, \"initial_candidate_vertices\": 0, \"confident_garment_vertices\": 0, \"remaining_arm_weight_on_confident_vertices\": 0.0, \"new_overstretched_edges\": 0}], \"changed_vertices\": 0, \"remaining_overstretched_edges\": 29, \"status\": \"unresolved_surface_deformation\"}",
+    "2026-11-30T13:54:43.659419Z 01O YOUTH_SURFACE_REVIEW 2 {\"pose_samples\": 140, \"surfaces\": [{\"vertices\": 3665, \"edges\": 5148, \"changed_vertices\": 0, \"before_edges\": 4, \"after_edges\": 4, \"before_max_excess_m\": 0.037607079974708094, \"after_max_excess_m\": 0.037607079974708094, \"initial_candidate_vertices\": 0, \"confident_garment_vertices\": 43, \"remaining_arm_weight_on_confident_vertices\": 1.0000000472646207, \"new_overstretched_edges\": 0}, {\"vertices\": 116, \"edges\": 19, \"changed_vertices\": 0, \"before_edges\": 0, \"after_edges\": 0, \"before_max_excess_m\": 0.0, \"after_max_excess_m\": 0.0, \"initial_candidate_vertices\": 0, \"confident_garment_vertices\": 0, \"remaining_arm_weight_on_confident_vertices\": 0.0, \"new_overstretched_edges\": 0}, {\"vertices\": 1252, \"edges\": 3419, \"changed_vertices\": 0, \"before_edges\": 3, \"after_edges\": 3, \"before_max_excess_m\": 0.009403250048161074, \"after_max_excess_m\": 0.009403250048161074, \"initial_candidate_vertices\": 0, \"confident_garment_vertices\": 0, \"remaining_arm_weight_on_confident_vertices\": 0.0, \"new_overstretched_edges\": 0}], \"changed_vertices\": 0, \"remaining_overstretched_edges\": 7, \"status\": \"unresolved_surface_deformation\"}",
+    "2026-11-30T13:58:54.470009Z 01O YOUTH_SURFACE_REVIEW 0 {\"pose_samples\": 140, \"surfaces\": [{\"vertices\": 33888, \"edges\": 63233, \"changed_vertices\": 0, \"before_edges\": 2925, \"after_edges\": 2925, \"before_max_excess_m\": 0.6737249586851611, \"after_max_excess_m\": 0.6737249586851611, \"initial_candidate_vertices\": 1172, \"confident_garment_vertices\": 2974, \"remaining_arm_weight_on_confident_vertices\": 1.0000000928994268, \"new_overstretched_edges\": 0}, {\"vertices\": 185, \"edges\": 253, \"changed_vertices\": 0, \"before_edges\": 0, \"after_edges\": 0, \"before_max_excess_m\": 0.0, \"after_max_excess_m\": 0.0, \"initial_candidate_vertices\": 0, \"confident_garment_vertices\": 0, \"remaining_arm_weight_on_confident_vertices\": 0.0, \"new_overstretched_edges\": 0}], \"changed_vertices\": 0, \"remaining_overstretched_edges\": 2925, \"status\": \"unresolved_surface_deformation\"}",
+    "2026-11-30T13:59:21.089603Z 01O YOUTH_SURFACE_REVIEW 1 {\"pose_samples\": 140, \"surfaces\": [{\"vertices\": 20170, \"edges\": 33655, \"changed_vertices\": 0, \"before_edges\": 1710, \"after_edges\": 1710, \"before_max_excess_m\": 0.6886851369010237, \"after_max_excess_m\": 0.6886851369010237, \"initial_candidate_vertices\": 708, \"confident_garment_vertices\": 1778, \"remaining_arm_weight_on_confident_vertices\": 1.0000000928994268, \"new_overstretched_edges\": 0}, {\"vertices\": 149, \"edges\": 199, \"changed_vertices\": 0, \"before_edges\": 0, \"after_edges\": 0, \"before_max_excess_m\": 0.0, \"after_max_excess_m\": 0.0, \"initial_candidate_vertices\": 0, \"confident_garment_vertices\": 0, \"remaining_arm_weight_on_confident_vertices\": 0.0, \"new_overstretched_edges\": 0}], \"changed_vertices\": 0, \"remaining_overstretched_edges\": 1710, \"status\": \"unresolved_surface_deformation\"}",
+    "2026-11-30T13:59:36.313646Z 01O YOUTH_SURFACE_REVIEW 2 {\"pose_samples\": 140, \"surfaces\": [{\"vertices\": 9446, \"edges\": 13698, \"changed_vertices\": 0, \"before_edges\": 737, \"after_edges\": 737, \"before_max_excess_m\": 0.6589220062326724, \"after_max_excess_m\": 0.6589220062326724, \"initial_candidate_vertices\": 318, \"confident_garment_vertices\": 885, \"remaining_arm_weight_on_confident_vertices\": 1.0000000928994268, \"new_overstretched_edges\": 0}, {\"vertices\": 116, \"edges\": 150, \"changed_vertices\": 0, \"before_edges\": 0, \"after_edges\": 0, \"before_max_excess_m\": 0.0, \"after_max_excess_m\": 0.0, \"initial_candidate_vertices\": 0, \"confident_garment_vertices\": 0, \"remaining_arm_weight_on_confident_vertices\": 0.0, \"new_overstretched_edges\": 0}], \"changed_vertices\": 0, \"remaining_overstretched_edges\": 737, \"status\": \"unresolved_surface_deformation\"}",
+    "2026-11-30T13:59:45.385013Z 01O YOUTH_SURFACE_REVIEW 3 {\"pose_samples\": 140, \"surfaces\": [{\"vertices\": 3522, \"edges\": 4746, \"changed_vertices\": 178, \"before_edges\": 236, \"after_edges\": 140, \"before_max_excess_m\": 0.5286783582647401, \"after_max_excess_m\": 0.5031525074961204, \"initial_candidate_vertices\": 78, \"confident_garment_vertices\": 345, \"remaining_arm_weight_on_confident_vertices\": 1.0000000782310963, \"new_overstretched_edges\": 19}, {\"vertices\": 81, \"edges\": 112, \"changed_vertices\": 0, \"before_edges\": 0, \"after_edges\": 0, \"before_max_excess_m\": 0.0, \"after_max_excess_m\": 0.0, \"initial_candidate_vertices\": 0, \"confident_garment_vertices\": 0, \"remaining_arm_weight_on_confident_vertices\": 0.0, \"new_overstretched_edges\": 0}], \"changed_vertices\": 178, \"remaining_overstretched_edges\": 140, \"status\": \"unresolved_surface_deformation\"}",
+    "2026-11-30T13:54:08.856690Z 01O YOUTH_WEAPON_REVIEW 0 {\"separate_weapon_geometry_removed\": true, \"source_weapon_vertices\": 1673, \"residual_faces_removed\": 0, \"preserved_skin_faces\": 222, \"surfaces\": [{\"faces_before\": 12350, \"faces_after\": 12350, \"removed\": 0}, {\"faces_before\": 14, \"faces_after\": 14, \"removed\": 0}, {\"faces_before\": 15008, \"faces_after\": 15008, \"removed\": 0}], \"remaining_fused_hilt_visual_review_required\": true}",
+    "2026-11-30T13:54:27.726103Z 01O YOUTH_WEAPON_REVIEW 1 {\"separate_weapon_geometry_removed\": true, \"source_weapon_vertices\": 994, \"residual_faces_removed\": 2, \"preserved_skin_faces\": 153, \"surfaces\": [{\"faces_before\": 6291, \"faces_after\": 6289, \"removed\": 2}, {\"faces_before\": 12, \"faces_after\": 12, \"removed\": 0}, {\"faces_before\": 7120, \"faces_after\": 7120, \"removed\": 0}], \"remaining_fused_hilt_visual_review_required\": true}",
+    "2026-11-30T13:54:39.299885Z 01O YOUTH_WEAPON_REVIEW 2 {\"separate_weapon_geometry_removed\": true, \"source_weapon_vertices\": 443, \"residual_faces_removed\": 1, \"preserved_skin_faces\": 67, \"surfaces\": [{\"faces_before\": 2185, \"faces_after\": 2184, \"removed\": 1}, {\"faces_before\": 7, \"faces_after\": 7, \"removed\": 0}, {\"faces_before\": 2172, \"faces_after\": 2172, \"removed\": 0}], \"remaining_fused_hilt_visual_review_required\": true}",
+    "2026-11-30T13:54:45.493902Z 01O YOUTH_WEAPON_REVIEW 3 {\"separate_weapon_geometry_removed\": true, \"source_weapon_vertices\": 327, \"residual_faces_removed\": 0, \"preserved_skin_faces\": 17, \"surfaces\": [{\"faces_before\": 541, \"faces_after\": 541, \"removed\": 0}, {\"faces_before\": 5, \"faces_after\": 5, \"removed\": 0}, {\"faces_before\": 712, \"faces_after\": 712, \"removed\": 0}], \"remaining_fused_hilt_visual_review_required\": true}",
+    "2026-11-30T13:58:31.283791Z 01O YOUTH_WEAPON_REVIEW 0 {\"separate_weapon_geometry_removed\": true, \"source_weapon_vertices\": 1673, \"residual_faces_removed\": 44, \"preserved_skin_faces\": 749, \"surfaces\": [{\"faces_before\": 31881, \"faces_after\": 31837, \"removed\": 44}, {\"faces_before\": 104, \"faces_after\": 104, \"removed\": 0}], \"remaining_fused_hilt_visual_review_required\": true}",
+    "2026-11-30T13:59:07.586306Z 01O YOUTH_WEAPON_REVIEW 1 {\"separate_weapon_geometry_removed\": true, \"source_weapon_vertices\": 994, \"residual_faces_removed\": 39, \"preserved_skin_faces\": 512, \"surfaces\": [{\"faces_before\": 15912, \"faces_after\": 15873, \"removed\": 39}, {\"faces_before\": 80, \"faces_after\": 80, \"removed\": 0}], \"remaining_fused_hilt_visual_review_required\": true}",
+    "2026-11-30T13:59:29.503100Z 01O YOUTH_WEAPON_REVIEW 2 {\"separate_weapon_geometry_removed\": true, \"source_weapon_vertices\": 443, \"residual_faces_removed\": 29, \"preserved_skin_faces\": 265, \"surfaces\": [{\"faces_before\": 5935, \"faces_after\": 5906, \"removed\": 29}, {\"faces_before\": 59, \"faces_after\": 59, \"removed\": 0}], \"remaining_fused_hilt_visual_review_required\": true}",
+    "2026-11-30T13:59:41.682018Z 01O YOUTH_WEAPON_REVIEW 3 {\"separate_weapon_geometry_removed\": true, \"source_weapon_vertices\": 327, \"residual_faces_removed\": 15, \"preserved_skin_faces\": 133, \"surfaces\": [{\"faces_before\": 1950, \"faces_after\": 1935, \"removed\": 15}, {\"faces_before\": 46, \"faces_after\": 46, \"removed\": 0}], \"remaining_fused_hilt_visual_review_required\": true}"
+  ],
+  "public_audit_export": {
+    "scope": "Publication copy of the completed read-only visual observation; no product refs or sources were changed.",
+    "original_observation_sha256": "d2cd2f41c75f79283a667d2fb229ca97feaa2cb3ce035f4e2a1b51ce79900361",
+    "unrelated_account_metadata": "Excluded: GitLab user profiles, avatar, emails, bios/social links, runner creator profiles and network addresses. Required repository/job/source identity URLs are retained.",
+    "trace_redaction": "Only the nine-character artifact-upload token field was replaced; all other trace bytes, including ANSI sequences, remain unchanged.",
+    "png_bytes_read": false,
+    "images_visually_inspected": false
+  },
+  "native_capture_dimensions": {
+    "width": 1280,
+    "height": 720,
+    "native_image_dimensions_checked_before_save": true,
+    "saved_frames_required_per_profile": 3,
+    "binding": "capture-script-binding.json",
+    "local_png_byte_readback": false
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "imperathen.public-visual-evidence-manifest/v1",
+  "created_at_utc": "2026-11-30T14:27:02.642330+00:00",
+  "scope": "Existing completed visual job 18490444493 / pipeline 3132810692 only. No new jobs, retries, product tests, source/ref/permission changes or image approvals during audit preparation.",
+  "product_commit": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+  "controller_commit": "e9418cdba5cea41711785749e27629e9254bceb7",
+  "original_trace": {
+    "bytes": 2455650,
+    "sha256": "cfe6c37ed25963166936f2bac57cd2c45b88526f9b5324504260aac07d83cfd2",
+    "preserved_unmodified": true,
+    "publication": "Retained separately; the unredacted trace is excluded from this public folder."
+  },
+  "redacted_trace": {
+    "file": "visual-trace.redacted.log",
+    "bytes": 2455664,
+    "sha256": "530878b14a4b73eae322afb6183495979db4414df7aa4fba4385d304924a273b"
+  },
+  "gzip": {
+    "file": "visual-trace.redacted.log.gz",
+    "bytes": 177360,
+    "sha256": "639b4809b78967ae36c1aa69b0125d847f254f2cc51c1d7317c65b98cc93b948",
+    "mtime": 0,
+    "embedded_filename": "",
+    "compression_level": 9,
+    "python_version": "3.12.14",
+    "zlib_runtime_version": "1.3.2",
+    "repeat_compression_byte_identical": true,
+    "decompressed_bytes_exactly_match_redacted_trace": true
+  },
+  "redactions": [
+    {
+      "kind": "GitLab artifact-upload token field",
+      "count": 1,
+      "original_line_lf_delimited": 19042,
+      "original_byte_start": 2455218,
+      "original_byte_end_exclusive": 2455227,
+      "original_value_bytes": 9,
+      "replacement": "[REDACTED_UPLOAD_TOKEN]",
+      "replacement_bytes": 23,
+      "reason": "Remove the upload token/credential fragment printed in GitLab upload progress. ANSI sequences split the key from its equals sign; inspection also used an ANSI-stripped view, while the published trace preserves those sequences."
+    }
+  ],
+  "redaction_description": "Only this token value was replaced. No native results, hashes, review warnings, timestamps or technical output were removed or normalized. No URL userinfo or query parameters were present. Unrelated GitLab user, committer and runner-profile metadata are absent from the limited observation report.",
+  "scan_scope": {
+    "ansi_stripped_view_inspected": true,
+    "authorization_headers_found": 0,
+    "url_userinfo_found": 0,
+    "url_query_parameters_found": 0,
+    "other_recognized_token_prefixes_found": 0,
+    "private_key_blocks_found": 0,
+    "jwt_patterns_found": 0,
+    "additional_credential_assignments_found": 0,
+    "note": "Actual pattern and URL inspection results; no general security certification."
+  },
+  "original_observation": {
+    "bytes": 24908,
+    "sha256": "d2cd2f41c75f79283a667d2fb229ca97feaa2cb3ce035f4e2a1b51ce79900361"
+  },
+  "dimensions": {
+    "native_gate_checked": true,
+    "width": 1280,
+    "height": 720,
+    "source_binding_file": "capture-script-binding.json",
+    "png_bytes_read": false
+  },
+  "publication_scope_limits": {
+    "art_visual_approval": false,
+    "physical_device_test": false,
+    "apk_acceptance": false,
+    "full_motion_gate_acceptance": false,
+    "release_approved": false,
+    "same_commit_dual_platform_acceptance": false
+  },
+  "files": [
+    {
+      "file": "capture-script-binding.json",
+      "bytes": 5068,
+      "sha256": "00f01415322f7dc242621dcc384c570256e06198892f645ed47d2591ca2d4a8e"
+    },
+    {
+      "file": "visual-final-observation.json",
+      "bytes": 22378,
+      "sha256": "560c9e091931ec1a6aa4f2361926528d06da04e73f28aa15b5f3c539b8284a65"
+    },
+    {
+      "file": "visual-trace.redacted.log",
+      "bytes": 2455664,
+      "sha256": "530878b14a4b73eae322afb6183495979db4414df7aa4fba4385d304924a273b"
+    },
+    {
+      "file": "visual-trace.redacted.log.gz",
+      "bytes": 177360,
+      "sha256": "639b4809b78967ae36c1aa69b0125d847f254f2cc51c1d7317c65b98cc93b948"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "imperathen.isolated-apt-fix-publication-readback/v1",
+  "repository": "Ullmann27/Imperathen",
+  "branch": "fix/nullstand-gitlab-apt-bootstrap-20261130",
+  "commit": "9ed24a2570fbdd7822367518b8768ccdbd45359b",
+  "tree": "d89a028963c9e039f086bc78a0dbe362e41a6a4d",
+  "parent": "7b7650fc18209d042328d7e515b8f628b0821376",
+  "commit_url": "https://github.com/Ullmann27/Imperathen/commit/9ed24a2570fbdd7822367518b8768ccdbd45359b",
+  "branch_url": "https://github.com/Ullmann27/Imperathen/tree/fix/nullstand-gitlab-apt-bootstrap-20261130",
+  "exact_file_count": 10,
+  "all_published_utf8_bytes_identical": true,
+  "comparison_exactly_one_new_commit": true,
+  "comparison_changed_paths_exact": true,
+  "files": [
+    {
+      "path": "tools/ci/gitlab_bootstrap.sh",
+      "git_blob": "ad00199cc5ea20385528ec87d693449ee63ee589",
+      "sha256": "64fe7ba1583281d539bfc936b6e918db0e67c0f98b78b7b8f85e55260de3920e",
+      "full_utf8_bytes_identical": true
+    },
+    {
+      "path": ".gitlab/ci/canonical-source.yml",
+      "git_blob": "a5738030b37a008064e04f75a33c665662cc2bb4",
+      "sha256": "ac2d4b6b663181d8c8b8eb057ea96a5a0c4acee5335450146eddc2d91f1a42b5",
+      "full_utf8_bytes_identical": true
+    },
+    {
+      "path": "tests/gitlab_bootstrap_test.py",
+      "git_blob": "992b93d1e87ae3e6f23e9c271efe0b930ab2f860",
+      "sha256": "d2ee2e3cc1915293d46bc26a1907739ae01ab49d07eb345cc2c61aa30d98e409",
+      "full_utf8_bytes_identical": true
+    },
+    {
+      "path": "tests/canonical_source_test.py",
+      "git_blob": "f947074621b0c42e528356c0672823e8b2de3f85",
+      "sha256": "1fd701fe8bba913e9ff703043bb67fff988684eaa9301877ffeafd8e6dea685e",
+      "full_utf8_bytes_identical": true
+    },
+    {
+      "path": "docs/44_integration/GITLAB_APT_BOOTSTRAP_20261130.md",
+      "git_blob": "b60aa440869109808ba16e9925afb52bcadc8441",
+      "sha256": "aa0a31f99d137f3aeb7fa623757b62ff92579c272142a95704dc94588a483db9",
+      "full_utf8_bytes_identical": true
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_bootstrap_20261130/verification.json",
+      "git_blob": "f4c3f8b638eb6e6cb744345a010a6b82235f5719",
+      "sha256": "3d8549c4d68752a6a7d2f43564805ec6beec0b01d370bb33ae9aeea67c152959",
+      "full_utf8_bytes_identical": true
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_bootstrap_20261130/source-baseline.json",
+      "git_blob": "7a7a2e58896920afb2cdd9127ee66c51142573f8",
+      "sha256": "1c9329fe36a83c231b3c20fa14517c5ce7f8344ff174be5414a30c3d113b39ec",
+      "full_utf8_bytes_identical": true
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_bootstrap_20261130/route-diagnosis.json",
+      "git_blob": "fc139d5c23f5de4e72fa79051baddeebb0e461c4",
+      "sha256": "aff85e73ce1f9150935235a57c9daec430bfc0a6d46adf141d5052672bb10c8e",
+      "full_utf8_bytes_identical": true
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_bootstrap_20261130/runner-route-proof.json",
+      "git_blob": "56b635a02e283f831254094db004aea98afb8e37",
+      "sha256": "0a93669ffd2f847fe792e7d47e263e4370e4c123002900668bf9765ebc49134f",
+      "full_utf8_bytes_identical": true
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_bootstrap_20261130/independent-review.json",
+      "git_blob": "ffb1ac7904632d945a287bb3da8b22d88aa54c10",
+      "sha256": "b5e4b40e4973205af9cabb67843c520d0480254984b1fa27d69d5e3ea996ef70",
+      "full_utf8_bytes_identical": true
+    }
+  ],
+  "canonical_refs_changed_by_this_agent": false,
+  "ci_jobs_started_by_this_agent": false,
+  "full_product_build_accepted": false,
+  "release_approved": false
+}

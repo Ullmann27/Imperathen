@@ -1,0 +1,206 @@
+{
+  "base_commit": "7b7650fc18209d042328d7e515b8f628b0821376",
+  "base_tree": "8b71a401af6cd34d7e479d1887315907927d1d8e",
+  "expected_tree": "640953bca90846de5c4d1bcfa2d97030c7097c26",
+  "files": [
+    {
+      "path": ".gitlab/ci/canonical-source.yml",
+      "bytes": 2993,
+      "sha256": "ac2d4b6b663181d8c8b8eb057ea96a5a0c4acee5335450146eddc2d91f1a42b5",
+      "git_blob": "a5738030b37a008064e04f75a33c665662cc2bb4",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/AETERNA_R4_CONTINUATION_20261130.md",
+      "bytes": 20745,
+      "sha256": "71f827ae7283430ead77ea031ab0f526bec7d734ddfcc9950282835fdfba6f30",
+      "git_blob": "5d8c95a0786e7eff963f1ed9ad7441c9f1a27f5b",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/GITLAB_APT_BOOTSTRAP_20261130.md",
+      "bytes": 6053,
+      "sha256": "aa0a31f99d137f3aeb7fa623757b62ff92579c272142a95704dc94588a483db9",
+      "git_blob": "b60aa440869109808ba16e9925afb52bcadc8441",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_bootstrap_20261130/independent-review.json",
+      "bytes": 3727,
+      "sha256": "b5e4b40e4973205af9cabb67843c520d0480254984b1fa27d69d5e3ea996ef70",
+      "git_blob": "ffb1ac7904632d945a287bb3da8b22d88aa54c10",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_bootstrap_20261130/route-diagnosis.json",
+      "bytes": 5549,
+      "sha256": "aff85e73ce1f9150935235a57c9daec430bfc0a6d46adf141d5052672bb10c8e",
+      "git_blob": "fc139d5c23f5de4e72fa79051baddeebb0e461c4",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_bootstrap_20261130/runner-route-proof.json",
+      "bytes": 2746,
+      "sha256": "0a93669ffd2f847fe792e7d47e263e4370e4c123002900668bf9765ebc49134f",
+      "git_blob": "56b635a02e283f831254094db004aea98afb8e37",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_bootstrap_20261130/source-baseline.json",
+      "bytes": 901,
+      "sha256": "2cb0ece301196ce824bc98aa0354e980e81206bc6c7ac0d801872fb850658957",
+      "git_blob": "2da9f039d65451625fd48857047d48690e722043",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_bootstrap_20261130/verification.json",
+      "bytes": 6599,
+      "sha256": "3d8549c4d68752a6a7d2f43564805ec6beec0b01d370bb33ae9aeea67c152959",
+      "git_blob": "f4c3f8b638eb6e6cb744345a010a6b82235f5719",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_route_recovery_20261130/diagnostic-source-readback.json",
+      "bytes": 1777,
+      "sha256": "bba3d30b1f528d208f018dc51999a1f13d08d6ff6719c65496f77b34a45c4e3c",
+      "git_blob": "efbcca9938f3f439a1d26227f1369a7f6c4d02d3",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_route_recovery_20261130/diagnostic-trace.json",
+      "bytes": 9648,
+      "sha256": "5e9fb6dbf072cf4da4598b5eee732274a20cb042b6364fd69de0255b302457f2",
+      "git_blob": "8a7ff9a3e865d274993490475339444de1fe3cfc",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_route_recovery_20261130/integration-preflight.json",
+      "bytes": 1961,
+      "sha256": "abf54dd0623c7e04809263595401eb7035aa26a25ab94ca7925feb2c98f277ba",
+      "git_blob": "414df59a6a5619e7c2b2e70fbdabe9d19dabb763",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_route_recovery_20261130/preceding-qa-cancellation.json",
+      "bytes": 4046,
+      "sha256": "92cb80a473f66fb09d736fb4246fd3e984e85d977dac7620ebc1d61ca8e8f407",
+      "git_blob": "222da1cc2cc81dd6549113c6ff9ad5fdbbae5871",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_route_recovery_20261130/preceding-qa-trace.json",
+      "bytes": 98243,
+      "sha256": "de0fe7273920ba6e9ac1f5a2631199aef66e2ee4336bff97ac898e258baa418a",
+      "git_blob": "3cb59aee5a27d6f7dea76f261232ae44e99aae09",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_route_recovery_20261130/production-bootstrap-independent-review-final-v3.json",
+      "bytes": 3727,
+      "sha256": "b5e4b40e4973205af9cabb67843c520d0480254984b1fa27d69d5e3ea996ef70",
+      "git_blob": "ffb1ac7904632d945a287bb3da8b22d88aa54c10",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_route_recovery_20261130/production-bootstrap-independent-review-final.json",
+      "bytes": 3269,
+      "sha256": "2450ac8d25e960e9022b90372e79c3fec452383b2bd5baf9f23b39a8b98db3d6",
+      "git_blob": "d29e85d8f4ff2b8b97f0bf1ae31095879cc4cbd3",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_route_recovery_20261130/production-bootstrap-independent-review.json",
+      "bytes": 1829,
+      "sha256": "2e3b4a94cb7a6fc19ac090c931f0c4e81e095422a91604c3a61fe585db18a94f",
+      "git_blob": "2acb40823ec69f4e138f7db29bde32f63a63c311",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_route_recovery_20261130/route-diagnosis.json",
+      "bytes": 5549,
+      "sha256": "aff85e73ce1f9150935235a57c9daec430bfc0a6d46adf141d5052672bb10c8e",
+      "git_blob": "fc139d5c23f5de4e72fa79051baddeebb0e461c4",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_route_recovery_20261130/visual-18487963847-failure.json",
+      "bytes": 19345,
+      "sha256": "21d2bc47d27c6ae6bf5f0be865cbc0144b8fd655e250eaa16529b16aa977cb14",
+      "git_blob": "842f7e6f8dd4658ac38647b88bdf273063e57837",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/apt_route_recovery_20261130/visual-18488242030-failure.json",
+      "bytes": 17690,
+      "sha256": "fa7bf1adb299ac7035a7889b9bfcf79bf2bb558780a2deca5bacd8e8a1a6adf5",
+      "git_blob": "a123b901a37a808d14ca8d74de8d81333f4e982c",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/motion_033c_recovered_20261130/classification.json",
+      "bytes": 24236,
+      "sha256": "c65ddfbe2019c28795f2b15fb51c3bbba72d75327d0cc40668739536c93f38f8",
+      "git_blob": "76bc9c0ad7fcbeb4a5fa84aec2ea30677fa8c039",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/motion_033c_recovered_20261130/job-metadata.json",
+      "bytes": 1258,
+      "sha256": "913ed4d6f32134a6eb9a4a90b83cd139e08adefe3ef2e096f30fbfd8b3484835",
+      "git_blob": "77181ec00b5b96f99f51c7656df82f45434c0b41",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/motion_033c_recovered_20261130/motion-gate-excerpt.json",
+      "bytes": 80245,
+      "sha256": "61bed50d5379dd3221bc09e2d4aa7973782cbb5f7208100f65285493a1844ec2",
+      "git_blob": "3de636a3e438fb44c9a504b496440faf70a93b9b",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/motion_033c_recovered_20261130/trace-2490368.json",
+      "bytes": 147248,
+      "sha256": "74b92cab76f3a9802d8f6e61480f31128f98fbc2ae75b2769c6a2130f82cc312",
+      "git_blob": "390641c882dbf56e5ea3aaf3151e60406702d48d",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/44_integration/evidence/motion_033c_recovered_20261130/trace-2621440.json",
+      "bytes": 160184,
+      "sha256": "7f3a3b489b5263dcfa9374b23c4c55c0f133f9b4697d38a565f6230bf15f84b5",
+      "git_blob": "3a09ea7e7f7a56a0b00b755bfbe90717ee1dbca3",
+      "mode": "100644"
+    },
+    {
+      "path": "prototype/export_presets.cfg",
+      "bytes": 9953,
+      "sha256": "958789cbffe9bf71bffcdc38c8bbb1c4cc54e7f645d63d65962cc3d2ffdcd601",
+      "git_blob": "4ce8db35483264abfd5c5f80e529db8211b298c5",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/canonical_source_test.py",
+      "bytes": 42768,
+      "sha256": "1fd701fe8bba913e9ff703043bb67fff988684eaa9301877ffeafd8e6dea685e",
+      "git_blob": "f947074621b0c42e528356c0672823e8b2de3f85",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/gitlab_bootstrap_test.py",
+      "bytes": 13348,
+      "sha256": "d2ee2e3cc1915293d46bc26a1907739ae01ab49d07eb345cc2c61aa30d98e409",
+      "git_blob": "992b93d1e87ae3e6f23e9c271efe0b930ab2f860",
+      "mode": "100644"
+    },
+    {
+      "path": "tools/ci/gitlab_bootstrap.sh",
+      "bytes": 3783,
+      "sha256": "64fe7ba1583281d539bfc936b6e918db0e67c0f98b78b7b8f85e55260de3920e",
+      "git_blob": "ad00199cc5ea20385528ec87d693449ee63ee589",
+      "mode": "100644"
+    }
+  ],
+  "chunks": 6,
+  "bytes": 699420,
+  "isolated_fix_commit": "9ed24a2570fbdd7822367518b8768ccdbd45359b"
+}

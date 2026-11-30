@@ -1,0 +1,69 @@
+{
+  "schema": "imperathen.r4-apt-recovery-publication/v1",
+  "source": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+  "tree": "640953bca90846de5c4d1bcfa2d97030c7097c26",
+  "version_name": "0.8.0-cloud-20261130.4",
+  "version_code": 2026113004,
+  "source_refs": [
+    "integration/aeterna-resume-r4-20261130",
+    "integration/github-gitlab-quality-local-apk-20261130"
+  ],
+  "parents": [
+    "7b7650fc18209d042328d7e515b8f628b0821376",
+    "9ed24a2570fbdd7822367518b8768ccdbd45359b"
+  ],
+  "gitlab_controller": "e9418cdba5cea41711785749e27629e9254bceb7",
+  "gitlab_branch": "integration/github-gitlab-quality-r4-apt-20261130",
+  "pipeline_id": 3132810692,
+  "qa_job_id": 18490444491,
+  "visual_job_id": 18490444493,
+  "controller_readback": [
+    {
+      "path": "tools/ci/gitlab_bootstrap.sh",
+      "bytes": 3783,
+      "sha256": "64fe7ba1583281d539bfc936b6e918db0e67c0f98b78b7b8f85e55260de3920e",
+      "git_blob": "ad00199cc5ea20385528ec87d693449ee63ee589",
+      "exact_bytes_equal": true
+    },
+    {
+      "path": ".gitlab/ci/canonical-source.yml",
+      "bytes": 2993,
+      "sha256": "ac2d4b6b663181d8c8b8eb057ea96a5a0c4acee5335450146eddc2d91f1a42b5",
+      "git_blob": "a5738030b37a008064e04f75a33c665662cc2bb4",
+      "exact_bytes_equal": true
+    },
+    {
+      "path": "tests/canonical_source_test.py",
+      "bytes": 42768,
+      "sha256": "1fd701fe8bba913e9ff703043bb67fff988684eaa9301877ffeafd8e6dea685e",
+      "git_blob": "f947074621b0c42e528356c0672823e8b2de3f85",
+      "exact_bytes_equal": true
+    },
+    {
+      "path": "tests/gitlab_bootstrap_test.py",
+      "bytes": 13348,
+      "sha256": "d2ee2e3cc1915293d46bc26a1907739ae01ab49d07eb345cc2c61aa30d98e409",
+      "git_blob": "992b93d1e87ae3e6f23e9c271efe0b930ab2f860",
+      "exact_bytes_equal": true
+    },
+    {
+      "path": ".gitlab-ci.yml",
+      "bytes": 3706,
+      "sha256": "2fd18936c0a0365b8ada048eca50b6a3b415a95a8a7a43c042993f0afcd44ece",
+      "git_blob": "c5d420760776fadb9741d4ad085b88545db127aa",
+      "exact_bytes_equal": true
+    }
+  ],
+  "publication_manifest": "apt-fix-publication-manifest.json",
+  "source_refs_frozen": true,
+  "qa_completed": false,
+  "visual_completed": true,
+  "new_apk_verified": false,
+  "visual_status": "success",
+  "visual_finished_utc": "2026-11-30T14:14:09.335Z",
+  "visual_observation": "../imperathen-visual-18490444493-20261130/visual-final-observation.json",
+  "qa_observed_gameplay_groups_passed": 22,
+  "qa_observed_character_core_groups_passed": 11,
+  "qa_last_observed_phase": "running: native motion measurement, not yet exported",
+  "qa_observation_source": "Independent sequential GitLab trace observation by remote_recovery; exact final receipt pending"
+}

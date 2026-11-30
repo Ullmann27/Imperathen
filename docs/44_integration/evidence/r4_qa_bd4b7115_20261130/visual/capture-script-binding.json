@@ -1,0 +1,170 @@
+{
+  "schema": "imperathen.native-capture-dimension-binding/v1",
+  "repository": "Ullmann27/Imperathen",
+  "product_commit": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+  "path": "prototype/tests/roman_city_visual_capture.gd",
+  "source_url": "https://github.com/Ullmann27/Imperathen/blob/bd4b711560ca798d6163f2f30682d41ebef2606a/prototype/tests/roman_city_visual_capture.gd",
+  "github_blob_sha1": "63f810ddc8087fb365089c7b9ce04a27c988d925",
+  "source_sha256": "e52cf72bc469a8742c82b56b0e4c3fd8902a4bdaa403d65125bcd34cd4c14dc8",
+  "source_bytes": 6428,
+  "commit_pinned_github_bytes_read_back": true,
+  "matches_locally_reviewed_file_bytes": true,
+  "root_framebuffer_dimensions": [
+    {
+      "line": 40,
+      "text": "\troot.size=Vector2i(1280,720)"
+    }
+  ],
+  "actual_image_dimensions_and_failure_branch": [
+    {
+      "line": 80,
+      "text": "\t\tscene._place_camera(0.2)"
+    },
+    {
+      "line": 81,
+      "text": "\t\tfor i in 9:"
+    },
+    {
+      "line": 82,
+      "text": "\t\t\tawait RenderingServer.frame_post_draw"
+    },
+    {
+      "line": 83,
+      "text": "\t\tvar image := root.get_texture().get_image()"
+    },
+    {
+      "line": 84,
+      "text": "\t\tif image==null or image.get_width()!=1280 or image.get_height()!=720:"
+    },
+    {
+      "line": 85,
+      "text": "\t\t\tfailures.append(title+\": no complete actual 1280x720 screen capture\")"
+    },
+    {
+      "line": 86,
+      "text": "\t\t\tcontinue"
+    },
+    {
+      "line": 87,
+      "text": "\t\t# A uniform black dummy image must never be called a real city."
+    }
+  ],
+  "successful_png_write_and_frame_record": [
+    {
+      "line": 99,
+      "text": "\t\tvar path:=folder.path_join(profile+\"_\"+title+\".png\")"
+    },
+    {
+      "line": 100,
+      "text": "\t\tif image.save_png(path)!=OK:"
+    },
+    {
+      "line": 101,
+      "text": "\t\t\tfailures.append(title+\": PNG save failed\")"
+    },
+    {
+      "line": 102,
+      "text": "\t\t\tcontinue"
+    },
+    {
+      "line": 103,
+      "text": "\t\tvar file:=FileAccess.open(path,FileAccess.READ)"
+    },
+    {
+      "line": 104,
+      "text": "\t\tvar length:=file.get_length() if file!=null else 0"
+    },
+    {
+      "line": 105,
+      "text": "\t\tif file!=null:"
+    },
+    {
+      "line": 106,
+      "text": "\t\t\tfile.close()"
+    },
+    {
+      "line": 107,
+      "text": "\t\tif length<50000:"
+    },
+    {
+      "line": 108,
+      "text": "\t\t\tfailures.append(title+\": PNG unexpectedly too small\")"
+    },
+    {
+      "line": 109,
+      "text": "\t\tscreenshots.append({\"scene\":title,\"file\":path.get_file(),\"bytes\":length,"
+    },
+    {
+      "line": 110,
+      "text": "\t\t\t\"min_sampled_luma\":min_luma,\"max_sampled_luma\":max_luma,"
+    },
+    {
+      "line": 111,
+      "text": "\t\t\t\"sha256\":FileAccess.get_sha256(path)})"
+    }
+  ],
+  "required_three_frames_and_final_pass": [
+    {
+      "line": 138,
+      "text": "\tvar output={\"status\":\"pass\" if failures.is_empty() and screenshots.size()==3 else \"fail\","
+    },
+    {
+      "line": 139,
+      "text": "\t\t\"quality_profile\":profile,\"mortar_surfaces_tuned\":mortar_surfaces,"
+    },
+    {
+      "line": 140,
+      "text": "\t\t\"source_revision\":OS.get_environment(\"GITHUB_SHA\"),\"run_id\":OS.get_environment(\"GITHUB_RUN_ID\"),\"renderer\":RenderingServer.get_current_rendering_method(),"
+    },
+    {
+      "line": 141,
+      "text": "\t\t\"real_rendered_frames\":screenshots,"
+    },
+    {
+      "line": 142,
+      "text": "\t\t\"failures\":failures,\"physical_fold7\":false,"
+    },
+    {
+      "line": 143,
+      "text": "\t\t\"source\":\"Godot 4.7.2 real GL Compatibility framebuffer using Xvfb, not an AI concept image\","
+    },
+    {
+      "line": 144,
+      "text": "\t\t\"visible_art_review\":\"required\"}"
+    },
+    {
+      "line": 145,
+      "text": "\tvar report:=folder.path_join(profile+\"_report.json\")"
+    },
+    {
+      "line": 146,
+      "text": "\tvar handle:=FileAccess.open(report,FileAccess.WRITE)"
+    },
+    {
+      "line": 147,
+      "text": "\tif handle:"
+    },
+    {
+      "line": 148,
+      "text": "\t\thandle.store_string(JSON.stringify(output,\"\\t\"))"
+    },
+    {
+      "line": 149,
+      "text": "\t\thandle.close()"
+    },
+    {
+      "line": 150,
+      "text": "\tprint(\"ROMAN_CITY_VISUAL_RESULT \"+JSON.stringify(output))"
+    },
+    {
+      "line": 151,
+      "text": "\tprint(\"ROMAN_CITY_VISUAL_PASS\" if output.status==\"pass\" else \"ROMAN_CITY_VISUAL_FAIL\")"
+    },
+    {
+      "line": 152,
+      "text": "\tquit(0 if output.status==\"pass\" else 1)"
+    }
+  ],
+  "interpretation": "For each scene the native script requires a non-null image with actual width 1280 and height 720 before saving. Final PASS requires no failures and exactly three saved frame records. Both profiles reached this PASS in job 18490444493 on the same product commit.",
+  "boundary": "Native dimensions are proven by the executed script and its PASS reports. This audit did not read PNG bytes, decode images, independently measure image dimensions or grant visual art approval."
+}
