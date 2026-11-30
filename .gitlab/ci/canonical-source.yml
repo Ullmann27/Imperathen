@@ -15,7 +15,9 @@
     GIT_LFS_SKIP_SMUDGE: "1"
   before_script:
     - bash tools/ci/gitlab_bootstrap.sh minimal
-    - apt-get install -y --no-install-recommends git-lfs
+    - |
+      set -o pipefail
+      apt-get install -y --no-install-recommends git-lfs 2>&1 | tee artifacts/gitlab/canonical-packages.log
   retry: 0
   artifacts:
     access: developer
@@ -46,11 +48,13 @@ canonical-source-test-candidate:
   resource_group: imperathen-canonical-source-candidate
   before_script:
     - bash tools/ci/gitlab_bootstrap.sh minimal
-    - >-
-      apt-get install -y --no-install-recommends git-lfs blender python3-numpy
-      python3-scipy python3-pil ffmpeg xvfb xauth mesa-utils
-      libx11-6 libxcursor1 libxinerama1 libxi6 libxrandr2 libxxf86vm1 libsm6
-      libxrender1 libasound2t64 libgl1-mesa-dri libvulkan1 libxkbcommon0 fontconfig
+    - |
+      set -o pipefail
+      apt-get install -y --no-install-recommends git-lfs blender python3-numpy \
+        python3-scipy python3-pil ffmpeg xvfb xauth mesa-utils \
+        libx11-6 libxcursor1 libxinerama1 libxi6 libxrandr2 libxxf86vm1 libsm6 \
+        libxrender1 libasound2t64 libgl1-mesa-dri libvulkan1 libxkbcommon0 fontconfig \
+        2>&1 | tee artifacts/gitlab/canonical-packages.log
   script:
     - python3 -B tools/ci/canonical_source.py candidate
 
@@ -64,6 +68,7 @@ canonical-source-release-build:
     - python3 -B tools/ci/canonical_source.py release-build
   artifacts:
     paths:
+      - artifacts/gitlab/
       - artifacts/canonical-source-release-build/
 
 canonical-source-release-visual:
@@ -74,4 +79,5 @@ canonical-source-release-visual:
     - python3 -B tools/ci/canonical_source.py release-visual
   artifacts:
     paths:
+      - artifacts/gitlab/
       - artifacts/canonical-source-release-visual/
