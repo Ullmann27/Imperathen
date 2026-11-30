@@ -1,0 +1,14 @@
+test_verified_host_preserves_all_product_commands_for_both_recipe_variants (__main__.MarcusBlenderReuseTest.test_verified_host_preserves_all_product_commands_for_both_recipe_variants) ... FAIL
+
+======================================================================
+FAIL: test_verified_host_preserves_all_product_commands_for_both_recipe_variants (__main__.MarcusBlenderReuseTest.test_verified_host_preserves_all_product_commands_for_both_recipe_variants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/imperathen-motion-horse-20261130/tests/cloud_workflow_test.py", line 484, in test_verified_host_preserves_all_product_commands_for_both_recipe_variants
+    self.assertIsNotNone(result, "The already byte-bound exact Blender must replace its redundant download")
+AssertionError: unexpectedly None : The already byte-bound exact Blender must replace its redundant download
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+FAILED (failures=1)

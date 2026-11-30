@@ -436,5 +436,144 @@ class ToolchainReuseTest(unittest.TestCase):
         self.assertFalse(evidence["product_gate_removed"])
 
 
+class MarcusBlenderReuseTest(unittest.TestCase):
+    """Bound infrastructure fixtures; these do not simulate a real model export."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.base = Path(self.temporary.name)
+        self.root = self.base / "source"
+        self.installer = self.root / "tools/characters/install_marcus_blender.sh"
+        self.installer.parent.mkdir(parents=True)
+        shutil.copyfile(ROOT / "tools/characters/install_marcus_blender.sh", self.installer)
+        self.binary = self.base / "host/bin/blender"
+        self.binary.parent.mkdir(parents=True)
+        self.binary.write_text("#!/bin/sh\nexit 0\n")
+        self.binary.chmod(0o755)
+        self.receipt = self.base / "receipt.json"
+        self.receipt.write_text(json.dumps({"repository": CI.REPOSITORY, "complete": True}))
+        self.toolchain = {
+            "receipt_path": str(self.receipt), "receipt_sha256": CI.sha256(self.receipt),
+            "system_tools": {"blender": str(self.binary)},
+            "files": [{"path": str(self.binary), "bytes": self.binary.stat().st_size,
+                       "sha256": CI.sha256(self.binary)}],
+        }
+        self.runner = self.base / "runner"
+        self.runner.mkdir()
+        self.environment = {"PATH": str(self.binary.parent), "RUNNER_TEMP": str(self.runner)}
+        _, job = CI.recipe(ROOT, "playable-snapshot", "build", execute=True)
+        self.step = next(step for step in job["steps"]
+                         if step.get("name") == "Build the distinct authored Marcus family")
+        self.runtime = {"version": [4, 3, 2], "version_string": "4.3.2", "numpy_version": "2.2.4",
+                        "numpy_dot": 14, "gltf_exporter": "EXPORT_SCENE_OT_gltf"}
+
+    def observations(self, version="Blender 4.3.2", runtime=None):
+        return [version, "IMPERATHEN_MARCUS_BLENDER_PROBE " + json.dumps(runtime or self.runtime)]
+
+    def translate(self):
+        return CI.infrastructure_step(self.step, self.root, self.environment, self.toolchain)
+
+    def test_verified_host_preserves_all_product_commands_for_both_recipe_variants(self):
+        for recipe, kind in (("release", "build"), ("release", "visual"), ("playable-snapshot", "build")):
+            _, job = CI.recipe(ROOT, recipe, kind, execute=True)
+            self.step = next(step for step in job["steps"]
+                             if step.get("name") == "Build the distinct authored Marcus family")
+            with self.subTest(recipe=recipe, kind=kind), patch.object(CI, "probe", side_effect=self.observations()) as observed:
+                result = self.translate()
+            self.assertIsNotNone(result, "The already byte-bound exact Blender must replace its redundant download")
+            script, evidence = result
+            original_product = self.step["run"].split("\n", 2)[2]
+            self.assertTrue(script.endswith(original_product))
+            self.assertNotIn("install_marcus_blender.sh", script)
+            self.assertIn("ln -s --", script)
+            self.assertIn("validate_hero.py", script)
+            self.assertFalse(evidence["product_gate_removed"])
+            self.assertFalse(evidence["official_archive_download_verified"])
+            self.assertEqual(evidence["blender_probe"], self.runtime)
+            self.assertEqual(evidence["host_tools"]["blender"]["sha256"], CI.sha256(self.binary))
+            self.assertEqual(observed.call_args_list[0].args[0], [str(self.binary), "--version"])
+            self.assertIn("--python-exit-code", observed.call_args_list[1].args[0])
+            self.assertIn("io_scene_gltf2", observed.call_args_list[1].args[0][-1])
+
+    def test_modified_step_or_product_validation_is_rejected_before_any_probe(self):
+        original = self.step
+        for change in (original["run"] + "\necho extra\n",
+                       original["run"].replace("python3 tools/characters/validate_hero.py", "true")):
+            self.step = {**original, "run": change}
+            with self.subTest(script=change), patch.object(CI, "probe") as probe:
+                with self.assertRaisesRegex(ValueError, "Marcus.*step.*changed"):
+                    self.translate()
+                probe.assert_not_called()
+
+    def test_modified_installer_cannot_silently_change_the_required_version(self):
+        self.installer.write_text(self.installer.read_text().replace("version=4.3.2", "version=4.4.0"))
+        with patch.object(CI, "probe") as probe:
+            with self.assertRaisesRegex(ValueError, "Marcus.*installer.*changed"):
+                self.translate()
+            probe.assert_not_called()
+
+    def test_missing_or_changed_receipt_is_rejected_before_any_probe(self):
+        original = self.receipt.read_bytes()
+        for mode in ("missing", "changed"):
+            if mode == "missing":
+                self.receipt.unlink()
+            else:
+                self.receipt.write_bytes(original + b"\n")
+            with self.subTest(mode=mode), patch.object(CI, "probe") as probe:
+                with self.assertRaisesRegex(ValueError, "[Rr]eceipt"):
+                    self.translate()
+                probe.assert_not_called()
+
+    def test_unbound_or_changed_binary_and_wrong_path_are_rejected(self):
+        original = self.binary.read_bytes()
+        for mode in ("unbound", "bytes", "path"):
+            toolchain = json.loads(json.dumps(self.toolchain))
+            if mode == "unbound":
+                toolchain["files"] = []
+            elif mode == "bytes":
+                self.binary.write_bytes(original + b"# changed\n")
+            else:
+                toolchain["system_tools"]["blender"] = str(self.base / "other/blender")
+            with self.subTest(mode=mode), patch.object(CI, "probe") as probe:
+                with self.assertRaisesRegex(ValueError, "byte-bound|PATH differs"):
+                    CI.infrastructure_step(self.step, self.root, self.environment, toolchain)
+                probe.assert_not_called()
+            self.binary.write_bytes(original)
+
+    def test_wrong_version_or_runtime_capabilities_are_rejected(self):
+        for version, changes in (("Blender 4.3.1", {}), ("Blender 4.3.2 RC", {}),
+                                 ("Blender 4.3.2", {"version": [4, 4, 0]}),
+                                 ("Blender 4.3.2", {"gltf_exporter": "unregistered"}),
+                                 ("Blender 4.3.2", {"numpy_dot": 0})):
+            with self.subTest(version=version, changes=changes), patch.object(
+                    CI, "probe", side_effect=self.observations(version, {**self.runtime, **changes})):
+                with self.assertRaisesRegex(ValueError, "Blender 4.3.2|Marcus.*capability"):
+                    self.translate()
+
+    def test_failed_or_ambiguous_capability_probe_is_rejected(self):
+        for observation in ("", "IMPERATHEN_MARCUS_BLENDER_PROBE {}", "\n".join(self.observations()[1:] * 2)):
+            with self.subTest(output=observation), patch.object(CI, "probe", side_effect=["Blender 4.3.2", observation]):
+                with self.assertRaisesRegex(ValueError, "Marcus.*capability"):
+                    self.translate()
+        with patch.object(CI, "probe", side_effect=ValueError("Required tool probe failed: blender")):
+            with self.assertRaisesRegex(ValueError, "probe failed"):
+                self.translate()
+
+    def test_existing_runner_target_is_not_overwritten(self):
+        destination = self.runner / "marcus-blender"
+        destination.mkdir()
+        sentinel = destination / "existing-owner.txt"
+        sentinel.write_text("preserve this existing file")
+        with patch.object(CI, "probe", side_effect=self.observations()):
+            script, _ = self.translate()
+        environment = {**self.environment, "PATH": "/usr/bin:/bin"}
+        result = subprocess.run(["/bin/bash", "-c", script], env=environment, cwd=self.root,
+                                text=True, capture_output=True, timeout=10, check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(sentinel.read_text(), "preserve this existing file")
+        self.assertFalse((destination / "blender").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
