@@ -1,0 +1,2775 @@
+{
+  "schema": "imperathen.github-tree-scope/v1",
+  "observed_at_utc": "2026-11-30T10:49:36.731572+00:00",
+  "repository": "Ullmann27/Imperathen",
+  "scope": "Every locally fetched GitHub remote branch tip in the supplied repository; each distinct Git tree traversed once. No claim of remote-ref freshness or every ancestor commit.",
+  "method": {
+    "git_version": "git version 2.56.1",
+    "tree_command": [
+      "git",
+      "ls-tree",
+      "-r",
+      "-z",
+      "--full-tree",
+      "<tree>"
+    ],
+    "ls_tree_size_queries": false,
+    "git_no_lazy_fetch": true,
+    "working_tree_or_refs_modified": false,
+    "signing_key_contents_read": false,
+    "only_selected_config_blobs_read": true,
+    "selected_attribute_bytes_read": 260,
+    "exact_remote_attribute_blob_read": "cf30e67fb4f7b531796adc6d33744ac5418010a1",
+    "remote_attribute_blob_git_sha1_recomputed": true
+  },
+  "counts": {
+    "refs": 290,
+    "symbolic_refs": 0,
+    "unique_commits": 284,
+    "unique_trees": 283,
+    "tree_entries_across_unique_trees": 1125685,
+    "gitlink_tree_occurrences": 0,
+    "unique_gitlink_paths": 0,
+    "config_blob_objects": 2,
+    "unique_key_path_and_blob_pairs": 0,
+    "refs_with_gitattributes": 284,
+    "refs_without_gitattributes": 6,
+    "gitmodules": 0,
+    "lfs_filter_rule_lines": 0,
+    "potential_signing_key_paths": 0
+  },
+  "ref_snapshot_sha256": "abf0b32a62935f4b1bfd4ba541dd1bd26cfa82f34565534e72e3076ca9b739bb",
+  "refs": [
+    {
+      "ref": "refs/remotes/github/aeterna/imperium-politicum-20261126",
+      "commit": "0f5637f8e90e8a8492490707289f17109010ca03",
+      "tree": "9c20771b83c9aec01fdf5d14d10ce248c723d5e9"
+    },
+    {
+      "ref": "refs/remotes/github/aeterna/living-empire-20261126",
+      "commit": "13d173d658a7d4bb4adc9ee271ed7cc3d17e5098",
+      "tree": "82ab6721b1b23b786cd596d95adab4dc2ebdc544"
+    },
+    {
+      "ref": "refs/remotes/github/aeterna/regional-roads-20261126",
+      "commit": "1ab12647deafb8645c97b327fc584587b962343e",
+      "tree": "dc0f8e0dc182871ae106cb5a99cbc77ce1d205a7"
+    },
+    {
+      "ref": "refs/remotes/github/aeterna/roman-street-20261126",
+      "commit": "817777f127783cfac163bafdeb280574f540608e",
+      "tree": "3cca518022802c66f254dbbff83264ce053e951f"
+    },
+    {
+      "ref": "refs/remotes/github/art/meshy-unit-library-20261123",
+      "commit": "d0bb6a3b8b07e4ab5ad25448fa60c63c8dc75aa2",
+      "tree": "7b56960b2ad3bb6c5d789da28bd7bbf4632d795a"
+    },
+    {
+      "ref": "refs/remotes/github/art/meshy-unit-library-rebase-20261123",
+      "commit": "a0f500b568ea2a55b29e09798e5d2a08a8466d60",
+      "tree": "c2502d4fa34ac43199fa2d14d90ba79a9969e838"
+    },
+    {
+      "ref": "refs/remotes/github/art/roman-life-materials-followup-20261125",
+      "commit": "391331e01efcd929a9becd219f6d6e233fce310f",
+      "tree": "634b72e9766579f779aa571d91eec68b8653110a"
+    },
+    {
+      "ref": "refs/remotes/github/art/roman-life-shops-interiors-20261125",
+      "commit": "1c0575096bd51c7da9e1ab83bcb2abf61306d0b9",
+      "tree": "ab3856f0ab09911cdaef3288154365c0bddbe55c"
+    },
+    {
+      "ref": "refs/remotes/github/art/viva-roma-country-road-20261125",
+      "commit": "21c3a8bf142465448b09573d98509389650c9918",
+      "tree": "d3754a2dd06f9b1a2f25068dee2593819a8ed124"
+    },
+    {
+      "ref": "refs/remotes/github/art/viva-roma-sprint1-20261125",
+      "commit": "9385c3d487adb17e618978c5a52e9997c25233f5",
+      "tree": "f9f60a1c417bfa38f1fd7146fa9fd44fd4e49237"
+    },
+    {
+      "ref": "refs/remotes/github/art/viva-roma-sprint2-20261125",
+      "commit": "b846c67db7f6a167d4092eb33f520644550ee5aa",
+      "tree": "9217aca65338854f946716cc9f7b24e7c152121c"
+    },
+    {
+      "ref": "refs/remotes/github/asset-payload/nullstand-workplaces-20261129",
+      "commit": "0a03eabc017ae9efad03f25adec10de4c4d9f0b0",
+      "tree": "335cf30e014fd8a8f654e8c15e44359720dce85e"
+    },
+    {
+      "ref": "refs/remotes/github/audit/all-agent-runtime-coverage-20261126",
+      "commit": "d310c47c0b4794520d3251726612ecc99fe9acf7",
+      "tree": "bb72cce71bfeab1e1b0da3ae9fc51d1b65c20082"
+    },
+    {
+      "ref": "refs/remotes/github/build/imperathen-integrated-arm64-qa-20261126",
+      "commit": "1e8fadf6bf48042c5932f77577d46809397cf832",
+      "tree": "a3c4d7291574720ef6e882ba0e21f97f38cb1a77"
+    },
+    {
+      "ref": "refs/remotes/github/candidate/aeterna-i02-basket-20261128",
+      "commit": "b34adfdf014625828bf13ec47e60a220b9732da5",
+      "tree": "790717cefb13a4b6fe35ea12d906bee835ab5418"
+    },
+    {
+      "ref": "refs/remotes/github/chapter1/band1-alignment-20261124",
+      "commit": "38344fffb703f64978d4f6904f542e1912de668d",
+      "tree": "d1f982fabce1a7e5b97fc328061bbd345c4153f7"
+    },
+    {
+      "ref": "refs/remotes/github/checkpoint/aeterna-recovery-20261129",
+      "commit": "12c7c34a7a18d3624970f8a7142f4031f42fb1af",
+      "tree": "0b9624dd676664fd5d6965047b0ac96cc9fc7b15"
+    },
+    {
+      "ref": "refs/remotes/github/checkpoint/character-core-adapter-20261130",
+      "commit": "b6318e1d95d081820ca134b6952c2330dd1d725d",
+      "tree": "15586bda6cf5fe9af5d8ae630764c9ee8e070777"
+    },
+    {
+      "ref": "refs/remotes/github/docs/bootstrap-governance-20261122",
+      "commit": "a3e036ba24b99416b016337d81ab2b4067350fa3",
+      "tree": "ccd9902a659a223bb2297c6d1813f98c437031e5"
+    },
+    {
+      "ref": "refs/remotes/github/docs/game-direction-20261126",
+      "commit": "f413c65f8297e2943d1671f9a63c4315a4046a69",
+      "tree": "da778b6e5dd6f02e5df1ef26aedde4484aca917b"
+    },
+    {
+      "ref": "refs/remotes/github/docs/handover-gpt-fable-20261126",
+      "commit": "3e51be714ff39b625ba58487d6c26e1b84508266",
+      "tree": "f946cf315d9499589d801af53d4bd3662c0fd853"
+    },
+    {
+      "ref": "refs/remotes/github/feat/adult-parent-anatomy-voice-production-20261127",
+      "commit": "d23ea7b4c2bca68bd485deb0c6fcbc2318b8ef4c",
+      "tree": "49d7046af96d37f6a9d24d35977a7ba97691122b"
+    },
+    {
+      "ref": "refs/remotes/github/feat/aeterna-i00-camp-detail-20261127",
+      "commit": "5855a2336983ba03acbb81621dea4cd608d6c7c9",
+      "tree": "73ea6abf6de3714244720343933884ba1b438f14"
+    },
+    {
+      "ref": "refs/remotes/github/feat/aeterna-i00-vexillum-legion-20261127",
+      "commit": "75585794decd7bd2ea0bfbe9b50294d505b41150",
+      "tree": "ba8119a773ff413d6457965eff6b95bf0329d1f2"
+    },
+    {
+      "ref": "refs/remotes/github/feat/aeterna-nemotron-fold7-quality-20261127",
+      "commit": "1949489ecabf3ef12651b68ce3c8cc7e0d1fcbce",
+      "tree": "6ee5de1787b9f8bd7da7c91ff26f0b5ab11e5aed"
+    },
+    {
+      "ref": "refs/remotes/github/feat/architecture-families-20261126",
+      "commit": "c881b67f52faaf60f1f2b2822014e036bba2851b",
+      "tree": "6c3c252cd85f712e24652457a47de2c86027a6bc"
+    },
+    {
+      "ref": "refs/remotes/github/feat/colosseum-plaza-20261126",
+      "commit": "060d06733e8697a9930801aaa6eb9b5e96542b68",
+      "tree": "51303ae7e5a713ab68ea569c170229363741a5dd"
+    },
+    {
+      "ref": "refs/remotes/github/feat/entry-foundation-three-agents-20261122",
+      "commit": "201298a7c8b11a70c503fe5e68da292dca055ea1",
+      "tree": "c8f0dff9ba1bc9e88cd3abe384ffbc6c6e956c2c"
+    },
+    {
+      "ref": "refs/remotes/github/feat/facial-eye-rig-20261127",
+      "commit": "a71fba22ab36bff1eedd947684b4c7ee1147e7c5",
+      "tree": "61b3123c61c0fd25e3068ce698ad2ca9ed8a9a29"
+    },
+    {
+      "ref": "refs/remotes/github/feat/formation-movement-20261126",
+      "commit": "2c6c34de8e4a800dd694e60fdd2cd4c92d7a18c8",
+      "tree": "62ff1dcd1225d71a63f527f83456c878f7d18f5a"
+    },
+    {
+      "ref": "refs/remotes/github/feat/four-android-quality-presets-20261122",
+      "commit": "465ba3728cd8cb237f2489f3b0a3d57a8e15071c",
+      "tree": "828f3f80cf283bfc825d664c29044e60e1bbe311"
+    },
+    {
+      "ref": "refs/remotes/github/feat/germanic-tribes-ai-20261126",
+      "commit": "82367a8e7ee6315448218f575b837e7711f798ab",
+      "tree": "95da3b40673b18188fa0dc264d7d38af0621a39a"
+    },
+    {
+      "ref": "refs/remotes/github/feat/germanic-warrior-families-20261126",
+      "commit": "58185a19d0cb82980a4155821a87186d7cf65e71",
+      "tree": "b45c32993f35cc7adeb1d19d71ac6aee53d96212"
+    },
+    {
+      "ref": "refs/remotes/github/feat/house-interiors-detail-20261126",
+      "commit": "932ec4b73446658f6d800f3579db5d1f35c305fb",
+      "tree": "d5a65f2a93133ae888cbc4b78f218e653bf95b43"
+    },
+    {
+      "ref": "refs/remotes/github/feat/i01-three-cups-slice-20261126",
+      "commit": "0cb01956660cbc027c951be7bf9fd56a897f1fd9",
+      "tree": "4d1b92134d931d229e0ea3092acf09fb57d84073"
+    },
+    {
+      "ref": "refs/remotes/github/feat/i01-water-physical-continuity-20261127",
+      "commit": "b13be32c0ef7d476f9fb9aaf69b0375f511543bc",
+      "tree": "d9b3b9f75b73ababe2d2fd463bf7f9a3fc35404e"
+    },
+    {
+      "ref": "refs/remotes/github/feat/kimi-3d-special-operations-20261127",
+      "commit": "afe20dcfff3012e3ae376cb3d12a60a0013b5f42",
+      "tree": "f6c1450546b1f711b3872aac7ec36e40be202e72"
+    },
+    {
+      "ref": "refs/remotes/github/feat/living-city-20261126",
+      "commit": "c2d4ab3b9b3f78a1db6f2b95773acc64b28037ef",
+      "tree": "b4f30997b1f809756e7d61151effcbe851549b0e"
+    },
+    {
+      "ref": "refs/remotes/github/feat/marcus-authored-character-20261126",
+      "commit": "77f7944a46021e4c1522cee3f0ccb4902526c913",
+      "tree": "3d23f409d9daa4b2c61daf0594fcca6fd9f2c7e0"
+    },
+    {
+      "ref": "refs/remotes/github/feat/melee-combat-core-20261126",
+      "commit": "2bfbf99bbdf90a11614a306230c9aa582dd0c1fe",
+      "tree": "5e63efcbc5ac5fdc6389eb73f61eaa4d074817eb"
+    },
+    {
+      "ref": "refs/remotes/github/feat/meshy-assets-shops-20261126",
+      "commit": "b9016ff0a9e937e2e76c147e941d59a4c6c60eef",
+      "tree": "16373cc8e4d332d7061b43e66cd6c166f1426b31"
+    },
+    {
+      "ref": "refs/remotes/github/feat/meshy-world-night-recovery-20261127",
+      "commit": "476b2cb41f489c0e36451f1091bff2a7fc3d8c3b",
+      "tree": "4fe84376f871947956935ae63f817b10f371b524"
+    },
+    {
+      "ref": "refs/remotes/github/feat/motion-gate-blockers-20261126",
+      "commit": "cf9e64b19c9bc8e98369c8788f021062e9bc9181",
+      "tree": "11b62572f2d0fcd0c04c03576e6fd82da612a672"
+    },
+    {
+      "ref": "refs/remotes/github/feat/people-detail-realism-20261126",
+      "commit": "01af2fbd3a447d269a9e2f5b94f13a3c5b320e83",
+      "tree": "ca81d2a977624a40b296eefd87408ae9c231295f"
+    },
+    {
+      "ref": "refs/remotes/github/feat/raid-conspiracy-investigation-20261126",
+      "commit": "6c89d4003269a3feb929e3fbd63d29ab937792af",
+      "tree": "833cb5f52cde7166fbab81d8a0dfad96cc7a1840"
+    },
+    {
+      "ref": "refs/remotes/github/feat/raid-investigation-witness-journal-20261126",
+      "commit": "c5db2e7358e7e799152ca5c264a255febadfbb3c",
+      "tree": "8d8cedc6c9463c9a7235e830f03d3eab5d915cba"
+    },
+    {
+      "ref": "refs/remotes/github/feat/render-profiles-study-20261126",
+      "commit": "6b52a3c5ffbb391119105ed3372cc925702ca9c9",
+      "tree": "f6964796faba0d3ccaab75e19af32bb951dd42c1"
+    },
+    {
+      "ref": "refs/remotes/github/feat/roman-hud-20261126",
+      "commit": "fb1779274ed2b5f756ea1ba868925d4ed971d51f",
+      "tree": "6a097fa9232fa4dad9d24be3b199d33b139cf33d"
+    },
+    {
+      "ref": "refs/remotes/github/feat/troops-command-core-20261126",
+      "commit": "ee57ec60597720e4c0287b47c469e954e96152e8",
+      "tree": "6e179d1ab978af70cecb03ffcca53b1563c50d09"
+    },
+    {
+      "ref": "refs/remotes/github/feat/vegetation-20261126",
+      "commit": "6050b1564e5d6cf70eeffc3985eb72e34e9000bb",
+      "tree": "ccd07679061aad515a2aecfff55c733b62927f38"
+    },
+    {
+      "ref": "refs/remotes/github/feat/village-lookdev-20261126",
+      "commit": "39e7ae40c52968703ffeaee0d02aea092b96d68f",
+      "tree": "de99cd10b2bdf55de86401e43fb0b7fe32491928"
+    },
+    {
+      "ref": "refs/remotes/github/feat/visual-quality-three-agents-20261122",
+      "commit": "1afdbf45afb66495d6433eb51d4ec1e35dbb411f",
+      "tree": "fdca7d19d0e46229f797eaadefa14870f0d94138"
+    },
+    {
+      "ref": "refs/remotes/github/feat/voices-lipsync-sfx-20261126",
+      "commit": "82eb3b7eeb453558b80defdef6d54c416203a53b",
+      "tree": "3b54c7f7175eeba9490a1e449b4aa6b43fbbcef8"
+    },
+    {
+      "ref": "refs/remotes/github/feat/world-calendar-20261126",
+      "commit": "d1ca5ec8ade88842e675ba9b2d2078978d99ce33",
+      "tree": "85ab374f08c20f29ec52f928995c21868bc022e5"
+    },
+    {
+      "ref": "refs/remotes/github/feat/youth-civil-clothing-20261126",
+      "commit": "c08d18d73a96a0749f7b7550dc763ed79ee61d89",
+      "tree": "a949e89e0b77c7eba2d2eb887bb3d05d9922fb91"
+    },
+    {
+      "ref": "refs/remotes/github/feature/aeterna-character-core-phase1-20261128",
+      "commit": "7ad8e47ca5bd6b7f2fb9eef078c1c85173fdee9b",
+      "tree": "fed2649d5f4bcc66137de0ca2523406ce32eebb3"
+    },
+    {
+      "ref": "refs/remotes/github/feature/aeterna-character-equipment-phase2-20261128",
+      "commit": "e3a535b05441c44f1460886e3975151a50dce188",
+      "tree": "cf25db81d31c1335f7b9671800cccabcfc5468a7"
+    },
+    {
+      "ref": "refs/remotes/github/feature/aeterna-character-foundation-integration-20261128",
+      "commit": "db3153cb401963e7e54f1665b00a3efebb6358d9",
+      "tree": "91c1e86ee06c56425a4862aee5be4e658ff12a8a"
+    },
+    {
+      "ref": "refs/remotes/github/feature/aeterna-production-foundation-20261129",
+      "commit": "675736e33c4c4201ef80af9e65f0e3a99d5555df",
+      "tree": "d9fbad380d935dd4dc5da03265e04c040b51483e"
+    },
+    {
+      "ref": "refs/remotes/github/feature/android-graphics-qa-20261122",
+      "commit": "9ef240738782fac9abf8c8396628e4f144d54e73",
+      "tree": "aa8abe87321d5bd3ee6662a4e800b200c239b495"
+    },
+    {
+      "ref": "refs/remotes/github/feature/ap1-ap2-companions-20261124",
+      "commit": "5e0b90c7a0bb5b44c8c72e1ecef51802a49357f8",
+      "tree": "48e720dd43f27d617dc906e765fa668555786a80"
+    },
+    {
+      "ref": "refs/remotes/github/feature/astra-sol-live-npc-dialogue-20261128",
+      "commit": "8be5b2fb362418cc0e9647a3c4d55a0fdcb825e2",
+      "tree": "7a4d54e7a297541e71d94280a20e0279df3fce8d"
+    },
+    {
+      "ref": "refs/remotes/github/feature/astra-sol-mission-result-narration-20261128",
+      "commit": "d5244a71d9c7c7e4f3b265fc24791288f5487225",
+      "tree": "3388fc270a55587ab7088d27ce0f0e987ba71261"
+    },
+    {
+      "ref": "refs/remotes/github/feature/astra-sol-voice-runtime-integration-20261128",
+      "commit": "5b3141bc28a9337ca38d00173598b72d72773723",
+      "tree": "550a67384a66a935be0c1136cff25e64f12af510"
+    },
+    {
+      "ref": "refs/remotes/github/feature/astra-sol-workshop-runtime-entry-20261128",
+      "commit": "3bd669c2bff117030b4b009f47d4fa2a8a64fe1e",
+      "tree": "d4d40b7e47343b3401a73c82bb3d2415e60d904b"
+    },
+    {
+      "ref": "refs/remotes/github/feature/astra-sol-workshop-world-vegetation-20261128",
+      "commit": "cc160b8c9cf5dfc70018f7768b5dccc3c33cd2c1",
+      "tree": "7dd8b71046a89f89784d095c602cac17b723ae14"
+    },
+    {
+      "ref": "refs/remotes/github/feature/blender-weapons-procedural-20261122",
+      "commit": "f6c533abc23b20bc0df0f6d84fb628126de14ead",
+      "tree": "0f7ded5714d52365e3ecce6fdc58fda84b10f532"
+    },
+    {
+      "ref": "refs/remotes/github/feature/cc0-motion-import-20261124",
+      "commit": "c4cced15bfd80e924ad3493b911b5df83a88f53a",
+      "tree": "6d9831be66733a2c0e96a4ffc3a83d0041a2bf57"
+    },
+    {
+      "ref": "refs/remotes/github/feature/cc0-source-foundation-20261129",
+      "commit": "680f17cfeeb77875542250091f0e469d5b86cda7",
+      "tree": "b477f3e93a06f8b34a89c627faa457b74e943926"
+    },
+    {
+      "ref": "refs/remotes/github/feature/chat-a-movement-combat-20261123",
+      "commit": "c52ad1ab6b31a1f914f2d8b073de06573709ff95",
+      "tree": "5d4870c19a1d69f5ba7b1de3016fca895f4ea9e3"
+    },
+    {
+      "ref": "refs/remotes/github/feature/chat-b-village-world-20261123",
+      "commit": "7ca4873ab8b2d174ffbe7ac475299ae1d6ee1c28",
+      "tree": "114de84ca8aa22a77444655b68eb655a0f3db9f2"
+    },
+    {
+      "ref": "refs/remotes/github/feature/chatgpt-apk-retention-20261130",
+      "commit": "aedf9eec9823a6acf975ba32d15e2effe4895b17",
+      "tree": "6d5e20a1cefe831f102db953d9a16d7e5ac36a93"
+    },
+    {
+      "ref": "refs/remotes/github/feature/childhood-village-20261123",
+      "commit": "e5735509622c9a94564dc5fe21257c07074f9df5",
+      "tree": "2c3c31e2dd6e2af6f66a5ab4f744b4e4fd1355d7"
+    },
+    {
+      "ref": "refs/remotes/github/feature/cinematic-opening-20261123",
+      "commit": "ea9987c08a7a98f3bca6b793a424d396b2c0dab6",
+      "tree": "a3c9d8198d43b407b9e5d3d8193e2ed1aeb4263a"
+    },
+    {
+      "ref": "refs/remotes/github/feature/city-ambient-people-detail-20261125",
+      "commit": "620348e0b4ae4fab1598745c7d93f91fb661d5d2",
+      "tree": "a354901467477f1d6bc771d414ca133617e85ea4"
+    },
+    {
+      "ref": "refs/remotes/github/feature/city-detail-commerce-support-20261125",
+      "commit": "8315d7b27e635ab09653de4767451e11acb5a673",
+      "tree": "951583905c30f1389bb2f3be26e8dfe92ea5a959"
+    },
+    {
+      "ref": "refs/remotes/github/feature/city-detail-overlay-20261125",
+      "commit": "de2aeaad19ded95ca055261b2a5b9cc3f668aa1e",
+      "tree": "550c8d2fae809d017b73f75aec733d08be93fc4e"
+    },
+    {
+      "ref": "refs/remotes/github/feature/city-facade-street-microdetail-20261125",
+      "commit": "52c037bd3b53d78df79b938c7f43820d7786e7bf",
+      "tree": "5ebcb20f5a7ace7a755fa56ce2bce1c13b197092"
+    },
+    {
+      "ref": "refs/remotes/github/feature/city-market-wayfinding-20261125",
+      "commit": "8515544599827fad5585fb085a7e24820d4821a1",
+      "tree": "810967adfdb0dad838c04a3884ce22f3c012f8e1"
+    },
+    {
+      "ref": "refs/remotes/github/feature/combat-weapon-tests-20261122",
+      "commit": "e1ab038786da98c0fc460c1d3fb48b35cfdbb20f",
+      "tree": "16f30783a1e361dcb61ba521f622326b726efbdd"
+    },
+    {
+      "ref": "refs/remotes/github/feature/fold7-high-sustained-graphics-20261125",
+      "commit": "c91b9f208958668d313d4e6337dea89eb2ce602d",
+      "tree": "a577d5557ea86ca13b9c567c44e417114180d340"
+    },
+    {
+      "ref": "refs/remotes/github/feature/fold7-qa-installable-not-release-20261125",
+      "commit": "b3d3ae82b2a7e055b07e7898dee3ffe99071eaa0",
+      "tree": "89da81d4398f7c283aad0373ab9c752fba3cde71"
+    },
+    {
+      "ref": "refs/remotes/github/feature/genesis-city-resident-integration-20261128",
+      "commit": "313986d6d998520659fe92a740014a2fb5c3f686",
+      "tree": "48a1695dc45a2a6ff9ac06475e292a0b3b0a0419"
+    },
+    {
+      "ref": "refs/remotes/github/feature/github-gitlab-standard-20261130",
+      "commit": "77ef53d2dc084677d4dd77216ad4f0d0dfbcb0be",
+      "tree": "8e52f2abc02507857319f53703e6f0f1cfb6cb1e"
+    },
+    {
+      "ref": "refs/remotes/github/feature/hero-realism-20261122",
+      "commit": "148dd69a417c155392791e3b20afc6f8e599e730",
+      "tree": "14f1c6330a43eb51d1ce3c9b5d46de0c7d521d01"
+    },
+    {
+      "ref": "refs/remotes/github/feature/hoplite-operation-genesis-universal-core",
+      "commit": "42e6579d3da5d23b84ea7976e259f40d7e515ed8",
+      "tree": "269c51dde0efdf04ac942b4a367765ccb49ab948"
+    },
+    {
+      "ref": "refs/remotes/github/feature/hoplite-operation-prima-i01",
+      "commit": "7070382016ec38bffb1d382ae8e031217fb24d91",
+      "tree": "58bcbfb04d5a0c10427b4431fec9d40f6b7fcd46"
+    },
+    {
+      "ref": "refs/remotes/github/feature/imperathen-blender-production-20261130",
+      "commit": "9e707d4e9f66a41d77eeb697fc600d20ec394a7b",
+      "tree": "9b03aa9ce4d8eacbf8a15fd853d3b9af8847707a"
+    },
+    {
+      "ref": "refs/remotes/github/feature/legio-aeterna-valdora-20261126",
+      "commit": "4209e5504e857f31d76a79cff18676ed743de7db",
+      "tree": "4f0fb22d932cac80efe6f459a6285d6e2eddbdb3"
+    },
+    {
+      "ref": "refs/remotes/github/feature/living-frontier-20261123",
+      "commit": "148dd69a417c155392791e3b20afc6f8e599e730",
+      "tree": "14f1c6330a43eb51d1ce3c9b5d46de0c7d521d01"
+    },
+    {
+      "ref": "refs/remotes/github/feature/living-npcs-meshy-movement-20261124",
+      "commit": "c28f345a28a80f3e8d48f51ac6455b27b858fa35",
+      "tree": "4c33324606a5994793484212d88748fc9d4487e5"
+    },
+    {
+      "ref": "refs/remotes/github/feature/meshy-player-city-exploration-20261125",
+      "commit": "5b5eecad31e395e3ead48b3e631d9f48690480a6",
+      "tree": "08af0a8379b3cb573be07bf5a7f333a3dcaec35d"
+    },
+    {
+      "ref": "refs/remotes/github/feature/motion-quality-gate-20261124",
+      "commit": "e2255759f93b11dce4764fe042a6182ac03e5c06",
+      "tree": "b2e23c32709bbe8c0f65c060fcc95aaf66ca95f7"
+    },
+    {
+      "ref": "refs/remotes/github/feature/npc-perception-rest-regression-20261124",
+      "commit": "e2f78833ca355076d43aeb200dbff4b5372ab855",
+      "tree": "5868eecb2f5f41268b926feff4f7243cad72f742"
+    },
+    {
+      "ref": "refs/remotes/github/feature/npc-schedule-household-lighting-20261129",
+      "commit": "fec7bcbdb46213b1b0ab4b9e6e10edb353891441",
+      "tree": "5127e31b7b08525e696a5706d308e75f25d4ac29"
+    },
+    {
+      "ref": "refs/remotes/github/feature/prototype-foundation-20261122",
+      "commit": "11909b76453a1e07dab2754ea9323c69c306bed3",
+      "tree": "aadb7f9be5e93bfc084ba73702821065bb85c695"
+    },
+    {
+      "ref": "refs/remotes/github/feature/roman-city-asset-build-20261125",
+      "commit": "6f4bfd3abd9f7a1fd56cfe07533613d1a4f99b5f",
+      "tree": "f423b0acbe06c01c2bd74c6a0df484acd3f7329b"
+    },
+    {
+      "ref": "refs/remotes/github/feature/team-a-character-gameplay-20261124",
+      "commit": "fba220ba635e942a66642da9208b8c4b156aa221",
+      "tree": "3dbcc45848b18c6347ea771811d6671b006690cf"
+    },
+    {
+      "ref": "refs/remotes/github/feature/team-b-living-world-20261124",
+      "commit": "7af39f35b1947595f95e365eb7762592feabf234",
+      "tree": "7a82cd083355e9b9e0788beb9a9f85a9fac08837"
+    },
+    {
+      "ref": "refs/remotes/github/feature/team-c-presentation-delivery-20261124",
+      "commit": "6c94e1e8fd0a3a5d309a4690e2ca200663e87816",
+      "tree": "ae232c3a1e5a27923f00919a4b84ac8572ad22de"
+    },
+    {
+      "ref": "refs/remotes/github/feature/valdora-taberna01-asset-pipeline-20261129",
+      "commit": "f1c8bff0f3c821a9c0c3f461efa5289e6a6a3f01",
+      "tree": "c51006e69d3d86cea08c20a46702a373a61dfae6"
+    },
+    {
+      "ref": "refs/remotes/github/feature/village-life-delivery-20261123",
+      "commit": "f2900eb86b90b185627dcd490fef550fd0cbed11",
+      "tree": "b40de755a78042bc0c18522f3c400ae7f7b87c72"
+    },
+    {
+      "ref": "refs/remotes/github/feature/weapon-contract-20261122",
+      "commit": "5b32c600cf3245cc6f996114313a7d746d2b61b0",
+      "tree": "a66722310b492ff78bb2c2aaceb7077971a8c8c7"
+    },
+    {
+      "ref": "refs/remotes/github/feature/world-expansion-blender-20261125",
+      "commit": "3070fdedf2abc019207bcaf4b46b3671e3c2429a",
+      "tree": "04f68d36e064823c4b8a32880a6e26fd410b8e4b"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-adult-contact-fixture-20261127",
+      "commit": "6fce2e98f61958afea69359bcd587d462bb9b04e",
+      "tree": "9f610d1fb433ad32a485096da057816f61ce90ee"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-backdrop-ray-provenance-20261127",
+      "commit": "ffbea5820907f8c517818235d435ffea9638ec48",
+      "tree": "26938bd856aed7f9d869e0e093c5154e7653f3e0"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-camera-overlap-20261125",
+      "commit": "261639105dcaa72f8dd92e73f4db1d9ab7d90a23",
+      "tree": "eb6f6725888eb187e9941e2175a66d4c237c1b60"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-character-core-null-contract-20261128",
+      "commit": "cd5ed71f9547f93870c7180a8d509286374736e9",
+      "tree": "1e5a0e135000d190a9bc8744a30933f60a2dd137"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-cinematic-beat-clock-20261127",
+      "commit": "fd7a1ca33c384078c99f1db3a5f7a6fbe613c6e4",
+      "tree": "6ce7ca84e47f5adbc864ab540b5e9bbead74ec45"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-city-fountain-water-20261128",
+      "commit": "077075ed08e1e90ee4b865d10bb66437f187b4ac",
+      "tree": "44cb8b4029341272c613841a48d3a8d9661f65a3"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-city-market-staff-20261128",
+      "commit": "d4a7477988f1fbaa6c92a0c7ecd2c8618f689844",
+      "tree": "edd69f1bcd5bf7cfe97613d6957ab4e6e731cead"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-city-mortar-20261128",
+      "commit": "154a5ee4359d77b6552b6cecaee279c9b0adb995",
+      "tree": "5b6952ebb9cb2c6061b28c313d47d99882e6f993"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-city-resident-departure-20261128",
+      "commit": "527b5b4f71c0e4a70e16439c4ee43aa419dd20de",
+      "tree": "3e11b36bc49adbc242f8439115b8999213df983e"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-city-weather-travel-20261127",
+      "commit": "b730eca31eb7423fa3066e00939f986d193ff352",
+      "tree": "c0fb65ca8c8aad21921c6e81aa74b09146ab94f6"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-contact-validation-20261125",
+      "commit": "7240463b9803d747d6d5648c988d3def528e3c5e",
+      "tree": "64accbfd36ae0088011fe47fb3a2abb9ba8244e4"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-facial-lod-lifecycle-20261128",
+      "commit": "0bb3ed22ec0e90a3fd430a3d1cfa6d0b24cae715",
+      "tree": "7a19df7e0d6374dd1fb993310f7623d1e280a5d5"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-family-jug-grip-20261127",
+      "commit": "c48b0121e2173cc22937b0abdd0ce102a890e74c",
+      "tree": "11bbfa102589c7321fd5a5b86a63de5d26b1f701"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-final-hand-camera-20261128",
+      "commit": "2c99933cfa5e477490ba70a2e3df112cf0611f2e",
+      "tree": "6aaf17f53223d43084b9e8290e647aa54565d20d"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-final-i03-live-props-20261129",
+      "commit": "9cf9359b4d8033f84f60644d49d5ae4343aa97cb",
+      "tree": "508d7a9dd2b389a64571cbeaa10a104977f78450"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-final-market-replenishment-20261129",
+      "commit": "0e84f727147a944a996f19988235cd796c912297",
+      "tree": "d9fc770648749bc1cbaaecd6f213f92b1f19f54e"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-final-material-hand-lifecycle-20261129",
+      "commit": "131ee9e67a54454f604578cd973aa8d81c115782",
+      "tree": "d0275b2a29f069f5c983dca6bf9ffccd0dfffd8e"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-final-motion-transition-20261128",
+      "commit": "b619b2f0a9c8a852e38b3b76026358602a8cd044",
+      "tree": "110704cf98d77aace4911efb399ab9089dd38717"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-final-resident-visuals-20261128",
+      "commit": "a825ad6f35e2ef2c0c90eb987de331c4f6c7cdb4",
+      "tree": "35ef89e0d0aa4fd926dcd87844849771e258dec8"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-final-voice-recovery-20261129",
+      "commit": "a2633ea9b836bdc5611f6668f07af181906d89ec",
+      "tree": "b3fbae06952a3e00c623ce5c3aeefc40033fc57f"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-final-youth-ground-contact-20261129",
+      "commit": "40d2aa957de4412f7c049a0ff0f5af47fe688542",
+      "tree": "f9a95807f6ec5a3d65e29e193bc0e383820412f8"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-fold7-frame-observations-20261127",
+      "commit": "bbadb84665d1dfc86be8cda988f55370ec340b8c",
+      "tree": "19cb93ea3cb76a6997c0d3af71e5a685127d2bf4"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-formation-authored-gait-20261128",
+      "commit": "aacbcac802cc89cabcd9dba163400cfef68ff1eb",
+      "tree": "7b43d44e50f66725d0ecc4ca1dedff65cbc2997b"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-formation-body-sweep-20261128",
+      "commit": "65fd1e53dcb9de04b1a3a254f4b6c3d1a33e00de",
+      "tree": "c33aa58c1d57fe263f0b133a252ebbe7c0338a5f"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-formation-casualty-gaps-20261127",
+      "commit": "158e22df72a8fafb1ab690bd55011a16f27b801d",
+      "tree": "6a98aa079ade06ca57ec35679acadffcb4018d1a"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-formation-contact-trace-20261128",
+      "commit": "c1bb82e924e8d936300851e72bfcb4aefb5918fa",
+      "tree": "d9ac33bbca97b30b97744814539ac91f1143e51c"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-formation-order-continuity-20261127",
+      "commit": "553ceab39d7d9a4a9936f24c69ac4672a789edce",
+      "tree": "3c98bfbf241f06e9c97ec28c85445aade7c788fd"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-formation-wheel-attribution-20261128",
+      "commit": "b3cdf9fff354b612b20dc86a36086acec2c0f105",
+      "tree": "cf354e1c6f58ed5147648f42b67f1b5a910461b9"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-formation-wheel-authority-20261128",
+      "commit": "842f995bdb2bd08f03b43ba77cc3a80a3e38893a",
+      "tree": "3b3aa2a7b66a70574e947deee2e01d3ae8d14bca"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-guard-weather-fixture-20261127",
+      "commit": "fde8360c5662e0ba3f3d94479ae54061368aef0d",
+      "tree": "ebe776c22a631a32ef4038b06507a0cd4b261c83"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-house-campaign-reconciliation-20261127",
+      "commit": "ff781d006963ec71eb7e3be1a5f37d0708ff41ca",
+      "tree": "bec92588242cccc4b38fa65c6f28cc0007193840"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-house-grille-contract-20261127",
+      "commit": "8de95763ec77c93307acf87d2fd60bae4a9fd39a",
+      "tree": "a107199c0ab52596fbe652b6b226ee8ea9810b3b"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-house-interiors-test-type-20261127",
+      "commit": "1b87724a9fe62c751d02a04668f8c924b7c7c7a0",
+      "tree": "63974eb00a0b46829447da3c6cfaea3a4526b712"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-house-window-hit-provenance-20261127",
+      "commit": "c1f0dfb7755c2fb86d6af40237f6f606ac6d3d1f",
+      "tree": "83a2a6302710bc92e1815db1c368ae9bb0334ee4"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-i00-terrain-clearance-20261127",
+      "commit": "ce523afa28bd165699ab8f6b93d4348bb94227f8",
+      "tree": "5edc45e9dca2270db7446235a4634235cbaf984a"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-i01-checkpoint-render-evidence-20261127",
+      "commit": "e1fde65250271592d6309a056d1c4d5e352a87bd",
+      "tree": "15ce0e2fa1345674a46e6f1e988793993d084aaf"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-i02-basket-qa-20261128",
+      "commit": "5ee56ef700e0b17e4201cd8afa67bab3c24df467",
+      "tree": "9e22cc639ecf1d95fd9e8b035dcfb593ce6bec1e"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-i03-water-transition-20261127",
+      "commit": "9d0ead3c52ca32614ab6118a5d1d97794e3c271a",
+      "tree": "0762f913d1f590267b224768efaf0689b31bcfef"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-i04-props-lifecycle-20261128",
+      "commit": "5e37472d69b97a5301897cd93e893cc13779f040",
+      "tree": "474e4d86bd6610242f90649d966de9d75b9c2ca9"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-iii-market-outfit",
+      "commit": "3c72aa85a79bebd1764761ba4bd358d513bc8561",
+      "tree": "f709f8a1c9e3ddff3d17cff10b90627acbbc9a6b"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-indoor-camera-spacing-20261127",
+      "commit": "9d795174e8f71508d14c7bf58bcf3db889edbde6",
+      "tree": "da53f939fe5f1cc8faa5a967f261daa30d32dd60"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-market-jug-grip-20261127",
+      "commit": "c9fe2960008cf52787fa51c4afe09c4528d236b1",
+      "tree": "b1ec8fbe0ed45139f83f0635f65a2380b98a7236"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-market-jug-physics-sync-20261127",
+      "commit": "9f8504f5eb03188e64175f5e88d2c9eeb7a302fb",
+      "tree": "090d67b7b8da9c12bc73b50412542f47efe0a4c2"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-measured-combat-targets-20261127",
+      "commit": "2e761e544022d03b0a813ee7cbc0c3f095ce7329",
+      "tree": "ac52f51e3c27cf9f6b77bf712bad656189133754"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-mounted-pose-ownership-20261127",
+      "commit": "9bf365aa62f8abadd42003a30e16f5d99d8c8a17",
+      "tree": "95f68e382c94af145967280115c19d12752232d5"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-mounted-socket-diagnostic-20261127",
+      "commit": "32bedab0817b135ec7a6cd6a9e38845b8cb82847",
+      "tree": "82040af129112b8477b966e79f680692554381f8"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-nemotron-bridge-diagnostics-20261127",
+      "commit": "e814cbc14727ba4440e878b62d1f32a5e2d50317",
+      "tree": "401db471d4844039389b4d64aa11d0efaa287341"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-night-bench-light-accounting-20261127",
+      "commit": "4ebd7cb5eecd1d4d8d6d1919241ab97de83c8cf0",
+      "tree": "3c0877ccbc6c0e98e53bb46cc20ce33b30ba8d09"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-night-route-lifecycle-20261127",
+      "commit": "e5354465628fab36a69844d2b5c55013c54e7da2",
+      "tree": "e5120d528beb5fb98b613be3050a4a8ca9835414"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-npc-memory-overlap-20261128",
+      "commit": "1f4143e4dfd331e562e27eeeda65b98e65ed8ce0",
+      "tree": "92b763f500f19b4eed132f76693bf0311de9fb53"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-parallel-stability-20261127",
+      "commit": "0e996ed8cb2af81ef721572e223786c457cee253",
+      "tree": "1a158bfa3b4c548b8fdae4441de096e77f9dffa4"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-preview-companion-steering-20261127",
+      "commit": "378083244b63bdab3be855b31357313eb026171b",
+      "tree": "631ddd0f69af67adc3dd29bd22e06a063fd20a3f"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-preview-companion-turn-20261127",
+      "commit": "1327bd623dc5a67ce1b3611a743b481addd8bf26",
+      "tree": "066f6beaade131b667cc140ffe51df31950582df"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-rain-surface-contract-20261127",
+      "commit": "6e15e33edaffe951bf3dc35529207953b58a148c",
+      "tree": "dc072c55cd69b3ec10e510dfea6bb9eb48ce9b8e"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-regional-map-scale-20261127",
+      "commit": "ef965a4ea4a993a1413b0dd6a862fec54b6d78aa",
+      "tree": "e5b7df80579dd83c228da1425f864189e281a495"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-register-n27-n28-20261127",
+      "commit": "e2fd018056aa07c296ab037f5f5d282e820fc6cb",
+      "tree": "2d5c066213e36924f281eaa2283b39cef65192a3"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-support-validation-20261129",
+      "commit": "13cd37575b737b193b3831cad681de38da5899a4",
+      "tree": "7bc0c20a264e86e459619c8d60b6bb09e2196e08"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-terrain-predictive-support-20261127",
+      "commit": "3d2fb971a19699bac11aca4d6bfb183ee9894346",
+      "tree": "ab40ea1bdea20c3bfbe777e3ddf72ae00c932685"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-tribal-guard-pose-20261128",
+      "commit": "89e62f50d75a4a9cdc39efa0311cd9169b832670",
+      "tree": "45b6a50071c1d757962bd484b1ed71baf05e98af"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-tribal-lod-contract-20261128",
+      "commit": "2612b01b00951facf8ce77303325903b6189e77a",
+      "tree": "d0e3948e0b01eac754b4656b1e1d2fa1b0f5b24a"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-tribal-sole-topology-20261128",
+      "commit": "603e4354ddfcd1545d26e6d695239f9efe6876f0",
+      "tree": "fc18f74628a8c619d27c0b4f37197256df2aafcd"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-valley-muster-identity-20261127",
+      "commit": "6d1aad82174764751cb2e2d3c0f610804518d512",
+      "tree": "ac633db09d8a8f7e3b469b2203103703b68d3bab"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-vexillum-import-contract-20261127",
+      "commit": "9fa7b141fe7800e1e04a6142a6fd56d4f3c7505c",
+      "tree": "af643cc6f0f2094fe8cf393e6e303078b3134b04"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-visual-camera-regression-20261127",
+      "commit": "f0925a30c99b6e17bfdcfc9cd870290e4e81c96f",
+      "tree": "956d1e4e9ecf1d05e7af71ecf42e031df4d1c062"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-well-candidate-gates-20261127",
+      "commit": "4e22ab58c4aa34a90af88a960bbfc855f5e8145f",
+      "tree": "702e08ce0c4daaacdb4b2de82e9e884f7a6a555f"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-well-export-city-event-20261127",
+      "commit": "e1a374f6b40ea16801ea2dc616266eba24c314d1",
+      "tree": "2ed43e0034b312a08f8aa9939f8fd4ed8c243619"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-youth-armour-constrained-20261128",
+      "commit": "3d765a385a3c7d25c002300f36f641f836076205",
+      "tree": "0db5aae8913ff4dfd5eb2386bd0cb27b733ad139"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-youth-armour-import-weights-20261128",
+      "commit": "8d915d6af14516ab2ff375a8599a313f54497e98",
+      "tree": "1333d59f247139fc318c51293940e1a80fbedcb7"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-youth-armour-local-weights-20261128",
+      "commit": "458bb1d666d4f440d2459a78c76bed629d128c18",
+      "tree": "539e924d0176a6861ce6014ddd39c55e3f0f3eb4"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-youth-armour-source-mapping-20261128",
+      "commit": "aecdc9f730e1a7031767eaa2178dc8441ab15b0d",
+      "tree": "2e651e7da3ee6e598a7806cba596da8ed4d7c839"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-youth-cap-binding-20261127",
+      "commit": "4d518cb8600a4a3636e10dd9c02d9b88b412e776",
+      "tree": "c568a585ab25c28696fb1e82a46584a3e7c8e985"
+    },
+    {
+      "ref": "refs/remotes/github/fix/aeterna-youth-capture-on-demand-20261128",
+      "commit": "bd4af0b2b33cfcb6cb753386915ad4bf40596c0c",
+      "tree": "9d0436c6581366b4249c6ec07aa4ad38126d46e0"
+    },
+    {
+      "ref": "refs/remotes/github/fix/android-vegetation-render-20261126",
+      "commit": "f95251da1fc8f47171a47321d4b1fd93a7a3c367",
+      "tree": "691b36c93a54d63a0b2166ba1c0939c41f4af94a"
+    },
+    {
+      "ref": "refs/remotes/github/fix/astra-sol-apk-payload-parity-20261128",
+      "commit": "7fa973ed2642b0151b1b27d98f360cd340b16ac4",
+      "tree": "e54f15b5b3ffb6d711d1ee42f3e617448c35f315"
+    },
+    {
+      "ref": "refs/remotes/github/fix/astra-sol-character-callback-integration-20261128",
+      "commit": "e9be1085817808a594b4da8dd47ac63da5e7605b",
+      "tree": "85cfa5b272314194c1f2f2ae14c63110bb22b87a"
+    },
+    {
+      "ref": "refs/remotes/github/fix/astra-sol-city-fixture-parity-20261128",
+      "commit": "c1c34a21667e7d963648206b1dbed6c559891b41",
+      "tree": "aefc5dadf756341d379d12369b367b1df280be93"
+    },
+    {
+      "ref": "refs/remotes/github/fix/astra-sol-city-kerb-traversal-20261128",
+      "commit": "7ccb48fece608d2b844c5913fd1df35f4322f128",
+      "tree": "f46c56891af7143dd8d28d26893a795974c0fa4e"
+    },
+    {
+      "ref": "refs/remotes/github/fix/astra-sol-city-runtime-parity-20261128",
+      "commit": "b0d54b1fdb47046e5e0fd47d1798d464e753ff90",
+      "tree": "d2eebf903faf7be1aaab0c9bdbc8ab48e5a83753"
+    },
+    {
+      "ref": "refs/remotes/github/fix/astra-sol-city-seam-continuity-20261128",
+      "commit": "d46d263160006ee00efa28edb0ca8e47db3a09cc",
+      "tree": "1566a473ff85dc1ee275a57a09f69b977f712853"
+    },
+    {
+      "ref": "refs/remotes/github/fix/astra-sol-encoded-voice-onsets-20261128",
+      "commit": "fbe1439238fb2c1a398cc9993eefecce2baab7f5",
+      "tree": "957ed6763fd4fa533c0553b9ee04bd496ab3bc2e"
+    },
+    {
+      "ref": "refs/remotes/github/fix/astra-sol-final-dialogue-recovery-20261128",
+      "commit": "6efc42e561ba1264b6dc91c967fdaf6ffa9fe861",
+      "tree": "727b6343850b39e5cae0270f1bcbf167ccd95076"
+    },
+    {
+      "ref": "refs/remotes/github/fix/astra-sol-sextus-exact-voice-20261128",
+      "commit": "7834cb980ae8b0cae1e1fe555d7d4ff3878e5b06",
+      "tree": "b98c887a0e09b67602a83cdfb64501533b78fb89"
+    },
+    {
+      "ref": "refs/remotes/github/fix/astra-sol-speech-face-authority-20261128",
+      "commit": "d2c37c329ac49fa0c174929a72740fbb6e022386",
+      "tree": "d342c5a1d43ce5fa8cf42e1388265411de356822"
+    },
+    {
+      "ref": "refs/remotes/github/fix/astra-sol-voice-recovery-20261128",
+      "commit": "123a361a24a8418643a22ce3513bf865de338ca8",
+      "tree": "41f2f472cde4f7dba4b396e3e4e4cc06df10a37a"
+    },
+    {
+      "ref": "refs/remotes/github/fix/astra-sol-youth-campaign-grounding-20261128",
+      "commit": "e3801990db143a8f309928596052f353da175375",
+      "tree": "8cf9162cd1b74360ba704a9dbb91c547a1772159"
+    },
+    {
+      "ref": "refs/remotes/github/fix/character-head-conversation-focus-20261127",
+      "commit": "b566a4e6b9e57dcfb235772d0e09b9b8d54093dc",
+      "tree": "1ff28da07f974fe16a6ab77d706736e3ce336bf7"
+    },
+    {
+      "ref": "refs/remotes/github/fix/city-graphics-release-blockers-20261125",
+      "commit": "3bc805ac59ae993a6a2a2271894b827027f8cd45",
+      "tree": "7321e5e3697b582bfe3ec0686b9535bdc097bce7"
+    },
+    {
+      "ref": "refs/remotes/github/fix/city-ground-walls-20261126",
+      "commit": "015ee2b690afad81d28075109d9440766e6a3fc6",
+      "tree": "fff751182fe01fa55b60df7a06e9a8ffdff85d2b"
+    },
+    {
+      "ref": "refs/remotes/github/fix/city-inventory-interaction-20261125",
+      "commit": "95752213861fa014343be7817d3607957b9676e2",
+      "tree": "8b804399e01c4470c34033e6c50b09ddfb4c31f1"
+    },
+    {
+      "ref": "refs/remotes/github/fix/city-render-resource-lifecycle-20261125",
+      "commit": "94235b92ed16afd8c89ccc39464d633fbd21e066",
+      "tree": "c8b9e1b54adaf486c0ae9e1566ddba165347a6b7"
+    },
+    {
+      "ref": "refs/remotes/github/fix/cloud-workflow-recovery-20261130",
+      "commit": "5b77377c3d9a0a874ef5dab308254b9ed34da72d",
+      "tree": "885573319273d84ce89509ec8fd6e35146d044fd"
+    },
+    {
+      "ref": "refs/remotes/github/fix/company-death-ground-contact-20261126",
+      "commit": "037ac6ea3ef88b1ab76ab6f8b7fcd1a4c6aee2b3",
+      "tree": "f08dbcf11101da9a389807a98bef9d1a064d3786"
+    },
+    {
+      "ref": "refs/remotes/github/fix/core-contact-recovery-20261130",
+      "commit": "3e093db36fec3e652831a7d01ffc03bbf4ee8853",
+      "tree": "98313896ba0d23065179286b112192ae88b09b74"
+    },
+    {
+      "ref": "refs/remotes/github/fix/core-ground-apk-retention-20261130",
+      "commit": "bab7dcca1a68825eb16764a7c0511413e74ac874",
+      "tree": "cfc6436cb966048a370d74e29f727dca7fe48242"
+    },
+    {
+      "ref": "refs/remotes/github/fix/dialogue-runtime-contract-20261127",
+      "commit": "a5f1a7e246b7a5451e2d29cd91a2b2f2e395b492",
+      "tree": "72e4d370c137fe0b5795dc55d6f9836ba339938b"
+    },
+    {
+      "ref": "refs/remotes/github/fix/fold7-device-visual-gameplay-recovery-20261126",
+      "commit": "62bd372ad2aef997cf086d126a21fca95ba90657",
+      "tree": "24907f9411ccafa4b326f95b3dda9bc359be73ba"
+    },
+    {
+      "ref": "refs/remotes/github/fix/frontier-cloth-weight-refit-20261126",
+      "commit": "293d4b6b9a7ccdd63c55694932f3eb9e3adc36f2",
+      "tree": "54ba8972603a6f69d766cb929a3c843fd26ae88b"
+    },
+    {
+      "ref": "refs/remotes/github/fix/frontier-kit-rivets-20261126",
+      "commit": "95adade4f52c42e9ccc0859d3de9964d690beb29",
+      "tree": "3c83259f248133c7cbed0b6a2a4c6a6f848b95b8"
+    },
+    {
+      "ref": "refs/remotes/github/fix/frontier-soldier-sole-lift-20261126",
+      "commit": "e5bf8b9a0d6159368b68c513d59531366820af44",
+      "tree": "461c3e0595b7713392a56cee12b14948874a46ed"
+    },
+    {
+      "ref": "refs/remotes/github/fix/full-candidate-original-youth-proof-20261125",
+      "commit": "6787a63c46f3fec61bd639ed8431cf795aa94658",
+      "tree": "e0f4d60943218bcb593e117f644f403c3404554b"
+    },
+    {
+      "ref": "refs/remotes/github/fix/genesis-mission-receipt-integrity-20261128",
+      "commit": "d00fa3241120d25a28f7e31d517a68466bca127b",
+      "tree": "b1a0f758656fa06a40c0dc0efb839c16adb87b15"
+    },
+    {
+      "ref": "refs/remotes/github/fix/genesis-stand0-formation-recovery-20261128",
+      "commit": "5d798af5729727144653464b1533987154b23191",
+      "tree": "01a3ad33c34285b77b8ec3214d0331ccef1c294b"
+    },
+    {
+      "ref": "refs/remotes/github/fix/hero-death-gather-ground-20261126",
+      "commit": "704329698727b15773b1403220776f2175d12671",
+      "tree": "23365de30195ca86ca7ac48f64b4f905545dd845"
+    },
+    {
+      "ref": "refs/remotes/github/fix/hero-identity-city-motion-20261125",
+      "commit": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+      "tree": "a283b7e8ab3abeeef5353209e00c4755ef1b47b7"
+    },
+    {
+      "ref": "refs/remotes/github/fix/kimi-api-diagnostics-adaptive-20261127",
+      "commit": "540a3edef6458204057e48a66c606dc85a88735e",
+      "tree": "47809693a6a1536653cbd4de6c452c5ce9c96527"
+    },
+    {
+      "ref": "refs/remotes/github/fix/kimi-journey-menu-primary-20261127",
+      "commit": "4f109b9853f7fa1213ed2ed548d421dca3da39d4",
+      "tree": "2c352b04be347470bf3b39cb3dbb3cd4403644ad"
+    },
+    {
+      "ref": "refs/remotes/github/fix/kimi-register-workflow-scope-20261127",
+      "commit": "c956482919c3baebe85eebc9c8b5c8ffb8afe772",
+      "tree": "6769e9c1a2e7fab6b195c3b7096f356f02aefcb6"
+    },
+    {
+      "ref": "refs/remotes/github/fix/kimi-timeout-receipts-20261127",
+      "commit": "1b453c2a0262bc0a62a704e32f09fdeab77e04f2",
+      "tree": "1cef90494c0478979a93de43f94a07b987485500"
+    },
+    {
+      "ref": "refs/remotes/github/fix/local-android-toolchain-recovery-20261130",
+      "commit": "96d0d4df77672dd650cd86484d6a970417503f36",
+      "tree": "4c9510c8c96632661a00b4d36f86d178004285c1"
+    },
+    {
+      "ref": "refs/remotes/github/fix/lod-active-motion-continuity-20261125",
+      "commit": "5fe8f96cfc81993ec5c65db470db323a7f56820e",
+      "tree": "ac93ceb1a1bfa6614b940af3a8a32cfb36528ee0"
+    },
+    {
+      "ref": "refs/remotes/github/fix/meshy-cloak-seam-20261126",
+      "commit": "df15a2eb4658ad98ff41d7806975bedb877112ce",
+      "tree": "563a4c73064984bb2ad18bd927a4c32f28cc6c5f"
+    },
+    {
+      "ref": "refs/remotes/github/fix/npc-physical-conversation-detail-20261125",
+      "commit": "9eb10f924db2f93e4f15d601745fec14b16c0aa9",
+      "tree": "348e04fc57b08a1a521599b99b62ff8d6c4ac77c"
+    },
+    {
+      "ref": "refs/remotes/github/fix/nullstand-apk-build-20261129",
+      "commit": "d9cad7507ecd55beb8718e42c954c8b30d295785",
+      "tree": "0710f68464425ee75c3c0677ec35b53b288a14d1"
+    },
+    {
+      "ref": "refs/remotes/github/fix/recover-i01-voices-and-runtime-audit-20261126",
+      "commit": "158fe66a93c6fa3050726efc3b7caeb7f3937f1b",
+      "tree": "ad000cf8455958780ec99590b675ce26546c616c"
+    },
+    {
+      "ref": "refs/remotes/github/fix/recover-melee-level-a-20261126",
+      "commit": "af3cf2a8178235afa0838549e7bc69fe9d28a8d4",
+      "tree": "71c60bbbe95b7360cf46e58162be421f49004812"
+    },
+    {
+      "ref": "refs/remotes/github/fix/recover-resident-identity-20261126",
+      "commit": "f5fe093c37f75db45ff14ab4457592c6a9694e6d",
+      "tree": "c3ae153f964a86d0493725b44401e34d234e5160"
+    },
+    {
+      "ref": "refs/remotes/github/fix/roman-city-real-visuals-20261125",
+      "commit": "5bde307a49ded13a1555e7ca8d94b540e474889b",
+      "tree": "5a2cc36e36992821621deef3c8097153d0d868c8"
+    },
+    {
+      "ref": "refs/remotes/github/fix/use-ai-001-tribal-lod-reconstruction",
+      "commit": "8a8256a30145918739312588d70c4585768fa568",
+      "tree": "7bfd70d63ce2b6b330b8b090d75889894f7031e3"
+    },
+    {
+      "ref": "refs/remotes/github/fix/valdora-authored-forge-shell-20261126",
+      "commit": "ac6dc1f1e80ddc9cc5e8168ab2aaa6c036b13ec2",
+      "tree": "fd702314c5f9b9f4905988d6cca9482a608079ed"
+    },
+    {
+      "ref": "refs/remotes/github/fix/valdora-authoritative-navigation-20261126",
+      "commit": "4a9d32cdd36f1a556cc8705bd01707ec7de907e2",
+      "tree": "f0f9724bd48b75d5c3b76a9c52e90e0870f6f9b3"
+    },
+    {
+      "ref": "refs/remotes/github/fix/valdora-ground-voice-acceptance-20261126",
+      "commit": "b743db08b17b27b7618c8835b09f54563e0a3556",
+      "tree": "05df1d29bacd3b098bb21bfadd46af995402b8f2"
+    },
+    {
+      "ref": "refs/remotes/github/fix/valdora-landscape-vegetation-qa-20261126",
+      "commit": "5e70577afc62c624d4b20085fcddec30f07358fc",
+      "tree": "0a7d6b38a9ef704f5c1c17afffe0205bf7e783e3"
+    },
+    {
+      "ref": "refs/remotes/github/fix/valdora-original-workstations-20261126",
+      "commit": "56cf52ea9c18f9db82c0b5ca5a2adaf944c46ebe",
+      "tree": "adefb40c0e250c4feac02be9f3188622879e9385"
+    },
+    {
+      "ref": "refs/remotes/github/fix/village-backdrop-terrain-20261126",
+      "commit": "9cc2f00e66f1bf577fdfe1534adfeda8b6e4bb19",
+      "tree": "c16d0fa06ce35c4b6cc003c78453073114d1efd9"
+    },
+    {
+      "ref": "refs/remotes/github/fix/village-gather-ground-20261126",
+      "commit": "f30caec1cee763d9738a6e92b1f355409c6af824",
+      "tree": "4af2905bd0b5e1f4dac238092912e14547cad4e5"
+    },
+    {
+      "ref": "refs/remotes/github/fix/village-raid-approach-20261126",
+      "commit": "8d94d0c4fe6ed3fe94870961d486b9417bb82d6b",
+      "tree": "94458e9826ab54e8016bf66cebb7a60571f15669"
+    },
+    {
+      "ref": "refs/remotes/github/fix/viva-blender-pack-operator-20261125",
+      "commit": "82ed861ba213bc4214f0e7dc5d90c07bfc397b98",
+      "tree": "5c86577fedc0849cf0de91083ee09d3e0c98b70a"
+    },
+    {
+      "ref": "refs/remotes/github/fix/youth-hand-tunic-separation-20261126",
+      "commit": "6478fefc575a09f89fc8b31c87943f3ff513317c",
+      "tree": "0778b45ba7dbc89c4de7e5792060e103204e221b"
+    },
+    {
+      "ref": "refs/remotes/github/fix/youth-sole-slab-calibration-20261125",
+      "commit": "89e735df9d619a1c55a7393bf3066f2b81a50ba6",
+      "tree": "0cc69ff4906480d42c93058065ed48757d4422ae"
+    },
+    {
+      "ref": "refs/remotes/github/governance/dual-platform-quality-20261130",
+      "commit": "48adade23158214071e61166a5f94c49d02c94da",
+      "tree": "317ed577bc6981edb8513be5117a16341415129b"
+    },
+    {
+      "ref": "refs/remotes/github/handoff/sol-20261124",
+      "commit": "94bb7cdd76a3fe2577610eac8da6948e29b0faab",
+      "tree": "c517ba29962fc12ae225eabf9f11850a8977df6e"
+    },
+    {
+      "ref": "refs/remotes/github/hoplite/kolophon-ac55f0d6--continuity-wip",
+      "commit": "fc4f86012f6165777e133046d3f1ec1adec18b47",
+      "tree": "b9b14402495866aa32e07b799944213e39978c9a"
+    },
+    {
+      "ref": "refs/remotes/github/hoplite/kolophon-ac55f0d6--stand-zero",
+      "commit": "4d14cd50e3b9e5c7faebcdeab04c6ef41ad961be",
+      "tree": "4126a772d588f075e7b2ffe7dd692264e974289a"
+    },
+    {
+      "ref": "refs/remotes/github/hoplite/kolophon-ac55f0d6--viva-imperium",
+      "commit": "409818d6904e43dd744fbbada0c7fc364dbf79b7",
+      "tree": "24a61f8f3bac07a89ef988ba496be5620d6aa4d4"
+    },
+    {
+      "ref": "refs/remotes/github/hoplite/pantikapaion-bosporos-45f18bd6",
+      "commit": "7c53d286e99ecaefc9cc2b73cc4b0fc126d58ed2",
+      "tree": "85e29686ce0ec76998b28b29a18d74334eef2f44"
+    },
+    {
+      "ref": "refs/remotes/github/integ/reference-candidate-20261126",
+      "commit": "7f46fa0a2332f1b9b853979a60bce6a798647971",
+      "tree": "0371b1cfb60987bfec697dfa30d4c823fe5a86d4"
+    },
+    {
+      "ref": "refs/remotes/github/integ/world-state-20261126",
+      "commit": "9f14a11c8c551031cb4a97236279f4057e9550c1",
+      "tree": "ba18e9656f1ca4e30dcd49214ede696a62f13c28"
+    },
+    {
+      "ref": "refs/remotes/github/integration/aeterna-campaign-continuity-20261127",
+      "commit": "ff781d006963ec71eb7e3be1a5f37d0708ff41ca",
+      "tree": "bec92588242cccc4b38fa65c6f28cc0007193840"
+    },
+    {
+      "ref": "refs/remotes/github/integration/aeterna-final-20261128",
+      "commit": "fec7bcbdb46213b1b0ab4b9e6e10edb353891441",
+      "tree": "5127e31b7b08525e696a5706d308e75f25d4ac29"
+    },
+    {
+      "ref": "refs/remotes/github/integration/aeterna-iii-campaign-city",
+      "commit": "df6ef5fc2e0724fac69dd4fec2a9a5ddfd587752",
+      "tree": "f1bfafc861497a1d5e285cc0d2323591a8eab405"
+    },
+    {
+      "ref": "refs/remotes/github/integration/aeterna-nemotron-candidate-20261127",
+      "commit": "9fa7b141fe7800e1e04a6142a6fd56d4f3c7505c",
+      "tree": "af643cc6f0f2094fe8cf393e6e303078b3134b04"
+    },
+    {
+      "ref": "refs/remotes/github/integration/aeterna-night-consolidated-20261128",
+      "commit": "7820c4c6d8f0cb9df550956c041ed08c53a0624e",
+      "tree": "e7ff8c1060e85afa008ab02b63ce1082f9eaaa79"
+    },
+    {
+      "ref": "refs/remotes/github/integration/aeterna-preview-20261127",
+      "commit": "1327bd623dc5a67ce1b3611a743b481addd8bf26",
+      "tree": "066f6beaade131b667cc140ffe51df31950582df"
+    },
+    {
+      "ref": "refs/remotes/github/integration/aeterna-repair-city-life-20261126",
+      "commit": "3f61a2d9080b6c1df5dfae87cf9dd7f33530b792",
+      "tree": "d508788d2c63f2eb04f49d04e63afc9473069680"
+    },
+    {
+      "ref": "refs/remotes/github/integration/aeterna-verified-map-mount-20261127",
+      "commit": "e113d4ded6b05a05106c34bb0e34e7eaf53df410",
+      "tree": "e29ce2a34dbea2d502428ca2915b00c1db27ec62"
+    },
+    {
+      "ref": "refs/remotes/github/integration/aeterna-visual-candidate-20261127",
+      "commit": "d5cdcf3edb14dce44a11f1beed1942c131f5339f",
+      "tree": "602e3b847db6cc64ec530f0f3b7df0aa34ecf3ac"
+    },
+    {
+      "ref": "refs/remotes/github/integration/aeterna-visual-mounted-20261128",
+      "commit": "8a8256a30145918739312588d70c4585768fa568",
+      "tree": "7bfd70d63ce2b6b330b8b090d75889894f7031e3"
+    },
+    {
+      "ref": "refs/remotes/github/integration/android-formation-20261122",
+      "commit": "b2d28ee1795d35c04102432a4fcaa408262b700a",
+      "tree": "5f86fbeb255d52bfd95be22a1014018c53f2d863"
+    },
+    {
+      "ref": "refs/remotes/github/integration/astra-sol-apk-finalization-20261128",
+      "commit": "db645df086edeaf37993e731ce9df4819c199899",
+      "tree": "b414bb7f60d753ca43d835fa2cf438add23b0879"
+    },
+    {
+      "ref": "refs/remotes/github/integration/astra-sol-apk-finalization-v2-20261128",
+      "commit": "23b9cc2f307afff8266859a0bab821b25093641c",
+      "tree": "adb3b5414f9a4f08b9ec4ce14a3c0456543d6381"
+    },
+    {
+      "ref": "refs/remotes/github/integration/astra-sol-complete-20261128",
+      "commit": "7f21a5e6475e8720bdc7925162ca942194602fc4",
+      "tree": "066ab1a550f07e6e117153a2352cad1a8c07d7f6"
+    },
+    {
+      "ref": "refs/remotes/github/integration/astra-sol-stand-zero-20261128",
+      "commit": "9f697e1ec98b3b9d1d38a58e4672e5ef3754c4ca",
+      "tree": "e6c8edd531f4396cb1aa1307be25392c5ca98ceb"
+    },
+    {
+      "ref": "refs/remotes/github/integration/build68-story-meshy-20261123",
+      "commit": "d7e3a7306f84ee61d74609e127b87d6b34a96efd",
+      "tree": "1684098062fcaa19360033c82e383e41b559866f"
+    },
+    {
+      "ref": "refs/remotes/github/integration/city-stand0-20261125",
+      "commit": "e756f1eb3204f615335cccd7c833d9fd98460bb7",
+      "tree": "a3da3dbc3fc3cc45953083cba1701f7c89293509"
+    },
+    {
+      "ref": "refs/remotes/github/integration/city-visuals-npc-details-20261125",
+      "commit": "f74a44ac4103c2a33b4162da69688913137d4005",
+      "tree": "5691a1f28ee6a9d9b47bbbe062fdbd23081f5571"
+    },
+    {
+      "ref": "refs/remotes/github/integration/fold7-asset-restoration-20261128",
+      "commit": "3c20f06c9d84fc0048ee79fcb630278713a4690f",
+      "tree": "2c83af873ff7427fe546cb502e1ab846eb3e6110"
+    },
+    {
+      "ref": "refs/remotes/github/integration/fold7-playable-snapshot-20261128",
+      "commit": "9f66de1d584b0d7351131f050487705de8334d1c",
+      "tree": "849e453f16342b0096cf3965be418e75749c2e20"
+    },
+    {
+      "ref": "refs/remotes/github/integration/fold7-quality-latest-20261125",
+      "commit": "09a631560a6632eb86308068ed3b67a4bca52405",
+      "tree": "9c4f22da0c5bbdbc6e6cc408913a2975056e05dd"
+    },
+    {
+      "ref": "refs/remotes/github/integration/fold7-release-candidate-20261125",
+      "commit": "d555cc158a11559660a20296c945ae781bb3f939",
+      "tree": "4db310c60223e01ab8aa3474c18c9ae7308b07d4"
+    },
+    {
+      "ref": "refs/remotes/github/integration/github-gitlab-quality-20261130",
+      "commit": "d680784f82e721242ed079dd3d9e6c80c18232c1",
+      "tree": "7636b74a7599bb31361dd059a3da67d85e661f59"
+    },
+    {
+      "ref": "refs/remotes/github/integration/github-gitlab-quality-local-apk-20261130",
+      "commit": "9d91f9d20a87213b051153daf7221f4961c13789",
+      "tree": "0c75cba118cf7fa5adf5de91d97e13522a41ebed"
+    },
+    {
+      "ref": "refs/remotes/github/integration/imperathen-complete-qa-20261126",
+      "commit": "a1bd1d2da7aeb2ba11385d584c54bf47e2278fba",
+      "tree": "9204b0e39d5ac58ed9fe8a2255f9272dd294414e"
+    },
+    {
+      "ref": "refs/remotes/github/integration/imperathen-gear-qa-20261126",
+      "commit": "1d62abce86a7841678341e36e92b3b75edea2d10",
+      "tree": "5034d5e8c31cc6a3b95530e95d01d92d925e71a5"
+    },
+    {
+      "ref": "refs/remotes/github/integration/imperathen-player-visible-recovery-20261126",
+      "commit": "614d846dec6682879776edf54b335568fb316259",
+      "tree": "07223bacb5c5b82875b33597e84d568f7257837d"
+    },
+    {
+      "ref": "refs/remotes/github/integration/imperathen-unified-20261125",
+      "commit": "2c549548497aad901bda32d71c19c2a1961d9591",
+      "tree": "ddb6b24216f7bd554186bf0d72bbe3aada2e900c"
+    },
+    {
+      "ref": "refs/remotes/github/integration/legio-story-qa-20261126",
+      "commit": "2aeb14b5ffcdce71fdf62d7837d81d5e7cddc333",
+      "tree": "b9c340253fe8d889e4d794f23cd90a1394d6f256"
+    },
+    {
+      "ref": "refs/remotes/github/integration/motion-combat-cc0-20261124",
+      "commit": "7c3194db13acef2702e5e92336b94e9be41c7b58",
+      "tree": "7ac2763e19efe682c898e8e9dd923e94defaa4ad"
+    },
+    {
+      "ref": "refs/remotes/github/integration/nullstand-four-chats-20261129",
+      "commit": "75b2eed6e233e38282d21e6da80cfe8a16733b08",
+      "tree": "317ed577bc6981edb8513be5117a16341415129b"
+    },
+    {
+      "ref": "refs/remotes/github/integration/realistic-android-23",
+      "commit": "0f23134460ed0565b36c44adefd22bc6a7da75b1",
+      "tree": "ae41d95d15187c872a997111c627ca7d14669015"
+    },
+    {
+      "ref": "refs/remotes/github/integration/unity-cli-exploration-20261127",
+      "commit": "5c917b9e3ee7a33c950eee24f4429fc972539073",
+      "tree": "3317459a5b8295985336d0b1e0d4d889e939e6d2"
+    },
+    {
+      "ref": "refs/remotes/github/integration/verified-city-blender-20261125",
+      "commit": "9d1328e5027ae5dff03ce0cab3fee8f1e8b12979",
+      "tree": "7c56942b8224a42df6bbe5df451b0adec43b6e1e"
+    },
+    {
+      "ref": "refs/remotes/github/main",
+      "commit": "e9e1bb16da02de9217e422fa013fdafdb5b80a80",
+      "tree": "2750f1f283f2fb4c8358ff8eb36bf40ff4da3009"
+    },
+    {
+      "ref": "refs/remotes/github/perf/runtime-optimization-20261126",
+      "commit": "350496da0a518d1444f420e4aca80de3f00af628",
+      "tree": "ae07953b8eeef2684a67f69b6fc51a45f5e43c82"
+    },
+    {
+      "ref": "refs/remotes/github/planning/aeterna-masterplan-20261124",
+      "commit": "fc84e29f81138d7ac406c71b470397a60d645353",
+      "tree": "0b653764831c087c7057f1f90a1338322602df00"
+    },
+    {
+      "ref": "refs/remotes/github/qa/aeterna-formation-stride-contact-20261128",
+      "commit": "467d442aceee2a82a62346f3b18eadd351b4fd82",
+      "tree": "63745864603b7452171fa58b4af95ec2ba875a12"
+    },
+    {
+      "ref": "refs/remotes/github/qa/aeterna-i02-basket-20261128",
+      "commit": "a2d474b4d76ffa48057aa739b29bca5641128929",
+      "tree": "8115ae53c07a6b732bf7dafe9e0cd752009251f8"
+    },
+    {
+      "ref": "refs/remotes/github/qa/legio-regression-runner-20261126",
+      "commit": "fdd5f75b6734d9cf5741e6ba79d1dc546e6dfc86",
+      "tree": "7505cda73f6b4d986f1aefe6a2ca87352b484fcd"
+    },
+    {
+      "ref": "refs/remotes/github/render/imperathen-atelier-20261127",
+      "commit": "82b9394b69e1bea66c7ba48dea0b454465c12f6d",
+      "tree": "58c90546e9a01185f17effbb448e439bf5fd80f8"
+    },
+    {
+      "ref": "refs/remotes/github/render/imperathen-atelier-batch2-20261127",
+      "commit": "326e11fc98ff735c4670439ac46d5964e7fd5589",
+      "tree": "9fcc67183f7fcee6a8e056d74843aca6843015e7"
+    },
+    {
+      "ref": "refs/remotes/github/review/kimi-campaign-start-20261127",
+      "commit": "b3f28fa11ed9de4ed03eb8495680d28ea55ba407",
+      "tree": "c0b3ca01d6dcf3b63c67e709dd7366b7b422e0c2"
+    },
+    {
+      "ref": "refs/remotes/github/setup/architecture-foundation",
+      "commit": "fda9f38748a712d422fee8e526d642ce8d85f64e",
+      "tree": "d98cd25fd7930177d7fd0c08c444a71c61cf3a7f"
+    },
+    {
+      "ref": "refs/remotes/github/staging/hero-transfer-20261122",
+      "commit": "3306c4a6662229b84947c33262e40fc702719b3b",
+      "tree": "e381e4151e4cb8a64446f2db0d9d8946f8067aa3"
+    },
+    {
+      "ref": "refs/remotes/github/story/canonical-bible-alignment-20261123",
+      "commit": "73f6f5f338e11f21c8866222e713bb266d70888e",
+      "tree": "fe5b87e5907c666fbe4efe6fc979f69665580fc8"
+    },
+    {
+      "ref": "refs/remotes/github/story/i00-aquileia-cold-open-20261123",
+      "commit": "1a22a2d1fe00b41b0dd923f3aa078dc3661a47d3",
+      "tree": "17eefe948137b59d67fdbd6c3807faca62c4315b"
+    },
+    {
+      "ref": "refs/remotes/github/test/kimi-api-smoke-20261127",
+      "commit": "d8b96bfa96b98489f3acedf8c34f35082dfa9a25",
+      "tree": "0e494766275ad42a39c61077c96d65cba12a5adb"
+    },
+    {
+      "ref": "refs/remotes/github/ui/roman-menu-intro-20261124",
+      "commit": "d9a251d4aa0fa5520c8e81370989ba500bb0c4e1",
+      "tree": "7ca6cb0c94260596afb85f307c2f4cb53eb8b5dc"
+    }
+  ],
+  "trees": {
+    "01a3ad33c34285b77b8ec3214d0331ccef1c294b": {
+      "entries": 5102,
+      "attribute_set": "attributes_0"
+    },
+    "0371b1cfb60987bfec697dfa30d4c823fe5a86d4": {
+      "entries": 3132,
+      "attribute_set": "attributes_0"
+    },
+    "04f68d36e064823c4b8a32880a6e26fd410b8e4b": {
+      "entries": 2507,
+      "attribute_set": "attributes_0"
+    },
+    "05df1d29bacd3b098bb21bfadd46af995402b8f2": {
+      "entries": 4784,
+      "attribute_set": "attributes_0"
+    },
+    "066ab1a550f07e6e117153a2352cad1a8c07d7f6": {
+      "entries": 5129,
+      "attribute_set": "attributes_0"
+    },
+    "066f6beaade131b667cc140ffe51df31950582df": {
+      "entries": 4990,
+      "attribute_set": "attributes_0"
+    },
+    "0710f68464425ee75c3c0677ec35b53b288a14d1": {
+      "entries": 5706,
+      "attribute_set": "attributes_0"
+    },
+    "07223bacb5c5b82875b33597e84d568f7257837d": {
+      "entries": 4784,
+      "attribute_set": "attributes_0"
+    },
+    "0762f913d1f590267b224768efaf0689b31bcfef": {
+      "entries": 4947,
+      "attribute_set": "attributes_0"
+    },
+    "0778b45ba7dbc89c4de7e5792060e103204e221b": {
+      "entries": 2982,
+      "attribute_set": "attributes_0"
+    },
+    "08af0a8379b3cb573be07bf5a7f333a3dcaec35d": {
+      "entries": 2328,
+      "attribute_set": "attributes_0"
+    },
+    "090d67b7b8da9c12bc73b50412542f47efe0a4c2": {
+      "entries": 4991,
+      "attribute_set": "attributes_0"
+    },
+    "0a7d6b38a9ef704f5c1c17afffe0205bf7e783e3": {
+      "entries": 4712,
+      "attribute_set": "attributes_0"
+    },
+    "0b653764831c087c7057f1f90a1338322602df00": {
+      "entries": 2064,
+      "attribute_set": "attributes_0"
+    },
+    "0b9624dd676664fd5d6965047b0ac96cc9fc7b15": {
+      "entries": 5243,
+      "attribute_set": "attributes_0"
+    },
+    "0c75cba118cf7fa5adf5de91d97e13522a41ebed": {
+      "entries": 6015,
+      "attribute_set": "attributes_0"
+    },
+    "0cc69ff4906480d42c93058065ed48757d4422ae": {
+      "entries": 2982,
+      "attribute_set": "attributes_0"
+    },
+    "0db5aae8913ff4dfd5eb2386bd0cb27b733ad139": {
+      "entries": 4998,
+      "attribute_set": "attributes_0"
+    },
+    "0e494766275ad42a39c61077c96d65cba12a5adb": {
+      "entries": 2,
+      "attribute_set": "attributes_1"
+    },
+    "0f7ded5714d52365e3ecce6fdc58fda84b10f532": {
+      "entries": 743,
+      "attribute_set": "attributes_2"
+    },
+    "110704cf98d77aace4911efb399ab9089dd38717": {
+      "entries": 5171,
+      "attribute_set": "attributes_0"
+    },
+    "114de84ca8aa22a77444655b68eb655a0f3db9f2": {
+      "entries": 1775,
+      "attribute_set": "attributes_2"
+    },
+    "11b62572f2d0fcd0c04c03576e6fd82da612a672": {
+      "entries": 2996,
+      "attribute_set": "attributes_0"
+    },
+    "11bbfa102589c7321fd5a5b86a63de5d26b1f701": {
+      "entries": 4991,
+      "attribute_set": "attributes_0"
+    },
+    "1333d59f247139fc318c51293940e1a80fbedcb7": {
+      "entries": 4997,
+      "attribute_set": "attributes_0"
+    },
+    "14f1c6330a43eb51d1ce3c9b5d46de0c7d521d01": {
+      "entries": 986,
+      "attribute_set": "attributes_2"
+    },
+    "15586bda6cf5fe9af5d8ae630764c9ee8e070777": {
+      "entries": 5874,
+      "attribute_set": "attributes_0"
+    },
+    "1566a473ff85dc1ee275a57a09f69b977f712853": {
+      "entries": 5145,
+      "attribute_set": "attributes_0"
+    },
+    "15ce0e2fa1345674a46e6f1e988793993d084aaf": {
+      "entries": 4986,
+      "attribute_set": "attributes_0"
+    },
+    "16373cc8e4d332d7061b43e66cd6c166f1426b31": {
+      "entries": 3143,
+      "attribute_set": "attributes_0"
+    },
+    "1684098062fcaa19360033c82e383e41b559866f": {
+      "entries": 1858,
+      "attribute_set": "attributes_0"
+    },
+    "16f30783a1e361dcb61ba521f622326b726efbdd": {
+      "entries": 745,
+      "attribute_set": "attributes_2"
+    },
+    "17eefe948137b59d67fdbd6c3807faca62c4315b": {
+      "entries": 1845,
+      "attribute_set": "attributes_0"
+    },
+    "19cb93ea3cb76a6997c0d3af71e5a685127d2bf4": {
+      "entries": 4946,
+      "attribute_set": "attributes_0"
+    },
+    "1a158bfa3b4c548b8fdae4441de096e77f9dffa4": {
+      "entries": 4992,
+      "attribute_set": "attributes_0"
+    },
+    "1cef90494c0478979a93de43f94a07b987485500": {
+      "entries": 4987,
+      "attribute_set": "attributes_0"
+    },
+    "1e5a0e135000d190a9bc8744a30933f60a2dd137": {
+      "entries": 5025,
+      "attribute_set": "attributes_0"
+    },
+    "1ff28da07f974fe16a6ab77d706736e3ce336bf7": {
+      "entries": 4879,
+      "attribute_set": "attributes_0"
+    },
+    "23365de30195ca86ca7ac48f64b4f905545dd845": {
+      "entries": 2988,
+      "attribute_set": "attributes_0"
+    },
+    "24907f9411ccafa4b326f95b3dda9bc359be73ba": {
+      "entries": 4875,
+      "attribute_set": "attributes_0"
+    },
+    "24a61f8f3bac07a89ef988ba496be5620d6aa4d4": {
+      "entries": 5128,
+      "attribute_set": "attributes_0"
+    },
+    "26938bd856aed7f9d869e0e093c5154e7653f3e0": {
+      "entries": 4991,
+      "attribute_set": "attributes_0"
+    },
+    "269c51dde0efdf04ac942b4a367765ccb49ab948": {
+      "entries": 5094,
+      "attribute_set": "attributes_0"
+    },
+    "2750f1f283f2fb4c8358ff8eb36bf40ff4da3009": {
+      "entries": 1,
+      "attribute_set": "attributes_1"
+    },
+    "2c352b04be347470bf3b39cb3dbb3cd4403644ad": {
+      "entries": 4974,
+      "attribute_set": "attributes_0"
+    },
+    "2c3c31e2dd6e2af6f66a5ab4f744b4e4fd1355d7": {
+      "entries": 1586,
+      "attribute_set": "attributes_2"
+    },
+    "2c83af873ff7427fe546cb502e1ab846eb3e6110": {
+      "entries": 5163,
+      "attribute_set": "attributes_0"
+    },
+    "2d5c066213e36924f281eaa2283b39cef65192a3": {
+      "entries": 5004,
+      "attribute_set": "attributes_0"
+    },
+    "2e651e7da3ee6e598a7806cba596da8ed4d7c839": {
+      "entries": 4997,
+      "attribute_set": "attributes_0"
+    },
+    "2ed43e0034b312a08f8aa9939f8fd4ed8c243619": {
+      "entries": 4945,
+      "attribute_set": "attributes_0"
+    },
+    "317ed577bc6981edb8513be5117a16341415129b": {
+      "entries": 5710,
+      "attribute_set": "attributes_0"
+    },
+    "3317459a5b8295985336d0b1e0d4d889e939e6d2": {
+      "entries": 5003,
+      "attribute_set": "attributes_0"
+    },
+    "335cf30e014fd8a8f654e8c15e44359720dce85e": {
+      "entries": 5693,
+      "attribute_set": "attributes_0"
+    },
+    "3388fc270a55587ab7088d27ce0f0e987ba71261": {
+      "entries": 5144,
+      "attribute_set": "attributes_0"
+    },
+    "348e04fc57b08a1a521599b99b62ff8d6c4ac77c": {
+      "entries": 2436,
+      "attribute_set": "attributes_0"
+    },
+    "35ef89e0d0aa4fd926dcd87844849771e258dec8": {
+      "entries": 5170,
+      "attribute_set": "attributes_0"
+    },
+    "3b3aa2a7b66a70574e947deee2e01d3ae8d14bca": {
+      "entries": 5005,
+      "attribute_set": "attributes_0"
+    },
+    "3b54c7f7175eeba9490a1e449b4aa6b43fbbcef8": {
+      "entries": 3345,
+      "attribute_set": "attributes_0"
+    },
+    "3c0877ccbc6c0e98e53bb46cc20ce33b30ba8d09": {
+      "entries": 4991,
+      "attribute_set": "attributes_0"
+    },
+    "3c83259f248133c7cbed0b6a2a4c6a6f848b95b8": {
+      "entries": 2990,
+      "attribute_set": "attributes_0"
+    },
+    "3c98bfbf241f06e9c97ec28c85445aade7c788fd": {
+      "entries": 4987,
+      "attribute_set": "attributes_0"
+    },
+    "3cca518022802c66f254dbbff83264ce053e951f": {
+      "entries": 3848,
+      "attribute_set": "attributes_0"
+    },
+    "3d23f409d9daa4b2c61daf0594fcca6fd9f2c7e0": {
+      "entries": 4864,
+      "attribute_set": "attributes_0"
+    },
+    "3dbcc45848b18c6347ea771811d6671b006690cf": {
+      "entries": 2302,
+      "attribute_set": "attributes_0"
+    },
+    "3e11b36bc49adbc242f8439115b8999213df983e": {
+      "entries": 5012,
+      "attribute_set": "attributes_0"
+    },
+    "401db471d4844039389b4d64aa11d0efaa287341": {
+      "entries": 4983,
+      "attribute_set": "attributes_0"
+    },
+    "4126a772d588f075e7b2ffe7dd692264e974289a": {
+      "entries": 5104,
+      "attribute_set": "attributes_0"
+    },
+    "41f2f472cde4f7dba4b396e3e4e4cc06df10a37a": {
+      "entries": 5131,
+      "attribute_set": "attributes_0"
+    },
+    "44cb8b4029341272c613841a48d3a8d9661f65a3": {
+      "entries": 5004,
+      "attribute_set": "attributes_0"
+    },
+    "45b6a50071c1d757962bd484b1ed71baf05e98af": {
+      "entries": 5010,
+      "attribute_set": "attributes_0"
+    },
+    "461c3e0595b7713392a56cee12b14948874a46ed": {
+      "entries": 2984,
+      "attribute_set": "attributes_0"
+    },
+    "474e4d86bd6610242f90649d966de9d75b9c2ca9": {
+      "entries": 5005,
+      "attribute_set": "attributes_0"
+    },
+    "47809693a6a1536653cbd4de6c452c5ce9c96527": {
+      "entries": 4985,
+      "attribute_set": "attributes_0"
+    },
+    "48a1695dc45a2a6ff9ac06475e292a0b3b0a0419": {
+      "entries": 5095,
+      "attribute_set": "attributes_0"
+    },
+    "48e720dd43f27d617dc906e765fa668555786a80": {
+      "entries": 2285,
+      "attribute_set": "attributes_0"
+    },
+    "49d7046af96d37f6a9d24d35977a7ba97691122b": {
+      "entries": 4931,
+      "attribute_set": "attributes_0"
+    },
+    "4af2905bd0b5e1f4dac238092912e14547cad4e5": {
+      "entries": 2988,
+      "attribute_set": "attributes_0"
+    },
+    "4c33324606a5994793484212d88748fc9d4487e5": {
+      "entries": 2039,
+      "attribute_set": "attributes_0"
+    },
+    "4c9510c8c96632661a00b4d36f86d178004285c1": {
+      "entries": 5881,
+      "attribute_set": "attributes_0"
+    },
+    "4d1b92134d931d229e0ea3092acf09fb57d84073": {
+      "entries": 3001,
+      "attribute_set": "attributes_0"
+    },
+    "4db310c60223e01ab8aa3474c18c9ae7308b07d4": {
+      "entries": 2921,
+      "attribute_set": "attributes_0"
+    },
+    "4f0fb22d932cac80efe6f459a6285d6e2eddbdb3": {
+      "entries": 4180,
+      "attribute_set": "attributes_0"
+    },
+    "4fe84376f871947956935ae63f817b10f371b524": {
+      "entries": 4895,
+      "attribute_set": "attributes_0"
+    },
+    "5034d5e8c31cc6a3b95530e95d01d92d925e71a5": {
+      "entries": 4465,
+      "attribute_set": "attributes_0"
+    },
+    "508d7a9dd2b389a64571cbeaa10a104977f78450": {
+      "entries": 5174,
+      "attribute_set": "attributes_0"
+    },
+    "5127e31b7b08525e696a5706d308e75f25d4ac29": {
+      "entries": 5175,
+      "attribute_set": "attributes_0"
+    },
+    "51303ae7e5a713ab68ea569c170229363741a5dd": {
+      "entries": 3153,
+      "attribute_set": "attributes_0"
+    },
+    "539e924d0176a6861ce6014ddd39c55e3f0f3eb4": {
+      "entries": 4997,
+      "attribute_set": "attributes_0"
+    },
+    "54ba8972603a6f69d766cb929a3c843fd26ae88b": {
+      "entries": 2988,
+      "attribute_set": "attributes_0"
+    },
+    "550a67384a66a935be0c1136cff25e64f12af510": {
+      "entries": 5134,
+      "attribute_set": "attributes_0"
+    },
+    "550c8d2fae809d017b73f75aec733d08be93fc4e": {
+      "entries": 2343,
+      "attribute_set": "attributes_0"
+    },
+    "563a4c73064984bb2ad18bd927a4c32f28cc6c5f": {
+      "entries": 2992,
+      "attribute_set": "attributes_0"
+    },
+    "5691a1f28ee6a9d9b47bbbe062fdbd23081f5571": {
+      "entries": 2358,
+      "attribute_set": "attributes_0"
+    },
+    "5868eecb2f5f41268b926feff4f7243cad72f742": {
+      "entries": 2043,
+      "attribute_set": "attributes_0"
+    },
+    "58bcbfb04d5a0c10427b4431fec9d40f6b7fcd46": {
+      "entries": 5063,
+      "attribute_set": "attributes_0"
+    },
+    "58c90546e9a01185f17effbb448e439bf5fd80f8": {
+      "entries": 5003,
+      "attribute_set": "attributes_0"
+    },
+    "5a2cc36e36992821621deef3c8097153d0d868c8": {
+      "entries": 2922,
+      "attribute_set": "attributes_0"
+    },
+    "5b6952ebb9cb2c6061b28c313d47d99882e6f993": {
+      "entries": 5003,
+      "attribute_set": "attributes_0"
+    },
+    "5c86577fedc0849cf0de91083ee09d3e0c98b70a": {
+      "entries": 2908,
+      "attribute_set": "attributes_0"
+    },
+    "5d4870c19a1d69f5ba7b1de3016fca895f4ea9e3": {
+      "entries": 1837,
+      "attribute_set": "attributes_0"
+    },
+    "5e63efcbc5ac5fdc6389eb73f61eaa4d074817eb": {
+      "entries": 3027,
+      "attribute_set": "attributes_0"
+    },
+    "5ebcb20f5a7ace7a755fa56ce2bce1c13b197092": {
+      "entries": 2353,
+      "attribute_set": "attributes_0"
+    },
+    "5edc45e9dca2270db7446235a4634235cbaf984a": {
+      "entries": 4995,
+      "attribute_set": "attributes_0"
+    },
+    "5f86fbeb255d52bfd95be22a1014018c53f2d863": {
+      "entries": 597,
+      "attribute_set": "attributes_2"
+    },
+    "602e3b847db6cc64ec530f0f3b7df0aa34ecf3ac": {
+      "entries": 5002,
+      "attribute_set": "attributes_0"
+    },
+    "61b3123c61c0fd25e3068ce698ad2ca9ed8a9a29": {
+      "entries": 4879,
+      "attribute_set": "attributes_0"
+    },
+    "62ff1dcd1225d71a63f527f83456c878f7d18f5a": {
+      "entries": 3006,
+      "attribute_set": "attributes_0"
+    },
+    "631ddd0f69af67adc3dd29bd22e06a063fd20a3f": {
+      "entries": 4990,
+      "attribute_set": "attributes_0"
+    },
+    "634b72e9766579f779aa571d91eec68b8653110a": {
+      "entries": 2465,
+      "attribute_set": "attributes_0"
+    },
+    "63745864603b7452171fa58b4af95ec2ba875a12": {
+      "entries": 5012,
+      "attribute_set": "attributes_0"
+    },
+    "63974eb00a0b46829447da3c6cfaea3a4526b712": {
+      "entries": 4976,
+      "attribute_set": "attributes_0"
+    },
+    "64accbfd36ae0088011fe47fb3a2abb9ba8244e4": {
+      "entries": 2372,
+      "attribute_set": "attributes_0"
+    },
+    "6769e9c1a2e7fab6b195c3b7096f356f02aefcb6": {
+      "entries": 5004,
+      "attribute_set": "attributes_0"
+    },
+    "691b36c93a54d63a0b2166ba1c0939c41f4af94a": {
+      "entries": 4874,
+      "attribute_set": "attributes_0"
+    },
+    "6a097fa9232fa4dad9d24be3b199d33b139cf33d": {
+      "entries": 3003,
+      "attribute_set": "attributes_0"
+    },
+    "6a98aa079ade06ca57ec35679acadffcb4018d1a": {
+      "entries": 4989,
+      "attribute_set": "attributes_0"
+    },
+    "6aaf17f53223d43084b9e8290e647aa54565d20d": {
+      "entries": 5172,
+      "attribute_set": "attributes_0"
+    },
+    "6c3c252cd85f712e24652457a47de2c86027a6bc": {
+      "entries": 3054,
+      "attribute_set": "attributes_0"
+    },
+    "6ce7ca84e47f5adbc864ab540b5e9bbead74ec45": {
+      "entries": 4953,
+      "attribute_set": "attributes_0"
+    },
+    "6d5e20a1cefe831f102db953d9a16d7e5ac36a93": {
+      "entries": 5883,
+      "attribute_set": "attributes_0"
+    },
+    "6d9831be66733a2c0e96a4ffc3a83d0041a2bf57": {
+      "entries": 2052,
+      "attribute_set": "attributes_0"
+    },
+    "6e179d1ab978af70cecb03ffcca53b1563c50d09": {
+      "entries": 3001,
+      "attribute_set": "attributes_0"
+    },
+    "6ee5de1787b9f8bd7da7c91ff26f0b5ab11e5aed": {
+      "entries": 4989,
+      "attribute_set": "attributes_0"
+    },
+    "702e08ce0c4daaacdb4b2de82e9e884f7a6a555f": {
+      "entries": 4948,
+      "attribute_set": "attributes_0"
+    },
+    "71c60bbbe95b7360cf46e58162be421f49004812": {
+      "entries": 4812,
+      "attribute_set": "attributes_0"
+    },
+    "727b6343850b39e5cae0270f1bcbf167ccd95076": {
+      "entries": 5149,
+      "attribute_set": "attributes_0"
+    },
+    "72e4d370c137fe0b5795dc55d6f9836ba339938b": {
+      "entries": 4931,
+      "attribute_set": "attributes_0"
+    },
+    "7321e5e3697b582bfe3ec0686b9535bdc097bce7": {
+      "entries": 2908,
+      "attribute_set": "attributes_0"
+    },
+    "73ea6abf6de3714244720343933884ba1b438f14": {
+      "entries": 4967,
+      "attribute_set": "attributes_0"
+    },
+    "7505cda73f6b4d986f1aefe6a2ca87352b484fcd": {
+      "entries": 4104,
+      "attribute_set": "attributes_0"
+    },
+    "7636b74a7599bb31361dd059a3da67d85e661f59": {
+      "entries": 5871,
+      "attribute_set": "attributes_0"
+    },
+    "790717cefb13a4b6fe35ea12d906bee835ab5418": {
+      "entries": 5005,
+      "attribute_set": "attributes_0"
+    },
+    "7a19df7e0d6374dd1fb993310f7623d1e280a5d5": {
+      "entries": 5005,
+      "attribute_set": "attributes_0"
+    },
+    "7a4d54e7a297541e71d94280a20e0279df3fce8d": {
+      "entries": 5138,
+      "attribute_set": "attributes_0"
+    },
+    "7a82cd083355e9b9e0788beb9a9f85a9fac08837": {
+      "entries": 2434,
+      "attribute_set": "attributes_0"
+    },
+    "7ac2763e19efe682c898e8e9dd923e94defaa4ad": {
+      "entries": 2052,
+      "attribute_set": "attributes_0"
+    },
+    "7b43d44e50f66725d0ecc4ca1dedff65cbc2997b": {
+      "entries": 5012,
+      "attribute_set": "attributes_0"
+    },
+    "7b56960b2ad3bb6c5d789da28bd7bbf4632d795a": {
+      "entries": 1850,
+      "attribute_set": "attributes_0"
+    },
+    "7bc0c20a264e86e459619c8d60b6bb09e2196e08": {
+      "entries": 5289,
+      "attribute_set": "attributes_0"
+    },
+    "7bfd70d63ce2b6b330b8b090d75889894f7031e3": {
+      "entries": 5003,
+      "attribute_set": "attributes_0"
+    },
+    "7c56942b8224a42df6bbe5df451b0adec43b6e1e": {
+      "entries": 2912,
+      "attribute_set": "attributes_0"
+    },
+    "7ca6cb0c94260596afb85f307c2f4cb53eb8b5dc": {
+      "entries": 2094,
+      "attribute_set": "attributes_0"
+    },
+    "7dd8b71046a89f89784d095c602cac17b723ae14": {
+      "entries": 5142,
+      "attribute_set": "attributes_0"
+    },
+    "810967adfdb0dad838c04a3884ce22f3c012f8e1": {
+      "entries": 2349,
+      "attribute_set": "attributes_0"
+    },
+    "8115ae53c07a6b732bf7dafe9e0cd752009251f8": {
+      "entries": 5006,
+      "attribute_set": "attributes_0"
+    },
+    "82040af129112b8477b966e79f680692554381f8": {
+      "entries": 4992,
+      "attribute_set": "attributes_0"
+    },
+    "828f3f80cf283bfc825d664c29044e60e1bbe311": {
+      "entries": 598,
+      "attribute_set": "attributes_2"
+    },
+    "82ab6721b1b23b786cd596d95adab4dc2ebdc544": {
+      "entries": 3790,
+      "attribute_set": "attributes_0"
+    },
+    "833cb5f52cde7166fbab81d8a0dfad96cc7a1840": {
+      "entries": 2983,
+      "attribute_set": "attributes_0"
+    },
+    "83a2a6302710bc92e1815db1c368ae9bb0334ee4": {
+      "entries": 4976,
+      "attribute_set": "attributes_0"
+    },
+    "849e453f16342b0096cf3965be418e75749c2e20": {
+      "entries": 5150,
+      "attribute_set": "attributes_0"
+    },
+    "85ab374f08c20f29ec52f928995c21868bc022e5": {
+      "entries": 3006,
+      "attribute_set": "attributes_0"
+    },
+    "85cfa5b272314194c1f2f2ae14c63110bb22b87a": {
+      "entries": 5129,
+      "attribute_set": "attributes_0"
+    },
+    "85e29686ce0ec76998b28b29a18d74334eef2f44": {
+      "entries": 3,
+      "attribute_set": "attributes_1"
+    },
+    "885573319273d84ce89509ec8fd6e35146d044fd": {
+      "entries": 5903,
+      "attribute_set": "attributes_0"
+    },
+    "89da81d4398f7c283aad0373ab9c752fba3cde71": {
+      "entries": 2923,
+      "attribute_set": "attributes_0"
+    },
+    "8b804399e01c4470c34033e6c50b09ddfb4c31f1": {
+      "entries": 2538,
+      "attribute_set": "attributes_0"
+    },
+    "8cf9162cd1b74360ba704a9dbb91c547a1772159": {
+      "entries": 5145,
+      "attribute_set": "attributes_0"
+    },
+    "8d8cedc6c9463c9a7235e830f03d3eab5d915cba": {
+      "entries": 4853,
+      "attribute_set": "attributes_0"
+    },
+    "8e52f2abc02507857319f53703e6f0f1cfb6cb1e": {
+      "entries": 5716,
+      "attribute_set": "attributes_0"
+    },
+    "91c1e86ee06c56425a4862aee5be4e658ff12a8a": {
+      "entries": 5025,
+      "attribute_set": "attributes_0"
+    },
+    "9204b0e39d5ac58ed9fe8a2255f9272dd294414e": {
+      "entries": 4293,
+      "attribute_set": "attributes_0"
+    },
+    "9217aca65338854f946716cc9f7b24e7c152121c": {
+      "entries": 2877,
+      "attribute_set": "attributes_0"
+    },
+    "92b763f500f19b4eed132f76693bf0311de9fb53": {
+      "entries": 5004,
+      "attribute_set": "attributes_0"
+    },
+    "94458e9826ab54e8016bf66cebb7a60571f15669": {
+      "entries": 2990,
+      "attribute_set": "attributes_0"
+    },
+    "951583905c30f1389bb2f3be26e8dfe92ea5a959": {
+      "entries": 2536,
+      "attribute_set": "attributes_0"
+    },
+    "956d1e4e9ecf1d05e7af71ecf42e031df4d1c062": {
+      "entries": 4992,
+      "attribute_set": "attributes_0"
+    },
+    "957ed6763fd4fa533c0553b9ee04bd496ab3bc2e": {
+      "entries": 5140,
+      "attribute_set": "attributes_0"
+    },
+    "95da3b40673b18188fa0dc264d7d38af0621a39a": {
+      "entries": 2995,
+      "attribute_set": "attributes_0"
+    },
+    "95f68e382c94af145967280115c19d12752232d5": {
+      "entries": 4961,
+      "attribute_set": "attributes_0"
+    },
+    "98313896ba0d23065179286b112192ae88b09b74": {
+      "entries": 5937,
+      "attribute_set": "attributes_0"
+    },
+    "9b03aa9ce4d8eacbf8a15fd853d3b9af8847707a": {
+      "entries": 5725,
+      "attribute_set": "attributes_0"
+    },
+    "9c20771b83c9aec01fdf5d14d10ce248c723d5e9": {
+      "entries": 3934,
+      "attribute_set": "attributes_0"
+    },
+    "9c4f22da0c5bbdbc6e6cc408913a2975056e05dd": {
+      "entries": 2904,
+      "attribute_set": "attributes_0"
+    },
+    "9d0436c6581366b4249c6ec07aa4ad38126d46e0": {
+      "entries": 4994,
+      "attribute_set": "attributes_0"
+    },
+    "9e22cc639ecf1d95fd9e8b035dcfb593ce6bec1e": {
+      "entries": 5006,
+      "attribute_set": "attributes_0"
+    },
+    "9f610d1fb433ad32a485096da057816f61ce90ee": {
+      "entries": 4984,
+      "attribute_set": "attributes_0"
+    },
+    "9fcc67183f7fcee6a8e056d74843aca6843015e7": {
+      "entries": 5013,
+      "attribute_set": "attributes_0"
+    },
+    "a107199c0ab52596fbe652b6b226ee8ea9810b3b": {
+      "entries": 4976,
+      "attribute_set": "attributes_0"
+    },
+    "a283b7e8ab3abeeef5353209e00c4755ef1b47b7": {
+      "entries": 2936,
+      "attribute_set": "attributes_0"
+    },
+    "a354901467477f1d6bc771d414ca133617e85ea4": {
+      "entries": 2353,
+      "attribute_set": "attributes_0"
+    },
+    "a3c4d7291574720ef6e882ba0e21f97f38cb1a77": {
+      "entries": 4854,
+      "attribute_set": "attributes_0"
+    },
+    "a3c9d8198d43b407b9e5d3d8193e2ed1aeb4263a": {
+      "entries": 1120,
+      "attribute_set": "attributes_2"
+    },
+    "a3da3dbc3fc3cc45953083cba1701f7c89293509": {
+      "entries": 2900,
+      "attribute_set": "attributes_0"
+    },
+    "a577d5557ea86ca13b9c567c44e417114180d340": {
+      "entries": 2904,
+      "attribute_set": "attributes_0"
+    },
+    "a66722310b492ff78bb2c2aaceb7077971a8c8c7": {
+      "entries": 743,
+      "attribute_set": "attributes_2"
+    },
+    "a949e89e0b77c7eba2d2eb887bb3d05d9922fb91": {
+      "entries": 3003,
+      "attribute_set": "attributes_0"
+    },
+    "aa8abe87321d5bd3ee6662a4e800b200c239b495": {
+      "entries": 743,
+      "attribute_set": "attributes_2"
+    },
+    "aadb7f9be5e93bfc084ba73702821065bb85c695": {
+      "entries": 118,
+      "attribute_set": "attributes_2"
+    },
+    "ab3856f0ab09911cdaef3288154365c0bddbe55c": {
+      "entries": 2435,
+      "attribute_set": "attributes_0"
+    },
+    "ab40ea1bdea20c3bfbe777e3ddf72ae00c932685": {
+      "entries": 4954,
+      "attribute_set": "attributes_0"
+    },
+    "ac52f51e3c27cf9f6b77bf712bad656189133754": {
+      "entries": 4986,
+      "attribute_set": "attributes_0"
+    },
+    "ac633db09d8a8f7e3b469b2203103703b68d3bab": {
+      "entries": 4991,
+      "attribute_set": "attributes_0"
+    },
+    "ac93ceb1a1bfa6614b940af3a8a32cfb36528ee0": {
+      "entries": 2936,
+      "attribute_set": "attributes_0"
+    },
+    "ad000cf8455958780ec99590b675ce26546c616c": {
+      "entries": 4784,
+      "attribute_set": "attributes_0"
+    },
+    "adb3b5414f9a4f08b9ec4ce14a3c0456543d6381": {
+      "entries": 5147,
+      "attribute_set": "attributes_0"
+    },
+    "adefb40c0e250c4feac02be9f3188622879e9385": {
+      "entries": 4784,
+      "attribute_set": "attributes_0"
+    },
+    "ae07953b8eeef2684a67f69b6fc51a45f5e43c82": {
+      "entries": 3017,
+      "attribute_set": "attributes_0"
+    },
+    "ae232c3a1e5a27923f00919a4b84ac8572ad22de": {
+      "entries": 2342,
+      "attribute_set": "attributes_0"
+    },
+    "ae41d95d15187c872a997111c627ca7d14669015": {
+      "entries": 740,
+      "attribute_set": "attributes_2"
+    },
+    "aefc5dadf756341d379d12369b367b1df280be93": {
+      "entries": 5129,
+      "attribute_set": "attributes_0"
+    },
+    "af643cc6f0f2094fe8cf393e6e303078b3134b04": {
+      "entries": 4974,
+      "attribute_set": "attributes_0"
+    },
+    "b1a0f758656fa06a40c0dc0efb839c16adb87b15": {
+      "entries": 5095,
+      "attribute_set": "attributes_0"
+    },
+    "b1ec8fbe0ed45139f83f0635f65a2380b98a7236": {
+      "entries": 4991,
+      "attribute_set": "attributes_0"
+    },
+    "b2e23c32709bbe8c0f65c060fcc95aaf66ca95f7": {
+      "entries": 2084,
+      "attribute_set": "attributes_0"
+    },
+    "b3fbae06952a3e00c623ce5c3aeefc40033fc57f": {
+      "entries": 5174,
+      "attribute_set": "attributes_0"
+    },
+    "b40de755a78042bc0c18522f3c400ae7f7b87c72": {
+      "entries": 1456,
+      "attribute_set": "attributes_2"
+    },
+    "b414bb7f60d753ca43d835fa2cf438add23b0879": {
+      "entries": 5145,
+      "attribute_set": "attributes_0"
+    },
+    "b45c32993f35cc7adeb1d19d71ac6aee53d96212": {
+      "entries": 3006,
+      "attribute_set": "attributes_0"
+    },
+    "b477f3e93a06f8b34a89c627faa457b74e943926": {
+      "entries": 5581,
+      "attribute_set": "attributes_0"
+    },
+    "b4f30997b1f809756e7d61151effcbe851549b0e": {
+      "entries": 3056,
+      "attribute_set": "attributes_0"
+    },
+    "b98c887a0e09b67602a83cdfb64501533b78fb89": {
+      "entries": 5147,
+      "attribute_set": "attributes_0"
+    },
+    "b9b14402495866aa32e07b799944213e39978c9a": {
+      "entries": 5120,
+      "attribute_set": "attributes_0"
+    },
+    "b9c340253fe8d889e4d794f23cd90a1394d6f256": {
+      "entries": 4181,
+      "attribute_set": "attributes_0"
+    },
+    "ba18e9656f1ca4e30dcd49214ede696a62f13c28": {
+      "entries": 3044,
+      "attribute_set": "attributes_0"
+    },
+    "ba8119a773ff413d6457965eff6b95bf0329d1f2": {
+      "entries": 4970,
+      "attribute_set": "attributes_0"
+    },
+    "bb72cce71bfeab1e1b0da3ae9fc51d1b65c20082": {
+      "entries": 4786,
+      "attribute_set": "attributes_0"
+    },
+    "bec92588242cccc4b38fa65c6f28cc0007193840": {
+      "entries": 4989,
+      "attribute_set": "attributes_0"
+    },
+    "c0b3ca01d6dcf3b63c67e709dd7366b7b422e0c2": {
+      "entries": 4985,
+      "attribute_set": "attributes_0"
+    },
+    "c0fb65ca8c8aad21921c6e81aa74b09146ab94f6": {
+      "entries": 4954,
+      "attribute_set": "attributes_0"
+    },
+    "c16d0fa06ce35c4b6cc003c78453073114d1efd9": {
+      "entries": 3014,
+      "attribute_set": "attributes_0"
+    },
+    "c2502d4fa34ac43199fa2d14d90ba79a9969e838": {
+      "entries": 1846,
+      "attribute_set": "attributes_0"
+    },
+    "c33aa58c1d57fe263f0b133a252ebbe7c0338a5f": {
+      "entries": 5007,
+      "attribute_set": "attributes_0"
+    },
+    "c3ae153f964a86d0493725b44401e34d234e5160": {
+      "entries": 4852,
+      "attribute_set": "attributes_0"
+    },
+    "c51006e69d3d86cea08c20a46702a373a61dfae6": {
+      "entries": 5188,
+      "attribute_set": "attributes_0"
+    },
+    "c517ba29962fc12ae225eabf9f11850a8977df6e": {
+      "entries": 2122,
+      "attribute_set": "attributes_0"
+    },
+    "c568a585ab25c28696fb1e82a46584a3e7c8e985": {
+      "entries": 4994,
+      "attribute_set": "attributes_0"
+    },
+    "c8b9e1b54adaf486c0ae9e1566ddba165347a6b7": {
+      "entries": 2936,
+      "attribute_set": "attributes_0"
+    },
+    "c8f0dff9ba1bc9e88cd3abe384ffbc6c6e956c2c": {
+      "entries": 80,
+      "attribute_set": "attributes_1"
+    },
+    "ca81d2a977624a40b296eefd87408ae9c231295f": {
+      "entries": 3030,
+      "attribute_set": "attributes_0"
+    },
+    "ccd07679061aad515a2aecfff55c733b62927f38": {
+      "entries": 3172,
+      "attribute_set": "attributes_0"
+    },
+    "ccd9902a659a223bb2297c6d1813f98c437031e5": {
+      "entries": 42,
+      "attribute_set": "attributes_1"
+    },
+    "cf25db81d31c1335f7b9671800cccabcfc5468a7": {
+      "entries": 5031,
+      "attribute_set": "attributes_0"
+    },
+    "cf354e1c6f58ed5147648f42b67f1b5a910461b9": {
+      "entries": 5008,
+      "attribute_set": "attributes_0"
+    },
+    "cfc6436cb966048a370d74e29f727dca7fe48242": {
+      "entries": 5896,
+      "attribute_set": "attributes_0"
+    },
+    "d0275b2a29f069f5c983dca6bf9ffccd0dfffd8e": {
+      "entries": 5173,
+      "attribute_set": "attributes_0"
+    },
+    "d0e3948e0b01eac754b4656b1e1d2fa1b0f5b24a": {
+      "entries": 5007,
+      "attribute_set": "attributes_0"
+    },
+    "d1f982fabce1a7e5b97fc328061bbd345c4153f7": {
+      "entries": 2077,
+      "attribute_set": "attributes_0"
+    },
+    "d2eebf903faf7be1aaab0c9bdbc8ab48e5a83753": {
+      "entries": 5129,
+      "attribute_set": "attributes_0"
+    },
+    "d342c5a1d43ce5fa8cf42e1388265411de356822": {
+      "entries": 5140,
+      "attribute_set": "attributes_0"
+    },
+    "d3754a2dd06f9b1a2f25068dee2593819a8ed124": {
+      "entries": 2885,
+      "attribute_set": "attributes_0"
+    },
+    "d4d40b7e47343b3401a73c82bb3d2415e60d904b": {
+      "entries": 5133,
+      "attribute_set": "attributes_0"
+    },
+    "d508788d2c63f2eb04f49d04e63afc9473069680": {
+      "entries": 3950,
+      "attribute_set": "attributes_0"
+    },
+    "d5a65f2a93133ae888cbc4b78f218e653bf95b43": {
+      "entries": 3098,
+      "attribute_set": "attributes_0"
+    },
+    "d98cd25fd7930177d7fd0c08c444a71c61cf3a7f": {
+      "entries": 5014,
+      "attribute_set": "attributes_0"
+    },
+    "d9ac33bbca97b30b97744814539ac91f1143e51c": {
+      "entries": 5007,
+      "attribute_set": "attributes_0"
+    },
+    "d9b3b9f75b73ababe2d2fd463bf7f9a3fc35404e": {
+      "entries": 4942,
+      "attribute_set": "attributes_0"
+    },
+    "d9fbad380d935dd4dc5da03265e04c040b51483e": {
+      "entries": 5524,
+      "attribute_set": "attributes_0"
+    },
+    "d9fc770648749bc1cbaaecd6f213f92b1f19f54e": {
+      "entries": 5176,
+      "attribute_set": "attributes_0"
+    },
+    "da53f939fe5f1cc8faa5a967f261daa30d32dd60": {
+      "entries": 4991,
+      "attribute_set": "attributes_0"
+    },
+    "da778b6e5dd6f02e5df1ef26aedde4484aca917b": {
+      "entries": 2988,
+      "attribute_set": "attributes_0"
+    },
+    "dc072c55cd69b3ec10e510dfea6bb9eb48ce9b8e": {
+      "entries": 4991,
+      "attribute_set": "attributes_0"
+    },
+    "dc0f8e0dc182871ae106cb5a99cbc77ce1d205a7": {
+      "entries": 3902,
+      "attribute_set": "attributes_0"
+    },
+    "ddb6b24216f7bd554186bf0d72bbe3aada2e900c": {
+      "entries": 2982,
+      "attribute_set": "attributes_0"
+    },
+    "de99cd10b2bdf55de86401e43fb0b7fe32491928": {
+      "entries": 3023,
+      "attribute_set": "attributes_0"
+    },
+    "e0f4d60943218bcb593e117f644f403c3404554b": {
+      "entries": 2936,
+      "attribute_set": "attributes_0"
+    },
+    "e29ce2a34dbea2d502428ca2915b00c1db27ec62": {
+      "entries": 4979,
+      "attribute_set": "attributes_0"
+    },
+    "e381e4151e4cb8a64446f2db0d9d8946f8067aa3": {
+      "entries": 753,
+      "attribute_set": "attributes_2"
+    },
+    "e5120d528beb5fb98b613be3050a4a8ca9835414": {
+      "entries": 4961,
+      "attribute_set": "attributes_0"
+    },
+    "e54f15b5b3ffb6d711d1ee42f3e617448c35f315": {
+      "entries": 5136,
+      "attribute_set": "attributes_0"
+    },
+    "e5b7df80579dd83c228da1425f864189e281a495": {
+      "entries": 4961,
+      "attribute_set": "attributes_0"
+    },
+    "e6c8edd531f4396cb1aa1307be25392c5ca98ceb": {
+      "entries": 5129,
+      "attribute_set": "attributes_0"
+    },
+    "e7ff8c1060e85afa008ab02b63ce1082f9eaaa79": {
+      "entries": 5010,
+      "attribute_set": "attributes_0"
+    },
+    "eb6f6725888eb187e9941e2175a66d4c237c1b60": {
+      "entries": 2316,
+      "attribute_set": "attributes_0"
+    },
+    "ebe776c22a631a32ef4038b06507a0cd4b261c83": {
+      "entries": 4987,
+      "attribute_set": "attributes_0"
+    },
+    "edd69f1bcd5bf7cfe97613d6957ab4e6e731cead": {
+      "entries": 5010,
+      "attribute_set": "attributes_0"
+    },
+    "f08dbcf11101da9a389807a98bef9d1a064d3786": {
+      "entries": 2986,
+      "attribute_set": "attributes_0"
+    },
+    "f0f9724bd48b75d5c3b76a9c52e90e0870f6f9b3": {
+      "entries": 4784,
+      "attribute_set": "attributes_0"
+    },
+    "f1bfafc861497a1d5e285cc0d2323591a8eab405": {
+      "entries": 3972,
+      "attribute_set": "attributes_0"
+    },
+    "f423b0acbe06c01c2bd74c6a0df484acd3f7329b": {
+      "entries": 2911,
+      "attribute_set": "attributes_0"
+    },
+    "f46c56891af7143dd8d28d26893a795974c0fa4e": {
+      "entries": 5129,
+      "attribute_set": "attributes_0"
+    },
+    "f6964796faba0d3ccaab75e19af32bb951dd42c1": {
+      "entries": 2998,
+      "attribute_set": "attributes_0"
+    },
+    "f6c1450546b1f711b3872aac7ec36e40be202e72": {
+      "entries": 5005,
+      "attribute_set": "attributes_0"
+    },
+    "f709f8a1c9e3ddff3d17cff10b90627acbbc9a6b": {
+      "entries": 3981,
+      "attribute_set": "attributes_0"
+    },
+    "f946cf315d9499589d801af53d4bd3662c0fd853": {
+      "entries": 3116,
+      "attribute_set": "attributes_0"
+    },
+    "f9a95807f6ec5a3d65e29e193bc0e383820412f8": {
+      "entries": 5177,
+      "attribute_set": "attributes_0"
+    },
+    "f9f60a1c417bfa38f1fd7146fa9fd44fd4e49237": {
+      "entries": 2359,
+      "attribute_set": "attributes_0"
+    },
+    "fc18f74628a8c619d27c0b4f37197256df2aafcd": {
+      "entries": 5010,
+      "attribute_set": "attributes_0"
+    },
+    "fd702314c5f9b9f4905988d6cca9482a608079ed": {
+      "entries": 4712,
+      "attribute_set": "attributes_0"
+    },
+    "fdca7d19d0e46229f797eaadefa14870f0d94138": {
+      "entries": 180,
+      "attribute_set": "attributes_1"
+    },
+    "fe5b87e5907c666fbe4efe6fc979f69665580fc8": {
+      "entries": 1842,
+      "attribute_set": "attributes_0"
+    },
+    "fed2649d5f4bcc66137de0ca2523406ce32eebb3": {
+      "entries": 5021,
+      "attribute_set": "attributes_0"
+    },
+    "fff751182fe01fa55b60df7a06e9a8ffdff85d2b": {
+      "entries": 2989,
+      "attribute_set": "attributes_0"
+    }
+  },
+  "attribute_sets": [
+    {
+      "id": "attributes_0",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "git_blob": "cf1ea7cfbbe20cdb5954ed8142d43a6f5d28a86f",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/19_motion_combat/integration/.gitattributes",
+          "git_blob": "cf30e67fb4f7b531796adc6d33744ac5418010a1",
+          "mode": "100644"
+        }
+      ]
+    },
+    {
+      "id": "attributes_1",
+      "files": []
+    },
+    {
+      "id": "attributes_2",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "git_blob": "cf1ea7cfbbe20cdb5954ed8142d43a6f5d28a86f",
+          "mode": "100644"
+        }
+      ]
+    }
+  ],
+  "unique_attribute_blobs": [
+    {
+      "object": "cf1ea7cfbbe20cdb5954ed8142d43a6f5d28a86f",
+      "basenames": [
+        ".gitattributes"
+      ],
+      "occurrence_count": 277,
+      "bytes": 163,
+      "status": "read_small_config_blob",
+      "lines": [
+        {
+          "number": 1,
+          "text": "*.gd text eol=lf"
+        },
+        {
+          "number": 2,
+          "text": "*.tscn text eol=lf"
+        },
+        {
+          "number": 3,
+          "text": "*.godot text eol=lf"
+        },
+        {
+          "number": 4,
+          "text": "*.md text eol=lf"
+        },
+        {
+          "number": 5,
+          "text": "*.py text eol=lf"
+        },
+        {
+          "number": 6,
+          "text": "*.json text eol=lf"
+        },
+        {
+          "number": 7,
+          "text": "*.glb binary"
+        },
+        {
+          "number": 8,
+          "text": "*.blend binary"
+        },
+        {
+          "number": 9,
+          "text": "*.wav binary"
+        },
+        {
+          "number": 10,
+          "text": "*.png binary"
+        }
+      ],
+      "git_blob_sha1_matches_bytes": true,
+      "content_sha256": "af177e0dcec3fff0d67e1441140dcf6a6912f69e61350229d2ac2da5bbf02a55"
+    },
+    {
+      "object": "cf30e67fb4f7b531796adc6d33744ac5418010a1",
+      "basenames": [
+        ".gitattributes"
+      ],
+      "occurrence_count": 263,
+      "status": "read_small_config_blob_via_exact_github_blob_api",
+      "bytes": 97,
+      "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/blobs/cf30e67fb4f7b531796adc6d33744ac5418010a1",
+      "content_sha256": "de1e84718742a670891d08a4642a1363199742f997bd412832363836dc1bc519",
+      "lines": [
+        {
+          "number": 2,
+          "text": "*.patch -whitespace"
+        }
+      ],
+      "git_blob_sha1_matches_bytes": true
+    }
+  ],
+  "gitlinks": [],
+  "gitmodules": [],
+  "lfs_filter_rules": [],
+  "potential_signing_key_paths": [],
+  "key_filename_search_pattern": "(?:\\.(?:jks|keystore|p12|pfx|pk8|p8|key|pem)(?:\\.(?:enc|gpg|age|zip|b64))?$)|(?:^|/)(?:id_rsa|id_dsa|id_ecdsa|id_ed25519)(?:$|\\.)|(?:^|/)(?:key|keystore|signing)\\.properties$",
+  "canonical_tracking_revision": {
+    "ref": "refs/remotes/github/integration/github-gitlab-quality-20261130",
+    "commit": "d680784f82e721242ed079dd3d9e6c80c18232c1",
+    "tree": "7636b74a7599bb31361dd059a3da67d85e661f59",
+    "symbolic_target": null,
+    "head_matches_tracking_ref": true,
+    "entry_count": 5871,
+    "gitlinks": [],
+    "gitmodules": [],
+    "lfs_filter_rules": [],
+    "potential_signing_key_paths": [],
+    "attribute_files": [
+      {
+        "path": ".gitattributes",
+        "git_blob": "cf1ea7cfbbe20cdb5954ed8142d43a6f5d28a86f",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/19_motion_combat/integration/.gitattributes",
+        "git_blob": "cf30e67fb4f7b531796adc6d33744ac5418010a1",
+        "mode": "100644"
+      }
+    ],
+    "uncommitted_worktree_not_inspected": true,
+    "final_future_consolidation_not_implied": true
+  },
+  "limits": [
+    "No model, texture, audio or other ordinary asset blob was read by this scan.",
+    "No git ls-tree -l and no broad cat-file/blob sizing was used; local Git calls disabled lazy fetching.",
+    "Only two uniquely identified .gitattributes blobs were read: 163 and 97 bytes.",
+    "No .gitmodules and no mode-160000 gitlink occur at any of the 290 inspected tips.",
+    "No LFS filter/diff/merge attributes were found; this does not prove arbitrary file bytes are not LFS pointer text or prove external LFS storage completeness.",
+    "Potential signing-key detection uses tracked path names only; no key, credential or arbitrary blob contents were opened, and no comprehensive secret scan is claimed.",
+    "External asset packages, SDK dependencies, downloads, APK resources and signatures require their separate byte-bound audits.",
+    "The supplied GitHub refs are a local fetched snapshot. GitLab-only refs and historical commits no longer present as branch tips are outside this scan.",
+    "No source file, Git ref, branch, permission, signature key or asset was modified."
+  ],
+  "ref_snapshot_hash_format": "SHA-256 of compact UTF-8 JSON of refs array, keys in ref/commit/tree order."
+}
