@@ -3,7 +3,7 @@ workflow:
     - if: '$CI_PIPELINE_SOURCE == "api"'
     - when: never
 stages: [diagnose]
-read-verified-apk-receipts:
+registry-transfer-preflight:
   image: python:3.12-slim
   stage: diagnose
   timeout: 5m
@@ -14,82 +14,81 @@ read-verified-apk-receipts:
     - |
       python3 - <<'PY'
       import hashlib
-      import io
+      import http.client
       import json
       import os
       import time
       import urllib.error
-      import urllib.parse
       import urllib.request
-      import zipfile
       
-      ORIGIN = "https://gitlab.com"
-      JOB = "18490444491"
-      PREFIX = "artifacts/canonical-source-candidate/"
-      MAX_BYTES = 30 * 1024 * 1024
+      HOST = 'gitlab.com'
+      BASE = 'https://' + HOST
+      token = os.environ['CI_JOB_TOKEN']
       
       class NoRedirect(urllib.request.HTTPRedirectHandler):
           def redirect_request(self, request, fp, code, message, headers, newurl):
               return None
       
       opener = urllib.request.build_opener(NoRedirect())
-      token = os.environ["CI_JOB_TOKEN"]
+      print('REGISTRY_PROXY_PRESENT', json.dumps({key: bool(os.environ.get(key)) for key in ('HTTPS_PROXY', 'https_proxy', 'HTTP_PROXY', 'http_proxy', 'NO_PROXY', 'no_proxy')}), flush=True)
       
-      def get(path, limit):
-          original = ORIGIN + path
-          current = original
-          for _ in range(6):
-              parsed = urllib.parse.urlsplit(current)
-              host = parsed.hostname or ""
-              assert parsed.scheme == "https" and parsed.port in (None, 443)
-              assert not parsed.username and not parsed.password and not parsed.fragment
-              assert host == "gitlab.com" or host.endswith(".gitlab.com") or host == "storage.googleapis.com" or host.endswith(".storage.googleapis.com") or host.endswith(".amazonaws.com")
-              headers = {"Accept-Encoding": "identity"}
-              if current == original:
-                  headers["JOB-TOKEN"] = token
-              try:
-                  response = opener.open(urllib.request.Request(current, headers=headers), timeout=40)
-              except urllib.error.HTTPError as error:
-                  if error.code in (301, 302, 303, 307, 308):
-                      current = urllib.parse.urljoin(current, error.headers["Location"])
-                      continue
-                  raise RuntimeError("HTTP status " + str(error.code)) from None
-              with response:
-                  data = response.read(limit + 1)
-                  assert len(data) <= limit
-                  return data
-          raise RuntimeError("Redirect limit exceeded")
+      def test_direct():
+          start = time.monotonic()
+          conn = http.client.HTTPSConnection(HOST, timeout=12)
+          try:
+              conn.request('GET', '/api/v4/job', headers={'JOB-TOKEN': token})
+              res = conn.getresponse()
+              data = res.read(1000000)
+              result = {'transport': 'http.client', 'status': res.status}
+              if res.status == 200:
+                  value = json.loads(data)
+                  result['job_identity_matches'] = str(value.get('id')) == os.environ['CI_JOB_ID']
+              print('REGISTRY_CURRENT_JOB', json.dumps(result), flush=True)
+          except Exception as error:
+              print('REGISTRY_CURRENT_JOB', json.dumps({'transport': 'http.client', 'error': type(error).__name__, 'seconds': round(time.monotonic()-start, 1)}), flush=True)
+          finally:
+              conn.close()
       
-      def project(value, names):
-          return {name: value[name] for name in names if name in value}
+      def request(path, method='GET', body=None, auth=True):
+          headers = {'Accept-Encoding': 'identity'}
+          if auth:
+              headers['JOB-TOKEN'] = token
+          if body is not None:
+              headers['Content-Type'] = 'application/octet-stream'
+          req = urllib.request.Request(BASE + path, headers=headers, data=body, method=method)
+          try:
+              with opener.open(req, timeout=25) as res:
+                  data = res.read(1000000)
+                  return res.status, data
+          except urllib.error.HTTPError as error:
+              return error.code, b''
       
-      started = time.monotonic()
+      test_direct()
       try:
-          data = get("/api/v4/projects/89577832/jobs/" + JOB + "/artifacts", MAX_BYTES)
+          status, data = request('/api/v4/job')
+          value = json.loads(data) if status == 200 else {}
+          good = status == 200 and str(value.get('id')) == os.environ['CI_JOB_ID']
+          print('REGISTRY_CURRENT_JOB', json.dumps({'transport': 'urllib', 'status': status, 'job_identity_matches': good}), flush=True)
+          if not good:
+              raise SystemExit(1)
+          status, data = request('/api/v4/projects/89577832/packages?package_type=generic&package_name=imperathen-qa-apk&per_page=100')
+          rows = json.loads(data) if status == 200 else []
+          print('REGISTRY_EXISTING_APK_PACKAGES', json.dumps({'status': status, 'ids': [row.get('id') for row in rows]}), flush=True)
+          if status != 200:
+              raise SystemExit(1)
+          path = '/api/v4/projects/89577832/packages/generic/imperathen-transfer-probe/' + os.environ['CI_JOB_ID'] + '/probe.txt'
+          body = ('IMPERATHEN transport preflight job ' + os.environ['CI_JOB_ID'] + '\n').encode()
+          status, _ = request(path, 'PUT', body)
+          print('REGISTRY_PROBE_UPLOAD', json.dumps({'status': status, 'bytes': len(body), 'sha256': hashlib.sha256(body).hexdigest()}), flush=True)
+          if status != 201:
+              raise SystemExit(1)
+          status, data = request(path, auth=False)
+          print('REGISTRY_PROBE_PUBLIC_READBACK', json.dumps({'status': status, 'matches': data == body}), flush=True)
+          if status != 200 or data != body:
+              raise SystemExit(1)
+          print('REGISTRY_PREFLIGHT_PASS', flush=True)
       except Exception as error:
-          print("RECOVERY_DOWNLOAD", type(error).__name__, str(error) if isinstance(error, RuntimeError) else "transport failed", flush=True)
+          print('REGISTRY_PREFLIGHT_ERROR', type(error).__name__, flush=True)
           raise SystemExit(1)
-      print("RECOVERY_ARCHIVE", json.dumps({"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "elapsed_seconds": round(time.monotonic()-started, 1)}), flush=True)
-      with zipfile.ZipFile(io.BytesIO(data)) as archive:
-          print("RECOVERY_APK_ENTRIES", json.dumps([x.filename for x in archive.infolist() if x.filename.endswith(".apk")]), flush=True)
-          for name in ("registry-receipt.json", "job.json", "verified-candidate/PUBLICATION.json", "verified-candidate/IMPERATHEN-Fold7-TEST-bd4b7115.build.json", "execution/result.json"):
-              path = PREFIX + name
-              if path not in archive.namelist():
-                  print("RECOVERY_MISSING", name, flush=True)
-                  continue
-              info = archive.getinfo(path)
-              assert info.file_size <= 16 * 1024 * 1024
-              value = json.loads(archive.read(path))
-              names = ("schema", "status", "error", "passed", "product_source_commit", "source_commit", "product_source_tree", "source_tree", "job_id", "pipeline_id", "package_version", "complete_readback", "download_available", "apk", "apk_size_bytes", "apk_sha256", "package", "version_name", "version_code", "physical_device_test", "release_approved")
-              result = project(value, names)
-              if isinstance(value.get("candidate"), dict):
-                  result["candidate"] = project(value["candidate"], ("path", "bytes", "sha256", "package", "version_name", "version_code", "signer_certificates_sha256", "recipe", "release_approved"))
-              if "files" in value:
-                  result["files"] = [project(row, ("filename", "role", "bytes", "sha256", "uploaded")) for row in value["files"]]
-              if isinstance(value.get("gitlab_job_api_readback"), dict):
-                  result["actual_job_verified"] = True
-              if isinstance(value.get("signing_identity"), dict):
-                  result["signing_identity"] = project(value["signing_identity"], ("status", "signer_certificates_sha256"))
-              print("RECOVERY_RECEIPT", name, json.dumps(result, ensure_ascii=False), flush=True)
       
       PY
