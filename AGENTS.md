@@ -246,3 +246,19 @@ Zum Abschluss konkrete Dateien, Issue-Nummern, Branch und Commit nennen, tatsäc
 ### Phase 1 – bestehender Kandidat, kein Neustart
 
 Die neue CharacterCore-Architektur wird bereits getrennt auf `feature/aeterna-character-core-phase1-20261128` ([Draft #208](https://github.com/Ullmann27/Imperathen/pull/208)) entwickelt. Schnittstellen und Szenen stehen dort in `docs/44_integration/CHARACTER_CORE_PHASE1.md`. Basis und Integration sind voneinander zu unterscheiden: Der Root-Index listet nur auf dem jeweiligen Branch vorhandene Klassen, nicht die geplanten Klassen der Phasen 1–13. Keine zweite konkurrierende CharacterCore-Klasse und kein paralleles Neuanlegen der vorhandenen Phase 1. Vor dem nächsten Feature den aktuellen Head, laufende Prüfungen und tatsächliche Abnahme prüfen; bestehendes WorldModel und Produktions-Assets bleiben autoritativ.
+
+## APK-Produktion und direkte Auslieferung – 30.11.2026
+
+Vor APK-, Download- oder Sicherungsaufgaben den [gemeinsamen Produktions- und
+Auslieferungsstandard](docs/APK_PRODUCTION_AND_DELIVERY.md) und das
+[konkrete Projektprofil](PROJECT_APK_PROFILE.md) lesen. Der dort dokumentierte
+Ablauf gehört zur Projektgrundlage: vorhandenen geeigneten Bauweg und Signierer
+verwenden, unveränderte Originalbytes prüfen, den direkten APK-Download vollständig
+zurücklesen und Herkunft sowie unabhängige Sicherung nachvollziehbar festhalten.
+
+Bauanbieter, Downloadanbieter, Archivierung und Geräte-/Produktabnahme getrennt
+nachweisen. Eine Dateibereitstellung erklärt offene Entwicklungs- oder
+Qualitätsaufträge nicht für abgeschlossen. Alle bisherigen Quell-, Ressourcen-,
+Daten-, Signatur-, Kosten- und Branchschutzregeln bleiben erhalten. Dieser
+Dokumentationszusatz startet keinen Build, ändert keine Kandidatenpins und
+bewirkt keinen automatischen Merge oder eine automatische Handyinstallation.
