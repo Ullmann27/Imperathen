@@ -16,7 +16,7 @@ apk-retention-contracts:
         - .gitlab/ci/apk-retention.yml
   before_script:
     - apt-get update
-    - apt-get install -y --no-install-recommends python3 ca-certificates
+    - apt-get install -y --no-install-recommends python3 ca-certificates git
   script:
     - python3 -B -W error::ResourceWarning -m unittest discover -s tests -p '*apk_retention*test.py' -v
     - python3 -B -W error::ResourceWarning -m unittest discover -s tests -p 'android_village_publication_test.py' -v
