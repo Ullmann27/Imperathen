@@ -1,0 +1,33 @@
+{
+  "id": "wip14-import",
+  "command": [
+    "/usr/local/bin/godot",
+    "--headless",
+    "--path",
+    "/tmp/imperathen-dialog-import-qa",
+    "--editor",
+    "--import",
+    "--quit"
+  ],
+  "started_utc": "2026-11-30T21:27:27.340033+00:00",
+  "seconds": 3.81,
+  "exit_code": 0,
+  "production_source_commit_before_camera_adjustment": "92cf09078d54e28a2310851b0d3dbf7a48272c1d",
+  "source_manifest": "sources-wip14.json",
+  "source_manifest_sha256": "872a3b10339dd910bbaafb368280e5f680cd69df499b626e76c9a6a8dd227ec3",
+  "game_world_sha256": "72970f0defabfe7a9b903e9cf57e79a5940ea0335e4bc7c9491efb0a2ca28428",
+  "dialogue_test_sha256": "e49cfa88a2368bb4fa72c9597fe82dba39b75efa05343fc8b2ae9e3bccc1ea60",
+  "raw_set_sha256": "d4bfbaee901b398cf6af0bd48ef73310ed66de96aaa3124cd95ce6f5f9a8a0a8",
+  "raw_changes_before": [],
+  "raw_changes_after": [],
+  "source_changes_before": [],
+  "source_changes_after": [],
+  "log": "/tmp/imperathen-dialog-integration-92cf-20261130/wip14-import.log",
+  "log_bytes": 1017,
+  "log_sha256": "f15ffd4c558b01611d562c8c257508942bdc2dc542124f423ae2a592a46edfa6",
+  "error_line_count": 0,
+  "script_error_line_count": 0,
+  "warning_line_count": 0,
+  "leak_line_count": 0,
+  "result_lines": []
+}

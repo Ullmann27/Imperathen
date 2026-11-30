@@ -85,7 +85,7 @@ Die anschließende Prüfung der echten Dialog-Control-Rechtecke wies eine zweite
 Überdeckung nach: Eine mittig komponierte Figur verschwand bei den vorhandenen
 Fold-Dichtefällen mit vergrößerter Schrift hinter der Dialogbox. Die Korrektur
 berechnet deshalb nach der tatsächlichen Kollisionsplatzierung eine Augenlinie
-bei 16 Prozent Bildhöhe. Sie verwendet die aktuelle Projektionsmatrix und
+bei 14 Prozent Bildhöhe. Sie verwendet die aktuelle Projektionsmatrix und
 berücksichtigt dadurch Seitenverhältnis und Sichtfeld. Auch der geprüfte
 Wandfall mit verkürztem Kameraabstand und 125 Prozent UI-Skalierung lässt
 Augen- und Rumpfanker oberhalb der echten Dialogfläche.
@@ -127,7 +127,7 @@ Belege und Dateihashes:
 - [evidence/shoulder_camera_20261130/receipt.json](evidence/shoulder_camera_20261130/receipt.json)
 - [evidence/well_camera_20261130/receipt.json](evidence/well_camera_20261130/receipt.json)
 
-Für die anschließende gewöhnliche Dialogkamera wurde ein neuer privater
+Für die gewöhnliche Dialogkamera im Supportstand `001d6715` wurde ein neuer privater
 Rohressourcensatz eingefroren und regulär mit Godot importiert. Es wurden keine
 vorbereiteten Importcaches übernommen. Derselbe unveränderte Rohsatz und dieselben
 Testbytes liefen gegen die vorherige und die korrigierte GameWorld-Datei:
@@ -150,7 +150,51 @@ einzelnen Quellen und Logs:
 [fresh-native-runs.json](evidence/companion_dialog_camera_20261130/fresh-native-runs.json).
 Frühere Erkundungen mit übernommenen, während paralleler Rohmodelländerungen
 stabil gebliebenen Importen sind gesondert als Historie erhalten. Nur die neue
-regulär importierte Schlussrunde belegt die endgültige Dialogkorrektur.
+regulär importierte Schlussrunde belegt diese Fassung der Dialogkorrektur.
+
+### Zusätzliche Integrationsvorprüfung gegen den gemeinsamen WIP
+
+Anschließend wurden die vollständigen Produktionsskripte aus dem unveränderlichen
+WIP `92cf09078d54e28a2310851b0d3dbf7a48272c1d` mit den Dialogkamerahunks
+zusammengesetzt. Der bisherige Supportstand verwendete 16 Prozent Augenhöhe.
+Auf dieser gemeinsamen Quelle scheiterte genau eine der unveränderten
+140 Erwartungen: Im Wand-/Cover-Portraitfall mit 125 Prozent UI lag der
+festgelegte Rumpf-Messpunkt 21,87 Pixel innerhalb der echten Dialogbox.
+Der tatsächliche Augenanker blieb frei. Die normale Engine-Importprüfung war
+sauber; die Rohressourcen blieben unverändert.
+
+Dieser Rumpfpunkt ist ausdrücklich `companion.global_position + UP * 0.95`.
+Er ist ein stabiler Kompositionspunkt auf ungefährer Rumpfhöhe, kein abgefragter
+Brustknochen und kein gemessener Hautvertex. Die neue Modellausrichtung im WIP
+hebt das sichtbare Marcus-Modell um vier Zentimeter; dadurch wird der unveränderte
+Punkt relativ zum Modell etwas strenger. Der Befund beweist keine Überdeckung
+der gesamten sichtbaren Körperkontur.
+
+Die anschließende Kamerakorrektur setzt die Augenlinie auf 14 Prozent
+(`0.68` auf `0.72` im bestehenden Projektionsausdruck). Test, Messpunkte,
+Panel, Kameraplatzierung und Zuständigkeiten bleiben unverändert.
+
+| Integrationsvorprüfung | Tatsächliches Ergebnis |
+|---|---:|
+| WIP `92cf0907` plus ursprüngliche 16-Prozent-Kamerahunks | 140 Kontrollen, 1 Fehler |
+| Derselbe WIP plus 14-Prozent-Anpassung | 140 Kontrollen, 0 Fehler |
+| Support `001d6715` plus identische 14-Prozent-Anpassung | 140 Kontrollen, 0 Fehler |
+
+Im zuvor roten WIP-Fall liegt der Rumpf-Messpunkt jetzt bei y = 1218,899 Pixel,
+die unveränderte Paneloberkante bei y = 1250,387 Pixel: 31,488 Pixel Abstand.
+Beide positiven Läufe und ihre normalen Importläufe sind fehlerfrei.
+Die endgültige Support-GameWorld-Datei trägt SHA-256
+`40f4c4f55f13f16eb1daa84f61c9a8a596d138db214034f909f937b81af4bd00`.
+Das unveränderte Testskript trägt weiterhin
+`e49cfa88a2368bb4fa72c9597fe82dba39b75efa05343fc8b2ae9e3bccc1ea60`.
+
+Quellenzusammensetzung, Originalbefund und beide Gegenläufe:
+[Integrationsvorprüfung](evidence/companion_dialog_integration_20261130/README.md).
+Diese Vorprüfung ist noch kein vollständiger Missionslauf und keine neue
+gemeinsame Git-/APK-Abnahme. Der zusätzliche Vollwelttest
+`unmet_companion_ground_test.gd` wurde im kleinen Prüfprojekt wegen konkret
+fehlender Atrium-, Brunnen-, Becher- und weiterer Hausressourcen nicht gestartet.
+Der vollständige gemeinsame Projekt-/CI-Lauf muss diesen Gravity-Pfad prüfen.
 
 Die Eingriffe wurden zusätzlich aus drei Perspektiven geprüft: **Godot Architect**
 (bestehende Kamera-/Figurenverträge), **Bug-Hunter/QA** (reproduzierte alte Fehler,
@@ -160,13 +204,18 @@ Perspektiven ersetzen keine tatsächliche Geräte- oder vollständige Spielabnah
 Eine unabhängige Unteragentenprüfung bestätigte außerdem den Schulterfehler und
 die korrigierte Projektion direkt mit Godot.
 
-Die abschließende Diffprüfung enthält keine Whitespacefehler in Produktcode,
+Die Diffprüfung des Beitrags `001d6715` enthält keine Whitespacefehler in Produktcode,
 Tests, Konfiguration oder eigener Dokumentation. Der vollständige
 `git diff --cached --check` meldet vier überlieferte Zeilenend-Leerzeichen in
 den zwei bytegleich erhaltenen Kopien des ursprünglichen Xvfb-Fehlerlogs.
 Die Originalprotokolle bleiben bytegleich;
 der auf die übrigen Dateien begrenzte Check besteht. Es wurde keine Prüfregel
 oder Git-Whitespacekonfiguration gelockert.
+Der zusätzliche Integrationsbeitrag enthält außerdem unveränderte Git-Patchdateien.
+Deren reguläre Kontextpräfixe erzeugen formatbedingte Whitespacehinweise, wenn
+sie selbst als neue Textdateien geprüft werden. Der Check sämtlicher übriger
+Dateien dieses Folgebeitrags besteht; Produktcode und Prüfbedingungen bleiben
+unverändert streng.
 
 ### Verbindliche Ausführung vor dem nächsten QA-Export
 
@@ -227,6 +276,25 @@ Die weiter eingegrenzte Verlaufssuche bestätigt für Abschnitt 22 des aktuellen
 Nutzerauftrags ausdrücklich GitLab-Kompilierung und GitLab-Paketregistrierung
 als bestehenden Produktionsweg. Die lokalen Werkzeuge dienen der Zwischen-QA.
 Das lokal fehlende SDK belegt keine Sperre des gesonderten GitLab-Runners.
+
+### Tatsächlicher GitHub-CI-Status des Supportstands
+
+Die PR-Abfrage für `001d6715` lieferte 14 fehlgeschlagene GitHub-Läufe. Drei
+repräsentative Jobs wurden bis zu ihren Original-Check-Annotations untersucht:
+Architekturindex (Run `46515566740`, Job `142190089315`), Foundation
+(`46515566483` / `142190090020`) und ARM64-QA-APK
+(`46515566313` / `142190088414`). Alle drei melden:
+
+> The job was not started because your account is locked due to a billing issue.
+
+Die tatsächlichen Jobdatensätze enthalten jeweils keine Schritte und keinen
+zugewiesenen Runner. In diesen drei Jobs lief weder Produktcode noch ein Bau;
+der rote Status ist deshalb ein belegter Start-/Kontobefund. Die übrigen elf
+Läufe wurden nicht einzeln bis zu ihren Annotationen geprüft.
+[Originale Jobmetadaten und Anbieterantworten](evidence/github_ci_001d6715_20261130/summary.json).
+Es gab keinen Neustart und keine Änderung von Abrechnung oder Berechtigungen.
+Dieser GitHub-Befund bleibt von der vorgesehenen gesonderten GitLab-Ausführung
+und von den tatsächlich bestandenen lokalen Prüfungen getrennt.
 
 ### Grafische Prüfumgebung
 

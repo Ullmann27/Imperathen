@@ -145,7 +145,7 @@ Der Support korrigiert die Schulterkomposition bei seitlichem Kollisionsausweich
 die Brunnen-Einstellung am tatsächlichen sichtbaren Marcus und zusätzlich den
 gewöhnlichen I-01-Dialog. Dieser verwendet jetzt den bestehenden Gesprächs-/
 Blickfokus und dieselbe Kollisionskamera. Eine aus der tatsächlichen Projektion
-abgeleitete Augenlinie bei 16 Prozent Bildhöhe lässt in den geprüften Fold-
+abgeleitete Augenlinie bei 14 Prozent Bildhöhe lässt in den geprüften Fold-
 Dichtefällen auch mit 125 Prozent UI-Skalierung und verkürztem Kameraabstand
 Augen- und Rumpfanker frei. Die echte „Weitergehen“-Aktion gibt den vorherigen
 freien Kamerastand zurück. Save-, Bewegungs-, Kampf- und Figurenautoritäten
@@ -158,6 +158,19 @@ Die finalen positiven Logs sind fehlerfrei. Die unabhängige Gegenprüfung hat
 zusätzlich eine mögliche Fehlgrün-Lücke im UI-Test geschlossen: Bildfrustum und
 vier Prozent Randabstand werden jetzt neben der tatsächlichen Dialogbox geprüft.
 Die historischen ersten Importversuche und alten Prüfungen bleiben getrennt.
+
+Die anschließende Vorprüfung mit vollständigen Produktionsskripten aus genau
+WIP `92cf0907` zeigte bei der zunächst verwendeten 16-Prozent-Augenlinie einen
+weiteren Randfall: 140 Kontrollen, ein verdeckter Rumpf-Referenzpunkt.
+Die identische Anpassung auf 14 Prozent besteht mit unverändertem Test sowohl
+auf WIP plus Kamerahunks als auch auf Support `001d6715` plus Anpassung:
+jeweils 140/0. Gemeint ist der festgelegte Kompositionspunkt auf Rumpfhöhe,
+kein vermessener Brustknochen oder Hautvertex. Im zuvor roten WIP-Fall liegt er
+jetzt 31,488 Pixel oberhalb der echten Dialogfläche. Neue Originalbelege:
+[Integrationsvorprüfung](evidence/companion_dialog_integration_20261130/README.md).
+Der separate Vollwelt-/Gravitytest ist im kleinen Prüfprojekt mangels konkreter
+Gebäude-/Brunnen-/Becherressourcen nicht ausgeführt; er bleibt im gemeinsamen
+vollständigen Projekt Pflicht. Keine vollständige Missionsabnahme daraus ableiten.
 
 Fünf Kameragruppen sind im Supportzweig verbindlich im Runner, Snapshot-Smoke
 und strengen Evidenzvertrag registriert; insgesamt 27 Smoke-Gruppen.
@@ -173,6 +186,14 @@ Releasebaus, dessen APK derzeit nur lokal gesichert wird. Den Ausschluss auf
 den tatsächlich in die Generic Registry publizierten QA-Kandidatenpfad begrenzen,
 solange der Releasezweig keine eigene nachgewiesene dauerhafte Ausgabe besitzt.
 Die QA-Registry-Publikation ist von diesem separaten Befund nicht betroffen.
+
+GitHub-CI auf Support `001d6715`: Die drei näher geprüften Jobs für Index,
+Foundation und QA-APK starteten laut Original-Annotations wegen einer
+Abrechnungssperre des Kontos nicht. Jeweils keine Schritte und kein Runner;
+keine Produktprüfung daraus ableiten. Die übrigen elf gemeldeten roten Läufe
+sind nicht einzeln diagnostiziert. Kein Neustart und keine Konten-/Kostenänderung.
+Beleg: [CI-Triage](evidence/github_ci_001d6715_20261130/summary.json).
+Der vorgesehene GitLab-Bauweg ist gesondert auszuführen und zu beurteilen.
 
 Keine neue gemeinsame APK ist durch diesen Beitrag gebaut oder zurückgelesen.
 Die lokale Toolchain ist bei Godot/JDK/Templates geprüft, beim SDK unvollständig.

@@ -1,0 +1,19 @@
+--- a/prototype/scripts/world/game_world.gd
++++ b/prototype/scripts/world/game_world.gd
+@@ -1617,14 +1617,14 @@
+ 		_camera_obstructed_mask = -1
+ 	if companion_focus:
+ 		# Ordinary dialogue occupies the lower part of the view. Compose the
+-		# live eye line at 16% image height from the verified lens, including
++		# live eye line at 14% image height from the verified lens, including
+ 		# when a wall shortened the boom; user orbit and zoom stay unchanged.
+ 		var eye_ray := collision_anchor - _camera.global_position
+ 		var side := eye_ray.cross(Vector3.UP)
+ 		if side.length_squared() > 0.0001:
+ 			# The projection matrix includes keep_aspect and the current viewport.
+ 			var vertical_scale := absf(_camera.get_camera_projection().y.y)
+-			var tilt := atan(0.68 / maxf(vertical_scale, 0.0001))
++			var tilt := atan(0.72 / maxf(vertical_scale, 0.0001))
+ 			target = _camera.global_position + eye_ray.rotated(side.normalized(), -tilt)
+ 	if _camera.global_position.distance_squared_to(target) > 0.01:
+ 		_camera.look_at(target, Vector3.UP)
