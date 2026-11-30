@@ -159,7 +159,7 @@ class RecipeExecutionTest(unittest.TestCase):
         self.assertEqual(len(visual["steps"]), 16)
         self.assertIn("motion_quality", "\n".join(s.get("run", "") for s in build["steps"]))
         snapshot_spec, snapshot = CI.recipe(ROOT, "playable-snapshot", "build", execute=True)
-        self.assertEqual(snapshot_spec["sha256"], "2627b0701db39b00bd753d65abc38695b5e9c3b4d53bdd8c8f6538a5575b6282")
+        self.assertEqual(snapshot_spec["sha256"], "565c68f8800570a4324e72089eab9940a27f01ed8f85cb482887f2075559cd1f")
         self.assertEqual(len(snapshot["steps"]), 30)
         self.assertEqual(snapshot["steps"][:22], build["steps"][:22])
         self.assertIn("--only import motion_measurement", snapshot["steps"][24]["run"])
@@ -169,8 +169,9 @@ class RecipeExecutionTest(unittest.TestCase):
             CI.recipe(ROOT, "playable-snapshot", "visual", execute=False)
 
     def test_changed_workflow_cannot_remove_a_gate(self):
-        for recipe, gate in (("release", "motion_quality"), ("playable-snapshot", "opening_well_camera")):
-            with self.subTest(recipe=recipe), tempfile.TemporaryDirectory() as folder:
+        for recipe, gate in (("release", "motion_quality"), ("playable-snapshot", "opening_well_camera"),
+                             ("playable-snapshot", "companion_dialog_camera")):
+            with self.subTest(recipe=recipe, gate=gate), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
                 path = root / CI.RECIPES[recipe]["path"]
                 path.parent.mkdir(parents=True)

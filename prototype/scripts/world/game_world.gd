@@ -709,7 +709,17 @@ func _set_dialog_gaze(target: Node3D) -> void:
 
 func focus_companion_gaze() -> void:
 	if is_instance_valid(_companion) and _companion.is_visible_in_tree():
-		_set_dialog_gaze(_companion.get_node_or_null("Figure") as Node3D)
+		var figure := _companion.get_node_or_null("Figure") as VillagePerson
+		if not is_instance_valid(figure) or not figure.is_visible_in_tree():
+			return
+		figure.set_conversation_focus(true)
+		_set_dialog_gaze(figure)
+		var direction := get_player_position() - _companion.global_position
+		direction.y = 0.0
+		# Stay beside the conversation axis so the listener does not cover
+		# the speaker. The user's orbit/zoom remain untouched for resume.
+		_frontier_camera_direction = (direction.normalized() if direction.length() > .1 else Vector3.BACK).rotated(Vector3.UP, PI * .25)
+		_camera_initialized = false
 
 
 func _reset_touch_input() -> void:
@@ -1521,7 +1531,16 @@ func _update_camera(delta: float) -> void:
 	var desired: Vector3
 	var collision_anchor := Vector3.INF
 	var normal_shoulder := false
-	if not _village_focus.is_empty() and village_life_world != null and village_life_world.actors.has(_village_focus):
+	var companion_focus := not _active and _mode == "person" and is_instance_valid(_companion) \
+		and _companion.is_visible_in_tree() and is_instance_valid(_gaze_dialog_actor) \
+		and _gaze_dialog_actor.is_visible_in_tree() and _gaze_dialog_actor == _companion.get_node_or_null("Figure")
+	if companion_focus:
+		# Main's ordinary greeting uses the same transient gaze ownership as
+		# other dialogues; clear_frontier_focus() releases it on resume.
+		collision_anchor = (_gaze_dialog_actor as VillagePerson).gaze_anchor()
+		target = collision_anchor
+		desired = _companion.global_position + Vector3.UP * 1.65 + _frontier_camera_direction * 3.0
+	elif not _village_focus.is_empty() and village_life_world != null and village_life_world.actors.has(_village_focus):
 		var actor: Vector3 = village_life_world.actor_position(_village_focus)
 		var right := Vector3.UP.cross(_frontier_camera_direction)
 		collision_anchor = actor + Vector3.UP * 1.48
@@ -1596,6 +1615,17 @@ func _update_camera(delta: float) -> void:
 	if _camera_obstructed_mask >= 0:
 		_camera.cull_mask = _camera_obstructed_mask
 		_camera_obstructed_mask = -1
+	if companion_focus:
+		# Ordinary dialogue occupies the lower part of the view. Compose the
+		# live eye line at 16% image height from the verified lens, including
+		# when a wall shortened the boom; user orbit and zoom stay unchanged.
+		var eye_ray := collision_anchor - _camera.global_position
+		var side := eye_ray.cross(Vector3.UP)
+		if side.length_squared() > 0.0001:
+			# The projection matrix includes keep_aspect and the current viewport.
+			var vertical_scale := absf(_camera.get_camera_projection().y.y)
+			var tilt := atan(0.68 / maxf(vertical_scale, 0.0001))
+			target = _camera.global_position + eye_ray.rotated(side.normalized(), -tilt)
 	if _camera.global_position.distance_squared_to(target) > 0.01:
 		_camera.look_at(target, Vector3.UP)
 

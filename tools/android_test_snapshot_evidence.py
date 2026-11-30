@@ -26,6 +26,7 @@ REQUIRED_CHECKS = {
     "opening_well_camera": "OPENING_WELL_CAMERA_PASS",
     "camera_collision": "CAMERA_COLLISION_PASS",
     "camera_shoulder_framing": "CAMERA_SHOULDER_FRAMING_PASS",
+    "companion_dialog_camera": "COMPANION_DIALOG_CAMERA_PASS",
     "vegetation_safe": "VEGETATION_SAFE_PASS",
     "horse_rig": "HORSE_RIG_PASS",
     "party_city": "PARTY_CITY_PASS",

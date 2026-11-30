@@ -52,13 +52,13 @@ class TestSnapshotEvidence(unittest.TestCase):
             omitted={"fabrica_r4_runtime","authored_workplace_bellows"}
             report["checks"]=[row for row in report["checks"] if row["check"] not in omitted]
             report["selected_checks"]=[name for name in report["selected_checks"] if name not in omitted]
-            self.assertEqual(len(report["checks"]),24)
+            self.assertEqual(len(report["checks"]),25)
             path.write_text(json.dumps(report))
             with mock.patch.object(gate,"source_commit",return_value="a"*40), mock.patch.object(gate,"source_fingerprint",return_value="b"*64):
                 with self.assertRaisesRegex(ValueError,"Incomplete or unexpected"):
                     gate.require_test_snapshot(root,d)
     def test_missing_camera_group_blocks_snapshot_export(self):
-        for name in ("opening_director","opening_well_camera","camera_collision","camera_shoulder_framing"):
+        for name in ("opening_director","opening_well_camera","camera_collision","camera_shoulder_framing","companion_dialog_camera"):
             with self.subTest(check=name), tempfile.TemporaryDirectory() as work:
                 self.assertIn(name,gate.REQUIRED_CHECKS)
                 root=Path(work);d=self.make_evidence(root)
@@ -71,7 +71,7 @@ class TestSnapshotEvidence(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError,"Incomplete or unexpected"):
                         gate.require_test_snapshot(root,d)
     def test_native_camera_error_cannot_be_masked_by_pass_marker(self):
-        for name in ("opening_director","opening_well_camera","camera_collision","camera_shoulder_framing"):
+        for name in ("opening_director","opening_well_camera","camera_collision","camera_shoulder_framing","companion_dialog_camera"):
             with self.subTest(check=name), tempfile.TemporaryDirectory() as work:
                 root=Path(work);d=self.make_evidence(root)
                 (d/(name+".log")).write_text(gate.REQUIRED_CHECKS[name]+"\nSCRIPT ERROR: native assertion failed\n")

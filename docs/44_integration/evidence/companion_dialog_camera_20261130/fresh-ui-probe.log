@@ -1,0 +1,104 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Invalid access to property or key 'straw' on a base object of type 'Dictionary'.
+          at: DialogWorld._create_companion_and_training (res://scripts/world/game_world.gd:1043)
+          GDScript backtrace (most recent call first):
+              [0] _create_companion_and_training (res://scripts/world/game_world.gd:1043)
+              [1] _ready (res://tests/companion_dialog_camera_test.gd:22)
+              [2] _run (res://tests/companion_dialog_camera_test.gd:193)
+ERROR: Resource file not found: res://assets/ui/menu_theme.ogg (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _setup_music (res://scripts/ui/game_ui.gd:3151)
+       [1] _ready (res://scripts/ui/game_ui.gd:184)
+       [2] _run (res://tests/companion_dialog_camera_test.gd:202)
+SCRIPT ERROR: Invalid assignment of property or key 'loop' with value of type 'bool' on a base object of type 'null instance'.
+          at: _setup_music (res://scripts/ui/game_ui.gd:3152)
+          GDScript backtrace (most recent call first):
+              [0] _setup_music (res://scripts/ui/game_ui.gd:3152)
+              [1] _ready (res://scripts/ui/game_ui.gd:184)
+              [2] _run (res://tests/companion_dialog_camera_test.gd:202)
+SCRIPT ERROR: Invalid assignment of property or key 'text' with value of type 'String' on a base object of type 'Nil'.
+          at: sync (res://scripts/world/player_action_world.gd:61)
+          GDScript backtrace (most recent call first):
+              [0] sync (res://scripts/world/player_action_world.gd:61)
+              [1] sync_combat_state (res://scripts/world/game_world.gd:624)
+              [2] _physics_process (res://scripts/main.gd:175)
+COMPANION_DIALOG_FRAME gap 2.8 / (1280, 720) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.51644, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 2.8 / (2184, 1968) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.526337, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 2.8 / (1080, 2520) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.568197, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_LAYOUT {"head":"(640.0, 360.0)","panel":"[P: (2.0, 483.7), S: (1276.0, 221.0)]","screen_scale":1.0,"torso":"(660.9677, 445.9676)","ui_scale":1.0,"viewport":"(1280, 720)"}
+COMPANION_DIALOG_LAYOUT {"head":"(1092.0, 984.0)","panel":"[P: (2.0, 1633.18), S: (2180.0, 293.0)]","screen_scale":1.0,"torso":"(1148.493, 1220.344)","ui_scale":1.0,"viewport":"(2184, 1968)"}
+COMPANION_DIALOG_LAYOUT {"head":"(540.0004, 1260.0)","panel":"[P: (2.0, 2143.45), S: (1076.0, 323.0)]","screen_scale":1.0,"torso":"(611.2963, 1563.576)","ui_scale":1.0,"viewport":"(1080, 2520)"}
+COMPANION_DIALOG_LAYOUT {"head":"(640.0, 360.0)","panel":"[P: (2.5, 448.45), S: (1275.0, 256.25)]","screen_scale":1.25,"torso":"(660.0673, 446.7772)","ui_scale":1.25,"viewport":"(1280, 720)"}
+COMPANION_DIALOG_LAYOUT {"head":"(1092.0, 984.0)","panel":"[P: (2.5, 1559.93), S: (2179.0, 366.25)]","screen_scale":1.25,"torso":"(1146.054, 1220.773)","ui_scale":1.25,"viewport":"(2184, 1968)"}
+COMPANION_DIALOG_LAYOUT {"head":"(539.9997, 1260.0)","panel":"[P: (2.5, 2062.7), S: (1075.0, 403.75)]","screen_scale":1.25,"torso":"(608.3577, 1562.176)","ui_scale":1.25,"viewport":"(1080, 2520)"}
+COMPANION_DIALOG_FRAME wall / portrait {"camera":"(-4.048951, 1.489922, 2.892608)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.622328, 0.732503)","torso_visible":true}
+SCRIPT ERROR: Invalid assignment of property or key 'text' with value of type 'String' on a base object of type 'Nil'.
+          at: sync (res://scripts/world/player_action_world.gd:61)
+          GDScript backtrace (most recent call first):
+              [0] sync (res://scripts/world/player_action_world.gd:61)
+              [1] sync_combat_state (res://scripts/world/game_world.gd:624)
+              [2] _physics_process (res://scripts/main.gd:175)
+SCRIPT ERROR: Invalid assignment of property or key 'text' with value of type 'String' on a base object of type 'Nil'.
+          at: sync (res://scripts/world/player_action_world.gd:61)
+          GDScript backtrace (most recent call first):
+              [0] sync (res://scripts/world/player_action_world.gd:61)
+              [1] sync_combat_state (res://scripts/world/game_world.gd:624)
+              [2] _physics_process (res://scripts/main.gd:175)
+COMPANION_DIALOG_FRAME gap 0.8 / (1280, 720) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.51644, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 0.8 / (2184, 1968) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.526337, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 0.8 / (1080, 2520) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.568197, 0.618774)","torso_visible":true}
+SCRIPT ERROR: Invalid assignment of property or key 'text' with value of type 'String' on a base object of type 'Nil'.
+          at: sync (res://scripts/world/player_action_world.gd:61)
+          GDScript backtrace (most recent call first):
+              [0] sync (res://scripts/world/player_action_world.gd:61)
+              [1] sync_combat_state (res://scripts/world/game_world.gd:624)
+              [2] _physics_process (res://scripts/main.gd:175)
+SCRIPT ERROR: Invalid assignment of property or key 'text' with value of type 'String' on a base object of type 'Nil'.
+          at: sync (res://scripts/world/player_action_world.gd:61)
+          GDScript backtrace (most recent call first):
+              [0] sync (res://scripts/world/player_action_world.gd:61)
+              [1] sync_combat_state (res://scripts/world/game_world.gd:624)
+              [2] _physics_process (res://scripts/main.gd:175)
+SCRIPT ERROR: Invalid assignment of property or key 'text' with value of type 'String' on a base object of type 'Nil'.
+          at: sync (res://scripts/world/player_action_world.gd:61)
+          GDScript backtrace (most recent call first):
+              [0] sync (res://scripts/world/player_action_world.gd:61)
+              [1] sync_combat_state (res://scripts/world/game_world.gd:624)
+              [2] _physics_process (res://scripts/main.gd:175)
+SCRIPT ERROR: Invalid assignment of property or key 'text' with value of type 'String' on a base object of type 'Nil'.
+          at: sync (res://scripts/world/player_action_world.gd:61)
+          GDScript backtrace (most recent call first):
+              [0] sync (res://scripts/world/player_action_world.gd:61)
+              [1] sync_combat_state (res://scripts/world/game_world.gd:624)
+              [2] _physics_process (res://scripts/main.gd:175)
+SCRIPT ERROR: Invalid assignment of property or key 'text' with value of type 'String' on a base object of type 'Nil'.
+          at: sync (res://scripts/world/player_action_world.gd:61)
+          GDScript backtrace (most recent call first):
+              [0] sync (res://scripts/world/player_action_world.gd:61)
+              [1] sync_combat_state (res://scripts/world/game_world.gd:624)
+              [2] _physics_process (res://scripts/main.gd:175)
+SCRIPT ERROR: Invalid assignment of property or key 'text' with value of type 'String' on a base object of type 'Nil'.
+          at: sync (res://scripts/world/player_action_world.gd:61)
+          GDScript backtrace (most recent call first):
+              [0] sync (res://scripts/world/player_action_world.gd:61)
+              [1] sync_combat_state (res://scripts/world/game_world.gd:624)
+              [2] _flush_simulation (res://scripts/main.gd:190)
+              [3] _physics_process (res://scripts/main.gd:172)
+SCRIPT ERROR: Invalid assignment of property or key 'text' with value of type 'String' on a base object of type 'Nil'.
+          at: sync (res://scripts/world/player_action_world.gd:61)
+          GDScript backtrace (most recent call first):
+              [0] sync (res://scripts/world/player_action_world.gd:61)
+              [1] sync_combat_state (res://scripts/world/game_world.gd:624)
+              [2] _physics_process (res://scripts/main.gd:175)
+ERROR: Resource file not found: res://assets/ui/aquila.svg (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] show_menu (res://scripts/ui/game_ui.gd:310)
+       [1] _show_menu (res://scripts/main.gd:338)
+       [2] _run (res://tests/companion_dialog_camera_test.gd:308)
+COMPANION_DIALOG_CAMERA_RESULT checks=93 failures=0 visible_meshes=13
+COMPANION_DIALOG_CAMERA_PASS
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
