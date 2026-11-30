@@ -181,3 +181,18 @@ aktuelles Nullstand-Profil.
 
 Diese Hindernisse verhindern die neue Gesamtauslieferung; sie lockern keine
 Prüfung und rechtfertigen keinen alten oder unvollständigen APK-Ersatz.
+
+## Anschlussbefund aus dem ersten unabhängigen CI-Lauf
+
+GitLab-Pipeline 3131557176, Job 18480886493 führte die 42 Retention-/Anschlusstests
+und elf vorhandenen Publikationstests erfolgreich aus. Anschließend scheiterte
+von 25 Guard-Tests der echte temporäre Git-Checkout, weil im schlanken Ubuntu-
+Jobcontainer das Programm git fehlte (FileNotFoundError). Die CI-Vorbereitung
+installiert deshalb zusätzlich git. Der Test und die Produktgrenzen bleiben
+unverändert. Der weitere unabhängige Lauf wird im verknüpften Review dokumentiert.
+Die erste lokale Testquittung bleibt ein unveränderter Nachweis des davor gelesenen
+Konfigurationsstands; ihre Werkzeugquellen wurden durch diesen CI-Fix nicht geändert.
+
+GitHub-Run 46387093222 endete ebenfalls als failure, ohne einen einzigen ausgeführten
+Jobschritt. Das ist kein fehlgeschlagener Retention-Test; eine erfolgreiche
+GitHub-Ausführung wird daraus nicht behauptet.
