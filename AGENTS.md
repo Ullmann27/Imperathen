@@ -1,22 +1,27 @@
 # Arbeitsauftrag für Agenten – IMPERATHEN
 
-## GitHub und GitLab: gemeinsamer Quellstand – 30.11.2026
+## Verbindlicher GitHub-/GitLab-Qualitätsstandard – 30.11.2026
 
-Verbindlich ist [GITHUB_GITLAB_STANDARD.md](docs/00_governance/GITHUB_GITLAB_STANDARD.md).
-GitHub führt Code, Assets und Integration; GitLab prüft anschließend denselben vollständigen
-Commit in einer frischen Umgebung. Bestätigte GitLab-Reparaturen werden über GitHub-PRs
-integriert; danach sind beide Plattformen auf dem korrigierten gemeinsamen Stand erneut zu
-prüfen. Keine zweite Hauptlinie, keine unkontrollierten Force-Pushes, keine Löschung fremder
-Branches oder Überschreibung paralleler Arbeiten. Kostenpflichtige Ressourcen benötigen Freigabe.
+Auf ausdrücklichen Auftrag von Heinz gilt ab jetzt für jede beauftragte Entwicklung der in [docs/DUAL_PLATFORM_RELEASE_STANDARD.md](docs/DUAL_PLATFORM_RELEASE_STANDARD.md) beschriebene Ablauf.
 
-Vor einer APK-Auslieferung müssen beide Quellbelege übereinstimmen; Engine-/Exportvorlagen,
-Ressourcen- und Abhängigkeitshashes, APK-Hash, Paketidentität, Versionsnummer,
-Signaturfingerprint und tatsächliche Funktionsprüfungen gehören zum Liefernachweis.
-`tools/ci/source_identity.mjs` prüft Quellidentität und vollständige versionierte Dateibytes;
-sein PASS ersetzt weder die bisherigen Build-/Asset-/Motion-/Sprachgates noch Geräteabnahme.
-Fehler ausdrücklich als Produktfehler, Infrastrukturproblem oder Berechtigungsblockade führen.
-Der GitLab-Include `.gitlab/ci/source-standard.yml` wird bei der Zusammenführung in die
-bestehende GitLab-Konfiguration aufgenommen; vorhandene Jobs bleiben erhalten.
+- GitHub ist die führende Quelle. Bestätigte GitLab-Reparaturen werden nach GitHub zurückgeführt; GitLab ist eine zusätzliche unabhängige Prüf- und Buildumgebung.
+- Vor Integration alle relevanten Zweige, exakte Commits, Originalressourcen und Abhängigkeiten vergleichen und sichern. Keine bestehenden Repositories, Zweige, Assets oder Reparaturen ohne vollständigen Inhalts- und Abhängigkeitsnachweis löschen oder überschreiben. Kein Force-Push.
+- Den vollständigen gemeinsamen Quellstand zuerst auf GitHub prüfen, danach **denselben Git-Commit und denselben Tree** unverändert nach GitLab übertragen und dort mit frischem Checkout, neuem Import und denselben verbindlichen Prüffällen erneut prüfen. Gleicher Dateibaum bei verschiedenen Commit-IDs ist eine Inhaltsgleichheit, kein Nachweis identischer Commit-Provenienz.
+- Produktfehler, Unterschiede der Buildbedingungen, zusätzliche GitLab-Prüfbefunde und Infrastruktur-/Berechtigungsfehler getrennt dokumentieren. Fehlender Runner, fehlende Berechtigungen, übersprungene Gates oder Billingblockaden ergeben niemals eine Freigabe.
+- Jede Reparatur verändert den Kandidaten. Danach die betroffenen Nachweise erneuern und die vollständige finale Abnahme auf der gemeinsamen neuen Revision durchführen. Keine Testgrenze senken, kein fehlerhaftes Gate löschen.
+- Vor APK-Auslieferung Quellcommit, Ressourcen, eingebetteten nativen Pin/PCK, Versionsidentität, SHA-256 und tatsächliche Signatur prüfen. Alte APKs nicht umbenennen oder als neue Integration ausgeben.
+- Bestehende Spiel-, Daten-, Besitzer-, Signatur-, Kosten- und Main-Schutzregeln gelten weiter. Dieser Zusatz autorisiert keine Schlüsselausgabe, keinen Kontenwechsel, keine Installation und keinen Main-Merge.
+- Der Status der technischen Verankerung und der Status einer konkreten Produktabnahme sind verschieden. Ein gespeicherter Standard oder ein bestandener Vertragstest bedeutet keine bestandene Spiel-, PCK-, APK- oder Geräteprüfung.
+
+
+### Ausführbare Ergänzung des Quellvergleichs
+
+`tools/ci/source_identity.mjs` und [die technische Anleitung](docs/00_governance/DUAL_PLATFORM_SOURCE_IDENTITY.md)
+prüfen Commit, Tree und tatsächliche versionierte Dateibytes einschließlich LFS-Nutzdaten.
+Der kleine GitHub-Workflow führt diese Prüfung aus; `.gitlab/ci/source-standard.yml` ist der
+lokale Zusatz für die erhaltene GitLab-Rootkonfiguration. Die GitLab-Migration und deren
+bestehende Buildjobs werden nicht ersetzt. Diese Quellbelege ergänzen den gemeinsamen
+`game.dual-ci-provenance/v1`-Vertrag; sie sind selbst keine Produkt- oder Releasefreigabe.
 
 ## Asset-First-Produktionsstandard – 29.11.2026
 

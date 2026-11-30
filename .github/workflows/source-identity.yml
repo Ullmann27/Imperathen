@@ -6,14 +6,14 @@ on:
     branches: ['integration/**', 'feature/github-gitlab-standard-*']
     paths:
       - 'AGENTS.md'
-      - 'docs/00_governance/GITHUB_GITLAB_STANDARD.md'
+      - 'docs/00_governance/DUAL_PLATFORM_SOURCE_IDENTITY.md'
       - 'tools/ci/source_identity*.mjs'
       - '.github/workflows/source-identity.yml'
       - '.gitlab/ci/source-standard.yml'
   pull_request:
     paths:
       - 'AGENTS.md'
-      - 'docs/00_governance/GITHUB_GITLAB_STANDARD.md'
+      - 'docs/00_governance/DUAL_PLATFORM_SOURCE_IDENTITY.md'
       - 'tools/ci/source_identity*.mjs'
       - '.github/workflows/source-identity.yml'
       - '.gitlab/ci/source-standard.yml'
