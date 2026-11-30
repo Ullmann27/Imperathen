@@ -9,10 +9,12 @@ const Person = preload("res://scripts/visuals/village_person.gd")
 const Surfaces = preload("res://scripts/rendering/village_surfaces.gd")
 const Family = preload("res://scripts/world/village/architecture/valdora_house_family.gd")
 const Paving = preload("res://scripts/world/village/architecture/valdora_paving.gd")
+const AuthoredWorkplaces = preload("res://scripts/world/village/authored_workplaces.gd")
 var current_origin := ""
 var quality := "balanced"
 var frontier_details: Node3D
 var settlement_details: Node3D
+var authored_workplaces: Node3D
 var water_well: Node3D
 var house_count := 0
 var worker: CharacterBody3D
@@ -30,6 +32,7 @@ func show_origin(id: String) -> void:
 	frontier_details = null
 	settlement_details = null
 	water_well = null
+	authored_workplaces = null
 	house_count = 0
 	worker = null
 	worker_figure = null
@@ -89,6 +92,11 @@ func show_origin(id: String) -> void:
 		add_child(interiors)
 		interiors.build(self, settlement_details)
 		interiors.set_quality(quality)
+		authored_workplaces = AuthoredWorkplaces.new()
+		authored_workplaces.name = "AuthoredWorkplaces"
+		add_child(authored_workplaces)
+		authored_workplaces.build()
+		authored_workplaces.set_quality(quality)
 	else:
 		# A communal timber-lined water point for the regional encounter.
 		var wood := Art.material(Color("#785538"))
@@ -179,6 +187,8 @@ func set_quality(profile: String) -> void:
 		frontier_details.set_quality(profile)
 	if settlement_details:
 		settlement_details.set_quality(profile)
+	if is_instance_valid(authored_workplaces):
+		authored_workplaces.set_quality(profile)
 	if has_node("HouseInteriors"):
 		get_node("HouseInteriors").set_quality(profile)
 
