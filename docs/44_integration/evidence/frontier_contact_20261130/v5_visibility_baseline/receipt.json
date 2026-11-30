@@ -1,0 +1,46 @@
+{
+  "scope": "Actual native world-visibility lifecycle, original model and unchanged geometry limits",
+  "checks": 17,
+  "failures": [
+    "hidden_parent_spawn: original rig binds independently of world visibility",
+    "hidden_parent_spawn: same rig remains ready after show",
+    "hide_after_ready: inherited invisibility does not terminally disable feet",
+    "hide_after_ready: real planted contact resumes 0",
+    "hide_after_ready: real planted contact resumes 1"
+  ],
+  "passed": false,
+  "sources": {
+    "assets/characters/frontier_legionary_0.glb": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+    "scenes/character_core/imperathen_character.tscn": "46b01797eabb6080def61f980c79813aa052e9f60f88ea05bef76ef4a97ac062",
+    "scripts/character_core/character_core.gd": "a9ac1cef528ba64b596761a0f9b618354a4b3271feb59dbc07d95ad367cca40d",
+    "scripts/character_core/foot_placement.gd": "256e665a12c97421712ca5be013031d502ddb8e6690c794b055857540d17f10a",
+    "scripts/character_core/locomotion_graph.gd": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca",
+    "tests/core_visibility_test.gd": "21a5162be464e5e06c38bf1da87be74bc406f570c581be1c8555e86e78243c6c",
+    "tests/motion_skin_measurement.gd": "2358f8ce00d164be90bd6e363dbe84ac064f130baf9ca1248ce13d294477ac12"
+  },
+  "product_accepted": false,
+  "native_exit_code": 1,
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v5_visibility_baseline.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 2033,
+      "raw_sha256": "73b74fe15b1becc4a5ed73e24f06d0201c31b9629aececfc6a1532cfaa118020",
+      "bytes": 922,
+      "sha256": "b05f13c3fb4fc1fdfc89e8f7fdb4e2db0d5cb0b633fce668629846a948ea4187",
+      "git_blob_sha": "348c6e825ece11ec7bd2bc12696dfb64f520f077",
+      "base64_length": 1232
+    },
+    {
+      "name": "v5_visibility_baseline.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 49074,
+      "raw_sha256": "2bcc4030f56cb5aeb3a585774f3519e354c231d23fa42dca4472992a1f23ec0f",
+      "bytes": 1106,
+      "sha256": "b1925b8864ced1827c4781b65b4fbd06683f749b803e85eb9509dd64787d0fb4",
+      "git_blob_sha": "0cfa202e703a2ead17e628b7ffc520d87b0a13f2",
+      "base64_length": 1476
+    }
+  ]
+}
