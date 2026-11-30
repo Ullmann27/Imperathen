@@ -262,6 +262,10 @@ static func view(data: Dictionary, shop_id := "", sites: Dictionary = {}, quote_
 			var offer_reason := reason if not reason.is_empty() else str(quote.get("reason", ""))
 			if offer_reason.is_empty():
 				offer_reason = access_reason if not access_reason.is_empty() else payment_reason
+			if offer_reason.is_empty() and stock <= 0:
+				# This is a purchase-only restriction. A funded open stand
+				# may still buy goods from the player's inventory.
+				offer_reason = "Derzeit ausverkauft. Neue Lieferungen hängen von der Stadtwirtschaft ab."
 			var offer := {"item_id":id,"name":item.name,"price":item.price,"sell_price":item.sell_price,
 				"stock":stock,"owned":int(trade.inventory[id]),"can_buy":offer_reason.is_empty() and stock>0,
 				"can_sell":reason.is_empty() and can_sell,"reason":offer_reason}

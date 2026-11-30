@@ -54,6 +54,7 @@ var _occupancy := {}
 var _usable := {}
 var _by_kind := {}
 var _near_cache := {}
+var _anchor_hashes: Dictionary[String, int] = {}
 var _sellers := {}
 var _exits: Array[String] = []
 var _processed_total := 0
@@ -275,9 +276,11 @@ func _index_anchors() -> void:
 	_usable.clear()
 	_by_kind.clear()
 	_near_cache.clear()
+	_anchor_hashes.clear()
 	_exits.clear()
 	for id: String in Anchors.usable(index, year, present_nodes):
 		_usable[id] = true
+		_anchor_hashes[id] = Population.fnv(id)
 		var anchor: Dictionary = index.anchors[id]
 		if not _by_kind.has(anchor.kind):
 			_by_kind[anchor.kind] = []
@@ -340,7 +343,8 @@ func advance_to(now: int, budget_usec: int = 2000) -> Dictionary:
 		else:
 			continue
 		processed += 1
-		if (processed & 7) == 0 and budget_usec > 0 and Time.get_ticks_usec() - started >= budget_usec:
+		# Yield between individual events; the previous batch could overshoot by seven events.
+		if budget_usec > 0 and Time.get_ticks_usec() - started >= budget_usec:
 			break
 	var pending := not _heap.is_empty() and _heap[0] / KEY <= limit
 	if not pending:
@@ -887,17 +891,30 @@ func _open_shop(person: int, resident: Dictionary, t: int) -> void:
 	for job: Dictionary in state.jobs.duplicate():
 		if int(job.business) == number and job.state == "open" and t - int(job.t) > 5400 and hour >= float(business.open[0]) + 1.0:
 			_deliver(job, t, -1)
-	if hour >= 11.0:
+	# An empty shelf needs a real supply order even before the usual
+	# midday stock review. Existing jobs, funds and supplier availability
+	# remain authoritative; this never creates stock on opening.
+	var sold_out: bool = false
+	for good: String in economy.business_types[business.type].get("sells", {}):
+		if int(business.stock.get(good, 0)) == 0:
+			sold_out = true
+			break
+	if sold_out or hour >= 11.0:
 		_order(number, t)
 
 
+## A scheduled worker is actually serving only in the half-open duty
+## interval. A wake event at this same second may not yet have been processed.
+## Neither an expired vendor nor a commuter may open a business or sell goods.
+func _staff_member_present(business: Dictionary, member: int, t: int) -> bool:
+	if member < 0 or member >= state.residents.size():
+		return false
+	var resident: Dictionary = state.residents[member]
+	return resident.at == business.anchor and resident.act in ["vend", "work"] and int(resident.arr) <= t and t < int(resident.until)
+
+
 func business_staffed(number: int, t: int) -> bool:
-	var business: Dictionary = state.businesses[number]
-	for member: int in business.staff:
-		var resident: Dictionary = state.residents[member]
-		if resident.at == business.anchor and resident.act in ["vend", "work"] and int(resident.arr) <= t:
-			return true
-	return false
+	return _vendor_of(number, t) >= 0
 
 
 func business_open(number: int, t: int) -> bool:
@@ -1204,18 +1221,28 @@ func _shop_arrive(person: int, resident: Dictionary, t: int) -> bool:
 		_event(t, "haggle", {"a": person, "b": vendor, "business": number, "at": business.queue, "good": good, "ask": int(business.price[good]), "seconds": haggle})
 		_schedule(person, t + haggle)
 		return true
-	# Step 2: the deal.
+	# Step 2: the deal. The staff member who haggled may have gone home
+	# while the customer was waiting. Keep that identity only if the
+	# person still serves this business; never award trade memories to an
+	# absent employee. A real replacement can complete the purchase.
 	var household: Dictionary = state.households[int(resident.hh)]
 	var item: Array = errand.list[0]
 	var vendor := int(resident.with)
+	if not business.staff.has(vendor) or not _staff_member_present(business, vendor, t):
+		vendor = _vendor_of(number, t)
 	var quantity := mini(int(item[1]), int(business.stock.get(good, 0)))
 	var regular := Population.trust(state, vendor, person) if vendor >= 0 else 0.0
 	var discount := clampi(int(resident.traits[3]) / 12 + int(regular / 10.0), 0, 12)
 	var unit := maxi(1, int(business.price[good]) * (100 - discount) / 100)
 	quantity = mini(quantity, int(household.funds) / unit)
-	if quantity > 0 and business_open(number, t) and _pay("hh", int(resident.hh), "biz", number, quantity * unit, "retail"):
+	if quantity > 0 and vendor >= 0 and business_open(number, t) and _pay("hh", int(resident.hh), "biz", number, quantity * unit, "retail"):
 		_goods(business, good, quantity, "sold")
 		business.sold[good] = int(business.sold.get(good, 0)) + quantity
+		# The sale of the last available unit is a real replenishment
+		# trigger. _order deduplicates outstanding shipments and respects
+		# the normal wholesale/import and available-funds rules.
+		if int(business.stock.get(good, 0)) == 0:
+			_order(number, t)
 		resident.bag[good] = int(resident.bag.get(good, 0)) + quantity
 		state.stats.purchases = int(state.stats.purchases) + 1
 		_event(t, "purchase", {"a": person, "b": vendor, "business": number, "at": business.queue, "good": good, "quantity": quantity, "paid": quantity * unit, "discount": discount})
@@ -1245,8 +1272,7 @@ func _shop_arrive(person: int, resident: Dictionary, t: int) -> bool:
 func _vendor_of(number: int, t: int) -> int:
 	var business: Dictionary = state.businesses[number]
 	for member: int in business.staff:
-		var resident: Dictionary = state.residents[member]
-		if resident.at == business.anchor and resident.act in ["vend", "work"] and int(resident.arr) <= t:
+		if _staff_member_present(business, member, t):
 			return member
 	return -1
 
@@ -1295,26 +1321,28 @@ func _leisure(person: int, resident: Dictionary, t: int, hour: float, roll: int,
 	if resident.role == "child":
 		if age(resident) >= 5 and hour >= 8.0 and hour < 18.3 and not raining:
 			for spot: String in _nearest("play_spot", home, 3):
-				options.append([520 + (Population.mix(roll, Population.fnv(spot)) % 200), "play", spot, 1500 + roll % 2400])
+				options.append([520 + (Population.mix(roll, _anchor_hashes[spot]) % 200), "play", spot, 1500 + roll % 2400])
 	else:
+		var tier: String = Population.TIERS[int(resident.tier)]
 		for spot: String in _nearest("gossip_spot", origin, 5):
 			var anchor: Dictionary = index.anchors[spot]
-			if not Anchors.open_at(anchor, hour) or not Anchors.serves(anchor, Population.TIERS[int(resident.tier)]):
+			if not Anchors.open_at(anchor, hour) or not Anchors.serves(anchor, tier):
 				continue
 			if raining and not Anchors.has_tag(anchor, "shelter"):
 				continue
-			var company := 0
-			for other: int in occupants(spot):
-				company += 40 + int(maxf(0.0, Population.trust(state, person, other)) * 6.0)
-			options.append([lonely / 2 + company + Population.mix(roll, Population.fnv(spot)) % 160, "gossip", spot, 420 + roll % 900])
-		if devotion(resident, t) >= 500:
+			var company := Social.company_score(state, person, _occupancy.get(spot, []))
+			options.append([lonely / 2 + company + Population.mix(roll, _anchor_hashes[spot]) % 160, "gossip", spot, 420 + roll % 900])
+		var piety := devotion(resident, t)
+		if piety >= 500:
 			for shrine: String in _nearest("shrine", home, 2):
 				if Anchors.open_at(index.anchors[shrine], hour):
-					options.append([devotion(resident, t) / 2 + 150, "pray", shrine, 300 + roll % 420])
-		if hour >= 11.5 and int(resident.purse) >= 24 and (hunger(resident, t) >= 450 or hour >= 16.5):
-			for seat: String in _nearest("tavern_seat", origin, 3):
-				if Anchors.open_at(index.anchors[seat], hour):
-					options.append([260 + hunger(resident, t) / 3 + Population.mix(roll, Population.fnv(seat)) % 120, "tavern", seat, 900 + roll % 1500])
+					options.append([piety / 2 + 150, "pray", shrine, 300 + roll % 420])
+		if hour >= 11.5 and int(resident.purse) >= 24:
+			var appetite := hunger(resident, t)
+			if appetite >= 450 or hour >= 16.5:
+				for seat: String in _nearest("tavern_seat", origin, 3):
+					if Anchors.open_at(index.anchors[seat], hour):
+						options.append([260 + appetite / 3 + Population.mix(roll, _anchor_hashes[seat]) % 120, "tavern", seat, 900 + roll % 1500])
 		if hour >= 15.0 and not raining:
 			var friend := _friend_at_home(person, resident, t, roll)
 			if friend >= 0:
