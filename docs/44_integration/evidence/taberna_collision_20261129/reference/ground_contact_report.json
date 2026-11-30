@@ -1,0 +1,42 @@
+{
+	"cases": [
+		{
+			"box_is_diagnostic_comparator": true,
+			"ground": "box",
+			"maximum_below_surface": 0.00740875909104943,
+			"minimum_feet_y": -0.00740875909104943,
+			"passed": true,
+			"ready": true
+		},
+		{
+			"box_is_diagnostic_comparator": false,
+			"ground": "triangle_plane",
+			"maximum_below_surface": 0.0,
+			"minimum_feet_y": 0.000375237315893173,
+			"passed": true,
+			"ready": true
+		},
+		{
+			"box_is_diagnostic_comparator": false,
+			"ground": "world_boundary",
+			"maximum_below_surface": 0.0,
+			"minimum_feet_y": 0.0000243261456489563,
+			"passed": true,
+			"ready": true
+		}
+	],
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"physics_engine_setting": "DEFAULT",
+	"scope": "Equal y=0 fixtures; finite triangle ground and world boundary must stay within 2 mm; box records comparator behavior",
+	"status": "passed"
+}

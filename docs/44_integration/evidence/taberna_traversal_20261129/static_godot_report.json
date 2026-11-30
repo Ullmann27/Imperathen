@@ -1,0 +1,1071 @@
+{
+	"camera_nodes": 0,
+	"capsule_probes": [
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				-0.119999997317791,
+				1.04999995231628,
+				4.75
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "front_entry_lane_-0.12",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				-0.119999997317791,
+				1.04999995231628,
+				3.65000009536743
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				0.0,
+				1.04999995231628,
+				4.75
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "front_entry_lane_+0.00",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				0.0,
+				1.04999995231628,
+				3.65000009536743
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				0.119999997317791,
+				1.04999995231628,
+				4.75
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "front_entry_lane_+0.12",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				0.119999997317791,
+				1.04999995231628,
+				3.65000009536743
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				-3.79500007629395,
+				1.04999995231628,
+				-3.65000009536743
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "rear_entry_lane_-0.12",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				-3.79500007629395,
+				1.04999995231628,
+				-4.75
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				-3.67499995231628,
+				1.04999995231628,
+				-3.65000009536743
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "rear_entry_lane_+0.00",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				-3.67499995231628,
+				1.04999995231628,
+				-4.75
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				-3.5550000667572,
+				1.04999995231628,
+				-3.65000009536743
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "rear_entry_lane_+0.12",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				-3.5550000667572,
+				1.04999995231628,
+				-4.75
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				-3.0699999332428,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "kitchen_lane_-0.12",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				-3.0699999332428,
+				1.04999995231628,
+				-1.78999996185303
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				-2.95000004768372,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "kitchen_lane_+0.00",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				-2.95000004768372,
+				1.04999995231628,
+				-1.78999996185303
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				-2.82999992370605,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "kitchen_lane_+0.12",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				-2.82999992370605,
+				1.04999995231628,
+				-1.78999996185303
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				-0.180000007152557,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "guest_a_lane_-0.12",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				-0.180000007152557,
+				1.04999995231628,
+				-1.78999996185303
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				-0.0599999986588955,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "guest_a_lane_+0.00",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				-0.0599999986588955,
+				1.04999995231628,
+				-1.78999996185303
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				0.0599999986588955,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "guest_a_lane_+0.12",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				0.0599999986588955,
+				1.04999995231628,
+				-1.78999996185303
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				3.1949999332428,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "guest_b_lane_-0.12",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				3.1949999332428,
+				1.04999995231628,
+				-1.78999996185303
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				3.31500005722046,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "guest_b_lane_+0.00",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				3.31500005722046,
+				1.04999995231628,
+				-1.78999996185303
+			]
+		},
+		{
+			"clear": true,
+			"expected_clear": true,
+			"final_overlaps": 0,
+			"from": [
+				3.43499994277954,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "guest_b_lane_+0.12",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 1.0,
+			"to": [
+				3.43499994277954,
+				1.04999995231628,
+				-1.78999996185303
+			]
+		},
+		{
+			"clear": false,
+			"expected_clear": false,
+			"final_overlaps": 0,
+			"from": [
+				1.45000004768372,
+				1.04999995231628,
+				4.75
+			],
+			"height": 1.78,
+			"initial_overlaps": 0,
+			"name": "front_solid_wall",
+			"overlap_meshes": [],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 0.0244140625,
+			"to": [
+				1.45000004768372,
+				1.04999995231628,
+				3.65000009536743
+			]
+		},
+		{
+			"clear": false,
+			"expected_clear": false,
+			"final_overlaps": 0,
+			"from": [
+				1.45000004768372,
+				1.04999995231628,
+				-3.65000009536743
+			],
+			"height": 1.78,
+			"initial_overlaps": 1,
+			"name": "rear_solid_wall",
+			"overlap_meshes": [
+				"TAB_Room_dividers"
+			],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 0.080078125,
+			"to": [
+				1.45000004768372,
+				1.04999995231628,
+				-4.75
+			]
+		},
+		{
+			"clear": false,
+			"expected_clear": false,
+			"final_overlaps": 1,
+			"from": [
+				1.39999997615814,
+				1.04999995231628,
+				-0.689999997615814
+			],
+			"height": 1.78,
+			"initial_overlaps": 4,
+			"name": "partition_solid_wall",
+			"overlap_meshes": [
+				"TAB_Offering_bowl",
+				"TAB_Lararium_votive_figure",
+				"TAB_Lararium_shelf",
+				"TAB_Bench_02_1",
+				"TAB_Room_dividers"
+			],
+			"passed": true,
+			"radius": 0.29,
+			"safe_fraction": 0.0302734375,
+			"to": [
+				1.39999997615814,
+				1.04999995231628,
+				-1.78999996185303
+			]
+		}
+	],
+	"collision_scope": "Temporary concave triangle shapes from imported meshes; no production collision claim",
+	"device_acceptance": "NOT_PERFORMED",
+	"display_server": "headless",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"errors": [],
+	"light_nodes": 0,
+	"materials": [
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_oak",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_endgrain",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_linen",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_redcloth",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_greencloth",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_bread",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_iron",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_coal",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_bronze",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_stone",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_plaster",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_cream",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_brick",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_tile",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_clay",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_pigment",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_mortar",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		},
+		{
+			"class": "StandardMaterial3D",
+			"cull_mode": 2,
+			"name": "TAB_olive",
+			"orm_channels": [
+				0,
+				1,
+				2
+			]
+		}
+	],
+	"mesh_instances": 116,
+	"navigation_acceptance": "NOT_PERFORMED",
+	"rendering_driver": "opengl3",
+	"rendering_method": "gl_compatibility",
+	"scene": "res://candidate.glb",
+	"schema_version": 1,
+	"shader_gpu_acceptance": "NOT_PERFORMED_HEADLESS",
+	"shader_resource_loaded": true,
+	"shader_syntax_acceptance": "passed",
+	"shader_uniforms": [
+		"albedo_tex",
+		"normal_tex",
+		"orm_tex",
+		"tint_color",
+		"dirt_color",
+		"base_local_y",
+		"dirt_height_m",
+		"dirt_strength",
+		"macro_scale",
+		"macro_strength",
+		"normal_strength",
+		"ao_strength",
+		"wetness",
+		"exposed_to_rain"
+	],
+	"status": "passed",
+	"surfaces": 146,
+	"temporary_collision_bodies": 116,
+	"textures": [
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_oak",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_oak",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_oak",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_endgrain",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_endgrain",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_endgrain",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_linen",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_linen",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_linen",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_redcloth",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_redcloth",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_redcloth",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_greencloth",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_greencloth",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_greencloth",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_bread",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_bread",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_bread",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_iron",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_iron",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_iron",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_coal",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_coal",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_coal",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_bronze",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_bronze",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_bronze",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_stone",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_stone",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_stone",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_plaster",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_plaster",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_plaster",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_cream",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_cream",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_cream",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_brick",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_brick",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_brick",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_tile",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_tile",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 1024,
+			"material": "TAB_tile",
+			"mipmaps": true,
+			"width": 1024
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_clay",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_clay",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_clay",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_pigment",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_pigment",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_pigment",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_mortar",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_mortar",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_mortar",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "albedo",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_olive",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "normal",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_olive",
+			"mipmaps": true,
+			"width": 512
+		},
+		{
+			"first_slot": "ao",
+			"format": 4,
+			"height": 512,
+			"material": "TAB_olive",
+			"mipmaps": true,
+			"width": 512
+		}
+	],
+	"triangles": 75818,
+	"visual_acceptance": "NOT_PERFORMED"
+}
