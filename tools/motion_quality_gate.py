@@ -74,7 +74,19 @@ SUPPORT = {"assets/animations/hero_cc0_library.tres", "main.tscn",
            # Mode entry scenes: one root node with its classified script, no motion data.
            "scenes/city_support_district.tscn", "scenes/roman_material_lab/material_preview.tscn",
            "scenes/viva_country/country_walk.tscn", "scenes/viva_roma/closeup_lab.tscn",
-           "scenes/world_expansion/preview.tscn"}
+           "scenes/world_expansion/preview.tscn", "scenes/materials/cc0_foundation_review.tscn"}
+# Audited authoring originals, not alternative runtime models. They are only
+# omitted from the runtime inventory when every real preset excludes each
+# exact file. A new .blend, wildcard, or incomplete preset remains blocked.
+AUTHORING_ORIGINALS = frozenset({
+    "assets/politics/council/source/valdora_council.blend",
+    "assets/politics/suedweg/source/suedweg_bohlen.blend",
+    "assets/roman_quarter/north_junction/source/roman_north_junction.blend",
+    "assets/roman_quarter/paving/source/paving.blend",
+    "assets/roman_quarter/workshop/source/roman_narrow_domus.blend",
+    "assets/roman_quarter/workshop/source/roman_workshop.blend",
+    "assets/world/road_landmarks/old_quarry_source/old_quarry.blend",
+})
 # A support scene may only reference scripts and static presentation settings.
 # Embedded clips, rigs, attachments or instanced scenes need a motion family.
 SCENE_MOTION_RE = re.compile(r'type="(?:Animation\w*|Skeleton3D|BoneAttachment3D|PackedScene|MultiMesh\w*|GPUParticles3D|CPUParticles3D)"'
@@ -180,8 +192,51 @@ def excluded(relative: Path) -> bool:
             or relative.as_posix().startswith("assets/meshy/source/"))
 
 
+def quarantined_authoring_originals(project: Path) -> set[str]:
+    presets = project / "export_presets.cfg"
+    if not regular_file(project, presets):
+        return set()
+    sections = re.split(r'^\[([^\]\r\n]+)\]\s*$', presets.read_text(encoding="utf-8"), flags=re.M)
+    exclusions = []
+    for index in range(1, len(sections), 2):
+        if not re.fullmatch(r"preset\.[0-9]+", sections[index]):
+            continue
+        filters = re.findall(r'^exclude_filter="([^"\r\n]*)"\s*$', sections[index + 1], re.M)
+        if len(filters) != 1:
+            return set()
+        exclusions.append(set(filters[0].split(",")))
+    if not exclusions:
+        return set()
+    quarantined = set(AUTHORING_ORIGINALS).intersection(*exclusions)
+    # An explicit runtime/scene reference is evidence that a source is no
+    # longer authoring-only. Keep it in inventory, where it cannot masquerade
+    # as an inspected GLB. Inspect literal paths, including relative scenes.
+    for path in project.rglob("*"):
+        rel = path.relative_to(project)
+        if (excluded(rel) or rel.parts[0] == "tests" or not path.is_file()
+                or path.suffix not in SCRIPT_EXT | {".tscn", ".tres", ".gltf", ".godot"}):
+            continue
+        if not regular_file(project, path):
+            return set()
+        source = path.read_text(encoding="utf-8")
+        literals = script_code(source)[1] if path.suffix == ".gd" else re.findall(r'"([^"\r\n]+)"', source)
+        for literal in literals:
+            if not literal.endswith(".blend"):
+                continue
+            if literal.startswith("res://"):
+                target = literal[6:]
+            else:
+                try:
+                    target = (path.parent / literal).resolve().relative_to(project.resolve()).as_posix()
+                except ValueError:
+                    continue
+            quarantined.discard(target)
+    return quarantined
+
+
 def inventory(project: Path) -> tuple[set[str], set[str]]:
     models, scripts = set(), set()
+    authoring_originals = quarantined_authoring_originals(project)
     for path in project.rglob("*"):
         rel = path.relative_to(project)
         if excluded(rel) or rel.parts[0] == "tests":
@@ -189,6 +244,8 @@ def inventory(project: Path) -> tuple[set[str], set[str]]:
         if path.is_symlink():
             raise ValueError("Runtime source contains a symlink: " + rel.as_posix())
         if not path.is_file():
+            continue
+        if rel.as_posix() in authoring_originals:
             continue
         if path.suffix.lower() in MODEL_EXT:
             models.add(rel.as_posix())
@@ -434,7 +491,7 @@ def static_text_sections(path: Path) -> list[tuple[str, dict, dict[str, str]]]:
                 raise ValueError("Unknown static resource attribute syntax")
             sections.append((header[1], attrs, {}))
             continue
-        prop = re.fullmatch(r'([a-z_]+)\s*=\s*(.+)', line)
+        prop = re.fullmatch(r'([a-z_]+(?:/[a-z_0-9]+)?)\s*=\s*(.+)', line)
         if not sections or not prop or prop[1] in sections[-1][2]:
             raise ValueError("Invalid or duplicate static resource property")
         sections[-1][2][prop[1]] = prop[2]
@@ -455,9 +512,133 @@ def static_numbers(value: str, constructor: str, count: int | None = None) -> li
     return values
 
 
+def static_glb_dependencies(document: dict, current: Path, project: Path) -> bool:
+    """Close only reviewed, non-moving material and raster-image dependencies.
+
+    The audited Blender exports use scalar Khronos material factors. This is
+    deliberately not a general extension loader: animation pointers, node
+    extensions, texture transforms and extension-defined resources still fail.
+    """
+    scalar_fields = {"KHR_materials_specular": "specularFactor",
+                     "KHR_materials_ior": "ior",
+                     "KHR_materials_transmission": "transmissionFactor"}
+    used = strings(document.get("extensionsUsed", []), "GLB used extensions")
+    required = strings(document.get("extensionsRequired", []), "GLB required extensions")
+    if not set(required) <= set(used) <= scalar_fields.keys():
+        return False
+    observed = set()
+
+    def local_png(uri) -> bool:
+        # Stable's authored references traverse to assets/village. Resolve
+        # those lexical segments inside the project, checking each component
+        # before following it; a symlink or a project-root escape is forbidden.
+        if not isinstance(uri, str) or not re.fullmatch(r"[A-Za-z0-9_./-]+\.png", uri):
+            return False
+        cursor = current.parent
+        for part in uri.split("/"):
+            if part in {"", "."}:
+                return False
+            if part == "..":
+                if cursor == project:
+                    return False
+                cursor = cursor.parent
+            else:
+                cursor /= part
+                if cursor.is_symlink():
+                    return False
+        if not regular_file(project, cursor):
+            return False
+        # PNG is an image payload, never a script/scene under an image suffix.
+        with cursor.open("rb") as image:
+            header = image.read(24)
+        return (len(header) == 24 and header[:16] == b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+                and all(0 < size <= 0x7FFFFFFF for size in struct.unpack(">II", header[16:24])))
+
+    def closed(value, location=()) -> bool:
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if key == "extensions":
+                    if (len(location) != 2 or location[0] != "materials" or type(location[1]) is not int
+                            or not isinstance(item, dict) or not item or not set(item) <= set(used)):
+                        return False
+                    for extension, parameters in item.items():
+                        field = scalar_fields[extension]
+                        if not isinstance(parameters, dict) or set(parameters) != {field}:
+                            return False
+                        factor = parameters[field]
+                        if not finite_number(factor):
+                            return False
+                        if (extension == "KHR_materials_ior" and not (factor == 0 or factor >= 1)
+                                or extension != "KHR_materials_ior" and not 0 <= factor <= 1):
+                            return False
+                        observed.add(extension)
+                elif key == "uri":
+                    if (len(location) != 2 or location[0] != "images" or type(location[1]) is not int
+                            or "bufferView" in value or value.get("mimeType", "image/png") != "image/png"
+                            or not local_png(item)):
+                        return False
+                elif not closed(item, location + (key,)):
+                    return False
+        elif isinstance(value, list):
+            return all(closed(item, location + (index,)) for index, item in enumerate(value))
+        return True
+
+    return closed(document) and observed == set(used)
+
+
 def inspect_static_resource(path: Path, project: Path) -> bool:
     """Prove a GLB or a script-free static scene/collision graph; never infer motion from a suffix."""
     project = project.resolve()
+    layouts = {}
+
+    def glb_layout(source: Path) -> dict:
+        """Bind baked metadata and flat child overrides to the inspected GLB."""
+        if source in layouts:
+            return layouts[source]
+        with source.open("rb") as handle:
+            _, _, _, size, _ = struct.unpack("<4sIIII", handle.read(20))
+            document = object_value(json.loads(handle.read(size)), "Static GLB")
+        nodes = list_value(document.get("nodes"), "Static GLB nodes")
+        scenes = list_value(document.get("scenes"), "Static GLB scenes")
+        meshes = list_value(document.get("meshes"), "Static GLB meshes")
+        accessors = list_value(document.get("accessors"), "Static GLB accessors")
+
+        def indexed(items: list, index, label: str) -> dict:
+            if type(index) is not int or not 0 <= index < len(items):
+                raise ValueError("Invalid static GLB " + label)
+            return object_value(items[index], "Static GLB " + label)
+
+        roots = list_value(indexed(scenes, document.get("scene", 0), "scene").get("nodes"), "GLB roots")
+        pending, visited, triangles = list(roots), set(), 0
+        while pending:
+            index = pending.pop()
+            node = indexed(nodes, index, "node")
+            if index in visited:
+                raise ValueError("Repeated or cyclic static GLB node")
+            visited.add(index)
+            pending.extend(list_value(node.get("children", []), "Static GLB children"))
+            if "mesh" not in node:
+                continue
+            mesh = indexed(meshes, node["mesh"], "mesh")
+            for primitive in list_value(mesh.get("primitives"), "Static GLB primitives"):
+                primitive = object_value(primitive, "Static GLB primitive")
+                mode = primitive.get("mode", 4)
+                attributes = object_value(primitive.get("attributes"), "Static GLB attributes")
+                accessor = indexed(accessors, primitive.get("indices", attributes.get("POSITION")), "triangle accessor")
+                count = accessor.get("count")
+                if type(mode) is not int or mode != 4 or type(count) is not int or count <= 0 or count % 3:
+                    raise ValueError("Baked source metadata requires actual triangle primitives")
+                triangles += count // 3
+        # The observed Taberna export has a generated container with ordered,
+        # uniquely named flat GLB roots. Do not guess Godot's child mapping for
+        # a nested hierarchy, duplicate names or a different import layout.
+        names = [node.get("name") for node in nodes if isinstance(node, dict)]
+        flat = (len(roots) > 1 and roots == list(range(len(nodes)))
+                and all(not node.get("children") for node in nodes)
+                and all(isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9_-]+(?:\.[0-9]+)?", name) for name in names)
+                and len(names) == len(nodes) and len(set(names)) == len(names))
+        layouts[source] = {"children": names if flat else [], "triangles": triangles}
+        return layouts[source]
 
     def inspect(current: Path, visiting: set[Path]) -> bool:
         try:
@@ -472,23 +653,13 @@ def inspect_static_resource(path: Path, project: Path) -> bool:
         if current.suffix == ".glb":
             if not inspect_static_glb(current):
                 return False
-            # Keep the existing clip/skin inspection above. A recursively
-            # closed static graph must also own every imported dependency;
-            # no external buffers/images or unreviewed import extensions.
+            # Keep the clip/skin inspection above, and close every imported
+            # dependency. Only reviewed scalar materials and local PNGs are
+            # admitted; external buffers and motion extensions remain blocked.
             with current.open("rb") as source:
                 _, _, _, size, _ = struct.unpack("<4sIIII", source.read(20))
                 document = json.loads(source.read(size))
-            if any(document.get(key) for key in ("extensionsRequired", "extensionsUsed")):
-                return False
-
-            def closed(value):
-                if isinstance(value, dict):
-                    return not any(key in {"uri", "extensions"} for key in value) and all(closed(item) for item in value.values())
-                if isinstance(value, list):
-                    return all(closed(item) for item in value)
-                return True
-
-            return closed(document)
+            return static_glb_dependencies(document, current, project)
         if current.suffix not in {".tres", ".tscn"}:
             return False
         sections = static_text_sections(current)
@@ -507,8 +678,18 @@ def inspect_static_resource(path: Path, project: Path) -> bool:
                 or not {"format"} <= set(sections[0][1]) <= {"format", "load_steps"}):
             return False
         visiting = visiting | {current}
-        externals, nodes = {}, {}
+        externals, external_paths, shapes, nodes, node_ids = {}, {}, set(), {}, set()
+        instances, overrides, editables, metadata = {}, {}, set(), {}
         for kind, values, properties in sections[1:]:
+            if kind == "editable":
+                target = values.get("path")
+                if (set(values) != {"path"} or properties or not isinstance(target, str)
+                        or target not in instances or instances[target].suffix != ".glb" or target in editables):
+                    return False
+                editables.add(target)
+                continue
+            if editables:
+                return False
             if kind == "ext_resource":
                 if nodes or properties or set(values) != {"type", "path", "id"}:
                     return False
@@ -522,14 +703,35 @@ def inspect_static_resource(path: Path, project: Path) -> bool:
                 if linked.suffix not in allowed.get(values["type"], set()) or not inspect(linked, visiting):
                     return False
                 externals[identifier] = values["type"]
+                external_paths[identifier] = linked
                 continue
-            if kind != "node" or not {"name"} <= set(values) <= {"name", "type", "parent", "instance"}:
+            if kind == "sub_resource":
+                # The authored stable collision scene uses positive box
+                # dimensions, with no scripts, animation or other resources.
+                if (nodes or set(values) != {"type", "id"} or values["type"] != "BoxShape3D"
+                        or set(properties) != {"size"} or not isinstance(values["id"], str)
+                        or not re.fullmatch(r"[A-Za-z0-9_]+", values["id"]) or values["id"] in shapes
+                        or any(size <= 0 for size in static_numbers(properties["size"], "Vector3", 3))):
+                    return False
+                shapes.add(values["id"])
+                continue
+            if kind != "node" or not {"name"} <= set(values) <= {"name", "type", "parent", "instance", "unique_id", "index"}:
                 return False
+            # Godot 4.6+ writes a numeric identity on node headers, including
+            # the actual 4.7.2 workplace ResourceSaver output. It identifies a
+            # node across moves/renames; it is not a property, callable or a
+            # resource dependency. Keep every existing graph/type restriction.
+            if "unique_id" in values:
+                node_id = values["unique_id"]
+                if type(node_id) is not int or not 0 < node_id <= 0x7FFFFFFF or node_id in node_ids:
+                    return False
+                node_ids.add(node_id)
             # Godot omits type on an instantiated PackedScene. Its entire
             # resource graph was inspected above; an ordinary node still
             # needs an explicit type from the closed static allowlist.
             name = values["name"]
-            node_type = values.get("type", "Node3D" if "instance" in values else None)
+            override = "index" in values
+            node_type = values.get("type", "Node3D" if "instance" in values or override else None)
             if (not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", name)
                     or node_type not in {"Node3D", "StaticBody3D", "CollisionShape3D", "Marker3D"}):
                 return False
@@ -546,10 +748,26 @@ def inspect_static_resource(path: Path, project: Path) -> bool:
                     return False
                 if node_type == "CollisionShape3D" and nodes[parent] != "StaticBody3D":
                     return False
+            if override:
+                # ResourceSaver writes the child index as a quoted decimal.
+                # Only an existing child of a proven flat static GLB may get
+                # a finite transform override; this cannot create a new node.
+                index = values["index"]
+                parent = values.get("parent")
+                if (not {"name", "parent", "index"} <= set(values) <= {"name", "parent", "index", "unique_id"}
+                        or not isinstance(index, str) or not re.fullmatch(r"0|[1-9][0-9]*", index)
+                        or len(index) > 10 or parent not in instances or instances[parent].suffix != ".glb"
+                        or not properties or not set(properties) <= {"transform", "position", "rotation", "rotation_degrees", "scale"}):
+                    return False
+                children = glb_layout(instances[parent])["children"]
+                if int(index) >= len(children) or children[int(index)] != name:
+                    return False
+                overrides[parent] = overrides.get(parent, 0) + 1
             if "instance" in values:
                 instance = re.fullmatch(r'ExtResource\("([A-Za-z0-9_]+)"\)', str(values["instance"]))
                 if node_type != "Node3D" or not instance or externals.get(instance[1]) != "PackedScene":
                     return False
+                instances[node_path] = external_paths[instance[1]]
             if node_type == "CollisionShape3D" and "shape" not in properties:
                 return False
             for key, value in properties.items():
@@ -561,13 +779,35 @@ def inspect_static_resource(path: Path, project: Path) -> bool:
                     if not re.fullmatch(r"[0-9]+", value) or not 0 <= int(value) <= 0xFFFFFFFF:
                         return False
                 elif key == "shape" and node_type == "CollisionShape3D":
-                    reference = re.fullmatch(r'ExtResource\("([A-Za-z0-9_]+)"\)', value)
-                    if not reference or externals.get(reference[1]) != "Shape3D":
+                    reference = re.fullmatch(r'(ExtResource|SubResource)\("([A-Za-z0-9_]+)"\)', value)
+                    if (not reference or reference[1] == "ExtResource" and externals.get(reference[2]) != "Shape3D"
+                            or reference[1] == "SubResource" and reference[2] not in shapes):
                         return False
+                elif key in {"metadata/source_sha256", "metadata/source_triangles", "metadata/layout_transform_count"} and node_path == ".":
+                    metadata[key.split("/", 1)[1]] = value
                 else:
                     return False
             nodes[node_path] = node_type
-        return bool(nodes) and sections[0][1].get("load_steps", len(externals) + 1) == len(externals) + 1
+        if not set(overrides) <= editables:
+            return False
+        if metadata:
+            if set(metadata) != {"source_sha256", "source_triangles", "layout_transform_count"} or len(instances) != 1:
+                return False
+            target, source = next(iter(instances.items()))
+            if source.suffix != ".glb" or target not in editables:
+                return False
+            source_hash = json.loads(metadata["source_sha256"])
+            if not isinstance(source_hash, str) or not HASH_RE.fullmatch(source_hash) or source_hash != digest(source):
+                return False
+            if any(not re.fullmatch(r"0|[1-9][0-9]*", metadata[key]) or len(metadata[key]) > 10
+                   for key in ("source_triangles", "layout_transform_count")):
+                return False
+            if (int(metadata["source_triangles"]) != glb_layout(source)["triangles"]
+                    or int(metadata["source_triangles"]) <= 0
+                    or int(metadata["layout_transform_count"]) != sum(overrides.values())):
+                return False
+        resource_count = len(externals) + len(shapes) + 1
+        return bool(nodes) and sections[0][1].get("load_steps", resource_count) == resource_count
 
     try:
         return inspect(path.absolute(), set())
