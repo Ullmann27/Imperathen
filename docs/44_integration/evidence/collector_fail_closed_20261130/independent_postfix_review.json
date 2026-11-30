@@ -1,0 +1,27 @@
+{
+  "commit_under_review": "6519795711368085deba1b745058bb76e80572c2",
+  "collector_sha256": "339d435327fbc4ee32b6930294ed1b2da6a46eb62cca26f62ffa23531df344af",
+  "gate_sha256": "dbc8bf3dfe96f665ad7f799f94c0dedb703909ad5a37a240bb6a6262549127e5",
+  "controls": [
+    {
+      "control": "visual collection blocked before source/API/download/output",
+      "blocked": true,
+      "reason": "TECHNICAL BLOCKER: complete original framebuffer, renderer and visual-check evidence is not yet validated; this full-release collector cannot emit proof"
+    },
+    {
+      "control": "matching actual binder input fingerprints remain accepted by pair",
+      "accepted": true
+    },
+    {
+      "control": "two different internally valid binder fingerprints are rejected by pair",
+      "blocked": true,
+      "reason": "GitHub and GitLab tested different materialized IMPERATHEN production/motion inputs"
+    },
+    {
+      "control": "missing materialized producer binding is rejected",
+      "blocked": true
+    }
+  ],
+  "scope": "Synthetic fail-closed and binder/pair tests only; no engine, APK, signature, provider acceptance or external network execution",
+  "repository_sources_changed": false
+}

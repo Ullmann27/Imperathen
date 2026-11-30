@@ -4,6 +4,7 @@ on:
     branches: ["feature/chatgpt-apk-retention-*", "integration/**"]
     paths:
       - "tools/apk_retention.py"
+      - "tools/ci/apk_retention.py"
       - "tools/publish_village_download.py"
       - "tools/require_dual_platform_release.py"
       - "tools/verify_dual_platform_provenance.py"
@@ -15,6 +16,7 @@ on:
   pull_request:
     paths:
       - "tools/apk_retention.py"
+      - "tools/ci/apk_retention.py"
       - "tools/publish_village_download.py"
       - "tools/require_dual_platform_release.py"
       - "tools/verify_dual_platform_provenance.py"

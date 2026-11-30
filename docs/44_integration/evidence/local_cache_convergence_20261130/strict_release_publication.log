@@ -1,0 +1,18 @@
+test_changed_bound_report_is_not_silently_replaced (apk_retention_publication_test.AcceptanceBindingTest.test_changed_bound_report_is_not_silently_replaced) ... ok
+test_exact_acceptance_reports_and_marker_are_hash_bound (apk_retention_publication_test.AcceptanceBindingTest.test_exact_acceptance_reports_and_marker_are_hash_bound) ... ok
+test_failed_or_unverified_acceptance_cannot_create_marker (apk_retention_publication_test.AcceptanceBindingTest.test_failed_or_unverified_acceptance_cannot_create_marker) ... ok
+test_fresh_verification_timestamp_does_not_break_retry (apk_retention_publication_test.AcceptanceBindingTest.test_fresh_verification_timestamp_does_not_break_retry) ... ok
+test_symlink_input_is_rejected_before_checksum_read (apk_retention_publication_test.AcceptanceBindingTest.test_symlink_input_is_rejected_before_checksum_read) ... ok
+test_wrong_source_or_signer_is_rejected (apk_retention_publication_test.AcceptanceBindingTest.test_wrong_source_or_signer_is_rejected) ... ok
+test_bad_marker_stops_before_release_lookup_or_upload (apk_retention_publication_test.PublicationOrderTest.test_bad_marker_stops_before_release_lookup_or_upload) ... ok
+test_concurrently_retired_version_cannot_be_reported_as_a_download (apk_retention_publication_test.PublicationOrderTest.test_concurrently_retired_version_cannot_be_reported_as_a_download) ... ok
+test_confirmation_receipt_is_preserved_on_retry (apk_retention_publication_test.PublicationOrderTest.test_confirmation_receipt_is_preserved_on_retry) ... ok
+test_failed_remote_readback_cannot_return_publication_success (apk_retention_publication_test.PublicationOrderTest.test_failed_remote_readback_cannot_return_publication_success) ... ok
+test_provider_gate_failure_precedes_all_retention_or_network_operations (apk_retention_publication_test.PublicationOrderTest.test_provider_gate_failure_precedes_all_retention_or_network_operations) ... ok
+test_retention_runs_only_after_release_is_published_and_read_back (apk_retention_publication_test.PublicationOrderTest.test_retention_runs_only_after_release_is_published_and_read_back) ... ok
+test_retired_release_is_never_resurrected_by_missing_apk_upload (apk_retention_publication_test.PublicationOrderTest.test_retired_release_is_never_resurrected_by_missing_apk_upload) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.021s
+
+OK
