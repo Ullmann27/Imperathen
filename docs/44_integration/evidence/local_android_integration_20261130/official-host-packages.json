@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "purpose": "unprivileged isolated IMPERATHEN host tools",
+  "created_utc": "2026-11-30T09:37:15.424243+00:00",
+  "repositories": [
+    {
+      "repository": "main",
+      "url": "https://deb.debian.org/debian/dists/trixie/",
+      "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+      "signer_output": "04B54C3CDCA79751B16BC6B5225629DF75B188BD\n41587F7DB8C774BCCF131416762F67A0B2C39DE4\nB8B80B5B623EAB6AD8775C45B7C5D7D6350947F8",
+      "keyring_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+      "package_index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+      "package_index_bytes": 9679304,
+      "headers": {
+        "Origin": "Debian",
+        "Suite": "stable",
+        "Codename": "trixie",
+        "Date": "Sat, 21 Nov 2026 09:15:44 UTC",
+        "Valid-Until": null
+      }
+    },
+    {
+      "repository": "security",
+      "url": "https://security.debian.org/debian-security/dists/trixie-security/",
+      "inrelease_sha256": "43d21e3c0169929450a1047aeb6c35bb61abff8e00e73a673fae3ab110626bc0",
+      "signer_output": "05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0\n5E04A1E3223A19A20706E20F9904613D4CCE68C6",
+      "keyring_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+      "package_index_sha256": "8f87f34901b73138450735bd6e6b15ce5c9f8f1835343548e72985ad211e750e",
+      "package_index_bytes": 311108,
+      "headers": {
+        "Origin": "Debian",
+        "Suite": "stable-security",
+        "Codename": "trixie-security",
+        "Date": "Mon, 30 Nov 2026 09:13:06 UTC",
+        "Valid-Until": "Mon, 07 Dec 2026 09:13:06 UTC"
+      }
+    }
+  ],
+  "packages": [
+    {
+      "package": "mesa-utils",
+      "version": "9.0.0-2+b2",
+      "architecture": "amd64",
+      "bytes": 953328,
+      "sha256": "c2566e84a65e630745a4341518ba40e03d903157a0a54bfcaf563954df1c125d",
+      "filename": "pool/main/m/mesa-demos/mesa-utils_9.0.0-2+b2_amd64.deb",
+      "depends": "mesa-utils-bin",
+      "repository": "main",
+      "url": "https://deb.debian.org/debian/pool/main/m/mesa-demos/mesa-utils_9.0.0-2+b2_amd64.deb"
+    },
+    {
+      "package": "mesa-utils-bin",
+      "version": "9.0.0-2+b2",
+      "architecture": "amd64",
+      "bytes": 158032,
+      "sha256": "26ab6bf7ff781cb903a6b1b3518a1926a799024289853cc3693ee0dd922e1e13",
+      "filename": "pool/main/m/mesa-demos/mesa-utils-bin_9.0.0-2+b2_amd64.deb",
+      "depends": "libc6 (>= 2.38), libdecor-0-0 (>= 0.1.0), libegl1, libgl1, libgles2, libvulkan1 (>= 1.2.131.2), libwayland-client0 (>= 1.20.0), libwayland-egl1 (>= 1.15.0), libx11-6, libxcb1, libxkbcommon-x11-0 (>= 0.5.0), libxkbcommon0 (>= 0.5.0)",
+      "repository": "main",
+      "url": "https://deb.debian.org/debian/pool/main/m/mesa-demos/mesa-utils-bin_9.0.0-2+b2_amd64.deb"
+    },
+    {
+      "package": "xserver-common",
+      "version": "2:21.1.16-1.3+deb13u4",
+      "architecture": "all",
+      "bytes": 2410256,
+      "sha256": "94bc0dcceeefabd4f706af19b3424de7f827758d0ebad5c18c52e73365d7f3ab",
+      "filename": "pool/main/x/xorg-server/xserver-common_21.1.16-1.3+deb13u4_all.deb",
+      "depends": "x11-common, xkb-data, x11-xkb-utils",
+      "repository": "main",
+      "url": "https://deb.debian.org/debian/pool/main/x/xorg-server/xserver-common_21.1.16-1.3+deb13u4_all.deb"
+    },
+    {
+      "package": "xvfb",
+      "version": "2:21.1.16-1.3+deb13u4",
+      "architecture": "amd64",
+      "bytes": 3198660,
+      "sha256": "893d87bf159b6de077a929fc796a73c39f837d45310b2076e3eeebebb80552b6",
+      "filename": "pool/main/x/xorg-server/xvfb_21.1.16-1.3+deb13u4_amd64.deb",
+      "depends": "xserver-common (>= 2:21.1.16-1.3+deb13u4), libaudit1 (>= 1:2.2.1), libc6 (>= 2.38), libgl1, libnettle8t64, libpixman-1-0 (>= 0.30.0), libselinux1 (>= 3.1~), libsystemd0, libunwind8, libxau6 (>= 1:1.0.11), libxdmcp6, libxfont2 (>= 1:2.0.1)",
+      "repository": "main",
+      "url": "https://deb.debian.org/debian/pool/main/x/xorg-server/xvfb_21.1.16-1.3+deb13u4_amd64.deb"
+    }
+  ],
+  "installation_prefix": "/home/agent/imperathen-host-tools-20261130",
+  "system_configuration_changed": false
+}

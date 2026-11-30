@@ -1,0 +1,8 @@
+{
+  "status": "isolated candidate, native run pending",
+  "change": "Translate each freshly authored knee pole by the same actual pelvis offset supplied to BodyPoseModifier and both native leg roots.",
+  "source_sha256": "40036ff097d324df86b04d1e65bf216f607e9731ec526cbfb10f375a9dbc8ae2",
+  "baseline_commit": "c96996216f69ab6d4bca9b59abad6850784c48fe",
+  "limits_changed": false,
+  "files": []
+}

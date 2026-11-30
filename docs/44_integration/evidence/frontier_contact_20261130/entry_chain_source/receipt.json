@@ -1,0 +1,7 @@
+{
+  "status": "read-only diagnostic extension, native pending",
+  "source_sha256": "70b81152e95469cb9eac019cdfb569213e4bb5f21ab6fe22889aa0a7962c7c4a",
+  "foot_sha256": "71da73e62c95abc30e82b3d95405bb85a1d2e0c1f76c7f68ca55ea82351b64ca",
+  "limits_changed": false,
+  "files": []
+}

@@ -1,0 +1,63 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "shared_fixture": "/tmp/imperathen-core-fixture",
+  "results": [
+    {
+      "variant": "original",
+      "exit_code": 1,
+      "core_sha256": "eea4b58138f72c29c879039848ab803454df83cb1634b146f388e54481e3efaa",
+      "test_sha256": "81f0fb31027d83387a605c2ebc172f830f8011688f13e9cf8c3bdebdc2e49964",
+      "engine_errors": [],
+      "observations": [
+        "CHARACTER_PHASE1_STAIR max_y=0.18447604775429 final=(0.0, -0.001619, 0.290316) max_speed=1.46549808979034",
+        "CHARACTER_PHASE1_STAIR_ROOT max_step_m=0.18519826233387 samples=240",
+        "CHARACTER_PHASE1_FAIL Actual three-dimensional stair movement obeys the existing 12-cm root-step bound",
+        "CHARACTER_PHASE1_FAIL Removed landing: body reaches a real intermediate stair height before intervention",
+        "CHARACTER_PHASE1_FAIL New headroom obstruction: body reaches a real intermediate stair height before intervention",
+        "CHARACTER_PHASE1_RESULT checks=181 failures=3"
+      ]
+    },
+    {
+      "variant": "candidate",
+      "exit_code": 0,
+      "core_sha256": "45292630f1480931fc504580a017e297a4dea1532d649499be7c13be249d7516",
+      "test_sha256": "81f0fb31027d83387a605c2ebc172f830f8011688f13e9cf8c3bdebdc2e49964",
+      "engine_errors": [],
+      "observations": [
+        "CHARACTER_PHASE1_STAIR max_y=0.18447604775429 final=(0.0, -0.002998, 0.290654) max_speed=1.465616106987",
+        "CHARACTER_PHASE1_STAIR_ROOT max_step_m=0.0386096611619 samples=240",
+        "CHARACTER_PHASE1_STAIR_REVALIDATION case=Removed landing at_change=(22.0, 0.024844, 3.278234) max_y=0.02484427019954 max_step_m=0.03377899900079",
+        "CHARACTER_PHASE1_STAIR_REVALIDATION case=New headroom obstruction at_change=(28.0, 0.024839, 3.278234) max_y=0.02483853697777 max_step_m=0.02442382834852",
+        "CHARACTER_PHASE1_RESULT checks=187 failures=0"
+      ]
+    }
+  ],
+  "shared_sources": {
+    "prototype/scripts/character_core/locomotion_graph.gd": {
+      "sha256": "720e529b4f2e361aab3ee6f6c0aed08d2764efe0ee0d137d7767c7ae5d24e7e5",
+      "bytes": 13689
+    },
+    "prototype/scripts/character_core/foot_placement.gd": {
+      "sha256": "66cff93712fc591c9aba0fdc8742f111e1a43ac3790aa8e5ada4f633ced878de",
+      "bytes": 16750
+    },
+    "prototype/scripts/character_core/foot_alignment_modifier.gd": {
+      "sha256": "b4a06a02f496cbaaeb5bf95012a936d22bcbea2b84dd23f59aab1c6df3460547",
+      "bytes": 1251
+    },
+    "prototype/scenes/character_core/imperathen_character.tscn": {
+      "sha256": "5baa854dade80376514aae9b6b89ccc16c017f4ddebecf0efe590ecd99b21675",
+      "bytes": 2340
+    },
+    "prototype/assets/characters/frontier_legionary_0.glb": {
+      "sha256": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+      "bytes": 3884464
+    },
+    "prototype/assets/characters/frontier_legionary_0.glb.import": {
+      "sha256": "1625db8898e0936949e96c40edcb13aace7ef538c27766c41400d2d8186685a5",
+      "bytes": 1262
+    }
+  },
+  "gate_root_step_m": 0.12,
+  "scope": "Local native Phase1 regression with original model, actual slope/stair/wall and dynamic landing/headroom controls; no full product or platform acceptance"
+}

@@ -171,6 +171,7 @@ class BuildPromotionSigningTest(unittest.TestCase):
                                   motion_evidence=directory / "motion-evidence")
         toolchain = {"project": str(project), "sdk_root": str(directory / "sdk"), "validator": "validator.py",
                      "godot": "godot", "godot_version": "test-fixture", "abi": "arm64-v8a",
+                     "version_code": 42, "version_name": "signing-fixture",
                      "package": "at.heinz.imperathen", "expected_signer_sha256": expected}
 
         toolchain["source_sha256"] = BUILDER.source_fingerprint(project)
@@ -183,7 +184,8 @@ class BuildPromotionSigningTest(unittest.TestCase):
             elif command[1] == "validator.py":
                 apk = Path(command[command.index("--apk") + 1])
                 report = Path(command[command.index("--report") + 1])
-                report.write_text(json.dumps({"overall_status": "pass", "apk": {"sha256": BUILDER.file_sha256(apk)}}))
+                report.write_text(json.dumps({"overall_status": "pass", "apk": {"sha256": BUILDER.file_sha256(apk)},
+                                             "manifest": {"version_code": "42", "version_name": "signing-fixture"}}))
             return ""
 
         with mock.patch.object(BUILDER, "REPOSITORY", directory), \

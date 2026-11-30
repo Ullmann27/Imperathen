@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "repository": "Ullmann27/Imperathen",
+  "metadata_url": "https://dl.google.com/android/repository/repository2-1.xml",
+  "observed_date": "2026-11-30",
+  "packages": [
+    {
+      "package": "platforms;android-35", "revision": "2", "archive_root": "android-35", "install_path": "platforms/android-35",
+      "url": "https://dl.google.com/android/repository/platform-35_r02.zip", "bytes": 64273788,
+      "sha1": "0bb560a90a7a2cbd0dd8348224d518b638fe7949",
+      "sha256": "0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0"
+    },
+    {
+      "package": "build-tools;35.0.1", "revision": "35.0.1", "archive_root": "android-15", "install_path": "build-tools/35.0.1",
+      "url": "https://dl.google.com/android/repository/build-tools_r35.0.1_linux.zip", "bytes": 61959297,
+      "sha1": "e009a9b188cfeb1d2b4c318ab5cb4f1ddc368861",
+      "sha256": "5993499f3229a021b89f87088c57242aeefaa62316bf3d69da7de40bfd5350f1"
+    },
+    {
+      "package": "platform-tools", "revision": "37.0.3", "archive_root": "platform-tools", "install_path": "platform-tools",
+      "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip", "bytes": 9571024,
+      "sha1": "e1579b288a7ae4e9bc28dedec6a154d78b3c04ed",
+      "sha256": "214548146cadb2ca3508143d8a1d4be4c59de5bb837253e3ede89ed74cf450d1"
+    }
+  ]
+}

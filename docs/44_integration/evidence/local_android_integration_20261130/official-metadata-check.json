@@ -1,0 +1,45 @@
+[
+  {
+    "kind": "android_metadata",
+    "url": "https://dl.google.com/android/repository/repository2-1.xml",
+    "http_status": 200,
+    "bytes": 385664,
+    "sha256": "e0e21658f189fbf221f703cbca947a5c91d661061c993f2cc435bacdf1002e3c",
+    "packages": [
+      {
+        "package": "platforms;android-35",
+        "official_size_sha1_matches": true,
+        "bytes": 64273788
+      },
+      {
+        "package": "build-tools;35.0.1",
+        "official_size_sha1_matches": true,
+        "bytes": 61959297
+      },
+      {
+        "package": "platform-tools",
+        "official_size_sha1_matches": true,
+        "bytes": 9571024
+      }
+    ]
+  },
+  {
+    "kind": "jdk_checksum",
+    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz.sha256.txt",
+    "http_status": 200,
+    "bytes": 118,
+    "sha256": "fed8a0e7eaec2c7daa5d2984d3dacd0e3ae1264e44e063a5bf0c7597186f9036",
+    "pin_matches": true
+  },
+  {
+    "kind": "godot_checksums",
+    "url": "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/SHA512-SUMS.txt",
+    "http_status": 200,
+    "bytes": 5682,
+    "sha256": "b8bdff6704f833e7a021df16ec08e1478edd5a285c1f894929b91a7f74a5c7c0",
+    "pins_match": {
+      "godot_engine": true,
+      "godot_templates": true
+    }
+  }
+]

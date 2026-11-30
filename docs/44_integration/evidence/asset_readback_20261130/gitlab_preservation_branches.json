@@ -1,0 +1,79 @@
+[
+  {
+    "source_branch": "asset-payload/nullstand-voices-20261130",
+    "source_commit": "2957b2203c808814bc9ef20be7f3343e66b1db06",
+    "archive_branch": "archive/pre-convergence-20261130/asset-payload/nullstand-voices-20261130",
+    "result": "returned",
+    "returned_name": "archive/pre-convergence-20261130/asset-payload/nullstand-voices-20261130",
+    "returned_sha": "2957b2203c808814bc9ef20be7f3343e66b1db06",
+    "web_url": "https://gitlab.com/Ullmann27/Imperathen/-/tree/archive/pre-convergence-20261130/asset-payload/nullstand-voices-20261130",
+    "readback_sha": "2957b2203c808814bc9ef20be7f3343e66b1db06",
+    "verified": true
+  },
+  {
+    "source_branch": "integration/nullstand-complete-20261130",
+    "source_commit": "6cb237a996b33658c3c6b275ad8e1ae68008d006",
+    "archive_branch": "archive/pre-convergence-20261130/integration/nullstand-complete-20261130",
+    "result": "returned",
+    "returned_name": "archive/pre-convergence-20261130/integration/nullstand-complete-20261130",
+    "returned_sha": "6cb237a996b33658c3c6b275ad8e1ae68008d006",
+    "web_url": "https://gitlab.com/Ullmann27/Imperathen/-/tree/archive/pre-convergence-20261130/integration/nullstand-complete-20261130",
+    "readback_sha": "6cb237a996b33658c3c6b275ad8e1ae68008d006",
+    "verified": true
+  },
+  {
+    "source_branch": "integration/nullstand-gitlab-20261130",
+    "source_commit": "ebe37c31369ec8e46c90e5f508237254f99cfa5b",
+    "archive_branch": "archive/pre-convergence-20261130/integration/nullstand-gitlab-20261130",
+    "result": "returned",
+    "returned_name": "archive/pre-convergence-20261130/integration/nullstand-gitlab-20261130",
+    "returned_sha": "ebe37c31369ec8e46c90e5f508237254f99cfa5b",
+    "web_url": "https://gitlab.com/Ullmann27/Imperathen/-/tree/archive/pre-convergence-20261130/integration/nullstand-gitlab-20261130",
+    "readback_sha": "ebe37c31369ec8e46c90e5f508237254f99cfa5b",
+    "verified": true
+  },
+  {
+    "source_branch": "ops/gitlab-transfer-20261130",
+    "source_commit": "faa8b0584503585392c8f30ed4bbd8fad3d6f44d",
+    "archive_branch": "archive/pre-convergence-20261130/ops/gitlab-transfer-20261130",
+    "result": "returned",
+    "returned_name": "archive/pre-convergence-20261130/ops/gitlab-transfer-20261130",
+    "returned_sha": "faa8b0584503585392c8f30ed4bbd8fad3d6f44d",
+    "web_url": "https://gitlab.com/Ullmann27/Imperathen/-/tree/archive/pre-convergence-20261130/ops/gitlab-transfer-20261130",
+    "readback_sha": "faa8b0584503585392c8f30ed4bbd8fad3d6f44d",
+    "verified": true
+  },
+  {
+    "source_branch": "ops/gitlab-sync-20261128",
+    "source_commit": "86ad95b7c6507c977d6d88ddc8d5f73ec455f979",
+    "archive_branch": "archive/pre-convergence-20261130/ops/gitlab-sync-20261128",
+    "result": "returned",
+    "returned_name": "archive/pre-convergence-20261130/ops/gitlab-sync-20261128",
+    "returned_sha": "86ad95b7c6507c977d6d88ddc8d5f73ec455f979",
+    "web_url": "https://gitlab.com/Ullmann27/Imperathen/-/tree/archive/pre-convergence-20261130/ops/gitlab-sync-20261128",
+    "verified": true,
+    "readback_sha": "86ad95b7c6507c977d6d88ddc8d5f73ec455f979"
+  },
+  {
+    "source_branch": "candidate/aeterna-i02-basket-20261128",
+    "source_commit": "fb30624dd7a90cb0d3cd5724daa6fd68b01f02e8",
+    "archive_branch": "archive/pre-convergence-20261130/candidate/aeterna-i02-basket-20261128",
+    "result": "returned",
+    "returned_name": "archive/pre-convergence-20261130/candidate/aeterna-i02-basket-20261128",
+    "returned_sha": "fb30624dd7a90cb0d3cd5724daa6fd68b01f02e8",
+    "web_url": "https://gitlab.com/Ullmann27/Imperathen/-/tree/archive/pre-convergence-20261130/candidate/aeterna-i02-basket-20261128",
+    "verified": true,
+    "readback_sha": "fb30624dd7a90cb0d3cd5724daa6fd68b01f02e8"
+  },
+  {
+    "source_branch": "feat/kimi-3d-special-operations-20261127",
+    "source_commit": "23cddd2a6108304d2a677ccb399dabbf74e31b06",
+    "archive_branch": "archive/pre-convergence-20261130/feat/kimi-3d-special-operations-20261127",
+    "result": "returned",
+    "returned_name": "archive/pre-convergence-20261130/feat/kimi-3d-special-operations-20261127",
+    "returned_sha": "23cddd2a6108304d2a677ccb399dabbf74e31b06",
+    "web_url": "https://gitlab.com/Ullmann27/Imperathen/-/tree/archive/pre-convergence-20261130/feat/kimi-3d-special-operations-20261127",
+    "verified": true,
+    "readback_sha": "23cddd2a6108304d2a677ccb399dabbf74e31b06"
+  }
+]

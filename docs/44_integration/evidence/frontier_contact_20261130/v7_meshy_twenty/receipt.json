@@ -1,0 +1,69 @@
+{
+  "scope": "External execution receipt for an unchanged native test that emits its assertions to stdout",
+  "checks": 1821,
+  "failures": [],
+  "passed": true,
+  "sources": {
+    "scenes/character_core/equipment_character.tscn": "3e6f58a33c481c10b6c8bcf319379fbdf931effb79994a9429cc8d02c3453836",
+    "scenes/character_core/imperathen_character.tscn": "46b01797eabb6080def61f980c79813aa052e9f60f88ea05bef76ef4a97ac062",
+    "scripts/character_core/armor_piece_resource.gd": "60b7f9b217fd058b5f8a89ad2a59a4d92d62caef46a8c948146a7da0b9b48aef",
+    "scripts/character_core/body_pose_modifier.gd": "c6d669ffbac952423475999b969ad3172ceeceee53f432428b0c976a442f4e38",
+    "scripts/character_core/character_core.gd": "a9ac1cef528ba64b596761a0f9b618354a4b3271feb59dbc07d95ad367cca40d",
+    "scripts/character_core/equipment_component.gd": "e19878988c234ceaa773d73a09a11269431548295f2b8731ac14383d38e995c9",
+    "scripts/character_core/foot_alignment_modifier.gd": "b4a06a02f496cbaaeb5bf95012a936d22bcbea2b84dd23f59aab1c6df3460547",
+    "scripts/character_core/foot_placement.gd": "501ccebfba9c48b151f71b2b9dd5424983093ebf78132b4e177a0883d744b433",
+    "scripts/character_core/locomotion_graph.gd": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca",
+    "scripts/character_core/meshy_core_adapter.gd": "8614cff48c92fbd17cebc8a12300f6a190a9e80d76410e3f194b472f0195e05b"
+  },
+  "product_accepted": false,
+  "native_exit_code": 0,
+  "native_error_count": 0,
+  "native_error_lines": [],
+  "native_clean": true,
+  "execution_status": "passed_native_execution",
+  "full_source_count": 355,
+  "full_source_map_sha256": "a4a339871fbf244a3747f314821de6f60b971fce7e2c9d620d775e82d0cae655",
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v7_meshy_twenty.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 45837,
+      "raw_sha256": "bd5e514d5c81514b0bc0f91f10d06d7ae0b6f6bfefd8fb68357de4cc100d6ec3",
+      "bytes": 17484,
+      "sha256": "67b70ba81c636beba9d06788f26f8dec96e2896f9f631b152f389f8a739aac0e",
+      "git_blob_sha": "695a5def94216b2c4abdfac89a1e530096a192de",
+      "base64_length": 23312
+    },
+    {
+      "name": "v7_meshy_twenty.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 163374,
+      "raw_sha256": "a058bd00822a74ab2ae2b4bfaba4274850601271216db721af1224a0ec6e8f5b",
+      "bytes": 1722,
+      "sha256": "4cb5e25545e7266dda96072e5df68ecd1019849c567b8118292bf8f649e69c7a",
+      "git_blob_sha": "9b2602a1356cc19d7fb0a90deacc8444934352fe",
+      "base64_length": 2296
+    },
+    {
+      "name": "v7_meshy_twenty.execution.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 91714,
+      "raw_sha256": "d369b3d260423fb9a579e8cdbf30eaac1e3e9ac6a7cc3a48f367a448a5bff058",
+      "bytes": 34693,
+      "sha256": "a0ce4abdff733aaf8ca14f33254b4fe9b617009179696c061c1f08cab6732546",
+      "git_blob_sha": "564e38a28316bc3fce500eb562055da765512978",
+      "base64_length": 46260
+    },
+    {
+      "name": "v7_meshy_twenty.execution.start.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 45787,
+      "raw_sha256": "e2353f27594791c89e17bfbdce27025d6c5fd2afc5b401878a33f94c58bc7351",
+      "bytes": 17411,
+      "sha256": "35055b8612ed2af8f3c53332de67c7fadbd3214b2946e12313b6fc63baa930b2",
+      "git_blob_sha": "a0de27ac93adf9c8eef4b62868ccd9b2e304eb4d",
+      "base64_length": 23216
+    }
+  ]
+}
