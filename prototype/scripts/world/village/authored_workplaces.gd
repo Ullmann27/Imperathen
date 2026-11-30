@@ -151,7 +151,7 @@ func _prepare_bellows(instance: Node3D, scene_path: String = BELLOWS_SCENE) -> b
 	var source_root: Node3D = imported if String(imported.name) == BELLOWS_ROOT else imported.find_child(BELLOWS_ROOT, true, false) as Node3D
 	var players: Array[Node] = imported.find_children("*", "AnimationPlayer", true, false)
 	var player: AnimationPlayer = players[0] as AnimationPlayer if players.size() == 1 else null
-	if source_root == null or not _bellows_geometry_matches(original, source_root) or not _bellows_animation_matches(player, source_root) or not imported.find_children("*", "CollisionObject3D", true, false).is_empty():
+	if source_root == null or imported is CollisionObject3D or not _bellows_geometry_matches(original, source_root) or not _bellows_animation_matches(player, source_root) or not imported.find_children("*", "CollisionObject3D", true, false).is_empty():
 		build_errors.append("R4 original bellows geometry, grips, animation or collision contract differs")
 		imported.free()
 		return false
