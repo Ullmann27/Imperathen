@@ -233,6 +233,11 @@ def derived_texture_inputs(project: Path, tracked: set[str]) -> dict[Path, bytes
         start = 28 + size
         if bin_kind != 0x004E4942 or start + bin_size > len(data):
             continue
+        # Godot assigns duplicate image names successive unique suffixes:
+        # OriginalMeshyMap, OriginalMeshyMap_1, OriginalMeshyMap_2, etc.
+        # Reserve names even if the image is not extracted or is tracked, so
+        # subsequent images cannot be compared against the wrong bufferView.
+        used_image_names = set()
         for index, image in enumerate(document.get("images", [])):
             if not isinstance(image, dict) or type(image.get("bufferView")) is not int:
                 continue
@@ -245,6 +250,12 @@ def derived_texture_inputs(project: Path, tracked: set[str]) -> dict[Path, bytes
             name = image.get("name", "Image_" + str(index))
             if not extension or not isinstance(name, str) or not safe_relative(name) or "/" in name:
                 continue
+            base_name = name
+            suffix = 1
+            while name in used_image_names:
+                name = base_name + "_" + str(suffix)
+                suffix += 1
+            used_image_names.add(name)
             texture = source.with_name(source.stem + "_" + name + extension)
             if texture.relative_to(project).as_posix() in tracked or not texture.is_file():
                 continue
@@ -400,6 +411,170 @@ def inspect_static_glb(path: Path) -> bool:
     return isinstance(doc, dict) and not doc.get("animations") and not doc.get("skins")
 
 
+def static_text_sections(path: Path) -> list[tuple[str, dict, dict[str, str]]]:
+    """Parse only the small textual grammar emitted for static buildings."""
+    if path.stat().st_size > 16 * 1024 * 1024:
+        raise ValueError("Static text resource exceeds the bounded parser size")
+    sections = []
+    attribute = re.compile(r'\s+([a-z_]+)=("(?:[^"\\]|\\.)*"|-?[0-9]+|ExtResource\("[A-Za-z0-9_]+"\))')
+    for source in path.read_text(encoding="utf-8").splitlines():
+        line = source.strip()
+        if not line:
+            continue
+        header = re.fullmatch(r'\[([a-z_]+)([^\r\n]*)\]', line)
+        if header:
+            attrs, remainder, offset = {}, header[2], 0
+            for match in attribute.finditer(remainder):
+                if match.start() != offset or match[1] in attrs:
+                    raise ValueError("Invalid or duplicate static resource attribute")
+                value = match[2]
+                attrs[match[1]] = json.loads(value) if value.startswith('"') else (int(value) if re.fullmatch(r'-?[0-9]+', value) else value)
+                offset = match.end()
+            if offset != len(remainder):
+                raise ValueError("Unknown static resource attribute syntax")
+            sections.append((header[1], attrs, {}))
+            continue
+        prop = re.fullmatch(r'([a-z_]+)\s*=\s*(.+)', line)
+        if not sections or not prop or prop[1] in sections[-1][2]:
+            raise ValueError("Invalid or duplicate static resource property")
+        sections[-1][2][prop[1]] = prop[2]
+    return sections
+
+
+def static_numbers(value: str, constructor: str, count: int | None = None) -> list[float]:
+    match = re.fullmatch(re.escape(constructor) + r'\((.*)\)', value)
+    if not match:
+        raise ValueError("Invalid static numeric constructor")
+    components = [part.strip() for part in match[1].split(',')]
+    number = r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?'
+    if any(not re.fullmatch(number, part) for part in components):
+        raise ValueError("Invalid static numeric value")
+    values = [float(part) for part in components]
+    if any(not math.isfinite(item) for item in values) or (count is not None and len(values) != count):
+        raise ValueError("Static numeric data must be finite and complete")
+    return values
+
+
+def inspect_static_resource(path: Path, project: Path) -> bool:
+    """Prove a GLB or a script-free static scene/collision graph; never infer motion from a suffix."""
+    project = project.resolve()
+
+    def inspect(current: Path, visiting: set[Path]) -> bool:
+        try:
+            relative = current.absolute().relative_to(project).as_posix()
+        except ValueError:
+            return False
+        if not safe_relative(relative) or not regular_file(project, current):
+            return False
+        current = current.resolve()
+        if current in visiting or len(visiting) >= 16:
+            return False
+        if current.suffix == ".glb":
+            if not inspect_static_glb(current):
+                return False
+            # Keep the existing clip/skin inspection above. A recursively
+            # closed static graph must also own every imported dependency;
+            # no external buffers/images or unreviewed import extensions.
+            with current.open("rb") as source:
+                _, _, _, size, _ = struct.unpack("<4sIIII", source.read(20))
+                document = json.loads(source.read(size))
+            if any(document.get(key) for key in ("extensionsRequired", "extensionsUsed")):
+                return False
+
+            def closed(value):
+                if isinstance(value, dict):
+                    return not any(key in {"uri", "extensions"} for key in value) and all(closed(item) for item in value.values())
+                if isinstance(value, list):
+                    return all(closed(item) for item in value)
+                return True
+
+            return closed(document)
+        if current.suffix not in {".tres", ".tscn"}:
+            return False
+        sections = static_text_sections(current)
+        if current.suffix == ".tres":
+            if (len(sections) != 2 or sections[0] != ("gd_resource", {"type": "ConcavePolygonShape3D", "format": 3}, {})
+                    or sections[1][0:2] != ("resource", {})
+                    or not {"data"} <= set(sections[1][2]) <= {"data", "backface_collision"}):
+                return False
+            properties = sections[1][2]
+            if properties.get("backface_collision", "false") not in {"true", "false"}:
+                return False
+            points = static_numbers(properties["data"], "PackedVector3Array")
+            return len(points) >= 9 and len(points) % 9 == 0
+        if (not sections or sections[0][0] != "gd_scene" or sections[0][2]
+                or sections[0][1].get("format") != 3
+                or not {"format"} <= set(sections[0][1]) <= {"format", "load_steps"}):
+            return False
+        visiting = visiting | {current}
+        externals, nodes = {}, {}
+        for kind, values, properties in sections[1:]:
+            if kind == "ext_resource":
+                if nodes or properties or set(values) != {"type", "path", "id"}:
+                    return False
+                identifier, target = values["id"], values["path"]
+                if (not isinstance(identifier, str) or not re.fullmatch(r"[A-Za-z0-9_]+", identifier)
+                        or identifier in externals or not isinstance(target, str) or not target.startswith("res://")
+                        or not safe_relative(target[6:])):
+                    return False
+                linked = project / target[6:]
+                allowed = {"PackedScene": {".glb", ".tscn"}, "Shape3D": {".tres"}}
+                if linked.suffix not in allowed.get(values["type"], set()) or not inspect(linked, visiting):
+                    return False
+                externals[identifier] = values["type"]
+                continue
+            if kind != "node" or not {"name"} <= set(values) <= {"name", "type", "parent", "instance"}:
+                return False
+            # Godot omits type on an instantiated PackedScene. Its entire
+            # resource graph was inspected above; an ordinary node still
+            # needs an explicit type from the closed static allowlist.
+            name = values["name"]
+            node_type = values.get("type", "Node3D" if "instance" in values else None)
+            if (not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", name)
+                    or node_type not in {"Node3D", "StaticBody3D", "CollisionShape3D", "Marker3D"}):
+                return False
+            if not nodes:
+                if "parent" in values or "instance" in values or node_type not in {"Node3D", "StaticBody3D"}:
+                    return False
+                node_path = "."
+            else:
+                parent = values.get("parent")
+                if not isinstance(parent, str) or parent not in nodes:
+                    return False
+                node_path = name if parent == "." else parent + "/" + name
+                if node_path in nodes:
+                    return False
+                if node_type == "CollisionShape3D" and nodes[parent] != "StaticBody3D":
+                    return False
+            if "instance" in values:
+                instance = re.fullmatch(r'ExtResource\("([A-Za-z0-9_]+)"\)', str(values["instance"]))
+                if node_type != "Node3D" or not instance or externals.get(instance[1]) != "PackedScene":
+                    return False
+            if node_type == "CollisionShape3D" and "shape" not in properties:
+                return False
+            for key, value in properties.items():
+                if key in {"position", "rotation", "rotation_degrees", "scale"}:
+                    static_numbers(value, "Vector3", 3)
+                elif key == "transform":
+                    static_numbers(value, "Transform3D", 12)
+                elif key in {"collision_layer", "collision_mask"} and node_type == "StaticBody3D":
+                    if not re.fullmatch(r"[0-9]+", value) or not 0 <= int(value) <= 0xFFFFFFFF:
+                        return False
+                elif key == "shape" and node_type == "CollisionShape3D":
+                    reference = re.fullmatch(r'ExtResource\("([A-Za-z0-9_]+)"\)', value)
+                    if not reference or externals.get(reference[1]) != "Shape3D":
+                        return False
+                else:
+                    return False
+            nodes[node_path] = node_type
+        return bool(nodes) and sections[0][1].get("load_steps", len(externals) + 1) == len(externals) + 1
+
+    try:
+        return inspect(path.absolute(), set())
+    except (OSError, ValueError, TypeError, UnicodeError, struct.error):
+        return False
+
+
 def required_subject_scenarios(family: dict) -> dict[str, set[str]]:
     """Keep core checks mandatory; civilian rigs do not carry military gear."""
     subjects = set(family.get("resources", [])) or {"family:" + family["id"]}
@@ -459,7 +634,7 @@ def validate_inventory(root: Path, contract: dict) -> tuple[dict, list[str]]:
             registered[path] = key
             if status == "static" and path in models:
                 try:
-                    if not path.endswith(".glb") or not inspect_static_glb(project / path):
+                    if not inspect_static_resource(project / path, project):
                         failures.append(f"{path}: animated or unknown resource cannot be declared static")
                 except (OSError, ValueError, struct.error) as e:
                     failures.append(f"{path}: static inspection failed: {e}")
@@ -683,6 +858,8 @@ def family_sample_errors(family: dict, observed: dict) -> list[str]:
     key, profile = family["id"], family["profile"]
     if not isinstance(observed, dict):
         return [f"{key}: measured family must be an object"]
+    if not observed:
+        return [f"{key}: actual family measurements are missing (no producer output)"]
     errors = []
     subjects = set(family.get("resources", [])) or {"family:" + key}
     try:
@@ -900,3 +1077,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

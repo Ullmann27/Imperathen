@@ -390,7 +390,56 @@ NATIVE_VEGETATION_RESOURCES = (
     "scripts/vegetation/vegetation_library.gd",
     "scripts/vegetation/vegetation_wind.gdshaderinc",
 )
+WORLD_WORKSHOP_RESOURCES = (
+    "scenes/world_expansion/preview.tscn",
+    "assets/world_expansion/manifest.json",
+    *(f"scripts/world_expansion/{name}.gd" for name in
+      ("asset_library", "atlas", "environment_controller", "preview", "settlement_layout", "settlement_view")),
+    *(f"shaders/world_expansion/{name}.gdshader" for name in ("ground_detail", "vegetation_wind")),
+    *(f"assets/world_expansion/architecture/{name}_lod{lod}.glb"
+      for name in ("taberna", "insula", "basilica", "basalt_road") for lod in range(3)),
+    *(f"assets/world_expansion/vegetation/{name}_lod{lod}.glb"
+      for name in ("field_elm", "cypress", "laurel") for lod in range(3)),
+)
+CHARACTER_CORE_RESOURCES = (
+    *(f"scripts/character_core/{name}.gd" for name in
+      ("armor_piece_resource", "body_pose_modifier", "character_core", "equipment_component",
+       "foot_alignment_modifier", "foot_placement", "locomotion_graph", "phase1_review")),
+    *(f"scenes/character_core/{name}.tscn" for name in
+      ("equipment_character", "imperathen_character", "phase1_review")),
+)
+WORKPLACE_DIRECTORY = "assets/architecture/workplaces/"
+WORKPLACE_IDS = ("valdora_taberna_01", "valdora_fabrica_01")
+WORKPLACE_MANIFEST = WORKPLACE_DIRECTORY + "build_manifest.json"
+VALDORA_WALK_GRID = "assets/world/waystation/valdora_walk_grid.json"
+AUTHORED_WORKPLACE_MARKERS = (
+    "scripts/world/village/authored_workplaces.gd",
+    "scripts/world/village/authored_workplace_catalog.gd",
+    WORKPLACE_MANIFEST,
+    *(WORKPLACE_DIRECTORY + identity + extension
+      for identity in WORKPLACE_IDS for extension in (".glb", ".tscn")),
+)
+AUTHORED_WORKPLACE_RESOURCES = (
+    *AUTHORED_WORKPLACE_MARKERS,
+    "scripts/visuals/gltf_vertex_colors.gd",
+    *(WORKPLACE_DIRECTORY + identity + "_collision.tres" for identity in WORKPLACE_IDS),
+    VALDORA_WALK_GRID,
+)
+CC0_MATERIAL_RESOURCES = (
+    "scripts/rendering/cc0_material_library.gd",
+    "assets/cc0_foundation/catalog.json",
+    *(f"assets/cc0_foundation/{family}/{texture}.png"
+      for family in ("fine_grained_wood", "forest_floor", "rock_01")
+      for texture in ("albedo", "normal", "orm", "terrain_relief")),
+)
+VOICE_MANIFEST = "assets/audio/voice/manifest.json"
+VOICE_RUNTIME = ("scripts/audio/voice_lines.gd", "scripts/audio/dialogue_player.gd", "scripts/audio/face_driver.gd")
+
 FEATURE_RESOURCE_GROUPS = (
+    ("authored_workplace_content", AUTHORED_WORKPLACE_RESOURCES),
+    ("cc0_material_content", CC0_MATERIAL_RESOURCES),
+    ("world_workshop_content", WORLD_WORKSHOP_RESOURCES),
+    ("native_character_core_content", CHARACTER_CORE_RESOURCES),
     ("native_vegetation_content", NATIVE_VEGETATION_RESOURCES),
     ("android_static_vegetation_content", (
         "scripts/vegetation/vegetation_safe.gd",
@@ -438,6 +487,10 @@ FEATURE_RESOURCE_GROUPS = (
     ("world_state_content", WORLD_STATE_RESOURCES),
 )
 FEATURE_ACTIVATION_RESOURCES = {
+    "authored_workplace_content": AUTHORED_WORKPLACE_MARKERS,
+    "cc0_material_content": (CC0_MATERIAL_RESOURCES[0],),
+    "world_workshop_content": ("scenes/world_expansion/preview.tscn", "scripts/world_expansion/preview.gd"),
+    "native_character_core_content": ("scripts/character_core/character_core.gd",),
     "native_vegetation_content": ("scripts/vegetation/vegetation_field.gd",),
     "android_static_vegetation_content": ("scripts/vegetation/vegetation_safe.gd",),
     "valdora_house_content": ("scripts/world/village/architecture/valdora_house_family.gd",),
@@ -542,7 +595,7 @@ def resolve_resource(archive: zipfile.ZipFile, names: set[str], source: str) -> 
     raw = "assets/" + source
     if raw in names and archive.getinfo(raw).file_size > 0:
         return {"source": source, "entry": raw, "mode": "direct"}
-    remap = raw + (".import" if source.endswith((".glb", ".jpg", ".png", ".webp")) else ".remap")
+    remap = raw + (".import" if source.endswith((".glb", ".jpg", ".png", ".webp", ".ogg", ".wav", ".mp3")) else ".remap")
     if remap in names and archive.getinfo(remap).file_size <= 65536:
         text = archive.read(remap).decode("utf-8", errors="replace")
         for match in re.finditer(r'^\s*path(?:\.[\w.-]+)?\s*=\s*"res://([^"\r\n]+)"', text, re.MULTILINE):
@@ -572,7 +625,239 @@ def record_payload_hash(archive: zipfile.ZipFile, resource: dict) -> None:
         resource["remap_sha256"] = hashlib.sha256(archive.read(resource["remap"])).hexdigest()
 
 
-def inspect_zip(apk: Path, report: dict, expected_abi: str, source_root: Path) -> bool:
+def inspect_workplace_payload(archive: zipfile.ZipFile, names: set[str], report: dict,
+                              source_root: Path, *, packed_only: bool = False) -> None:
+    """Bind the baked building inventory and walk grid to the exported source.
+
+    Scene/model imports may transform their bytes. Their resolved payloads are
+    inspected by the resource group; raw receipts and routing data must remain
+    byte-identical, and the receipt must describe the actual staged sources.
+    """
+    active = any((source_root / marker).is_file()
+                 or resolve_resource(archive, names, marker)["entry"]
+                 for marker in AUTHORED_WORKPLACE_MARKERS)
+    if not active:
+        return
+    if packed_only:
+        add_check(report, "authored_workplace_provenance", "incomplete",
+                  "Packed PCK workplace bytes cannot be inspected by the ZIP validator.")
+        return
+    errors: list[str] = []
+    payloads: list[dict] = []
+    documents: dict[str, dict] = {}
+    for resource in (WORKPLACE_MANIFEST, VALDORA_WALK_GRID):
+        entry = "assets/" + resource
+        try:
+            if entry not in names or not 0 < archive.getinfo(entry).file_size <= 16 * 1024**2:
+                raise ValueError("Missing or oversized raw workplace data: " + resource)
+            raw = archive.read(entry)
+            local = source_root / resource
+            if local.is_file() and local.read_bytes() != raw:
+                errors.append("Exported workplace data differs from staged source: " + resource)
+            data = json.loads(raw)
+            if not isinstance(data, dict):
+                raise ValueError("Invalid workplace data object: " + resource)
+            documents[resource] = data
+            resolved = resolve_resource(archive, names, resource)
+            record_payload_hash(archive, resolved)
+            payloads.append(resolved)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            errors.append(str(error))
+    try:
+        manifest = documents.get(WORKPLACE_MANIFEST)
+        if manifest is not None:
+            sites = manifest.get("sites")
+            if (manifest.get("passed") is not True or manifest.get("errors") != []
+                    or manifest.get("scope") != "offline_exact_authored_geometry_bake"
+                    or not isinstance(sites, list) or len(sites) != len(WORKPLACE_IDS)
+                    or not all(isinstance(row, dict) for row in sites)
+                    or {row.get("id") for row in sites} != set(WORKPLACE_IDS)):
+                raise ValueError("Workplace bake receipt must pass for both unique authored buildings")
+            for site in sites:
+                for suffix, field in ((".glb", "source_sha256"),
+                                      (".tscn", "scene_sha256"),
+                                      ("_collision.tres", "collision_sha256")):
+                    resource = WORKPLACE_DIRECTORY + site["id"] + suffix
+                    expected = site.get(field)
+                    if not isinstance(expected, str) or not re.fullmatch(r"[a-f0-9]{64}", expected):
+                        errors.append("Invalid workplace source hash: " + resource)
+                        continue
+                    local = source_root / resource
+                    if local.is_file() and sha256_file(local) != expected:
+                        errors.append("Stale workplace bake receipt: " + resource)
+                    resolved = resolve_resource(archive, names, resource)
+                    record_payload_hash(archive, resolved)
+                    payloads.append(resolved)
+                    if resolved["entry"] is None:
+                        errors.append("Missing baked workplace payload: " + resource)
+                    elif resolved["mode"] == "direct" and resolved["sha256"] != expected:
+                        errors.append("Exported raw workplace asset differs from bake receipt: " + resource)
+        grid = documents.get(VALDORA_WALK_GRID)
+        if grid is not None:
+            rows = grid.get("rows")
+            origin = grid.get("origin")
+            cell = grid.get("cell")
+            if (not isinstance(cell, (int, float)) or isinstance(cell, bool)
+                    or not 0 < cell < float("inf")
+                    or not isinstance(origin, list) or len(origin) != 2
+                    or not all(isinstance(value, (int, float)) and not isinstance(value, bool)
+                               and -float("inf") < value < float("inf") for value in origin)
+                    or not isinstance(rows, list) or not rows
+                    or not all(isinstance(row, str) and row and set(row) <= {".", "#"} for row in rows)
+                    or len({len(row) for row in rows}) != 1):
+                raise ValueError("Invalid baked Valdora walk grid")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        errors.append(str(error))
+    add_check(report, "authored_workplace_provenance", "fail" if errors else "pass",
+              "Both building bake receipts and the walk grid must match staged sources and actual APK data.",
+              resources=payloads, errors=errors,
+              hash_scope="Raw JSON and direct payloads are compared; transformed payload hashes are recorded. Not a device or motion acceptance.")
+
+
+def inspect_voice_payload(archive: zipfile.ZipFile, names: set[str], report: dict, source_root: Path,
+                          *, packed_only: bool = False) -> None:
+    """Compare every staged catalogue row against its actual exported audio and viseme bytes.
+
+    Raw JSON must match exactly. Godot converts imported Ogg streams, so their
+    payload hashes are recorded separately rather than compared to raw Ogg.
+    """
+    source_manifest = source_root / VOICE_MANIFEST
+    manifest_entry = "assets/" + VOICE_MANIFEST
+    if not source_manifest.is_file() and manifest_entry not in names:
+        return
+    if packed_only:
+        add_check(report, "german_dialogue_content", "incomplete", "Packed PCK dialogue bytes cannot be inspected by the ZIP validator.")
+        return
+    errors, payloads = [], []
+    line_count = 0
+    try:
+        if manifest_entry not in names:
+            raise ValueError("Missing raw German voice catalogue")
+        if archive.getinfo(manifest_entry).file_size > 16 * 1024**2:
+            raise ValueError("Voice catalogue exceeds bounded size")
+        raw = archive.read(manifest_entry)
+        if source_manifest.is_file() and raw != source_manifest.read_bytes():
+            errors.append("Exported voice catalogue differs from staged source")
+        data = json.loads(raw)
+        if not isinstance(data, dict) or data.get("language") != "de" or not isinstance(data.get("lines"), list) or not data["lines"]:
+            raise ValueError("Invalid or empty German voice catalogue")
+        ids, identities = set(), set()
+        for row in data["lines"]:
+            if not isinstance(row, dict):
+                raise ValueError("Malformed voice catalogue row")
+            lid, speaker, text = (row.get(k) for k in ("line_id", "speaker_id", "text"))
+            key = row.get("text_key")
+            if not all(isinstance(v, str) and v for v in (lid, speaker, text, key)):
+                raise ValueError("Malformed voice identity")
+            if lid in ids or hashlib.sha256(text.encode("utf-8")).hexdigest()[:16] != key:
+                raise ValueError("Duplicate or stale dialogue identity: " + lid)
+            ids.add(lid)
+            if row.get("kind", "story") == "story":
+                identity = (speaker, key)
+                if identity in identities:
+                    raise ValueError("Ambiguous story voice: " + lid)
+                identities.add(identity)
+            line_count += 1
+            for field, checksum, directory, ext in (("file","sha256","lines",".ogg"), ("visemes","visemes_sha256","visemes",".json")):
+                relative = row.get(field)
+                expected = row.get(checksum)
+                if not isinstance(relative, str) or not re.fullmatch(directory + r"/[A-Za-z0-9_.-]+" + re.escape(ext), relative) or not isinstance(expected, str) or not re.fullmatch(r"[a-f0-9]{64}",expected):
+                    raise ValueError("Unsafe or malformed voice asset: " + lid)
+                source = "assets/audio/voice/" + relative
+                resolved = resolve_resource(archive, names, source)
+                record_payload_hash(archive, resolved)
+                payloads.append(resolved)
+                if source_manifest.is_file():
+                    path = source_root / source
+                    if not path.is_file() or sha256_file(path) != expected:
+                        errors.append("Missing or changed staged source: " + source)
+                if resolved["entry"] is None:
+                    errors.append("Missing APK voice resource: " + source)
+                elif field == "visemes" or resolved["mode"] == "direct":
+                    if resolved["mode"] != "direct" or resolved["sha256"] != expected:
+                        errors.append("Exported raw voice asset differs from receipt: " + source)
+                elif not resolved["entry"].startswith("assets/.godot/imported/") or not resolved["entry"].endswith(".oggvorbisstr"):
+                    errors.append("Unexpected imported audio payload: " + source)
+        for source in VOICE_RUNTIME:
+            resolved = resolve_resource(archive, names, source)
+            record_payload_hash(archive, resolved)
+            payloads.append(resolved)
+            if resolved["entry"] is None:
+                errors.append("Missing dialogue runtime: " + source)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        errors.append(str(error))
+    add_check(report, "german_dialogue_content", "fail" if errors else "pass",
+              "Every catalogue row requires exact source/viseme hashes, an actual audio payload and the existing dialogue runtime.",
+              line_count=line_count, resources=payloads, errors=errors,
+              hash_scope="Raw manifest/visemes match source; imported Ogg payload hashes record actual APK bytes, not a decoded-device test.")
+
+
+def inspect_authored_dialogue(archive: zipfile.ZipFile, names: set[str], report: dict,
+                              authored: Path, *, packed_only: bool = False) -> None:
+    """Require the exact runtime-exported dialogue identities in the APK manifest.
+
+    Multiple authored aliases may intentionally share one recording. The
+    production runtime resolves speech by speaker and text hash, not alias ID.
+    Existing payload and audio-contract gates still inspect the recording.
+    """
+    if packed_only:
+        add_check(report, "authored_dialogue_coverage", "incomplete",
+                  "Packed PCK dialogue coverage cannot be inspected by the ZIP validator.")
+        return
+    errors: list[str] = []
+    missing: list[dict] = []
+    count = 0
+    accepted = 0
+    checksum: str | None = None
+    try:
+        if not authored.is_file() or not 0 < authored.stat().st_size <= 16 * 1024**2:
+            raise ValueError("Missing or oversized exact runtime dialogue export")
+        raw = authored.read_bytes()
+        checksum = hashlib.sha256(raw).hexdigest()
+        expected = json.loads(raw)
+        if not isinstance(expected, dict) or not isinstance(expected.get("lines"), list) or not expected["lines"]:
+            raise ValueError("Runtime dialogue export must contain a nonempty line list")
+        entry = "assets/" + VOICE_MANIFEST
+        if entry not in names or not 0 < archive.getinfo(entry).file_size <= 16 * 1024**2:
+            raise ValueError("Missing or oversized raw APK voice catalogue")
+        manifest = json.loads(archive.read(entry))
+        if not isinstance(manifest, dict) or manifest.get("language") != "de" or not isinstance(manifest.get("lines"), list):
+            raise ValueError("Invalid German APK voice catalogue")
+        recordings: dict[tuple[str, str], list[dict]] = {}
+        for row in manifest["lines"]:
+            if not isinstance(row, dict):
+                raise ValueError("Malformed APK voice catalogue row")
+            if row.get("kind", "story") != "story":
+                continue
+            if not all(isinstance(row.get(field), str) and row[field] for field in ("speaker_id", "text_key", "text")):
+                raise ValueError("Malformed APK story voice identity")
+            recordings.setdefault((row["speaker_id"], row["text_key"]), []).append(row)
+        for line in expected["lines"]:
+            if not isinstance(line, dict) or not all(isinstance(line.get(field), str) and line[field]
+                                                   for field in ("line_id", "speaker_id", "text_key", "text")):
+                raise ValueError("Malformed authored runtime dialogue identity")
+            count += 1
+            text_key = hashlib.sha256(line["text"].encode("utf-8")).hexdigest()[:16]
+            if line["text_key"] != text_key:
+                raise ValueError("Authored dialogue hash differs from exact text: " + line["line_id"])
+            matches = recordings.get((line["speaker_id"], text_key), [])
+            if len(matches) != 1 or matches[0]["text"] != line["text"]:
+                missing.append({"line_id": line["line_id"], "speaker_id": line["speaker_id"],
+                                "text_key": text_key, "reason": "missing_recording" if not matches
+                                else "ambiguous_recording" if len(matches) != 1 else "subtitle_mismatch"})
+            else:
+                accepted += 1
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        errors.append(str(error))
+    add_check(report, "authored_dialogue_coverage", "fail" if errors or missing else "pass",
+              "Every dialogue identity exported from the tested runtime must exist exactly in this APK catalogue.",
+              authored_export_sha256=checksum, authored_lines=count, accepted=accepted,
+              missing_or_invalid=missing, errors=errors,
+              scope="Exact speaker, authored text and identity coverage; audio and device checks remain separate.")
+
+
+def inspect_zip(apk: Path, report: dict, expected_abi: str, source_root: Path,
+                authored_dialogue: Path | None = None) -> bool:
     try:
         with zipfile.ZipFile(apk) as archive:
             entries = archive.infolist()
@@ -688,6 +973,11 @@ def inspect_zip(apk: Path, report: dict, expected_abi: str, source_root: Path) -
                           required_by_source=required_by_source, detected_in_archive=detected_in_archive,
                           resources=payloads, missing_resources=missing_payloads,
                           hash_scope="SHA-256 of actual exported APK payloads and import remaps; not a device runtime claim.")
+            inspect_workplace_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))
+            inspect_voice_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))
+            if authored_dialogue is not None:
+                inspect_authored_dialogue(archive, names, report, authored_dialogue,
+                                          packed_only=bool(not valid_config and packs))
             if not valid_config and packs:
                 add_check(report, "godot_project_content", "incomplete",
                           "A packed Godot project was found, but this checker does not inspect PCK indexes. Project contents are not confirmed.", packs=packs)
@@ -910,7 +1200,7 @@ def validate(args: argparse.Namespace) -> dict:
     report["apk"].update(size_bytes=apk.stat().st_size, sha256=sha256_file(apk))
     add_check(report, "apk_file", "pass" if apk.suffix.lower() == ".apk" else "fail",
               "APK file found; its extension alone is not accepted as proof of format.")
-    if inspect_zip(apk, report, args.expected_abi, args.source_root):
+    if inspect_zip(apk, report, args.expected_abi, args.source_root, getattr(args, "authored_dialogue", None)):
         inspect_manifest(apk, report, tools, args.expected_package, args.tool_timeout)
         inspect_signing(apk, report, tools, args.tool_timeout)
         if tools.get("zipalign"):
@@ -950,6 +1240,8 @@ def main() -> int:
     parser.add_argument("--expected-abi", choices=sorted(ARCHITECTURES), default="arm64-v8a")
     parser.add_argument("--report", type=Path)
     parser.add_argument("--source-root", type=Path, default=ROOT / "prototype")
+    parser.add_argument("--authored-dialogue", type=Path,
+                        help="Exact dialogue JSON exported by the tested runtime; require every identity in the APK catalogue.")
     parser.add_argument("--tool-timeout", type=int, default=45)
     for name in ("aapt", "aapt2", "apkanalyzer", "apksigner", "zipalign"):
         parser.add_argument("--" + name, help="Use an already installed tool at this executable path.")
