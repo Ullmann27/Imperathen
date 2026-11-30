@@ -12,6 +12,10 @@ are immutable named assets. Concurrent pruners may only delete a version with
 at least five strictly newer, currently confirmed versions. No mutable local
 index or invented CI identity is used. Temporary overflow is allowed; a failed
 cleanup is an error, not a completed retention operation.
+
+The HTTP API has no transaction spanning publication and deletion. These are
+live snapshot guards, not a global server lock. Callers requiring a frozen
+signing cohort across that last HTTP boundary must serialize all publishers.
 """
 from __future__ import annotations
 
@@ -123,7 +127,7 @@ def json_object(data: bytes) -> dict:
 @contextmanager
 def regular_file(path: Path):
     require(not path.is_symlink(), "Symlink is not a publication input: " + path.name)
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     try:
         fd = os.open(path, flags)
     except OSError as exc:
@@ -694,6 +698,28 @@ def _cleanup(transport: ReleaseTransport, report: dict) -> None:
         require(actual.get("id") == apk_id and actual.get("url") == live["apk_asset"]["url"],
                 "Live APK ID/URL differs")
         _metadata(actual, live["marker"]["apk"])
+        # Publication may have added a foreign signing cohort while the
+        # immutable intent was being uploaded. Revalidate the entire managed
+        # history, not just the original witnesses, before the destructive call.
+        final_inventory = _inventory(transport)
+        final_by_id = {row["release"]["id"]: row for row in final_inventory}
+        require(victim_id in final_by_id, "Prune victim disappeared from inventory")
+        final_victim = final_by_id[victim_id]
+        if final_victim["retired"]:
+            continue
+        require(final_victim["active"]
+                and final_victim["marker_sha256"] == live["marker_sha256"]
+                and final_victim["confirmation"]["apk_asset_id"] == apk_id,
+                "Prune victim changed during global revalidation")
+        newer = sorted(
+            (row for row in final_inventory
+             if row["active"] and _order(row["release"]) > _order(final_victim["release"])),
+            key=lambda row: _order(row["release"]),
+        )[-5:]
+        if len(newer) < 5:
+            continue
+        require(all(row["marker"]["signing"] == final_victim["marker"]["signing"] for row in newer),
+                "Final prune witnesses have a different signing identity")
         try:
             transport.delete_asset(apk_id)
         except TransportError as exc:
