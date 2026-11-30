@@ -1,0 +1,166 @@
+{
+  "schema": "imperathen.local-build-network-repair/v1",
+  "recorded_at_utc": "2026-11-30T10:34:41.974839+00:00",
+  "repository": "Ullmann27/Imperathen",
+  "original_build_source_commit": "ae9321e4779555e9b10c69d1fd42231945e1c98e",
+  "original_build_source_tree": "a01056f99b51a9ecd5efed2a769fa5337a303b6a",
+  "original_build_passed": false,
+  "original_first_failed_step": {
+    "index": 5,
+    "name": "Stage exact owner story models for Android QA",
+    "reason": "DNS failure after the adapter removed the existing host proxy environment"
+  },
+  "head_checks": {
+    "host_environment_http_status": 200,
+    "corrected_job_environment_http_status": 200,
+    "expected_content_length": 9113619,
+    "payload_downloaded_bytes": 0,
+    "route_changed": false,
+    "proxy_values_recorded": false
+  },
+  "repair_scope": [
+    "tools/ci/cloud_workflow.py",
+    "tests/cloud_workflow_test.py"
+  ],
+  "preserved_host_variable_names": [
+    "HTTP_PROXY",
+    "HTTPS_PROXY",
+    "ALL_PROXY",
+    "NO_PROXY",
+    "http_proxy",
+    "https_proxy",
+    "all_proxy",
+    "no_proxy"
+  ],
+  "original_workflow_sha256": "7844e1b4ff7a0f1480c09e0480d17d18df22101ebf563d62871d88021857da29",
+  "regressions": {
+    "new_test_methods": 3,
+    "full_cloud_suite_tests": 25,
+    "full_cloud_suite_passed": true,
+    "before_repair_existing_host_proxy_test_failed_for": [
+      "release",
+      "playable-snapshot"
+    ],
+    "actual_subprocess_environment_test": true,
+    "unrelated_secrets_filtered": true,
+    "signing_boundary_unchanged": true
+  },
+  "apk_built": false,
+  "game_accepted": false,
+  "release_approved": false,
+  "physical_device_test": "not_run",
+  "dual_platform_acceptance": false,
+  "remaining_measured_infrastructure_blocker": "AF_UNIX socket creation denied with EPERM; Xvfb framebuffer unavailable",
+  "code_sha256": {
+    "tools/ci/cloud_workflow.py": "accb6d8d486317e3ae9e3689c41cc7f7fbc10b509b39ac60575b61666db690ec",
+    "tests/cloud_workflow_test.py": "92412495e2cc0db85075762208ace5a4e8ac4b13151ef0d77e0ad46bf5583146"
+  },
+  "files": [
+    {
+      "path": "android_tool_tests.json",
+      "bytes": 2030,
+      "sha256": "c8a9e3b0726fda7df644198e5564a922966f350b50d086b92d70086b538493f5"
+    },
+    {
+      "path": "android_tool_tests.log",
+      "bytes": 52044,
+      "sha256": "8be4512c457d12cd6ee6f461d184f81cf7b037e0200cf63204d9c5d7b0c03269"
+    },
+    {
+      "path": "cloud_proxy_regressions.json",
+      "bytes": 578,
+      "sha256": "bfec1b9a49807c12475dac5b7f1c9bebfc011074deebe83c81d1dda2c5ed1085"
+    },
+    {
+      "path": "cloud_proxy_regressions.log",
+      "bytes": 4498,
+      "sha256": "973934af95004ca5d970dd3715579fb60ab0cb02f5f53e2508b003b6af4982f3"
+    },
+    {
+      "path": "framebuffer_recheck.json",
+      "bytes": 671,
+      "sha256": "9f60535ad0cc95703497321a32128877be13c39cbc1d011467a534d8c6ec06b0"
+    },
+    {
+      "path": "framebuffer_xvfb.log.json",
+      "bytes": 5688,
+      "sha256": "fe79bdfa77e52b1173f4dcdf16fb0e057aa828f32670cddaea75227825a1cdf3",
+      "original_filename": "framebuffer_xvfb.log",
+      "original_bytes": 5346,
+      "original_sha256": "493ef3f956887c4564efb8dcffe9620c03f47127ba723e2061b7eddc9119e874",
+      "representation": "lossless JSON envelope; decode text as UTF-8 to restore exact original bytes"
+    },
+    {
+      "path": "github_commit_tree.json",
+      "bytes": 438,
+      "sha256": "9af15269b0bcc1b0273969fb7ec103a6c4fbc98f48752a0a04af455708551b78"
+    },
+    {
+      "path": "materialization_failed_fetch.json",
+      "bytes": 535,
+      "sha256": "5c568b4016c653c7cfacd517e296ebec0eec4af293157c308e4115eb4ffdf667"
+    },
+    {
+      "path": "materialization_failed_fetch.log",
+      "bytes": 174,
+      "sha256": "7642f55f00e89ebb7d137c86c5fe33973ec9d22c4e82578aa0f89adf3c4a2b42"
+    },
+    {
+      "path": "materialization_offline.json",
+      "bytes": 754,
+      "sha256": "2256c56835fd242669d0c75735b56ef518748b311593e947ee8f59c0df760326"
+    },
+    {
+      "path": "materialization_own_cleanup.json",
+      "bytes": 624,
+      "sha256": "dae3d35bbe5ce9fe74d15bfe50f4118b6017a52b86553ac4f8ba6f515189314c"
+    },
+    {
+      "path": "materialized_source.json",
+      "bytes": 588,
+      "sha256": "34c6aa8cfc22d6021399be00f3f18061e1273849053a5aae88979eadb5ccc12a"
+    },
+    {
+      "path": "original_workflow.log",
+      "bytes": 60548,
+      "sha256": "057dae2a17ec898618af5edc2c5a6edca630d2b6c01f9f0ecd1139e529256822"
+    },
+    {
+      "path": "original_workflow_process.json",
+      "bytes": 2024,
+      "sha256": "94fc854cf50bd99711c11aaf592fd6236e1cc0388be9dec2e499e67ae0c1df28"
+    },
+    {
+      "path": "original_workflow_result.json",
+      "bytes": 7610,
+      "sha256": "02369071589b5bfac2a912173f0b579df5a844ed973f5c31522c07568c3bc17f"
+    },
+    {
+      "path": "proxy_reproduction_before.json",
+      "bytes": 584,
+      "sha256": "11ea0bf4880849a16b6f9ed0fccd2a0043063104444b74fcf708bf1640b4ded1"
+    },
+    {
+      "path": "proxy_reproduction_before.log.json",
+      "bytes": 3958,
+      "sha256": "cfe7ca301d7cf5b4b6f2562bf29ca2156fc5bf147708cd0f4d119f28a245ab87",
+      "original_filename": "proxy_reproduction_before.log",
+      "original_bytes": 3635,
+      "original_sha256": "1dd29955ae79dad3928124b50c1b51677318155f3c326e19cf7831891d3cd389",
+      "representation": "lossless JSON envelope; decode text as UTF-8 to restore exact original bytes"
+    },
+    {
+      "path": "sextus_head_corrected_job_environment.json",
+      "bytes": 884,
+      "sha256": "1b198a2d711fd91361e809f7b63ab4725496aff5ec12646ee822d108f0cbeba9"
+    },
+    {
+      "path": "sextus_head_host_environment.json",
+      "bytes": 1023,
+      "sha256": "3d2e6e319f6793878d1192b3f6bc4aa5d466c169dcbe9c05e7e94655cb18b34d"
+    }
+  ],
+  "diff_check_passed": true,
+  "report": "docs/44_integration/LOCAL_BUILD_NETWORK_REPAIR_20261130.md",
+  "report_sha256": "ef6a1e544da50352587b847a787f984a351e6034fa439c237f8a2dd89e7778c9"
+}

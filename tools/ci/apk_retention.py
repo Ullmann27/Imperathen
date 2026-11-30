@@ -169,7 +169,7 @@ def read_json(path: Path) -> tuple[dict, bytes]:
 
 
 def verify_reports(apk: Path, build_path: Path, validation_path: Path, sha: str,
-                   size: int, apksigner: Path) -> dict:
+                   size: int, apksigner: Path, *, signer_environment: dict[str, str] | None = None) -> dict:
     build, build_bytes = read_json(build_path)
     validation, validation_bytes = read_json(validation_path)
     require(build.get("status") in {"verified_debug_apk", "verified_test_snapshot_apk"}, "Build did not complete verified APK promotion")
@@ -207,7 +207,8 @@ def verify_reports(apk: Path, build_path: Path, validation_path: Path, sha: str,
     expected = signing.get("expected_certificate_sha256")
     if expected is not None:
         require(certs == [expected] and signing.get("comparison") == "matched_expected_certificate", "Configured signer pin was not satisfied")
-    fresh = verify_signing_identity(apk, apksigner, expected_sha256=expected)
+    signer_options = {"environment": signer_environment} if signer_environment is not None else {}
+    fresh = verify_signing_identity(apk, apksigner, expected_sha256=expected, **signer_options)
     require(isinstance(fresh, dict) and fresh.get("status") == "verified" and fresh.get("apk_sha256") == sha and fresh.get("signer_certificates_sha256") == certs, "Fresh APK signature differs from the complete build report")
     return {"build_report": build, "build_report_sha256": digest(build_bytes),
             "validation_report": validation, "validation_report_sha256": digest(validation_bytes),

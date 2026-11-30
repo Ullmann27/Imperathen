@@ -27,6 +27,8 @@
       - artifacts/canonical-source-diagnostic/
       - artifacts/canonical-source-candidate/
     exclude:
+      # Large checked QA snapshots use the fixed Generic Registry with full GET readback.
+      - artifacts/canonical-source-candidate/**/*.apk
       - artifacts/**/*.jks
       - artifacts/**/*.keystore
       - artifacts/**/*.p12
@@ -52,3 +54,24 @@ canonical-source-test-candidate:
   script:
     - python3 -B tools/ci/canonical_source.py candidate
 
+# Reuse only the existing runner setup and optional manual scheduling. Each
+# explicit command selects the unchanged full release recipe, never a snapshot.
+canonical-source-release-build:
+  extends: canonical-source-test-candidate
+  timeout: 3 hours
+  resource_group: imperathen-canonical-source-release
+  script:
+    - python3 -B tools/ci/canonical_source.py release-build
+  artifacts:
+    paths:
+      - artifacts/canonical-source-release-build/
+
+canonical-source-release-visual:
+  extends: canonical-source-test-candidate
+  timeout: 2 hours
+  resource_group: imperathen-canonical-source-release
+  script:
+    - python3 -B tools/ci/canonical_source.py release-visual
+  artifacts:
+    paths:
+      - artifacts/canonical-source-release-visual/

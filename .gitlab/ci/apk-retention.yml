@@ -7,10 +7,14 @@ apk-retention-contracts:
     - changes:
         - tools/apk_retention.py
         - tools/ci/apk_retention.py
+        - tools/ci/apk_registry_retention.py
+        - tools/ci/gitlab_candidate_package.py
         - tools/publish_village_download.py
         - tools/require_dual_platform_release.py
         - tools/verify_dual_platform_provenance.py
         - tests/*apk_retention*test.py
+        - tests/apk_registry_retention_test.py
+        - tests/gitlab_candidate_package_test.py
         - tests/android_village_publication_test.py
         - tools/tests/test_*dual_platform*.py
         - config/apk-retention.json
@@ -20,6 +24,8 @@ apk-retention-contracts:
     - apt-get install -y --no-install-recommends python3 ca-certificates git
   script:
     - python3 -B -W error::ResourceWarning -m unittest discover -s tests -p '*apk_retention*test.py' -v
+    - python3 -B -W error::ResourceWarning -m unittest discover -s tests -p 'apk_registry_retention_test.py' -v
+    - python3 -B -W error::ResourceWarning -m unittest discover -s tests -p 'gitlab_candidate_package_test.py' -v
     - python3 -B -W error::ResourceWarning -m unittest discover -s tests -p 'android_village_publication_test.py' -v
     - python3 -B -W error::ResourceWarning -m unittest discover -s tools/tests -p 'test_require_dual_platform_release.py' -v
     - python3 -B -W error::ResourceWarning -m unittest discover -s tools/tests -p 'test_dual_platform_provenance.py' -v

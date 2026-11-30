@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -191,6 +192,72 @@ class RecipeExecutionTest(unittest.TestCase):
         self.assertNotIn("MESHY_API_KEY", env)
         self.assertNotIn("GODOT_BIN", env)
         self.assertEqual(incoming, before)
+
+    def test_existing_host_proxy_settings_reach_a_real_tool_without_unrelated_secrets(self):
+        proxies = {
+            "HTTP_PROXY": "http://upper-http.example.invalid:8080",
+            "HTTPS_PROXY": "http://upper-https.example.invalid:8443",
+            "ALL_PROXY": "http://upper-all.example.invalid:8081",
+            "NO_PROXY": "localhost,.upper.example.invalid",
+            "http_proxy": "http://lower-http.example.invalid:9080",
+            "https_proxy": "http://lower-https.example.invalid:9443",
+            "all_proxy": "http://lower-all.example.invalid:9081",
+            "no_proxy": "localhost,.lower.example.invalid",
+        }
+        secret_names = ("CI_TOKEN", "CI_JOB_TOKEN", "GH_TOKEN", "GITHUB_TOKEN",
+                        "GITLAB_TOKEN", "MESHY_API_KEY", "OPENAI_API_KEY",
+                        "AWS_SECRET_ACCESS_KEY", "UNRELATED_SECRET")
+        incoming = {"PATH": "/usr/bin", **proxies,
+                    **{key: "synthetic-secret-must-not-reach-tool" for key in secret_names}}
+        before = incoming.copy()
+        script = (
+            "import json, os, sys, urllib.request\n"
+            "proxy_keys, secret_keys = json.loads(sys.argv[1])\n"
+            "print(json.dumps({'settings': {key: os.environ.get(key) for key in proxy_keys}, "
+            "'secret_keys': [key for key in secret_keys if key in os.environ], "
+            "'urllib_proxies': urllib.request.getproxies_environment()}))\n"
+        )
+        for recipe in ("release", "playable-snapshot"):
+            with self.subTest(recipe=recipe), tempfile.TemporaryDirectory() as folder:
+                _, job = CI.recipe(ROOT, recipe, "build", execute=True)
+                env = CI.job_environment(ROOT, job, {"product_source_commit": "a" * 40},
+                                         Path(folder), incoming, recipe)
+                result = subprocess.run(
+                    [sys.executable, "-B", "-c", script, json.dumps([list(proxies), secret_names])],
+                    env=CI.step_environment({"env": {"IMPERATHEN_FULL_ASSET_ACCEPTANCE": "1"}}, env),
+                    cwd=folder, text=True, capture_output=True, timeout=15, check=True,
+                )
+                observed = json.loads(result.stdout)
+                self.assertEqual(observed["settings"], proxies)
+                self.assertEqual(observed["secret_keys"], [])
+                self.assertEqual(observed["urllib_proxies"], {
+                    "http": proxies["http_proxy"], "https": proxies["https_proxy"],
+                    "all": proxies["all_proxy"], "no": proxies["no_proxy"],
+                })
+        self.assertEqual(incoming, before)
+
+    def test_no_proxy_route_is_invented_when_the_host_has_none(self):
+        _, job = CI.recipe(ROOT, "release", "build", execute=True)
+        env = CI.job_environment(ROOT, job, {"product_source_commit": "a" * 40},
+                                 Path("/tmp/unit-fixture"), {"PATH": "/usr/bin"}, "release")
+        for key in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
+                    "http_proxy", "https_proxy", "all_proxy", "no_proxy"):
+            self.assertNotIn(key, env)
+
+    def test_host_network_settings_do_not_weaken_the_existing_signing_boundary(self):
+        credentials = {"IMPERATHEN_UPDATE_" + key: "synthetic-signing-fixture-" + key
+                       for key in CI.LEGACY.SIGNING}
+        incoming = {"HTTPS_PROXY": "http://existing-host-route.example.invalid:8080", **credentials}
+        _, release_job = CI.recipe(ROOT, "release", "build", execute=True)
+        env = CI.job_environment(ROOT, release_job, {"product_source_commit": "a" * 40},
+                                 Path("/tmp/unit-fixture"), incoming, "release")
+        for key in CI.LEGACY.SIGNING:
+            self.assertEqual(env["UPDATE_" + key], credentials["IMPERATHEN_UPDATE_" + key])
+            self.assertNotIn("IMPERATHEN_UPDATE_" + key, env)
+        _, snapshot_job = CI.recipe(ROOT, "playable-snapshot", "build", execute=True)
+        with self.assertRaisesRegex(ValueError, "installed application's signing identity"):
+            CI.job_environment(ROOT, snapshot_job, {"product_source_commit": "a" * 40},
+                               Path("/tmp/unit-fixture"), incoming, "playable-snapshot")
 
     def test_partial_signing_and_unknown_step_credentials_fail(self):
         _, job = CI.recipe(ROOT, "release", "build", execute=True)
