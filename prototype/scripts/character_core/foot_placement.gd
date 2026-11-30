@@ -29,6 +29,8 @@ class Leg extends RefCounted:
 	var animated_ankle: Vector3 = Vector3.INF
 	var desired_target: Vector3 = Vector3.INF
 	var animated_hip: Vector3 = Vector3.INF
+	var previous_animated_local: Vector3 = Vector3.INF
+	var release_offset: Vector3 = Vector3.ZERO
 
 @export_range(0.05,0.5,0.01) var probe_up: float = 0.32
 @export_range(0.1,1.0,0.01) var probe_down: float = 0.48
@@ -251,7 +253,13 @@ func update_pose(delta: float, on_floor: bool, speed: float, yaw_rate: float) ->
 	var alpha: float = 1.0-exp(-18.0*delta)
 	for index: int in range(_legs.size()):
 		var leg: Leg = _legs[index]
+		var was_locked: bool = leg.locked
 		var ankle: Vector3 = _skeleton.to_global(_skeleton.get_bone_global_pose(leg.foot).origin)
+		leg.aligner.set("animated_world_basis",_skeleton.global_basis.orthonormalized()*_skeleton.get_bone_global_pose(leg.foot).basis)
+		leg.aligner.set("has_animated_basis",true)
+		var animated_local: Vector3 = _body.to_local(ankle)
+		var recovering: bool = speed >= 0.12 and leg.previous_animated_local.is_finite() and (animated_local-leg.previous_animated_local).dot(Vector3.FORWARD) > 0.00001
+		leg.previous_animated_local = animated_local
 		var knee: Vector3 = _skeleton.to_global(_skeleton.get_bone_global_pose(leg.shin).origin)
 		leg.pole.global_position = knee+forward*0.5
 		var swing: float = maxf(0.0,ankle.y-(_body.global_position.y+leg.ankle_height))
@@ -283,13 +291,13 @@ func update_pose(delta: float, on_floor: bool, speed: float, yaw_rate: float) ->
 		var target_weight: float = 0.0
 		var target: Vector3 = ankle
 		if valid:
-			var planted: bool = not stepping and swing <= swing_threshold
+			var planted: bool = not stepping and not recovering and swing <= minf(swing_threshold,_body.safe_margin)
 			if leg.locked and is_instance_valid(leg.lock_surface):
 				leg.lock_point = leg.lock_surface.to_global(leg.local_lock)
 				leg.lock_normal = (leg.lock_surface.global_basis*leg.local_normal).normalized()
 			if planted:
 				var collider: Node3D = leg.ray.get_collider() as Node3D
-				if not leg.locked or collider != leg.lock_surface or absf(point.y-leg.lock_point.y)>0.12 or Vector2(point.x-leg.lock_point.x,point.z-leg.lock_point.z).length() > maximum_plant_drift:
+				if not leg.locked or collider != leg.lock_surface or absf(point.y-leg.lock_point.y)>0.12:
 					leg.lock_point = point
 					leg.lock_normal = normal
 					leg.lock_surface = collider
@@ -303,12 +311,20 @@ func update_pose(delta: float, on_floor: bool, speed: float, yaw_rate: float) ->
 				leg.locked = false
 				leg.lock_surface = null
 			target = point+normal*leg.ankle_height+Vector3.UP*(0.0 if planted else swing)
-			target_weight = 1.0 if planted or moving_turn else 0.65
+			target_weight = 1.0
 			if planted:
 				drop = minf(drop,target.y-ankle.y)
 		else:
 			leg.locked = false
 			leg.lock_surface = null
+		if valid and not leg.locked:
+			if was_locked and leg.solved_ankle.is_finite():
+				leg.release_offset = leg.solved_ankle-target
+				leg.release_offset.y = 0.0
+			leg.release_offset *= exp(-18.0*delta)
+			target += leg.release_offset
+		else:
+			leg.release_offset = Vector3.ZERO
 		leg.animated_hip = _skeleton.to_global(_skeleton.get_bone_global_pose(leg.thigh).origin)
 		leg.desired_target = target
 		if valid and leg.locked:
@@ -320,8 +336,9 @@ func update_pose(delta: float, on_floor: bool, speed: float, yaw_rate: float) ->
 			var vertical_reach: float = sqrt(maxf(0.0,reach_limit*reach_limit-lateral_sq))
 			drop = minf(drop,separation.y+vertical_reach)
 		leg.normal = leg.normal.lerp(normal,alpha).normalized()
-		leg.weight = lerpf(leg.weight,target_weight,alpha)
-	_hip = lerpf(_hip,clampf(drop,-maximum_pelvis_drop,0.0) if _enabled and on_floor else 0.0,1.0-exp(-12.0*delta))
+		leg.weight = 1.0 if valid else lerpf(leg.weight,target_weight,alpha)
+	var required_drop: float = clampf(drop,-maximum_pelvis_drop,0.0) if _enabled and on_floor else 0.0
+	_hip = minf(required_drop,lerpf(_hip,required_drop,1.0-exp(-12.0*delta)))
 	# Both native leg chains receive the SAME already computed pelvis offset.
 	# Clamp against the hip that the BodyPoseModifier will actually produce.
 	for leg: Leg in _legs:
@@ -329,11 +346,11 @@ func update_pose(delta: float, on_floor: bool, speed: float, yaw_rate: float) ->
 		var reach_limit: float = maxf(0.05,leg.max_reach-0.005)
 		var desired: Vector3 = leg.desired_target
 		var target: Vector3 = hip_world+(desired-hip_world).limit_length(reach_limit)
-		var smooth: Vector3 = leg.target.global_position.lerp(target,alpha) if leg.weight>0.01 else target
-		leg.target.global_position = hip_world+(smooth-hip_world).limit_length(reach_limit)
+		leg.target.global_position = target
 		leg.solver.influence = leg.weight
 		leg.aligner.set("surface_normal",leg.normal)
-		leg.aligner.influence = leg.weight if leg.locked else 0.0
+		leg.aligner.set("align_to_surface",leg.locked)
+		leg.aligner.influence = leg.weight
 	_pose.set("pelvis_offset_m",_hip)
 	_pose.set("bank_angle_rad",clampf(-yaw_rate*speed*0.035,-deg_to_rad(12.0),deg_to_rad(12.0)))
 	_pose.set("forward_world",forward)
