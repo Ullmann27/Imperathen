@@ -1,0 +1,1764 @@
+{
+	"cases": [
+		{
+			"family": "unit_legacy_roman_legionary_segmentata",
+			"lod": 3,
+			"near_ground_band_m": 0.02,
+			"negative_controls": {
+				"actual_downward_translation_m": 0.02,
+				"actual_slide_m": 0.025,
+				"measured_penetration_m": 0.0200000628829002,
+				"measured_slide_m": 0.0250000059604645
+			},
+			"phases": [
+				{
+					"actual_swing_frames": [
+						0,
+						0
+					],
+					"finite": true,
+					"first_physical_root_step_m": 0.0,
+					"frames": 60,
+					"geometric_support_frames": [
+						60,
+						60
+					],
+					"locked_support_frames": [
+						60,
+						60
+					],
+					"longest_support_streak": [
+						60,
+						60
+					],
+					"max_actual_sole_m": [
+						-0.0000000353902578353882,
+						-0.0000000596046447753906
+					],
+					"max_actual_swing_clearance_m": [
+						0.0,
+						0.0
+					],
+					"max_angular_speed_deg_s": 10.3475108761616,
+					"max_body_speed_m_s": 0.0,
+					"max_geometric_support_slip_m": 0.0,
+					"max_linear_speed_m_s": 0.0572476617526263,
+					"max_locked_goal_error_m": 0.0000000792007597283373,
+					"max_locked_support_slip_m": 0.0,
+					"max_native_receipt_error_m": 0.0,
+					"max_near_ground_slip_m": 0.0,
+					"max_root_step_m": 0.0,
+					"max_segment_error_m": 0.000000178813934326172,
+					"max_sole_penetration_m": 0.0000000596046447753906,
+					"max_swing_basis_error_deg": 0.0,
+					"min_actual_sole_m": [
+						-0.0000000353902578353882,
+						-0.0000000596046447753906
+					],
+					"min_observed_sole_m": -0.0000000596046447753906,
+					"near_ground_frames": [
+						60,
+						60
+					],
+					"phase": "idle",
+					"raw_first_pose_delta_deg": 0.153233399718958,
+					"raw_first_pose_delta_m": 0.000883397529833019,
+					"skin_edge_violations": 0,
+					"support_streak": [
+						60,
+						60
+					],
+					"witnesses": {
+						"locked_ankle_goal": {
+							"animated_ankle": [
+								0.178999990224838,
+								0.1092379540205,
+								0.0214799456298351
+							],
+							"animated_hip": [
+								0.134250000119209,
+								0.936217844486237,
+								-0.0000000117365077656473
+							],
+							"authored_lift_m": 0.0000000335276126861572,
+							"base_length": 2.0,
+							"base_state": "Locomotion",
+							"base_time": 1.35000002384186,
+							"blend_position": [
+								0.0,
+								0.0
+							],
+							"body": [
+								0.0,
+								0.000106768682599068,
+								0.0
+							],
+							"body_speed_m_s": 0.0,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 1.35,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.605936876658735,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.311087601123492,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.218913497086902,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.311087601123492,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.218913497086902,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 1.35,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.605936876658735,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.311087601123492,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.218913497086902,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 1.35,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.605936876658735,
+								"parameters/Base/Locomotion/current_length": 2.0,
+								"parameters/Base/Locomotion/current_position": 1.35
+							},
+							"desired_target": [
+								0.178999990224838,
+								0.109131164848804,
+								0.0214799456298351
+							],
+							"grounded": true,
+							"last_lock_point": [
+								0.178999990224838,
+								-0.00000000745058059692383,
+								0.0214799456298351
+							],
+							"locked": true,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 1,
+							"pelvis_offset_m": -0.0053661071703931,
+							"phase": "idle",
+							"phase_frame": 1,
+							"raw_forward_velocity_m_s": 0.0,
+							"raw_local": [
+								0.178999990224838,
+								0.109131187200546,
+								0.0214799456298351
+							],
+							"release_offset": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"side": 1,
+							"solved_ankle": [
+								0.178999990224838,
+								0.10913111269474,
+								0.0214800052344799
+							],
+							"target": [
+								0.178999990224838,
+								0.109131157398224,
+								0.0214799456298351
+							]
+						}
+					}
+				},
+				{
+					"actual_swing_frames": [
+						68,
+						62
+					],
+					"finite": true,
+					"first_physical_root_step_m": 0.00169591617304832,
+					"frames": 240,
+					"geometric_support_frames": [
+						133,
+						149
+					],
+					"locked_support_frames": [
+						133,
+						149
+					],
+					"longest_support_streak": [
+						35,
+						32
+					],
+					"max_actual_sole_m": [
+						0.0701162964105606,
+						0.0726872906088829
+					],
+					"max_actual_swing_clearance_m": [
+						0.0701162964105606,
+						0.0726872906088829
+					],
+					"max_angular_speed_deg_s": 518.759800104476,
+					"max_body_speed_m_s": 1.45002353191376,
+					"max_geometric_support_slip_m": 0.000000480548010273196,
+					"max_linear_speed_m_s": 3.74274283647537,
+					"max_locked_goal_error_m": 0.000000308637538637413,
+					"max_locked_support_slip_m": 0.00732355285435915,
+					"max_native_receipt_error_m": 0.0,
+					"max_near_ground_slip_m": 0.415703594684601,
+					"max_root_step_m": 0.0258383695036173,
+					"max_segment_error_m": 0.000000208616256713867,
+					"max_sole_penetration_m": 0.000000270083546638489,
+					"max_swing_basis_error_deg": 0.0559529096807445,
+					"min_actual_sole_m": [
+						-0.000000205356627702713,
+						-0.000000270083546638489
+					],
+					"min_observed_sole_m": -0.000000270083546638489,
+					"near_ground_frames": [
+						172,
+						178
+					],
+					"phase": "march",
+					"raw_first_pose_delta_deg": 0.342640708581921,
+					"raw_first_pose_delta_m": 0.0019897089805454,
+					"skin_edge_violations": 0,
+					"support_streak": [
+						0,
+						24
+					],
+					"witnesses": {
+						"geometric_support": {
+							"anchor": [
+								-0.285731464624405,
+								0.000000000931322574615479,
+								-2.17343688011169
+							],
+							"animated_ankle": [
+								-0.179000005125999,
+								0.107350371778011,
+								-2.09691286087036
+							],
+							"animated_hip": [
+								-0.134250000119209,
+								0.842799961566925,
+								-1.83209252357483
+							],
+							"authored_lift_m": 0.0,
+							"base_length": 0.897684276103973,
+							"base_state": "Locomotion",
+							"base_time": 0.502781689167023,
+							"blend_position": [
+								0.0,
+								1.44992983341217
+							],
+							"body": [
+								0.0,
+								0.000840867054648697,
+								-1.83209252357483
+							],
+							"body_speed_m_s": 1.44997346401215,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 1.12017492208006,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.502781698960472,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.258127799517469,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.181645488549329,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.258127799517469,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.181645488549329,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 1.12017492208006,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.502781698960472,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.258127799517469,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.181645488549329,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 1.12017492208006,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.502781698960472,
+								"parameters/Base/Locomotion/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/current_position": 0.502781698960472
+							},
+							"desired_target": [
+								-0.179000020027161,
+								0.106459490954876,
+								-2.09349060058594
+							],
+							"grounded": true,
+							"key": 2354,
+							"last_lock_point": [
+								-0.179000020027161,
+								-0.00000000745058059692383,
+								-2.09349060058594
+							],
+							"locked": true,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 145,
+							"pelvis_offset_m": -0.00563098386427552,
+							"phase": "march",
+							"phase_frame": 85,
+							"point": [
+								-0.28573152422905,
+								0.000000023283064365387,
+								-2.17343640327454
+							],
+							"raw_forward_velocity_m_s": -1.48720979690552,
+							"raw_local": [
+								-0.179000005125999,
+								0.106509506702423,
+								-0.264820337295532
+							],
+							"release_offset": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"side": 0,
+							"sole_height_m": 0.000000023283064365387,
+							"solved_ankle": [
+								-0.179000049829483,
+								0.106459550559521,
+								-2.09349036216736
+							],
+							"surface_ordinal": 0,
+							"target": [
+								-0.179000020027161,
+								0.106459498405457,
+								-2.09349060058594
+							],
+							"vertex": 1177
+						},
+						"locked_ankle_goal": {
+							"animated_ankle": [
+								-0.178999975323677,
+								0.109321929514408,
+								-2.09691762924194
+							],
+							"animated_hip": [
+								-0.134250000119209,
+								0.900751829147339,
+								-2.24292230606079
+							],
+							"authored_lift_m": 0.0,
+							"base_length": 0.897684276103973,
+							"base_state": "Locomotion",
+							"base_time": 0.786108732223511,
+							"blend_position": [
+								0.0,
+								1.44998860359192
+							],
+							"body": [
+								0.0,
+								0.000830807781312615,
+								-2.24292230606079
+							],
+							"body_speed_m_s": 1.44999492168427,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 1.75141482301035,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.786108761176822,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.403587730268459,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.284006180559285,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.403587730268459,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.284006180559285,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 1.75141482301035,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.786108761176822,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.403587730268459,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.284006180559285,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 1.75141482301035,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.786108761176822,
+								"parameters/Base/Locomotion/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/current_position": 0.786108761176822
+							},
+							"desired_target": [
+								-0.179000020027161,
+								0.106459490954876,
+								-2.09349060058594
+							],
+							"grounded": true,
+							"last_lock_point": [
+								-0.179000020027161,
+								-0.00000000745058059692383,
+								-2.09349060058594
+							],
+							"locked": true,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 162,
+							"pelvis_offset_m": -0.0030828126251168,
+							"phase": "march",
+							"phase_frame": 102,
+							"raw_forward_velocity_m_s": -1.45175457000732,
+							"raw_local": [
+								-0.178999975323677,
+								0.108491122722626,
+								0.146004676818848
+							],
+							"release_offset": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"side": 0,
+							"solved_ankle": [
+								-0.179000049829483,
+								0.10645929723978,
+								-2.09349036216736
+							],
+							"target": [
+								-0.179000020027161,
+								0.106459498405457,
+								-2.09349060058594
+							]
+						},
+						"near_ground": {
+							"anchor": [
+								-0.285731464624405,
+								0.019188042730093,
+								-0.518591165542603
+							],
+							"animated_ankle": [
+								-0.178999990224838,
+								0.128696426749229,
+								-0.896485328674316
+							],
+							"animated_hip": [
+								-0.134250000119209,
+								0.86195707321167,
+								-1.27631855010986
+							],
+							"authored_lift_m": 0.0187854506075382,
+							"base_length": 0.897684276103973,
+							"base_state": "Locomotion",
+							"base_time": 0.119588799774647,
+							"blend_position": [
+								0.0,
+								1.44851505756378
+							],
+							"body": [
+								0.0,
+								0.000779825146310031,
+								-1.27631855010986
+							],
+							"body_speed_m_s": 1.44946563243866,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 0.26643844161974,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.119588797879177,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.0613968115930139,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.0432051637136015,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.0613968115930139,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.0432051637136015,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 0.26643844161974,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.119588797879177,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.0613968115930139,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.0432051637136015,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 0.26643844161974,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.119588797879177,
+								"parameters/Base/Locomotion/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/current_position": 0.119588797879177
+							},
+							"desired_target": [
+								-0.178999990224838,
+								0.125244945287704,
+								-0.854333937168121
+							],
+							"grounded": true,
+							"key": 2354,
+							"last_lock_point": [
+								-0.179000005125999,
+								-0.00000000745058059692383,
+								-0.671537637710571
+							],
+							"locked": false,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 122,
+							"pelvis_offset_m": -0.0390027447066406,
+							"phase": "march",
+							"phase_frame": 62,
+							"point": [
+								-0.285731464624405,
+								0.018796481192112,
+								-0.934294760227203
+							],
+							"raw_forward_velocity_m_s": 0.683398246765137,
+							"raw_local": [
+								-0.178999990224838,
+								0.127916604280472,
+								0.379833221435547
+							],
+							"release_offset": [
+								-0.00000000448814319042867,
+								0.0,
+								0.042151402682066
+							],
+							"side": 0,
+							"sole_height_m": 0.018796481192112,
+							"solved_ankle": [
+								-0.178999990224838,
+								0.125244960188866,
+								-0.854333877563477
+							],
+							"surface_ordinal": 0,
+							"target": [
+								-0.178999990224838,
+								0.125244975090027,
+								-0.854333937168121
+							],
+							"vertex": 1177
+						}
+					}
+				},
+				{
+					"actual_swing_frames": [
+						102,
+						108
+					],
+					"finite": true,
+					"first_physical_root_step_m": 0.0256948042660952,
+					"frames": 240,
+					"geometric_support_frames": [
+						107,
+						107
+					],
+					"locked_support_frames": [
+						107,
+						107
+					],
+					"longest_support_streak": [
+						20,
+						14
+					],
+					"max_actual_sole_m": [
+						0.113419480621815,
+						0.112740494310856
+					],
+					"max_actual_swing_clearance_m": [
+						0.113419480621815,
+						0.112740494310856
+					],
+					"max_angular_speed_deg_s": 897.477533731458,
+					"max_body_speed_m_s": 3.80001044273376,
+					"max_geometric_support_slip_m": 0.0000615120006841607,
+					"max_linear_speed_m_s": 6.36320739984512,
+					"max_locked_goal_error_m": 0.000000246320297492275,
+					"max_locked_support_slip_m": 0.00683238124474883,
+					"max_native_receipt_error_m": 0.0,
+					"max_near_ground_slip_m": 0.22260856628418,
+					"max_root_step_m": 0.063970573246479,
+					"max_segment_error_m": 0.000000208616256713867,
+					"max_sole_penetration_m": 0.000000254716724157333,
+					"max_swing_basis_error_deg": 0.0395646811852521,
+					"min_actual_sole_m": [
+						-0.000000239117071032524,
+						-0.000000254716724157333
+					],
+					"min_observed_sole_m": -0.000000254716724157333,
+					"near_ground_frames": [
+						138,
+						132
+					],
+					"phase": "run",
+					"raw_first_pose_delta_deg": 2.00115172515606,
+					"raw_first_pose_delta_m": 0.0256947726011276,
+					"skin_edge_violations": 0,
+					"support_streak": [
+						7,
+						0
+					],
+					"witnesses": {
+						"geometric_support": {
+							"anchor": [
+								0.188840851187706,
+								0.0000000745058059692383,
+								-5.5198221206665
+							],
+							"animated_ankle": [
+								0.179000034928322,
+								0.106314718723297,
+								-5.3546724319458
+							],
+							"animated_hip": [
+								0.134250000119209,
+								0.859437942504883,
+								-5.65959119796753
+							],
+							"authored_lift_m": 0.0,
+							"base_length": 0.897684276103973,
+							"base_state": "Locomotion",
+							"base_time": 0.443586766719818,
+							"blend_position": [
+								0.0,
+								1.53819572925568
+							],
+							"body": [
+								0.0,
+								0.000828029063995928,
+								-5.65959119796753
+							],
+							"body_speed_m_s": 1.72499644756317,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 0.988291307893005,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.443586776543458,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.227737164580469,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.160259486186255,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.227737164580469,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.160259486186255,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 0.988291307893005,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.443586776543458,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.227737164580469,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.160259486186255,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 0.988291307893005,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.443586776543458,
+								"parameters/Base/Locomotion/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/current_position": 0.443586776543458
+							},
+							"desired_target": [
+								0.178999960422516,
+								0.109131164848804,
+								-5.3514723777771
+							],
+							"grounded": true,
+							"key": 2629,
+							"last_lock_point": [
+								0.178999960422516,
+								-0.00000000745058059692383,
+								-5.3514723777771
+							],
+							"locked": true,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 303,
+							"pelvis_offset_m": -0.00421116501092911,
+							"phase": "run",
+							"phase_frame": 3,
+							"point": [
+								0.188840821385384,
+								0.0000942880287766457,
+								-5.51988363265991
+							],
+							"raw_forward_velocity_m_s": -1.59936904907227,
+							"raw_local": [
+								0.179000034928322,
+								0.105486690998077,
+								0.304918766021729
+							],
+							"release_offset": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"side": 1,
+							"sole_height_m": 0.0000942880287766457,
+							"solved_ankle": [
+								0.178999960422516,
+								0.109131157398224,
+								-5.3514723777771
+							],
+							"surface_ordinal": 0,
+							"target": [
+								0.178999960422516,
+								0.109131157398224,
+								-5.3514723777771
+							],
+							"vertex": 1314
+						},
+						"locked_ankle_goal": {
+							"animated_ankle": [
+								-0.178999990224838,
+								0.110118567943573,
+								-18.4359092712402
+							],
+							"animated_hip": [
+								-0.134250000119209,
+								0.85342663526535,
+								-18.7956790924072
+							],
+							"authored_lift_m": 0.000142309814691544,
+							"base_length": 0.460870534181595,
+							"base_state": "Locomotion",
+							"base_time": 0.413304686546326,
+							"blend_position": [
+								0.0,
+								3.79995894432068
+							],
+							"body": [
+								0.0,
+								0.000845105561893433,
+								-18.7956790924072
+							],
+							"body_speed_m_s": 3.7998960018158,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 1.79358261515325,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.805035442855834,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.413304676418388,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.290844031553681,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.413304676418388,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.290844031553681,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 1.79358261515325,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.805035442855834,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.413304676418388,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.290844031553681,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 1.79358261515325,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.805035442855834,
+								"parameters/Base/Locomotion/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/current_position": 0.413304676418388
+							},
+							"desired_target": [
+								-0.179000005125999,
+								0.106459490954876,
+								-18.423755645752
+							],
+							"grounded": true,
+							"last_lock_point": [
+								-0.179000005125999,
+								-0.00000000745058059692383,
+								-18.423755645752
+							],
+							"locked": true,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 517,
+							"pelvis_offset_m": -0.0109257651051942,
+							"phase": "run",
+							"phase_frame": 217,
+							"raw_forward_velocity_m_s": -3.39488983154297,
+							"raw_local": [
+								-0.178999990224838,
+								0.109273463487625,
+								0.359769821166992
+							],
+							"release_offset": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"side": 0,
+							"solved_ankle": [
+								-0.178999990224838,
+								0.106459736824036,
+								-18.423755645752
+							],
+							"target": [
+								-0.179000005125999,
+								0.106459498405457,
+								-18.423755645752
+							]
+						},
+						"near_ground": {
+							"anchor": [
+								0.188840836286545,
+								0.0153201567009091,
+								-5.43901395797729
+							],
+							"animated_ankle": [
+								0.179000049829483,
+								0.125506713986397,
+								-5.49714756011963
+							],
+							"animated_hip": [
+								0.134250000119209,
+								0.856274545192719,
+								-5.86417484283447
+							],
+							"authored_lift_m": 0.0155347250401974,
+							"base_length": 0.897684276103973,
+							"base_state": "Locomotion",
+							"base_time": 0.550312936306,
+							"blend_position": [
+								0.0,
+								1.92941451072693
+							],
+							"body": [
+								0.0,
+								0.000840833061374724,
+								-5.86417484283447
+							],
+							"body_speed_m_s": 2.27499961853027,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 1.22607235112488,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.550312926665367,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.282530301122428,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.198817619308375,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.282530301122428,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.198817619308375,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 1.22607235112488,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.550312926665367,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.282530301122428,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.198817619308375,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 1.22607235112488,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.550312926665367,
+								"parameters/Base/Locomotion/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/current_position": 0.550312926665367
+							},
+							"desired_target": [
+								0.179000020027161,
+								0.124665893614292,
+								-5.49327278137207
+							],
+							"grounded": true,
+							"key": 2629,
+							"last_lock_point": [
+								0.178999960422516,
+								-0.00000000745058059692383,
+								-5.3514723777771
+							],
+							"locked": false,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 309,
+							"pelvis_offset_m": -0.00162838360449919,
+							"phase": "run",
+							"phase_frame": 9,
+							"point": [
+								0.18884089589119,
+								0.0155346598476171,
+								-5.66162252426147
+							],
+							"raw_forward_velocity_m_s": 1.03142738342285,
+							"raw_local": [
+								0.179000049829483,
+								0.124665878713131,
+								0.367027282714844
+							],
+							"release_offset": [
+								-0.0000000265991850767477,
+								0.0,
+								0.0038748630322516
+							],
+							"side": 1,
+							"sole_height_m": 0.0155346598476171,
+							"solved_ankle": [
+								0.179000020027161,
+								0.124665878713131,
+								-5.49327278137207
+							],
+							"surface_ordinal": 0,
+							"target": [
+								0.179000020027161,
+								0.124665915966034,
+								-5.49327278137207
+							],
+							"vertex": 1314
+						}
+					}
+				},
+				{
+					"actual_swing_frames": [
+						113,
+						107
+					],
+					"finite": true,
+					"first_physical_root_step_m": 0.0648612976074219,
+					"frames": 240,
+					"geometric_support_frames": [
+						101,
+						108
+					],
+					"locked_support_frames": [
+						101,
+						108
+					],
+					"longest_support_streak": [
+						9,
+						10
+					],
+					"max_actual_sole_m": [
+						0.113618314266205,
+						0.113227672874928
+					],
+					"max_actual_swing_clearance_m": [
+						0.113618314266205,
+						0.113227672874928
+					],
+					"max_angular_speed_deg_s": 1379.08137795863,
+					"max_body_speed_m_s": 5.40000867843628,
+					"max_geometric_support_slip_m": 0.0000000894069671630859,
+					"max_linear_speed_m_s": 9.87521857023239,
+					"max_locked_goal_error_m": 0.000000305473804473877,
+					"max_locked_support_slip_m": 0.00635273149237037,
+					"max_native_receipt_error_m": 0.0,
+					"max_near_ground_slip_m": 0.220907211303711,
+					"max_root_step_m": 0.0900001525878906,
+					"max_segment_error_m": 0.000000238418579101562,
+					"max_sole_penetration_m": 0.000000325031578540802,
+					"max_swing_basis_error_deg": 0.0395646811852521,
+					"min_actual_sole_m": [
+						-0.000000325031578540802,
+						-0.000000250991433858871
+					],
+					"min_observed_sole_m": -0.000000325031578540802,
+					"near_ground_frames": [
+						127,
+						133
+					],
+					"phase": "sprint",
+					"raw_first_pose_delta_deg": 10.1275090956133,
+					"raw_first_pose_delta_m": 0.0919882506132126,
+					"skin_edge_violations": 0,
+					"support_streak": [
+						7,
+						0
+					],
+					"witnesses": {
+						"geometric_support": {
+							"anchor": [
+								-0.28573152422905,
+								0.0000000209547579288483,
+								-30.930233001709
+							],
+							"animated_ankle": [
+								-0.178999990224838,
+								0.108633503317833,
+								-30.8589973449707
+							],
+							"animated_hip": [
+								-0.134250000119209,
+								0.905274450778961,
+								-30.7898597717285
+							],
+							"authored_lift_m": 0.0,
+							"base_length": 0.324316293001175,
+							"base_state": "Locomotion",
+							"base_time": 0.210241004824638,
+							"blend_position": [
+								0.0,
+								5.39999914169312
+							],
+							"body": [
+								0.0,
+								0.000845123082399368,
+								-30.7898597717285
+							],
+							"body_speed_m_s": 5.40000867843628,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 1.29651828346229,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.581932029045995,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.298763527862986,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.210241001088768,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.298763527862986,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.210241001088768,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 1.29651828346229,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.581932029045995,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.298763527862986,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.210241001088768,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 1.29651828346229,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.581932029045995,
+								"parameters/Base/Locomotion/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/current_position": 0.210241001088768
+							},
+							"desired_target": [
+								-0.179000005125999,
+								0.106459490954876,
+								-30.8502864837646
+							],
+							"grounded": true,
+							"key": 2354,
+							"last_lock_point": [
+								-0.179000005125999,
+								-0.00000000745058059692383,
+								-30.8502864837646
+							],
+							"locked": true,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 660,
+							"pelvis_offset_m": -0.0172227606737087,
+							"phase": "sprint",
+							"phase_frame": 120,
+							"point": [
+								-0.285731434822083,
+								0.0000000139698386192322,
+								-30.930233001709
+							],
+							"raw_forward_velocity_m_s": -5.39211273193359,
+							"raw_local": [
+								-0.178999990224838,
+								0.107788383960724,
+								-0.0691375732421875
+							],
+							"release_offset": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"side": 0,
+							"sole_height_m": 0.0000000139698386192322,
+							"solved_ankle": [
+								-0.178999975323677,
+								0.106459513306618,
+								-30.8502864837646
+							],
+							"surface_ordinal": 0,
+							"target": [
+								-0.179000005125999,
+								0.106459498405457,
+								-30.8502864837646
+							],
+							"vertex": 1177
+						},
+						"locked_ankle_goal": {
+							"animated_ankle": [
+								-0.179000005125999,
+								0.109012976288795,
+								-30.8592090606689
+							],
+							"animated_hip": [
+								-0.134250000119209,
+								0.885522663593292,
+								-30.6098594665527
+							],
+							"authored_lift_m": 0.0,
+							"base_length": 0.324316293001175,
+							"base_state": "Locomotion",
+							"base_time": 0.176907673478127,
+							"blend_position": [
+								0.0,
+								5.39999914169312
+							],
+							"body": [
+								0.0,
+								0.000845120055601001,
+								-30.6098594665527
+							],
+							"body_speed_m_s": 5.40000867843628,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 1.09095763691094,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.489667750427274,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.251395106810355,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.176907667755435,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.251395106810355,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.176907667755435,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 1.09095763691094,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.489667750427274,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.251395106810355,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.176907667755435,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 1.09095763691094,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.489667750427274,
+								"parameters/Base/Locomotion/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/current_position": 0.176907667755435
+							},
+							"desired_target": [
+								-0.179000005125999,
+								0.106459490954876,
+								-30.8502864837646
+							],
+							"grounded": true,
+							"last_lock_point": [
+								-0.179000005125999,
+								-0.00000000745058059692383,
+								-30.8502864837646
+							],
+							"locked": true,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 658,
+							"pelvis_offset_m": -0.0246990240456593,
+							"phase": "sprint",
+							"phase_frame": 118,
+							"raw_forward_velocity_m_s": -4.86465454101562,
+							"raw_local": [
+								-0.179000005125999,
+								0.108167856931686,
+								-0.249349594116211
+							],
+							"release_offset": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"side": 0,
+							"solved_ankle": [
+								-0.179000005125999,
+								0.106459185481071,
+								-30.8502864837646
+							],
+							"target": [
+								-0.179000005125999,
+								0.106459498405457,
+								-30.8502864837646
+							]
+						},
+						"near_ground": {
+							"anchor": [
+								0.216126337647438,
+								0.0177250504493713,
+								-21.0154438018799
+							],
+							"animated_ankle": [
+								0.179000049829483,
+								0.106839716434479,
+								-21.2500343322754
+							],
+							"animated_hip": [
+								0.134250000119209,
+								0.836191177368164,
+								-21.6373176574707
+							],
+							"authored_lift_m": 0.0,
+							"base_length": 0.324316293001175,
+							"base_state": "Locomotion",
+							"base_time": 0.147663936018944,
+							"blend_position": [
+								0.0,
+								4.91653490066528
+							],
+							"body": [
+								0.0,
+								0.000839410407934338,
+								-21.6373176574707
+							],
+							"body_speed_m_s": 5.1648325920105,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 0.910616859925305,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.408723211804393,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.209838232960569,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.147663941712993,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.209838232960569,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.147663941712993,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 0.910616859925305,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.408723211804393,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.209838232960569,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.147663941712993,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 0.910616859925305,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.408723211804393,
+								"parameters/Base/Locomotion/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/current_position": 0.147663941712993
+							},
+							"desired_target": [
+								0.179000049829483,
+								0.109131164848804,
+								-21.2500343322754
+							],
+							"grounded": true,
+							"key": 1,
+							"last_lock_point": [
+								0.179000049829483,
+								-0.00000000745058059692383,
+								-21.2500343322754
+							],
+							"locked": true,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 558,
+							"pelvis_offset_m": -0.0188810521054718,
+							"phase": "sprint",
+							"phase_frame": 18,
+							"point": [
+								0.216126456856728,
+								0.00699098221957684,
+								-21.2363510131836
+							],
+							"raw_forward_velocity_m_s": -0.587081909179688,
+							"raw_local": [
+								0.179000049829483,
+								0.106000304222107,
+								0.387283325195312
+							],
+							"release_offset": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"side": 1,
+							"sole_height_m": 0.00699098221957684,
+							"solved_ankle": [
+								0.179000049829483,
+								0.109131157398224,
+								-21.2500343322754
+							],
+							"surface_ordinal": 0,
+							"target": [
+								0.179000049829483,
+								0.109131157398224,
+								-21.2500343322754
+							],
+							"vertex": 0
+						},
+						"previous_sprint_failure_tick": {
+							"animated_ankle": [
+								-0.178999960422516,
+								0.212589547038078,
+								-20.9010734558105
+							],
+							"animated_hip": [
+								-0.134250000119209,
+								0.905222833156586,
+								-21.0497188568115
+							],
+							"authored_lift_m": 0.102613274008036,
+							"base_length": 0.460870534181595,
+							"base_state": "Locomotion",
+							"base_time": 0.0688228383660316,
+							"blend_position": [
+								0.0,
+								4.43902444839478
+							],
+							"body": [
+								0.0,
+								0.000845121569000185,
+								-21.0497188568115
+							],
+							"body_speed_m_s": 4.80194044113159,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 0.298664542368588,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.134053229608548,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.0688228415008059,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.0484308884635303,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.0688228415008059,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.0484308884635303,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 0.298664542368588,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.134053229608548,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.0688228415008059,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.0484308884635303,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 0.298664542368588,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.134053229608548,
+								"parameters/Base/Locomotion/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/current_position": 0.0688228415008059
+							},
+							"desired_target": [
+								-0.178999960422516,
+								0.209072798490524,
+								-20.8974647521973
+							],
+							"grounded": true,
+							"last_lock_point": [
+								-0.179000020027161,
+								-0.00000000745058059692383,
+								-20.181116104126
+							],
+							"locked": false,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 551,
+							"pelvis_offset_m": -0.00212636719320822,
+							"phase": "sprint",
+							"phase_frame": 11,
+							"raw_forward_velocity_m_s": 5.71460723876953,
+							"raw_local": [
+								-0.178999960422516,
+								0.211744427680969,
+								0.148645401000977
+							],
+							"release_offset": [
+								-0.00000000364948538056353,
+								0.0,
+								0.00360861117951572
+							],
+							"side": 0,
+							"solved_ankle": [
+								-0.178999915719032,
+								0.209072813391685,
+								-20.8974647521973
+							],
+							"target": [
+								-0.178999960422516,
+								0.209072828292847,
+								-20.8974647521973
+							]
+						}
+					}
+				},
+				{
+					"actual_swing_frames": [
+						10,
+						19
+					],
+					"finite": true,
+					"first_physical_root_step_m": 0.0877761840820312,
+					"frames": 120,
+					"geometric_support_frames": [
+						106,
+						96
+					],
+					"locked_support_frames": [
+						106,
+						96
+					],
+					"longest_support_streak": [
+						105,
+						86
+					],
+					"max_actual_sole_m": [
+						0.111289456486702,
+						0.0810082629323006
+					],
+					"max_actual_swing_clearance_m": [
+						0.111289456486702,
+						0.0810082629323006
+					],
+					"max_angular_speed_deg_s": 896.371862708617,
+					"max_body_speed_m_s": 5.26657056808472,
+					"max_geometric_support_slip_m": 0.00000381481368094683,
+					"max_linear_speed_m_s": 6.71246185898781,
+					"max_locked_goal_error_m": 0.000000253757633572604,
+					"max_locked_support_slip_m": 0.0056685209274292,
+					"max_native_receipt_error_m": 0.0,
+					"max_near_ground_slip_m": 0.0982475280761719,
+					"max_root_step_m": 0.0877761840820312,
+					"max_segment_error_m": 0.000000178813934326172,
+					"max_sole_penetration_m": 0.000000254716724157333,
+					"max_swing_basis_error_deg": 0.0,
+					"min_actual_sole_m": [
+						-0.000000218860805034637,
+						-0.000000254716724157333
+					],
+					"min_observed_sole_m": -0.000000254716724157333,
+					"near_ground_frames": [
+						110,
+						101
+					],
+					"phase": "stop",
+					"raw_first_pose_delta_deg": 11.9502859482828,
+					"raw_first_pose_delta_m": 0.0923379510641098,
+					"skin_edge_violations": 0,
+					"support_streak": [
+						105,
+						86
+					],
+					"witnesses": {
+						"geometric_support": {
+							"anchor": [
+								-0.285731494426727,
+								-0.0000000540167093276978,
+								-43.1045036315918
+							],
+							"animated_ankle": [
+								-0.178999975323677,
+								0.0989535003900528,
+								-43.2973327636719
+							],
+							"animated_hip": [
+								-0.134250000119209,
+								0.917906939983368,
+								-43.4119834899902
+							],
+							"authored_lift_m": 0.0,
+							"base_length": 2.0,
+							"base_state": "Locomotion",
+							"base_time": 0.262155055999756,
+							"blend_position": [
+								0.0,
+								0.361104696989059
+							],
+							"body": [
+								0.0,
+								0.00083966797683388,
+								-43.4119834899902
+							],
+							"body_speed_m_s": 0.154724106192589,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 0.262155058409069,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.117666235031622,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.060409769068792,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.0425105782335932,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.060409769068792,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.0425105782335932,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 0.262155058409069,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.117666235031622,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.060409769068792,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.0425105782335932,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 0.262155058409069,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.117666235031622,
+								"parameters/Base/Locomotion/current_length": 2.0,
+								"parameters/Base/Locomotion/current_position": 0.262155058409069
+							},
+							"desired_target": [
+								-0.179000020027161,
+								0.106459490954876,
+								-43.0245590209961
+							],
+							"grounded": true,
+							"key": 2354,
+							"last_lock_point": [
+								-0.179000020027161,
+								-0.00000000745058059692383,
+								-43.0245590209961
+							],
+							"locked": true,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 827,
+							"pelvis_offset_m": -0.0834459095757928,
+							"phase": "stop",
+							"phase_frame": 47,
+							"point": [
+								-0.28573152422905,
+								0.00000258302316069603,
+								-43.1045074462891
+							],
+							"raw_forward_velocity_m_s": 0.8148193359375,
+							"raw_local": [
+								-0.178999975323677,
+								0.0981138348579407,
+								0.114650726318359
+							],
+							"release_offset": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"side": 0,
+							"sole_height_m": 0.00000258302316069603,
+							"solved_ankle": [
+								-0.179000049829483,
+								0.106459513306618,
+								-43.0245590209961
+							],
+							"surface_ordinal": 0,
+							"target": [
+								-0.179000020027161,
+								0.106459498405457,
+								-43.0245590209961
+							],
+							"vertex": 1177
+						},
+						"locked_ankle_goal": {
+							"animated_ankle": [
+								0.178999990224838,
+								0.0930410847067833,
+								-43.4594764709473
+							],
+							"animated_hip": [
+								0.134250000119209,
+								0.908619225025177,
+								-43.4064598083496
+							],
+							"authored_lift_m": 0.0,
+							"base_length": 2.0,
+							"base_state": "Locomotion",
+							"base_time": 0.223121613264084,
+							"blend_position": [
+								0.0,
+								0.457742959260941
+							],
+							"body": [
+								0.0,
+								0.000845427101012319,
+								-43.4064598083496
+							],
+							"body_speed_m_s": 0.201873764395714,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 0.223121608086339,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.100146378014016,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.0514150857914061,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.036180986297655,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.0514150857914061,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.036180986297655,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 0.223121608086339,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.100146378014016,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.0514150857914061,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.036180986297655,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 0.223121608086339,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.100146378014016,
+								"parameters/Base/Locomotion/current_length": 2.0,
+								"parameters/Base/Locomotion/current_position": 0.223121608086339
+							},
+							"desired_target": [
+								0.178999945521355,
+								0.109131164848804,
+								-43.662784576416
+							],
+							"grounded": true,
+							"last_lock_point": [
+								0.178999945521355,
+								-0.00000000745058059692383,
+								-43.662784576416
+							],
+							"locked": true,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 825,
+							"pelvis_offset_m": -0.0712454098960784,
+							"phase": "stop",
+							"phase_frame": 45,
+							"raw_forward_velocity_m_s": -0.860366821289062,
+							"raw_local": [
+								0.178999990224838,
+								0.0921956598758698,
+								-0.0530166625976562
+							],
+							"release_offset": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"side": 1,
+							"solved_ankle": [
+								0.178999930620193,
+								0.109130911529064,
+								-43.662784576416
+							],
+							"target": [
+								0.178999945521355,
+								0.109131157398224,
+								-43.662784576416
+							]
+						},
+						"near_ground": {
+							"anchor": [
+								-0.179870054125786,
+								0.0117927752435207,
+								-41.4886856079102
+							],
+							"animated_ankle": [
+								-0.178999990224838,
+								0.126266792416573,
+								-41.4297523498535
+							],
+							"animated_hip": [
+								-0.134250000119209,
+								0.839164793491364,
+								-41.8465461730957
+							],
+							"authored_lift_m": 0.0162905193865299,
+							"base_length": 0.324316293001175,
+							"base_state": "Locomotion",
+							"base_time": 0.313400059938431,
+							"blend_position": [
+								0.0,
+								5.2717342376709
+							],
+							"body": [
+								0.0,
+								0.000845115631818771,
+								-41.8465461730957
+							],
+							"body_speed_m_s": 5.00015211105347,
+							"clip_clocks": {
+								"parameters/Base/Locomotion/0/current_length": 2.0,
+								"parameters/Base/Locomotion/0/current_position": 1.93268152720578,
+								"parameters/Base/Locomotion/1/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/1/current_position": 0.867468894941565,
+								"parameters/Base/Locomotion/10/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/10/current_position": 0.445357970395656,
+								"parameters/Base/Locomotion/11/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/11/current_position": 0.313400053241386,
+								"parameters/Base/Locomotion/2/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/2/current_position": 0.445357970395656,
+								"parameters/Base/Locomotion/3/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/3/current_position": 0.313400053241386,
+								"parameters/Base/Locomotion/4/current_length": 2.0,
+								"parameters/Base/Locomotion/4/current_position": 1.93268152720578,
+								"parameters/Base/Locomotion/5/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/5/current_position": 0.867468894941565,
+								"parameters/Base/Locomotion/6/current_length": 0.460870520182952,
+								"parameters/Base/Locomotion/6/current_position": 0.445357970395656,
+								"parameters/Base/Locomotion/7/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/7/current_position": 0.313400053241386,
+								"parameters/Base/Locomotion/8/current_length": 2.0,
+								"parameters/Base/Locomotion/8/current_position": 1.93268152720578,
+								"parameters/Base/Locomotion/9/current_length": 0.897684261716645,
+								"parameters/Base/Locomotion/9/current_position": 0.867468894941565,
+								"parameters/Base/Locomotion/current_length": 0.324316291980596,
+								"parameters/Base/Locomotion/current_position": 0.313400053241386
+							},
+							"desired_target": [
+								-0.179000005125999,
+								0.122750014066696,
+								-41.4236946105957
+							],
+							"grounded": true,
+							"key": 2352,
+							"last_lock_point": [
+								-0.179000005125999,
+								-0.00000000745058059692383,
+								-41.3655738830566
+							],
+							"locked": false,
+							"max_reach_m": 0.830885291099548,
+							"observed_frame": 783,
+							"pelvis_offset_m": -0.0080500084881752,
+							"phase": "stop",
+							"phase_frame": 3,
+							"point": [
+								-0.179853647947311,
+								0.0196378901600838,
+								-41.5869331359863
+							],
+							"raw_forward_velocity_m_s": -1.81182861328125,
+							"raw_local": [
+								-0.178999990224838,
+								0.125421673059464,
+								0.416793823242188
+							],
+							"release_offset": [
+								-0.00000000817793033291991,
+								0.0,
+								0.00605873437598348
+							],
+							"side": 0,
+							"sole_height_m": 0.0196378901600838,
+							"solved_ankle": [
+								-0.178983613848686,
+								0.123009547591209,
+								-41.4238510131836
+							],
+							"surface_ordinal": 0,
+							"target": [
+								-0.178983613848686,
+								0.123009502887726,
+								-41.4238510131836
+							],
+							"vertex": 1176
+						}
+					}
+				}
+			],
+			"physical_support_positive_tolerance_m": 0.00100000004749745,
+			"source_sha256": "c0e57b979402cde4f066399981050210dd132577d5d6226bd0a5b92e07d35298"
+		}
+	],
+	"checks": 1013,
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"near_ground_note": "The full 2-cm band is reported without production flags; height proximity alone does not prove load-bearing contact.",
+	"passed": true,
+	"scope": "Independent flat-surface native contact regression; no full release/device acceptance",
+	"sources": {
+		"scripts/character_core/character_core.gd": "45292630f1480931fc504580a017e297a4dea1532d649499be7c13be249d7516",
+		"scripts/character_core/foot_alignment_modifier.gd": "b4a06a02f496cbaaeb5bf95012a936d22bcbea2b84dd23f59aab1c6df3460547",
+		"scripts/character_core/foot_placement.gd": "9e25ea712a245554a3a8bc778a960ebc8601acde4f6be11dd5d978885d36409c",
+		"scripts/character_core/locomotion_graph.gd": "be8887a338141b055c20c1955e8a00ff5cbb89e546eb5d73233dfbc8c7434c85",
+		"tests/core_contact_test.gd": "5ea26d540da0f5167c3256d0a0684445500746d1e6e519ea438ac91551c8156e",
+		"tests/motion_skin_measurement.gd": "2358f8ce00d164be90bd6e363dbe84ac064f130baf9ca1248ce13d294477ac12"
+	},
+	"transition_note": "Raw first-pose rig deltas and physical root motion are reported separately; the existing full transition gate remains mandatory.",
+	"unchanged_limits": {
+		"max_angular_speed_deg_s": 2400.0,
+		"max_linear_speed_m_s": 12.0,
+		"max_sole_penetration_m": 0.01,
+		"max_support_slip_m": 0.015
+	}
+}

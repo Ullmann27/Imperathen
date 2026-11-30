@@ -14,6 +14,7 @@ class Leg extends RefCounted:
 	var solver: TwoBoneIK3D
 	var aligner: SkeletonModifier3D
 	var ankle_height: float = 0.10
+	var sole_offset: float = 0.0
 	var max_reach: float = 0.8
 	var grounded: bool = false
 	var locked: bool = false
@@ -29,12 +30,13 @@ class Leg extends RefCounted:
 	var animated_ankle: Vector3 = Vector3.INF
 	var desired_target: Vector3 = Vector3.INF
 	var animated_hip: Vector3 = Vector3.INF
-	var previous_animated_local: Vector3 = Vector3.INF
 	var release_offset: Vector3 = Vector3.ZERO
 
 @export_range(0.05,0.5,0.01) var probe_up: float = 0.32
 @export_range(0.1,1.0,0.01) var probe_down: float = 0.48
 @export_range(0.01,0.3,0.01) var maximum_pelvis_drop: float = 0.18
+# Serialized by existing scenes; retained for compatibility. A continuing
+# physical contact is never relocated merely because its probe moves away.
 @export_range(0.05,0.5,0.01) var maximum_plant_drift: float = 0.24
 @export_range(0.01,0.15,0.005) var swing_threshold: float = 0.055
 @export_range(0.01,0.2,0.005) var turn_step_height: float = 0.085
@@ -83,6 +85,7 @@ func bind(body: CharacterBody3D, skeleton: Skeleton3D, pelvis: int, spine: int, 
 	if left == null or right == null:
 		return false
 	_legs = [left,right]
+	_bind_sole_offsets()
 	_pose = BodyPose.new()
 	_pose.name = "BodyPoseModifier"
 	_pose.set("pelvis_bone",pelvis)
@@ -176,6 +179,62 @@ func _make_leg(thigh: StringName, shin: StringName, foot: StringName,
 	pole.global_position = shin_position-_body.global_basis.z.normalized()*0.5
 	return leg
 
+# The model-wide ground offset places its lowest sole on the floor. A
+# simplified LOD can have different left/right sole thicknesses. Measure the
+# actual imported bind-pose skin once, without editing its vertices or bones.
+# Keep this geometric offset separate from the authored ankle swing reference.
+func _bind_sole_offsets() -> void:
+	var lowest: Array[float] = [INF,INF]
+	for node: Node in _body.find_children("*","MeshInstance3D",true,false):
+		var mesh: MeshInstance3D = node as MeshInstance3D
+		if mesh.mesh == null or mesh.skin == null or not mesh.is_visible_in_tree() or mesh.get_node_or_null(mesh.skeleton) != _skeleton:
+			continue
+		var bones: PackedInt32Array = PackedInt32Array()
+		var transforms: Array[Transform3D] = []
+		var valid: bool = true
+		for bind_index: int in range(mesh.skin.get_bind_count()):
+			var bind_name: String = String(mesh.skin.get_bind_name(bind_index))
+			var bone: int = _skeleton.find_bone(bind_name) if not bind_name.is_empty() else mesh.skin.get_bind_bone(bind_index)
+			if bone < 0 or bone >= _skeleton.get_bone_count():
+				valid = false
+				break
+			bones.append(bone)
+			transforms.append(_skeleton.get_bone_global_rest(bone)*mesh.skin.get_bind_pose(bind_index))
+		if not valid:
+			continue
+		for surface: int in range(mesh.mesh.get_surface_count()):
+			var arrays: Array = mesh.mesh.surface_get_arrays(surface)
+			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var joints: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+			if vertices.is_empty() or joints.size()!=weights.size() or joints.size()%vertices.size()!=0:
+				continue
+			var influences: int = joints.size()/vertices.size()
+			if influences not in [4,8]:
+				continue
+			for vertex: int in range(vertices.size()):
+				var amounts: Vector2 = Vector2.ZERO
+				var position: Vector3 = Vector3.ZERO
+				var weight_sum: float = 0.0
+				for slot: int in range(influences):
+					var index: int = vertex*influences+slot
+					var joint: int = joints[index]
+					var weight: float = weights[index]
+					if joint<0 or joint>=bones.size() or not is_finite(weight) or weight<0.0:
+						continue
+					weight_sum += weight
+					position += (transforms[joint]*vertices[vertex])*weight
+					if bones[joint]==_legs[0].foot: amounts.x += weight
+					if bones[joint]==_legs[1].foot: amounts.y += weight
+				if absf(weight_sum-1.0)>.002 or not position.is_finite():
+					continue
+				var world_y: float = _skeleton.to_global(position).y
+				for side: int in [0,1]:
+					if amounts[side]>=.5: lowest[side] = minf(lowest[side],world_y)
+	for side: int in [0,1]:
+		if is_finite(lowest[side]):
+			_legs[side].sole_offset = lowest[side]-_body.global_position.y
+
 # Internal adapter contract consumed by CharacterCore. A node reference
 # can survive remove_child(), so instance validity alone is insufficient.
 func _live(node: Variant) -> bool:
@@ -257,9 +316,6 @@ func update_pose(delta: float, on_floor: bool, speed: float, yaw_rate: float) ->
 		var ankle: Vector3 = _skeleton.to_global(_skeleton.get_bone_global_pose(leg.foot).origin)
 		leg.aligner.set("animated_world_basis",_skeleton.global_basis.orthonormalized()*_skeleton.get_bone_global_pose(leg.foot).basis)
 		leg.aligner.set("has_animated_basis",true)
-		var animated_local: Vector3 = _body.to_local(ankle)
-		var recovering: bool = speed >= 0.12 and leg.previous_animated_local.is_finite() and (animated_local-leg.previous_animated_local).dot(Vector3.FORWARD) > 0.00001
-		leg.previous_animated_local = animated_local
 		var knee: Vector3 = _skeleton.to_global(_skeleton.get_bone_global_pose(leg.shin).origin)
 		leg.pole.global_position = knee+forward*0.5
 		var swing: float = maxf(0.0,ankle.y-(_body.global_position.y+leg.ankle_height))
@@ -291,7 +347,10 @@ func update_pose(delta: float, on_floor: bool, speed: float, yaw_rate: float) ->
 		var target_weight: float = 0.0
 		var target: Vector3 = ankle
 		if valid:
-			var planted: bool = not stepping and not recovering and swing <= minf(swing_threshold,_body.safe_margin)
+			# A blended ankle can move forward while its sole still touches.
+			# Preserve that support until an actual authored/turn lift clears
+			# the existing physical collision margin; direction is no liftoff.
+			var planted: bool = not stepping and swing <= minf(swing_threshold,_body.safe_margin)
 			if leg.locked and is_instance_valid(leg.lock_surface):
 				leg.lock_point = leg.lock_surface.to_global(leg.local_lock)
 				leg.lock_normal = (leg.lock_surface.global_basis*leg.local_normal).normalized()
@@ -310,7 +369,7 @@ func update_pose(delta: float, on_floor: bool, speed: float, yaw_rate: float) ->
 			else:
 				leg.locked = false
 				leg.lock_surface = null
-			target = point+normal*leg.ankle_height+Vector3.UP*(0.0 if planted else swing)
+			target = point+normal*(leg.ankle_height-leg.sole_offset)+Vector3.UP*(0.0 if planted else swing)
 			target_weight = 1.0
 			if planted:
 				drop = minf(drop,target.y-ankle.y)
@@ -376,6 +435,7 @@ func get_contact(side: int) -> Dictionary:
 	return {"grounded":leg.grounded,"locked":leg.locked,"weight":leg.weight,
 		"normal":leg.normal,"target":leg.target.global_position,"solved_ankle":leg.solved_ankle,
 		"ankle_height":leg.ankle_height,"max_reach":leg.max_reach,
+		"sole_offset":leg.sole_offset,
 		"surface_point":leg.surface_point,"animated_ankle":leg.animated_ankle,
 		"desired_target":leg.desired_target}
 
