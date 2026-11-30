@@ -1,0 +1,114 @@
+# The original full fold7-city-apk workflow remains the authoritative gate set.
+# Migration commits can use [skip ci]; main is intentionally excluded.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH =~ /^(integration\/nullstand-complete-|fix\/nullstand-gitlab-)/'
+    - when: never
+
+stages: [contract, validate, report]
+
+default:
+  image: ubuntu:24.04
+  tags: [saas-linux-small-amd64]
+  interruptible: true
+
+variables:
+  GIT_DEPTH: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+  LC_ALL: C.UTF-8
+  JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
+  JAVA_HOME_17_X64: /usr/lib/jvm/java-17-openjdk-amd64
+  ANDROID_HOME: /tmp/imperathen-android-sdk
+  ANDROID_SDK_ROOT: /tmp/imperathen-android-sdk
+
+.evidence:
+  artifacts:
+    # Candidate APKs are internal evidence, not an automatic user release.
+    access: developer
+    when: always
+    expire_in: 30 days
+    name: 'imperathen-$CI_JOB_NAME-$CI_COMMIT_SHORT_SHA-$CI_PIPELINE_ID'
+    paths:
+      - artifacts/gitlab/
+      - artifacts/source-commit.txt
+      - artifacts/release-gates.tsv
+      - artifacts/mobile/*.json
+      - artifacts/mobile/*.txt
+      - artifacts/city/
+      - artifacts/engine-checks/
+      - artifacts/marcus/
+      - artifacts/kick-rebake/
+      - artifacts/voice/
+      - artifacts/visual/
+    exclude:
+      - artifacts/mobile/**/*.apk
+      - artifacts/**/*.jks
+      - artifacts/**/*.keystore
+      - artifacts/**/*.p12
+      - artifacts/**/*.env
+      - artifacts/**/*.glb
+      - artifacts/**/*.blend
+      - artifacts/**/*.zip
+
+nullstand-source-contract:
+  stage: contract
+  extends: .evidence
+  timeout: 15 minutes
+  before_script:
+    - bash tools/ci/gitlab_bootstrap.sh minimal
+  script:
+    - python3 -B -m unittest discover -s tests -p 'gitlab_*_test.py' -v
+    - python3 -B tools/ci/gitlab_nullstand.py contract
+    - python3 -B -m unittest tests.android_nullstand_build_inputs_test -v
+    - node tools/architecture/test_index.mjs
+    - node tools/architecture/build_index.mjs --check
+
+nullstand-apk:
+  stage: validate
+  extends: .evidence
+  timeout: 3 hours
+  variables:
+    IMPERATHEN_CI_JOB_KIND: build
+  needs:
+    - job: nullstand-source-contract
+      artifacts: false
+  before_script:
+    - bash tools/ci/gitlab_bootstrap.sh full
+  script:
+    - python3 -B tools/ci/gitlab_nullstand.py build
+
+nullstand-visual:
+  stage: validate
+  extends: .evidence
+  timeout: 2 hours
+  variables:
+    IMPERATHEN_CI_JOB_KIND: visual
+  needs:
+    - job: nullstand-source-contract
+      artifacts: false
+  before_script:
+    - bash tools/ci/gitlab_bootstrap.sh full
+  script:
+    - python3 -B tools/ci/gitlab_nullstand.py visual
+
+nullstand-report:
+  stage: report
+  image: ubuntu:24.04
+  when: always
+  timeout: 10 minutes
+  # Stage ordering plus when:always also runs this after a failed source contract.
+  dependencies:
+    - nullstand-apk
+    - nullstand-visual
+  before_script:
+    - bash tools/ci/gitlab_bootstrap.sh minimal
+  script:
+    - python3 -B tools/ci/gitlab_nullstand.py report
+  artifacts:
+    access: developer
+    when: always
+    expire_in: 30 days
+    paths:
+      - artifacts/gitlab/PIPELINE_STATUS.json

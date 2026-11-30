@@ -8,6 +8,7 @@ from __future__ import annotations
 import copy
 import numpy as np
 from youth_anatomy import texture_colors, skin_color
+from youth_tunic_seam import repair_tunic_seams
 
 ARM_PREFIXES = ("Arm_", "Forearm_", "Hand_", "Clavicle_", "UpperArmTwist_",
                 "ForearmTwist_", "Palm_", "FingerCurl_", "Thumb_")
