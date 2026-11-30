@@ -143,7 +143,8 @@ class CandidatePublicationTest(unittest.TestCase):
                 record.update(status="provider_artifact_collection_required", is_upload_or_release_confirmation=False)
             records.append(record)
         self.result = {**self.receipt, "passed": True, "recipe": "playable-snapshot",
-                       "job": self.spec["jobs"]["build"], "workflow_sha256": self.spec["sha256"],
+                       "job": self.spec["jobs"]["build"], "workflow": self.spec["path"],
+                       "workflow_sha256": self.spec["sha256"],
                        "toolchain_unchanged_after_execution": True, "release_approved": False,
                        "same_commit_dual_platform_acceptance": False, "steps": records}
 

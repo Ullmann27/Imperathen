@@ -150,6 +150,7 @@ def publication_contract(result: dict, receipt: dict, job: dict) -> None:
     CI.require(result.get("passed") is True and result.get("provider") == "gitlab"
                and result.get("recipe") == "playable-snapshot"
                and result.get("job") == CI.RECIPES["playable-snapshot"]["jobs"]["build"]
+               and result.get("workflow") == CI.RECIPES["playable-snapshot"]["path"]
                and result.get("workflow_sha256") == CI.RECIPES["playable-snapshot"]["sha256"]
                and result.get("toolchain_unchanged_after_execution") is True,
                "Exact canonical snapshot execution did not pass")
@@ -202,7 +203,8 @@ def publish_candidate(root: Path, output: Path, receipt: dict, result: dict) -> 
             actual = CI.LEGACY.regular(root, path.relative_to(root).as_posix())
             shutil.copyfile(actual, staging / actual.name)
             records.append({"file": actual.name, "bytes": actual.stat().st_size, "sha256": CI.sha256(actual)})
-        publication = {**receipt, "recipe": "playable-snapshot", "candidate": candidate,
+        publication = {**receipt, "recipe": "playable-snapshot", "workflow": result["workflow"],
+                       "workflow_sha256": result["workflow_sha256"], "candidate": candidate,
                        "receipts": records, "download_readback": "not_yet_performed",
                        "release_approved": False, "same_commit_dual_platform_acceptance": False,
                        "physical_device_test": "not_run"}
@@ -242,7 +244,8 @@ def execute(mode: str, incoming: dict[str, str]) -> int:
         spec, _ = CI.recipe(root, recipe_name, "build", execute=mode == "candidate")
         manifest["workflow"] = spec["path"]
         manifest["workflow_sha256"] = spec["sha256"]
-        for pattern in ("cloud_workflow_test.py", "cloud_candidate_status_test.py", "canonical_source_test.py"):
+        for pattern in ("cloud_workflow_test.py", "cloud_candidate_status_test.py", "canonical_source_test.py",
+                        "gitlab_candidate_package_test.py", "apk_registry_retention_test.py"):
             CI.LEGACY.regular(root, "tests/" + pattern)
             log = output / "controls" / (pattern + ".log")
             run_control([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests",
@@ -277,7 +280,20 @@ def execute(mode: str, incoming: dict[str, str]) -> int:
             result = CI.LEGACY.read_json((output / "execution/result.json").read_bytes())
             CI.require(remote_head(environment) == resolved["resolved_commit"],
                        "Canonical branch moved during execution; preserve evidence and rebuild the new source")
-            manifest["publication"] = publish_candidate(root, output, receipt, result)
+            publication = publish_candidate(root, output, receipt, result)
+            manifest["publication"] = publication
+            publisher = CI._module("imperathen_registry_publisher", root / "tools/ci/gitlab_candidate_package.py")
+            registry_path = output / "registry-receipt.json"
+            registry = publisher.publish(output / "verified-candidate", publication,
+                                         incoming.get("CI_JOB_TOKEN", ""), registry_path)
+            manifest["registry"] = registry
+            retention = CI._module("imperathen_registry_retention", root / "tools/ci/apk_registry_retention.py")
+            signer = Path(toolchain["toolchain"]["android_sdk_root"]) / "build-tools/35.0.1/apksigner"
+            retained = retention.guard(registry_path, signer, output / "registry-retention.json",
+                                       apply=True, token=incoming.get("CI_JOB_TOKEN", ""))
+            manifest["registry_retention"] = retained
+            CI.require(retained.get("rotation_complete") is True,
+                       "Registry retention is not confirmed; preserve the verified upload and explicit blocker")
         manifest["passed"] = True
         return 0
     except Exception as error:

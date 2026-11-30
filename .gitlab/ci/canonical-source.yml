@@ -27,6 +27,8 @@
       - artifacts/canonical-source-diagnostic/
       - artifacts/canonical-source-candidate/
     exclude:
+      # Large verified APKs use the fixed Generic Package Registry plus full GET readback.
+      - artifacts/**/*.apk
       - artifacts/**/*.jks
       - artifacts/**/*.keystore
       - artifacts/**/*.p12
