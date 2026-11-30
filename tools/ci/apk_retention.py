@@ -118,7 +118,7 @@ def regular(fd: int, *, exclusive_link: bool = False) -> None:
 def source_file(path: Path):
     path_parts(path)
     with directory(path.parent) as parent:
-        fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=parent)
+        fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
         try:
             regular(fd)
             yield fd
@@ -163,7 +163,7 @@ def read_json(path: Path) -> tuple[dict, bytes]:
 
 
 def verify_reports(apk: Path, build_path: Path, validation_path: Path, sha: str,
-                   size: int, apksigner: Path) -> dict:
+                   size: int, apksigner: Path, *, signer_environment: dict[str, str] | None = None) -> dict:
     build, build_bytes = read_json(build_path)
     validation, validation_bytes = read_json(validation_path)
     require(build.get("status") in {"verified_debug_apk", "verified_test_snapshot_apk"}, "Build did not complete verified APK promotion")
@@ -201,7 +201,8 @@ def verify_reports(apk: Path, build_path: Path, validation_path: Path, sha: str,
     expected = signing.get("expected_certificate_sha256")
     if expected is not None:
         require(certs == [expected] and signing.get("comparison") == "matched_expected_certificate", "Configured signer pin was not satisfied")
-    fresh = verify_signing_identity(apk, apksigner, expected_sha256=expected)
+    signer_options = {"environment": signer_environment} if signer_environment is not None else {}
+    fresh = verify_signing_identity(apk, apksigner, expected_sha256=expected, **signer_options)
     require(isinstance(fresh, dict) and fresh.get("status") == "verified" and fresh.get("apk_sha256") == sha and fresh.get("signer_certificates_sha256") == certs, "Fresh APK signature differs from the complete build report")
     return {"build_report": build, "build_report_sha256": digest(build_bytes),
             "validation_report": validation, "validation_report_sha256": digest(validation_bytes),
@@ -324,7 +325,7 @@ class Store:
     @contextmanager
     def _file(self, name: str):
         require(name == Path(name).name and name not in {"", ".", ".."}, "Unsafe managed filename")
-        fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=self.fd)
+        fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=self.fd)
         try:
             regular(fd, exclusive_link=True)
             yield fd
@@ -435,6 +436,11 @@ class Store:
             proof = verify_reports(apk, build, validation, sha, size, apksigner)
             delivery_proof = delivery(sha, size, original_fd=source, **readback)
             require(hash_fd(source) == (sha, size), "Input APK changed during signature/download verification")
+            cohort = (proof["build_report"]["package"], tuple(proof["fresh_signing_identity"]["signer_certificates_sha256"]))
+            for existing in self.state["entries"]:
+                saved = self._proof(existing)
+                require((saved["build_report"]["package"], tuple(saved["fresh_signing_identity"]["signer_certificates_sha256"])) == cohort,
+                        "Another package or signing cohort needs its own explicitly scoped store; no old APK is evicted")
             duplicate = next((e for e in self.state["entries"] if e["sha256"] == sha), None)
             if duplicate is not None:
                 self._verify_entry(duplicate)
@@ -509,6 +515,11 @@ class Store:
             self.state["transaction"] = None
             self.state["pending_evictions"] = [e["sha256"] for e in self._ordered()[KEEP:]]
             self._save()  # Successor and its full readback are durable first.
+        cohorts = set()
+        for entry in self.state["entries"]:
+            saved = self._proof(entry)
+            cohorts.add((saved["build_report"]["package"], tuple(saved["fresh_signing_identity"]["signer_certificates_sha256"])))
+        require(len(cohorts) <= 1, "A changed package/signing cohort blocks every eviction")
         for sha in list(self.state["pending_evictions"]):
             retained = self._ordered()[:KEEP]
             require(len(retained) == KEEP, "Five verified successors must exist before deleting an older APK")
@@ -544,6 +555,7 @@ class Store:
 
     def result(self, status: str) -> dict:
         return {"schema": SCHEMA, "project": PROJECT, "status": status, "keep": KEEP,
+                "scope": "managed_local_apk_store", "global_storage_limit_verified": False,
                 "retained": self._ordered(), "pending_transaction": self.state["transaction"] is not None,
                 "pending_local_evictions": self.state["pending_evictions"],
                 "remote_delete_plan": self.state["remote_delete_plan"],

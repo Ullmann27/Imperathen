@@ -7,6 +7,39 @@ unterschiedlichen APK-Bytefolgen nach dem UTC-Bauzeitpunkt erhalten. Gleiche
 Zeitpunkte werden deterministisch nach SHA-256 geordnet. Die Zahl ist fest fünf;
 es gibt keinen Schalter zum Überspringen von Prüfungen.
 
+## Ein Vertrag, getrennte Provideradapter
+
+Die gleichzeitig entwickelte GitHub-Release-Aufbewahrung wird erhalten:
+[Quellstand aedf9eec9823a6acf975ba32d15e2effe4895b17](https://github.com/Ullmann27/Imperathen/commit/aedf9eec9823a6acf975ba32d15e2effe4895b17)
+mit `tools/apk_retention.py`, dem bestehenden strengen Publisher und
+`config/apk-retention.json`. Sie bleibt der kanonische Release-Backend
+für tatsächlich freigegebene Produktfassungen. Dieses Dokument ergänzt den
+lokalen Speicher-/Library-Adapter unter `tools/ci/apk_retention.py`
+und den ausdrücklich gekennzeichneten Registry-Prüfbauweg.
+
+Jeder lokale Speicher hält genau eine Paket-/Signaturkohorte; eine andere
+Paketkennung oder ein anderes tatsächlich verifiziertes Zertifikat darf die
+vorhandenen APKs nicht verdrängen. Ein separater Speicher für eine andere
+Kohorte ist in der globalen Gesamtinventur weiterhin mitzuzählen.
+
+Für alle Wege gilt derselbe Fünfervertrag: nur bestätigte vollständige Bytefolgen,
+unveränderte Quellen-/Signaturbindung, echte Rücklese vor Verdrängung, fünf
+streng neuere bestätigte Fassungen vor jeder altersbedingten Löschung und
+Bewahrung unbekannter oder sachfremder Dateien. Die globale Datei-/Speicherbilanz
+muss sämtliche realen Speicherorte und den historischen Altbestand einbeziehen.
+Fünf lokal plus fünf Releases plus fünf Registry-Pakete sind keine belegte
+globale Fünfer-Begrenzung. Ein Hash identifiziert dieselben APK-Bytes; zusätzliche
+Kopien verbrauchen weiterhin Speicher und sind in der Gesamtinventur auszuweisen.
+
+Dieser Adapter meldet deshalb `scope: managed_local_apk_store` und
+`global_storage_limit_verified: false`. Er überschreibt weder die
+Release-Policy noch deren Abnahmeguard. Die lokale Regression heißt nun
+`tests/apk_retention_local_test.py`, damit die erhaltenen unabhängigen
+Release-Protokolltests unter `tests/apk_retention_test.py` bestehen bleiben.
+Der Registry-Adapter ist auf den neuen Paketnamen beschränkt und darf weder
+historische Assetpakete noch Releases oder Library-Dateien löschen. Eine
+systemweite Freigabe benötigt die zusammengeführte Bestands- und Löschquittung.
+
 ## Verbindlicher Auslieferungsablauf
 
 **Bauen → vollständigen Validator und Signatur prüfen → neue Datei speichern/hochladen
@@ -79,7 +112,7 @@ und Unlink wiederholbar.
 Die Umsetzung benutzt einen exklusiven Prozess-Lock, Dateideskriptoren,
 `O_NOFOLLOW`, atomare Metadatenersetzung sowie `fsync` für Dateien und Verzeichnis.
 Jeder Pfadbestandteil wird ohne Symlinkverfolgung geöffnet. `..`, Symlinkziele,
-Geräte, Verzeichnisse anstelle von Dateien und harte Links auf verwaltete Dateien
+Geräte, FIFOs, Verzeichnisse anstelle von Dateien und harte Links auf verwaltete Dateien
 werden abgewiesen. Gelöscht werden ausschließlich durch das Journal belegte
 Kopierstufen und kanonische `<sha256>.apk`-Einträge dieser Projektablage.
 Quellen, Ressourcen, Schlüssel, fremde APKs und kleine Provenienzberichte werden
@@ -155,7 +188,7 @@ wird zusätzlich entwickelt; dieser Stand behauptet dort keine Rotation.
 
 ## Tatsächlich ausgeführte Regression
 
-Ausführung: `python3 tests/apk_retention_test.py`. Das vollständige kleine
+Ausführung: `python3 tests/apk_retention_local_test.py`. Das vollständige kleine
 Originalprotokoll steht unter `docs/engineering/evidence/apk_retention_20261130.log`.
 Der Protokollkopf bindet ausgeführte Quelle, Testdatei und unveränderten
 Signaturhelfer durch SHA-256.
@@ -163,8 +196,8 @@ Signaturhelfer durch SHA-256.
 Die Tests führen reale lokale Lese-, Schreib-, Lock-, Rename- und Löschoperationen
 in eigenen temporären Verzeichnissen aus. Sie prüfen 6→5, Rückdatierung,
 Duplikate, falsche APK-/Berichts-/Signatur-/Library-Identitäten, fehlende
-Pflichtchecks, vollständige Readbacks, TLS-Downgrade/Teilantworten, fremde Dateien,
-Symlinks/Traversal, veränderte Nachfolger und manipulierte Löschziele. Echte
+Pflichtchecks, vollständige Readbacks, TLS-Downgrade/Teilantworten, fremde Dateien, Paket-/Signaturkohorten,
+FIFOs ohne blockierendes Öffnen, Symlinks/Traversal, veränderte Nachfolger und manipulierte Löschziele. Echte
 Kindprozesse werden an sechs Transaktionsgrenzen mit `os._exit` beendet,
 einschließlich einer nur halb geschriebenen APK; Recovery und Wiederholung
 werden danach in einem neuen Prozesszustand ausgeführt.

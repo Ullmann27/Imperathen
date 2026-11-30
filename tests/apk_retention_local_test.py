@@ -552,6 +552,42 @@ class RetentionTests(unittest.TestCase):
         seventh.write()
         self.reject(seventh)
 
+    def test_new_signing_or_package_cohort_cannot_displace_good_old_apks(self):
+        self.seed()
+        item = self.item(6)
+        item.signing["signer_certificates_sha256"] = ["b" * 64]
+        item.write()
+        self.reject(item)
+        item.signing["signer_certificates_sha256"] = [CERTIFICATE]
+        item.build["package"] = "at.heinz.imperathen"
+        item.validation["expected_package"] = item.build["package"]
+        item.validation["manifest"]["package"] = item.build["package"]
+        item.write()
+        self.reject(item)
+
+    def test_fifo_apk_input_is_rejected_without_waiting_for_writer(self):
+        self.seed()
+        item = self.item(6)
+        item.apk.unlink()
+        os.mkfifo(item.apk)
+        before = self.snapshot()
+        def child():
+            try:
+                with r.source_file(item.apk):
+                    pass
+            except r.RetentionError:
+                os._exit(0)
+            os._exit(2)
+        process = multiprocessing.get_context("fork").Process(target=child)
+        process.start()
+        process.join(2)
+        if process.is_alive():
+            process.terminate()
+            process.join()
+            self.fail("Nonregular input blocked while waiting for a writer")
+        self.assertEqual(0, process.exitcode)
+        self.assertEqual(before, self.snapshot())
+
     def test_tampered_remote_file_id_cannot_be_reported_as_guarded_plan(self):
         self.seed()
         self.admit(self.item(6))
