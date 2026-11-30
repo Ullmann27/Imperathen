@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "source": "https://polyhaven.com/a/fine_grained_wood",
+  "license": "CC0-1.0",
+  "input_sha256": {
+    "albedo": "7a6e7e5ef713c7bf657e30fb1aa53b00ce77682ac189f090ef7f066ce694690a",
+    "normal": "f311d04534a8abc395a4ca345b53f76f18b736dfbe199520dc4c695d6a62d2a6",
+    "roughness": "6ffb221635ef22a1c87049575b30c7a289c53f552910c5c56a571d0cc47a287b"
+  },
+  "resolution": [
+    1024,
+    1024
+  ],
+  "seam_width": 0,
+  "relief": 0.003,
+  "normal_source": "supplied_normal_map",
+  "normal_input_convention": "opengl",
+  "roughness_source": "map",
+  "roughness_default": 0.78,
+  "metallic_source": "constant",
+  "metallic_default": 0.0,
+  "ao_source": "neutral_white_not_baked",
+  "orm_channels": [
+    "AO",
+    "roughness",
+    "metallic"
+  ],
+  "normal_convention": "OpenGL +Y",
+  "albedo_color_space": "sRGB",
+  "data_color_space": "linear",
+  "edge_error_albedo_before": 0.10682545602321625,
+  "edge_error_albedo_after": 0.10682545602321625,
+  "visual_acceptance": "NOT_TESTED",
+  "godot_acceptance": "NOT_TESTED",
+  "files": {
+    "albedo": {
+      "file": "albedo.png",
+      "sha256": "7a6e7e5ef713c7bf657e30fb1aa53b00ce77682ac189f090ef7f066ce694690a",
+      "bytes": 1389440
+    },
+    "normal": {
+      "file": "normal.png",
+      "sha256": "09270d596a64ffcbaf343be1779fedeac9e1b94ab6c88d84394662137d9e569a",
+      "bytes": 852519
+    },
+    "orm": {
+      "file": "orm.png",
+      "sha256": "eacea681097c8b735c734f07546cbddc4af805a5d681def6eb1d5059b696457b",
+      "bytes": 643863
+    },
+    "terrain_relief": {
+      "file": "terrain_relief.png",
+      "sha256": "59924fcc4b1eab8cd1d179bcda5488670967ff82019b717c79ffafc923268dd8",
+      "channels": [
+        "normal_x",
+        "normal_y",
+        "roughness"
+      ]
+    }
+  },
+  "source_assets": [
+    {
+      "asset_id": "fine_grained_wood",
+      "role": "base_color",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fine_grained_wood/fine_grained_wood_col_2k.png",
+      "relative_path": "masters/fine_grained_wood/fine_grained_wood_col_2k.png",
+      "source_page": "https://polyhaven.com/a/fine_grained_wood",
+      "author": "Rob Tuytel",
+      "colorspace": "sRGB",
+      "normal_convention": null,
+      "physical_width_m": 0.6,
+      "physical_width_note": "Publisher-displayed rounded texture width; square repeat only, not measured object dimensions.",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "downloaded": true,
+      "converted": false,
+      "connected_to_game": false,
+      "visually_verified": false,
+      "http_status": 200,
+      "final_url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fine_grained_wood/fine_grained_wood_col_2k.png",
+      "mime": "image/png",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "bit_depth": 8,
+      "color_type": 6,
+      "download_completed_utc": "2026-11-29T15:43:15.702340+00:00",
+      "bytes": 5970519,
+      "sha256": "a90e4b26c0fb05b8144c7dacf5f9caa76fc781966ab05b5239b1fc2daad69673",
+      "original_file_unchanged": true,
+      "decoded_mode": "RGBA",
+      "full_decode_verified": true,
+      "opaque_surface": true,
+      "metallic_value": 0.0
+    },
+    {
+      "asset_id": "fine_grained_wood",
+      "role": "normal",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fine_grained_wood/fine_grained_wood_nor_gl_2k.png",
+      "relative_path": "masters/fine_grained_wood/fine_grained_wood_nor_gl_2k.png",
+      "source_page": "https://polyhaven.com/a/fine_grained_wood",
+      "author": "Rob Tuytel",
+      "colorspace": "Non-Color",
+      "normal_convention": "OpenGL +Y",
+      "physical_width_m": 0.6,
+      "physical_width_note": "Publisher-displayed rounded texture width; square repeat only, not measured object dimensions.",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "downloaded": true,
+      "converted": false,
+      "connected_to_game": false,
+      "visually_verified": false,
+      "http_status": 200,
+      "final_url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fine_grained_wood/fine_grained_wood_nor_gl_2k.png",
+      "mime": "image/png",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "bit_depth": 8,
+      "color_type": 6,
+      "download_completed_utc": "2026-11-29T15:43:19.289416+00:00",
+      "bytes": 3210822,
+      "sha256": "8bf311cca68565541749b32c91960e6e40fd9bfce651b923512394d571e21759",
+      "original_file_unchanged": true,
+      "decoded_mode": "RGBA",
+      "full_decode_verified": true,
+      "opaque_surface": true,
+      "metallic_value": 0.0
+    },
+    {
+      "asset_id": "fine_grained_wood",
+      "role": "roughness",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fine_grained_wood/fine_grained_wood_rough_2k.png",
+      "relative_path": "masters/fine_grained_wood/fine_grained_wood_rough_2k.png",
+      "source_page": "https://polyhaven.com/a/fine_grained_wood",
+      "author": "Rob Tuytel",
+      "colorspace": "Non-Color",
+      "normal_convention": null,
+      "physical_width_m": 0.6,
+      "physical_width_note": "Publisher-displayed rounded texture width; square repeat only, not measured object dimensions.",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "downloaded": true,
+      "converted": false,
+      "connected_to_game": false,
+      "visually_verified": false,
+      "http_status": 200,
+      "final_url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fine_grained_wood/fine_grained_wood_rough_2k.png",
+      "mime": "image/png",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "bit_depth": 8,
+      "color_type": 4,
+      "download_completed_utc": "2026-11-29T15:43:19.143971+00:00",
+      "bytes": 2103115,
+      "sha256": "135bacfcb37c5aed18bf6374ccff063cbaf7d16ad1029b3f1d5a67258be610f7",
+      "original_file_unchanged": true,
+      "decoded_mode": "LA",
+      "full_decode_verified": true,
+      "opaque_surface": true,
+      "metallic_value": 0.0
+    }
+  ],
+  "transforms": {
+    "base_color": {
+      "input_mode": "RGBA",
+      "input_size": [
+        2048,
+        2048
+      ],
+      "source_alpha_range": [
+        247,
+        255
+      ],
+      "alpha_policy": "opaque surface; near-opaque source alpha discarded",
+      "resampling": "sRGB decode, linear-light Lanczos, sRGB encode"
+    },
+    "normal": {
+      "input_mode": "RGBA",
+      "input_size": [
+        2048,
+        2048
+      ],
+      "source_alpha_range": [
+        250,
+        255
+      ],
+      "alpha_policy": "opaque surface; near-opaque source alpha discarded",
+      "resampling": "linear vector box average and renormalize; OpenGL +Y"
+    },
+    "roughness": {
+      "input_mode": "LA",
+      "input_size": [
+        2048,
+        2048
+      ],
+      "source_alpha_range": [
+        247,
+        255
+      ],
+      "alpha_policy": "opaque surface; near-opaque source alpha discarded",
+      "input_bit_depth": 8,
+      "quantization": "round(linear * 255)",
+      "output_range": [
+        0.44453999400138855,
+        0.973741352558136
+      ],
+      "resampling": "linear scalar Lanczos"
+    }
+  },
+  "physical_width_m": 0.6,
+  "originals_unchanged": true
+}
