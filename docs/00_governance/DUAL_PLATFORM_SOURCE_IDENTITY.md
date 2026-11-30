@@ -38,3 +38,36 @@ Die Aufnahme des Includes muss auf GitHub erfolgen und anschließend mit derselb
 GitHub-Ausgangsbasis: `e5e1ae6b356655cd76c1e8cfd09aa74cb9b923eb` auf `integration/nullstand-four-chats-20261129`.
 Beim Abgleich beobachteter GitLab-Migrationshead: `6cb237a996b33658c3c6b275ad8e1ae68008d006` auf `integration/nullstand-complete-20261130`.
 Diese unterschiedlichen Revisionen werden nicht als synchron bezeichnet. Dieser Standard ändert keine Runtime- oder Assetbytes und führt keine Main-Merges aus. Die Migration einschließlich eigener GitLab-Reparaturen bleibt zur fachlich geprüften Rückführung offen.
+
+
+## Additive Aktivierung auf dem vorhandenen GitLab-Migrationszweig
+
+Der auf GitHub versionierte Patch `.gitlab/ci/activate-existing-migration.patch`
+enthält ausschließlich den zusätzlichen lokalen Include. Seine geprüfte Ausgangsdatei
+stammt aus GitLab-Commit `6cb237a996b33658c3c6b275ad8e1ae68008d006`;
+ihr SHA-256 ist `6b95bdb982c62659d0c5be869ac30c28fb65c3e6ee6f8bb2489003e9ffade8d8`.
+Nach dem Patch lautet der Datei-SHA-256
+`5c60e29918a689c54c790b84d3323100989e87c2a58a6edfb36aba1f09cec974`.
+
+Alle bisherigen Root-Schlüssel, Workflow-Regeln, Variablen, Artefaktvorgaben sowie
+die vier Jobs `nullstand-source-contract`, `nullstand-apk`, `nullstand-visual` und
+`nullstand-report` bleiben unverändert. Die Quellprüfung wird als zusätzlicher
+`.pre`-Job tatsächlich angeschlossen; sie ersetzt keine bestehende Produktprüfung.
+Die Prüfung der Patchanwendung vergleicht die vollständige YAML-Struktur ohne
+den neuen Include mit der ursprünglichen Struktur.
+
+Eine isolierte Aktivierung auf `ci/source-standard-migration-20261130` ist nur
+ein überprüfbarer Migrationsschritt. Der Branchname liegt außerhalb der vorhandenen
+Push-Workflow-Regeln; ein `[skip ci]`-Commit startet keine teuren Android-/Visualjobs.
+Keine Merge-Request-Pipeline wird für diesen Schritt automatisch angefordert.
+
+Ein über die GitLab-Datei-API angelegter Commit hat eine eigene Git-ID. Der
+Zusatzjob verlangt unverändert, dass genau `CI_COMMIT_SHA` als Originalcommit auf
+GitHub existiert. Solange diese Identität fehlt, muss der Job vor jeglicher
+Quell- oder Produktfreigabe fehlschlagen. Eine angeschlossene, aber aufgrund
+dieser Quellgrenze noch blockierte Prüfung ist keine erfolgreiche Zweitplattformabnahme.
+Der aktuelle GitLab-Aktivierungscommit und der zugehörige GitHub-Patchcommit werden
+im Integrations-PR dokumentiert. Die vollständige Rückführung der übrigen
+GitLab-Migration und die spätere Spiegelung desselben gemeinsamen Originalcommits
+bleiben verbindliche Voraussetzungen. Main und wertvolle Entwicklungszweige
+werden hierbei nicht verändert.

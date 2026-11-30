@@ -14,6 +14,7 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 
@@ -397,8 +398,18 @@ def verify_and_stage(android: Path, runtime: Path, public: Path, source: str, ru
     return {"apk": apk_name, "sha256": checksum, "size_bytes": size}
 
 
+def require_dual_platform_release(public: Path, source: str, proof: dict) -> None:
+    """Verify the exact APK before any release creation, upload or publication."""
+    subprocess.run([
+        sys.executable, str(Path(__file__).resolve().parent / "require_dual_platform_release.py"),
+        "--source-commit", source, "--repository", REPO,
+        "--artifact", str(public / proof["apk"]),
+    ], check=True)
+
+
 def publish(public: Path, temporary: Path, source: str, run_id: str, proof: dict,
             profile: dict | None = None) -> str:
+    require_dual_platform_release(public, source, proof)
     tag = (profile["tag_prefix"] if profile else "village-2026-11-23-") + source[:8]
     notes = ("## IMPERATHEN 0.3.0 – Wiederaufbau und Leben im Dorf\n\n"
              f"Android ARM64: **{proof['apk']}**. Größe: {proof['size_bytes']} Bytes.\n\n"
