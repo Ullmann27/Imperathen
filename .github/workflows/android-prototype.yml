@@ -189,6 +189,9 @@ jobs:
           sparse-checkout: |
             tools/publish_village_download.py
             tools/validate_android_apk.py
+            tools/verify_dual_platform_provenance.py
+            tools/require_dual_platform_release.py
+            ci/dual-platform-policy.json
           sparse-checkout-cone-mode: false
       - name: Publish the verified village APK and matching public evidence
         env:
