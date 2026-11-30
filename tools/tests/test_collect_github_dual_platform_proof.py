@@ -108,6 +108,60 @@ class ImperathenCollectorTests(unittest.TestCase):
                 collector.validate_imperathen_plan(self.policy, altered)
 
 
+
+    def test_collector_is_technically_blocked_before_api_or_proof_creation(self):
+        (self.root / "ci").mkdir()
+        (self.root / "ci/dual-platform-policy.json").write_text(json.dumps(self.policy))
+        (self.root / "ci/github-proof-plan.json").write_text(json.dumps(self.plan))
+        # Even a project-correct plan cannot bypass the unimplemented full visual
+        # artifact binding. The independent source-only-archive counterexample
+        # must never reach an acceptance result or an expensive download.
+        with mock.patch.object(collector.gate, "api_get") as api, \
+                mock.patch.object(collector.gate, "collect_source") as source, \
+                mock.patch.object(collector, "download_github_artifact") as download:
+            with self.assertRaisesRegex(gate.GateError, "TECHNICAL BLOCKER"):
+                collector.collect(self.root, self.root / "proof")
+            api.assert_not_called()
+            source.assert_not_called()
+            download.assert_not_called()
+        self.assertFalse((self.root / "proof").exists())
+
+    def test_actual_producer_fingerprint_is_preserved_and_must_match_between_providers(self):
+        _, first_binding = self.bind()
+        self.assertEqual(first_binding["motion_source_fingerprint"], self.motion["source_fingerprint"])
+        self.assertEqual(first_binding["materialized_source_fingerprint"], self.motion["source_fingerprint"])
+        first = {
+            "source": self.source, "imperathen_build_binding": first_binding,
+            "validation": {"plan_sha256": gate.object_sha256(self.policy)}, "artifacts": [],
+            "environment": {"finished_at": "2026-11-30T02:00:00Z", "url": "synthetic-github"},
+        }
+        second = copy.deepcopy(first)
+        second["environment"] = {"started_at": "2026-11-30T03:00:00Z", "url": "synthetic-gitlab"}
+        accepted = gate.validate_pair(first, second, self.policy)
+        self.assertEqual(accepted["imperathen_materialized_inputs"]["materialized_source_fingerprint"], "f" * 64)
+        self.assertEqual(accepted["imperathen_provider_build_bindings"]["github"], first_binding)
+        # Reproduce two genuine binder calls over different, internally
+        # consistent build/motion/engine fixture receipts. No real APK is claimed.
+        self.build["motion_source_fingerprint"] = "e" * 64
+        self.motion["source_fingerprint"] = "e" * 64
+        self.engine["motion_source_fingerprint"] = "e" * 64
+        self.write_inputs()
+        _, second_binding = self.bind()
+        second["imperathen_build_binding"] = second_binding
+        with self.assertRaisesRegex(gate.GateError, "different materialized"):
+            gate.validate_pair(first, second, self.policy)
+        for key, value in (("motion_source_fingerprint", ""), ("materialized_source_fingerprint", "0" * 64),
+                           ("source_commit", "0" * 40), ("package", "foreign.package"),
+                           ("fingerprint_scope", "tracked-files-only"), ("build_report_sha256", ""),
+                           ("schema", "unrecognized"), ("signing_certificate_sha256", "0" * 64)):
+            second["imperathen_build_binding"] = copy.deepcopy(first_binding)
+            second["imperathen_build_binding"][key] = value
+            with self.subTest(key=key), self.assertRaises(gate.GateError):
+                gate.validate_pair(first, second, self.policy)
+        second.pop("imperathen_build_binding")
+        with self.assertRaisesRegex(gate.GateError, "binding is missing"):
+            gate.validate_pair(first, second, self.policy)
+
     def test_completion_cli_rejects_foreign_project_before_source_or_provider_access(self):
         arguments = ["--source-commit", "a" * 40, "--github-run-id", "123",
                      "--gitlab-project-id", "89577832", "--gitlab-pipeline-id", "456",

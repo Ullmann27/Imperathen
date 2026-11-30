@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Collect original output from successful jobs in the current GitHub QA run.
+"""Prepare project-bound full-release evidence; collection is technically blocked.
 
-This job produces a proof archive before the workflow finishes. A separate
-completion workflow verifies the final provider status and the independent
-GitLab run. The collector does not publish or claim dual-platform acceptance.
+The complete original visual-artifact contract is not yet implemented. collect()
+therefore fails before source/API/download/proof output for every current plan.
+The remaining binding helpers are tested preparation, not release acceptance.
+This module is not used by the separate explicitly labelled QA candidate build.
 """
 from __future__ import annotations
 
@@ -46,6 +47,9 @@ def validate_jobs(jobs: list[dict], plan: dict) -> dict[str, list[dict]]:
 
 
 REPOSITORY = "Ullmann27/Imperathen"
+# Technical quarantine: the original full visual archive contract is not yet implemented.
+# No current plan or environment variable can turn this collector into release proof.
+VISUAL_EVIDENCE_COLLECTION_READY = False
 PACKAGE = "at.heinz.imperathen"
 WORKFLOW = ".github/workflows/fold7-city-apk.yml"
 BUILD_JOB = "real-city-arm64-qa-apk"
@@ -227,6 +231,13 @@ def bind_imperathen_apk(apk_root: Path, evidence_root: Path, source: dict, polic
     gate.require(identity_verifier(apk, certificate) == certificate,
                  "Independent actual APK package/signature verification failed")
     return apk, {
+        "schema": "imperathen.materialized-build-inputs/v1",
+        "source_commit": source["commit"],
+        "fingerprint_scope": "tools/motion_quality_gate.py:source_fingerprint",
+        # Both names preserve the same existing producer hash, not two measurements.
+        # Its scope includes actual staged prototype bytes, textures and tests.
+        "materialized_source_fingerprint": fingerprint,
+        "motion_source_fingerprint": fingerprint,
         "build_report_sha256": gate.file_sha256(build_path),
         "validation_report_sha256": gate.file_sha256(validation_path),
         "motion_gate_sha256": gate.file_sha256(gate_path),
@@ -239,6 +250,9 @@ def collect(root: Path, output: Path) -> dict:
     policy = gate.read_json(root / "ci/dual-platform-policy.json")
     plan = gate.read_json(root / "ci/github-proof-plan.json")
     validate_imperathen_plan(policy, plan)
+    gate.require(VISUAL_EVIDENCE_COLLECTION_READY,
+                 "TECHNICAL BLOCKER: complete original framebuffer, renderer and visual-check evidence "
+                 "is not yet validated; this full-release collector cannot emit proof")
     gate.require(not output.exists(), "Proof output must be a new directory")
     source, inventory = gate.collect_source(root, policy)
     run_id = os.environ.get("GITHUB_RUN_ID", "")

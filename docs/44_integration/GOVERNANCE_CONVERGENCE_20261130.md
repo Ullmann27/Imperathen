@@ -89,3 +89,43 @@ run/job/source identities, earlier-attempt artifacts, required-step and gate-tab
 omissions, failed motion/engine/validator evidence, changed APK bytes, ambiguous
 packages, unsafe receipts and token-free native-tool invocation. Existing
 governance, original archive, publisher and retention regressions are retained.
+
+
+## Independent counterexamples and technical closure
+
+Independent review of checkpoint `424236126a82324ab2401adfe03c90a24f998034`
+reproduced two false-positive control paths using synthetic archives and mocked
+external boundaries. No real provider/game/APK acceptance was demonstrated.
+
+A visual archive containing only `source-commit.txt` could reach a collector
+result without a framebuffer, renderer report or visual-check evidence. The
+current collector is now **technically quarantined before source/API/download
+or proof output**, even with a project-correct plan. Implementing and validating
+the complete original visual evidence contract is required before that block
+can be removed. The unchanged separate QA-candidate build does not use this
+collector.
+
+The existing actual motion producer fingerprint was previously checked only
+inside each build/motion/engine receipt group. Two individually consistent but
+different groups could survive the provider-pair comparison. The binder now
+preserves that actual hash as both `materialized_source_fingerprint` and
+`motion_source_fingerprint`, with an explicit method scope. These two names
+refer to **one existing measurement**, not two independently measured hashes:
+`tools/motion_quality_gate.py:source_fingerprint` includes actual staged
+prototype files, textures, tests and its declared source helpers, not only
+Git-tracked source inventory.
+
+For IMPERATHEN, the single-record verifier and provider-pair verifier now require
+that binding, its exact source/package/scope, both complete hashes and the
+original receipt/signing identities. Different or missing materialized inputs
+cannot pass even when the tracked Git inventory is identical. The acceptance
+result retains the common input identity and each provider's distinct receipt
+hashes. Original independent counterexamples and new regression logs are kept
+in the adjacent evidence directory; this closes the false-positive paths
+without granting full release or visual acceptance.
+
+The fail-closed follow-up passed 139 actual local controls: 74 governance/collector,
+11 publisher, 42 strict release-retention and 12 canonical-controller tests.
+The original logs and the pre-fix independent counterexamples are preserved in
+`evidence/collector_fail_closed_20261130/`. They are small synthetic contract tests;
+no provider pipeline, APK build, renderer or physical device was executed by them.
