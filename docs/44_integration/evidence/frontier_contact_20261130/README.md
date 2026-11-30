@@ -29,3 +29,9 @@ IMPERATHEN_ISOLATED_TEST=1 godot --headless --path /tmp/imperathen-core-fixture 
 ```
 
 The recorded candidate is expected to fail the unchanged 15-mm support, 10-mm penetration, 12-m/s joint and 2,400-degree/s angular checks. A future actual-sole correction needs fresh same-source physical and military regression before integration.
+
+## Fresh baseline recovery after reset
+
+The minimal original-source fixture has now been rebuilt from 26 files (4,351,072 bytes before import; about 11 MiB including its fresh Godot cache). The new native run reproduced the previously lost physical-sole receipt **byte-for-byte**: 66,655 bytes, SHA-256 `51e0980eaffb548456024aece3e0a7cc23d31b326d3c92373409712c5a61027d`. Its log is likewise byte-identical. Full gzip-compressed raw receipt and log, the exact run-source manifest, the initial materialization manifest, and the actual fixture builder are preserved under `rebuilt_baseline/`. This restores that complete physical-sole evidence, with all 37 failures retained. The two older full multi-scene adapter comparison traces remain unavailable from this checkpoint.
+
+The initial builder copies the accepted Foot9e25 from the shared source; the baseline explicitly applies the isolated e469 support-ray candidate before the run. `baseline_source_manifest.json`, not the initial materialization manifest, binds the executed source combination. The exact graph candidate is separately preserved in commit `fd0af6a49a466337d8893d68588cae1e5f4adc3a` under `docs/44_integration/evidence/frontier0_profile_recovery_20261130/locomotion_graph_candidate.gd`.

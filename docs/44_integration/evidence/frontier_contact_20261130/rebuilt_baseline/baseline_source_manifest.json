@@ -1,0 +1,140 @@
+{
+  "source_base": "d680784f82e721242ed079dd3d9e6c80c18232c1",
+  "scope": "Exact isolated baseline source bytes read after the successful complete diagnostic receipt; not a production export",
+  "files": [
+    {
+      "path": "assets/characters/frontier_legionary_0.glb",
+      "bytes": 3884464,
+      "sha256": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31"
+    },
+    {
+      "path": "assets/characters/frontier_legionary_0.glb.import",
+      "bytes": 1262,
+      "sha256": "1625db8898e0936949e96c40edcb13aace7ef538c27766c41400d2d8186685a5"
+    },
+    {
+      "path": "project.godot",
+      "bytes": 294,
+      "sha256": "3c81469d69ab9947e3bc4d3f6c9d5a70e36a7e5b1876c4a7c105e260b1b2e404"
+    },
+    {
+      "path": "scenes/character_core/equipment_character.tscn",
+      "bytes": 404,
+      "sha256": "3e6f58a33c481c10b6c8bcf319379fbdf931effb79994a9429cc8d02c3453836"
+    },
+    {
+      "path": "scenes/character_core/imperathen_character.tscn",
+      "bytes": 2340,
+      "sha256": "5baa854dade80376514aae9b6b89ccc16c017f4ddebecf0efe590ecd99b21675"
+    },
+    {
+      "path": "scripts/character_core/armor_piece_resource.gd",
+      "bytes": 2129,
+      "sha256": "60b7f9b217fd058b5f8a89ad2a59a4d92d62caef46a8c948146a7da0b9b48aef"
+    },
+    {
+      "path": "scripts/character_core/body_pose_modifier.gd",
+      "bytes": 1004,
+      "sha256": "c6d669ffbac952423475999b969ad3172ceeceee53f432428b0c976a442f4e38"
+    },
+    {
+      "path": "scripts/character_core/character_core.gd",
+      "bytes": 16015,
+      "sha256": "fcc8539d634a9697a8752ac415b533f1c3cb655557fc2452db2f1c25c9d47162"
+    },
+    {
+      "path": "scripts/character_core/equipment_component.gd",
+      "bytes": 12892,
+      "sha256": "e19878988c234ceaa773d73a09a11269431548295f2b8731ac14383d38e995c9"
+    },
+    {
+      "path": "scripts/character_core/foot_alignment_modifier.gd",
+      "bytes": 1251,
+      "sha256": "b4a06a02f496cbaaeb5bf95012a936d22bcbea2b84dd23f59aab1c6df3460547"
+    },
+    {
+      "path": "scripts/character_core/foot_placement.gd",
+      "bytes": 19756,
+      "sha256": "e4692a6519c444ca96c3a366db8cd3e30b2c30660c3e078ac6beb80f57204854"
+    },
+    {
+      "path": "scripts/character_core/locomotion_graph.gd",
+      "bytes": 14028,
+      "sha256": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca"
+    },
+    {
+      "path": "scripts/character_core/meshy_core_adapter.gd",
+      "bytes": 1570,
+      "sha256": "8614cff48c92fbd17cebc8a12300f6a190a9e80d76410e3f194b472f0195e05b"
+    },
+    {
+      "path": "scripts/city_trade.gd",
+      "bytes": 32674,
+      "sha256": "fe78afd5aa813aed3b0754d748f558f47437ddcf86499d6d51ec6f34c1f299ac"
+    },
+    {
+      "path": "scripts/city_trade_catalog.gd",
+      "bytes": 5870,
+      "sha256": "ebb60334103a1b7745ca169660f3b16b69e5c89a79f375ca2293043f2c7a3c24"
+    },
+    {
+      "path": "scripts/domain/actor_relations.gd",
+      "bytes": 10055,
+      "sha256": "c37195f1ee4147b482b6f28eab2333d775562180dae79de94fdc255012523e3d"
+    },
+    {
+      "path": "scripts/domain/era_registry.gd",
+      "bytes": 12605,
+      "sha256": "44360595d6ca09669aec868a56bb35d62a0ca80aa108865468169814faf3d7a3"
+    },
+    {
+      "path": "scripts/domain/gear_market.gd",
+      "bytes": 32886,
+      "sha256": "87dcabe671b86ca2dada1da2a19f1b64deb46d40225095717fbd7ab50a9e8c72"
+    },
+    {
+      "path": "scripts/domain/tribal_world.gd",
+      "bytes": 201233,
+      "sha256": "0d20244187231ea39f732a90dd0a5da33f1545987d2d9d9eee3245fe1e286ee3"
+    },
+    {
+      "path": "scripts/domain/world_calendar.gd",
+      "bytes": 20126,
+      "sha256": "548d5d144a67a78423dae16c9f805430d11c9fb5ea57b8e506994b06c49b99e2"
+    },
+    {
+      "path": "scripts/story/life_path_policy.gd",
+      "bytes": 4834,
+      "sha256": "00ea28a9cad88379f8e6651b91ee967cce11a3632a975fc4b18a1b923092ce58"
+    },
+    {
+      "path": "scripts/visuals/authored_ground.gd",
+      "bytes": 2443,
+      "sha256": "d69e4f06062915dad429f4e7cfade05fdd28fc59d8f9390e6108b12bb98513f6"
+    },
+    {
+      "path": "scripts/visuals/gear_visuals.gd",
+      "bytes": 10314,
+      "sha256": "e2a849e0aa51d557bd6bc6617c82c23d8c746dc0e71efd0b67ec8d431f02a8a0"
+    },
+    {
+      "path": "tests/character_core_phase1_test.gd",
+      "bytes": 24300,
+      "sha256": "81f0fb31027d83387a605c2ebc172f830f8011688f13e9cf8c3bdebdc2e49964"
+    },
+    {
+      "path": "tests/core_contact_frontier_probe.gd",
+      "bytes": 23230,
+      "sha256": "64e8be698ef3d13e6673b2e955b3d7c48bc7874db6c64d8acece7ba703d8435c"
+    },
+    {
+      "path": "tests/motion_skin_measurement.gd",
+      "bytes": 13252,
+      "sha256": "2358f8ce00d164be90bd6e363dbe84ac064f130baf9ca1248ce13d294477ac12"
+    }
+  ],
+  "native_exit_code": 1,
+  "checks": 1013,
+  "failures": 37,
+  "receipt_sha256": "51e0980eaffb548456024aece3e0a7cc23d31b326d3c92373409712c5a61027d"
+}
