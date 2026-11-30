@@ -303,6 +303,9 @@ def main(argv: list[str] | None = None) -> int:
         root = Path(__file__).resolve().parents[1]
         policy_path = root / "ci/dual-platform-policy.json"
         policy = gate.read_json(policy_path)
+        require(policy.get("repository") == "Ullmann27/Imperathen" and not args.publish_lumo,
+                "This checkout's completion command is restricted to IMPERATHEN")
+        require(args.gitlab_project_id == "89577832", "Wrong independent IMPERATHEN GitLab project")
         commit, _ = current_source(root)
         require(policy.get("release_checkout_mode") == "separate-signer" or args.source_commit == commit,
                 "Completion checkout is not the exact tested product commit")

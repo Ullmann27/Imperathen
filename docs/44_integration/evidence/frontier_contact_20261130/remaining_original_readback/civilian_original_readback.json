@@ -1,0 +1,88 @@
+{
+  "scope": "Exact two Meshy civilian families consumed by unchanged Factory.FAMILIES, no other civilian substitution",
+  "archives": [
+    {
+      "archive": {
+        "label": "sextus",
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/ae0d8775-458c-4af1-91f9-b86d4cf49dbe.zip",
+        "bytes": 9113619,
+        "sha256": "b34a1fb301fa494fbb0f315ec33787ed2d2b4ac6e56f3041c0665413aab914fe",
+        "purpose": "rigged_story_character",
+        "asset": "unit_legacy_blacksmith"
+      },
+      "actual_archive_sha256": "b34a1fb301fa494fbb0f315ec33787ed2d2b4ac6e56f3041c0665413aab914fe",
+      "files": [
+        {
+          "member": "unit_legacy_blacksmith_0.glb",
+          "path": "assets/meshy/characters/unit_legacy_blacksmith_0.glb",
+          "bytes": 8612260,
+          "sha256": "9087d2b653bde81b6a3542d30561884fabc6b83b9070219922a2dd39e90f0a8d",
+          "crc32": 2131158900
+        },
+        {
+          "member": "unit_legacy_blacksmith_1.glb",
+          "path": "assets/meshy/characters/unit_legacy_blacksmith_1.glb",
+          "bytes": 924556,
+          "sha256": "b0fd3b707dc099fc26c0b09d719b1a29708304de9aeb9caefed672055dee1996",
+          "crc32": 56215169
+        },
+        {
+          "member": "unit_legacy_blacksmith_2.glb",
+          "path": "assets/meshy/characters/unit_legacy_blacksmith_2.glb",
+          "bytes": 434136,
+          "sha256": "74350801003b757b615507b98d34f003cf7d1396bb0460424bb0421eae152b00",
+          "crc32": 1774039090
+        },
+        {
+          "member": "unit_legacy_blacksmith_3.glb",
+          "path": "assets/meshy/characters/unit_legacy_blacksmith_3.glb",
+          "bytes": 252908,
+          "sha256": "df96173a9ee3f46805cf6d96324e7dadfd32fe994107529fb0e267f19b1495eb",
+          "crc32": 382363125
+        }
+      ]
+    },
+    {
+      "archive": {
+        "label": "vibius",
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/a221a72c-78a8-49c5-b0f4-536a3e14dd24.zip",
+        "bytes": 9641307,
+        "sha256": "c7a942df0fad9218998ac15a4bb7d512eb9f58b092e1f34717b831686b20026f",
+        "purpose": "rigged_story_character",
+        "asset": "unit_legacy_tunic_villager"
+      },
+      "actual_archive_sha256": "c7a942df0fad9218998ac15a4bb7d512eb9f58b092e1f34717b831686b20026f",
+      "files": [
+        {
+          "member": "unit_legacy_tunic_villager_0.glb",
+          "path": "assets/meshy/characters/unit_legacy_tunic_villager_0.glb",
+          "bytes": 9312776,
+          "sha256": "38def67d17497244ea9b066f137480c106f97c40a55e833861253c5e4dece9b0",
+          "crc32": 3363644715
+        },
+        {
+          "member": "unit_legacy_tunic_villager_1.glb",
+          "path": "assets/meshy/characters/unit_legacy_tunic_villager_1.glb",
+          "bytes": 1130372,
+          "sha256": "dd92e8f710dab8a06582586a4a8be96ee9bc0975f305244a3fdb790e88caa487",
+          "crc32": 3198912077
+        },
+        {
+          "member": "unit_legacy_tunic_villager_2.glb",
+          "path": "assets/meshy/characters/unit_legacy_tunic_villager_2.glb",
+          "bytes": 490216,
+          "sha256": "51a40cf1fc1532f257a4f95402da2c8be717e41342aae5d369756560cf2a010c",
+          "crc32": 2018680958
+        },
+        {
+          "member": "unit_legacy_tunic_villager_3.glb",
+          "path": "assets/meshy/characters/unit_legacy_tunic_villager_3.glb",
+          "bytes": 270392,
+          "sha256": "18277372f3b3bf56665e1461b57e6b2b422820aac464151a0012a223d62d5c86",
+          "crc32": 767546006
+        }
+      ]
+    }
+  ],
+  "bytes": 21427616
+}

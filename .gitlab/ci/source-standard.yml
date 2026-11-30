@@ -1,0 +1,28 @@
+# Merge this local include into the existing root config. Preserve all build jobs.
+# A source receipt is not a build, gameplay, device or release approval.
+common-source-identity:
+  stage: .pre
+  image: node:22-bookworm
+  tags: [saas-linux-small-amd64]
+  timeout: 10 minutes
+  interruptible: true
+  cache: []
+  variables:
+    GIT_STRATEGY: clone
+    GIT_DEPTH: '1'
+    GIT_LFS_SKIP_SMUDGE: '0'
+  script:
+    - test "$CI_PROJECT_ID" = '89577832'
+    - test "$(git rev-parse HEAD)" = "$CI_COMMIT_SHA"
+    # Verify that this exact commit is actually available from the leading repo.
+    - git fetch --no-tags --depth=1 https://github.com/Ullmann27/Imperathen.git "$CI_COMMIT_SHA"
+    - test "$(git rev-parse FETCH_HEAD)" = "$CI_COMMIT_SHA"
+    - node --test tools/ci/source_identity.test.mjs
+    - node tools/architecture/test_index.mjs
+    - node tools/architecture/build_index.mjs --check
+    - node tools/ci/source_identity.mjs record gitlab "$CI_COMMIT_SHA" artifacts/ci-provenance/gitlab-source.json
+  artifacts:
+    access: developer
+    expire_in: 14 days
+    paths:
+      - artifacts/ci-provenance/gitlab-source.json

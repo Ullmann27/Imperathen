@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "job_id": "imperathen-bridge-proof-20261130-01",
+  "github_url": "https://raw.githubusercontent.com/Ullmann27/Imperathen/refs/heads/feature/imperathen-blender-production-20261130/tools/art/blender_bridge/jobs/current.json",
+  "downloaded_json_sha256": "33b729d8d6052a1dab2b46aa282c60eb177de44a268a0a651ad44e95f94a5411",
+  "operator_status": "Erstellt: IMPERATHEN_JOB_imperathen-bridge-proof-20261130-01",
+  "blender_version": "4.3.2",
+  "created_meshes": 5,
+  "created_lights": 1,
+  "duplicate_rejected": true,
+  "changed_id_payload_rejected": true,
+  "invalid_jobs_rejected": [
+    "cross_project",
+    "object_limit",
+    "light_limit",
+    "untrusted_kind",
+    "byte_limit"
+  ],
+  "blend_reopened": true,
+  "glb_reimported_meshes": 5,
+  "render": "Cycles CPU / 32 samples / 800x600 / AgX",
+  "device_scope": "local Linux only; no Android access claimed",
+  "files": {
+    "imperathen_bridge_test.blend": "af8b20de2a26adb16667af79972e48d6c7b8745b36b3aed36181c430e3612672",
+    "imperathen_bridge_test.glb": "41ea66c4921106af0ed6f6ba26f35fd1ed1bfc6c93d9c1c0641033993f202d2a",
+    "bridge_test.png": "79013ca3e2a0196469a0c57c125223004b989b679aada6c8bc1bff072d029764"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "/home/agent/imperathen_nullstand_20261130/prototype",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/meshy_character_core_test.gd"
+  ],
+  "exit_code": 0,
+  "seconds": 5.226,
+  "passed": true,
+  "source_commit": "e651910b48ad314c94a16dfe3539c4ecd1b214ed",
+  "source_sha256": "ce190f96f66c5ef71a0c51d2b71bbbe2ab6133ffb3050c63eccb697f6d88911a",
+  "scope": "Existing factory test, all five families at all four LODs; no complete motion or visual release acceptance"
+}

@@ -52,8 +52,13 @@ func _run() -> void:
 	var keyboard_speed := Vector2(player.velocity.x, player.velocity.z).length()
 	print("WORLD_KEYBOARD_MOTION: displacement=", world.get_player_position() - position, " velocity=", player.velocity)
 	_check(world.get_player_position().z < position.z - 0.4, "Actual physical W input must move the character")
-	world.get_node("Player").position = Vector3(12, 1, 16.8)
-	world.get_node("Player").velocity = Vector3.ZERO
+	# x=12 intersects cooper_home's west wall and socle. Approach the same
+	# south palisade from the clear lane, with the unchanged production capsule.
+	player.position = Vector3(8, 1, 16.8)
+	player.velocity = Vector3.ZERO
+	var start_overlaps := _player_overlap_paths(player)
+	print("WORLD_PALISADE_START: ", JSON.stringify({"position": str(player.global_position), "overlaps": start_overlaps}))
+	_check(start_overlaps.is_empty(), "Palisade test must start with a collision-free player capsule")
 	movement_key.physical_keycode = KEY_S
 	movement_key.keycode = KEY_S
 	movement_key.pressed = true
@@ -214,12 +219,40 @@ func _touch_tap(world: Node3D, position: Vector2) -> void:
 
 
 func _has_south_wall_contact(player: CharacterBody3D) -> bool:
+	var palisade: Node = player.get_parent().get_node("FrontierVillage/InnerLegacyPalisade")
 	for index in player.get_slide_collision_count():
 		var collision := player.get_slide_collision(index)
 		for contact in collision.get_collision_count():
+			var collider := collision.get_collider(contact) as Node
+			if collider == null or not palisade.is_ancestor_of(collider):
+				continue
 			if collision.get_normal(contact).dot(Vector3.FORWARD) > 0.7:
+				print("WORLD_PALISADE_CONTACT: ", JSON.stringify({"collider": str(collider.get_path()),
+					"player_position": str(player.global_position), "point": str(collision.get_position(contact)),
+					"normal": str(collision.get_normal(contact))}))
 				return true
 	return false
+
+
+func _player_overlap_paths(player: CharacterBody3D) -> Array[String]:
+	var overlaps: Array[String] = []
+	var checked_shapes: int = 0
+	for child: Node in player.get_children():
+		var shape := child as CollisionShape3D
+		if shape == null or shape.disabled or shape.shape == null:
+			continue
+		checked_shapes += 1
+		var query := PhysicsShapeQueryParameters3D.new()
+		query.shape = shape.shape
+		query.transform = shape.global_transform
+		query.collision_mask = player.collision_mask
+		query.margin = player.safe_margin
+		query.exclude = [player.get_rid()]
+		for hit: Dictionary in player.get_world_3d().direct_space_state.intersect_shape(query):
+			var collider := hit.get("collider") as Node
+			overlaps.append(str(collider.get_path()) if collider != null else str(hit.get("rid")))
+	_check(checked_shapes > 0, "Palisade start validation must inspect the actual player collision shape")
+	return overlaps
 
 
 func _count_collision_bodies(node: Node) -> int:

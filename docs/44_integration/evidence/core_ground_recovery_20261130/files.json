@@ -1,0 +1,94 @@
+{
+  "prototype/tests/core_gait_calibration_test.gd": {
+    "sha256": "91e527a45ebb4b9fc8062505f6741205bc5046b699b8607e10f91d4b95dc0f4b",
+    "bytes": 10769
+  },
+  "prototype/tests/motion_core_observer.gd": {
+    "sha256": "e7390883f9d7ee1c8d967de3b4bf85c1acf2f3d09ff1ef3a357c2e06434dec7d",
+    "bytes": 10384
+  },
+  "prototype/tests/motion_core_measurement.gd": {
+    "sha256": "31cde36920ab2131356afe4584200815b71a43c50b0e6acfec8f7cb6b9e7a474",
+    "bytes": 5198
+  },
+  "prototype/tests/motion_core_transition_test.gd": {
+    "sha256": "be7bf23c89f977fa0ace33bdff4a9da5f9b413e85f5d2934e9eaa01c2e4cbce4",
+    "bytes": 7001
+  },
+  "prototype/scripts/character_core/character_core.gd": {
+    "sha256": "fcc8539d634a9697a8752ac415b533f1c3cb655557fc2452db2f1c25c9d47162",
+    "bytes": 16015
+  },
+  "prototype/tests/character_core_phase1_test.gd": {
+    "sha256": "81f0fb31027d83387a605c2ebc172f830f8011688f13e9cf8c3bdebdc2e49964",
+    "bytes": 24300
+  },
+  "docs/44_integration/CORE_GAIT_CALIBRATION_20261130.md": {
+    "sha256": "ba68d0d54c4377235ec72a88b2aeb0bbc1b19caa969e76d192a5e4f9dbb72bca",
+    "bytes": 7266
+  },
+  "docs/44_integration/CORE_TRANSITION_RECORDER_FIX_20261130.md": {
+    "sha256": "59f92ab6722a7aacc9c5331e22fab1444962e7a722eec9557c6bb3e1ff8789a7",
+    "bytes": 7637
+  },
+  "docs/44_integration/CORE_STAIR_CONTINUITY_FIX_20261130.md": {
+    "sha256": "637dfaa98af952d81c6600987bde7702a2ecc72eadd1796ce19b9e62aef4061a",
+    "bytes": 6524
+  },
+  "docs/44_integration/evidence/core_gait_calibration_20261130/gait-calibration.json": {
+    "sha256": "49dbfc8aa6bfddf8fc22ef3d88e3d564bdf4077a7754fdb729ce0d97488e23d1",
+    "bytes": 30934
+  },
+  "docs/44_integration/evidence/core_gait_calibration_20261130/gait-calibration.log.gz": {
+    "sha256": "98c83e9ecd101374d0531b09f2afe8a934d05307f4345552fef568ab18cc956a",
+    "bytes": 1212
+  },
+  "docs/44_integration/evidence/core_gait_calibration_20261130/source_binding.json": {
+    "sha256": "75f7d5673fbf979c6d57383d6253b507510f32153ccf3d883d7783b915dab4b0",
+    "bytes": 1764
+  },
+  "docs/44_integration/evidence/core_transition_recorder_20261130/source_binding.json": {
+    "sha256": "75f7d5673fbf979c6d57383d6253b507510f32153ccf3d883d7783b915dab4b0",
+    "bytes": 1764
+  },
+  "docs/44_integration/evidence/core_transition_recorder_20261130/transition-controls.json": {
+    "sha256": "9918c4a0611ab206ef841fd4945e69dd265f1b334df7ac78bfb4f4921a649d16",
+    "bytes": 8075
+  },
+  "docs/44_integration/evidence/core_transition_recorder_20261130/transition-controls.log": {
+    "sha256": "232645651f97874449d1955d34bdd938806fcf058b4a477ed41344b58b3e7240",
+    "bytes": 138
+  },
+  "docs/44_integration/evidence/core_stair_continuity_20261130/candidate_final.log.gz": {
+    "sha256": "65b7a8aa194ddfc9330c03f9b179f68756ecdbd9482e080bff4fa79eccc41776",
+    "bytes": 2388
+  },
+  "docs/44_integration/evidence/core_stair_continuity_20261130/native_results.json": {
+    "sha256": "6ab8971a33e1fdc63594e732695650e99811400fe978a34640b689771003bb69",
+    "bytes": 3183
+  },
+  "docs/44_integration/evidence/core_stair_continuity_20261130/original_final.log.gz": {
+    "sha256": "d53a569a9cd9c9aac179394877a81f519397956ef6433ca395d799e8dd135c87",
+    "bytes": 2394
+  },
+  "prototype/scripts/character_core/locomotion_graph.gd": {
+    "sha256": "be8887a338141b055c20c1955e8a00ff5cbb89e546eb5d73233dfbc8c7434c85",
+    "bytes": 13760
+  },
+  "prototype/tests/motion_core_loop_test.gd": {
+    "sha256": "429d6c9a4b933a47d891bdab7c5e3a3cc4ee14291d69135650bc9d71977c4949",
+    "bytes": 6338
+  },
+  "prototype/tests/motion_core_history_test.gd": {
+    "sha256": "5109de0a200a3a7d562cafce888eaffea2bca1477c539ff5690aa320a30c3bb4",
+    "bytes": 6584
+  },
+  "docs/44_integration/CORE_GROUND_LOOP_RECOVERY_20261130.md": {
+    "sha256": "d45d30e9dfba806354da296913082aa2cd435a57b039b97881f825e40ce8064d",
+    "bytes": 5605
+  },
+  "docs/44_integration/evidence/core_ground_recovery_20261130/observed-results.json": {
+    "sha256": "8a3e0c939298087174e57b2df4264ced7c34d7d077ab48ebcbf54c70607ca004",
+    "bytes": 2494
+  }
+}

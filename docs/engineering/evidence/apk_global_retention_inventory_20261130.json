@@ -1,0 +1,3300 @@
+{
+  "schema": "imperathen.global-apk-retention-inventory/v1",
+  "schema_version": 1,
+  "repository": "Ullmann27/Imperathen",
+  "observed_at_utc": "2026-11-30 10:32:37 UTC",
+  "operation": "Read-only GitHub release inventory and small-evidence review; documentation checkpoint only",
+  "read_only_outcome": {
+    "apk_download_count": 0,
+    "apk_download_bytes": 0,
+    "apks_freshly_byte_verified": 0,
+    "apks_newly_release_approved": 0,
+    "deletions_executed": 0,
+    "permissions_changed": false,
+    "signing_keys_created": false,
+    "runtime_or_retention_modules_changed": false
+  },
+  "scope": {
+    "github_releases_count": 12,
+    "all_release_assets_count": 72,
+    "apk_asset_count": 13,
+    "apk_metadata_bytes": 1975988867,
+    "non_apk_assets_to_preserve": 59,
+    "small_sidecars_complete_readback_count": 45,
+    "small_sidecars_complete_readback_bytes": 1827352,
+    "metadata_endpoint": "https://api.github.com/repos/Ullmann27/Imperathen/releases?per_page=100",
+    "other_provider_inventories_included": false
+  },
+  "global_cross_provider_five_version_limit_verified": false,
+  "ordering": {
+    "primary": "release.published_at descending",
+    "tie_breakers": [
+      "asset.created_at descending",
+      "asset.id descending"
+    ],
+    "reason": "The current list is a deterministic chronology of publicly published APK assets, not a qualification or successful-validation order. The two APKs under release 454604796 are distinct byte sequences and count separately in this plan."
+  },
+  "latest_five_by_metadata_asset_ids": [
+    792645458,
+    792501047,
+    786708256,
+    786670425,
+    786186723
+  ],
+  "latest_five_metadata_bytes": 1211634898,
+  "latest_five_are_fully_approved": false,
+  "apks": [
+    {
+      "release_id": 458485424,
+      "tag": "first-play-qa-7d01a4f1",
+      "published_at": "2026-11-25T18:24:27Z",
+      "release_created_at": "2026-11-25T18:17:02Z",
+      "target": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+      "release_url": "https://github.com/Ullmann27/Imperathen/releases/tag/first-play-qa-7d01a4f1",
+      "release_name": "IMPERATHEN FIRST PLAY – Originalfigur · Android QA",
+      "asset_id": 792645458,
+      "name": "IMPERATHEN-UNRELEASED-QA-7d01a4f1-arm64.apk",
+      "bytes": 329978137,
+      "asset_created_at": "2026-11-25T18:24:16Z",
+      "asset_updated_at": "2026-11-25T18:24:27Z",
+      "digest": "sha256:1d1f07a2d3bfbf3bfb3e4d752f67022b21b6ecb6fb805013dfe542cb1c234059",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/first-play-qa-7d01a4f1/IMPERATHEN-UNRELEASED-QA-7d01a4f1-arm64.apk",
+      "rank_by_release_publication": 1,
+      "source_commit": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+      "tag_commit_api_verified": true,
+      "metadata_sha256": "1d1f07a2d3bfbf3bfb3e4d752f67022b21b6ecb6fb805013dfe542cb1c234059",
+      "apk_downloaded": false,
+      "apk_full_readback_verified": false,
+      "actual_apk_signature_verified_this_audit": false,
+      "source_to_apk_bytes_verified_this_audit": false,
+      "package": "at.heinz.imperathen.qa",
+      "package_evidence_basis": "Pinned build workflow/builder source only; binary manifest not freshly read.",
+      "signer_certificates_sha256": null,
+      "signature_cohort": "unknown_actual_certificate_fingerprints",
+      "release_approved_by_this_audit": false,
+      "same_commit_dual_platform_acceptance_verified": false,
+      "published_checksum_matches_provider_metadata": true,
+      "checksum_evidence": {
+        "asset_id": 792645461
+      },
+      "small_sidecar_asset_ids": [
+        792645461,
+        792645459,
+        792645460
+      ],
+      "historical_reports": {
+        "qa_source_inference": {
+          "source_package": "at.heinz.imperathen.qa",
+          "source_declares_ephemeral_separate_key": true,
+          "actual_key_fingerprint_unknown": true,
+          "workflow_and_source_only": true
+        },
+        "workflow_runs": [
+          {
+            "id": 45673572790,
+            "event": "pull_request",
+            "path": ".github/workflows/fold7-unreleased-qa.yml",
+            "head_branch": "fix/hero-identity-city-motion-20261125",
+            "head_sha": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-11-25T18:17:13Z",
+            "updated_at": "2026-11-25T18:23:45Z",
+            "html_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45673572790"
+          },
+          {
+            "id": 45673572576,
+            "event": "pull_request",
+            "path": ".github/workflows/fold7-city-apk.yml",
+            "head_branch": "fix/hero-identity-city-motion-20261125",
+            "head_sha": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+            "status": "completed",
+            "conclusion": "failure",
+            "created_at": "2026-11-25T18:17:13Z",
+            "updated_at": "2026-11-25T18:37:10Z",
+            "html_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45673572576"
+          },
+          {
+            "id": 45673552130,
+            "event": "push",
+            "path": ".github/workflows/fold7-unreleased-qa.yml",
+            "head_branch": "fix/hero-identity-city-motion-20261125",
+            "head_sha": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-11-25T18:17:05Z",
+            "updated_at": "2026-11-25T18:24:40Z",
+            "html_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45673552130"
+          }
+        ],
+        "all_relevant_workflows_green": false
+      },
+      "missing_evidence": [
+        "Fresh complete APK HTTPS readback with byte count and SHA-256",
+        "Actual APK manifest and cryptographic signer certificate SHA-256 read from those bytes",
+        "Explicit legacy adoption into one cross-provider retention ledger",
+        "Actual same-commit GitHub and GitLab acceptance",
+        "Physical Fold7 device acceptance",
+        "Release assets omit the generated complete QA build report, validation report and qa-signing-certificate.txt",
+        "Actual certificate identity and continuity between separate ephemeral QA runs cannot be determined from release metadata"
+      ]
+    },
+    {
+      "release_id": 458438799,
+      "tag": "first-play-qa-db146476",
+      "published_at": "2026-11-25T17:41:00Z",
+      "release_created_at": "2026-11-25T17:34:54Z",
+      "target": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+      "release_url": "https://github.com/Ullmann27/Imperathen/releases/tag/first-play-qa-db146476",
+      "release_name": "IMPERATHEN FIRST PLAY – Originalfigur · Android QA",
+      "asset_id": 792501047,
+      "name": "IMPERATHEN-UNRELEASED-QA-db146476-arm64.apk",
+      "bytes": 329670843,
+      "asset_created_at": "2026-11-25T17:40:43Z",
+      "asset_updated_at": "2026-11-25T17:40:59Z",
+      "digest": "sha256:98775334f3778aa904ae9195702a28474c060b047d01c6e929309e21332430c3",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/first-play-qa-db146476/IMPERATHEN-UNRELEASED-QA-db146476-arm64.apk",
+      "rank_by_release_publication": 2,
+      "source_commit": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+      "tag_commit_api_verified": true,
+      "metadata_sha256": "98775334f3778aa904ae9195702a28474c060b047d01c6e929309e21332430c3",
+      "apk_downloaded": false,
+      "apk_full_readback_verified": false,
+      "actual_apk_signature_verified_this_audit": false,
+      "source_to_apk_bytes_verified_this_audit": false,
+      "package": "at.heinz.imperathen.qa",
+      "package_evidence_basis": "Pinned build workflow/builder source only; binary manifest not freshly read.",
+      "signer_certificates_sha256": null,
+      "signature_cohort": "unknown_actual_certificate_fingerprints",
+      "release_approved_by_this_audit": false,
+      "same_commit_dual_platform_acceptance_verified": false,
+      "published_checksum_matches_provider_metadata": true,
+      "checksum_evidence": {
+        "asset_id": 792501052
+      },
+      "small_sidecar_asset_ids": [
+        792501050,
+        792501052
+      ],
+      "historical_reports": {
+        "qa_source_inference": {
+          "source_package": "at.heinz.imperathen.qa",
+          "source_declares_ephemeral_separate_key": true,
+          "actual_key_fingerprint_unknown": true,
+          "workflow_and_source_only": true
+        },
+        "workflow_runs": [
+          {
+            "id": 45666288974,
+            "event": "pull_request",
+            "path": ".github/workflows/fold7-unreleased-qa.yml",
+            "head_branch": "fix/hero-identity-city-motion-20261125",
+            "head_sha": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-11-25T17:35:00Z",
+            "updated_at": "2026-11-25T17:41:02Z",
+            "html_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45666288974"
+          },
+          {
+            "id": 45666289036,
+            "event": "pull_request",
+            "path": ".github/workflows/fold7-city-apk.yml",
+            "head_branch": "fix/hero-identity-city-motion-20261125",
+            "head_sha": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+            "status": "completed",
+            "conclusion": "failure",
+            "created_at": "2026-11-25T17:35:00Z",
+            "updated_at": "2026-11-25T17:48:15Z",
+            "html_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45666289036"
+          },
+          {
+            "id": 45666275995,
+            "event": "push",
+            "path": ".github/workflows/fold7-unreleased-qa.yml",
+            "head_branch": "fix/hero-identity-city-motion-20261125",
+            "head_sha": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-11-25T17:34:56Z",
+            "updated_at": "2026-11-25T17:41:14Z",
+            "html_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45666275995"
+          }
+        ],
+        "all_relevant_workflows_green": false
+      },
+      "missing_evidence": [
+        "Fresh complete APK HTTPS readback with byte count and SHA-256",
+        "Actual APK manifest and cryptographic signer certificate SHA-256 read from those bytes",
+        "Explicit legacy adoption into one cross-provider retention ledger",
+        "Actual same-commit GitHub and GitLab acceptance",
+        "Physical Fold7 device acceptance",
+        "Release assets omit the generated complete QA build report, validation report and qa-signing-certificate.txt",
+        "Actual certificate identity and continuity between separate ephemeral QA runs cannot be determined from release metadata"
+      ]
+    },
+    {
+      "release_id": 456601770,
+      "tag": "cc0-motion-2026-11-24-7c3194db",
+      "published_at": "2026-11-24T10:25:31Z",
+      "release_created_at": "2026-11-24T10:10:21Z",
+      "target": "7c3194db13acef2702e5e92336b94e9be41c7b58",
+      "release_url": "https://github.com/Ullmann27/Imperathen/releases/tag/cc0-motion-2026-11-24-7c3194db",
+      "release_name": "IMPERATHEN · Bewegung, Dorfleben und CC0 0.7.0 · 7c3194db",
+      "asset_id": 786708256,
+      "name": "IMPERATHEN-7c3194db-arm64.apk",
+      "bytes": 184262016,
+      "asset_created_at": "2026-11-24T10:25:22Z",
+      "asset_updated_at": "2026-11-24T10:25:30Z",
+      "digest": "sha256:a101074668a8bf4c7c2c1fde14647032c9173f4f5ff10a79f473a9ef5f8fabe3",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/cc0-motion-2026-11-24-7c3194db/IMPERATHEN-7c3194db-arm64.apk",
+      "rank_by_release_publication": 3,
+      "source_commit": "7c3194db13acef2702e5e92336b94e9be41c7b58",
+      "tag_commit_api_verified": true,
+      "metadata_sha256": "a101074668a8bf4c7c2c1fde14647032c9173f4f5ff10a79f473a9ef5f8fabe3",
+      "apk_downloaded": false,
+      "apk_full_readback_verified": false,
+      "actual_apk_signature_verified_this_audit": false,
+      "source_to_apk_bytes_verified_this_audit": false,
+      "package": "at.heinz.imperathen",
+      "package_evidence_basis": "Historical static validator report for the metadata-matching APK hash; binary manifest not freshly read.",
+      "signer_certificates_sha256": null,
+      "signature_cohort": "unknown_actual_certificate_fingerprints",
+      "release_approved_by_this_audit": false,
+      "same_commit_dual_platform_acceptance_verified": false,
+      "published_checksum_matches_provider_metadata": true,
+      "checksum_evidence": {
+        "asset_id": 786708212
+      },
+      "small_sidecar_asset_ids": [
+        786708210,
+        786708201,
+        786708189,
+        786708204,
+        786708252,
+        786708212
+      ],
+      "historical_reports": {
+        "build": {
+          "evidence": {
+            "asset_id": 786708210
+          },
+          "report": {
+            "source_commit": "7c3194db13acef2702e5e92336b94e9be41c7b58",
+            "apk": "IMPERATHEN-7c3194db-arm64.apk",
+            "apk_sha256": "a101074668a8bf4c7c2c1fde14647032c9173f4f5ff10a79f473a9ef5f8fabe3",
+            "apk_size_bytes": 184262016,
+            "abi": "arm64-v8a",
+            "package": "at.heinz.imperathen",
+            "status": "verified_debug_apk",
+            "godot_version": "4.7.2.stable.official.ed1daf0bf",
+            "requested_renderer": "compatibility",
+            "source_run": 45372220049,
+            "source_branch": "integration/motion-combat-cc0-20261124",
+            "source_run_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45372220049"
+          },
+          "metadata_hash_size_source_match": true,
+          "claim_not_reexecuted": true
+        },
+        "static_validation": {
+          "evidence": {
+            "asset_id": 786708189
+          },
+          "report_passed": true,
+          "overall_status": "pass",
+          "scope": "Static APK/package/signature evidence only. No graphics, touch, audio, FPS, thermal, installation, launch, or real-device success is claimed.",
+          "manifest": {
+            "package": "at.heinz.imperathen",
+            "version_code": "7",
+            "version_name": "0.7.0-cc0-motion",
+            "min_sdk": "24",
+            "target_sdk": "36",
+            "debuggable": true
+          },
+          "signature_check": {
+            "id": "signature_verification",
+            "status": "pass",
+            "required": true,
+            "detail": "apksigner verify checks the supplied APK, using its declared Android compatibility range; it does not establish publisher ownership.",
+            "evidence": {
+              "schemes": {
+                "v1": false,
+                "v2": true,
+                "v3": true,
+                "v3.1": false,
+                "v4": false
+              },
+              "command": [
+                "/usr/local/lib/android/sdk/build-tools/35.0.1/apksigner",
+                "verify",
+                "--verbose",
+                "/tmp/imperathen-android-build-l0ofinx3/IMPERATHEN.apk"
+              ],
+              "exit_code": 0,
+              "error": null,
+              "stdout_tail": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
+              "stderr_tail": "",
+              "output_truncated": false
+            }
+          },
+          "signer_fingerprints_present": false,
+          "fresh_execution": false,
+          "checks_count": 28,
+          "required_checks_count": 28,
+          "nonpassing_checks": [],
+          "all_check_ids": [
+            "apk_file",
+            "zip_structure",
+            "zip_crc",
+            "apk_core_entries",
+            "binary_manifest_header",
+            "resource_table_header",
+            "dex_header",
+            "godot_native_library",
+            "hero_character_content",
+            "living_frontier_content",
+            "cinematic_opening_content",
+            "village_life_content",
+            "action_combat_content",
+            "childhood_content",
+            "campaign_bible_content",
+            "meshy_registry_content",
+            "npc_behavior_content",
+            "meshy_character_content",
+            "meshy_equipment_content",
+            "service_gear_content",
+            "cc0_motion_content",
+            "godot_project_content",
+            "manifest_metadata",
+            "package_identity",
+            "launcher_activity",
+            "signature_verification",
+            "zip_alignment",
+            "apk_unchanged"
+          ]
+        },
+        "engine": {
+          "evidence": {
+            "asset_id": 786708252
+          },
+          "report_passed": true,
+          "groups": 57,
+          "failed_groups": [],
+          "script_error_markers_in_saved_logs": [],
+          "renderer": "headless/dummy; no graphical FPS or screenshot claim",
+          "source_file_sha256_count": 322,
+          "fresh_execution": false
+        },
+        "emulator": {
+          "evidence": {
+            "asset_id": 786708201
+          },
+          "report_status": "passed",
+          "physical_device_test": false,
+          "emulator_abi": "x86_64",
+          "emulator_model": "sdk_gphone64_x86_64",
+          "primary_emulator_apk_sha256": "7e44bb43ec6af3ad67efe781f98e7993c861e2b56cb4a4fe36513f771fe41677",
+          "primary_emulator_apk_name": "IMPERATHEN-7c3194db-emulator.apk",
+          "arm64_package": {
+            "available_abis": [
+              "x86_64",
+              "arm64-v8a"
+            ],
+            "sha256": "a101074668a8bf4c7c2c1fde14647032c9173f4f5ff10a79f473a9ef5f8fabe3",
+            "name": "IMPERATHEN-7c3194db-arm64.apk",
+            "status": "started_under_translation"
+          },
+          "fresh_execution": false,
+          "limitation": "The main emulator report is for a separate emulator APK; the nested arm64_package records the released APK starting under translation, not a physical ARM64/Fold7 acceptance."
+        }
+      },
+      "missing_evidence": [
+        "Fresh complete APK HTTPS readback with byte count and SHA-256",
+        "Actual APK manifest and cryptographic signer certificate SHA-256 read from those bytes",
+        "Explicit legacy adoption into one cross-provider retention ledger",
+        "Actual same-commit GitHub and GitLab acceptance",
+        "Physical Fold7 device acceptance"
+      ]
+    },
+    {
+      "release_id": 456589316,
+      "tag": "motion-combat-2026-11-24-e2f78833",
+      "published_at": "2026-11-24T10:13:57Z",
+      "release_created_at": "2026-11-24T09:58:57Z",
+      "target": "e2f78833ca355076d43aeb200dbff4b5372ab855",
+      "release_url": "https://github.com/Ullmann27/Imperathen/releases/tag/motion-combat-2026-11-24-e2f78833",
+      "release_name": "IMPERATHEN · Bewegung und Dorfleben 0.6.0 · e2f78833",
+      "asset_id": 786670425,
+      "name": "IMPERATHEN-e2f78833-arm64.apk",
+      "bytes": 183872384,
+      "asset_created_at": "2026-11-24T10:13:50Z",
+      "asset_updated_at": "2026-11-24T10:13:56Z",
+      "digest": "sha256:b3ae32784f2de95dbb4f2a2846c0bc885bed6cc54899dedc3947120791772763",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/motion-combat-2026-11-24-e2f78833/IMPERATHEN-e2f78833-arm64.apk",
+      "rank_by_release_publication": 4,
+      "source_commit": "e2f78833ca355076d43aeb200dbff4b5372ab855",
+      "tag_commit_api_verified": true,
+      "metadata_sha256": "b3ae32784f2de95dbb4f2a2846c0bc885bed6cc54899dedc3947120791772763",
+      "apk_downloaded": false,
+      "apk_full_readback_verified": false,
+      "actual_apk_signature_verified_this_audit": false,
+      "source_to_apk_bytes_verified_this_audit": false,
+      "package": "at.heinz.imperathen",
+      "package_evidence_basis": "Historical static validator report for the metadata-matching APK hash; binary manifest not freshly read.",
+      "signer_certificates_sha256": null,
+      "signature_cohort": "unknown_actual_certificate_fingerprints",
+      "release_approved_by_this_audit": false,
+      "same_commit_dual_platform_acceptance_verified": false,
+      "published_checksum_matches_provider_metadata": true,
+      "checksum_evidence": {
+        "asset_id": 786670467
+      },
+      "small_sidecar_asset_ids": [
+        786670408,
+        786670465,
+        786670431,
+        786670467,
+        786670436,
+        786670409
+      ],
+      "historical_reports": {
+        "build": {
+          "evidence": {
+            "asset_id": 786670408
+          },
+          "report": {
+            "source_commit": "e2f78833ca355076d43aeb200dbff4b5372ab855",
+            "apk": "IMPERATHEN-e2f78833-arm64.apk",
+            "apk_sha256": "b3ae32784f2de95dbb4f2a2846c0bc885bed6cc54899dedc3947120791772763",
+            "apk_size_bytes": 183872384,
+            "abi": "arm64-v8a",
+            "package": "at.heinz.imperathen",
+            "status": "verified_debug_apk",
+            "godot_version": "4.7.2.stable.official.ed1daf0bf",
+            "requested_renderer": "compatibility",
+            "source_run": 45370330403,
+            "source_branch": "feature/npc-perception-rest-regression-20261124",
+            "source_run_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45370330403"
+          },
+          "metadata_hash_size_source_match": true,
+          "claim_not_reexecuted": true
+        },
+        "static_validation": {
+          "evidence": {
+            "asset_id": 786670465
+          },
+          "report_passed": true,
+          "overall_status": "pass",
+          "scope": "Static APK/package/signature evidence only. No graphics, touch, audio, FPS, thermal, installation, launch, or real-device success is claimed.",
+          "manifest": {
+            "package": "at.heinz.imperathen",
+            "version_code": "6",
+            "version_name": "0.6.0-motion-combat",
+            "min_sdk": "24",
+            "target_sdk": "36",
+            "debuggable": true
+          },
+          "signature_check": {
+            "id": "signature_verification",
+            "status": "pass",
+            "required": true,
+            "detail": "apksigner verify checks the supplied APK, using its declared Android compatibility range; it does not establish publisher ownership.",
+            "evidence": {
+              "schemes": {
+                "v1": false,
+                "v2": true,
+                "v3": true,
+                "v3.1": false,
+                "v4": false
+              },
+              "command": [
+                "/usr/local/lib/android/sdk/build-tools/35.0.1/apksigner",
+                "verify",
+                "--verbose",
+                "/tmp/imperathen-android-build-er07pnn0/IMPERATHEN.apk"
+              ],
+              "exit_code": 0,
+              "error": null,
+              "stdout_tail": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
+              "stderr_tail": "",
+              "output_truncated": false
+            }
+          },
+          "signer_fingerprints_present": false,
+          "fresh_execution": false,
+          "checks_count": 27,
+          "required_checks_count": 27,
+          "nonpassing_checks": [],
+          "all_check_ids": [
+            "apk_file",
+            "zip_structure",
+            "zip_crc",
+            "apk_core_entries",
+            "binary_manifest_header",
+            "resource_table_header",
+            "dex_header",
+            "godot_native_library",
+            "hero_character_content",
+            "living_frontier_content",
+            "cinematic_opening_content",
+            "village_life_content",
+            "action_combat_content",
+            "childhood_content",
+            "campaign_bible_content",
+            "meshy_registry_content",
+            "npc_behavior_content",
+            "meshy_character_content",
+            "meshy_equipment_content",
+            "service_gear_content",
+            "godot_project_content",
+            "manifest_metadata",
+            "package_identity",
+            "launcher_activity",
+            "signature_verification",
+            "zip_alignment",
+            "apk_unchanged"
+          ]
+        },
+        "engine": {
+          "evidence": {
+            "asset_id": 786670409
+          },
+          "report_passed": true,
+          "groups": 56,
+          "failed_groups": [],
+          "script_error_markers_in_saved_logs": [],
+          "renderer": "headless/dummy; no graphical FPS or screenshot claim",
+          "source_file_sha256_count": 318,
+          "fresh_execution": false
+        },
+        "emulator": {
+          "evidence": {
+            "asset_id": 786670431
+          },
+          "report_status": "passed",
+          "physical_device_test": false,
+          "emulator_abi": "x86_64",
+          "emulator_model": "sdk_gphone64_x86_64",
+          "primary_emulator_apk_sha256": "907e9f4533a29383d22d21297bd8813b6fde440a011249c7532549df5f01f689",
+          "primary_emulator_apk_name": "IMPERATHEN-e2f78833-emulator.apk",
+          "arm64_package": {
+            "available_abis": [
+              "x86_64",
+              "arm64-v8a"
+            ],
+            "sha256": "b3ae32784f2de95dbb4f2a2846c0bc885bed6cc54899dedc3947120791772763",
+            "name": "IMPERATHEN-e2f78833-arm64.apk",
+            "status": "started_under_translation"
+          },
+          "fresh_execution": false,
+          "limitation": "The main emulator report is for a separate emulator APK; the nested arm64_package records the released APK starting under translation, not a physical ARM64/Fold7 acceptance."
+        }
+      },
+      "missing_evidence": [
+        "Fresh complete APK HTTPS readback with byte count and SHA-256",
+        "Actual APK manifest and cryptographic signer certificate SHA-256 read from those bytes",
+        "Explicit legacy adoption into one cross-provider retention ledger",
+        "Actual same-commit GitHub and GitLab acceptance",
+        "Physical Fold7 device acceptance"
+      ]
+    },
+    {
+      "release_id": 456436146,
+      "tag": "living-village-2026-11-24-c28f345a",
+      "published_at": "2026-11-24T07:37:36Z",
+      "release_created_at": "2026-11-24T07:18:24Z",
+      "target": "c28f345a28a80f3e8d48f51ac6455b27b858fa35",
+      "release_url": "https://github.com/Ullmann27/Imperathen/releases/tag/living-village-2026-11-24-c28f345a",
+      "release_name": "IMPERATHEN · Lebendiges Dorf 0.5.0 · c28f345a",
+      "asset_id": 786186723,
+      "name": "IMPERATHEN-c28f345a-arm64.apk",
+      "bytes": 183851518,
+      "asset_created_at": "2026-11-24T07:37:29Z",
+      "asset_updated_at": "2026-11-24T07:37:35Z",
+      "digest": "sha256:dc1d6308a516f5dc67f08a50252f3574b0e9d3bce0e6f1e066ee2b85e1807cf0",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/living-village-2026-11-24-c28f345a/IMPERATHEN-c28f345a-arm64.apk",
+      "rank_by_release_publication": 5,
+      "source_commit": "c28f345a28a80f3e8d48f51ac6455b27b858fa35",
+      "tag_commit_api_verified": true,
+      "metadata_sha256": "dc1d6308a516f5dc67f08a50252f3574b0e9d3bce0e6f1e066ee2b85e1807cf0",
+      "apk_downloaded": false,
+      "apk_full_readback_verified": false,
+      "actual_apk_signature_verified_this_audit": false,
+      "source_to_apk_bytes_verified_this_audit": false,
+      "package": "at.heinz.imperathen",
+      "package_evidence_basis": "Historical static validator report for the metadata-matching APK hash; binary manifest not freshly read.",
+      "signer_certificates_sha256": null,
+      "signature_cohort": "unknown_actual_certificate_fingerprints",
+      "release_approved_by_this_audit": false,
+      "same_commit_dual_platform_acceptance_verified": false,
+      "published_checksum_matches_provider_metadata": true,
+      "checksum_evidence": {
+        "asset_id": 786186708
+      },
+      "small_sidecar_asset_ids": [
+        786186709,
+        786186698,
+        786186699,
+        786186708,
+        786186722,
+        786186697
+      ],
+      "historical_reports": {
+        "build": {
+          "evidence": {
+            "asset_id": 786186698
+          },
+          "report": {
+            "source_commit": "c28f345a28a80f3e8d48f51ac6455b27b858fa35",
+            "apk": "IMPERATHEN-c28f345a-arm64.apk",
+            "apk_sha256": "dc1d6308a516f5dc67f08a50252f3574b0e9d3bce0e6f1e066ee2b85e1807cf0",
+            "apk_size_bytes": 183851518,
+            "abi": "arm64-v8a",
+            "package": "at.heinz.imperathen",
+            "status": "verified_debug_apk",
+            "godot_version": "4.7.2.stable.official.ed1daf0bf",
+            "requested_renderer": "compatibility",
+            "source_run": 45346978369,
+            "source_branch": "feature/living-npcs-meshy-movement-20261124",
+            "source_run_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45346978369"
+          },
+          "metadata_hash_size_source_match": true,
+          "claim_not_reexecuted": true
+        },
+        "static_validation": {
+          "evidence": {
+            "asset_id": 786186709
+          },
+          "report_passed": true,
+          "overall_status": "pass",
+          "scope": "Static APK/package/signature evidence only. No graphics, touch, audio, FPS, thermal, installation, launch, or real-device success is claimed.",
+          "manifest": {
+            "package": "at.heinz.imperathen",
+            "version_code": "5",
+            "version_name": "0.5.0-living-village",
+            "min_sdk": "24",
+            "target_sdk": "36",
+            "debuggable": true
+          },
+          "signature_check": {
+            "id": "signature_verification",
+            "status": "pass",
+            "required": true,
+            "detail": "apksigner verify checks the supplied APK, using its declared Android compatibility range; it does not establish publisher ownership.",
+            "evidence": {
+              "schemes": {
+                "v1": false,
+                "v2": true,
+                "v3": true,
+                "v3.1": false,
+                "v4": false
+              },
+              "command": [
+                "/usr/local/lib/android/sdk/build-tools/35.0.1/apksigner",
+                "verify",
+                "--verbose",
+                "/tmp/imperathen-android-build-2ucfljdp/IMPERATHEN.apk"
+              ],
+              "exit_code": 0,
+              "error": null,
+              "stdout_tail": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
+              "stderr_tail": "",
+              "output_truncated": false
+            }
+          },
+          "signer_fingerprints_present": false,
+          "fresh_execution": false,
+          "checks_count": 26,
+          "required_checks_count": 26,
+          "nonpassing_checks": [],
+          "all_check_ids": [
+            "apk_file",
+            "zip_structure",
+            "zip_crc",
+            "apk_core_entries",
+            "binary_manifest_header",
+            "resource_table_header",
+            "dex_header",
+            "godot_native_library",
+            "hero_character_content",
+            "living_frontier_content",
+            "cinematic_opening_content",
+            "village_life_content",
+            "action_combat_content",
+            "childhood_content",
+            "campaign_bible_content",
+            "meshy_registry_content",
+            "npc_behavior_content",
+            "meshy_character_content",
+            "meshy_equipment_content",
+            "godot_project_content",
+            "manifest_metadata",
+            "package_identity",
+            "launcher_activity",
+            "signature_verification",
+            "zip_alignment",
+            "apk_unchanged"
+          ]
+        },
+        "engine": {
+          "evidence": {
+            "asset_id": 786186699
+          },
+          "report_passed": true,
+          "groups": 55,
+          "failed_groups": [],
+          "script_error_markers_in_saved_logs": [],
+          "renderer": "headless/dummy; no graphical FPS or screenshot claim",
+          "source_file_sha256_count": 315,
+          "fresh_execution": false
+        },
+        "emulator": {
+          "evidence": {
+            "asset_id": 786186722
+          },
+          "report_status": "passed",
+          "physical_device_test": false,
+          "emulator_abi": "x86_64",
+          "emulator_model": "sdk_gphone64_x86_64",
+          "primary_emulator_apk_sha256": "c7fe1ca12b5fd81c5e1e1f971ffc7f92deb30f22cffc28e0a76d27d3390557c7",
+          "primary_emulator_apk_name": "IMPERATHEN-c28f345a-emulator.apk",
+          "arm64_package": {
+            "available_abis": [
+              "x86_64",
+              "arm64-v8a"
+            ],
+            "sha256": "dc1d6308a516f5dc67f08a50252f3574b0e9d3bce0e6f1e066ee2b85e1807cf0",
+            "name": "IMPERATHEN-c28f345a-arm64.apk",
+            "status": "started_under_translation"
+          },
+          "fresh_execution": false,
+          "limitation": "The main emulator report is for a separate emulator APK; the nested arm64_package records the released APK starting under translation, not a physical ARM64/Fold7 acceptance."
+        }
+      },
+      "missing_evidence": [
+        "Fresh complete APK HTTPS readback with byte count and SHA-256",
+        "Actual APK manifest and cryptographic signer certificate SHA-256 read from those bytes",
+        "Explicit legacy adoption into one cross-provider retention ledger",
+        "Actual same-commit GitHub and GitLab acceptance",
+        "Physical Fold7 device acceptance"
+      ]
+    },
+    {
+      "release_id": 455596672,
+      "tag": "childhood-2026-11-23-3325a0b3",
+      "published_at": "2026-11-23T15:15:45Z",
+      "release_created_at": "2026-11-23T14:59:01Z",
+      "target": "3325a0b3812d6bffbb1b31fd9405a719b50da7ff",
+      "release_url": "https://github.com/Ullmann27/Imperathen/releases/tag/childhood-2026-11-23-3325a0b3",
+      "release_name": "IMPERATHEN · Kindheit 0.4.0 · 3325a0b3",
+      "asset_id": 783416259,
+      "name": "IMPERATHEN-3325a0b3-arm64.apk",
+      "bytes": 150596125,
+      "asset_created_at": "2026-11-23T15:15:36Z",
+      "asset_updated_at": "2026-11-23T15:15:44Z",
+      "digest": "sha256:bc6c054c6df9dde2095b199c3e3b5b6b05e29249afc7821e652fdf2d03ad2e87",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/childhood-2026-11-23-3325a0b3/IMPERATHEN-3325a0b3-arm64.apk",
+      "rank_by_release_publication": 6,
+      "source_commit": "3325a0b3812d6bffbb1b31fd9405a719b50da7ff",
+      "tag_commit_api_verified": true,
+      "metadata_sha256": "bc6c054c6df9dde2095b199c3e3b5b6b05e29249afc7821e652fdf2d03ad2e87",
+      "apk_downloaded": false,
+      "apk_full_readback_verified": false,
+      "actual_apk_signature_verified_this_audit": false,
+      "source_to_apk_bytes_verified_this_audit": false,
+      "package": "at.heinz.imperathen",
+      "package_evidence_basis": "Historical static validator report for the metadata-matching APK hash; binary manifest not freshly read.",
+      "signer_certificates_sha256": null,
+      "signature_cohort": "unknown_actual_certificate_fingerprints",
+      "release_approved_by_this_audit": false,
+      "same_commit_dual_platform_acceptance_verified": false,
+      "published_checksum_matches_provider_metadata": true,
+      "checksum_evidence": {
+        "asset_id": 783416261
+      },
+      "small_sidecar_asset_ids": [
+        783416268,
+        783416307,
+        783416258,
+        783416261,
+        783416269,
+        783416310
+      ],
+      "historical_reports": {
+        "build": {
+          "evidence": {
+            "asset_id": 783416268
+          },
+          "report": {
+            "source_commit": "3325a0b3812d6bffbb1b31fd9405a719b50da7ff",
+            "apk": "IMPERATHEN-3325a0b3-arm64.apk",
+            "apk_sha256": "bc6c054c6df9dde2095b199c3e3b5b6b05e29249afc7821e652fdf2d03ad2e87",
+            "apk_size_bytes": 150596125,
+            "abi": "arm64-v8a",
+            "package": "at.heinz.imperathen",
+            "status": "verified_debug_apk",
+            "godot_version": "4.7.2.stable.official.ed1daf0bf",
+            "requested_renderer": "compatibility",
+            "source_run": 45200099195,
+            "source_branch": "feature/chat-b-village-world-20261123",
+            "source_run_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45200099195"
+          },
+          "metadata_hash_size_source_match": true,
+          "claim_not_reexecuted": true
+        },
+        "static_validation": {
+          "evidence": {
+            "asset_id": 783416307
+          },
+          "report_passed": true,
+          "overall_status": "pass",
+          "scope": "Static APK/package/signature evidence only. No graphics, touch, audio, FPS, thermal, installation, launch, or real-device success is claimed.",
+          "manifest": {
+            "package": "at.heinz.imperathen",
+            "version_code": "4",
+            "version_name": "0.4.0-childhood",
+            "min_sdk": "24",
+            "target_sdk": "36",
+            "debuggable": true
+          },
+          "signature_check": {
+            "id": "signature_verification",
+            "status": "pass",
+            "required": true,
+            "detail": "apksigner verify checks the supplied APK, using its declared Android compatibility range; it does not establish publisher ownership.",
+            "evidence": {
+              "schemes": {
+                "v1": false,
+                "v2": true,
+                "v3": true,
+                "v3.1": false,
+                "v4": false
+              },
+              "command": [
+                "/usr/local/lib/android/sdk/build-tools/35.0.1/apksigner",
+                "verify",
+                "--verbose",
+                "/tmp/imperathen-android-build-0lfp8loj/IMPERATHEN.apk"
+              ],
+              "exit_code": 0,
+              "error": null,
+              "stdout_tail": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
+              "stderr_tail": "",
+              "output_truncated": false
+            }
+          },
+          "signer_fingerprints_present": false,
+          "fresh_execution": false,
+          "checks_count": 20,
+          "required_checks_count": 20,
+          "nonpassing_checks": [],
+          "all_check_ids": [
+            "apk_file",
+            "zip_structure",
+            "zip_crc",
+            "apk_core_entries",
+            "binary_manifest_header",
+            "resource_table_header",
+            "dex_header",
+            "godot_native_library",
+            "hero_character_content",
+            "living_frontier_content",
+            "cinematic_opening_content",
+            "village_life_content",
+            "childhood_content",
+            "godot_project_content",
+            "manifest_metadata",
+            "package_identity",
+            "launcher_activity",
+            "signature_verification",
+            "zip_alignment",
+            "apk_unchanged"
+          ]
+        },
+        "engine": {
+          "evidence": {
+            "asset_id": 783416310
+          },
+          "report_passed": true,
+          "groups": 51,
+          "failed_groups": [],
+          "script_error_markers_in_saved_logs": [],
+          "renderer": "headless/dummy; no graphical FPS or screenshot claim",
+          "source_file_sha256_count": 246,
+          "fresh_execution": false
+        },
+        "emulator": {
+          "evidence": {
+            "asset_id": 783416258
+          },
+          "report_status": "passed",
+          "physical_device_test": false,
+          "emulator_abi": "x86_64",
+          "emulator_model": "sdk_gphone64_x86_64",
+          "primary_emulator_apk_sha256": "ec62851d73a8aa68643e509ef27f30416809f0e3e318a351912e623acabf6117",
+          "primary_emulator_apk_name": "IMPERATHEN-3325a0b3-emulator.apk",
+          "arm64_package": {
+            "available_abis": [
+              "x86_64",
+              "arm64-v8a"
+            ],
+            "sha256": "bc6c054c6df9dde2095b199c3e3b5b6b05e29249afc7821e652fdf2d03ad2e87",
+            "name": "IMPERATHEN-3325a0b3-arm64.apk",
+            "status": "started_under_translation"
+          },
+          "fresh_execution": false,
+          "limitation": "The main emulator report is for a separate emulator APK; the nested arm64_package records the released APK starting under translation, not a physical ARM64/Fold7 acceptance."
+        }
+      },
+      "missing_evidence": [
+        "Fresh complete APK HTTPS readback with byte count and SHA-256",
+        "Actual APK manifest and cryptographic signer certificate SHA-256 read from those bytes",
+        "Explicit legacy adoption into one cross-provider retention ledger",
+        "Actual same-commit GitHub and GitLab acceptance",
+        "Physical Fold7 device acceptance"
+      ]
+    },
+    {
+      "release_id": 455442520,
+      "tag": "village-2026-11-23-e1b1c1fb",
+      "published_at": "2026-11-23T13:09:02Z",
+      "release_created_at": "2026-11-23T12:51:14Z",
+      "target": "e1b1c1fb16d63056e4eb80891d84ed75c79b4ed6",
+      "release_url": "https://github.com/Ullmann27/Imperathen/releases/tag/village-2026-11-23-e1b1c1fb",
+      "release_name": "IMPERATHEN · Dorfleben 0.3.0 · e1b1c1fb",
+      "asset_id": 782993661,
+      "name": "IMPERATHEN-e1b1c1fb-arm64.apk",
+      "bytes": 150393060,
+      "asset_created_at": "2026-11-23T13:08:54Z",
+      "asset_updated_at": "2026-11-23T13:09:00Z",
+      "digest": "sha256:9b9d6655cca0ee4d04b67cd318dbb74c11cec9523cf9d4e94306975c690d2015",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/village-2026-11-23-e1b1c1fb/IMPERATHEN-e1b1c1fb-arm64.apk",
+      "rank_by_release_publication": 7,
+      "source_commit": "e1b1c1fb16d63056e4eb80891d84ed75c79b4ed6",
+      "tag_commit_api_verified": true,
+      "metadata_sha256": "9b9d6655cca0ee4d04b67cd318dbb74c11cec9523cf9d4e94306975c690d2015",
+      "apk_downloaded": false,
+      "apk_full_readback_verified": false,
+      "actual_apk_signature_verified_this_audit": false,
+      "source_to_apk_bytes_verified_this_audit": false,
+      "package": "at.heinz.imperathen",
+      "package_evidence_basis": "Historical static validator report for the metadata-matching APK hash; binary manifest not freshly read.",
+      "signer_certificates_sha256": null,
+      "signature_cohort": "unknown_actual_certificate_fingerprints",
+      "release_approved_by_this_audit": false,
+      "same_commit_dual_platform_acceptance_verified": false,
+      "published_checksum_matches_provider_metadata": true,
+      "checksum_evidence": {
+        "asset_id": 782993616
+      },
+      "small_sidecar_asset_ids": [
+        782993612,
+        782993660,
+        782993617,
+        782993616,
+        782993606,
+        782993615
+      ],
+      "historical_reports": {
+        "build": {
+          "evidence": {
+            "asset_id": 782993660
+          },
+          "report": {
+            "source_commit": "e1b1c1fb16d63056e4eb80891d84ed75c79b4ed6",
+            "apk": "IMPERATHEN-e1b1c1fb-arm64.apk",
+            "apk_sha256": "9b9d6655cca0ee4d04b67cd318dbb74c11cec9523cf9d4e94306975c690d2015",
+            "apk_size_bytes": 150393060,
+            "abi": "arm64-v8a",
+            "package": "at.heinz.imperathen",
+            "status": "verified_debug_apk",
+            "godot_version": "4.7.2.stable.official.ed1daf0bf",
+            "requested_renderer": "compatibility",
+            "source_run": 45178232563,
+            "source_branch": "feature/village-life-delivery-20261123",
+            "source_run_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45178232563"
+          },
+          "metadata_hash_size_source_match": true,
+          "claim_not_reexecuted": true
+        },
+        "static_validation": {
+          "evidence": {
+            "asset_id": 782993612
+          },
+          "report_passed": true,
+          "overall_status": "pass",
+          "scope": "Static APK/package/signature evidence only. No graphics, touch, audio, FPS, thermal, installation, launch, or real-device success is claimed.",
+          "manifest": {
+            "package": "at.heinz.imperathen",
+            "version_code": "3",
+            "version_name": "0.3.0-village",
+            "min_sdk": "24",
+            "target_sdk": "36",
+            "debuggable": true
+          },
+          "signature_check": {
+            "id": "signature_verification",
+            "status": "pass",
+            "required": true,
+            "detail": "apksigner verify checks the supplied APK, using its declared Android compatibility range; it does not establish publisher ownership.",
+            "evidence": {
+              "schemes": {
+                "v1": false,
+                "v2": true,
+                "v3": true,
+                "v3.1": false,
+                "v4": false
+              },
+              "command": [
+                "/usr/local/lib/android/sdk/build-tools/35.0.1/apksigner",
+                "verify",
+                "--verbose",
+                "/tmp/imperathen-android-build-jf_v6mr4/IMPERATHEN.apk"
+              ],
+              "exit_code": 0,
+              "error": null,
+              "stdout_tail": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
+              "stderr_tail": "",
+              "output_truncated": false
+            }
+          },
+          "signer_fingerprints_present": false,
+          "fresh_execution": false,
+          "checks_count": 19,
+          "required_checks_count": 19,
+          "nonpassing_checks": [],
+          "all_check_ids": [
+            "apk_file",
+            "zip_structure",
+            "zip_crc",
+            "apk_core_entries",
+            "binary_manifest_header",
+            "resource_table_header",
+            "dex_header",
+            "godot_native_library",
+            "hero_character_content",
+            "living_frontier_content",
+            "cinematic_opening_content",
+            "village_life_content",
+            "godot_project_content",
+            "manifest_metadata",
+            "package_identity",
+            "launcher_activity",
+            "signature_verification",
+            "zip_alignment",
+            "apk_unchanged"
+          ]
+        },
+        "engine": {
+          "evidence": {
+            "asset_id": 782993617
+          },
+          "report_passed": true,
+          "groups": 33,
+          "failed_groups": [],
+          "script_error_markers_in_saved_logs": [],
+          "renderer": "headless/dummy; no graphical FPS or screenshot claim",
+          "source_file_sha256_count": 198,
+          "fresh_execution": false
+        },
+        "emulator": {
+          "evidence": {
+            "asset_id": 782993606
+          },
+          "report_status": "passed",
+          "physical_device_test": false,
+          "emulator_abi": "x86_64",
+          "emulator_model": "sdk_gphone64_x86_64",
+          "primary_emulator_apk_sha256": "bb03388e5bfc5b8775f900f2010943802ee991037a892d264060d60de6b7c587",
+          "primary_emulator_apk_name": "IMPERATHEN-e1b1c1fb-emulator.apk",
+          "arm64_package": {
+            "available_abis": [
+              "x86_64",
+              "arm64-v8a"
+            ],
+            "sha256": "9b9d6655cca0ee4d04b67cd318dbb74c11cec9523cf9d4e94306975c690d2015",
+            "name": "IMPERATHEN-e1b1c1fb-arm64.apk",
+            "status": "started_under_translation"
+          },
+          "fresh_execution": false,
+          "limitation": "The main emulator report is for a separate emulator APK; the nested arm64_package records the released APK starting under translation, not a physical ARM64/Fold7 acceptance."
+        }
+      },
+      "missing_evidence": [
+        "Fresh complete APK HTTPS readback with byte count and SHA-256",
+        "Actual APK manifest and cryptographic signer certificate SHA-256 read from those bytes",
+        "Explicit legacy adoption into one cross-provider retention ledger",
+        "Actual same-commit GitHub and GitLab acceptance",
+        "Physical Fold7 device acceptance"
+      ]
+    },
+    {
+      "release_id": 454684839,
+      "tag": "hero-2026-11-22-d54478ec",
+      "published_at": "2026-11-22T19:19:32Z",
+      "release_created_at": "2026-11-22T18:53:40Z",
+      "target": "d54478ec21db4c849dfa29bf7e39eab04b88c9d5",
+      "release_url": "https://github.com/Ullmann27/Imperathen/releases/tag/hero-2026-11-22-d54478ec",
+      "release_name": "IMPERATHEN – Hauptfigur · Android-Prüffassung",
+      "asset_id": 780174386,
+      "name": "IMPERATHEN-d54478ec-arm64.apk",
+      "bytes": 107809778,
+      "asset_created_at": "2026-11-22T19:19:27Z",
+      "asset_updated_at": "2026-11-22T19:19:31Z",
+      "digest": "sha256:89b7bb22914c033f8dc5c41d7a40fc6db26e7da25220c00bfb339a1fa887f76f",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/hero-2026-11-22-d54478ec/IMPERATHEN-d54478ec-arm64.apk",
+      "rank_by_release_publication": 8,
+      "source_commit": "d54478ec21db4c849dfa29bf7e39eab04b88c9d5",
+      "tag_commit_api_verified": true,
+      "metadata_sha256": "89b7bb22914c033f8dc5c41d7a40fc6db26e7da25220c00bfb339a1fa887f76f",
+      "apk_downloaded": false,
+      "apk_full_readback_verified": false,
+      "actual_apk_signature_verified_this_audit": false,
+      "source_to_apk_bytes_verified_this_audit": false,
+      "package": "at.heinz.imperathen",
+      "package_evidence_basis": "Historical static validator report for the metadata-matching APK hash; binary manifest not freshly read.",
+      "signer_certificates_sha256": null,
+      "signature_cohort": "unknown_actual_certificate_fingerprints",
+      "release_approved_by_this_audit": false,
+      "same_commit_dual_platform_acceptance_verified": false,
+      "published_checksum_matches_provider_metadata": true,
+      "checksum_evidence": {
+        "asset_id": 780174389
+      },
+      "small_sidecar_asset_ids": [
+        780174367,
+        780174364,
+        780174387,
+        780174389,
+        780174357,
+        780174366
+      ],
+      "historical_reports": {
+        "build": {
+          "evidence": {
+            "asset_id": 780174367
+          },
+          "report": {
+            "source_commit": "d54478ec21db4c849dfa29bf7e39eab04b88c9d5",
+            "apk": "IMPERATHEN-d54478ec-arm64.apk",
+            "apk_sha256": "89b7bb22914c033f8dc5c41d7a40fc6db26e7da25220c00bfb339a1fa887f76f",
+            "apk_size_bytes": 107809778,
+            "abi": "arm64-v8a",
+            "package": "at.heinz.imperathen",
+            "status": "verified_debug_apk",
+            "godot_version": "4.7.2.stable.official.ed1daf0bf",
+            "requested_renderer": "compatibility",
+            "source_run": 45058521723,
+            "source_branch": "feature/hero-realism-20261122",
+            "source_run_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45058521723"
+          },
+          "metadata_hash_size_source_match": true,
+          "claim_not_reexecuted": true
+        },
+        "static_validation": {
+          "evidence": {
+            "asset_id": 780174364
+          },
+          "report_passed": true,
+          "overall_status": "pass",
+          "scope": "Static APK/package/signature evidence only. No graphics, touch, audio, FPS, thermal, installation, launch, or real-device success is claimed.",
+          "manifest": {
+            "package": "at.heinz.imperathen",
+            "version_code": "1",
+            "version_name": "0.1.0-prototype",
+            "min_sdk": "24",
+            "target_sdk": "36",
+            "debuggable": true
+          },
+          "signature_check": {
+            "id": "signature_verification",
+            "status": "pass",
+            "required": true,
+            "detail": "apksigner verify checks the supplied APK, using its declared Android compatibility range; it does not establish publisher ownership.",
+            "evidence": {
+              "schemes": {
+                "v1": false,
+                "v2": true,
+                "v3": true,
+                "v3.1": false,
+                "v4": false
+              },
+              "command": [
+                "/usr/local/lib/android/sdk/build-tools/35.0.1/apksigner",
+                "verify",
+                "--verbose",
+                "/tmp/imperathen-android-build-vklu6z1e/IMPERATHEN.apk"
+              ],
+              "exit_code": 0,
+              "error": null,
+              "stdout_tail": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
+              "stderr_tail": "",
+              "output_truncated": false
+            }
+          },
+          "signer_fingerprints_present": false,
+          "fresh_execution": false,
+          "checks_count": 16,
+          "required_checks_count": 16,
+          "nonpassing_checks": [],
+          "all_check_ids": [
+            "apk_file",
+            "zip_structure",
+            "zip_crc",
+            "apk_core_entries",
+            "binary_manifest_header",
+            "resource_table_header",
+            "dex_header",
+            "godot_native_library",
+            "hero_character_content",
+            "godot_project_content",
+            "manifest_metadata",
+            "package_identity",
+            "launcher_activity",
+            "signature_verification",
+            "zip_alignment",
+            "apk_unchanged"
+          ]
+        },
+        "engine": {
+          "evidence": {
+            "asset_id": 780174357
+          },
+          "report_passed": true,
+          "groups": 16,
+          "failed_groups": [],
+          "script_error_markers_in_saved_logs": [],
+          "renderer": "headless/dummy; no graphical FPS or screenshot claim",
+          "source_file_sha256_count": 134,
+          "fresh_execution": false
+        },
+        "emulator": {
+          "evidence": {
+            "asset_id": 780174366
+          },
+          "report_status": "passed",
+          "physical_device_test": false,
+          "emulator_abi": "x86_64",
+          "emulator_model": "sdk_gphone64_x86_64",
+          "primary_emulator_apk_sha256": "e68766af6851aca6296e73bc31aec4f522b2982385c93cb18df71b42cb9af589",
+          "primary_emulator_apk_name": "IMPERATHEN-d54478ec-emulator.apk",
+          "arm64_package": {
+            "available_abis": [
+              "x86_64",
+              "arm64-v8a"
+            ],
+            "sha256": "89b7bb22914c033f8dc5c41d7a40fc6db26e7da25220c00bfb339a1fa887f76f",
+            "name": "IMPERATHEN-d54478ec-arm64.apk",
+            "status": "started_under_translation"
+          },
+          "fresh_execution": false,
+          "limitation": "The main emulator report is for a separate emulator APK; the nested arm64_package records the released APK starting under translation, not a physical ARM64/Fold7 acceptance."
+        }
+      },
+      "missing_evidence": [
+        "Fresh complete APK HTTPS readback with byte count and SHA-256",
+        "Actual APK manifest and cryptographic signer certificate SHA-256 read from those bytes",
+        "Explicit legacy adoption into one cross-provider retention ledger",
+        "Actual same-commit GitHub and GitLab acceptance",
+        "Physical Fold7 device acceptance"
+      ]
+    },
+    {
+      "release_id": 454604796,
+      "tag": "graphics-2026-11-22-49f4cbb5",
+      "published_at": "2026-11-22T17:07:32Z",
+      "release_created_at": "2026-11-22T17:02:54Z",
+      "target": "49f4cbb518ac0a7cb330a1b069ff057d32607fee",
+      "release_url": "https://github.com/Ullmann27/Imperathen/releases/tag/graphics-2026-11-22-49f4cbb5",
+      "release_name": "IMPERATHEN · Grenzdorf mit vier Grafikprofilen",
+      "asset_id": 779797799,
+      "name": "IMPERATHEN-49f4cbb5-arm64-vulkan.apk",
+      "bytes": 82428719,
+      "asset_created_at": "2026-11-22T17:07:06Z",
+      "asset_updated_at": "2026-11-22T17:07:12Z",
+      "digest": "sha256:0a956bd6d7fa0e776ba4b339130f6609d752691c474a4ff0480a7c575e7870de",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/graphics-2026-11-22-49f4cbb5/IMPERATHEN-49f4cbb5-arm64-vulkan.apk",
+      "rank_by_release_publication": 9,
+      "source_commit": "49f4cbb518ac0a7cb330a1b069ff057d32607fee",
+      "tag_commit_api_verified": true,
+      "metadata_sha256": "0a956bd6d7fa0e776ba4b339130f6609d752691c474a4ff0480a7c575e7870de",
+      "apk_downloaded": false,
+      "apk_full_readback_verified": false,
+      "actual_apk_signature_verified_this_audit": false,
+      "source_to_apk_bytes_verified_this_audit": false,
+      "package": "at.heinz.imperathen",
+      "package_evidence_basis": "Pinned prototype/export_presets.cfg only; binary manifest not freshly read.",
+      "signer_certificates_sha256": null,
+      "signature_cohort": "unknown_actual_certificate_fingerprints",
+      "release_approved_by_this_audit": false,
+      "same_commit_dual_platform_acceptance_verified": false,
+      "published_checksum_matches_provider_metadata": true,
+      "checksum_evidence": {
+        "asset_id": 779797940
+      },
+      "small_sidecar_asset_ids": [
+        779797940
+      ],
+      "historical_reports": {},
+      "missing_evidence": [
+        "Fresh complete APK HTTPS readback with byte count and SHA-256",
+        "Actual APK manifest and cryptographic signer certificate SHA-256 read from those bytes",
+        "Explicit legacy adoption into one cross-provider retention ledger",
+        "Actual same-commit GitHub and GitLab acceptance",
+        "Physical Fold7 device acceptance",
+        "Release assets contain no complete APK validator/build/signature report"
+      ]
+    },
+    {
+      "release_id": 454604796,
+      "tag": "graphics-2026-11-22-49f4cbb5",
+      "published_at": "2026-11-22T17:07:32Z",
+      "release_created_at": "2026-11-22T17:02:54Z",
+      "target": "49f4cbb518ac0a7cb330a1b069ff057d32607fee",
+      "release_url": "https://github.com/Ullmann27/Imperathen/releases/tag/graphics-2026-11-22-49f4cbb5",
+      "release_name": "IMPERATHEN · Grenzdorf mit vier Grafikprofilen",
+      "asset_id": 779797798,
+      "name": "IMPERATHEN-49f4cbb5-arm64.apk",
+      "bytes": 82424623,
+      "asset_created_at": "2026-11-22T17:07:06Z",
+      "asset_updated_at": "2026-11-22T17:07:12Z",
+      "digest": "sha256:d226709ad0c639e2aad87c9e99d61d75d4262e8c48c4c37ea08e622eddfbae72",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/graphics-2026-11-22-49f4cbb5/IMPERATHEN-49f4cbb5-arm64.apk",
+      "rank_by_release_publication": 10,
+      "source_commit": "49f4cbb518ac0a7cb330a1b069ff057d32607fee",
+      "tag_commit_api_verified": true,
+      "metadata_sha256": "d226709ad0c639e2aad87c9e99d61d75d4262e8c48c4c37ea08e622eddfbae72",
+      "apk_downloaded": false,
+      "apk_full_readback_verified": false,
+      "actual_apk_signature_verified_this_audit": false,
+      "source_to_apk_bytes_verified_this_audit": false,
+      "package": "at.heinz.imperathen",
+      "package_evidence_basis": "Pinned prototype/export_presets.cfg only; binary manifest not freshly read.",
+      "signer_certificates_sha256": null,
+      "signature_cohort": "unknown_actual_certificate_fingerprints",
+      "release_approved_by_this_audit": false,
+      "same_commit_dual_platform_acceptance_verified": false,
+      "published_checksum_matches_provider_metadata": true,
+      "checksum_evidence": {
+        "asset_id": 779797940
+      },
+      "small_sidecar_asset_ids": [
+        779797940
+      ],
+      "historical_reports": {},
+      "missing_evidence": [
+        "Fresh complete APK HTTPS readback with byte count and SHA-256",
+        "Actual APK manifest and cryptographic signer certificate SHA-256 read from those bytes",
+        "Explicit legacy adoption into one cross-provider retention ledger",
+        "Actual same-commit GitHub and GitLab acceptance",
+        "Physical Fold7 device acceptance",
+        "Release assets contain no complete APK validator/build/signature report"
+      ]
+    },
+    {
+      "release_id": 454571465,
+      "tag": "prototype-2026-11-22-ebefe0b7",
+      "published_at": "2026-11-22T16:17:51Z",
+      "release_created_at": "2026-11-22T16:10:44Z",
+      "target": "ebefe0b78bcce696affd935d8dd381c763731e27",
+      "release_url": "https://github.com/Ullmann27/Imperathen/releases/tag/prototype-2026-11-22-ebefe0b7",
+      "release_name": "IMPERATHEN – lebendige Legion, römisches Atrium und PC-Vulkan",
+      "asset_id": 779637169,
+      "name": "IMPERATHEN-ebefe0b7-arm64.apk",
+      "bytes": 67301191,
+      "asset_created_at": "2026-11-22T16:14:03Z",
+      "asset_updated_at": "2026-11-22T16:14:05Z",
+      "digest": "sha256:5130f32350acc0e1bafb5aae36c8c0825f30c727bc2c9d49f8b085457b3d9e1c",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/prototype-2026-11-22-ebefe0b7/IMPERATHEN-ebefe0b7-arm64.apk",
+      "rank_by_release_publication": 11,
+      "source_commit": "ebefe0b78bcce696affd935d8dd381c763731e27",
+      "tag_commit_api_verified": true,
+      "metadata_sha256": "5130f32350acc0e1bafb5aae36c8c0825f30c727bc2c9d49f8b085457b3d9e1c",
+      "apk_downloaded": false,
+      "apk_full_readback_verified": false,
+      "actual_apk_signature_verified_this_audit": false,
+      "source_to_apk_bytes_verified_this_audit": false,
+      "package": "at.heinz.imperathen",
+      "package_evidence_basis": "Pinned prototype/export_presets.cfg only; binary manifest not freshly read.",
+      "signer_certificates_sha256": null,
+      "signature_cohort": "unknown_actual_certificate_fingerprints",
+      "release_approved_by_this_audit": false,
+      "same_commit_dual_platform_acceptance_verified": false,
+      "published_checksum_matches_provider_metadata": true,
+      "checksum_evidence": {
+        "asset_id": 779637206
+      },
+      "small_sidecar_asset_ids": [
+        779637206
+      ],
+      "historical_reports": {},
+      "missing_evidence": [
+        "Fresh complete APK HTTPS readback with byte count and SHA-256",
+        "Actual APK manifest and cryptographic signer certificate SHA-256 read from those bytes",
+        "Explicit legacy adoption into one cross-provider retention ledger",
+        "Actual same-commit GitHub and GitLab acceptance",
+        "Physical Fold7 device acceptance",
+        "Release assets contain no complete APK validator/build/signature report"
+      ]
+    },
+    {
+      "release_id": 454560385,
+      "tag": "prototype-2026-11-22-a2d321d8",
+      "published_at": "2026-11-22T16:00:22Z",
+      "release_created_at": "2026-11-22T15:53:07Z",
+      "target": "a2d321d87a340a8a38b09eba34f5fc548d69a73c",
+      "release_url": "https://github.com/Ullmann27/Imperathen/releases/tag/prototype-2026-11-22-a2d321d8",
+      "release_name": "IMPERATHEN – Legion, Kaiser und Gefährten",
+      "asset_id": 779580328,
+      "name": "IMPERATHEN-a2d321d8-arm64.apk",
+      "bytes": 64802890,
+      "asset_created_at": "2026-11-22T15:56:13Z",
+      "asset_updated_at": "2026-11-22T15:56:15Z",
+      "digest": "sha256:f88f0b8a5359744bfbe1284679bc9d19878edda324c0dce6eacf1cb30911ebf3",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/prototype-2026-11-22-a2d321d8/IMPERATHEN-a2d321d8-arm64.apk",
+      "rank_by_release_publication": 12,
+      "source_commit": "a2d321d87a340a8a38b09eba34f5fc548d69a73c",
+      "tag_commit_api_verified": true,
+      "metadata_sha256": "f88f0b8a5359744bfbe1284679bc9d19878edda324c0dce6eacf1cb30911ebf3",
+      "apk_downloaded": false,
+      "apk_full_readback_verified": false,
+      "actual_apk_signature_verified_this_audit": false,
+      "source_to_apk_bytes_verified_this_audit": false,
+      "package": "at.heinz.imperathen",
+      "package_evidence_basis": "Pinned prototype/export_presets.cfg only; binary manifest not freshly read.",
+      "signer_certificates_sha256": null,
+      "signature_cohort": "unknown_actual_certificate_fingerprints",
+      "release_approved_by_this_audit": false,
+      "same_commit_dual_platform_acceptance_verified": false,
+      "published_checksum_matches_provider_metadata": true,
+      "checksum_evidence": {
+        "asset_id": 779580329
+      },
+      "small_sidecar_asset_ids": [
+        779580329
+      ],
+      "historical_reports": {},
+      "missing_evidence": [
+        "Fresh complete APK HTTPS readback with byte count and SHA-256",
+        "Actual APK manifest and cryptographic signer certificate SHA-256 read from those bytes",
+        "Explicit legacy adoption into one cross-provider retention ledger",
+        "Actual same-commit GitHub and GitLab acceptance",
+        "Physical Fold7 device acceptance",
+        "Release assets contain no complete APK validator/build/signature report"
+      ]
+    },
+    {
+      "release_id": 454547086,
+      "tag": "prototype-2026-11-22-02c56681",
+      "published_at": "2026-11-22T15:41:49Z",
+      "release_created_at": "2026-11-22T15:25:51Z",
+      "target": "02c566815deebabe6b96c2f25ec0c52a94d35415",
+      "release_url": "https://github.com/Ullmann27/Imperathen/releases/tag/prototype-2026-11-22-02c56681",
+      "release_name": "IMPERATHEN – spielbarer Android-Prüfbau mit Talgefecht und Weltkugel",
+      "asset_id": 779523515,
+      "name": "IMPERATHEN-02c56681-arm64.apk",
+      "bytes": 58597583,
+      "asset_created_at": "2026-11-22T15:36:16Z",
+      "asset_updated_at": "2026-11-22T15:36:18Z",
+      "digest": "sha256:dede9302c2f96b3b4908aba04c7d50675215c1fa5bdca2812618695501295cc2",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/prototype-2026-11-22-02c56681/IMPERATHEN-02c56681-arm64.apk",
+      "rank_by_release_publication": 13,
+      "source_commit": "02c566815deebabe6b96c2f25ec0c52a94d35415",
+      "tag_commit_api_verified": true,
+      "metadata_sha256": "dede9302c2f96b3b4908aba04c7d50675215c1fa5bdca2812618695501295cc2",
+      "apk_downloaded": false,
+      "apk_full_readback_verified": false,
+      "actual_apk_signature_verified_this_audit": false,
+      "source_to_apk_bytes_verified_this_audit": false,
+      "package": "at.heinz.imperathen",
+      "package_evidence_basis": "Pinned prototype/export_presets.cfg only; binary manifest not freshly read.",
+      "signer_certificates_sha256": null,
+      "signature_cohort": "unknown_actual_certificate_fingerprints",
+      "release_approved_by_this_audit": false,
+      "same_commit_dual_platform_acceptance_verified": false,
+      "published_checksum_matches_provider_metadata": true,
+      "checksum_evidence": {
+        "asset_id": 779523519
+      },
+      "small_sidecar_asset_ids": [
+        779523519
+      ],
+      "historical_reports": {},
+      "missing_evidence": [
+        "Fresh complete APK HTTPS readback with byte count and SHA-256",
+        "Actual APK manifest and cryptographic signer certificate SHA-256 read from those bytes",
+        "Explicit legacy adoption into one cross-provider retention ledger",
+        "Actual same-commit GitHub and GitLab acceptance",
+        "Physical Fold7 device acceptance",
+        "Release assets contain no complete APK validator/build/signature report"
+      ]
+    }
+  ],
+  "releases_and_all_asset_metadata": [
+    {
+      "id": 458438799,
+      "name": "IMPERATHEN FIRST PLAY – Originalfigur · Android QA",
+      "tag": "first-play-qa-db146476",
+      "published_at": "2026-11-25T17:41:00Z",
+      "created_at": "2026-11-25T17:34:54Z",
+      "target": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/tag/first-play-qa-db146476",
+      "assets": [
+        {
+          "id": 792501047,
+          "name": "IMPERATHEN-UNRELEASED-QA-db146476-arm64.apk",
+          "bytes": 329670843,
+          "digest": "sha256:98775334f3778aa904ae9195702a28474c060b047d01c6e929309e21332430c3"
+        },
+        {
+          "id": 792501050,
+          "name": "original-youth-status.json",
+          "bytes": 1491,
+          "digest": "sha256:3eb80dbfe2904feb28166500665c5ecb26c2dfed63a9a9c1bb5e590fd189a4e8"
+        },
+        {
+          "id": 792501052,
+          "name": "QA_SHA256SUMS.txt",
+          "bytes": 123,
+          "digest": "sha256:a3cf49ab830c1fd07e1c2948227e9ff35acba697f093c7c53b47f3bbceb5e16c"
+        }
+      ],
+      "release_body_sha256": "c771460fcd78daf1cfe76d0f67469453e2312a0c8217051415436b577014df52",
+      "release_body_retrievable_from": "https://github.com/Ullmann27/Imperathen/releases/tag/first-play-qa-db146476",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "id": 458485424,
+      "name": "IMPERATHEN FIRST PLAY – Originalfigur · Android QA",
+      "tag": "first-play-qa-7d01a4f1",
+      "published_at": "2026-11-25T18:24:27Z",
+      "created_at": "2026-11-25T18:17:02Z",
+      "target": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/tag/first-play-qa-7d01a4f1",
+      "assets": [
+        {
+          "id": 792645458,
+          "name": "IMPERATHEN-UNRELEASED-QA-7d01a4f1-arm64.apk",
+          "bytes": 329978137,
+          "digest": "sha256:1d1f07a2d3bfbf3bfb3e4d752f67022b21b6ecb6fb805013dfe542cb1c234059"
+        },
+        {
+          "id": 792645459,
+          "name": "original-youth-status.json",
+          "bytes": 1491,
+          "digest": "sha256:3eb80dbfe2904feb28166500665c5ecb26c2dfed63a9a9c1bb5e590fd189a4e8"
+        },
+        {
+          "id": 792645461,
+          "name": "QA_SHA256SUMS.txt",
+          "bytes": 123,
+          "digest": "sha256:0d3fa7e31d1606b2b9741027751027971010a1c7da6c17134215ddef6b599113"
+        },
+        {
+          "id": 792645460,
+          "name": "youth-mocap-report.json",
+          "bytes": 27853,
+          "digest": "sha256:b87b77a4d6dced02f6f832f1a15b81af2485dc2a5c45a1883e1bd2b0cd913a0b"
+        }
+      ],
+      "release_body_sha256": "0f7652b5eb2386ad4af4425bfdbb49f7ef72faca52cc66ffcacba321e8fb2d20",
+      "release_body_retrievable_from": "https://github.com/Ullmann27/Imperathen/releases/tag/first-play-qa-7d01a4f1",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "id": 456589316,
+      "name": "IMPERATHEN · Bewegung und Dorfleben 0.6.0 · e2f78833",
+      "tag": "motion-combat-2026-11-24-e2f78833",
+      "published_at": "2026-11-24T10:13:57Z",
+      "created_at": "2026-11-24T09:58:57Z",
+      "target": "e2f78833ca355076d43aeb200dbff4b5372ab855",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/tag/motion-combat-2026-11-24-e2f78833",
+      "assets": [
+        {
+          "id": 786670465,
+          "name": "IMPERATHEN-e2f78833-APK-Pruefung.json",
+          "bytes": 236340,
+          "digest": "sha256:17f26a8fd791b835d8778248a18303f3b2880adebaa47bcd7e497e66547492ec"
+        },
+        {
+          "id": 786670425,
+          "name": "IMPERATHEN-e2f78833-arm64.apk",
+          "bytes": 183872384,
+          "digest": "sha256:b3ae32784f2de95dbb4f2a2846c0bc885bed6cc54899dedc3947120791772763"
+        },
+        {
+          "id": 786670408,
+          "name": "IMPERATHEN-e2f78833-Buildnachweis.json",
+          "bytes": 597,
+          "digest": "sha256:1b8d69c4b0aaf31ade0fa3e410755bf1f40c72587e671642934e3359b625d9c0"
+        },
+        {
+          "id": 786670431,
+          "name": "IMPERATHEN-e2f78833-Emulatorpruefung.json",
+          "bytes": 120035,
+          "digest": "sha256:b44852c2c5e42da64ef88f2d02c7d78b1e64bb303b77b776fa34fc5677e73533"
+        },
+        {
+          "id": 786670409,
+          "name": "IMPERATHEN-e2f78833-Godot-Pruefungen.json",
+          "bytes": 51897,
+          "digest": "sha256:7e0c752cf33cb207d2c5d4e3b11f8abd4436c665619f1b6b6ca8c5ad4d53c103"
+        },
+        {
+          "id": 786670467,
+          "name": "IMPERATHEN-e2f78833-SHA256SUMS.txt",
+          "bytes": 625,
+          "digest": "sha256:f09a66b02434a1661963da95917fd74ac377786c3dbd0e84b5984a1969e6e658"
+        },
+        {
+          "id": 786670436,
+          "name": "IMPERATHEN-e2f78833-source-commit.txt",
+          "bytes": 41,
+          "digest": "sha256:bf0f6cfda4f03edb19b44aaf9b4236e2283c507e0e0b2647eb7086edb89c2194"
+        }
+      ],
+      "release_body_sha256": "cbd8d13b14d465aed5ebdf8ebf710519788f7bb1f010c6e63b2f39767f689327",
+      "release_body_retrievable_from": "https://github.com/Ullmann27/Imperathen/releases/tag/motion-combat-2026-11-24-e2f78833",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "id": 456436146,
+      "name": "IMPERATHEN · Lebendiges Dorf 0.5.0 · c28f345a",
+      "tag": "living-village-2026-11-24-c28f345a",
+      "published_at": "2026-11-24T07:37:36Z",
+      "created_at": "2026-11-24T07:18:24Z",
+      "target": "c28f345a28a80f3e8d48f51ac6455b27b858fa35",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/tag/living-village-2026-11-24-c28f345a",
+      "assets": [
+        {
+          "id": 786186709,
+          "name": "IMPERATHEN-c28f345a-APK-Pruefung.json",
+          "bytes": 232583,
+          "digest": "sha256:ea496a61366a032779e2bb0a14e8d0bfa7618f0bb8869b89a0a9edaad00b529c"
+        },
+        {
+          "id": 786186723,
+          "name": "IMPERATHEN-c28f345a-arm64.apk",
+          "bytes": 183851518,
+          "digest": "sha256:dc1d6308a516f5dc67f08a50252f3574b0e9d3bce0e6f1e066ee2b85e1807cf0"
+        },
+        {
+          "id": 786186698,
+          "name": "IMPERATHEN-c28f345a-Buildnachweis.json",
+          "bytes": 593,
+          "digest": "sha256:41cf6a7e471a6fea464b09b510a37e53054f25bb6446c0b035878df52fb55f64"
+        },
+        {
+          "id": 786186722,
+          "name": "IMPERATHEN-c28f345a-Emulatorpruefung.json",
+          "bytes": 138756,
+          "digest": "sha256:a93ee0fc5ef9902bb9b3c632db91e69a83228bbfebdcd613ab12276ace3a8496"
+        },
+        {
+          "id": 786186699,
+          "name": "IMPERATHEN-c28f345a-Godot-Pruefungen.json",
+          "bytes": 51310,
+          "digest": "sha256:fb50033d513c6cb2575f4be5d14e625076295ac330e4cad52faddcb080cbd738"
+        },
+        {
+          "id": 786186708,
+          "name": "IMPERATHEN-c28f345a-SHA256SUMS.txt",
+          "bytes": 625,
+          "digest": "sha256:45331b40c6734b8783bee59b4c6d96588d8924379a93e254cc5eed63b1f72390"
+        },
+        {
+          "id": 786186697,
+          "name": "IMPERATHEN-c28f345a-source-commit.txt",
+          "bytes": 41,
+          "digest": "sha256:12674af6fda31b290cce3294c9361e7d7228f101f006e850fa148f31990c6041"
+        }
+      ],
+      "release_body_sha256": "08694e058e121a2c3d2e8355946c65abb46e1696b9fbad07bcee862f67a123fc",
+      "release_body_retrievable_from": "https://github.com/Ullmann27/Imperathen/releases/tag/living-village-2026-11-24-c28f345a",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "id": 456601770,
+      "name": "IMPERATHEN · Bewegung, Dorfleben und CC0 0.7.0 · 7c3194db",
+      "tag": "cc0-motion-2026-11-24-7c3194db",
+      "published_at": "2026-11-24T10:25:31Z",
+      "created_at": "2026-11-24T10:10:21Z",
+      "target": "7c3194db13acef2702e5e92336b94e9be41c7b58",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/tag/cc0-motion-2026-11-24-7c3194db",
+      "assets": [
+        {
+          "id": 786708189,
+          "name": "IMPERATHEN-7c3194db-APK-Pruefung.json",
+          "bytes": 239261,
+          "digest": "sha256:d8535fbac4c79adcd043b6afa9a482f914c69bd401baba83ee4d71dcdb59656f"
+        },
+        {
+          "id": 786708256,
+          "name": "IMPERATHEN-7c3194db-arm64.apk",
+          "bytes": 184262016,
+          "digest": "sha256:a101074668a8bf4c7c2c1fde14647032c9173f4f5ff10a79f473a9ef5f8fabe3"
+        },
+        {
+          "id": 786708210,
+          "name": "IMPERATHEN-7c3194db-Buildnachweis.json",
+          "bytes": 588,
+          "digest": "sha256:bd3390879298719be1a7ddd3a2dcea6213ecd29efaa3f210fa758ac0f6e8f760"
+        },
+        {
+          "id": 786708201,
+          "name": "IMPERATHEN-7c3194db-Emulatorpruefung.json",
+          "bytes": 120042,
+          "digest": "sha256:7f22711318de64871d3780aaa5b406579cddb93cd8ab4d9befe1751d2a2369d0"
+        },
+        {
+          "id": 786708252,
+          "name": "IMPERATHEN-7c3194db-Godot-Pruefungen.json",
+          "bytes": 52617,
+          "digest": "sha256:dd1ca617e4d1afd50e72573ef2ab6926641c2e02f2084199f48367f49f4fd820"
+        },
+        {
+          "id": 786708212,
+          "name": "IMPERATHEN-7c3194db-SHA256SUMS.txt",
+          "bytes": 625,
+          "digest": "sha256:ac0ffe7dc1762195c673602f2b3d49c91165c5d69f5fb514e69e6f8bdaae61cd"
+        },
+        {
+          "id": 786708204,
+          "name": "IMPERATHEN-7c3194db-source-commit.txt",
+          "bytes": 41,
+          "digest": "sha256:deec0deac6f4d409ef78b8c2b678aa686bd00822ccdca2316dc7f5c8868940f5"
+        }
+      ],
+      "release_body_sha256": "1a295046d01337028fa7bd1515de94bfac2c70fabf8cccae4410414181a52687",
+      "release_body_retrievable_from": "https://github.com/Ullmann27/Imperathen/releases/tag/cc0-motion-2026-11-24-7c3194db",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "id": 455442520,
+      "name": "IMPERATHEN · Dorfleben 0.3.0 · e1b1c1fb",
+      "tag": "village-2026-11-23-e1b1c1fb",
+      "published_at": "2026-11-23T13:09:02Z",
+      "created_at": "2026-11-23T12:51:14Z",
+      "target": "e1b1c1fb16d63056e4eb80891d84ed75c79b4ed6",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/tag/village-2026-11-23-e1b1c1fb",
+      "assets": [
+        {
+          "id": 782993612,
+          "name": "IMPERATHEN-e1b1c1fb-APK-Pruefung.json",
+          "bytes": 134607,
+          "digest": "sha256:ee00a4a2d287faf2984cfc6da57428ca777d8c47a6b2a0ea32ad4f2d2137ab17"
+        },
+        {
+          "id": 782993661,
+          "name": "IMPERATHEN-e1b1c1fb-arm64.apk",
+          "bytes": 150393060,
+          "digest": "sha256:9b9d6655cca0ee4d04b67cd318dbb74c11cec9523cf9d4e94306975c690d2015"
+        },
+        {
+          "id": 782993660,
+          "name": "IMPERATHEN-e1b1c1fb-Buildnachweis.json",
+          "bytes": 588,
+          "digest": "sha256:5206fea21c9597b48a24c4fb6a94e294515788aee08a4a1480e88db33302aaa1"
+        },
+        {
+          "id": 782993606,
+          "name": "IMPERATHEN-e1b1c1fb-Emulatorpruefung.json",
+          "bytes": 28902,
+          "digest": "sha256:a7c0a77a18966c53a9f51c2b79ea237c847a4e4310904f4e3769c6e435cd1eb8"
+        },
+        {
+          "id": 782993617,
+          "name": "IMPERATHEN-e1b1c1fb-Godot-Pruefungen.json",
+          "bytes": 31076,
+          "digest": "sha256:e307322e8675187be3fff0d1d5909537103dbd0e94c3635723e9d2478fb9c0a3"
+        },
+        {
+          "id": 782993616,
+          "name": "IMPERATHEN-e1b1c1fb-SHA256SUMS.txt",
+          "bytes": 625,
+          "digest": "sha256:5485a5b286d4446639818bd291dee3bfcd69b978e03be34677d4f92119ebda6b"
+        },
+        {
+          "id": 782993615,
+          "name": "IMPERATHEN-e1b1c1fb-source-commit.txt",
+          "bytes": 41,
+          "digest": "sha256:e1912ab52b6030a79987d56347877d41120a2fc68b20b38161d2bce8ac14ec44"
+        }
+      ],
+      "release_body_sha256": "565824423fdf2a222a4b0c41bec64fe131f0fc9cd5d58eb2234260fe938c7e2b",
+      "release_body_retrievable_from": "https://github.com/Ullmann27/Imperathen/releases/tag/village-2026-11-23-e1b1c1fb",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "id": 455596672,
+      "name": "IMPERATHEN · Kindheit 0.4.0 · 3325a0b3",
+      "tag": "childhood-2026-11-23-3325a0b3",
+      "published_at": "2026-11-23T15:15:45Z",
+      "created_at": "2026-11-23T14:59:01Z",
+      "target": "3325a0b3812d6bffbb1b31fd9405a719b50da7ff",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/tag/childhood-2026-11-23-3325a0b3",
+      "assets": [
+        {
+          "id": 783416307,
+          "name": "IMPERATHEN-3325a0b3-APK-Pruefung.json",
+          "bytes": 144639,
+          "digest": "sha256:fd91d3561096ab15724b544c15a3722d5b6326c51d44e39c61a0dd1975d19549"
+        },
+        {
+          "id": 783416259,
+          "name": "IMPERATHEN-3325a0b3-arm64.apk",
+          "bytes": 150596125,
+          "digest": "sha256:bc6c054c6df9dde2095b199c3e3b5b6b05e29249afc7821e652fdf2d03ad2e87"
+        },
+        {
+          "id": 783416268,
+          "name": "IMPERATHEN-3325a0b3-Buildnachweis.json",
+          "bytes": 587,
+          "digest": "sha256:32eb711eadb563803236697f47afed551f36411e628ca735f16a2704e0636401"
+        },
+        {
+          "id": 783416258,
+          "name": "IMPERATHEN-3325a0b3-Emulatorpruefung.json",
+          "bytes": 46610,
+          "digest": "sha256:f24014f9cdbdf86ac9c90807de2fbbf484c53ea48d8bc8c9d9ad3015aea88d34"
+        },
+        {
+          "id": 783416310,
+          "name": "IMPERATHEN-3325a0b3-Godot-Pruefungen.json",
+          "bytes": 41153,
+          "digest": "sha256:f1ef8376cead8370fcb10cc1f5afd07c9626dbf075b8e0ed3236924fd13ffb02"
+        },
+        {
+          "id": 783416261,
+          "name": "IMPERATHEN-3325a0b3-SHA256SUMS.txt",
+          "bytes": 625,
+          "digest": "sha256:a8c0a6581b91be42fa008dbbe175001f7425f0eb302ad4bf15694574dbdd0150"
+        },
+        {
+          "id": 783416269,
+          "name": "IMPERATHEN-3325a0b3-source-commit.txt",
+          "bytes": 41,
+          "digest": "sha256:81b97eb995f60bcd5d94c66e2c72bf4d405b779f92accf32058ced508c60736a"
+        }
+      ],
+      "release_body_sha256": "f6b17e42cb7745d879ca4812f8451fb87e6fc98aa61b94687b8938767e49e113",
+      "release_body_retrievable_from": "https://github.com/Ullmann27/Imperathen/releases/tag/childhood-2026-11-23-3325a0b3",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "id": 454571465,
+      "name": "IMPERATHEN – lebendige Legion, römisches Atrium und PC-Vulkan",
+      "tag": "prototype-2026-11-22-ebefe0b7",
+      "published_at": "2026-11-22T16:17:51Z",
+      "created_at": "2026-11-22T16:10:44Z",
+      "target": "ebefe0b78bcce696affd935d8dd381c763731e27",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/tag/prototype-2026-11-22-ebefe0b7",
+      "assets": [
+        {
+          "id": 779637169,
+          "name": "IMPERATHEN-ebefe0b7-arm64.apk",
+          "bytes": 67301191,
+          "digest": "sha256:5130f32350acc0e1bafb5aae36c8c0825f30c727bc2c9d49f8b085457b3d9e1c"
+        },
+        {
+          "id": 779637176,
+          "name": "IMPERATHEN-ebefe0b7-Figuren.zip",
+          "bytes": 5799732,
+          "digest": "sha256:e13e40fbfdd0c5f978c200590e3c82bbda977e5e35649ab69ff269def38ac1f0"
+        },
+        {
+          "id": 779637173,
+          "name": "IMPERATHEN-ebefe0b7-Linux-x86_64.tar.gz",
+          "bytes": 65775174,
+          "digest": "sha256:4092f8a1e2f81a35638e1df41743fc6db9388a1184c9b5b0759f6de1c6491391"
+        },
+        {
+          "id": 779637171,
+          "name": "IMPERATHEN-ebefe0b7-Marsch.webm",
+          "bytes": 611120,
+          "digest": "sha256:fad34920342b6ff05035c7e3aa8be236bc42d1dca361b32e6f24f3dcbfef953a"
+        },
+        {
+          "id": 779637206,
+          "name": "IMPERATHEN-ebefe0b7-SHA256SUMS.txt",
+          "bytes": 503,
+          "digest": "sha256:66e0f46c84f9d69d0931bb148de4618825f09b0d7f4294aceca0f4672c3bbcc7"
+        },
+        {
+          "id": 779637167,
+          "name": "IMPERATHEN-ebefe0b7-Windows-x86_64.zip",
+          "bytes": 72696687,
+          "digest": "sha256:58e3d806f2ec5ab11b3a457c69992a1b2a2da1bb72831caf4a54c46275ebcbc9"
+        }
+      ],
+      "release_body_sha256": "39b2e3d0967123c5be1fb9e5df92506405a646bfcc80b584332079cb00a6efd8",
+      "release_body_retrievable_from": "https://github.com/Ullmann27/Imperathen/releases/tag/prototype-2026-11-22-ebefe0b7",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "id": 454560385,
+      "name": "IMPERATHEN – Legion, Kaiser und Gefährten",
+      "tag": "prototype-2026-11-22-a2d321d8",
+      "published_at": "2026-11-22T16:00:22Z",
+      "created_at": "2026-11-22T15:53:07Z",
+      "target": "a2d321d87a340a8a38b09eba34f5fc548d69a73c",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/tag/prototype-2026-11-22-a2d321d8",
+      "assets": [
+        {
+          "id": 779580328,
+          "name": "IMPERATHEN-a2d321d8-arm64.apk",
+          "bytes": 64802890,
+          "digest": "sha256:f88f0b8a5359744bfbe1284679bc9d19878edda324c0dce6eacf1cb30911ebf3"
+        },
+        {
+          "id": 779580318,
+          "name": "IMPERATHEN-a2d321d8-Figuren.zip",
+          "bytes": 5799732,
+          "digest": "sha256:e13e40fbfdd0c5f978c200590e3c82bbda977e5e35649ab69ff269def38ac1f0"
+        },
+        {
+          "id": 779580325,
+          "name": "IMPERATHEN-a2d321d8-Linux-x86_64.tar.gz",
+          "bytes": 63312190,
+          "digest": "sha256:fccc0a93b02519e446bf5474006d9491f13ee781f7bcac255f540345fd1f1ff3"
+        },
+        {
+          "id": 779580329,
+          "name": "IMPERATHEN-a2d321d8-SHA256SUMS.txt",
+          "bytes": 405,
+          "digest": "sha256:a6451cc635f0aad1c0b90b8551feb95f158ebfce1646fb4c3e4ec29b14744860"
+        },
+        {
+          "id": 779580326,
+          "name": "IMPERATHEN-a2d321d8-Windows-x86_64.zip",
+          "bytes": 70232276,
+          "digest": "sha256:1349c7f99cfb0ac4d060ee1cfe8fe51d3149a85f303b276d91a16fd6168ad2c0"
+        }
+      ],
+      "release_body_sha256": "bd35603996e6f1eb84b6e77fc05f21d0be7be2e466004d1f98f1dc3323814630",
+      "release_body_retrievable_from": "https://github.com/Ullmann27/Imperathen/releases/tag/prototype-2026-11-22-a2d321d8",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "id": 454547086,
+      "name": "IMPERATHEN – spielbarer Android-Prüfbau mit Talgefecht und Weltkugel",
+      "tag": "prototype-2026-11-22-02c56681",
+      "published_at": "2026-11-22T15:41:49Z",
+      "created_at": "2026-11-22T15:25:51Z",
+      "target": "02c566815deebabe6b96c2f25ec0c52a94d35415",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/tag/prototype-2026-11-22-02c56681",
+      "assets": [
+        {
+          "id": 779523515,
+          "name": "IMPERATHEN-02c56681-arm64.apk",
+          "bytes": 58597583,
+          "digest": "sha256:dede9302c2f96b3b4908aba04c7d50675215c1fa5bdca2812618695501295cc2"
+        },
+        {
+          "id": 779523520,
+          "name": "IMPERATHEN-02c56681-Linux-x86_64.tar.gz",
+          "bytes": 57126600,
+          "digest": "sha256:f8bc67b2410945fe491afa85e61904e3eaf60798558e2d36c7b98c55e0ef002a"
+        },
+        {
+          "id": 779523519,
+          "name": "IMPERATHEN-02c56681-SHA256SUMS.txt",
+          "bytes": 307,
+          "digest": "sha256:c6aa4b937275a0b863162d33d8398c0994f202c732529fa6980ed12f79963c00"
+        },
+        {
+          "id": 779523514,
+          "name": "IMPERATHEN-02c56681-Windows-x86_64.zip",
+          "bytes": 64047242,
+          "digest": "sha256:15a0577ad440c4966cb32499b1861aad54c4dc673c5ebd84383cf43802de86c2"
+        }
+      ],
+      "release_body_sha256": "ec0767fa59aa344b675fdd61bc457cf480869d943f86c5d6759cec4cc5c97e9b",
+      "release_body_retrievable_from": "https://github.com/Ullmann27/Imperathen/releases/tag/prototype-2026-11-22-02c56681",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "id": 454684839,
+      "name": "IMPERATHEN – Hauptfigur · Android-Prüffassung",
+      "tag": "hero-2026-11-22-d54478ec",
+      "published_at": "2026-11-22T19:19:32Z",
+      "created_at": "2026-11-22T18:53:40Z",
+      "target": "d54478ec21db4c849dfa29bf7e39eab04b88c9d5",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/tag/hero-2026-11-22-d54478ec",
+      "assets": [
+        {
+          "id": 780174364,
+          "name": "IMPERATHEN-d54478ec-APK-Pruefung.json",
+          "bytes": 81666,
+          "digest": "sha256:87680f6941b8c44a686eb8f040f512ff1b8fb73b5377839a8166301024bd984b"
+        },
+        {
+          "id": 780174386,
+          "name": "IMPERATHEN-d54478ec-arm64.apk",
+          "bytes": 107809778,
+          "digest": "sha256:89b7bb22914c033f8dc5c41d7a40fc6db26e7da25220c00bfb339a1fa887f76f"
+        },
+        {
+          "id": 780174367,
+          "name": "IMPERATHEN-d54478ec-Buildnachweis.json",
+          "bytes": 579,
+          "digest": "sha256:fb008c20b2b62c41768809e032f20e65e3364e0f2b3406d10e5732f73a2a80f1"
+        },
+        {
+          "id": 780174366,
+          "name": "IMPERATHEN-d54478ec-Emulatorpruefung.json",
+          "bytes": 15957,
+          "digest": "sha256:81ce438770be979128891599f8bec415b7022f84e42f63591e8cf79b43df4ec9"
+        },
+        {
+          "id": 780174357,
+          "name": "IMPERATHEN-d54478ec-Godot-Pruefungen.json",
+          "bytes": 19370,
+          "digest": "sha256:923f8024684d0b67421a641e9a7bbfe01c33799705518907838b89b33bb97891"
+        },
+        {
+          "id": 780174356,
+          "name": "IMPERATHEN-d54478ec-Hauptfigur.mp4",
+          "bytes": 263083,
+          "digest": "sha256:2741a1d84b10c3e9dbc3f6012d261cec25671967a04dac2e693ba8adefeef046"
+        },
+        {
+          "id": 780174389,
+          "name": "IMPERATHEN-d54478ec-SHA256SUMS.txt",
+          "bytes": 726,
+          "digest": "sha256:0577e9aaee61d8a7a6f2cedf71ec73fd3b682f109533dcc0268ee6adc047f675"
+        },
+        {
+          "id": 780174387,
+          "name": "IMPERATHEN-d54478ec-source-commit.txt",
+          "bytes": 41,
+          "digest": "sha256:5bb2ae4b025a96dc54e36cfe6bd507692a7ee9ee6fe43189568577b20affad5f"
+        }
+      ],
+      "release_body_sha256": "f21faf4265e6847b91f0a077c7e7cbf71437b6f048c81ef551a47e33d702c9bd",
+      "release_body_retrievable_from": "https://github.com/Ullmann27/Imperathen/releases/tag/hero-2026-11-22-d54478ec",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "id": 454604796,
+      "name": "IMPERATHEN · Grenzdorf mit vier Grafikprofilen",
+      "tag": "graphics-2026-11-22-49f4cbb5",
+      "published_at": "2026-11-22T17:07:32Z",
+      "created_at": "2026-11-22T17:02:54Z",
+      "target": "49f4cbb518ac0a7cb330a1b069ff057d32607fee",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/tag/graphics-2026-11-22-49f4cbb5",
+      "assets": [
+        {
+          "id": 779797799,
+          "name": "IMPERATHEN-49f4cbb5-arm64-vulkan.apk",
+          "bytes": 82428719,
+          "digest": "sha256:0a956bd6d7fa0e776ba4b339130f6609d752691c474a4ff0480a7c575e7870de"
+        },
+        {
+          "id": 779797798,
+          "name": "IMPERATHEN-49f4cbb5-arm64.apk",
+          "bytes": 82424623,
+          "digest": "sha256:d226709ad0c639e2aad87c9e99d61d75d4262e8c48c4c37ea08e622eddfbae72"
+        },
+        {
+          "id": 779797792,
+          "name": "IMPERATHEN-49f4cbb5-Figuren.zip",
+          "bytes": 5799732,
+          "digest": "sha256:e13e40fbfdd0c5f978c200590e3c82bbda977e5e35649ab69ff269def38ac1f0"
+        },
+        {
+          "id": 779797793,
+          "name": "IMPERATHEN-49f4cbb5-Linux-x86_64.tar.gz",
+          "bytes": 80283281,
+          "digest": "sha256:6b35cf94597eaeb726add0a492c6914b2a73198297ea26fcf555df6fefcf3f07"
+        },
+        {
+          "id": 779797858,
+          "name": "IMPERATHEN-49f4cbb5-Marsch.webm",
+          "bytes": 611120,
+          "digest": "sha256:fad34920342b6ff05035c7e3aa8be236bc42d1dca361b32e6f24f3dcbfef953a"
+        },
+        {
+          "id": 779797940,
+          "name": "IMPERATHEN-49f4cbb5-SHA256SUMS.txt",
+          "bytes": 606,
+          "digest": "sha256:f24db3365ee167153861091ceb0822eeaa2faac92ceac742b31870953b5170e9"
+        },
+        {
+          "id": 779797797,
+          "name": "IMPERATHEN-49f4cbb5-Windows-x86_64.zip",
+          "bytes": 87204953,
+          "digest": "sha256:3b659ad096b79977646b57587e952bd49df3eb88ff2098a0d8a789ee52d1f737"
+        }
+      ],
+      "release_body_sha256": "b56826d045f5900598234c2642e7235aff56791190c3486896b573f61cb403c5",
+      "release_body_retrievable_from": "https://github.com/Ullmann27/Imperathen/releases/tag/graphics-2026-11-22-49f4cbb5",
+      "draft": false,
+      "prerelease": true
+    }
+  ],
+  "small_sidecar_readbacks": [
+    {
+      "asset_id": 792645461,
+      "release_id": 458485424,
+      "name": "QA_SHA256SUMS.txt",
+      "tag": "first-play-qa-7d01a4f1",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/first-play-qa-7d01a4f1/QA_SHA256SUMS.txt",
+      "bytes": 123,
+      "sha256": "0d3fa7e31d1606b2b9741027751027971010a1c7da6c17134215ddef6b599113",
+      "checked_utc": "2026-11-30T10:25:49.960591+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 792645459,
+      "release_id": 458485424,
+      "name": "original-youth-status.json",
+      "tag": "first-play-qa-7d01a4f1",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/first-play-qa-7d01a4f1/original-youth-status.json",
+      "bytes": 1491,
+      "sha256": "3eb80dbfe2904feb28166500665c5ecb26c2dfed63a9a9c1bb5e590fd189a4e8",
+      "checked_utc": "2026-11-30T10:25:50.017257+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 792501050,
+      "release_id": 458438799,
+      "name": "original-youth-status.json",
+      "tag": "first-play-qa-db146476",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/first-play-qa-db146476/original-youth-status.json",
+      "bytes": 1491,
+      "sha256": "3eb80dbfe2904feb28166500665c5ecb26c2dfed63a9a9c1bb5e590fd189a4e8",
+      "checked_utc": "2026-11-30T10:25:50.346149+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 792501052,
+      "release_id": 458438799,
+      "name": "QA_SHA256SUMS.txt",
+      "tag": "first-play-qa-db146476",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/first-play-qa-db146476/QA_SHA256SUMS.txt",
+      "bytes": 123,
+      "sha256": "a3cf49ab830c1fd07e1c2948227e9ff35acba697f093c7c53b47f3bbceb5e16c",
+      "checked_utc": "2026-11-30T10:25:50.407212+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786670408,
+      "release_id": 456589316,
+      "name": "IMPERATHEN-e2f78833-Buildnachweis.json",
+      "tag": "motion-combat-2026-11-24-e2f78833",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/motion-combat-2026-11-24-e2f78833/IMPERATHEN-e2f78833-Buildnachweis.json",
+      "bytes": 597,
+      "sha256": "1b8d69c4b0aaf31ade0fa3e410755bf1f40c72587e671642934e3359b625d9c0",
+      "checked_utc": "2026-11-30T10:26:00.780047+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 792645460,
+      "release_id": 458485424,
+      "name": "youth-mocap-report.json",
+      "tag": "first-play-qa-7d01a4f1",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/first-play-qa-7d01a4f1/youth-mocap-report.json",
+      "bytes": 27853,
+      "sha256": "b87b77a4d6dced02f6f832f1a15b81af2485dc2a5c45a1883e1bd2b0cd913a0b",
+      "checked_utc": "2026-11-30T10:26:00.827369+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786670465,
+      "release_id": 456589316,
+      "name": "IMPERATHEN-e2f78833-APK-Pruefung.json",
+      "tag": "motion-combat-2026-11-24-e2f78833",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/motion-combat-2026-11-24-e2f78833/IMPERATHEN-e2f78833-APK-Pruefung.json",
+      "bytes": 236340,
+      "sha256": "17f26a8fd791b835d8778248a18303f3b2880adebaa47bcd7e497e66547492ec",
+      "checked_utc": "2026-11-30T10:26:00.907544+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786670431,
+      "release_id": 456589316,
+      "name": "IMPERATHEN-e2f78833-Emulatorpruefung.json",
+      "tag": "motion-combat-2026-11-24-e2f78833",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/motion-combat-2026-11-24-e2f78833/IMPERATHEN-e2f78833-Emulatorpruefung.json",
+      "bytes": 120035,
+      "sha256": "b44852c2c5e42da64ef88f2d02c7d78b1e64bb303b77b776fa34fc5677e73533",
+      "checked_utc": "2026-11-30T10:26:01.067692+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786670467,
+      "release_id": 456589316,
+      "name": "IMPERATHEN-e2f78833-SHA256SUMS.txt",
+      "tag": "motion-combat-2026-11-24-e2f78833",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/motion-combat-2026-11-24-e2f78833/IMPERATHEN-e2f78833-SHA256SUMS.txt",
+      "bytes": 625,
+      "sha256": "f09a66b02434a1661963da95917fd74ac377786c3dbd0e84b5984a1969e6e658",
+      "checked_utc": "2026-11-30T10:26:14.365647+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786670436,
+      "release_id": 456589316,
+      "name": "IMPERATHEN-e2f78833-source-commit.txt",
+      "tag": "motion-combat-2026-11-24-e2f78833",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/motion-combat-2026-11-24-e2f78833/IMPERATHEN-e2f78833-source-commit.txt",
+      "bytes": 41,
+      "sha256": "bf0f6cfda4f03edb19b44aaf9b4236e2283c507e0e0b2647eb7086edb89c2194",
+      "checked_utc": "2026-11-30T10:26:14.368369+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786670409,
+      "release_id": 456589316,
+      "name": "IMPERATHEN-e2f78833-Godot-Pruefungen.json",
+      "tag": "motion-combat-2026-11-24-e2f78833",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/motion-combat-2026-11-24-e2f78833/IMPERATHEN-e2f78833-Godot-Pruefungen.json",
+      "bytes": 51897,
+      "sha256": "7e0c752cf33cb207d2c5d4e3b11f8abd4436c665619f1b6b6ca8c5ad4d53c103",
+      "checked_utc": "2026-11-30T10:26:14.436368+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786186709,
+      "release_id": 456436146,
+      "name": "IMPERATHEN-c28f345a-APK-Pruefung.json",
+      "tag": "living-village-2026-11-24-c28f345a",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/living-village-2026-11-24-c28f345a/IMPERATHEN-c28f345a-APK-Pruefung.json",
+      "bytes": 232583,
+      "sha256": "ea496a61366a032779e2bb0a14e8d0bfa7618f0bb8869b89a0a9edaad00b529c",
+      "checked_utc": "2026-11-30T10:26:14.631140+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786186698,
+      "release_id": 456436146,
+      "name": "IMPERATHEN-c28f345a-Buildnachweis.json",
+      "tag": "living-village-2026-11-24-c28f345a",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/living-village-2026-11-24-c28f345a/IMPERATHEN-c28f345a-Buildnachweis.json",
+      "bytes": 593,
+      "sha256": "41cf6a7e471a6fea464b09b510a37e53054f25bb6446c0b035878df52fb55f64",
+      "checked_utc": "2026-11-30T10:26:24.718093+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786186699,
+      "release_id": 456436146,
+      "name": "IMPERATHEN-c28f345a-Godot-Pruefungen.json",
+      "tag": "living-village-2026-11-24-c28f345a",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/living-village-2026-11-24-c28f345a/IMPERATHEN-c28f345a-Godot-Pruefungen.json",
+      "bytes": 51310,
+      "sha256": "fb50033d513c6cb2575f4be5d14e625076295ac330e4cad52faddcb080cbd738",
+      "checked_utc": "2026-11-30T10:26:24.721267+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786186708,
+      "release_id": 456436146,
+      "name": "IMPERATHEN-c28f345a-SHA256SUMS.txt",
+      "tag": "living-village-2026-11-24-c28f345a",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/living-village-2026-11-24-c28f345a/IMPERATHEN-c28f345a-SHA256SUMS.txt",
+      "bytes": 625,
+      "sha256": "45331b40c6734b8783bee59b4c6d96588d8924379a93e254cc5eed63b1f72390",
+      "checked_utc": "2026-11-30T10:26:24.727740+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786186722,
+      "release_id": 456436146,
+      "name": "IMPERATHEN-c28f345a-Emulatorpruefung.json",
+      "tag": "living-village-2026-11-24-c28f345a",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/living-village-2026-11-24-c28f345a/IMPERATHEN-c28f345a-Emulatorpruefung.json",
+      "bytes": 138756,
+      "sha256": "a93ee0fc5ef9902bb9b3c632db91e69a83228bbfebdcd613ab12276ace3a8496",
+      "checked_utc": "2026-11-30T10:26:24.808040+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786708210,
+      "release_id": 456601770,
+      "name": "IMPERATHEN-7c3194db-Buildnachweis.json",
+      "tag": "cc0-motion-2026-11-24-7c3194db",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/cc0-motion-2026-11-24-7c3194db/IMPERATHEN-7c3194db-Buildnachweis.json",
+      "bytes": 588,
+      "sha256": "bd3390879298719be1a7ddd3a2dcea6213ecd29efaa3f210fa758ac0f6e8f760",
+      "checked_utc": "2026-11-30T10:26:39.083875+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786186697,
+      "release_id": 456436146,
+      "name": "IMPERATHEN-c28f345a-source-commit.txt",
+      "tag": "living-village-2026-11-24-c28f345a",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/living-village-2026-11-24-c28f345a/IMPERATHEN-c28f345a-source-commit.txt",
+      "bytes": 41,
+      "sha256": "12674af6fda31b290cce3294c9361e7d7228f101f006e850fa148f31990c6041",
+      "checked_utc": "2026-11-30T10:26:39.157765+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786708201,
+      "release_id": 456601770,
+      "name": "IMPERATHEN-7c3194db-Emulatorpruefung.json",
+      "tag": "cc0-motion-2026-11-24-7c3194db",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/cc0-motion-2026-11-24-7c3194db/IMPERATHEN-7c3194db-Emulatorpruefung.json",
+      "bytes": 120042,
+      "sha256": "7f22711318de64871d3780aaa5b406579cddb93cd8ab4d9befe1751d2a2369d0",
+      "checked_utc": "2026-11-30T10:26:39.200337+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786708189,
+      "release_id": 456601770,
+      "name": "IMPERATHEN-7c3194db-APK-Pruefung.json",
+      "tag": "cc0-motion-2026-11-24-7c3194db",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/cc0-motion-2026-11-24-7c3194db/IMPERATHEN-7c3194db-APK-Pruefung.json",
+      "bytes": 239261,
+      "sha256": "d8535fbac4c79adcd043b6afa9a482f914c69bd401baba83ee4d71dcdb59656f",
+      "checked_utc": "2026-11-30T10:26:39.208881+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786708204,
+      "release_id": 456601770,
+      "name": "IMPERATHEN-7c3194db-source-commit.txt",
+      "tag": "cc0-motion-2026-11-24-7c3194db",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/cc0-motion-2026-11-24-7c3194db/IMPERATHEN-7c3194db-source-commit.txt",
+      "bytes": 41,
+      "sha256": "deec0deac6f4d409ef78b8c2b678aa686bd00822ccdca2316dc7f5c8868940f5",
+      "checked_utc": "2026-11-30T10:26:50.578602+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786708252,
+      "release_id": 456601770,
+      "name": "IMPERATHEN-7c3194db-Godot-Pruefungen.json",
+      "tag": "cc0-motion-2026-11-24-7c3194db",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/cc0-motion-2026-11-24-7c3194db/IMPERATHEN-7c3194db-Godot-Pruefungen.json",
+      "bytes": 52617,
+      "sha256": "dd1ca617e4d1afd50e72573ef2ab6926641c2e02f2084199f48367f49f4fd820",
+      "checked_utc": "2026-11-30T10:26:50.619644+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 786708212,
+      "release_id": 456601770,
+      "name": "IMPERATHEN-7c3194db-SHA256SUMS.txt",
+      "tag": "cc0-motion-2026-11-24-7c3194db",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/cc0-motion-2026-11-24-7c3194db/IMPERATHEN-7c3194db-SHA256SUMS.txt",
+      "bytes": 625,
+      "sha256": "ac0ffe7dc1762195c673602f2b3d49c91165c5d69f5fb514e69e6f8bdaae61cd",
+      "checked_utc": "2026-11-30T10:26:50.630146+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 782993612,
+      "release_id": 455442520,
+      "name": "IMPERATHEN-e1b1c1fb-APK-Pruefung.json",
+      "tag": "village-2026-11-23-e1b1c1fb",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/village-2026-11-23-e1b1c1fb/IMPERATHEN-e1b1c1fb-APK-Pruefung.json",
+      "bytes": 134607,
+      "sha256": "ee00a4a2d287faf2984cfc6da57428ca777d8c47a6b2a0ea32ad4f2d2137ab17",
+      "checked_utc": "2026-11-30T10:26:50.671795+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 782993660,
+      "release_id": 455442520,
+      "name": "IMPERATHEN-e1b1c1fb-Buildnachweis.json",
+      "tag": "village-2026-11-23-e1b1c1fb",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/village-2026-11-23-e1b1c1fb/IMPERATHEN-e1b1c1fb-Buildnachweis.json",
+      "bytes": 588,
+      "sha256": "5206fea21c9597b48a24c4fb6a94e294515788aee08a4a1480e88db33302aaa1",
+      "checked_utc": "2026-11-30T10:27:04.149783+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 782993617,
+      "release_id": 455442520,
+      "name": "IMPERATHEN-e1b1c1fb-Godot-Pruefungen.json",
+      "tag": "village-2026-11-23-e1b1c1fb",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/village-2026-11-23-e1b1c1fb/IMPERATHEN-e1b1c1fb-Godot-Pruefungen.json",
+      "bytes": 31076,
+      "sha256": "e307322e8675187be3fff0d1d5909537103dbd0e94c3635723e9d2478fb9c0a3",
+      "checked_utc": "2026-11-30T10:27:04.159259+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 782993616,
+      "release_id": 455442520,
+      "name": "IMPERATHEN-e1b1c1fb-SHA256SUMS.txt",
+      "tag": "village-2026-11-23-e1b1c1fb",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/village-2026-11-23-e1b1c1fb/IMPERATHEN-e1b1c1fb-SHA256SUMS.txt",
+      "bytes": 625,
+      "sha256": "5485a5b286d4446639818bd291dee3bfcd69b978e03be34677d4f92119ebda6b",
+      "checked_utc": "2026-11-30T10:27:04.169321+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 782993606,
+      "release_id": 455442520,
+      "name": "IMPERATHEN-e1b1c1fb-Emulatorpruefung.json",
+      "tag": "village-2026-11-23-e1b1c1fb",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/village-2026-11-23-e1b1c1fb/IMPERATHEN-e1b1c1fb-Emulatorpruefung.json",
+      "bytes": 28902,
+      "sha256": "a7c0a77a18966c53a9f51c2b79ea237c847a4e4310904f4e3769c6e435cd1eb8",
+      "checked_utc": "2026-11-30T10:27:04.192112+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 782993615,
+      "release_id": 455442520,
+      "name": "IMPERATHEN-e1b1c1fb-source-commit.txt",
+      "tag": "village-2026-11-23-e1b1c1fb",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/village-2026-11-23-e1b1c1fb/IMPERATHEN-e1b1c1fb-source-commit.txt",
+      "bytes": 41,
+      "sha256": "e1912ab52b6030a79987d56347877d41120a2fc68b20b38161d2bce8ac14ec44",
+      "checked_utc": "2026-11-30T10:27:14.539483+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 783416268,
+      "release_id": 455596672,
+      "name": "IMPERATHEN-3325a0b3-Buildnachweis.json",
+      "tag": "childhood-2026-11-23-3325a0b3",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/childhood-2026-11-23-3325a0b3/IMPERATHEN-3325a0b3-Buildnachweis.json",
+      "bytes": 587,
+      "sha256": "32eb711eadb563803236697f47afed551f36411e628ca735f16a2704e0636401",
+      "checked_utc": "2026-11-30T10:27:14.587200+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 783416307,
+      "release_id": 455596672,
+      "name": "IMPERATHEN-3325a0b3-APK-Pruefung.json",
+      "tag": "childhood-2026-11-23-3325a0b3",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/childhood-2026-11-23-3325a0b3/IMPERATHEN-3325a0b3-APK-Pruefung.json",
+      "bytes": 144639,
+      "sha256": "fd91d3561096ab15724b544c15a3722d5b6326c51d44e39c61a0dd1975d19549",
+      "checked_utc": "2026-11-30T10:27:14.623400+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 783416258,
+      "release_id": 455596672,
+      "name": "IMPERATHEN-3325a0b3-Emulatorpruefung.json",
+      "tag": "childhood-2026-11-23-3325a0b3",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/childhood-2026-11-23-3325a0b3/IMPERATHEN-3325a0b3-Emulatorpruefung.json",
+      "bytes": 46610,
+      "sha256": "f24014f9cdbdf86ac9c90807de2fbbf484c53ea48d8bc8c9d9ad3015aea88d34",
+      "checked_utc": "2026-11-30T10:27:14.695250+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 783416261,
+      "release_id": 455596672,
+      "name": "IMPERATHEN-3325a0b3-SHA256SUMS.txt",
+      "tag": "childhood-2026-11-23-3325a0b3",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/childhood-2026-11-23-3325a0b3/IMPERATHEN-3325a0b3-SHA256SUMS.txt",
+      "bytes": 625,
+      "sha256": "a8c0a6581b91be42fa008dbbe175001f7425f0eb302ad4bf15694574dbdd0150",
+      "checked_utc": "2026-11-30T10:27:27.998242+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 779637206,
+      "release_id": 454571465,
+      "name": "IMPERATHEN-ebefe0b7-SHA256SUMS.txt",
+      "tag": "prototype-2026-11-22-ebefe0b7",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/prototype-2026-11-22-ebefe0b7/IMPERATHEN-ebefe0b7-SHA256SUMS.txt",
+      "bytes": 503,
+      "sha256": "66e0f46c84f9d69d0931bb148de4618825f09b0d7f4294aceca0f4672c3bbcc7",
+      "checked_utc": "2026-11-30T10:27:28.001465+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 783416269,
+      "release_id": 455596672,
+      "name": "IMPERATHEN-3325a0b3-source-commit.txt",
+      "tag": "childhood-2026-11-23-3325a0b3",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/childhood-2026-11-23-3325a0b3/IMPERATHEN-3325a0b3-source-commit.txt",
+      "bytes": 41,
+      "sha256": "81b97eb995f60bcd5d94c66e2c72bf4d405b779f92accf32058ced508c60736a",
+      "checked_utc": "2026-11-30T10:27:28.039732+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 783416310,
+      "release_id": 455596672,
+      "name": "IMPERATHEN-3325a0b3-Godot-Pruefungen.json",
+      "tag": "childhood-2026-11-23-3325a0b3",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/childhood-2026-11-23-3325a0b3/IMPERATHEN-3325a0b3-Godot-Pruefungen.json",
+      "bytes": 41153,
+      "sha256": "f1ef8376cead8370fcb10cc1f5afd07c9626dbf075b8e0ed3236924fd13ffb02",
+      "checked_utc": "2026-11-30T10:27:28.043452+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 780174367,
+      "release_id": 454684839,
+      "name": "IMPERATHEN-d54478ec-Buildnachweis.json",
+      "tag": "hero-2026-11-22-d54478ec",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/hero-2026-11-22-d54478ec/IMPERATHEN-d54478ec-Buildnachweis.json",
+      "bytes": 579,
+      "sha256": "fb008c20b2b62c41768809e032f20e65e3364e0f2b3406d10e5732f73a2a80f1",
+      "checked_utc": "2026-11-30T10:27:40.523978+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 779580329,
+      "release_id": 454560385,
+      "name": "IMPERATHEN-a2d321d8-SHA256SUMS.txt",
+      "tag": "prototype-2026-11-22-a2d321d8",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/prototype-2026-11-22-a2d321d8/IMPERATHEN-a2d321d8-SHA256SUMS.txt",
+      "bytes": 405,
+      "sha256": "a6451cc635f0aad1c0b90b8551feb95f158ebfce1646fb4c3e4ec29b14744860",
+      "checked_utc": "2026-11-30T10:27:40.533268+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 779523519,
+      "release_id": 454547086,
+      "name": "IMPERATHEN-02c56681-SHA256SUMS.txt",
+      "tag": "prototype-2026-11-22-02c56681",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/prototype-2026-11-22-02c56681/IMPERATHEN-02c56681-SHA256SUMS.txt",
+      "bytes": 307,
+      "sha256": "c6aa4b937275a0b863162d33d8398c0994f202c732529fa6980ed12f79963c00",
+      "checked_utc": "2026-11-30T10:27:40.558024+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 780174364,
+      "release_id": 454684839,
+      "name": "IMPERATHEN-d54478ec-APK-Pruefung.json",
+      "tag": "hero-2026-11-22-d54478ec",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/hero-2026-11-22-d54478ec/IMPERATHEN-d54478ec-APK-Pruefung.json",
+      "bytes": 81666,
+      "sha256": "87680f6941b8c44a686eb8f040f512ff1b8fb73b5377839a8166301024bd984b",
+      "checked_utc": "2026-11-30T10:27:40.627320+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 780174387,
+      "release_id": 454684839,
+      "name": "IMPERATHEN-d54478ec-source-commit.txt",
+      "tag": "hero-2026-11-22-d54478ec",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/hero-2026-11-22-d54478ec/IMPERATHEN-d54478ec-source-commit.txt",
+      "bytes": 41,
+      "sha256": "5bb2ae4b025a96dc54e36cfe6bd507692a7ee9ee6fe43189568577b20affad5f",
+      "checked_utc": "2026-11-30T10:27:55.043459+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 780174389,
+      "release_id": 454684839,
+      "name": "IMPERATHEN-d54478ec-SHA256SUMS.txt",
+      "tag": "hero-2026-11-22-d54478ec",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/hero-2026-11-22-d54478ec/IMPERATHEN-d54478ec-SHA256SUMS.txt",
+      "bytes": 726,
+      "sha256": "0577e9aaee61d8a7a6f2cedf71ec73fd3b682f109533dcc0268ee6adc047f675",
+      "checked_utc": "2026-11-30T10:27:55.080678+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 780174357,
+      "release_id": 454684839,
+      "name": "IMPERATHEN-d54478ec-Godot-Pruefungen.json",
+      "tag": "hero-2026-11-22-d54478ec",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/hero-2026-11-22-d54478ec/IMPERATHEN-d54478ec-Godot-Pruefungen.json",
+      "bytes": 19370,
+      "sha256": "923f8024684d0b67421a641e9a7bbfe01c33799705518907838b89b33bb97891",
+      "checked_utc": "2026-11-30T10:27:55.123423+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 780174366,
+      "release_id": 454684839,
+      "name": "IMPERATHEN-d54478ec-Emulatorpruefung.json",
+      "tag": "hero-2026-11-22-d54478ec",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/hero-2026-11-22-d54478ec/IMPERATHEN-d54478ec-Emulatorpruefung.json",
+      "bytes": 15957,
+      "sha256": "81ce438770be979128891599f8bec415b7022f84e42f63591e8cf79b43df4ec9",
+      "checked_utc": "2026-11-30T10:27:55.187279+00:00",
+      "complete_readback": true
+    },
+    {
+      "asset_id": 779797940,
+      "release_id": 454604796,
+      "name": "IMPERATHEN-49f4cbb5-SHA256SUMS.txt",
+      "tag": "graphics-2026-11-22-49f4cbb5",
+      "url": "https://github.com/Ullmann27/Imperathen/releases/download/graphics-2026-11-22-49f4cbb5/IMPERATHEN-49f4cbb5-SHA256SUMS.txt",
+      "bytes": 606,
+      "sha256": "f24db3365ee167153861091ceb0822eeaa2faac92ceac742b31870953b5170e9",
+      "checked_utc": "2026-11-30T10:28:08.070714+00:00",
+      "complete_readback": true
+    }
+  ],
+  "source_and_tool_evidence": {
+    "observed_at_utc": "2026-11-30 10:32:37 UTC",
+    "source_metadata_api": [
+      {
+        "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+        "sha": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+        "tree": "a283b7e8ab3abeeef5353209e00c4755ef1b47b7",
+        "error": false
+      },
+      {
+        "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+        "sha": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+        "tree": "bf0566ea5e33e1706c47cb6d766c0c7edf303076",
+        "error": false
+      },
+      {
+        "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/7c3194db13acef2702e5e92336b94e9be41c7b58",
+        "sha": "7c3194db13acef2702e5e92336b94e9be41c7b58",
+        "tree": "7ac2763e19efe682c898e8e9dd923e94defaa4ad",
+        "error": false
+      },
+      {
+        "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/e2f78833ca355076d43aeb200dbff4b5372ab855",
+        "sha": "e2f78833ca355076d43aeb200dbff4b5372ab855",
+        "tree": "5868eecb2f5f41268b926feff4f7243cad72f742",
+        "error": false
+      },
+      {
+        "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/c28f345a28a80f3e8d48f51ac6455b27b858fa35",
+        "sha": "c28f345a28a80f3e8d48f51ac6455b27b858fa35",
+        "tree": "4c33324606a5994793484212d88748fc9d4487e5",
+        "error": false
+      },
+      {
+        "url": "https://api.github.com/repos/Ullmann27/Imperathen/actions/runs/45372220049",
+        "id": 45372220049,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "7c3194db13acef2702e5e92336b94e9be41c7b58",
+        "head_branch": "integration/motion-combat-cc0-20261124",
+        "created_at": "2026-11-24T10:10:28Z",
+        "updated_at": "2026-11-24T10:25:34Z",
+        "error": false
+      },
+      {
+        "url": "https://api.github.com/repos/Ullmann27/Imperathen/actions/runs/45370330403",
+        "id": 45370330403,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e2f78833ca355076d43aeb200dbff4b5372ab855",
+        "head_branch": "feature/npc-perception-rest-regression-20261124",
+        "created_at": "2026-11-24T09:59:02Z",
+        "updated_at": "2026-11-24T10:14:00Z",
+        "error": false
+      },
+      {
+        "url": "https://api.github.com/repos/Ullmann27/Imperathen/actions/runs/45346978369",
+        "id": 45346978369,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "c28f345a28a80f3e8d48f51ac6455b27b858fa35",
+        "head_branch": "feature/living-npcs-meshy-movement-20261124",
+        "created_at": "2026-11-24T07:18:30Z",
+        "updated_at": "2026-11-24T07:37:39Z",
+        "error": false
+      }
+    ],
+    "tags": [
+      {
+        "tag": "first-play-qa-7d01a4f1",
+        "source_commit": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+        "object": {
+          "sha": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+          "type": "commit",
+          "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/7d01a4f15e2b17a14913b2ed4d92de8c715e479e"
+        },
+        "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/refs/tags/first-play-qa-7d01a4f1"
+      },
+      {
+        "tag": "first-play-qa-db146476",
+        "source_commit": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+        "object": {
+          "sha": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+          "type": "commit",
+          "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/db146476a33d424659cdb3c1d4147ac1e8a54e0e"
+        },
+        "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/refs/tags/first-play-qa-db146476"
+      },
+      {
+        "tag": "cc0-motion-2026-11-24-7c3194db",
+        "source_commit": "7c3194db13acef2702e5e92336b94e9be41c7b58",
+        "object": {
+          "sha": "7c3194db13acef2702e5e92336b94e9be41c7b58",
+          "type": "commit",
+          "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/7c3194db13acef2702e5e92336b94e9be41c7b58"
+        },
+        "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/refs/tags/cc0-motion-2026-11-24-7c3194db"
+      },
+      {
+        "tag": "motion-combat-2026-11-24-e2f78833",
+        "source_commit": "e2f78833ca355076d43aeb200dbff4b5372ab855",
+        "object": {
+          "sha": "e2f78833ca355076d43aeb200dbff4b5372ab855",
+          "type": "commit",
+          "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/e2f78833ca355076d43aeb200dbff4b5372ab855"
+        },
+        "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/refs/tags/motion-combat-2026-11-24-e2f78833"
+      },
+      {
+        "tag": "living-village-2026-11-24-c28f345a",
+        "source_commit": "c28f345a28a80f3e8d48f51ac6455b27b858fa35",
+        "object": {
+          "sha": "c28f345a28a80f3e8d48f51ac6455b27b858fa35",
+          "type": "commit",
+          "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/c28f345a28a80f3e8d48f51ac6455b27b858fa35"
+        },
+        "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/refs/tags/living-village-2026-11-24-c28f345a"
+      },
+      {
+        "tag": "childhood-2026-11-23-3325a0b3",
+        "source_commit": "3325a0b3812d6bffbb1b31fd9405a719b50da7ff",
+        "object": {
+          "sha": "3325a0b3812d6bffbb1b31fd9405a719b50da7ff",
+          "type": "commit",
+          "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/3325a0b3812d6bffbb1b31fd9405a719b50da7ff"
+        },
+        "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/refs/tags/childhood-2026-11-23-3325a0b3"
+      },
+      {
+        "tag": "village-2026-11-23-e1b1c1fb",
+        "source_commit": "e1b1c1fb16d63056e4eb80891d84ed75c79b4ed6",
+        "object": {
+          "sha": "e1b1c1fb16d63056e4eb80891d84ed75c79b4ed6",
+          "type": "commit",
+          "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/e1b1c1fb16d63056e4eb80891d84ed75c79b4ed6"
+        },
+        "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/refs/tags/village-2026-11-23-e1b1c1fb"
+      },
+      {
+        "tag": "hero-2026-11-22-d54478ec",
+        "source_commit": "d54478ec21db4c849dfa29bf7e39eab04b88c9d5",
+        "object": {
+          "sha": "d54478ec21db4c849dfa29bf7e39eab04b88c9d5",
+          "type": "commit",
+          "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/d54478ec21db4c849dfa29bf7e39eab04b88c9d5"
+        },
+        "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/refs/tags/hero-2026-11-22-d54478ec"
+      },
+      {
+        "tag": "graphics-2026-11-22-49f4cbb5",
+        "source_commit": "49f4cbb518ac0a7cb330a1b069ff057d32607fee",
+        "object": {
+          "sha": "49f4cbb518ac0a7cb330a1b069ff057d32607fee",
+          "type": "commit",
+          "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/49f4cbb518ac0a7cb330a1b069ff057d32607fee"
+        },
+        "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/refs/tags/graphics-2026-11-22-49f4cbb5"
+      },
+      {
+        "tag": "graphics-2026-11-22-49f4cbb5",
+        "source_commit": "49f4cbb518ac0a7cb330a1b069ff057d32607fee",
+        "object": {
+          "sha": "49f4cbb518ac0a7cb330a1b069ff057d32607fee",
+          "type": "commit",
+          "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/49f4cbb518ac0a7cb330a1b069ff057d32607fee"
+        },
+        "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/refs/tags/graphics-2026-11-22-49f4cbb5"
+      },
+      {
+        "tag": "prototype-2026-11-22-ebefe0b7",
+        "source_commit": "ebefe0b78bcce696affd935d8dd381c763731e27",
+        "object": {
+          "sha": "ebefe0b78bcce696affd935d8dd381c763731e27",
+          "type": "commit",
+          "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/ebefe0b78bcce696affd935d8dd381c763731e27"
+        },
+        "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/refs/tags/prototype-2026-11-22-ebefe0b7"
+      },
+      {
+        "tag": "prototype-2026-11-22-a2d321d8",
+        "source_commit": "a2d321d87a340a8a38b09eba34f5fc548d69a73c",
+        "object": {
+          "sha": "a2d321d87a340a8a38b09eba34f5fc548d69a73c",
+          "type": "commit",
+          "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/a2d321d87a340a8a38b09eba34f5fc548d69a73c"
+        },
+        "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/refs/tags/prototype-2026-11-22-a2d321d8"
+      },
+      {
+        "tag": "prototype-2026-11-22-02c56681",
+        "source_commit": "02c566815deebabe6b96c2f25ec0c52a94d35415",
+        "object": {
+          "sha": "02c566815deebabe6b96c2f25ec0c52a94d35415",
+          "type": "commit",
+          "url": "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/02c566815deebabe6b96c2f25ec0c52a94d35415"
+        },
+        "api_url": "https://api.github.com/repos/Ullmann27/Imperathen/git/refs/tags/prototype-2026-11-22-02c56681"
+      }
+    ],
+    "qa_workflows": [
+      {
+        "source_commit": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+        "path": ".github/workflows/fold7-unreleased-qa.yml",
+        "git_blob": "a6d97fb33a5a900e85a0f2defd6f33e24c053099",
+        "sha256": "c61ddc16832da45558b8b20b4f52297523cc09e4962bf28e852c9b36390b6c34",
+        "package_claim": "at.heinz.imperathen.qa",
+        "signature_design": "Separate ephemeral QA key per run; actual fingerprints absent from release assets.",
+        "relevant_lines": [
+          "      - name: Create separate ephemeral QA signing key (NOT existing app certificate)",
+          "            -keystore \"$RUNNER_TEMP/imperathen-qa-ephemeral.jks\" \\",
+          "            --keystore \"$RUNNER_TEMP/imperathen-qa-ephemeral.jks\" \\",
+          "          \"$ANDROID_HOME/build-tools/35.0.1/apksigner\" verify --print-certs \\",
+          "          printf '%s\\n' \"APK is at.heinz.imperathen.qa; this does NOT update the original app.\" \\",
+          "            > artifacts/qa/INSTALLATION-NOTE.txt",
+          "            gh release upload \"$TAG\" \"$APK\" artifacts/qa/QA_SHA256SUMS.txt artifacts/qa/original-youth-status.json artifacts/qa/youth-mocap-report.json --clobber"
+        ]
+      },
+      {
+        "source_commit": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+        "path": ".github/workflows/fold7-unreleased-qa.yml",
+        "git_blob": "83fff03cab945e7229da341110aecae44cfb21f4",
+        "sha256": "1666e7891f08599576dd2e07657cfb48492c04c4f5dacafa2649ca99042f43ec",
+        "package_claim": "at.heinz.imperathen.qa",
+        "signature_design": "Separate ephemeral QA key per run; actual fingerprints absent from release assets.",
+        "relevant_lines": [
+          "      - name: Create separate ephemeral QA signing key (NOT existing app certificate)",
+          "            -keystore \"$RUNNER_TEMP/imperathen-qa-ephemeral.jks\" \\",
+          "            --keystore \"$RUNNER_TEMP/imperathen-qa-ephemeral.jks\" \\",
+          "          \"$ANDROID_HOME/build-tools/35.0.1/apksigner\" verify --print-certs \\",
+          "          printf '%s\\n' \"APK is at.heinz.imperathen.qa; this does NOT update the original app.\" \\",
+          "            > artifacts/qa/INSTALLATION-NOTE.txt",
+          "            gh release upload \"$TAG\" \"$APK\" artifacts/qa/QA_SHA256SUMS.txt artifacts/qa/original-youth-status.json --clobber"
+        ]
+      }
+    ],
+    "qa_builder": {
+      "source_commit": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+      "path": "tools/build_unreleased_city_qa.py",
+      "git_blob": "6b69132cc07a22fe4c3b80ec695947e2a4529177",
+      "sha256": "bc0933a6fa1cc92f2c451d8f77fb554ef830951da2a3dcde6c019a42ce35087a"
+    },
+    "qa_runs": [
+      {
+        "source_commit": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+        "runs": [
+          {
+            "id": 45673572790,
+            "event": "pull_request",
+            "path": ".github/workflows/fold7-unreleased-qa.yml",
+            "head_branch": "fix/hero-identity-city-motion-20261125",
+            "head_sha": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-11-25T18:17:13Z",
+            "updated_at": "2026-11-25T18:23:45Z",
+            "html_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45673572790"
+          },
+          {
+            "id": 45673572576,
+            "event": "pull_request",
+            "path": ".github/workflows/fold7-city-apk.yml",
+            "head_branch": "fix/hero-identity-city-motion-20261125",
+            "head_sha": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+            "status": "completed",
+            "conclusion": "failure",
+            "created_at": "2026-11-25T18:17:13Z",
+            "updated_at": "2026-11-25T18:37:10Z",
+            "html_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45673572576"
+          },
+          {
+            "id": 45673552130,
+            "event": "push",
+            "path": ".github/workflows/fold7-unreleased-qa.yml",
+            "head_branch": "fix/hero-identity-city-motion-20261125",
+            "head_sha": "7d01a4f15e2b17a14913b2ed4d92de8c715e479e",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-11-25T18:17:05Z",
+            "updated_at": "2026-11-25T18:24:40Z",
+            "html_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45673552130"
+          }
+        ]
+      },
+      {
+        "source_commit": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+        "runs": [
+          {
+            "id": 45666288974,
+            "event": "pull_request",
+            "path": ".github/workflows/fold7-unreleased-qa.yml",
+            "head_branch": "fix/hero-identity-city-motion-20261125",
+            "head_sha": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-11-25T17:35:00Z",
+            "updated_at": "2026-11-25T17:41:02Z",
+            "html_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45666288974"
+          },
+          {
+            "id": 45666289036,
+            "event": "pull_request",
+            "path": ".github/workflows/fold7-city-apk.yml",
+            "head_branch": "fix/hero-identity-city-motion-20261125",
+            "head_sha": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+            "status": "completed",
+            "conclusion": "failure",
+            "created_at": "2026-11-25T17:35:00Z",
+            "updated_at": "2026-11-25T17:48:15Z",
+            "html_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45666289036"
+          },
+          {
+            "id": 45666275995,
+            "event": "push",
+            "path": ".github/workflows/fold7-unreleased-qa.yml",
+            "head_branch": "fix/hero-identity-city-motion-20261125",
+            "head_sha": "db146476a33d424659cdb3c1d4147ac1e8a54e0e",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-11-25T17:34:56Z",
+            "updated_at": "2026-11-25T17:41:14Z",
+            "html_url": "https://github.com/Ullmann27/Imperathen/actions/runs/45666275995"
+          }
+        ]
+      }
+    ],
+    "legacy_source_presets": [
+      {
+        "source_commit": "49f4cbb518ac0a7cb330a1b069ff057d32607fee",
+        "path": "prototype/export_presets.cfg",
+        "git_blob": "42d64f374862faea36452e6456e58da048dd2de1",
+        "sha256": "fabafda386df2c4ff667c696067d41ef50bb8123d651821fa0e215edbd2d7750",
+        "package_from_source": "at.heinz.imperathen",
+        "binary_manifest_verified": false
+      },
+      {
+        "source_commit": "ebefe0b78bcce696affd935d8dd381c763731e27",
+        "path": "prototype/export_presets.cfg",
+        "git_blob": "42d64f374862faea36452e6456e58da048dd2de1",
+        "sha256": "fabafda386df2c4ff667c696067d41ef50bb8123d651821fa0e215edbd2d7750",
+        "package_from_source": "at.heinz.imperathen",
+        "binary_manifest_verified": false
+      },
+      {
+        "source_commit": "a2d321d87a340a8a38b09eba34f5fc548d69a73c",
+        "path": "prototype/export_presets.cfg",
+        "git_blob": "42d64f374862faea36452e6456e58da048dd2de1",
+        "sha256": "fabafda386df2c4ff667c696067d41ef50bb8123d651821fa0e215edbd2d7750",
+        "package_from_source": "at.heinz.imperathen",
+        "binary_manifest_verified": false
+      },
+      {
+        "source_commit": "02c566815deebabe6b96c2f25ec0c52a94d35415",
+        "path": "prototype/export_presets.cfg",
+        "git_blob": "42d64f374862faea36452e6456e58da048dd2de1",
+        "sha256": "fabafda386df2c4ff667c696067d41ef50bb8123d651821fa0e215edbd2d7750",
+        "package_from_source": "at.heinz.imperathen",
+        "binary_manifest_verified": false
+      }
+    ],
+    "tool_capability": {
+      "github_tool_count": 89,
+      "tools_offering_release_asset_delete": [],
+      "repository_file_delete_only": "mcp__codex_apps__github_delete_file",
+      "get_only_fetch": "mcp__codex_apps__github_fetch",
+      "github_tool_names": [
+        "mcp__codex_apps__github_add_comment_to_issue",
+        "mcp__codex_apps__github_add_issue_assignees",
+        "mcp__codex_apps__github_add_issue_labels",
+        "mcp__codex_apps__github_add_reaction_to_issue_comment",
+        "mcp__codex_apps__github_add_reaction_to_pr",
+        "mcp__codex_apps__github_add_reaction_to_pr_review_comment",
+        "mcp__codex_apps__github_add_review_to_pr",
+        "mcp__codex_apps__github_compare_commits",
+        "mcp__codex_apps__github_convert_pull_request_to_draft",
+        "mcp__codex_apps__github_create_blob",
+        "mcp__codex_apps__github_create_branch",
+        "mcp__codex_apps__github_create_commit",
+        "mcp__codex_apps__github_create_file",
+        "mcp__codex_apps__github_create_issue",
+        "mcp__codex_apps__github_create_pull_request",
+        "mcp__codex_apps__github_create_tree",
+        "mcp__codex_apps__github_delete_file",
+        "mcp__codex_apps__github_dismiss_pull_request_review",
+        "mcp__codex_apps__github_download_user_content",
+        "mcp__codex_apps__github_download_workflow_artifact",
+        "mcp__codex_apps__github_enable_auto_merge",
+        "mcp__codex_apps__github_fetch",
+        "mcp__codex_apps__github_fetch_blob",
+        "mcp__codex_apps__github_fetch_commit",
+        "mcp__codex_apps__github_fetch_commit_workflow_runs",
+        "mcp__codex_apps__github_fetch_file",
+        "mcp__codex_apps__github_fetch_issue",
+        "mcp__codex_apps__github_fetch_issue_comments",
+        "mcp__codex_apps__github_fetch_pr",
+        "mcp__codex_apps__github_fetch_pr_comments",
+        "mcp__codex_apps__github_fetch_pr_file_patch",
+        "mcp__codex_apps__github_fetch_pr_patch",
+        "mcp__codex_apps__github_fetch_workflow_job_logs",
+        "mcp__codex_apps__github_fetch_workflow_job_steps",
+        "mcp__codex_apps__github_fetch_workflow_run_artifacts",
+        "mcp__codex_apps__github_fetch_workflow_run_jobs",
+        "mcp__codex_apps__github_get_commit_combined_status",
+        "mcp__codex_apps__github_get_issue_comment_reactions",
+        "mcp__codex_apps__github_get_pr_diff",
+        "mcp__codex_apps__github_get_pr_info",
+        "mcp__codex_apps__github_get_pr_reactions",
+        "mcp__codex_apps__github_get_pr_review_comment_reactions",
+        "mcp__codex_apps__github_get_profile",
+        "mcp__codex_apps__github_get_repo",
+        "mcp__codex_apps__github_get_repo_collaborator_permission",
+        "mcp__codex_apps__github_get_user_login",
+        "mcp__codex_apps__github_get_users_recent_prs_in_repo",
+        "mcp__codex_apps__github_label_pr",
+        "mcp__codex_apps__github_list_installations",
+        "mcp__codex_apps__github_list_installed_accounts",
+        "mcp__codex_apps__github_list_pr_changed_filenames",
+        "mcp__codex_apps__github_list_pull_request_review_threads",
+        "mcp__codex_apps__github_list_pull_request_reviews",
+        "mcp__codex_apps__github_list_recent_issues",
+        "mcp__codex_apps__github_list_repositories",
+        "mcp__codex_apps__github_list_repositories_by_affiliation",
+        "mcp__codex_apps__github_list_repositories_by_installation",
+        "mcp__codex_apps__github_list_user_org_memberships",
+        "mcp__codex_apps__github_list_user_orgs",
+        "mcp__codex_apps__github_lock_issue_conversation",
+        "mcp__codex_apps__github_mark_pull_request_ready_for_review",
+        "mcp__codex_apps__github_merge_pull_request",
+        "mcp__codex_apps__github_remove_issue_assignees",
+        "mcp__codex_apps__github_remove_issue_label",
+        "mcp__codex_apps__github_remove_pull_request_reviewers",
+        "mcp__codex_apps__github_remove_reaction_from_issue_comment",
+        "mcp__codex_apps__github_remove_reaction_from_pr",
+        "mcp__codex_apps__github_remove_reaction_from_pr_review_comment",
+        "mcp__codex_apps__github_reply_to_review_comment",
+        "mcp__codex_apps__github_request_pull_request_reviewers",
+        "mcp__codex_apps__github_rerun_failed_workflow_run_jobs",
+        "mcp__codex_apps__github_rerun_workflow_job",
+        "mcp__codex_apps__github_resolve_review_thread",
+        "mcp__codex_apps__github_search",
+        "mcp__codex_apps__github_search_branches",
+        "mcp__codex_apps__github_search_commits",
+        "mcp__codex_apps__github_search_installed_repositories_streaming",
+        "mcp__codex_apps__github_search_installed_repositories_v2",
+        "mcp__codex_apps__github_search_issues",
+        "mcp__codex_apps__github_search_prs",
+        "mcp__codex_apps__github_search_repositories",
+        "mcp__codex_apps__github_unlock_issue_conversation",
+        "mcp__codex_apps__github_unresolve_review_thread",
+        "mcp__codex_apps__github_update_file",
+        "mcp__codex_apps__github_update_issue",
+        "mcp__codex_apps__github_update_issue_comment",
+        "mcp__codex_apps__github_update_pull_request",
+        "mcp__codex_apps__github_update_ref",
+        "mcp__codex_apps__github_update_review_comment"
+      ],
+      "official_documentation": "https://docs.github.com/en/rest/releases/assets?apiVersion=2026-03-10",
+      "official_endpoint": "DELETE /repos/Ullmann27/Imperathen/releases/assets/{asset_id}",
+      "official_fine_grained_permission": "Contents: write",
+      "endpoint_access_tested": false,
+      "permissions_changed": false
+    }
+  },
+  "conditional_current_13_to_5_plan": {
+    "status": "blocked; no deletion or legacy adoption executed",
+    "candidate_count": 8,
+    "candidate_metadata_bytes": 764353969,
+    "candidates": [
+      {
+        "rank_by_release_publication": 6,
+        "release_id": 455596672,
+        "tag": "childhood-2026-11-23-3325a0b3",
+        "asset_id": 783416259,
+        "name": "IMPERATHEN-3325a0b3-arm64.apk",
+        "bytes": 150596125,
+        "metadata_sha256": "bc6c054c6df9dde2095b199c3e3b5b6b05e29249afc7821e652fdf2d03ad2e87",
+        "published_at": "2026-11-23T15:15:45Z",
+        "asset_updated_at": "2026-11-23T15:15:44Z",
+        "source_commit": "3325a0b3812d6bffbb1b31fd9405a719b50da7ff",
+        "url": "https://github.com/Ullmann27/Imperathen/releases/download/childhood-2026-11-23-3325a0b3/IMPERATHEN-3325a0b3-arm64.apk",
+        "delete_endpoint": "https://api.github.com/repos/Ullmann27/Imperathen/releases/assets/783416259",
+        "delete_authorized_now": false,
+        "executed": false,
+        "status": "conditional_metadata_only_plan; blocked pending success/readback/adoption/capability/global reconciliation",
+        "retain_release_tag_sources_and_all_non_apk_assets": true
+      },
+      {
+        "rank_by_release_publication": 7,
+        "release_id": 455442520,
+        "tag": "village-2026-11-23-e1b1c1fb",
+        "asset_id": 782993661,
+        "name": "IMPERATHEN-e1b1c1fb-arm64.apk",
+        "bytes": 150393060,
+        "metadata_sha256": "9b9d6655cca0ee4d04b67cd318dbb74c11cec9523cf9d4e94306975c690d2015",
+        "published_at": "2026-11-23T13:09:02Z",
+        "asset_updated_at": "2026-11-23T13:09:00Z",
+        "source_commit": "e1b1c1fb16d63056e4eb80891d84ed75c79b4ed6",
+        "url": "https://github.com/Ullmann27/Imperathen/releases/download/village-2026-11-23-e1b1c1fb/IMPERATHEN-e1b1c1fb-arm64.apk",
+        "delete_endpoint": "https://api.github.com/repos/Ullmann27/Imperathen/releases/assets/782993661",
+        "delete_authorized_now": false,
+        "executed": false,
+        "status": "conditional_metadata_only_plan; blocked pending success/readback/adoption/capability/global reconciliation",
+        "retain_release_tag_sources_and_all_non_apk_assets": true
+      },
+      {
+        "rank_by_release_publication": 8,
+        "release_id": 454684839,
+        "tag": "hero-2026-11-22-d54478ec",
+        "asset_id": 780174386,
+        "name": "IMPERATHEN-d54478ec-arm64.apk",
+        "bytes": 107809778,
+        "metadata_sha256": "89b7bb22914c033f8dc5c41d7a40fc6db26e7da25220c00bfb339a1fa887f76f",
+        "published_at": "2026-11-22T19:19:32Z",
+        "asset_updated_at": "2026-11-22T19:19:31Z",
+        "source_commit": "d54478ec21db4c849dfa29bf7e39eab04b88c9d5",
+        "url": "https://github.com/Ullmann27/Imperathen/releases/download/hero-2026-11-22-d54478ec/IMPERATHEN-d54478ec-arm64.apk",
+        "delete_endpoint": "https://api.github.com/repos/Ullmann27/Imperathen/releases/assets/780174386",
+        "delete_authorized_now": false,
+        "executed": false,
+        "status": "conditional_metadata_only_plan; blocked pending success/readback/adoption/capability/global reconciliation",
+        "retain_release_tag_sources_and_all_non_apk_assets": true
+      },
+      {
+        "rank_by_release_publication": 9,
+        "release_id": 454604796,
+        "tag": "graphics-2026-11-22-49f4cbb5",
+        "asset_id": 779797799,
+        "name": "IMPERATHEN-49f4cbb5-arm64-vulkan.apk",
+        "bytes": 82428719,
+        "metadata_sha256": "0a956bd6d7fa0e776ba4b339130f6609d752691c474a4ff0480a7c575e7870de",
+        "published_at": "2026-11-22T17:07:32Z",
+        "asset_updated_at": "2026-11-22T17:07:12Z",
+        "source_commit": "49f4cbb518ac0a7cb330a1b069ff057d32607fee",
+        "url": "https://github.com/Ullmann27/Imperathen/releases/download/graphics-2026-11-22-49f4cbb5/IMPERATHEN-49f4cbb5-arm64-vulkan.apk",
+        "delete_endpoint": "https://api.github.com/repos/Ullmann27/Imperathen/releases/assets/779797799",
+        "delete_authorized_now": false,
+        "executed": false,
+        "status": "conditional_metadata_only_plan; blocked pending success/readback/adoption/capability/global reconciliation",
+        "retain_release_tag_sources_and_all_non_apk_assets": true
+      },
+      {
+        "rank_by_release_publication": 10,
+        "release_id": 454604796,
+        "tag": "graphics-2026-11-22-49f4cbb5",
+        "asset_id": 779797798,
+        "name": "IMPERATHEN-49f4cbb5-arm64.apk",
+        "bytes": 82424623,
+        "metadata_sha256": "d226709ad0c639e2aad87c9e99d61d75d4262e8c48c4c37ea08e622eddfbae72",
+        "published_at": "2026-11-22T17:07:32Z",
+        "asset_updated_at": "2026-11-22T17:07:12Z",
+        "source_commit": "49f4cbb518ac0a7cb330a1b069ff057d32607fee",
+        "url": "https://github.com/Ullmann27/Imperathen/releases/download/graphics-2026-11-22-49f4cbb5/IMPERATHEN-49f4cbb5-arm64.apk",
+        "delete_endpoint": "https://api.github.com/repos/Ullmann27/Imperathen/releases/assets/779797798",
+        "delete_authorized_now": false,
+        "executed": false,
+        "status": "conditional_metadata_only_plan; blocked pending success/readback/adoption/capability/global reconciliation",
+        "retain_release_tag_sources_and_all_non_apk_assets": true
+      },
+      {
+        "rank_by_release_publication": 11,
+        "release_id": 454571465,
+        "tag": "prototype-2026-11-22-ebefe0b7",
+        "asset_id": 779637169,
+        "name": "IMPERATHEN-ebefe0b7-arm64.apk",
+        "bytes": 67301191,
+        "metadata_sha256": "5130f32350acc0e1bafb5aae36c8c0825f30c727bc2c9d49f8b085457b3d9e1c",
+        "published_at": "2026-11-22T16:17:51Z",
+        "asset_updated_at": "2026-11-22T16:14:05Z",
+        "source_commit": "ebefe0b78bcce696affd935d8dd381c763731e27",
+        "url": "https://github.com/Ullmann27/Imperathen/releases/download/prototype-2026-11-22-ebefe0b7/IMPERATHEN-ebefe0b7-arm64.apk",
+        "delete_endpoint": "https://api.github.com/repos/Ullmann27/Imperathen/releases/assets/779637169",
+        "delete_authorized_now": false,
+        "executed": false,
+        "status": "conditional_metadata_only_plan; blocked pending success/readback/adoption/capability/global reconciliation",
+        "retain_release_tag_sources_and_all_non_apk_assets": true
+      },
+      {
+        "rank_by_release_publication": 12,
+        "release_id": 454560385,
+        "tag": "prototype-2026-11-22-a2d321d8",
+        "asset_id": 779580328,
+        "name": "IMPERATHEN-a2d321d8-arm64.apk",
+        "bytes": 64802890,
+        "metadata_sha256": "f88f0b8a5359744bfbe1284679bc9d19878edda324c0dce6eacf1cb30911ebf3",
+        "published_at": "2026-11-22T16:00:22Z",
+        "asset_updated_at": "2026-11-22T15:56:15Z",
+        "source_commit": "a2d321d87a340a8a38b09eba34f5fc548d69a73c",
+        "url": "https://github.com/Ullmann27/Imperathen/releases/download/prototype-2026-11-22-a2d321d8/IMPERATHEN-a2d321d8-arm64.apk",
+        "delete_endpoint": "https://api.github.com/repos/Ullmann27/Imperathen/releases/assets/779580328",
+        "delete_authorized_now": false,
+        "executed": false,
+        "status": "conditional_metadata_only_plan; blocked pending success/readback/adoption/capability/global reconciliation",
+        "retain_release_tag_sources_and_all_non_apk_assets": true
+      },
+      {
+        "rank_by_release_publication": 13,
+        "release_id": 454547086,
+        "tag": "prototype-2026-11-22-02c56681",
+        "asset_id": 779523515,
+        "name": "IMPERATHEN-02c56681-arm64.apk",
+        "bytes": 58597583,
+        "metadata_sha256": "dede9302c2f96b3b4908aba04c7d50675215c1fa5bdca2812618695501295cc2",
+        "published_at": "2026-11-22T15:41:49Z",
+        "asset_updated_at": "2026-11-22T15:36:18Z",
+        "source_commit": "02c566815deebabe6b96c2f25ec0c52a94d35415",
+        "url": "https://github.com/Ullmann27/Imperathen/releases/download/prototype-2026-11-22-02c56681/IMPERATHEN-02c56681-arm64.apk",
+        "delete_endpoint": "https://api.github.com/repos/Ullmann27/Imperathen/releases/assets/779523515",
+        "delete_authorized_now": false,
+        "executed": false,
+        "status": "conditional_metadata_only_plan; blocked pending success/readback/adoption/capability/global reconciliation",
+        "retain_release_tag_sources_and_all_non_apk_assets": true
+      }
+    ]
+  },
+  "after_one_new_distinct_verified_apk": {
+    "new_apk_created_by_this_audit": false,
+    "hypothetical_pre_rotation_apk_count": 14,
+    "retained_historical_asset_ids": [
+      792645458,
+      792501047,
+      786708256,
+      786670425
+    ],
+    "additional_conditional_victim_asset_id": 786186723,
+    "additional_conditional_victim_bytes": 183851518,
+    "all_nine_conditional_victim_ids": [
+      786186723,
+      783416259,
+      782993661,
+      780174386,
+      779797799,
+      779797798,
+      779637169,
+      779580328,
+      779523515
+    ],
+    "all_nine_metadata_bytes": 948205487,
+    "condition": "Only after the new exact APK has completed all required QA validation, durable PUT, full GET size+SHA readback and explicit managed adoption; all retained historical entries must also satisfy the agreed adoption policy. A different-package/different-certificate QA app is never declared a production update. If no new distinct APK or if another provider already hosts additional distinct versions, recompute the global set."
+  },
+  "migration_preconditions": [
+    "Take fresh inventories of GitHub APK assets, the fixed owned GitLab QA package cohort, ChatGPT Library APKs and local managed store; reconcile copies by actual APK SHA-256 and preserve provider IDs.",
+    "Fully read back and independently validate the new APK before it becomes eligible. A failed build/upload/GET, checksum mismatch, parser failure, 401/403 or inaccessible store never causes eviction.",
+    "For each retained or explicitly adopted historical APK, perform full HTTPS GET to EOF, hash+size comparison, real apksigner verify --print-certs, manifest/package read, full build/validator/source binding review, and record limitations honestly. This audit did none of these APK-byte steps.",
+    "Resolve package/signature cohorts and intended rollback coverage explicitly. Unknown certificates are not treated as compatible; an isolated QA package does not prove the original app has a valid replacement.",
+    "Keep at most five distinct managed APK versions across providers; exact duplicate copies need a cross-provider mapping and cannot be reported as independent five-version allowances. No unowned project, asset archive, signer, original source, release tag or non-APK asset enters this plan.",
+    "Legacy releases are inventory_only_not_auto_adopt in the existing GitHub backend; the current metadata snapshot is not an execution permit or a forged managed-success record.",
+    "Obtain an already-authorized, supported exact Release Asset DELETE transport; current GitHub tools do not offer it. Do not substitute repository file deletion and do not alter permissions.",
+    "Acquire the global retention lock, refresh expected asset ID/release/name/hash/bytes/timestamps, persist the exact plan atomically, and delete only the oldest eligible excess APK asset IDs after the new item is durably verified.",
+    "After each actual deletion require successful API status and GET404 for the exact asset, then recount all provider stores before claiming global five. Leave small provenance reports, source releases and every non-APK asset intact."
+  ],
+  "evidence_limitations": [
+    "Provider digest and historical report assertions are not fresh APK-byte or cryptographic verification.",
+    "All actual signer certificate SHA-256 values remain unknown from the reviewed release evidence; no signer cohort equality is inferred.",
+    "QA workflow source records package intent and ephemeral signing, not the actual release APK manifest/certificate.",
+    "Both newest source revisions have a successful isolated QA workflow and a failed fold7-city-apk pull-request workflow; current dual-platform product acceptance is not proved.",
+    "The global bound remains unverified because other providers were outside this read-only inventory and no deletions occurred."
+  ]
+}

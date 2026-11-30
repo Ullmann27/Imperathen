@@ -1,0 +1,1786 @@
+{
+  "device_acceptance": false,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": [],
+  "fixtures": {
+    "res://tests/motion_quality_measurement.gd": "01a0cf8ccefbd27e70eefa6e67613cf193c7b21055af7d8c082325d4e2d53810",
+    "res://tests/motion_skin_measurement.gd": "2358f8ce00d164be90bd6e363dbe84ac064f130baf9ca1248ce13d294477ac12"
+  },
+  "passed": true,
+  "release_approved": false,
+  "sample_hz": 60,
+  "subjects": [
+    {
+      "clips": [
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.766665875911713,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1156.89494655862,
+            "max_linear_speed_m_s": 4.63191599561486,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000223517417907715
+          },
+          "name": "run",
+          "sample_count": 47,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.00261883554048836,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Toe_R",
+              "frame": 17,
+              "phase": 0.369565217391304
+            },
+            "linear": {
+              "bone": "Toe_L",
+              "frame": 16,
+              "phase": 0.347826086956522
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.282608695652174,
+              "position": "(0.041715, -0.002619, -0.192037)",
+              "surface": 0,
+              "vertex": 21213
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.819999992847443,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1428.88100100461,
+            "max_linear_speed_m_s": 9.07730319073116,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000163912773132324
+          },
+          "name": "hook_left",
+          "sample_count": 51,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000206275726668537,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "UpperArmTwist_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "linear": {
+              "bone": "FingerCurl_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.5,
+              "position": "(-0.274915, -0.000206, 0.117325)",
+              "surface": 0,
+              "vertex": 16981
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.04999995231628,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1183.56043652695,
+            "max_linear_speed_m_s": 8.34985025893394,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000208616256713867
+          },
+          "name": "front_kick",
+          "sample_count": 64,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000403088459279388,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Foot_R",
+              "frame": 21,
+              "phase": 0.333333333333333
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 22,
+              "phase": 0.349206349206349
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.206349206349206,
+              "position": "(-0.073565, -0.000403, 0.206144)",
+              "surface": 0,
+              "vertex": 20179
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 675.805446967711,
+            "max_linear_speed_m_s": 5.14883726864706,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.00000019371509552002
+          },
+          "name": "side_kick",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000910727947484702,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Shin_R",
+              "frame": 20,
+              "phase": 0.273972602739726
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 14,
+              "phase": 0.191780821917808
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.356164383561644,
+              "position": "(-0.068353, -0.000911, 0.090712)",
+              "surface": 0,
+              "vertex": 20179
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 5519,
+            "R": 3476
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 116.905137528141,
+            "max_linear_speed_m_s": 2.40349094146029,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000134110450744629
+          },
+          "name": "death",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.00578686688095331,
+            "max_support_slip_m": 0.0106711201369762,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Thigh_L",
+              "frame": 33,
+              "phase": 0.452054794520548
+            },
+            "linear": {
+              "bone": "Brow_L",
+              "frame": 39,
+              "phase": 0.534246575342466
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.493150684931507,
+              "position": "(0.030192, -0.005787, -0.037153)",
+              "surface": 0,
+              "vertex": 31670
+            }
+          }
+        }
+      ],
+      "path": "res://assets/characters/hero_meshy_italia_0.glb",
+      "sha256": "40f987d6e7e2e1d8d64e67fd745c406e5fc920688e63a31816d9272566aaab6b"
+    },
+    {
+      "clips": [
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.766665875911713,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1156.89494655862,
+            "max_linear_speed_m_s": 4.62213531035406,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000223517417907715
+          },
+          "name": "run",
+          "sample_count": 47,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.00324170710518956,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Toe_R",
+              "frame": 17,
+              "phase": 0.369565217391304
+            },
+            "linear": {
+              "bone": "Toe_L",
+              "frame": 16,
+              "phase": 0.347826086956522
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.282608695652174,
+              "position": "(0.044247, -0.003242, -0.195274)",
+              "surface": 0,
+              "vertex": 1129
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.819999992847443,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1428.88100100461,
+            "max_linear_speed_m_s": 9.07710693153323,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000208616256713867
+          },
+          "name": "hook_left",
+          "sample_count": 51,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000207446282729506,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "UpperArmTwist_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "linear": {
+              "bone": "FingerCurl_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.5,
+              "position": "(-0.2759, -0.000207, 0.119293)",
+              "surface": 0,
+              "vertex": 14601
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.04999995231628,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1183.56043652695,
+            "max_linear_speed_m_s": 8.32737781671696,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000208616256713867
+          },
+          "name": "front_kick",
+          "sample_count": 64,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000411219574743882,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Foot_R",
+              "frame": 21,
+              "phase": 0.333333333333333
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 22,
+              "phase": 0.349206349206349
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.206349206349206,
+              "position": "(-0.09955, -0.000411, 0.206475)",
+              "surface": 0,
+              "vertex": 19190
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 675.805446967711,
+            "max_linear_speed_m_s": 5.15204351412084,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.00000019371509552002
+          },
+          "name": "side_kick",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000841509841848165,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Shin_R",
+              "frame": 20,
+              "phase": 0.273972602739726
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 14,
+              "phase": 0.191780821917808
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.356164383561644,
+              "position": "(-0.092872, -0.000842, 0.091121)",
+              "surface": 0,
+              "vertex": 19190
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 3793,
+            "R": 2373
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 116.905137528141,
+            "max_linear_speed_m_s": 2.40105634327506,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000134110450744629
+          },
+          "name": "death",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.00520706549286842,
+            "max_support_slip_m": 0.0112383486703038,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Thigh_L",
+              "frame": 33,
+              "phase": 0.452054794520548
+            },
+            "linear": {
+              "bone": "Brow_L",
+              "frame": 39,
+              "phase": 0.534246575342466
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.493150684931507,
+              "position": "(0.032434, -0.005207, -0.033192)",
+              "surface": 0,
+              "vertex": 19381
+            }
+          }
+        }
+      ],
+      "path": "res://assets/characters/hero_meshy_italia_1.glb",
+      "sha256": "5ab41c1b069dc885b76803bca2f2dd1e94647baf1fdf3ef81d2c4915c9d9ea77"
+    },
+    {
+      "clips": [
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.766665875911713,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1156.89248768798,
+            "max_linear_speed_m_s": 4.62798879053162,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000223517417907715
+          },
+          "name": "run",
+          "sample_count": 47,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.00316571770235896,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Toe_R",
+              "frame": 17,
+              "phase": 0.369565217391304
+            },
+            "linear": {
+              "bone": "Toe_L",
+              "frame": 16,
+              "phase": 0.347826086956522
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.282608695652174,
+              "position": "(-0.038418, -0.003166, -0.208549)",
+              "surface": 0,
+              "vertex": 320
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.819999992847443,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1428.88100100461,
+            "max_linear_speed_m_s": 9.07392226260396,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000163912773132324
+          },
+          "name": "hook_left",
+          "sample_count": 51,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000431906461017206,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "UpperArmTwist_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "linear": {
+              "bone": "FingerCurl_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.26,
+              "position": "(0.165316, -0.000432, 0.10374)",
+              "surface": 0,
+              "vertex": 7682
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.04999995231628,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1183.56289539516,
+            "max_linear_speed_m_s": 8.39802184095936,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000208616256713867
+          },
+          "name": "front_kick",
+          "sample_count": 64,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000448346836492419,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Toe_R",
+              "frame": 21,
+              "phase": 0.333333333333333
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 22,
+              "phase": 0.349206349206349
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.142857142857143,
+              "position": "(-0.219772, -0.000448, 0.211888)",
+              "surface": 0,
+              "vertex": 320
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 675.805446967711,
+            "max_linear_speed_m_s": 5.14032444669507,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.00000019371509552002
+          },
+          "name": "side_kick",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000845977512653917,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Shin_R",
+              "frame": 20,
+              "phase": 0.273972602739726
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 14,
+              "phase": 0.191780821917808
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.356164383561644,
+              "position": "(-0.099004, -0.000846, 0.098052)",
+              "surface": 0,
+              "vertex": 7669
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 2119,
+            "R": 1119
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 116.905137528141,
+            "max_linear_speed_m_s": 2.39815920996033,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000134110450744629
+          },
+          "name": "death",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.0064884414896369,
+            "max_support_slip_m": 0.0110856015235186,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Thigh_L",
+              "frame": 33,
+              "phase": 0.452054794520548
+            },
+            "linear": {
+              "bone": "Brow_L",
+              "frame": 39,
+              "phase": 0.534246575342466
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.493150684931507,
+              "position": "(0.020005, -0.006488, -0.049073)",
+              "surface": 0,
+              "vertex": 8005
+            }
+          }
+        }
+      ],
+      "path": "res://assets/characters/hero_meshy_italia_2.glb",
+      "sha256": "29b6651b9deaf2e69b688121539cf4308c54de0c31a468e0c0e6f4d18dbf7103"
+    },
+    {
+      "clips": [
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.766665875911713,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1156.89248768798,
+            "max_linear_speed_m_s": 4.53908732807314,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000223517417907715
+          },
+          "name": "run",
+          "sample_count": 47,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.00117016851436347,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Toe_R",
+              "frame": 17,
+              "phase": 0.369565217391304
+            },
+            "linear": {
+              "bone": "Toe_L",
+              "frame": 16,
+              "phase": 0.347826086956522
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.673913043478261,
+              "position": "(0.054857, -0.00117, 0.067315)",
+              "surface": 0,
+              "vertex": 3329
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.819999992847443,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1428.88100100461,
+            "max_linear_speed_m_s": 9.07905952883109,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000208616256713867
+          },
+          "name": "hook_left",
+          "sample_count": 51,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000530000892467797,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "UpperArmTwist_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "linear": {
+              "bone": "FingerCurl_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.3,
+              "position": "(-0.345534, -0.00053, 0.101126)",
+              "surface": 0,
+              "vertex": 222
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.04999995231628,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1183.56289539516,
+            "max_linear_speed_m_s": 8.36442895966162,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000208616256713867
+          },
+          "name": "front_kick",
+          "sample_count": 64,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000533886253833771,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Toe_R",
+              "frame": 21,
+              "phase": 0.333333333333333
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 22,
+              "phase": 0.349206349206349
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.698412698412698,
+              "position": "(-0.089643, -0.000534, 0.113318)",
+              "surface": 0,
+              "vertex": 2827
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 675.805446967711,
+            "max_linear_speed_m_s": 5.1791307134775,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.00000019371509552002
+          },
+          "name": "side_kick",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000946935266256332,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Shin_R",
+              "frame": 20,
+              "phase": 0.273972602739726
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 14,
+              "phase": 0.191780821917808
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.410958904109589,
+              "position": "(-0.075844, -0.000947, 0.07293)",
+              "surface": 0,
+              "vertex": 2827
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 539,
+            "R": 85
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 116.905137528141,
+            "max_linear_speed_m_s": 2.40546527073422,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000134110450744629
+          },
+          "name": "death",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.0,
+            "max_support_slip_m": 0.00899429898709059,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Thigh_L",
+              "frame": 33,
+              "phase": 0.452054794520548
+            },
+            "linear": {
+              "bone": "Brow_L",
+              "frame": 44,
+              "phase": 0.602739726027397
+            }
+          }
+        }
+      ],
+      "path": "res://assets/characters/hero_meshy_italia_3.glb",
+      "sha256": "6ab2a1f145d3b41e8458ade621a128029bb86ddaeecce1a161e2cf3b0f327971"
+    },
+    {
+      "clips": [
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.766665875911713,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1156.89494655862,
+            "max_linear_speed_m_s": 4.63191599561486,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000178813934326172
+          },
+          "name": "run",
+          "sample_count": 47,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.00261883554048836,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Toe_R",
+              "frame": 17,
+              "phase": 0.369565217391304
+            },
+            "linear": {
+              "bone": "Toe_L",
+              "frame": 16,
+              "phase": 0.347826086956522
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.282608695652174,
+              "position": "(0.041715, -0.002619, -0.192037)",
+              "surface": 0,
+              "vertex": 8677
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.819999992847443,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1428.88100100461,
+            "max_linear_speed_m_s": 9.07730319073116,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000163912773132324
+          },
+          "name": "hook_left",
+          "sample_count": 51,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000206275726668537,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "UpperArmTwist_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "linear": {
+              "bone": "FingerCurl_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.5,
+              "position": "(-0.274915, -0.000206, 0.117325)",
+              "surface": 0,
+              "vertex": 4638
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.04999995231628,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1183.56043652695,
+            "max_linear_speed_m_s": 8.34985025893394,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000208616256713867
+          },
+          "name": "front_kick",
+          "sample_count": 64,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000403088459279388,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Foot_R",
+              "frame": 21,
+              "phase": 0.333333333333333
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 22,
+              "phase": 0.349206349206349
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.206349206349206,
+              "position": "(-0.073565, -0.000403, 0.206144)",
+              "surface": 0,
+              "vertex": 7281
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 675.805446967711,
+            "max_linear_speed_m_s": 5.14883726864706,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.00000019371509552002
+          },
+          "name": "side_kick",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000910727947484702,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Shin_R",
+              "frame": 20,
+              "phase": 0.273972602739726
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 14,
+              "phase": 0.191780821917808
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.356164383561644,
+              "position": "(-0.068353, -0.000911, 0.090712)",
+              "surface": 0,
+              "vertex": 7281
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 5519,
+            "R": 3476
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 116.905137528141,
+            "max_linear_speed_m_s": 2.40349094146029,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000134110450744629
+          },
+          "name": "death",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.00578686688095331,
+            "max_support_slip_m": 0.0106711201369762,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Thigh_L",
+              "frame": 33,
+              "phase": 0.452054794520548
+            },
+            "linear": {
+              "bone": "Brow_L",
+              "frame": 39,
+              "phase": 0.534246575342466
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.493150684931507,
+              "position": "(0.030192, -0.005787, -0.037153)",
+              "surface": 0,
+              "vertex": 12129
+            }
+          }
+        }
+      ],
+      "path": "res://assets/characters/hero_meshy_italia_civil_0.glb",
+      "sha256": "51f5896532294a576dcc2c8445eebea0015d29be15b15e0c8c896ca96200346b"
+    },
+    {
+      "clips": [
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.766665875911713,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1156.89494655862,
+            "max_linear_speed_m_s": 4.62213531035406,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000178813934326172
+          },
+          "name": "run",
+          "sample_count": 47,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.00324170710518956,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Toe_R",
+              "frame": 17,
+              "phase": 0.369565217391304
+            },
+            "linear": {
+              "bone": "Toe_L",
+              "frame": 16,
+              "phase": 0.347826086956522
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.282608695652174,
+              "position": "(0.044247, -0.003242, -0.195274)",
+              "surface": 0,
+              "vertex": 82
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.819999992847443,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1428.88100100461,
+            "max_linear_speed_m_s": 9.07710693153323,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000208616256713867
+          },
+          "name": "hook_left",
+          "sample_count": 51,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000207446282729506,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "UpperArmTwist_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "linear": {
+              "bone": "FingerCurl_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.5,
+              "position": "(-0.2759, -0.000207, 0.119293)",
+              "surface": 0,
+              "vertex": 4791
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.04999995231628,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1183.56043652695,
+            "max_linear_speed_m_s": 8.32737781671696,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000208616256713867
+          },
+          "name": "front_kick",
+          "sample_count": 64,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000411219574743882,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Foot_R",
+              "frame": 21,
+              "phase": 0.333333333333333
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 22,
+              "phase": 0.349206349206349
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.206349206349206,
+              "position": "(-0.09955, -0.000411, 0.206475)",
+              "surface": 0,
+              "vertex": 7753
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 675.805446967711,
+            "max_linear_speed_m_s": 5.15204351412084,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.00000019371509552002
+          },
+          "name": "side_kick",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000841509841848165,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Shin_R",
+              "frame": 20,
+              "phase": 0.273972602739726
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 14,
+              "phase": 0.191780821917808
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.356164383561644,
+              "position": "(-0.092872, -0.000842, 0.091121)",
+              "surface": 0,
+              "vertex": 7753
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 3793,
+            "R": 2373
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 116.905137528141,
+            "max_linear_speed_m_s": 2.40105634327506,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000134110450744629
+          },
+          "name": "death",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.00520706549286842,
+            "max_support_slip_m": 0.0112383486703038,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Thigh_L",
+              "frame": 33,
+              "phase": 0.452054794520548
+            },
+            "linear": {
+              "bone": "Brow_L",
+              "frame": 39,
+              "phase": 0.534246575342466
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.493150684931507,
+              "position": "(0.032434, -0.005207, -0.033192)",
+              "surface": 0,
+              "vertex": 7864
+            }
+          }
+        }
+      ],
+      "path": "res://assets/characters/hero_meshy_italia_civil_1.glb",
+      "sha256": "e02d00c592f4ecefa6c1a33a15a3d692b8436991cd3b1449381ec3f3e3185958"
+    },
+    {
+      "clips": [
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.766665875911713,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1156.89248768798,
+            "max_linear_speed_m_s": 4.62798879053162,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000178813934326172
+          },
+          "name": "run",
+          "sample_count": 47,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.00316571770235896,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Toe_R",
+              "frame": 17,
+              "phase": 0.369565217391304
+            },
+            "linear": {
+              "bone": "Toe_L",
+              "frame": 16,
+              "phase": 0.347826086956522
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.282608695652174,
+              "position": "(-0.038418, -0.003166, -0.208549)",
+              "surface": 0,
+              "vertex": 1
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.819999992847443,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1428.88100100461,
+            "max_linear_speed_m_s": 9.07392226260396,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000163912773132324
+          },
+          "name": "hook_left",
+          "sample_count": 51,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000431906461017206,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "UpperArmTwist_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "linear": {
+              "bone": "FingerCurl_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.26,
+              "position": "(0.165316, -0.000432, 0.10374)",
+              "surface": 0,
+              "vertex": 1013
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.04999995231628,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1183.56289539516,
+            "max_linear_speed_m_s": 8.39802184095936,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000208616256713867
+          },
+          "name": "front_kick",
+          "sample_count": 64,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000448346836492419,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Toe_R",
+              "frame": 21,
+              "phase": 0.333333333333333
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 22,
+              "phase": 0.349206349206349
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.142857142857143,
+              "position": "(-0.219772, -0.000448, 0.211888)",
+              "surface": 0,
+              "vertex": 1
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 675.805446967711,
+            "max_linear_speed_m_s": 5.14032444669507,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.00000019371509552002
+          },
+          "name": "side_kick",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000845977512653917,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Shin_R",
+              "frame": 20,
+              "phase": 0.273972602739726
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 14,
+              "phase": 0.191780821917808
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.356164383561644,
+              "position": "(-0.099004, -0.000846, 0.098052)",
+              "surface": 0,
+              "vertex": 1001
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 2119,
+            "R": 1119
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 116.905137528141,
+            "max_linear_speed_m_s": 2.39815920996033,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000134110450744629
+          },
+          "name": "death",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.0064884414896369,
+            "max_support_slip_m": 0.0110856015235186,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Thigh_L",
+              "frame": 33,
+              "phase": 0.452054794520548
+            },
+            "linear": {
+              "bone": "Brow_L",
+              "frame": 39,
+              "phase": 0.534246575342466
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.493150684931507,
+              "position": "(0.020005, -0.006488, -0.049073)",
+              "surface": 0,
+              "vertex": 1180
+            }
+          }
+        }
+      ],
+      "path": "res://assets/characters/hero_meshy_italia_civil_2.glb",
+      "sha256": "6a04c4fe4496eae33c6a231573c348d5486b54dad72efb27cb8ec6fd561c4f38"
+    },
+    {
+      "clips": [
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.766665875911713,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1156.89248768798,
+            "max_linear_speed_m_s": 4.53908732807314,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000178813934326172
+          },
+          "name": "run",
+          "sample_count": 47,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.00117016851436347,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Toe_R",
+              "frame": 17,
+              "phase": 0.369565217391304
+            },
+            "linear": {
+              "bone": "Toe_L",
+              "frame": 16,
+              "phase": 0.347826086956522
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.673913043478261,
+              "position": "(0.054857, -0.00117, 0.067315)",
+              "surface": 0,
+              "vertex": 944
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 0.819999992847443,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1428.88100100461,
+            "max_linear_speed_m_s": 9.07905952883109,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000208616256713867
+          },
+          "name": "hook_left",
+          "sample_count": 51,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000530000892467797,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "UpperArmTwist_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "linear": {
+              "bone": "FingerCurl_L",
+              "frame": 20,
+              "phase": 0.4
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.3,
+              "position": "(-0.345534, -0.00053, 0.101126)",
+              "surface": 0,
+              "vertex": 54
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.04999995231628,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 1183.56289539516,
+            "max_linear_speed_m_s": 8.36442895966162,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000208616256713867
+          },
+          "name": "front_kick",
+          "sample_count": 64,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000533886253833771,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Toe_R",
+              "frame": 21,
+              "phase": 0.333333333333333
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 22,
+              "phase": 0.349206349206349
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.698412698412698,
+              "position": "(-0.089643, -0.000534, 0.113318)",
+              "surface": 0,
+              "vertex": 664
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 0,
+            "R": 0
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 675.805446967711,
+            "max_linear_speed_m_s": 5.1791307134775,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.00000019371509552002
+          },
+          "name": "side_kick",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.000946935266256332,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Shin_R",
+              "frame": 20,
+              "phase": 0.273972602739726
+            },
+            "linear": {
+              "bone": "Toe_R",
+              "frame": 14,
+              "phase": 0.191780821917808
+            },
+            "sole": {
+              "mesh": "MeshyYouthBody",
+              "phase": 0.410958904109589,
+              "position": "(-0.075844, -0.000947, 0.07293)",
+              "surface": 0,
+              "vertex": 664
+            }
+          }
+        },
+        {
+          "contact_samples": {
+            "L": 539,
+            "R": 85
+          },
+          "duration_s": 1.20000004768372,
+          "errors": [],
+          "finite": true,
+          "metrics": {
+            "frozen_required_clips": 0,
+            "max_angular_speed_deg_s": 116.905137528141,
+            "max_linear_speed_m_s": 2.40546527073422,
+            "max_loop_seam_deg": 0.0,
+            "max_loop_seam_m": 0.0,
+            "max_segment_error_m": 0.000000134110450744629
+          },
+          "name": "death",
+          "sample_count": 74,
+          "sample_hz": 60,
+          "surface_metrics": {
+            "max_sole_penetration_m": 0.0,
+            "max_support_slip_m": 0.00899429898709059,
+            "skin_edge_violations": 0
+          },
+          "worst": {
+            "angular": {
+              "bone": "Thigh_L",
+              "frame": 33,
+              "phase": 0.452054794520548
+            },
+            "linear": {
+              "bone": "Brow_L",
+              "frame": 44,
+              "phase": 0.602739726027397
+            }
+          }
+        }
+      ],
+      "path": "res://assets/characters/hero_meshy_italia_civil_3.glb",
+      "sha256": "352edb69a01b56dd922f88f3d8e8f1e246df76ad48afcc8e76ee98fe3128e9fc"
+    }
+  ]
+}

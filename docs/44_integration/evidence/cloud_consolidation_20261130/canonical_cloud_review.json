@@ -1,0 +1,80 @@
+{
+  "schema": "imperathen.canonical-cloud-readonly-review/v1",
+  "review_date": "2026-11-30",
+  "repository": "Ullmann27/Imperathen",
+  "scope": "Read-only inspection of the exact listed working-tree bytes before a real supplemental GitLab QA candidate build. This is not an executed cloud build, APK validation, permission attestation, release approval, or device test.",
+  "reviewed_sources_sha256": {
+    "tools/ci/canonical_source.py": "72c92c52138d9fc781fbafaf7d555cf2034208c574ef1de7483f78f77243c402",
+    "tools/ci/cloud_workflow.py": "ba301b81cc720f0eae85e3b87d403a71391c389ebec56c6276e81c7d82c65fc4",
+    "tools/ci/gitlab_candidate_package.py": "7133c0f2f0fa055cc4a471ebd4ebc06eeec1fd39f161e43aac63643dd324228e",
+    "tools/ci/apk_registry_retention.py": "0923c92fbde9a604e9e2474e61884ab9345d17a207b9a0778177b5d16b72ff50",
+    "tools/ci/apk_retention.py": "158f8e10373abaa1a20ee001fe2b60e3a8678a6df174b8e0e2eb57a00e39e471",
+    ".gitlab/ci/canonical-source.yml": "e529f69166c639152e1557138133dc514f7638d881eb8f793aa34c9a7c09a439"
+  },
+  "snapshot_workflow": {
+    "path": ".github/workflows/fold7-playable-snapshot.yml",
+    "sha256": "646cb5b83d9da89614778fa6c123ef079ceb104094cb3909ecd3dbfede4828c6",
+    "step_count": 30,
+    "original_timeout_minutes": 120
+  },
+  "findings": [
+    {
+      "area": "recipe_and_source",
+      "result": "No additional evidenced blocker",
+      "evidence": "Canonical source is resolved and fetched freshly from the fixed GitHub branch. The fetched commit, API tree, tracked bytes, controller-tool bytes and recipe hash are checked. The GitHub branch is checked again before publication. All thirty pinned original steps have explicit execution or input/artifact handling; no product gate is removed by the infrastructure translations."
+    },
+    {
+      "area": "product_environment",
+      "result": "No product-shell token forwarding found",
+      "evidence": "Product shell steps receive an explicit SAFE_ENV dictionary. Repository token names and unrelated aliases are omitted. The two GitHub-token input steps are handled by reviewed pinned input adapters, not by passing CI_JOB_TOKEN into their original shell blocks. Publisher and registry guard receive the actual job token as a controller-process argument."
+    },
+    {
+      "area": "jdk_and_signature",
+      "result": "Pinned JDK forwarded",
+      "evidence": "run_job assigns JAVA_HOME and JAVA_HOME_17_X64 from the verified toolchain. The controller directly calls guard with signer_environment containing the pinned JAVA_HOME, os.defpath and C.UTF-8. The registry cleans this environment and passes it through verify_reports to verify_signing_identity. The earlier incorrect global-JDK dependency is absent in the reviewed call path."
+    },
+    {
+      "area": "api_contract",
+      "result": "Documented endpoint and field compatibility",
+      "evidence": "Current official GitLab documentation supports JOB-TOKEN for GET /job and access to all Packages API endpoints. Package file metadata provides size and file_sha256; package pipeline records provide project_id and sha. The implementation uses the package-specific pipelines endpoint, not a general Pipelines API lookup. Real project permissions and service responses must still be established by the actual job."
+    },
+    {
+      "area": "publication_and_retention",
+      "result": "No premature eviction path found in reviewed contract",
+      "evidence": "The publisher writes its ownership manifest after complete payload GET readbacks and then verifies package/file IDs. The guard again reads the full APK and reports, verifies its actual signer, source and pipeline binding, and only evicts older owned packages after five strictly newer verified versions remain. Deletion is confirmed by subsequent API/download absence and inventory. API or validation failure preserves a blocked status."
+    },
+    {
+      "area": "claim_boundaries",
+      "result": "QA and global-storage limitations preserved",
+      "evidence": "The candidate has a separate QA package, release_approved false, same_commit_dual_platform_acceptance false and physical-device testing not_run. Registry rotation is explicitly scoped to the new managed package namespace; it does not claim that the historical cross-provider download count is already five."
+    }
+  ],
+  "pending_external_evidence": [
+    "Actual GitLab job-token permission and package API readback from the new job",
+    "Execution of the complete pinned recipe on the final canonical source",
+    "Actual new signed APK, upload and complete downloaded-byte verification",
+    "Global historical APK adoption and cross-provider retention completion",
+    "Original strict dual-platform acceptance and physical device tests"
+  ],
+  "known_parallel_change": "The local-cache helper is separately being reconciled with its earlier explicit apk-local-cache/v1 scope while preserving signer_environment. This report binds only the helper hash listed above; it is not a review of unseen later bytes.",
+  "official_sources": [
+    {
+      "url": "https://docs.gitlab.com/ci/jobs/ci_job_token/",
+      "topic": "Allowed endpoint groups, JOB-TOKEN limitations"
+    },
+    {
+      "url": "https://docs.gitlab.com/api/jobs/",
+      "topic": "Retrieve current job with GET /job and JOB-TOKEN"
+    },
+    {
+      "url": "https://docs.gitlab.com/api/packages/",
+      "topic": "Package inventory, files, pipelines, deletion and pagination"
+    }
+  ],
+  "new_tests_executed": false,
+  "engine_started": false,
+  "apk_downloaded": false,
+  "repository_source_changes": false,
+  "remote_mutations_in_review": false,
+  "overall": "No additional concrete execution blocker found by this read-only review. Actual job evidence remains required."
+}

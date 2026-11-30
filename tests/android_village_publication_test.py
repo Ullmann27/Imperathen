@@ -24,6 +24,16 @@ class DraftReleaseLookupTest(unittest.TestCase):
         gate = mock.patch.object(PUBLISHER, "require_dual_platform_release")
         self.addCleanup(gate.stop)
         gate.start()
+        # These cases exercise draft transport; retention has its own real tests.
+        for owner, name in ((PUBLISHER, "prepare_apk_retention"),
+                            (PUBLISHER.apk_retention, "finalize_publication"),
+                            (PUBLISHER.apk_retention, "GhReleaseTransport")):
+            patcher = mock.patch.object(owner, name)
+            self.addCleanup(patcher.stop)
+            operation = patcher.start()
+            if name == "finalize_publication":
+                operation.return_value = {"complete": True, "download_verified": True,
+                                          "retained_release_ids": [123]}
 
     def test_pending_tag_uses_confirmed_release_id(self):
         response = {"data": {"repository": {"release": {"databaseId": 123}}}}

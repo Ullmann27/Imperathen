@@ -1,0 +1,51 @@
+{
+  "scope": "Fresh complete native reproduction of the previously lost original Frontier0 diagnostic; unchanged failing product gates",
+  "engine": "Godot 4.7.2",
+  "checks": 1013,
+  "failures": 37,
+  "native_exit_code": 1,
+  "product_accepted": false,
+  "actual_original_glb_sha256": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+  "fresh_report_byte_identical_to_pre_reset_report": true,
+  "files": [
+    {
+      "name": "baseline.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 66655,
+      "raw_sha256": "51e0980eaffb548456024aece3e0a7cc23d31b326d3c92373409712c5a61027d",
+      "bytes": 9040,
+      "sha256": "d6d6a55dff46240af4090dd9c28e8ef3532c255a8ee4e92adfb7257c4c59cc7c",
+      "git_blob_sha": "b3a5abcf3395dd9378e5d25ded8c5892054bf1d1"
+    },
+    {
+      "name": "baseline.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 11543,
+      "raw_sha256": "70cb2fb3d1b879f769dcebcb6e2cac480ae5a112505c60b1fc21b3df22124566",
+      "bytes": 898,
+      "sha256": "57d6b0125bbd7b6e4e4ab9c4bf178ba85256b44bfdb885e3bc39031a024da2d4",
+      "git_blob_sha": "4d79825d2ad258048e87d2727af17d80c6de338b"
+    },
+    {
+      "name": "fixture_initial_manifest.json",
+      "encoding": "utf-8",
+      "bytes": 4662,
+      "sha256": "5b10b0833d5e339606c088191210ac9ce15e5414ef4dd633c736fae1d6a4ad40",
+      "git_blob_sha": "4fb6e6de5f3a25180d1814dbb7a1915f8d861d49"
+    },
+    {
+      "name": "prepare_fixture.py",
+      "encoding": "utf-8",
+      "bytes": 3293,
+      "sha256": "eb1e8d227bf0a6b873320bb7a3b392762fec3615a5ab4042637a704156f1310f",
+      "git_blob_sha": "73cd2dff37295b8034cb7b9691714919bb377afb"
+    },
+    {
+      "name": "baseline_source_manifest.json",
+      "encoding": "utf-8",
+      "bytes": 4838,
+      "sha256": "66782cc8c0cdcf93cb52fe0037a8d6e18b2106e876f3d0241b0aecc6870fcc9f",
+      "git_blob_sha": "96efa5a646042f9028477a4b60e3a0cabfa1fbc5"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "scope": "Targeted actual imported Tribal-rig and Far-silhouette diagnostics; not the complete source-bound release suite.",
+  "reported_at_utc": "2026-11-30T04:05:17.183503+00:00",
+  "battle_rigs": {
+    "family": "battle_rigs",
+    "errors": [
+      "battle_rigs: max_support_slip_m=0.151087 exceeds 0.015",
+      "battle_rigs/assets/germanic_warriors/forest_skirmisher_0.glb/attack_guard_reaction: max_support_slip_m=0.151087 exceeds 0.015",
+      "battle_rigs/assets/germanic_warriors/forest_skirmisher_0.glb/contact_and_weight: max_support_slip_m=0.151087 exceeds 0.015",
+      "battle_rigs/assets/germanic_warriors/forest_skirmisher_1.glb/attack_guard_reaction: max_support_slip_m=0.10687 exceeds 0.015",
+      "battle_rigs/assets/germanic_warriors/forest_skirmisher_1.glb/contact_and_weight: max_support_slip_m=0.10687 exceeds 0.015",
+      "battle_rigs/assets/germanic_warriors/forest_spear_0.glb/attack_guard_reaction: max_support_slip_m=0.0459312 exceeds 0.015",
+      "battle_rigs/assets/germanic_warriors/forest_spear_0.glb/contact_and_weight: max_support_slip_m=0.0459312 exceeds 0.015",
+      "battle_rigs/assets/germanic_warriors/forest_spear_1.glb/attack_guard_reaction: max_support_slip_m=0.0297294 exceeds 0.015",
+      "battle_rigs/assets/germanic_warriors/forest_spear_1.glb/contact_and_weight: max_support_slip_m=0.0297294 exceeds 0.015",
+      "battle_rigs/assets/germanic_warriors/forest_swordsman_0.glb/attack_guard_reaction: max_support_slip_m=0.0372184 exceeds 0.015",
+      "battle_rigs/assets/germanic_warriors/forest_swordsman_0.glb/contact_and_weight: max_support_slip_m=0.0372184 exceeds 0.015",
+      "battle_rigs/assets/germanic_warriors/forest_swordsman_1.glb/attack_guard_reaction: max_support_slip_m=0.0297362 exceeds 0.015",
+      "battle_rigs/assets/germanic_warriors/forest_swordsman_1.glb/contact_and_weight: max_support_slip_m=0.0297362 exceeds 0.015"
+    ],
+    "passed": false,
+    "subjects": 6,
+    "sample_count": 13272,
+    "metrics": {
+      "max_sole_penetration_m": 0.00739910081028938,
+      "max_support_slip_m": 0.151086911559105,
+      "max_transition_position_jump_m": 0.0,
+      "max_transition_rotation_jump_deg": 0.068528041664785,
+      "skin_edge_violations": 0
+    },
+    "source_bindings": {
+      "assets/germanic_warriors/forest_skirmisher_0.glb": {
+        "adapter": "res://scripts/visuals/valley_tribal_soldier.gd",
+        "loaded_source": "res://assets/germanic_warriors/forest_skirmisher_0.glb",
+        "lod": 0,
+        "role": "spear",
+        "source_sha256": "bf1ee6324ccb450de68560775e8c53ce09e4bc9a6f6d25090d217e0bb706e526"
+      },
+      "assets/germanic_warriors/forest_skirmisher_1.glb": {
+        "adapter": "res://scripts/visuals/valley_tribal_soldier.gd",
+        "loaded_source": "res://assets/germanic_warriors/forest_skirmisher_1.glb",
+        "lod": 1,
+        "role": "spear",
+        "source_sha256": "b846f90f2d5b98f243860bf5508712ebb91bf092411957342ab867cab5e72311"
+      },
+      "assets/germanic_warriors/forest_spear_0.glb": {
+        "adapter": "res://scripts/visuals/valley_tribal_soldier.gd",
+        "loaded_source": "res://assets/germanic_warriors/forest_spear_0.glb",
+        "lod": 0,
+        "role": "spear",
+        "source_sha256": "8b4e1ab76fab8736aee28e68e5ca75ca6db8aadd280a994533129cf11a04e8bf"
+      },
+      "assets/germanic_warriors/forest_spear_1.glb": {
+        "adapter": "res://scripts/visuals/valley_tribal_soldier.gd",
+        "loaded_source": "res://assets/germanic_warriors/forest_spear_1.glb",
+        "lod": 1,
+        "role": "spear",
+        "source_sha256": "167a3d0805bee3477c73f0a9d265477744746b6fa9567a3a6c53c2b7a8a5d923"
+      },
+      "assets/germanic_warriors/forest_swordsman_0.glb": {
+        "adapter": "res://scripts/visuals/valley_tribal_soldier.gd",
+        "loaded_source": "res://assets/germanic_warriors/forest_swordsman_0.glb",
+        "lod": 0,
+        "role": "heavy",
+        "source_sha256": "dbbe200d966969775c082f5c180831ad3f8e7cee59f2717c06ca20ad02b8b0b6"
+      },
+      "assets/germanic_warriors/forest_swordsman_1.glb": {
+        "adapter": "res://scripts/visuals/valley_tribal_soldier.gd",
+        "loaded_source": "res://assets/germanic_warriors/forest_swordsman_1.glb",
+        "lod": 1,
+        "role": "heavy",
+        "source_sha256": "bec8af605d791e923c1f3c407bd18a1eba332fd4b20e2e752f5f78fa0e69bbfc"
+      }
+    }
+  },
+  "far_after_fixture_initialization_correction": {
+    "passed": false,
+    "errors": [
+      "distant_ranks: max_lod_pose_jump_m=0.0406519 exceeds 0.04",
+      "distant_ranks/assets/germanic_warriors/forest_skirmisher_far.glb/near_far_transition: max_lod_pose_jump_m=0.0406519 exceeds 0.04"
+    ],
+    "metrics": {
+      "max_lod_pose_jump_m": 0.0406518802046776,
+      "max_root_step_m": 0.01258,
+      "max_transition_rotation_jump_deg": 0.418714154938333,
+      "max_visible_contact_slip_m": 1.20137002568299e-07
+    },
+    "release_approved": false
+  },
+  "superseded_far_fixture_max_lod_pose_jump_m": 0.146019235253334,
+  "interpretation": "The initial far fixture blended a previous clip while comparing a settled gait. Correct initialization removes that fixture artifact. The remaining exact 40 mm limit violation and the actual Tribal death/shoot contact violations stay open.",
+  "release_approved": false
+}

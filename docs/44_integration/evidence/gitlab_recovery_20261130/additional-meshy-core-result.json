@@ -1,0 +1,12 @@
+{
+  "scope": "Unmodified existing meshy_character_core_test on all five original source families and their four LODs. This is a binding/core regression; not complete family motion, visual or device acceptance.",
+  "checks": 1821,
+  "failures": 0,
+  "model_count": 20,
+  "log": "additional-meshy-core.log",
+  "log_sha256": "dcb012bb7876161f83b2eb51485184ff4ab87482bce96c621f0e43ba4e53ec27",
+  "test_source_sha256": "ce190f96f66c5ef71a0c51d2b71bbbe2ab6133ffb3050c63eccb697f6d88911a",
+  "source_bindings": "additional-import-bindings.json",
+  "release_approved": false,
+  "android_device_test": false
+}

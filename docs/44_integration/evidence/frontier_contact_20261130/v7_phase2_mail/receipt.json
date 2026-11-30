@@ -1,0 +1,69 @@
+{
+  "scope": "External execution receipt for an unchanged native test that emits its assertions to stdout",
+  "checks": 117,
+  "failures": [],
+  "passed": true,
+  "sources": {
+    "scenes/character_core/equipment_character.tscn": "3e6f58a33c481c10b6c8bcf319379fbdf931effb79994a9429cc8d02c3453836",
+    "scenes/character_core/imperathen_character.tscn": "46b01797eabb6080def61f980c79813aa052e9f60f88ea05bef76ef4a97ac062",
+    "scripts/character_core/armor_piece_resource.gd": "60b7f9b217fd058b5f8a89ad2a59a4d92d62caef46a8c948146a7da0b9b48aef",
+    "scripts/character_core/body_pose_modifier.gd": "c6d669ffbac952423475999b969ad3172ceeceee53f432428b0c976a442f4e38",
+    "scripts/character_core/character_core.gd": "a9ac1cef528ba64b596761a0f9b618354a4b3271feb59dbc07d95ad367cca40d",
+    "scripts/character_core/equipment_component.gd": "e19878988c234ceaa773d73a09a11269431548295f2b8731ac14383d38e995c9",
+    "scripts/character_core/foot_alignment_modifier.gd": "b4a06a02f496cbaaeb5bf95012a936d22bcbea2b84dd23f59aab1c6df3460547",
+    "scripts/character_core/foot_placement.gd": "501ccebfba9c48b151f71b2b9dd5424983093ebf78132b4e177a0883d744b433",
+    "scripts/character_core/locomotion_graph.gd": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca",
+    "scripts/character_core/meshy_core_adapter.gd": "8614cff48c92fbd17cebc8a12300f6a190a9e80d76410e3f194b472f0195e05b"
+  },
+  "product_accepted": false,
+  "native_exit_code": 0,
+  "native_error_count": 0,
+  "native_error_lines": [],
+  "native_clean": true,
+  "execution_status": "passed_native_execution",
+  "full_source_count": 355,
+  "full_source_map_sha256": "a4a339871fbf244a3747f314821de6f60b971fce7e2c9d620d775e82d0cae655",
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v7_phase2_mail.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 45847,
+      "raw_sha256": "20c73d33772dc6f01fa71bf90f6a4c246aace3a3255cda31dd80562daeacc247",
+      "bytes": 17489,
+      "sha256": "a54bfb734c3a7333e1a15661e908006fc1f0e25ccda34b468c2590b2b27e2fc5",
+      "git_blob_sha": "a5cfa0533562b897f2befadb73eadc0207d03435",
+      "base64_length": 23320
+    },
+    {
+      "name": "v7_phase2_mail.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 8027,
+      "raw_sha256": "0edb47f983dd0fed8189dd4f23915fdc26044eebdc33c96aa39bbe4a24daf239",
+      "bytes": 622,
+      "sha256": "dfa635d9d9f191288918fcf232bdfbff014d5e1ff0e8c295f9ef2dd4590909cf",
+      "git_blob_sha": "8d37bca470105540d570877ee56d25d393681c16",
+      "base64_length": 832
+    },
+    {
+      "name": "v7_phase2_mail.execution.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 91771,
+      "raw_sha256": "5333c2c2a84b8cc8a34acc50330f1ca331e5c3ad77af218a4a528390b98f5726",
+      "bytes": 34715,
+      "sha256": "eeab47db3e19542aa2d2ba99ebb49662c132429d2b6a97047b2c7fb7e25e0bf5",
+      "git_blob_sha": "134f0fc90dc726ed99aaf5174c31b5a54d7899fe",
+      "base64_length": 46288
+    },
+    {
+      "name": "v7_phase2_mail.execution.start.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 45839,
+      "raw_sha256": "65aa4c0883fed7928fd0f7428163fb6c9ea67b809eb697290d73f1184d4751c5",
+      "bytes": 17428,
+      "sha256": "9fdbecbaa832a386c5bf0ebb091cb00643cfb79f54d3b8d08388651691c6d0f6",
+      "git_blob_sha": "3c15d73e255bb33e383f3d8b4027275abf597c68",
+      "base64_length": 23240
+    }
+  ]
+}

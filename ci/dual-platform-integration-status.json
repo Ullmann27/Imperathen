@@ -11,11 +11,33 @@
     "tools/publish_village_download.py"
   ],
   "blockers": [
-    "The recorded Godot 4.7.2 toolchain still requires an independently verified executable SHA256 before ci/dual-platform-policy.json can authorize release.",
+    "A reviewed committed ci/dual-platform-policy.json and ci/github-proof-plan.json for the exact IMPERATHEN source, independently verified engine bytes and original signer are not configured.",
     "The current prototype build creates a new debug signing key per run; no stable accepted signer has been established for an update-safe dual-platform release.",
-    "Both complete provider proof archives for the same final integrated product commit have not been produced and verified."
+    "Both complete provider proof archives for the same final integrated product commit have not been produced and verified.",
+    "The original constrained release publisher still selects android-prototype.yml and its reviewed branches. The project-specific Fold7 collector is not wired to that publication path; that existing workflow/branch restriction has not been weakened."
   ],
   "completed_connections": [
-    "Separate workflow_dispatch completion for finished GitHub/GitLab runs, original archive binding and delegation to the existing constrained publisher."
-  ]
+    "Publication precondition and manual completion definitions are present; no successful end-to-end provider-proof connection is claimed."
+  ],
+  "github_proof_collector": {
+    "entrypoint": "tools/collect_github_dual_platform_proof.py",
+    "repository": "Ullmann27/Imperathen",
+    "expected_package": "at.heinz.imperathen",
+    "workflow": ".github/workflows/fold7-city-apk.yml",
+    "configured": false,
+    "reason": "The current full Fold7 workflow has no imperathen-dual-proof-collector job; no reviewed policy/proof-plan files are committed. The project-specific collector therefore does not establish a working provider-proof connection.",
+    "scope": "Full-release evidence only; isolated test snapshots and QA package bytes are rejected.",
+    "can_emit_proof": false,
+    "technical_blockers": [
+      "Full original framebuffer/renderer/check-evidence validation is not yet implemented. The collector is technically quarantined before source/API/download/proof output, even with a project-correct plan."
+    ]
+  },
+  "materialized_input_identity": {
+    "required": true,
+    "schema": "imperathen.materialized-build-inputs/v1",
+    "scope": "tools/motion_quality_gate.py:source_fingerprint",
+    "pair_comparison": "Exact source/package/scope/materialized/motion fingerprints are mandatory for both IMPERATHEN providers. Missing or different identity blocks acceptance.",
+    "independent_measurement_count": 1,
+    "note": "Both materialized and motion field names preserve the same existing producer fingerprint over actual staged prototype bytes; no second independent measurement is claimed."
+  }
 }

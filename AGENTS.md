@@ -1,5 +1,44 @@
 # Arbeitsauftrag für Agenten – IMPERATHEN
 
+## Plattformübergreifende Produktion und fünf aktuelle APKs – jüngster Auftrag 30.11.2026
+
+Verbindlich gilt [CLOUD_ANDROID_PRODUCTION.md](docs/engineering/CLOUD_ANDROID_PRODUCTION.md)
+ergänzend zu den erhaltenen Standards. Dieser Auftrag betrifft ausschließlich
+IMPERATHEN. GitHub führt; GitLab prüft unabhängig; die lokale ChatGPT-/Codex-Linuxumgebung
+und ein eindeutig diesem Projekt zugeordneter Render-Dienst sind zusätzliche Bauorte,
+soweit tatsächlich verfügbar und ohne unfreigegebene Kosten. Quellen, Originalressourcen,
+Spielstände, Produktionssignatur und parallele Arbeiten erhalten.
+
+Der neueste ausdrückliche Nutzerauftrag erlaubt bei belegten offenen Pflichtnachweisen
+einen klar gekennzeichneten Testkandidaten mit separater QA-Paketkennung. Das präzisiert
+die ältere Regel gegen Zwischenlieferungen unten: keine Behauptung einer Gesamtfreigabe,
+kein automatischer Ersatz eines roten Releasebaus und keine abgeschwächten Tests.
+Die unveränderten Fehlerbefunde und noch offenen Geräteprüfungen werden mitgeliefert.
+
+Höchstens fünf erfolgreich geprüfte und tatsächlich abrufbare IMPERATHEN-APKs aufbewahren.
+Erst nach vollständiger Speicherung und Byte-Readback der sechsten darf die älteste
+verwaltete APK entfernt werden. Fehlerhafte neue Bauten verdrängen keine brauchbare
+Version. Kleine Herkunftsnachweise erhalten. Keine Löschung von Quellzweigen, Assets,
+Signierschlüsseln, fremden Projekten oder ungeprüft zugeordneten Dateien.
+
+### Gemeinsamer Vertrag und getrennte Freigabestufen
+
+Der GitHub-Release-Publisher verwaltet vollständig freigegebene Produktions-APKs mit ihrer vorhandenen Signaturidentität. Der zusätzliche GitLab-Paket-Publisher dient ausschließlich ausdrücklich gekennzeichneten QA-Testkandidaten mit eigener Paketkennung. Er ersetzt keine fehlende Gesamtfreigabe. Beide Wege müssen vollständige Downloadbytes prüfen und denselben Aufbewahrungsgrundsatz beachten. Fünf Dateien je Speicherort sind kein Beleg für insgesamt fünf Dateien. Solange historische Downloads nicht vollständig zugeordnet und die Speicherorte nicht gemeinsam inventarisiert sind, bleibt `global_storage_limit_verified` falsch. Die lokale Ablage ist ein optionaler, vorübergehender Arbeitsbereich; bei flüchtiger Umgebung ist ein tatsächlicher Cloud-Build mit dokumentierter Herkunft zulässig.
+
+## APK-Bau und fünf aufbewahrte Fassungen – 30.11.2026
+
+Heinz beauftragt den APK-Bau in der verfügbaren ChatGPT-Ausführungsumgebung und eine rollierende Aufbewahrung von fünf erfolgreich geprüften APK-Fassungen. GitHub bleibt die führende Quelle und der zentrale Downloadbestand; GitLab bleibt unabhängige Prüfplattform. Die Regel bedeutet Wiederholung nach einer neuen erfolgreichen Veröffentlichung, keinen dauernden zeitgesteuerten Neubau.
+
+`config/apk-retention.json`, `tools/apk_retention.py` und der Anschluss in `tools/publish_village_download.py` setzen die Aufbewahrung um. Erst bestehende vollständige Freigaben prüfen, die konkrete APK samt gebundenen Berichten hochladen, die tatsächlichen APK-Bytes vollständig zurücklesen und ihre Größe sowie SHA256 bestätigen. Erst danach darf die älteste ausdrücklich verwaltete APK verschwinden, wenn fünf streng neuere bestätigte Fassungen erhalten bleiben. Ein fehlgeschlagener Versuch verdrängt keine gute Fassung. Während Übertragung und Wiederaufnahme darf der Bestand vorübergehend größer sein; erst erfolgreiche Bereinigung gilt als abgeschlossene Fünfer-Aufbewahrung.
+
+Nur die konkrete verwaltete APK-Asset-ID löschen. Quellhistorie, Originalassets, Release-/Versionsmetadaten, Abnahmebelege, Schlüssel und Spielstände bleiben erhalten. Bereits ausgemusterte APKs bei Wiederholungen nicht erneut hochladen und keine ausgemusterte Version als aktuellen Download melden. Historische unverwaltete Dateien zuerst inventarisieren; keine automatische Übernahme allein nach Namen oder API-Prüfsummen und keine globale Fünfer-Garantie behaupten, solange dieser Altbestand fortbesteht. Der vorhandene Signatur- und Dual-Plattform-Standard gilt unverändert. Temporäre Bauordner sind kein dauerhafter Downloadspeicher.
+
+Nachweis und tatsächliche Grenzen: [CHATGPT_APK_RETENTION_20261130.md](docs/44_integration/CHATGPT_APK_RETENTION_20261130.md). Ein Test dieses Werkzeugs ist keine Spiel-, Signatur-, Geräte- oder APK-Abnahme. Kein Main-Merge und kein kostenpflichtiger Dauerbetrieb werden dadurch autorisiert.
+
+## Verbindliche Plattformführung und Abnahme – 30.11.2026
+
+GitHub ist das führende Entwicklungsrepository; GitLab prüft den identischen Commit und sämtliche erforderlichen Eingänge in einer frischen zweiten Umgebung. Vor jeder Änderung [den verbindlichen Entwicklungsstandard](docs/engineering/GITHUB_GITLAB_STANDARD.md) und [den aktuellen Synchronisierungsnachweis](docs/44_integration/GITHUB_GITLAB_CONVERGENCE_20261130.md) lesen. Bestätigte GitLab-Reparaturen per nachvollziehbarem GitHub-PR zurückführen, danach denselben Stand auf beiden Plattformen prüfen. Keine getrennten Hauptentwicklungsstände, kein Force-Push, keine Löschung wertvoller Zweige, keine Überschreibung paralleler Arbeit, keine eigenmächtigen Rechte-/Tarifänderungen. Produktfehler, Infrastrukturprobleme und Berechtigungsfehler getrennt belegen. Quellmetadaten, ein erfolgreicher Bau oder alte Artefakte ersetzen keine vollständige Funktions-, Ressourcen-, Signatur- und Geräteabnahme. Kostenpflichtige Dienste benötigen eine gesonderte Freigabe. Bestehende Motion-/Asset-/Audio-/APK-Gates bleiben unverändert streng.
+
 ## Verbindlicher GitHub-/GitLab-Qualitätsstandard – 30.11.2026
 
 Auf ausdrücklichen Auftrag von Heinz gilt ab jetzt für jede beauftragte Entwicklung der in [docs/DUAL_PLATFORM_RELEASE_STANDARD.md](docs/DUAL_PLATFORM_RELEASE_STANDARD.md) beschriebene Ablauf.
@@ -13,6 +52,15 @@ Auf ausdrücklichen Auftrag von Heinz gilt ab jetzt für jede beauftragte Entwic
 - Bestehende Spiel-, Daten-, Besitzer-, Signatur-, Kosten- und Main-Schutzregeln gelten weiter. Dieser Zusatz autorisiert keine Schlüsselausgabe, keinen Kontenwechsel, keine Installation und keinen Main-Merge.
 - Der Status der technischen Verankerung und der Status einer konkreten Produktabnahme sind verschieden. Ein gespeicherter Standard oder ein bestandener Vertragstest bedeutet keine bestandene Spiel-, PCK-, APK- oder Geräteprüfung.
 
+
+### Ausführbare Ergänzung des Quellvergleichs
+
+`tools/ci/source_identity.mjs` und [die technische Anleitung](docs/00_governance/DUAL_PLATFORM_SOURCE_IDENTITY.md)
+prüfen Commit, Tree und tatsächliche versionierte Dateibytes einschließlich LFS-Nutzdaten.
+Der kleine GitHub-Workflow führt diese Prüfung aus; `.gitlab/ci/source-standard.yml` ist der
+lokale Zusatz für die erhaltene GitLab-Rootkonfiguration. Die GitLab-Migration und deren
+bestehende Buildjobs werden nicht ersetzt. Diese Quellbelege ergänzen den gemeinsamen
+`game.dual-ci-provenance/v1`-Vertrag; sie sind selbst keine Produkt- oder Releasefreigabe.
 
 ## Asset-First-Produktionsstandard – 29.11.2026
 

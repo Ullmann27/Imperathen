@@ -12,6 +12,12 @@ float land_lane_x(float z) {
 	return .22 * sin(z * .17) + .13 * sin(z * .35);
 }
 
+float land_west_track_z(float x) {
+	// Same bridge/workplace junction bend as valdora_land.gd.
+	float junction_bend = smoothstep(33.5, 36.0, -x) * (1.0 - smoothstep(40.0, 58.0, -x));
+	return 4.0 + .14 * sin(x * .43) + 3.0 * sin((x + 33.0) * .03) * smoothstep(33.0, 47.0, -x) + 3.2 * junction_bend;
+}
+
 float land_track_distance(vec2 p) {
 	float best = 1e6;
 	if (p.y < -49.0 && p.y > -LAND_TRACK_REACH) {
@@ -24,7 +30,7 @@ float land_track_distance(vec2 p) {
 		best = min(best, abs(p.y + 13.0 - 5.0 * sin((p.x - 48.0) * .015) * smoothstep(48.0, 70.0, p.x)) + max(0.0, 56.0 - p.x) * .6);
 	}
 	if (p.x < -33.0 && p.x > -LAND_TRACK_REACH) {
-		best = min(best, abs(p.y - 4.0 - .14 * sin(p.x * .43) - 3.0 * sin((p.x + 33.0) * .03) * smoothstep(33.0, 47.0, -p.x)));
+		best = min(best, abs(p.y - land_west_track_z(p.x)));
 	}
 	return best;
 }

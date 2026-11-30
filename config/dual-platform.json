@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "github_repository": "Ullmann27/Imperathen",
+  "gitlab_project_id": 89577832,
+  "gitlab_project_path": "Ullmann27/Imperathen",
+  "tracked_dependency_inputs": [
+    "prototype/project.godot",
+    "prototype/export_presets.cfg",
+    "tools/ci/gitlab_inputs.lock.json",
+    "tools/ci/gitlab_android_sdk.py",
+    "tools/build_android_prototype.py",
+    "tools/integration/stage_nullstand_build_inputs.py",
+    "quality/motion_contract.json",
+    "quality/motion_reviews.json"
+  ]
+}

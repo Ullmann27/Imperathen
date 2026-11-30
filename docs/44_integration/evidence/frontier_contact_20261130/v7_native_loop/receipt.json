@@ -1,0 +1,57 @@
+{
+  "scope": "Selected original nine-command loop product regression; no full inventory or release approval",
+  "checks": 69,
+  "failures": [
+    "run actual loop seam <= 0.03 m"
+  ],
+  "passed": false,
+  "product_accepted": false,
+  "native_exit_code": 1,
+  "native_error_count": 0,
+  "native_error_lines": [],
+  "native_clean": false,
+  "execution_status": "failed_native_execution",
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v7_native_loop.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 1554147,
+      "raw_sha256": "782807dfd236107ccc4bed36f06511c978be9b8d69ce2d8a285e06ac0538c104",
+      "bytes": 264451,
+      "sha256": "246faa58a02383e464ff5a7265b25c29e4727588d514dbef4cd20e9216322f8e",
+      "git_blob_sha": "3091082a52511b0a5669a6c2ee2237c0284990d1",
+      "base64_length": 352604
+    },
+    {
+      "name": "v7_native_loop.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 8267,
+      "raw_sha256": "a6fa73ffa6ea20f0ff3c682a27159a249a7554b2744d738ed91b3a8f661e564d",
+      "bytes": 610,
+      "sha256": "28a9db924a89db8dfd274c8fddc3720096e7291c5004a819f76384db1719a111",
+      "git_blob_sha": "ba64c505f544abf86e80ff454a163222deb90a8a",
+      "base64_length": 816
+    },
+    {
+      "name": "v7_native_loop.execution.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 91707,
+      "raw_sha256": "085087ad82e19f4d1e2b3d8af1b355beddc945ee40d86319d1009cff8eb1007a",
+      "bytes": 34687,
+      "sha256": "a26eabe32db8b278cf665d6801f24bda492f7f080822d57a7fbe7effcdf9c5a8",
+      "git_blob_sha": "2ab9d82b4abfb8b038dc49fc18b15554fa67094e",
+      "base64_length": 46252
+    },
+    {
+      "name": "v7_native_loop.execution.start.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 45782,
+      "raw_sha256": "94bdddef0ecea56a35395f2babe5bd793d2882167a5ea879772ff671ea405cb9",
+      "bytes": 17414,
+      "sha256": "f793419cf319431838c70d2a1f2a793bcc6e1c60df3c13667f9bbb5c915b7c15",
+      "git_blob_sha": "5bdb64a50f58f37dc639427a5e8ed896607cf1f2",
+      "base64_length": 23220
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+test_actual_complete_reference_workflow_is_accepted (tests.gitlab_nullstand_test.GatesTest.test_actual_complete_reference_workflow_is_accepted) ... ok
+test_duplicate_gate_cannot_replace_missing_gate (tests.gitlab_nullstand_test.GatesTest.test_duplicate_gate_cannot_replace_missing_gate) ... ok
+test_environment_file_cannot_replace_checkout_or_inject_commands (tests.gitlab_nullstand_test.GatesTest.test_environment_file_cannot_replace_checkout_or_inject_commands) ... ok
+test_failed_full_engine_gate_blocks_candidate_promotion (tests.gitlab_nullstand_test.GatesTest.test_failed_full_engine_gate_blocks_candidate_promotion) ... ok
+test_missing_candidate_bytes_fail_even_when_job_receipts_say_pass (tests.gitlab_nullstand_test.GatesTest.test_missing_candidate_bytes_fail_even_when_job_receipts_say_pass) ... ok
+test_missing_motion_gate_blocks_candidate_promotion (tests.gitlab_nullstand_test.GatesTest.test_missing_motion_gate_blocks_candidate_promotion) ... ok
+test_passing_unit_fixture_is_still_not_delivery_approval (tests.gitlab_nullstand_test.GatesTest.test_passing_unit_fixture_is_still_not_delivery_approval) ... ok
+test_receipts_from_different_revision_fail_summary (tests.gitlab_nullstand_test.GatesTest.test_receipts_from_different_revision_fail_summary) ... ok
+test_source_receipt_rejects_forged_ci_revision (tests.gitlab_nullstand_test.GatesTest.test_source_receipt_rejects_forged_ci_revision) ... ok
+test_workflow_failure_exit_is_not_lost_by_log_collection (tests.gitlab_nullstand_test.GatesTest.test_workflow_failure_exit_is_not_lost_by_log_collection) ... expected-test-failure
+ok
+test_workflow_pin_detects_removed_gate_even_with_valid_yaml (tests.gitlab_nullstand_test.GatesTest.test_workflow_pin_detects_removed_gate_even_with_valid_yaml) ... ok
+test_archive_must_match_run_and_immutable_github_digest (tests.gitlab_nullstand_test.InputsTest.test_archive_must_match_run_and_immutable_github_digest) ... ok
+test_cache_corruption_is_not_a_successful_recovery (tests.gitlab_nullstand_test.InputsTest.test_cache_corruption_is_not_a_successful_recovery) ... ok
+test_duplicate_metadata_fields_are_rejected (tests.gitlab_nullstand_test.InputsTest.test_duplicate_metadata_fields_are_rejected) ... ok
+test_historical_metadata_is_byte_exact_and_never_current_approval (tests.gitlab_nullstand_test.InputsTest.test_historical_metadata_is_byte_exact_and_never_current_approval) ... ok
+test_metadata_timestamp_cannot_claim_a_future_observation (tests.gitlab_nullstand_test.InputsTest.test_metadata_timestamp_cannot_claim_a_future_observation) ... ok
+test_missing_endpoint_never_falls_back_to_live_or_unpinned_source (tests.gitlab_nullstand_test.InputsTest.test_missing_endpoint_never_falls_back_to_live_or_unpinned_source) ... ok
+test_original_validator_size_limit_remains_binding (tests.gitlab_nullstand_test.InputsTest.test_original_validator_size_limit_remains_binding) ... ok
+test_path_traversal_is_rejected_by_existing_archive_validator (tests.gitlab_nullstand_test.InputsTest.test_path_traversal_is_rejected_by_existing_archive_validator) ... ok
+test_registry_is_bound_to_project_version_and_https (tests.gitlab_nullstand_test.InputsTest.test_registry_is_bound_to_project_version_and_https) ... ok
+test_unknown_source_revision_is_rejected (tests.gitlab_nullstand_test.InputsTest.test_unknown_source_revision_is_rejected) ... ok
+test_concurrent_remote_change_stops_the_plan (tests.sync_development_refs_test.SynchronizationTests.test_concurrent_remote_change_stops_the_plan) ... ok
+test_divergence_gitlab_work_and_main_are_preserved (tests.sync_development_refs_test.SynchronizationTests.test_divergence_gitlab_work_and_main_are_preserved) ... ok
+test_forged_update_of_main_is_rejected (tests.sync_development_refs_test.SynchronizationTests.test_forged_update_of_main_is_rejected) ... ok
+test_generated_push_is_atomic_without_forcing_or_deleting (tests.sync_development_refs_test.SynchronizationTests.test_generated_push_is_atomic_without_forcing_or_deleting) ... ok
+test_inline_credentials_and_other_projects_are_rejected (tests.sync_development_refs_test.SynchronizationTests.test_inline_credentials_and_other_projects_are_rejected) ... ok
+test_missing_and_fast_forward_are_the_only_updates (tests.sync_development_refs_test.SynchronizationTests.test_missing_and_fast_forward_are_the_only_updates) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.039s
+
+OK
+{
+  "source_commit": "cccccccccccccccccccccccccccccccccccccccc",
+  "technical_jobs_passed": false,
+  "release_approved": false,
+  "pending_acceptance": [
+    "actual Android installation/execution",
+    "physical Fold7 20-minute acceptance"
+  ],
+  "historical_voice_inputs_are_not_current_test_results": true
+}
+{
+  "source_commit": "cccccccccccccccccccccccccccccccccccccccc",
+  "technical_jobs_passed": true,
+  "release_approved": false,
+  "pending_acceptance": [
+    "actual Android installation/execution",
+    "physical Fold7 20-minute acceptance"
+  ],
+  "historical_voice_inputs_are_not_current_test_results": true
+}
+{
+  "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "technical_jobs_passed": false,
+  "release_approved": false,
+  "pending_acceptance": [
+    "actual Android installation/execution",
+    "physical Fold7 20-minute acceptance"
+  ],
+  "historical_voice_inputs_are_not_current_test_results": true
+}

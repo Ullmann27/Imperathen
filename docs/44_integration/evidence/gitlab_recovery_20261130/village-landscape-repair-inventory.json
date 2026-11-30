@@ -1,0 +1,208 @@
+{
+  "scope": "Exact original landscape repair and dependent regular walkgrid rebake evidence. Selected native checks only; no full CI, visual, device or APK approval.",
+  "archive": "village-landscape-repair-20261130.tar.gz",
+  "archive_sha256": "a17959d67e2529f3a43e8605a6874007be379bb736b53a64b7f79705dc0d87f5",
+  "archive_bytes": 418153,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 8797,
+      "sha256": "389cc2743dc908fa67a9bed9029153d3bb501a2a51febef18e1a20c4a1da4ce7"
+    },
+    {
+      "path": "baseline/prototype/scripts/world/village/authored_workplace_catalog.gd",
+      "bytes": 5767,
+      "sha256": "7c421ea2d11e27286bdbbd3bb74e173dab8664f913f9938b47c934b24ac00100"
+    },
+    {
+      "path": "baseline/prototype/scripts/world/village/brook.gd",
+      "bytes": 7876,
+      "sha256": "fe7563d3fca3a5f571720e8a8d23539c8fada4209a7def9d2eef0a538d075316"
+    },
+    {
+      "path": "baseline/prototype/scripts/world/village/valdora_land.gd",
+      "bytes": 5824,
+      "sha256": "8bca6cb7d9c8fd326e63a993b816d7200144db75c0048e4ed819fc2c16b0df1c"
+    },
+    {
+      "path": "baseline/prototype/scripts/world/village/valdora_land.gdshaderinc",
+      "bytes": 2520,
+      "sha256": "f27a78d51a221b67118c85107fc83285a8336aa1e1f87064c960a99a4f0a8299"
+    },
+    {
+      "path": "baseline/prototype/scripts/world/village/village_layout.gd",
+      "bytes": 12551,
+      "sha256": "dc8c960fda2ea951fcb87a02c0b76a651b7a584d51be60f89b3e6b42ab7c05fc"
+    },
+    {
+      "path": "baseline/prototype/tests/village_landscape_test.gd",
+      "bytes": 22054,
+      "sha256": "e79c8333d4f0ef0cfd83b2690f2ce60035a1ea6b9fdecc3cf749e412446625a9"
+    },
+    {
+      "path": "cpu-mask-reproduction.json",
+      "bytes": 4920,
+      "sha256": "e1286b81f61800f189f0aee30eaae96ec44d7ac0c24c43295c33e8249c7b0335"
+    },
+    {
+      "path": "grid-followup/GRID_FOLLOWUP_20261130.md",
+      "bytes": 6459,
+      "sha256": "b328606cfa503980b35b585178e27cc4be3fdcf9a5dd1a164ecfc23ffd9181e2"
+    },
+    {
+      "path": "grid-followup/authored-workplaces-runner.log",
+      "bytes": 33,
+      "sha256": "c82f2fc5b09bc8d3e28c42d5fcb71fb783e9549715806ddb40753d49e20f2c96"
+    },
+    {
+      "path": "grid-followup/dependency-source-manifest.json",
+      "bytes": 1455,
+      "sha256": "3980a5b71c2984573f884f5a10c6d88c8b5e35c0ffb577fb80c5f2441a2afc05"
+    },
+    {
+      "path": "grid-followup/existing-bake-validator.log",
+      "bytes": 34,
+      "sha256": "57d3a50f4958df1bfdea2b05914e79d47bf1a92552cc4c69d2831f95301a27a1"
+    },
+    {
+      "path": "grid-followup/grid-difference.json",
+      "bytes": 2176,
+      "sha256": "2c539fcdc57900e378312f5eb67d6d1d6353c6d3a767574234254240825c1e6a"
+    },
+    {
+      "path": "grid-followup/grid-handoff.json",
+      "bytes": 5051,
+      "sha256": "2efec40cdec9e97b494c57eef41b18056075cebf292d5457b0e760f292048fba"
+    },
+    {
+      "path": "grid-followup/grid-native-process.json",
+      "bytes": 5508,
+      "sha256": "4a85388a7d8303198559dbaebbfc4ccda9545726c8a039b6353b9b8f76c42258"
+    },
+    {
+      "path": "grid-followup/grid-only.patch",
+      "bytes": 3969,
+      "sha256": "96b6061466b808be545af514e8370cd20dffcf07c1a97e631b1086fb2a569730"
+    },
+    {
+      "path": "grid-followup/regular-grid-bake.log",
+      "bytes": 455,
+      "sha256": "f182cabf51986f351aeca85cc1c152bfdf59a8d69db24cdc9d901af787c87e02"
+    },
+    {
+      "path": "grid-followup/run_grid_followup.py",
+      "bytes": 9991,
+      "sha256": "e916fc6ce4212af316413b701dc68bd316e0a0bc6452b020b0e8aee38985e129"
+    },
+    {
+      "path": "grid-followup/settings-readback.log",
+      "bytes": 155,
+      "sha256": "ba49ca0f74d2562c6e1b6f24580335bf0c4d2188a91c9ba50c17b88ead7350a6"
+    },
+    {
+      "path": "grid-followup/valdora_walk_grid.after.json",
+      "bytes": 70241,
+      "sha256": "a8cf38e0a66cf09297373182b5d501d3958e439f9fb3a76e348f0681e16642d1"
+    },
+    {
+      "path": "grid-followup/valdora_walk_grid.before.json",
+      "bytes": 70241,
+      "sha256": "a65e7dd3975e5d8d07f18bf1df3b34da3f09718bac1478eb536ebf75c596fef6"
+    },
+    {
+      "path": "grid-followup/workplace-bake-validator.json",
+      "bytes": 12357,
+      "sha256": "6fc9cd96bb589e8d57f4210fa0077a9ca1599fcdd03dec1fbf94adea5986aeb1"
+    },
+    {
+      "path": "grid-followup/workplace-native/authored_workplaces.log",
+      "bytes": 1727,
+      "sha256": "b32235ac821b5a1d07258692c73f94b321940c477a03d482c9137ea8acc11339"
+    },
+    {
+      "path": "grid-followup/workplace-native/validation_report.json",
+      "bytes": 569343,
+      "sha256": "7c04c2dcdb5083f4ecb7a0dee745f003817594d641a5765a726e992e165b26b6"
+    },
+    {
+      "path": "landscape.patch",
+      "bytes": 1882,
+      "sha256": "b8933b9341f49944bd8cff3bc69d2ea9a1d6c81afc7be68f3433de5715a6283b"
+    },
+    {
+      "path": "native/landscape.log",
+      "bytes": 190,
+      "sha256": "10a544caf89b4fa4f0f8159c949fde597a6a60ff79efe42a8b698ea929840e55"
+    },
+    {
+      "path": "native/validation_report.json",
+      "bytes": 569552,
+      "sha256": "504de1faed150b5389dde6346c19a5637af0f8e3cb12dca67b0da13a7067b1cd"
+    },
+    {
+      "path": "native/village_landscape.log",
+      "bytes": 1567,
+      "sha256": "be81ac4042a7379965d6e82d49f6ae9af5072d8cb3a1ebbc281fa652185ed405"
+    },
+    {
+      "path": "native-process.json",
+      "bytes": 1800,
+      "sha256": "a76f995b63af7a231463f969a5238f26e0d381d47ef98a04789e48058b529b63"
+    },
+    {
+      "path": "native-runner.log",
+      "bytes": 54,
+      "sha256": "c5b7ef1e9528a2c77765f9c6588b666d23d163237b50a7a195b1e149ae92f1f1"
+    },
+    {
+      "path": "native-settings-readback.log",
+      "bytes": 155,
+      "sha256": "ba49ca0f74d2562c6e1b6f24580335bf0c4d2188a91c9ba50c17b88ead7350a6"
+    },
+    {
+      "path": "proposed/prototype/scripts/world/village/authored_workplace_catalog.gd",
+      "bytes": 5767,
+      "sha256": "7c421ea2d11e27286bdbbd3bb74e173dab8664f913f9938b47c934b24ac00100"
+    },
+    {
+      "path": "proposed/prototype/scripts/world/village/brook.gd",
+      "bytes": 7876,
+      "sha256": "fe7563d3fca3a5f571720e8a8d23539c8fada4209a7def9d2eef0a538d075316"
+    },
+    {
+      "path": "proposed/prototype/scripts/world/village/valdora_land.gd",
+      "bytes": 6163,
+      "sha256": "52b902c5f39c6c1838e09671f442792620ce3771b0720345c75b4a3bbace42e8"
+    },
+    {
+      "path": "proposed/prototype/scripts/world/village/valdora_land.gdshaderinc",
+      "bytes": 2754,
+      "sha256": "5b49fd6f304c0e0eec493073fec6ec30c3d0c6a997db21b88cac122254c2e164"
+    },
+    {
+      "path": "proposed/prototype/scripts/world/village/village_layout.gd",
+      "bytes": 12551,
+      "sha256": "dc8c960fda2ea951fcb87a02c0b76a651b7a584d51be60f89b3e6b42ab7c05fc"
+    },
+    {
+      "path": "proposed/prototype/tests/village_landscape_test.gd",
+      "bytes": 22054,
+      "sha256": "e79c8333d4f0ef0cfd83b2690f2ce60035a1ea6b9fdecc3cf749e412446625a9"
+    },
+    {
+      "path": "reproduce_mask.py",
+      "bytes": 11439,
+      "sha256": "28f427525046b8e6df95f46e11e80a6861162e416ab7369c5b255b2c4e45df05"
+    },
+    {
+      "path": "run_native_subset.py",
+      "bytes": 5525,
+      "sha256": "fe227628487d2ec833e86bf0297e5e020f9efec87e27abbf7ad514ada1261f61"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 4639,
+      "sha256": "d91fcf58a64a9fe1789d59d79d837e29b24a7f669383804667a3a4b2015c1353"
+    }
+  ]
+}

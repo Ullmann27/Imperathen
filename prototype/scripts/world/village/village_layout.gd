@@ -1,6 +1,8 @@
 extends RefCounted
 ## Authored streets and households. Presentation never changes the resource ledger.
 
+const Workplaces = preload("res://scripts/world/village/authored_workplace_catalog.gd")
+
 const HOUSE_FLOOR := 0.3925
 const CITIZEN_LAYER := 8
 const CITIZEN_RADIUS := 0.29
@@ -38,9 +40,9 @@ const RESIDENTS := [
 	{"id":"marius", "name":"Marius", "occupation":"Zimmermann", "appearance":"civilian_man", "age":25, "at":Vector3(-6,0,-6), "route":[Vector3(-4,0,-6),Vector3(-4,0,0),Vector3(-6,0,1)], "work":"work", "greeting":"Eine gerade Fuge macht mehr Arbeit als ein schneller Schnitt. Deine erste Hütte darf ruhig Zeit brauchen."},
 	{"id":"sabina", "name":"Sabina", "occupation":"Tuchhändlerin", "appearance":"civilian_woman", "age":29, "at":Vector3(32,0,18), "route":[Vector3(30,0,18),Vector3(30,0,4),Vector3(32,0,4)], "work":"work", "greeting":"Wolle für den Winter, Leinen für den Sommer. Die Farbe allein sagt noch nichts über die Qualität."},
 	{"id":"gaius", "name":"Gaius", "occupation":"Töpfer", "appearance":"civilian_man", "age":48, "at":Vector3(-16,0,-24), "route":[Vector3(-16,0,-22.9),Vector3(-10,0,-22.9),Vector3(-10,0,-34)], "work":"work", "greeting":"Meine Krüge reisen weiter als ich. Manche kommen bis in die Lager an der Grenze."},
-	{"id":"nerva", "name":"Nerva", "occupation":"Schmied", "appearance":"elder", "age":61, "at":Vector3(32,0,-11), "route":[Vector3(30,0,-11),Vector3(30,0,-20),Vector3(31,0,-21)], "work":"work", "greeting":"Ein gutes Werkzeug wird gepflegt. Eisen ist teuer; die Hand, die es benutzt, ist unersetzlich."},
+	{"id":"nerva", "name":"Nerva", "occupation":"Schmied", "appearance":"elder", "age":61, "at":Workplaces.NERVA_WORK, "route":Workplaces.NERVA_ROUTE, "work":"work", "greeting":"Ein gutes Werkzeug wird gepflegt. Eisen ist teuer; die Hand, die es benutzt, ist unersetzlich."},
 	{"id":"priscilla", "name":"Priscilla", "occupation":"Heilerin", "appearance":"civilian_woman", "age":46, "at":Vector3(-7,0,-35), "route":[Vector3(-2,0,-35),Vector3(2,0,-35),Vector3(4,0,-30),Vector3(3,0,-27)], "work":"idle", "greeting":"Sauberes Wasser und Ruhe sind in einem vollen Dorf ebenso wichtig wie Mut an der Straße."},
-	{"id":"octavia", "name":"Octavia", "occupation":"Weinbäuerin", "appearance":"civilian_woman", "age":52, "at":Vector3(21,0,-36), "route":[Vector3(27,0,-36),Vector3(30,0,-32),Vector3(30,0,-28)], "work":"work", "greeting":"Die Reben stehen jedes Jahr am selben Hang. Trotzdem verlangt jedes Jahr eine andere Entscheidung."},
+	{"id":"octavia", "name":"Octavia", "occupation":"Weinbäuerin", "appearance":"civilian_woman", "age":52, "at":Workplaces.OCTAVIA_WORK, "route":Workplaces.OCTAVIA_ROUTE, "work":"work", "greeting":"Die Reben stehen jedes Jahr am selben Hang. Trotzdem verlangt jedes Jahr eine andere Entscheidung."},
 	{"id":"publius", "name":"Publius", "occupation":"Bote", "appearance":"civilian_man", "age":22, "at":Vector3(2.6,0,-3), "route":[Vector3(2.6,0,-12),Vector3(0,0,-14),Vector3(0,0,-35)], "work":"idle", "greeting":"Ich bringe Briefe, keine Gewissheiten. Manchmal ist eine Nachricht schon alt, wenn ich den nächsten Ort erreiche."},
 	{"id":"lucius", "name":"Lucius", "occupation":"Straßenwache", "appearance":"legionary", "age":31, "at":Vector3(0,0,-46), "route":[Vector3(2,0,-43),Vector3(2,0,-37),Vector3(0,0,-35)], "work":"idle", "greeting":"Die Straße bleibt für Händler und Reisende offen. Verdächtiges melden wir, bevor jemand allein loszieht."},
 	{"id":"sergius", "name":"Sergius", "occupation":"Torwache", "appearance":"legionary", "age":36, "at":Vector3(43,0,28), "route":[Vector3(33,0,28),Vector3(30,0,26)], "work":"idle", "greeting":"Am Tor merkt man, wie es einem Ort geht: Wer kommt, wer fehlt und welcher Wagen leer zurückkehrt."},
@@ -71,7 +73,9 @@ static func house_footprint(home: Dictionary, margin := 0.0) -> Rect2:
 	var center := Vector2(home.at.x,home.at.z)
 	return Rect2(center-dimensions*.5-Vector2.ONE*margin,dimensions+Vector2.ONE*margin*2)
 
-static func reserved(p: Vector2, margin := 0.0) -> bool:
+static func reserved(p: Vector2, margin: float = 0.0, include_workplaces: bool = true) -> bool:
+	if include_workplaces and Workplaces.reserved(p, margin):
+		return true
 	for home: Dictionary in HOMES:
 		if house_footprint(home,margin).has_point(p):
 			return true
@@ -82,9 +86,9 @@ static func reserved(p: Vector2, margin := 0.0) -> bool:
 			return true
 	return false
 
-static func road(p: Vector2) -> bool:
+static func road(p: Vector2, include_workplaces: bool = true) -> bool:
 	# Matching branch streets are also authored into the continuous ground shader.
-	return (absf(p.x-30.0)<2.3 and p.y>-46 and p.y<29) or (absf(p.y+36.5)<2.2 and p.x>-18 and p.x<34) or (absf(p.y-28.0)<1.2 and p.x>-19 and p.x<45) or (absf(p.y-24.0)<1.3 and p.x>1 and p.x<29)
+	return (include_workplaces and Workplaces.road(p)) or (absf(p.x-30.0)<2.3 and p.y>-46 and p.y<29) or (absf(p.y+36.5)<2.2 and p.x>-18 and p.x<34) or (absf(p.y-28.0)<1.2 and p.x>-19 and p.x<45) or (absf(p.y-24.0)<1.3 and p.x>1 and p.x<29)
 
 static func pose_at(item: Dictionary, seconds: float, index: int) -> Dictionary:
 	var origin: Vector3 = item.at

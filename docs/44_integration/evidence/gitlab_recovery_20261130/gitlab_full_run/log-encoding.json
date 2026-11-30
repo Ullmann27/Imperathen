@@ -1,0 +1,38 @@
+[
+  {
+    "original_name": "pipeline-3130493428-final-gates.log",
+    "original_bytes": 1140,
+    "original_sha256": "9cf060e8aad2ac28ba6e16a390d23beb022b92ab05a9252aeaeaf9d06f41e237",
+    "stored_file": "pipeline-3130493428-final-gates.log.gz",
+    "stored_sha256": "673095e5d31f9edb0eac39ba5b231500c295d87d1e419bf36231c60cc667ae82",
+    "encoding": "gzip",
+    "roundtrip_byte_identity": true
+  },
+  {
+    "original_name": "pipeline-3130493428-motion-blockers.log",
+    "original_bytes": 79672,
+    "original_sha256": "f3b6e3871f29f25920a8ff6619ee6b6df57560c7210cdbbb5cfeba009df9e62e",
+    "stored_file": "pipeline-3130493428-motion-blockers.log.gz",
+    "stored_sha256": "c3af1b2997a5a1b16aa5690c0ce4500e04d09aeb11792095cb64ee25dbfe63e8",
+    "encoding": "gzip",
+    "roundtrip_byte_identity": true
+  },
+  {
+    "original_name": "pipeline-3130493428-village-landscape-failure.log",
+    "original_bytes": 3051,
+    "original_sha256": "d4031bb7ea96b746d1cf8013c6aa0eeae8f0dfde5a728adfc3882b44efcf6703",
+    "stored_file": "pipeline-3130493428-village-landscape-failure.log.gz",
+    "stored_sha256": "76340d1529888f4615ca6449fc879923125ce93718c7e4f1c3cfbb63648e94ed",
+    "encoding": "gzip",
+    "roundtrip_byte_identity": true
+  },
+  {
+    "original_name": "pipeline-3130493428-world-first-failure.log",
+    "original_bytes": 1336,
+    "original_sha256": "1bf02d56ddc7777be9f33f9fe7d7a9742e023521a3797671a26f2f098df3414c",
+    "stored_file": "pipeline-3130493428-world-first-failure.log.gz",
+    "stored_sha256": "39765595dfc7a6f8f94638e7b50844e5ec0baea09e98468dc00fd7ed8d38e9ed",
+    "encoding": "gzip",
+    "roundtrip_byte_identity": true
+  }
+]

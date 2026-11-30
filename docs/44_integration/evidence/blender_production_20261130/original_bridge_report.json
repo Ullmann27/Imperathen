@@ -1,0 +1,13 @@
+{
+  "blender": "4.3.2",
+  "addon_version": "0.2.0",
+  "source": "https://raw.githubusercontent.com/Ullmann27/device-ai/refs/heads/chatgpt/blender-bridge-20261114/blender_bridge/jobs/current.json",
+  "job_id": "continuum-deep-command-20261114-01",
+  "actual_collection": "Continuum_AI_Continuum Deep Command Studio",
+  "objects": 109,
+  "mesh_objects": 96,
+  "duplicate_download_created_no_objects": true,
+  "operator_status": "ChatGPT: 25 Gruppen in Continuum_AI_Continuum Deep Command Studio",
+  "blend_sha256": "33eca98edbc196389291848c5a273eab8e55b769588044b1ad49c59d46bf9cce",
+  "verified_environment": "local Linux Blender, not the user Android device"
+}

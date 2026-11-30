@@ -1,0 +1,73 @@
+{
+  "status": "proposal_only_not_applied_not_parsed_not_executed",
+  "baseline_local_commit": "9eec9d9a05191fee65881306d1ff0853911ba3da",
+  "equivalent_gitlab_source_commit": "f63fec7e14ee73ae656d6b585795e4df6bbb094f",
+  "full_tree_parity_proven": true,
+  "runtime_test_pass": false,
+  "production_sources_modified": false,
+  "release_approved": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 14098,
+      "sha256": "074db80995cf6d548c9e87a51ea250ec777c1e20b22313782695e977057f300e"
+    },
+    {
+      "path": "baseline/prototype/scripts/character_core/locomotion_graph.gd",
+      "bytes": 6025,
+      "sha256": "d7b5ba9bb9be1a2d075d0735644790c31faeee7f6e24295e070e154d08ce01c8"
+    },
+    {
+      "path": "baseline/prototype/tests/motion_core_loops.gd",
+      "bytes": 6420,
+      "sha256": "fffc411cacc7f2b9f15e28512a51bbad9f820d3174c8e620d1d5c4eb46de73f7"
+    },
+    {
+      "path": "complete.patch",
+      "bytes": 29495,
+      "sha256": "b68537515165d9bbb16e34ed497292baac452c118b1fd43f5446520ccab995ed"
+    },
+    {
+      "path": "observation.patch",
+      "bytes": 4877,
+      "sha256": "b6880b61aa82c9f6840123b92f280d643b455cac1293c9667587b0111f2ba8b0"
+    },
+    {
+      "path": "offline-review.json",
+      "bytes": 1316,
+      "sha256": "1bd4f329de15c4572ed1e32f84ae3c273f8828f9af3f9111d2589a5123742c0b"
+    },
+    {
+      "path": "production.patch",
+      "bytes": 5743,
+      "sha256": "39c3e4169db50dfcb31b63bee12404ddf9f625faf2feb988fc43db3a11b4af47"
+    },
+    {
+      "path": "proposed/prototype/scripts/character_core/locomotion_graph.gd",
+      "bytes": 8926,
+      "sha256": "461f4e6d78b529ae450cbcbc230ac5183657d122bfc35da817a5959d6287efe8"
+    },
+    {
+      "path": "proposed/prototype/tests/core_upper_transition_test.gd",
+      "bytes": 18433,
+      "sha256": "915b04b0f8194372dbc4c948fe2845048bf10d1c0cec131f08b549eaab760a16"
+    },
+    {
+      "path": "proposed/prototype/tests/motion_core_loops.gd",
+      "bytes": 8900,
+      "sha256": "0dc5359c9bac51d7f3723870d4aff5959314b09b614adb08a86ad81f27f84673"
+    },
+    {
+      "path": "regression.patch",
+      "bytes": 18875,
+      "sha256": "c92a072235a15a80cc0c74079b4cba8908e47f22385410617f77024caf595f24"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 4078,
+      "sha256": "ca493e90e507c935c3318a91e0e63dccdc5fc2dada5a9728099958cfd8a200ad"
+    }
+  ],
+  "patch_storage_manifest": "PATCH_ENCODING.json",
+  "files_list_describes_uncompressed_original_handoff": true
+}

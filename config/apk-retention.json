@@ -1,0 +1,10 @@
+{
+  "schema": "imperathen.apk-retention/v1",
+  "repository": "Ullmann27/Imperathen",
+  "package": "at.heinz.imperathen",
+  "keep_successful_versions": 5,
+  "backend": "github_releases",
+  "ordering": "published_at_then_release_id",
+  "temporary_overflow_allowed": true,
+  "legacy_policy": "inventory_only_not_auto_adopt"
+}

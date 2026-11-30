@@ -5,6 +5,10 @@ extends SceneTree
 
 const Person = preload("res://scripts/visuals/village_person.gd")
 const Soldier = preload("res://scripts/visuals/soldier_visual.gd")
+const BattleSources = preload("res://tests/motion_battle_sources.gd")
+const CoreSources = preload("res://tests/motion_core_sources.gd")
+const CoreMeasurement = preload("res://tests/motion_core_measurement.gd")
+const CharacterCoreAdapters = preload("res://tests/motion_character_core_adapters.gd")
 const Motion = preload("res://scripts/visuals/character_motion.gd")
 const SkinMeasurement = preload("res://tests/motion_skin_measurement.gd")
 const EquipmentMeasurement = preload("res://tests/motion_equipment_measurement.gd")
@@ -23,15 +27,7 @@ class SourcePerson extends Person:
 	# playback, solver and transitions remain the production implementation.
 	var exact_source := ""
 	func _path(_level: int) -> String:
-		return exact_source
-
-
-class SourceSoldier extends Soldier:
-	# Exercise each exported fallback with the actual Soldier driver rather
-	# than accidentally measuring its preferred Frontier replacement twice.
-	var exact_source := ""
-	func _body_scene() -> PackedScene:
-		return load(exact_source) as PackedScene
+		return super._path(_level) if exact_source.is_empty() else exact_source
 
 
 func _initialize() -> void:
@@ -278,6 +274,12 @@ func _configure_source(actor: SourcePerson, path: String) -> void:
 		var identity := path.get_file().trim_prefix("frontier_").get_basename()
 		identity = identity.substr(0,identity.length()-2)
 		actor.configure_resident("italia",32,identity,0)
+	elif CoreSources.uses_owner(path):
+		# The named resident must select its own registered model. An exact
+		# source override would conceal a missing or wrong story binding.
+		actor.exact_source = ""
+		if not CoreSources.configure_owner(actor,path):
+			fatal.append("Actual story owner rejected registered source " + path)
 	elif path.contains("meshy/characters/"):
 		var identity := path.get_file().get_basename()
 		identity = identity.substr(0,identity.length()-2)
@@ -412,9 +414,10 @@ func _live_person_clip(actor: Person, action: String, skin: RefCounted) -> Dicti
 	if action in ["idle","talk","work","march","run","retreat"]:
 		contact["supported"] = Callable(actor,"world_foot_supported")
 		contact["require_both_feet"] = true
-	var loop := action in LOOPS and not (actor._uses_youth_mocap() and action == "block")
+	var source_path := String(actor.active_model_path).trim_prefix("res://")
+	var loop := ClipPolicy.loop_expected("human", source_path, action)
 	var result := _sample(actor._motion.skeleton,sampler,action,seconds,loop,
-		action in MOTION_REQUIRED,skin,contact)
+		ClipPolicy.must_move("human", source_path, action),skin,contact)
 	result["loop_expected"] = loop
 	result["base_animation"] = source_clip
 	result["playback"] = "Production VillagePerson._process at live speed, with world-foot solver and actual imported skin"
@@ -425,10 +428,14 @@ func _live_person_clip(actor: Person, action: String, skin: RefCounted) -> Dicti
 func _person_family(family: Dictionary) -> void:
 	var measured := _new_family()
 	family_metrics[family.id] = measured
+	measured["source_bindings"] = {}
 	var lod_poses := {}
 	for path: String in family.resources:
 		if not ResourceLoader.exists("res://" + path, "PackedScene"):
 			measured.errors.append(path + ": registered imported rig missing")
+			continue
+		if CoreSources.uses_core(path):
+			await _core_source(path,measured,lod_poses)
 			continue
 		var actor := SourcePerson.new()
 		root.add_child(actor)
@@ -439,6 +446,9 @@ func _person_family(family: Dictionary) -> void:
 			fatal.append("Runtime rig or animation player missing: "+path)
 			actor.free()
 			continue
+		measured.source_bindings[path] = {"loaded_source":actor.active_model_path,
+			"adapter":"VillagePerson","resident_id":actor.resident_id,
+			"owner_source":actor._uses_owner_civilian(),"source_sha256":FileAccess.get_sha256("res://"+path)}
 		var skin := SkinMeasurement.new()
 		skin.bind(actor.body)
 		for error: String in skin.errors: measured.errors.append(path+": "+error)
@@ -502,31 +512,54 @@ func _person_family(family: Dictionary) -> void:
 		if comparison.is_empty(): continue
 		var metrics := {"max_transition_position_jump_m":0.0,"max_transition_rotation_jump_deg":0.0}
 		var finite := int(lod_poses[path].bones)==int(lod_poses[comparison].bones)
+		if lod_poses[path].poses.size() != lod_poses[comparison].poses.size():
+			measured.errors.append("LOD sources have different actual frame counts: " + path)
+			continue
 		for frame in lod_poses[path].poses.size():
 			_merge(metrics,_discontinuity(lod_poses[path].poses[frame],lod_poses[comparison].poses[frame]))
 		_observe(measured,path,"lod_transition",lod_poses[path].poses.size(),finite,metrics)
 	_refresh_family(measured)
 
 
+func _core_source(path: String, measured: Dictionary, lod_poses: Dictionary) -> void:
+	var observed: Dictionary = await CoreMeasurement.new().measure(self,path)
+	for error: String in observed.errors:
+		measured.errors.append(path + ": " + error)
+	measured.source_bindings[path] = observed.source_binding
+	for clip: Dictionary in observed.clips:
+		_record_clip(measured,path,clip)
+	for sample: Dictionary in observed.observations:
+		_observe(measured,path,String(sample.scenario),int(sample.count),bool(sample.finite),sample.metrics)
+	if not observed.lod_poses.is_empty():
+		lod_poses[path] = {"poses":observed.lod_poses,"bones":observed.bones}
+	_refresh_family(measured)
+	_checkpoint()
+	print("MOTION_RUNTIME_CHARACTER_CORE ",path," errors=",observed.errors.size())
+
+
 func _battle_family(family: Dictionary) -> void:
 	var measured := _new_family()
 	family_metrics[family.id] = measured
-	measured["fixture_notes"] = "Exact exported legacy fallback meshes through production Soldier.present. Formation samples are actual idle/wall/testudo poses; battle_rules and soldier_gait separately exercise the real formation model."
+	measured["fixture_notes"] = "Exact exported Roman fallbacks and actual ValleyTribalSoldier families through production Soldier.present. Formation samples are actual idle/wall/testudo poses; independent formation regressions exercise the real formation model."
+	measured["source_bindings"] = {}
 	var lod_poses := {}
 	for path: String in family.resources:
-		var actor := SourceSoldier.new()
-		actor.exact_source = "res://"+path
-		actor.role = path.get_file().split("_")[0]
-		actor.detail = 0 if path.ends_with("_near.glb") else 1
+		var actor := BattleSources.create_rig(path)
+		if actor == null:
+			fatal.append("Unsupported or missing production battle source: " + path)
+			continue
 		root.add_child(actor)
 		actor.set_process(false)
 		await process_frame
 		var rigs := actor.find_children("*","Skeleton3D",true,false)
-		if rigs.size()!=1 or actor.player==null:
-			fatal.append("Production soldier fallback rig missing: "+path)
+		if rigs.size()!=1 or actor.player==null or actor._body==null or actor._body.scene_file_path!="res://"+path:
+			fatal.append("Exact production battle rig missing: "+path)
 			actor.free()
 			continue
 		var rig := rigs[0] as Skeleton3D
+		measured.source_bindings[path] = {"loaded_source":actor._body.scene_file_path,
+			"adapter":actor.get_script().resource_path,"role":actor.role,"lod":actor.detail,
+			"source_sha256":FileAccess.get_sha256("res://"+path)}
 		var skin := SkinMeasurement.new()
 		skin.bind(actor._body)
 		for error: String in skin.errors:
@@ -548,8 +581,8 @@ func _battle_family(family: Dictionary) -> void:
 				elapsed.seconds = target
 			var stance: float = {"march":.58,"run":.40,"retreat":.51}.get(action,1.0)
 			var clip := _sample(rig,sampler,action,seconds,action in Soldier.LOOPING,
-				action in MOTION_REQUIRED,skin,{"gait":gait,"stance":stance,"require_both_feet":gait or action in ["idle","wall","testudo"]})
-			clip["playback"] = "Production Soldier.present with explicitly selected exported fallback and actual root distance"
+				ClipPolicy.must_move("human", path, action),skin,{"gait":gait,"stance":stance,"require_both_feet":gait or action in ["idle","wall","testudo"]})
+			clip["playback"] = "Production Soldier.present through the recorded family adapter, exact imported source and actual root distance"
 			clip["speed_m_s"] = speed if gait else 0.0
 			_record_clip(measured,path,clip)
 			var scenario := "march_run_retreat" if gait else ("formation" if action in ["idle","wall","testudo"] else "attack_guard_reaction")
@@ -601,8 +634,10 @@ func _battle_family(family: Dictionary) -> void:
 		_refresh_family(measured)
 		_checkpoint()
 	for path: String in lod_poses:
-		var comparison := path.replace("_near.glb","_mid.glb") if path.ends_with("_near.glb") else path.replace("_mid.glb","_near.glb")
-		if not lod_poses.has(comparison): continue
+		var comparison := BattleSources.lod_peer(path)
+		if comparison.is_empty() or not lod_poses.has(comparison):
+			measured.errors.append("Required production LOD peer is absent: " + path)
+			continue
 		var metrics := {"max_transition_position_jump_m":0.0,"max_transition_rotation_jump_deg":0.0}
 		var finite := int(lod_poses[path].bones)==int(lod_poses[comparison].bones)
 		for frame in lod_poses[path].poses.size():
@@ -662,6 +697,9 @@ func _run() -> void:
 		elif family.id=="battle_rigs":
 			await _battle_family(family)
 		_checkpoint()
+	var core_adapters: Dictionary = await CharacterCoreAdapters.new().measure(self,contract,only_subject)
+	family_metrics.merge(core_adapters)
+	_checkpoint()
 	var equipment: Dictionary = await EquipmentMeasurement.new().measure(self,contract,only_subject)
 	family_metrics.merge(equipment)
 	_checkpoint()

@@ -157,6 +157,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--artifact", action="append", type=Path, required=True)
     parser.add_argument("--source-commit")
     parser.add_argument("--repository")
+    parser.add_argument("--acceptance-output", type=Path,
+                        help="Write the fresh verified acceptance to a new JSON file")
     arguments = parser.parse_args(argv)
     try:
         if not os.environ.get("GITHUB_TOKEN") and os.environ.get("GH_TOKEN"):
@@ -170,10 +172,16 @@ def main(argv: list[str] | None = None) -> int:
                                      root / "ci/dual-platform-policy.json",
                                      Path(github), Path(gitlab),
                                      arguments.source_commit, arguments.repository)
+        if arguments.acceptance_output is not None:
+            require(arguments.acceptance_output.suffix == ".json", "Acceptance output must be JSON")
+            serialized = json.dumps(acceptance, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+            arguments.acceptance_output.parent.mkdir(parents=True, exist_ok=True)
+            with arguments.acceptance_output.open("x", encoding="utf-8") as stream:
+                stream.write(serialized)
         print("Publication precondition passed for " + acceptance["source"]["commit"]
               + "; existing owner and delivery gates still apply.")
         return 0
-    except (ReleaseBlocked, OSError, subprocess.SubprocessError, json.JSONDecodeError, TypeError) as error:
+    except (ReleaseBlocked, OSError, subprocess.SubprocessError, json.JSONDecodeError, TypeError, ValueError) as error:
         print("PUBLICATION BLOCKED: " + str(error), file=sys.stderr)
         return 1
 

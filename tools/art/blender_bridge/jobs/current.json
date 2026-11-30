@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "job_id": "imperathen-bridge-proof-20261130-01",
+  "project": "IMPERATHEN",
+  "title": "IMPERATHEN Connection Table",
+  "objects": [
+    {
+      "kind": "cube",
+      "name": "proof_table_top",
+      "location": [
+        0,
+        0,
+        0.77
+      ],
+      "size": [
+        1.4,
+        0.7,
+        0.09
+      ],
+      "color": "#715238",
+      "metallic": 0,
+      "roughness": 0.78,
+      "bevel": 0.006
+    },
+    {
+      "kind": "cube",
+      "name": "proof_leg_lf",
+      "location": [
+        -0.57,
+        -0.25,
+        0.37
+      ],
+      "size": [
+        0.09,
+        0.09,
+        0.74
+      ],
+      "color": "#715238",
+      "metallic": 0,
+      "roughness": 0.78,
+      "bevel": 0.006
+    },
+    {
+      "kind": "cube",
+      "name": "proof_leg_rf",
+      "location": [
+        0.57,
+        -0.25,
+        0.37
+      ],
+      "size": [
+        0.09,
+        0.09,
+        0.74
+      ],
+      "color": "#715238",
+      "metallic": 0,
+      "roughness": 0.78,
+      "bevel": 0.006
+    },
+    {
+      "kind": "cube",
+      "name": "proof_leg_lr",
+      "location": [
+        -0.57,
+        0.25,
+        0.37
+      ],
+      "size": [
+        0.09,
+        0.09,
+        0.74
+      ],
+      "color": "#715238",
+      "metallic": 0,
+      "roughness": 0.78,
+      "bevel": 0.006
+    },
+    {
+      "kind": "cube",
+      "name": "proof_leg_rr",
+      "location": [
+        0.57,
+        0.25,
+        0.37
+      ],
+      "size": [
+        0.09,
+        0.09,
+        0.74
+      ],
+      "color": "#715238",
+      "metallic": 0,
+      "roughness": 0.78,
+      "bevel": 0.006
+    }
+  ],
+  "lights": [
+    {
+      "location": [
+        2,
+        -4,
+        5
+      ],
+      "color": "#FFF2E1",
+      "power": 650
+    }
+  ]
+}

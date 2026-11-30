@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import copy
+from contextlib import redirect_stderr, redirect_stdout
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -193,6 +195,143 @@ class PublicationBoundaryTest(unittest.TestCase):
     def test_cli_without_both_evidence_paths_fails_closed(self):
         with patch.dict(os.environ, {}, clear=True):
             self.assertEqual(GUARD.main(["--artifact", str(self.apk)]), 1)
+
+    def invoke_cli(self, output=None, *, runner=None, environment=None):
+        """Exercise the real guard; only provider execution/source IDs are fixtures."""
+        original_guard = GUARD.require_release
+
+        def checked_guard(*arguments, **keywords):
+            return original_guard(
+                *arguments, **keywords, runner=self.runner if runner is None else runner,
+                source_reader=lambda root: (self.commit, self.tree),
+            )
+
+        arguments = ["--artifact", str(self.apk), "--source-commit", self.commit,
+                     "--repository", "fixture/game"]
+        if output is not None:
+            arguments.extend(["--acceptance-output", str(output)])
+        if environment is None:
+            environment = {"DUAL_PLATFORM_GITHUB_EVIDENCE": str(self.github),
+                           "DUAL_PLATFORM_GITLAB_EVIDENCE": str(self.gitlab)}
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with patch.dict(os.environ, environment, clear=True), \
+                patch.object(GUARD, "__file__", str(self.root / "tools/require_dual_platform_release.py")), \
+                patch.object(GUARD, "require_release", side_effect=checked_guard), \
+                redirect_stdout(stdout), redirect_stderr(stderr):
+            code = GUARD.main(arguments)
+        return code, stdout.getvalue(), stderr.getvalue()
+
+    def test_cli_serializes_the_complete_fresh_acceptance_result(self):
+        self.record["provider_runs"] = {"github": {"run_id": 731, "verified": True},
+                                        "gitlab": {"pipeline_id": 902, "verified": True}}
+        self.record["review_note"] = "Geprüfte Übergabe – nur synthetische Testdaten."
+        output = self.root / "new-evidence/acceptance.json"
+        code, stdout, stderr = self.invoke_cli(output)
+        self.assertEqual(code, 0, stderr)
+        self.assertEqual(json.loads(output.read_text(encoding="utf-8")), self.record)
+        self.assertEqual(len(self.calls), 1, "output must follow a fresh guard invocation")
+        self.assertIn(self.commit, stdout)
+        self.assertEqual(stderr, "")
+
+    def test_cli_failed_verifier_writing_pass_cannot_create_acceptance_output(self):
+        def failed(command, **kwargs):
+            self.runner(command, **kwargs)
+            return subprocess.CompletedProcess(command, 1)
+
+        output = self.root / "rejected-evidence/acceptance.json"
+        code, stdout, stderr = self.invoke_cli(output, runner=failed)
+        self.assertEqual(code, 1)
+        self.assertIn("PUBLICATION BLOCKED", stderr)
+        self.assertNotIn("Publication precondition passed", stdout)
+        self.assertFalse(output.exists())
+        self.assertFalse(output.parent.exists())
+
+    def test_cli_exit_zero_with_unaccepted_proof_cannot_create_output(self):
+        mutations = (
+            ("source", lambda record: record["source"].update(commit="c" * 40)),
+            ("artifact", lambda record: record["artifacts"][0].update(sha256="e" * 64)),
+            ("provider", lambda record: record.update(provider_status_verified=False)),
+        )
+        accepted_fixture = copy.deepcopy(self.record)
+        for label, mutate in mutations:
+            with self.subTest(label=label):
+                self.record = copy.deepcopy(accepted_fixture)
+                mutate(self.record)
+                output = self.root / label / "acceptance.json"
+                code, stdout, stderr = self.invoke_cli(output)
+                self.assertEqual(code, 1)
+                self.assertIn("PUBLICATION BLOCKED", stderr)
+                self.assertNotIn("Publication precondition passed", stdout)
+                self.assertFalse(output.exists())
+                self.assertFalse(output.parent.exists())
+
+    def test_cli_missing_evidence_cannot_create_acceptance_output(self):
+        output = self.root / "missing-input/acceptance.json"
+        code, stdout, stderr = self.invoke_cli(
+            output, environment={"DUAL_PLATFORM_GITHUB_EVIDENCE": str(self.github)},
+        )
+        self.assertEqual(code, 1)
+        self.assertIn("PUBLICATION BLOCKED", stderr)
+        self.assertNotIn("Publication precondition passed", stdout)
+        self.assertEqual(self.calls, [])
+        self.assertFalse(output.parent.exists())
+
+    def test_cli_preserves_existing_acceptance_bytes(self):
+        output = self.root / "acceptance.json"
+        previous = b'{"previous_verified_receipt":"must remain byte-identical"}\n'
+        output.write_bytes(previous)
+        code, stdout, stderr = self.invoke_cli(output)
+        self.assertEqual(code, 1)
+        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(output.read_bytes(), previous)
+        self.assertIn("PUBLICATION BLOCKED", stderr)
+        self.assertNotIn("Publication precondition passed", stdout)
+
+    def test_cli_cannot_overwrite_or_follow_output_symlinks(self):
+        for existing in (False, True):
+            with self.subTest(target_exists=existing):
+                target = self.root / ("existing-target.json" if existing else "missing-target.json")
+                previous = b"unchanged target bytes\n"
+                if existing:
+                    target.write_bytes(previous)
+                output = self.root / ("existing-link.json" if existing else "dangling-link.json")
+                output.symlink_to(target)
+                code, stdout, stderr = self.invoke_cli(output)
+                self.assertEqual(code, 1)
+                self.assertTrue(output.is_symlink())
+                self.assertEqual(output.readlink(), target)
+                self.assertEqual(target.exists(), existing)
+                if existing:
+                    self.assertEqual(target.read_bytes(), previous)
+                self.assertIn("PUBLICATION BLOCKED", stderr)
+                self.assertNotIn("Publication precondition passed", stdout)
+
+    def test_cli_non_json_output_is_rejected_without_creating_it(self):
+        output = self.root / "invalid-output/acceptance.txt"
+        code, stdout, stderr = self.invoke_cli(output)
+        self.assertEqual(code, 1)
+        self.assertIn("Acceptance output must be JSON", stderr)
+        self.assertNotIn("Publication precondition passed", stdout)
+        self.assertFalse(output.parent.exists())
+
+    def test_cli_optional_output_preserves_existing_success_interface(self):
+        before = set(self.root.iterdir())
+        code, stdout, stderr = self.invoke_cli()
+        self.assertEqual(code, 0, stderr)
+        self.assertIn(self.commit, stdout)
+        self.assertEqual(set(self.root.iterdir()), before)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_cli_nonfinite_acceptance_cannot_leave_a_partial_output(self):
+        # json.loads admits NaN; irrelevant provider metadata can therefore
+        # reach the writer even though all required release bindings match.
+        self.record["provider_metadata"] = {"unavailable_measurement": float("nan")}
+        output = self.root / "nonfinite/acceptance.json"
+        code, stdout, stderr = self.invoke_cli(output)
+        self.assertEqual(code, 1)
+        self.assertIn("PUBLICATION BLOCKED", stderr)
+        self.assertNotIn("Publication precondition passed", stdout)
+        self.assertFalse(output.exists(), "a failed JSON write must not strand a partial receipt")
 
 
 if __name__ == "__main__":

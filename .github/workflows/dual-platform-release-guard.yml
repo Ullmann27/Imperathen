@@ -46,6 +46,7 @@ jobs:
           python3 -m unittest discover -s tools/tests -p 'test_dual_platform_provenance.py' -v
           python3 -m unittest discover -s tools/tests -p 'test_require_dual_platform_release.py' -v
           python3 -m unittest discover -s tools/tests -p 'test_complete_dual_platform_release.py' -v
+          python3 -m unittest discover -s tools/tests -p 'test_collect_github_dual_platform_proof.py' -v
       - name: Check actual publisher refusal and existing draft recovery
         run: python3 -m unittest discover -s tests -p 'android_village_publication_test.py' -v
       - name: Report the scope of this workflow

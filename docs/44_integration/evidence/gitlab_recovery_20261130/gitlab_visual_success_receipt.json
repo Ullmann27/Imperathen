@@ -1,0 +1,24 @@
+{
+  "pipeline": 3130493428,
+  "source_commit": "f63fec7e14ee73ae656d6b585795e4df6bbb094f",
+  "job": {
+    "id": 18474714740,
+    "name": "nullstand-visual",
+    "status": "success",
+    "stage": "validate",
+    "commit": "f63fec7e14ee73ae656d6b585795e4df6bbb094f",
+    "started_at": "2026-11-30T04:44:29.244Z",
+    "finished_at": "2026-11-30T05:05:52.477Z",
+    "duration": 1283.232894,
+    "failure_reason": null,
+    "web_url": "https://gitlab.com/Ullmann27/Imperathen/-/jobs/18474714740"
+  },
+  "observed_markers": [
+    "2026-11-30T05:04:02.380978Z 01O AUTHORED_WORKPLACES_RESULT checks=2477 failures=0 walked_metres=78.83 max_speed=1.467",
+    "2026-11-30T05:04:02.380983Z 01O AUTHORED_WORKPLACES_PASS",
+    "2026-11-30T05:05:15.993141Z 01O ROMAN_CITY_VISUAL_PASS",
+    "2026-11-30T05:05:49.318327Z 01O ROMAN_CITY_VISUAL_PASS",
+    "2026-11-30T05:05:49.831133Z 01O GITLAB_NULLSTAND_TECHNICAL_JOB_PASS visual"
+  ],
+  "claim_scope": "Technical original Visual workflow passed; images have not been personally inspected here; no motion, physical-device or whole-pipeline approval."
+}

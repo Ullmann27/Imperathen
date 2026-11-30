@@ -7,6 +7,8 @@ const Art = preload("res://scripts/world/village_art.gd")
 const Behavior = preload("res://scripts/domain/npc_behavior.gd")
 const Activities := preload("res://scripts/visuals/resident_activity.gd")
 const LocalNavigation = preload("res://scripts/world/village/village_local_navigation.gd")
+const WorkplaceCatalog = preload("res://scripts/world/village/authored_workplace_catalog.gd")
+const MissionRoute = preload("res://scripts/world/village/mission_route.gd")
 const SOCIAL_DISTANCE := 1.3
 const SOCIAL_RANGE := 5.0
 var actors: Dictionary = {}
@@ -28,6 +30,12 @@ var _route_distances: Dictionary = {}
 var _route_directions: Dictionary = {}
 # Runtime-only path cache; the existing saved physical position is authoritative.
 var _local_paths: Dictionary = {}
+
+
+func request_restore() -> void:
+	# Explicit setup/load also restores when the saved clock did not change.
+	_behavior_restore = true
+	_local_paths.clear()
 
 
 func _process(delta: float) -> void:
@@ -168,6 +176,8 @@ func advance_to(time: float, force := false) -> void:
 		var target: Vector3 = pose.position
 		var motion := (target-actor.position).limit_length((.82+float(index%5)*.085)*elapsed)
 		motion.y = 0
+		if not WorkplaceCatalog.resident_site(String(item.id)).is_empty():
+			motion = _workplace_step(actor, motion)
 		var before := actor.position
 		var hit: KinematicCollision3D
 		if motion.length_squared() > .00000001:
@@ -279,6 +289,8 @@ func _advance_behavior(elapsed: float) -> void:
 			motion.y = 0.0
 		else:
 			_local_paths.erase(id)
+		if not WorkplaceCatalog.resident_site(String(item.id)).is_empty():
+			motion = _workplace_step(actor, motion)
 		var before := actor.position
 		var hit: KinematicCollision3D
 		if motion.length_squared() > .00000001:
@@ -340,6 +352,8 @@ func _local_motion(id: String, actor: CharacterBody3D, target: Vector3, mode: St
 	if seconds >= float(entry.retry) and (goal_changed or entry.waypoints.is_empty()):
 		entry.target = target
 		entry.waypoints = LocalNavigation.plan(actor,target)
+		if entry.waypoints.is_empty() and mode == "rejoin" and not WorkplaceCatalog.resident_site(id).is_empty():
+			entry.waypoints = _workplace_grid_rejoin(actor,target)
 		entry.retry = seconds+.6
 	var waypoints: Array = entry.waypoints
 	while not waypoints.is_empty() and actor.global_position.distance_to(waypoints.front()) <= LocalNavigation.ARRIVAL:
@@ -566,4 +580,70 @@ func snapshot() -> Array[Dictionary]:
 	for id: String in actors:
 		var actor: Node3D = actors[id]
 		result.append({"id":id,"position":actor.position,"visible":actor.visible,"activity":actor.get_meta("activity","idle")})
+	return result
+
+
+## Keep the existing physical body/controller as movement authority. Only the
+## two new workplace routines need the raised west-bridge support. Cast against
+## actual static geometry and sweep the resulting step; never assign a pose.
+func _workplace_ground_point(actor: CharacterBody3D, point: Vector3) -> Vector3:
+	var highest: float = -INF
+	var offsets: Array[Vector2] = [Vector2.ZERO,Vector2(0.14,0.0),Vector2(-0.14,0.0),Vector2(0.0,0.14),Vector2(0.0,-0.14),Vector2(0.28,0.0),Vector2(-0.28,0.0),Vector2(0.0,0.28),Vector2(0.0,-0.28),Vector2(0.20,0.20),Vector2(-0.20,0.20),Vector2(0.20,-0.20),Vector2(-0.20,-0.20)]
+	for offset: Vector2 in offsets:
+		var at: Vector3 = point+Vector3(offset.x,0.0,offset.y)
+		var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+			at+Vector3.UP*0.30,at-Vector3.UP*0.35,1,[actor.get_rid()])
+		var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+		if hit.is_empty():
+			continue
+		var normal: Vector3 = hit["normal"]
+		var floor_point: Vector3 = hit["position"]
+		if normal.is_finite() and floor_point.is_finite() and normal.dot(Vector3.UP)>=0.75:
+			highest = maxf(highest,floor_point.y)
+	if not is_finite(highest):
+		return Vector3.INF
+	# Preserve the original 1-cm foot-origin clearance while crossing paving
+	# joints and threshold edges; never lower the body through rear support.
+	point.y = highest+0.01
+	return point
+
+
+func _workplace_step(actor: CharacterBody3D, motion: Vector3) -> Vector3:
+	if motion.length_squared() <= 0.00000001:
+		return motion
+	var goal: Vector3 = _workplace_ground_point(actor, actor.global_position + motion)
+	if not goal.is_finite() or absf(goal.y - actor.global_position.y) > 0.20:
+		return Vector3.ZERO
+	return goal - actor.global_position
+
+
+## Old saves retain their observed positions. Rejoin the new authored routine
+## through the existing village grid, checking every short leg with the real
+## resident capsule and live colliders. A blocked path waits/replans normally.
+func _workplace_grid_rejoin(actor: CharacterBody3D, target: Vector3) -> Array[Vector3]:
+	var start: Vector3 = actor.global_position
+	var coarse: PackedVector2Array = MissionRoute.local_path(Vector2(start.x,start.z),Vector2(target.x,target.z))
+	if coarse.is_empty():
+		return []
+	var endpoints: Array[Vector3] = []
+	for point: Vector2 in coarse:
+		endpoints.append(Vector3(point.x,start.y,point.y))
+	endpoints.append(target)
+	var result: Array[Vector3] = []
+	var previous: Vector3 = start
+	for endpoint: Vector3 in endpoints:
+		var planar: Vector3 = Vector3(endpoint.x-previous.x,0.0,endpoint.z-previous.z)
+		var count: int = maxi(1,ceili(planar.length()/0.35))
+		var leg_start: Vector3 = previous
+		for index: int in range(1,count+1):
+			var point: Vector3 = leg_start + planar * (float(index)/float(count))
+			point.y = previous.y
+			point = _workplace_ground_point(actor,point)
+			if not point.is_finite() or absf(point.y-previous.y)>0.20 or not LocalNavigation.clear_leg(actor,previous,point):
+				return []
+			if previous.distance_to(point)>0.001:
+				result.append(point)
+				if result.size()>1024:
+					return []
+			previous = point
 	return result

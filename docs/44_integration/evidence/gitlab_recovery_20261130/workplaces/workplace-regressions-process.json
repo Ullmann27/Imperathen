@@ -1,0 +1,21 @@
+{
+  "base_head": "e651910b48ad314c94a16dfe3539c4ecd1b214ed",
+  "checks": [
+    {
+      "script": "res://tests/village_collision_test.gd",
+      "exit_code": 0,
+      "seconds": 10.98808621399985,
+      "engine_errors": [],
+      "log": "/home/agent/imperathen_checks_20261130/workplace-village-collision.log",
+      "completed_utc": "2026-11-30T04:26:28.926933+00:00"
+    },
+    {
+      "script": "res://tests/npc_behavior_world_test.gd",
+      "exit_code": 0,
+      "seconds": 16.901836903999538,
+      "engine_errors": [],
+      "log": "/home/agent/imperathen_checks_20261130/workplace-npc-behavior.log",
+      "completed_utc": "2026-11-30T04:26:45.828889+00:00"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "scope": "Same strict native acceptance plus immediate stop on emitted engine errors; persist source snapshot before invocation",
+  "pass_marker_alone_sufficient": false,
+  "no_log_suppression": true,
+  "files": []
+}

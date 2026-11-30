@@ -18,6 +18,8 @@ import sys
 import tempfile
 import zipfile
 
+import apk_retention
+
 from validate_android_apk import (FRONTIER_RESOURCES, HERO_RESOURCES, OPENING_RESOURCES,
                                  VILLAGE_LIFE_RESOURCES, CHILDHOOD_RESOURCES,
                                  CAMPAIGN_BIBLE_RESOURCES, MESHY_REGISTRY_RESOURCES,
@@ -398,18 +400,90 @@ def verify_and_stage(android: Path, runtime: Path, public: Path, source: str, ru
     return {"apk": apk_name, "sha256": checksum, "size_bytes": size}
 
 
-def require_dual_platform_release(public: Path, source: str, proof: dict) -> None:
-    """Verify the exact APK before any release creation, upload or publication."""
-    subprocess.run([
-        sys.executable, str(Path(__file__).resolve().parent / "require_dual_platform_release.py"),
-        "--source-commit", source, "--repository", REPO,
-        "--artifact", str(public / proof["apk"]),
-    ], check=True)
+def require_dual_platform_release(public: Path, source: str, proof: dict) -> dict:
+    """Recheck live provider proofs before any publication or retention action."""
+    with tempfile.TemporaryDirectory(prefix="imperathen-current-acceptance-") as directory:
+        acceptance_path = Path(directory) / "acceptance.json"
+        subprocess.run([
+            sys.executable, str(Path(__file__).resolve().parent / "require_dual_platform_release.py"),
+            "--source-commit", source, "--repository", REPO,
+            "--artifact", str(public / proof["apk"]),
+            "--acceptance-output", str(acceptance_path),
+        ], check=True)
+        acceptance = read_json(acceptance_path)
+    require(acceptance.get("schema") == "game.dual-ci-acceptance/v1"
+            and acceptance.get("status") == "passed"
+            and acceptance.get("provider_status_verified") is True,
+            "No fresh live dual-platform acceptance was returned")
+    return acceptance
+
+
+def prepare_apk_retention(public: Path, source: str, proof: dict, acceptance: dict) -> Path:
+    """Bind the existing acceptance to a deterministic, restartable APK marker."""
+    require(acceptance.get("schema") == "game.dual-ci-acceptance/v1"
+            and acceptance.get("status") == "passed"
+            and acceptance.get("provider_status_verified") is True,
+            "Retention requires fresh verified provider acceptance")
+    require(public.is_dir() and not public.is_symlink()
+            and not any(path.is_symlink() for path in public.iterdir()),
+            "Publication inputs must not contain symlinks")
+    identity = acceptance.get("source", {})
+    require(identity.get("repository") == REPO and identity.get("commit") == source
+            and re.fullmatch(r"[0-9a-f]{40}", str(identity.get("tree", ""))) is not None,
+            "Retention acceptance describes another source")
+    candidates = acceptance.get("artifacts", []) + acceptance.get("github_artifacts", [])
+    matches = [row for row in candidates if isinstance(row, dict) and row.get("kind") == "apk"
+               and row.get("source_commit") == source and row.get("sha256") == proof["sha256"]
+               and row.get("bytes") == proof["size_bytes"]]
+    certificates = {row.get("signing_certificate_sha256") for row in matches}
+    require(len(certificates) == 1
+            and all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) for value in certificates),
+            "Retention requires the accepted original signing identity of these APK bytes")
+    prefix = "IMPERATHEN-" + source[:8]
+    # Live verification is repeated on every invocation. Its wall-clock field
+    # is not an immutable artifact identity and is omitted from this binding.
+    binding = {key: value for key, value in acceptance.items() if key != "verified_at"}
+    binding["retention_serialization"] = {
+        "scope": "stable acceptance binding; live verification repeated before publication",
+        "omitted_fields": ["verified_at"],
+    }
+    name = prefix + "-DualPlatform-Abnahme.json"
+    path = public / name
+    data = (json.dumps(binding, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n").encode("utf-8")
+    require(not path.is_symlink() and (not path.exists() or path.read_bytes() == data),
+            "An existing acceptance binding differs")
+    if not path.exists():
+        with path.open("xb") as stream:
+            stream.write(data)
+    approval_files = {
+        "build": prefix + "-Buildnachweis.json",
+        "apk_validation": prefix + "-APK-Pruefung.json",
+        "engine": prefix + "-Godot-Pruefungen.json",
+        "runtime": prefix + "-Emulatorpruefung.json",
+        "dual_platform": name,
+    }
+    for role, suffix in (("motion_gate", "-Motion-Quality-Gate.json"),
+                         ("motion_measurement", "-Motion-Messungen.json")):
+        if (public / (prefix + suffix)).is_file():
+            approval_files[role] = prefix + suffix
+    marker = apk_retention.prepare_marker(
+        public, source_commit=source, source_tree=identity["tree"],
+        apk_name=proof["apk"], expected_signer_sha256=next(iter(certificates)),
+        approval_files=approval_files, repository=REPO,
+    )
+    sums = public / (prefix + "-SHA256SUMS.txt")
+    require(not sums.is_symlink(), "Unsafe checksum output")
+    files = sorted(path for path in public.iterdir() if path.is_file() and path != sums)
+    sums.write_text("".join(f"{digest(path)}  {path.name}\n" for path in files), encoding="utf-8")
+    return marker
 
 
 def publish(public: Path, temporary: Path, source: str, run_id: str, proof: dict,
             profile: dict | None = None) -> str:
-    require_dual_platform_release(public, source, proof)
+    retention_policy = read_json(Path(__file__).resolve().parents[1] / "config/apk-retention.json")
+    apk_retention.policy_value(retention_policy)
+    acceptance = require_dual_platform_release(public, source, proof)
+    marker = prepare_apk_retention(public, source, proof, acceptance)
     tag = (profile["tag_prefix"] if profile else "village-2026-11-23-") + source[:8]
     notes = ("## IMPERATHEN 0.3.0 – Wiederaufbau und Leben im Dorf\n\n"
              f"Android ARM64: **{proof['apk']}**. Größe: {proof['size_bytes']} Bytes.\n\n"
@@ -443,8 +517,14 @@ def publish(public: Path, temporary: Path, source: str, run_id: str, proof: dict
     release_id = release["id"]
     files = {p.name: p for p in public.iterdir() if p.is_file() and not p.is_symlink()}
     existing = {a["name"]: a for a in release.get("assets", [])}
-    require(set(existing) <= set(files), "Existing release contains unexpected files")
+    require(apk_retention.PRUNE_NAME not in existing,
+            "This APK version was retired or marked for retirement; it must not be uploaded again")
+    allowed = set(files) | {apk_retention.CONFIRMATION_NAME}
+    require(set(existing) <= allowed, "Existing release contains unexpected files")
     for name, asset in existing.items():
+        if name == apk_retention.CONFIRMATION_NAME:
+            # The retention finalizer validates this immutable restart receipt.
+            continue
         require(asset.get("size") == files[name].stat().st_size, "Refusing to replace different asset")
         expected = "sha256:" + digest(files[name])
         if asset.get("digest") is not None:
@@ -458,7 +538,7 @@ def publish(public: Path, temporary: Path, source: str, run_id: str, proof: dict
         gh("release", "upload", tag, "--repo", REPO, *missing)
     release = api(f"releases/{release_id}")
     assets = {a["name"]: a for a in release.get("assets", [])}
-    require(set(assets) == set(files), "Uploaded file inventory is incomplete")
+    require(set(files) <= set(assets) <= allowed, "Uploaded file inventory is incomplete")
     for name, path in files.items():
         require(assets[name].get("state") == "uploaded" and assets[name].get("size") == path.stat().st_size,
                 "Uploaded file has wrong size or state")
@@ -473,6 +553,14 @@ def publish(public: Path, temporary: Path, source: str, run_id: str, proof: dict
         request.write_text(json.dumps({"draft": False, "prerelease": True, "make_latest": "false", "body": notes}), encoding="utf-8")
         gh("api", f"repos/{REPO}/releases/{release_id}", "--method", "PATCH", "--input", str(request))
     require(api(f"releases/{release_id}").get("draft") is False, "Release remains a draft")
+    retention_result = apk_retention.finalize_publication(
+        apk_retention.GhReleaseTransport(repository=REPO), release_id=release_id,
+        expected_marker=marker, policy=retention_policy,
+    )
+    require(retention_result.get("complete") is True
+            and retention_result.get("download_verified") is True
+            and release_id in retention_result.get("retained_release_ids", []),
+            "This APK version was retired during publication; only newer verified downloads remain")
     return f"https://github.com/{REPO}/releases/tag/{tag}"
 
 

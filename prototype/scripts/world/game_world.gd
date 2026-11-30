@@ -200,6 +200,7 @@ func setup(state: Dictionary) -> void:
 					tree.kind = "oak"
 		_set_vegetation_origin(id)
 		grove.populate([] if is_instance_valid(vegetation) else placements)
+	population.request_restore()
 	sync_state(state)
 	_story_companions.reset(state)
 	set_mode("person")
@@ -856,13 +857,15 @@ func _create_terrain() -> void:
 		var x := random.randf_range(-61, -33) if index < 22 else random.randf_range(-20, 43)
 		var z := random.randf_range(-42, 28) if index < 22 else random.randf_range(-46, -27)
 		var at := Vector3(x,0,z)
-		if VillageLayout.reserved(Vector2(x,z),1.3) or VillageLayout.road(Vector2(x,z)):
+		# Consume the original RNG sequence before new workplace exclusions, so
+		# clearing the added plots does not relocate existing scenery elsewhere.
+		if VillageLayout.reserved(Vector2(x,z),1.3,false) or VillageLayout.road(Vector2(x,z),false):
 			continue
-		if ValdoraLand.in_track(Vector2(x,z),1.2):
-			random.randf_range(0.8,1.15)
-			random.randf_range(-PI,PI)
+		var tree_scale: float = random.randf_range(0.8,1.15)
+		var tree_yaw: float = random.randf_range(-PI,PI)
+		if VillageLayout.Workplaces.reserved(Vector2(x,z),1.3) or ValdoraLand.in_track(Vector2(x,z),1.2):
 			continue
-		tree_sites.append({"kind":Grove.KINDS[index%3],"position":at,"scale":random.randf_range(0.8,1.15),"yaw":random.randf_range(-PI,PI)})
+		tree_sites.append({"kind":Grove.KINDS[index%3],"position":at,"scale":tree_scale,"yaw":tree_yaw})
 		Art.box_collider(ground, Vector3(0.44,2.6,0.44), at+Vector3.UP*1.3)
 	for at in [Vector3(-18,0,8),Vector3(6,0,-12),Vector3(-19,0,15),Vector3(26,0,16)]:
 		tree_sites.append({"kind":Grove.KINDS[tree_sites.size()%3],"position":at,"scale":0.92,"yaw":random.randf_range(-PI,PI)})
@@ -871,9 +874,12 @@ func _create_terrain() -> void:
 		var location := Vector3(random.randf_range(-58, 48), -0.05, random.randf_range(-45, 31))
 		if location.x > -20 and location.x < 29 and location.z > -22 and location.z < 19:
 			continue
-		if VillageLayout.reserved(Vector2(location.x,location.z),1.0) or VillageLayout.road(Vector2(location.x,location.z)):
+		if VillageLayout.reserved(Vector2(location.x,location.z),1.0,false) or VillageLayout.road(Vector2(location.x,location.z),false):
 			continue
-		Art.sphere(ground, random.randf_range(0.35, 0.90), location, _materials["dark_stone"], Vector3(1.3, 0.6, 1.0))
+		var rock_radius: float = random.randf_range(0.35,0.90)
+		if VillageLayout.Workplaces.reserved(Vector2(location.x,location.z),1.0):
+			continue
+		Art.sphere(ground,rock_radius,location,_materials["dark_stone"],Vector3(1.3,0.6,1.0))
 	# Older saved careers retain their old boundary; new village lives stream beyond it.
 	var boundary := Node3D.new()
 	boundary.name = "LegacyBoundary"
@@ -1463,15 +1469,30 @@ func _player_support_floor() -> float:
 	var nominal: float = centre.y - half_height
 	# Layer 1 is authored static world geometry. Do not ground the boy on a
 	# resident, enemy, carried prop or the capsule itself.
-	var query := PhysicsRayQueryParameters3D.create(centre,Vector3(centre.x,nominal-0.18,centre.z),1,[_player.get_rid()])
-	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
-	if hit.is_empty():
-		return INF
-	var normal: Vector3 = hit.normal
-	var point: Vector3 = hit.position
-	if not point.is_finite() or not normal.is_finite() or normal.dot(Vector3.UP) < cos(_player.floor_max_angle) or absf(point.y-nominal)>0.15:
-		return INF
-	return point.y
+	# A centre ray can land exactly on a paving bevel while the actual capsule
+	# rests on the adjacent flat stone. Keep the same floor angle and height
+	# gates, then look for real static support inside the capsule's footprint.
+	var radius: float = capsule.radius * minf(shape.global_basis.x.length(),shape.global_basis.z.length())
+	var reach: float = radius * 0.5
+	var diagonal: float = reach / sqrt(2.0)
+	var offsets: Array[Vector2] = [Vector2.ZERO,Vector2(reach,0.0),Vector2(-reach,0.0),
+		Vector2(0.0,reach),Vector2(0.0,-reach),Vector2(diagonal,diagonal),
+		Vector2(diagonal,-diagonal),Vector2(-diagonal,diagonal),Vector2(-diagonal,-diagonal)]
+	var support: float = -INF
+	for offset: Vector2 in offsets:
+		var origin: Vector3 = centre + Vector3(offset.x,0.0,offset.y)
+		var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(origin,Vector3(origin.x,nominal-0.18,origin.z),1,[_player.get_rid()])
+		var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+		if hit.is_empty():
+			continue
+		var normal: Vector3 = hit.normal
+		var point: Vector3 = hit.position
+		if not point.is_finite() or not normal.is_finite() or normal.dot(Vector3.UP) < cos(_player.floor_max_angle) or absf(point.y-nominal)>0.15:
+			continue
+		if offset == Vector2.ZERO:
+			return point.y
+		support = maxf(support,point.y)
+	return support if is_finite(support) else INF
 
 
 func _pan_city_camera(delta: float) -> void:

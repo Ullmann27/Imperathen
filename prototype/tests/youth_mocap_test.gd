@@ -59,6 +59,9 @@ func _run_outfit(outfit: String) -> void:
 		return
 	var actor := Person.new()
 	root.add_child(actor)
+	# VillagePerson places its model 0.9 m below the physics capsule's
+	# centre. Match the production standing placement above floor y = 0.
+	actor.position.y = 0.9
 	actor.set_process(false)
 	actor.configure("player","italia",12)
 	_check(actor.configure_meshy_youth(true,outfit),"Original youth complete "+outfit)
