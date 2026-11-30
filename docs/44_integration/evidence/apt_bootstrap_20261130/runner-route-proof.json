@@ -1,0 +1,14 @@
+{
+  "schema": "imperathen.apt-route-original-trace-excerpt/v1",
+  "project_id": 89577832,
+  "pipeline_id": 3132671452,
+  "job_id": 18489351087,
+  "controller_commit": "54e9cb9bccf54d1b7c6d8a4d9b5d059d5b3bc80d",
+  "observation_sha256": "31cba0fc4e6ee4a2da62aaf732d099454a369393a0ba5b3c13245b0670871fe1",
+  "complete_trace_sha256": "40d305bdbd05e52a056a13d05faf59060064383c00e959e8213329467f654645",
+  "excerpt_is_contiguous_original": true,
+  "content": "2026-11-30T13:22:45.203233Z 01E APT_ROUTE_FAILED original exit=124 phase=signed_update\n2026-11-30T13:22:48.514266Z 01O APT_ROUTE_VERIFIED azure; signed fresh indices and all three exact package bytes\n2026-11-30T13:22:48.514270Z 01O APT_ROUTE_BYTE_PROOF_BEGIN azure\n2026-11-30T13:22:48.515154Z 01O 80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31  /usr/share/keyrings/ubuntu-archive-keyring.gpg\n2026-11-30T13:22:48.515156Z 01O cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0  /builds/Ullmann27/Imperathen/artifacts/apt-network-probe/azure/noble-InRelease\n2026-11-30T13:22:48.515157Z 01O 2c6fb8179bb7aca0db04f6617076befca38e3641e29f7d1eaebec7483869d30e  /builds/Ullmann27/Imperathen/artifacts/apt-network-probe/azure/noble-updates-InRelease\n2026-11-30T13:22:48.515157Z 01O 2d89c3226a06837f9495238c747e865766b1ddac5e1a7b118e1ea40ab1b46081  /builds/Ullmann27/Imperathen/artifacts/apt-network-probe/azure/noble-backports-InRelease\n2026-11-30T13:22:48.515158Z 01O 73f646baf147b6086f227219f4340605813ccebb0bb1d205cb5eccdabb58ef42  /builds/Ullmann27/Imperathen/artifacts/apt-network-probe/azure/noble-security-InRelease\n2026-11-30T13:22:48.515158Z 01O package\tversion\tarchitecture\texpected_bytes\tactual_bytes\texpected_sha256\tactual_sha256\tindex_filename\n2026-11-30T13:22:48.515159Z 01O libraw1394-11\t2.1.2-2build3\tamd64\t26192\t26192\t0a6c9d979bd0301175340546a832c6dd4e94164eff9c4bcabcae97fb0dcf215b\t0a6c9d979bd0301175340546a832c6dd4e94164eff9c4bcabcae97fb0dcf215b\tpool/main/libr/libraw1394/libraw1394-11_2.1.2-2build3_amd64.deb\n2026-11-30T13:22:48.515160Z 01O libavc1394-0\t0.5.4-5build3\tamd64\t15442\t15442\t28141f0e1a2011deef364a931b4a0fb9ab053416320ed7fd0b8747f251e6e5d7\t28141f0e1a2011deef364a931b4a0fb9ab053416320ed7fd0b8747f251e6e5d7\tpool/main/liba/libavc1394/libavc1394-0_0.5.4-5build3_amd64.deb\n2026-11-30T13:22:48.515161Z 01O libunibreak5\t5.1-2build1\tamd64\t25012\t25012\t62576c95652b6c0a02e3d0fe9e2da6d0666c375d71c43da9d884c77417956ae4\t62576c95652b6c0a02e3d0fe9e2da6d0666c375d71c43da9d884c77417956ae4\tpool/universe/libu/libunibreak/libunibreak5_5.1-2build1_amd64.deb\n2026-11-30T13:22:48.515170Z 01O APT_ROUTE_BYTE_PROOF_END azure\n",
+  "product_execution": false,
+  "package_installation": false,
+  "release_approved": false
+}
