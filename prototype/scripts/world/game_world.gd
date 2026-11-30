@@ -50,9 +50,11 @@ var opening_props = preload("res://scripts/world/village/opening_props.gd").new(
 ## I-01 cups and jug follow the saved morning state (presentation only).
 ## Created with the scene so worlds that never build it own no orphan node.
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
+const I02Props = preload("res://scripts/world/village/i02_props.gd")
 const I03Props = preload("res://scripts/world/village/i03_props.gd")
 const I04Props = preload("res://scripts/world/village/i04_props.gd")
 var i01_props: Node3D
+var i02_props: Node3D
 var i03_props: Node3D
 var i04_props: Node3D
 var tree_sites := []
@@ -178,6 +180,8 @@ func setup(state: Dictionary) -> void:
 	else:
 		_player.position = Vector3(0, 1, 8)
 	_player.velocity = Vector3.ZERO
+	# A loaded/teleported body must not inherit the previous location's floor.
+	_figure.youth_ground_floor_y = INF
 	_running = false
 	_actions.reset()
 	_camera_yaw = START_YAW
@@ -248,6 +252,8 @@ func sync_state(state: Dictionary) -> void:
 	_figure.set_market_gear(GearMarket.equipped_models(state))
 	if is_instance_valid(i01_props):
 		i01_props.sync_state(state, _figure)
+	if is_instance_valid(i02_props):
+		i02_props.sync_state(state, _figure)
 	if is_instance_valid(i03_props):
 		i03_props.sync_state(state, _figure)
 	_figure.set_jug_carry((is_instance_valid(i01_props) and i01_props.jug_in_hand()) or (is_instance_valid(i03_props) and i03_props.jug_in_hand()))
@@ -326,6 +332,9 @@ func is_menu_flight() -> bool:
 func set_active(active: bool) -> void:
 	if not active:
 		_impact_remaining = 0.0
+		if is_instance_valid(_figure):
+			# Scripted film poses and suspended worlds own their presentation.
+			_figure.youth_ground_floor_y = INF
 	regional.set_active(active)
 	_active = active
 	if active:
@@ -384,6 +393,9 @@ func get_cinematic_anchor(key: String) -> Vector3:
 		_:
 			if key.begins_with("i01_"):
 				return I01Props.anchor(key)
+			# I02 returns the actual moving world-space handle, not a local point.
+			if key in ["i02_basket", "i02_correct"]:
+				return i02_props.anchor(key) if is_instance_valid(i02_props) else Vector3.INF
 			if key.begins_with("i03_") and is_instance_valid(i03_props):
 				return to_global(i03_props.anchor(key))
 			if key.begins_with("i04_") and is_instance_valid(i04_props):
@@ -734,6 +746,8 @@ func _build_scene() -> void:
 	add_child(opening_props)
 	i01_props = I01Props.new()
 	add_child(i01_props)
+	i02_props = I02Props.new()
+	add_child(i02_props)
 	i03_props = I03Props.new()
 	add_child(i03_props)
 	i04_props = I04Props.new()
@@ -1309,6 +1323,9 @@ func _physics_process(delta: float) -> void:
 		var stream_velocity := _player.get_real_velocity() if _active and _mode == "person" and is_instance_valid(_player) else Vector3.ZERO
 		regional_terrain.follow(get_player_position(), _quality_profile, stream_velocity)
 		regional_terrain.waystation.update_nearby(get_player_position(),_state.village.economy.get("freight",{}),delta)
+		regional_terrain.waystation._update_workshop_grove(get_player_position(),_quality_profile,
+			_vegetation_wind_time if _vegetation_wind_time >= 0.0 else _animation_time,
+			float(_weather_view.get("wind",1.0)),delta)
 	population.update_nearby(get_player_position(),_active and _mode == "person")
 	if is_instance_valid(vegetation):
 		vegetation.set_player_position(get_player_position())
@@ -1419,6 +1436,42 @@ func _move_player(delta: float) -> void:
 	_player.move_and_slide()
 	_player.position.x = clampf(_player.position.x, -15999.0, 15999.0)
 	_player.position.z = clampf(_player.position.z, -15999.0, 15999.0)
+	# The original rig uses the existing calibrated visual-only sole solver.
+	# Supply the real support after this completed physics move, as the city
+	# already does; never drag a falling body or alter collision/quest state.
+	_figure.youth_ground_floor_y = _player_support_floor() if _figure._uses_youth_mocap() else INF
+
+
+func _player_support_floor() -> float:
+	if not is_instance_valid(_player) or not _player.is_inside_tree() or not _player.is_on_floor():
+		return INF
+	var at: Vector3 = _player.global_position
+	if not at.is_finite():
+		return INF
+	var shape: CollisionShape3D = _player.get_node_or_null("CollisionShape3D") as CollisionShape3D
+	# The production capsule has a generated child, not a persistent node name.
+	if shape == null:
+		for child: Node in _player.get_children():
+			if child is CollisionShape3D and not child.disabled and child.shape is CapsuleShape3D:
+				shape = child as CollisionShape3D
+				break
+	if not is_instance_valid(shape) or shape.disabled or not shape.shape is CapsuleShape3D:
+		return INF
+	var capsule: CapsuleShape3D = shape.shape as CapsuleShape3D
+	var centre: Vector3 = shape.global_position
+	var half_height: float = capsule.height * 0.5 * shape.global_basis.y.length()
+	var nominal: float = centre.y - half_height
+	# Layer 1 is authored static world geometry. Do not ground the boy on a
+	# resident, enemy, carried prop or the capsule itself.
+	var query := PhysicsRayQueryParameters3D.create(centre,Vector3(centre.x,nominal-0.18,centre.z),1,[_player.get_rid()])
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return INF
+	var normal: Vector3 = hit.normal
+	var point: Vector3 = hit.position
+	if not point.is_finite() or not normal.is_finite() or normal.dot(Vector3.UP) < cos(_player.floor_max_angle) or absf(point.y-nominal)>0.15:
+		return INF
+	return point.y
 
 
 func _pan_city_camera(delta: float) -> void:

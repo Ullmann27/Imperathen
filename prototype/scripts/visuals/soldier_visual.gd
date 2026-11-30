@@ -164,9 +164,50 @@ static func far_mesh(role_name: String) -> Mesh:
 		var mesh_instance := template as MeshInstance3D
 		if mesh_instance == null:
 			mesh_instance = template.find_children("*", "MeshInstance3D", true, false)[0]
-		_far_meshes[role_name] = mesh_instance.mesh
+		_far_meshes[role_name] = _ground_far_mesh(mesh_instance.mesh)
 		template.free()
 	return _far_meshes[role_name]
+
+# The original unskinned company silhouettes have an authored positive
+# rest-sole height. Match their actual mesh floor to the root, just as
+# AuthoredGround does for the imported rig, without touching shared GLBs.
+# This is a one-time cached geometry translation, not a phase-dependent
+# offset fitted to a regression sample.
+static func _ground_far_mesh(source: Mesh) -> Mesh:
+	if not source is ArrayMesh or source.get_surface_count() != 1 or source.get_blend_shape_count() != 0:
+		return source
+	var arrays: Array = source.surface_get_arrays(0)
+	if arrays.size() != Mesh.ARRAY_MAX or not arrays[Mesh.ARRAY_VERTEX] is PackedVector3Array:
+		return source
+	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	if vertices.is_empty():
+		return source
+	var lowest: float = INF
+	for point: Vector3 in vertices:
+		if not point.is_finite():
+			return source
+		lowest = minf(lowest, point.y)
+	if not is_finite(lowest) or lowest <= 0.000001:
+		return source
+
+	# Preserve imported normals, UVs and LODs without unpacking and repacking them.
+	var surfaces: Array = source.get("_surfaces")
+	var surface: Dictionary = surfaces[0]
+	var bounds: AABB = surface.aabb
+	bounds.position.y -= lowest
+	surface.aabb = bounds
+	var format: int = surface.format
+	if not (format & Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES):
+		var count: int = surface.vertex_count
+		var stride := RenderingServer.mesh_surface_get_format_vertex_stride(format, count)
+		var data: PackedByteArray = surface.vertex_data
+		for i: int in count:
+			data.encode_float(i * stride + 4, vertices[i].y - lowest)
+		surface.vertex_data = data
+	var grounded := ArrayMesh.new()
+	grounded.set("_surfaces", surfaces)
+	return grounded if grounded.get_surface_count() == 1 else source
+
 
 func _body_scene() -> PackedScene:
 	# Keep asset selection separate from the production player/skin binding.

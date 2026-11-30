@@ -6,6 +6,7 @@ extends RefCounted
 
 const KIT_SCENE := "res://assets/interiors/interior_kit.glb"
 const MANIFEST := "res://assets/interiors/kit_manifest.json"
+const BreakfastBread = preload("res://assets/operation_prima/breakfast_bread.gd")
 const TEXTURE := "res://assets/interiors/textures/%s_%s.png"
 const MATERIALS := ["oak", "wood_rough", "wicker", "straw", "linen", "wool", "leather", "terracotta",
 	"coarseware", "iron", "bronze", "stone", "food", "hearth_clay", "embers"]
@@ -89,6 +90,24 @@ static func _load_meshes() -> void:
 	for node: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
 		meshes[String(node.name)] = node.mesh
 	scene.free()
+	if not meshes.has("table_bread"):
+		return
+	var bread := BreakfastBread.build_mesh()
+	if bread == null:
+		return
+	meshes["table_bread"] = bread
+	var atlas := bread.surface_get_material(0) as StandardMaterial3D
+	for surface in bread.get_surface_count():
+		var source := bread.surface_get_material(surface) as StandardMaterial3D
+		var key := source.resource_name.trim_prefix("INT_")
+		if not materials.has(key):
+			var paint := source.duplicate() as StandardMaterial3D
+			paint.resource_name = "Interior_" + key
+			# Three UV islands share one texture set after room batching.
+			paint.albedo_texture = atlas.albedo_texture
+			paint.normal_texture = atlas.normal_texture
+			paint.roughness_texture = atlas.roughness_texture
+			materials[key] = paint
 
 
 ## Drops the source meshes once every room is merged; ensure() reloads them.
