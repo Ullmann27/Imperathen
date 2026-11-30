@@ -2,7 +2,7 @@ name: IMPERATHEN Fold7 candidate – real city, genuine APK, image checks
 
 on:
   push:
-    branches: ['integration/fold7-release-candidate-20261125', 'hoplite/*--stand-zero', 'integration/astra-sol-stand-zero-20261128', 'integration/astra-sol-complete-20261128', 'integration/astra-sol-apk-finalization-20261128', 'integration/astra-sol-apk-finalization-v2-20261128']
+    branches: ['integration/fold7-release-candidate-20261125', 'hoplite/*--stand-zero', 'integration/astra-sol-stand-zero-20261128', 'integration/astra-sol-complete-20261128', 'integration/astra-sol-apk-finalization-20261128', 'integration/astra-sol-apk-finalization-v2-20261128', 'integration/nullstand-four-chats-20261129', 'fix/nullstand-apk-build-20261129']
   pull_request:
     paths:
       - 'prototype/**'
@@ -17,6 +17,8 @@ on:
       - 'docs/28_city_sandbox/original-youth-runtime.json'
       - 'tools/build_android_prototype.py'
       - 'tools/check_prototype.py'
+      - 'tools/integration/stage_nullstand_build_inputs.py'
+      - 'tests/android_nullstand_build_inputs_test.py'
       - 'tests/android_package_isolation_test.py'
       - 'tests/roman_city_layout_test.py'
       - 'tests/city_collision_match_test.py'
@@ -47,6 +49,20 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Require integrated Nullstand runtime sources before starting production
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/integration/stage_nullstand_build_inputs.py preflight
+          python3 -B -m unittest tests.android_nullstand_build_inputs_test -v
+      - name: Stage only the exact reviewed Taberna and Fabrica originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/integration/stage_nullstand_build_inputs.py workplaces \
+            --report artifacts/city/workplaces/input-receipt.json
       - name: Document immutable source and run isolated QA package tests
         shell: bash
         run: |
@@ -167,6 +183,32 @@ jobs:
       - name: Complete native vegetation meshes and distance impostors
         shell: bash
         run: bash tools/integration/prepare_vegetation_assets.sh
+      - name: Bake original workplace collisions and routes before source fingerprints
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/city/workplaces
+          "$GODOT_BIN" --headless --path prototype --import --quit 2>&1 | tee artifacts/city/workplaces/import-before.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/city/workplaces/import-before.log
+          "$GODOT_BIN" --headless --path prototype \
+            --script "$GITHUB_WORKSPACE/tools/world/build_authored_workplaces.gd" \
+            2>&1 | tee artifacts/city/workplaces/bake.log
+          grep -q AUTHORED_WORKPLACES_BUILD artifacts/city/workplaces/bake.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/city/workplaces/bake.log
+          python3 -B tools/integration/stage_nullstand_build_inputs.py verify-workplace-bake \
+            --report artifacts/city/workplaces/bake-receipt.json
+          "$GODOT_BIN" --headless --path prototype --import --quit 2>&1 | tee artifacts/city/workplaces/import-after.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/city/workplaces/import-after.log
+          "$GODOT_BIN" --headless --path prototype \
+            --script "$GITHUB_WORKSPACE/tools/world/bake_valdora_route_grid.gd" \
+            2>&1 | tee artifacts/city/workplaces/routes.log
+          grep -q VALDORA_ROUTE_GRID artifacts/city/workplaces/routes.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/city/workplaces/routes.log
+          IMPERATHEN_REQUIRE_ORIGINAL_YOUTH=1 "$GODOT_BIN" --headless --path prototype --fixed-fps 60 \
+            --script res://tests/authored_workplaces_test.gd \
+            2>&1 | tee artifacts/city/workplaces/runtime.log
+          grep -q AUTHORED_WORKPLACES_PASS artifacts/city/workplaces/runtime.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/city/workplaces/runtime.log
       - name: Reconcile three measured kick tracks before functional gates
         shell: bash
         run: |
@@ -204,6 +246,15 @@ jobs:
           path: artifacts/voice-latest
           run-id: 46195488078
           github-token: ${{ github.token }}
+      - name: Fetch four source-bound voices only after their pinned runtime proof passes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/integration/stage_nullstand_build_inputs.py voices \
+            --run-id 46300809848 --output "$RUNNER_TEMP/nullstand-reviewed-voices" \
+            --report artifacts/voice/recovered-runtime-proof.json
       - name: Stage accepted German speech before source fingerprint and export
         shell: bash
         run: |
@@ -246,6 +297,14 @@ jobs:
           a.update(staged=len(rows),remaining_unrecorded=b["remaining_unrecorded"],rows=rows,skipped=a["skipped"]+b["skipped"])
           p.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n")
           PY
+          # Preserve established voices first; validate the four pinned technical
+          # recoveries against today's complete authored export, then measure
+          # every newly staged line again in this actual combined project.
+          python3 tools/audio/stage_verified_dialogue.py --authored artifacts/voice/authored.json \
+            --candidates "$RUNNER_TEMP/nullstand-reviewed-voices" --report artifacts/voice/staged-reviewed.json \
+            --missing artifacts/voice/missing.json
+          python3 -B tools/integration/stage_nullstand_build_inputs.py merge-receipts \
+            --base artifacts/voice/staged.json --extra artifacts/voice/staged-reviewed.json
           "$GODOT_BIN" --headless --path prototype --import --quit
           "$GODOT_BIN" --headless --path prototype --fixed-fps 60 --script res://tests/dialogue_lipsync_test.gd -- "--measure-staged-onsets=$GITHUB_WORKSPACE/artifacts/voice/staged.json" "--onset-output=$GITHUB_WORKSPACE/artifacts/voice/imported-onsets.json" 2>&1 | tee artifacts/voice/imported-onsets.log
           grep -q IMPORTED_VOICE_ONSETS_PASS artifacts/voice/imported-onsets.log
@@ -431,6 +490,7 @@ jobs:
             --java-home "$JAVA_HOME_17_X64" --template-dir "$TEMPLATE_DIR" \
             --keystore "$KEYSTORE_PATH" --keystore-user "$KEYSTORE_ALIAS" \
             --motion-evidence artifacts/engine-checks \
+            --authored-dialogue artifacts/voice/authored.json \
             --abi arm64-v8a --renderer compatibility \
             --output "artifacts/mobile/$APK" --timeout 900 "${args[@]}"
           python3 tools/verify_rendered_apk_assets.py --apk "artifacts/mobile/$APK" --project prototype --recovery-report artifacts/city/meshy-recovery.json --output artifacts/mobile/asset-payload-inventory.json
@@ -490,6 +550,20 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Require integrated Nullstand runtime sources before starting production
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/integration/stage_nullstand_build_inputs.py preflight
+          python3 -B -m unittest tests.android_nullstand_build_inputs_test -v
+      - name: Stage only the exact reviewed Taberna and Fabrica originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/integration/stage_nullstand_build_inputs.py workplaces \
+            --report artifacts/visual/workplaces/input-receipt.json
       - name: Real framebuffer rendering setup
         shell: bash
         run: |
@@ -576,6 +650,32 @@ jobs:
       - name: Complete native vegetation meshes and distance impostors
         shell: bash
         run: bash tools/integration/prepare_vegetation_assets.sh
+      - name: Bake original workplace collisions and routes before source fingerprints
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/visual/workplaces
+          "$GODOT_BIN" --headless --path prototype --import --quit 2>&1 | tee artifacts/visual/workplaces/import-before.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/visual/workplaces/import-before.log
+          "$GODOT_BIN" --headless --path prototype \
+            --script "$GITHUB_WORKSPACE/tools/world/build_authored_workplaces.gd" \
+            2>&1 | tee artifacts/visual/workplaces/bake.log
+          grep -q AUTHORED_WORKPLACES_BUILD artifacts/visual/workplaces/bake.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/visual/workplaces/bake.log
+          python3 -B tools/integration/stage_nullstand_build_inputs.py verify-workplace-bake \
+            --report artifacts/visual/workplaces/bake-receipt.json
+          "$GODOT_BIN" --headless --path prototype --import --quit 2>&1 | tee artifacts/visual/workplaces/import-after.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/visual/workplaces/import-after.log
+          "$GODOT_BIN" --headless --path prototype \
+            --script "$GITHUB_WORKSPACE/tools/world/bake_valdora_route_grid.gd" \
+            2>&1 | tee artifacts/visual/workplaces/routes.log
+          grep -q VALDORA_ROUTE_GRID artifacts/visual/workplaces/routes.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/visual/workplaces/routes.log
+          IMPERATHEN_REQUIRE_ORIGINAL_YOUTH=1 "$GODOT_BIN" --headless --path prototype --fixed-fps 60 \
+            --script res://tests/authored_workplaces_test.gd \
+            2>&1 | tee artifacts/visual/workplaces/runtime.log
+          grep -q AUTHORED_WORKPLACES_PASS artifacts/visual/workplaces/runtime.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/visual/workplaces/runtime.log
       - name: Reconcile three measured kick tracks before functional gates
         shell: bash
         run: |

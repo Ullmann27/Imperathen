@@ -346,8 +346,26 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         raise BuildError("Die Ausgabedatei muss die Endung .apk besitzen.")
     if inside(output, Path(toolchain["project"])):
         raise BuildError("Die APK-Ausgabe muss außerhalb des importierten Godot-Projekts liegen.")
+    authored_input = getattr(args, "authored_dialogue", None)
+    authored_bytes = None
+    authored_sha256 = None
+    if authored_input is not None:
+        authored_input = authored_input.expanduser().resolve()
+        if not authored_input.is_file() or not 0 < authored_input.stat().st_size <= 16 * 1024**2:
+            raise BuildError("The exact runtime dialogue export is missing or exceeds its bounded size.")
+        authored_bytes = authored_input.read_bytes()
+        authored_sha256 = hashlib.sha256(authored_bytes).hexdigest()
+        authored_document = json.loads(authored_bytes)
+        if (not isinstance(authored_document, dict)
+                or not isinstance(authored_document.get("lines"), list) or not authored_document["lines"]):
+            raise BuildError("The exact runtime dialogue export has no authored lines.")
     with tempfile.TemporaryDirectory(prefix="imperathen-android-build-") as temporary_name:
         temporary = Path(temporary_name)
+        dialogue_arguments: list[str] = []
+        if authored_bytes is not None:
+            authored_copy = temporary / "authored-dialogue.json"
+            authored_copy.write_bytes(authored_bytes)
+            dialogue_arguments = ["--authored-dialogue", str(authored_copy)]
         project = temporary / "project"
         shutil.copytree(toolchain["project"], project,
                         ignore=shutil.ignore_patterns(".godot", ".git", "android", "*.tmp", "*.bak"))
@@ -373,13 +391,19 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
              "--sdk-root", toolchain["sdk_root"], "--source-root", toolchain["project"], "--expected-package", package_id,
              "--expected-abi", args.abi, "--report", str(verification),
              "--aapt", str(build_tools / "aapt"), "--apksigner", str(build_tools / "apksigner"),
-             "--zipalign", str(build_tools / "zipalign")],
+             "--zipalign", str(build_tools / "zipalign"), *dialogue_arguments],
             environment, "APK, Signatur, Manifest und ABI prüfen", timeout=args.timeout)
         if not verification.is_file():
             raise BuildError("Der APK-Prüfläufer hat keinen Prüfbericht erzeugt.")
         report = json.loads(verification.read_text(encoding="utf-8"))
         if report.get("overall_status") != "pass":
             raise BuildError("Der APK-Prüfbericht meldet keinen vollständigen statischen Erfolg.")
+        if authored_sha256 is not None:
+            coverage = [check for check in report.get("checks", [])
+                        if check.get("id") == "authored_dialogue_coverage"]
+            if (len(coverage) != 1 or coverage[0].get("status") != "pass"
+                    or coverage[0].get("evidence", {}).get("authored_export_sha256") != authored_sha256):
+                raise BuildError("The APK report does not prove coverage of the exact runtime dialogue export.")
         checksum = file_sha256(apk)
         if report.get("apk", {}).get("sha256") != checksum:
             raise BuildError("Prüfbericht und tatsächlich erzeugte APK besitzen unterschiedliche Prüfsummen.")
@@ -394,6 +418,9 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         # A failed build never promotes an old or unverified APK as a new result.
         if proof_reader(REPOSITORY, evidence) != proof or gate_digest(proof_file) != proof_hash:
             raise BuildError("Build acceptance evidence changed during export.")
+        if authored_input is not None and (not authored_input.is_file()
+                                          or file_sha256(authored_input) != authored_sha256):
+            raise BuildError("The exact runtime dialogue export changed during APK export.")
         verify_build_source(toolchain, proof, environment, args.renderer)
         atomic_copy(apk, output)
         atomic_copy(verification, output.with_suffix(".validation.json"))
@@ -402,6 +429,7 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         atomic_copy(sha_file, output.with_suffix(".apk.sha256"))
         build_report = {key: value for key, value in toolchain.items()
                         if key not in {"preset_section", "validator"}}
+        build_report["authored_dialogue_sha256"] = authored_sha256
         build_report["package"] = package_id
         build_report["update_compatible_with_installed_imperathen"] = (
             False if getattr(args, "qa_package", False) else "requires_actual_signer_match_and_device_install")
@@ -444,6 +472,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output", type=Path, help="Destination .apk; previous file remains untouched on export failure")
     parser.add_argument("--motion-evidence", type=Path, default=REPOSITORY / "artifacts/engine-checks",
                         help="Source-bound passed motion gate, measurement and engine evidence; required for export")
+    parser.add_argument("--authored-dialogue", type=Path,
+                        help="Exact dialogue export from the tested runtime; verifies complete APK voice identities before promotion")
     parser.add_argument("--check", action="store_true", help="Check local prerequisites without exporting")
     parser.add_argument("--timeout", type=int, default=300, help="Per-tool timeout in seconds")
     return parser.parse_args()
