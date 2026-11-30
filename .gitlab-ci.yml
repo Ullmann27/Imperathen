@@ -1,27 +1,60 @@
+# Standalone CI file for a new isolated branch based on ops/gitlab-sync-20261128.
+# Commit this content as .gitlab-ci.yml on that branch; do not replace main.
+# Public GitHub reads only. No deploy key, CI_JOB_TOKEN Git push or ref mutation.
 workflow:
   rules:
-    - if: '$CI_PROJECT_ID == "89577832" && $CI_COMMIT_BRANCH == "ops/gitlab-sync-20261128" && $CI_PIPELINE_SOURCE =~ /^(api|web|schedule)$/'
+    - if: '$CI_COMMIT_BRANCH != "main" && ($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api")'
     - when: never
-stages: [audit, sync]
+
+stages: [inventory, snapshot]
+
 default:
-  image: python:3.12-bookworm
-  interruptible: true
-variables:
-  GIT_DEPTH: "1"
-  GIT_TERMINAL_PROMPT: "0"
-audit_refs:
-  stage: audit
-  script:
-    - python3 ops/sync_refs.py
-sync_refs:
-  stage: sync
+  image: ubuntu:24.04
+  tags: [saas-linux-small-amd64]
   interruptible: false
-  resource_group: imperathen-upstream-sync
-  rules:
-    - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "schedule"'
-    - if: '$CI_COMMIT_REF_PROTECTED == "true"'
-      when: manual
-      allow_failure: true
-    - when: never
+  before_script:
+    - apt-get update -q
+    - apt-get install -y --no-install-recommends ca-certificates git python3 gzip
+
+variables:
+  DEBIAN_FRONTEND: noninteractive
+  GIT_DEPTH: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+public-ref-inventory:
+  stage: inventory
+  timeout: 10m
   script:
-    - python3 ops/sync_refs.py --apply
+    - python3 -B tools/integration/snapshot_public_github.py refs
+  artifacts:
+    name: "imperathen-public-ref-manifest-$CI_PIPELINE_IID"
+    when: always
+    expire_in: 30 days
+    access: developer
+    paths: [artifacts/public-refs/]
+
+public-repository-bundle:
+  stage: snapshot
+  needs: [public-ref-inventory]
+  timeout: 55m
+  script:
+    - python3 -B tools/integration/snapshot_public_github.py bundle
+  artifacts:
+    name: "imperathen-complete-public-git-bundle-$CI_PIPELINE_IID"
+    when: always
+    expire_in: 30 days
+    access: developer
+    paths: [artifacts/public-bundle/]
+
+public-source-archive:
+  stage: snapshot
+  needs: [public-ref-inventory]
+  timeout: 55m
+  script:
+    - python3 -B tools/integration/snapshot_public_github.py source
+  artifacts:
+    name: "imperathen-source-d9cad750-$CI_PIPELINE_IID"
+    when: always
+    expire_in: 30 days
+    access: developer
+    paths: [artifacts/public-source/]
