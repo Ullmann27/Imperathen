@@ -1,0 +1,7 @@
+# AETERNA final integration – asset binding recovery
+
+Starting source 3c20f06c9d84fc0048ee79fcb630278713a4690f. The isolated integration line first incorporated the exact four final-dialogue blobs from 6efc42e561ba1264b6dc91c967fdaf6ffa9fe861; both modified original blobs matched its merge base, both added files were absent. This does not mark the three failed German candidates accepted.
+
+The restored-asset stage already contains 19 verified source families, 49 derivatives, five rigged families (three new plus two dedicated owner identities), one temple, and 13 unresolved static review families. The prior strict APK verifier checked counts, content hashes and a set of review task IDs but did not check that each catalogue entry actually pointed to the correct family and detail level. A swap between valid files could therefore pass the inventory. The new validation binds both catalogues to the staged stable identity, role, tier and exact resource path. Static review models cannot claim to be animated NPCs. Existing hash, path and inventory gates remain intact. Added seven focused synthetic fixtures covering the positive contract and six negative cases; fixtures are not real model or visual acceptance.
+
+No source originals, private credentials, screenshots or paid generation. No changes to the Godot runtime interface or architecture index. The earlier full motion gate reported 607 blocker entries (230 inventory, 377 motion); all still require remeasurement on the exact new revision. Full city, story, motion, voices and physical Fold7 remain open.

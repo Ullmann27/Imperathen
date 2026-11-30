@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "scope": "Derived game resources only; never original Meshy source downloads",
+  "archives": [
+    {
+      "label": "A",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/ca73ab5b-c7a2-4927-9c4f-16d424081585.zip",
+      "bytes": 69203324,
+      "sha256": "1aced3fda49b22d87ee2fb382c4b728bcccf05ee239bfa17ff249ed644e8a2e2",
+      "families": [
+        "unit_legacy_gladiator",
+        "unit_legacy_mail_soldier",
+        "unit_legacy_roman_legionary_segmentata",
+        "gear_roman_four_horn_saddle",
+        "weap_roman_aux_bow",
+        "weap_crossbow_concept",
+        "resource_galena"
+      ]
+    },
+    {
+      "label": "B",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/f98356f6-1b95-4b5a-b260-3373f97a5290.zip",
+      "bytes": 90187869,
+      "sha256": "6804034d47ce92d8c3fa4e5c2a4e2836552d547afcb3e41724d247dc88606d83",
+      "families": [
+        "unit_germanic_mounted_retainer",
+        "unit_germanic_light_spearman",
+        "unit_roman_aux_archer",
+        "unit_roman_light_cavalry_rider",
+        "unit_roman_heavy_cavalry_rider",
+        "mount_ancient_cavalry_horse",
+        "historical_caesar_58bce_candidate"
+      ]
+    },
+    {
+      "label": "C",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/eae9c5b9-7a06-40e7-9df6-50a8324bbbc4.zip",
+      "bytes": 66957226,
+      "sha256": "9748f7c8a915e1012730137a0924f67cc7d0a0870c95e444b11c4656ee6a68c4",
+      "families": [
+        "historical_caesar_image",
+        "armor_roman_muscle_cuirass",
+        "building_roman_imperial_temple"
+      ]
+    },
+    {
+      "label": "R",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/97e83c39-a813-47f0-be10-7275d94464de.zip",
+      "bytes": 42565639,
+      "sha256": "ba0d6877c7382b4eeb51d784360c49724452d5b644a2a9636e9702f22996fc72",
+      "families": [
+        "unit_legacy_mail_soldier",
+        "unit_legacy_roman_legionary_segmentata",
+        "unit_legacy_gladiator"
+      ]
+    }
+  ]
+}
