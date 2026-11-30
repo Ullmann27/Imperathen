@@ -1,0 +1,22 @@
+# Unapplied infrastructure candidate. Auto-deploy OFF does not prevent an initial
+# build when a service is created. Verify the workspace budget before applying.
+services:
+  - type: web
+    name: imperathen-independent-build
+    runtime: docker
+    repo: https://github.com/Ullmann27/Imperathen
+    branch: integration/github-gitlab-quality-20261130
+    region: frankfurt
+    plan: free
+    autoDeployTrigger: "off"
+    dockerfilePath: infra/render/Dockerfile
+    dockerContext: infra/render
+    healthCheckPath: /healthz
+    envVars:
+      - key: IMPERATHEN_EXPECTED_SOURCE_SHA
+        sync: false
+      - key: IMPERATHEN_CLOUD_RECIPE
+        value: release
+      - key: IMPERATHEN_CLOUD_JOB
+        value: build
+

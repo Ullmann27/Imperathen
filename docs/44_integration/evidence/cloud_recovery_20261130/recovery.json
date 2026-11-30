@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-11-30 08:38:04 UTC",
+  "recovery_parent": "d680784f82e721242ed079dd3d9e6c80c18232c1",
+  "scope": "Exact byte recovery of own sources; not an independently complete integration or release",
+  "sources": {
+    "tools/ci/cloud_workflow.py": {
+      "bytes": 32840,
+      "sha256": "bab1499589fe87735ab92cd1d85e2f84154e769d75f77c4eae338908cd990331",
+      "git_blob_sha1": "2050afdc393a11cb067076e501e28261fc8cb834"
+    },
+    "tests/cloud_workflow_test.py": {
+      "bytes": 20348,
+      "sha256": "37b06bf9ee994c6c31aee071d8a234e8cb70075791910c65f796dcc3a7832b82",
+      "git_blob_sha1": "8b12486e0a4403038056aa990ab8bb941c8b2b77"
+    },
+    "render.yaml": {
+      "bytes": 715,
+      "sha256": "471118418d8ae4681fec9a4487d027195b17de1c108689b3984202654b3e24d4",
+      "git_blob_sha1": "088d3be97679e24c8693a7cba963ffec0e4199e0"
+    },
+    "infra/render/.dockerignore": {
+      "bytes": 191,
+      "sha256": "4f0d72295d2fb547ef5f422c4725a3f48b92d45be0805d3d13cfb07caf42907b",
+      "git_blob_sha1": "ffaa25c1b332938b8ca0142d9aec38c284c89dc6"
+    },
+    "infra/render/Dockerfile": {
+      "bytes": 2951,
+      "sha256": "0424aa7da925d67c1e434d1e3fc3f842186ee43ac3e316ab3c36eaee1a30c00c",
+      "git_blob_sha1": "36051e3a6052fe0d3c5e3eb4a29da1d60cb38ea3"
+    },
+    "infra/render/publish_status.py": {
+      "bytes": 1700,
+      "sha256": "f273f6bba932f030e47c118d28970f124bad7f5ba5c90c06576eb7ae78c3e827",
+      "git_blob_sha1": "edbbb8e0600e99dad292ae445366cb31347c1b91"
+    },
+    "infra/render/status_server.py": {
+      "bytes": 1020,
+      "sha256": "432f0e6fc6f8d91410c5df4c2a0986931102b437a4ba9b87e9ea036e5a63f089",
+      "git_blob_sha1": "639e2b867f6996f8c4f576b3ffe51f252d07b2fc"
+    },
+    "docs/44_integration/CLOUD_AND_LOCAL_BUILD_ADAPTER_20261130.md": {
+      "bytes": 7444,
+      "sha256": "5289b02a17807157dd3623283bd8b39c1d7f6cb69f06f81709fef5ba9504336b",
+      "git_blob_sha1": "dddf72dc208c47a55932265b64cb3d98c490b28f"
+    },
+    "docs/44_integration/CHARACTER_CORE_ADAPTER_MEASUREMENTS_20261130.md": {
+      "bytes": 16590,
+      "sha256": "302009bb3da34e5273f16950e3995fb9b78e558bb67bf78e14c17ee5a5fcfe60",
+      "git_blob_sha1": "3217a37f37b94fb2deca2576ec26ef5fbd12dde4"
+    },
+    "prototype/tests/motion_character_core_adapters.gd": {
+      "bytes": 40068,
+      "sha256": "fe7b31cc2f76c498aef6363628bf43f84ec4abfa1666cf91dcd351825be4d655",
+      "git_blob_sha1": "162ce967f785f3d63b4a8d75538e3feff75781ac"
+    },
+    "prototype/tests/motion_character_core_adapters_test.gd": {
+      "bytes": 14499,
+      "sha256": "93b2b406e59d377d916baf29a892ee8ef35558f0e6488aafcae493fca1fcdd50",
+      "git_blob_sha1": "c118ce3f4b65d7db68e7293899fd986dc875dd33"
+    },
+    "prototype/tests/motion_quality_measurement.gd": {
+      "bytes": 34740,
+      "sha256": "1678c8988686201d439056ea708751026c4c4aa0bd71599539be5051ea4db3da",
+      "git_blob_sha1": "2c30f8b4751fd5661c65a751efd8eda5632f8441"
+    },
+    "docs/44_integration/CHARACTER_CORE_MEASUREMENT_CHECKPOINT_20261130.md": {
+      "bytes": 2629,
+      "sha256": "e66980c9bc7d77418b6058337870c9093c860620ec50c89813f2e8b47d727012",
+      "git_blob_sha1": "ae8d95a940553dbbf13b3257ded4462190bba79b"
+    }
+  },
+  "local_tests": {
+    "command": "python3 -B -m unittest tests.cloud_workflow_test -v",
+    "checks": 21,
+    "exit_code": 0,
+    "source_sha256": "bab1499589fe87735ab92cd1d85e2f84154e769d75f77c4eae338908cd990331",
+    "test_sha256": "37b06bf9ee994c6c31aee071d8a234e8cb70075791910c65f796dcc3a7832b82",
+    "context": "Executed on the combined local working tree with the current c0168995 snapshot; this parent commit still contains the older snapshot"
+  },
+  "required_integration_inputs": {
+    "current_snapshot_workflow_sha256": "c0168995f7dae6527f492c53c3a489e876deb0a5d89558cde78d5bc77494f464",
+    "parent_snapshot_workflow_sha256": "7fad4876bd6fcebad89b2addb9f25ff8e264106608aa321317e7e2f76f4a9aad",
+    "full_release_workflow_sha256": "7844e1b4ff7a0f1480c09e0480d17d18df22101ebf563d62871d88021857da29",
+    "other_inputs": [
+      "root-owned current config/local-android-toolchain.json and portable installer",
+      "root-owned record_test_candidate_status.py and regressions",
+      "shared native motion_core_observer transition_sample helper and runtime revisions named in native report"
+    ]
+  },
+  "native_run": {
+    "report": "docs/44_integration/evidence/character_core_adapter_20261130/character-core-adapters.json.gz",
+    "gzip_bytes": 223160,
+    "gzip_sha256": "e70471087b8636359212b4ec2239a730c0e594e969d88be4523262b331f4b1e1",
+    "raw_json_bytes": 3400567,
+    "raw_json_sha256": "b56a56c36a8bef01483918249a8def3c3b506b15e54c15bbdfe5962bb5991181",
+    "producer_checks": 46,
+    "producer_failures": 0,
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "product_accepted": false,
+    "visual_review_accepted": false
+  },
+  "render": {
+    "remote_created": false,
+    "remote_deployed": false,
+    "current_schema_validation": "passed against downloaded official schema",
+    "schema_sha256": "13248a0ed6e60d3ba2f770a62b2b3075deffcdb141502d7324b3566c9260444f",
+    "cli_validation": "not available",
+    "docker_execution": "not run",
+    "known_setup_limitation": "Docker candidate still invokes the older GitLab SDK installer; direct pinned SDK port is required after the independently observed local sdkmanager failure",
+    "budget_and_remaining_quota": "unknown; do not create the service or initial deploy"
+  },
+  "release_approved": false,
+  "apk_built": false,
+  "physical_device_test": "not_run"
+}
