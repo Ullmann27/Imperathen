@@ -1,0 +1,150 @@
+{
+  "ref": "93b1a7268e1801830ae5b06738f63a7acaf2619a",
+  "records": [
+    {
+      "path": "prototype/shaders/resident_skin.gdshader",
+      "bytes": 2518,
+      "git_blob": "b9bed700e9275d92e8f606df8b94eb8e8185c487",
+      "sha256": "6b88cec65e1bcd5fe5d4f8ec8312f11c5606885e2a38026ffdc91ec01cb6d42d"
+    },
+    {
+      "path": "prototype/shaders/resident_hair_cards.gdshader",
+      "bytes": 1641,
+      "git_blob": "e1392b1fa02ecde9d8121489d4f972b7b995a89c",
+      "sha256": "d7d5b0fb3c24dc85719a903b53a6c6ce76de25c1018a5d9fd64fdc6cdfd1f139"
+    },
+    {
+      "path": "prototype/shaders/resident_hair.gdshader",
+      "bytes": 1452,
+      "git_blob": "4fb273a0116779fd7d2c6fa9a448a5deeef8424d",
+      "sha256": "63b52f2562c6f144e24d753fc16ba974dc0b07c187302161843965b14d4e3a47"
+    },
+    {
+      "path": "prototype/shaders/resident_eye.gdshader",
+      "bytes": 832,
+      "git_blob": "59e51ec551dea6f2402c58b5a737a29f29183677",
+      "sha256": "2e6a78bc095ca70098e7398ed35a990d046634e2d8391fba80840bf1b443475b"
+    },
+    {
+      "path": "prototype/scripts/world/village/lime_plaster.gdshader",
+      "bytes": 3099,
+      "git_blob": "980154201ae8aaada70efcb9e1404f3b4b0a15fa",
+      "sha256": "b80a3a762f71a6c848e990b1fdf876419812da5c8b059e14923495f7b698ef08"
+    },
+    {
+      "path": "prototype/scripts/world/village/architecture/valdora_house.gdshader",
+      "bytes": 4896,
+      "git_blob": "18ddb0b419b63eee0da3905a815dafdc76120718",
+      "sha256": "85f2a456e896f7932fcdc82d1214a6e523e572c3f5a73e8db4cccf350a20e729"
+    },
+    {
+      "path": "prototype/assets/village/timber_billet.glb.import",
+      "bytes": 1169,
+      "git_blob": "7c87a12ddc400fc5aea887279a7d4e056c4f632f",
+      "sha256": "c50664b0a1bfd323540b02a1af29ed170b4fe300ada2a0799961d8f0356fc08b"
+    },
+    {
+      "path": "prototype/assets/characters/frontier_legionary_0.glb.import",
+      "bytes": 1262,
+      "git_blob": "19477cfe062ccecc6c387b64662db428e23343fe",
+      "sha256": "1625db8898e0936949e96c40edcb13aace7ef538c27766c41400d2d8186685a5"
+    },
+    {
+      "path": "prototype/assets/village/look/wear_detail_normal.png.import",
+      "bytes": 1229,
+      "git_blob": "80a2c7af8c5e1b57cc5ddd564272e573d1da8bb2",
+      "sha256": "759f700d24e611bfe5d59ba224cbc11a1afa4e9e01910813d6550d082df50e96"
+    },
+    {
+      "path": "prototype/assets/village/look/wear_detail_normal.png",
+      "bytes": 230309,
+      "git_blob": "c16d057ecf425f147a74a74dc343a52c26852ed5",
+      "sha256": "d7345eefc7adfef1a3c269b254f2837052f91e13e510c2809a9fce65343a9a5b"
+    },
+    {
+      "path": "prototype/assets/village/look/wear_detail_albedo.png.import",
+      "bytes": 1229,
+      "git_blob": "7f75e223a848516e2150218caf72f49847d6fde2",
+      "sha256": "666d44790d2d74c0a3f6ce94cfe37ffad7594236f98cc9db1695ff957e2e649e"
+    },
+    {
+      "path": "prototype/assets/village/look/wear_detail_albedo.png",
+      "bytes": 85289,
+      "git_blob": "99626917eb3ac0c14a9df4f9dedc545d0f152aec",
+      "sha256": "1c525a5f4ae733a9e8e3e9493fe141e1435e93bd583f2420b60640fc285bcd33"
+    },
+    {
+      "path": "prototype/assets/village/look/lime_plaster_normal.png.import",
+      "bytes": 1234,
+      "git_blob": "377af81be253a55054cff5145d86c8a5a7d7f329",
+      "sha256": "dbed7fc478b527f777797bec964d1aa860128dd3fd23b077c22a25528376e8d3"
+    },
+    {
+      "path": "prototype/assets/village/look/lime_plaster_normal.png",
+      "bytes": 1126762,
+      "git_blob": "687b7a41b1552c86da4d032d42a3d3b7350fac40",
+      "sha256": "fec3771b2f9b075fe86e9e28d3e86c29542916abb780363d2caada7a2f8deef0"
+    },
+    {
+      "path": "prototype/assets/village/look/lime_plaster_mask.png.import",
+      "bytes": 1224,
+      "git_blob": "f008322fb0b4f59fd31ddebed8db143b180c5636",
+      "sha256": "c91b3a3b3e4e3aa2161f2a5c56db1cffa49fb8638030b1e36839540cec652ffd"
+    },
+    {
+      "path": "prototype/assets/village/look/lime_plaster_mask.png",
+      "bytes": 1074303,
+      "git_blob": "426eba5c4dc82bf4158d7f9e85f33a0fef5ed632",
+      "sha256": "c59414455ebcc2168bd82857688c20de31167bb145b8ccf87ca8c86b0df3b840"
+    },
+    {
+      "path": "prototype/assets/village/look/lime_plaster_albedo.png.import",
+      "bytes": 1234,
+      "git_blob": "cddfcc9e134e65c046a43103c80ff3c91415f606",
+      "sha256": "5848e0fb4caf7cfce98fa0c8ecf67e0975a660d82a910fdac021f5ad314c8d00"
+    },
+    {
+      "path": "prototype/assets/village/look/lime_plaster_albedo.png",
+      "bytes": 297866,
+      "git_blob": "275b14731bd2cd10b30b7777b7b2373cd2044682",
+      "sha256": "171d1c3531a1ecfab3ac9c16ca46a43d97739f08910c0388f3599048ce3ea160"
+    },
+    {
+      "path": "prototype/assets/meshy/equipment/weap_roman_gladius_pompeii_2.glb.import",
+      "bytes": 1222,
+      "git_blob": "ffdeb552283f997e4ef69e204c0027f49e4e1bd1",
+      "sha256": "542e43221e5cda16859ea233c7165d532879c198eebaaa98804b0efaadaa447b"
+    },
+    {
+      "path": "prototype/assets/meshy/equipment/weap_roman_gladius_pompeii_1.glb.import",
+      "bytes": 1222,
+      "git_blob": "2efeaf5ba0bfaec79eda7e68ee0c32af2dc541af",
+      "sha256": "3d6e287e18ddb9db19e401246c91380e71818d784ac1b9500e35e8f920604ecf"
+    },
+    {
+      "path": "prototype/assets/meshy/equipment/weap_roman_gladius_pompeii_0.glb.import",
+      "bytes": 1222,
+      "git_blob": "d31851e5710d6eafdf3bc3b401f5c1623ccefa2a",
+      "sha256": "06400611b10664d3795a1239f5ff4235b13a38a516921b289a57628e0c783c16"
+    },
+    {
+      "path": "prototype/assets/meshy/equipment/gear_roman_scutum_2.glb.import",
+      "bytes": 1195,
+      "git_blob": "1e04e1cbef93432e4646778996e34835f93f8a01",
+      "sha256": "613972bf2f1030c139479a231c304666813369e3a1d6be2d573d9db90ceb246b"
+    },
+    {
+      "path": "prototype/assets/meshy/equipment/gear_roman_scutum_1.glb.import",
+      "bytes": 1195,
+      "git_blob": "1dafb77a82ead8f72a86afd23697f5b77b7db500",
+      "sha256": "15f41f315a3ecefd2f92eed6a5354892953b0730a6cb1bb9d73a88d8398849e7"
+    },
+    {
+      "path": "prototype/assets/meshy/equipment/gear_roman_scutum_0.glb.import",
+      "bytes": 1195,
+      "git_blob": "3f0ed7815ce2f9394456ea84d533a89d74316ea4",
+      "sha256": "7c39cf3e5c9e662654f0be029a2ffb9c6e379a9e5dc4b6611f68cbb19cece63b"
+    }
+  ],
+  "scope": "Exact original static materials and imported-resource configurations, selected by actual native compile dependency"
+}
