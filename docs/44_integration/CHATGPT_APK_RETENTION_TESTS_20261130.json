@@ -1,0 +1,245 @@
+{
+  "schema": "imperathen.apk-retention-tooling-tests/v1",
+  "created_at_utc": "2026-11-30T08:57:04.971966+00:00",
+  "product_base_commit": "d680784f82e721242ed079dd3d9e6c80c18232c1",
+  "module_parent_commit": "1a76486dac7fe44527ac969892b44272e64b2ca7",
+  "scope": "local offline contract tests with explicitly synthetic APK/provider/server fixtures",
+  "game_build_performed": false,
+  "real_apk_approved": false,
+  "real_apk_published": false,
+  "real_apk_deleted": false,
+  "repository_fully_materialized_for_game_build": false,
+  "python_tests": 99,
+  "passed": true,
+  "results": [
+    {
+      "name": "retention_protocol",
+      "command": [
+        "python",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "apk_retention_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "unittest_count": 29,
+      "stdout": "",
+      "stderr": "test_boolean_and_failed_build_cannot_prepare_marker (apk_retention_test.RetentionTest.test_boolean_and_failed_build_cannot_prepare_marker) ... ok\ntest_changed_local_marker_never_matches_existing_publication (apk_retention_test.RetentionTest.test_changed_local_marker_never_matches_existing_publication) ... ok\ntest_crash_after_confirmation_resumes_without_duplicate (apk_retention_test.RetentionTest.test_crash_after_confirmation_resumes_without_duplicate) ... ok\ntest_crash_after_delete_is_not_confused_with_unexplained_loss (apk_retention_test.RetentionTest.test_crash_after_delete_is_not_confused_with_unexplained_loss) ... ok\ntest_crash_before_delete_retains_and_reuses_prune_intent (apk_retention_test.RetentionTest.test_crash_before_delete_retains_and_reuses_prune_intent) ... ok\ntest_extra_apk_and_foreign_prune_intent_are_rejected (apk_retention_test.RetentionTest.test_extra_apk_and_foreign_prune_intent_are_rejected) ... ok\ntest_fifo_input_is_rejected_without_waiting_for_writer (apk_retention_test.RetentionTest.test_fifo_input_is_rejected_without_waiting_for_writer) ... ok\ntest_fifo_one_to_seven_and_protected_assets (apk_retention_test.RetentionTest.test_fifo_one_to_seven_and_protected_assets) ... ok\ntest_forbidden_cleanup_is_honestly_blocked_then_resumable (apk_retention_test.RetentionTest.test_forbidden_cleanup_is_honestly_blocked_then_resumable) ... ok\ntest_foreign_cohort_arriving_after_prune_intent_blocks_delete (apk_retention_test.RetentionTest.test_foreign_cohort_arriving_after_prune_intent_blocks_delete) ... ok\ntest_foreign_live_asset_id_is_never_deleted (apk_retention_test.RetentionTest.test_foreign_live_asset_id_is_never_deleted) ... ok\ntest_foreign_transport_and_changed_tag_are_rejected (apk_retention_test.RetentionTest.test_foreign_transport_and_changed_tag_are_rejected) ... ok\ntest_full_release_and_asset_pagination_preserves_legacy (apk_retention_test.RetentionTest.test_full_release_and_asset_pagination_preserves_legacy) ... ok\ntest_idempotent_preparation_and_successful_retry (apk_retention_test.RetentionTest.test_idempotent_preparation_and_successful_retry) ... ok\ntest_lost_confirmation_ack_is_recovered_by_immutable_name (apk_retention_test.RetentionTest.test_lost_confirmation_ack_is_recovered_by_immutable_name) ... ok\ntest_matching_api_digest_never_replaces_full_download (apk_retention_test.RetentionTest.test_matching_api_digest_never_replaces_full_download) ... ok\ntest_missing_confirmed_apk_without_intent_blocks (apk_retention_test.RetentionTest.test_missing_confirmed_apk_without_intent_blocks) ... ok\ntest_multiple_managed_signing_cohorts_block_globally (apk_retention_test.RetentionTest.test_multiple_managed_signing_cohorts_block_globally) ... ok\ntest_opaque_delete_404_is_not_confirmed_absence (apk_retention_test.RetentionTest.test_opaque_delete_404_is_not_confirmed_absence) ... ok\ntest_parallel_confirmation_of_same_release_is_idempotent (apk_retention_test.RetentionTest.test_parallel_confirmation_of_same_release_is_idempotent) ... ok\ntest_prune_intent_cannot_authorize_another_asset (apk_retention_test.RetentionTest.test_prune_intent_cannot_authorize_another_asset) ... ok\ntest_remote_evidence_readback_is_bound (apk_retention_test.RetentionTest.test_remote_evidence_readback_is_bound) ... ok\ntest_retention_policy_cannot_silently_reduce_keep_count (apk_retention_test.RetentionTest.test_retention_policy_cannot_silently_reduce_keep_count) ... ok\ntest_retired_retry_never_resurrects_or_redownloads (apk_retention_test.RetentionTest.test_retired_retry_never_resurrects_or_redownloads) ... ok\ntest_server_timestamp_then_id_defines_fifo (apk_retention_test.RetentionTest.test_server_timestamp_then_id_defines_fifo) ... ok\ntest_symlink_and_path_traversal_inputs_are_rejected (apk_retention_test.RetentionTest.test_symlink_and_path_traversal_inputs_are_rejected) ... ok\ntest_truncated_readback_cannot_displace_a_version (apk_retention_test.RetentionTest.test_truncated_readback_cannot_displace_a_version) ... ok\ntest_two_parallel_candidates_converge_without_foreign_deletes (apk_retention_test.RetentionTest.test_two_parallel_candidates_converge_without_foreign_deletes) ... ok\ntest_unpinned_signature_and_source_mismatch_are_rejected (apk_retention_test.RetentionTest.test_unpinned_signature_and_source_mismatch_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 29 tests in 0.426s\n\nOK\n"
+    },
+    {
+      "name": "publication_connection",
+      "command": [
+        "python",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "apk_retention_publication_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "unittest_count": 13,
+      "stdout": "",
+      "stderr": "test_changed_bound_report_is_not_silently_replaced (apk_retention_publication_test.AcceptanceBindingTest.test_changed_bound_report_is_not_silently_replaced) ... ok\ntest_exact_acceptance_reports_and_marker_are_hash_bound (apk_retention_publication_test.AcceptanceBindingTest.test_exact_acceptance_reports_and_marker_are_hash_bound) ... ok\ntest_failed_or_unverified_acceptance_cannot_create_marker (apk_retention_publication_test.AcceptanceBindingTest.test_failed_or_unverified_acceptance_cannot_create_marker) ... ok\ntest_fresh_verification_timestamp_does_not_break_retry (apk_retention_publication_test.AcceptanceBindingTest.test_fresh_verification_timestamp_does_not_break_retry) ... ok\ntest_symlink_input_is_rejected_before_checksum_read (apk_retention_publication_test.AcceptanceBindingTest.test_symlink_input_is_rejected_before_checksum_read) ... ok\ntest_wrong_source_or_signer_is_rejected (apk_retention_publication_test.AcceptanceBindingTest.test_wrong_source_or_signer_is_rejected) ... ok\ntest_bad_marker_stops_before_release_lookup_or_upload (apk_retention_publication_test.PublicationOrderTest.test_bad_marker_stops_before_release_lookup_or_upload) ... ok\ntest_concurrently_retired_version_cannot_be_reported_as_a_download (apk_retention_publication_test.PublicationOrderTest.test_concurrently_retired_version_cannot_be_reported_as_a_download) ... ok\ntest_confirmation_receipt_is_preserved_on_retry (apk_retention_publication_test.PublicationOrderTest.test_confirmation_receipt_is_preserved_on_retry) ... ok\ntest_failed_remote_readback_cannot_return_publication_success (apk_retention_publication_test.PublicationOrderTest.test_failed_remote_readback_cannot_return_publication_success) ... ok\ntest_provider_gate_failure_precedes_all_retention_or_network_operations (apk_retention_publication_test.PublicationOrderTest.test_provider_gate_failure_precedes_all_retention_or_network_operations) ... ok\ntest_retention_runs_only_after_release_is_published_and_read_back (apk_retention_publication_test.PublicationOrderTest.test_retention_runs_only_after_release_is_published_and_read_back) ... ok\ntest_retired_release_is_never_resurrected_by_missing_apk_upload (apk_retention_publication_test.PublicationOrderTest.test_retired_release_is_never_resurrected_by_missing_apk_upload) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.020s\n\nOK\n"
+    },
+    {
+      "name": "existing_publication",
+      "command": [
+        "python",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "android_village_publication_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "unittest_count": 11,
+      "stdout": "",
+      "stderr": "test_existing_draft_for_another_source_is_never_modified (android_village_publication_test.DraftReleaseLookupTest.test_existing_draft_for_another_source_is_never_modified) ... ok\ntest_existing_draft_is_uploaded_and_published_without_another_post (android_village_publication_test.DraftReleaseLookupTest.test_existing_draft_is_uploaded_and_published_without_another_post) ... ok\ntest_existing_draft_with_different_apk_bytes_is_never_modified (android_village_publication_test.DraftReleaseLookupTest.test_existing_draft_with_different_apk_bytes_is_never_modified) ... ok\ntest_explicit_missing_release_allows_initial_creation (android_village_publication_test.DraftReleaseLookupTest.test_explicit_missing_release_allows_initial_creation) ... ok\ntest_lookup_errors_never_look_like_an_absent_release (android_village_publication_test.DraftReleaseLookupTest.test_lookup_errors_never_look_like_an_absent_release) ... ok\ntest_pending_tag_uses_confirmed_release_id (android_village_publication_test.DraftReleaseLookupTest.test_pending_tag_uses_confirmed_release_id) ... ok\ntest_missing_provider_proofs_stop_before_any_github_operation (android_village_publication_test.DualPlatformPublicationBoundaryTest.test_missing_provider_proofs_stop_before_any_github_operation) ... PUBLICATION BLOCKED: Both DUAL_PLATFORM_GITHUB_EVIDENCE and DUAL_PLATFORM_GITLAB_EVIDENCE are required; no release was authorized\nok\ntest_blank_matching_hashes_and_hidden_fatal_errors_are_rejected (android_village_publication_test.StrictMotionPublicationTest.test_blank_matching_hashes_and_hidden_fatal_errors_are_rejected) ... ok\ntest_failed_or_missing_family_cannot_publish_even_with_matching_hashes (android_village_publication_test.StrictMotionPublicationTest.test_failed_or_missing_family_cannot_publish_even_with_matching_hashes) ... ok\ntest_publisher_rejects_ambiguous_evidence_json (android_village_publication_test.StrictMotionPublicationTest.test_publisher_rejects_ambiguous_evidence_json) ... ok\ntest_strict_publication_checks_full_evidence_hash_chain (android_village_publication_test.StrictMotionPublicationTest.test_strict_publication_checks_full_evidence_hash_chain) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.038s\n\nOK\n"
+    },
+    {
+      "name": "live_acceptance_guard",
+      "command": [
+        "python",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_require_dual_platform_release.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "unittest_count": 25,
+      "stdout": "",
+      "stderr": "test_actual_artifact_bytes_match_fresh_live_verifier_result (test_require_dual_platform_release.PublicationBoundaryTest.test_actual_artifact_bytes_match_fresh_live_verifier_result) ... ok\ntest_changed_bytes_during_verification_are_rejected (test_require_dual_platform_release.PublicationBoundaryTest.test_changed_bytes_during_verification_are_rejected) ... ok\ntest_cli_cannot_overwrite_or_follow_output_symlinks (test_require_dual_platform_release.PublicationBoundaryTest.test_cli_cannot_overwrite_or_follow_output_symlinks) ... ok\ntest_cli_exit_zero_with_unaccepted_proof_cannot_create_output (test_require_dual_platform_release.PublicationBoundaryTest.test_cli_exit_zero_with_unaccepted_proof_cannot_create_output) ... ok\ntest_cli_failed_verifier_writing_pass_cannot_create_acceptance_output (test_require_dual_platform_release.PublicationBoundaryTest.test_cli_failed_verifier_writing_pass_cannot_create_acceptance_output) ... ok\ntest_cli_missing_evidence_cannot_create_acceptance_output (test_require_dual_platform_release.PublicationBoundaryTest.test_cli_missing_evidence_cannot_create_acceptance_output) ... ok\ntest_cli_non_json_output_is_rejected_without_creating_it (test_require_dual_platform_release.PublicationBoundaryTest.test_cli_non_json_output_is_rejected_without_creating_it) ... ok\ntest_cli_nonfinite_acceptance_cannot_leave_a_partial_output (test_require_dual_platform_release.PublicationBoundaryTest.test_cli_nonfinite_acceptance_cannot_leave_a_partial_output) ... ok\ntest_cli_optional_output_preserves_existing_success_interface (test_require_dual_platform_release.PublicationBoundaryTest.test_cli_optional_output_preserves_existing_success_interface) ... ok\ntest_cli_preserves_existing_acceptance_bytes (test_require_dual_platform_release.PublicationBoundaryTest.test_cli_preserves_existing_acceptance_bytes) ... ok\ntest_cli_serializes_the_complete_fresh_acceptance_result (test_require_dual_platform_release.PublicationBoundaryTest.test_cli_serializes_the_complete_fresh_acceptance_result) ... ok\ntest_cli_without_both_evidence_paths_fails_closed (test_require_dual_platform_release.PublicationBoundaryTest.test_cli_without_both_evidence_paths_fails_closed) ... PUBLICATION BLOCKED: Both DUAL_PLATFORM_GITHUB_EVIDENCE and DUAL_PLATFORM_GITLAB_EVIDENCE are required; no release was authorized\nok\ntest_exit_zero_without_fresh_evidence_is_rejected (test_require_dual_platform_release.PublicationBoundaryTest.test_exit_zero_without_fresh_evidence_is_rejected) ... ok\ntest_failed_verifier_cannot_reuse_a_stale_pass (test_require_dual_platform_release.PublicationBoundaryTest.test_failed_verifier_cannot_reuse_a_stale_pass) ... ok\ntest_final_signing_does_not_require_private_keys_on_gitlab (test_require_dual_platform_release.PublicationBoundaryTest.test_final_signing_does_not_require_private_keys_on_gitlab) ... ok\ntest_infrastructure_or_unverified_provider_status_blocks_publication (test_require_dual_platform_release.PublicationBoundaryTest.test_infrastructure_or_unverified_provider_status_blocks_publication) ... ok\ntest_missing_duplicate_and_symlink_artifacts_are_rejected (test_require_dual_platform_release.PublicationBoundaryTest.test_missing_duplicate_and_symlink_artifacts_are_rejected) ... ok\ntest_missing_provider_input_fails_before_any_verification (test_require_dual_platform_release.PublicationBoundaryTest.test_missing_provider_input_fails_before_any_verification) ... ok\ntest_old_publication_source_and_changed_artifact_are_rejected (test_require_dual_platform_release.PublicationBoundaryTest.test_old_publication_source_and_changed_artifact_are_rejected) ... ok\ntest_real_checkout_requires_tracked_unchanged_policy_and_verifiers (test_require_dual_platform_release.PublicationBoundaryTest.test_real_checkout_requires_tracked_unchanged_policy_and_verifiers) ... ok\ntest_separate_owner_signer_keeps_the_exact_tested_product_source (test_require_dual_platform_release.PublicationBoundaryTest.test_separate_owner_signer_keeps_the_exact_tested_product_source) ... ok\ntest_source_change_during_verification_is_rejected (test_require_dual_platform_release.PublicationBoundaryTest.test_source_change_during_verification_is_rejected) ... ok\ntest_unknown_or_unbound_policy_fails (test_require_dual_platform_release.PublicationBoundaryTest.test_unknown_or_unbound_policy_fails) ... ok\ntest_wrong_signer_in_accepted_rows_is_rejected (test_require_dual_platform_release.PublicationBoundaryTest.test_wrong_signer_in_accepted_rows_is_rejected) ... ok\ntest_wrong_source_tree_or_repository_is_rejected (test_require_dual_platform_release.PublicationBoundaryTest.test_wrong_source_tree_or_repository_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 25 tests in 0.054s\n\nOK\n"
+    },
+    {
+      "name": "provider_provenance",
+      "command": [
+        "python",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_dual_platform_provenance.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "unittest_count": 21,
+      "stdout": "",
+      "stderr": "test_apk_requires_actual_signature_verification (test_dual_platform_provenance.DualPlatformGateTests.test_apk_requires_actual_signature_verification) ... ok\ntest_artifact_redirect_drops_cross_host_tokens (test_dual_platform_provenance.DualPlatformGateTests.test_artifact_redirect_drops_cross_host_tokens) ... ok\ntest_billing_blocked_or_skipped_is_not_runtime_success (test_dual_platform_provenance.DualPlatformGateTests.test_billing_blocked_or_skipped_is_not_runtime_success) ... ok\ntest_cached_or_wrong_provider_evidence_is_rejected (test_dual_platform_provenance.DualPlatformGateTests.test_cached_or_wrong_provider_evidence_is_rejected) ... ok\ntest_changed_artifact_and_changed_log_are_rejected (test_dual_platform_provenance.DualPlatformGateTests.test_changed_artifact_and_changed_log_are_rejected) ... ok\ntest_check_must_have_executed_successfully (test_dual_platform_provenance.DualPlatformGateTests.test_check_must_have_executed_successfully) ... ok\ntest_complete_matching_evidence_and_real_bytes_pass (test_dual_platform_provenance.DualPlatformGateTests.test_complete_matching_evidence_and_real_bytes_pass) ... ok\ntest_duplicate_check_does_not_fill_missing_check (test_dual_platform_provenance.DualPlatformGateTests.test_duplicate_check_does_not_fill_missing_check) ... ok\ntest_empty_or_incomplete_mandatory_checks_never_pass (test_dual_platform_provenance.DualPlatformGateTests.test_empty_or_incomplete_mandatory_checks_never_pass) ... ok\ntest_final_signing_keeps_owner_key_on_one_provider (test_dual_platform_provenance.DualPlatformGateTests.test_final_signing_keeps_owner_key_on_one_provider) ... ok\ntest_live_artifact_metadata_must_match_run_and_digest (test_dual_platform_provenance.DualPlatformGateTests.test_live_artifact_metadata_must_match_run_and_digest) ... ok\ntest_original_provider_zip_binds_record_logs_and_payload (test_dual_platform_provenance.DualPlatformGateTests.test_original_provider_zip_binds_record_logs_and_payload) ... ok\ntest_parallel_or_reversed_runs_do_not_meet_required_order (test_dual_platform_provenance.DualPlatformGateTests.test_parallel_or_reversed_runs_do_not_meet_required_order) ... ok\ntest_path_traversal_and_external_symlinks_are_rejected (test_dual_platform_provenance.DualPlatformGateTests.test_path_traversal_and_external_symlinks_are_rejected) ... ok\ntest_provider_apis_must_confirm_completed_matching_runs (test_dual_platform_provenance.DualPlatformGateTests.test_provider_apis_must_confirm_completed_matching_runs) ... ok\ntest_real_git_source_inventory_detects_mutation_and_untracked_input (test_dual_platform_provenance.DualPlatformGateTests.test_real_git_source_inventory_detects_mutation_and_untracked_input) ... ok\ntest_reported_inventory_must_match_canonical_remote_git_tree (test_dual_platform_provenance.DualPlatformGateTests.test_reported_inventory_must_match_canonical_remote_git_tree) ... ok\ntest_source_file_manifest_cannot_be_replaced (test_dual_platform_provenance.DualPlatformGateTests.test_source_file_manifest_cannot_be_replaced) ... ok\ntest_source_resource_dependency_or_commit_mismatch_blocks_pair (test_dual_platform_provenance.DualPlatformGateTests.test_source_resource_dependency_or_commit_mismatch_blocks_pair) ... ok\ntest_unmaterialized_lfs_resource_is_not_a_complete_checkout (test_dual_platform_provenance.DualPlatformGateTests.test_unmaterialized_lfs_resource_is_not_a_complete_checkout) ... ok\ntest_wrong_source_pin_in_artifact_is_rejected (test_dual_platform_provenance.DualPlatformGateTests.test_wrong_source_pin_in_artifact_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 0.059s\n\nOK\n"
+    },
+    {
+      "name": "architecture_build",
+      "command": [
+        "node",
+        "tools/architecture/build_index.mjs"
+      ],
+      "exit_code": 0,
+      "unittest_count": null,
+      "stdout": "Architecture index: 280 runtime scripts; generated\n",
+      "stderr": ""
+    },
+    {
+      "name": "architecture_regressions",
+      "command": [
+        "node",
+        "tools/architecture/test_index.mjs"
+      ],
+      "exit_code": 0,
+      "unittest_count": null,
+      "stdout": "PASS multiline declarations, private callbacks, annotation, nested classes, inline body, strings\nPASS quoted base types\nPASS actual autoload section only\nPASS runtime inclusion\nPASS test-only exclusion\nPASS regression exclusion\nPASS uid exclusion\nPASS cache exclusion\nPASS deterministic ordering\nPASS no test declarations in index\nPASS signature without body\nPASS Markdown code fence safety\nPASS BOM and CRLF\nPASS incomplete signature fails closed\nARCHITECTURE_INDEX_TEST_RESULT checks=14 failures=0\n",
+      "stderr": ""
+    },
+    {
+      "name": "architecture_check",
+      "command": [
+        "node",
+        "tools/architecture/build_index.mjs",
+        "--check"
+      ],
+      "exit_code": 0,
+      "unittest_count": null,
+      "stdout": "Architecture index: 280 runtime scripts; verified\n",
+      "stderr": ""
+    },
+    {
+      "name": "diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "unittest_count": null,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "yaml_files_parsed": [
+    ".github/workflows/apk-retention.yml",
+    ".github/workflows/android-prototype.yml",
+    ".gitlab/ci/apk-retention.yml",
+    ".gitlab-ci.yml"
+  ],
+  "files": [
+    {
+      "path": "tools/apk_retention.py",
+      "bytes": 42776,
+      "sha256": "9217e9cf2de65716dbde384c4ad4f10203bd91c80b8227d27ad11377e64e403c"
+    },
+    {
+      "path": "tools/publish_village_download.py",
+      "bytes": 37287,
+      "sha256": "9c20fe13eb3d7665ee9dc5abd5b94fe8f6d36bafe6a629bc5dc2236b2cc62f92"
+    },
+    {
+      "path": "tools/require_dual_platform_release.py",
+      "bytes": 9986,
+      "sha256": "942d22f78d33cbcece64a9b84e96f581a3fc85489ab0a55b10e9a8aba3e16f05"
+    },
+    {
+      "path": "tools/verify_dual_platform_provenance.py",
+      "bytes": 35810,
+      "sha256": "4f3bffc55ae37171e2303adb421eccdf84af5e533e71065415ecf26f43d5ffd9"
+    },
+    {
+      "path": "tests/apk_retention_test.py",
+      "bytes": 29436,
+      "sha256": "25e50b023ff7cfad843e6281181468d8196c68183a768185e7b44ad2fe386658"
+    },
+    {
+      "path": "tests/apk_retention_publication_test.py",
+      "bytes": 15676,
+      "sha256": "19574b480b659c8995cdb4b2614b7b953421004e112bc3f6823acbd951281db7"
+    },
+    {
+      "path": "tests/android_village_publication_test.py",
+      "bytes": 12450,
+      "sha256": "e35f14cf246fa5f8000dd8382362a510ee8af08029ae04dc261f2ea8cf508b45"
+    },
+    {
+      "path": "tools/tests/test_require_dual_platform_release.py",
+      "bytes": 17187,
+      "sha256": "2cd642bebd7ae668ff85d25cfa8cbcd722f10a2847c24c9e76dd1ee3b2624a37"
+    },
+    {
+      "path": "tools/tests/test_dual_platform_provenance.py",
+      "bytes": 20096,
+      "sha256": "c9c6024e0a4ea08c5a3782faf0ff0834d7de3d4e8601b37f540d2ec1ad1aed42"
+    },
+    {
+      "path": "config/apk-retention.json",
+      "bytes": 323,
+      "sha256": "9ed64ea5e7740bcd04a172230878c3e7c513e070c214f7068fadb8a23d4d8e57"
+    },
+    {
+      "path": ".github/workflows/apk-retention.yml",
+      "bytes": 2169,
+      "sha256": "14eb6c0dc996678a568bd0e9ab80fcbef924e07f4f4bab38a14c0c4a630c525d"
+    },
+    {
+      "path": ".github/workflows/android-prototype.yml",
+      "bytes": 12303,
+      "sha256": "686e83cde2f8c16897ff5cd9f9b0757f75ae8bc88f46f08b934cd1085bd26022"
+    },
+    {
+      "path": ".gitlab/ci/apk-retention.yml",
+      "bytes": 1242,
+      "sha256": "7aabb7f709626648c36394b648e73bd72e69a23d885f83b6a0aaf6187ec95bfd"
+    },
+    {
+      "path": ".gitlab-ci.yml",
+      "bytes": 3626,
+      "sha256": "c7abaf45fa69c1ed1d3eca2d9e07456d8f0c48b91cc39266b09759d849c97c20"
+    }
+  ]
+}

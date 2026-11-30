@@ -1,0 +1,63 @@
+test_source_fifo_is_rejected_without_waiting_for_writer (__main__.RetentionTests.test_source_fifo_is_rejected_without_waiting_for_writer) ... FAIL
+test_managed_fifo_is_rejected_without_waiting_for_writer (__main__.RetentionTests.test_managed_fifo_is_rejected_without_waiting_for_writer) ... FAIL
+
+======================================================================
+FAIL: test_source_fifo_is_rejected_without_waiting_for_writer (__main__.RetentionTests.test_source_fifo_is_rejected_without_waiting_for_writer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/imperathen-local-cache-patch/proposed/tests/apk_retention_local_store_test.py", line 157, in _assert_fifo_rejected
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', '-B', '-c', "\nimport importlib.util\nfrom pathlib import Path\nimport sys\nspec = importlib.util.spec_from_file_location('apk_retention_local_store', sys.argv[1])\nmodule = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(module)\ntry:\n    if sys.argv[2] == 'source':\n        with module.source_file(Path(sys.argv[3])):\n            pass\n    else:\n        with module.Store(Path(sys.argv[3])) as store:\n            with store._file('fifo.apk'):\n                pass\nexcept module.RetentionError as error:\n    print(str(error))\n    sys.exit(0 if 'regular file' in str(error) else 3)\nsys.exit(4)\n", '/tmp/imperathen-local-cache-patch/proposed/tools/ci/apk_retention.py', 'source', '/tmp/imperathen-retention-test-l2szzizs/input.apk']' timed out after 2 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/imperathen-local-cache-patch/proposed/tests/apk_retention_local_store_test.py", line 171, in test_source_fifo_is_rejected_without_waiting_for_writer
+    self._assert_fifo_rejected("source", target)
+  File "/tmp/imperathen-local-cache-patch/proposed/tests/apk_retention_local_store_test.py", line 163, in _assert_fifo_rejected
+    self.fail("FIFO open blocked instead of rejecting a non-regular file")
+AssertionError: FIFO open blocked instead of rejecting a non-regular file
+
+======================================================================
+FAIL: test_managed_fifo_is_rejected_without_waiting_for_writer (__main__.RetentionTests.test_managed_fifo_is_rejected_without_waiting_for_writer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/imperathen-local-cache-patch/proposed/tests/apk_retention_local_store_test.py", line 157, in _assert_fifo_rejected
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', '-B', '-c', "\nimport importlib.util\nfrom pathlib import Path\nimport sys\nspec = importlib.util.spec_from_file_location('apk_retention_local_store', sys.argv[1])\nmodule = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(module)\ntry:\n    if sys.argv[2] == 'source':\n        with module.source_file(Path(sys.argv[3])):\n            pass\n    else:\n        with module.Store(Path(sys.argv[3])) as store:\n            with store._file('fifo.apk'):\n                pass\nexcept module.RetentionError as error:\n    print(str(error))\n    sys.exit(0 if 'regular file' in str(error) else 3)\nsys.exit(4)\n", '/tmp/imperathen-local-cache-patch/proposed/tools/ci/apk_retention.py', 'managed', '/tmp/imperathen-retention-test-gufgtmi_/managed']' timed out after 2 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/imperathen-local-cache-patch/proposed/tests/apk_retention_local_store_test.py", line 177, in test_managed_fifo_is_rejected_without_waiting_for_writer
+    self._assert_fifo_rejected("managed", self.path)
+  File "/tmp/imperathen-local-cache-patch/proposed/tests/apk_retention_local_store_test.py", line 163, in _assert_fifo_rejected
+    self.fail("FIFO open blocked instead of rejecting a non-regular file")
+AssertionError: FIFO open blocked instead of rejecting a non-regular file
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.010s
+
+FAILED (failures=2)

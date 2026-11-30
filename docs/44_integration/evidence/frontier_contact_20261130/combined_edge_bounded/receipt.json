@@ -1,0 +1,89 @@
+{
+  "scope": "Bounded extraction read from the completed native edge-diagnostic receipt before the next executor reset; full raw diagnostic receipt is lost",
+  "native_exit_code": 1,
+  "checks": 1018,
+  "failures": [
+    "frontier_legionary/0/march: no real skin-edge tearing",
+    "frontier_legionary/0/march: unchanged 15-mm existing locked skin-contact bound",
+    "frontier_legionary/0/march: existing 40-mm intended ankle contact bound",
+    "frontier_legionary/0/run: no real skin-edge tearing"
+  ],
+  "product_accepted": false,
+  "raw_receipt_retained": false,
+  "complete_same_candidate_control_retained": "../combined_v1/combined_v1.json.gz",
+  "source": {
+    "foot_sha256": "d295a8d06e534e91ae76f5ca21f240e2efb23bb3ab49b366da02468e84e680a9",
+    "scene_sha256": "46b01797eabb6080def61f980c79813aa052e9f60f88ea05bef76ef4a97ac062",
+    "core_sha256": "fcc8539d634a9697a8752ac415b533f1c3cb655557fc2452db2f1c25c9d47162",
+    "graph_sha256": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca",
+    "probe_sha256": "16e86a0693e76bf78c450e623c3d4f0919fdbe7749ce15ce6aeff62a9a6c4784"
+  },
+  "original_pre_ik_skin_edge_counts": {
+    "idle": 0,
+    "march": 0,
+    "run": 0,
+    "sprint": 0,
+    "stop": 0
+  },
+  "final_native_skin_edge_counts": {
+    "idle": 0,
+    "march": 5,
+    "run": 1,
+    "sprint": 0,
+    "stop": 0
+  },
+  "worst_march_edge": {
+    "observed_frame": 93,
+    "phase_frame": 33,
+    "mesh": "HeroTunicSkirt",
+    "surface": 0,
+    "a": 44,
+    "b": 43,
+    "rest_length_m": 0.00938863027840853,
+    "posed_length_m": 0.101936534047127,
+    "limit_m": 0.0957204103469849,
+    "excess_m": 0.00621612370014191,
+    "bindings": [
+      {
+        "Pelvis": 0.000747692072764039,
+        "Thigh_L": 0.575188815593719,
+        "Thigh_R": 0.424032956361771
+      },
+      {
+        "Pelvis": 0.000366216525435448,
+        "Thigh_L": 0.374029159545898,
+        "Thigh_R": 0.625574111938477
+      }
+    ],
+    "pre_ik_edge": {},
+    "pelvis_drop_m": -0.175461137746937,
+    "left_desired_target": [
+      -0.125999927520752,
+      0.0858999863266945,
+      -0.739193558692932
+    ],
+    "right_desired_target": [
+      0.126000002026558,
+      0.0857769623398781,
+      1.87870519141597e-8
+    ],
+    "right_original_ankle_lift_m": 0.00350150093436241,
+    "right_actual_source_sole_lift_m": 0.000621626386418939
+  },
+  "worst_run_edge": {
+    "observed_frame": 323,
+    "phase_frame": 23,
+    "mesh": "HeroTunicSkirt",
+    "surface": 0,
+    "a": 44,
+    "b": 43,
+    "posed_length_m": 0.0985706225037575,
+    "limit_m": 0.0957204103469849,
+    "excess_m": 0.00285021215677261,
+    "pre_ik_edge": {},
+    "pelvis_drop_m": -0.0822082748784574
+  },
+  "inference": "The measured original pre-IK poses pass the unchanged severe-edge test. The remaining final-pose defect is in the constrained native posture, including excess initial planted-leg separation. This is not evidence for editing the original skirt mesh or loosening its edge bound.",
+  "next_candidate_not_implemented": "Use original swing intent to lift the sole physically at its world-fixed support before horizontal release; release only after actual solved skin clears the existing physical margin. Existing maximum pelvis drop, speeds, original models and all tests remain unchanged. This proposed candidate still needs actual implementation and native verification.",
+  "files": []
+}

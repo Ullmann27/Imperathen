@@ -1,7 +1,5 @@
 name: IMPERATHEN Fold7 playable test snapshot (not release-approved)
 on:
-  push:
-    branches: ['integration/fold7-playable-snapshot-20261128']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,11 +18,24 @@ jobs:
       GODOT_SILENCE_ROOT_WARNING: '1'
       IMPERATHEN_ISOLATED_TEST: '1'
       PYTHONDONTWRITEBYTECODE: '1'
-      PRIVATE_MESHY_TEMPLE_URL: ${{ secrets.IMPERATHEN_PRIVATE_MESHY_TEMPLE_URL }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Require integrated Nullstand runtime sources before starting production
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/integration/stage_nullstand_build_inputs.py preflight
+          python3 -B -m unittest tests.android_nullstand_build_inputs_test -v
+      - name: Stage only the exact reviewed Taberna and Fabrica originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/integration/stage_nullstand_build_inputs.py workplaces \
+            --report artifacts/city/workplaces/input-receipt.json
       - name: Document immutable source and run isolated QA package tests
         shell: bash
         run: |
@@ -40,11 +51,18 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends blender python3-numpy python3-scipy python3-pil ffmpeg
           blender -b --python-expr "import numpy; print('BLENDER_NUMPY_OK',numpy.__version__)"
-      - name: Recover existing Meshy assets for the review catalog (read only)
-        env:
-          MESHY_API_KEY: ${{ secrets.IMPERATHEN_MESHY_API_KEY || secrets.MESHY_API_KEY }}
+      - name: Stage exact owner story models for Android QA
+        shell: bash
         run: |
-          python3 tools/art/recover_meshy_sources.py --report artifacts/city/meshy-recovery.json
+          set -euo pipefail
+          python3 tools/characters/stage_owner_runtime.py --archive "$RUNNER_TEMP/sextus-runtime.zip" --report artifacts/city/sextus-stage.json
+          echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
+          python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "artifacts/city/vibius-stage.json"
+          echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
+      - name: Stage all 19 original-source model families from pinned derivatives
+        shell: bash
+        run: |
+          python3 tools/art/stage_rendered_runtime.py --cache "$RUNNER_TEMP/meshy-rendered" --report artifacts/city/meshy-recovery.json
       - name: Build original city, forum geometry and grounded NPC layout
         shell: bash
         run: |
@@ -68,33 +86,6 @@ jobs:
             --collision prototype/assets/world/roman_city_collision.glb \
             --output artifacts/city/collision-match.json | tee artifacts/city/collision-match.log
           grep -q CITY_COLLISION_MATCH_PASS artifacts/city/collision-match.log
-      - name: Import the original private Meshy temple if secure URL is available
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ -z "$PRIVATE_MESHY_TEMPLE_URL" ]]; then
-            echo "PRIVATE_TEMPLE_NOT_PRESENT: optional QA continues; full release stays blocked."
-            exit 0
-          fi
-          # The signed download link is never recorded in git, stdout, or artifacts.
-          umask 077
-          curl --fail --silent --show-error --location --retry 2 "$PRIVATE_MESHY_TEMPLE_URL" \
-            -o "$RUNNER_TEMP/original-private-temple.glb"
-          blender -b -t 2 --python-exit-code 1 --python tools/world/prepare_private_temple.py -- \
-            --input "$RUNNER_TEMP/original-private-temple.glb" \
-            --output "$RUNNER_TEMP/private-temple" \
-            > artifacts/city/temple-preparation.log 2>&1
-          cp "$RUNNER_TEMP"/private-temple/roman_meshy_temple_*.glb prototype/assets/world/
-          cp "$RUNNER_TEMP/private-temple/temple_review.json" prototype/assets/world/roman_temple_review.json
-          echo "PRIVATE_TEMPLE_LODS_PRESENT: actual privately supplied model; measured bounds in temple_review.json"
-      - name: Stage exact owner story models for Android QA
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 tools/characters/stage_owner_runtime.py --archive "$RUNNER_TEMP/sextus-runtime.zip" --report artifacts/city/sextus-stage.json
-          echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
-          python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "artifacts/city/vibius-stage.json"
-          echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
       - name: Import the user's already rigged original boy without new secrets
         shell: bash
         run: |
@@ -127,7 +118,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/world/check_city_release_assets.py \
-            --prototype prototype --output artifacts/city/city-asset-audit.json
+            --prototype prototype --require-private-temple --output artifacts/city/city-asset-audit.json
       - name: Install official checksum-verified Godot engine and Android templates
         shell: bash
         run: |
@@ -165,6 +156,32 @@ jobs:
       - name: Complete native vegetation meshes and distance impostors
         shell: bash
         run: bash tools/integration/prepare_vegetation_assets.sh
+      - name: Bake original workplace collisions and routes before source fingerprints
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/city/workplaces
+          "$GODOT_BIN" --headless --path prototype --import --quit 2>&1 | tee artifacts/city/workplaces/import-before.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/city/workplaces/import-before.log
+          "$GODOT_BIN" --headless --path prototype \
+            --script "$GITHUB_WORKSPACE/tools/world/build_authored_workplaces.gd" \
+            2>&1 | tee artifacts/city/workplaces/bake.log
+          grep -q AUTHORED_WORKPLACES_BUILD artifacts/city/workplaces/bake.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/city/workplaces/bake.log
+          python3 -B tools/integration/stage_nullstand_build_inputs.py verify-workplace-bake \
+            --report artifacts/city/workplaces/bake-receipt.json
+          "$GODOT_BIN" --headless --path prototype --import --quit 2>&1 | tee artifacts/city/workplaces/import-after.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/city/workplaces/import-after.log
+          "$GODOT_BIN" --headless --path prototype \
+            --script "$GITHUB_WORKSPACE/tools/world/bake_valdora_route_grid.gd" \
+            2>&1 | tee artifacts/city/workplaces/routes.log
+          grep -q VALDORA_ROUTE_GRID artifacts/city/workplaces/routes.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/city/workplaces/routes.log
+          IMPERATHEN_REQUIRE_ORIGINAL_YOUTH=1 "$GODOT_BIN" --headless --path prototype --fixed-fps 60 \
+            --script res://tests/authored_workplaces_test.gd \
+            2>&1 | tee artifacts/city/workplaces/runtime.log
+          grep -q AUTHORED_WORKPLACES_PASS artifacts/city/workplaces/runtime.log
+          ! grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' artifacts/city/workplaces/runtime.log
       - name: Reconcile three measured kick tracks before functional gates
         shell: bash
         run: |
@@ -195,6 +212,22 @@ jobs:
           path: artifacts/voice-targeted
           run-id: 46156428119
           github-token: ${{ github.token }}
+      - name: Recover additional accepted German recordings from exact retry run
+        uses: actions/download-artifact@v4
+        with:
+          pattern: german-dialogue-*-46195488078
+          path: artifacts/voice-latest
+          run-id: 46195488078
+          github-token: ${{ github.token }}
+      - name: Fetch four source-bound voices only after their pinned runtime proof passes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/integration/stage_nullstand_build_inputs.py voices \
+            --run-id 46300809848 --output "$RUNNER_TEMP/nullstand-reviewed-voices" \
+            --report artifacts/voice/recovered-runtime-proof.json
       - name: Stage accepted German speech before source fingerprint and export
         shell: bash
         run: |
@@ -222,6 +255,29 @@ jobs:
           p.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n")
           PY
           fi
+          # This newer run overlaps earlier attempts. Revalidate it only
+          # after the authoritative earlier files have been installed;
+          # already-present identities are skipped, never replaced.
+          python3 tools/audio/stage_verified_dialogue.py --authored artifacts/voice/authored.json --candidates artifacts/voice-latest --report artifacts/voice/staged-latest.json --missing artifacts/voice/missing.json
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("artifacts/voice/staged.json")
+          a=json.loads(p.read_text())
+          b=json.loads(p.with_name("staged-latest.json").read_text())
+          rows=a["rows"]+b["rows"]
+          if len({r["line_id"] for r in rows})!=len(rows):
+              raise SystemExit("Duplicate staged recording receipt")
+          a.update(staged=len(rows),remaining_unrecorded=b["remaining_unrecorded"],rows=rows,skipped=a["skipped"]+b["skipped"])
+          p.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n")
+          PY
+          # Preserve established voices first; validate the four pinned technical
+          # recoveries against today's complete authored export, then measure
+          # every newly staged line again in this actual combined project.
+          python3 tools/audio/stage_verified_dialogue.py --authored artifacts/voice/authored.json \
+            --candidates "$RUNNER_TEMP/nullstand-reviewed-voices" --report artifacts/voice/staged-reviewed.json \
+            --missing artifacts/voice/missing.json
+          python3 -B tools/integration/stage_nullstand_build_inputs.py merge-receipts \
+            --base artifacts/voice/staged.json --extra artifacts/voice/staged-reviewed.json
           "$GODOT_BIN" --headless --path prototype --import --quit
           "$GODOT_BIN" --headless --path prototype --fixed-fps 60 --script res://tests/dialogue_lipsync_test.gd -- "--measure-staged-onsets=$GITHUB_WORKSPACE/artifacts/voice/staged.json" "--onset-output=$GITHUB_WORKSPACE/artifacts/voice/imported-onsets.json" 2>&1 | tee artifacts/voice/imported-onsets.log
           grep -q IMPORTED_VOICE_ONSETS_PASS artifacts/voice/imported-onsets.log
@@ -234,27 +290,30 @@ jobs:
           IMPERATHEN_REQUIRE_ORIGINAL_YOUTH: '1'
         run: |
           set -euo pipefail
-          python3 tools/check_prototype.py --godot "$GODOT_BIN" --keep-going --jobs 2 --report artifacts/test-snapshot --only \
+          python3 tools/check_prototype.py --godot "$GODOT_BIN" --keep-going --jobs 1 --report artifacts/test-snapshot --only \
             import domain combat_model village_childhood locomotion_regression action_world quarter_street_walk qa_city_routes qa_real_walk youth_mocap marcus_character campaign_bible world_workshop_entry live_npc_voice mission_result_voice dialogue_lipsync vegetation_safe horse_rig party_city main_scene
+      - name: Regress repaired CharacterCore systems before test candidate export
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/check_prototype.py --godot "$GODOT_BIN" --keep-going --jobs 1 --report artifacts/snapshot-core --only \
+            import character_phase1 character_phase2 meshy_core character_upper_transition character_gait_calibration character_contact character_visibility motion_core_transition motion_core_history motion_core_loop character_core_adapters
+      - name: Measure actual motion and retain unchanged gate failures
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/check_prototype.py --godot "$GODOT_BIN" --keep-going --jobs 1 --report artifacts/snapshot-motion --only import motion_measurement
+          code=0
+          python3 tools/motion_quality_gate.py --evidence artifacts/snapshot-motion > artifacts/snapshot-motion/gate.log 2>&1 || code=$?
+          test "$code" -le 1
+          test -s artifacts/snapshot-motion/motion-gate.json
+          cat artifacts/snapshot-motion/gate.log
       - name: Record still-open strict release requirements (not acceptance)
         shell: bash
         run: |
           set -euo pipefail
           python3 tools/audio/audit_german_dialogue.py artifacts/voice/authored.json --report artifacts/voice/coverage.json
-          python3 - <<'PY'
-          import json,pathlib
-          p=pathlib.Path("artifacts/mobile/DELIVERY_STATUS.json")
-          p.parent.mkdir(parents=True,exist_ok=True)
-          p.write_text(json.dumps({
-              "purpose":"owner-requested integrated playable test snapshot",
-              "release_approved":False,"motion_quality_gate":"not_performed_for_snapshot",
-              "full_authored_voice_coverage":"see artifacts/voice/coverage.json",
-              "physical_fold7_device_test":"not_run",
-              "private_meshy_originals":"only verified staged derivatives; see recovery/asset reports",
-              "package":"at.heinz.imperathen.qa","original_app_preserved":True,
-              "signature":"isolated ephemeral QA certificate, not a production update"
-          },indent=2)+"\n")
-          PY
+          python3 tools/ci/record_test_candidate_status.py
       - name: Prepare Android SDK and isolated QA signing key (never the installed app key)
         shell: bash
         run: |
@@ -306,6 +365,8 @@ jobs:
           path: |
             artifacts/source-commit.txt
             artifacts/test-snapshot/
+            artifacts/snapshot-core/
+            artifacts/snapshot-motion/
             artifacts/city/
             artifacts/voice/
             artifacts/marcus/

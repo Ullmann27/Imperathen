@@ -1,0 +1,51 @@
+{
+  "source_commit": "b9d796891260046212e60824b842b5c780692ee2",
+  "scope": "Synthetic local-cache/transport tests only; no live publication, deletion, APK acceptance or native runtime",
+  "command": [
+    "python3",
+    "-B",
+    "-W",
+    "error::ResourceWarning",
+    "/tmp/imperathen-local-cache-patch/proposed/tests/apk_retention_local_store_test.py"
+  ],
+  "exit_code": 0,
+  "seconds": 0.40035737000005156,
+  "original_test_methods_preserved_exactly": 27,
+  "added_test_methods": [
+    "test_legacy_store_is_rejected_without_migration_or_deletion",
+    "test_local_cache_schema_and_scope_cannot_claim_release_authority",
+    "test_managed_fifo_is_rejected_without_waiting_for_writer",
+    "test_source_fifo_is_rejected_without_waiting_for_writer"
+  ],
+  "original_sha256": {
+    "tests/apk_retention_test.py": "d8025da8e09d3813d1719cafb65587121c08502984f298a6af2fb3b593b47d90",
+    "tools/android_signing_identity.py": "006b2fc6ff636fba459d86103cea1206acbbb49dba442a083b3e11d807907091",
+    "tools/ci/apk_retention.py": "656a78dbe10a8ff11b0013d953d0c5fef708f5a4cff2852886d9c938b732febe"
+  },
+  "proposed_sha256": {
+    "tests/apk_retention_local_store_test.py": "76dce361bbc6e195bf238199cf6b49c63884b82345dd5f092dafb0fa1dfdef5e",
+    "tools/android_signing_identity.py": "006b2fc6ff636fba459d86103cea1206acbbb49dba442a083b3e11d807907091",
+    "tools/ci/apk_retention.py": "20e77b6531aa68d8809dda80fb61b272d7323615d93a68a894a31c4cbdfdcf7a"
+  },
+  "before_fix": {
+    "tests": 2,
+    "exit_code": 1,
+    "failures": 2,
+    "log": "fifo-before.log"
+  },
+  "after_fix": {
+    "tests": 31,
+    "log": "tests-after.log"
+  },
+  "patch_check": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "combined.patch"
+    ],
+    "isolated_baseline": "original/",
+    "exit_code": 0,
+    "log": "patch-check.log"
+  }
+}

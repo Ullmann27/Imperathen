@@ -58,11 +58,17 @@ func measure(tree: SceneTree, path: String) -> Dictionary:
 	var skin := SkinMeasurement.new()
 	skin.bind(model)
 	result.errors.append_array(skin.errors)
+	var previous: Array[Transform3D] = []
+	var earlier: Array[Transform3D] = []
+	var frame_history: Vector2i = Vector2i(-1,-1)
 	for warmup in 90:
 		if not await _advance(tree,actor):
 			result.errors.append("CharacterCore rejected its external physics clock")
 			stage.free()
 			return result
+		earlier = previous
+		previous = _local_pose(actor)
+		frame_history = Vector2i(frame_history.y,Engine.get_physics_frames())
 	var commands := [
 		{"name":"idle","scenario":"idle_talk"},
 		{"name":"talk","scenario":"idle_talk"},
@@ -73,7 +79,6 @@ func measure(tree: SceneTree, path: String) -> Dictionary:
 		{"name":"block","scenario":"attack_guard_reaction"},
 		{"name":"attack","scenario":"attack_guard_reaction"},
 		{"name":"hit","scenario":"attack_guard_reaction"}]
-	var previous := _local_pose(actor)
 	var previous_root := actor.global_transform
 	var previous_contacts := {}
 	for command: Dictionary in commands:
@@ -82,7 +87,7 @@ func measure(tree: SceneTree, path: String) -> Dictionary:
 			result.errors.append("CharacterCore rejected actual command: " + name)
 			continue
 		var observer := Observer.new()
-		observer.seed_previous(previous,previous_root,previous_contacts)
+		observer.seed_previous(previous,previous_root,previous_contacts,earlier,frame_history)
 		# Cover at least two seconds and finish every observed graph wrap.
 		# Missing real wrap data remains an explicit error after this bound.
 		for frame in 183:
@@ -92,6 +97,8 @@ func measure(tree: SceneTree, path: String) -> Dictionary:
 			if observer.count>=121 and observer.loops.complete():
 				break
 		previous = observer.last_pose()
+		earlier = observer.previous_pose()
+		frame_history = observer.pose_frame_history()
 		previous_root = actor.global_transform
 		previous_contacts = observer.contact_anchors()
 		var clip := observer.result("core:"+name)

@@ -1,0 +1,40 @@
+{
+  "scope": "Actual pre-IK skin-geometry candidate; unchanged product gates; still failing",
+  "native_exit_code": 1,
+  "checks": 1018,
+  "failures": 35,
+  "product_accepted": false,
+  "measured_effect": {
+    "max_march_support_slip_m": 0.0000472064384666737,
+    "max_run_support_slip_m": 0.000100555538665503,
+    "max_independent_pre_ik_geometry_error_m": 5.36441802978516e-7
+  },
+  "remaining_failures": "Real support coverage, intended ankle reach, skin edges, and joint speeds/angular speeds. This candidate is not approved as the complete correction.",
+  "files": [
+    {
+      "name": "actual_sole_v1.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 68336,
+      "raw_sha256": "58818b06ae65cc8dcf9405978b25093d783433846d44dc4d745f0164d3e070b6",
+      "bytes": 9273,
+      "sha256": "16e145fac3be6069bd70ff46ad15db1621bd9e8ec24b72cf07380ddd390a151a",
+      "git_blob_sha": "ec53bae6e972360317387be784a75074eddad845"
+    },
+    {
+      "name": "actual_sole_v1.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 11369,
+      "raw_sha256": "eec1d620550b9afae01cf4d92d820ab240eb2bd72d5e7478e58dcb312c5642ec",
+      "bytes": 875,
+      "sha256": "31da5909c00b56a6e6820ee5113028a8fa70a864345b9b64da428c1fc37ba13e",
+      "git_blob_sha": "203637df3c35ff1199159441a4bcba64e175113e"
+    },
+    {
+      "name": "sources.json",
+      "encoding": "utf-8",
+      "bytes": 802,
+      "sha256": "6d86e372574547515986ad64db7bd6ad8f92cc762227e95e78a2ef2815dcf8d1",
+      "git_blob_sha": "ad792c8b4cea39ebf0681d15f42ecaaa6e01df7e"
+    }
+  ]
+}

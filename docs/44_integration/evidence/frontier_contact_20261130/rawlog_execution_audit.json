@@ -1,0 +1,314 @@
+{
+  "scope": "Full saved native raw logs byte-verified and scanned. Assertion counters do not override engine errors.",
+  "results": [
+    {
+      "label": "source_direction",
+      "raw_log_sha256": "ac3632a86315315ba89fc89c7680d8ca4ccbbcb6ac2dc78bfc59c406d3b0d5b9",
+      "raw_bytes": 127,
+      "native_error_count": 0,
+      "native_error_lines": [],
+      "execution_status": "raw_log_has_no_engine_errors"
+    },
+    {
+      "label": "orientation_only",
+      "raw_log_sha256": "48b10e8976f92709e0eb4310fd8ab20619f47f22cb95ae84feda0b5912636987",
+      "raw_bytes": 8573,
+      "native_error_count": 0,
+      "native_error_lines": [],
+      "execution_status": "raw_log_has_no_engine_errors"
+    },
+    {
+      "label": "combined_v1",
+      "raw_log_sha256": "dc757f76aaa9eabf585a27de1f96dc65706cf49f7ea6d30b1e4a889267d2cafe",
+      "raw_bytes": 8656,
+      "native_error_count": 0,
+      "native_error_lines": [],
+      "execution_status": "raw_log_has_no_engine_errors"
+    },
+    {
+      "label": "physical_release_v2",
+      "raw_log_sha256": "11839bba180ec9ba538b9ed4d8387b414fc3e23b727af59db6a99fb3defae08b",
+      "raw_bytes": 9797,
+      "native_error_count": 4,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "physical_release_v3_pole",
+      "raw_log_sha256": "9b39eb018117a4e8d5cd312e345a0be4513a251ff55daac157ca912f1ea911a4",
+      "raw_bytes": 9797,
+      "native_error_count": 4,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "entry_chain",
+      "raw_log_sha256": "c2ea844d4f7a3355c5299c5bda8b9a598f8053d8e9bc37beec5b00de4fb85374",
+      "raw_bytes": 9797,
+      "native_error_count": 4,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "reach_recovery_v4",
+      "raw_log_sha256": "5ee1408367406c91c4c4a1fa9a96349e9380d6c370cb73b46da4c2bfdce18532",
+      "raw_bytes": 9725,
+      "native_error_count": 4,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "reach_recovery_v5",
+      "raw_log_sha256": "9e8eaf2a805946eed674dda7571af1379424a932841d0342dfce55b3b0088217",
+      "raw_bytes": 9655,
+      "native_error_count": 4,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "v5_gladiator_lod0",
+      "raw_log_sha256": "60fdfe89c8ec6b2176cf8346a3b3132b8d3a28fc7c0eedaafd7077fb3ebf6a14",
+      "raw_bytes": 9418,
+      "native_error_count": 4,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "v5_unified_gladiator_lod0",
+      "raw_log_sha256": "d97274a25ed759a3431248839eceb17e1c39374a1284cd490f627cfd4b8dedc7",
+      "raw_bytes": 9418,
+      "native_error_count": 4,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "v5_unified_gladiator_lod1",
+      "raw_log_sha256": "99b308fe2fa7ee1fc967d3ef8ca7716311a21e0a9733d8e40ccad636b49aff0d",
+      "raw_bytes": 9418,
+      "native_error_count": 4,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "v5_unified_gladiator_lod2",
+      "raw_log_sha256": "0d688e082e9d11239bee798a74b33b96ab14954ff2740735ba7680c8b89885bd",
+      "raw_bytes": 9418,
+      "native_error_count": 4,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "v5_unified_gladiator_lod3",
+      "raw_log_sha256": "228ce535c4b7a364ed743efff65a449e3ea08f3f69ac1d4ec81bf0220a3681c4",
+      "raw_bytes": 9418,
+      "native_error_count": 4,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "v5_unified_mail_lod0",
+      "raw_log_sha256": "fbb3d519d02bb76b3cb03b99dac78b7c790d56354fc5b558fdb2e2d5cb42eafe",
+      "raw_bytes": 9421,
+      "native_error_count": 4,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "v5_visibility_baseline",
+      "raw_log_sha256": "2bcc4030f56cb5aeb3a585774f3519e354c231d23fa42dca4472992a1f23ec0f",
+      "raw_bytes": 49074,
+      "native_error_count": 95,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "v6_visibility_fixed",
+      "raw_log_sha256": "20adeffd127726c7ddf826e4efd964fc993428e4454c875c05830ed0a1bd6c71",
+      "raw_bytes": 19426,
+      "native_error_count": 8,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "v6_final_frontier_lod0",
+      "raw_log_sha256": "f3bf1381bdd6f8c28d4900e0f0324926c6c7e870ee7657f7cb87c4b406161485",
+      "raw_bytes": 9415,
+      "native_error_count": 4,
+      "native_error_lines": [
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+        "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+      ],
+      "execution_status": "failed_native_execution"
+    },
+    {
+      "label": "v7_visibility_fixed",
+      "raw_log_sha256": "be7f2beeb4702e92dbb0aa42df419995f7b67203f73ba04a0de5076c4bc75791",
+      "raw_bytes": 16770,
+      "native_error_count": 0,
+      "native_error_lines": [],
+      "execution_status": "raw_log_has_no_engine_errors"
+    }
+  ]
+}

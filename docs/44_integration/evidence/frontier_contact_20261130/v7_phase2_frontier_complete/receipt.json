@@ -1,0 +1,82 @@
+{
+  "scope": "External execution receipt for an unchanged native test that emits its assertions to stdout",
+  "checks": 0,
+  "failures": [],
+  "passed": false,
+  "sources": {
+    "scenes/character_core/equipment_character.tscn": "3e6f58a33c481c10b6c8bcf319379fbdf931effb79994a9429cc8d02c3453836",
+    "scenes/character_core/imperathen_character.tscn": "46b01797eabb6080def61f980c79813aa052e9f60f88ea05bef76ef4a97ac062",
+    "scripts/character_core/armor_piece_resource.gd": "60b7f9b217fd058b5f8a89ad2a59a4d92d62caef46a8c948146a7da0b9b48aef",
+    "scripts/character_core/body_pose_modifier.gd": "c6d669ffbac952423475999b969ad3172ceeceee53f432428b0c976a442f4e38",
+    "scripts/character_core/character_core.gd": "a9ac1cef528ba64b596761a0f9b618354a4b3271feb59dbc07d95ad367cca40d",
+    "scripts/character_core/equipment_component.gd": "e19878988c234ceaa773d73a09a11269431548295f2b8731ac14383d38e995c9",
+    "scripts/character_core/foot_alignment_modifier.gd": "b4a06a02f496cbaaeb5bf95012a936d22bcbea2b84dd23f59aab1c6df3460547",
+    "scripts/character_core/foot_placement.gd": "501ccebfba9c48b151f71b2b9dd5424983093ebf78132b4e177a0883d744b433",
+    "scripts/character_core/locomotion_graph.gd": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca",
+    "scripts/character_core/meshy_core_adapter.gd": "8614cff48c92fbd17cebc8a12300f6a190a9e80d76410e3f194b472f0195e05b"
+  },
+  "product_accepted": false,
+  "native_exit_code": 1,
+  "native_error_count": 12,
+  "native_error_lines": [
+    "SCRIPT ERROR: Parse Error: Preload file \"res://scripts/world/village/lime_plaster.gdshader\" does not exist.",
+    "SCRIPT ERROR: Parse Error: Cannot infer the type of \"PLASTER_SHADER\" constant because the value doesn't have a set type.",
+    "SCRIPT ERROR: Parse Error: Preload file \"res://assets/village/look/lime_plaster_albedo.png\" does not exist.",
+    "SCRIPT ERROR: Parse Error: Cannot infer the type of \"PLASTER_ALBEDO\" constant because the value doesn't have a set type.",
+    "SCRIPT ERROR: Parse Error: Preload file \"res://assets/village/look/lime_plaster_normal.png\" does not exist.",
+    "SCRIPT ERROR: Parse Error: Cannot infer the type of \"PLASTER_NORMAL\" constant because the value doesn't have a set type.",
+    "SCRIPT ERROR: Parse Error: Preload file \"res://assets/village/look/lime_plaster_mask.png\" does not exist.",
+    "SCRIPT ERROR: Parse Error: Cannot infer the type of \"PLASTER_MASK\" constant because the value doesn't have a set type.",
+    "SCRIPT ERROR: Parse Error: Preload file \"res://assets/village/look/wear_detail_albedo.png\" does not exist.",
+    "SCRIPT ERROR: Parse Error: Cannot infer the type of \"WEAR_ALBEDO\" constant because the value doesn't have a set type.",
+    "SCRIPT ERROR: Parse Error: Preload file \"res://assets/village/look/wear_detail_normal.png\" does not exist.",
+    "SCRIPT ERROR: Parse Error: Cannot infer the type of \"WEAR_NORMAL\" constant because the value doesn't have a set type."
+  ],
+  "native_clean": false,
+  "execution_status": "failed_native_execution",
+  "full_source_count": 304,
+  "full_source_map_sha256": "6a9cb30026b287167c38fb3e5e0bb326669db1d958e252ae17518194a5d2711c",
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v7_phase2_frontier_complete.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 40144,
+      "raw_sha256": "c633fc755e8728bbc7cd9d94fef5b58ab5f3c60054d07511724c8b6824e4d451",
+      "bytes": 15445,
+      "sha256": "30ba7cfe9096ef02ceb169f56d742472cd10ee600e387663e2b6132acd55e19f",
+      "git_blob_sha": "06b7a0c130f63a95442a4565d208456e80ac61cf",
+      "base64_length": 20596
+    },
+    {
+      "name": "v7_phase2_frontier_complete.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 2395,
+      "raw_sha256": "b854b8a8564bc50c1df44f854182bd738206579b04ccbc88849469622489e8f9",
+      "bytes": 399,
+      "sha256": "decb296f8c3fc76b54f33f79db00dcbae01f95b583e05249b649c7f8eefd03b1",
+      "git_blob_sha": "43b16a2fe1ad5a602a8aec53656ae5ffc9a01579",
+      "base64_length": 532
+    },
+    {
+      "name": "v7_phase2_frontier_complete.execution.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 78998,
+      "raw_sha256": "79647295364edf99c72a10114492421782ea5a30a057d0db16011a1b2b020b0b",
+      "bytes": 30333,
+      "sha256": "0455a8b7dd1224c1098b9bc9281ed2e57e0237cc79703a3f1eda123815ec27e9",
+      "git_blob_sha": "eb10ae24d776b7e681298131e114d9f227f0adb1",
+      "base64_length": 40444
+    },
+    {
+      "name": "v7_phase2_frontier_complete.execution.start.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 38671,
+      "raw_sha256": "8c29639c27d59529345ffc435a53b66bf5780ccd716dcef7de9e26f75e12845a",
+      "bytes": 15099,
+      "sha256": "01c333eff79635ff761f3c7984f94b81b4db7a4df2b32acd5b78dc4d2a54f673",
+      "git_blob_sha": "104cd7aab58ce7e7f2974882201d242ff71ea8ed",
+      "base64_length": 20132
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema": "imperathen.apk-retention-source-test-evidence/v1",
+  "started_utc": "2026-11-30T10:03:47.362275+00:00",
+  "python": "3.12.14",
+  "publisher_commit": "5b77377c3d9a0a874ef5dab308254b9ed34da72d",
+  "scope": "Real guard/filesystem/crash code; synthetic provider, APK and signer fixtures; no real remote mutations or product acceptance",
+  "files": [
+    {
+      "path": "tools/ci/apk_registry_retention.py",
+      "bytes": 43746,
+      "sha256": "0923c92fbde9a604e9e2474e61884ab9345d17a207b9a0778177b5d16b72ff50"
+    },
+    {
+      "path": "tests/apk_registry_retention_test.py",
+      "bytes": 32407,
+      "sha256": "4c2f99c7a9364fe85de10a20c9f62ef67274c19f8c58139d8128f1668e50f57b"
+    },
+    {
+      "path": "docs/engineering/APK_REGISTRY_RETENTION.md",
+      "bytes": 9048,
+      "sha256": "3ec994ce8e43cd819b6556ca255bf08f56f80709064c7a9b7ff6e1a966530ccd"
+    },
+    {
+      "path": "tools/ci/apk_retention.py",
+      "bytes": 35967,
+      "sha256": "158f8e10373abaa1a20ee001fe2b60e3a8678a6df174b8e0e2eb57a00e39e471"
+    },
+    {
+      "path": "tests/apk_retention_local_test.py",
+      "bytes": 29337,
+      "sha256": "ac0def28c04ba7295c0ca854506d48c453bb8792ff6a9d675bad2d8671d574c5"
+    },
+    {
+      "path": "tools/android_signing_identity.py",
+      "bytes": 5410,
+      "sha256": "006b2fc6ff636fba459d86103cea1206acbbb49dba442a083b3e11d807907091"
+    },
+    {
+      "path": "tools/ci/gitlab_candidate_package.py",
+      "bytes": 25617,
+      "sha256": "7133c0f2f0fa055cc4a471ebd4ebc06eeec1fd39f161e43aac63643dd324228e"
+    }
+  ]
+}
+
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "tests/apk_registry_retention_test.py"]
+test_api_permission_failures_are_explicit_and_never_modify_permissions (__main__.RegistryTests.test_api_permission_failures_are_explicit_and_never_modify_permissions) ... ok
+test_canonical_tree_workflow_and_ci_pipeline_mismatches_fail (__main__.RegistryTests.test_canonical_tree_workflow_and_ci_pipeline_mismatches_fail) ... ok
+test_changed_file_identity_during_readback_is_detected (__main__.RegistryTests.test_changed_file_identity_during_readback_is_detected) ... ok
+test_current_job_token_must_belong_to_fixed_project (__main__.RegistryTests.test_current_job_token_must_belong_to_fixed_project) ... ok
+test_delete_202_or_404_is_not_a_confirmed_success (__main__.RegistryTests.test_delete_202_or_404_is_not_a_confirmed_success) ... ok
+test_delete_403_is_blocked_without_claiming_five (__main__.RegistryTests.test_delete_403_is_blocked_without_claiming_five) ... ok
+test_duplicate_filename_or_file_id_prevents_delete (__main__.RegistryTests.test_duplicate_filename_or_file_id_prevents_delete) ... ok
+test_explicit_pinned_java_environment_reaches_every_signer_without_tokens (__main__.RegistryTests.test_explicit_pinned_java_environment_reaches_every_signer_without_tokens) ... ok
+test_extra_foreign_file_prevents_package_delete (__main__.RegistryTests.test_extra_foreign_file_prevents_package_delete) ... ok
+test_failed_upload_receipt_cannot_trigger_any_rotation (__main__.RegistryTests.test_failed_upload_receipt_cannot_trigger_any_rotation) ... ok
+test_first_candidate_needs_no_delete_permission_or_old_artifact (__main__.RegistryTests.test_first_candidate_needs_no_delete_permission_or_old_artifact) ... ok
+test_guarded_delete_itself_rechecks_name_and_file_ids (__main__.RegistryTests.test_guarded_delete_itself_rechecks_name_and_file_ids) ... ok
+test_https_redirects_shed_token_and_downgrades_are_blocked (__main__.RegistryTests.test_https_redirects_shed_token_and_downgrades_are_blocked) ... ok
+test_incomplete_unmarked_upload_is_untouched_and_not_counted (__main__.RegistryTests.test_incomplete_unmarked_upload_is_untouched_and_not_counted) ... ok
+test_journal_disk_failure_before_delete_preserves_old_apks (__main__.RegistryTests.test_journal_disk_failure_before_delete_preserves_old_apks) ... ok
+test_journal_symlink_or_unrelated_output_is_never_overwritten (__main__.RegistryTests.test_journal_symlink_or_unrelated_output_is_never_overwritten) ... ok
+test_missing_or_changed_complete_manifest_blocks (__main__.RegistryTests.test_missing_or_changed_complete_manifest_blocks) ... ok
+test_pagination_and_fuzzy_name_results_do_not_touch_foreign_assets (__main__.RegistryTests.test_pagination_and_fuzzy_name_results_do_not_touch_foreign_assets) ... ok
+test_partial_http_response_and_content_range_fail (__main__.RegistryTests.test_partial_http_response_and_content_range_fail) ... ok
+test_plan_is_read_only_even_when_six_verified_exist (__main__.RegistryTests.test_plan_is_read_only_even_when_six_verified_exist) ... ok
+test_post_delete_readable_apk_blocks_completion (__main__.RegistryTests.test_post_delete_readable_apk_blocks_completion) ... ok
+test_process_death_after_204_before_confirmation_is_safely_reaudited (__main__.RegistryTests.test_process_death_after_204_before_confirmation_is_safely_reaudited) ... ok
+test_process_death_after_durable_intent_performs_no_early_delete (__main__.RegistryTests.test_process_death_after_durable_intent_performs_no_early_delete) ... ok
+test_process_death_after_server_delete_does_not_delete_a_sixth_survivor (__main__.RegistryTests.test_process_death_after_server_delete_does_not_delete_a_sixth_survivor) ... ok
+test_publication_workflow_path_must_match_manifest_even_with_equal_bytes (__main__.RegistryTests.test_publication_workflow_path_must_match_manifest_even_with_equal_bytes) ... ok
+test_real_signature_mismatch_is_not_replaced_by_manifest_certificate (__main__.RegistryTests.test_real_signature_mismatch_is_not_replaced_by_manifest_certificate) ... ok
+test_seventh_version_removes_exactly_two_oldest_verified_packages (__main__.RegistryTests.test_seventh_version_removes_exactly_two_oldest_verified_packages) ... ok
+test_six_to_five_only_after_all_full_downloads_and_confirmed_404 (__main__.RegistryTests.test_six_to_five_only_after_all_full_downloads_and_confirmed_404) ... ok
+test_wrong_or_truncated_apk_stream_never_displaces_old_versions (__main__.RegistryTests.test_wrong_or_truncated_apk_stream_never_displaces_old_versions) ... ok
+test_wrong_project_package_version_manifest_and_file_ids_reject (__main__.RegistryTests.test_wrong_project_package_version_manifest_and_file_ids_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.492s
+
+OK
+EXIT_CODE 0
+
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "tests/apk_registry_retention_test.py", "--with-publisher"]
+test_api_permission_failures_are_explicit_and_never_modify_permissions (__main__.RegistryTests.test_api_permission_failures_are_explicit_and_never_modify_permissions) ... ok
+test_canonical_tree_workflow_and_ci_pipeline_mismatches_fail (__main__.RegistryTests.test_canonical_tree_workflow_and_ci_pipeline_mismatches_fail) ... ok
+test_changed_file_identity_during_readback_is_detected (__main__.RegistryTests.test_changed_file_identity_during_readback_is_detected) ... ok
+test_current_job_token_must_belong_to_fixed_project (__main__.RegistryTests.test_current_job_token_must_belong_to_fixed_project) ... ok
+test_delete_202_or_404_is_not_a_confirmed_success (__main__.RegistryTests.test_delete_202_or_404_is_not_a_confirmed_success) ... ok
+test_delete_403_is_blocked_without_claiming_five (__main__.RegistryTests.test_delete_403_is_blocked_without_claiming_five) ... ok
+test_duplicate_filename_or_file_id_prevents_delete (__main__.RegistryTests.test_duplicate_filename_or_file_id_prevents_delete) ... ok
+test_explicit_pinned_java_environment_reaches_every_signer_without_tokens (__main__.RegistryTests.test_explicit_pinned_java_environment_reaches_every_signer_without_tokens) ... ok
+test_extra_foreign_file_prevents_package_delete (__main__.RegistryTests.test_extra_foreign_file_prevents_package_delete) ... ok
+test_failed_upload_receipt_cannot_trigger_any_rotation (__main__.RegistryTests.test_failed_upload_receipt_cannot_trigger_any_rotation) ... ok
+test_first_candidate_needs_no_delete_permission_or_old_artifact (__main__.RegistryTests.test_first_candidate_needs_no_delete_permission_or_old_artifact) ... ok
+test_guarded_delete_itself_rechecks_name_and_file_ids (__main__.RegistryTests.test_guarded_delete_itself_rechecks_name_and_file_ids) ... ok
+test_https_redirects_shed_token_and_downgrades_are_blocked (__main__.RegistryTests.test_https_redirects_shed_token_and_downgrades_are_blocked) ... ok
+test_incomplete_unmarked_upload_is_untouched_and_not_counted (__main__.RegistryTests.test_incomplete_unmarked_upload_is_untouched_and_not_counted) ... ok
+test_journal_disk_failure_before_delete_preserves_old_apks (__main__.RegistryTests.test_journal_disk_failure_before_delete_preserves_old_apks) ... ok
+test_journal_symlink_or_unrelated_output_is_never_overwritten (__main__.RegistryTests.test_journal_symlink_or_unrelated_output_is_never_overwritten) ... ok
+test_missing_or_changed_complete_manifest_blocks (__main__.RegistryTests.test_missing_or_changed_complete_manifest_blocks) ... ok
+test_pagination_and_fuzzy_name_results_do_not_touch_foreign_assets (__main__.RegistryTests.test_pagination_and_fuzzy_name_results_do_not_touch_foreign_assets) ... ok
+test_partial_http_response_and_content_range_fail (__main__.RegistryTests.test_partial_http_response_and_content_range_fail) ... ok
+test_plan_is_read_only_even_when_six_verified_exist (__main__.RegistryTests.test_plan_is_read_only_even_when_six_verified_exist) ... ok
+test_post_delete_readable_apk_blocks_completion (__main__.RegistryTests.test_post_delete_readable_apk_blocks_completion) ... ok
+test_process_death_after_204_before_confirmation_is_safely_reaudited (__main__.RegistryTests.test_process_death_after_204_before_confirmation_is_safely_reaudited) ... ok
+test_process_death_after_durable_intent_performs_no_early_delete (__main__.RegistryTests.test_process_death_after_durable_intent_performs_no_early_delete) ... ok
+test_process_death_after_server_delete_does_not_delete_a_sixth_survivor (__main__.RegistryTests.test_process_death_after_server_delete_does_not_delete_a_sixth_survivor) ... ok
+test_publication_workflow_path_must_match_manifest_even_with_equal_bytes (__main__.RegistryTests.test_publication_workflow_path_must_match_manifest_even_with_equal_bytes) ... ok
+test_real_signature_mismatch_is_not_replaced_by_manifest_certificate (__main__.RegistryTests.test_real_signature_mismatch_is_not_replaced_by_manifest_certificate) ... ok
+test_seventh_version_removes_exactly_two_oldest_verified_packages (__main__.RegistryTests.test_seventh_version_removes_exactly_two_oldest_verified_packages) ... ok
+test_six_to_five_only_after_all_full_downloads_and_confirmed_404 (__main__.RegistryTests.test_six_to_five_only_after_all_full_downloads_and_confirmed_404) ... ok
+test_wrong_or_truncated_apk_stream_never_displaces_old_versions (__main__.RegistryTests.test_wrong_or_truncated_apk_stream_never_displaces_old_versions) ... ok
+test_wrong_project_package_version_manifest_and_file_ids_reject (__main__.RegistryTests.test_wrong_project_package_version_manifest_and_file_ids_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.605s
+
+OK
+EXIT_CODE 0
+
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "tests/apk_retention_local_test.py"]
+test_backdated_successful_candidate_does_not_evict_newer_five (__main__.RetentionTests.test_backdated_successful_candidate_does_not_evict_newer_five) ... ok
+test_bad_build_hash_size_package_and_commit_do_not_evict (__main__.RetentionTests.test_bad_build_hash_size_package_and_commit_do_not_evict) ... ok
+test_bad_library_response_hash_id_project_and_bytes_reject (__main__.RetentionTests.test_bad_library_response_hash_id_project_and_bytes_reject) ... ok
+test_corrupt_new_successor_or_symlink_old_target_never_evicts (__main__.RetentionTests.test_corrupt_new_successor_or_symlink_old_target_never_evicts) ... ok
+test_crash_after_journal_before_copy_keeps_five_and_allows_same_retry (__main__.RetentionTests.test_crash_after_journal_before_copy_keeps_five_and_allows_same_retry) ... ok
+test_crash_after_old_unlink_preserves_plan_and_is_idempotent (__main__.RetentionTests.test_crash_after_old_unlink_preserves_plan_and_is_idempotent) ... ok
+test_crash_after_promotion_before_ledger_is_idempotently_recovered (__main__.RetentionTests.test_crash_after_promotion_before_ledger_is_idempotently_recovered) ... ok
+test_crash_after_six_committed_before_eviction_has_all_bytes (__main__.RetentionTests.test_crash_after_six_committed_before_eviction_has_all_bytes) ... ok
+test_duplicate_cannot_be_relabelled_or_new_remote_id (__main__.RetentionTests.test_duplicate_cannot_be_relabelled_or_new_remote_id) ... ok
+test_duplicate_is_not_new_version_or_timestamp_promotion (__main__.RetentionTests.test_duplicate_is_not_new_version_or_timestamp_promotion) ... ok
+test_exclusive_lock_blocks_second_writer_without_mutation (__main__.RetentionTests.test_exclusive_lock_blocks_second_writer_without_mutation) ... ok
+test_fifo_apk_input_is_rejected_without_waiting_for_writer (__main__.RetentionTests.test_fifo_apk_input_is_rejected_without_waiting_for_writer) ... ok
+test_fresh_signature_hash_certificate_and_pin_mismatches_reject (__main__.RetentionTests.test_fresh_signature_hash_certificate_and_pin_mismatches_reject) ... ok
+test_full_https_stream_success_and_no_claim_of_remote_deletion (__main__.RetentionTests.test_full_https_stream_success_and_no_claim_of_remote_deletion) ... ok
+test_incomplete_full_validation_and_hidden_failure_reject (__main__.RetentionTests.test_incomplete_full_validation_and_hidden_failure_reject) ... ok
+test_json_duplicate_keys_and_nonfinite_numbers_fail_closed (__main__.RetentionTests.test_json_duplicate_keys_and_nonfinite_numbers_fail_closed) ... ok
+test_library_readback_must_be_separate_real_bytes (__main__.RetentionTests.test_library_readback_must_be_separate_real_bytes) ... ok
+test_network_failure_and_unknown_https_library_binding_reject (__main__.RetentionTests.test_network_failure_and_unknown_https_library_binding_reject) ... ok
+test_new_bytes_cannot_reuse_retained_or_evicted_library_file_id (__main__.RetentionTests.test_new_bytes_cannot_reuse_retained_or_evicted_library_file_id) ... ok
+test_new_signing_or_package_cohort_cannot_displace_good_old_apks (__main__.RetentionTests.test_new_signing_or_package_cohort_cannot_displace_good_old_apks) ... ok
+test_path_traversal_and_corrupt_eviction_ledger_fail_closed (__main__.RetentionTests.test_path_traversal_and_corrupt_eviction_ledger_fail_closed) ... ok
+test_process_death_during_half_copy_aborts_without_eviction_then_retries (__main__.RetentionTests.test_process_death_during_half_copy_aborts_without_eviction_then_retries) ... ok
+test_ready_crash_requires_explicit_recovery_before_failed_new_attempt (__main__.RetentionTests.test_ready_crash_requires_explicit_recovery_before_failed_new_attempt) ... ok
+test_sixth_fully_readback_apk_evicts_only_oldest_and_preserves_sources (__main__.RetentionTests.test_sixth_fully_readback_apk_evicts_only_oldest_and_preserves_sources) ... ok
+test_source_change_after_download_rejects_before_store_mutation (__main__.RetentionTests.test_source_change_after_download_rejects_before_store_mutation) ... ok
+test_symlink_store_ancestor_source_ledger_and_hardlink_rejected (__main__.RetentionTests.test_symlink_store_ancestor_source_ledger_and_hardlink_rejected) ... ok
+test_tampered_remote_file_id_cannot_be_reported_as_guarded_plan (__main__.RetentionTests.test_tampered_remote_file_id_cannot_be_reported_as_guarded_plan) ... ok
+test_truncated_wrong_oversized_partial_and_downgraded_https_reject (__main__.RetentionTests.test_truncated_wrong_oversized_partial_and_downgraded_https_reject) ... ok
+test_unmanaged_directory_is_not_touched_even_by_init (__main__.RetentionTests.test_unmanaged_directory_is_not_touched_even_by_init) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.305s
+
+OK
+EXIT_CODE 0

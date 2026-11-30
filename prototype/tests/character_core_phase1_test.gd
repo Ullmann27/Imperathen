@@ -74,6 +74,57 @@ func _check_unbound_contract(actor: CharacterCore, label: String) -> void:
 	actor.clear_look_target()
 	actor.clear_upper_body()
 
+func _check_step_revalidation(remove_landing: bool) -> void:
+	# Introduce a real obstruction/change only after the body has begun its
+	# continuous ascent. A prior sweep cannot authorize later stale geometry.
+	var x: float = 22.0 if remove_landing else 28.0
+	var stair: StaticBody3D = _body_box(Vector3(x,0.09,2.0),Vector3(2.4,0.18,2.0))
+	var actor: CharacterCore = _new_actor(Vector3(x,0.05,4.0))
+	await _frames(60)
+	actor.request_motion(Vector3.FORWARD,1.0,CharacterCore.Gait.WALK)
+	var intermediate: bool = false
+	for frame: int in range(120):
+		await _frames(1)
+		if actor.global_position.y>0.015:
+			intermediate = actor.global_position.y<0.12
+			break
+	var label: String = "Removed landing" if remove_landing else "New headroom obstruction"
+	if not _check(intermediate,label+": body reaches a real intermediate stair height before intervention"):
+		actor.free()
+		stair.free()
+		return
+	var at_change: Vector3 = actor.global_position
+	var ceiling: StaticBody3D
+	var ceiling_bottom: float = INF
+	if remove_landing:
+		stair.free()
+	else:
+		var collider: CollisionShape3D = actor.get_node("CollisionShape3D") as CollisionShape3D
+		var capsule: CapsuleShape3D = collider.shape as CapsuleShape3D
+		ceiling_bottom = collider.global_position.y+capsule.height*0.5+0.005
+		ceiling = _body_box(Vector3(x,ceiling_bottom+0.1,at_change.z),Vector3(3.0,0.2,5.0))
+	var max_y: float = at_change.y
+	var max_step: float = 0.0
+	var previous: Vector3 = at_change
+	for frame: int in range(60):
+		await _frames(1)
+		var point: Vector3 = actor.global_position
+		max_y = maxf(max_y,point.y)
+		max_step = maxf(max_step,point.distance_to(previous))
+		previous = point
+	_check(max_y<=at_change.y+0.006,label+": no stale ascent after actual geometry changes")
+	_check(max_step<=0.12,label+": actual root remains within the existing 12-cm bound")
+	if remove_landing:
+		_check(actor.is_on_floor() and absf(actor.global_position.y)<0.01,"Removed stair falls back to the actual floor")
+	else:
+		var collider: CollisionShape3D = actor.get_node("CollisionShape3D") as CollisionShape3D
+		var capsule: CapsuleShape3D = collider.shape as CapsuleShape3D
+		_check(collider.global_position.y+capsule.height*0.5<=ceiling_bottom+actor.safe_margin,"Native capsule cannot pass through the new ceiling")
+		ceiling.free()
+		stair.free()
+	print("CHARACTER_PHASE1_STAIR_REVALIDATION case=",label," at_change=",at_change," max_y=",max_y," max_step_m=",max_step)
+	actor.free()
+
 func _run() -> void:
 	stage = Node3D.new()
 	root.add_child(stage)
@@ -321,6 +372,14 @@ func _run() -> void:
 	_body_box(Vector3(0,1.0,-0.1),Vector3(3.0,2.0,0.2))
 	var walker: CharacterCore = _new_actor(Vector3(0,0.05,4.0))
 	await _frames(60)
+	var stair_motion: Dictionary = {"max_root_step_m":0.0,"frames":0,"previous":walker.global_position}
+	walker.movement_sampled.connect(func(_world_velocity: Vector3, _grounded: bool) -> void:
+		# Read the native root itself; do not trust the reported velocity.
+		var previous: Vector3 = stair_motion.previous
+		stair_motion.max_root_step_m = maxf(float(stair_motion.max_root_step_m),walker.global_position.distance_to(previous))
+		stair_motion.previous = walker.global_position
+		stair_motion.frames += 1
+	)
 	walker.request_motion(Vector3.FORWARD,1.0,CharacterCore.Gait.WALK)
 	var max_y: float = walker.global_position.y
 	var max_planar: float = 0.0
@@ -333,9 +392,13 @@ func _run() -> void:
 	_check(max_y>0.13,"Physical body climbs an actual 18 cm step using volume sweeps")
 	_check(walker.global_position.z<0.6,"Character crosses the step and reaches the wall, not just stands at the step")
 	_check(max_planar<=1.50,"Swept step does not teleport the capsule forward")
+	print("CHARACTER_PHASE1_STAIR_ROOT max_step_m=",stair_motion.max_root_step_m," samples=",stair_motion.frames)
+	_check(int(stair_motion.frames)>=200 and float(stair_motion.max_root_step_m)<=.12,"Actual three-dimensional stair movement obeys the existing 12-cm root-step bound")
 	_check(walker.global_position.z>0.15,"Tall wall is not bypassed")
 	_check(walker.get_planar_speed()<0.12,"Blocked motion cannot fake running animation")
 	walker.free()
+	await _check_step_revalidation(true)
+	await _check_step_revalidation(false)
 
 	# Actual 12-degree lateral slope; feet sample different surface heights.
 	_body_box(Vector3(12.0,0.4,0),Vector3(5.0,0.3,5.0),Vector3(0,0,deg_to_rad(12.0)))

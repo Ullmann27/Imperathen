@@ -1,0 +1,43 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "base_commit": "94ee1523d1c0d6dd5ee9b3bcea4a3d3a0d1b795a",
+  "working_tree_candidate": true,
+  "fixture": "Independent minimal native fixture with original model bytes and tracked import sidecars; no complete-project acceptance",
+  "files": {
+    "prototype/scripts/character_core/character_core.gd": {
+      "sha256": "eea4b58138f72c29c879039848ab803454df83cb1634b146f388e54481e3efaa",
+      "bytes": 14705,
+      "same_as_shared_checkout": true
+    },
+    "prototype/scripts/character_core/locomotion_graph.gd": {
+      "sha256": "720e529b4f2e361aab3ee6f6c0aed08d2764efe0ee0d137d7767c7ae5d24e7e5",
+      "bytes": 13689,
+      "same_as_shared_checkout": true
+    },
+    "prototype/scripts/character_core/foot_placement.gd": {
+      "sha256": "66cff93712fc591c9aba0fdc8742f111e1a43ac3790aa8e5ada4f633ced878de",
+      "bytes": 16750,
+      "same_as_shared_checkout": true
+    },
+    "prototype/scripts/character_core/foot_alignment_modifier.gd": {
+      "sha256": "b4a06a02f496cbaaeb5bf95012a936d22bcbea2b84dd23f59aab1c6df3460547",
+      "bytes": 1251,
+      "same_as_shared_checkout": true
+    },
+    "prototype/tests/core_gait_calibration_test.gd": {
+      "sha256": "4a4426f74caf5053eeebb35aecd909a4cbdafcbadb5e9e466d1545af67cc06f3",
+      "bytes": 7305,
+      "same_as_shared_checkout": true
+    },
+    "prototype/tests/motion_core_observer.gd": {
+      "sha256": "e7390883f9d7ee1c8d967de3b4bf85c1acf2f3d09ff1ef3a357c2e06434dec7d",
+      "bytes": 10384,
+      "same_as_shared_checkout": true
+    },
+    "prototype/tests/motion_core_transition_test.gd": {
+      "sha256": "be7bf23c89f977fa0ace33bdff4a9da5f9b413e85f5d2934e9eaa01c2e4cbce4",
+      "bytes": 7001,
+      "same_as_shared_checkout": true
+    }
+  }
+}

@@ -142,7 +142,8 @@ class AuthoredDialogueCoverageTest(unittest.TestCase):
                 args = Namespace(motion_evidence=root / "evidence", renderer="compatibility", timeout=5,
                                  output=output, abi="arm64-v8a", authored_dialogue=authored)
                 toolchain = {"project": str(project), "source_sha256": BUILDER.source_fingerprint(project),
-                             "godot": "godot", "sdk_root": str(root / "sdk"), "validator": "validator.py"}
+                             "godot": "godot", "sdk_root": str(root / "sdk"), "validator": "validator.py",
+                             "version_code": 42, "version_name": "dialogue-coverage-fixture"}
                 proof = {"source_commit": "a" * 40, "source_fingerprint": "b" * 64}
 
                 def run(command, environment, label, **kwargs):
@@ -161,6 +162,7 @@ class AuthoredDialogueCoverageTest(unittest.TestCase):
                                          else hashlib.sha256(original).hexdigest()}}]
                         Path(command[command.index("--report") + 1]).write_text(json.dumps({
                             "overall_status": "pass", "checks": checks,
+                            "manifest": {"version_code": "42", "version_name": "dialogue-coverage-fixture"},
                             "apk": {"sha256": BUILDER.file_sha256(apk)}}))
                     return ""
 

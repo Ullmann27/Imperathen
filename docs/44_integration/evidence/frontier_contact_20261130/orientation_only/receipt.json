@@ -1,0 +1,134 @@
+{
+  "scope": "Scene orientation only, before new sole geometry; unchanged original physical gate",
+  "native_exit_code": 1,
+  "checks": 1013,
+  "failures": [
+    "frontier_legionary/0/march: no real skin-edge tearing",
+    "frontier_legionary/0/march: 15-mm independent geometric support bound",
+    "frontier_legionary/0/run: 15-mm independent geometric support bound"
+  ],
+  "product_accepted": false,
+  "phase_metrics": [
+    {
+      "phase": "idle",
+      "max_geometric_support_slip_m": 0,
+      "max_sole_penetration_m": 1.11758708953857e-8,
+      "max_linear_speed_m_s": 0.0399394577834755,
+      "max_angular_speed_deg_s": 12.3350535027573,
+      "max_locked_goal_error_m": 6.10992998417714e-8,
+      "geometric_support_frames": [
+        60,
+        60
+      ],
+      "locked_support_frames": [
+        60,
+        60
+      ]
+    },
+    {
+      "phase": "march",
+      "max_geometric_support_slip_m": 0.227055892348289,
+      "max_sole_penetration_m": 0.00613619945943356,
+      "max_linear_speed_m_s": 3.75154450535774,
+      "max_angular_speed_deg_s": 533.597327397007,
+      "max_locked_goal_error_m": 4.9427177373218e-7,
+      "geometric_support_frames": [
+        141,
+        156
+      ],
+      "locked_support_frames": [
+        139,
+        152
+      ]
+    },
+    {
+      "phase": "run",
+      "max_geometric_support_slip_m": 0.135980129241943,
+      "max_sole_penetration_m": 0.000823382288217545,
+      "max_linear_speed_m_s": 5.65861389040947,
+      "max_angular_speed_deg_s": 759.017082933646,
+      "max_locked_goal_error_m": 3.05837033920398e-7,
+      "geometric_support_frames": [
+        110,
+        101
+      ],
+      "locked_support_frames": [
+        106,
+        93
+      ]
+    },
+    {
+      "phase": "sprint",
+      "max_geometric_support_slip_m": 0.00328829791396856,
+      "max_sole_penetration_m": 0.00046263262629509,
+      "max_linear_speed_m_s": 7.9945296049118,
+      "max_angular_speed_deg_s": 1073.41907448654,
+      "max_locked_goal_error_m": 2.98023223876953e-7,
+      "geometric_support_frames": [
+        99,
+        98
+      ],
+      "locked_support_frames": [
+        99,
+        93
+      ]
+    },
+    {
+      "phase": "stop",
+      "max_geometric_support_slip_m": 0.00069836835609749,
+      "max_sole_penetration_m": 0.000458769500255585,
+      "max_linear_speed_m_s": 7.2353008389473,
+      "max_angular_speed_deg_s": 1016.45857529943,
+      "max_locked_goal_error_m": 2.45869159698486e-7,
+      "geometric_support_frames": [
+        107,
+        95
+      ],
+      "locked_support_frames": [
+        106,
+        95
+      ]
+    }
+  ],
+  "files": [
+    {
+      "name": "orientation_only.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 64742,
+      "raw_sha256": "e0307eca5a6068243075caed95728bbaa1c073405a1bf3cd389a314713e572c4",
+      "bytes": 8959,
+      "sha256": "017c05fa040ba16b5035b6a99c0b3839a8d3daba5c1730b06397427b103159f5",
+      "git_blob_sha": "c7356a2437d8de98bfcb5912b514db884b084aad"
+    },
+    {
+      "name": "orientation_only.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 8573,
+      "raw_sha256": "48b10e8976f92709e0eb4310fd8ab20619f47f22cb95ae84feda0b5912636987",
+      "bytes": 619,
+      "sha256": "dfff5f54af62c21b423f4de66a52fa356f84ba6b66a141e0fb4cbfc8fd151469",
+      "git_blob_sha": "6f012711f3f85080cc2de60e7419bcbd6954ab04"
+    },
+    {
+      "name": "sources.json",
+      "encoding": "utf-8",
+      "bytes": 923,
+      "sha256": "530ac6b0f8a608a28b8368260909f40f4ccd1c57ea06e5eb5ef5fe7e6e2023d3",
+      "git_blob_sha": "4c2af06fd5a45197c51b2649b544f5bff71a7cf5"
+    },
+    {
+      "name": "imperathen_character_candidate.tscn",
+      "encoding": "utf-8",
+      "bytes": 2376,
+      "sha256": "46b01797eabb6080def61f980c79813aa052e9f60f88ea05bef76ef4a97ac062",
+      "git_blob_sha": "c376a840c17b0df3e2093ab202e2709b4c9b0054"
+    },
+    {
+      "name": "core_contact_frontier_probe.gd",
+      "encoding": "utf-8",
+      "bytes": 23328,
+      "sha256": "56a51d0cd89555b29af535862bacf4e522e43fced0364e64ac736bf3552e9962",
+      "git_blob_sha": "70b890eaa6c6336cd1531e28b1960af046c3005c"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "collector_commit": "424236126a82324ab2401adfe03c90a24f998034",
+  "collector_sha256": "4c1067ec92599721edabbc7e44bb09d14a85ef2c4398eafaf996f2764eb29742",
+  "checks": [
+    {
+      "negative_control": "Visual archive contains source-commit.txt only, zero PNGs/reports/logs",
+      "accepted": true,
+      "visual_entries": [
+        "source-commit.txt"
+      ],
+      "actual_network_downloads": 0,
+      "actual_engine_executions": 0,
+      "actual_signature_verifications": 0,
+      "scope": "Synthetic collector/control-flow test, never APK or product acceptance"
+    },
+    {
+      "negative_control": "Same tracked source inventory; two actual binder calls accept internally consistent but distinct build/motion/engine source fingerprints",
+      "accepted_by_pair": true,
+      "github_input_fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "gitlab_input_fingerprint": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "both_binder_calls_accepted": true,
+      "current_collector_emits_original_motion_fingerprint": false,
+      "scope": "Synthetic pair comparison only; no claim of valid real GitLab proof or provider acceptance"
+    }
+  ]
+}

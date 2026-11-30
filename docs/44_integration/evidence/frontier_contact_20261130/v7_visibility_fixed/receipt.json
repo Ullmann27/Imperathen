@@ -1,0 +1,44 @@
+{
+  "scope": "Actual native world-visibility lifecycle, original model and unchanged geometry limits",
+  "checks": 25,
+  "failures": [],
+  "passed": true,
+  "sources": {
+    "assets/characters/frontier_legionary_0.glb": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+    "scenes/character_core/imperathen_character.tscn": "46b01797eabb6080def61f980c79813aa052e9f60f88ea05bef76ef4a97ac062",
+    "scripts/character_core/character_core.gd": "a9ac1cef528ba64b596761a0f9b618354a4b3271feb59dbc07d95ad367cca40d",
+    "scripts/character_core/foot_placement.gd": "501ccebfba9c48b151f71b2b9dd5424983093ebf78132b4e177a0883d744b433",
+    "scripts/character_core/locomotion_graph.gd": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca",
+    "tests/core_visibility_test.gd": "21a5162be464e5e06c38bf1da87be74bc406f570c581be1c8555e86e78243c6c",
+    "tests/motion_skin_measurement.gd": "2358f8ce00d164be90bd6e363dbe84ac064f130baf9ca1248ce13d294477ac12"
+  },
+  "product_accepted": false,
+  "native_exit_code": 0,
+  "native_error_count": 0,
+  "native_error_lines": [],
+  "native_clean": true,
+  "execution_status": "passed_native_execution",
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v7_visibility_fixed.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 2142,
+      "raw_sha256": "884f5f97e518447a3f3fbadbeac8f0ae92f0ca09939d10155aa5927f056f23a1",
+      "bytes": 808,
+      "sha256": "9036ed0d1ee703b36e3d6911d62e2f8bd73875b8e907839624e53c0d8ed72abd",
+      "git_blob_sha": "529ba308b3962c0d5eb321bd2c34cb5725c7d439",
+      "base64_length": 1080
+    },
+    {
+      "name": "v7_visibility_fixed.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 16770,
+      "raw_sha256": "be7f2beeb4702e92dbb0aa42df419995f7b67203f73ba04a0de5076c4bc75791",
+      "bytes": 602,
+      "sha256": "0c3492ae771dd8cd351e57697158096584f15f1d1ad008ddc4fbb179e051227f",
+      "git_blob_sha": "779bb81951f7eb90ed2227741d69df0d716ff7fc",
+      "base64_length": 804
+    }
+  ]
+}

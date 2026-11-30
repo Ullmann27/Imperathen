@@ -1,0 +1,86 @@
+{
+  "source_ref": "93b1a7268e1801830ae5b06738f63a7acaf2619a",
+  "original_files": [
+    {
+      "path": "assets/story/missions/band1/I-01.json",
+      "bytes": 17800,
+      "sha256": "a8a6c53bec8a07d25e093a73d86098dfe3cc1c7900a2a470a3ee8af306a4bb4b"
+    },
+    {
+      "path": "assets/story/missions/band1/I-02.json",
+      "bytes": 1667,
+      "sha256": "78133aa00ff39052da5ddaac6eb879a9418e9ca81af465be24b019d24d6a98a6"
+    },
+    {
+      "path": "assets/story/missions/band1/I-03.json",
+      "bytes": 19818,
+      "sha256": "b57023f4626f3abb40e4f73a8a0e2416ecc92023fcc5c14b601c642d3fddc486"
+    },
+    {
+      "path": "assets/story/missions/band1/I-04.json",
+      "bytes": 16234,
+      "sha256": "4e49a0100cdddecc65d850410536db8f2bf82127d531664cb9a607fcc3fe8e8a"
+    },
+    {
+      "path": "assets/story/missions/band1/I-05.json",
+      "bytes": 2326,
+      "sha256": "236b10467142cdb2c119d3d48b68308dac84dc9ea147709af61904a748a77bb4"
+    },
+    {
+      "path": "assets/story/missions/band1/I-06.json",
+      "bytes": 3991,
+      "sha256": "394adb0a0c81037e83a17c706c978df447b0c0ed84297de0c3808f6a50b57d48"
+    },
+    {
+      "path": "assets/story/missions/band1/I-07.json",
+      "bytes": 9953,
+      "sha256": "2f96076e8155783debc0944de52c379e7d3670bdbf6136819c161eecb8869fb5"
+    },
+    {
+      "path": "assets/story/missions/band1/I-08.json",
+      "bytes": 2608,
+      "sha256": "566b6a009642bf0c1d5d1279079efc841263d4a3c67857aea358505cda15bba6"
+    },
+    {
+      "path": "assets/story/missions/band1/I-09.json",
+      "bytes": 2801,
+      "sha256": "235e1b242c5fd85e7c66c6f8e8c459bc034f397df0e4f778538d881fe04eece6"
+    },
+    {
+      "path": "assets/story/missions/band1/I-10.json",
+      "bytes": 1225,
+      "sha256": "db8a25e47187853e08806db4a61d08366a16e63e94ddf482f8101128003daaaf"
+    },
+    {
+      "path": "assets/story/missions/band1/I-11.json",
+      "bytes": 1103,
+      "sha256": "4fd8098f5d8c7d0990db08e9caca6cc3950005d57ee18409fa6a66d127ad2e49"
+    },
+    {
+      "path": "assets/story/missions/band1/I-12.json",
+      "bytes": 1273,
+      "sha256": "600f60b0fd020ab95527b962f73c7c69a9ffd59558d37ff58af71e88cd8843b6"
+    },
+    {
+      "path": "assets/story/missions/band1/I-13.json",
+      "bytes": 1608,
+      "sha256": "306ce7e9d9c3146de6d723a34c44ec87823ae2e6e3acdc6001040a44a5b3e766"
+    },
+    {
+      "path": "assets/story/missions/band1/I-14.json",
+      "bytes": 1117,
+      "sha256": "b49b3984612bf0596a3ace24b126e85dee0c73ff0c1489387a3649bcbbbc1fdb"
+    },
+    {
+      "path": "assets/story/missions/band1/index.json",
+      "bytes": 490,
+      "sha256": "896dbd60799af9e88cdedc7b47845b7ced46a30c935d432158bafc0f5c4f38a4"
+    },
+    {
+      "path": "scripts/world/village/architecture/valdora_house.gdshader",
+      "bytes": 4896,
+      "sha256": "85f2a456e896f7932fcdc82d1214a6e523e572c3f5a73e8db4cccf350a20e729"
+    }
+  ],
+  "scope": "Exact dynamic mission data and shader preloads required by unchanged WorldModel tests"
+}

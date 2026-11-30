@@ -1,0 +1,35 @@
+{
+  "scope": "Native import of actual required original PNG/shader dependencies; unused dispatcher resources outside fixture",
+  "checks": 1,
+  "failures": [],
+  "passed": true,
+  "product_accepted": false,
+  "native_exit_code": 0,
+  "native_error_count": 0,
+  "native_error_lines": [],
+  "native_clean": true,
+  "execution_status": "passed_native_execution",
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v7_complete_material_import.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 292,
+      "raw_sha256": "5a51e56bf8838fe6e82f467e4d484523186e5976adb5a579fb700ee83d86073a",
+      "bytes": 236,
+      "sha256": "80525763c29d104233dc352f7c9f1868b14c9bbe38967540d816167975583fcf",
+      "git_blob_sha": "ce9ec7f75b778ae0ba812eca7c877a46d6569a64",
+      "base64_length": 316
+    },
+    {
+      "name": "v7_complete_material_import.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 1017,
+      "raw_sha256": "f15ffd4c558b01611d562c8c257508942bdc2dc542124f423ae2a592a46edfa6",
+      "bytes": 347,
+      "sha256": "e43c689a9d9dd83a2f2e309af70df886382da11cacf37db241c16b7b11aa3a53",
+      "git_blob_sha": "81e6152e4d388c653c6250648697dac14c094d8a",
+      "base64_length": 464
+    }
+  ]
+}

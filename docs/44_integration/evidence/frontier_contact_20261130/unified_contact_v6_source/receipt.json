@@ -1,0 +1,12 @@
+{
+  "status": "review gaps closed before final native series",
+  "sha256": "0c9b7316ac2a13f632e74036f9af36d3f758a1702fc7d909ff9ce73a51e66996",
+  "limits_changed": false,
+  "checks_added": [
+    "reject non-existent Frontier LODs",
+    "require at least one real recorded case",
+    "assert real geometric support in idle/walk/turn",
+    "actual upward-displacement negative control for unsupported idle"
+  ],
+  "files": []
+}

@@ -1,0 +1,50 @@
+{
+  "scope": "real local retention and process-crash regression; synthetic signing/provider fixtures; no global storage or product APK acceptance",
+  "utc": "2026-11-30T09:41:43.258243+00:00",
+  "python": "3.12.14",
+  "command": [
+    "python3",
+    "tests/apk_retention_local_test.py"
+  ],
+  "exit_code": 0,
+  "inputs": {
+    "tools/ci/apk_retention.py": "158f8e10373abaa1a20ee001fe2b60e3a8678a6df174b8e0e2eb57a00e39e471",
+    "tests/apk_retention_local_test.py": "ac0def28c04ba7295c0ca854506d48c453bb8792ff6a9d675bad2d8671d574c5",
+    "tools/android_signing_identity.py": "006b2fc6ff636fba459d86103cea1206acbbb49dba442a083b3e11d807907091"
+  }
+}
+
+test_backdated_successful_candidate_does_not_evict_newer_five (__main__.RetentionTests.test_backdated_successful_candidate_does_not_evict_newer_five) ... ok
+test_bad_build_hash_size_package_and_commit_do_not_evict (__main__.RetentionTests.test_bad_build_hash_size_package_and_commit_do_not_evict) ... ok
+test_bad_library_response_hash_id_project_and_bytes_reject (__main__.RetentionTests.test_bad_library_response_hash_id_project_and_bytes_reject) ... ok
+test_corrupt_new_successor_or_symlink_old_target_never_evicts (__main__.RetentionTests.test_corrupt_new_successor_or_symlink_old_target_never_evicts) ... ok
+test_crash_after_journal_before_copy_keeps_five_and_allows_same_retry (__main__.RetentionTests.test_crash_after_journal_before_copy_keeps_five_and_allows_same_retry) ... ok
+test_crash_after_old_unlink_preserves_plan_and_is_idempotent (__main__.RetentionTests.test_crash_after_old_unlink_preserves_plan_and_is_idempotent) ... ok
+test_crash_after_promotion_before_ledger_is_idempotently_recovered (__main__.RetentionTests.test_crash_after_promotion_before_ledger_is_idempotently_recovered) ... ok
+test_crash_after_six_committed_before_eviction_has_all_bytes (__main__.RetentionTests.test_crash_after_six_committed_before_eviction_has_all_bytes) ... ok
+test_duplicate_cannot_be_relabelled_or_new_remote_id (__main__.RetentionTests.test_duplicate_cannot_be_relabelled_or_new_remote_id) ... ok
+test_duplicate_is_not_new_version_or_timestamp_promotion (__main__.RetentionTests.test_duplicate_is_not_new_version_or_timestamp_promotion) ... ok
+test_exclusive_lock_blocks_second_writer_without_mutation (__main__.RetentionTests.test_exclusive_lock_blocks_second_writer_without_mutation) ... ok
+test_fifo_apk_input_is_rejected_without_waiting_for_writer (__main__.RetentionTests.test_fifo_apk_input_is_rejected_without_waiting_for_writer) ... ok
+test_fresh_signature_hash_certificate_and_pin_mismatches_reject (__main__.RetentionTests.test_fresh_signature_hash_certificate_and_pin_mismatches_reject) ... ok
+test_full_https_stream_success_and_no_claim_of_remote_deletion (__main__.RetentionTests.test_full_https_stream_success_and_no_claim_of_remote_deletion) ... ok
+test_incomplete_full_validation_and_hidden_failure_reject (__main__.RetentionTests.test_incomplete_full_validation_and_hidden_failure_reject) ... ok
+test_json_duplicate_keys_and_nonfinite_numbers_fail_closed (__main__.RetentionTests.test_json_duplicate_keys_and_nonfinite_numbers_fail_closed) ... ok
+test_library_readback_must_be_separate_real_bytes (__main__.RetentionTests.test_library_readback_must_be_separate_real_bytes) ... ok
+test_network_failure_and_unknown_https_library_binding_reject (__main__.RetentionTests.test_network_failure_and_unknown_https_library_binding_reject) ... ok
+test_new_bytes_cannot_reuse_retained_or_evicted_library_file_id (__main__.RetentionTests.test_new_bytes_cannot_reuse_retained_or_evicted_library_file_id) ... ok
+test_new_signing_or_package_cohort_cannot_displace_good_old_apks (__main__.RetentionTests.test_new_signing_or_package_cohort_cannot_displace_good_old_apks) ... ok
+test_path_traversal_and_corrupt_eviction_ledger_fail_closed (__main__.RetentionTests.test_path_traversal_and_corrupt_eviction_ledger_fail_closed) ... ok
+test_process_death_during_half_copy_aborts_without_eviction_then_retries (__main__.RetentionTests.test_process_death_during_half_copy_aborts_without_eviction_then_retries) ... ok
+test_ready_crash_requires_explicit_recovery_before_failed_new_attempt (__main__.RetentionTests.test_ready_crash_requires_explicit_recovery_before_failed_new_attempt) ... ok
+test_sixth_fully_readback_apk_evicts_only_oldest_and_preserves_sources (__main__.RetentionTests.test_sixth_fully_readback_apk_evicts_only_oldest_and_preserves_sources) ... ok
+test_source_change_after_download_rejects_before_store_mutation (__main__.RetentionTests.test_source_change_after_download_rejects_before_store_mutation) ... ok
+test_symlink_store_ancestor_source_ledger_and_hardlink_rejected (__main__.RetentionTests.test_symlink_store_ancestor_source_ledger_and_hardlink_rejected) ... ok
+test_tampered_remote_file_id_cannot_be_reported_as_guarded_plan (__main__.RetentionTests.test_tampered_remote_file_id_cannot_be_reported_as_guarded_plan) ... ok
+test_truncated_wrong_oversized_partial_and_downgraded_https_reject (__main__.RetentionTests.test_truncated_wrong_oversized_partial_and_downgraded_https_reject) ... ok
+test_unmanaged_directory_is_not_touched_even_by_init (__main__.RetentionTests.test_unmanaged_directory_is_not_touched_even_by_init) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.318s
+
+OK

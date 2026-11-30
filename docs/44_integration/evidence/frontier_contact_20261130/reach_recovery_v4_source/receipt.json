@@ -1,0 +1,8 @@
+{
+  "status": "isolated physical recovery candidate, native pending",
+  "source_sha256": "64288037bd317da85d0733fda15242877605e0622960ff366649d29de4fee8cd",
+  "baseline": "physical release V2",
+  "limits_changed": false,
+  "change": "A rear support beyond the actual original leg reach is lifted in place using the existing step-height/response parameters, only while the other leg has real final sole support. Original physical lift before horizontal release remains enforced.",
+  "files": []
+}

@@ -1,0 +1,1053 @@
+{
+	"checks": 555,
+	"clips": [
+		{
+			"clip": "march",
+			"points": [
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30174678564072,
+					"rate": 1.11388790507849,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897756403890149,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30174678564072,
+					"rate": 1.11388790507849,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897756403890149,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30174678564072,
+					"rate": 1.11388790507849,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897756403890149,
+					"turn": 1.0
+				}
+			],
+			"sha256": "85dc66b0f0162955d8d17e90f6c8722697e10bca1fa7495eaf27d5f09cb47123",
+			"source": "res://assets/meshy/characters/unit_legacy_gladiator_0.glb"
+		},
+		{
+			"clip": "run",
+			"points": [
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 1.56217698792466,
+					"reproduced_speed_m_s": 3.79999962754798,
+					"timeline_s": 0.460895298148478,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 2.21993571968242,
+					"reproduced_speed_m_s": 5.39999947072608,
+					"timeline_s": 0.324333728326707,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 1.56217698792466,
+					"reproduced_speed_m_s": 3.79999962754798,
+					"timeline_s": 0.460895298148478,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 2.21993571968242,
+					"reproduced_speed_m_s": 5.39999947072608,
+					"timeline_s": 0.324333728326707,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 1.56217698792466,
+					"reproduced_speed_m_s": 3.79999962754798,
+					"timeline_s": 0.460895298148478,
+					"turn": 1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 2.21993571968242,
+					"reproduced_speed_m_s": 5.39999947072608,
+					"timeline_s": 0.324333728326707,
+					"turn": 1.0
+				}
+			],
+			"sha256": "85dc66b0f0162955d8d17e90f6c8722697e10bca1fa7495eaf27d5f09cb47123",
+			"source": "res://assets/meshy/characters/unit_legacy_gladiator_0.glb"
+		},
+		{
+			"clip": "march",
+			"points": [
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30174678564072,
+					"rate": 1.11388790507849,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897756403890149,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30174678564072,
+					"rate": 1.11388790507849,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897756403890149,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30174678564072,
+					"rate": 1.11388790507849,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897756403890149,
+					"turn": 1.0
+				}
+			],
+			"sha256": "f2ade0ca0ef8732022fe38165dd4392c769ceab6101d2afcc1726f1dcdac5d8b",
+			"source": "res://assets/meshy/characters/unit_legacy_gladiator_1.glb"
+		},
+		{
+			"clip": "run",
+			"points": [
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 1.56217698792466,
+					"reproduced_speed_m_s": 3.79999962754798,
+					"timeline_s": 0.460895298148478,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 2.21993571968242,
+					"reproduced_speed_m_s": 5.39999947072608,
+					"timeline_s": 0.324333728326707,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 1.56217698792466,
+					"reproduced_speed_m_s": 3.79999962754798,
+					"timeline_s": 0.460895298148478,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 2.21993571968242,
+					"reproduced_speed_m_s": 5.39999947072608,
+					"timeline_s": 0.324333728326707,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 1.56217698792466,
+					"reproduced_speed_m_s": 3.79999962754798,
+					"timeline_s": 0.460895298148478,
+					"turn": 1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 2.21993571968242,
+					"reproduced_speed_m_s": 5.39999947072608,
+					"timeline_s": 0.324333728326707,
+					"turn": 1.0
+				}
+			],
+			"sha256": "f2ade0ca0ef8732022fe38165dd4392c769ceab6101d2afcc1726f1dcdac5d8b",
+			"source": "res://assets/meshy/characters/unit_legacy_gladiator_1.glb"
+		},
+		{
+			"clip": "march",
+			"points": [
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30174678564072,
+					"rate": 1.11388790507849,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897756403890149,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30174678564072,
+					"rate": 1.11388790507849,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897756403890149,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30174678564072,
+					"rate": 1.11388790507849,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897756403890149,
+					"turn": 1.0
+				}
+			],
+			"sha256": "92686b8cc50f0d98f53052ef72363dfb23ab9f7bcb8b95861ce366d9b6a712ae",
+			"source": "res://assets/meshy/characters/unit_legacy_gladiator_2.glb"
+		},
+		{
+			"clip": "run",
+			"points": [
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 1.56217698792466,
+					"reproduced_speed_m_s": 3.79999962754798,
+					"timeline_s": 0.460895298148478,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 2.21993571968242,
+					"reproduced_speed_m_s": 5.39999947072608,
+					"timeline_s": 0.324333728326707,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 1.56217698792466,
+					"reproduced_speed_m_s": 3.79999962754798,
+					"timeline_s": 0.460895298148478,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 2.21993571968242,
+					"reproduced_speed_m_s": 5.39999947072608,
+					"timeline_s": 0.324333728326707,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 1.56217698792466,
+					"reproduced_speed_m_s": 3.79999962754798,
+					"timeline_s": 0.460895298148478,
+					"turn": 1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 2.21993571968242,
+					"reproduced_speed_m_s": 5.39999947072608,
+					"timeline_s": 0.324333728326707,
+					"turn": 1.0
+				}
+			],
+			"sha256": "92686b8cc50f0d98f53052ef72363dfb23ab9f7bcb8b95861ce366d9b6a712ae",
+			"source": "res://assets/meshy/characters/unit_legacy_gladiator_2.glb"
+		},
+		{
+			"clip": "march",
+			"points": [
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30174678564072,
+					"rate": 1.11388790507849,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897756403890149,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30174678564072,
+					"rate": 1.11388790507849,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897756403890149,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30174678564072,
+					"rate": 1.11388790507849,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897756403890149,
+					"turn": 1.0
+				}
+			],
+			"sha256": "94b080281e00e07fa2ed0c0a695aaed3c49e4f78d4e9532540e1c5e6d5f650fb",
+			"source": "res://assets/meshy/characters/unit_legacy_gladiator_3.glb"
+		},
+		{
+			"clip": "run",
+			"points": [
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 1.56217698792466,
+					"reproduced_speed_m_s": 3.79999962754798,
+					"timeline_s": 0.460895298148478,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 2.21993571968242,
+					"reproduced_speed_m_s": 5.39999947072608,
+					"timeline_s": 0.324333728326707,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 1.56217698792466,
+					"reproduced_speed_m_s": 3.79999962754798,
+					"timeline_s": 0.460895298148478,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 2.21993571968242,
+					"reproduced_speed_m_s": 5.39999947072608,
+					"timeline_s": 0.324333728326707,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 1.56217698792466,
+					"reproduced_speed_m_s": 3.79999962754798,
+					"timeline_s": 0.460895298148478,
+					"turn": 1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43250262737274,
+					"rate": 2.21993571968242,
+					"reproduced_speed_m_s": 5.39999947072608,
+					"timeline_s": 0.324333728326707,
+					"turn": 1.0
+				}
+			],
+			"sha256": "94b080281e00e07fa2ed0c0a695aaed3c49e4f78d4e9532540e1c5e6d5f650fb",
+			"source": "res://assets/meshy/characters/unit_legacy_gladiator_3.glb"
+		},
+		{
+			"clip": "march",
+			"points": [
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30167835950851,
+					"rate": 1.11394645951361,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897709213454148,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30167835950851,
+					"rate": 1.11394645951361,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897709213454148,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30167835950851,
+					"rate": 1.11394645951361,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897709213454148,
+					"turn": 1.0
+				}
+			],
+			"sha256": "08c2a0c4da2d5e07442290f29a2153057cf45edc61fc462faf63085ac8ad8543",
+			"source": "res://assets/meshy/characters/unit_legacy_mail_soldier_0.glb"
+		},
+		{
+			"clip": "run",
+			"points": [
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 1.56223655182537,
+					"reproduced_speed_m_s": 3.80000018623311,
+					"timeline_s": 0.460877725443665,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 2.22002036312026,
+					"reproduced_speed_m_s": 5.40000026464705,
+					"timeline_s": 0.324321362349246,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 1.56223655182537,
+					"reproduced_speed_m_s": 3.80000018623311,
+					"timeline_s": 0.460877725443665,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 2.22002036312026,
+					"reproduced_speed_m_s": 5.40000026464705,
+					"timeline_s": 0.324321362349246,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 1.56223655182537,
+					"reproduced_speed_m_s": 3.80000018623311,
+					"timeline_s": 0.460877725443665,
+					"turn": 1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 2.22002036312026,
+					"reproduced_speed_m_s": 5.40000026464705,
+					"timeline_s": 0.324321362349246,
+					"turn": 1.0
+				}
+			],
+			"sha256": "08c2a0c4da2d5e07442290f29a2153057cf45edc61fc462faf63085ac8ad8543",
+			"source": "res://assets/meshy/characters/unit_legacy_mail_soldier_0.glb"
+		},
+		{
+			"clip": "march",
+			"points": [
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30167835950851,
+					"rate": 1.11394645951361,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897709213454148,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30167835950851,
+					"rate": 1.11394645951361,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897709213454148,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30167835950851,
+					"rate": 1.11394645951361,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897709213454148,
+					"turn": 1.0
+				}
+			],
+			"sha256": "4ba5fc09681e12a3ec891e34288fa3c082c3b786f8943f4200d3696d3dab0a82",
+			"source": "res://assets/meshy/characters/unit_legacy_mail_soldier_1.glb"
+		},
+		{
+			"clip": "run",
+			"points": [
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 1.56223655182537,
+					"reproduced_speed_m_s": 3.80000018623311,
+					"timeline_s": 0.460877725443665,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 2.22002036312026,
+					"reproduced_speed_m_s": 5.40000026464705,
+					"timeline_s": 0.324321362349246,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 1.56223655182537,
+					"reproduced_speed_m_s": 3.80000018623311,
+					"timeline_s": 0.460877725443665,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 2.22002036312026,
+					"reproduced_speed_m_s": 5.40000026464705,
+					"timeline_s": 0.324321362349246,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 1.56223655182537,
+					"reproduced_speed_m_s": 3.80000018623311,
+					"timeline_s": 0.460877725443665,
+					"turn": 1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 2.22002036312026,
+					"reproduced_speed_m_s": 5.40000026464705,
+					"timeline_s": 0.324321362349246,
+					"turn": 1.0
+				}
+			],
+			"sha256": "4ba5fc09681e12a3ec891e34288fa3c082c3b786f8943f4200d3696d3dab0a82",
+			"source": "res://assets/meshy/characters/unit_legacy_mail_soldier_1.glb"
+		},
+		{
+			"clip": "march",
+			"points": [
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30167835950851,
+					"rate": 1.11394645951361,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897709213454148,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30167835950851,
+					"rate": 1.11394645951361,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897709213454148,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30167835950851,
+					"rate": 1.11394645951361,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897709213454148,
+					"turn": 1.0
+				}
+			],
+			"sha256": "0dc844d049cc272a54a41ad2be4cf24c6d70d490cb131c3dfc7045e92d37ab18",
+			"source": "res://assets/meshy/characters/unit_legacy_mail_soldier_2.glb"
+		},
+		{
+			"clip": "run",
+			"points": [
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 1.56223655182537,
+					"reproduced_speed_m_s": 3.80000018623311,
+					"timeline_s": 0.460877725443665,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 2.22002036312026,
+					"reproduced_speed_m_s": 5.40000026464705,
+					"timeline_s": 0.324321362349246,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 1.56223655182537,
+					"reproduced_speed_m_s": 3.80000018623311,
+					"timeline_s": 0.460877725443665,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 2.22002036312026,
+					"reproduced_speed_m_s": 5.40000026464705,
+					"timeline_s": 0.324321362349246,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 1.56223655182537,
+					"reproduced_speed_m_s": 3.80000018623311,
+					"timeline_s": 0.460877725443665,
+					"turn": 1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 2.22002036312026,
+					"reproduced_speed_m_s": 5.40000026464705,
+					"timeline_s": 0.324321362349246,
+					"turn": 1.0
+				}
+			],
+			"sha256": "0dc844d049cc272a54a41ad2be4cf24c6d70d490cb131c3dfc7045e92d37ab18",
+			"source": "res://assets/meshy/characters/unit_legacy_mail_soldier_2.glb"
+		},
+		{
+			"clip": "march",
+			"points": [
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30167835950851,
+					"rate": 1.11394645951361,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897709213454148,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30167835950851,
+					"rate": 1.11394645951361,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897709213454148,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30167835950851,
+					"rate": 1.11394645951361,
+					"reproduced_speed_m_s": 1.45,
+					"timeline_s": 0.897709213454148,
+					"turn": 1.0
+				}
+			],
+			"sha256": "c66720ad8f4abceca95a9dcc59d451f28570b2f7013410281ea3d7d7ba135d51",
+			"source": "res://assets/meshy/characters/unit_legacy_mail_soldier_3.glb"
+		},
+		{
+			"clip": "run",
+			"points": [
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 1.56223655182537,
+					"reproduced_speed_m_s": 3.80000018623311,
+					"timeline_s": 0.460877725443665,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 2.22002036312026,
+					"reproduced_speed_m_s": 5.40000026464705,
+					"timeline_s": 0.324321362349246,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 1.56223655182537,
+					"reproduced_speed_m_s": 3.80000018623311,
+					"timeline_s": 0.460877725443665,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 2.22002036312026,
+					"reproduced_speed_m_s": 5.40000026464705,
+					"timeline_s": 0.324321362349246,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 1.56223655182537,
+					"reproduced_speed_m_s": 3.80000018623311,
+					"timeline_s": 0.460877725443665,
+					"turn": 1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43241024017334,
+					"rate": 2.22002036312026,
+					"reproduced_speed_m_s": 5.40000026464705,
+					"timeline_s": 0.324321362349246,
+					"turn": 1.0
+				}
+			],
+			"sha256": "c66720ad8f4abceca95a9dcc59d451f28570b2f7013410281ea3d7d7ba135d51",
+			"source": "res://assets/meshy/characters/unit_legacy_mail_soldier_3.glb"
+		},
+		{
+			"clip": "march",
+			"points": [
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30164235830307,
+					"rate": 1.11397742240428,
+					"reproduced_speed_m_s": 1.45000019919469,
+					"timeline_s": 0.897684261716645,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30164235830307,
+					"rate": 1.11397742240428,
+					"reproduced_speed_m_s": 1.45000019919469,
+					"timeline_s": 0.897684261716645,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30164235830307,
+					"rate": 1.11397742240428,
+					"reproduced_speed_m_s": 1.45000019919469,
+					"timeline_s": 0.897684261716645,
+					"turn": 1.0
+				}
+			],
+			"sha256": "5abe84a09fe50b63c599b6236ccb0304800700e0b7c6baf1b10614424f363510",
+			"source": "res://assets/meshy/characters/unit_legacy_roman_legionary_segmentata_0.glb"
+		},
+		{
+			"clip": "run",
+			"points": [
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 1.56226097586891,
+					"reproduced_speed_m_s": 3.79999981376398,
+					"timeline_s": 0.460870520182952,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 2.22005507097161,
+					"reproduced_speed_m_s": 5.39999973534881,
+					"timeline_s": 0.324316291980596,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 1.56226097586891,
+					"reproduced_speed_m_s": 3.79999981376398,
+					"timeline_s": 0.460870520182952,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 2.22005507097161,
+					"reproduced_speed_m_s": 5.39999973534881,
+					"timeline_s": 0.324316291980596,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 1.56226097586891,
+					"reproduced_speed_m_s": 3.79999981376398,
+					"timeline_s": 0.460870520182952,
+					"turn": 1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 2.22005507097161,
+					"reproduced_speed_m_s": 5.39999973534881,
+					"timeline_s": 0.324316291980596,
+					"turn": 1.0
+				}
+			],
+			"sha256": "5abe84a09fe50b63c599b6236ccb0304800700e0b7c6baf1b10614424f363510",
+			"source": "res://assets/meshy/characters/unit_legacy_roman_legionary_segmentata_0.glb"
+		},
+		{
+			"clip": "march",
+			"points": [
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30164235830307,
+					"rate": 1.11397742240428,
+					"reproduced_speed_m_s": 1.45000019919469,
+					"timeline_s": 0.897684261716645,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30164235830307,
+					"rate": 1.11397742240428,
+					"reproduced_speed_m_s": 1.45000019919469,
+					"timeline_s": 0.897684261716645,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30164235830307,
+					"rate": 1.11397742240428,
+					"reproduced_speed_m_s": 1.45000019919469,
+					"timeline_s": 0.897684261716645,
+					"turn": 1.0
+				}
+			],
+			"sha256": "850476a5f83bcade108ef6400dc94201325846257ce3ebf61d12180b5c75685f",
+			"source": "res://assets/meshy/characters/unit_legacy_roman_legionary_segmentata_1.glb"
+		},
+		{
+			"clip": "run",
+			"points": [
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 1.56226097586891,
+					"reproduced_speed_m_s": 3.79999981376398,
+					"timeline_s": 0.460870520182952,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 2.22005507097161,
+					"reproduced_speed_m_s": 5.39999973534881,
+					"timeline_s": 0.324316291980596,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 1.56226097586891,
+					"reproduced_speed_m_s": 3.79999981376398,
+					"timeline_s": 0.460870520182952,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 2.22005507097161,
+					"reproduced_speed_m_s": 5.39999973534881,
+					"timeline_s": 0.324316291980596,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 1.56226097586891,
+					"reproduced_speed_m_s": 3.79999981376398,
+					"timeline_s": 0.460870520182952,
+					"turn": 1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 2.22005507097161,
+					"reproduced_speed_m_s": 5.39999973534881,
+					"timeline_s": 0.324316291980596,
+					"turn": 1.0
+				}
+			],
+			"sha256": "850476a5f83bcade108ef6400dc94201325846257ce3ebf61d12180b5c75685f",
+			"source": "res://assets/meshy/characters/unit_legacy_roman_legionary_segmentata_1.glb"
+		},
+		{
+			"clip": "march",
+			"points": [
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30164235830307,
+					"rate": 1.11397742240428,
+					"reproduced_speed_m_s": 1.45000019919469,
+					"timeline_s": 0.897684261716645,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30164235830307,
+					"rate": 1.11397742240428,
+					"reproduced_speed_m_s": 1.45000019919469,
+					"timeline_s": 0.897684261716645,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30164235830307,
+					"rate": 1.11397742240428,
+					"reproduced_speed_m_s": 1.45000019919469,
+					"timeline_s": 0.897684261716645,
+					"turn": 1.0
+				}
+			],
+			"sha256": "1c786533f698d8ff2f8767dc1b478b88d341a8e2686c0010f691e9e56f6d7cba",
+			"source": "res://assets/meshy/characters/unit_legacy_roman_legionary_segmentata_2.glb"
+		},
+		{
+			"clip": "run",
+			"points": [
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 1.56226097586891,
+					"reproduced_speed_m_s": 3.79999981376398,
+					"timeline_s": 0.460870520182952,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 2.22005507097161,
+					"reproduced_speed_m_s": 5.39999973534881,
+					"timeline_s": 0.324316291980596,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 1.56226097586891,
+					"reproduced_speed_m_s": 3.79999981376398,
+					"timeline_s": 0.460870520182952,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 2.22005507097161,
+					"reproduced_speed_m_s": 5.39999973534881,
+					"timeline_s": 0.324316291980596,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 1.56226097586891,
+					"reproduced_speed_m_s": 3.79999981376398,
+					"timeline_s": 0.460870520182952,
+					"turn": 1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 2.22005507097161,
+					"reproduced_speed_m_s": 5.39999973534881,
+					"timeline_s": 0.324316291980596,
+					"turn": 1.0
+				}
+			],
+			"sha256": "1c786533f698d8ff2f8767dc1b478b88d341a8e2686c0010f691e9e56f6d7cba",
+			"source": "res://assets/meshy/characters/unit_legacy_roman_legionary_segmentata_2.glb"
+		},
+		{
+			"clip": "march",
+			"points": [
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30164235830307,
+					"rate": 1.11397742240428,
+					"reproduced_speed_m_s": 1.45000019919469,
+					"timeline_s": 0.897684261716645,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30164235830307,
+					"rate": 1.11397742240428,
+					"reproduced_speed_m_s": 1.45000019919469,
+					"timeline_s": 0.897684261716645,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 1.45000004768372,
+					"native_source_speed_m_s": 1.30164235830307,
+					"rate": 1.11397742240428,
+					"reproduced_speed_m_s": 1.45000019919469,
+					"timeline_s": 0.897684261716645,
+					"turn": 1.0
+				}
+			],
+			"sha256": "c0e57b979402cde4f066399981050210dd132577d5d6226bd0a5b92e07d35298",
+			"source": "res://assets/meshy/characters/unit_legacy_roman_legionary_segmentata_3.glb"
+		},
+		{
+			"clip": "run",
+			"points": [
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 1.56226097586891,
+					"reproduced_speed_m_s": 3.79999981376398,
+					"timeline_s": 0.460870520182952,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 2.22005507097161,
+					"reproduced_speed_m_s": 5.39999973534881,
+					"timeline_s": 0.324316291980596,
+					"turn": -1.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 1.56226097586891,
+					"reproduced_speed_m_s": 3.79999981376398,
+					"timeline_s": 0.460870520182952,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 2.22005507097161,
+					"reproduced_speed_m_s": 5.39999973534881,
+					"timeline_s": 0.324316291980596,
+					"turn": 0.0
+				},
+				{
+					"body_speed_m_s": 3.79999995231628,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 1.56226097586891,
+					"reproduced_speed_m_s": 3.79999981376398,
+					"timeline_s": 0.460870520182952,
+					"turn": 1.0
+				},
+				{
+					"body_speed_m_s": 5.40000009536743,
+					"native_source_speed_m_s": 2.43237197399139,
+					"rate": 2.22005507097161,
+					"reproduced_speed_m_s": 5.39999973534881,
+					"timeline_s": 0.324316291980596,
+					"turn": 1.0
+				}
+			],
+			"sha256": "c0e57b979402cde4f066399981050210dd132577d5d6226bd0a5b92e07d35298",
+			"source": "res://assets/meshy/characters/unit_legacy_roman_legionary_segmentata_3.glb"
+		}
+	],
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"graph_sha256": "720e529b4f2e361aab3ee6f6c0aed08d2764efe0ee0d137d7767c7ae5d24e7e5",
+	"scope": "Independent native source-curve and actual graph-cadence regression; no contact or release approval",
+	"status": "PASS",
+	"test_sha256": "4a4426f74caf5053eeebb35aecd909a4cbdafcbadb5e9e466d1545af67cc06f3"
+}
