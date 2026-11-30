@@ -121,6 +121,14 @@ Prüfungen stammen aus realen Programmläufen und ihren gespeicherten Logs.
 
 ## Offen / nächster ausführbarer Schritt
 
+Draft-PR [#224](https://github.com/Ullmann27/Imperathen/pull/224) enthält diesen
+Durchlauf. Die automatischen GitHub-Jobs `local-checks` und `Seven GLB assets
+(static contract)` starten wegen einer kontoseitigen Runner-Sperre nicht;
+beide haben null ausgeführte Schritte. Die Check-Annotationen benennen die
+Kontoursache. Es gibt deshalb keinen behaupteten grünen GitHub-Actions-Lauf.
+Der getrennte Gitar-Check ist erfolgreich. Die oben genannten Blender-/Godot-
+Nachweise stammen vollständig aus tatsächlich ausgeführten lokalen Programmen.
+
 Die Holzrevision ist geprüft. Finale visuelle Gebäudefreigabe bleibt offen:
 Boden-/Steinwiederholungen, schematische Putzrisse und Ton-/Metalloberflächen
 benötigen den nächsten isolierten Politurabschnitt. Danach jeweils neue
