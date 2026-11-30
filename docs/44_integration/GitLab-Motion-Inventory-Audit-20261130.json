@@ -1,0 +1,4744 @@
+{
+  "basis": "d9cad7507ecd55beb8718e42c954c8b30d295785",
+  "mode": "read_only_source_inventory_not_runtime_acceptance",
+  "remaining_failures": 257,
+  "categories": {
+    "declared_static_rejected": 17,
+    "unclassified_model": 123,
+    "missing_registered": 4,
+    "unclassified_script": 113
+  },
+  "items": [
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/operation_prima/table_bread.glb",
+      "failure": "assets/operation_prima/table_bread.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "03f911e1678017a48db1cc06136b7b622ae8715551eb8faa8b7531c2e1d7367a",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_specular",
+        "KHR_materials_ior"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/materials/0/extensions",
+          [
+            "KHR_materials_specular",
+            "KHR_materials_ior"
+          ]
+        ],
+        [
+          "/materials/1/extensions",
+          [
+            "KHR_materials_specular",
+            "KHR_materials_ior"
+          ]
+        ],
+        [
+          "/materials/2/extensions",
+          [
+            "KHR_materials_specular",
+            "KHR_materials_ior"
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/village/market.glb",
+      "failure": "assets/village/market.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "d02562f7d191671cd28c411a61c4f4a6c2d285d99fe63b6231f31aca1dbaedfe",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/images/0/uri",
+          "valdorf_normal.png"
+        ],
+        [
+          "/images/1/uri",
+          "valdorf_color.png"
+        ],
+        [
+          "/images/2/uri",
+          "valdorf_orm.png"
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/village/palisade_bay.glb",
+      "failure": "assets/village/palisade_bay.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "9928ab252666766bab6b20481b02d6963a9c5a0fda13048b43ec879cac8e1975",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/images/0/uri",
+          "valdorf_normal.png"
+        ],
+        [
+          "/images/1/uri",
+          "valdorf_color.png"
+        ],
+        [
+          "/images/2/uri",
+          "valdorf_orm.png"
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/village/palisade_silhouette.glb",
+      "failure": "assets/village/palisade_silhouette.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "1fc4c22df47795e2f9e3209ed9cd22c1c7253fa5bc970d62a0b57955746459ac",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/images/0/uri",
+          "valdorf_normal.png"
+        ],
+        [
+          "/images/1/uri",
+          "valdorf_color.png"
+        ],
+        [
+          "/images/2/uri",
+          "valdorf_orm.png"
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/village/storehouse.glb",
+      "failure": "assets/village/storehouse.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "8c85a0d5c0bf416dda54c03de9ec4d5bad3ffc68b5ffd9b5605dba90b9bd423d",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/images/0/uri",
+          "valdorf_normal.png"
+        ],
+        [
+          "/images/1/uri",
+          "valdorf_color.png"
+        ],
+        [
+          "/images/2/uri",
+          "valdorf_orm.png"
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/village/timber_billet.glb",
+      "failure": "assets/village/timber_billet.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "39d81ba45c415de9652b44ef12d4db83e466a547686571c9bb31c96d03e9d536",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/images/0/uri",
+          "valdorf_normal.png"
+        ],
+        [
+          "/images/1/uri",
+          "valdorf_color.png"
+        ],
+        [
+          "/images/2/uri",
+          "valdorf_orm.png"
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/village/training_dummy.glb",
+      "failure": "assets/village/training_dummy.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "35a52c450db47733ff044ebfda9ebb4b670f9c24ade6384fb323c701534c1f10",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/images/0/uri",
+          "valdorf_normal.png"
+        ],
+        [
+          "/images/1/uri",
+          "valdorf_color.png"
+        ],
+        [
+          "/images/2/uri",
+          "valdorf_orm.png"
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/village/workshop.glb",
+      "failure": "assets/village/workshop.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "4f33b5dcfb6a9f7e3e8c347ad9ffd892f18ea2cd79c253fd0eac8d56b1a2712d",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/images/0/uri",
+          "valdorf_normal.png"
+        ],
+        [
+          "/images/1/uri",
+          "valdorf_color.png"
+        ],
+        [
+          "/images/2/uri",
+          "valdorf_orm.png"
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/world_expansion/vegetation/cypress_lod0.glb",
+      "failure": "assets/world_expansion/vegetation/cypress_lod0.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "edf2fd0efb033fa40a6a6f6a6bb18042daae1a62c01229edcf0171952c9d86fe",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/materials/0/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ],
+        [
+          "/materials/1/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/world_expansion/vegetation/cypress_lod1.glb",
+      "failure": "assets/world_expansion/vegetation/cypress_lod1.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "7580b3ebca12590ccdc2aaebe679a30ae59e04c17a293307f2e46efa9245bebc",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/materials/0/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ],
+        [
+          "/materials/1/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/world_expansion/vegetation/cypress_lod2.glb",
+      "failure": "assets/world_expansion/vegetation/cypress_lod2.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "633a8d9fbc896201c9de7f5bdec9be45c7178316aadde445b1ba3bb27a4340c6",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/materials/0/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ],
+        [
+          "/materials/1/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/world_expansion/vegetation/field_elm_lod0.glb",
+      "failure": "assets/world_expansion/vegetation/field_elm_lod0.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "fb321f2e7eb4f28518f1f5244a485119b9cfca6955038913f48ad68b3fc5840b",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/materials/0/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ],
+        [
+          "/materials/1/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/world_expansion/vegetation/field_elm_lod1.glb",
+      "failure": "assets/world_expansion/vegetation/field_elm_lod1.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "fab2a0485dcd889b61668295d286218fd647622379f29616428336c6e84abf39",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/materials/0/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ],
+        [
+          "/materials/1/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/world_expansion/vegetation/field_elm_lod2.glb",
+      "failure": "assets/world_expansion/vegetation/field_elm_lod2.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "5cc615637d0128898961115d44591b12963090ee0fe25e5d63606c7419dd1596",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/materials/0/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ],
+        [
+          "/materials/1/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/world_expansion/vegetation/laurel_lod0.glb",
+      "failure": "assets/world_expansion/vegetation/laurel_lod0.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "18599946e2d8c9fe6791a0ae8ba8283a6a08798a249834593220818c192b5c0b",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/materials/0/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ],
+        [
+          "/materials/1/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/world_expansion/vegetation/laurel_lod1.glb",
+      "failure": "assets/world_expansion/vegetation/laurel_lod1.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "636b05d69e748995e10adc19b3eb453525229e734376cdd2be5b3c2d297edc9f",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/materials/0/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ],
+        [
+          "/materials/1/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "declared_static_rejected",
+      "path": "assets/world_expansion/vegetation/laurel_lod2.glb",
+      "failure": "assets/world_expansion/vegetation/laurel_lod2.glb: animated or unknown resource cannot be declared static",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "abdc7efe7c41b74578816eb8f914906d2a3a294c77fded981e846ad86763c4da",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false,
+      "static_rejection_keys": [
+        [
+          "/materials/0/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ],
+        [
+          "/materials/1/extensions",
+          [
+            "KHR_materials_specular"
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/cinematic/i00_vexillum.glb",
+      "failure": "Unclassified runtime 3D resource: assets/cinematic/i00_vexillum.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "49ca430af66239c9d74b719afd82b325cdf4486b7d38890624743a2683240649",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/germanic_warriors/forest_skirmisher_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/germanic_warriors/forest_skirmisher_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "bf1ee6324ccb450de68560775e8c53ce09e4bc9a6f6d25090d217e0bb706e526",
+      "animations": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ],
+      "skins": 1,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/germanic_warriors/forest_skirmisher_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/germanic_warriors/forest_skirmisher_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "b846f90f2d5b98f243860bf5508712ebb91bf092411957342ab867cab5e72311",
+      "animations": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ],
+      "skins": 1,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/germanic_warriors/forest_skirmisher_far.glb",
+      "failure": "Unclassified runtime 3D resource: assets/germanic_warriors/forest_skirmisher_far.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "67f3362d8f1122437592843d7634e48be4ef9ef78d0a9c6116522ebf40d3a54c",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/germanic_warriors/forest_spear_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/germanic_warriors/forest_spear_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "8b4e1ab76fab8736aee28e68e5ca75ca6db8aadd280a994533129cf11a04e8bf",
+      "animations": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ],
+      "skins": 1,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/germanic_warriors/forest_spear_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/germanic_warriors/forest_spear_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "167a3d0805bee3477c73f0a9d265477744746b6fa9567a3a6c53c2b7a8a5d923",
+      "animations": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ],
+      "skins": 1,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/germanic_warriors/forest_spear_far.glb",
+      "failure": "Unclassified runtime 3D resource: assets/germanic_warriors/forest_spear_far.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "500187a1ae705cd58bbbd3c54e16f2153bff98ff678ca5c5bf98e75e7d7994f7",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/germanic_warriors/forest_swordsman_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/germanic_warriors/forest_swordsman_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "dbbe200d966969775c082f5c180831ad3f8e7cee59f2717c06ca20ad02b8b0b6",
+      "animations": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ],
+      "skins": 1,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/germanic_warriors/forest_swordsman_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/germanic_warriors/forest_swordsman_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "bec8af605d791e923c1f3c407bd18a1eba332fd4b20e2e752f5f78fa0e69bbfc",
+      "animations": [
+        "idle",
+        "march",
+        "run",
+        "attack",
+        "shoot",
+        "block",
+        "wall",
+        "testudo",
+        "hit",
+        "retreat",
+        "death"
+      ],
+      "skins": 1,
+      "extensions_used": [
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/germanic_warriors/forest_swordsman_far.glb",
+      "failure": "Unclassified runtime 3D resource: assets/germanic_warriors/forest_swordsman_far.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "5d8f294db8fc5b51c7970002f6526315b9b0e5f5b986cb7520aa23ce92093a0d",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/interiors/interior_kit.glb",
+      "failure": "Unclassified runtime 3D resource: assets/interiors/interior_kit.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "a2506c02f816d060b2d62425ad873bed732d701d89d607f2eb22d3a5d5792c9e",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/ancestor_bust.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/ancestor_bust.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "ff54ee6bda292d821af5a00e020ebba19617de673f832a423e3b0ba5f5c52f47",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/chest_handle.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/chest_handle.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "0c632049b6b6f45b437137c0a564cd6b203690d75e45afd3b829980de898d914",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/cup_julia.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/cup_julia.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "45922a6d62289d566c2b565ecfb2d887d9e3d8d8f7d106d94cd138996b0924ad",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/cup_player.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/cup_player.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "32ceb73a4738aa4c9916620db13b24fb96495555bd6dbaddd0737ac5bfab00f9",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/cup_silvanus.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/cup_silvanus.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "a66c9a4feee116a65879fd1c9187b9e0c21b40fedb08ef27331731e3625b6ae2",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/gate_letter.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/gate_letter.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "ef871a4b54639fbcec5adb8bbad664b801132e97b547acaf1955fc5495d74ddf",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/healer_parcel.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/healer_parcel.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "6e5de5b3460f545c49dbf52071ded9a77f36a058db157655a5d543442afeb479",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/household_denar.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/household_denar.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "2901c45ae4c3506a018dbbb9f649fc331eb00e57c8784fa1a432cc93a3963979",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/kitchen_parcel.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/kitchen_parcel.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "54c0cf19a34c40b523fd4d25fbf7f19e535bd4114b2e34d9238e77b9b2c3b58a",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/neighbour_basket.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/neighbour_basket.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "1e1d00d9f4603d539a61cf50cbda36cb2c7f998b8a2909b82320b6b7a3d57710",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/sextus_tablet.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/sextus_tablet.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "a2cf59e8ac14547c2a65ee0c13e3a924c89a6befa40e49773259e089b653e736",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/split_kindling.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/split_kindling.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "4efefa7a0a2ffb4dadf910388aaa8c0bdf938b282eaae9a87aac823bda34e049",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/transport_amphora.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/transport_amphora.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "e598484caa91791e80da63afa847794497cc7a6fd7db4c94d883c1ab4de7ebf9",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/valdora_keepsake.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/valdora_keepsake.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "02f9f362c220e656b0e8a5a4b0f1e068d980aab5c05d41794628fba3e4059bfe",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/watch_wood_shield.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/watch_wood_shield.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "4cc053e39434fb231a12fd50dfe5f7a0eece46b67cb9ad132d95381e2d9aee05",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/legio/water_pitcher.glb",
+      "failure": "Unclassified runtime 3D resource: assets/legio/water_pitcher.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "fd889cb6f5e11eb8cbbc4560af13adc3e61cb769e7c423e48aeb7521517a49a7",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/gear_roman_cavalry_lance_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/gear_roman_cavalry_lance_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "fc47bfe3a27a1d082586df2aea32f1dbd0284d1106945e77813ab97604b2b473",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/gear_roman_cavalry_lance_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/gear_roman_cavalry_lance_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "0fe08848353964ecc142b9bed2d628a9d75dcf3bc3019f10210b97606bab5bd9",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/gear_roman_cavalry_lance_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/gear_roman_cavalry_lance_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "dc74a18494c825ef0a50034e15fb1e315a7551338c25720713813b5430f69c8b",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/gear_roman_cavalry_oval_shield_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/gear_roman_cavalry_oval_shield_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "d41f7f1de48d4da71d49a1a556e473bdb270b63ca59b9128afbec781a0bb9f6f",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/gear_roman_scutum_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/gear_roman_scutum_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "8aeec61616f2b8303b01ad499a0fda7010d79de9337474d9dd7bc2b74e87a27e",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/gear_roman_scutum_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/gear_roman_scutum_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "9ea9dd8c1522ccc4458f33086f8b26c7bac013559ed9c9eb74fd2455fc49d639",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/gear_roman_scutum_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/gear_roman_scutum_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "30474e75cff6379dbcb1ebe40a95f3a939b722e3a287f7d325d9901bee46c7f5",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/gear_sling_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/gear_sling_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "d7dbe55579b30048769334531133c2e18235599817448c86fed65829366e76c2",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/gear_sling_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/gear_sling_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "9b3dabe92673f598aff4ac9f34a2284d6835124bcd7db5333857d03dcf4ab241",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/gear_sling_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/gear_sling_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "34351c4ca329f8bbe8aa335332a67211119a86760400153ba1aa63a95c231f4e",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_germanic_spear_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_germanic_spear_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "d9ed05e88f0636044b2022c711f25e0ca98d9de07dc6f5269c9c87c2795cb285",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_germanic_spear_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_germanic_spear_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "5d1c87bcd056867f2d388ef376d65376956552fd68a826724cee3f099cf14ddf",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_germanic_spear_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_germanic_spear_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "302b010dcc257ec55909599e4b958e34c52525cca7353a4d6e3413773b762ec4",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_roman_gladius_pompeii_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_roman_gladius_pompeii_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "3aea1f138b7f7dfd1087f99daf90aed31f9f9a5537f53e82c32d2a0d2767702e",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_roman_gladius_pompeii_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_roman_gladius_pompeii_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "e626d96bd19615417ec008a43397ba4b431868023b58c97465a36c743c8a00b1",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_roman_gladius_pompeii_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_roman_gladius_pompeii_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "77179b83f6ba561fddcf7b4402d782acd979c70c312c7b7caeea1a0851a2244c",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_roman_pilum_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_roman_pilum_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "1959b319bf0061f356102562d193ae8ec931076580cf7c7646a23abbbb3d7510",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_roman_pilum_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_roman_pilum_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "fb91e86fae63076aefdd6d753f0cc81f3c804cafe77feebd42128e64836f071b",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_roman_pilum_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_roman_pilum_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "8aeaffa934480660dc4af55fcff3efb215419ea3ba371383714729e5476302d4",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_roman_pugio_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_roman_pugio_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "0711ff327f77074739cde0eb39f1894639519b692a33dd8590a1474c8edb163d",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_roman_pugio_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_roman_pugio_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "e1531d1bf09aacc3d1bcc9c5f7e58082ab4078669b6f36cb672294c0dd585857",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_roman_pugio_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_roman_pugio_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "47eb301017c08583d1e38775eb920700ce85c4a7b351cc53c370b8bc9b945158",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_roman_spatha_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_roman_spatha_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "f3a045d53cf92cceadd122f6f5f38d27b8216ca15c88fd416f83e6503ce59238",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_roman_spatha_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_roman_spatha_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "c2945f8c3f9cee731e158286426074de818588e6ea7590bcb468560eae2448bc",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/equipment/weap_roman_spatha_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/equipment/weap_roman_spatha_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "4aadaa35ec8b6e4cca3a67681795715b7fadb3b604189491a81625f31a3a7247",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/mounts/mount_legacy_bay_horse_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/mounts/mount_legacy_bay_horse_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "42c1ce14fa361c645a5422c575d811176bb05e01fd2094d7dcd861c436c748a7",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/mounts/mount_legacy_bay_horse_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/mounts/mount_legacy_bay_horse_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "0a508ec54c3ea62c3663d911904ca41125536da2bdf17ab641f10ffa3dcb7877",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/mounts/mount_legacy_bay_horse_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/mounts/mount_legacy_bay_horse_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "da3d92123c6de856e0b4724e5e49f5f2f86dd6df99e1bb2ee90007d2f716d0e3",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_clay_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_clay_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "2edb5c903feb738fc31ae63014329f8f7bedae94be61429bc4b405cd63558d6c",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_clay_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_clay_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "6f4aae0bb4f359a888e42ba61639ac3d1d1843b5a7702e6b514720e04d6d1c00",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_clay_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_clay_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "cae6f27ae34f5dbe1a3c779c8573f1668be01ec8114a8e551ff023f7e28fd145",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_copper_ore_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_copper_ore_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "ddb4ef368de1989230f438a8e793dfef4d92ae2d54d35b92a44de911b82148d7",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_copper_ore_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_copper_ore_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "cb984846e05c46b1519a198e11e4c0e7665afd14a2bf2062727c669e0fea9a96",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_copper_ore_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_copper_ore_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "cda17cfde954d344ac2dc4f080e89f39f2b62bbbd089802a318c3ff4f9dcf4a5",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_firewood_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_firewood_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "bf0f4270f4de2b1ce3b307cd2edcb00810b29537ef88e67628981750609a0e79",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_firewood_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_firewood_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "a44e6027309e9708daf0ca8ae5318b19d96ffb072a2d6be9461b21b8343f5b43",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_firewood_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_firewood_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "05962e78594d76afad237cdfd3243aeb1a115756ca322bbc8dc5234296357c8a",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_iron_ore_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_iron_ore_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "4631140e70752bfc2edc16b2848cbd753b6e4dbd69e050f97762fec83e78866c",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_iron_ore_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_iron_ore_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "ed60fcdbbf5a5b520f359b65273ecefb3a5289942463623ef511f30ff0de8e07",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_iron_ore_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_iron_ore_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "c5ab32f130737ebd105fc84dd10c707e38870c2c1f0961d32cd5b34c9b513789",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_limestone_0.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_limestone_0.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "b5f018fc96e3e194635c0031d358ecf5133c76c80df4befe90328ced538153a5",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_limestone_1.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_limestone_1.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "3bf91dcc0a5e3ec5c2adc780e615649c66d647a095eef571a5235f64d9c46d3c",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/meshy/props/resource_limestone_2.glb",
+      "failure": "Unclassified runtime 3D resource: assets/meshy/props/resource_limestone_2.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "a3d621ed57d8e2865d6239afe6ee881a89cdf4e5b069b28c52e4733970da07c9",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/politics/council/source/valdora_council.blend",
+      "failure": "Unclassified runtime 3D resource: assets/politics/council/source/valdora_council.blend",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "d98cfc804f8cbb27e6c9a4f1a7bf1d45a5364f3bfae594b1b5fa37bcc1e1357f"
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/politics/council/valdora_council.glb",
+      "failure": "Unclassified runtime 3D resource: assets/politics/council/valdora_council.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "618f4cae437e9dd07cb91d2b0b799ff3d4f389fd16feb15321888223e65a3cde",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/politics/council/valdora_council_collision.glb",
+      "failure": "Unclassified runtime 3D resource: assets/politics/council/valdora_council_collision.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "b206f44b615a8a6adc58547581d8b3287d059039083e88dc569ef8d958a60bca",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/politics/suedweg/source/suedweg_bohlen.blend",
+      "failure": "Unclassified runtime 3D resource: assets/politics/suedweg/source/suedweg_bohlen.blend",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "79ec3e375ce8c6e372251033be988a081748d88c81a46e98e72f1b8d64f3f1de"
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/politics/suedweg/suedweg_bohlen.glb",
+      "failure": "Unclassified runtime 3D resource: assets/politics/suedweg/suedweg_bohlen.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "d24427b1b96465d013567d4ba76e68a815ca27e9dd7100904cf0e6333e663dc7",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/politics/suedweg/suedweg_ersatzbohlen.glb",
+      "failure": "Unclassified runtime 3D resource: assets/politics/suedweg/suedweg_ersatzbohlen.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "3ba81af65beeb32bd7ffbc0bb421bf8f59218bb387bf769ace2ad2de903da887",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/fountain/fontana.glb",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/fountain/fontana.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "ccdccd8a9cba49a535450777ae09c9294d84de686ea1036e0d1c361788cdec66",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/north_junction/roman_north_junction.glb",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/north_junction/roman_north_junction.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "edd6fcb972574f01d748cd22d081dae8dec5cc61b46d3ae2afb76a1a097dc110",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/north_junction/roman_north_junction_collision.glb",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/north_junction/roman_north_junction_collision.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "4afd26c10656edbc646a5172d456ff5795885ef2c9c795efe0e06444d2f2d1f6",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/north_junction/source/roman_north_junction.blend",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/north_junction/source/roman_north_junction.blend",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "09aa3dd6f75a8b1fd53112f714ee67201c91d275576a1773c9ec2c5693168e61"
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/paving/source/paving.blend",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/paving/source/paving.blend",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "0da7cda0b424016634cf382e37130643bb242ec9cd41b7e72c256441b9d82e57"
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/stable/stable.glb",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/stable/stable.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "71353bd1617a2c0bca0c9aa42019055c6b418fcd85f7bee77779e4e231df8f24",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/stable/stable_collision.tscn",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/stable/stable_collision.tscn",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "813ea5bd774aa7580cdad9e4dd4695c426219c04e8f3d63742a6c4b4e9248d16",
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/tablet/wax_tablet.glb",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/tablet/wax_tablet.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "ef4f5d9327141d52326c9d8bb1116f9dc6ff49214c9c2a932ae3892ad951406c",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/workshop/roman_narrow_domus.glb",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/workshop/roman_narrow_domus.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "d42c93ef9859c599bf3f015fb0dcb22f8de3b4cfc442d90b43af307cc8429255",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/workshop/roman_narrow_domus_collision.glb",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/workshop/roman_narrow_domus_collision.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "f4c3f5c32274d7740c6103772ef6a08fd1e710a1cb2459a82d5e38210bd1fafd",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/workshop/roman_workshop.glb",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/workshop/roman_workshop.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "4e60e2c85afb19d772d194055f5ba48f9ee849fcf8eb52491f576d5a83813af6",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/workshop/roman_workshop_collision.glb",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/workshop/roman_workshop_collision.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "7c65eb856beb34f2eb576b3014f5fbd4e7d91c90bb5d9476e86883938668466a",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/workshop/source/roman_narrow_domus.blend",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/workshop/source/roman_narrow_domus.blend",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "cf43625aa779085620e412e067aac6ed99685a95af7e19b8abf001ee6fa63cf8"
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/roman_quarter/workshop/source/roman_workshop.blend",
+      "failure": "Unclassified runtime 3D resource: assets/roman_quarter/workshop/source/roman_workshop.blend",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "6f51f3248fa9ec60e4a33ea952a12c72fd1984f24f8f13afad1a9b9de4978fb2"
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/acer_campestre.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/acer_campestre.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "0b65971df013d6e473abfa351fc444ad8d914d43f09775c784100c3babb372c3",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/acer_campestre_arbustum.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/acer_campestre_arbustum.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "5dda5318b7ad5c81af8c2154558eecb4aca0db0bfec9e6a3fef4fe3bd13f70c1",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/alnus_glutinosa.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/alnus_glutinosa.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "172126a333f5b91ffaca0da16761ed356bebd8d2ec03e92ffaa1541e32b131f3",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/carpinus_betulus.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/carpinus_betulus.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "5f42a1d95406f4562be044ce7c94c63b4a8baff2f541dd78b1b34b5b8cfe1a1d",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/corylus_avellana.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/corylus_avellana.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "a308847ef1f2ae35b39fcfac32f8ac0e121a39df567e262b6f05a704843798e7",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/crataegus_monogyna.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/crataegus_monogyna.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "a8fb23f144e5e500ce53e12677e56e10568987377f80415f8a9b7a78db416263",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/fraxinus_angustifolia.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/fraxinus_angustifolia.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "d3eb9dd7207015a80db07cfd1340c1f2896d2e110ae0e07af3fc564cec5b311f",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/herb_cards.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/herb_cards.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "488c91c62370946ed9bc6c53ade9046173583f3590808ebe53b2a0cb581af86d",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/populus_nigra.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/populus_nigra.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "65c1a73b45d05a862fd95ffbc899cf8cd7ed35a6cb7e9f443fe52c203f6d9896",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/prunus_spinosa.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/prunus_spinosa.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "8e7ad71504cc327fd08bd4efde27a28aec12cfdc0df5fb5f729baa1993e3c7b0",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/quercus_cerris.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/quercus_cerris.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "c65b5bb523bbe19cf689f4f93910d4c147a63d258ed536d0e7b9570d08787495",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/quercus_robur.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/quercus_robur.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "64e4ee393bfbc34ec877ba2690e88b475160d2e2efc906640122c9e0a153bb26",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/salix_alba.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/salix_alba.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "76e64887ab205d8c71c2b012025784e4da080ffa64cbe580ea37b3c56299fc8f",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/salix_alba_pollard.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/salix_alba_pollard.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "15a1112aa2a85e6b2bd21475cdd2b5d6fb47f98bb81ff61220cf53d58be7bd77",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/sambucus_nigra.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/sambucus_nigra.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "e162c2751aae54255b9166fa5e1fd1e8aa07e52e531c42d08dcb7e9d9adedb76",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/ulmus_minor.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/ulmus_minor.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "06f0a1ff1c3f3cc62c4e6fb11eff9c098f1b6dcaa990475f84924f51cae85fc5",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/vitis_arbustum.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/vitis_arbustum.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "cc07de824aeda95353b2a33751529acf0cc1703b1790911126a0e3b1345a31aa",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/vegetation/vitis_stake.glb",
+      "failure": "Unclassified runtime 3D resource: assets/vegetation/vitis_stake.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "0a3dc0a22a7c707c0031afe7da91f1f15d706712bb0b55ff0967f341d85cb835",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [
+        "KHR_materials_transmission"
+      ],
+      "extensions_required": [],
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/world/road_landmarks/old_quarry_source/old_quarry.blend",
+      "failure": "Unclassified runtime 3D resource: assets/world/road_landmarks/old_quarry_source/old_quarry.blend",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "f7731c5f1fce6b41687513537e5ec0dd06f8500d6414a0dd7fe0a1a6e5b5211b"
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/world/waystation/cart.glb",
+      "failure": "Unclassified runtime 3D resource: assets/world/waystation/cart.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "dc0e3414ce9fca76f2a11a0ae51cb21972a3e3ba01dc7ef5cd80acf3bece1705",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/world/waystation/cart_wheel.glb",
+      "failure": "Unclassified runtime 3D resource: assets/world/waystation/cart_wheel.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "8514cac11a35f829ec6fc2684ab79213f1e0eab5766062830a97b4690a5862a8",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/world/waystation/freight_table.glb",
+      "failure": "Unclassified runtime 3D resource: assets/world/waystation/freight_table.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "b87d351aff8aa0f06f8677a746092bd0024751e92bba334ddb78d2a96e5520f1",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/world/waystation/grain_load.glb",
+      "failure": "Unclassified runtime 3D resource: assets/world/waystation/grain_load.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "f6ac1c8938b20d3ac5741c8d38eb9f5aa1662bdb59917fa97e7afee1280255b9",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/world/waystation/road_inn.glb",
+      "failure": "Unclassified runtime 3D resource: assets/world/waystation/road_inn.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "e30017c51b05210d9482b0a66dd449c97c5c39593b60324200fc08fe6743147d",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/world/waystation/stall.glb",
+      "failure": "Unclassified runtime 3D resource: assets/world/waystation/stall.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "2df541f6a78676950126f952b4d34f627cf3112f71dd7ee28157a6eb7ae2eb8b",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/world/waystation/storehouse.glb",
+      "failure": "Unclassified runtime 3D resource: assets/world/waystation/storehouse.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "497bca8d66857bc3757ba2858842ef4184497e20d2496f62407cb45400376cd7",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/world/waystation/trough.glb",
+      "failure": "Unclassified runtime 3D resource: assets/world/waystation/trough.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "041fcc479ab28a91ff4a8aefeecd85b2993fd9a80cc07a4e53090fde90cdbf26",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/world/waystation/verge.glb",
+      "failure": "Unclassified runtime 3D resource: assets/world/waystation/verge.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "0194d8fdc8a4306d4977dcb24eaf460c061a1bc585d53ecac869f302e5783cc5",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "assets/world/waystation/willow.glb",
+      "failure": "Unclassified runtime 3D resource: assets/world/waystation/willow.glb",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "839706bb4c65971c07af99728b385539d7a113dfa47a7f32c7c53ea048479ed3",
+      "animations": [],
+      "skins": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "strict_static_graph": true
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "scenes/character_core/equipment_character.tscn",
+      "failure": "Unclassified runtime 3D resource: scenes/character_core/equipment_character.tscn",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "3e6f58a33c481c10b6c8bcf319379fbdf931effb79994a9429cc8d02c3453836",
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "scenes/character_core/imperathen_character.tscn",
+      "failure": "Unclassified runtime 3D resource: scenes/character_core/imperathen_character.tscn",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "5baa854dade80376514aae9b6b89ccc16c017f4ddebecf0efe590ecd99b21675",
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "scenes/character_core/phase1_review.tscn",
+      "failure": "Unclassified runtime 3D resource: scenes/character_core/phase1_review.tscn",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "3c259142d85c0abad788d055e3fa65a8564625af646cd73c90351d70a6b47c1e",
+      "strict_static_graph": false
+    },
+    {
+      "kind": "unclassified_model",
+      "path": "scenes/materials/cc0_foundation_review.tscn",
+      "failure": "Unclassified runtime 3D resource: scenes/materials/cc0_foundation_review.tscn",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "9d5f7aad435f02ab1142bdcd161a471c5f1d38a50498a910315d441be34bb8ee",
+      "strict_static_graph": false
+    },
+    {
+      "kind": "missing_registered",
+      "path": "assets/characters/marcus_quality_0.glb",
+      "failure": "Registered runtime resource missing: assets/characters/marcus_quality_0.glb",
+      "in_d9cad": false,
+      "same_bytes_as_d9cad": false,
+      "sha256": null
+    },
+    {
+      "kind": "missing_registered",
+      "path": "assets/characters/marcus_quality_1.glb",
+      "failure": "Registered runtime resource missing: assets/characters/marcus_quality_1.glb",
+      "in_d9cad": false,
+      "same_bytes_as_d9cad": false,
+      "sha256": null
+    },
+    {
+      "kind": "missing_registered",
+      "path": "assets/characters/marcus_quality_2.glb",
+      "failure": "Registered runtime resource missing: assets/characters/marcus_quality_2.glb",
+      "in_d9cad": false,
+      "same_bytes_as_d9cad": false,
+      "sha256": null
+    },
+    {
+      "kind": "missing_registered",
+      "path": "assets/characters/marcus_quality_3.glb",
+      "failure": "Registered runtime resource missing: assets/characters/marcus_quality_3.glb",
+      "in_d9cad": false,
+      "same_bytes_as_d9cad": false,
+      "sha256": null
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "assets/operation_prima/breakfast_bread.gd",
+      "failure": "Unclassified runtime script: assets/operation_prima/breakfast_bread.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "cdacb87d35e137017dd4a2d8133b498d50e09e827fb93eda500259bd821bdb96",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "ArrayMesh",
+        "MeshInstance3D",
+        "PackedScene",
+        "get_node_or_null",
+        "instantiate"
+      ],
+      "loads": [
+        "res://assets/operation_prima/table_bread.glb"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "assets/roman_quarter/fountain/fontana_import.gd",
+      "failure": "Unclassified runtime script: assets/roman_quarter/fountain/fontana_import.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "370fe687928063f56992e3f88d98721a073468a40216dbba48700f9fe92a6626",
+      "extends": "extends EditorScenePostImport",
+      "spatial_tokens": [
+        "MeshInstance3D",
+        "Node",
+        "StandardMaterial3D"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "import/gltf_vertex_color_post_import.gd",
+      "failure": "Unclassified runtime script: import/gltf_vertex_color_post_import.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "ec44b154ee6468d2199556b65439be1e2c48c4f6a0a66d47b9bc4a24a2b0385a",
+      "extends": "extends EditorScenePostImport",
+      "spatial_tokens": [
+        "Node"
+      ],
+      "loads": [
+        "res://scripts/visuals/gltf_vertex_colors.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/audio/audio_buses.gd",
+      "failure": "Unclassified runtime script: scripts/audio/audio_buses.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "affc5d6e2d38f3bf029b3e65ba63efc289802ac809f82632d0a1e8f336e94522",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "AudioServer"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/audio/combat_sfx.gd",
+      "failure": "Unclassified runtime script: scripts/audio/combat_sfx.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "c674174fb8d1b2ef7b1bca02efdb4f934ec62ca2fe542eb6efd5c05064bcd70e",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".global_position",
+        ".play",
+        "Node3D",
+        "Vector3",
+        "_ready",
+        "add_child"
+      ],
+      "loads": [
+        "res://scripts/audio/audio_buses.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/audio/dialogue_player.gd",
+      "failure": "Unclassified runtime script: scripts/audio/dialogue_player.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "327ac9be62f8805fb028102d35b3643832d0d7716acd2a44d70288721b6ce8f1",
+      "extends": "extends Node",
+      "spatial_tokens": [
+        ".play",
+        ".position",
+        ".stop",
+        "AudioServer",
+        "Node",
+        "Node3D",
+        "Vector3",
+        "_process",
+        "_ready",
+        "add_child"
+      ],
+      "loads": [
+        "res://scripts/audio/voice_lines.gd",
+        "res://scripts/audio/audio_buses.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/audio/face_driver.gd",
+      "failure": "Unclassified runtime script: scripts/audio/face_driver.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "1204b727a938d99a04352f032b10d2665abd4b13e55e4e4c135eb88e167369d5",
+      "extends": "extends Node",
+      "spatial_tokens": [
+        ".basis",
+        ".call",
+        ".set_bone_pose_rotation",
+        "ArrayMesh",
+        "MeshInstance3D",
+        "Node",
+        "Quaternion",
+        "Skeleton3D",
+        "Vector3",
+        "_process"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/audio/npc_voices.gd",
+      "failure": "Unclassified runtime script: scripts/audio/npc_voices.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "3831a4344e9ee4797a22bfe47d4b6981f3c92cdf20bcdf25090d916acbff8a84",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [],
+      "loads": [
+        "res://scripts/audio/voice_lines.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/audio/procedural_test_head.gd",
+      "failure": "Unclassified runtime script: scripts/audio/procedural_test_head.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "5bad800744d70bea66e234950ad88290bfb454fcf2a1b964049064b19ea8380b",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".position",
+        ".scale",
+        ".set_bone_parent",
+        ".set_bone_rest",
+        "ArrayMesh",
+        "BaseMaterial3D",
+        "Basis",
+        "BoneAttachment3D",
+        "Mesh",
+        "MeshInstance3D",
+        "Node3D",
+        "Skeleton3D",
+        "SphereMesh",
+        "StandardMaterial3D",
+        "Transform3D",
+        "Vector3",
+        "_ready",
+        "add_child"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/audio/voice_lines.gd",
+      "failure": "Unclassified runtime script: scripts/audio/voice_lines.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "82129be17372e39ba20a5aab807693ed7df1a0cbb35349c7af7aac9f81748936",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [],
+      "loads": [
+        "res://scripts/audio/face_driver.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/battle/soldier_life.gd",
+      "failure": "Unclassified runtime script: scripts/battle/soldier_life.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "2c8b2b0a28d129df68c49f35ac9d8bb44e400ca1a8b87ad648ce8861477a30b3",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".origin"
+      ],
+      "loads": [
+        "res://scripts/battle/soldier_roster.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/battle/valley_muster.gd",
+      "failure": "Unclassified runtime script: scripts/battle/valley_muster.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "4edf41db6258c1027a9f90db52facbb616da447e429a554dc4a291c2784e9c89",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".origin",
+        "Vector2"
+      ],
+      "loads": [
+        "res://scripts/battle/troop_catalog.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/character_core/armor_piece_resource.gd",
+      "failure": "Unclassified runtime script: scripts/character_core/armor_piece_resource.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "60b7f9b217fd058b5f8a89ad2a59a4d92d62caef46a8c948146a7da0b9b48aef",
+      "extends": "extends Resource",
+      "spatial_tokens": [],
+      "loads": [
+        "res://scripts/domain/gear_market.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/character_core/body_pose_modifier.gd",
+      "failure": "Unclassified runtime script: scripts/character_core/body_pose_modifier.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "c6d669ffbac952423475999b969ad3172ceeceee53f432428b0c976a442f4e38",
+      "extends": "extends SkeletonModifier3D",
+      "spatial_tokens": [
+        ".basis",
+        ".global_basis",
+        ".origin",
+        ".set_bone_global_pose",
+        "Basis",
+        "Skeleton3D",
+        "SkeletonModifier3D",
+        "Transform3D",
+        "Vector3"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/character_core/character_core.gd",
+      "failure": "Unclassified runtime script: scripts/character_core/character_core.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "eea4b58138f72c29c879039848ab803454df83cb1634b146f388e54481e3efaa",
+      "extends": "extends CharacterBody3D",
+      "spatial_tokens": [
+        ".advance",
+        ".global_basis",
+        ".global_transform",
+        ".move_toward",
+        ".origin",
+        ".position",
+        ".scale",
+        "AnimationPlayer",
+        "AnimationTree",
+        "Basis",
+        "CharacterBody3D",
+        "Node",
+        "Node3D",
+        "NodePath",
+        "Skeleton3D",
+        "Transform3D",
+        "Vector2",
+        "Vector3",
+        "_physics_process",
+        "_ready",
+        "get_node_or_null"
+      ],
+      "loads": [
+        "res://scripts/character_core/locomotion_graph.gd",
+        "res://scripts/character_core/foot_placement.gd",
+        "res://scripts/visuals/authored_ground.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/character_core/equipment_component.gd",
+      "failure": "Unclassified runtime script: scripts/character_core/equipment_component.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "e19878988c234ceaa773d73a09a11269431548295f2b8731ac14383d38e995c9",
+      "extends": "extends Node",
+      "spatial_tokens": [
+        ".basis",
+        ".global_basis",
+        ".transform",
+        "Basis",
+        "BoneAttachment3D",
+        "Node",
+        "Node3D",
+        "Skeleton3D",
+        "Transform3D",
+        "Vector3",
+        "_enter_tree",
+        "_physics_process",
+        "_ready",
+        "add_child",
+        "call_deferred",
+        "get_node_or_null",
+        "get_parent",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/domain/gear_market.gd",
+        "res://scripts/visuals/gear_visuals.gd",
+        "res://scripts/character_core/armor_piece_resource.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/character_core/foot_alignment_modifier.gd",
+      "failure": "Unclassified runtime script: scripts/character_core/foot_alignment_modifier.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "9bddb52c69d12367387fec4f79646c85145327454f0ba337f1c12497f62d6328",
+      "extends": "extends SkeletonModifier3D",
+      "spatial_tokens": [
+        ".basis",
+        ".global_basis",
+        ".set_bone_global_pose",
+        "Basis",
+        "Quaternion",
+        "Skeleton3D",
+        "SkeletonModifier3D",
+        "Transform3D",
+        "Vector3"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/character_core/foot_placement.gd",
+      "failure": "Unclassified runtime script: scripts/character_core/foot_placement.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "94f8626aab5e62491db6fa70822c025e9d2c43816dc938638e37b34748bb3ade",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        "%3",
+        ".advance",
+        ".basis",
+        ".global_basis",
+        ".global_position",
+        ".global_transform",
+        ".origin",
+        ".set",
+        "Basis",
+        "BoneAxis",
+        "CharacterBody3D",
+        "Node3D",
+        "Skeleton3D",
+        "SkeletonModifier3D",
+        "Transform3D",
+        "TwoBoneIK3D",
+        "Vector2",
+        "Vector3",
+        "add_child",
+        "get_node_or_null"
+      ],
+      "loads": [
+        "res://scripts/character_core/body_pose_modifier.gd",
+        "res://scripts/character_core/foot_alignment_modifier.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/character_core/locomotion_graph.gd",
+      "failure": "Unclassified runtime script: scripts/character_core/locomotion_graph.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "d7b5ba9bb9be1a2d075d0735644790c31faeee7f6e24295e070e154d08ce01c8",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".advance",
+        ".set",
+        ".stop",
+        "Animation",
+        "AnimationMixer",
+        "AnimationNodeAnimation",
+        "AnimationNodeBlend2",
+        "AnimationNodeBlendSpace2D",
+        "AnimationNodeBlendTree",
+        "AnimationNodeStateMachine",
+        "AnimationNodeStateMachinePlayback",
+        "AnimationNodeStateMachineTransition",
+        "AnimationPlayer",
+        "AnimationTree",
+        "Node",
+        "NodePath",
+        "Skeleton3D",
+        "Vector2",
+        "get_node_or_null"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/character_core/meshy_core_adapter.gd",
+      "failure": "Unclassified runtime script: scripts/character_core/meshy_core_adapter.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "8614cff48c92fbd17cebc8a12300f6a190a9e80d76410e3f194b472f0195e05b",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".rotation",
+        "Node",
+        "Node3D",
+        "PackedScene",
+        "add_child",
+        "get_node",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scenes/character_core/equipment_character.tscn",
+        "res://assets/meshy/characters/%s_%d.glb"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/character_core/phase1_review.gd",
+      "failure": "Unclassified runtime script: scripts/character_core/phase1_review.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "cdbe7a67c0bdb724b948bdb8cde4c8d0832096939a51284c85c748631f84e987",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        "$C",
+        "$I",
+        ".global_basis",
+        ".global_position",
+        ".look_at",
+        ".rotated",
+        "Camera3D",
+        "Node3D",
+        "Vector3",
+        "_physics_process",
+        "_process"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/cinematic/i00_camp_scenery.gd",
+      "failure": "Unclassified runtime script: scripts/cinematic/i00_camp_scenery.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "126f0fa8f01f29fa7db25cb8196b19da3c72c980694963a1b1e0c1617f5b9701",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".position",
+        ".quaternion",
+        ".rotation",
+        ".scale",
+        "BaseMaterial3D",
+        "CylinderMesh",
+        "Material",
+        "Mesh",
+        "MeshInstance3D",
+        "Node3D",
+        "Quaternion",
+        "Vector2",
+        "Vector3",
+        "add_child"
+      ],
+      "loads": [
+        "res://scripts/world/village_art.gd",
+        "res://scripts/world/regional_terrain.gd",
+        "res://scripts/world/world_stream_plan.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/cinematic/i00_vexillum.gd",
+      "failure": "Unclassified runtime script: scripts/cinematic/i00_vexillum.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "0108010f1276c3ee1499cce11fc691bd28e2ce02a2f1e2e67cb8fd57b4fb6f3a",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".rotation",
+        ".set_shader_parameter",
+        "ArrayMesh",
+        "ClothShader",
+        "Material",
+        "Mesh",
+        "MeshInstance3D",
+        "Node3D",
+        "PackedScene",
+        "ShaderMaterial",
+        "StandardMaterial3D",
+        "Vector2",
+        "Vector3",
+        "add_child",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/world/village_art.gd",
+        "res://assets/cinematic/i00_vexillum.glb"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/cinematic/i00_vexillum.gdshader",
+      "failure": "Unclassified runtime script: scripts/cinematic/i00_vexillum.gdshader",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "70b1ab3cebb01be4e159907704d5c1d8ec799ff0a3e17b5a6a7c8acbac746ea2"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/campaign_allegiance.gd",
+      "failure": "Unclassified runtime script: scripts/domain/campaign_allegiance.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "e34078468e088efff98438fb32a92233b5a0b4e9dda3916f496ce256e1dbeba0",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".position"
+      ],
+      "loads": [
+        "res://scripts/domain/travel_party.gd",
+        "res://scripts/domain/world_clock.gd",
+        "res://scripts/domain/world_calendar.gd",
+        "res://scripts/domain/tribal_world.gd",
+        "res://scripts/story/village_life.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/city_anchors.gd",
+      "failure": "Unclassified runtime script: scripts/domain/city_anchors.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "5726c05679b337e4b7e3fb5edd260ec3933022e1d457347afc6aa7d82bce2432",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".call",
+        ".position",
+        "Vector3"
+      ],
+      "loads": [
+        "res://scripts/domain/world_calendar.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/city_barks.gd",
+      "failure": "Unclassified runtime script: scripts/domain/city_barks.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "8155c41570b34e0d93aabc14d7ad8bacf5f595bbb1ac37ab20f3da79aae82b12",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [],
+      "loads": [
+        "res://scripts/domain/city_population.gd",
+        "res://scripts/audio/voice_lines.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/city_life.gd",
+      "failure": "Unclassified runtime script: scripts/domain/city_life.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "a015f7ed2ac8602bf479914e1a27bb52b1df2d1a31deecf71945bb82b39c1b58",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".position",
+        "Vector2",
+        "Vector3"
+      ],
+      "loads": [
+        "res://scripts/domain/world_calendar.gd",
+        "res://scripts/domain/local_weather.gd",
+        "res://scripts/domain/city_anchors.gd",
+        "res://scripts/domain/city_streets.gd",
+        "res://scripts/domain/city_population.gd",
+        "res://scripts/domain/city_social.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/city_population.gd",
+      "failure": "Unclassified runtime script: scripts/domain/city_population.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "288df09949d93f27288cf92711de41a5a644ad1e536a164174f668c0f56bc8b1",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [],
+      "loads": [
+        "res://scripts/domain/city_anchors.gd",
+        "res://scripts/domain/city_social.gd",
+        "res://scripts/domain/world_calendar.gd",
+        "res://scripts/domain/world_calendar.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/city_streets.gd",
+      "failure": "Unclassified runtime script: scripts/domain/city_streets.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "6e660d3420cc57c60137dc12666709100e9f768c6e16d3e415a733768a5dcf7b",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "Vector2",
+        "Vector2i",
+        "Vector3"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/gear_market.gd",
+      "failure": "Unclassified runtime script: scripts/domain/gear_market.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "87dcabe671b86ca2dada1da2a19f1b64deb46d40225095717fbd7ab50a9e8c72",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "Vector3"
+      ],
+      "loads": [
+        "res://scripts/domain/world_calendar.gd",
+        "res://scripts/domain/era_registry.gd",
+        "res://scripts/city_trade.gd",
+        "res://scripts/domain/tribal_world.gd",
+        "res://assets/meshy/%s/%s_%d.glb"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/local_weather.gd",
+      "failure": "Unclassified runtime script: scripts/domain/local_weather.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "4323b03b02984460e8cec0df2bb19dbf06b8651ef392dbf38b4b3bf36eb576e3",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "%B"
+      ],
+      "loads": [
+        "res://scripts/domain/world_calendar.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/party_conversations.gd",
+      "failure": "Unclassified runtime script: scripts/domain/party_conversations.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "51d6719839ac2b979be40065a4b8455df60404b54a63181d95170574f9e27a72",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".call"
+      ],
+      "loads": [
+        "res://scripts/domain/world_calendar.gd",
+        "res://scripts/domain/actor_relations.gd",
+        "res://scripts/domain/npc_social_memory.gd",
+        "res://scripts/story/mission_data.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/person_registry.gd",
+      "failure": "Unclassified runtime script: scripts/domain/person_registry.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "155e4ae0ff640056d6b59c815f7d10ccacf16324b2e001cfef7de0e8f67c0779",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [],
+      "loads": [
+        "res://scripts/domain/city_watch.gd",
+        "res://scripts/domain/world_clock.gd",
+        "res://scripts/domain/world_calendar.gd",
+        "res://scripts/domain/npc_behavior.gd",
+        "res://scripts/story/village_life.gd",
+        "res://scripts/story/frontier_chapter.gd",
+        "res://scripts/domain/world_state.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/regional_freight.gd",
+      "failure": "Unclassified runtime script: scripts/domain/regional_freight.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "742e86cb764b84f704d20b20bb594235329271a295746c9c144896c1ee0452df",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "Vector2"
+      ],
+      "loads": [
+        "res://scripts/world/regional_footpath.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/travel_party.gd",
+      "failure": "Unclassified runtime script: scripts/domain/travel_party.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "c1a8723ffad506b082b71dad3eef7c06675bd95a7673198ae1869a505615fb97",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".position",
+        "Vector2"
+      ],
+      "loads": [
+        "res://scripts/domain/party_conversations.gd",
+        "res://scripts/story/companion_story.gd",
+        "res://scripts/domain/world_clock.gd",
+        "res://scripts/domain/world_calendar.gd",
+        "res://scripts/story/village_life.gd",
+        "res://scripts/story/village_childhood.gd",
+        "res://scripts/domain/npc_behavior.gd",
+        "res://scripts/domain/travel_provisions.gd",
+        "res://scripts/domain/village_economy.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/valdora_politics.gd",
+      "failure": "Unclassified runtime script: scripts/domain/valdora_politics.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "6ce31f999243068e5846d3b4a3a57bb012ca9b67d31635c2a946b822ff76cea9",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "Vector2"
+      ],
+      "loads": [
+        "res://scripts/domain/city_watch.gd",
+        "res://scripts/story/village_life.gd",
+        "res://scripts/story/village_childhood.gd",
+        "res://scripts/domain/world_calendar.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/domain/world_state.gd",
+      "failure": "Unclassified runtime script: scripts/domain/world_state.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "e1290135dca79eb9729521ed76f764c1bab51020d18d199318fc199c7a7b8963",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [],
+      "loads": [
+        "res://scripts/domain/world_clock.gd",
+        "res://scripts/domain/world_calendar.gd",
+        "res://scripts/domain/tribal_world.gd",
+        "res://scripts/battle/soldier_roster.gd",
+        "res://scripts/domain/actor_relations.gd",
+        "res://scripts/battle/soldier_life.gd",
+        "res://scripts/domain/valdora_politics.gd",
+        "res://scripts/domain/campaign_allegiance.gd",
+        "res://scripts/domain/travel_party.gd",
+        "res://scripts/domain/city_checkpoint.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/rendering/cc0_foundation_review.gd",
+      "failure": "Unclassified runtime script: scripts/rendering/cc0_foundation_review.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "902c703f2cc6465686db7ec55dd137b379028f41ccbcd47a9cc086c2a4cc1a9f",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".look_at",
+        ".position",
+        ".rotation",
+        ".rotation_degrees",
+        ".scale",
+        "ArrayMesh",
+        "BoxMesh",
+        "Camera3D",
+        "CylinderMesh",
+        "DisplayServer",
+        "Material",
+        "Materials",
+        "Mesh",
+        "MeshInstance3D",
+        "Node3D",
+        "PlaneMesh",
+        "RenderingServer",
+        "SphereMesh",
+        "StandardMaterial3D",
+        "Vector2",
+        "Vector3",
+        "_ready",
+        "add_child",
+        "get_tree"
+      ],
+      "loads": [
+        "res://scripts/rendering/cc0_material_library.gd",
+        "res://scripts/world/land/land_surface.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/rendering/cc0_material_library.gd",
+      "failure": "Unclassified runtime script: scripts/rendering/cc0_material_library.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "baf120ba71fa6910268d5bc5341f3af4e414a2640fec9e0fbfc891c1c7847e5c",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "BaseMaterial3D",
+        "StandardMaterial3D",
+        "Vector2",
+        "Vector3"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/rendering/city_fountain_water.gd",
+      "failure": "Unclassified runtime script: scripts/rendering/city_fountain_water.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "8a4162fc5c5913d7c8e86fdcb88fc43753cad83ce50f7fa904efb83c32555ec2",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "BaseMaterial3D",
+        "MeshInstance3D",
+        "Node",
+        "Node3D"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/rendering/confirmed_impact_camera.gd",
+      "failure": "Unclassified runtime script: scripts/rendering/confirmed_impact_camera.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "e355e5752849b9f83d9ddec980a9aa883e9abfaf7bdabddeb2437ee01d25bba9",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "Vector2"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/rendering/fire_flame.gdshader",
+      "failure": "Unclassified runtime script: scripts/rendering/fire_flame.gdshader",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "50ebb44af61979319e5b3073a173e7910339b36cd0195c8cc13a55475c8021a6"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/rendering/render_bench.gd",
+      "failure": "Unclassified runtime script: scripts/rendering/render_bench.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "d900f691e82eca5b79d7f0ed623b208bbbe4a63464d55931df09d2274132289b",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".call",
+        ".global_basis",
+        ".global_position",
+        ".global_rotation",
+        ".global_transform",
+        ".look_at",
+        ".position",
+        ".rotated",
+        ".rotation",
+        ".rotation_degrees",
+        ".set",
+        "BaseMaterial3D",
+        "Camera3D",
+        "CharacterBody3D",
+        "CylinderMesh",
+        "DisplayServer",
+        "Engine",
+        "Material",
+        "Mesh",
+        "MeshInstance3D",
+        "MultiMeshInstance3D",
+        "Node",
+        "Node3D",
+        "RenderingServer",
+        "SceneTree",
+        "ShaderMaterial",
+        "SphereMesh",
+        "StandardMaterial3D",
+        "Vector2",
+        "Vector3"
+      ],
+      "loads": [
+        "res://scripts/rendering/render_profile.gd",
+        "res://main.tscn"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/rendering/route_fire_lights.gd",
+      "failure": "Unclassified runtime script: scripts/rendering/route_fire_lights.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "9e1691a05a182c577927e81c3fbbb6273b7cec94fd9b4e1779fff75ade4406dd",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".global_position",
+        ".origin",
+        ".position",
+        ".set_instance_transform",
+        ".set_shader_parameter",
+        ".transform",
+        "Basis",
+        "CylinderMesh",
+        "Mesh",
+        "MultiMesh",
+        "MultiMeshInstance3D",
+        "Node3D",
+        "QuadMesh",
+        "ShaderMaterial",
+        "StandardMaterial3D",
+        "Transform3D",
+        "Vector2",
+        "Vector3",
+        "_physics_process",
+        "_process",
+        "add_child"
+      ],
+      "loads": [
+        "res://scripts/world/village/village_layout.gd",
+        "res://scripts/world/village/valdora_land.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/story/i03_film.gd",
+      "failure": "Unclassified runtime script: scripts/story/i03_film.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "f42e029810f2077be28d86c43c18ad765e8a83ca74cd7cdc1b4f4c0b89d54c37",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [],
+      "loads": [
+        "res://scripts/story/i03_shortcut.gd",
+        "res://scripts/story/i01_three_cups.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/story/i03_shortcut.gd",
+      "failure": "Unclassified runtime script: scripts/story/i03_shortcut.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "0c1f8827aad31336190075b6e4208f60165c70f72d7a671499375a4a4966a7ac",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".position",
+        "Vector2",
+        "Vector3"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/story/i04_film.gd",
+      "failure": "Unclassified runtime script: scripts/story/i04_film.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "74b25ee18b1325507aa8c2ef569b0a3084a7cbfaa14ddf89ff0274d6aaf45422",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [],
+      "loads": [
+        "res://scripts/story/i04_workshop.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/story/i04_workshop.gd",
+      "failure": "Unclassified runtime script: scripts/story/i04_workshop.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "2df67d1caed33b6b48560e1833702b5e9d1c7c0999dc266ea5d027587c35f731",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".position",
+        "Vector2"
+      ],
+      "loads": [
+        "res://scripts/story/mission_event_batch.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/tests/asset_render_materials.gd",
+      "failure": "Unclassified runtime script: scripts/tests/asset_render_materials.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "5db58484f34e00d65f5e592296dd52cfa40d5d5abf302a1b79a2f36a9f703fba",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "BaseMaterial3D",
+        "Shader",
+        "StandardMaterial3D"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/tests/asset_review_checks.gd",
+      "failure": "Unclassified runtime script: scripts/tests/asset_review_checks.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "975023137a4de7019f243aacb7d81bcc4c0df843a90648e2570e4d0545fc4052",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".basis",
+        ".global_transform",
+        "ArrayMesh",
+        "Basis",
+        "Mesh",
+        "MeshInstance3D",
+        "Node",
+        "Node3D",
+        "Transform3D",
+        "Vector2i",
+        "Vector3"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/tests/asset_review_checks_test.gd",
+      "failure": "Unclassified runtime script: scripts/tests/asset_review_checks_test.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "7dc9f7af12ca8ce101938399679c9449e3fe60b308c95c7bd0a2b0acdcc09507",
+      "extends": "extends SceneTree",
+      "spatial_tokens": [
+        ".position",
+        "ArrayMesh",
+        "BaseMaterial3D",
+        "BoxMesh",
+        "Engine",
+        "Materials",
+        "Mesh",
+        "MeshInstance3D",
+        "Node3D",
+        "PlaneMesh",
+        "SceneTree",
+        "Shader",
+        "StandardMaterial3D",
+        "StaticBody3D",
+        "Vector3",
+        "add_child",
+        "call_deferred"
+      ],
+      "loads": [
+        "res://scripts/tests/asset_review_checks.gd",
+        "res://scripts/tests/asset_render_materials.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/tests/cc0_materials_test.gd",
+      "failure": "Unclassified runtime script: scripts/tests/cc0_materials_test.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "b22287706ea0a69bc8416a0b2e8463a456e780804f5e252913afccf01900fe2d",
+      "extends": "extends SceneTree",
+      "spatial_tokens": [
+        "BaseMaterial3D",
+        "Materials",
+        "RenderingServer",
+        "SceneTree",
+        "ShaderMaterial",
+        "StandardMaterial3D",
+        "Vector2"
+      ],
+      "loads": [
+        "res://scripts/rendering/cc0_material_library.gd",
+        "res://scripts/world/land/land_surface.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/tests/gltf_vertex_colors_test.gd",
+      "failure": "Unclassified runtime script: scripts/tests/gltf_vertex_colors_test.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "776469f2d755f4f13091abec0b656a7a2cc904ca6676ddbc380c4387f9512587",
+      "extends": "extends SceneTree",
+      "spatial_tokens": [
+        "ArrayMesh",
+        "BaseMaterial3D",
+        "Engine",
+        "Material",
+        "Mesh",
+        "MeshInstance3D",
+        "Node",
+        "Node3D",
+        "PackedScene",
+        "SceneTree",
+        "ShaderMaterial",
+        "StandardMaterial3D",
+        "Vector2",
+        "Vector3",
+        "add_child",
+        "call_deferred",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/visuals/gltf_vertex_colors.gd",
+        "res://fixtures/vertex_color_fixture.glb",
+        "res://import/gltf_vertex_color_post_import.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/tests/valdora_asset_pipeline_test.gd",
+      "failure": "Unclassified runtime script: scripts/tests/valdora_asset_pipeline_test.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "6e21f6fdb42a3bc105ce08074d2f62bb958a94b939d51b25067dfbc181317921",
+      "extends": "extends SceneTree",
+      "spatial_tokens": [
+        ".global_position",
+        ".global_transform",
+        ".position",
+        ".set_shader_parameter",
+        "AABB",
+        "BaseMaterial3D",
+        "DisplayServer",
+        "Engine",
+        "Material",
+        "Mesh",
+        "MeshInstance3D",
+        "Node",
+        "Node3D",
+        "PackedScene",
+        "RenderingServer",
+        "SceneTree",
+        "Shader",
+        "ShaderMaterial",
+        "StandardMaterial3D",
+        "StaticBody3D",
+        "Vector2",
+        "Vector3",
+        "add_child",
+        "call_deferred",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scenes/character_core/imperathen_character.tscn",
+        "res://scripts/visuals/gltf_vertex_colors.gd",
+        "res://scripts/tests/asset_review_checks.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/tests/valdora_asset_render_test.gd",
+      "failure": "Unclassified runtime script: scripts/tests/valdora_asset_render_test.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "76640deca25fbbc9cc06db025763169a78ffa602ac545a2a9af2ca42494dc74d",
+      "extends": "extends SceneTree",
+      "spatial_tokens": [
+        ".global_position",
+        ".global_transform",
+        ".look_at",
+        ".position",
+        ".rotation_degrees",
+        ".set_shader_parameter",
+        "AABB",
+        "Camera3D",
+        "DisplayServer",
+        "Engine",
+        "Mesh",
+        "MeshInstance3D",
+        "Node",
+        "Node3D",
+        "RenderMaterials",
+        "RenderingServer",
+        "SceneTree",
+        "Shader",
+        "ShaderMaterial",
+        "StandardMaterial3D",
+        "Transform3D",
+        "Vector3",
+        "add_child",
+        "call_deferred"
+      ],
+      "loads": [
+        "res://scripts/visuals/gltf_vertex_colors.gd",
+        "res://scripts/tests/asset_review_checks.gd",
+        "res://scripts/tests/asset_render_materials.gd",
+        "res://scripts/tests/asset_render_materials.gd",
+        "res://scripts/tests/asset_render_materials.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/tests/vertex_color_reimport_plugin.gd",
+      "failure": "Unclassified runtime script: scripts/tests/vertex_color_reimport_plugin.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "077c1a288754ad061422520b51d8190c43049b4eaf258ecd91133c0e618f778e",
+      "extends": "extends EditorPlugin",
+      "spatial_tokens": [
+        "Engine",
+        "_enter_tree",
+        "call_deferred",
+        "get_tree"
+      ],
+      "loads": [
+        "res://fixtures/vertex_color_fixture.glb",
+        "res://import/gltf_vertex_color_post_import.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/ui/document_reader.gd",
+      "failure": "Unclassified runtime script: scripts/ui/document_reader.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "d4c4de38a8f445ddb5f58d5368e3718cc102b62bf4c3bb7fb911271186a8275e",
+      "extends": "extends VBoxContainer",
+      "spatial_tokens": [
+        ".global_transform",
+        ".look_at",
+        ".position",
+        ".rotation_degrees",
+        "AABB",
+        "Camera3D",
+        "MeshInstance3D",
+        "Node3D",
+        "PackedScene",
+        "TextServer",
+        "Vector2",
+        "Vector2i",
+        "Vector3",
+        "add_child",
+        "get_node_or_null",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/story/mission_documents.gd",
+        "res://scripts/ui/roman_hud/menu_kit.gd",
+        "res://scripts/ui/roman_hud/hud_style.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/ui/party_panel.gd",
+      "failure": "Unclassified runtime script: scripts/ui/party_panel.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "b9162fd8caae68449ee41408be1232f96dbc38f1e924ef1040dd43d4a4225469",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".call",
+        "TextServer",
+        "Vector2",
+        "add_child"
+      ],
+      "loads": [
+        "res://scripts/city_trade_catalog.gd",
+        "res://scripts/ui/roman_hud/hud_style.gd",
+        "res://scripts/ui/roman_hud/menu_kit.gd",
+        "res://scripts/ui/party_portrait.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/ui/party_portrait.gd",
+      "failure": "Unclassified runtime script: scripts/ui/party_portrait.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "020fe9584b563e2a034a94fd85f5f8e6bc95923bc08082c5d564099feb89f7ce",
+      "extends": "extends SubViewportContainer",
+      "spatial_tokens": [
+        ".look_at",
+        ".position",
+        ".rotation",
+        ".rotation_degrees",
+        "Camera3D",
+        "Node3D",
+        "Vector2",
+        "Vector2i",
+        "Vector3",
+        "add_child",
+        "get_node_or_null"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/ui/regional_map.gd",
+      "failure": "Unclassified runtime script: scripts/ui/regional_map.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "68ac2a4c66b8c99c7f5ba776d005e6e87d8d3573ed3eeca288b937836a1edcc0",
+      "extends": "extends Control",
+      "spatial_tokens": [
+        ".position",
+        "Rect2",
+        "Vector2",
+        "Vector3",
+        "_ready",
+        "add_child"
+      ],
+      "loads": [
+        "res://scripts/world/world_stream_plan.gd",
+        "res://scripts/world/regional_footpath.gd",
+        "res://scripts/world/village/village_layout.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/ui/roman_hud/city_route_chart.gd",
+      "failure": "Unclassified runtime script: scripts/ui/roman_hud/city_route_chart.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "d84a4bfc096f9262c203af71e85dd82255a5d7e1d33d68bff6cff022f10c75c7",
+      "extends": "extends PopupPanel",
+      "spatial_tokens": [
+        ".global_position",
+        "CharacterBody3D",
+        "Rect2",
+        "Vector2",
+        "Vector2i",
+        "Vector3",
+        "_process",
+        "_ready",
+        "add_child"
+      ],
+      "loads": [
+        "res://scripts/domain/city_streets.gd",
+        "res://scripts/city_trade_catalog.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/vegetation/vegetation_bark.gdshader",
+      "failure": "Unclassified runtime script: scripts/vegetation/vegetation_bark.gdshader",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "fdf7e4dcad22e84a4d360295b324634825dae644c38838cfcc34c504ee50ec7f"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/vegetation/vegetation_card.gdshader",
+      "failure": "Unclassified runtime script: scripts/vegetation/vegetation_card.gdshader",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "46d9e1109a0d3395f19e748e4cd29d4a62138631f0327d29efe1b3411e9c2d18"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/vegetation/vegetation_ecology.gd",
+      "failure": "Unclassified runtime script: scripts/vegetation/vegetation_ecology.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "4a638337d38abd968747c3788bd3c58f16ceec69e97b75b8beec838dffd50110",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".call",
+        ".position",
+        ".rotated",
+        ".scale",
+        "Basis",
+        "Rect2",
+        "Vector2",
+        "Vector2i",
+        "Vector3",
+        "Vector3i"
+      ],
+      "loads": [
+        "res://scripts/world/village/village_layout.gd",
+        "res://scripts/world/world_stream_plan.gd",
+        "res://scripts/world/village/valdora_land.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/vegetation/vegetation_field.gd",
+      "failure": "Unclassified runtime script: scripts/vegetation/vegetation_field.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "ca78ce49a609e3a57a502115ed9adb83d89441e8cac734fe306b32d42bfd9131",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".basis",
+        ".origin",
+        ".position",
+        ".scale",
+        ".set_shader_parameter",
+        "AABB",
+        "Basis",
+        "Camera3D",
+        "MeshInstance3D",
+        "MultiMesh",
+        "MultiMeshInstance3D",
+        "Node3D",
+        "ShaderMaterial",
+        "Transform3D",
+        "Vector2",
+        "Vector2i",
+        "Vector3",
+        "_enter_tree",
+        "_process",
+        "add_child",
+        "call_deferred"
+      ],
+      "loads": [
+        "res://scripts/vegetation/vegetation_library.gd",
+        "res://scripts/vegetation/vegetation_safe.gd",
+        "res://scripts/vegetation/vegetation_ecology.gd",
+        "res://scripts/vegetation/vegetation_grass.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/vegetation/vegetation_grass.gd",
+      "failure": "Unclassified runtime script: scripts/vegetation/vegetation_grass.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "4b6009fa6af5e71c4eb5b0302400a877a8eebc0464e5a28c5040f7c98f6f0adf",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".position",
+        ".set_shader_parameter",
+        "AABB",
+        "Basis",
+        "MeshInstance3D",
+        "MultiMesh",
+        "MultiMeshInstance3D",
+        "Node",
+        "Node3D",
+        "Vector2",
+        "Vector2i",
+        "Vector3",
+        "add_child"
+      ],
+      "loads": [
+        "res://scripts/vegetation/vegetation_library.gd",
+        "res://scripts/vegetation/vegetation_safe.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/vegetation/vegetation_grass.gdshader",
+      "failure": "Unclassified runtime script: scripts/vegetation/vegetation_grass.gdshader",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "239092aa26294998165dd6071755bee7959a1699e97e81ce53c985e8da9b51f3"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/vegetation/vegetation_ground.gd",
+      "failure": "Unclassified runtime script: scripts/vegetation/vegetation_ground.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "f08f8d7ae0dccd3f9a6b82862bd27387d6f4c0f74eb2cd3d8832e421324356dd",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".global_transform",
+        ".transform",
+        "Mesh",
+        "MeshInstance3D",
+        "Rect2",
+        "Vector2",
+        "Vector2i",
+        "Vector3"
+      ],
+      "loads": [
+        "res://scripts/world/world_stream_plan.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/vegetation/vegetation_impostor.gdshader",
+      "failure": "Unclassified runtime script: scripts/vegetation/vegetation_impostor.gdshader",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "0a487f16d4c15667815809573d9252c63eaf138ac4f374f35825a7696c3ef1ca"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/vegetation/vegetation_leaf.gdshader",
+      "failure": "Unclassified runtime script: scripts/vegetation/vegetation_leaf.gdshader",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "27851d21937c9f31734a481352fe4f501788749382ea620e3ae69595eb3b9171"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/vegetation/vegetation_library.gd",
+      "failure": "Unclassified runtime script: scripts/vegetation/vegetation_library.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "7fd613be2ab16e6de311a58c4ceb88ddedaa1f4dd830006f1c920904c91e8e81",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".set_shader_parameter",
+        "AABB",
+        "ArrayMesh",
+        "Mesh",
+        "MeshInstance3D",
+        "PackedScene",
+        "ShaderMaterial",
+        "Vector2",
+        "Vector3",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/vegetation/vegetation_safe.gd",
+        "res://assets/vegetation/%s.glb",
+        "res://assets/vegetation/herb_cards.glb",
+        "res://assets/vegetation/herb_cards.glb"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/vegetation/vegetation_wind.gdshaderinc",
+      "failure": "Unclassified runtime script: scripts/vegetation/vegetation_wind.gdshaderinc",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "88af898d6e443e8ed53a4d099faddeb5951552aec15a2df5622ae2eb56246629"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/visuals/gear_visuals.gd",
+      "failure": "Unclassified runtime script: scripts/visuals/gear_visuals.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "e2a849e0aa51d557bd6bc6617c82c23d8c746dc0e71efd0b67ec8d431f02a8a0",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".basis",
+        ".call",
+        ".global_transform",
+        ".origin",
+        ".position",
+        ".scale",
+        ".transform",
+        "BaseMaterial3D",
+        "Basis",
+        "BoneAttachment3D",
+        "MeshInstance3D",
+        "Node",
+        "Node3D",
+        "PackedScene",
+        "Skeleton3D",
+        "Transform3D",
+        "Vector3",
+        "Vector3i",
+        "add_child",
+        "get_parent",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/domain/gear_market.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/visuals/gltf_vertex_colors.gd",
+      "failure": "Unclassified runtime script: scripts/visuals/gltf_vertex_colors.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "24d4741c60b59937717d03240c88ea60de398f9f791b04a7b03b98a16e8131ea",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "BaseMaterial3D",
+        "Material",
+        "Mesh",
+        "MeshInstance3D",
+        "Node"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/visuals/head_gaze.gd",
+      "failure": "Unclassified runtime script: scripts/visuals/head_gaze.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "89d55c0e7aa13479a8e57bac289212c37dd3ecf0ef0ac93b16162ead900b8581",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "%2",
+        "%h",
+        ".basis",
+        ".global_basis",
+        ".origin",
+        ".set_bone_pose_position",
+        ".set_bone_pose_rotation",
+        "Basis",
+        "Quaternion",
+        "Skeleton3D",
+        "Vector2",
+        "Vector3"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/visuals/meshy_world_props.gd",
+      "failure": "Unclassified runtime script: scripts/visuals/meshy_world_props.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "e850e1b8ef911baab459cd6c631a574b9037e93b2cfcb744b7529dc1243fea11",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "Node3D",
+        "PackedScene",
+        "instantiate"
+      ],
+      "loads": [
+        "res://assets/meshy/props/%s_%d.glb"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/visuals/party_gear.gd",
+      "failure": "Unclassified runtime script: scripts/visuals/party_gear.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "104dd9be57c915ddda4111562c2f85cafd14c7520580765c3fbf88a207e166df",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".basis",
+        ".rotation",
+        ".scale",
+        "ArrayMesh",
+        "BaseMaterial3D",
+        "BoneAttachment3D",
+        "Mesh",
+        "MeshInstance3D",
+        "Node3D",
+        "Skeleton3D",
+        "StandardMaterial3D",
+        "Vector3",
+        "add_child",
+        "get_node_or_null"
+      ],
+      "loads": [
+        "res://scripts/world/village_art.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/visuals/pose_dress.gd",
+      "failure": "Unclassified runtime script: scripts/visuals/pose_dress.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "0990c645bf5e9288e88ce5d25fba1c2aeded69b21e215cbe7cf42058a114cbed",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".basis",
+        ".global_transform",
+        ".origin",
+        "ArrayMesh",
+        "Mesh",
+        "MeshInstance3D",
+        "Node3D",
+        "Skeleton3D",
+        "Transform3D",
+        "Vector3",
+        "get_node_or_null"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/visuals/roman_faces.gd",
+      "failure": "Unclassified runtime script: scripts/visuals/roman_faces.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "dcad02e921663a5ff31b9507d557a5b75bf7385935adc0c5a2921ec32b44cda4",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "Material",
+        "MeshInstance3D",
+        "Node3D",
+        "ShaderMaterial",
+        "StandardMaterial3D"
+      ],
+      "loads": [
+        "res://scripts/visuals/resident_look.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/visuals/social_focus.gd",
+      "failure": "Unclassified runtime script: scripts/visuals/social_focus.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "a2d9d62629b1f41bd72b66ac46536195a1e817e349a677db9d335b7addf06c25",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".call",
+        ".global_basis",
+        ".global_position",
+        "Node",
+        "Node3D",
+        "Vector3",
+        "get_nodes_in_group",
+        "get_parent",
+        "get_tree"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/visuals/valley_rider.gd",
+      "failure": "Unclassified runtime script: scripts/visuals/valley_rider.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "e3361a24014b893dd243bf03fe852bab7e451fdac5369e71899b8cacc42ad61b",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".global_basis",
+        ".global_position",
+        ".play",
+        ".position",
+        ".rotation",
+        ".scale",
+        ".seek",
+        ".stop",
+        ".transform",
+        "AnimationMixer",
+        "AnimationPlayer",
+        "Basis",
+        "BoneAttachment3D",
+        "CylinderMesh",
+        "MeshInstance3D",
+        "Node3D",
+        "PrismMesh",
+        "Skeleton3D",
+        "SphereMesh",
+        "StandardMaterial3D",
+        "Vector2",
+        "Vector3",
+        "_ready",
+        "add_child",
+        "get_parent",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/world/mounted_rider_pose.gd",
+        "res://assets/horse/valdora_horse_rig.glb",
+        "res://assets/characters/frontier_civilian_man_0.glb",
+        "res://assets/characters/frontier_civilian_man_1.glb",
+        "res://scripts/visuals/roman_faces.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/visuals/valley_tribal_soldier.gd",
+      "failure": "Unclassified runtime script: scripts/visuals/valley_tribal_soldier.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "e23eca828ca5e36769005996cf73ab07e813221cdc7a3b5ecdc8b73c39d0089e",
+      "extends": "extends \"0\"",
+      "spatial_tokens": [
+        "Mesh",
+        "MeshInstance3D",
+        "Node3D",
+        "PackedScene",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/visuals/soldier_visual.gd",
+        "res://assets/germanic_warriors/%s_%d.glb",
+        "res://assets/germanic_warriors/%s_far.glb"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/visuals/workplace_stock.gd",
+      "failure": "Unclassified runtime script: scripts/visuals/workplace_stock.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "c4493f51a2d39219a60f8c7478d3dd499931d663b353241f7ab5816cadcff299",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".position",
+        ".scale",
+        "Node3D",
+        "PackedScene",
+        "Vector3",
+        "add_child",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/visuals/meshy_world_props.gd",
+        "res://assets/world/waystation/grain_load.glb"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/city_life_session.gd",
+      "failure": "Unclassified runtime script: scripts/world/city_life_session.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "05c8dfa994c139ef9479e44818a06e5ee788b6f2853ac73c6fb28ed491183b71",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [],
+      "loads": [
+        "res://scripts/domain/city_life.gd",
+        "res://scripts/domain/world_calendar.gd",
+        "res://scripts/city_trade.gd",
+        "res://scripts/domain/city_checkpoint.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/city_party_visit.gd",
+      "failure": "Unclassified runtime script: scripts/world/city_party_visit.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "77cbd7c8bcd593fbdb357575159b4ec366a459d4a26e4eb9e2e84d45ebc3664d",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".global_position",
+        ".origin",
+        ".position",
+        ".rotated",
+        ".transform",
+        ".velocity",
+        "CharacterBody3D",
+        "Node",
+        "Node3D",
+        "Vector2",
+        "Vector3",
+        "get_node",
+        "get_node_or_null",
+        "get_parent"
+      ],
+      "loads": [
+        "res://scripts/domain/travel_party.gd",
+        "res://scripts/story/companion_follow.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/city_watch_patrol.gd",
+      "failure": "Unclassified runtime script: scripts/world/city_watch_patrol.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "85f3f3173d8312e03c4bad0e6129681080e8c283a561bd483612fa11e125b2da",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        "%R",
+        ".global_position",
+        ".global_transform",
+        ".move_and_collide",
+        ".move_and_slide",
+        ".position",
+        ".rotated",
+        ".rotation",
+        ".velocity",
+        "CharacterBody3D",
+        "MeshyCore",
+        "Node3D",
+        "TextServer",
+        "Vector2",
+        "Vector3",
+        "add_child",
+        "get_node"
+      ],
+      "loads": [
+        "res://scripts/domain/city_watch.gd",
+        "res://scripts/domain/city_streets.gd",
+        "res://scripts/battle/formation_slots.gd",
+        "res://scripts/visuals/soldier_visual.gd",
+        "res://scripts/character_core/meshy_core_adapter.gd",
+        "res://scripts/domain/era_registry.gd",
+        "res://scripts/ui/touch_action.gd",
+        "res://scripts/domain/combat_actions.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/land/far_relief.gd",
+      "failure": "Unclassified runtime script: scripts/world/land/far_relief.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "cd3086e8f835df182abb3617d37af078ea97f55792317d05ead3f75d65817ff2",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".call",
+        ".position",
+        "ArrayMesh",
+        "Mesh",
+        "MeshInstance3D",
+        "Node3D",
+        "Rect2",
+        "ShaderMaterial",
+        "Vector2",
+        "Vector2i",
+        "Vector3",
+        "add_child"
+      ],
+      "loads": [
+        "res://scripts/world/world_stream_plan.gd",
+        "res://scripts/world/land/land_surface.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/land/far_relief.gdshader",
+      "failure": "Unclassified runtime script: scripts/world/land/far_relief.gdshader",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "1df4f35baa01e780cff47feafd5bf85174f574ee52c9525f7a391e030ea040d6"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/land/land_surface.gd",
+      "failure": "Unclassified runtime script: scripts/world/land/land_surface.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "4c86b3c849dc4036b4b295fa74fdd7d0ff8fa686a066adb28a2891178dfa65eb",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".set_shader_parameter",
+        "CC0Materials",
+        "ShaderMaterial",
+        "Vector3"
+      ],
+      "loads": [
+        "res://scripts/rendering/cc0_material_library.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/land/land_surface.gdshaderinc",
+      "failure": "Unclassified runtime script: scripts/world/land/land_surface.gdshaderinc",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "999382b49faee8aee526b6a7913cc71559e312ac014a02039c8ff88fa1761b96"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/land/terrain.gdshader",
+      "failure": "Unclassified runtime script: scripts/world/land/terrain.gdshader",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "ebad022cd4cd65a03a97c65dd07f1e10bf898e2582b29f13dcdd9fb157bdb539"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/regional_footpath.gd",
+      "failure": "Unclassified runtime script: scripts/world/regional_footpath.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "03555cf09dcec620396d8426ff5350f92a9838d82815a5b7404985e110acdfaa",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".call",
+        ".position",
+        "BaseMaterial3D",
+        "Mesh",
+        "MeshInstance3D",
+        "Node3D",
+        "PlaneMesh",
+        "Rect2",
+        "Shader",
+        "ShaderMaterial",
+        "StandardMaterial3D",
+        "Vector2",
+        "Vector3",
+        "add_child"
+      ],
+      "loads": []
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/regional_quarry.gd",
+      "failure": "Unclassified runtime script: scripts/world/regional_quarry.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "387b8e2075620adea6622815e70252a702f3ccb464e8f82549d70d5b1ae6d78d",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".call",
+        ".position",
+        ".rotation",
+        ".scale",
+        ".transform",
+        "MeshInstance3D",
+        "MeshyWorldProps",
+        "Node3D",
+        "PackedScene",
+        "Rect2",
+        "StaticBody3D",
+        "Vector2",
+        "Vector3",
+        "add_child",
+        "get_node_or_null",
+        "get_parent",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/world/regional_footpath.gd",
+        "res://scripts/visuals/meshy_world_props.gd",
+        "res://assets/world/road_landmarks/old_quarry.glb",
+        "res://assets/world/road_landmarks/old_quarry_collision.glb"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/regional_waystation.gd",
+      "failure": "Unclassified runtime script: scripts/world/regional_waystation.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "f7a149ab2bceac229a735372d08a55a00ec2262cb29175ad14129f4c4dc2f04b",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".basis",
+        ".call",
+        ".move_toward",
+        ".origin",
+        ".play",
+        ".position",
+        ".rotation",
+        ".scale",
+        ".set_instance_transform",
+        ".set_shader_parameter",
+        "AnimatableBody3D",
+        "Animation",
+        "AnimationPlayer",
+        "Basis",
+        "CylinderMesh",
+        "Mesh",
+        "MeshInstance3D",
+        "MultiMesh",
+        "MultiMeshInstance3D",
+        "Node3D",
+        "PackedScene",
+        "Shader",
+        "ShaderMaterial",
+        "StaticBody3D",
+        "Transform3D",
+        "Vector2",
+        "Vector3",
+        "add_child",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/domain/regional_freight.gd",
+        "res://scripts/world/world_stream_plan.gd",
+        "res://scripts/world/regional_footpath.gd",
+        "res://scripts/visuals/village_person.gd",
+        "res://scripts/world_expansion/asset_library.gd",
+        "res://scripts/world_expansion/settlement_view.gd",
+        "res://assets/horse/valdora_horse_rig.glb"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/roman_quarter.gd",
+      "failure": "Unclassified runtime script: scripts/world/roman_quarter.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "7ea7e3e1a40ecc5f8b1dd1d218363885696219c9eb99f88efeea0c8a4099547d",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".call",
+        ".global_position",
+        ".position",
+        ".rotation",
+        ".rotation_degrees",
+        "CharacterBody3D",
+        "Node3D",
+        "PackedScene",
+        "Rect2",
+        "StaticBody3D",
+        "Vector2",
+        "Vector3",
+        "add_child",
+        "get_node",
+        "instantiate"
+      ],
+      "loads": [
+        "res://assets/roman_quarter/paving/paving.glb",
+        "res://assets/roman_quarter/workshop/roman_workshop.glb",
+        "res://assets/roman_quarter/workshop/roman_workshop_collision.glb",
+        "res://assets/roman_quarter/workshop/roman_narrow_domus.glb",
+        "res://assets/roman_quarter/workshop/roman_narrow_domus_collision.glb",
+        "res://assets/roman_quarter/north_junction/roman_north_junction.glb",
+        "res://assets/roman_quarter/north_junction/roman_north_junction_collision.glb",
+        "res://assets/roman_quarter/stable/stable.glb",
+        "res://assets/roman_quarter/stable/stable_collision.tscn",
+        "res://assets/roman_quarter/fountain/fontana.glb",
+        "res://assets/roman_quarter/tablet/wax_tablet.glb"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/architecture/valdora_house.gdshader",
+      "failure": "Unclassified runtime script: scripts/world/village/architecture/valdora_house.gdshader",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "85f2a456e896f7932fcdc82d1214a6e523e572c3f5a73e8db4cccf350a20e729"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/architecture/valdora_house_family.gd",
+      "failure": "Unclassified runtime script: scripts/world/village/architecture/valdora_house_family.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "3a010e91059d41a61df7fed56feba793945a63d5bde9db7e43d42e16fa499224",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".position",
+        ".rotated",
+        ".rotation",
+        ".set_shader_parameter",
+        "AABB",
+        "ArrayMesh",
+        "Basis",
+        "MeshInstance3D",
+        "Node",
+        "Node3D",
+        "PackedScene",
+        "Rect2",
+        "ShaderMaterial",
+        "Transform3D",
+        "Vector2",
+        "Vector3",
+        "add_child",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/world/village_art.gd",
+        "res://scripts/world/village/village_layout.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/architecture/valdora_paving.gd",
+      "failure": "Unclassified runtime script: scripts/world/village/architecture/valdora_paving.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "c8ca279f86b5b11127934c53d8cacb636c7b8d979d0e7c0425484fbddfc37f53",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".rotated",
+        ".set_instance_transform",
+        ".set_shader_parameter",
+        ".transform",
+        "ArrayMesh",
+        "Basis",
+        "Mesh",
+        "MeshInstance3D",
+        "MultiMesh",
+        "MultiMeshInstance3D",
+        "Node3D",
+        "NodePath",
+        "ShaderMaterial",
+        "Transform2D",
+        "Transform3D",
+        "Vector2",
+        "Vector2i",
+        "Vector3",
+        "add_child",
+        "get_node_or_null"
+      ],
+      "loads": [
+        "res://scripts/world/village/architecture/valdora_house_family.gd",
+        "res://scripts/world/village/village_layout.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/architecture/valdora_paving.gdshader",
+      "failure": "Unclassified runtime script: scripts/world/village/architecture/valdora_paving.gdshader",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "6c4cad1bb659e27c3eefc4439dea3cd2bd90618de7dc4ebd68f0f2737987b1ec"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/breakfast_acting.gd",
+      "failure": "Unclassified runtime script: scripts/world/village/breakfast_acting.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "b893b1a8d2cb74813abac5aab5e1830a65f8db295e950bc079a5e8d4bea1f7e9",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".global_position",
+        "Node",
+        "Node3D",
+        "Vector2",
+        "Vector3",
+        "get_node_or_null",
+        "get_parent"
+      ],
+      "loads": [
+        "res://scripts/story/i01_three_cups.gd",
+        "res://scripts/audio/dialogue_player.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/brook.gd",
+      "failure": "Unclassified runtime script: scripts/world/village/brook.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "fe7563d3fca3a5f571720e8a8d23539c8fada4209a7def9d2eef0a538d075316",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".position",
+        "ArrayMesh",
+        "Mesh",
+        "Plane",
+        "Rect2",
+        "Vector2",
+        "Vector3"
+      ],
+      "loads": [
+        "res://scripts/world/village/valdora_land.gd",
+        "res://scripts/world/world_stream_plan.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/house_interiors.gd",
+      "failure": "Unclassified runtime script: scripts/world/village/house_interiors.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "177c4463d57be472a8342b230c6b54af4c0977b569db03d8692028c3613aec4c",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".basis",
+        ".global_position",
+        ".origin",
+        ".position",
+        ".rotation",
+        ".set_instance_shader_parameter",
+        ".transform",
+        "AABB",
+        "ArrayMesh",
+        "BaseMaterial3D",
+        "Basis",
+        "Mesh",
+        "MeshInstance3D",
+        "Node",
+        "Node3D",
+        "NodePath",
+        "Rect2",
+        "ShaderMaterial",
+        "StandardMaterial3D",
+        "StaticBody3D",
+        "Transform3D",
+        "Vector2",
+        "Vector2i",
+        "Vector3",
+        "_process",
+        "add_child",
+        "get_node_or_null",
+        "get_parent"
+      ],
+      "loads": [
+        "res://scripts/world/village/village_layout.gd",
+        "res://scripts/world/village/interior_kit.gd",
+        "res://scripts/world/village/household_designs.gd",
+        "res://scripts/world/village/architecture/valdora_house_family.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/household_designs.gd",
+      "failure": "Unclassified runtime script: scripts/world/village/household_designs.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "33087bff3e3ee6ab08400d9935d0461707fc3e71891fdf98035de9035996b767",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".position",
+        ".rotated",
+        "AABB",
+        "Rect2",
+        "Vector2",
+        "Vector3"
+      ],
+      "loads": [
+        "res://scripts/world/village/village_layout.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/i01_props.gd",
+      "failure": "Unclassified runtime script: scripts/world/village/i01_props.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "b16734fa02e818bd83ed46bfb663662b4132c1bc11246d0663b4c4a7f6458ca9",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".basis",
+        ".global_basis",
+        ".global_position",
+        ".global_transform",
+        ".origin",
+        ".position",
+        ".transform",
+        "Basis",
+        "CylinderMesh",
+        "MeshInstance3D",
+        "Node3D",
+        "PackedScene",
+        "Skeleton3D",
+        "Transform3D",
+        "Vector3",
+        "_process",
+        "add_child",
+        "get_node_or_null",
+        "get_parent",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/story/mission_documents.gd",
+        "res://scripts/story/i01_three_cups.gd",
+        "res://scripts/world/village_art.gd",
+        "res://scripts/world/village/i01_water_motion.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/i01_water_motion.gd",
+      "failure": "Unclassified runtime script: scripts/world/village/i01_water_motion.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "40a17dbc531fc37ee1396184280a10c795219270c4f06fa7f8dcf0d72a9daf52",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".basis",
+        ".global_position",
+        ".global_transform",
+        ".origin",
+        ".transform",
+        "Basis",
+        "Camera3D",
+        "CylinderMesh",
+        "Material",
+        "MeshInstance3D",
+        "Node",
+        "Node3D",
+        "Quaternion",
+        "Transform3D",
+        "Vector3",
+        "add_child",
+        "get_parent"
+      ],
+      "loads": [
+        "res://scripts/world/village_art.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/i02_props.gd",
+      "failure": "Unclassified runtime script: scripts/world/village/i02_props.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "56626176ee920555357130766278d5115ca6124cf817edc6b0c42dab08193562",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".basis",
+        ".global_basis",
+        ".global_position",
+        ".global_transform",
+        "BoneAttachment3D",
+        "Node",
+        "Node3D",
+        "PackedScene",
+        "Skeleton3D",
+        "Transform3D",
+        "Vector3",
+        "_physics_process",
+        "_process",
+        "add_child",
+        "get_node_or_null",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/story/mission_documents.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/i03_props.gd",
+      "failure": "Unclassified runtime script: scripts/world/village/i03_props.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "63cff42f69e2e7553d081ad677c670dffe44fa9b5e9f495d75986128e4a0ddac",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".basis",
+        ".call",
+        ".global_basis",
+        ".global_position",
+        ".global_transform",
+        ".origin",
+        ".position",
+        ".rotation",
+        ".scale",
+        "ArrayMesh",
+        "Basis",
+        "BoxMesh",
+        "CylinderMesh",
+        "Material",
+        "Mesh",
+        "MeshInstance3D",
+        "Node",
+        "Node3D",
+        "PackedScene",
+        "Skeleton3D",
+        "Transform3D",
+        "Vector2",
+        "Vector3",
+        "_physics_process",
+        "_process",
+        "add_child",
+        "get_node_or_null",
+        "get_parent",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/story/i03_shortcut.gd",
+        "res://scripts/world/village_art.gd",
+        "res://assets/legio/water_pitcher.glb"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/i04_props.gd",
+      "failure": "Unclassified runtime script: scripts/world/village/i04_props.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "c42b3cf606594c6254361ac5550317ef45845f836c8bfdc2f195ddf83bfda844",
+      "extends": "extends Node3D",
+      "spatial_tokens": [
+        ".basis",
+        ".global_transform",
+        ".position",
+        ".rotation",
+        ".scale",
+        "Basis",
+        "BoxMesh",
+        "CylinderMesh",
+        "Material",
+        "MeshInstance3D",
+        "Node",
+        "Node3D",
+        "PackedScene",
+        "Skeleton3D",
+        "TorusMesh",
+        "Transform3D",
+        "Vector3",
+        "_physics_process",
+        "_process",
+        "add_child",
+        "instantiate"
+      ],
+      "loads": [
+        "res://scripts/story/mission_documents.gd",
+        "res://scripts/story/i04_workshop.gd",
+        "res://scripts/world/village_art.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/interior_kit.gd",
+      "failure": "Unclassified runtime script: scripts/world/village/interior_kit.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "3149d9d65751bfad78e15ba80f56a6fd8d61150108da258ba5728a3964d2ef49",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        "AABB",
+        "BaseMaterial3D",
+        "Material",
+        "MeshInstance3D",
+        "Node",
+        "PackedScene",
+        "StandardMaterial3D",
+        "Vector2",
+        "Vector3",
+        "instantiate"
+      ],
+      "loads": [
+        "res://assets/interiors/interior_kit.glb",
+        "res://assets/operation_prima/breakfast_bread.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "scripts/world/village/mission_route.gd",
+      "failure": "Unclassified runtime script: scripts/world/village/mission_route.gd",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "eb394e945f0395d63c6d865c8ef16e30aa43a75fe1c0882c57b914b6b8548270",
+      "extends": "extends RefCounted",
+      "spatial_tokens": [
+        ".origin",
+        "Rect2",
+        "Rect2i",
+        "Vector2",
+        "Vector2i"
+      ],
+      "loads": [
+        "res://scripts/world/regional_footpath.gd"
+      ]
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "shaders/interior_flame.gdshader",
+      "failure": "Unclassified runtime script: shaders/interior_flame.gdshader",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "ca56ff64a51e1c8a63013a94402e62e4df0c69fd0672e635c34680f3154dc6a2"
+    },
+    {
+      "kind": "unclassified_script",
+      "path": "shaders/valdora_prop_mobile.gdshader",
+      "failure": "Unclassified runtime script: shaders/valdora_prop_mobile.gdshader",
+      "in_d9cad": true,
+      "same_bytes_as_d9cad": true,
+      "sha256": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346"
+    }
+  ],
+  "release_approved": false
+}
