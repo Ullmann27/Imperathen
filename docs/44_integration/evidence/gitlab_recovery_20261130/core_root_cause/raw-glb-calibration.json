@@ -1,0 +1,389 @@
+{
+  "scope": "read_only_cpu_raw_glb_calibration_not_native_acceptance",
+  "method": "hierarchical raw glTF TRS with actual LINEAR/STEP channel modes and quaternion SLERP; 601 normalized phase samples; interior stance least-squares linear fits; no AnimationTree or IK simulation",
+  "limitations": [
+    "Raw imported source evaluation precedes native Godot import resampling, graph blending and modifiers.",
+    "Stance .56/.40 is the existing authoring-code reference; it is not a new contact gate.",
+    "Height fractions describe the source curve against the existing .055-m production classifier, not measured native contact duration.",
+    "Native causal isolation of speed, plant state and reset events remains required."
+  ],
+  "source_code_sha256_before": {
+    "prototype/scripts/character_core/character_core.gd": "eea4b58138f72c29c879039848ab803454df83cb1634b146f388e54481e3efaa",
+    "prototype/scripts/character_core/locomotion_graph.gd": "d7b5ba9bb9be1a2d075d0735644790c31faeee7f6e24295e070e154d08ce01c8",
+    "prototype/scripts/character_core/foot_placement.gd": "94f8626aab5e62491db6fa70822c025e9d2c43816dc938638e37b34748bb3ade",
+    "prototype/scripts/character_core/meshy_core_adapter.gd": "8614cff48c92fbd17cebc8a12300f6a190a9e80d76410e3f194b472f0195e05b",
+    "prototype/tests/motion_core_sources.gd": "aef9feaee313eea6fbb91f30a75349e15fb76e047518ab31a2851e15796ec632",
+    "prototype/tests/motion_core_measurement.gd": "7098a641d4f85a24e1391b5399bbe16ad9003b3d64816b3af5431339e7913f3b",
+    "prototype/tests/motion_core_observer.gd": "9383ea156a2840fc14a945fe0cc3039b37daaa3aeb13d299e51dda9b935d0e74",
+    "prototype/tests/motion_skin_measurement.gd": "2358f8ce00d164be90bd6e363dbe84ac064f130baf9ca1248ce13d294477ac12",
+    "tools/characters/build_meshy_people.py": "2a48cd3655d3153966df627d020c0dc538428fb8ed68f6c4b93fba80c54290c4"
+  },
+  "models": [
+    {
+      "source": "/home/agent/imperathen_nullstand_20261130/prototype/assets/meshy/characters/unit_legacy_gladiator_0.glb",
+      "sha256": "85dc66b0f0162955d8d17e90f6c8722697e10bca1fa7495eaf27d5f09cb47123",
+      "bytes": 8434948,
+      "rest_ankles_gltf_y_up": {
+        "L": [
+          0.2195994306071408,
+          0.10439997696227837,
+          -0.021599419072391372
+        ],
+        "R": [
+          -0.2195994306071408,
+          0.10439997696227837,
+          -0.021599419072391372
+        ]
+      },
+      "clips": [
+        {
+          "name": "march",
+          "duration_s": 1.0,
+          "raw_phase_samples": 601,
+          "core_target_speed_m_s": 1.45,
+          "reference_authoring_stance_fraction": 0.56,
+          "core_swing_threshold_m": 0.055,
+          "feet": {
+            "R": {
+              "raw_y_range_m": [
+                0.10021059022633994,
+                0.1778813319180924
+              ],
+              "elevation_over_rest_range_m": [
+                -0.0041893867359384385,
+                0.07348135495581404
+              ],
+              "fraction_at_or_below_core_swing_threshold": 0.8635607321131448,
+              "fitted_stance_velocity_raw_gltf_z_m_s": [
+                -1.3015866900317699
+              ],
+              "raw_phase_points": [
+                {
+                  "phase": 0,
+                  "ankle": [
+                    -0.21959938987578181,
+                    0.10440043144059352,
+                    0.3424007204152377
+                  ]
+                },
+                {
+                  "phase": 0.25,
+                  "ankle": [
+                    -0.21959968033715876,
+                    0.10407731527120628,
+                    0.017392248583174466
+                  ]
+                },
+                {
+                  "phase": 0.5,
+                  "ankle": [
+                    -0.21959886447054977,
+                    0.10021059022633994,
+                    -0.30888790434980656
+                  ]
+                },
+                {
+                  "phase": 0.65,
+                  "ankle": [
+                    -0.2195985294755371,
+                    0.13037062943337413,
+                    -0.3586821686424082
+                  ]
+                },
+                {
+                  "phase": 0.75,
+                  "ankle": [
+                    -0.2195999662070553,
+                    0.17256121700118265,
+                    -0.11316010319739857
+                  ]
+                },
+                {
+                  "phase": 0.9,
+                  "ankle": [
+                    -0.21959949602593232,
+                    0.13183361127418364,
+                    0.29836999229367256
+                  ]
+                },
+                {
+                  "phase": 1.0,
+                  "ankle": [
+                    -0.21959938987578181,
+                    0.10440043144059352,
+                    0.3424007204152377
+                  ]
+                }
+              ]
+            },
+            "L": {
+              "raw_y_range_m": [
+                0.10008383028331153,
+                0.17940020757793929
+              ],
+              "elevation_over_rest_range_m": [
+                -0.004316146678966848,
+                0.07500023061566091
+              ],
+              "fraction_at_or_below_core_swing_threshold": 0.8652246256239601,
+              "fitted_stance_velocity_raw_gltf_z_m_s": [
+                -1.3017136348780616
+              ],
+              "raw_phase_points": [
+                {
+                  "phase": 0,
+                  "ankle": [
+                    0.21959894866510396,
+                    0.10439981690574296,
+                    -0.30759948775112855
+                  ]
+                },
+                {
+                  "phase": 0.25,
+                  "ankle": [
+                    0.21959998940663789,
+                    0.17273312167165483,
+                    -0.11371740292086878
+                  ]
+                },
+                {
+                  "phase": 0.5,
+                  "ankle": [
+                    0.21959942285273354,
+                    0.10437582373540794,
+                    0.3387491024014915
+                  ]
+                },
+                {
+                  "phase": 0.65,
+                  "ankle": [
+                    0.21959987065878553,
+                    0.10263344253803569,
+                    0.14825037302748068
+                  ]
+                },
+                {
+                  "phase": 0.75,
+                  "ankle": [
+                    0.21959972945766248,
+                    0.1040764251222992,
+                    0.0173955732315714
+                  ]
+                },
+                {
+                  "phase": 0.9,
+                  "ankle": [
+                    0.2195994350315237,
+                    0.10394136777326357,
+                    -0.1777548081720284
+                  ]
+                },
+                {
+                  "phase": 1.0,
+                  "ankle": [
+                    0.21959894866510396,
+                    0.10439981690574329,
+                    -0.30759948775112844
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "run",
+          "duration_s": 0.7200000286102295,
+          "raw_phase_samples": 601,
+          "core_target_speed_m_s": 3.8,
+          "reference_authoring_stance_fraction": 0.4,
+          "core_swing_threshold_m": 0.055,
+          "feet": {
+            "R": {
+              "raw_y_range_m": [
+                0.10212402141068855,
+                0.22260799535099451
+              ],
+              "elevation_over_rest_range_m": [
+                -0.0022759555515898255,
+                0.11820801838871614
+              ],
+              "fraction_at_or_below_core_swing_threshold": 0.6888519134775375,
+              "fitted_stance_velocity_raw_gltf_z_m_s": [
+                -2.431917408536936
+              ],
+              "raw_phase_points": [
+                {
+                  "phase": 0,
+                  "ankle": [
+                    -0.21959944933300773,
+                    0.10440051106139758,
+                    0.32840094326393393
+                  ]
+                },
+                {
+                  "phase": 0.25,
+                  "ankle": [
+                    -0.219599480548655,
+                    0.10222682460687321,
+                    -0.10899258776917309
+                  ]
+                },
+                {
+                  "phase": 0.5,
+                  "ankle": [
+                    -0.21959826574632316,
+                    0.1343998105226712,
+                    -0.4169701584820815
+                  ]
+                },
+                {
+                  "phase": 0.65,
+                  "ankle": [
+                    -0.21960017028936996,
+                    0.2109532703232388,
+                    -0.14806682923057352
+                  ]
+                },
+                {
+                  "phase": 0.75,
+                  "ankle": [
+                    -0.21960027146805355,
+                    0.21000712992481163,
+                    0.10452529076997072
+                  ]
+                },
+                {
+                  "phase": 0.9,
+                  "ankle": [
+                    -0.2195994160795787,
+                    0.13530236578996074,
+                    0.36871778986903386
+                  ]
+                },
+                {
+                  "phase": 1.0,
+                  "ankle": [
+                    -0.21959944933300773,
+                    0.10440051106139758,
+                    0.32840094326393393
+                  ]
+                }
+              ]
+            },
+            "L": {
+              "raw_y_range_m": [
+                0.1021239450590356,
+                0.2226079562433445
+              ],
+              "elevation_over_rest_range_m": [
+                -0.00227603190324277,
+                0.11820797928106613
+              ],
+              "fraction_at_or_below_core_swing_threshold": 0.6888519134775375,
+              "fitted_stance_velocity_raw_gltf_z_m_s": [
+                -2.431936549553963
+              ],
+              "raw_phase_points": [
+                {
+                  "phase": 0,
+                  "ankle": [
+                    0.21959827852601338,
+                    0.1343998108567725,
+                    -0.416970277798398
+                  ]
+                },
+                {
+                  "phase": 0.25,
+                  "ankle": [
+                    0.21960028049256472,
+                    0.21000709992750327,
+                    0.10452512371284339
+                  ]
+                },
+                {
+                  "phase": 0.5,
+                  "ankle": [
+                    0.2195994612182771,
+                    0.1044004194278021,
+                    0.3284008752958741
+                  ]
+                },
+                {
+                  "phase": 0.65,
+                  "ankle": [
+                    0.2195997885035632,
+                    0.10311823924691599,
+                    0.06596381537606358
+                  ]
+                },
+                {
+                  "phase": 0.75,
+                  "ankle": [
+                    0.21959949250604277,
+                    0.10222678266486024,
+                    -0.1089927487757429
+                  ]
+                },
+                {
+                  "phase": 0.9,
+                  "ankle": [
+                    0.21959849613419968,
+                    0.10512655399493032,
+                    -0.36641439930350933
+                  ]
+                },
+                {
+                  "phase": 1.0,
+                  "ankle": [
+                    0.21959827852601338,
+                    0.1343998108567725,
+                    -0.416970277798398
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "raw_upper_end_pose_differences": [
+        {
+          "from_raw_end_pose": "work",
+          "to_raw_end_pose": "block",
+          "max_translation_m": 0.30957317539759566,
+          "translation_bone": "Hand_L",
+          "max_rotation_deg": 36.480233884627474,
+          "rotation_bone": "Forearm_L"
+        },
+        {
+          "from_raw_end_pose": "block",
+          "to_raw_end_pose": "attack",
+          "max_translation_m": 0.30957317539759566,
+          "translation_bone": "Hand_L",
+          "max_rotation_deg": 36.480233884627474,
+          "rotation_bone": "Forearm_L"
+        },
+        {
+          "from_raw_end_pose": "attack",
+          "to_raw_end_pose": "hit",
+          "max_translation_m": 0.0,
+          "translation_bone": "Thigh_R",
+          "max_rotation_deg": 0.0,
+          "rotation_bone": "Thigh_R"
+        }
+      ]
+    }
+  ],
+  "source_code_sha256_after": {
+    "prototype/scripts/character_core/character_core.gd": "eea4b58138f72c29c879039848ab803454df83cb1634b146f388e54481e3efaa",
+    "prototype/scripts/character_core/locomotion_graph.gd": "d7b5ba9bb9be1a2d075d0735644790c31faeee7f6e24295e070e154d08ce01c8",
+    "prototype/scripts/character_core/foot_placement.gd": "94f8626aab5e62491db6fa70822c025e9d2c43816dc938638e37b34748bb3ade",
+    "prototype/scripts/character_core/meshy_core_adapter.gd": "8614cff48c92fbd17cebc8a12300f6a190a9e80d76410e3f194b472f0195e05b",
+    "prototype/tests/motion_core_sources.gd": "aef9feaee313eea6fbb91f30a75349e15fb76e047518ab31a2851e15796ec632",
+    "prototype/tests/motion_core_measurement.gd": "7098a641d4f85a24e1391b5399bbe16ad9003b3d64816b3af5431339e7913f3b",
+    "prototype/tests/motion_core_observer.gd": "9383ea156a2840fc14a945fe0cc3039b37daaa3aeb13d299e51dda9b935d0e74",
+    "prototype/tests/motion_skin_measurement.gd": "2358f8ce00d164be90bd6e363dbe84ac064f130baf9ca1248ce13d294477ac12",
+    "tools/characters/build_meshy_people.py": "2a48cd3655d3153966df627d020c0dc538428fb8ed68f6c4b93fba80c54290c4"
+  },
+  "runtime_sources_unchanged": true,
+  "audit_script_sha256": "12a08823fb31ff1a6bc3c40893ebbab6d788096b75ea99613a954d558ac163fd"
+}

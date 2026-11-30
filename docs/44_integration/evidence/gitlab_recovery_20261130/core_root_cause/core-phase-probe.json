@@ -1,0 +1,5808 @@
+{
+  "properties": [
+    "parameters/current_length",
+    "parameters/current_position",
+    "parameters/output/current_length",
+    "parameters/output/current_position",
+    "parameters/Base/current_length",
+    "parameters/Base/current_position",
+    "parameters/Base/Airborne/current_length",
+    "parameters/Base/Airborne/current_position",
+    "parameters/Base/End/current_length",
+    "parameters/Base/End/current_position",
+    "parameters/Base/Locomotion/current_length",
+    "parameters/Base/Locomotion/current_position",
+    "parameters/Base/Locomotion/0/current_length",
+    "parameters/Base/Locomotion/0/current_position",
+    "parameters/Base/Locomotion/1/current_length",
+    "parameters/Base/Locomotion/1/current_position",
+    "parameters/Base/Locomotion/2/current_length",
+    "parameters/Base/Locomotion/2/current_position",
+    "parameters/Base/Locomotion/3/current_length",
+    "parameters/Base/Locomotion/3/current_position",
+    "parameters/Base/Locomotion/4/current_length",
+    "parameters/Base/Locomotion/4/current_position",
+    "parameters/Base/Locomotion/5/current_length",
+    "parameters/Base/Locomotion/5/current_position",
+    "parameters/Base/Locomotion/6/current_length",
+    "parameters/Base/Locomotion/6/current_position",
+    "parameters/Base/Locomotion/7/current_length",
+    "parameters/Base/Locomotion/7/current_position",
+    "parameters/Base/Locomotion/8/current_length",
+    "parameters/Base/Locomotion/8/current_position",
+    "parameters/Base/Locomotion/9/current_length",
+    "parameters/Base/Locomotion/9/current_position",
+    "parameters/Base/Locomotion/10/current_length",
+    "parameters/Base/Locomotion/10/current_position",
+    "parameters/Base/Locomotion/11/current_length",
+    "parameters/Base/Locomotion/11/current_position",
+    "parameters/Base/Start/current_length",
+    "parameters/Base/Start/current_position",
+    "parameters/UpperClip/current_length",
+    "parameters/UpperClip/current_position",
+    "parameters/UpperBody/current_length",
+    "parameters/UpperBody/current_position"
+  ],
+  "rows": [
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.35000002384186,
+      "frame": 0,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.36666667461395,
+      "frame": 1,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.38333332538605,
+      "frame": 2,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.39999997615814,
+      "frame": 3,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.41666662693024,
+      "frame": 4,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.43333327770233,
+      "frame": 5,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.45000004768372,
+      "frame": 6,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.46666669845581,
+      "frame": 7,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.48333334922791,
+      "frame": 8,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.5,
+      "frame": 9,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.51666665077209,
+      "frame": 10,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.53333330154419,
+      "frame": 11,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.54999995231628,
+      "frame": 12,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.56666672229767,
+      "frame": 13,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.58333337306976,
+      "frame": 14,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.60000002384186,
+      "frame": 15,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.61666667461395,
+      "frame": 16,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.63333332538605,
+      "frame": 17,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.64999997615814,
+      "frame": 18,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.66666662693024,
+      "frame": 19,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.68333327770233,
+      "frame": 20,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.70000004768372,
+      "frame": 21,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.71666669845581,
+      "frame": 22,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.73333334922791,
+      "frame": 23,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.75,
+      "frame": 24,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.76666665077209,
+      "frame": 25,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.78333330154419,
+      "frame": 26,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.79999995231628,
+      "frame": 27,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.81666672229767,
+      "frame": 28,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.83333337306976,
+      "frame": 29,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.85000002384186,
+      "frame": 30,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.86666667461395,
+      "frame": 31,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.88333332538605,
+      "frame": 32,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.89999997615814,
+      "frame": 33,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.91666662693024,
+      "frame": 34,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.93333327770233,
+      "frame": 35,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.95000004768372,
+      "frame": 36,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.96666669845581,
+      "frame": 37,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.98333334922791,
+      "frame": 38,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 2.0,
+      "frame": 39,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.0166666675359011,
+      "frame": 40,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.0333333350718021,
+      "frame": 41,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.0500000007450581,
+      "frame": 42,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.0666666701436043,
+      "frame": 43,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.0833333358168602,
+      "frame": 44,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.100000001490116,
+      "frame": 45,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.116666667163372,
+      "frame": 46,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.133333340287209,
+      "frame": 47,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.150000005960464,
+      "frame": 48,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.16666667163372,
+      "frame": 49,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.183333337306976,
+      "frame": 50,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.200000002980232,
+      "frame": 51,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.216666668653488,
+      "frame": 52,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.233333334326744,
+      "frame": 53,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.25,
+      "frame": 54,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.266666680574417,
+      "frame": 55,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.283333331346512,
+      "frame": 56,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.300000011920929,
+      "frame": 57,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.316666662693024,
+      "frame": 58,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.333333343267441,
+      "frame": 59,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.349999994039536,
+      "frame": 60,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.366666674613953,
+      "frame": 61,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.383333325386047,
+      "frame": 62,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.400000005960464,
+      "frame": 63,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.416666656732559,
+      "frame": 64,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.433333337306976,
+      "frame": 65,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.449999988079071,
+      "frame": 66,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.466666668653488,
+      "frame": 67,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.483333319425583,
+      "frame": 68,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.5,
+      "frame": 69,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.516666650772095,
+      "frame": 70,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.533333361148834,
+      "frame": 71,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.550000011920929,
+      "frame": 72,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.566666662693024,
+      "frame": 73,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.583333313465118,
+      "frame": 74,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.600000023841858,
+      "frame": 75,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.616666674613953,
+      "frame": 76,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.633333325386047,
+      "frame": 77,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.649999976158142,
+      "frame": 78,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.666666686534882,
+      "frame": 79,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.683333337306976,
+      "frame": 80,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.699999988079071,
+      "frame": 81,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.716666638851166,
+      "frame": 82,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.733333349227905,
+      "frame": 83,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.75,
+      "frame": 84,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.766666650772095,
+      "frame": 85,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.783333361148834,
+      "frame": 86,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.800000011920929,
+      "frame": 87,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.816666662693024,
+      "frame": 88,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.833333313465118,
+      "frame": 89,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.850000023841858,
+      "frame": 90,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.866666674613953,
+      "frame": 91,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.883333325386047,
+      "frame": 92,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.899999976158142,
+      "frame": 93,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.916666686534882,
+      "frame": 94,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.933333337306976,
+      "frame": 95,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.949999988079071,
+      "frame": 96,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.966666638851166,
+      "frame": 97,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.983333349227905,
+      "frame": 98,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.0,
+      "frame": 99,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.01666665077209,
+      "frame": 100,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.03333330154419,
+      "frame": 101,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.04999995231628,
+      "frame": 102,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.06666672229767,
+      "frame": 103,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.08333337306976,
+      "frame": 104,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.10000002384186,
+      "frame": 105,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.11666667461395,
+      "frame": 106,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.13333332538605,
+      "frame": 107,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.14999997615814,
+      "frame": 108,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.16666662693024,
+      "frame": 109,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.18333327770233,
+      "frame": 110,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.20000004768372,
+      "frame": 111,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.21666669845581,
+      "frame": 112,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.23333334922791,
+      "frame": 113,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.25,
+      "frame": 114,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.26666665077209,
+      "frame": 115,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.28333330154419,
+      "frame": 116,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.29999995231628,
+      "frame": 117,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.31666672229767,
+      "frame": 118,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.33333337306976,
+      "frame": 119,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.35000002384186,
+      "frame": 120,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.36666667461395,
+      "frame": 121,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.38333332538605,
+      "frame": 122,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.39999997615814,
+      "frame": 123,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.41666662693024,
+      "frame": 124,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.43333327770233,
+      "frame": 125,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.45000004768372,
+      "frame": 126,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.46666669845581,
+      "frame": 127,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.48333334922791,
+      "frame": 128,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.5,
+      "frame": 129,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.51666665077209,
+      "frame": 130,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.53333330154419,
+      "frame": 131,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.54999995231628,
+      "frame": 132,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.56666672229767,
+      "frame": 133,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.58333337306976,
+      "frame": 134,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.60000002384186,
+      "frame": 135,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.61666667461395,
+      "frame": 136,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.63333332538605,
+      "frame": 137,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.64999997615814,
+      "frame": 138,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.66666662693024,
+      "frame": 139,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.68333327770233,
+      "frame": 140,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.70000004768372,
+      "frame": 141,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.71666669845581,
+      "frame": 142,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.73333334922791,
+      "frame": 143,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.75,
+      "frame": 144,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.76666665077209,
+      "frame": 145,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.78333330154419,
+      "frame": 146,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.79999995231628,
+      "frame": 147,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.81666672229767,
+      "frame": 148,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.83333337306976,
+      "frame": 149,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.85000002384186,
+      "frame": 150,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.86666667461395,
+      "frame": 151,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.88333332538605,
+      "frame": 152,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.89999997615814,
+      "frame": 153,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.91666662693024,
+      "frame": 154,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.93333327770233,
+      "frame": 155,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.95000004768372,
+      "frame": 156,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.96666669845581,
+      "frame": 157,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 1.98333334922791,
+      "frame": 158,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 2.0,
+      "frame": 159,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.0166666675359011,
+      "frame": 160,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.0333333350718021,
+      "frame": 161,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.0500000007450581,
+      "frame": 162,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.0666666701436043,
+      "frame": 163,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.0833333358168602,
+      "frame": 164,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.100000001490116,
+      "frame": 165,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.116666667163372,
+      "frame": 166,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.133333340287209,
+      "frame": 167,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.150000005960464,
+      "frame": 168,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.16666667163372,
+      "frame": 169,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.183333337306976,
+      "frame": 170,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.200000002980232,
+      "frame": 171,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.216666668653488,
+      "frame": 172,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.233333334326744,
+      "frame": 173,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.25,
+      "frame": 174,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.266666680574417,
+      "frame": 175,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.283333331346512,
+      "frame": 176,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.300000011920929,
+      "frame": 177,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.316666662693024,
+      "frame": 178,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "idle",
+      "base_length": 2.0,
+      "base_position": 0.333333343267441,
+      "frame": 179,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 2.0,
+      "base_position": 0.349999994039536,
+      "frame": 0,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 2.0,
+      "base_position": 0.366666674613953,
+      "frame": 1,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 2.0,
+      "base_position": 0.383333325386047,
+      "frame": 2,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 2.0,
+      "base_position": 0.400000005960464,
+      "frame": 3,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 2.0,
+      "base_position": 0.416666656732559,
+      "frame": 4,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 2.0,
+      "base_position": 0.433333337306976,
+      "frame": 5,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 2.0,
+      "base_position": 0.449999988079071,
+      "frame": 6,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 2.0,
+      "base_position": 0.466666668653488,
+      "frame": 7,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 2.0,
+      "base_position": 0.483333319425583,
+      "frame": 8,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 2.0,
+      "base_position": 0.5,
+      "frame": 9,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 2.0,
+      "base_position": 0.516666650772095,
+      "frame": 10,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 2.0,
+      "base_position": 0.533333361148834,
+      "frame": 11,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.216666668653488,
+      "frame": 12,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.233333334326744,
+      "frame": 13,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.25,
+      "frame": 14,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.266666680574417,
+      "frame": 15,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.283333331346512,
+      "frame": 16,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.300000011920929,
+      "frame": 17,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.316666662693024,
+      "frame": 18,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.333333343267441,
+      "frame": 19,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.349999994039536,
+      "frame": 20,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.366666674613953,
+      "frame": 21,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.383333325386047,
+      "frame": 22,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.400000005960464,
+      "frame": 23,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.416666656732559,
+      "frame": 24,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.433333337306976,
+      "frame": 25,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.449999988079071,
+      "frame": 26,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.466666668653488,
+      "frame": 27,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.483333319425583,
+      "frame": 28,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.5,
+      "frame": 29,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.516666650772095,
+      "frame": 30,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.533333361148834,
+      "frame": 31,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.550000011920929,
+      "frame": 32,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.566666662693024,
+      "frame": 33,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.583333313465118,
+      "frame": 34,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.600000023841858,
+      "frame": 35,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.616666674613953,
+      "frame": 36,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.633333325386047,
+      "frame": 37,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.649999976158142,
+      "frame": 38,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.666666686534882,
+      "frame": 39,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.683333337306976,
+      "frame": 40,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.699999988079071,
+      "frame": 41,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.716666638851166,
+      "frame": 42,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.733333349227905,
+      "frame": 43,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.75,
+      "frame": 44,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.766666650772095,
+      "frame": 45,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.783333361148834,
+      "frame": 46,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.800000011920929,
+      "frame": 47,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.816666662693024,
+      "frame": 48,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.833333313465118,
+      "frame": 49,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.850000023841858,
+      "frame": 50,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.866666674613953,
+      "frame": 51,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.883333325386047,
+      "frame": 52,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.899999976158142,
+      "frame": 53,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.916666686534882,
+      "frame": 54,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.933333337306976,
+      "frame": 55,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.949999988079071,
+      "frame": 56,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.966666638851166,
+      "frame": 57,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.983333349227905,
+      "frame": 58,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.00000000000000133226762955019,
+      "frame": 59,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.0166666675359011,
+      "frame": 60,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.0333333350718021,
+      "frame": 61,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.0500000007450581,
+      "frame": 62,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.0666666701436043,
+      "frame": 63,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.0833333358168602,
+      "frame": 64,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.100000001490116,
+      "frame": 65,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.116666667163372,
+      "frame": 66,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.133333340287209,
+      "frame": 67,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.150000005960464,
+      "frame": 68,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.16666667163372,
+      "frame": 69,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.183333337306976,
+      "frame": 70,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.200000002980232,
+      "frame": 71,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.216666668653488,
+      "frame": 72,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.233333334326744,
+      "frame": 73,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.25,
+      "frame": 74,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.266666680574417,
+      "frame": 75,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.283333331346512,
+      "frame": 76,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.300000011920929,
+      "frame": 77,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.316666662693024,
+      "frame": 78,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.333333343267441,
+      "frame": 79,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.349999994039536,
+      "frame": 80,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.366666674613953,
+      "frame": 81,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.383333325386047,
+      "frame": 82,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.400000005960464,
+      "frame": 83,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.416666656732559,
+      "frame": 84,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.433333337306976,
+      "frame": 85,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.449999988079071,
+      "frame": 86,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.466666668653488,
+      "frame": 87,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.483333319425583,
+      "frame": 88,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.5,
+      "frame": 89,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.516666650772095,
+      "frame": 90,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.533333361148834,
+      "frame": 91,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.550000011920929,
+      "frame": 92,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.566666662693024,
+      "frame": 93,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.583333313465118,
+      "frame": 94,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.600000023841858,
+      "frame": 95,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.616666674613953,
+      "frame": 96,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.633333325386047,
+      "frame": 97,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.649999976158142,
+      "frame": 98,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.666666686534882,
+      "frame": 99,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.683333337306976,
+      "frame": 100,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.699999988079071,
+      "frame": 101,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.716666638851166,
+      "frame": 102,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.733333349227905,
+      "frame": 103,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.75,
+      "frame": 104,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.766666650772095,
+      "frame": 105,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.783333361148834,
+      "frame": 106,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.800000011920929,
+      "frame": 107,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.816666662693024,
+      "frame": 108,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.833333313465118,
+      "frame": 109,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.850000023841858,
+      "frame": 110,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.866666674613953,
+      "frame": 111,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.883333325386047,
+      "frame": 112,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.899999976158142,
+      "frame": 113,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.916666686534882,
+      "frame": 114,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.933333337306976,
+      "frame": 115,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.949999988079071,
+      "frame": 116,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.966666638851166,
+      "frame": 117,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.983333349227905,
+      "frame": 118,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.00000000000000288657986402541,
+      "frame": 119,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.0166666675359011,
+      "frame": 120,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.0333333350718021,
+      "frame": 121,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.0500000007450581,
+      "frame": 122,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.0666666701436043,
+      "frame": 123,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.0833333358168602,
+      "frame": 124,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.100000001490116,
+      "frame": 125,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.116666667163372,
+      "frame": 126,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.133333340287209,
+      "frame": 127,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.150000005960464,
+      "frame": 128,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.16666667163372,
+      "frame": 129,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.183333337306976,
+      "frame": 130,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.200000002980232,
+      "frame": 131,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.216666668653488,
+      "frame": 132,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.233333334326744,
+      "frame": 133,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.25,
+      "frame": 134,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.266666680574417,
+      "frame": 135,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.283333331346512,
+      "frame": 136,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.300000011920929,
+      "frame": 137,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.316666662693024,
+      "frame": 138,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.333333343267441,
+      "frame": 139,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.349999994039536,
+      "frame": 140,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.366666674613953,
+      "frame": 141,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.383333325386047,
+      "frame": 142,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.400000005960464,
+      "frame": 143,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.416666656732559,
+      "frame": 144,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.433333337306976,
+      "frame": 145,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.449999988079071,
+      "frame": 146,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.466666668653488,
+      "frame": 147,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.483333319425583,
+      "frame": 148,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.5,
+      "frame": 149,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.516666650772095,
+      "frame": 150,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.533333361148834,
+      "frame": 151,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.550000011920929,
+      "frame": 152,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.566666662693024,
+      "frame": 153,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.583333313465118,
+      "frame": 154,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.600000023841858,
+      "frame": 155,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.616666674613953,
+      "frame": 156,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.633333325386047,
+      "frame": 157,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.649999976158142,
+      "frame": 158,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.666666686534882,
+      "frame": 159,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.683333337306976,
+      "frame": 160,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.699999988079071,
+      "frame": 161,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.716666638851166,
+      "frame": 162,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.733333349227905,
+      "frame": 163,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.75,
+      "frame": 164,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.766666650772095,
+      "frame": 165,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.783333361148834,
+      "frame": 166,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.800000011920929,
+      "frame": 167,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.816666662693024,
+      "frame": 168,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.833333313465118,
+      "frame": 169,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.850000023841858,
+      "frame": 170,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.866666674613953,
+      "frame": 171,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.883333325386047,
+      "frame": 172,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.899999976158142,
+      "frame": 173,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.916666686534882,
+      "frame": 174,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.933333337306976,
+      "frame": 175,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.949999988079071,
+      "frame": 176,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.966666638851166,
+      "frame": 177,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.983333349227905,
+      "frame": 178,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "march",
+      "base_length": 1.0,
+      "base_position": 0.00000000000000444089209850063,
+      "frame": 179,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.0166666675359011,
+      "frame": 0,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.0333333350718021,
+      "frame": 1,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.0500000007450581,
+      "frame": 2,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.0666666701436043,
+      "frame": 3,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.0833333358168602,
+      "frame": 4,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.100000001490116,
+      "frame": 5,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.116666667163372,
+      "frame": 6,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.133333340287209,
+      "frame": 7,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.150000005960464,
+      "frame": 8,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.16666667163372,
+      "frame": 9,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.183333337306976,
+      "frame": 10,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.200000002980232,
+      "frame": 11,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.216666668653488,
+      "frame": 12,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.233333334326744,
+      "frame": 13,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.25,
+      "frame": 14,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.266666680574417,
+      "frame": 15,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 1.0,
+      "base_position": 0.283333331346512,
+      "frame": 16,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.300000011920929,
+      "frame": 17,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.316666662693024,
+      "frame": 18,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.333333343267441,
+      "frame": 19,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.349999994039536,
+      "frame": 20,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.366666674613953,
+      "frame": 21,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.383333325386047,
+      "frame": 22,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.400000005960464,
+      "frame": 23,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.416666656732559,
+      "frame": 24,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.433333337306976,
+      "frame": 25,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.449999988079071,
+      "frame": 26,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.466666668653488,
+      "frame": 27,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.483333319425583,
+      "frame": 28,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.5,
+      "frame": 29,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.516666650772095,
+      "frame": 30,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.533333361148834,
+      "frame": 31,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.550000011920929,
+      "frame": 32,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.566666662693024,
+      "frame": 33,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.583333313465118,
+      "frame": 34,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.600000023841858,
+      "frame": 35,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.616666674613953,
+      "frame": 36,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.633333325386047,
+      "frame": 37,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.649999976158142,
+      "frame": 38,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.666666686534882,
+      "frame": 39,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.683333337306976,
+      "frame": 40,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.699999988079071,
+      "frame": 41,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.716666638851166,
+      "frame": 42,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.013333304785192,
+      "frame": 43,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0299999713897705,
+      "frame": 44,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0466666370630264,
+      "frame": 45,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0633333027362823,
+      "frame": 46,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0799999684095383,
+      "frame": 47,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0966666415333748,
+      "frame": 48,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.113333307206631,
+      "frame": 49,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.129999965429306,
+      "frame": 50,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.146666631102562,
+      "frame": 51,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.163333311676979,
+      "frame": 52,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.179999977350235,
+      "frame": 53,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.196666643023491,
+      "frame": 54,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.213333308696747,
+      "frame": 55,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.229999974370003,
+      "frame": 56,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.246666640043259,
+      "frame": 57,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.263333290815353,
+      "frame": 58,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.279999971389771,
+      "frame": 59,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.296666651964188,
+      "frame": 60,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.313333302736282,
+      "frame": 61,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.329999983310699,
+      "frame": 62,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.346666634082794,
+      "frame": 63,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.363333314657211,
+      "frame": 64,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.379999965429306,
+      "frame": 65,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.396666646003723,
+      "frame": 66,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.413333296775818,
+      "frame": 67,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.429999977350235,
+      "frame": 68,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.44666662812233,
+      "frame": 69,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.463333308696747,
+      "frame": 70,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.479999959468842,
+      "frame": 71,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.496666640043259,
+      "frame": 72,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.513333320617676,
+      "frame": 73,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.529999971389771,
+      "frame": 74,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.546666622161865,
+      "frame": 75,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.563333332538605,
+      "frame": 76,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.579999983310699,
+      "frame": 77,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.596666634082794,
+      "frame": 78,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.613333284854889,
+      "frame": 79,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.629999995231628,
+      "frame": 80,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.646666646003723,
+      "frame": 81,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.663333296775818,
+      "frame": 82,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.679999947547913,
+      "frame": 83,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.696666657924652,
+      "frame": 84,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.713333308696747,
+      "frame": 85,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.00999994296580553,
+      "frame": 86,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.026666609570384,
+      "frame": 87,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0433332771062851,
+      "frame": 88,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.059999942779541,
+      "frame": 89,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0766666084527969,
+      "frame": 90,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0933332741260529,
+      "frame": 91,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.109999939799309,
+      "frame": 92,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.126666605472565,
+      "frame": 93,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.143333271145821,
+      "frame": 94,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.159999936819077,
+      "frame": 95,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.176666602492332,
+      "frame": 96,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.19333328306675,
+      "frame": 97,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.209999948740005,
+      "frame": 98,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.226666614413261,
+      "frame": 99,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.243333280086517,
+      "frame": 100,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.259999930858612,
+      "frame": 101,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.276666611433029,
+      "frame": 102,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.293333262205124,
+      "frame": 103,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.309999942779541,
+      "frame": 104,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.326666623353958,
+      "frame": 105,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.343333274126053,
+      "frame": 106,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.35999995470047,
+      "frame": 107,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.376666605472565,
+      "frame": 108,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.393333286046982,
+      "frame": 109,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.409999936819077,
+      "frame": 110,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.426666617393494,
+      "frame": 111,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.443333268165588,
+      "frame": 112,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.459999948740005,
+      "frame": 113,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.4766665995121,
+      "frame": 114,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.493333280086517,
+      "frame": 115,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.509999930858612,
+      "frame": 116,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.526666581630707,
+      "frame": 117,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.543333292007446,
+      "frame": 118,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.559999942779541,
+      "frame": 119,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.576666593551636,
+      "frame": 120,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.593333303928375,
+      "frame": 121,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.60999995470047,
+      "frame": 122,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.626666605472565,
+      "frame": 123,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.643333256244659,
+      "frame": 124,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.659999966621399,
+      "frame": 125,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.676666617393494,
+      "frame": 126,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.693333268165588,
+      "frame": 127,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.709999918937683,
+      "frame": 128,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.00666658068075776,
+      "frame": 129,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0233332477509975,
+      "frame": 130,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0399999134242535,
+      "frame": 131,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0566665790975094,
+      "frame": 132,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0733332484960556,
+      "frame": 133,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0899999141693115,
+      "frame": 134,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.106666579842567,
+      "frame": 135,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.123333245515823,
+      "frame": 136,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.139999911189079,
+      "frame": 137,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.156666576862335,
+      "frame": 138,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.173333242535591,
+      "frame": 139,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.189999908208847,
+      "frame": 140,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.206666573882103,
+      "frame": 141,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.22333325445652,
+      "frame": 142,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.239999920129776,
+      "frame": 143,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.256666570901871,
+      "frame": 144,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.273333251476288,
+      "frame": 145,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.289999902248383,
+      "frame": 146,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.3066665828228,
+      "frame": 147,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.323333233594894,
+      "frame": 148,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.339999914169312,
+      "frame": 149,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.356666594743729,
+      "frame": 150,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.373333245515823,
+      "frame": 151,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.38999992609024,
+      "frame": 152,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.406666576862335,
+      "frame": 153,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.423333257436752,
+      "frame": 154,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.439999908208847,
+      "frame": 155,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.456666588783264,
+      "frame": 156,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.473333239555359,
+      "frame": 157,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.489999920129776,
+      "frame": 158,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.506666600704193,
+      "frame": 159,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.523333251476288,
+      "frame": 160,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.539999902248383,
+      "frame": 161,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.556666553020477,
+      "frame": 162,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.573333263397217,
+      "frame": 163,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.589999914169312,
+      "frame": 164,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.606666564941406,
+      "frame": 165,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.623333275318146,
+      "frame": 166,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.63999992609024,
+      "frame": 167,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.656666576862335,
+      "frame": 168,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.67333322763443,
+      "frame": 169,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.689999938011169,
+      "frame": 170,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.706666588783264,
+      "frame": 171,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.00333321886137128,
+      "frame": 172,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0199998859316111,
+      "frame": 173,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0366665534675121,
+      "frame": 174,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0533332191407681,
+      "frame": 175,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0699998885393143,
+      "frame": 176,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.0866665542125702,
+      "frame": 177,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.103333219885826,
+      "frame": 178,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "run",
+      "base_length": 0.720000028610229,
+      "base_position": 0.119999885559082,
+      "frame": 179,
+      "parameters/UpperClip/current_length": 2.0,
+      "parameters/UpperClip/current_position": 0.0
+    },
+    {
+      "action": "talk",
+      "base_length": 0.720000028610229,
+      "base_position": 0.136666551232338,
+      "frame": 0,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.0166666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 0.720000028610229,
+      "base_position": 0.153333216905594,
+      "frame": 1,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.0333333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 0.720000028610229,
+      "base_position": 0.16999988257885,
+      "frame": 2,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.05
+    },
+    {
+      "action": "talk",
+      "base_length": 0.720000028610229,
+      "base_position": 0.186666548252106,
+      "frame": 3,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.0666666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 0.720000028610229,
+      "base_position": 0.203333213925362,
+      "frame": 4,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.0833333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 0.720000028610229,
+      "base_position": 0.219999879598618,
+      "frame": 5,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.1
+    },
+    {
+      "action": "talk",
+      "base_length": 0.720000028610229,
+      "base_position": 0.236666545271873,
+      "frame": 6,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.116666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 0.720000028610229,
+      "base_position": 0.253333210945129,
+      "frame": 7,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.133333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 0.720000028610229,
+      "base_position": 0.269999891519547,
+      "frame": 8,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.15
+    },
+    {
+      "action": "talk",
+      "base_length": 0.720000028610229,
+      "base_position": 0.286666542291641,
+      "frame": 9,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.166666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 0.720000028610229,
+      "base_position": 0.303333222866058,
+      "frame": 10,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.183333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 0.720000028610229,
+      "base_position": 0.319999873638153,
+      "frame": 11,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.2
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.916666686534882,
+      "frame": 12,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.216666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.933333337306976,
+      "frame": 13,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.233333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.949999988079071,
+      "frame": 14,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.25
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.966666638851166,
+      "frame": 15,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.266666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.983333349227905,
+      "frame": 16,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.283333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.00000000000000754951656745106,
+      "frame": 17,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.3
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.0166666675359011,
+      "frame": 18,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.316666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.0333333350718021,
+      "frame": 19,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.333333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.0500000007450581,
+      "frame": 20,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.35
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.0666666701436043,
+      "frame": 21,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.366666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.0833333358168602,
+      "frame": 22,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.383333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.100000001490116,
+      "frame": 23,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.4
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.116666667163372,
+      "frame": 24,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.416666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.133333340287209,
+      "frame": 25,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.433333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.150000005960464,
+      "frame": 26,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.45
+    },
+    {
+      "action": "talk",
+      "base_length": 1.0,
+      "base_position": 0.16666667163372,
+      "frame": 27,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.466666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.0500000007450581,
+      "frame": 28,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.483333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.0666666701436043,
+      "frame": 29,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.5
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.0833333358168602,
+      "frame": 30,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.516666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.100000001490116,
+      "frame": 31,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.533333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.116666667163372,
+      "frame": 32,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.55
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.133333340287209,
+      "frame": 33,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.566666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.150000005960464,
+      "frame": 34,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.583333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.16666667163372,
+      "frame": 35,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.6
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.183333337306976,
+      "frame": 36,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.616666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.200000002980232,
+      "frame": 37,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.633333333333334
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.216666668653488,
+      "frame": 38,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.65
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.233333334326744,
+      "frame": 39,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.666666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.25,
+      "frame": 40,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.683333333333334
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.266666680574417,
+      "frame": 41,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.700000000000001
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.283333331346512,
+      "frame": 42,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.716666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.300000011920929,
+      "frame": 43,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.733333333333334
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.316666662693024,
+      "frame": 44,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.750000000000001
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.333333343267441,
+      "frame": 45,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.766666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.349999994039536,
+      "frame": 46,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.783333333333334
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.366666674613953,
+      "frame": 47,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.800000000000001
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.383333325386047,
+      "frame": 48,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.816666666666668
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.400000005960464,
+      "frame": 49,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.833333333333334
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.416666656732559,
+      "frame": 50,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.850000000000001
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.433333337306976,
+      "frame": 51,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.866666666666668
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.449999988079071,
+      "frame": 52,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.883333333333334
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.466666668653488,
+      "frame": 53,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.900000000000001
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.483333319425583,
+      "frame": 54,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.916666666666668
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.5,
+      "frame": 55,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.933333333333335
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.516666650772095,
+      "frame": 56,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.950000000000001
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.533333361148834,
+      "frame": 57,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.966666666666668
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.550000011920929,
+      "frame": 58,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 0.983333333333335
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.566666662693024,
+      "frame": 59,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.0
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.583333313465118,
+      "frame": 60,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.01666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.600000023841858,
+      "frame": 61,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.03333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.616666674613953,
+      "frame": 62,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.05
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.633333325386047,
+      "frame": 63,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.06666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.649999976158142,
+      "frame": 64,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.08333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.666666686534882,
+      "frame": 65,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.1
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.683333337306976,
+      "frame": 66,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.11666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.699999988079071,
+      "frame": 67,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.13333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.716666638851166,
+      "frame": 68,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.15
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.733333349227905,
+      "frame": 69,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.16666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.75,
+      "frame": 70,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.18333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.766666650772095,
+      "frame": 71,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.2
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.783333361148834,
+      "frame": 72,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.21666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.800000011920929,
+      "frame": 73,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.23333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.816666662693024,
+      "frame": 74,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.25
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.833333313465118,
+      "frame": 75,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.26666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.850000023841858,
+      "frame": 76,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.28333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.866666674613953,
+      "frame": 77,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.3
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.883333325386047,
+      "frame": 78,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.31666666666667
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.899999976158142,
+      "frame": 79,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.33333333333333
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.916666686534882,
+      "frame": 80,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.35
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.933333337306976,
+      "frame": 81,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.949999988079071,
+      "frame": 82,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.966666638851166,
+      "frame": 83,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.983333349227905,
+      "frame": 84,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.0,
+      "frame": 85,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.01666665077209,
+      "frame": 86,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.03333330154419,
+      "frame": 87,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.04999995231628,
+      "frame": 88,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.06666672229767,
+      "frame": 89,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.08333337306976,
+      "frame": 90,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.10000002384186,
+      "frame": 91,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.11666667461395,
+      "frame": 92,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.13333332538605,
+      "frame": 93,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.14999997615814,
+      "frame": 94,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.16666662693024,
+      "frame": 95,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.18333327770233,
+      "frame": 96,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.20000004768372,
+      "frame": 97,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.21666669845581,
+      "frame": 98,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.23333334922791,
+      "frame": 99,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.25,
+      "frame": 100,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.26666665077209,
+      "frame": 101,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.28333330154419,
+      "frame": 102,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.29999995231628,
+      "frame": 103,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.31666672229767,
+      "frame": 104,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.33333337306976,
+      "frame": 105,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.35000002384186,
+      "frame": 106,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.36666667461395,
+      "frame": 107,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.38333332538605,
+      "frame": 108,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.39999997615814,
+      "frame": 109,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.41666662693024,
+      "frame": 110,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.43333327770233,
+      "frame": 111,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.45000004768372,
+      "frame": 112,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.46666669845581,
+      "frame": 113,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.48333334922791,
+      "frame": 114,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.5,
+      "frame": 115,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.51666665077209,
+      "frame": 116,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.53333330154419,
+      "frame": 117,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.54999995231628,
+      "frame": 118,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.56666672229767,
+      "frame": 119,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.58333337306976,
+      "frame": 120,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.60000002384186,
+      "frame": 121,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.61666667461395,
+      "frame": 122,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.63333332538605,
+      "frame": 123,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.64999997615814,
+      "frame": 124,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.66666662693024,
+      "frame": 125,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.68333327770233,
+      "frame": 126,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.70000004768372,
+      "frame": 127,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.71666669845581,
+      "frame": 128,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.73333334922791,
+      "frame": 129,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.75,
+      "frame": 130,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.76666665077209,
+      "frame": 131,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.78333330154419,
+      "frame": 132,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.79999995231628,
+      "frame": 133,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.81666672229767,
+      "frame": 134,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.83333337306976,
+      "frame": 135,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.85000002384186,
+      "frame": 136,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.86666667461395,
+      "frame": 137,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.88333332538605,
+      "frame": 138,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.89999997615814,
+      "frame": 139,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.91666662693024,
+      "frame": 140,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.93333327770233,
+      "frame": 141,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.95000004768372,
+      "frame": 142,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.96666669845581,
+      "frame": 143,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 1.98333334922791,
+      "frame": 144,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 2.0,
+      "frame": 145,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.0166666675359011,
+      "frame": 146,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.0333333350718021,
+      "frame": 147,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.0500000007450581,
+      "frame": 148,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.0666666701436043,
+      "frame": 149,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.0833333358168602,
+      "frame": 150,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.100000001490116,
+      "frame": 151,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.116666667163372,
+      "frame": 152,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.133333340287209,
+      "frame": 153,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.150000005960464,
+      "frame": 154,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.16666667163372,
+      "frame": 155,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.183333337306976,
+      "frame": 156,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.200000002980232,
+      "frame": 157,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.216666668653488,
+      "frame": 158,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.233333334326744,
+      "frame": 159,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.25,
+      "frame": 160,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.266666680574417,
+      "frame": 161,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.283333331346512,
+      "frame": 162,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.300000011920929,
+      "frame": 163,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.316666662693024,
+      "frame": 164,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.333333343267441,
+      "frame": 165,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.349999994039536,
+      "frame": 166,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.366666674613953,
+      "frame": 167,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.383333325386047,
+      "frame": 168,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.400000005960464,
+      "frame": 169,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.416666656732559,
+      "frame": 170,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.433333337306976,
+      "frame": 171,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.449999988079071,
+      "frame": 172,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.466666668653488,
+      "frame": 173,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.483333319425583,
+      "frame": 174,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.5,
+      "frame": 175,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.516666650772095,
+      "frame": 176,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.533333361148834,
+      "frame": 177,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.550000011920929,
+      "frame": 178,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    },
+    {
+      "action": "talk",
+      "base_length": 2.0,
+      "base_position": 0.566666662693024,
+      "frame": 179,
+      "parameters/UpperClip/current_length": 1.36000001430511,
+      "parameters/UpperClip/current_position": 1.36000001430511
+    }
+  ]
+}
