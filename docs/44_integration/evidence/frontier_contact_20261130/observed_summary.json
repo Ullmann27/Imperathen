@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Bounded extraction of actual native receipts; full raw reports remain in the retained workspace pending byte backup",
+  "scope": "Bounded extraction of actually read native receipts; original full raw Frontier reports were subsequently lost in an executor filesystem reset before upload",
   "production_runtime_changed": false,
   "frontier_product_accepted": false,
   "accepted_military_checkpoint": "91797c9ae35824a8b1ceae469bf4140357d24a55",
@@ -133,5 +133,6 @@
       "slope_slip_m": 0.000122589175589383,
       "step_slip_m": 0.694450616836548
     }
-  }
+  },
+  "raw_evidence_status": "The three raw report digests identify the previously read bytes; full raw reports are currently unavailable. Exact candidate source bytes are preserved and independently hash-verified."
 }

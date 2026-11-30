@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "scope": "Reconstructed summary of actual earlier read-only observations; not the lost original per-file receipt",
+  "source_git": {
+    "commit": "9e707d4e9f66a41d77eeb697fc600d20ec394a7b",
+    "tree": "9b03aa9ce4d8eacbf8a15fd853d3b9af8847707a",
+    "files": 5725,
+    "unique_blobs": 5017,
+    "logical_bytes": 1173776157,
+    "git_object_checks_completed": true,
+    "git_lfs_pointers_found": 0,
+    "gitlink_entries_found": 0,
+    "gitmodules_present": false,
+    "coverage": "This original GitHub snapshot only, not every final branch"
+  },
+  "original_assets": {
+    "paths": 1615,
+    "logical_bytes": 628008697,
+    "glb_paths": 264,
+    "unique_glb_blobs": 262,
+    "valid_glb_blobs": 262,
+    "wav_paths": 131,
+    "ogg_paths": 47,
+    "png_paths": 227,
+    "jpg_paths": 49,
+    "webp_paths": 30,
+    "blend_paths": 7,
+    "glbs_with_external_texture_bindings": 10
+  },
+  "actual_completed_voice_readback": {
+    "files": 42,
+    "bytes": 14155546,
+    "sha256_size_checks_all_passed": true,
+    "zip_crc_checks": 32,
+    "json_parses": 10,
+    "lock_git_blob": "f44617fb274e18b8b35f525e1f1c3681b0975933",
+    "lock_sha256": "0b0a9f3ad0007bdbdff649d4f99d24220d9e3719528413424eede7051b7b141f",
+    "lost_original_receipt": "voice_registry_readback_20261130.json",
+    "limitation": "Original individual-file readback receipt was only on the replaced workspace. This is the previously observed aggregate, not a new complete download."
+  },
+  "actual_completed_local_package_readback": [
+    {
+      "name": "IMPERATHEN_AETERNA_9e707d4e9f66_source.zip",
+      "bytes": 142815,
+      "sha256": "8a2d8b8ca4c59a1cadcb66ab9b32134814bc18e56a3831b359010f17c80e368f",
+      "zip_entries": 31,
+      "expanded_bytes": 653858,
+      "glbs": 0,
+      "crc_failed_member": null
+    },
+    {
+      "name": "_AETERNA_SOURCE.patch",
+      "bytes": 308547,
+      "sha256": "2e259a0ff7756f5877eaa11fafa71ee8a646a901e8dbc2493f02b4dc78d5ee82"
+    },
+    {
+      "name": "IMPERATHEN_Fabrica01_R4_20261130.zip",
+      "bytes": 99823086,
+      "sha256": "b228d47bc762d325d5af24abe404ac7052872f905f5b2a9e560948ec61c0c399",
+      "zip_entries": 88,
+      "glb_entries": 10,
+      "zip_crc_and_member_sha_checks_passed": true,
+      "selected_members": [
+        {
+          "role": "R4_main",
+          "bytes": 26173932,
+          "sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31"
+        },
+        {
+          "role": "R4_bellows",
+          "bytes": 4957848,
+          "sha256": "8504bcfe37d919e3370d5857de9d2de8a90c85a0e819eb84459db8b0da12aac5"
+        }
+      ]
+    }
+  ],
+  "runtime_fabrica_binding": {
+    "bytes": 24344064,
+    "sha256": "2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3",
+    "source_commit": "0a03eabc017ae9efad03f25adec10de4c4d9f0b0",
+    "limitation": "Observed runtime still used this earlier input. Receiving PR224 or the R4 archive does not prove R4 placement, runtime references or mobile acceptance."
+  },
+  "head_only_archive_observations": {
+    "archives": 7,
+    "status": 200,
+    "expected_size_match": true,
+    "full_fresh_hash_download": false,
+    "limitation": "Earlier HEAD metadata checks for the seven bindings in external_inputs_inventory.json. Full earlier SHA-256 lock values are not a new download verification."
+  },
+  "android_status": "No APK was produced by this audit. Build SDK/JDK/template and signer status are owned by the main integration task; old local tool inventory is not current."
+}
