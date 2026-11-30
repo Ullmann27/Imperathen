@@ -1,5 +1,8 @@
 # The original full fold7-city-apk workflow remains the authoritative gate set.
 # Migration commits can use [skip ci]; main is intentionally excluded.
+include:
+  - local: '.gitlab/ci/source-standard.yml'
+
 workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
