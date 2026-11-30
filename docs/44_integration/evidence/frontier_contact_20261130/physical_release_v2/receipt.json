@@ -1,0 +1,168 @@
+{
+  "scope": "Actual physical sole lift before horizontal release, original oriented Frontier0, unchanged gates",
+  "checks": 1075,
+  "failures": [
+    "frontier_legionary/0/march: no real skin-edge tearing",
+    "frontier_legionary/0/run: no real skin-edge tearing"
+  ],
+  "passed": false,
+  "product_accepted": false,
+  "sources": {
+    "assets/characters/frontier_legionary_0.glb": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+    "scenes/character_core/imperathen_character.tscn": "46b01797eabb6080def61f980c79813aa052e9f60f88ea05bef76ef4a97ac062",
+    "scripts/character_core/character_core.gd": "fcc8539d634a9697a8752ac415b533f1c3cb655557fc2452db2f1c25c9d47162",
+    "scripts/character_core/foot_alignment_modifier.gd": "b4a06a02f496cbaaeb5bf95012a936d22bcbea2b84dd23f59aab1c6df3460547",
+    "scripts/character_core/foot_placement.gd": "71da73e62c95abc30e82b3d95405bb85a1d2e0c1f76c7f68ca55ea82351b64ca",
+    "scripts/character_core/locomotion_graph.gd": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca",
+    "tests/core_contact_frontier_probe.gd": "dbe0c0f62b7b1ca424ea6dfbe7034fd7a54cfbb7eb57aca5b88a8a621b1698f0",
+    "tests/motion_skin_measurement.gd": "2358f8ce00d164be90bd6e363dbe84ac064f130baf9ca1248ce13d294477ac12"
+  },
+  "phase_metrics": [
+    {
+      "phase": "idle",
+      "skin_edge_violations": 0,
+      "pre_ik_skin_edge_violations": 0,
+      "max_geometric_support_slip_m": 0,
+      "max_locked_support_slip_m": 0,
+      "max_pre_ik_sole_receipt_error_m": 0,
+      "max_final_sole_receipt_error_m": 0,
+      "max_sole_penetration_m": 1.11758708953857e-8,
+      "max_linear_speed_m_s": 0.0399394577834755,
+      "max_angular_speed_deg_s": 12.3350535027573,
+      "max_locked_goal_error_m": 5.78320538124899e-8,
+      "geometric_support_frames": [
+        60,
+        60
+      ],
+      "locked_support_frames": [
+        60,
+        60
+      ],
+      "release_events": [
+        0,
+        0
+      ]
+    },
+    {
+      "phase": "march",
+      "skin_edge_violations": 2,
+      "pre_ik_skin_edge_violations": 0,
+      "max_geometric_support_slip_m": 0.000801456160843372,
+      "max_locked_support_slip_m": 0.0022586842533201,
+      "max_pre_ik_sole_receipt_error_m": 5.34579157829285e-7,
+      "max_final_sole_receipt_error_m": 5.36441802978516e-7,
+      "max_sole_penetration_m": 0.000645600259304047,
+      "max_linear_speed_m_s": 3.86297821998596,
+      "max_angular_speed_deg_s": 550.745627214064,
+      "max_locked_goal_error_m": 4.91738319396973e-7,
+      "geometric_support_frames": [
+        138,
+        152
+      ],
+      "locked_support_frames": [
+        143,
+        156
+      ],
+      "release_events": [
+        5,
+        4
+      ]
+    },
+    {
+      "phase": "run",
+      "skin_edge_violations": 1,
+      "pre_ik_skin_edge_violations": 0,
+      "max_geometric_support_slip_m": 0.000790468300692737,
+      "max_locked_support_slip_m": 0.0025029182434082,
+      "max_pre_ik_sole_receipt_error_m": 5.36441802978516e-7,
+      "max_final_sole_receipt_error_m": 5.43892383575439e-7,
+      "max_sole_penetration_m": 0.000594612210988998,
+      "max_linear_speed_m_s": 5.74730783700943,
+      "max_angular_speed_deg_s": 806.446394643456,
+      "max_locked_goal_error_m": 5.78656454308657e-7,
+      "geometric_support_frames": [
+        104,
+        95
+      ],
+      "locked_support_frames": [
+        112,
+        105
+      ],
+      "release_events": [
+        8,
+        9
+      ]
+    },
+    {
+      "phase": "sprint",
+      "skin_edge_violations": 0,
+      "pre_ik_skin_edge_violations": 0,
+      "max_geometric_support_slip_m": 0.000561134715098888,
+      "max_locked_support_slip_m": 0.0025177001953125,
+      "max_pre_ik_sole_receipt_error_m": 5.36441802978516e-7,
+      "max_final_sole_receipt_error_m": 5.36441802978516e-7,
+      "max_sole_penetration_m": 0.00046263262629509,
+      "max_linear_speed_m_s": 8.3339461684227,
+      "max_angular_speed_deg_s": 1173.99815209077,
+      "max_locked_goal_error_m": 2.68634494204889e-7,
+      "geometric_support_frames": [
+        99,
+        93
+      ],
+      "locked_support_frames": [
+        111,
+        109
+      ],
+      "release_events": [
+        12,
+        12
+      ]
+    },
+    {
+      "phase": "stop",
+      "skin_edge_violations": 0,
+      "pre_ik_skin_edge_violations": 0,
+      "max_geometric_support_slip_m": 0.000698368763551116,
+      "max_locked_support_slip_m": 0.00221633911132812,
+      "max_pre_ik_sole_receipt_error_m": 5.32716512680054e-7,
+      "max_final_sole_receipt_error_m": 5.28991222381592e-7,
+      "max_sole_penetration_m": 0.000458661466836929,
+      "max_linear_speed_m_s": 7.31426149606705,
+      "max_angular_speed_deg_s": 1022.76854311131,
+      "max_locked_goal_error_m": 2.38883785641519e-7,
+      "geometric_support_frames": [
+        106,
+        94
+      ],
+      "locked_support_frames": [
+        107,
+        95
+      ],
+      "release_events": [
+        1,
+        1
+      ]
+    }
+  ],
+  "native_exit_code": 1,
+  "files": [
+    {
+      "name": "physical_release_v2.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 86396,
+      "raw_sha256": "5453bebb2723b5cfd2f2112802bc82bcc3b0e0f4aa2803bf375166c4f416c578",
+      "bytes": 10795,
+      "sha256": "e4619ba1e434d211e4836ef25f2d4d56f810237a390f987c1e1c439d557bdd6a",
+      "git_blob_sha": "0631c75649202d64272e8cf0506a1eb80f7825be"
+    },
+    {
+      "name": "physical_release_v2.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 9797,
+      "raw_sha256": "11839bba180ec9ba538b9ed4d8387b414fc3e23b727af59db6a99fb3defae08b",
+      "bytes": 711,
+      "sha256": "9595cfaf2304bfd41dd3b9a2bb6b3848265207a8e6cf3aba7dd7f99ad66a6484",
+      "git_blob_sha": "790f34f56238e62637ca62436c126aa61d75721c"
+    }
+  ]
+}
