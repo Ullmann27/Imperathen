@@ -1,0 +1,28 @@
+# Supplemental native workplace check; full production and identity gates remain.
+fabrica-r4-native-probe:
+  extends: .canonical-source-manual
+  timeout: 60 minutes
+  resource_group: imperathen-fabrica-r4-native-probe
+  before_script:
+    - bash tools/ci/gitlab_bootstrap.sh minimal
+    - >-
+      apt-get install -y --no-install-recommends git-lfs
+      libx11-6 libxcursor1 libxinerama1 libxi6 libxrandr2 libxxf86vm1 libsm6
+      libxrender1 libasound2t64 libgl1-mesa-dri libvulkan1 libxkbcommon0 fontconfig
+  script:
+    - python3 -B tools/ci/fabrica_r4_probe.py
+  artifacts:
+    access: developer
+    when: always
+    expire_in: 30 days
+    name: 'imperathen-fabrica-r4-native-$CI_PIPELINE_ID-$CI_JOB_ID'
+    paths:
+      - artifacts/fabrica-r4-native/
+      - artifacts/gitlab/
+    exclude:
+      - artifacts/**/*.apk
+      - artifacts/**/*.glb
+      - artifacts/**/*.jks
+      - artifacts/**/*.keystore
+      - artifacts/**/*.p12
+      - artifacts/**/*.env
