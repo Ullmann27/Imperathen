@@ -291,7 +291,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/check_prototype.py --godot "$GODOT_BIN" --keep-going --jobs 1 --report artifacts/test-snapshot --only \
-            import domain combat_model village_childhood locomotion_regression action_world quarter_street_walk qa_city_routes qa_real_walk youth_mocap marcus_character campaign_bible world_workshop_entry fabrica_r4_runtime authored_workplace_bellows live_npc_voice mission_result_voice dialogue_lipsync vegetation_safe horse_rig party_city main_scene
+            import domain combat_model village_childhood locomotion_regression action_world quarter_street_walk qa_city_routes qa_real_walk youth_mocap marcus_character campaign_bible world_workshop_entry fabrica_r4_runtime authored_workplace_bellows live_npc_voice mission_result_voice dialogue_lipsync opening_director opening_well_camera camera_collision camera_shoulder_framing vegetation_safe horse_rig party_city main_scene
       - name: Regress repaired CharacterCore systems before test candidate export
         shell: bash
         run: |

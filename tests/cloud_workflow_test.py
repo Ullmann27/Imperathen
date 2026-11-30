@@ -159,7 +159,7 @@ class RecipeExecutionTest(unittest.TestCase):
         self.assertEqual(len(visual["steps"]), 16)
         self.assertIn("motion_quality", "\n".join(s.get("run", "") for s in build["steps"]))
         snapshot_spec, snapshot = CI.recipe(ROOT, "playable-snapshot", "build", execute=True)
-        self.assertEqual(snapshot_spec["sha256"], "5c1f1b9ad0c9595fa200fa2d6e8e882b517e250484a66fab0bc4033fea9d001c")
+        self.assertEqual(snapshot_spec["sha256"], "2627b0701db39b00bd753d65abc38695b5e9c3b4d53bdd8c8f6538a5575b6282")
         self.assertEqual(len(snapshot["steps"]), 30)
         self.assertEqual(snapshot["steps"][:22], build["steps"][:22])
         self.assertIn("--only import motion_measurement", snapshot["steps"][24]["run"])
@@ -169,13 +169,14 @@ class RecipeExecutionTest(unittest.TestCase):
             CI.recipe(ROOT, "playable-snapshot", "visual", execute=False)
 
     def test_changed_workflow_cannot_remove_a_gate(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            path = root / CI.RECIPES["release"]["path"]
-            path.parent.mkdir(parents=True)
-            path.write_text((ROOT / CI.RECIPES["release"]["path"]).read_text().replace("motion_quality", "omitted_quality"))
-            with self.assertRaisesRegex(ValueError, "Workflow bytes changed"):
-                CI.recipe(root, "release", "build", execute=True)
+        for recipe, gate in (("release", "motion_quality"), ("playable-snapshot", "opening_well_camera")):
+            with self.subTest(recipe=recipe), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                path = root / CI.RECIPES[recipe]["path"]
+                path.parent.mkdir(parents=True)
+                path.write_text((ROOT / CI.RECIPES[recipe]["path"]).read_text().replace(gate, "omitted_quality"))
+                with self.assertRaisesRegex(ValueError, "Workflow bytes changed"):
+                    CI.recipe(root, recipe, "build", execute=True)
 
     def test_environment_keeps_actual_ci_ids_and_exact_product_sha(self):
         _, job = CI.recipe(ROOT, "release", "build", execute=True)

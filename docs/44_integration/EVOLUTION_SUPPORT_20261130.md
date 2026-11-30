@@ -96,6 +96,29 @@ Perspektiven ersetzen keine tatsächliche Geräte- oder vollständige Spielabnah
 Eine unabhängige Unteragentenprüfung bestätigte außerdem den Schulterfehler und
 die korrigierte Projektion direkt mit Godot.
 
+### Verbindliche Ausführung vor dem nächsten QA-Export
+
+Die beiden neuen Regressionen sind im bestehenden `tools/check_prototype.py`
+registriert. Das tatsächlich vom Cloud-Adapter verwendete Rezept
+`.github/workflows/fold7-playable-snapshot.yml` hatte jedoch eine eingeschränkte
+`--only`-Auswahl. Deshalb sind dort zusätzlich alle vier betroffenen Gruppen
+verpflichtend: `opening_director`, `opening_well_camera`, `camera_collision`
+und `camera_shoulder_framing`. Die bisherigen 22 Gruppen bleiben erhalten;
+der funktionale Pflichtlauf umfasst jetzt 26 Gruppen.
+
+Die strenge Evidenzprüfung in `android_test_snapshot_evidence.py` verlangt
+dieselben zusätzlichen Gruppen und deren Erfolgsmarker. Fehlende Gruppen oder
+ein Log mit Erfolgsmarker und gleichzeitigem `SCRIPT ERROR` sperren den Export.
+Der bestehende Workflow-Hash wurde nach Prüfung dieser alleinigen
+Smoke-Erweiterung auf
+`2627b0701db39b00bd753d65abc38695b5e9c3b4d53bdd8c8f6538a5575b6282`
+aktualisiert. Alle übrigen Rezeptschritte und Prüfschwellen bleiben erhalten.
+
+Tatsächlich bestanden: 35 vorhandene Cloud-Workflow-Tests, 7 Snapshot-Evidenztests
+einschließlich der neuen negativen Fälle und 14 Build-Eingangstests. Diese
+Python-Fixtures prüfen den Bauvertrag; sie sind keine zusätzlichen nativen
+Spielkontrollen und keine APK-Abnahme.
+
 ## Gemeinsame Android-Bauvorbereitung
 
 Der unveränderte bestehende Bootstrap hat Godot 4.7.2, Temurin 17.0.21.1+2 und
@@ -118,6 +141,16 @@ Der bestehende getrennte QA-Modus erzeugt ausdrücklich eine ephemere
 Testsignatur und verspricht keine Updatekompatibilität zur bisherigen QA-App.
 Das ist eine dokumentierte Grenze, kein durch diesen Beitrag geänderter Vertrag.
 Eine reguläre Produktionssignatur wird nicht ersetzt.
+
+Die weiter eingegrenzte Verlaufssuche bestätigt für Abschnitt 22 des aktuellen
+Nutzerauftrags ausdrücklich GitLab-Kompilierung und GitLab-Paketregistrierung
+als bestehenden Produktionsweg. Die lokalen Werkzeuge dienen der Zwischen-QA.
+Das lokal fehlende SDK belegt keine Sperre des gesonderten GitLab-Runners.
+
+Die bislang extrahierten Anforderungen und ihre tatsächliche Abdeckung sind in
+[EVOLUTION_REQUIREMENTS_COVERAGE_SUPPORT_20261130.md](EVOLUTION_REQUIREMENTS_COVERAGE_SUPPORT_20261130.md)
+festgehalten. Dieses Arbeitsregister ersetzt den noch fehlenden vollständigen
+Originaltext nicht.
 
 ## Integration und offene Abnahme
 
