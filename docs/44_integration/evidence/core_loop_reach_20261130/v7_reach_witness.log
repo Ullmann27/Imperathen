@@ -1,0 +1,99 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:68)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:85)
+         [2] _ready (res://scripts/character_core/character_core.gd:53)
+         [3] measure (res://tests/motion_core_measurement.gd:41)
+         [4] _run (res://tests/diagnostics/motion_run_reach_probe.gd:28)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:69)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:85)
+         [2] _ready (res://scripts/character_core/character_core.gd:53)
+         [3] measure (res://tests/motion_core_measurement.gd:41)
+         [4] _run (res://tests/diagnostics/motion_run_reach_probe.gd:28)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:70)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:85)
+         [2] _ready (res://scripts/character_core/character_core.gd:53)
+         [3] measure (res://tests/motion_core_measurement.gd:41)
+         [4] _run (res://tests/diagnostics/motion_run_reach_probe.gd:28)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:71)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:85)
+         [2] _ready (res://scripts/character_core/character_core.gd:53)
+         [3] measure (res://tests/motion_core_measurement.gd:41)
+         [4] _run (res://tests/diagnostics/motion_run_reach_probe.gd:28)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:68)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:85)
+         [2] _ready (res://scripts/character_core/character_core.gd:53)
+         [3] measure (res://tests/motion_core_measurement.gd:41)
+         [4] _run (res://tests/diagnostics/motion_run_reach_probe.gd:28)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:69)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:85)
+         [2] _ready (res://scripts/character_core/character_core.gd:53)
+         [3] measure (res://tests/motion_core_measurement.gd:41)
+         [4] _run (res://tests/diagnostics/motion_run_reach_probe.gd:28)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:70)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:85)
+         [2] _ready (res://scripts/character_core/character_core.gd:53)
+         [3] measure (res://tests/motion_core_measurement.gd:41)
+         [4] _run (res://tests/diagnostics/motion_run_reach_probe.gd:28)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:71)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:85)
+         [2] _ready (res://scripts/character_core/character_core.gd:53)
+         [3] measure (res://tests/motion_core_measurement.gd:41)
+         [4] _run (res://tests/diagnostics/motion_run_reach_probe.gd:28)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:68)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:85)
+         [2] _ready (res://scripts/character_core/character_core.gd:53)
+         [3] measure (res://tests/motion_core_measurement.gd:41)
+         [4] _run (res://tests/diagnostics/motion_run_reach_probe.gd:28)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:69)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:85)
+         [2] _ready (res://scripts/character_core/character_core.gd:53)
+         [3] measure (res://tests/motion_core_measurement.gd:41)
+         [4] _run (res://tests/diagnostics/motion_run_reach_probe.gd:28)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:70)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:85)
+         [2] _ready (res://scripts/character_core/character_core.gd:53)
+         [3] measure (res://tests/motion_core_measurement.gd:41)
+         [4] _run (res://tests/diagnostics/motion_run_reach_probe.gd:28)
+WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.
+     at: add_blend_point (scene/animation/animation_blend_space_2d.cpp:74)
+     GDScript backtrace (most recent call first):
+         [0] configure (res://scripts/character_core/locomotion_graph.gd:71)
+         [1] _bind_rig (res://scripts/character_core/character_core.gd:85)
+         [2] _ready (res://scripts/character_core/character_core.gd:53)
+         [3] measure (res://tests/motion_core_measurement.gd:41)
+         [4] _run (res://tests/diagnostics/motion_run_reach_probe.gd:28)
+RUN_REACH_WITNESS_COMPLETE=true trace_frames=31 report_sha256=d8ac7acaa43327136e12dc363dc6a9674d86f047ec3bb150b451de97db9fbed2

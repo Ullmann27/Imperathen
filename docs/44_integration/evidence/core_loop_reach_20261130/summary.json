@@ -1,0 +1,123 @@
+{
+  "schema": "imperathen.native-loop-reach-witness/v1",
+  "status": "reproduced_product_failure",
+  "runtime_modified": false,
+  "producer_modified": false,
+  "quality_thresholds_modified": false,
+  "source_model": "assets/meshy/characters/unit_legacy_gladiator_0.glb",
+  "source_sha256": "85dc66b0f0162955d8d17e90f6c8722697e10bca1fa7495eaf27d5f09cb47123",
+  "engine": "Godot 4.7.2 stable official",
+  "native_exit_code": 0,
+  "meaning_of_exit": "Diagnostic recorder completed its unchanged nine-command sequence, not product acceptance",
+  "commands": 9,
+  "trace_run_frames_inclusive": [
+    55,
+    85
+  ],
+  "trace_frame_count": 31,
+  "runtime_sha256": {
+    "scripts/character_core/character_core.gd": "a9ac1cef528ba64b596761a0f9b618354a4b3271feb59dbc07d95ad367cca40d",
+    "scripts/character_core/foot_placement.gd": "501ccebfba9c48b151f71b2b9dd5424983093ebf78132b4e177a0883d744b433",
+    "scripts/character_core/locomotion_graph.gd": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca",
+    "scripts/character_core/foot_alignment_modifier.gd": "b4a06a02f496cbaaeb5bf95012a936d22bcbea2b84dd23f59aab1c6df3460547"
+  },
+  "exact_report": {
+    "file": "v7_reach_witness.json.gz",
+    "uncompressed_bytes": 1718421,
+    "uncompressed_sha256": "d8ac7acaa43327136e12dc363dc6a9674d86f047ec3bb150b451de97db9fbed2",
+    "gzip_bytes": 291450,
+    "gzip_sha256": "b61e980e0c42b71fb9bbb1b325c5307b11e7bb9921a6d4036a8674aaa722f8c2",
+    "git_blob": "0bfcc1dac994af4bb2a7ea1237542d0b95f21131"
+  },
+  "observed": {
+    "run_loop_seam_m": 0.0723115354776382,
+    "limit_m": 0.03,
+    "run_loop_seam_deg": 9.69866200819571,
+    "limit_deg": 12,
+    "loop_bone": "Shin_L",
+    "wrap_frames": [
+      72,
+      73
+    ],
+    "four_pose_frames": [
+      71,
+      72,
+      73,
+      74
+    ],
+    "hip_to_ankle_m": [
+      0.8137373537092045,
+      0.8137373838527354,
+      0.8137373106599738,
+      0.7856989923969868
+    ],
+    "chain_length_m": 0.8187373,
+    "knee_flexion_deg": [
+      12.670781265728039,
+      12.670621033892928,
+      12.670771833299511,
+      32.664572991509885
+    ],
+    "run_max_joint_linear_m_s": 6.2445804476738,
+    "run_max_joint_angular_deg_s": 887.122727893098,
+    "run_support_slip_m": 0.00000198962584363471,
+    "run_skin_edge_violations": 0
+  },
+  "target_witness": [
+    {
+      "frame": 70,
+      "locked": true,
+      "release_pending": true,
+      "recovery_requested": true,
+      "recovery_lift_m": 0.022037,
+      "authored_lift_m": 0.003197,
+      "pelvis_offset_m": -0.002199,
+      "clamp_distance_m": 0
+    },
+    {
+      "frame": 71,
+      "locked": false,
+      "release_pending": false,
+      "recovery_requested": true,
+      "recovery_lift_m": 0.038356,
+      "authored_lift_m": 0.014302,
+      "pelvis_offset_m": -0.001801,
+      "clamp_distance_m": 0.004938
+    },
+    {
+      "frame": 72,
+      "locked": false,
+      "release_pending": false,
+      "recovery_requested": false,
+      "recovery_lift_m": 0.028415,
+      "authored_lift_m": 0.028442,
+      "pelvis_offset_m": -0.001578,
+      "clamp_distance_m": 0.018524
+    },
+    {
+      "frame": 73,
+      "locked": false,
+      "release_pending": false,
+      "recovery_requested": false,
+      "recovery_lift_m": 0.02105,
+      "authored_lift_m": 0.046385,
+      "pelvis_offset_m": -0.001292,
+      "clamp_distance_m": 0.001913
+    },
+    {
+      "frame": 74,
+      "locked": false,
+      "release_pending": false,
+      "recovery_requested": false,
+      "recovery_lift_m": 0.015594,
+      "authored_lift_m": 0.063324,
+      "pelvis_offset_m": -0.001058,
+      "clamp_distance_m": 0
+    }
+  ],
+  "interpretation": "The native final-pose seam is reproduced exactly. The left ankle goal becomes unreachable while a decaying procedural recovery lift hands back to the rising authored swing. The current pelvis reach calculation only handles locked legs, although unlocked guided targets also have IK influence 1. Three frames saturate the same real chain reach, followed by a rapid knee bend when the hard clamp ends. This identifies a concrete runtime target/reach interaction; the witness alone does not prove a chosen repair.",
+  "candidate_proposed": "Include every valid fully driven leg target in the existing geometric vertical reach computation, retaining original reach reserve, pelvis cap and all product limits. Evaluate as a separate one-condition candidate before any further recovery change.",
+  "candidate_status": "Not applied by this witness; separate native comparison owned by foot agent",
+  "product_accepted": false,
+  "full_release_approved": false
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/usr/local/bin/godot",
+    "--headless",
+    "--path",
+    "/tmp/imperathen-frontier-work/fixture",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/diagnostics/motion_run_reach_probe.gd",
+    "--",
+    "--receipt=/tmp/imperathen-loop-review/v7_reach_witness.json"
+  ],
+  "timestamp_utc": "2026-11-30T11:15:15Z",
+  "original_runtime_edited": false
+}
