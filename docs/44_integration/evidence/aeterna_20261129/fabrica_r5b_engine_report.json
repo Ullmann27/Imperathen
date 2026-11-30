@@ -1,0 +1,408 @@
+{
+	"android_acceptance": "NOT_PERFORMED",
+	"asset": "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/fabrica01_r5b/valdora_fabrica_01.glb",
+	"asset_id": "valdora_fabrica_01",
+	"asset_sha256": "c7fe965308a3c0a5e478fa2be049918d055d5262067192e441e7348340c814c5",
+	"checks": 548,
+	"contract_sha256": "645386b5a42f62b7db9f649f1fc19a29303f325eca65717560e1a8ca99ea70ea",
+	"display_server": "headless",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"family": "building",
+	"gameplay_attachment": "ISOLATED_FIXTURE_ONLY",
+	"import": {
+		"bounds_position": [
+			-4.77871894836426,
+			-0.409999996423721,
+			-5.75749969482422
+		],
+		"bounds_size": [
+			9.55752372741699,
+			5.256422996521,
+			10.5824995040894
+		],
+		"collision_bodies": 80,
+		"effective_material_variants": 24,
+		"meshes": 80,
+		"source_materials": 24,
+		"surfaces": 111,
+		"triangles": 63302
+	},
+	"passed": true,
+	"rendering_method": "gl_compatibility",
+	"required_vertex_colors": [
+		{
+			"colored_surfaces": 2,
+			"maximum_rgb": 1.0,
+			"mesh": "fabrica01_working_floor",
+			"minimum_rgb": 0.796078443527222,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 1,
+			"maximum_rgb": 0.996078431606293,
+			"mesh": "fabrica01_front",
+			"minimum_rgb": 0.752941191196442,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 2,
+			"maximum_rgb": 0.850980401039124,
+			"mesh": "fabrica01_front_socle",
+			"minimum_rgb": 0.650980412960052,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 1,
+			"maximum_rgb": 0.996078431606293,
+			"mesh": "fabrica01_back",
+			"minimum_rgb": 0.678431391716003,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 2,
+			"maximum_rgb": 0.850980401039124,
+			"mesh": "fabrica01_back_socle",
+			"minimum_rgb": 0.639215707778931,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 1,
+			"maximum_rgb": 0.996078431606293,
+			"mesh": "fabrica01_left",
+			"minimum_rgb": 0.749019622802734,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 2,
+			"maximum_rgb": 0.850980401039124,
+			"mesh": "fabrica01_left_socle",
+			"minimum_rgb": 0.650980412960052,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 1,
+			"maximum_rgb": 0.996078431606293,
+			"mesh": "fabrica01_right",
+			"minimum_rgb": 0.752941191196442,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 2,
+			"maximum_rgb": 0.850980401039124,
+			"mesh": "fabrica01_right_socle",
+			"minimum_rgb": 0.650980412960052,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 6,
+			"maximum_rgb": 0.933333337306976,
+			"mesh": "fabrica01_hearth_and_hood",
+			"minimum_rgb": 0.556862771511078,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 1,
+			"maximum_rgb": 0.929411768913269,
+			"mesh": "fabrica01_workbench",
+			"minimum_rgb": 0.647058844566345,
+			"nonwhite": true
+		}
+	],
+	"routes": [
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						-0.00000138037830765825,
+						0.000876521633472294,
+						3.51638293266296
+					],
+					"goal": [
+						0.0,
+						0.0500000007450581,
+						3.54999995231628
+					],
+					"grounded_samples": 74,
+					"reached": true,
+					"remaining_planar_m": 0.0336170196533203,
+					"start": [
+						0.0,
+						0.000160813331604004,
+						5.15000009536743
+					]
+				},
+				{
+					"end": [
+						0.0000160235013026977,
+						0.000839527754578739,
+						-0.039032980799675
+					],
+					"goal": [
+						0.0,
+						0.0500000007450581,
+						0.0
+					],
+					"grounded_samples": 152,
+					"reached": true,
+					"remaining_planar_m": 0.0390329845249653,
+					"start": [
+						-0.00000138037830765825,
+						0.000876521633472294,
+						3.51638293266296
+					]
+				},
+				{
+					"end": [
+						0.0000120224904094357,
+						0.00136583030689508,
+						-3.5818989276886
+					],
+					"goal": [
+						0.0,
+						0.0500000007450581,
+						-3.54999995231628
+					],
+					"grounded_samples": 151,
+					"reached": true,
+					"remaining_planar_m": 0.0318989790976048,
+					"start": [
+						0.0000160235013026977,
+						0.000839527754578739,
+						-0.039032980799675
+					]
+				},
+				{
+					"end": [
+						-0.00000056492638123018,
+						0.000833880563732237,
+						-5.08738136291504
+					],
+					"goal": [
+						0.0,
+						0.0500000007450581,
+						-5.05000019073486
+					],
+					"grounded_samples": 67,
+					"reached": true,
+					"remaining_planar_m": 0.0373811721801758,
+					"start": [
+						0.0000120224904094357,
+						0.00136583030689508,
+						-3.5818989276886
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "front_to_rear"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						-1.13884425163269,
+						0.000883048283867538,
+						0.300006508827209
+					],
+					"goal": [
+						-1.10000002384186,
+						0.0500000007450581,
+						0.300000011920929
+					],
+					"grounded_samples": 54,
+					"reached": true,
+					"remaining_planar_m": 0.0388442277908325,
+					"start": [
+						0.0,
+						0.000160813331604004,
+						0.300000011920929
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "anvil_work_position"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						-1.33682513237,
+						0.00101848016493022,
+						-0.80001026391983
+					],
+					"goal": [
+						-1.29999995231628,
+						0.0500000007450581,
+						-0.800000011920929
+					],
+					"grounded_samples": 62,
+					"reached": true,
+					"remaining_planar_m": 0.0368251837790012,
+					"start": [
+						0.0,
+						-0.0000624954700469971,
+						-0.800000011920929
+					]
+				},
+				{
+					"end": [
+						-1.24669647216797,
+						0.000787154014687985,
+						-2.08449482917786
+					],
+					"goal": [
+						-1.25,
+						0.0500000007450581,
+						-2.04999995231628
+					],
+					"grounded_samples": 60,
+					"reached": true,
+					"remaining_planar_m": 0.0346527025103569,
+					"start": [
+						-1.33682513237,
+						0.00101848016493022,
+						-0.80001026391983
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "hearth_and_bellows"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						-2.08663535118103,
+						0.000810227764304727,
+						2.4499990940094
+					],
+					"goal": [
+						-2.04999995231628,
+						0.0500000007450581,
+						2.45000004768372
+					],
+					"grounded_samples": 93,
+					"reached": true,
+					"remaining_planar_m": 0.0366353988647461,
+					"start": [
+						0.0,
+						0.000160813331604004,
+						2.45000004768372
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "quench_trough"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						2.63849925994873,
+						0.00153438525740057,
+						0.200001329183578
+					],
+					"goal": [
+						2.59999990463257,
+						0.0500000007450581,
+						0.200000002980232
+					],
+					"grounded_samples": 116,
+					"reached": true,
+					"remaining_planar_m": 0.0384993553161621,
+					"start": [
+						0.0,
+						0.000160813331604004,
+						0.200000002980232
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "cold_workbench"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						1.58423590660095,
+						0.000868510862346739,
+						-2.65000247955322
+					],
+					"goal": [
+						1.54999995231628,
+						0.0500000007450581,
+						-2.65000009536743
+					],
+					"grounded_samples": 72,
+					"reached": true,
+					"remaining_planar_m": 0.034235954284668,
+					"start": [
+						0.0,
+						0.000830736011266708,
+						-2.65000009536743
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "stock_access"
+		}
+	],
+	"shader": {
+		"engine_render": "NOT_PERFORMED",
+		"gpu_compilation": "NOT_PERFORMED_HEADLESS_DUMMY",
+		"note": "Loading a Shader resource in headless mode does not prove Compatibility or Mobile GPU compilation.",
+		"resource_loaded": true
+	},
+	"vertex_color_import": {
+		"color_space": "linear_glTF_COLOR_0",
+		"colored_surfaces": 21,
+		"copied_materials": 2,
+		"errors": [],
+		"mutated": true,
+		"passed": true,
+		"repaired_surfaces": 5
+	},
+	"visual_acceptance": "NOT_PERFORMED",
+	"wall_control": {
+		"actual_speed": 0.0,
+		"displacement_m": 0.303764343261719,
+		"position": [
+			-1.94210958480835,
+			0.00122496590483934,
+			3.71819710731506
+		],
+		"start": [
+			-2.0,
+			0.150000005960464,
+			3.42000007629395
+		]
+	}
+}

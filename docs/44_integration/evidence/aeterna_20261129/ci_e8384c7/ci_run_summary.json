@@ -1,0 +1,63 @@
+{
+  "run_id": 46272996073,
+  "source_commit": "e8384c73bbe09852608955e43937baae44efbcff",
+  "status": "success",
+  "artifact_id": 15315421081,
+  "artifact_sha256": "2518e71321a03f0f452c0edfd1ae2862ac4dc02398e89a4df6d9b5d9e573cbf5",
+  "engine_cases": [
+    {
+      "family": "taberna",
+      "report": "engine_report",
+      "checks": 605,
+      "passed": true,
+      "asset_sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "adapter": null,
+      "shader_sha256": null
+    },
+    {
+      "family": "taberna",
+      "report": "render_report",
+      "checks": 158,
+      "passed": true,
+      "asset_sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "shader_sha256": "bde489cc6672df306e0fc4817aec482dd955fbb47ad1ec4a9f7e8871040e0f56"
+    },
+    {
+      "family": "fabrica",
+      "report": "engine_report",
+      "checks": 426,
+      "passed": true,
+      "asset_sha256": "d9ebed498987e6121a88fc0d87fd6be67e001bfdbb09ecd8263d5d321085f62d",
+      "adapter": null,
+      "shader_sha256": null
+    },
+    {
+      "family": "fabrica",
+      "report": "render_report",
+      "checks": 115,
+      "passed": true,
+      "asset_sha256": "d9ebed498987e6121a88fc0d87fd6be67e001bfdbb09ecd8263d5d321085f62d",
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "shader_sha256": "bde489cc6672df306e0fc4817aec482dd955fbb47ad1ec4a9f7e8871040e0f56"
+    },
+    {
+      "family": "baker",
+      "report": "engine_report",
+      "checks": 13,
+      "passed": true,
+      "asset_sha256": "d4fbadced3faf68ecac29a3bbd18aab4b68b114b8458c5b4c50870622c05d1ff",
+      "adapter": null,
+      "shader_sha256": null
+    },
+    {
+      "family": "baker",
+      "report": "render_report",
+      "checks": 13,
+      "passed": true,
+      "asset_sha256": "d4fbadced3faf68ecac29a3bbd18aab4b68b114b8458c5b4c50870622c05d1ff",
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "shader_sha256": "bde489cc6672df306e0fc4817aec482dd955fbb47ad1ec4a9f7e8871040e0f56"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "case": "dummy_renderer_rejected",
+      "exit_code": 1,
+      "passed": true,
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/building_gate/project",
+        "--script",
+        "res://scripts/tests/valdora_asset_render_test.gd",
+        "--",
+        "--asset",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/taberna_verified/valdora_taberna_01.glb",
+        "--output",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/guard_tests"
+      ],
+      "receipt": "render_report.json"
+    },
+    {
+      "case": "invalid_asset_id",
+      "exit_code": 2,
+      "passed": true,
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/building_gate/project",
+        "--script",
+        "res://scripts/tests/valdora_asset_pipeline_test.gd",
+        "--",
+        "--asset",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/taberna_verified/valdora_taberna_01.glb",
+        "--family",
+        "building",
+        "--contract",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/guard_tests/asset_id.json",
+        "--report",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/guard_tests/asset_id_result.json"
+      ]
+    },
+    {
+      "case": "invalid_route_id",
+      "exit_code": 2,
+      "passed": true,
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/building_gate/project",
+        "--script",
+        "res://scripts/tests/valdora_asset_pipeline_test.gd",
+        "--",
+        "--asset",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/taberna_verified/valdora_taberna_01.glb",
+        "--family",
+        "building",
+        "--contract",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/guard_tests/route_id.json",
+        "--report",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/guard_tests/route_id_result.json"
+      ]
+    },
+    {
+      "case": "invalid_wall_limit",
+      "exit_code": 2,
+      "passed": true,
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/building_gate/project",
+        "--script",
+        "res://scripts/tests/valdora_asset_pipeline_test.gd",
+        "--",
+        "--asset",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/taberna_verified/valdora_taberna_01.glb",
+        "--family",
+        "building",
+        "--contract",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/guard_tests/wall_limit.json",
+        "--report",
+        "/tmp/imperathen-aeterna-20261129/engine_qa/guard_tests/wall_limit_result.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+	"android": "NOT_PERFORMED",
+	"checks": 14,
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [
+		"Serialized post-import material preserves linear COLOR_0: ColoredSingle",
+		"Serialized post-import material preserves linear COLOR_0: ColoredSecond",
+		"Editor actually invoked production EditorScenePostImport",
+		"Serialized production policy receipt reports valid transaction",
+		"Runtime import policy agrees with editor-imported result"
+	],
+	"fixture_sha256": "5c3239555bb1edf2c412722e98b8d73e44f684d4cc69f906b6583a4b5780d736",
+	"gpu_render": "NOT_PERFORMED",
+	"imported_surfaces": [
+		{
+			"has_color": true,
+			"is_srgb": false,
+			"mesh": "ColoredSingle",
+			"use_as_albedo": false
+		},
+		{
+			"has_color": false,
+			"is_srgb": false,
+			"mesh": "PlainSingle",
+			"use_as_albedo": false
+		},
+		{
+			"has_color": true,
+			"is_srgb": false,
+			"mesh": "ColoredSecond",
+			"use_as_albedo": false
+		}
+	],
+	"mode": "imported",
+	"passed": false,
+	"post_import_receipt": {}
+}

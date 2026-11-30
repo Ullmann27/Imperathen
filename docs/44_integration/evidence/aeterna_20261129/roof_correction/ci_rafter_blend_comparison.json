@@ -1,0 +1,223 @@
+{
+  "blender_version": "4.3.2",
+  "blend_sha256": "5946c0283028744fdf7a5b920c251bc4ecb2b5f616ae933656eb986da845c846",
+  "source_unchanged": true,
+  "object": "fabrica01_roof_rafters",
+  "modifier_types": [],
+  "glTF_node_chain": [
+    "fabrica01_roof_rafters"
+  ],
+  "glTF_world_matrix_column_major": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "blender_world_matrix_rows": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "original": {
+    "mesh_scope": "original_saved_mesh",
+    "vertices": 2273,
+    "polygons": 1188,
+    "loop_triangles": 1188,
+    "matches": [
+      {
+        "glb_triangle_index": 0,
+        "matching_blender_triangles": [
+          {
+            "blender_triangle_index": 0,
+            "polygon_index": 0,
+            "source_vertex_indices": [
+              0,
+              2,
+              3
+            ],
+            "world_positions_gltf_axes": [
+              [
+                0.0010371208190917969,
+                4.313000679016113,
+                4.304999828338623
+              ],
+              [
+                -4.721036911010742,
+                3.046999216079712,
+                4.304999828338623
+              ],
+              [
+                -4.690168380737305,
+                2.9414191246032715,
+                4.304999828338623
+              ]
+            ],
+            "maximum_position_error_m": 0.0,
+            "same_winding_as_glb": true,
+            "permutation_to_glb": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "glb_triangle_index": 10,
+        "matching_blender_triangles": [
+          {
+            "blender_triangle_index": 10,
+            "polygon_index": 10,
+            "source_vertex_indices": [
+              39,
+              37,
+              36
+            ],
+            "world_positions_gltf_axes": [
+              [
+                -4.690168380737305,
+                2.9414191246032715,
+                4.304999828338623
+              ],
+              [
+                -4.735434055328369,
+                3.042789936065674,
+                4.289999961853027
+              ],
+              [
+                -4.721036911010742,
+                3.046999216079712,
+                4.304999828338623
+              ]
+            ],
+            "maximum_position_error_m": 0.0,
+            "same_winding_as_glb": true,
+            "permutation_to_glb": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "evaluated": {
+    "mesh_scope": "evaluated_saved_mesh",
+    "vertices": 2273,
+    "polygons": 1188,
+    "loop_triangles": 1188,
+    "matches": [
+      {
+        "glb_triangle_index": 0,
+        "matching_blender_triangles": [
+          {
+            "blender_triangle_index": 0,
+            "polygon_index": 0,
+            "source_vertex_indices": [
+              0,
+              2,
+              3
+            ],
+            "world_positions_gltf_axes": [
+              [
+                0.0010371208190917969,
+                4.313000679016113,
+                4.304999828338623
+              ],
+              [
+                -4.721036911010742,
+                3.046999216079712,
+                4.304999828338623
+              ],
+              [
+                -4.690168380737305,
+                2.9414191246032715,
+                4.304999828338623
+              ]
+            ],
+            "maximum_position_error_m": 0.0,
+            "same_winding_as_glb": true,
+            "permutation_to_glb": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "glb_triangle_index": 10,
+        "matching_blender_triangles": [
+          {
+            "blender_triangle_index": 10,
+            "polygon_index": 10,
+            "source_vertex_indices": [
+              39,
+              37,
+              36
+            ],
+            "world_positions_gltf_axes": [
+              [
+                -4.690168380737305,
+                2.9414191246032715,
+                4.304999828338623
+              ],
+              [
+                -4.735434055328369,
+                3.042789936065674,
+                4.289999961853027
+              ],
+              [
+                -4.721036911010742,
+                3.046999216079712,
+                4.304999828338623
+              ]
+            ],
+            "maximum_position_error_m": 0.0,
+            "same_winding_as_glb": true,
+            "permutation_to_glb": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scope": "Read-only saved CI Blend versus GLB winding; no source edits or saved .blend changes"
+}

@@ -1,0 +1,51 @@
+{
+  "reviewer": "Lead Integrator",
+  "method": "Direct visual inspection of the actual PNG files; not an AI-generated illustration.",
+  "source_commit": "e1c08d2a16bcf77ae231193a09488c766e02d26d",
+  "ci_run": 46282150368,
+  "fabrica_glb_sha256": "2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3",
+  "viewed_images": [
+    {
+      "file": "fabrica-gate/compatibility_dry.png",
+      "sha256": "50d4acc8bc0244edb4898e440cae15b89b4f5334e5b2af2db2c59749e1dbd5ff"
+    },
+    {
+      "file": "fabrica-gate/compatibility_interior_roof.png",
+      "sha256": "b915be17b0473dd758b0fd67652005c4c0a31d3337ab499be02a6b802cb52cdf"
+    },
+    {
+      "file": "taberna-gate/compatibility_dry.png",
+      "sha256": "4db19255cc053237e36c4ed7bb519d77c7ddcf10693cedf45387efb7c40ab2fb"
+    },
+    {
+      "file": "fabrica/fabrica01_three_quarter.png",
+      "sha256": "19318781f38b07a24ab46c9caedbbe0bd3fd1c7a7ccadfd92179f992b26071be"
+    },
+    {
+      "file": "fabrica/fabrica01_cutaway.png",
+      "sha256": "2161f6108293f9390c1374ec176d51cb31c4c478539e5be06c6955ce64ff7ee3"
+    },
+    {
+      "file": "fabrica/fabrica01_hot_work_detail.png",
+      "sha256": "d609edec4c7f00502447a37c7bf2ac7f098d8fe9a81d230da9f863e59f07ba26"
+    },
+    {
+      "file": "fabrica/fabrica01_workbench_detail.png",
+      "sha256": "baaefc70408bfd101c36b79be0c3dcf19720f1aa56e1186b603484f39fc89ab4"
+    }
+  ],
+  "specific_fix_review": {
+    "exterior_roof": "Previously missing broad roof surfaces are present in the inspected engine view.",
+    "interior_roof": "Continuous wooden underside and beams are visible in the actual engine image.",
+    "highlight_detail": "Warm roof detail is preserved. Actual report has zero clipped-channel and near-white pixels in both building exterior frames and Fabrica interior.",
+    "result": "PASS_FOR_THE_IDENTIFIED_ROOF_AND_CLIPPING_DEFECTS"
+  },
+  "remaining_visual_findings": [
+    "Strong repetitive wood grain on the roof underside requires material refinement.",
+    "Floor and roof repetition remains visible.",
+    "Some edge and material details remain schematic; full historical and AAA art approval is not granted."
+  ],
+  "visual_quality_gate_19": "OPEN_NOT_AAA_ACCEPTED",
+  "android_acceptance": "NOT_PERFORMED",
+  "overall_asset_release": false
+}

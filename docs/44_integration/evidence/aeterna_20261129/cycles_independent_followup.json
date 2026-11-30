@@ -1,0 +1,67 @@
+{
+  "unrasterized_face": {
+    "accepted": false,
+    "error_type": "ValueError",
+    "error": "Bake UV texel coverage rejected: low triangles have no interior pixel centre; increase the bake size or repack the atlas: {\"resolution\": 128, \"triangles\": 4, \"minimum_interior_texel_centres_per_triangle\": 1, \"unrepresented_triangles\": [2, 3], \"ok\": false}"
+  },
+  "transmissive_material": {
+    "accepted": false,
+    "error_type": "ValueError",
+    "error": "PatinatedBronze: unsupported Principled input 'Transmission Weight'; this baker preserves base color, normal and metal/rough PBR only"
+  },
+  "object_material": {
+    "accepted": true,
+    "projection": {
+      "target_texels": 13456,
+      "missed_texels": 0
+    },
+    "uv": {
+      "contract": "unique_uv_atlas_0_1",
+      "triangles": 2,
+      "total_area": 0.8099999772012235,
+      "nonfinite_triangles": [],
+      "outside_triangles": [],
+      "degenerate_triangles": [],
+      "overlap_pair_count": 0,
+      "overlap_pairs": [],
+      "overlap_diagnostics_truncated": false,
+      "ok": true,
+      "uv_layer": "BakeUV",
+      "texel_coverage": {
+        "resolution": 128,
+        "triangles": 2,
+        "minimum_interior_texel_centres_per_triangle": 1,
+        "unrepresented_triangles": [],
+        "ok": true
+      }
+    },
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "baker_review_01_BakedPBR",
+        "normalTexture": {
+          "index": 0
+        },
+        "occlusionTexture": {
+          "index": 1
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 2
+          },
+          "metallicRoughnessTexture": {
+            "index": 1
+          }
+        }
+      }
+    ],
+    "nodes": [
+      "SOCKET_RIGHT_HAND",
+      "Low"
+    ],
+    "objects": [
+      "Low",
+      "SOCKET_RIGHT_HAND"
+    ]
+  }
+}

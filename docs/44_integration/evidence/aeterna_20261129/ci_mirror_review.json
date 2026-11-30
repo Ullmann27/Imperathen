@@ -1,0 +1,50 @@
+{
+  "workflow_sha256": "f30718eba76c2864a6daa0f2ba09268172a9f146a945f3761443e29619052cd0",
+  "yaml": "PASS",
+  "shell_checks": [
+    {
+      "step": "Install software OpenGL and Python image dependencies",
+      "bash_syntax": "PASS",
+      "python_heredocs_compiled": 0
+    },
+    {
+      "step": "Install official Godot and Blender after checksum verification",
+      "bash_syntax": "PASS",
+      "python_heredocs_compiled": 1
+    },
+    {
+      "step": "Verify and provision Blender's own Python image dependencies",
+      "bash_syntax": "PASS",
+      "python_heredocs_compiled": 1
+    },
+    {
+      "step": "Test material channels, UV overlap, archive recovery and safe output",
+      "bash_syntax": "PASS",
+      "python_heredocs_compiled": 0
+    },
+    {
+      "step": "Test actual Blender cleanup and Cycles high-to-low baking",
+      "bash_syntax": "PASS",
+      "python_heredocs_compiled": 0
+    },
+    {
+      "step": "Reproduce the complete furnished Taberna with neutral review images",
+      "bash_syntax": "PASS",
+      "python_heredocs_compiled": 0
+    },
+    {
+      "step": "Import actual assets, walk real routes and render the candidate shader",
+      "bash_syntax": "PASS",
+      "python_heredocs_compiled": 0
+    },
+    {
+      "step": "Build and verify the complete Fabrica smithy family",
+      "bash_syntax": "PASS",
+      "python_heredocs_compiled": 0
+    }
+  ],
+  "expected_blender_pin": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+  "actual_blender_pin": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+  "network_downloads_executed": false,
+  "runtime_workflow": "NOT_EXECUTED_BY_THIS_REVIEW"
+}

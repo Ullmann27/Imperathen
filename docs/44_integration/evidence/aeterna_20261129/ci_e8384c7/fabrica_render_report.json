@@ -1,0 +1,51 @@
+{
+	"adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+	"android_acceptance": "NOT_PERFORMED",
+	"asset": "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/fabrica/valdora_fabrica_01.glb",
+	"asset_sha256": "d9ebed498987e6121a88fc0d87fd6be67e001bfdbb09ecd8263d5d321085f62d",
+	"checks": 115,
+	"display_server": "X11",
+	"dry_image_metrics": {
+		"height": 720,
+		"luminance_variance": 0.0271336513940776,
+		"mean_luminance": 0.474824652705324,
+		"samples": 43200,
+		"width": 960
+	},
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"engine_render": "PASS",
+	"failures": [],
+	"images": [
+		{
+			"path": "compatibility_dry.png",
+			"sha256": "6ff6006fc8973985c38812ca1cddaa1cce1f1fab06ec1490012ca4a9d7056997"
+		},
+		{
+			"path": "compatibility_wet_dirt.png",
+			"sha256": "131dbcf8ee5793107d59c8595f728a109370b7d8e81587cda72947ee686bf7c9"
+		}
+	],
+	"mean_absolute_pixel_difference": 0.0100233599612685,
+	"passed": true,
+	"rendering_method": "gl_compatibility",
+	"shader_sha256": "bde489cc6672df306e0fc4817aec482dd955fbb47ad1ec4a9f7e8871040e0f56",
+	"surfaces_assigned_candidate": 103,
+	"visual_quality_acceptance": "NOT_PERFORMED",
+	"wet_image_metrics": {
+		"height": 720,
+		"luminance_variance": 0.0235194363828646,
+		"mean_luminance": 0.464091524673342,
+		"samples": 43200,
+		"width": 960
+	}
+}

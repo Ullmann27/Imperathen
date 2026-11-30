@@ -1,0 +1,44 @@
+{
+  "props": {
+    "project_url": "https://higgsfield.ai/3d-jutsu/1ad53efa-cbd7-424c-88b0-12e62165db35",
+    "revision": 7,
+    "operation": "query",
+    "status": "succeeded",
+    "blender": "5.2.0 LTS",
+    "mesh_count": 16,
+    "base_triangles": 15124,
+    "material_datablocks": 108,
+    "image_count": 60,
+    "armatures": 0,
+    "actions": 0,
+    "source_mutated": false
+  },
+  "taberna": {
+    "project_url": "https://higgsfield.ai/3d-jutsu/caa4fa14-3e9d-450a-a197-c2e975a8ec5a",
+    "revision": 2,
+    "operation": "query",
+    "status": "succeeded",
+    "blender": "5.2.0 LTS",
+    "mesh_count": 116,
+    "base_triangles": 75818,
+    "material_datablocks": 18,
+    "image_count": 54,
+    "armatures": 0,
+    "actions": 0,
+    "source_mutated": false
+  },
+  "brutus": {
+    "project_url": "https://higgsfield.ai/3d-jutsu/a48e7eef-03ae-4eaa-b096-1c57b56ebce8",
+    "revision": 1,
+    "operation": "query",
+    "status": "succeeded",
+    "blender": "5.2.0 LTS",
+    "mesh_count": 72,
+    "base_triangles": 81430,
+    "material_datablocks": 14,
+    "image_count": 0,
+    "armatures": 0,
+    "actions": 0,
+    "source_mutated": false
+  }
+}

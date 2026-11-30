@@ -1,0 +1,26 @@
+{
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "/mnt/data/imperathen_workspace/aeterna_20261129/artifacts/engine_qa/exposure_fix_validation/project",
+    "--check-only",
+    "--script",
+    "res://scripts/tests/valdora_asset_render_test.gd"
+  ],
+  "exit_code": 0,
+  "actual_godot_parser_passed": true,
+  "sources_sha256": {
+    "scripts/tests/valdora_asset_render_test.gd": "76640deca25fbbc9cc06db025763169a78ffa602ac545a2a9af2ca42494dc74d",
+    "scripts/tests/asset_review_checks.gd": "975023137a4de7019f243aacb7d81bcc4c0df843a90648e2570e4d0545fc4052",
+    "scripts/tests/asset_render_materials.gd": "5db58484f34e00d65f5e592296dd52cfa40d5d5abf302a1b79a2f36a9f703fba",
+    "scripts/visuals/gltf_vertex_colors.gd": "24d4741c60b59937717d03240c88ea60de398f9f791b04a7b03b98a16e8131ea",
+    "shaders/valdora_prop_mobile.gdshader": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346"
+  },
+  "gpu_render": "NOT_PERFORMED",
+  "ci_and_visual_review": "REQUIRED",
+  "source_changes": [
+    "prototype/scripts/tests/valdora_asset_render_test.gd",
+    "tools/art/valdora_taberna01/README.md"
+  ]
+}
