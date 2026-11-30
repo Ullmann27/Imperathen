@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "scope": "authored_workplace_runtime_acceptance_and_targeted_regressions",
+  "created_utc": "2026-11-30T04:28:21.783110+00:00",
+  "tested_base_head": "e651910b48ad314c94a16dfe3539c4ecd1b214ed",
+  "tested_working_tree_patch": true,
+  "overall_release_approved": false,
+  "apk_tested_by_this_task": false,
+  "new_required_sources": [
+    "prototype/scripts/world/village/authored_workplace_catalog.gd",
+    "prototype/scripts/world/village/authored_workplaces.gd",
+    "prototype/tests/authored_workplaces_test.gd",
+    "tools/world/build_authored_workplaces.gd"
+  ],
+  "existing_baker_extended": "tools/world/bake_valdora_route_grid.gd",
+  "source_files": {
+    "prototype/scripts/world/village/authored_workplace_catalog.gd": "7c421ea2d11e27286bdbbd3bb74e173dab8664f913f9938b47c934b24ac00100",
+    "prototype/scripts/world/village/authored_workplaces.gd": "0ac3226767df7900f43a7bb33e2eb141b693c9aa18fb91f56387d6159c41fea2",
+    "prototype/tests/authored_workplaces_test.gd": "931cb7fd3cbfc6b2c1b19fa45e960eae5f4196664a4369efd305acfba3824f2f",
+    "tools/world/build_authored_workplaces.gd": "5a5c562eebca56b95da7677f78cc3146153e30a5009943bf9c5fbc360ca94535",
+    "tools/world/bake_valdora_route_grid.gd": "315f25992f774f6d5f40e40fa41ec94720868f55723ca2bc61432a7ada05ae49",
+    "prototype/scripts/world/regional_village.gd": "7d743e39c92a1cb25a79b739acf7cd3ded70f95e3524987c52d6e61df151738d",
+    "prototype/scripts/world/village/village_layout.gd": "dc8c960fda2ea951fcb87a02c0b76a651b7a584d51be60f89b3e6b42ab7c05fc",
+    "prototype/scripts/world/village/village_population.gd": "6e48e4dff82d1c45032adf8b16827a3449062e357edc5a2cb0891ef6dcc3ba9a",
+    "prototype/scripts/world/village/mission_route.gd": "aa0e66b9ee29c5ea624da463cfe8433d09c862ed5dd6197b16a8311498907d9a",
+    "prototype/scripts/world/game_world.gd": "54e175767d20a1063f8cd28953a37c3e5de483f81668e32ff67c610707f4808d",
+    "tools/check_prototype.py": "e11d2621f22628689304849886ae2e5eaed3db2954769e8ba6ce37369d5e6193",
+    "prototype/export_presets.cfg": "c47feec3aa60db815b2705eeb597e2267019d6103f2d4da5f1733d66a3526eb7"
+  },
+  "asset_files": {
+    "prototype/assets/architecture/workplaces/valdora_taberna_01.glb": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+    "prototype/assets/architecture/workplaces/valdora_taberna_01.tscn": "d29e7281695af686d36208dec15756455d17e3085786df65aef2756d437a2cd8",
+    "prototype/assets/architecture/workplaces/valdora_taberna_01_collision.tres": "c850b95ed6dc305f1d5d53ab7b6162cca5e90bb44e57a2de380fedbff9840f10",
+    "prototype/assets/architecture/workplaces/valdora_fabrica_01.glb": "2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3",
+    "prototype/assets/architecture/workplaces/valdora_fabrica_01.tscn": "e5f25edbbce027725577f47aa0c53aa09e7e3a9852cb29701923b107f52841e8",
+    "prototype/assets/architecture/workplaces/valdora_fabrica_01_collision.tres": "41425d792b8fa043349a3e1765bba9376c6a577df0479ebced41e4b84b0d284b",
+    "prototype/assets/architecture/workplaces/build_manifest.json": "9c0c99f8a28366a414a571c2e48dbcda7563eae4a151b96a6ab9944660353bad",
+    "prototype/assets/world/waystation/valdora_walk_grid.json": "a65e7dd3975e5d8d07f18bf1df3b34da3f09718bac1478eb536ebf75c596fef6"
+  },
+  "runtime": {
+    "passed": true,
+    "checks": 2477,
+    "failures": 0,
+    "rooms_reached": 11,
+    "original_youth_required": true,
+    "walked_metres": 78.83,
+    "max_player_speed_m_s": 1.467,
+    "seconds": 164.73522266300006,
+    "peak_rss_kib": 829312,
+    "log": "workplace-runtime-03.log",
+    "process_receipt": "workplace-runtime-03-process.json"
+  },
+  "regressions": [
+    {
+      "name": "village_collision",
+      "checks": 191,
+      "failures": 0,
+      "log": "workplace-village-collision.log"
+    },
+    {
+      "name": "npc_behavior_world",
+      "checks": 63,
+      "failures": 0,
+      "log": "workplace-npc-behavior.log"
+    }
+  ],
+  "structural_checks": {
+    "original_bake": "workplace-bake-kitchen-verified.json",
+    "static_graphs": "workplace-static-graphs-current.json",
+    "android_payload_tests": {
+      "count": 18,
+      "passed": true,
+      "log": "workplace-payload-unit.log"
+    }
+  },
+  "navigation": {
+    "detail_cell_m": 0.125,
+    "detail_samples": 20148,
+    "detail_bake_seconds": 1.40128,
+    "global_samples": 46689,
+    "global_blocked": 5520,
+    "json_bytes": 70241,
+    "prepare_static_memory_delta_bytes": 5788728,
+    "prepare_microseconds": 2593
+  },
+  "failure_history_preserved": [
+    "workplace-runtime-01.log",
+    "workplace-failures-probe.log",
+    "workplace-runtime-02.log",
+    "workplace-runtime-02-process.json"
+  ],
+  "remaining_release_gates": [
+    "full_common_revision_regression",
+    "source_bound_motion_and_visual_review",
+    "voice_gates",
+    "Android_export_payload_and_signature",
+    "device_acceptance"
+  ]
+}

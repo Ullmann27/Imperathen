@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "prototype",
+    "--script",
+    "res://tests/authored_workplaces_test.gd"
+  ],
+  "base_head": "e651910b48ad314c94a16dfe3539c4ecd1b214ed",
+  "exit_code": -9,
+  "seconds": 8.228656225000123,
+  "peak_rss_kib": 828108,
+  "log": "/home/agent/imperathen_checks_20261130/workplace-runtime-02.log"
+}

@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "prototype",
+    "--script",
+    "res://tests/authored_workplaces_test.gd"
+  ],
+  "base_head": "e651910b48ad314c94a16dfe3539c4ecd1b214ed",
+  "started_utc": "2026-11-30T04:23:04.018479+00:00",
+  "sources": {
+    "prototype/scripts/world/game_world.gd": "54e175767d20a1063f8cd28953a37c3e5de483f81668e32ff67c610707f4808d",
+    "prototype/scripts/world/village/authored_workplace_catalog.gd": "7c421ea2d11e27286bdbbd3bb74e173dab8664f913f9938b47c934b24ac00100",
+    "prototype/scripts/world/village/authored_workplaces.gd": "0ac3226767df7900f43a7bb33e2eb141b693c9aa18fb91f56387d6159c41fea2",
+    "prototype/scripts/world/village/village_population.gd": "6e48e4dff82d1c45032adf8b16827a3449062e357edc5a2cb0891ef6dcc3ba9a",
+    "prototype/scripts/world/village/mission_route.gd": "aa0e66b9ee29c5ea624da463cfe8433d09c862ed5dd6197b16a8311498907d9a",
+    "prototype/tests/authored_workplaces_test.gd": "931cb7fd3cbfc6b2c1b19fa45e960eae5f4196664a4369efd305acfba3824f2f",
+    "prototype/assets/architecture/workplaces/build_manifest.json": "9c0c99f8a28366a414a571c2e48dbcda7563eae4a151b96a6ab9944660353bad",
+    "prototype/assets/world/waystation/valdora_walk_grid.json": "a65e7dd3975e5d8d07f18bf1df3b34da3f09718bac1478eb536ebf75c596fef6"
+  },
+  "meminfo_before": "MemTotal:       10206472 kB\nMemFree:         2336332 kB\nMemAvailable:    2325744 kB\nBuffers:           34696 kB\nCached:          6833060 kB",
+  "log": "/home/agent/imperathen_checks_20261130/workplace-runtime-03.log",
+  "exit_code": 0,
+  "seconds": 164.73522266300006,
+  "peak_rss_kib": 829312
+}

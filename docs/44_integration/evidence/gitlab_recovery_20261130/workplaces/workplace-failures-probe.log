@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+IMPERATHEN_VEGETATION_RENDER_PATH animated_world_space trees=2337 card_chunks=785
+ROUTE_FIRE_SITES 31 ValdoraRouteFires
+AUTHORED_GROUND_DIAGNOSTIC valdora_fabrica_01 room 0 route target=(-41.5, 0.0, -23.875) actual=(-41.52635, 0.900729, -23.84777) on_floor=true velocity=(0.0, 0.0, 0.0) support=inf ray={ "position": (-41.52635, -0.000336, -23.84777), "normal": (0.00051, 0.707102, -0.707111), "face_index": 1815, "collider_id": 318163131069, "collider": BuildingCollision:<StaticBody3D#318163131069>, "shape": 0, "rid": RID(24885040513562) }
+AUTHORED_WORKPLACES_FAIL valdora_fabrica_01 room 0 route: actual floor supports the body
+AUTHORED_WORKPLACE_ROOM valdora_fabrica_01 index=0 reached=true
+AUTHORED_GROUND_DIAGNOSTIC valdora_fabrica_01 room 1 route target=(-42.5, 0.0, -22.875) actual=(-42.50146, 0.901227, -22.83892) on_floor=true velocity=(0.0, 0.0, 0.0) support=inf ray={ "position": (-42.50146, -0.002591, -22.83892), "normal": (-0.00018, 0.707102, 0.707111), "face_index": 1706, "collider_id": 318163131069, "collider": BuildingCollision:<StaticBody3D#318163131069>, "shape": 0, "rid": RID(24885040513562) }
+AUTHORED_WORKPLACES_FAIL valdora_fabrica_01 room 1 route: actual floor supports the body
+AUTHORED_WORKPLACE_ROOM valdora_fabrica_01 index=1 reached=true
+AUTHORED_RESIDENT_ROUTE octavia end=(-41.36888, 0.0, -0.6) original=(-46.15, 0.05, -5.7) crossed_bridge=false progress={ "position": [-41.3688812255859, 0.00000000953674, -0.59999990463257], "route_distance": 9.88136529922485, "route_direction": 1 }
+AUTHORED_WORKPLACES_FAIL Existing resident exits the workplace and physically crosses the raised west bridge: octavia
+AUTHORED_RESIDENT_ROUTE nerva end=(-16.0878, 0.0, 4.0) original=(-44.1, 0.0, -25.7) crossed_bridge=true progress={ "position": [-16.0878009796143, 0.00000000953674, 4.0], "route_distance": 57.7121982574463, "route_direction": 1 }
+DIAGNOSTIC_FAILURES ["valdora_fabrica_01 room 0 route: actual floor supports the body", "valdora_fabrica_01 room 1 route: actual floor supports the body", "Existing resident exits the workplace and physically crosses the raised west bridge: octavia"]
