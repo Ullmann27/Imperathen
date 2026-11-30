@@ -499,7 +499,8 @@ class ReleaseContractTest(unittest.TestCase):
             self.assertEqual(job["script"], ["python3 -B tools/ci/canonical_source.py release-" + kind])
             self.assertEqual(job["timeout"], timeout)
             self.assertEqual(job["resource_group"], "imperathen-canonical-source-release")
-            self.assertEqual(job["artifacts"]["paths"], ["artifacts/canonical-source-release-" + kind + "/"])
+            self.assertEqual(job["artifacts"]["paths"],
+                             ["artifacts/gitlab/", "artifacts/canonical-source-release-" + kind + "/"])
             self.assertFalse(any(key in job for key in ("variables", "trigger", "environment", "allow_failure", "needs")))
         for suffix in ("jks", "keystore", "p12", "env"):
             self.assertIn("artifacts/**/*." + suffix, template["artifacts"]["exclude"])

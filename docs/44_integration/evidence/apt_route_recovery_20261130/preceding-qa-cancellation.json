@@ -1,0 +1,64 @@
+{
+  "schema": "imperathen.external-canceled-bootstrap/v1",
+  "observed_at_utc": "2026-11-30 13:26:02 UTC",
+  "intended_product_source_commit": "7b7650fc18209d042328d7e515b8f628b0821376",
+  "intended_product_source_tree": "8b71a401af6cd34d7e479d1887315907927d1d8e",
+  "pipeline_id": 3132486886,
+  "job": {
+    "id": 18487963845,
+    "name": "canonical-source-test-candidate",
+    "status": "canceled",
+    "started_at": "2026-11-30T12:41:59.261Z",
+    "finished_at": "2026-11-30T13:25:11.182Z",
+    "duration": 2591.921049,
+    "web_url": "https://gitlab.com/Ullmann27/Imperathen/-/jobs/18487963845",
+    "controller_commit": "bccf254ffe092d5293c7d36fb3f095894e067977",
+    "artifacts_file": {
+      "filename": "imperathen-canonical-canonical-source-test-candidate-3132486886-18487963845.zip",
+      "size": 2382
+    }
+  },
+  "last_phase": "Original APT installation of 318 prerequisite packages, 286 MB announced",
+  "canonical_source_command_observed": false,
+  "actual_product_checkout_observed": false,
+  "product_tests_executed": false,
+  "native_import_executed": false,
+  "apk_build_executed": false,
+  "registry_publication_observed": false,
+  "cancellation": {
+    "initiator": "root",
+    "reason": "Root deliberately canceled after more than 40 minutes exclusively in prerequisite APT downloads, following its separately observed diagnostic of the original route and an alternative official Azure mirror.",
+    "separate_diagnostic_job_reported_by_root": 18489351087,
+    "separate_diagnostic_results_independently_reviewed_here": false,
+    "observed_external_cancellation": true,
+    "classification": "Canceled infrastructure preparation; no product failure or product acceptance inferred",
+    "subprocess_exit_during_cancellation": "APT HTTP subprocess exit 100 occurred at cancellation; it is not classified as a newly reproduced gameplay or APK failure."
+  },
+  "last_apt_lines": [
+    "2026-11-30T13:21:59.571003Z 01O Get:236 http://archive.ubuntu.com/ubuntu noble/universe amd64 libarpack2t64 amd64 3.9.1-1.1build2 [106 kB]",
+    "2026-11-30T13:21:59.639428Z 01O Get:237 http://archive.ubuntu.com/ubuntu noble/universe amd64 libsuperlu6 amd64 6.0.1+dfsg1-1build1 [180 kB]",
+    "2026-11-30T13:21:59.684637Z 01O Get:238 http://archive.ubuntu.com/ubuntu noble/universe amd64 libarmadillo12 amd64 1:12.6.7+dfsg-1build2 [106 kB]",
+    "2026-11-30T13:22:12.633812Z 01O Get:239 http://archive.ubuntu.com/ubuntu noble/universe amd64 libblosc1 amd64 1.21.5+ds-1build1 [36.2 kB]",
+    "2026-11-30T13:22:12.684099Z 01O Get:240 http://archive.ubuntu.com/ubuntu noble/universe amd64 libcfitsio10t64 amd64 4.3.1-1.1build2 [528 kB]",
+    "2026-11-30T13:23:12.753816Z 01O Ign:241 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libminizip1t64 amd64 1:1.3.dfsg-3.1ubuntu2.3",
+    "2026-11-30T13:23:53.492724Z 01O Get:242 http://archive.ubuntu.com/ubuntu noble/universe amd64 libfreexl1 amd64 2.0.0-1build2 [41.7 kB]",
+    "2026-11-30T13:24:53.551094Z 01O Ign:243 http://archive.ubuntu.com/ubuntu noble/universe amd64 libfyba0t64 amd64 4.1.1-11build1"
+  ],
+  "terminal_lines": [
+    "2026-11-30T13:25:08.863480Z 01E E: Sub-process http returned an error code (100)",
+    "2026-11-30T13:25:09.085781Z 00O+WARNING: script canceled externally (UI, API)",
+    "2026-11-30T13:25:10.957067Z 00O ERROR: Job failed: canceled"
+  ],
+  "source_ref_changes_by_this_agent": false,
+  "job_actions_by_this_agent": false,
+  "monitoring_complete": true,
+  "release_approved": false,
+  "trace": {
+    "path": "/workspace/scratch/50b99d04bd22/recovery_inputs/qa-18487963845-canceled-bootstrap.trace.log",
+    "retrieved_original_bytes": 96845,
+    "coverage": "All newly retrieved trace chunks from offset 0 through terminal cancellation",
+    "redactions": "Text reproduction of the full retrieved trace: token= values redacted and line endings normalized by the text writer. Original raw trace remains in session tool state.",
+    "saved_bytes": 96567,
+    "saved_sha256": "ccbca0b310ab343c9543cfda5523b6d81a064f7171202ec83f94034470ad9e18"
+  }
+}

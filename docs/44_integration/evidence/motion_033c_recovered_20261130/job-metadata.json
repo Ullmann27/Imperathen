@@ -1,0 +1,31 @@
+{
+  "schema": "imperathen.readonly-ci-job-observation/v1",
+  "observed_via": "GitLab get_job",
+  "project_id": 89577832,
+  "job_id": 18484134768,
+  "pipeline_id": 3131982563,
+  "job_name": "canonical-source-test-candidate",
+  "status": "failed",
+  "control_commit": "3e8b6b1ac4c862b474b0285487d41915d51326f4",
+  "control_ref": "integration/github-gitlab-quality-delivery-033c143c-20261130",
+  "product_source_commit": "033c143c7049b450bca1e0bc9fd2b57e933f9353",
+  "product_binding_basis": "Exact TEST_CANDIDATE_STATUS_RECORDED line in contiguous trace range; also job control commit description",
+  "started_at": "2026-11-30T10:43:21.757Z",
+  "finished_at": "2026-11-30T11:39:08.392Z",
+  "failure_reason": "script_failure",
+  "job_url": "https://gitlab.com/Ullmann27/Imperathen/-/jobs/18484134768",
+  "pipeline_url": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3131982563",
+  "artifact_archive": {
+    "filename": "imperathen-canonical-canonical-source-test-candidate-3131982563-18484134768.zip",
+    "size": 8838830
+  },
+  "trace_artifact": {
+    "file_type": "trace",
+    "size": 4194426,
+    "filename": "job.log",
+    "file_format": null
+  },
+  "artifact_archive_downloaded": false,
+  "source_modified": false,
+  "native_tests_started": false
+}

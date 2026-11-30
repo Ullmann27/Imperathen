@@ -1,0 +1,75 @@
+{
+  "schema": "imperathen.apt-bootstrap-validation/v1",
+  "base_commit": "7b7650fc18209d042328d7e515b8f628b0821376",
+  "base_tree": "8b71a401af6cd34d7e479d1887315907927d1d8e",
+  "source_sha256": {
+    "tools/ci/gitlab_bootstrap.sh": "64fe7ba1583281d539bfc936b6e918db0e67c0f98b78b7b8f85e55260de3920e",
+    ".gitlab/ci/canonical-source.yml": "ac2d4b6b663181d8c8b8eb057ea96a5a0c4acee5335450146eddc2d91f1a42b5",
+    "tests/gitlab_bootstrap_test.py": "d2ee2e3cc1915293d46bc26a1907739ae01ab49d07eb345cc2c61aa30d98e409",
+    "tests/canonical_source_test.py": "1fd701fe8bba913e9ff703043bb67fff988684eaa9301877ffeafd8e6dea685e"
+  },
+  "checks": [
+    {
+      "command": [
+        "bash",
+        "-n",
+        "tools/ci/gitlab_bootstrap.sh"
+      ],
+      "started_utc": "2026-11-30T13:38:45.714856+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "gitlab_bootstrap_test.py",
+        "-v"
+      ],
+      "started_utc": "2026-11-30T13:38:45.716636+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_controller_package_failure_stays_failed_and_visual_keeps_logs (gitlab_bootstrap_test.BootstrapFailureTests.test_controller_package_failure_stays_failed_and_visual_keeps_logs) ... ok\ntest_downstream_direct_apt_uses_persistent_transport_policy (gitlab_bootstrap_test.BootstrapFailureTests.test_downstream_direct_apt_uses_persistent_transport_policy) ... ok\ntest_full_mode_requires_keytool_before_sdk (gitlab_bootstrap_test.BootstrapFailureTests.test_full_mode_requires_keytool_before_sdk) ... ok\ntest_full_package_failure_never_starts_sdk (gitlab_bootstrap_test.BootstrapFailureTests.test_full_package_failure_never_starts_sdk) ... ok\ntest_index_failure_stops_before_install_and_retains_early_evidence (gitlab_bootstrap_test.BootstrapFailureTests.test_index_failure_stops_before_install_and_retains_early_evidence) ... ok\ntest_minimal_and_full_keep_their_jdk_and_sdk_scope (gitlab_bootstrap_test.BootstrapFailureTests.test_minimal_and_full_keep_their_jdk_and_sdk_scope) ... ok\ntest_minimal_package_failure_survives_successful_log_capture (gitlab_bootstrap_test.BootstrapFailureTests.test_minimal_package_failure_survives_successful_log_capture) ... ok\ntest_official_route_changes_only_uris_and_preserves_original_keyring (gitlab_bootstrap_test.BootstrapFailureTests.test_official_route_changes_only_uris_and_preserves_original_keyring) ... ok\ntest_real_apt_unavailable_index_fails_closed_with_isolated_state (gitlab_bootstrap_test.BootstrapFailureTests.test_real_apt_unavailable_index_fails_closed_with_isolated_state) ... ok\ntest_unknown_uri_suite_or_signer_stops_before_any_index_download (gitlab_bootstrap_test.BootstrapFailureTests.test_unknown_uri_suite_or_signer_stops_before_any_index_download) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 2.788s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "/tmp/imperathen-apt-bootstrap-fix-20261130/run_selected_canonical_checks.py",
+        "/tmp/imperathen-apt-bootstrap-fix-20261130/repo"
+      ],
+      "started_utc": "2026-11-30T13:42:07.547253+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_new_jobs_are_explicitly_manual_and_existing_release_dag_is_unchanged (builtins.PipelineBoundaryTest.test_new_jobs_are_explicitly_manual_and_existing_release_dag_is_unchanged) ... ok\ntest_new_manual_jobs_have_separate_evidence_and_unchanged_existing_setup (builtins.ReleaseContractTest.test_new_manual_jobs_have_separate_evidence_and_unchanged_existing_setup) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.008s\n\nOK\n"
+    }
+  ],
+  "bootstrap_tests": {
+    "run": 10,
+    "passed": 10,
+    "skipped": 0,
+    "scope": "System-path-remapped shell fixture, fake package/SDK commands, actual isolated loopback HTTP503 index refusal by local APT3.0.3; no package installation"
+  },
+  "canonical_yaml_tests": {
+    "run": 2,
+    "passed": 2,
+    "skipped": 0,
+    "scope": "Two actual YAML-only existing test method bodies compiled from repository AST, with exact baseline root YAML and changed canonical-source YAML; unrelated product-module imports intentionally not executed",
+    "runner_source": "\"\"\"Execute two actual YAML-only test methods without unrelated tool imports.\n\nThis isolated task directory contains the exact original root YAML and the\nchanged canonical YAML. It is not a complete product checkout. The AST method\nbodies below are loaded from the actual repository test file, not reimplemented.\n\"\"\"\nimport ast\nfrom pathlib import Path\nimport sys\nimport unittest\n\nimport yaml\n\nroot = Path(sys.argv[1]).resolve()\nwanted = {\n    \"test_new_jobs_are_explicitly_manual_and_existing_release_dag_is_unchanged\",\n    \"test_new_manual_jobs_have_separate_evidence_and_unchanged_existing_setup\",\n}\nsource = ast.parse((root / \"tests/canonical_source_test.py\").read_text())\nclasses = []\nfound = set()\nfor original in source.body:\n    if not isinstance(original, ast.ClassDef):\n        continue\n    methods = [node for node in original.body if isinstance(node, ast.FunctionDef) and node.name in wanted]\n    if methods:\n        found.update(node.name for node in methods)\n        classes.append(ast.ClassDef(name=original.name, bases=[ast.Attribute(value=ast.Name(id=\"unittest\", ctx=ast.Load()), attr=\"TestCase\", ctx=ast.Load())], keywords=[], body=methods, decorator_list=[]))\nassert found == wanted\nnamespace = {\"ROOT\": root, \"yaml\": yaml, \"unittest\": unittest}\nexec(compile(ast.fix_missing_locations(ast.Module(body=classes, type_ignores=[])), str(root / \"tests/canonical_source_test.py\"), \"exec\"), namespace)\nsuite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(namespace[node.name]) for node in classes)\nassert suite.countTestCases() == 2\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n"
+  },
+  "bash_syntax_passed": true,
+  "root_yaml_unchanged": true,
+  "architecture_index_unchanged": true,
+  "no_runtime_interface_changes": true,
+  "production_bootstrap_not_yet_run": true,
+  "full_build_tested": false,
+  "release_approved": false,
+  "note": "Original trailing newline restored; only the artifact-list expectation changes in canonical_source_test.py. The two YAML-only tests were repeated after that exact-byte restoration."
+}

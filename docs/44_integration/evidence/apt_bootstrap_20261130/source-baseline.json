@@ -1,0 +1,22 @@
+{
+  "schema": "imperathen.isolated-bootstrap-source/v1",
+  "repository": "Ullmann27/Imperathen",
+  "source_commit": "7b7650fc18209d042328d7e515b8f628b0821376",
+  "source_tree": "8b71a401af6cd34d7e479d1887315907927d1d8e",
+  "source_url": "https://github.com/Ullmann27/Imperathen/commit/7b7650fc18209d042328d7e515b8f628b0821376",
+  "files": [
+    {
+      "path": "tools/ci/gitlab_bootstrap.sh",
+      "git_blob": "212468c9171b24daa2b4204275351934418b1e57"
+    },
+    {
+      "path": ".gitlab/ci/canonical-source.yml",
+      "git_blob": "853625c0a3760eb3fc665cadec109c492e2b6e0c"
+    },
+    {
+      "path": "tests/canonical_source_test.py",
+      "git_blob": "69a14c4f526355116a582dd55122a3c292802421"
+    }
+  ],
+  "scope": "Exact original files read from7b7650fc; implementation, tests and evidence prepared on a new isolated fix branch. Production root and architecture index remain byte-identical."
+}

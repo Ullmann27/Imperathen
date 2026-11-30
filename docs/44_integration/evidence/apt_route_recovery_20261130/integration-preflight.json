@@ -1,0 +1,53 @@
+{
+  "schema": "imperathen.apt-route-integration-preflight/v1",
+  "base_commit": "7b7650fc18209d042328d7e515b8f628b0821376",
+  "base_tree": "8b71a401af6cd34d7e479d1887315907927d1d8e",
+  "recorded_utc": "2026-11-30T13:45:17.913845+00:00",
+  "source_files": {
+    "tools/ci/gitlab_bootstrap.sh": {
+      "bytes": 3783,
+      "sha256": "64fe7ba1583281d539bfc936b6e918db0e67c0f98b78b7b8f85e55260de3920e"
+    },
+    ".gitlab/ci/canonical-source.yml": {
+      "bytes": 2993,
+      "sha256": "ac2d4b6b663181d8c8b8eb057ea96a5a0c4acee5335450146eddc2d91f1a42b5"
+    },
+    "tests/gitlab_bootstrap_test.py": {
+      "bytes": 13348,
+      "sha256": "d2ee2e3cc1915293d46bc26a1907739ae01ab49d07eb345cc2c61aa30d98e409"
+    },
+    "tests/canonical_source_test.py": {
+      "bytes": 42768,
+      "sha256": "1fd701fe8bba913e9ff703043bb67fff988684eaa9301877ffeafd8e6dea685e"
+    }
+  },
+  "architecture_checks": [
+    {
+      "command": "node tools/architecture/build_index.mjs",
+      "exit_code": 0,
+      "runtime_scripts": 280
+    },
+    {
+      "command": "node tools/architecture/test_index.mjs",
+      "exit_code": 0,
+      "checks": 14,
+      "failures": 0
+    },
+    {
+      "command": "node tools/architecture/build_index.mjs --check",
+      "exit_code": 0,
+      "runtime_scripts": 280
+    }
+  ],
+  "architecture_index_unchanged": true,
+  "architecture_index_sha256": "b567f3cdcabd1fe3436bb43ea2d9dd253f0a63ae0b152924b6e5a97143845800",
+  "production_root_yaml_unchanged": true,
+  "production_root_yaml_sha256": "2fd18936c0a0365b8ada048eca50b6a3b415a95a8a7a43c042993f0afcd44ece",
+  "diagnostic_root_excluded": true,
+  "runtime_code_changes_in_this_fix": false,
+  "version_name": "0.8.0-cloud-20261130.4",
+  "version_code": 2026113004,
+  "full_new_candidate_built": false,
+  "release_approved": false,
+  "scope": "Exact final bootstrap files copied after independent review; no broader optional suites repeated; architecture gate executed in the shared integrated tree."
+}

@@ -119,8 +119,10 @@ erfolgreiche Gruppen mit ihren tatsächlichen Logs. Ein alter 20-Gruppen-Bericht
 oder ein PASS-Marker neben einem nativen Fehler reicht nicht aus. Die vorhandenen
 CharacterCore-, Bewegungs-, Dialog-, Signatur- und Ressourcengates bleiben erhalten.
 
-Der nachfolgend geplante Versionsstand ist `0.8.0-cloud-20261130.3`, Code `2026113003`.
-Der vorherige, gezielt abgebrochene Versuch trug `.2` / `2026113002`.
+Der nachfolgend geplante Versionsstand ist `0.8.0-cloud-20261130.4`, Code `2026113004`.
+Der Versuch `.2` / `2026113002` wurde nach dem getrennt belegten Exportvergleichsfehler
+abgebrochen. Der Nachfolger `.3` / `2026113003` scheiterte bereits an der Paketverbindung
+seiner frischen CI-Umgebung; seine Spielquelle wurde dort noch nicht ausgeführt.
 Ein ausdrücklich angeforderter Prüfbau verwendet weiterhin ausschließlich
 `at.heinz.imperathen.qa`. Die reguläre App und ihre Signatur werden nicht ersetzt.
 Die Original-Releasepipeline und ihre Grenzen werden nicht abgeschwächt.
@@ -194,6 +196,100 @@ Das bestätigt den begrenzten Prüfstand; der folgende vollständige QA-Bau muss
 dieselben Grenzen am gesamten Produkt selbst erfüllen. Der [unabhängige Review](evidence/r4_export_source_20261130/independent-review.json)
 bindet die beiden finalen Quelldateien und trennt statische Prüfung, synthetische
 Steuerflussfälle und tatsächliche native Exportbytes ausdrücklich.
+
+## Nachfolgender Infrastrukturfehler und tatsächlich geprüfte Paketroute
+
+Die integrierte Exportkorrektur wurde als `7b7650fc18209d042328d7e515b8f628b0821376`
+mit Tree `8b71a401af6cd34d7e479d1887315907927d1d8e` veröffentlicht. Beide verwendeten
+GitHub-Refs blieben während der danach gestarteten Pipeline `3132486886` eingefroren.
+Die Visualjobs `18487963847` und dessen einmaliger unveränderter Retry `18488242030`
+scheiterten vor dem Produktcheckout am Download der offiziellen Ubuntu-Paketindizes.
+Der QA-Job `18487963845` kam auch nach 2.591,921 Sekunden nicht über die Installation
+der 318 Systempakete hinaus und wurde gezielt abgebrochen. `canonical_source.py`
+und das eigentliche Produktrezept wurden nicht gestartet. Das sind tatsächliche
+Infrastruktur- und Abbruchbefunde, keine neuen Spiel-, Motion- oder Renderfehler.
+
+Eine einzelne separate Diagnose nutzte dasselbe tatsächlich beobachtete gepinnte
+Ubuntu-Containerimage, frische voneinander getrennte APT-Listen und den unveränderten
+Ubuntu-Archivschlüssel. Sie startete weder einen Produktcheckout noch Paketinstallation
+oder Spielbau. Auf [Job 18489351087](https://gitlab.com/Ullmann27/Imperathen/-/jobs/18489351087)
+erreichte die ursprüngliche Archive-/Security-Route ihr striktes Zeitlimit. Der
+festgelegte offizielle Azure-Spiegel bestand danach mit allen vier signierten
+Noble-Paketlisten und den drei exakt versionierten zuvor stockenden Downloads:
+
+| Paket | Version | Tatsächlich gelesene Bytes |
+|---|---|---:|
+| libraw1394-11 | 2.1.2-2build3 | 26.192 |
+| libavc1394-0 | 0.5.4-5build3 | 15.442 |
+| libunibreak5 | 5.1-2build1 | 25.012 |
+
+Sämtliche Größen und SHA256 stimmen mit den authentifizierten Paketmetadaten
+überein; auch die tatsächlichen Debian-Paketidentitäten wurden gelesen. Die
+[quellengebundene Diagnosequittung](evidence/apt_route_recovery_20261130/route-diagnosis.json)
+enthält sämtliche konkreten Hashes und Grenzen. Der Diagnosejob blieb wegen der
+fehlgeschlagenen ursprünglichen Route rot. Sein Ergebnis ist ausdrücklich der
+Nachweis einer nutzbaren alternativen Route zu diesem Zeitpunkt, keine allgemeine
+Verfügbarkeitsgarantie oder Spielabnahme.
+
+Der Diagnose-Root auf den separat erhaltenen Diagnosebranches gehört ausschließlich
+zu diesem Versuch. Er wird nicht in die Produktionskonfiguration übernommen.
+Sämtliche ursprünglichen Produktjobs und Qualitätsgates bleiben in deren vollständiger
+Rootkonfiguration erhalten. Die nachfolgende eng begrenzte Bootstrapkorrektur und
+frischen vollständigen Kandidatenläufe müssen ihre eigenen Ergebnisse liefern.
+
+### Produktionskorrektur der Paketinitialisierung
+
+Die nachgewiesene Azure-Route wird ausschließlich für die beiden bereits vorhandenen
+Ubuntu-Noble-Quellen verwendet. Die Quelle wird vor der Änderung streng auf erwartete
+URIs, Suites und `Signed-By` geprüft; ein fremder oder abweichender Eintrag wird
+abgewiesen. Der bestehende Ubuntu-Archivschlüssel bleibt byteidentisch. Die
+Transportversuche sind begrenzt; der Indexaufbau verlangt erfolgreiche signierte
+Paketlisten und beendet sich spätestens nach drei Minuten. Paketfehler bleiben
+durch `pipefail` auch mit gesichertem Log ein Fehlschlag.
+
+Die ursprünglichen Minimal-/Vollpakete, JDK-/SDK-Anforderungen, Jobs, Produktprüfungen
+und Freigabegrenzen bleiben bestehen. Die CI bewahrt Bootstrap- und Paketlogs jetzt
+auch bei fehlgeschlagenem Start in den vorhandenen Diagnoseartefakten auf. Das
+[abschließende unabhängige Review](evidence/apt_route_recovery_20261130/production-bootstrap-independent-review-final-v3.json)
+bindet alle vier endgültigen Quell- und Testdateien. Die [gezielte Prüfung](evidence/apt_bootstrap_20261130/verification.json) bestand zehn Bootstrapfälle und die beiden betroffenen ursprünglichen YAML-Vertragstests; kein Fall wurde übersprungen. Die Bootstrapkontrollen
+verwenden unter anderem echtes APT gegen einen lokalen HTTP-Fehlerserver; sie ersetzen
+nicht den danach erforderlichen vollständigen frischen Kandidatenbau.
+
+## Wiedergefundener vollständiger Gateblock des früheren Motion-Laufs
+
+Aus Job `18484134768` der Produktrevision `033c143c7049b450bca1e0bc9fd2b57e933f9353`
+wurden zwei unmittelbar anschließende Original-Tracefenster erneut gelesen.
+Sie enthalten alle **531 vollständigen Gatezeilen** samt passender Abschlusszeile
+und anschließendem Quellenstatus. Die spätere 4-MiB-Kürzung des Traces betrifft
+die APK-Ausgabe; dieser Gateblock ist vollständig. Die eigentlichen vollständigen
+Mess-JSONs mit Clip-, Frame- und Vertexdaten liegen weiterhin nicht vor.
+
+Die [quellengebundene Klassifikation](evidence/motion_033c_recovered_20261130/classification.json)
+und der [vollständige Gateauszug](evidence/motion_033c_recovered_20261130/motion-gate-excerpt.json)
+unterscheiden:
+
+| Kategorie | Ausgegebene Gatezeilen |
+|---|---:|
+| Numerische Grenzwertüberschreitungen | 319 |
+| Geforderte Engineprüfungen nicht als bestanden im übergebenen Teilbericht | 124 |
+| Fehlende quellengebundene Sichtfreigaben | 21 |
+| Offene Vertragsanforderungen | 16 |
+| Samplingfehler | 11 |
+| Ungültige 60-Hz-Samples | 7 |
+| Unvollständige Metriken einzelner Modelle | 25 |
+| Familien ohne tatsächlichen Messproduzenten | 5 |
+| Meldungen über fehlende Modell-/Szenariopaare | 2 |
+| Unvollständige Familienabdeckung | 1 |
+| **Summe** | **531** |
+
+Diese Zeilen sind keine 531 voneinander unabhängigen Spielfehler. Eine Ursache
+kann pro Modell, LOD, Szenario und nochmals als Familienmaximum auftreten.
+Die 124 fehlenden Prüfnachweise betreffen 67 eindeutige Prüfnamen. Von diesen
+stehen 17 im selben Trace vorher als separat bestanden; das damalige strenge
+Gate erhielt jedoch den begrenzten `snapshot-motion`-Teilbericht. Das erklärt
+einen Teil der Berichtsabdeckung, behebt aber keine numerischen Motionfehler.
+Alle Zahlen bleiben ausschließlich dem alten 033c-Lauf zugeordnet. Der kommende
+Kandidat muss seine eigenen vollständigen Messungen und offenen Befunde liefern.
 
 ## Getrennte Reviewperspektiven und Freigabegrenzen
 
