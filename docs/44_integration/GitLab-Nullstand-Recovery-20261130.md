@@ -22,7 +22,9 @@ Das abgeschlossene CI-/Jugend-Reparaturpaket wurde anschließend mit
 [`01088ff5`](https://gitlab.com/Ullmann27/Imperathen/-/commit/01088ff5f49ffb4a80cafcd39b572dec6b9f2eec)
 gesichert. Dieser bewusst mit `[skip ci]` markierte Zwischencommit ist
 kein abgeschlossener Gesamtbau. Die folgenden Laufzeitkorrekturen und
-der aktuelle Architekturindex gehören zum gemeinsamen nächsten Stand.
+der zugehörige Architekturindex wurden anschließend gemeinsam veröffentlicht.
+Der vollständige Lauf und die späteren gezielten Korrekturen sind unten
+mit ihren getrennten Quellbindungen dokumentiert.
 
 ## Wiedergewonnene Baueingänge
 
@@ -85,6 +87,39 @@ wurde der Renderadapter kompiliert, aber noch keine neue Bildserie
 aufgenommen. Methodik, Grenzen und reproduzierbare Nachweise stehen
 in `Motion-Adapter-Handoff-20261130.md` und im Unterverzeichnis
 `evidence/gitlab_recovery_20261130/motion_adapters/`.
+
+### Nachfolgende lesende Ursachenprüfung
+
+Die unabhängige Auswertung der tatsächlichen Gladiator-Original-GLB
+reproduziert Work → Block und Block → Attack bis auf Gleitkommarundung:
+0,309573175 m beziehungsweise 36,480234° an denselben Knochen wie der
+native Beleg. Der vorhandene Graph tauscht den oberen Clip ohne
+expliziten Zeitneustart aus; Clear und Set im selben Tick ergeben bei
+bereits voller Gewichtung keine Überblendung. Die direkte Aufnahme der
+oberen Clipzeit genau an dieser Grenze fehlt noch; die Übereinstimmung
+der Endposen ist ein starker Ursachenbeleg, kein Ersatz dafür.
+
+Bei den Füßen zeigt die Originalkurve Standphasengeschwindigkeiten von
+rund 1,302 m/s beim Gehen und 2,432 m/s beim Laufen. Der Core fährt an
+den zugehörigen Blendpunkten mit 1,45 beziehungsweise 3,8 m/s, ohne die
+Clips dort passend zu retimen. Zusätzlich können zu lange Verriegelung
+und internes Neuverankern bei fortdauerndem Kontakt beitragen. Der
+Anteil jeder Ursache am gesamten gemessenen Slip ist noch nicht
+isoliert. Identische stehende Folgewerte werden als fortgeführter
+Kontaktversatz bezeichnet, nicht als mehrere neue Rutschereignisse.
+
+Der vollständige eng begrenzte UpperBody-Reparaturvorschlag ist unter
+`proposals/core_upper_transition_20261130/` gesichert. Er enthält eine echte
+Zustandsüberblendung mit Zeitneustart, den anschließbaren Messbeobachter
+und einen nativen Regressionstest. Zwei lesende Prüfungen fanden keinen
+konkreten Semantikblocker; `git apply --check` besteht gegen die exakte
+Basis. **Der Vorschlag wurde weder eingespielt noch mit Godot geparst
+oder ausgeführt.** Er ist nicht Bestandteil des geprüften CI-Codes und
+wird nicht als behobener Produktionsfehler ausgegeben.
+
+Dieser Audit änderte keine Produktionsquelle und startete keine Engine.
+Bericht: `Character-Core-Causes-20261130.md`; reproduzierbarer Auswerter
+und Originalhashbindungen: `evidence/gitlab_recovery_20261130/core_root_cause/`.
 
 ## Behobene Jugendfehler und Grenzen der Nachweise
 
@@ -226,6 +261,148 @@ Laufzeitdateien im Git-Index wird `ARCHITEKTUR_INDEX.md` regeneriert,
 der Generatortest ausgeführt und seine Aktualität geprüft. Anschließend
 muss der echte GitLab-Gesamtlauf die tatsächliche neue Commitrevision
 verwenden. Diese drei Simulationen ersetzen keine Engine-Ausführung.
+
+## Genaue verbleibende Freigabepflichten
+
+Der aktuelle Vertrag enthält 21 aktive Bewegungsfamilien, keine
+Sichtfreigaben und 16 offene Anforderungen in 14 Familien. Sechs aktive
+Familien haben noch keinen vollständigen eigenen Messproduzenten:
+`horse_and_other_animals`, `mounted_units`, `rolling_machines`,
+`articulated_equipment`, `held_story_objects` und `character_core_adapters`.
+Weitere tatsächliche Messungen sind für die 25 zusätzlichen
+Ausrüstungsderivate und für zusätzliche Bewohner-/Arbeitsabläufe offen.
+
+Ein erfolgreich ausgeführter Bewegungsrecorder bestätigt die
+Datenerzeugung; die numerische Akzeptanz, vollständige Szenarioabdeckung
+und Sichtfreigaben prüft der anschließende strenge Validator gesondert.
+Der normale Export kontrolliert diese Freigabe erneut. Das Reviewschema
+verlangt einen benannten Reviewer und tatsächliche quellgebundene
+Bewegtbilder; es schreibt keine pauschale Nutzerbestätigung vor. Im
+Motionvertrag verlangt die Marcus-Anforderung ausdrücklich auch eine
+Prüfung auf dem physischen Fold7. Allgemeine Policytests sind kein
+physischer Gerätetest. Damit bleiben konkrete Code-, Mess- und
+Sichtarbeiten zusätzlich zu dieser Geräteprüfung offen.
+
+Der vollständig quellgebundene lesende Befund mit allen 15 Dateihashes
+steht in `RELEASE_CONTRACT_AUDIT_20261130.md`; das maschinenlesbare
+Inventar liegt unter
+`evidence/gitlab_recovery_20261130/release-contract-inventory.json`.
+
+## Tatsächlich abgeschlossener erster GitLab-Gesamtlauf
+
+Die [Pipeline 3130493428](https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3130493428)
+auf Quellcommit `f63fec7e14ee73ae656d6b585795e4df6bbb094f` ist am
+30.11.2026 um 06:56:19 MEZ abgeschlossen: **FAILED**. Dieser veröffentlichte
+Baum war mit der lokalen Revision `9eec9d9a05191fee65881306d1ff0853911ba3da`
+nach allen 6.295 Einträgen beziehungsweise 5.782 Dateien vollständig gleich.
+Die Quellen- und Blobparität liegt in
+`evidence/gitlab_recovery_20261130/integrated_source_parity.json`.
+
+| Tatsächlicher Job | Ergebnis |
+|---|---|
+| Quellenvertrag, 18474714738 | SUCCESS |
+| Technischer Visual-Job, 18474714740 | SUCCESS |
+| APK-Build mit sämtlichen ursprünglichen Gates, 18474714739 | FAILED |
+| Abschließender Bericht, 18474714741 | FAILED; `technical_jobs_passed=false`, `release_approved=false` |
+
+Die vollständige Engine-Suite führte tatsächlich **185 Gruppen** aus:
+**183 bestanden, zwei fehlgeschlagen**. Die ursprünglich statisch
+gezählten 182 werden um die bedingt hinzugefügten Jugend-/Marcusgruppen
+ergänzt. 13 der 15 unabhängigen Haupt-Gates bestehen mit Exitcode 0;
+`engine_full` und `motion_quality` enden mit Exitcode 1.
+
+Taberna und Fabrica bestehen in beiden GitLab-Jobs jeweils 2.477
+Kontrollen ohne Fehler. Die importierten Stimmeinsätze wurden für
+130 Zeilen tatsächlich gemessen und 126 davon neu verankert.
+Lippensynchronisation: 2.644 Kontrollen ohne Fehler. Der technische
+Visual-Job meldet zwei `ROMAN_CITY_VISUAL_PASS` und seinen endgültigen
+Erfolg; diese Originalbilder wurden hier nicht persönlich nachgeprüft.
+Er bestätigt weder eine vollständige Bewegungsabnahme noch einen
+physischen Fold7-Lauf.
+
+Die beiden fehlgeschlagenen Engine-Gruppen waren `world` und
+`village_landscape`. Der erste Fehler betraf den ungültigen Palisaden-
+Teststart innerhalb der vorhandenen Küferhauskollision. Der zweite
+betraf zwei von 760 Landschaftswegpunkten in neu reservierten
+Workplace-Zuwegungen. Beide werden im nächsten Abschnitt mit
+wirklich ausgeführten lokalen Korrekturprüfungen belegt. Der historische
+CI-Lauf wird dadurch nicht nachträglich grün.
+
+Der Bewegungsrecorder selbst endete erfolgreich; das anschließende
+strenge Gate meldet **100 gemessene Assets, null Inventarblocker und
+540 Bewegungs-/Nachweismeldungen**. Das sind wegen Aggregation,
+Szenarien und fehlender Belege keine 540 unabhängigen Produktionsbugs.
+Der Export wurde nicht erreicht; keine aktuelle APK entstand.
+
+Beispiele aus genau diesem frischen CI-Gesamtlauf:
+
+| Familie / Messwert | Gemessen | Unveränderte Grenze |
+|---|---:|---:|
+| Originaljugend: Sohlen-Slip | 0,238872 m | 0,015 m |
+| Originaljugend: Übergangssprung | 0,0631008 m | 0,060 m |
+| Originaljugend: Skin-Edge-Verletzungen | 157 | 0 |
+| Meshy-Personen: Sohlen-Slip | 1,97023 m | 0,015 m |
+| Meshy-Personen: Sohlenpenetration | 0,0137498 m | 0,010 m |
+| Meshy-Personen: Übergangssprung | 0,309573 m | 0,060 m |
+| Meshy-Personen: Übergangsdrehung | 36,4803° | 20° |
+
+Die zuvor bestandenen begrenzten Jugend-Fall-/Skinproben werden deshalb
+nicht als vollständige Abnahme sämtlicher Clips oder Produktionsabläufe
+gewertet. Die Originalmeldungen dieses breiteren Laufs bleiben erhalten.
+Aktuelle Messgrenzverletzungen, fehlende Familienproduzenten, noch offene
+Anforderungen und fehlende Sichtnachweise müssen gezielt bearbeitet werden.
+
+Alle 185 Gruppenergebnisse, 15 Haupt-Gates, endgültigen Jobzustände und
+540 zeitgestempelten Originalblocker sind unter
+`evidence/gitlab_recovery_20261130/gitlab_full_run/` gesichert. Herkunft ist
+die tatsächliche Connector-Rücklese von Jobmetadaten und Logs; es wird
+kein heruntergeladenes Original-Jobartefakt behauptet. Die unveränderten
+Logausschnitte liegen als `.log.gz` vor; `log-encoding.json` bindet ihre
+Originalbytes und die verlustfreie Speicherung.
+
+## Gezielte Korrekturen der im CI gefundenen Regressionen
+
+Die Palisadenprobe wurde zuerst in der vollständigen unveränderten Welt
+reproduziert: Die Kapsel blieb am alten Start `(12,1,16.8)` zwischen
+Küferhauswand, Sockel und Boden stecken. Der neue Start `(8,1,16.8)`
+wird auf tatsächlich überlappungsfreie Produktions-Shapes geprüft.
+Ein Erfolg verlangt den echten Palisaden-Collider und die unveränderte
+Kontaktnormale; Körpermaße, 1,5 s Eingabe und die Grenze `z < 17.6`
+bleiben erhalten. Der volle Kandidatenlauf besteht mit
+`WORLD_SMOKE_PASS`, Startüberschneidungen 0, Kontakt-Normale `(0,0,-1)`
+und Player-z 17,45709. Bericht: `WORLD_SMOKE_REPAIR_20261130.md`.
+
+Die Westspur erhält eine kurze glatte südliche Ausbuchtung und dieselbe
+Shaderkurve. Die unveränderten nativen Gruppen `landscape` und
+`village_landscape` bestehen. Die Dorfprüfung meldet 64 Kontrollen ohne
+Fehler, null Reservierungsüberschneidungen bei 760 Punkten, 600 gestützte
+und unblockierte Wegproben sowie 614/614 gestützte Brückenframes.
+Die Baumplatzierung reagiert auf die neue freigehaltene Spur. Der deshalb
+notwendige reguläre Neubau des Wegerasters änderte elf von 46.689 Zellen:
+drei wurden geöffnet, acht gesperrt. Beide Innenraum-Detailtiles und die
+Gebäudemanifestbindung blieben identisch. Keine Zelle wurde manuell geändert.
+
+Auf genau diesem neuen Raster besteht der vollständige vorhandene
+`authored_workplaces`-Test erneut mit **2.477 Kontrollen ohne Fehler**,
+allen elf erreichten Räumen, beiden physischen Brückenüberquerungen und
+dem unveränderten Altspielstand-Wiederanschluss. Laufzeit: 47,890 s;
+keine Runnerwarnungen. Die Gridprüfung liefern der unveränderte reguläre
+Baker und diese native Testgruppe. Der ebenfalls bestandene
+`verify-workplace-bake` validiert die Gebäudederivate, nicht selbst den Grid.
+Die beiden Originalgebäude und ihre vollständigen Dreiecke bleiben erhalten.
+Bericht: `VILLAGE_LANDSCAPE_REPAIR_20261130.md`; vollständige Originalbelege
+im zugehörigen Archiv unter `evidence/gitlab_recovery_20261130/`.
+
+Der kanonische Quellfingerprint nach dem Neubau lautet
+`381be062811d78e014d8a74b5320af8da2f98fe0a3cc9cfa10d0ddfbbab5392b`.
+Die drei zuvor ausgeführten World-/Landschaftsprüfungen beziehen sich auf
+die bytegleichen Korrekturquellen vor dieser gezielten Gridableitung;
+der anschließende vollständige Workplace-Test auf das neue Grid.
+Diese begrenzten Korrekturprüfungen sind kein neuer vollständiger CI-PASS
+und heben die offen gebliebenen Bewegungs- und Sichtpflichten nicht auf.
+Der dokumentierte Folgecommit erhält `[skip ci]`; eine unveränderte
+Wiederholung des gesamten weiterhin durch Motion gesperrten Bauablaufs
+wird nicht als zusätzliches Ergebnis dargestellt.
 
 ## Freigabestatus
 
