@@ -157,7 +157,8 @@ class RecipeExecutionTest(unittest.TestCase):
         self.assertEqual(len(build["steps"]), 28)
         self.assertEqual(len(visual["steps"]), 16)
         self.assertIn("motion_quality", "\n".join(s.get("run", "") for s in build["steps"]))
-        _, snapshot = CI.recipe(ROOT, "playable-snapshot", "build", execute=True)
+        snapshot_spec, snapshot = CI.recipe(ROOT, "playable-snapshot", "build", execute=True)
+        self.assertEqual(snapshot_spec["sha256"], "e3e5b5d6e312e3ddd32991d4dce21ce815e7f2d8bcca78854c55edc9c144ac0d")
         self.assertEqual(len(snapshot["steps"]), 30)
         self.assertEqual(snapshot["steps"][:22], build["steps"][:22])
         self.assertIn("--only import motion_measurement", snapshot["steps"][24]["run"])
@@ -256,7 +257,11 @@ class ToolchainReuseTest(unittest.TestCase):
         self.root = self.base / "source"
         (self.root / "config").mkdir(parents=True)
         self.pins = {"schema_version": 1, "jdk": {"version": "17.0.21.1+2", "sha256": "a" * 64},
-                     "godot_templates": {"sha512": "b" * 128}}
+                     "godot_templates": {"sha512": "b" * 128}, "godot_engine": {"sha256": "c" * 64},
+                     "android_sdk_lock": "config/android-sdk-packages.lock.json"}
+        self.sdk_pins = {"schema_version": 1, "packages": [{"sha256": "d" * 64, "bytes": 123}]}
+        self.sdk_lock = self.root / self.pins["android_sdk_lock"]
+        self.sdk_lock.write_text(json.dumps(self.sdk_pins))
         self.lock = self.root / "config/local-android-toolchain.json"
         self.lock.write_text(json.dumps(self.pins))
         self.tools = self.base / "tools"
@@ -275,7 +280,9 @@ class ToolchainReuseTest(unittest.TestCase):
         (self.tools / "sdk/build-tools/35.0.1/source.properties").write_text("Pkg.Revision=35.0.1\n")
         self.value = {"schema_version": 1, "repository": CI.REPOSITORY, "toolchain_lock_sha256": CI.sha256(self.lock),
                       "toolchain": self.paths, "tools": {"jdk": {"original": self.pins["jdk"]},
-                      "templates": {"original": self.pins["godot_templates"]}}, "files": []}
+                      "templates": {"original": self.pins["godot_templates"]},
+                      "engine": {"original": self.pins["godot_engine"]},
+                      "sdk": {"original": self.sdk_pins}}, "complete": True, "files": []}
         self.receipt = self.base / "receipt.json"
         self.record()
 
@@ -328,6 +335,23 @@ class ToolchainReuseTest(unittest.TestCase):
         with patch.object(CI, "probe", return_value="4.4.1.stable.official.fixture"):
             with self.assertRaisesRegex(ValueError, "official Godot 4.7.2"):
                 CI.toolchain_receipt(self.receipt, self.root)
+
+    def test_changed_engine_sdk_archives_and_partial_installation_are_rejected(self):
+        original = json.loads(json.dumps(self.value))
+        for mutation in ("engine", "sdk", "incomplete"):
+            self.value = json.loads(json.dumps(original))
+            if mutation == "incomplete":
+                self.value["complete"] = False
+            else:
+                self.value["tools"][mutation]["original"] = {"sha256": "f" * 64}
+            self.record()
+            with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "original pinned archives"):
+                CI.toolchain_receipt(self.receipt, self.root, versions=False)
+        self.value = json.loads(json.dumps(original))
+        self.record()
+        self.sdk_lock.write_text(json.dumps({"schema_version": 1, "packages": [{"sha256": "e" * 64}]}))
+        with self.assertRaisesRegex(ValueError, "original pinned archives"):
+            CI.toolchain_receipt(self.receipt, self.root, versions=False)
 
     def test_outside_closure_symlink_is_not_a_pinned_dependency(self):
         (self.tools / "jdk/lib/outside.so").symlink_to(self.receipt)

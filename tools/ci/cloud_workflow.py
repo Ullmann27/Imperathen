@@ -50,7 +50,7 @@ RECIPES = {
     },
     "playable-snapshot": {
         "path": ".github/workflows/fold7-playable-snapshot.yml",
-        "sha256": "c0168995f7dae6527f492c53c3a489e876deb0a5d89558cde78d5bc77494f464",
+        "sha256": "e3e5b5d6e312e3ddd32991d4dce21ce815e7f2d8bcca78854c55edc9c144ac0d",
         "jobs": {"build": "real-city-arm64-qa-apk"},
         "execution_blocker": None,
     },
@@ -221,8 +221,13 @@ def toolchain_receipt(path: Path, root: Path, *, versions: bool = True) -> dict:
     require(value.get("toolchain_lock_sha256") == sha256(lock), "Toolchain receipt uses another source lock")
     pins = LEGACY.read_json(lock.read_bytes())
     provenance = value.get("tools", {})
+    sdk_lock = LEGACY.regular(root, pins["android_sdk_lock"])
+    sdk_pins = LEGACY.read_json(sdk_lock.read_bytes())
     require(provenance.get("jdk", {}).get("original") == pins.get("jdk")
-            and provenance.get("templates", {}).get("original") == pins.get("godot_templates"),
+            and provenance.get("templates", {}).get("original") == pins.get("godot_templates")
+            and provenance.get("engine", {}).get("original") == pins.get("godot_engine")
+            and provenance.get("sdk", {}).get("original") == sdk_pins
+            and value.get("complete") is True,
             "Installed tool provenance differs from the original pinned archives")
     files = value.get("files")
     require(isinstance(files, list) and bool(files), "Toolchain byte manifest is empty")

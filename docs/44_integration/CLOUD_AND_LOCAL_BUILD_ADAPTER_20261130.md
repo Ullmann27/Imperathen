@@ -16,7 +16,7 @@ nach SHA-256 geprüft; geänderte Rezepte erfordern eine bewusste neue Prüfung.
 | Rezept | Workflow | SHA-256 |
 |---|---|---|
 | `release` | `.github/workflows/fold7-city-apk.yml` | `7844e1b4ff7a0f1480c09e0480d17d18df22101ebf563d62871d88021857da29` |
-| `playable-snapshot` | `.github/workflows/fold7-playable-snapshot.yml` | `c0168995f7dae6527f492c53c3a489e876deb0a5d89558cde78d5bc77494f464` |
+| `playable-snapshot` | `.github/workflows/fold7-playable-snapshot.yml` | `e3e5b5d6e312e3ddd32991d4dce21ce815e7f2d8bcca78854c55edc9c144ac0d` |
 
 Das Release-Rezept enthält unverändert 28 Bau- und 16 Grafikschritte. Der
 ausdrücklich beauftragte Testkandidat verwendet die aktuelle 30-Schritt-Fassung:
@@ -123,4 +123,25 @@ Die kleinen Adapterregressionen prüfen echte Gitfixtures einschließlich gleich
 Trees bei verschiedenen Commits, stale/fehlende Quellen, Providertrennung,
 abgebrochene Pflichtschritte, nicht gebundene Tool-JARs, fremde Sperrdateien und
 falsche Versionen. Sie ersetzen keinen tatsächlichen Engine-/APK-Lauf. Es wurden
-21 dieser Kontrollen erfolgreich ausgeführt; der Bau selbst wird separat belegt.
+22 dieser Kontrollen erfolgreich ausgeführt; die elf ergänzenden GitLab-Transport-
+und Publikationskontrollen sowie sieben Kandidatenstatuskontrollen bleiben getrennt
+gezählt. Keine dieser kleinen Serien ist ein Engine- oder APK-Lauf.
+
+
+## Ergänzung: manueller kanonischer GitLab-Prüfbau
+
+Die neue .gitlab/ci/canonical-source.yml ergänzt einen ausdrücklich manuellen
+Quell-/Rezeptdiagnosejob und einen getrennten ausdrücklich manuellen tatsächlichen
+Snapshot-APK-Job. Die bestehende strenge Plattform-DAG bleibt erhalten. Der
+Ausführungsweg, die feste GitHub-Ref, der frische Git-/Tree-Readback, die
+Publikationskontrollen und die offenen Grenzen stehen in
+[GITLAB_CANONICAL_SOURCE_CANDIDATE_20261130.md](GITLAB_CANONICAL_SOURCE_CANDIDATE_20261130.md).
+
+Alle vier portablen Werkzeugkomponenten werden vor Wiederverwendung an ihre
+tatsächlichen Originalpins gebunden, einschließlich der direkten Android-SDK-
+Sperrdatei. Die neue Receipt muss ausdrücklich vollständig sein. Auch die
+vorbereitete Render-Dockerdatei verwendet jetzt denselben portablen Installer
+mit --provider render; der historische SDK-Nachdownload wird dort nicht mehr
+verwendet. Dieser Dockerpfad ist weiterhin nicht gebaut oder deployt. Ein
+unbekanntes Render-Kosten-/Kontingentlimit wird durch diese Textänderung nicht
+überwunden.
