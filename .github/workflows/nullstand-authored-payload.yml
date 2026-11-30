@@ -1,0 +1,80 @@
+name: Materialize exact reviewed workplace payload
+on:
+  push:
+    branches: ['integration/nullstand-four-chats-20261129']
+    paths: ['.github/workflows/nullstand-authored-payload.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: nullstand-authored-payload
+  cancel-in-progress: false
+jobs:
+  preserve-verified-originals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Verify exact production archive and unchanged authored GLBs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "Ullmann27/Imperathen"
+          test "$GITHUB_REF_NAME" = "integration/nullstand-four-chats-20261129"
+          gh api repos/Ullmann27/Imperathen/actions/artifacts/15318821940/zip > "$RUNNER_TEMP/verified-workplaces.zip"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          archive = pathlib.Path(os.environ['RUNNER_TEMP']) / 'verified-workplaces.zip'
+          expected_archive = '0423192f39308ad5747ffd0e48839df0b1c0683fcafa2c7343bfa281096692e9'
+          assert archive.stat().st_size == 140825581
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == expected_archive
+          output = pathlib.Path('prototype/assets/architecture/workplaces')
+          output.mkdir(parents=True, exist_ok=True)
+          definitions = {
+              'valdora_taberna_01.glb': ('7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376', 27904796),
+              'valdora_fabrica_01.glb': ('2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3', 24344064),
+          }
+          receipt = []
+          with zipfile.ZipFile(archive) as zipped:
+              assert zipped.testzip() is None
+              for filename, (checksum, size) in definitions.items():
+                  candidates = [n for n in zipped.namelist() if pathlib.PurePosixPath(n).name == filename]
+                  assert len(candidates) == 1, candidates
+                  data = zipped.read(candidates[0])
+                  assert len(data) == size and hashlib.sha256(data).hexdigest() == checksum
+                  destination = output / filename
+                  if destination.exists():
+                      assert destination.read_bytes() == data, 'Refuse to replace another authored revision'
+                  else:
+                      destination.write_bytes(data)
+                  receipt.append({'path': str(destination), 'bytes': size, 'sha256': checksum})
+          pathlib.Path('artifacts').mkdir(exist_ok=True)
+          pathlib.Path('artifacts/workplace-payload.json').write_text(json.dumps({
+              'source_run': 46282150368, 'source_artifact': 15318821940,
+              'archive_sha256': expected_archive, 'files': receipt,
+              'scope': 'Exact original project production bytes; runtime acceptance remains separate.'
+          }, indent=2) + '\n')
+          PY
+      - name: Preserve only verified payload on its own branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="asset-payload/nullstand-workplaces-20261129"
+          test -z "$(git ls-remote --heads origin "$target")"
+          git switch -c "$target"
+          git add prototype/assets/architecture/workplaces/valdora_taberna_01.glb prototype/assets/architecture/workplaces/valdora_fabrica_01.glb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Preserve hash-verified Taberna and furnished Fabrica production GLBs"
+          git push origin "HEAD:refs/heads/$target"
+          git rev-parse HEAD > artifacts/payload-commit.txt
+          git rev-parse HEAD:prototype/assets/architecture/workplaces/valdora_taberna_01.glb > artifacts/taberna-blob.txt
+          git rev-parse HEAD:prototype/assets/architecture/workplaces/valdora_fabrica_01.glb > artifacts/fabrica-blob.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nullstand-authored-payload-proof
+          path: artifacts/
+          retention-days: 30

@@ -1,0 +1,74 @@
+name: AETERNA market supply and campaign purchase
+on:
+  push:
+    branches: ['fix/aeterna-final-market-replenishment-20261129']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GODOT_VERSION: '4.7.2'
+      IMPERATHEN_ISOLATED_TEST: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify unchanged public architecture and install official engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/architecture/test_index.mjs
+          node tools/architecture/build_index.mjs --check
+          mkdir -p "$RUNNER_TEMP/godot"
+          cd "$RUNNER_TEMP/godot"
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          file="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          curl -fL --retry 3 "$base/SHA512-SUMS.txt" -o SHA512-SUMS.txt
+          curl -fL --retry 3 "$base/$file" -o "$file"
+          expected="$(awk -v name="$file" '$NF == name || $NF == "*" name {print $1}' SHA512-SUMS.txt)"
+          test -n "$expected" && test "$expected" = "$(sha512sum "$file" | awk '{print $1}')"
+          unzip -q "$file"
+          chmod +x "${file%.zip}"
+          echo "GODOT_BIN=$PWD/${file%.zip}" >> "$GITHUB_ENV"
+      - name: Build the actual market and verify collision
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender python3-numpy python3-scipy python3-pil
+          mkdir -p artifacts/market "$RUNNER_TEMP/city-export"
+          git rev-parse HEAD > artifacts/market/source.txt
+          blender -b -t 2 --python-exit-code 1 --python tools/world/build_roman_test_city.py -- --output "$RUNNER_TEMP/city-export" --surface-style viva --texture-size 1024 > artifacts/market/blender.log 2>&1
+          grep -q CITY_BUILD_COMPLETE artifacts/market/blender.log
+          cp "$RUNNER_TEMP/city-export/imperathen_roman_test_city.glb" prototype/assets/world/roman_city_test.glb
+          cp "$RUNNER_TEMP/city-export/roman_city_collision.glb" prototype/assets/world/roman_city_collision.glb
+          cp "$RUNNER_TEMP/city-export/city_manifest.json" prototype/assets/world/roman_city_manifest.json
+          python3 tools/world/check_city_collision_match.py --city prototype/assets/world/roman_city_test.glb --collision prototype/assets/world/roman_city_collision.glb --output artifacts/market/collision.json
+      - name: Run conserved economy and actual campaign purchase on generated city
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --path prototype --import --quit 2>&1 | tee artifacts/market/import.log
+          for pair in 'city_life_test CITY_LIFE_PASS' 'campaign_market_visit_test CAMPAIGN_MARKET_VISIT_PASS'; do
+            script="${pair%% *}"
+            marker="${pair#* }"
+            state="$(mktemp -d "$RUNNER_TEMP/market.XXXXXX")"
+            mkdir -p "$state/data" "$state/config" "$state/cache"
+            XDG_DATA_HOME="$state/data" XDG_CONFIG_HOME="$state/config" XDG_CACHE_HOME="$state/cache" timeout --kill-after=10s 600s "$GODOT_BIN" --headless --path prototype --fixed-fps 60 --script "res://tests/$script.gd" 2>&1 | tee "artifacts/market/$script.log"
+            grep -Fq "$marker" "artifacts/market/$script.log"
+          done
+          if grep -Eq 'SCRIPT ERROR:|^ERROR:' artifacts/market/*.log; then
+            echo "::error::Actual Godot import or gameplay error"
+            exit 1
+          fi
+      - name: Preserve exact-source proof
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: aeterna-market-proof-${{ github.run_id }}
+          path: artifacts/market/
+          if-no-files-found: warn
+          retention-days: 30

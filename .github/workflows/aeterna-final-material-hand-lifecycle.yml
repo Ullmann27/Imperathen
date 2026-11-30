@@ -1,0 +1,67 @@
+name: AETERNA material and live hand lifecycle repair
+on:
+  push:
+    branches: ['fix/aeterna-final-material-hand-lifecycle-20261129']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GODOT_VERSION: '4.7.2'
+      IMPERATHEN_ISOLATED_TEST: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify unchanged public architecture and install official engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/architecture/test_index.mjs
+          node tools/architecture/build_index.mjs --check
+          mkdir -p "$RUNNER_TEMP/godot"
+          cd "$RUNNER_TEMP/godot"
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          file="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          curl -fL --retry 3 "$base/SHA512-SUMS.txt" -o SHA512-SUMS.txt
+          curl -fL --retry 3 "$base/$file" -o "$file"
+          expected="$(awk -v name="$file" '$NF == name || $NF == "*" name {print $1}' SHA512-SUMS.txt)"
+          test -n "$expected" && test "$expected" = "$(sha512sum "$file" | awk '{print $1}')"
+          unzip -q "$file"
+          chmod +x "${file%.zip}"
+          echo "GODOT_BIN=$PWD/${file%.zip}" >> "$GITHUB_ENV"
+      - name: Verify material lifetime and current-beat hand framing
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/material-hand-lifecycle
+          git rev-parse HEAD > artifacts/material-hand-lifecycle/source.txt
+          "$GODOT_BIN" --headless --path prototype --import --quit 2>&1 | tee artifacts/material-hand-lifecycle/import.log
+          if grep -Eq 'SCRIPT ERROR:|^ERROR:' artifacts/material-hand-lifecycle/import.log; then
+            echo "::error::Engine import errors"
+            exit 1
+          fi
+          for pair in 'opening_director_test OPENING_DIRECTOR_TEST' 'resident_catalog_bridge_test RESIDENT_CATALOG_BRIDGE_PASS' 'frontier_people_test FRONTIER_PEOPLE_PASS' 'soldier_visual_test 0 failed' 'legio_art_test failures=0' 'formation_agents_test FORMATION_AGENTS_PASS'; do
+            script="${pair%% *}"
+            marker="${pair#* }"
+            "$GODOT_BIN" --headless --path prototype --fixed-fps 60 --script "res://tests/$script.gd" 2>&1 | tee "artifacts/material-hand-lifecycle/$script.log"
+            grep -Fq "$marker" "artifacts/material-hand-lifecycle/$script.log"
+            if [[ "$script" == "opening_director_test" ]]; then
+              grep -Eq '^OPENING_DIRECTOR_TEST .* checks \[\]' "artifacts/material-hand-lifecycle/$script.log"
+            fi
+            if grep -Eq 'SCRIPT ERROR:|^ERROR:' "artifacts/material-hand-lifecycle/$script.log"; then
+              echo "::error::Engine errors in $script"
+              exit 1
+            fi
+          done
+      - name: Preserve exact-source logs without release assets
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-hand-lifecycle-contract-${{ github.run_id }}
+          path: artifacts/material-hand-lifecycle/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,314 @@
+name: IMPERATHEN Fold7 playable test snapshot (not release-approved)
+on:
+  push:
+    branches: ['integration/fold7-playable-snapshot-20261128']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: fold7-playable-snapshot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  real-city-arm64-qa-apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GODOT_VERSION: '4.7.2'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      IMPERATHEN_ISOLATED_TEST: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PRIVATE_MESHY_TEMPLE_URL: ${{ secrets.IMPERATHEN_PRIVATE_MESHY_TEMPLE_URL }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Document immutable source and run isolated QA package tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/city artifacts/mobile
+          git rev-parse HEAD > artifacts/source-commit.txt
+          python3 -m unittest discover -s tests -p 'android_package_isolation_test.py' -v
+          python3 -m unittest discover -s tests -p 'android_*_test.py' -v
+      - name: Install Blender and verified glTF dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender python3-numpy python3-scipy python3-pil ffmpeg
+          blender -b --python-expr "import numpy; print('BLENDER_NUMPY_OK',numpy.__version__)"
+      - name: Recover existing Meshy assets for the review catalog (read only)
+        env:
+          MESHY_API_KEY: ${{ secrets.IMPERATHEN_MESHY_API_KEY || secrets.MESHY_API_KEY }}
+        run: |
+          python3 tools/art/recover_meshy_sources.py --report artifacts/city/meshy-recovery.json
+      - name: Build original city, forum geometry and grounded NPC layout
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/city-export" prototype/assets/world
+          # Blender-free layout regression of the same generator: closed wall
+          # at every gate, no prop/tree inside buildings or on main streets,
+          # unchanged market anchors, tiled ground surfaces, portico steps.
+          python3 -m unittest tests/roman_city_layout_test.py -v 2>&1 | tee artifacts/city/layout-test.log
+          blender -b -t 2 --python-exit-code 1 --python tools/world/build_roman_test_city.py -- \
+            --output "$RUNNER_TEMP/city-export" --surface-style viva --texture-size 1024 \
+            > artifacts/city/blender.log 2>&1
+          grep -q CITY_BUILD_COMPLETE artifacts/city/blender.log
+          cp "$RUNNER_TEMP/city-export/imperathen_roman_test_city.glb" prototype/assets/world/roman_city_test.glb
+          cp "$RUNNER_TEMP/city-export/roman_city_collision.glb" prototype/assets/world/roman_city_collision.glb
+          cp "$RUNNER_TEMP/city-export/city_manifest.json" prototype/assets/world/roman_city_manifest.json
+          sha256sum prototype/assets/world/roman_city_test.glb prototype/assets/world/roman_city_collision.glb > artifacts/city/city-sha256.txt
+          # Check actual exported geometry against its collision mesh.
+          python3 tools/world/check_city_collision_match.py \
+            --city prototype/assets/world/roman_city_test.glb \
+            --collision prototype/assets/world/roman_city_collision.glb \
+            --output artifacts/city/collision-match.json | tee artifacts/city/collision-match.log
+          grep -q CITY_COLLISION_MATCH_PASS artifacts/city/collision-match.log
+      - name: Import the original private Meshy temple if secure URL is available
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$PRIVATE_MESHY_TEMPLE_URL" ]]; then
+            echo "PRIVATE_TEMPLE_NOT_PRESENT: optional QA continues; full release stays blocked."
+            exit 0
+          fi
+          # The signed download link is never recorded in git, stdout, or artifacts.
+          umask 077
+          curl --fail --silent --show-error --location --retry 2 "$PRIVATE_MESHY_TEMPLE_URL" \
+            -o "$RUNNER_TEMP/original-private-temple.glb"
+          blender -b -t 2 --python-exit-code 1 --python tools/world/prepare_private_temple.py -- \
+            --input "$RUNNER_TEMP/original-private-temple.glb" \
+            --output "$RUNNER_TEMP/private-temple" \
+            > artifacts/city/temple-preparation.log 2>&1
+          cp "$RUNNER_TEMP"/private-temple/roman_meshy_temple_*.glb prototype/assets/world/
+          cp "$RUNNER_TEMP/private-temple/temple_review.json" prototype/assets/world/roman_temple_review.json
+          echo "PRIVATE_TEMPLE_LODS_PRESENT: actual privately supplied model; measured bounds in temple_review.json"
+      - name: Stage exact owner story models for Android QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/stage_owner_runtime.py --archive "$RUNNER_TEMP/sextus-runtime.zip" --report artifacts/city/sextus-stage.json
+          echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
+          python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "artifacts/city/vibius-stage.json"
+          echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
+      - name: Import the user's already rigged original boy without new secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/stage_original_youth.py \
+            --archive "$RUNNER_TEMP/imperathen-original-youth-runtime.zip" \
+            --report artifacts/city/original-youth-status.json
+          test -s prototype/assets/characters/hero_meshy_italia_0.glb
+      - name: Retarget recorded human walk run and unarmed combat onto the exact original youth
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/youth-mocap"
+          curl -fLsS --retry 3 --connect-timeout 15 --max-time 90 'https://accad.ohio-state.edu/sites/accad.osu.edu/files/Male2_bvh.zip' -o "$RUNNER_TEMP/accad-male2.zip"
+          # The story explicitly requests the original youth in civilian clothing.
+          # Build that private derivative from the pristine sources BEFORE the
+          # armoured retarget overwrites them. Never commit private GLBs.
+          OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 /usr/bin/python3 tools/characters/stage_youth_civil.py \
+            --source prototype/assets/characters --accad-archive "$RUNNER_TEMP/accad-male2.zip" \
+            --work "$RUNNER_TEMP/youth-civil"
+          for lod in 0 1 2 3; do test -s "prototype/assets/characters/hero_meshy_italia_civil_$lod.glb"; done
+          test -s prototype/assets/animations/accad_youth_civil_motion.json
+          OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 /usr/bin/python3 tools/characters/retarget_accad_youth.py \
+            --archive "$RUNNER_TEMP/accad-male2.zip" --input prototype/assets/characters \
+            --output "$RUNNER_TEMP/youth-mocap" --report artifacts/city/youth-mocap-report.json
+          cp "$RUNNER_TEMP"/youth-mocap/hero_meshy_italia_*.glb prototype/assets/characters/
+          cp artifacts/city/youth-mocap-report.json prototype/assets/animations/accad_youth_motion.json
+      - name: Static audit of exact Roman city asset bytes and private blockers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/world/check_city_release_assets.py \
+            --prototype prototype --output artifacts/city/city-asset-audit.json
+      - name: Install official checksum-verified Godot engine and Android templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/godot" "$RUNNER_TEMP/templates/4.7.2.stable"
+          cd "$RUNNER_TEMP/godot"
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          curl --fail --location --retry 3 "$base/SHA512-SUMS.txt" -o SHA512-SUMS.txt
+          curl --fail --location --retry 3 "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -o godot.zip
+          curl --fail --location --retry 3 "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o templates.tpz
+          python3 - <<'PY'
+          import hashlib,os,pathlib,zipfile
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"godot"
+          sums={line.split()[-1].lstrip("*"):line.split()[0] for line in (root/"SHA512-SUMS.txt").read_text().splitlines() if line.strip()}
+          for local,remote in (("godot.zip","Godot_v4.7.2-stable_linux.x86_64.zip"),("templates.tpz","Godot_v4.7.2-stable_export_templates.tpz")):
+              with (root/local).open("rb") as f: actual=hashlib.file_digest(f,"sha512").hexdigest()
+              if actual!=sums.get(remote): raise SystemExit("Official Godot SHA512 mismatch: "+remote)
+          with zipfile.ZipFile(root/"godot.zip") as z:z.extractall(root)
+          target=pathlib.Path(os.environ["RUNNER_TEMP"])/"templates/4.7.2.stable"
+          with zipfile.ZipFile(root/"templates.tpz") as z:
+              for name in ("android_debug.apk","android_release.apk","version.txt"):
+                  (target/name).write_bytes(z.read("templates/"+name))
+          PY
+          chmod +x "Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
+          echo "TEMPLATE_DIR=$RUNNER_TEMP/templates/4.7.2.stable" >> "$GITHUB_ENV"
+      - name: Build the distinct authored Marcus family
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tools/characters/install_marcus_blender.sh "$RUNNER_TEMP/marcus-blender"
+          "$RUNNER_TEMP/marcus-blender/blender" -b -t 2 --python-exit-code 1 -P tools/characters/build_marcus.py -- --evidence artifacts/marcus
+          python3 tools/characters/validate_hero.py prototype/assets/characters/marcus_quality_{0,1,2,3}.glb --report artifacts/marcus/validation.json
+          echo "IMPERATHEN_REQUIRE_MARCUS=1" >> "$GITHUB_ENV"
+      - name: Complete native vegetation meshes and distance impostors
+        shell: bash
+        run: bash tools/integration/prepare_vegetation_assets.sh
+      - name: Reconcile three measured kick tracks before functional gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/rebake_melee_kicks.py --godot "$GODOT_BIN" --report artifacts/kick-rebake --apply
+      - name: Recover exact German dialogue artifacts for the combined source
+        uses: actions/download-artifact@v4
+        with:
+          pattern: german-dialogue-*-46131134266
+          path: artifacts/voice-candidates
+          run-id: 46131134266
+          github-token: ${{ github.token }}
+      - name: Recover available seven-line retry results (no paid generation)
+        # Missing retry artifacts cannot conceal unrelated engine/asset defects.
+        # The strict authored coverage gate below still blocks every missing line.
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: german-dialogue-recovery-*-46147196180
+          path: artifacts/voice-candidates
+          run-id: 46147196180
+          github-token: ${{ github.token }}
+      - name: Recover targeted Sextus retry if available
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: german-dialogue-segmented-sextus-46156428119
+          path: artifacts/voice-targeted
+          run-id: 46156428119
+          github-token: ${{ github.token }}
+      - name: Stage accepted German speech before source fingerprint and export
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/voice
+          "$GODOT_BIN" --headless --path prototype --import --quit
+          "$GODOT_BIN" --headless --path prototype --script res://tests/tools/export_dialogue_lines.gd -- "$GITHUB_WORKSPACE/artifacts/voice/authored.json"
+          python3 tools/audio/test_voice_contract.py
+          python3 tools/audio/test_reanchor_imported_voice_onsets.py
+          python3 tools/audio/stage_verified_dialogue.py --authored artifacts/voice/authored.json --candidates artifacts/voice-candidates --report artifacts/voice/staged.json --missing artifacts/voice/missing.json
+          # Stage the targeted retry against the already validated manifest:
+          # if the general recovery supplied the same line it remains the
+          # authoritative recording. Never replace or silently duplicate it.
+          if [[ -d artifacts/voice-targeted ]] && find artifacts/voice-targeted -name manifest.fragment.json -print -quit | grep -q .; then
+            python3 tools/audio/stage_verified_dialogue.py --authored artifacts/voice/authored.json --candidates artifacts/voice-targeted --report artifacts/voice/staged-targeted.json --missing artifacts/voice/missing.json
+            python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("artifacts/voice/staged.json")
+          a=json.loads(p.read_text())
+          b=json.loads(p.with_name("staged-targeted.json").read_text())
+          rows=a["rows"]+b["rows"]
+          if len({r["line_id"] for r in rows})!=len(rows):
+              raise SystemExit("Duplicate staged recording receipt")
+          a.update(staged=len(rows),remaining_unrecorded=b["remaining_unrecorded"],rows=rows,skipped=a["skipped"]+b["skipped"])
+          p.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n")
+          PY
+          fi
+          "$GODOT_BIN" --headless --path prototype --import --quit
+          "$GODOT_BIN" --headless --path prototype --fixed-fps 60 --script res://tests/dialogue_lipsync_test.gd -- "--measure-staged-onsets=$GITHUB_WORKSPACE/artifacts/voice/staged.json" "--onset-output=$GITHUB_WORKSPACE/artifacts/voice/imported-onsets.json" 2>&1 | tee artifacts/voice/imported-onsets.log
+          grep -q IMPORTED_VOICE_ONSETS_PASS artifacts/voice/imported-onsets.log
+          python3 tools/audio/reanchor_imported_voice_onsets.py --staged artifacts/voice/staged.json --measured artifacts/voice/imported-onsets.json --report artifacts/voice/onset-derivation.json
+          python3 tools/audio/audit_german_dialogue.py artifacts/voice/authored.json --report artifacts/voice/coverage.json
+      - name: Mandatory core gameplay smoke tests for the exact integrated source
+        shell: bash
+        env:
+          IMPERATHEN_FULL_ASSET_ACCEPTANCE: '1'
+          IMPERATHEN_REQUIRE_ORIGINAL_YOUTH: '1'
+        run: |
+          set -euo pipefail
+          python3 tools/check_prototype.py --godot "$GODOT_BIN" --keep-going --jobs 2 --report artifacts/test-snapshot --only \
+            import domain combat_model village_childhood locomotion_regression action_world quarter_street_walk qa_city_routes qa_real_walk youth_mocap marcus_character campaign_bible world_workshop_entry live_npc_voice mission_result_voice dialogue_lipsync vegetation_safe horse_rig party_city main_scene
+      - name: Record still-open strict release requirements (not acceptance)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/audio/audit_german_dialogue.py artifacts/voice/authored.json --report artifacts/voice/coverage.json
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("artifacts/mobile/DELIVERY_STATUS.json")
+          p.parent.mkdir(parents=True,exist_ok=True)
+          p.write_text(json.dumps({
+              "purpose":"owner-requested integrated playable test snapshot",
+              "release_approved":False,"motion_quality_gate":"not_performed_for_snapshot",
+              "full_authored_voice_coverage":"see artifacts/voice/coverage.json",
+              "physical_fold7_device_test":"not_run",
+              "private_meshy_originals":"only verified staged derivatives; see recovery/asset reports",
+              "package":"at.heinz.imperathen.qa","original_app_preserved":True,
+              "signature":"isolated ephemeral QA certificate, not a production update"
+          },indent=2)+"\n")
+          PY
+      - name: Prepare Android SDK and isolated QA signing key (never the installed app key)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -x "$ANDROID_HOME/build-tools/35.0.1/apksigner" || ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.1' 'platforms;android-35'
+          fi
+          test -x "$JAVA_HOME_17_X64/bin/keytool"
+          umask 077
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
+          "$JAVA_HOME_17_X64/bin/keytool" -genkeypair -noprompt -keystore "$RUNNER_TEMP/qa-debug.jks" \
+            -storepass:env GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD -keypass:env GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD \
+            -alias imperathen-qa -keyalg RSA -keysize 3072 -validity 365 \
+            -dname 'CN=IMPERATHEN QA Prototype, O=IMPERATHEN, C=AT'
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/qa-debug.jks" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
+      - name: Export and verify actual integrated ARM64 test APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="IMPERATHEN-Fold7-TEST-${GITHUB_SHA:0:8}.apk"
+          python3 tools/build_android_prototype.py --test-snapshot --qa-package \
+            --godot "$GODOT_BIN" --sdk-root "$ANDROID_HOME" --java-home "$JAVA_HOME_17_X64" \
+            --template-dir "$TEMPLATE_DIR" --keystore "$KEYSTORE_PATH" --keystore-user imperathen-qa \
+            --motion-evidence artifacts/test-snapshot --abi arm64-v8a --renderer compatibility \
+            --output "artifacts/mobile/$APK" --timeout 900
+          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --print-certs "artifacts/mobile/$APK" > artifacts/mobile/certificate-proof.txt
+          sha256sum "artifacts/mobile/$APK" > artifacts/mobile/SHA256SUMS.txt
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("artifacts/mobile/DELIVERY_STATUS.json")
+          d=json.loads(p.read_text())
+          apk=next(p.parent.glob("IMPERATHEN-Fold7-TEST-*.apk"))
+          d.update(apk=apk.name,apk_bytes=apk.stat().st_size,package_validation="passed")
+          p.write_text(json.dumps(d,indent=2)+"\n")
+          PY
+      - name: Upload installable QA APK only after signature and payload validation
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: IMPERATHEN-Fold7-installable-test-${{ github.run_number }}
+          path: artifacts/mobile/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain diagnostic evidence separately from the APK
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: IMPERATHEN-Fold7-test-evidence-${{ github.run_number }}
+          path: |
+            artifacts/source-commit.txt
+            artifacts/test-snapshot/
+            artifacts/city/
+            artifacts/voice/
+            artifacts/marcus/
+            artifacts/kick-rebake/
+          if-no-files-found: warn
+          retention-days: 30

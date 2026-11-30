@@ -1,0 +1,25 @@
+name: AETERNA final integration preflight
+on:
+  push:
+    branches: ['integration/aeterna-final-20261128']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify the exact source revision and unchanged architecture index
+        run: |
+          git rev-parse HEAD
+          node tools/architecture/test_index.mjs
+          node tools/architecture/build_index.mjs --check
+      - name: Asset identity, export, and motion-gate unit tests
+        run: |
+          python3 -m unittest discover -s tests -p 'android_*_test.py' -v
+          python3 -m unittest discover -s tests -p 'motion_quality_gate_test.py' -v
+      - name: Compile integrated audio tools without model inference
+        run: python3 -m py_compile tools/audio/align_visemes.py tools/audio/produce_dialogue_candidates.py tools/audio/test_phrase_onset_bounds.py

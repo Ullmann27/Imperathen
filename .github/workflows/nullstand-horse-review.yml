@@ -1,0 +1,258 @@
+name: IMPERATHEN original horse Cycles review
+
+'on':
+  push:
+    branches: ['integration/nullstand-four-chats-20261129']
+    paths:
+      - '.github/workflows/nullstand-horse-review.yml'
+      - 'tools/art/horse_review_nullstand.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nullstand-horse-review-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render-original-horse:
+    if: github.ref == 'refs/heads/integration/nullstand-four-chats-20261129'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      BLENDER_VERSION: '4.3.2'
+      BLENDER_ARCHIVE_SHA256: '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6'
+      HORSE_SOURCE_SHA256: '42c1ce14fa361c645a5422c575d811176bb05e01fd2094d7dcd861c436c748a7'
+      HORSE_REVIEW_SCRIPT_BLOB: '7bdcfb710b97e2e8d71b64b8bac0ffb1f3f59244'
+      PYTHONNOUSERSITE: '1'
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '4'
+    steps:
+      - name: Check out the existing public source and exact review pipeline
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nullstand-horse-review.yml
+            /tools/art/horse_review_nullstand.py
+            /tools/art/authoring_tools/install_oidn.py
+            /prototype/assets/meshy/mounts/mount_legacy_bay_horse_0.glb
+            /prototype/assets/horse/README.md
+
+      - name: Install existing CPU runtime dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/nullstand-horse/toolchains
+          git rev-parse HEAD > artifacts/nullstand-horse/source-commit.txt
+          git ls-tree -r HEAD -- .github/workflows/nullstand-horse-review.yml tools/art/horse_review_nullstand.py tools/art/authoring_tools/install_oidn.py prototype/assets/meshy/mounts/mount_legacy_bay_horse_0.glb prototype/assets/horse/README.md > artifacts/nullstand-horse/source-blobs.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgl1 libegl1 libxi6 libxrender1 libxfixes3 libxkbcommon0 libxxf86vm1 libsm6 libice6 python3-pil
+          python3 -m py_compile tools/art/horse_review_nullstand.py tools/art/authoring_tools/install_oidn.py
+          test "$(git hash-object tools/art/horse_review_nullstand.py)" = "$HORSE_REVIEW_SCRIPT_BLOB"
+
+      - name: Independently inspect original GLB and embedded PBR bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, os, struct
+          from pathlib import Path
+          from PIL import Image
+          source = Path('prototype/assets/meshy/mounts/mount_legacy_bay_horse_0.glb')
+          data = source.read_bytes()
+          actual = hashlib.sha256(data).hexdigest()
+          assert actual == os.environ['HORSE_SOURCE_SHA256'], 'Original horse bytes differ'
+          assert struct.unpack_from('<4sII', data) == (b'glTF', 2, len(data))
+          chunks, offset = {}, 12
+          while offset < len(data):
+              size, kind = struct.unpack_from('<I4s', data, offset)
+              offset += 8
+              assert offset + size <= len(data) and kind not in chunks
+              chunks[kind] = data[offset:offset + size]
+              offset += size
+          assert offset == len(data) and b'JSON' in chunks and b'BIN\0' in chunks
+          gltf = json.loads(chunks[b'JSON'])
+          assert not gltf.get('animations') and not gltf.get('skins'), 'This source is the unrigged LOD0 derivative'
+          images = []
+          for image in gltf['images']:
+              assert 'uri' not in image and 'bufferView' in image
+              view = gltf['bufferViews'][image['bufferView']]
+              assert view.get('buffer', 0) == 0
+              start = view.get('byteOffset', 0)
+              raw = chunks[b'BIN\0'][start:start + view['byteLength']]
+              assert len(raw) == view['byteLength']
+              with Image.open(io.BytesIO(raw)) as decoded:
+                  size = list(decoded.size)
+                  decoded.verify()
+              images.append({'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'size': size})
+          assert sorted(row['size'] for row in images) == [[1024, 1024], [1024, 1024], [2048, 2048]]
+          materials = gltf['materials']
+          pbr = [material for material in materials if
+              'baseColorTexture' in material.get('pbrMetallicRoughness', {}) and
+              'metallicRoughnessTexture' in material.get('pbrMetallicRoughness', {}) and
+              'normalTexture' in material]
+          assert len(pbr) == 1, 'Expected one original fully textured PBR horse material'
+          meshes = []
+          for mesh in gltf['meshes']:
+              counts = []
+              for primitive in mesh['primitives']:
+                  assert primitive.get('mode', 4) == 4 and not primitive.get('targets')
+                  assert not any(key.startswith(('JOINTS_', 'WEIGHTS_')) for key in primitive['attributes'])
+                  index_count = gltf['accessors'][primitive['indices']]['count'] if 'indices' in primitive else gltf['accessors'][primitive['attributes']['POSITION']]['count']
+                  assert index_count > 0 and index_count % 3 == 0
+                  counts.append(index_count // 3)
+              meshes.append({'name': mesh.get('name', ''), 'triangles': sum(counts)})
+          record = {'source_sha256': actual, 'source_bytes': len(data),
+              'source_kind': 'existing_textured_meshy_lod0_project_derivative',
+              'meshes': meshes, 'images': images, 'pbr_materials': pbr,
+              'rigged_game_derivative_rendered': False}
+          Path('artifacts/nullstand-horse/input-source-audit.json').write_text(json.dumps(record, indent=2) + '\n')
+          print('HORSE_SOURCE_AUDIT_PASS', json.dumps({'meshes': meshes, 'image_sizes': [row['size'] for row in images]}))
+          PY
+
+      - name: Install checksum-verified Blender 4.3.2 and pinned OIDN 2.5.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/horse-toolchains"
+          blender_archive="blender-$BLENDER_VERSION-linux-x64.tar.xz"
+          blender_base="https://mirrors.ocf.berkeley.edu/blender/release/Blender4.3"
+          # Same public Blender mirror and independent release pin as the existing production workflow.
+          curl -fL --retry 3 --connect-timeout 15 --max-time 600 "$blender_base/$blender_archive" -o "$RUNNER_TEMP/horse-toolchains/$blender_archive"
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          archive = Path(os.environ['RUNNER_TEMP']) / 'horse-toolchains' / f"blender-{os.environ['BLENDER_VERSION']}-linux-x64.tar.xz"
+          with archive.open('rb') as stream:
+              actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+          assert actual == os.environ['BLENDER_ARCHIVE_SHA256'], 'Pinned Blender archive differs'
+          receipt = {'version': os.environ['BLENDER_VERSION'], 'sha256': actual, 'bytes': archive.stat().st_size,
+              'url': 'https://mirrors.ocf.berkeley.edu/blender/release/Blender4.3/' + archive.name}
+          Path('artifacts/nullstand-horse/toolchains/blender-download.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+          tar -xJf "$RUNNER_TEMP/horse-toolchains/$blender_archive" -C "$RUNNER_TEMP/horse-toolchains"
+          blender_directory="$RUNNER_TEMP/horse-toolchains/blender-$BLENDER_VERSION-linux-x64"
+          "$blender_directory/blender" --version | tee artifacts/nullstand-horse/toolchains/blender-version.txt
+          echo "$blender_directory" >> "$GITHUB_PATH"
+          python3 tools/art/authoring_tools/install_oidn.py --root "$RUNNER_TEMP/horse-oidn" 2>&1 | tee artifacts/nullstand-horse/toolchains/oidn-install.log
+          cp "$RUNNER_TEMP/horse-oidn/verified_install.json" artifacts/nullstand-horse/toolchains/oidn-verified-install.json
+
+      - name: Verify bundled Blender Python and native Cycles
+        shell: bash
+        run: |
+          set -euo pipefail
+          blender --background --factory-startup --threads 4 --python-exit-code 1 --python-expr "import bpy, _cycles, numpy, json; assert bpy.app.version[:3] == (4, 3, 2); print('HORSE_TOOLCHAIN_PASS', json.dumps({'blender': bpy.app.version_string, 'numpy': numpy.__version__, 'native_oidn': bool(_cycles.with_openimagedenoise)}))" 2>&1 | tee artifacts/nullstand-horse/toolchains/blender-probe.log
+
+      - name: Render actual original horse at full resolution
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o artifacts/nullstand-horse/render-resources.txt \
+            blender --background --factory-startup --threads 4 --python-exit-code 1 \
+            --python tools/art/horse_review_nullstand.py -- \
+            --source prototype/assets/meshy/mounts/mount_legacy_bay_horse_0.glb \
+            --output "$GITHUB_WORKSPACE/artifacts/nullstand-horse/render" \
+            --threads 4 --samples 160 --preview-samples 24 \
+            --preview-width 1600 --width 2880 --height 2160 \
+            --tile-rows 256 --tile-overlap 64 --save-blend \
+            --oidn-root "$RUNNER_TEMP/horse-oidn" \
+            --scratch-directory "$RUNNER_TEMP/horse-float-intermediates" \
+            2>&1 | tee artifacts/nullstand-horse/render.log
+
+      - name: Independently verify actual images, source invariants and artifact hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, struct
+          from pathlib import Path
+          from PIL import Image
+          root = Path('artifacts/nullstand-horse')
+          output = root / 'render'
+          report = json.loads((output / 'render_manifest.json').read_text())
+          source = json.loads((root / 'input-source-audit.json').read_text())
+          digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          assert report['status'] == 'rendered_source_verified'
+          assert report['source_sha256'] == source['source_sha256'] == os.environ['HORSE_SOURCE_SHA256']
+          assert digest(Path('prototype/assets/meshy/mounts/mount_legacy_bay_horse_0.glb')) == report['source_sha256']
+          assert report['source_bytes_unchanged'] is True
+          assert report['source_geometry_transforms_uv_unchanged'] is True
+          assert report['source_pbr_graph_and_texture_bytes_unchanged'] is True
+          assert report['script_sha256'] == digest(Path('tools/art/horse_review_nullstand.py'))
+          assert report['engine'] == 'CYCLES' and report['device'] == 'CPU' and report['threads'] == 4
+          assert report['blender_version'] == '4.3.2' and report['samples_max'] == 160
+          textures = [node['image'] for material in report['source_material_snapshot'] for node in material['nodes'] if 'image' in node]
+          assert sorted(row['packed_sha256'] for row in textures) == sorted(row['sha256'] for row in source['images'])
+          assert sorted(row['size'] for row in textures) == sorted(row['size'] for row in source['images'])
+          expected = {
+              'IMPERATHEN_Pferd_Vorschau.png': (1600, 1200, 24),
+              'IMPERATHEN_Pferd_Ganzkoerper.png': (2880, 2160, 160),
+              'IMPERATHEN_Pferd_Kopfdetail.png': (2880, 2160, 160),
+          }
+          captures = report['captures']
+          assert len(captures) == 3 and {row['file'] for row in captures} == set(expected)
+          def verify_file(relative, expected_hash):
+              path = (output / relative).resolve()
+              assert path.is_relative_to(output.resolve()) and path.is_file()
+              assert digest(path) == expected_hash, str(path)
+              return path
+          for capture in captures:
+              path = verify_file(capture['file'], capture['sha256'])
+              width, height, samples = expected[path.name]
+              with path.open('rb') as stream:
+                  header = stream.read(33)
+              assert header[:8] == b'\x89PNG\r\n\x1a\n'
+              assert struct.unpack_from('>II', header, 16) == (width, height)
+              assert header[24] == 16 and header[25] == 2, 'Expected original 16-bit RGB PNG'
+              with Image.open(path) as decoded:
+                  assert decoded.size == (width, height)
+                  decoded.verify()
+              assert capture['samples_max'] == samples
+              assert capture['camera']['resolution'] == [width, height]
+              bounds = capture['camera']['actual_subject_bounds']
+              padding = capture['camera']['subject_padding']
+              assert bounds[0] >= padding and bounds[1] >= padding
+              assert bounds[2] <= 1 - padding and bounds[3] <= 1 - padding
+              denoise = capture['denoising']
+              assert denoise['no_upscaling'] is True and denoise['each_output_row_written_once'] is True
+              assert denoise['camera_resolution'] == [width, height]
+              covered = 0
+              for tile in denoise['tiles']:
+                  start, end = tile['core_rows_bottom_up']
+                  assert start == covered and start < end <= height
+                  covered = end
+                  verify_file(tile['png'], tile['png_sha256'])
+                  verify_file(tile['unfiltered_png'], tile['unfiltered_sha256'])
+                  info = tile['denoising']
+                  verify_file(info['log'], info['log_sha256'])
+                  for exr in info['raw_passes']:
+                      verify_file(exr['file'], exr['sha256'])
+              assert covered == height
+              verify_file(capture['unfiltered_png']['file'], capture['unfiltered_png']['sha256'])
+          blend = verify_file(report['blend']['file'], report['blend']['sha256'])
+          with blend.open('rb') as stream:
+              assert stream.read(7) == b'BLENDER'
+          receipt = {'status': 'ACTUAL_RENDER_AND_SOURCE_INVARIANTS_VERIFIED',
+              'source_commit': (root / 'source-commit.txt').read_text().strip(),
+              'source_sha256': report['source_sha256'], 'render_manifest_sha256': digest(output / 'render_manifest.json'),
+              'captures': [{key: row[key] for key in ('file', 'sha256', 'bytes')} for row in captures],
+              'blender_file_sha256': report['blend']['sha256'],
+              'visual_review': 'REQUIRES_SEPARATE_IMAGE_INSPECTION',
+              'game_runtime_or_android_acceptance': False}
+          (root / 'independent-verification.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print('HORSE_INDEPENDENT_VERIFICATION_PASS', json.dumps(receipt))
+          PY
+
+      - name: Preserve real images, editable scene, manifest, logs and linear evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: imperathen-original-horse-review-${{ github.run_id }}
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 1
+          path: |
+            artifacts/nullstand-horse/
+            !artifacts/nullstand-horse/render/temporary_pfm/

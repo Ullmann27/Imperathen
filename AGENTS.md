@@ -1,5 +1,14 @@
 # Arbeitsauftrag für Agenten – IMPERATHEN
 
+## Asset-First-Produktionsstandard – 29.11.2026
+
+Für neue Assets gilt [die Produktionsbibel](docs/44_integration/ASSET_FIRST_PRODUCTION_BIBLE.md) mit [Render-Mastertemplate](docs/44_integration/ASSET_RENDER_MASTER_TEMPLATE.md) und [Charakter-Nachfolge](docs/44_integration/CHARACTER_LIVELINESS_NEXT.md). Vorhandene platzierte Gebäude, Runtime- und Save-Autoritäten bleiben erhalten. Die Standardwerte sind Prüfziele, keine ungetesteten Freigaben. Der [Asset-DEV_LOG](docs/44_integration/ASSET_FIRST_DEV_LOG.md) hält Nachweise und Blocker fest.
+
+## Verbindlicher CharacterCore-Standard – 28.11.2026 (Auftraggeber)
+
+Vor jeder Figuren-, Meshy-, Blender-, Rigging-, Animations- oder Ausrüstungsänderung die AETERNA CharacterCore-Grundlage und ihre aktuellen Nachfolger prüfen. Referenz: feature/aeterna-character-foundation-integration-20261128, Commit db3153cb401963e7e54f1665b00a3efebb6358d9, docs/44_integration/CHARACTER_CORE_PHASE1.md; zusätzlich die aktuelle Equipment-Phase und gemeinsame Integrationsrevision prüfen. Keine konkurrierende Bewegungsautorität oder parallele Animationsarchitektur einführen. Originalmeshes erhalten; Rigadapter, Bone-Namen, AnimationTree, Terrain-IK, Blicksteuerung und Ausrüstungsschnittstellen an den gemeinsamen Vertrag anbinden. Vor Laufzeitfreigabe pro Modellfamilie tatsächlichen Godot-Import, CharacterCore-Bindung, Bewegung, Bodenkontakt, Deformation, LOD und Ausrüstung nachweisen. Statische Review-GLBs sind keine integrierten NPCs. Bestehende Spielautorität und Qualitätsgates nicht umgehen. Alle Agenten müssen diese Regel vor Änderungen lesen; die vollständige Integration ist auf einer gemeinsamen Revision nachzuweisen.
+
+
 ## Verbindliche Lieferregel: gemeinsamer Stand Null (26.11.2026)
 
 Der Auftraggeber verlangt die vollständige Integration der jeweils bereits entwickelten Neuerungen und selbstständige Reparatur aller fehlgeschlagenen Prüfungen. Keine alten APKs, Zwischen-Builds, isolierten Teilstände, Screenshots oder Arbeitspläne als Ersatz für die beauftragte Lieferung ausgeben. Alle parallelen Entwicklungen gegen einen gemeinsamen Quellstand abgleichen, Konflikte und fehlende Laufzeitanschlüsse beheben, CI-Fehler bis zur Ursache verfolgen und die vollständige Regression, Motion-/Sprach-/Asset-Gates, APK-Inhaltsprüfung und Signatur auf derselben Quellrevision erneut ausführen. Tests nicht löschen, umgehen oder Qualitätsgrenzen absenken. Noch nicht integrierte Änderungen oder fehlende Prüfnachweise blockieren die Gesamtauslieferung. Interne CI-Prüfpakete sind keine Nutzerlieferung. Erst nach belegter Gesamtfreigabe den aktuellen APK-Link samt knappen Nachweisen ausgeben; bei einer technisch nicht abschließbaren Aufgabe knapp und wahrheitsgemäß den Blocker benennen, ohne eine Zwischen-APK als Ergebnis anzubieten. Bestehende Grenzen zu main, Signierschlüsseln, Kosten und Geräteabnahme bleiben unverändert.
@@ -79,3 +88,26 @@ Der aktuelle Auftrag enthält keinen Merge nach `main`, keinen Store-Release und
 ## Übergabe
 
 Zum Abschluss konkrete Dateien, Issue-Nummern, Branch und Commit nennen, tatsächlich überprüfte Ergebnisse von geplanten Arbeiten trennen und den nächsten ausführbaren Schritt beschreiben. Den Spielerfolg und die gewünschte offene Karriereentwicklung bewahren; keine automatische Kaiserkarriere und kein versteckter Ersatz der Stadtbausimulation durch reine Menüverwaltung.
+
+
+## Architektur- und GitHub-Regeln – 28.11.2026 (verbindliche Ergänzung)
+
+- Vor jeder Aufgabe die **tatsächliche Zielrevision** bestimmen und deren `AGENTS.md` sowie `ARCHITEKTUR_INDEX.md` lesen. Nicht von der historisch leeren `main` ausgehen. Bestehende Leases und die aktuelle gemeinsame Integrationslinie prüfen.
+- Pro Durchlauf genau eine zusammenhängende Phase oder ein Issue. Eigenen `feature/<modulname>`-Branch vom passenden geprüften Stand erstellen, bei Korrekturen einen isolierten Fix-Branch nutzen. Kein direkter Commit oder Merge nach `main`; bestehende Freigabe- und Kostengrenzen gelten weiter.
+- Neuer GDScript-Code muss statisch typisiert und vollständig implementiert sein. Keine funktionslosen Methoden oder Platzhalter. Native `SkeletonModifier3D`-, `TwoBoneIK3D`- und `LookAtModifier3D`-APIs verwenden, wenn das Feature sie benötigt; keine neuen `SkeletonIK3D`-Abhängigkeiten. Native TwoBoneIK3D-Features benötigen Godot 4.6+; der aktuelle Prüfbuild verwendet Godot 4.7.2. Keine ungeprüfte 4.4-Kompatibilität versprechen.
+- Keine `.uid`-Dateien manuell erzeugen, ändern oder löschen und keinen `.godot/`-Cache versionieren oder manipulieren. Bestehende Referenzen bewahren; enginegenerierte Cache-Dateien sind kein Quellcode.
+- Der Root-Index ist eine **deterministische Inventur des jeweiligen Branches**: globale und innere Klassendeklarationen, Basistypen, Signale, öffentliche Methoden (ohne führenden Unterstrich) der tatsächlich vorhandenen Runtime-Skripte unter `prototype/scripts/` außer dem Testverzeichnis sowie Autoloads aus `prototype/project.godot`. Altcode wird wortgetreu erfasst; der Index ist kein Godot-Compiler und kein Nachweis vollständiger Typisierung.
+- **Vor jedem Pull Request** neue/entfernte Runtime-Dateien im Git-Index erfassen und den Root-Index regenerieren, dann Generator-Test und Aktualitätsprüfung ausführen:
+  ```sh
+  node tools/architecture/build_index.mjs
+  node tools/architecture/test_index.mjs
+  node tools/architecture/build_index.mjs --check
+  git add ARCHITEKTUR_INDEX.md
+  ```
+  Anschließend den tatsächlich vorgesehenen Diff kontrollieren und mit dem Feature committen. Der read-only Workflow prüft relevante PRs, schreibt aber nicht ins Repository und führt keine Merges aus. Auf abweichenden älteren Branches zuerst die Foundation übernehmen, sobald freigegeben; keine fremden Änderungen überschreiben.
+- Für jeden PR drei getrennte **simulierte Prüfschritte** dokumentieren: Godot Architect (Node-/Interface-Vertrag und Implementierung), Bug-Hunter/QA (Syntax-/Null-/Performance-/Indexprüfung und reproduzierbare Befunde), Lead Integrator (Korrektur, tatsächliche Tests, Git-Diff und Übergabe). Simulation ersetzt keine unabhängige Engine-Ausführung. Bei Setup ohne Runtime-Änderung ist das ausdrücklich festzuhalten.
+- PR-Beschreibung: exakte Basis und Ergebnisrevision, betroffene Dateien/Nodes, öffentliche Schnittstellen, tatsächlich ausgeführte Prüfungen, offene Befunde und Freigabegrenzen. Kein angeblicher Testerfolg ohne Logbeleg.
+
+### Phase 1 – bestehender Kandidat, kein Neustart
+
+Die neue CharacterCore-Architektur wird bereits getrennt auf `feature/aeterna-character-core-phase1-20261128` ([Draft #208](https://github.com/Ullmann27/Imperathen/pull/208)) entwickelt. Schnittstellen und Szenen stehen dort in `docs/44_integration/CHARACTER_CORE_PHASE1.md`. Basis und Integration sind voneinander zu unterscheiden: Der Root-Index listet nur auf dem jeweiligen Branch vorhandene Klassen, nicht die geplanten Klassen der Phasen 1–13. Keine zweite konkurrierende CharacterCore-Klasse und kein paralleles Neuanlegen der vorhandenen Phase 1. Vor dem nächsten Feature den aktuellen Head, laufende Prüfungen und tatsächliche Abnahme prüfen; bestehendes WorldModel und Produktions-Assets bleiben autoritativ.
