@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-W",
+    "error::ResourceWarning",
+    "tests/cloud_workflow_test.py",
+    "MarcusBlenderReuseTest.test_verified_host_preserves_all_product_commands_for_both_recipe_variants",
+    "-v"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 0.149,
+  "adapter_sha256": "accb6d8d486317e3ae9e3689c41cc7f7fbc10b509b39ac60575b61666db690ec",
+  "log_sha256": "9b78dac747f93bb4ad697f63d88eeab322e455cc615960745fc8e49970cd47b5"
+}

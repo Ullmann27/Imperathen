@@ -1,0 +1,68 @@
+{
+  "scope": "actual isolated authored Marcus Blender export and exact static validation; no full build or APK approval",
+  "command": [
+    "/bin/bash",
+    "/tmp/imperathen-marcus-reuse-evidence-20261130/native-step.sh"
+  ],
+  "started_at_utc": "2026-11-30T11:09:12.926041+00:00",
+  "limits": {
+    "minimum_free_bytes": 419430400,
+    "minimum_available_ram_bytes": 734003200,
+    "deadline_seconds": 1200
+  },
+  "resources_before": {
+    "home_free_bytes": 2676961280,
+    "tmp_free_bytes": 1527054336,
+    "available_ram_bytes": 2456838144
+  },
+  "pid": 7,
+  "resources_current": {
+    "home_free_bytes": 2636337152,
+    "tmp_free_bytes": 1526984704,
+    "available_ram_bytes": 2282508288
+  },
+  "elapsed_seconds": 27.03,
+  "exit_code": 0,
+  "completed_at_utc": "2026-11-30T11:09:39.960491+00:00",
+  "resources_after": {
+    "home_free_bytes": 2636300288,
+    "tmp_free_bytes": 1526976512,
+    "available_ram_bytes": 2208657408
+  },
+  "log_sha256": "2ee3e73ec37b79db30a6dcce2c44ce5b77c426fa0a6e82ece3ae8c41f1e02a30",
+  "input_readbacks": [
+    {
+      "path": "tools/characters/build_marcus.py",
+      "unchanged": true
+    },
+    {
+      "path": "tools/characters/build_hero.py",
+      "unchanged": true
+    },
+    {
+      "path": "tools/characters/pack_hero_delivery.py",
+      "unchanged": true
+    },
+    {
+      "path": "tools/characters/ground_death_clip.py",
+      "unchanged": true
+    },
+    {
+      "path": "tools/characters/validate_hero.py",
+      "unchanged": true
+    },
+    {
+      "path": "tools/characters/install_marcus_blender.sh",
+      "unchanged": true
+    },
+    {
+      "path": "tools/art/validate_visual_assets.py",
+      "unchanged": true
+    },
+    {
+      "path": "art/hero_quality/hero.blend",
+      "unchanged": true
+    }
+  ],
+  "release_approved": false
+}

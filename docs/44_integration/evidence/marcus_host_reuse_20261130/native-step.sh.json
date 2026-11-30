@@ -1,0 +1,6 @@
+{
+  "encoding": "utf-8",
+  "bytes": 448,
+  "sha256": "52b8af887db75d689c1eea4749f03788a1e21e0e599487371135708ca15bfcdb",
+  "text": "set -euo pipefail\nmkdir -- \"$RUNNER_TEMP/marcus-blender\"\nln -s -- /usr/bin/blender \"$RUNNER_TEMP/marcus-blender/blender\"\n\"$RUNNER_TEMP/marcus-blender/blender\" -b -t 2 --python-exit-code 1 -P tools/characters/build_marcus.py -- --evidence artifacts/marcus\npython3 tools/characters/validate_hero.py prototype/assets/characters/marcus_quality_{0,1,2,3}.glb --report artifacts/marcus/validation.json\necho \"IMPERATHEN_REQUIRE_MARCUS=1\" >> \"$GITHUB_ENV\"\n"
+}

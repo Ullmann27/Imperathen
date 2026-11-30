@@ -14,6 +14,7 @@ import importlib.util
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -65,6 +66,11 @@ SAFE_ENV = {
     "CI_COMMIT_SHA", "CI_COMMIT_REF_NAME", "CI_PIPELINE_ID", "CI_PIPELINE_URL", "CI_JOB_ID", "CI_JOB_URL",
     "RENDER", "RENDER_GIT_COMMIT", "RENDER_GIT_BRANCH", "RENDER_GIT_REPO_SLUG", "RENDER_SERVICE_ID",
 }
+MARCUS_STEP_HASHES = {
+    "67ce3979b98a9b40dbb1cda5c97a3d16b4894241bcaf12ebdc5d18ac0cd68e50",
+    "0c019c2157e114a6a79b51cdeae58f62678fbd703f9317646b8e503532ec7368",
+}
+MARCUS_INSTALLER_SHA256 = "4401ee5d6eefb6e79b612ed3c8f00226b25a370a41c12e371502a8b2923a284a"
 
 
 def require(condition: bool, message: str) -> None:
@@ -301,10 +307,73 @@ def prerequisites(toolchain: dict, names: tuple[str, ...], environment: dict) ->
     return observed
 
 
+def marcus_blender_step(step: dict, root: Path, environment: dict, toolchain: dict) -> tuple[str, dict]:
+    """Reuse a verified host installation, retaining the exact authored export and validation."""
+    script = step.get("run", "")
+    original_hash = hashlib.sha256(script.encode()).hexdigest()
+    require(original_hash in MARCUS_STEP_HASHES, "Marcus workflow step bytes changed; review the translation")
+    installer = LEGACY.regular(root, "tools/characters/install_marcus_blender.sh")
+    require(sha256(installer) == MARCUS_INSTALLER_SHA256,
+            "Marcus Blender installer bytes changed; review the required version")
+    receipt_path = Path(toolchain.get("receipt_path", ""))
+    receipt_hash = toolchain.get("receipt_sha256", "")
+    require(receipt_path.is_absolute() and receipt_path.is_file() and not receipt_path.is_symlink(),
+            "Marcus host toolchain receipt is missing")
+    require(bool(SHA256.fullmatch(receipt_hash)) and sha256(receipt_path) == receipt_hash,
+            "Marcus host toolchain receipt changed")
+    observed = prerequisites(toolchain, ("blender",), environment)
+    executable = observed["blender"]["path"]
+    version = probe([executable, "--version"], environment)
+    require(version.splitlines()[0:1] == ["Blender 4.3.2"], "Marcus requires exactly Blender 4.3.2")
+    expression = (
+        "import bpy,numpy,json,io_scene_gltf2; "
+        "bpy.ops.preferences.addon_enable(module='io_scene_gltf2'); "
+        "print('IMPERATHEN_MARCUS_BLENDER_PROBE '+json.dumps({"
+        "'version':list(bpy.app.version),'version_string':bpy.app.version_string,"
+        "'numpy_version':numpy.__version__,"
+        "'numpy_dot':int(numpy.dot(numpy.arange(4,dtype=numpy.int32),numpy.arange(4,dtype=numpy.int32))),"
+        "'gltf_exporter':bpy.ops.export_scene.gltf.get_rna_type().identifier},sort_keys=True))"
+    )
+    probe_command = [executable, "--background", "--factory-startup", "--disable-autoexec",
+                     "--python-exit-code", "1", "--python-expr", expression]
+    output = probe(probe_command, environment)
+    prefix = "IMPERATHEN_MARCUS_BLENDER_PROBE "
+    lines = [line[len(prefix):] for line in output.splitlines() if line.startswith(prefix)]
+    require(len(lines) == 1, "Marcus Blender capability probe is missing or ambiguous")
+    capabilities = LEGACY.read_json(lines[0].encode())
+    require(isinstance(capabilities, dict)
+            and capabilities.get("version") == [4, 3, 2] and capabilities.get("version_string") == "4.3.2"
+            and isinstance(capabilities.get("numpy_version"), str) and bool(capabilities["numpy_version"])
+            and type(capabilities.get("numpy_dot")) is int and capabilities["numpy_dot"] == 14
+            and capabilities.get("gltf_exporter") == "EXPORT_SCENE_OT_gltf",
+            "Marcus Blender capability probe did not confirm the required native exporter and modules")
+    runner = Path(environment.get("RUNNER_TEMP", ""))
+    require(runner.is_absolute() and runner.is_dir() and not runner.is_symlink()
+            and not runner.resolve().is_relative_to(root.resolve()), "Invalid Marcus temporary tool directory")
+    original_prefix = 'set -euo pipefail\nbash tools/characters/install_marcus_blender.sh "$RUNNER_TEMP/marcus-blender"\n'
+    require(script.startswith(original_prefix), "Marcus installer prefix changed")
+    # Fresh mkdir/ln fail rather than overwrite a pre-existing directory or tool.
+    # The complete exporter, validators, output paths and environment update stay verbatim.
+    replacement = ('set -euo pipefail\nmkdir -- "$RUNNER_TEMP/marcus-blender"\n'
+                   + 'ln -s -- ' + shlex.quote(executable) + ' "$RUNNER_TEMP/marcus-blender/blender"\n')
+    translated = replacement + script[len(original_prefix):]
+    return translated, {
+        "original_step_sha256": original_hash, "installer_sha256": MARCUS_INSTALLER_SHA256,
+        "toolchain_receipt_sha256": receipt_hash, "host_tools": observed, "blender_version": version,
+        "blender_probe": capabilities, "probe_command": probe_command,
+        "probe_output_sha256": hashlib.sha256(output.encode()).hexdigest(),
+        "executed_script_sha256": hashlib.sha256(translated.encode()).hexdigest(),
+        "translation": "Reused byte-bound Blender 4.3.2 host installation; authored export and validation retained",
+        "official_archive_download_verified": False, "product_gate_removed": False,
+    }
+
+
 def infrastructure_step(step: dict, root: Path, environment: dict, toolchain: dict) -> tuple[str, dict] | None:
     """Translate reviewed infrastructure only; retain every product command."""
     title = step.get("name")
     script = step.get("run", "")
+    if title == "Build the distinct authored Marcus family":
+        return marcus_blender_step(step, root, environment, toolchain)
     evidence = {"original_step_sha256": hashlib.sha256(script.encode()).hexdigest(),
                 "toolchain_receipt_sha256": toolchain["receipt_sha256"], "product_gate_removed": False}
     if title == "Install official checksum-verified Godot engine and Android templates":
