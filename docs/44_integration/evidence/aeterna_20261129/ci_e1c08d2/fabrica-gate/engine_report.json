@@ -1,0 +1,649 @@
+{
+	"android_acceptance": "NOT_PERFORMED",
+	"asset": "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/fabrica/valdora_fabrica_01.glb",
+	"asset_id": "valdora_fabrica_01",
+	"asset_sha256": "2d98af223b3797a6e4e6484161378f4d1de3b884fe80e01f2bf47f3922bac3d3",
+	"checks": 558,
+	"contract_sha256": "6c5e8b3a4a4e3768f555739a00098882baf8202138ff62f3d341d30c04a5d96e",
+	"display_server": "headless",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"family": "building",
+	"gameplay_attachment": "ISOLATED_FIXTURE_ONLY",
+	"import": {
+		"bounds_position": [
+			-4.77871894836426,
+			-0.409999996423721,
+			-5.75749969482422
+		],
+		"bounds_size": [
+			9.55752372741699,
+			5.256422996521,
+			10.5824995040894
+		],
+		"collision_bodies": 82,
+		"effective_material_variants": 24,
+		"meshes": 82,
+		"source_materials": 24,
+		"surfaces": 113,
+		"triangles": 67267
+	},
+	"passed": true,
+	"rendering_method": "gl_compatibility",
+	"required_vertex_colors": [
+		{
+			"colored_surfaces": 2,
+			"maximum_rgb": 1.0,
+			"mesh": "fabrica01_working_floor",
+			"minimum_rgb": 0.7843137383461,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 1,
+			"maximum_rgb": 0.996078431606293,
+			"mesh": "fabrica01_front",
+			"minimum_rgb": 0.752941191196442,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 2,
+			"maximum_rgb": 0.850980401039124,
+			"mesh": "fabrica01_front_socle",
+			"minimum_rgb": 0.650980412960052,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 1,
+			"maximum_rgb": 0.996078431606293,
+			"mesh": "fabrica01_back",
+			"minimum_rgb": 0.678431391716003,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 2,
+			"maximum_rgb": 0.850980401039124,
+			"mesh": "fabrica01_back_socle",
+			"minimum_rgb": 0.639215707778931,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 1,
+			"maximum_rgb": 0.996078431606293,
+			"mesh": "fabrica01_left",
+			"minimum_rgb": 0.749019622802734,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 2,
+			"maximum_rgb": 0.850980401039124,
+			"mesh": "fabrica01_left_socle",
+			"minimum_rgb": 0.650980412960052,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 1,
+			"maximum_rgb": 0.996078431606293,
+			"mesh": "fabrica01_right",
+			"minimum_rgb": 0.752941191196442,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 2,
+			"maximum_rgb": 0.850980401039124,
+			"mesh": "fabrica01_right_socle",
+			"minimum_rgb": 0.650980412960052,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 6,
+			"maximum_rgb": 0.933333337306976,
+			"mesh": "fabrica01_hearth_and_hood",
+			"minimum_rgb": 0.556862771511078,
+			"nonwhite": true
+		},
+		{
+			"colored_surfaces": 1,
+			"maximum_rgb": 0.929411768913269,
+			"mesh": "fabrica01_workbench",
+			"minimum_rgb": 0.647058844566345,
+			"nonwhite": true
+		}
+	],
+	"roof_rays": {
+		"errors": [],
+		"passed": true,
+		"probes": [
+			{
+				"from": [
+					2.5,
+					1.65,
+					2.6
+				],
+				"hit": true,
+				"hit_back_faces": false,
+				"id": "right_front_boarding",
+				"kind": "roof_underside_probes",
+				"mesh": "fabrica01_roof_boarding",
+				"normal": [
+					-0.278991371393204,
+					-0.960293591022491,
+					0.0
+				],
+				"passed": true,
+				"to": [
+					2.5,
+					5.2,
+					2.6
+				]
+			},
+			{
+				"from": [
+					-2.5,
+					1.65,
+					2.6
+				],
+				"hit": true,
+				"hit_back_faces": false,
+				"id": "left_front_boarding",
+				"kind": "roof_underside_probes",
+				"mesh": "fabrica01_roof_boarding",
+				"normal": [
+					0.278991401195526,
+					-0.960293591022491,
+					0.0
+				],
+				"passed": true,
+				"to": [
+					-2.5,
+					5.2,
+					2.6
+				]
+			},
+			{
+				"from": [
+					1.5,
+					1.65,
+					-2.5
+				],
+				"hit": true,
+				"hit_back_faces": false,
+				"id": "right_rear_boarding",
+				"kind": "roof_underside_probes",
+				"mesh": "fabrica01_roof_boarding",
+				"normal": [
+					-0.278991371393204,
+					-0.960293591022491,
+					0.0
+				],
+				"passed": true,
+				"to": [
+					1.5,
+					5.2,
+					-2.5
+				]
+			},
+			{
+				"from": [
+					-2.6,
+					3.7,
+					-2.0
+				],
+				"hit": true,
+				"hit_back_faces": false,
+				"id": "raised_cap_boarding",
+				"kind": "roof_underside_probes",
+				"mesh": "fabrica01_vent_boarding",
+				"normal": [
+					0.0917845740914345,
+					-0.995778918266296,
+					0.0
+				],
+				"passed": true,
+				"to": [
+					-2.6,
+					5.2,
+					-2.0
+				]
+			},
+			{
+				"from": [
+					-2.6,
+					3.45,
+					-2.3
+				],
+				"hit": false,
+				"hit_back_faces": false,
+				"id": "smoke_aperture_clear",
+				"kind": "roof_opening_probes",
+				"mesh": "",
+				"normal": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"passed": true,
+				"to": [
+					-2.6,
+					4.25,
+					-2.3
+				]
+			}
+		],
+		"scope": "Authored rays through actual one-sided imported collision; not complete roof coverage"
+	},
+	"routes": [
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						-0.00000138037830765825,
+						0.000876521633472294,
+						3.51638293266296
+					],
+					"goal": [
+						0.0,
+						0.0500000007450581,
+						3.54999995231628
+					],
+					"grounded_samples": 74,
+					"reached": true,
+					"remaining_planar_m": 0.0336170196533203,
+					"start": [
+						0.0,
+						0.000160813331604004,
+						5.15000009536743
+					]
+				},
+				{
+					"end": [
+						0.0000152555749082239,
+						0.000839275307953358,
+						-0.0390359647572041
+					],
+					"goal": [
+						0.0,
+						0.0500000007450581,
+						0.0
+					],
+					"grounded_samples": 152,
+					"reached": true,
+					"remaining_planar_m": 0.0390359684824944,
+					"start": [
+						-0.00000138037830765825,
+						0.000876521633472294,
+						3.51638293266296
+					]
+				},
+				{
+					"end": [
+						0.000012190358575026,
+						0.00136582087725401,
+						-3.58190131187439
+					],
+					"goal": [
+						0.0,
+						0.0500000007450581,
+						-3.54999995231628
+					],
+					"grounded_samples": 151,
+					"reached": true,
+					"remaining_planar_m": 0.0319013595581055,
+					"start": [
+						0.0000152555749082239,
+						0.000839275307953358,
+						-0.0390359647572041
+					]
+				},
+				{
+					"end": [
+						0.000000165206714086708,
+						0.000828098098281771,
+						-5.08737659454346
+					],
+					"goal": [
+						0.0,
+						0.0500000007450581,
+						-5.05000019073486
+					],
+					"grounded_samples": 67,
+					"reached": true,
+					"remaining_planar_m": 0.0373764038085938,
+					"start": [
+						0.000012190358575026,
+						0.00136582087725401,
+						-3.58190131187439
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "front_to_rear"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						-1.13883876800537,
+						0.000846899289172143,
+						0.30000165104866
+					],
+					"goal": [
+						-1.10000002384186,
+						0.0500000007450581,
+						0.300000011920929
+					],
+					"grounded_samples": 54,
+					"reached": true,
+					"remaining_planar_m": 0.0388387441635132,
+					"start": [
+						0.0,
+						0.000160813331604004,
+						0.300000011920929
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "anvil_work_position"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						-1.33682703971863,
+						0.00101848575286567,
+						-0.800010442733765
+					],
+					"goal": [
+						-1.29999995231628,
+						0.0500000007450581,
+						-0.800000011920929
+					],
+					"grounded_samples": 62,
+					"reached": true,
+					"remaining_planar_m": 0.0368270874023438,
+					"start": [
+						0.0,
+						-0.0000624954700469971,
+						-0.800000011920929
+					]
+				},
+				{
+					"end": [
+						-1.24669337272644,
+						0.000848503841552883,
+						-2.08449006080627
+					],
+					"goal": [
+						-1.25,
+						0.0500000007450581,
+						-2.04999995231628
+					],
+					"grounded_samples": 60,
+					"reached": true,
+					"remaining_planar_m": 0.0346482507884502,
+					"start": [
+						-1.33682703971863,
+						0.00101848575286567,
+						-0.800010442733765
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "hearth_and_bellows"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						-2.08663535118103,
+						0.000841604894958436,
+						2.45000100135803
+					],
+					"goal": [
+						-2.04999995231628,
+						0.0500000007450581,
+						2.45000004768372
+					],
+					"grounded_samples": 93,
+					"reached": true,
+					"remaining_planar_m": 0.0366353988647461,
+					"start": [
+						0.0,
+						0.000160813331604004,
+						2.45000004768372
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "quench_trough"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						2.63850069046021,
+						0.00152983656153083,
+						0.20000071823597
+					],
+					"goal": [
+						2.59999990463257,
+						0.0500000007450581,
+						0.200000002980232
+					],
+					"grounded_samples": 116,
+					"reached": true,
+					"remaining_planar_m": 0.0385007858276367,
+					"start": [
+						0.0,
+						0.000160813331604004,
+						0.200000002980232
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "cold_workbench"
+		},
+		{
+			"capsule_height_m": 1.78,
+			"capsule_radius_m": 0.29,
+			"legs": [
+				{
+					"end": [
+						1.58424043655396,
+						0.000872663164045662,
+						-2.65000295639038
+					],
+					"goal": [
+						1.54999995231628,
+						0.0500000007450581,
+						-2.65000009536743
+					],
+					"grounded_samples": 72,
+					"reached": true,
+					"remaining_planar_m": 0.0342404842376709,
+					"start": [
+						0.0,
+						0.000830736011266708,
+						-2.65000009536743
+					]
+				}
+			],
+			"movement_authority": "CharacterCore",
+			"passed": true,
+			"route": "stock_access"
+		}
+	],
+	"shader": {
+		"engine_render": "NOT_PERFORMED",
+		"gpu_compilation": "NOT_PERFORMED_HEADLESS_DUMMY",
+		"note": "Loading a Shader resource in headless mode does not prove Compatibility or Mobile GPU compilation.",
+		"resource_loaded": true
+	},
+	"surface_orientation": {
+		"errors": [],
+		"meshes": [
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 5390,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_tiled_roof",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 118.07970443862,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 20325,
+				"triangles": 16900,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 552,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_raised_smoke_vent",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 11.7135462066802,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 2076,
+				"triangles": 1728,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 0,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_roof_edges",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 0.0,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 690,
+				"triangles": 644,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 0,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_roof_rafters",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 0.0,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 1782,
+				"triangles": 1188,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 0,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_vent_caps",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 0.0,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 462,
+				"triangles": 308,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 0,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_roof_boarding",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 0.0,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 6006,
+				"triangles": 4004,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			},
+			{
+				"degenerate_triangles": 0,
+				"errors": [],
+				"exterior_triangles": 0,
+				"inward_exterior_triangles": 0,
+				"inward_projected_area_m2": 0.0,
+				"mesh": "fabrica01_vent_boarding",
+				"nonmanifold_edges_reported_not_classified": 0,
+				"opposed_shading_normals": 0,
+				"outward_projected_area_m2": 0.0,
+				"passed": true,
+				"same_direction_shared_edges": 0,
+				"shared_edges": 792,
+				"triangles": 528,
+				"vertex_identity": "exact_imported_positions_no_geometry_mutation"
+			}
+		],
+		"passed": true,
+		"scope": "Declared mesh winding and authored exterior direction; not complete geometric or visual acceptance"
+	},
+	"vertex_color_import": {
+		"color_space": "linear_glTF_COLOR_0",
+		"colored_surfaces": 21,
+		"copied_materials": 2,
+		"errors": [],
+		"mutated": true,
+		"passed": true,
+		"repaired_surfaces": 5
+	},
+	"visual_acceptance": "NOT_PERFORMED",
+	"wall_control": {
+		"actual_speed": 0.0,
+		"displacement_m": 0.314369142055511,
+		"position": [
+			-1.89977061748505,
+			0.00125524983741343,
+			3.71796321868896
+		],
+		"start": [
+			-2.0,
+			0.150000005960464,
+			3.42000007629395
+		]
+	}
+}

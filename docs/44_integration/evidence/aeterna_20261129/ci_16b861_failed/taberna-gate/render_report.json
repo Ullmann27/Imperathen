@@ -1,0 +1,110 @@
+{
+	"adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+	"android_acceptance": "NOT_PERFORMED",
+	"asset": "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna/valdora_taberna_01.glb",
+	"asset_sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+	"checks": 307,
+	"display_server": "X11",
+	"dry_image_metrics": {
+		"clipping": {
+			"all_channels_ge_250": 0,
+			"any_channel_ge_254": 44312,
+			"clipped_channel_fraction": 0.0641087962962963,
+			"maximum_clipped_channel_fraction": 0.01,
+			"maximum_near_white_fraction": 0.001,
+			"near_white_fraction": 0.0,
+			"passed": false,
+			"pixels": 691200,
+			"scope": "Neutral technical stage only; small specular highlights are allowed, broad clipped surfaces are rejected"
+		},
+		"height": 720,
+		"luminance_variance": 0.0121090725733002,
+		"mean_luminance": 0.441927448039274,
+		"samples": 43200,
+		"width": 960
+	},
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"engine_render": "FAILED",
+	"failures": [
+		"Neutral technical stage retains highlight detail within explicit clipping bounds"
+	],
+	"images": [
+		{
+			"path": "compatibility_dry.png",
+			"sha256": "bab0d6a9d3566a207f61e4354f571168542f8116b2732637d7734e1028685521"
+		},
+		{
+			"path": "compatibility_wet_dirt.png",
+			"sha256": "6114764066891c828686e22db3542c7468f4397bc9a757f5d7d175afdee5e663"
+		}
+	],
+	"material_visibility": [
+		{
+			"base_code_sha256": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346",
+			"base_resource": "res://shaders/valdora_prop_mobile.gdshader",
+			"candidate_cull_mode": 2,
+			"imported_cull_mode": 2,
+			"normal_handling": "Godot Compatibility DO_SIDE_CHECK; no duplicate manual flip",
+			"only_render_mode_changed": true,
+			"opaque": true,
+			"surfaces": 146,
+			"variant": "derived_cull_disabled",
+			"variant_code_sha256": "e9fd39c15953fbf57c6b8d5719eaf8cfd7e31b99dcb3fe5f563d51ac74f7f6b9"
+		}
+	],
+	"mean_absolute_pixel_difference": 0.0176615528927622,
+	"neutral_stage": {
+		"ambient_energy": 0.349999994039536,
+		"directional_energy": 0.649999976158142,
+		"exposure": 1.0,
+		"light_color": "neutral_white",
+		"material_albedo_modified_for_exposure": false,
+		"tonemap": "FILMIC",
+		"white_point": 2.0
+	},
+	"passed": false,
+	"rendering_method": "gl_compatibility",
+	"shader_sha256": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346",
+	"surface_orientation": {
+		"errors": [],
+		"meshes": [],
+		"passed": true,
+		"scope": "Declared mesh winding and authored exterior direction; not complete geometric or visual acceptance"
+	},
+	"surfaces_assigned_candidate": 146,
+	"vertex_color_import": {
+		"color_space": "linear_glTF_COLOR_0",
+		"colored_surfaces": 0,
+		"copied_materials": 0,
+		"errors": [],
+		"mutated": false,
+		"passed": true,
+		"repaired_surfaces": 0
+	},
+	"vertex_color_pixel_gate": {
+		"status": "NOT_APPLICABLE_NO_AUTHORED_NONWHITE_COLORS"
+	},
+	"visibility_fixture_adapter": {
+		"resource": "res://scripts/tests/asset_render_materials.gd",
+		"scope": "Versioned CULL_BACK candidate and derived CULL_DISABLED variant are distinct shader evidence",
+		"sha256": "5db58484f34e00d65f5e592296dd52cfa40d5d5abf302a1b79a2f36a9f703fba"
+	},
+	"visual_quality_acceptance": "NOT_PERFORMED",
+	"wet_image_metrics": {
+		"height": 720,
+		"luminance_variance": 0.00798702053559497,
+		"mean_luminance": 0.42348690735292,
+		"samples": 43200,
+		"width": 960
+	}
+}

@@ -1,0 +1,113 @@
+{
+  "passed": false,
+  "engine_version": "4.7.2.stable.official.ed1daf0bf",
+  "asset": "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna/valdora_taberna_01.glb",
+  "asset_sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376",
+  "family": "taberna",
+  "contract_sha256": null,
+  "contract_unchanged": true,
+  "sources_sha256": {
+    "scripts/character_core/character_core.gd": "eea4b58138f72c29c879039848ab803454df83cb1634b146f388e54481e3efaa",
+    "scripts/character_core/locomotion_graph.gd": "d7b5ba9bb9be1a2d075d0735644790c31faeee7f6e24295e070e154d08ce01c8",
+    "scripts/character_core/foot_placement.gd": "94f8626aab5e62491db6fa70822c025e9d2c43816dc938638e37b34748bb3ade",
+    "scripts/character_core/foot_alignment_modifier.gd": "9bddb52c69d12367387fec4f79646c85145327454f0ba337f1c12497f62d6328",
+    "scripts/character_core/body_pose_modifier.gd": "c6d669ffbac952423475999b969ad3172ceeceee53f432428b0c976a442f4e38",
+    "scripts/visuals/authored_ground.gd": "d69e4f06062915dad429f4e7cfade05fdd28fc59d8f9390e6108b12bb98513f6",
+    "scripts/visuals/gltf_vertex_colors.gd": "24d4741c60b59937717d03240c88ea60de398f9f791b04a7b03b98a16e8131ea",
+    "scenes/character_core/imperathen_character.tscn": "5baa854dade80376514aae9b6b89ccc16c017f4ddebecf0efe590ecd99b21675",
+    "assets/characters/frontier_legionary_0.glb": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+    "scripts/tests/valdora_asset_pipeline_test.gd": "6e21f6fdb42a3bc105ce08074d2f62bb958a94b939d51b25067dfbc181317921",
+    "scripts/tests/valdora_asset_render_test.gd": "b0c7f1c73d5424595c2e0975a5d479807607890383894e28ed1b3b9c1f2a19b7",
+    "scripts/tests/asset_review_checks.gd": "975023137a4de7019f243aacb7d81bcc4c0df843a90648e2570e4d0545fc4052",
+    "scripts/tests/asset_render_materials.gd": "5db58484f34e00d65f5e592296dd52cfa40d5d5abf302a1b79a2f36a9f703fba",
+    "shaders/valdora_prop_mobile.gdshader": "8cad9a6853d7bc49ef7ddcaad5f66fff0a37ec868656039d21fea8aa34cca346"
+  },
+  "sources_unchanged": true,
+  "input_asset_unchanged": true,
+  "records": [
+    {
+      "name": "import",
+      "command": [
+        "/home/runner/work/_temp/aeterna-toolchains/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna-gate/project",
+        "--editor",
+        "--import"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 4.198,
+      "log": "import.log",
+      "warnings": []
+    },
+    {
+      "name": "engine",
+      "command": [
+        "/home/runner/work/_temp/aeterna-toolchains/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna-gate/project",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://scripts/tests/valdora_asset_pipeline_test.gd",
+        "--",
+        "--asset",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna/valdora_taberna_01.glb",
+        "--report",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna-gate/engine_report.json",
+        "--family",
+        "taberna"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.866,
+      "log": "engine.log",
+      "warnings": [
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended."
+      ]
+    },
+    {
+      "name": "render",
+      "command": [
+        "/home/runner/work/_temp/aeterna-toolchains/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--display-driver",
+        "x11",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3",
+        "--audio-driver",
+        "Dummy",
+        "--resolution",
+        "960x720",
+        "--path",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna-gate/project",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://scripts/tests/valdora_asset_render_test.gd",
+        "--",
+        "--asset",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna/valdora_taberna_01.glb",
+        "--output",
+        "/home/runner/work/Imperathen/Imperathen/artifacts/aeterna-production/taberna-gate"
+      ],
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 4.574,
+      "log": "render.log",
+      "warnings": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+      ]
+    }
+  ],
+  "engine_report": "engine_report.json",
+  "checks": 608,
+  "failures": [],
+  "engine_render": "FAILED_OR_BLOCKED",
+  "render_report": "render_report.json",
+  "android": "NOT_PERFORMED",
+  "note": "Fixed-step test duration is not a performance benchmark."
+}
