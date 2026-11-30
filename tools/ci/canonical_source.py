@@ -290,7 +290,11 @@ def execute(mode: str, incoming: dict[str, str]) -> int:
             retention = CI._module("imperathen_registry_retention", root / "tools/ci/apk_registry_retention.py")
             signer = Path(toolchain["toolchain"]["android_sdk_root"]) / "build-tools/35.0.1/apksigner"
             retained = retention.guard(registry_path, signer, output / "registry-retention.json",
-                                       apply=True, token=incoming.get("CI_JOB_TOKEN", ""))
+                                       apply=True, token=incoming.get("CI_JOB_TOKEN", ""),
+                                       signer_environment={
+                                           "JAVA_HOME": toolchain["toolchain"]["java_home"],
+                                           "PATH": os.defpath, "LANG": "C.UTF-8",
+                                       })
             manifest["registry_retention"] = retained
             CI.require(retained.get("rotation_complete") is True,
                        "Registry retention is not confirmed; preserve the verified upload and explicit blocker")

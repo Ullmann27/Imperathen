@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+from contextlib import ExitStack
 import importlib.util
 import json
 import os
@@ -9,7 +10,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import yaml
 
@@ -208,6 +209,91 @@ class CandidatePublicationTest(unittest.TestCase):
         self.assertFalse(publication["release_approved"])
         self.assertFalse(publication["same_commit_dual_platform_acceptance"])
         self.assertFalse((self.output / ".candidate-staging").exists())
+
+
+    def test_candidate_execution_passes_only_pinned_jdk_environment_to_registry_guard(self):
+        # Exercise the controller's real candidate branch. Heavy build/network work
+        # is mocked; this is an environment handoff regression, not an APK test.
+        control = self.base / "controller"
+        control.mkdir()
+        source = control / "canonical-job-source"
+        output = control / "artifacts/canonical-source-candidate"
+        token = "transport-fixture-secret-value"
+        incoming = {"CI_PROJECT_DIR": str(control), "PATH": os.environ["PATH"],
+                    "JAVA_HOME": "/unavailable/system/jdk", "CI_JOB_TOKEN": token,
+                    "GITHUB_TOKEN": token, "TOKEN_ALIAS": token}
+        toolchain = {"toolchain": {
+            "java_home": str(control / "canonical-job-tools/jdk-pinned"),
+            "android_sdk_root": str(control / "canonical-job-tools/sdk-pinned"),
+        }}
+        seen_environments = []
+
+        def fresh(root, environment):
+            seen_environments.append(dict(environment))
+            root.mkdir()
+            (root / "tools/ci").mkdir(parents=True)
+            (root / "tools/ci/canonical_source.py").write_bytes(Path(CS.__file__).read_bytes())
+            (root / "tests").mkdir()
+            for name in ("cloud_workflow_test.py", "cloud_candidate_status_test.py",
+                         "canonical_source_test.py", "gitlab_candidate_package_test.py",
+                         "apk_registry_retention_test.py"):
+                (root / "tests" / name).write_text("# handoff fixture; not executed\n")
+            return {"resolved_commit": self.receipt["product_source_commit"],
+                    "resolved_tree": self.receipt["product_source_tree"]}
+
+        def command(arguments, root, environment, log, timeout):
+            seen_environments.append(dict(environment))
+            log.parent.mkdir(parents=True, exist_ok=True)
+            log.write_text("Ran 1 test in 0.001s\n")
+            if "--receipt" in arguments:
+                Path(arguments[arguments.index("--receipt") + 1]).write_text(
+                    json.dumps({"provider": "gitlab", "complete": True}))
+
+        def run_job(root, recipe, kind, receipt, execution, environment, actual_toolchain):
+            seen_environments.append(dict(environment))
+            self.assertEqual(actual_toolchain, toolchain)
+            execution.mkdir(parents=True)
+            (execution / "result.json").write_text(json.dumps(self.result))
+            return 0
+
+        publisher = Mock()
+        publisher.publish.return_value = {"complete_readback": True}
+        retention = Mock()
+        retention.guard.return_value = {"rotation_complete": True}
+        modules = {"imperathen_registry_publisher": publisher,
+                   "imperathen_registry_retention": retention}
+
+        with ExitStack() as stack:
+            stack.enter_context(patch.dict(os.environ, {
+                "JAVA_HOME": "/wrong/inherited/jdk", "CI_JOB_TOKEN": token, "TOKEN_ALIAS": token}))
+            stack.enter_context(patch.object(CS.CI, "provider_identity", return_value=self.receipt))
+            stack.enter_context(patch.object(CS, "checkout_fresh", side_effect=fresh))
+            stack.enter_context(patch.object(CS.CI, "source_receipt", return_value=self.receipt))
+            stack.enter_context(patch.object(CS.CI, "recipe", return_value=(self.spec, self.job)))
+            stack.enter_context(patch.object(CS, "run_control", side_effect=command))
+            stack.enter_context(patch.object(CS.CI, "toolchain_receipt", return_value=toolchain))
+            stack.enter_context(patch.object(CS.CI, "run_job", side_effect=run_job))
+            stack.enter_context(patch.object(CS, "collect_diagnostics", return_value={}))
+            stack.enter_context(patch.object(CS, "remote_head",
+                                            return_value=self.receipt["product_source_commit"]))
+            stack.enter_context(patch.object(CS, "publish_candidate", return_value={"fixture": "publication"}))
+            stack.enter_context(patch.object(CS.CI, "_module", side_effect=lambda name, path: modules[name]))
+            self.assertEqual(CS.execute("candidate", incoming), 0)
+
+        registry_path = output / "registry-receipt.json"
+        signer = Path(toolchain["toolchain"]["android_sdk_root"]) / "build-tools/35.0.1/apksigner"
+        expected = {"JAVA_HOME": toolchain["toolchain"]["java_home"],
+                    "PATH": os.defpath, "LANG": "C.UTF-8"}
+        retention.guard.assert_called_once_with(
+            registry_path, signer, output / "registry-retention.json",
+            apply=True, token=token, signer_environment=expected)
+        for environment in [expected, *seen_environments]:
+            self.assertNotIn(token, environment.values())
+            self.assertNotIn("CI_JOB_TOKEN", environment)
+            self.assertNotIn("TOKEN_ALIAS", environment)
+        self.assertEqual(incoming["JAVA_HOME"], "/unavailable/system/jdk")
+        self.assertEqual(json.loads((output / "job.json").read_text())["registry_retention"],
+                         {"rotation_complete": True})
 
     def test_diagnostic_collection_excludes_packages_and_rejects_symlink_escape(self):
         directory = self.root / "artifacts/snapshot-core"
