@@ -6,6 +6,7 @@ import importlib.util
 import json
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -18,6 +19,22 @@ SPEC.loader.exec_module(PUBLISHER)
 
 
 class DraftReleaseLookupTest(unittest.TestCase):
+    def setUp(self):
+        # Draft-recovery fixtures isolate the independently tested provider gate.
+        gate = mock.patch.object(PUBLISHER, "require_dual_platform_release")
+        self.addCleanup(gate.stop)
+        gate.start()
+        # These cases exercise draft transport; retention has its own real tests.
+        for owner, name in ((PUBLISHER, "prepare_apk_retention"),
+                            (PUBLISHER.apk_retention, "finalize_publication"),
+                            (PUBLISHER.apk_retention, "GhReleaseTransport")):
+            patcher = mock.patch.object(owner, name)
+            self.addCleanup(patcher.stop)
+            operation = patcher.start()
+            if name == "finalize_publication":
+                operation.return_value = {"complete": True, "download_verified": True,
+                                          "retained_release_ids": [123]}
+
     def test_pending_tag_uses_confirmed_release_id(self):
         response = {"data": {"repository": {"release": {"databaseId": 123}}}}
         draft = {"id": 123, "draft": True, "tag_name": "village-test"}
@@ -121,6 +138,20 @@ class DraftReleaseLookupTest(unittest.TestCase):
                 result = PUBLISHER.publish(public, temporary, source, "456", proof)
             self.assertEqual(result, "https://github.com/" + PUBLISHER.REPO + "/releases/tag/" + tag)
             self.assertFalse(release["draft"])
+
+
+class DualPlatformPublicationBoundaryTest(unittest.TestCase):
+    def test_missing_provider_proofs_stop_before_any_github_operation(self):
+        with tempfile.TemporaryDirectory(prefix="village-gate-test-") as work:
+            temporary = Path(work)
+            with mock.patch.dict(PUBLISHER.os.environ, {}, clear=True), \
+                    mock.patch.object(PUBLISHER, "find_release") as lookup, \
+                    mock.patch.object(PUBLISHER, "gh") as gh:
+                with self.assertRaises(subprocess.CalledProcessError):
+                    PUBLISHER.publish(temporary, temporary, "a" * 40, "456",
+                                      {"apk": "synthetic.apk", "sha256": "b" * 64, "size_bytes": 1})
+                lookup.assert_not_called()
+                gh.assert_not_called()
 
 
 class StrictMotionPublicationTest(unittest.TestCase):
