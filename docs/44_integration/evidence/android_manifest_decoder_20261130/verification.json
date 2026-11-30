@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "base_commit": "bb86f919f034fb6677640c509e6153ed22661456",
+  "scope": "APK infrastructure control fixtures and actual pinned SDK/JDK; not product acceptance",
+  "game_accepted": false,
+  "android_accepted": false,
+  "release_approved": false,
+  "source_files": {
+    "config/android-sdk-packages.lock.json": {
+      "bytes": 1757,
+      "sha256": "14895cddbc5f08c3928df5141a3fcbb3d6ba0202e4f3b3f0fa534e189391796c"
+    },
+    "tools/ci/android_sdk_direct.py": {
+      "bytes": 5505,
+      "sha256": "ae166df188d8b887cdd2c28be48b22f91dc26f2c7348502a660dd2fb9cd159e1"
+    },
+    "tools/ci/bootstrap_local_android.py": {
+      "bytes": 12960,
+      "sha256": "995ed1c29aca65ad055da63908e05c2461b98b07afa8eeab5ff121609123a22e"
+    },
+    "tools/build_android_prototype.py": {
+      "bytes": 33724,
+      "sha256": "6ccea97c467ba6be5e5495ce081cde18b5d8ad44e228e301c64c8e4825a437eb"
+    },
+    "tests/android_manifest_toolchain_test.py": {
+      "bytes": 16308,
+      "sha256": "ee527a2cbde83b3c835288f39a6df6c25b8ebab16524d1b1b6f58bd2191c09be"
+    },
+    "tests/android_validation_diagnostics_test.py": {
+      "bytes": 7414,
+      "sha256": "528b08c0edb2d8b428afe81ae5108fdf21c1499bc4e80345de4ecb05df426a5c"
+    }
+  },
+  "official_android_metadata": {
+    "url": "https://dl.google.com/android/repository/repository2-1.xml",
+    "bytes": 385664,
+    "sha256": "e0e21658f189fbf221f703cbca947a5c91d661061c993f2cc435bacdf1002e3c"
+  },
+  "commandline_archive": {
+    "package": "cmdline-tools;23.0",
+    "revision": "23.0",
+    "channel": "channel-0",
+    "url": "https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip",
+    "verified_bytes": 181052239,
+    "sha1": "e025545c62a8e64c7559119566a569fb1dec5f60",
+    "sha256": "0877a1d048fe4a24efe2eff536ca4223f7adeb58648bb81909d33c446918cfa8",
+    "source_properties": "Pkg.Revision=23.0\nPkg.Path=cmdline-tools;23.0\nPkg.Desc=Android SDK Command-line Tools\n"
+  },
+  "sdk_installation": {
+    "command": "python3 -B tools/ci/bootstrap_local_android.py --provider local --tool-root /tmp/imperathen-apk-validation-fix-20261130/toolchain --download-cache /tmp/imperathen-apk-validation-fix-20261130/downloads --receipt /tmp/imperathen-apk-validation-fix-20261130/final-toolchain-installation.json --components jdk sdk",
+    "exit_code": 0,
+    "complete": false,
+    "components": [
+      "jdk",
+      "sdk"
+    ],
+    "receipt": {
+      "bytes": 6476038,
+      "sha256": "6b33c36e4d92a9e8c90cf000ae3d7a6be4a66431ffc42916f1db2f514dee1173"
+    },
+    "stdout": {
+      "bytes": 173,
+      "sha256": "189bf3fbba44e288e72684bc4945e440a3e75b9d540d95187bed7af5d0132599",
+      "raw_text": "IMPERATHEN_TOOLCHAIN_INSTALL jdk\nIMPERATHEN_TOOLCHAIN_INSTALL sdk\nIMPERATHEN_TOOLCHAIN_PARTIAL /tmp/imperathen-apk-validation-fix-20261130/final-toolchain-installation.json\n"
+    }
+  },
+  "prior_focused_tests": {
+    "passed": 74,
+    "exit_code": 0,
+    "scope": "After SDK pin and builder fix, before added SDK metadata bootstrap correction",
+    "log": {
+      "bytes": 13648,
+      "sha256": "aed4b3fee6f549a98efe738046c46914d21994083cc18e6127d02c93a8485a4c",
+      "raw_text": "test_archive_revision_mismatch_is_not_installed (android_manifest_toolchain_test.ManifestToolchainTests.test_archive_revision_mismatch_is_not_installed) ... ok\ntest_complete_package_set_installs_discoverable_xml_decoder (android_manifest_toolchain_test.ManifestToolchainTests.test_complete_package_set_installs_discoverable_xml_decoder) ... ok\ntest_corrupted_commandline_archive_fails_its_original_pin (android_manifest_toolchain_test.ManifestToolchainTests.test_corrupted_commandline_archive_fails_its_original_pin) ... ok\ntest_floating_install_directory_is_rejected (android_manifest_toolchain_test.ManifestToolchainTests.test_floating_install_directory_is_rejected) ... ok\ntest_missing_decoder_or_jar_cannot_create_usable_receipt (android_manifest_toolchain_test.ManifestToolchainTests.test_missing_decoder_or_jar_cannot_create_usable_receipt) ... ok\ntest_older_three_package_set_cannot_create_new_receipt (android_manifest_toolchain_test.ManifestToolchainTests.test_older_three_package_set_cannot_create_new_receipt) ... ok\ntest_disabled_alias_stays_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_disabled_alias_stays_failed) ... ok\ntest_disabled_application_stays_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_disabled_application_stays_failed) ... ok\ntest_disabled_target_stays_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_disabled_target_stays_failed) ... ok\ntest_exported_alias_with_private_target_is_proved_from_actual_binary_manifest (android_manifest_toolchain_test.NativeManifestDecoderTests.test_exported_alias_with_private_target_is_proved_from_actual_binary_manifest) ... ok\ntest_missing_explicit_exported_at_sdk36_stays_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_missing_explicit_exported_at_sdk36_stays_failed) ... ok\ntest_missing_xml_decoder_reproduces_incomplete_launcher_evidence (android_manifest_toolchain_test.NativeManifestDecoderTests.test_missing_xml_decoder_reproduces_incomplete_launcher_evidence) ... ok\ntest_private_alias_stays_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_private_alias_stays_failed) ... ok\ntest_split_main_launcher_filters_stay_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_split_main_launcher_filters_stay_failed) ... ok\ntest_unresolved_alias_target_stays_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_unresolved_alias_target_stays_failed) ... ok\ntest_exit_zero_cannot_promote_a_failed_report (android_validation_diagnostics_test.ValidationDiagnosticsTests.test_exit_zero_cannot_promote_a_failed_report) ... ok\ntest_failed_validator_retains_full_report_and_redacted_log_after_temp_cleanup (android_validation_diagnostics_test.ValidationDiagnosticsTests.test_failed_validator_retains_full_report_and_redacted_log_after_temp_cleanup) ... ok\ntest_malformed_report_is_retained_verbatim_but_cannot_promote (android_validation_diagnostics_test.ValidationDiagnosticsTests.test_malformed_report_is_retained_verbatim_but_cannot_promote) ... ok\ntest_missing_report_keeps_actual_stderr_stdout_without_using_old_success (android_validation_diagnostics_test.ValidationDiagnosticsTests.test_missing_report_keeps_actual_stderr_stdout_without_using_old_success) ... ok\ntest_repeated_failures_preserve_both_independent_attempts (android_validation_diagnostics_test.ValidationDiagnosticsTests.test_repeated_failures_preserve_both_independent_attempts) ... ok\ntest_timeout_retains_report_and_partial_output_without_success (android_validation_diagnostics_test.ValidationDiagnosticsTests.test_timeout_retains_report_and_partial_output_without_success) ... ok\ntest_cached_bytes_are_fully_rehashed_not_trusted_by_filename (android_toolchain_archive_test.ToolchainArchiveTests.test_cached_bytes_are_fully_rehashed_not_trusted_by_filename) ... ok\ntest_exact_root_and_executable_payload_are_preserved (android_toolchain_archive_test.ToolchainArchiveTests.test_exact_root_and_executable_payload_are_preserved) ... ok\ntest_outward_component_link_is_rejected (android_toolchain_archive_test.ToolchainArchiveTests.test_outward_component_link_is_rejected) ... ok\ntest_reuse_requires_complete_unchanged_component_closure (android_toolchain_archive_test.ToolchainArchiveTests.test_reuse_requires_complete_unchanged_component_closure) ... ok\ntest_traversal_wrong_root_and_symlink_are_rejected (android_toolchain_archive_test.ToolchainArchiveTests.test_traversal_wrong_root_and_symlink_are_rejected) ... ok\ntest_unknown_existing_sdk_is_never_overwritten (android_toolchain_archive_test.ToolchainArchiveTests.test_unknown_existing_sdk_is_never_overwritten) ... ok\ntest_mismatch_preserves_previous_artifact_and_does_not_emit_success (android_signing_identity_test.BuildPromotionSigningTest.test_mismatch_preserves_previous_artifact_and_does_not_emit_success) ... ok\ntest_success_promotes_measured_identity_for_exact_export (android_signing_identity_test.BuildPromotionSigningTest.test_success_promotes_measured_identity_for_exact_export) ... ok\ntest_different_abi_signers_are_rejected (android_signing_identity_test.PublicationSigningTest.test_different_abi_signers_are_rejected) ... ok\ntest_forged_comparisons_and_wrong_package_proofs_are_rejected (android_signing_identity_test.PublicationSigningTest.test_forged_comparisons_and_wrong_package_proofs_are_rejected) ... ok\ntest_known_pin_mismatch_cannot_be_hidden_in_comparison_field (android_signing_identity_test.PublicationSigningTest.test_known_pin_mismatch_cannot_be_hidden_in_comparison_field) ... ok\ntest_legacy_evidence_is_not_retroactively_certified (android_signing_identity_test.PublicationSigningTest.test_legacy_evidence_is_not_retroactively_certified) ... ok\ntest_matching_signers_are_bound_to_each_abi_package (android_signing_identity_test.PublicationSigningTest.test_matching_signers_are_bound_to_each_abi_package) ... ok\ntest_pin_removal_from_one_build_is_rejected (android_signing_identity_test.PublicationSigningTest.test_pin_removal_from_one_build_is_rejected) ... ok\ntest_apk_mutation_invalidates_identity_proof (android_signing_identity_test.SigningIdentityFileTest.test_apk_mutation_invalidates_identity_proof) ... ok\ntest_empty_and_symlink_apks_are_rejected_before_tool_invocation (android_signing_identity_test.SigningIdentityFileTest.test_empty_and_symlink_apks_are_rejected_before_tool_invocation) ... ok\ntest_known_mismatch_and_extra_signer_are_rejected (android_signing_identity_test.SigningIdentityFileTest.test_known_mismatch_and_extra_signer_are_rejected) ... ok\ntest_missing_or_timed_out_verifier_never_creates_proof (android_signing_identity_test.SigningIdentityFileTest.test_missing_or_timed_out_verifier_never_creates_proof) ... ok\ntest_no_pin_records_identity_without_compatibility_claim (android_signing_identity_test.SigningIdentityFileTest.test_no_pin_records_identity_without_compatibility_claim) ... ok\ntest_pin_compares_certificate_identity (android_signing_identity_test.SigningIdentityFileTest.test_pin_compares_certificate_identity) ... ok\ntest_verification_supports_python_without_hashlib_file_digest (android_signing_identity_test.SigningIdentityFileTest.test_verification_supports_python_without_hashlib_file_digest) ... ok\ntest_cli_cannot_override_different_environment_pin (android_signing_identity_test.VerifierIdentityTest.test_cli_cannot_override_different_environment_pin) ... ok\ntest_complete_multi_signer_set_is_preserved (android_signing_identity_test.VerifierIdentityTest.test_complete_multi_signer_set_is_preserved) ... ok\ntest_errors_and_nonzero_exit_never_pass (android_signing_identity_test.VerifierIdentityTest.test_errors_and_nonzero_exit_never_pass) ... ok\ntest_normalizes_only_valid_sha256_encodings (android_signing_identity_test.VerifierIdentityTest.test_normalizes_only_valid_sha256_encodings) ... ok\ntest_reads_certificate_not_source_stamp_or_public_key (android_signing_identity_test.VerifierIdentityTest.test_reads_certificate_not_source_stamp_or_public_key) ... ok\ntest_rotation_output_requires_explicit_lineage_review (android_signing_identity_test.VerifierIdentityTest.test_rotation_output_requires_explicit_lineage_review) ... ok\ntest_zero_exit_does_not_substitute_for_real_verification (android_signing_identity_test.VerifierIdentityTest.test_zero_exit_does_not_substitute_for_real_verification) ... ok\ntest_authored_hash_mismatch_and_wrong_language_fail (android_authored_dialogue_payload_test.AuthoredDialogueCoverageTest.test_authored_hash_mismatch_and_wrong_language_fail) ... ok\ntest_builder_rejects_bad_dialogue_input_before_running_engine (android_authored_dialogue_payload_test.AuthoredDialogueCoverageTest.test_builder_rejects_bad_dialogue_input_before_running_engine) ... ok\ntest_catalogue_duplicates_are_not_accepted_as_coverage (android_authored_dialogue_payload_test.AuthoredDialogueCoverageTest.test_catalogue_duplicates_are_not_accepted_as_coverage) ... ok\ntest_consistently_missing_whole_recording_fails (android_authored_dialogue_payload_test.AuthoredDialogueCoverageTest.test_consistently_missing_whole_recording_fails) ... ok\ntest_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk (android_authored_dialogue_payload_test.AuthoredDialogueCoverageTest.test_dialogue_mutation_or_missing_coverage_never_replaces_existing_apk) ... ANDROID_VALIDATION_RESULT {\"log\": \"/tmp/imperathen-voice-promotion-3_pii03c/previous.validation-1c50qwr5.log\", \"report\": \"/tmp/imperathen-voice-promotion-3_pii03c/previous.validation-1c50qwr5.json\", \"overall_status\": \"pass\", \"required_nonpass_count\": 0, \"required_nonpass\": []}\nANDROID_VALIDATION_RESULT {\"log\": \"/tmp/imperathen-voice-promotion-ew25ryiq/previous.validation-ynqgnubv.log\", \"report\": \"/tmp/imperathen-voice-promotion-ew25ryiq/previous.validation-ynqgnubv.json\", \"overall_status\": \"pass\", \"required_nonpass_count\": 0, \"required_nonpass\": []}\nANDROID_VALIDATION_RESULT {\"log\": \"/tmp/imperathen-voice-promotion-u3om06g5/previous.validation-z5284cf7.log\", \"report\": \"/tmp/imperathen-voice-promotion-u3om06g5/previous.validation-z5284cf7.json\", \"overall_status\": \"pass\", \"required_nonpass_count\": 0, \"required_nonpass\": []}\nok\ntest_different_subtitle_cannot_keep_an_old_text_hash (android_authored_dialogue_payload_test.AuthoredDialogueCoverageTest.test_different_subtitle_cannot_keep_an_old_text_hash) ... ok\ntest_exact_runtime_export_passes_and_records_input_digest (android_authored_dialogue_payload_test.AuthoredDialogueCoverageTest.test_exact_runtime_export_passes_and_records_input_digest) ... ok\ntest_missing_empty_and_malformed_expected_exports_fail_closed (android_authored_dialogue_payload_test.AuthoredDialogueCoverageTest.test_missing_empty_and_malformed_expected_exports_fail_closed) ... ok\ntest_runtime_aliases_can_share_the_same_exact_recording (android_authored_dialogue_payload_test.AuthoredDialogueCoverageTest.test_runtime_aliases_can_share_the_same_exact_recording) ... ok\ntest_same_words_spoken_by_wrong_person_fail (android_authored_dialogue_payload_test.AuthoredDialogueCoverageTest.test_same_words_spoken_by_wrong_person_fail) ... ok\ntest_uninspected_pck_is_incomplete (android_authored_dialogue_payload_test.AuthoredDialogueCoverageTest.test_uninspected_pck_is_incomplete) ... ok\ntest_exact_compiled_version_accepts_integer_or_sdk_decimal_text (android_version_identity_test.AndroidVersionIdentityTests.test_exact_compiled_version_accepts_integer_or_sdk_decimal_text) ... ok\ntest_invalid_source_build_number_is_never_inferred (android_version_identity_test.AndroidVersionIdentityTests.test_invalid_source_build_number_is_never_inferred) ... ok\ntest_missing_undecoded_or_boolean_version_fails_closed (android_version_identity_test.AndroidVersionIdentityTests.test_missing_undecoded_or_boolean_version_fails_closed) ... ok\ntest_old_build_or_other_name_blocks_promotion (android_version_identity_test.AndroidVersionIdentityTests.test_old_build_or_other_name_blocks_promotion) ... ok\ntest_default_keeps_installed_app_identifier (android_package_isolation_test.TestQAIdentifierIsolation.test_default_keeps_installed_app_identifier) ... ok\ntest_private_original_package_is_unchanged_in_source_preset (android_package_isolation_test.TestQAIdentifierIsolation.test_private_original_package_is_unchanged_in_source_preset) ... ok\ntest_unapproved_package_rejected (android_package_isolation_test.TestQAIdentifierIsolation.test_unapproved_package_rejected) ... ok\ntest_actual_source_revision_is_required_and_environment_cannot_replace_it (android_motion_build_test.ApprovedMotionBuildTest.test_actual_source_revision_is_required_and_environment_cannot_replace_it) ... ok\ntest_isolated_copy_must_match_approved_snapshot_before_export (android_motion_build_test.ApprovedMotionBuildTest.test_isolated_copy_must_match_approved_snapshot_before_export) ... ok\ntest_missing_gate_never_invokes_export_engine (android_motion_build_test.ApprovedMotionBuildTest.test_missing_gate_never_invokes_export_engine) ... ok\ntest_post_preflight_edits_and_unreviewed_renderer_are_refused (android_motion_build_test.ApprovedMotionBuildTest.test_post_preflight_edits_and_unreviewed_renderer_are_refused) ... ok\ntest_exact_checks_and_original_youth_required (android_test_snapshot_test.TestSnapshotEvidence.test_exact_checks_and_original_youth_required) ... ok\ntest_snapshot_cannot_target_production_package_or_pinned_signer (android_test_snapshot_test.TestSnapshotEvidence.test_snapshot_cannot_target_production_package_or_pinned_signer) ... ok\ntest_stale_evidence_rejected (android_test_snapshot_test.TestSnapshotEvidence.test_stale_evidence_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 74 tests in 5.137s\n\nOK\n"
+    }
+  },
+  "final_affected_tests": {
+    "passed": 20,
+    "exit_code": 0,
+    "native_compiled_manifest_cases": 9,
+    "skipped": 0,
+    "log": {
+      "bytes": 3825,
+      "sha256": "61ce70b059f9c49f3fddd032ae6074b9ea72816f80a72bf661b02a0407039382",
+      "raw_text": "test_archive_revision_mismatch_is_not_installed (android_manifest_toolchain_test.ManifestToolchainTests.test_archive_revision_mismatch_is_not_installed) ... ok\ntest_complete_package_set_installs_discoverable_xml_decoder (android_manifest_toolchain_test.ManifestToolchainTests.test_complete_package_set_installs_discoverable_xml_decoder) ... ok\ntest_corrupted_commandline_archive_fails_its_original_pin (android_manifest_toolchain_test.ManifestToolchainTests.test_corrupted_commandline_archive_fails_its_original_pin) ... ok\ntest_floating_install_directory_is_rejected (android_manifest_toolchain_test.ManifestToolchainTests.test_floating_install_directory_is_rejected) ... ok\ntest_missing_decoder_or_jar_cannot_create_usable_receipt (android_manifest_toolchain_test.ManifestToolchainTests.test_missing_decoder_or_jar_cannot_create_usable_receipt) ... ok\ntest_older_three_package_set_cannot_create_new_receipt (android_manifest_toolchain_test.ManifestToolchainTests.test_older_three_package_set_cannot_create_new_receipt) ... ok\ntest_disabled_alias_stays_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_disabled_alias_stays_failed) ... ok\ntest_disabled_application_stays_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_disabled_application_stays_failed) ... ok\ntest_disabled_target_stays_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_disabled_target_stays_failed) ... ok\ntest_exported_alias_with_private_target_is_proved_from_actual_binary_manifest (android_manifest_toolchain_test.NativeManifestDecoderTests.test_exported_alias_with_private_target_is_proved_from_actual_binary_manifest) ... ok\ntest_missing_explicit_exported_at_sdk36_stays_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_missing_explicit_exported_at_sdk36_stays_failed) ... ok\ntest_missing_xml_decoder_reproduces_incomplete_launcher_evidence (android_manifest_toolchain_test.NativeManifestDecoderTests.test_missing_xml_decoder_reproduces_incomplete_launcher_evidence) ... ok\ntest_private_alias_stays_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_private_alias_stays_failed) ... ok\ntest_split_main_launcher_filters_stay_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_split_main_launcher_filters_stay_failed) ... ok\ntest_unresolved_alias_target_stays_failed (android_manifest_toolchain_test.NativeManifestDecoderTests.test_unresolved_alias_target_stays_failed) ... ok\ntest_engine_only_probe_needs_no_sdk_or_jdk_initialization (android_manifest_toolchain_test.SDKMetadataBootstrapTests.test_engine_only_probe_needs_no_sdk_or_jdk_initialization) ... IMPERATHEN_TOOLCHAIN_INSTALL engine\nIMPERATHEN_TOOLCHAIN_PARTIAL /tmp/tmp_pfoxf1f/toolchain.json\nok\ntest_failed_native_initializer_never_gets_an_sdk_byte_receipt (android_manifest_toolchain_test.SDKMetadataBootstrapTests.test_failed_native_initializer_never_gets_an_sdk_byte_receipt) ... IMPERATHEN_TOOLCHAIN_INSTALL sdk\nok\ntest_metadata_is_bound_before_receipt_and_later_change_stays_blocked (android_manifest_toolchain_test.SDKMetadataBootstrapTests.test_metadata_is_bound_before_receipt_and_later_change_stays_blocked) ... IMPERATHEN_TOOLCHAIN_INSTALL sdk\nIMPERATHEN_TOOLCHAIN_PARTIAL /tmp/tmpg24xjvl8/toolchain.json\nok\ntest_modified_prior_jdk_cannot_initialize_sdk (android_manifest_toolchain_test.SDKMetadataBootstrapTests.test_modified_prior_jdk_cannot_initialize_sdk) ... IMPERATHEN_TOOLCHAIN_INSTALL sdk\nok\ntest_sdk_without_prior_verified_jdk_fails_before_download (android_manifest_toolchain_test.SDKMetadataBootstrapTests.test_sdk_without_prior_verified_jdk_fails_before_download) ... IMPERATHEN_TOOLCHAIN_INSTALL sdk\nIMPERATHEN_TOOLCHAIN_INSTALL sdk\nok\n\n----------------------------------------------------------------------\nRan 20 tests in 5.225s\n\nOK\n"
+    }
+  },
+  "native_environment": {
+    "IMPERATHEN_TEST_ANDROID_SDK": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk",
+    "IMPERATHEN_TEST_JAVA_HOME": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/jdk"
+  },
+  "closure_before_native": {
+    "jdk": {
+      "unchanged": true,
+      "files": 454,
+      "files_inventory_sha256": "9a3acaa5b3b72fd1aa91b19664dde18800ac3463b92f0ef91341ca6f477c1029"
+    },
+    "sdk": {
+      "unchanged": true,
+      "files": 11485,
+      "files_inventory_sha256": "50a88ffbb3d1827fb9ce43022e9f5c82bb43078deb0053bd880f50513cf676dd",
+      "metadata_initialization": {
+        "command": [
+          "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/cmdline-tools/23.0/bin/apkanalyzer",
+          "--help"
+        ],
+        "exit_code": 0,
+        "jdk_receipt_sha256": "9a3acaa5b3b72fd1aa91b19664dde18800ac3463b92f0ef91341ca6f477c1029"
+      },
+      "generated_metadata": [
+        {
+          "path": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/.knownPackages",
+          "bytes": 16,
+          "sha256": "40df74c591ad176f728d21ddce65667833d33fdd84a3fe7924e776f8a4b6ffde"
+        },
+        {
+          "path": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/package.xml",
+          "bytes": 1645,
+          "sha256": "bfeea629d96f9d15a55aebbf256550d8ac2c78963f888b9e1c9e8ad246a0e4ea"
+        },
+        {
+          "path": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/platform-tools/package.xml",
+          "bytes": 1644,
+          "sha256": "2dab339b1f92aab530174fc83a00eb52e0ac4d8286d1a3af6bf0334af929d3fa"
+        },
+        {
+          "path": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/platforms/android-35/package.xml",
+          "bytes": 1862,
+          "sha256": "edf8090edacd7a57e44b5ad6bc22d509be3a7b033614ded9ef318409e97cfd37"
+        }
+      ]
+    }
+  },
+  "closure_after_native": {
+    "jdk": {
+      "unchanged": true,
+      "files": 454,
+      "files_inventory_sha256": "9a3acaa5b3b72fd1aa91b19664dde18800ac3463b92f0ef91341ca6f477c1029"
+    },
+    "sdk": {
+      "unchanged": true,
+      "files": 11485,
+      "files_inventory_sha256": "50a88ffbb3d1827fb9ce43022e9f5c82bb43078deb0053bd880f50513cf676dd",
+      "metadata_initialization": {
+        "command": [
+          "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/cmdline-tools/23.0/bin/apkanalyzer",
+          "--help"
+        ],
+        "exit_code": 0,
+        "jdk_receipt_sha256": "9a3acaa5b3b72fd1aa91b19664dde18800ac3463b92f0ef91341ca6f477c1029"
+      },
+      "generated_metadata": [
+        {
+          "path": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/.knownPackages",
+          "bytes": 16,
+          "sha256": "40df74c591ad176f728d21ddce65667833d33fdd84a3fe7924e776f8a4b6ffde"
+        },
+        {
+          "path": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/package.xml",
+          "bytes": 1645,
+          "sha256": "bfeea629d96f9d15a55aebbf256550d8ac2c78963f888b9e1c9e8ad246a0e4ea"
+        },
+        {
+          "path": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/platform-tools/package.xml",
+          "bytes": 1644,
+          "sha256": "2dab339b1f92aab530174fc83a00eb52e0ac4d8286d1a3af6bf0334af929d3fa"
+        },
+        {
+          "path": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/platforms/android-35/package.xml",
+          "bytes": 1862,
+          "sha256": "edf8090edacd7a57e44b5ad6bc22d509be3a7b033614ded9ef318409e97cfd37"
+        }
+      ]
+    },
+    "exactly_matches_before_native": true
+  },
+  "historical_first_attempt_metadata_difference": {
+    "added": [
+      {
+        "path": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/platform-tools/package.xml",
+        "bytes": 1644,
+        "sha256": "2dab339b1f92aab530174fc83a00eb52e0ac4d8286d1a3af6bf0334af929d3fa"
+      },
+      {
+        "path": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/.knownPackages",
+        "bytes": 16,
+        "sha256": "40df74c591ad176f728d21ddce65667833d33fdd84a3fe7924e776f8a4b6ffde"
+      },
+      {
+        "path": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/build-tools/35.0.1/package.xml",
+        "bytes": 1645,
+        "sha256": "bfeea629d96f9d15a55aebbf256550d8ac2c78963f888b9e1c9e8ad246a0e4ea"
+      },
+      {
+        "path": "/tmp/imperathen-apk-validation-fix-20261130/toolchain/sdk/platforms/android-35/package.xml",
+        "bytes": 1862,
+        "sha256": "edf8090edacd7a57e44b5ad6bc22d509be3a7b033614ded9ef318409e97cfd37"
+      }
+    ],
+    "deleted": [],
+    "changed": []
+  }
+}

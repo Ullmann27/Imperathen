@@ -51,23 +51,35 @@ def redact(text: str, environment: dict[str, str]) -> str:
 
 
 def run(command: list[str], environment: dict[str, str], label: str,
-        timeout: int = 180, echo: bool = True) -> str:
+        timeout: int = 180, echo: bool = True, log: Path | None = None) -> str:
     print(f"ANDROID_BUILD_STEP {label}", flush=True)
+
+    def record(value: str | bytes | None, failed: bool) -> str:
+        if isinstance(value, bytes):
+            value = value.decode("utf-8", errors="replace")
+        output = redact(value or "", environment)
+        if log is not None:
+            log.write_text(output, encoding="utf-8")
+            print(f"ANDROID_BUILD_LOG {log}", flush=True)
+        if output.strip() and (echo or failed):
+            # The full redacted validator output remains in the artifact log.
+            # A large payload inventory must not exhaust the CI console limit.
+            print((output[-2000:] if log is not None else output).rstrip(), flush=True)
+        return output
+
     try:
         result = subprocess.run(command, env=environment, cwd=REPOSITORY,
                                 text=True, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, timeout=timeout,
                                 check=False)
     except subprocess.TimeoutExpired as error:
+        record(error.stdout, True)
         raise BuildError(f"{label}: Zeitlimit von {timeout} Sekunden überschritten.") from error
     except OSError as error:
+        record(str(error), True)
         raise BuildError(f"{label}: Werkzeug nicht ausführbar: {error}") from error
-    output = redact(result.stdout or "", environment)
-    if echo and output.strip():
-        print(output.rstrip(), flush=True)
+    output = record(result.stdout, result.returncode != 0)
     if result.returncode:
-        if not echo and output.strip():
-            print(output.rstrip(), flush=True)
         raise BuildError(f"{label}: Exitcode {result.returncode}; kein APK-Erfolg behauptet.")
     return output
 
@@ -407,12 +419,39 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
             raise BuildError("Godot hat keine nichtleere APK erzeugt.")
         verification = temporary / "validation.json"
         build_tools = Path(toolchain["sdk_root"]) / "build-tools" / BUILD_TOOLS
-        run([sys.executable, toolchain["validator"], "--apk", str(apk),
-             "--sdk-root", toolchain["sdk_root"], "--source-root", toolchain["project"], "--expected-package", package_id,
-             "--expected-abi", args.abi, "--report", str(verification),
-             "--aapt", str(build_tools / "aapt"), "--apksigner", str(build_tools / "apksigner"),
-             "--zipalign", str(build_tools / "zipalign"), *dialogue_arguments],
-            environment, "APK, Signatur, Manifest und ABI prüfen", timeout=args.timeout)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        # Each attempt has its own diagnostic files. Failed attempts cannot
+        # overwrite the previous successful APK or its validation sidecar.
+        with tempfile.NamedTemporaryFile(prefix=output.stem + ".validation-", suffix=".log",
+                                         dir=output.parent, delete=False) as diagnostic:
+            validation_log = Path(diagnostic.name)
+        try:
+            run([sys.executable, toolchain["validator"], "--apk", str(apk),
+                 "--sdk-root", toolchain["sdk_root"], "--source-root", toolchain["project"], "--expected-package", package_id,
+                 "--expected-abi", args.abi, "--report", str(verification),
+                 "--aapt", str(build_tools / "aapt"), "--apksigner", str(build_tools / "apksigner"),
+                 "--zipalign", str(build_tools / "zipalign"), *dialogue_arguments],
+                environment, "APK, Signatur, Manifest und ABI prüfen", timeout=args.timeout,
+                echo=False, log=validation_log)
+        finally:
+            summary = {"log": str(validation_log), "report": None, "overall_status": "incomplete"}
+            if verification.is_file():
+                retained = validation_log.with_suffix(".json")
+                atomic_copy(verification, retained)
+                summary["report"] = str(retained)
+                try:
+                    diagnostic_report = json.loads(retained.read_text(encoding="utf-8"))
+                    if isinstance(diagnostic_report, dict):
+                        summary["overall_status"] = diagnostic_report.get("overall_status", "incomplete")
+                        checks = diagnostic_report.get("checks", [])
+                        if isinstance(checks, list):
+                            blocked = [{"id": str(row.get("id", ""))[:120], "status": row.get("status")}
+                                       for row in checks if isinstance(row, dict)
+                                       and row.get("required", True) and row.get("status") != "pass"]
+                            summary.update(required_nonpass_count=len(blocked), required_nonpass=blocked[:20])
+                except (OSError, ValueError):
+                    summary["report_parse_error"] = True
+            print("ANDROID_VALIDATION_RESULT " + json.dumps(summary, ensure_ascii=False), flush=True)
         if not verification.is_file():
             raise BuildError("Der APK-Prüfläufer hat keinen Prüfbericht erzeugt.")
         report = json.loads(verification.read_text(encoding="utf-8"))

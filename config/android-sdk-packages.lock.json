@@ -21,6 +21,12 @@
       "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip", "bytes": 9571024,
       "sha1": "e1579b288a7ae4e9bc28dedec6a154d78b3c04ed",
       "sha256": "214548146cadb2ca3508143d8a1d4be4c59de5bb837253e3ede89ed74cf450d1"
+    },
+    {
+      "package": "cmdline-tools;23.0", "revision": "23.0", "archive_root": "cmdline-tools", "install_path": "cmdline-tools/23.0",
+      "url": "https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip", "bytes": 181052239,
+      "sha1": "e025545c62a8e64c7559119566a569fb1dec5f60",
+      "sha256": "0877a1d048fe4a24efe2eff536ca4223f7adeb58648bb81909d33c446918cfa8"
     }
   ]
 }
