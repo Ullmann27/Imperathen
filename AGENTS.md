@@ -14,6 +14,15 @@ Auf ausdrücklichen Auftrag von Heinz gilt ab jetzt für jede beauftragte Entwic
 - Der Status der technischen Verankerung und der Status einer konkreten Produktabnahme sind verschieden. Ein gespeicherter Standard oder ein bestandener Vertragstest bedeutet keine bestandene Spiel-, PCK-, APK- oder Geräteprüfung.
 
 
+### Ausführbare Ergänzung des Quellvergleichs
+
+`tools/ci/source_identity.mjs` und [die technische Anleitung](docs/00_governance/DUAL_PLATFORM_SOURCE_IDENTITY.md)
+prüfen Commit, Tree und tatsächliche versionierte Dateibytes einschließlich LFS-Nutzdaten.
+Der kleine GitHub-Workflow führt diese Prüfung aus; `.gitlab/ci/source-standard.yml` ist der
+lokale Zusatz für die erhaltene GitLab-Rootkonfiguration. Die GitLab-Migration und deren
+bestehende Buildjobs werden nicht ersetzt. Diese Quellbelege ergänzen den gemeinsamen
+`game.dual-ci-provenance/v1`-Vertrag; sie sind selbst keine Produkt- oder Releasefreigabe.
+
 ## Asset-First-Produktionsstandard – 29.11.2026
 
 Für neue Assets gilt [die Produktionsbibel](docs/44_integration/ASSET_FIRST_PRODUCTION_BIBLE.md) mit [Render-Mastertemplate](docs/44_integration/ASSET_RENDER_MASTER_TEMPLATE.md) und [Charakter-Nachfolge](docs/44_integration/CHARACTER_LIVELINESS_NEXT.md). Vorhandene platzierte Gebäude, Runtime- und Save-Autoritäten bleiben erhalten. Die Standardwerte sind Prüfziele, keine ungetesteten Freigaben. Der [Asset-DEV_LOG](docs/44_integration/ASSET_FIRST_DEV_LOG.md) hält Nachweise und Blocker fest.
