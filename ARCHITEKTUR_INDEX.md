@@ -2595,6 +2595,7 @@
 
 - `extends RefCounted`
 - `func reset() -> void`
+- `static func shoulder_target(anchor: Vector3, wanted: Vector3, placed: Vector3, authored_target: Vector3) -> Vector3`
 - `func place(space: PhysicsDirectSpaceState3D, anchor: Vector3, wanted: Vector3, previous: Vector3, smoothing: float, excluded: Array[RID] = [], minimum_planar_distance: float = 0.0) -> Vector3`
 
 ## prototype/scripts/world/city_ambient_people.gd

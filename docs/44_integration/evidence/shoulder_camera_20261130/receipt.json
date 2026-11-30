@@ -1,0 +1,57 @@
+{
+  "schema": "imperathen.shoulder-camera-regression/v1",
+  "base_commit": "bd4b711560ca798d6163f2f30682d41ebef2606a",
+  "engine_version": "4.7.2.stable.official.ed1daf0bf",
+  "tested_worktree_files": [
+    {
+      "path": "prototype/scripts/world/camera_obstruction.gd",
+      "bytes": 8091,
+      "sha256": "549fdf5955b4f7fb9ba669fd31ec355267a99fedbceb9f85b06af0a77578c47b"
+    },
+    {
+      "path": "prototype/scripts/world/game_world.gd",
+      "bytes": 87390,
+      "sha256": "48d4070f351f1b0277fd1b7dccb6c471968e409ffd6a25afb98a850ff57fd77f"
+    },
+    {
+      "path": "prototype/tests/camera_collision_test.gd",
+      "bytes": 19534,
+      "sha256": "c73571ba48413a7c6f4d5cee79f9811621c009aba94706198ade6a2ec86fd334"
+    },
+    {
+      "path": "prototype/tests/camera_shoulder_framing_test.gd",
+      "bytes": 6037,
+      "sha256": "293aa5d25c4a3df4cabf91c3469372903110955feb46737cd27c0041fc89e9e1"
+    }
+  ],
+  "baseline": {
+    "test": "prototype/tests/camera_collision_test.gd",
+    "checks": 57,
+    "failures": 2,
+    "exit_code": 1,
+    "log": "baseline.log"
+  },
+  "fixed": {
+    "test": "prototype/tests/camera_collision_test.gd",
+    "checks": 57,
+    "failures": 0,
+    "exit_code": 0,
+    "log": "fixed.log"
+  },
+  "framing": {
+    "test": "prototype/tests/camera_shoulder_framing_test.gd",
+    "checks": 52,
+    "failures": 0,
+    "exit_code": 0,
+    "log": "framing.log"
+  },
+  "scope": "Actual GameWorld camera method, native physics and production CameraObstruction; isolated source closure and original dependencies, no substitute production scripts. Framing regression uses explicit body measurement points.",
+  "limitations": [
+    "No full mission or imported actor visual acceptance",
+    "No Android or Fold7 execution",
+    "No APK built",
+    "Extremely cramped spaces cannot guarantee full body framing",
+    "Normal camera smoothing also receives the target recomposition when actual and requested positions differ"
+  ],
+  "excluded_exploration": "An earlier incomplete dependency probe emitted missing original resources and is not accepted. The clean baseline and fixed runs include the original shader includes, textures and mission files."
+}

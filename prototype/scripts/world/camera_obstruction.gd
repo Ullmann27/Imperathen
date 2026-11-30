@@ -25,6 +25,32 @@ func reset() -> void:
 	_last_clear = Vector3.INF
 
 
+## Keep the person in frame after the collision solver changes the boom.
+## The free shoulder view retains its authored horizon/path composition.
+## A short boom needs a closer focus; merely turning the old distant target
+## can still push the torso below the image when the lens is near the actor.
+static func shoulder_target(anchor: Vector3, wanted: Vector3, placed: Vector3,
+		authored_target: Vector3) -> Vector3:
+	if not authored_target.is_finite():
+		return anchor if anchor.is_finite() else Vector3.ZERO
+	if not anchor.is_finite() or not wanted.is_finite() or not placed.is_finite() \
+		or not (wanted-anchor).is_finite() or not (placed-anchor).is_finite():
+		return authored_target
+	if placed.is_equal_approx(wanted):
+		return authored_target
+	var wanted_planar := Vector3(wanted.x-anchor.x,0.0,wanted.z-anchor.z)
+	var placed_planar := Vector3(placed.x-anchor.x,0.0,placed.z-anchor.z)
+	var wanted_distance := wanted_planar.length()
+	var placed_distance := placed_planar.length()
+	if wanted_distance <= 0.0001 or placed_distance <= 0.0001:
+		return anchor
+	var yaw := wanted_planar.signed_angle_to(placed_planar,Vector3.UP)
+	# Preserve the distant look target above 95% of the requested boom.
+	# Below 55%, centre the upper body instead of aiming past the person.
+	var horizon_weight := smoothstep(0.55,0.95,placed_distance/wanted_distance)
+	return anchor+(authored_target-anchor).rotated(Vector3.UP,yaw)*horizon_weight
+
+
 func place(space: PhysicsDirectSpaceState3D, anchor: Vector3, wanted: Vector3,
 		previous: Vector3, smoothing: float, excluded: Array[RID] = [], minimum_planar_distance: float = 0.0) -> Vector3:
 	_query.exclude = excluded

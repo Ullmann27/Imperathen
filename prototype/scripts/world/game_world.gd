@@ -1586,6 +1586,8 @@ func _update_camera(delta: float) -> void:
 			return
 		_camera.global_position = placement
 		_camera_initialized = true
+		if normal_shoulder:
+			target = CameraObstruction.shoulder_target(collision_anchor,desired,placement,target)
 	elif not _camera_initialized:
 		_camera.global_position = desired
 		_camera_initialized = true

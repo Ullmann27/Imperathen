@@ -172,6 +172,8 @@ func _test_close_wall_spacing() -> void:
 	var alternate: Vector3 = world._camera.global_position
 	_check(_horizontal_spacing(alternate) >= WorldScene.PERSON_CAMERA_MIN_CLEARANCE, "A nearby rear wall selects a sufficiently spaced shoulder")
 	_check(_camera_free() and _line_free(_anchor(),alternate), "Alternative shoulder obeys the original camera-volume and sightline checks")
+	_check(world._camera.is_position_in_frustum(world._player.global_position+Vector3(0,0.35,0)), "Alternative shoulder keeps the boy's head in the camera frustum")
+	_check(world._camera.is_position_in_frustum(world._player.global_position+Vector3(0,-0.15,0)), "Alternative shoulder keeps the boy's torso in the camera frustum")
 	for i in range(10):
 		world._update_camera(1.0/60.0)
 	_check(_horizontal_spacing(world._camera.global_position) >= WorldScene.PERSON_CAMERA_MIN_CLEARANCE and _camera_free(), "Shoulder spacing remains stable while the wall stays present")
