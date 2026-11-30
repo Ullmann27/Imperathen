@@ -1,0 +1,53 @@
+name: Common GitHub and GitLab source identity
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['integration/**', 'feature/github-gitlab-standard-*']
+    paths:
+      - 'AGENTS.md'
+      - 'docs/00_governance/GITHUB_GITLAB_STANDARD.md'
+      - 'tools/ci/source_identity*.mjs'
+      - '.github/workflows/source-identity.yml'
+      - '.gitlab/ci/source-standard.yml'
+  pull_request:
+    paths:
+      - 'AGENTS.md'
+      - 'docs/00_governance/GITHUB_GITLAB_STANDARD.md'
+      - 'tools/ci/source_identity*.mjs'
+      - '.github/workflows/source-identity.yml'
+      - '.gitlab/ci/source-standard.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-identity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-identity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          lfs: true
+          persist-credentials: false
+      - name: Exercise real Git checkouts and rejection cases
+        run: node --test tools/ci/source_identity.test.mjs
+      - name: Preserve the existing architecture gate
+        run: |
+          node tools/architecture/test_index.mjs
+          node tools/architecture/build_index.mjs --check
+      - name: Record exact source and hydrated asset bytes
+        run: node tools/ci/source_identity.mjs record github "$EXPECTED_SOURCE_SHA" artifacts/ci-provenance/github-source.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: github-source-${{ github.event.pull_request.head.sha || github.sha }}
+          path: artifacts/ci-provenance/github-source.json
+          if-no-files-found: error
+          retention-days: 14

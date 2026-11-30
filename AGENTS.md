@@ -1,5 +1,23 @@
 # Arbeitsauftrag für Agenten – IMPERATHEN
 
+## GitHub und GitLab: gemeinsamer Quellstand – 30.11.2026
+
+Verbindlich ist [GITHUB_GITLAB_STANDARD.md](docs/00_governance/GITHUB_GITLAB_STANDARD.md).
+GitHub führt Code, Assets und Integration; GitLab prüft anschließend denselben vollständigen
+Commit in einer frischen Umgebung. Bestätigte GitLab-Reparaturen werden über GitHub-PRs
+integriert; danach sind beide Plattformen auf dem korrigierten gemeinsamen Stand erneut zu
+prüfen. Keine zweite Hauptlinie, keine unkontrollierten Force-Pushes, keine Löschung fremder
+Branches oder Überschreibung paralleler Arbeiten. Kostenpflichtige Ressourcen benötigen Freigabe.
+
+Vor einer APK-Auslieferung müssen beide Quellbelege übereinstimmen; Engine-/Exportvorlagen,
+Ressourcen- und Abhängigkeitshashes, APK-Hash, Paketidentität, Versionsnummer,
+Signaturfingerprint und tatsächliche Funktionsprüfungen gehören zum Liefernachweis.
+`tools/ci/source_identity.mjs` prüft Quellidentität und vollständige versionierte Dateibytes;
+sein PASS ersetzt weder die bisherigen Build-/Asset-/Motion-/Sprachgates noch Geräteabnahme.
+Fehler ausdrücklich als Produktfehler, Infrastrukturproblem oder Berechtigungsblockade führen.
+Der GitLab-Include `.gitlab/ci/source-standard.yml` wird bei der Zusammenführung in die
+bestehende GitLab-Konfiguration aufgenommen; vorhandene Jobs bleiben erhalten.
+
 ## Asset-First-Produktionsstandard – 29.11.2026
 
 Für neue Assets gilt [die Produktionsbibel](docs/44_integration/ASSET_FIRST_PRODUCTION_BIBLE.md) mit [Render-Mastertemplate](docs/44_integration/ASSET_RENDER_MASTER_TEMPLATE.md) und [Charakter-Nachfolge](docs/44_integration/CHARACTER_LIVELINESS_NEXT.md). Vorhandene platzierte Gebäude, Runtime- und Save-Autoritäten bleiben erhalten. Die Standardwerte sind Prüfziele, keine ungetesteten Freigaben. Der [Asset-DEV_LOG](docs/44_integration/ASSET_FIRST_DEV_LOG.md) hält Nachweise und Blocker fest.
