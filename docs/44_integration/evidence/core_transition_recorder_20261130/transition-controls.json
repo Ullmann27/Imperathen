@@ -1,0 +1,434 @@
+{
+	"actual_body_world_positions": [
+		[
+			8.36999034881592,
+			0.900839269161224,
+			0.0
+		],
+		[
+			8.45999050140381,
+			0.900839269161224,
+			0.0
+		],
+		[
+			8.5499906539917,
+			0.900839269161224,
+			0.0
+		]
+	],
+	"checks": 30,
+	"controls": [
+		{
+			"case": "continuous_world_motion",
+			"result": {
+				"actual_rig_poses": [
+					[
+						{
+							"position": [
+								-0.270000457763672,
+								-0.900839269161224,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.087155744433403,
+								0.0,
+								0.99619472026825
+							]
+						}
+					],
+					[
+						{
+							"position": [
+								-0.360000610351562,
+								-0.900839269161224,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.130526199936867,
+								0.0,
+								0.991444885730743
+							]
+						}
+					],
+					[
+						{
+							"position": [
+								-0.450000762939453,
+								-0.900839269161224,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.173648193478584,
+								0.0,
+								0.984807729721069
+							]
+						}
+					]
+				],
+				"errors": [],
+				"metrics": {
+					"max_transition_position_jump_m": 0.0,
+					"max_transition_rotation_jump_deg": 0.0
+				},
+				"physics_frames": [
+					94,
+					95,
+					96
+				],
+				"raw_adjacent": {
+					"max_position_delta_m": 0.0900001525878906,
+					"max_rotation_delta_deg": 4.99998534039447
+				},
+				"sample_hz": 60,
+				"valid": true
+			}
+		},
+		{
+			"case": "injected_position_0.07",
+			"result": {
+				"actual_rig_poses": [
+					[
+						{
+							"position": [
+								-0.270000457763672,
+								-0.900839269161224,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.087155744433403,
+								0.0,
+								0.99619472026825
+							]
+						}
+					],
+					[
+						{
+							"position": [
+								-0.360000610351562,
+								-0.900839269161224,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.130526199936867,
+								0.0,
+								0.991444885730743
+							]
+						}
+					],
+					[
+						{
+							"position": [
+								-0.38000077009201,
+								-0.900839269161224,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.173648193478584,
+								0.0,
+								0.984807729721069
+							]
+						}
+					]
+				],
+				"errors": [],
+				"metrics": {
+					"max_transition_position_jump_m": 0.0699999928474426,
+					"max_transition_rotation_jump_deg": 0.0
+				},
+				"physics_frames": [
+					94,
+					95,
+					96
+				],
+				"raw_adjacent": {
+					"max_position_delta_m": 0.020000159740448,
+					"max_rotation_delta_deg": 4.99998534039447
+				},
+				"sample_hz": 60,
+				"valid": true
+			}
+		},
+		{
+			"case": "injected_position_-0.07",
+			"result": {
+				"actual_rig_poses": [
+					[
+						{
+							"position": [
+								-0.270000457763672,
+								-0.900839269161224,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.087155744433403,
+								0.0,
+								0.99619472026825
+							]
+						}
+					],
+					[
+						{
+							"position": [
+								-0.360000610351562,
+								-0.900839269161224,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.130526199936867,
+								0.0,
+								0.991444885730743
+							]
+						}
+					],
+					[
+						{
+							"position": [
+								-0.520000755786896,
+								-0.900839269161224,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.173648193478584,
+								0.0,
+								0.984807729721069
+							]
+						}
+					]
+				],
+				"errors": [],
+				"metrics": {
+					"max_transition_position_jump_m": 0.0699999928474426,
+					"max_transition_rotation_jump_deg": 0.0
+				},
+				"physics_frames": [
+					94,
+					95,
+					96
+				],
+				"raw_adjacent": {
+					"max_position_delta_m": 0.160000145435333,
+					"max_rotation_delta_deg": 4.99998534039447
+				},
+				"sample_hz": 60,
+				"valid": true
+			}
+		},
+		{
+			"case": "injected_rotation_25_degrees",
+			"result": {
+				"actual_rig_poses": [
+					[
+						{
+							"position": [
+								-0.270000457763672,
+								-0.900839269161224,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.087155744433403,
+								0.0,
+								0.99619472026825
+							]
+						}
+					],
+					[
+						{
+							"position": [
+								-0.360000610351562,
+								-0.900839269161224,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.130526199936867,
+								0.0,
+								0.991444885730743
+							]
+						}
+					],
+					[
+						{
+							"position": [
+								-0.450000762939453,
+								-0.900839269161224,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.382683455944061,
+								0.0,
+								0.923879504203796
+							]
+						}
+					]
+				],
+				"errors": [],
+				"metrics": {
+					"max_transition_position_jump_m": 0.0,
+					"max_transition_rotation_jump_deg": 24.9999642680128
+				},
+				"physics_frames": [
+					94,
+					95,
+					96
+				],
+				"raw_adjacent": {
+					"max_position_delta_m": 0.0900001525878906,
+					"max_rotation_delta_deg": 29.9999803442585
+				},
+				"sample_hz": 60,
+				"valid": true
+			}
+		},
+		{
+			"case": "missing_pre_command_pose",
+			"result": {
+				"actual_rig_poses": [],
+				"errors": [
+					"Transition requires two actual pre-command poses on the same skeleton"
+				],
+				"metrics": {
+					"max_transition_position_jump_m": null,
+					"max_transition_rotation_jump_deg": null
+				},
+				"physics_frames": [
+					94,
+					95,
+					96
+				],
+				"raw_adjacent": {
+					"max_position_delta_m": null,
+					"max_rotation_delta_deg": null
+				},
+				"sample_hz": 60,
+				"valid": false
+			}
+		},
+		{
+			"case": "unequal_frame_spacing",
+			"result": {
+				"actual_rig_poses": [],
+				"errors": [
+					"Transition requires three consecutive actual 60-Hz physics frames"
+				],
+				"metrics": {
+					"max_transition_position_jump_m": null,
+					"max_transition_rotation_jump_deg": null
+				},
+				"physics_frames": [
+					93,
+					95,
+					96
+				],
+				"raw_adjacent": {
+					"max_position_delta_m": null,
+					"max_rotation_delta_deg": null
+				},
+				"sample_hz": 60,
+				"valid": false
+			}
+		},
+		{
+			"case": "duplicate_frame",
+			"result": {
+				"actual_rig_poses": [],
+				"errors": [
+					"Transition requires three consecutive actual 60-Hz physics frames"
+				],
+				"metrics": {
+					"max_transition_position_jump_m": null,
+					"max_transition_rotation_jump_deg": null
+				},
+				"physics_frames": [
+					94,
+					95,
+					95
+				],
+				"raw_adjacent": {
+					"max_position_delta_m": null,
+					"max_rotation_delta_deg": null
+				},
+				"sample_hz": 60,
+				"valid": false
+			}
+		},
+		{
+			"case": "wrong_tick_rate",
+			"result": {
+				"actual_rig_poses": [],
+				"errors": [
+					"Transition requires three consecutive actual 60-Hz physics frames"
+				],
+				"metrics": {
+					"max_transition_position_jump_m": null,
+					"max_transition_rotation_jump_deg": null
+				},
+				"physics_frames": [
+					94,
+					95,
+					96
+				],
+				"raw_adjacent": {
+					"max_position_delta_m": null,
+					"max_rotation_delta_deg": null
+				},
+				"sample_hz": 30,
+				"valid": false
+			}
+		},
+		{
+			"case": "nonfinite_pose",
+			"result": {
+				"actual_rig_poses": [],
+				"errors": [
+					"Transition contains an invalid actual native pose"
+				],
+				"metrics": {
+					"max_transition_position_jump_m": null,
+					"max_transition_rotation_jump_deg": null
+				},
+				"physics_frames": [
+					94,
+					95,
+					96
+				],
+				"raw_adjacent": {
+					"max_position_delta_m": null,
+					"max_rotation_delta_deg": null
+				},
+				"sample_hz": 60,
+				"valid": false
+			}
+		}
+	],
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"limits": {
+		"transition_deg": 20.0,
+		"transition_m": 0.06
+	},
+	"observer_sha256": "e7390883f9d7ee1c8d967de3b4bf85c1acf2f3d09ff1ef3a357c2e06434dec7d",
+	"scope": "Native controlled physics/bone counterexamples and deliberate fault injection; no production-model release approval",
+	"status": "PASS",
+	"test_sha256": "be7bf23c89f977fa0ace33bdff4a9da5f9b413e85f5d2934e9eaa01c2e4cbce4"
+}
