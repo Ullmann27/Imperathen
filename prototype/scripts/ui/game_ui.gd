@@ -108,6 +108,8 @@ var _state: Dictionary = {}
 var _mode := "person"
 var _ui_scale := 1.0
 var _reduce_motion := false
+## Spoken-line reveal of the open conversation (null when shown complete).
+var _dialogue_reveal: Node = null
 ## Setting "Anzeigen dauerhaft einblenden": the HUD never rests.
 var _hud_always := false
 var _opening_reading := false
@@ -1022,6 +1024,7 @@ func show_dialog(title: String, text: String, choices: Array) -> void:
 		"note": "Die Welt ist während dieses Gesprächs pausiert.",
 		"portrait": FigureGallery.texture(speaker) if named else null, "portrait_name": "Speaker_" + speaker,
 		"choices": entries, "close": close, "area": _area(), "reduce_motion": _reduce_motion})
+	_dialogue_reveal = built.reveal
 	var first: Button = built.first
 	if first != null:
 		first.grab_focus.call_deferred()
@@ -1066,9 +1069,17 @@ func show_frontier_dialog(dialog: Dictionary) -> void:
 		"close": {"caption": "Gespräch beenden", "name": "FrontierConversationClose", "callback": func():
 			_play_click()
 			_emit(close_action, {})}})
+	_dialogue_reveal = built.reveal
 	var first: Button = built.first
 	if first != null:
 		first.grab_focus.call_deferred()
+
+
+## Main reports the exact length of a recording that speaks the whole open
+## line; the subtitle then completes together with the voice.
+func pace_dialogue_line(voice_seconds: float) -> void:
+	if is_instance_valid(_dialogue_reveal) and _dialogue_reveal.has_method("retime"):
+		_dialogue_reveal.retime(voice_seconds)
 
 
 func show_village_dialog(dialog: Dictionary) -> void:

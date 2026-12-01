@@ -26,10 +26,105 @@ class LowerThird extends PanelContainer:
 		position = Vector2(2.0, area.y - height - bottom_bar * 0.25)
 
 
+## Spoken-line delivery: the line is set in full (layout and tests read the
+## whole text) and revealed at speaking pace with short beats after commas and
+## longer ones after sentence ends. Any tap, click or accept/cancel shows the
+## rest at once; the first accept/cancel key only completes the line.
+## Reduced motion shows the line complete immediately. Runs while the world is
+## paused, because conversations pause the world.
+class LineReveal extends Node:
+	const CHAR_TIME := 0.028
+	const COMMA_BEAT := 0.12
+	const SENTENCE_BEAT := 0.28
+	const MAX_DURATION := 4.2
+	signal finished
+	var label: Label
+	var schedule := PackedFloat32Array()
+	var elapsed := 0.0
+	var done := false
+
+	static func plan(text: String) -> PackedFloat32Array:
+		## Cumulative reveal time of each character, scaled to MAX_DURATION.
+		var times := PackedFloat32Array()
+		times.resize(text.length())
+		var clock := 0.0
+		for i in range(text.length()):
+			clock += CHAR_TIME
+			times[i] = clock
+			var c := text[i]
+			var next_is_space := i + 1 >= text.length() or text[i + 1] == " " or text[i + 1] == "\n"
+			if next_is_space and c in [".", "!", "?", "…"]:
+				clock += SENTENCE_BEAT
+			elif next_is_space and c in [",", ";", ":", "–", "—"]:
+				clock += COMMA_BEAT
+		if clock > MAX_DURATION and times.size() > 0:
+			var scale := MAX_DURATION / clock
+			for i in range(times.size()):
+				times[i] *= scale
+		return times
+
+	func _init(target: Label) -> void:
+		label = target
+		name = "DialogueLineReveal"
+		process_mode = Node.PROCESS_MODE_ALWAYS
+		schedule = plan(target.text)
+		target.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+		target.visible_characters = 0 if schedule.size() > 0 else -1
+		done = schedule.size() == 0
+
+	func duration() -> float:
+		return schedule[schedule.size() - 1] if schedule.size() > 0 else 0.0
+
+	## Follows an exact recorded voice line: the same beats, stretched or
+	## compressed so the last character lands when the recording ends.
+	func retime(total_seconds: float) -> void:
+		if done or schedule.is_empty() or not is_finite(total_seconds) or total_seconds <= 0.0:
+			return
+		var scale := total_seconds / maxf(0.001, duration())
+		for i in range(schedule.size()):
+			schedule[i] *= scale
+
+	func _process(delta: float) -> void:
+		if done or not is_instance_valid(label):
+			return
+		elapsed += delta
+		var shown := label.visible_characters
+		while shown < schedule.size() and schedule[shown] <= elapsed:
+			shown += 1
+		if shown >= schedule.size():
+			complete()
+		else:
+			label.visible_characters = shown
+
+	## Shows the full line; returns true when it actually skipped a reveal.
+	func complete() -> bool:
+		if done:
+			return false
+		done = true
+		if is_instance_valid(label):
+			label.visible_characters = -1
+		finished.emit()
+		return true
+
+	func _input(event: InputEvent) -> void:
+		if done:
+			return
+		var pointer: bool = (event is InputEventMouseButton and event.pressed) \
+			or (event is InputEventScreenTouch and event.pressed)
+		var key: bool = not pointer and (event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"))
+		if not pointer and not key:
+			return
+		complete()
+		# A tap still reaches the answer under the finger; an accept/cancel key
+		# only completes the line so it cannot pick the focused answer unread.
+		if key and is_inside_tree():
+			get_viewport().set_input_as_handled()
+
+
 ## spec keys: name, scroll_name, kicker, speaker, role, text, feedback, note,
 ## portrait (Texture2D), portrait_name, choices [{caption, callback, enabled,
 ## reason, name, meta}], close {caption, callback, name}, area (dp Vector2),
-## reduce_motion, pause_note.
+## reduce_motion, pause_note, instant_line (skip the spoken-line reveal).
 static func build(screen: Control, spec: Dictionary) -> Dictionary:
 	var area: Vector2 = spec.get("area", screen.size)
 	var reduce_motion := bool(spec.get("reduce_motion", false))
@@ -114,6 +209,10 @@ static func build(screen: Control, spec: Dictionary) -> Dictionary:
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	line.add_theme_constant_override("line_spacing", 3)
 	speech.add_child(line)
+	var reveal: LineReveal = null
+	if not reduce_motion and not bool(spec.get("instant_line", false)) and not line.text.is_empty():
+		reveal = LineReveal.new(line)
+		line.add_child(reveal)
 	var feedback_text := str(spec.get("feedback", ""))
 	if not feedback_text.is_empty():
 		var feedback := Style.label(feedback_text, Style.TYPE_BODY, Style.AERUGO.lightened(0.15))
@@ -187,4 +286,4 @@ static func build(screen: Control, spec: Dictionary) -> Dictionary:
 		if child is Control:
 			Style.reveal(child as Control, reduce_motion, stagger, Vector2.ZERO)
 			stagger += 0.04
-	return {"panel": panel, "scroll": scroll, "first": first if first != null else close_button, "close": close_button, "answers": answers}
+	return {"panel": panel, "scroll": scroll, "first": first if first != null else close_button, "close": close_button, "answers": answers, "line": line, "reveal": reveal}

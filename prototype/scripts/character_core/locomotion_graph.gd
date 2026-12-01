@@ -21,6 +21,37 @@ var _last_state: StringName = &"Locomotion"
 var _sprint_speed: float = 5.4
 var blend_position: Vector2 = Vector2.ZERO
 
+## Start/stop, braking and turn-in-place are presentation phases observed from
+## the completed body motion. They never feed velocity, position or root motion
+## back to the single CharacterBody solver; they only shape the existing
+## authored blend space and a bounded additive spine lean/twist.
+enum Phase { IDLE, START, MOVE, BRAKE, TURN_IN_PLACE, AIRBORNE }
+const PHASE_NAMES: Array[String] = ["idle","start","move","brake","turn_in_place","airborne"]
+## Same 0.10 m/s rest split as CharacterCore's IDLE/WALK classification.
+const MOVING_SPEED: float = 0.10
+## Normalised turn (yaw rate / turn speed); 0.22 rad/s at the default 5 rad/s.
+const DEFAULT_TURN_THRESHOLD: float = 0.044
+## Smoothed ground acceleration (m/s^2) hysteresis for Anlauf and Bremsen.
+const START_ENTER: float = 0.8
+const START_EXIT: float = 0.3
+const BRAKE_ENTER: float = 1.0
+const BRAKE_EXIT: float = 0.4
+const ACCEL_SMOOTHING: float = 10.0
+const LEAN_PER_ACCEL: float = 0.0125
+const MAX_START_LEAN: float = deg_to_rad(5.0)
+const MAX_BRAKE_LEAN: float = deg_to_rad(7.0)
+const MAX_TURN_TWIST: float = deg_to_rad(8.0)
+## Blend responses: transitional phases follow the measured travel more
+## closely so the authored cycle cadence matches the body at step-off/stop.
+const SPEED_RESPONSE: Dictionary = {Phase.IDLE:12.0,Phase.START:20.0,Phase.MOVE:12.0,
+	Phase.BRAKE:20.0,Phase.TURN_IN_PLACE:12.0,Phase.AIRBORNE:12.0}
+var phase: int = Phase.IDLE
+var ground_acceleration: float = 0.0
+var body_lean_rad: float = 0.0
+var body_twist_rad: float = 0.0
+var _previous_speed: float = 0.0
+var _has_previous_speed: bool = false
+
 func configure(tree: AnimationTree, player: AnimationPlayer, skeleton: Skeleton3D,
 		spine: int, walk: float, run: float, sprint: float) -> bool:
 	if not is_instance_valid(tree) or not is_instance_valid(player) or not is_instance_valid(skeleton):
@@ -283,15 +314,92 @@ func _apply_upper_request() -> void:
 	_upper_pending_clip = &""
 	_upper_restart_pending = false
 
-func advance(delta: float, speed: float, signed_turn: float, grounded: bool) -> void:
+## Pure, allocation-free phase transition. Inputs are observed values only.
+static func next_phase(previous: int, speed: float, acceleration: float,
+		signed_turn: float, grounded: bool, turn_threshold: float = DEFAULT_TURN_THRESHOLD) -> int:
+	if not grounded:
+		return Phase.AIRBORNE
+	if not is_finite(speed) or speed < MOVING_SPEED:
+		return Phase.TURN_IN_PLACE if is_finite(signed_turn) and absf(signed_turn) > turn_threshold else Phase.IDLE
+	if not is_finite(acceleration):
+		return Phase.MOVE
+	if previous == Phase.BRAKE and acceleration < -BRAKE_EXIT:
+		return Phase.BRAKE
+	if acceleration < -BRAKE_ENTER:
+		return Phase.BRAKE
+	# Anlauf exists only when leaving rest; speeding up from walk to run is
+	# ordinary blend-space travel, not a second start.
+	if previous == Phase.START and acceleration > START_EXIT:
+		return Phase.START
+	if (previous == Phase.IDLE or previous == Phase.TURN_IN_PLACE or previous == Phase.AIRBORNE) and acceleration > START_ENTER:
+		return Phase.START
+	return Phase.MOVE
+
+static func phase_name(value: int) -> String:
+	return PHASE_NAMES[value] if value >= 0 and value < PHASE_NAMES.size() else "unknown"
+
+## Bounded additive spine targets for a phase (radians). Positive lean is
+## forward (accelerating), negative backward (braking); twist leads the turn.
+static func lean_target(value: int, acceleration: float) -> float:
+	if not is_finite(acceleration):
+		return 0.0
+	match value:
+		Phase.START: return clampf(acceleration*LEAN_PER_ACCEL,0.0,MAX_START_LEAN)
+		Phase.BRAKE: return clampf(acceleration*LEAN_PER_ACCEL,-MAX_BRAKE_LEAN,0.0)
+	return 0.0
+
+static func twist_target(value: int, signed_turn: float) -> float:
+	if value != Phase.TURN_IN_PLACE or not is_finite(signed_turn):
+		return 0.0
+	return clampf(signed_turn,-1.0,1.0)*MAX_TURN_TWIST
+
+func reset_phase() -> void:
+	phase = Phase.IDLE
+	ground_acceleration = 0.0
+	body_lean_rad = 0.0
+	body_twist_rad = 0.0
+	_previous_speed = 0.0
+	_has_previous_speed = false
+
+## Shared, pure acceleration filter for next_phase(). Other presentation
+## owners (VillagePerson) call this instead of keeping their own copy.
+static func smooth_acceleration(previous_acceleration: float, previous_speed: float,
+		speed: float, delta: float, grounded: bool, has_previous: bool = true) -> float:
+	if not is_finite(delta) or delta <= 0.0:
+		return previous_acceleration
+	var measured: float = (speed-previous_speed)/delta if has_previous and is_finite(speed) and is_finite(previous_speed) else 0.0
+	if not grounded:
+		# Airborne travel is gravity/collision, not a gait acceleration.
+		measured = 0.0
+	var base: float = previous_acceleration if is_finite(previous_acceleration) else 0.0
+	return lerpf(base,measured,1.0-exp(-ACCEL_SMOOTHING*delta))
+
+func _update_phase(delta: float, speed: float, signed_turn: float, grounded: bool, turn_threshold: float) -> void:
+	ground_acceleration = smooth_acceleration(ground_acceleration,_previous_speed,speed,delta,grounded,_has_previous_speed)
+	_previous_speed = speed
+	_has_previous_speed = true
+	phase = next_phase(phase,speed,ground_acceleration,signed_turn,grounded,turn_threshold)
+	body_lean_rad = lerpf(body_lean_rad,lean_target(phase,ground_acceleration),1.0-exp(-10.0*delta))
+	body_twist_rad = lerpf(body_twist_rad,twist_target(phase,signed_turn),1.0-exp(-8.0*delta))
+
+func advance(delta: float, speed: float, signed_turn: float, grounded: bool,
+		turn_threshold: float = DEFAULT_TURN_THRESHOLD) -> void:
 	if not is_instance_valid(_tree) or _playback == null:
 		return
 	var state: StringName = &"Locomotion" if grounded else &"Airborne"
 	if state != _last_state:
 		_playback.travel(state)
 		_last_state = state
+	_update_phase(delta,speed,signed_turn,grounded,turn_threshold)
 	var desired: Vector2 = Vector2(clampf(signed_turn,-1.0,1.0),clampf(speed,0.0,_sprint_speed))
-	blend_position = blend_position.lerp(desired,1.0-exp(-12.0*delta))
+	if phase == Phase.TURN_IN_PLACE:
+		# Turning on the spot keeps the authored idle row; the alternating
+		# turn steps come from FootPlacement, never from a march cycle leak.
+		desired.y = 0.0
+	var response: float = float(SPEED_RESPONSE.get(phase,12.0))
+	var weight_y: float = 1.0-exp(-response*delta)
+	var weight_x: float = 1.0-exp(-12.0*delta)
+	blend_position = Vector2(lerpf(blend_position.x,desired.x,weight_x),lerpf(blend_position.y,desired.y,weight_y))
 	_tree.set("parameters/Base/Locomotion/blend_position",blend_position)
 	var weight: float = float(_tree.get("parameters/UpperBody/blend_amount"))
 	_tree.set("parameters/UpperBody/blend_amount",lerpf(weight,_upper_weight,1.0-exp(-12.0*delta)))
