@@ -1,0 +1,7 @@
+{
+  "status": "isolated actual-ancestry visibility correction, native comparison pending",
+  "sha256": "d762e9dab2338bf9dbe60eb1a61a4ee6e72424c60ef1548e60073acb9fc3a952",
+  "baseline_commit": "72d15ccf7fa6d17ffb7ee44f4f884907fbe54127",
+  "limits_changed": false,
+  "files": []
+}

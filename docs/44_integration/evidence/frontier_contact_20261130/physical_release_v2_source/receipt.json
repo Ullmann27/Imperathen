@@ -1,0 +1,20 @@
+{
+  "scope": "Implemented isolated physical release candidate, source checkpoint before native execution",
+  "native_execution": "pending",
+  "product_accepted": false,
+  "foot_sha256": "71da73e62c95abc30e82b3d95405bb85a1d2e0c1f76c7f68ca55ea82351b64ca",
+  "probe_sha256": "dbe0c0f62b7b1ca424ea6dfbe7034fd7a54cfbb7eb57aca5b88a8a621b1698f0",
+  "original_git_blob": "a40e2a1e710dfb809fbecb48b77c640dcdfec6e7",
+  "original_sha256": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+  "complete_fixture_texts": 25,
+  "original_model_unmodified": true,
+  "files": [
+    {
+      "name": "fixture_sources.json.gz",
+      "encoding": "base64",
+      "bytes": 131639,
+      "sha256": "a3bcd3b0758f4bea3e3b3470d7f76f5077bff70fd4bedaa05fa6971d3c5a6a2c",
+      "git_blob_sha": "34ad6121a67c8c877d56f623c28af14f213d1ddc"
+    }
+  ]
+}

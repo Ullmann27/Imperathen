@@ -1,0 +1,43 @@
+{
+  "scope": "Native import of exact original PNG/shader/GLB dependencies, no runtime changes",
+  "checks": 1,
+  "failures": [
+    "ERROR: Can't open file from path 'res://assets/village/valdorf_normal.png'.",
+    "ERROR: Can't open file from path 'res://assets/village/valdorf_color.png'.",
+    "ERROR: Can't open file from path 'res://assets/village/valdorf_orm.png'."
+  ],
+  "passed": false,
+  "product_accepted": false,
+  "native_exit_code": 1,
+  "native_error_count": 3,
+  "native_error_lines": [
+    "ERROR: Can't open file from path 'res://assets/village/valdorf_normal.png'.",
+    "ERROR: Can't open file from path 'res://assets/village/valdorf_color.png'.",
+    "ERROR: Can't open file from path 'res://assets/village/valdorf_orm.png'."
+  ],
+  "native_clean": false,
+  "execution_status": "failed_native_execution",
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v7_original_material_import.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 509,
+      "raw_sha256": "040e2f57c20d3853c08f40aac02090c525cb08fd23a0e254ed4496c64a95d8c9",
+      "bytes": 300,
+      "sha256": "a231667d213743773bb8d941729a4049256141e7997d96320b93dc19616b7a8c",
+      "git_blob_sha": "d34f9d5a8221037e7c64c2407f9bd108208fc7f4",
+      "base64_length": 400
+    },
+    {
+      "name": "v7_original_material_import.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 4961,
+      "raw_sha256": "6238017903e405529280c3a732add51cd9c5db92ac96d61f3c4567e75ab85548",
+      "bytes": 1024,
+      "sha256": "2b481a268cf10109d434107d9627ae9c1746b99fb5552f69df0e7c2a551b920b",
+      "git_blob_sha": "e79541c19aad9c6fdd9372f6a217cfcf57e955e4",
+      "base64_length": 1368
+    }
+  ]
+}

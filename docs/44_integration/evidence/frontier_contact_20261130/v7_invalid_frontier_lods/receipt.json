@@ -1,0 +1,38 @@
+{
+  "scope": "Actual native CLI rejection controls for three nonexistent Frontier LOD selections",
+  "checks": 3,
+  "failures": [],
+  "passed": true,
+  "sources": {
+    "tests/core_contact_test.gd": "0c9b7316ac2a13f632e74036f9af36d3f758a1702fc7d909ff9ce73a51e66996"
+  },
+  "product_accepted": false,
+  "native_exit_code": 0,
+  "native_error_count": 0,
+  "native_error_lines": [],
+  "native_clean": true,
+  "execution_status": "passed_native_execution",
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v7_invalid_frontier_lods.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 2041,
+      "raw_sha256": "5153d532bc1b7809df09de807886a080d0761cd35cf8df9aa9673621add8412a",
+      "bytes": 522,
+      "sha256": "e5671dbfad5676e2fbc97eb8ced7c3e47311c527a3d26ddc2ac706b3bf81d15b",
+      "git_blob_sha": "4bfdeb1714157c3c58195717f789b2709382a05f",
+      "base64_length": 696
+    },
+    {
+      "name": "v7_invalid_frontier_lods.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 434,
+      "raw_sha256": "9e6370eeac0bd71a3b09df082d57fe6665d32d488761840a0990fec4b50be870",
+      "bytes": 159,
+      "sha256": "618d0c026ee2cd5173e632712f32aa0ea6998f2e41a0e93aa63108de07ac859e",
+      "git_blob_sha": "53ad20ebdcadbc676e64a8133af6e10b862d5a45",
+      "base64_length": 212
+    }
+  ]
+}

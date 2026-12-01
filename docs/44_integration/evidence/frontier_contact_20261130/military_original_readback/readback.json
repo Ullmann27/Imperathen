@@ -1,0 +1,94 @@
+{
+  "source_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JBiq3Q9vttoZVrKhdbYLuTHXre/97e83c39-a813-47f0-be10-7275d94464de.zip",
+  "archive_bytes": 42565639,
+  "archive_sha256": "ba0d6877c7382b4eeb51d784360c49724452d5b644a2a9636e9702f22996fc72",
+  "payloads": [
+    {
+      "member": "assets/meshy/characters/unit_legacy_gladiator_0.glb",
+      "path": "assets/meshy/characters/unit_legacy_gladiator_0.glb",
+      "bytes": 8434948,
+      "sha256": "85dc66b0f0162955d8d17e90f6c8722697e10bca1fa7495eaf27d5f09cb47123",
+      "crc32": 4176731425
+    },
+    {
+      "member": "assets/meshy/characters/unit_legacy_gladiator_1.glb",
+      "path": "assets/meshy/characters/unit_legacy_gladiator_1.glb",
+      "bytes": 4547712,
+      "sha256": "f2ade0ca0ef8732022fe38165dd4392c769ceab6101d2afcc1726f1dcdac5d8b",
+      "crc32": 3637451286
+    },
+    {
+      "member": "assets/meshy/characters/unit_legacy_gladiator_2.glb",
+      "path": "assets/meshy/characters/unit_legacy_gladiator_2.glb",
+      "bytes": 1424408,
+      "sha256": "92686b8cc50f0d98f53052ef72363dfb23ab9f7bcb8b95861ce366d9b6a712ae",
+      "crc32": 264036269
+    },
+    {
+      "member": "assets/meshy/characters/unit_legacy_gladiator_3.glb",
+      "path": "assets/meshy/characters/unit_legacy_gladiator_3.glb",
+      "bytes": 540092,
+      "sha256": "94b080281e00e07fa2ed0c0a695aaed3c49e4f78d4e9532540e1c5e6d5f650fb",
+      "crc32": 320482654
+    },
+    {
+      "member": "assets/meshy/characters/unit_legacy_mail_soldier_0.glb",
+      "path": "assets/meshy/characters/unit_legacy_mail_soldier_0.glb",
+      "bytes": 8806304,
+      "sha256": "08c2a0c4da2d5e07442290f29a2153057cf45edc61fc462faf63085ac8ad8543",
+      "crc32": 766052607
+    },
+    {
+      "member": "assets/meshy/characters/unit_legacy_mail_soldier_1.glb",
+      "path": "assets/meshy/characters/unit_legacy_mail_soldier_1.glb",
+      "bytes": 4792280,
+      "sha256": "4ba5fc09681e12a3ec891e34288fa3c082c3b786f8943f4200d3696d3dab0a82",
+      "crc32": 2209956133
+    },
+    {
+      "member": "assets/meshy/characters/unit_legacy_mail_soldier_2.glb",
+      "path": "assets/meshy/characters/unit_legacy_mail_soldier_2.glb",
+      "bytes": 1425112,
+      "sha256": "0dc844d049cc272a54a41ad2be4cf24c6d70d490cb131c3dfc7045e92d37ab18",
+      "crc32": 3763046154
+    },
+    {
+      "member": "assets/meshy/characters/unit_legacy_mail_soldier_3.glb",
+      "path": "assets/meshy/characters/unit_legacy_mail_soldier_3.glb",
+      "bytes": 532676,
+      "sha256": "c66720ad8f4abceca95a9dcc59d451f28570b2f7013410281ea3d7d7ba135d51",
+      "crc32": 2852409432
+    },
+    {
+      "member": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_0.glb",
+      "path": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_0.glb",
+      "bytes": 9159996,
+      "sha256": "5abe84a09fe50b63c599b6236ccb0304800700e0b7c6baf1b10614424f363510",
+      "crc32": 2646095685
+    },
+    {
+      "member": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_1.glb",
+      "path": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_1.glb",
+      "bytes": 4937240,
+      "sha256": "850476a5f83bcade108ef6400dc94201325846257ce3ebf61d12180b5c75685f",
+      "crc32": 4226110333
+    },
+    {
+      "member": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_2.glb",
+      "path": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_2.glb",
+      "bytes": 1537112,
+      "sha256": "1c786533f698d8ff2f8767dc1b478b88d341a8e2686c0010f691e9e56f6d7cba",
+      "crc32": 1544283318
+    },
+    {
+      "member": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_3.glb",
+      "path": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_3.glb",
+      "bytes": 575808,
+      "sha256": "c0e57b979402cde4f066399981050210dd132577d5d6226bd0a5b92e07d35298",
+      "crc32": 2427864353
+    }
+  ],
+  "payload_bytes": 46713688,
+  "verified_against": "91797c9ae35824a8b1ceae469bf4140357d24a55 full native original-model receipt",
+  "created_assets": false
+}

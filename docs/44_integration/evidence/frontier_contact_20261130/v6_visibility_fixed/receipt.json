@@ -1,0 +1,57 @@
+{
+  "scope": "Actual native world-visibility lifecycle, original model and unchanged geometry limits",
+  "checks": 25,
+  "failures": [],
+  "passed": true,
+  "sources": {
+    "assets/characters/frontier_legionary_0.glb": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+    "scenes/character_core/imperathen_character.tscn": "46b01797eabb6080def61f980c79813aa052e9f60f88ea05bef76ef4a97ac062",
+    "scripts/character_core/character_core.gd": "a9ac1cef528ba64b596761a0f9b618354a4b3271feb59dbc07d95ad367cca40d",
+    "scripts/character_core/foot_placement.gd": "d762e9dab2338bf9dbe60eb1a61a4ee6e72424c60ef1548e60073acb9fc3a952",
+    "scripts/character_core/locomotion_graph.gd": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca",
+    "tests/core_visibility_test.gd": "21a5162be464e5e06c38bf1da87be74bc406f570c581be1c8555e86e78243c6c",
+    "tests/motion_skin_measurement.gd": "2358f8ce00d164be90bd6e363dbe84ac064f130baf9ca1248ce13d294477ac12"
+  },
+  "product_accepted": false,
+  "native_exit_code": 0,
+  "phase_metrics": [],
+  "label": "v6_visibility_fixed",
+  "raw_log_sha256": "20adeffd127726c7ddf826e4efd964fc993428e4454c875c05830ed0a1bd6c71",
+  "raw_bytes": 19426,
+  "native_error_count": 8,
+  "native_error_lines": [
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\".",
+    "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[PackedVector3Array]\"."
+  ],
+  "execution_status": "failed_native_execution",
+  "native_clean": false,
+  "acceptance_note": "Original native JSON assertion counters are preserved as measurements. Raw SCRIPT ERROR makes this execution failed; it is not accepted.",
+  "files": [
+    {
+      "name": "v6_visibility_fixed.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 2142,
+      "raw_sha256": "010b98a9e4e2b3cbe14745699c6732fb00d0171c4aacf1cb4d37d580ce1ac9e5",
+      "bytes": 806,
+      "sha256": "351774c2b98fcad1ed892d2c54acba64276731eed41db82b18d0d36339bc82b8",
+      "git_blob_sha": "9fb71b77e0d49191f41c350c071be5dacb60f692",
+      "base64_length": 1076
+    },
+    {
+      "name": "v6_visibility_fixed.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 19426,
+      "raw_sha256": "20adeffd127726c7ddf826e4efd964fc993428e4454c875c05830ed0a1bd6c71",
+      "bytes": 736,
+      "sha256": "254a03f355ec428c85e67d0131805b4dd4cd18a721deba53d215c0825dbac07c",
+      "git_blob_sha": "51d3dfdc37a15a85d61377067bc1853c15d0afb5",
+      "base64_length": 984
+    }
+  ]
+}

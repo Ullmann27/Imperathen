@@ -1,0 +1,62 @@
+{
+  "scope": "Real original WorldModel and Gear diagnostic in isolated fixture; no domain rule modified",
+  "checks": 1,
+  "failures": [
+    "original gear_enable rejected"
+  ],
+  "passed": false,
+  "sources": {
+    "assets/shops/gear_catalog.json": "ed271b7b6e25b5a055784eeac0e95a90b2e0a58e7ca373d288bdbc0bb27562a9",
+    "assets/troops/item_families.json": "5db17e603be5ff41a3d055e871038e5812ef7a17e1288c27a564b634e6a6ccce",
+    "scripts/domain/gear_market.gd": "87dcabe671b86ca2dada1da2a19f1b64deb46d40225095717fbd7ab50a9e8c72",
+    "scripts/domain/world_model.gd": "126e743ffd94c4ced10729a0a5fc47534c15742ec3976972d3f51e25deca0de8",
+    "tests/gear_fixture_diagnostic.gd": "5bd77bf0d6f2781fb3ca62421e4467c8d911fcf312f1acbe48b1e96286ab71d4"
+  },
+  "product_accepted": false,
+  "native_exit_code": 1,
+  "native_error_count": 17,
+  "native_error_lines": [
+    "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token",
+    "ERROR: Mission data missing or unsupported: res://assets/story/missions/band1/index.json",
+    "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token",
+    "ERROR: Mission data missing or unsupported: res://assets/story/missions/band1/index.json",
+    "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token",
+    "ERROR: Mission data missing or unsupported: res://assets/story/missions/band1/index.json",
+    "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token",
+    "ERROR: Mission data missing or unsupported: res://assets/story/missions/band1/index.json",
+    "SCRIPT ERROR: Parse Error: Preload file \"res://scripts/world/village/architecture/valdora_house.gdshader\" does not exist.",
+    "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+    "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+    "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+    "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+    "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+    "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+    "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+    "ERROR: Failed to load script \"res://tests/gear_fixture_diagnostic.gd\" with error \"Compilation failed\"."
+  ],
+  "native_clean": false,
+  "execution_status": "failed_native_execution",
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v7_gear_fixture_diagnostic.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 1033,
+      "raw_sha256": "72dc5d718c1f3432331dc79c736c2f801d42e4cde3390b432a8f59dd8e696e45",
+      "bytes": 626,
+      "sha256": "c4cabef8fa49c896504612cdf01df59c5dc3c5d78b541a5fece3f341444f9aa7",
+      "git_blob_sha": "65a07100d5b3c4451d1bf33fa5af43141a801e2d",
+      "base64_length": 836
+    },
+    {
+      "name": "v7_gear_fixture_diagnostic.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 6318,
+      "raw_sha256": "14b2a5cc93fa7b8dfb8cc698aa075fc1b017889ee7eb075da6183038e655a58f",
+      "bytes": 1291,
+      "sha256": "867ea1c4a6cce8a0ef5a67a79be30a0a93b2229b639fb8a974744a47e9ab3e30",
+      "git_blob_sha": "5b5b02d2485da8c00cdc0d37dde4c8a0ad8153bb",
+      "base64_length": 1724
+    }
+  ]
+}
