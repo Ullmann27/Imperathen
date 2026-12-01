@@ -1,0 +1,7 @@
+{
+  "status": "explicit typed empty-array correction, native regression pending",
+  "sha256": "501ccebfba9c48b151f71b2b9dd5424983093ebf78132b4e177a0883d744b433",
+  "limits_changed": false,
+  "prior_evidence_caveat": "V2-V6 test counters and geometry observations remain real, but startup/hidden/airborne SCRIPT ERROR means their exit-zero counters alone do not establish clean native engine acceptance.",
+  "files": []
+}

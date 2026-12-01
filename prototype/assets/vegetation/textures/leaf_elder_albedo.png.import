@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/leaf_elder_albedo.png-209cb5f5b86d69ac5469361
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

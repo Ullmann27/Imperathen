@@ -1,0 +1,54 @@
+{
+  "scope": "Independent native source-curve, graph-cadence and actual public-gait phase regression; no contact or release approval",
+  "checks": 9539,
+  "failures": [],
+  "product_accepted": false,
+  "native_exit_code": 0,
+  "native_error_count": 0,
+  "native_error_lines": [],
+  "native_clean": true,
+  "execution_status": "passed_native_execution",
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v7_gait_thirteen_and_fallbacks.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 72425,
+      "raw_sha256": "2e31fbe32ed11db86196958e42a0ccfd2eff900a7d00d7e88719b3d8404168d3",
+      "bytes": 6585,
+      "sha256": "c5a31ea3c2941135b6deec1f235c0a2bd0055f5476dd2b7dfc5103b9f5c3e7b8",
+      "git_blob_sha": "b02ad5d2c199a71e2fc064bb18e86ae1acf3516b",
+      "base64_length": 8780
+    },
+    {
+      "name": "v7_gait_thirteen_and_fallbacks.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 215093,
+      "raw_sha256": "053b937a3d4c78928f4808ea5fece3b7b673eee5c49dbd246bf0c9189f151317",
+      "bytes": 1797,
+      "sha256": "9f7d83b52410ae7145942540fc579ea253c343eb975d5996f6f6e93cd7071a3b",
+      "git_blob_sha": "a6fdc07fad9b781842ee15eb98a5b111e0adb0bc",
+      "base64_length": 2396
+    },
+    {
+      "name": "v7_gait_thirteen_and_fallbacks.execution.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 91741,
+      "raw_sha256": "b8a4747897c95e2449c47f83e962625e3877401eb51ec91967b2b9779210bc23",
+      "bytes": 34729,
+      "sha256": "4190f2f7afd586b862f1786148f31c4cdd03010e80efecc2ea085127027b508e",
+      "git_blob_sha": "f9905b7807d81908ba5eaf78ab24ffae1f5272c8",
+      "base64_length": 46308
+    },
+    {
+      "name": "v7_gait_thirteen_and_fallbacks.execution.start.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 45803,
+      "raw_sha256": "f116d602fdc83d63868ebd6ccfe254364ff90c557a2e160e97c4f5e173817408",
+      "bytes": 17425,
+      "sha256": "ee17bf77c8a9bcf4cf93993f209e419ab7c5582932af3aa745d70749a88f1ac5",
+      "git_blob_sha": "1d2eba6fce139de3c5c3197b90233974f8b158c6",
+      "base64_length": 23236
+    }
+  ]
+}

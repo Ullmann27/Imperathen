@@ -1,0 +1,9 @@
+{
+  "status": "isolated gait-explicit recovery candidate, native pending",
+  "source_sha256": "256e665a12c97421712ca5be013031d502ddb8e6690c794b055857540d17f10a",
+  "baseline": "reach recovery V4",
+  "limits_changed": false,
+  "approval": "Root authorized isolated bool parameter allow_flight=false and genuine Core Gait.RUN/SPRINT call-site.",
+  "change": "Unreachable rear support can begin a real anchored lift during a genuine running/sprint flight phase; walking still requires independently observed final other-foot support. Physical horizontal-release proof and all limits remain.",
+  "files": []
+}

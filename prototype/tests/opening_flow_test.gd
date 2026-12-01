@@ -7,6 +7,7 @@ const VillageLife = preload("res://scripts/story/village_life.gd")
 const Model = preload("res://scripts/domain/world_model.gd")
 const Childhood = preload("res://scripts/story/village_childhood.gd")
 const OpeningStory = preload("res://scripts/story/opening_story.gd")
+const ImperialIntro = preload("res://scripts/ui/imperial_intro.gd")
 const Person = preload("res://scripts/visuals/village_person.gd")
 const Layout = preload("res://scripts/world/village/village_layout.gd")
 const HouseFamily = preload("res://scripts/world/village/architecture/valdora_house_family.gd")
@@ -37,6 +38,17 @@ func _run() -> void:
 	_check(FileAccess.file_exists(game.SAVE_PATH), "The campaign is saved before its introduction")
 	var campaign: String = JSON.stringify(game.model.data)
 	var player: Vector3 = game.world.get_player_position()
+	# Title-to-I-00 bridge (Regie A): picture only, before the first line.
+	_check(not game.opening_director.intro_bridge_from_title and game.opening_director._intro_frame == null and not ImperialIntro.halt_seen, "Without a title seen to its halt, New Life cuts hard onto the standing formation")
+	_check(game.opening_bridge_elapsed == 0.0 and game.opening_director.intro_bridge_active() and game.opening_director.shot_id == "legions_halt" and game.opening_overlay._active and not game.opening_overlay._panel.visible, "A fresh I-00 opens on the title bridge without a subtitle panel")
+	root.go_back_requested.emit()
+	_advance_game(2.0)
+	_check(game.opening_paused and game.opening_bridge_elapsed == 0.0, "Android Back pauses the title bridge too")
+	root.go_back_requested.emit()
+	_advance_game(1.0)
+	_check(not game.opening_paused and is_equal_approx(game.opening_bridge_elapsed, 1.0) and game.opening_index == 0, "The bridge runs on the opening clock before the first beat")
+	_advance_game(game.opening_director.INTRO_BRIDGE_SECONDS)
+	_check(game.opening_bridge_elapsed < 0.0 and not game.opening_director.intro_bridge_active() and game.opening_index == 0 and game.opening_director.shot_id == "aquileia_detail" and game.opening_overlay._panel.visible, "After the bridge the I-00 film clock starts with the first line")
 	_advance_game(2.0)
 	_check(JSON.stringify(game.model.data) == campaign and game.world.get_player_position() == player, "Cinematic playback changes neither simulation nor player position")
 	game.ui.action_requested.emit("attack", {})
@@ -66,6 +78,30 @@ func _run() -> void:
 	# The campaign loader represents JSON strategy numbers as floats. Compare
 	# parsed values so 2 and 2.0 do not mask or imitate a gameplay change.
 	_check(JSON.parse_string(JSON.stringify(game.model.data)) == JSON.parse_string(campaign), "Continuing the opening introduces no age jump, payment or repeated rewards")
+	# Bridge cases through the unchanged main.gd entry (_begin_opening).
+	_check(game.opening_bridge_elapsed < 0.0 and not game.opening_director.intro_bridge_active() and game.opening_director.shot_id != "legions_halt", "(d) Continue at beat 1 shows neither bridge nor hard-cut hold")
+	for reduce_motion: bool in [false, true]:
+		var label := " (reduced motion)" if reduce_motion else ""
+		game.ui._reduce_motion = reduce_motion
+		ImperialIntro.consume_halt_seen()
+		game._begin_opening(OpeningStory.historical_prologue(), 0)
+		_check(game.opening_bridge_elapsed == 0.0 and game.opening_director.shot_id == "legions_halt" and game.opening_director._intro_frame == null and game.opening_director.reduced_motion == reduce_motion and game.opening_index == 0, "(c) Savegame/menu start at beat 0: hard cut onto legions_halt" + label)
+		_advance_game(game.opening_director.INTRO_BRIDGE_SECONDS - 0.1)
+		_check(game.opening_bridge_elapsed > 0.0 and game.opening_director.shot_id == "legions_halt" and not game.opening_overlay._panel.visible, "(c) The 4.6 s hold carries no dialogue" + label)
+		_advance_game(0.2)
+		_check(game.opening_bridge_elapsed < 0.0 and game.opening_director.shot_id == "aquileia_detail" and game.opening_index == 0, "(c) Beat 0 follows the hold" + label)
+		ImperialIntro.halt_seen = true
+		game._begin_opening(OpeningStory.historical_prologue(), 0)
+		_check(game.opening_director.intro_bridge_from_title and is_instance_valid(game.opening_director._intro_frame) and not ImperialIntro.halt_seen, "(a) Title seen to its halt: 2D halt frame opens the bridge" + label)
+		_advance_game(game.opening_director.INTRO_BRIDGE_HOLD + game.opening_director.INTRO_BRIDGE_DISSOLVE * 0.5)
+		var mix: float = game.opening_director._intro_frame.modulate.a
+		_check((is_zero_approx(mix) if reduce_motion else (mix > 0.2 and mix < 0.8)), "(a) Seen title: " + ("hard cut" if reduce_motion else "dissolve") + label)
+		ImperialIntro.halt_seen = true
+		game._begin_opening(OpeningStory.historical_prologue(), 1)
+		_check(game.opening_index == 1 and game.opening_bridge_elapsed < 0.0 and not game.opening_director.intro_bridge_active() and ImperialIntro.halt_seen, "(d) Restoring at beat 1 neither plays nor consumes the bridge" + label)
+	ImperialIntro.consume_halt_seen()
+	game.ui._reduce_motion = false
+	game._begin_opening(OpeningStory.historical_prologue(), 1)
 	game.opening_overlay._request_skip()
 	_check(game.screen == "opening" and game.opening_sequence.id == "i00_aquileia" and bool(game.opening_sequence.beats[game.opening_index].final), "Skip presents the I-00 handoff and waits for explicit confirmation")
 	_check(game.opening_director.camera.global_transform.is_equal_approx(game.world.get_node("WorldCamera").global_transform), "The I-00 handoff lands on the exact eventual Valdora gameplay camera")

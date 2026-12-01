@@ -51,6 +51,8 @@ var _look_world: Vector3 = Vector3.INF
 var _look_smoothed: Vector3 = Vector3.INF
 var _phase: float = 0.0
 var _hip: float = 0.0
+var _lean: float = 0.0
+var _twist: float = 0.0
 var _enabled: bool = true
 var _last_on_floor: bool = false
 
@@ -254,6 +256,8 @@ func _disable_bound_runtime() -> void:
 	_enabled = false
 	_last_on_floor = false
 	_hip = 0.0
+	_lean = 0.0
+	_twist = 0.0
 	for leg: Leg in _legs:
 		leg.grounded = false
 		leg.locked = false
@@ -295,6 +299,15 @@ func set_look_target(world_point: Vector3) -> void:
 
 func clear_look_target() -> void:
 	_look_world = Vector3.INF
+
+## Bounded additive spine lean/twist from LocomotionGraph's observed
+## start/brake/turn-in-place phase. Pose only; never moves the body.
+func set_body_lean(lean_rad: float, twist_rad: float) -> void:
+	_lean = clampf(lean_rad,-deg_to_rad(7.0),deg_to_rad(5.0)) if is_finite(lean_rad) else 0.0
+	_twist = clampf(twist_rad,-deg_to_rad(8.0),deg_to_rad(8.0)) if is_finite(twist_rad) else 0.0
+
+func get_body_lean() -> Vector2:
+	return Vector2(_lean,_twist)
 
 func update_pose(delta: float, on_floor: bool, speed: float, yaw_rate: float) -> void:
 	if not _is_bound():
@@ -413,6 +426,8 @@ func update_pose(delta: float, on_floor: bool, speed: float, yaw_rate: float) ->
 	_pose.set("pelvis_offset_m",_hip)
 	_pose.set("bank_angle_rad",clampf(-yaw_rate*speed*0.035,-deg_to_rad(12.0),deg_to_rad(12.0)))
 	_pose.set("forward_world",forward)
+	_pose.set("lean_angle_rad",_lean if on_floor else 0.0)
+	_pose.set("twist_angle_rad",_twist if on_floor else 0.0)
 	var head: Vector3 = _skeleton.to_global(_skeleton.get_bone_global_pose(_head_bone).origin)
 	var desired_look: Vector3 = _look_world if _look_world.is_finite() else head+forward*4.0
 	if not _look_smoothed.is_finite():

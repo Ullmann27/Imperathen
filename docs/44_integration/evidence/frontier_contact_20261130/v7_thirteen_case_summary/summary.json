@@ -1,0 +1,123 @@
+{
+  "scope": "Thirteen fresh native original-model contact cases, identical frozen runtime and strengthened test, not full release acceptance",
+  "case_count": 13,
+  "checks": 14118,
+  "all_native_clean": true,
+  "all_assertions_passed": true,
+  "original_bytes_unchanged": true,
+  "sources": {
+    "assets/characters/frontier_legionary_0.glb": "03d36a8b00838c43017aaafd31c9ff5d73955e95f3125da33968f513b47c4d31",
+    "scenes/character_core/imperathen_character.tscn": "46b01797eabb6080def61f980c79813aa052e9f60f88ea05bef76ef4a97ac062",
+    "scripts/character_core/character_core.gd": "a9ac1cef528ba64b596761a0f9b618354a4b3271feb59dbc07d95ad367cca40d",
+    "scripts/character_core/foot_alignment_modifier.gd": "b4a06a02f496cbaaeb5bf95012a936d22bcbea2b84dd23f59aab1c6df3460547",
+    "scripts/character_core/foot_placement.gd": "501ccebfba9c48b151f71b2b9dd5424983093ebf78132b4e177a0883d744b433",
+    "scripts/character_core/locomotion_graph.gd": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca",
+    "tests/core_contact_test.gd": "0c9b7316ac2a13f632e74036f9af36d3f758a1702fc7d909ff9ce73a51e66996",
+    "tests/motion_skin_measurement.gd": "2358f8ce00d164be90bd6e363dbe84ac064f130baf9ca1248ce13d294477ac12"
+  },
+  "maxima": {
+    "max_geometric_support_slip_m": 0.00893402099609375,
+    "max_locked_support_slip_m": 0.00731202913448215,
+    "max_sole_penetration_m": 0.00064527615904808,
+    "max_linear_speed_m_s": 10.0281420350075,
+    "max_angular_speed_deg_s": 1394.98789815816,
+    "max_segment_error_m": 6.25848770141602e-7,
+    "max_pre_ik_sole_receipt_error_m": 5.36441802978516e-7,
+    "max_final_sole_receipt_error_m": 5.43892383575439e-7
+  },
+  "walking_flight_frames": 0,
+  "cases": [
+    {
+      "label": "v7_frontier_lod0",
+      "commit": "cff0db7d0adf38f647010b700975cf21372b9580",
+      "checks": 1086,
+      "execution_status": "passed_native_execution",
+      "native_error_count": 0
+    },
+    {
+      "label": "v7_gladiator_lod0",
+      "commit": "5858829dbfc1b5ec71fa63d7ea93c2e039eb449f",
+      "checks": 1086,
+      "execution_status": "passed_native_execution",
+      "native_error_count": 0
+    },
+    {
+      "label": "v7_gladiator_lod1",
+      "commit": "801602700f834a60ba4cf337ab229af19d3ddadd",
+      "checks": 1086,
+      "execution_status": "passed_native_execution",
+      "native_error_count": 0
+    },
+    {
+      "label": "v7_gladiator_lod2",
+      "commit": "7c81a83558906cab593982d15dd8d178dd1ed718",
+      "checks": 1086,
+      "execution_status": "passed_native_execution",
+      "native_error_count": 0
+    },
+    {
+      "label": "v7_gladiator_lod3",
+      "commit": "8ec20619c37158f57e419acba814884166c42022",
+      "checks": 1086,
+      "execution_status": "passed_native_execution",
+      "native_error_count": 0
+    },
+    {
+      "label": "v7_mail_lod0",
+      "commit": "520eef611e584317129314fa4eb00e59e7235e5e",
+      "checks": 1086,
+      "execution_status": "passed_native_execution",
+      "native_error_count": 0
+    },
+    {
+      "label": "v7_mail_lod1",
+      "commit": "3f13efffb7030b0966f895dcfeca9db44a99e323",
+      "checks": 1086,
+      "execution_status": "passed_native_execution",
+      "native_error_count": 0
+    },
+    {
+      "label": "v7_mail_lod2",
+      "commit": "f21ca8c582e35cef7e884bc21d8530401a4607f3",
+      "checks": 1086,
+      "execution_status": "passed_native_execution",
+      "native_error_count": 0
+    },
+    {
+      "label": "v7_mail_lod3",
+      "commit": "a04f55627d963fd0c8c98bb30492867aebb5ef11",
+      "checks": 1086,
+      "execution_status": "passed_native_execution",
+      "native_error_count": 0
+    },
+    {
+      "label": "v7_segmentata_lod0",
+      "commit": "f45723635f2eb4c6b947091d2a10515de1e64035",
+      "checks": 1086,
+      "execution_status": "passed_native_execution",
+      "native_error_count": 0
+    },
+    {
+      "label": "v7_segmentata_lod1",
+      "commit": "e217a43ab5f87d5f40dc2830d7f3319eb29f5412",
+      "checks": 1086,
+      "execution_status": "passed_native_execution",
+      "native_error_count": 0
+    },
+    {
+      "label": "v7_segmentata_lod2",
+      "commit": "d1f8f126cc2e43bf8c93080ba6135f96781be1cb",
+      "checks": 1086,
+      "execution_status": "passed_native_execution",
+      "native_error_count": 0
+    },
+    {
+      "label": "v7_segmentata_lod3",
+      "commit": "2151841dd30dc81fe42eacfaf803a1ceaed66f88",
+      "checks": 1086,
+      "execution_status": "passed_native_execution",
+      "native_error_count": 0
+    }
+  ],
+  "product_accepted": false
+}

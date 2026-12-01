@@ -9,8 +9,8 @@ keine APK, keine CI-Behauptung. IMPERATHEN getrennt von LUMO.
 | Bot | Rolle | Pakete |
 |---|---|---|
 | A – Narrative & Cinematics | articy, Story-Graph, Dialoge, Missionsregie, Stimme, Previs, Godot-Cinematics | 2, 3, 4, 5, 6, 7, 8, 9 |
-| B – Motion & Combat | Rokoko, Blender, Rigging, Retargeting, Locomotion, Kampf, Interaktion | 10, 11, 12, 13, 14, 15, 16, 17, 18 |
-| C – World, UI & QA | Figma, Assets, Dorf/NPC, Gebäude, Weltgrafik, UI, Integration, Gates, Android, APK | 1, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 |
+| B – Motion & Combat | Rokoko, Blender, Rigging, Retargeting, Locomotion, Kampf, Interaktion | 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 |
+| C – World, UI & QA | Figma, Assets, Dorf/NPC, Gebäude, Weltgrafik, UI, Integration, Gates, Android, APK | 1, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 |
 
 Gemeinsam genutzte Controller-, Save- und Exportdateien (u. a. `prototype/scripts/main.gd`)
 ändert nur der Integrator (Bot C). Dieser Branch ändert `main.gd` um genau fünf Zeilen

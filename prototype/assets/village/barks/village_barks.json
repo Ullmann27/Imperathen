@@ -1,0 +1,28 @@
+{
+  "format": "imperathen-village-barks",
+  "schema": 1,
+  "note": "Kurze Zurufe der Dorfbewohner bei Annäherung des Spielers. Nur Text (keine Aufnahme vorhanden); Gruppen wie city_barks.json. Reine Präsentation: keine Beziehung, kein Vertrauen, kein Fortschritt wird dadurch verändert.",
+  "lines": {
+    "greet.warm": ["Ah, du bist es! Schön, dich zu sehen.", "Salve, mein Junge. Alles gut daheim?", "Da kommt ja ein bekanntes Gesicht."],
+    "greet.morning": ["Salve! Früh auf den Beinen?", "Guten Morgen. Der Tag fängt gut an."],
+    "greet.day": ["Salve!", "Sei gegrüßt.", "Ein guter Tag zum Arbeiten."],
+    "greet.evening": ["Guten Abend. Bald ist Feierabend.", "Die Sonne steht schon tief, was?"],
+    "greet.wary": ["Hm. Was willst du?", "Pass auf, wo du hintrittst.", "Ich habe zu tun."],
+    "greet.tired": ["Puh … ein langer Tag.", "Meine Schultern brennen heute."],
+    "work.craft": ["Gleich fertig, dann hab ich Zeit.", "Gutes Werkzeug ist halbe Arbeit.", "Nicht stoßen, das wird gerade."],
+    "work.trade": ["Schau ruhig, anfassen kostet nichts.", "Heute gibt es gute Ware."],
+    "work.nature": ["Das Wetter hält hoffentlich.", "Die Felder brauchen noch Regen."],
+    "work.community": ["Hast du schon das Neueste gehört?", "Ich muss weiter, die Leute warten."],
+    "work.security": ["Halte die Augen offen.", "Alles ruhig auf dem Weg."],
+    "work.care": ["Sauberes Wasser und Ruhe helfen mehr als man denkt.", "Wer krank ist, soll zu mir kommen."],
+    "work.default": ["Viel zu tun heute.", "Salve. Die Arbeit ruft."],
+    "well.draw": ["Einen Moment, der Eimer ist gleich oben.", "Das Seil ist schwer heute.", "Brauchst du auch Wasser? Gleich frei."],
+    "well.carry": ["Frisches Wasser für die Küche.", "Vorsicht, der Krug ist voll!"],
+    "errand.basket": ["Nur schnell ein paar Besorgungen.", "Der Korb wird jedes Jahr schwerer."],
+    "meal.cup": ["Eine kurze Pause tut gut.", "Setz dich, wenn du magst."],
+    "space": ["Etwas Abstand, bitte.", "Nicht so nah!"],
+    "alarm": ["Bring dich in Sicherheit!", "Angreifer! Weg hier!"],
+    "call.textiles": ["Wolle für den Winter, Leinen für den Sommer!", "Feines Tuch, frisch gefärbt!"],
+    "call.general": ["Ware aus dem Süden, schaut her!", "Der Wagen fährt bald, wer braucht noch etwas?"]
+  }
+}

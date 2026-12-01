@@ -1,0 +1,6 @@
+{
+  "scope": "Unmodified Godot group execution with complete source snapshots, raw logs and mandatory engine-error rejection",
+  "native_errors_rejected": true,
+  "pass_marker_alone_sufficient": false,
+  "files": []
+}

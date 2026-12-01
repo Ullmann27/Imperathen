@@ -1,0 +1,69 @@
+{
+  "scope": "External execution receipt for an unchanged native test that emits its assertions to stdout",
+  "checks": 117,
+  "failures": [],
+  "passed": true,
+  "sources": {
+    "scenes/character_core/equipment_character.tscn": "3e6f58a33c481c10b6c8bcf319379fbdf931effb79994a9429cc8d02c3453836",
+    "scenes/character_core/imperathen_character.tscn": "46b01797eabb6080def61f980c79813aa052e9f60f88ea05bef76ef4a97ac062",
+    "scripts/character_core/armor_piece_resource.gd": "60b7f9b217fd058b5f8a89ad2a59a4d92d62caef46a8c948146a7da0b9b48aef",
+    "scripts/character_core/body_pose_modifier.gd": "c6d669ffbac952423475999b969ad3172ceeceee53f432428b0c976a442f4e38",
+    "scripts/character_core/character_core.gd": "a9ac1cef528ba64b596761a0f9b618354a4b3271feb59dbc07d95ad367cca40d",
+    "scripts/character_core/equipment_component.gd": "e19878988c234ceaa773d73a09a11269431548295f2b8731ac14383d38e995c9",
+    "scripts/character_core/foot_alignment_modifier.gd": "b4a06a02f496cbaaeb5bf95012a936d22bcbea2b84dd23f59aab1c6df3460547",
+    "scripts/character_core/foot_placement.gd": "501ccebfba9c48b151f71b2b9dd5424983093ebf78132b4e177a0883d744b433",
+    "scripts/character_core/locomotion_graph.gd": "fa49689b77e2d312dff4cc59f8e93024bb5e98a8bec46934e7852c594548e5ca",
+    "scripts/character_core/meshy_core_adapter.gd": "8614cff48c92fbd17cebc8a12300f6a190a9e80d76410e3f194b472f0195e05b"
+  },
+  "product_accepted": false,
+  "native_exit_code": 0,
+  "native_error_count": 0,
+  "native_error_lines": [],
+  "native_clean": true,
+  "execution_status": "passed_native_execution",
+  "full_source_count": 355,
+  "full_source_map_sha256": "a4a339871fbf244a3747f314821de6f60b971fce7e2c9d620d775e82d0cae655",
+  "phase_metrics": [],
+  "files": [
+    {
+      "name": "v7_phase2_segmentata.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 45847,
+      "raw_sha256": "20c73d33772dc6f01fa71bf90f6a4c246aace3a3255cda31dd80562daeacc247",
+      "bytes": 17489,
+      "sha256": "a54bfb734c3a7333e1a15661e908006fc1f0e25ccda34b468c2590b2b27e2fc5",
+      "git_blob_sha": "a5cfa0533562b897f2befadb73eadc0207d03435",
+      "base64_length": 23320
+    },
+    {
+      "name": "v7_phase2_segmentata.log.gz",
+      "encoding": "base64",
+      "raw_bytes": 8027,
+      "raw_sha256": "28b35c2b0957c378b8ccfd71a27309b59e13c13b3661ab5edcf284128e721ed2",
+      "bytes": 622,
+      "sha256": "b8ba0c86a12b631a88c9883a8442aab3b7ec314eb3386abd021dd1b796332100",
+      "git_blob_sha": "3778a497a790f8fa06937e6cfb6579836f7d8f1b",
+      "base64_length": 832
+    },
+    {
+      "name": "v7_phase2_segmentata.execution.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 91791,
+      "raw_sha256": "e210879fc2ee7e62983521bbb74107dead52c2f5c6a985875be11ad0de47d20b",
+      "bytes": 34714,
+      "sha256": "9510e888458a2261cbabb8e7fca4fe337651c252a3389ae1edebbe016f7e3937",
+      "git_blob_sha": "4f558536deb060ce02fbddd2cc66ef1b163ba306",
+      "base64_length": 46288
+    },
+    {
+      "name": "v7_phase2_segmentata.execution.start.json.gz",
+      "encoding": "base64",
+      "raw_bytes": 45859,
+      "raw_sha256": "4b8e031c316ec9c6c20e81a6cbdfb4f020edbe0ae16be6f42e001edf8ab6fccf",
+      "bytes": 17426,
+      "sha256": "d85db7f62fb88c8a7c5bae0ef4e6549a2f686a77af8caada3ca29fac5314253d",
+      "git_blob_sha": "68d8ab0cd1104c051d304742b7f7efecb8f5387e",
+      "base64_length": 23236
+    }
+  ]
+}

@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/bark_poplar_albedo.png-4b911702dc31f0ba95d6d0
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

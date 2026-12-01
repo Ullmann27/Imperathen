@@ -11,6 +11,7 @@ extends SceneTree
 const Entry = preload("res://main.tscn")
 const Childhood = preload("res://scripts/story/village_childhood.gd")
 const I03 = preload("res://scripts/story/i03_shortcut.gd")
+const I01 = preload("res://scripts/story/i01_three_cups.gd")
 const I03Film = preload("res://scripts/story/i03_film.gd")
 const Checkpoint = preload("res://scripts/cinematic/opening_checkpoint.gd")
 var game
@@ -168,7 +169,8 @@ func _to_lane() -> bool:
 		if is_instance_valid(props) and props.water_interaction_active():
 			var elapsed := 0.0
 			var waited := 0
-			while props.water_interaction_active() and elapsed < 12.0 and waited < 2400:
+			# Approach (<= 18 s timeout) plus the 15.2 s authored well action.
+			while props.water_interaction_active() and elapsed < 36.0 and waited < 2400:
 				await process_frame
 				elapsed += root.get_process_delta_time()
 				waited += 1
@@ -179,7 +181,13 @@ func _to_lane() -> bool:
 		var stage := str(view.get("stage", ""))
 		if stage == "i03_marcus":
 			break
-		_place(view.point)
+		# The well point is the stone ring itself. Like i01_flow, stand the
+		# child beside it; a body dropped onto the ring cannot walk to the
+		# operator station and the action times out as blocked.
+		var point: Vector2 = view.point
+		if point.distance_to(I01.POINTS.well) < 0.5:
+			point = I01.POINTS.well + Vector2(1.5, 0.3)
+		_place(point)
 		var npc := str(view.get("target_npc", ""))
 		if not npc.is_empty() and not bool(Childhood.relationship(game.model.data, npc).get("met", false)):
 			game.model.execute("village_talk", {"npc_id":npc, "choice":"meet"})
