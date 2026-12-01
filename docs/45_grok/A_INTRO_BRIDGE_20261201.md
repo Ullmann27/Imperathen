@@ -16,6 +16,11 @@ Branch `grok/a-intro-bridge-20261201`, Draft-PR #242 gegen #236. Regie-Entscheid
 
 Weiter/Antippen während der Brücke zeigt Beat 0 (überspringt ihn nicht). Zurück/Pause hält die Brücke an. Überspringen geht wie bisher zum Abschluss von I-00. Sequenz, Beat-IDs und Checkpoints bleiben unverändert: Die Brücke ist kein Beat, die Overlay-Darstellung nutzt den vorhandenen stillen Modus.
 
+## Sitzungsstatus
+Die Brücke läuft einmal pro App-Sitzung und nur, wenn „Neues Leben“ I-00 frisch startet (`main.opening_bridge_seen`, `_opening_bridge_requested`, gesetzt in `_start_new_game`, verbraucht in `_begin_opening`). Fortsetzen bzw. Wiederherstellen aus dem Checkpoint, ein Neuaufbau nach Wechsel des Lesemodus und ein zweites „Neues Leben“ in derselben Sitzung gehen direkt in den Film. Geprüft in `opening_flow_test.gd`.
+
+Halt im 2D-Atlas: Ein Stand-Bild gibt es noch nicht. B rendert eine 13. Spalte und meldet die Zellen mit geschlossenen Füßen. Bis dahin bleibt das Einfrieren in der jeweiligen Gangphase unverändert, kein Schildruck.
+
 ## Geänderte Stellen
 - `scripts/ui/imperial_intro.gd`: `HALT_*`-Konstanten, `march_clock()`, `legion_halted()`, `show_halt_frame()`, `set_bridge_mix()`. Nur der Marschtakt der Kolonnen und Feldzeichen hält an; Wind, Nebel und Licht laufen weiter.
 - `scripts/cinematic/opening_director.gd`: Einstellung `legions_halt` (in `SHOT_IDS`/`I00_SHOTS`), `begin_intro_bridge()`, `intro_bridge_mix()`, `sample_intro_bridge()`, `intro_bridge_active()`, `end_intro_bridge()`; `finish()` räumt die Brücke ab.
