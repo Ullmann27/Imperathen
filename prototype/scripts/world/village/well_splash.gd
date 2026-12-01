@@ -12,6 +12,7 @@ var ring: MeshInstance3D
 var _ring_clock := -1.0
 var _ring_material: StandardMaterial3D
 var _flowing := false
+var _burst_remaining := 0.0
 
 
 func _init() -> void:
@@ -74,6 +75,9 @@ func flow_at(point: Vector3, strength: float) -> void:
 	droplets.initial_velocity_max = lerpf(.6,1.05,clampf(strength,0.0,1.0))
 	if not _flowing:
 		_flowing = true
+		_burst_remaining = 0.0
+		droplets.show()
+		droplets.restart()
 		droplets.emitting = true
 		_start_ring()
 
@@ -84,23 +88,31 @@ func burst_at(point: Vector3) -> void:
 		return
 	global_position = point
 	droplets.initial_velocity_max = 1.05
+	droplets.show()
 	droplets.restart()
 	droplets.emitting = true
 	_flowing = false
+	# One owned countdown; an older burst cannot cut a newer burst short.
+	_burst_remaining = droplets.lifetime
 	_start_ring()
-	# The emitter stops after one lifetime; restart() keeps the cost bounded.
-	get_tree().create_timer(droplets.lifetime).timeout.connect(_end_burst)
 
 
-func _end_burst() -> void:
-	if not _flowing and is_instance_valid(droplets):
-		droplets.emitting = false
-
-
+## Stop feeding water but let the last ring decay naturally.
 func stop() -> void:
-	if _flowing:
-		_flowing = false
-		droplets.emitting = false
+	_flowing = false
+	_burst_remaining = 0.0
+	droplets.emitting = false
+
+
+## Cancel presentation on a scene/save/action boundary; hide residual particles
+## immediately and remove every pending clock. No deferred timer can revive it.
+func reset_immediate() -> void:
+	stop()
+	_ring_clock = -1.0
+	droplets.hide()
+	ring.hide()
+	_ring_material.albedo_color.a = 0.0
+	set_process(false)
 
 
 func active() -> bool:
@@ -109,23 +121,32 @@ func active() -> bool:
 
 func _start_ring() -> void:
 	_ring_clock = 0.0
+	ring.scale = Vector3(.03,.0045,.03)
+	_ring_material.albedo_color.a = .55
 	ring.show()
 	set_process(true)
 
 
 func _process(delta: float) -> void:
+	var dt := maxf(delta,0.0)
+	if not _flowing and _burst_remaining > 0.0:
+		_burst_remaining = maxf(0.0,_burst_remaining-dt)
+		if _burst_remaining <= 0.0:
+			droplets.emitting = false
 	if _ring_clock < 0.0:
-		set_process(false)
+		if _burst_remaining <= 0.0:
+			set_process(false)
 		return
-	_ring_clock += maxf(delta,0.0)
+	_ring_clock += dt
 	var t := clampf(_ring_clock/RING_SECONDS,0.0,1.0)
 	var radius := lerpf(.03,RING_RADIUS,t)
 	ring.scale = Vector3(radius,radius*.15,radius)
 	_ring_material.albedo_color.a = .55*(1.0-t)
 	if t >= 1.0:
 		if _flowing:
-			_ring_clock = 0.0
+			_ring_clock = fposmod(_ring_clock,RING_SECONDS)
 		else:
 			_ring_clock = -1.0
 			ring.hide()
-			set_process(false)
+			if _burst_remaining <= 0.0:
+				set_process(false)

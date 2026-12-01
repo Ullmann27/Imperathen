@@ -14,6 +14,10 @@ const AXLE_HEIGHT := 1.30
 const CRANK_RADIUS := .16
 const SOURCE_BASE := Vector3(.13,.3725,.10)
 const BASE := Vector3(.13*FOOTPRINT,.3725,.10*FOOTPRINT)
+## Original wound rope centreline radius (m); axle core radius .092 m.
+const SPOOL_RADIUS := .105
+const SPOOL_CENTRE := Vector3(.13*FOOTPRINT,AXLE_HEIGHT,0.0)
+# Legacy reference retained for source compatibility, not the rope endpoint.
 const AXLE := Vector3(.13*FOOTPRINT,AXLE_HEIGHT-.06,.103*FOOTPRINT)
 const CRANK_CENTRE := Vector3(1.56*FOOTPRINT,AXLE_HEIGHT,0.0)
 const BUCKET_HANDLE := Vector3(0,.4275,0)
@@ -71,9 +75,14 @@ static func configure_operating_geometry(model: Node3D) -> void:
 		elif part.begins_with("Well_Winding_Axle") or part.begins_with("Well_Axle_Rope_Stop") or part.begins_with("Well_Wound_Rope"):
 			adjustment = Transform3D(Basis.from_scale(Vector3(FOOTPRINT,1.0,1.0)),Vector3(0,AXLE_HEIGHT-1.74,0))
 		elif part.begins_with("Well_Hanging_Rope"):
-			var low := BASE.y+BUCKET_HANDLE.y
-			var length := AXLE.y-low
-			adjustment = Transform3D(Basis.from_scale(Vector3(FOOTPRINT,length,FOOTPRINT)),Vector3(0,low-.68*length,0))
+			# The original cylinder is one metre high along local Y, radius .012.
+			# Match the working rope at rest; do not jump at the first frame.
+			var handle := BASE+BUCKET_HANDLE
+			var contact := spool_contact(handle)
+			var delta := handle-contact
+			var rope_basis := Basis(Quaternion(Vector3.UP,delta.normalized())).scaled_local(Vector3(1,delta.length(),1))
+			mesh.global_transform = model.global_transform*Transform3D(rope_basis,(handle+contact)*.5)
+			continue
 		mesh.global_transform = model.global_transform*adjustment*(original_from_world*mesh.global_transform)
 	model.set_meta("child_operable_well", true)
 
@@ -176,6 +185,41 @@ func bind_well() -> bool:
 			winding_parts.append({"node":node,"rest":node.transform,"offset":pivot.affine_inverse()*node.global_transform})
 	return true
 
+## Rope exit in the well-local YZ plane. The original source has its rope
+## on +Z; select that tangent branch for a hanging bucket. Keep the centreline
+## radius, rather than routing a line through the solid .092 m axle core.
+static func spool_contact(handle: Vector3) -> Vector3:
+	if not handle.is_finite():
+		return Vector3.INF
+	var d := Vector2(handle.y-SPOOL_CENTRE.y,handle.z-SPOOL_CENTRE.z)
+	var length := d.length()
+	var radial: Vector2
+	if length <= SPOOL_RADIUS:
+		# Impossible interior projection (e.g. diagnostic or sideways pose):
+		# use the nearest surface contact, not sqrt of a negative number.
+		# This fallback is finite, not a claim of physical tangency.
+		radial = d.normalized()*SPOOL_RADIUS if length > .000001 else Vector2(0,SPOOL_RADIUS)
+	else:
+		var squared := d.length_squared()
+		var perpendicular := Vector2(d.y,-d.x)
+		radial = d*(SPOOL_RADIUS*SPOOL_RADIUS/squared)+perpendicular*(SPOOL_RADIUS*sqrt(maxf(0.0,squared-SPOOL_RADIUS*SPOOL_RADIUS))/squared)
+	return SPOOL_CENTRE+Vector3(0,radial.x,radial.y)
+
+
+## Effective winding distance in local metres. A changing exit angle adds
+## the arc transferred around the spool to the straight free-rope length.
+static func winding_lift(handle: Vector3) -> float:
+	if not handle.is_finite():
+		return INF
+	var rest := BASE+BUCKET_HANDLE
+	var rest_contact := spool_contact(rest)
+	var contact := spool_contact(handle)
+	var a := rest_contact-SPOOL_CENTRE
+	var b := contact-SPOOL_CENTRE
+	var arc := angle_difference(atan2(a.z,a.y),atan2(b.z,b.y))*SPOOL_RADIUS
+	return rest.distance_to(rest_contact)-handle.distance_to(contact)-arc
+
+
 ## The existing axle, wound rope and crank rotate by the actual lift distance.
 func windlass(lift_m: float) -> Vector3:
 	if not is_finite(lift_m):
@@ -184,7 +228,8 @@ func windlass(lift_m: float) -> Vector3:
 	if not bind_well():
 		return Vector3.INF
 	_active = true
-	var angle := lift_m/.105
+	# Positive lift winds IN at the +Z rope exit (negative X rotation).
+	var angle := -lift_m/SPOOL_RADIUS
 	var rotation := Basis(Vector3.RIGHT,angle)
 	var pivot := well.global_transform*Transform3D(rotation,Vector3(0,AXLE_HEIGHT,0))
 	for part: Dictionary in winding_parts:
@@ -201,11 +246,8 @@ func bucket_base() -> Transform3D:
 func windlass_for_bucket(pose: Transform3D) -> Vector3:
 	if not bind_well() or not _finite_transform(pose):
 		return Vector3.INF
-	var anchor := well.to_global(AXLE)
-	var rest_length := anchor.distance_to(bucket_base()*BUCKET_HANDLE)
-	# Pulling the suspended bucket towards the rim also feeds the real rope
-	# from the spindle. Its length must not stretch while the axle is frozen.
-	return windlass(rest_length-anchor.distance_to(pose*BUCKET_HANDLE))
+	# Work in calibrated model metres even when the village origin moves.
+	return windlass(winding_lift(well.to_local(pose*BUCKET_HANDLE)))
 
 func bucket_at(pose: Transform3D, filled: float, tilt: float = 0.0) -> void:
 	if not _finite_transform(pose) or not is_finite(filled) or not is_finite(tilt):
@@ -219,7 +261,8 @@ func bucket_at(pose: Transform3D, filled: float, tilt: float = 0.0) -> void:
 		if is_instance_valid(node):
 			node.global_transform = pose*part.offset
 	hanging.hide()
-	_line(rope,well.to_global(AXLE),pose*BUCKET_HANDLE,1.0)
+	var handle := pose*BUCKET_HANDLE
+	_line(rope,well.to_global(spool_contact(well.to_local(handle))),handle,1.0)
 	var water_level := clampf(filled,0.0,1.0)
 	bucket_surface.global_transform = Transform3D(pose.basis.orthonormalized(),pose*Vector3(0,lerpf(.03,.26,water_level),0))
 	bucket_surface.visible = filled > .01 and absf(tilt) < .45
@@ -283,6 +326,8 @@ func clear_stream() -> void:
 
 func finish() -> void:
 	clear_stream()
+	if is_instance_valid(splash):
+		splash.reset_immediate()
 	if is_instance_valid(rope):
 		rope.hide()
 	if is_instance_valid(bucket_surface):
