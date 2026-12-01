@@ -60,7 +60,12 @@ func _test_choice_reactions() -> void:
 				choice_index = index
 			if str(beat.get("id", "")) == "i01_a_react":
 				has_reaction = true
-		_check(choice_index == 3, "VID-A pauses at the first choice")
+		var first_question: int = -1
+		for index: int in range(film.beats.size()):
+			if bool(film.beats[index].get("await_choice", false)):
+				first_question = index
+				break
+		_check(choice_index > 0 and choice_index == first_question, "VID-A pauses at the first choice")
 		_check(not has_reaction, "An unresolved choice does not imply a help reaction")
 		_check(JSON.stringify(data) == before, "Building VID-A does not mutate saved state")
 		var chosen: Dictionary = I01.apply(data, action)

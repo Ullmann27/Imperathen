@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MISSIONS = ROOT / "prototype/assets/story/missions/band1"
 MANIFEST = ROOT / "prototype/assets/audio/voice/manifest.json"
 ALIASES = {"chronik": "narrator", "wachmann": "severus"}
+WAITING = "wartet auf Entscheidung Heinz"
 NARRATION = {"", "narrator", "player", "chronik"}
 
 
@@ -82,8 +83,11 @@ def report():
         sources = bound.get(line["line_id"], [])
         base = line["line_id"].rsplit(".", 1)[0] if len(line["line_id"].rsplit(".", 1)[-1]) == 16 else line["line_id"]
         status = "bound" if sources else ("stale_text" if base in authored_ids or line["line_id"] in authored_ids else "unbound")
-        recordings.append({"line_id": line["line_id"], "speaker_id": line["speaker_id"], "file": line["file"],
-                           "duration_s": line.get("duration_s"), "bound_to": sources, "status": status})
+        entry = {"line_id": line["line_id"], "speaker_id": line["speaker_id"], "file": line["file"],
+                 "duration_s": line.get("duration_s"), "bound_to": sources, "status": status}
+        if status == "stale_text":
+            entry["decision"] = WAITING
+        recordings.append(entry)
     return {"covered": covered, "gaps": gaps, "recordings": recordings}
 
 
@@ -95,12 +99,15 @@ def markdown(data):
            f"- mit passender Aufnahme: {len(data['covered'])}",
            f"- **ohne Aufnahme: {len(data['gaps'])}**",
            f"- Aufnahmen im Manifest: {len(data['recordings'])}, davon über Missionsdaten gebunden: {sum(r['status'] == 'bound' for r in data['recordings'])}", "",
+           "## Wartet auf Entscheidung Heinz", "",
+           "Ist-Zustand, nichts geändert: " + ", ".join(f"`{r['line_id']}`" for r in data["recordings"] if r.get("decision")) + " haben einen nach der Aufnahme geänderten Text und werden nicht abgespielt (Untertitel bleibt). Neu aufnehmen oder Text zurücksetzen entscheidet Heinz.", "",
            "## Lücken (NPC-Text ohne Aufnahme)", "", "| # | Mission | Stelle | Sprecher | Text |", "|---|---|---|---|---|"]
     for index, gap in enumerate(data["gaps"], 1):
         out.append(f"| {index} | {gap['mission']} | `{gap['where']}` | {gap['speaker_id']} | {gap['text'].replace('|', '/')} |")
     out += ["", "## Zuordnung der vorhandenen Aufnahmen", "", "Status: `bound` = exakter Text+Sprecher in den Daten; `stale_text` = Ziel-ID existiert, Text wurde nach der Aufnahme geändert (Aufnahme spielt nicht); `unbound` = keine passende Stelle in Missionsdaten/I-00 (z. B. Text aus `main.gd`/`village_childhood.gd`).", "", "| line_id | Sprecher | Dauer s | gebunden an | Status |", "|---|---|---|---|---|"]
     for rec in data["recordings"]:
-        out.append(f"| `{rec['line_id']}` | {rec['speaker_id']} | {rec['duration_s']} | {', '.join('`'+s+'`' for s in rec['bound_to']) or '–'} | {rec['status']} |")
+        status = rec["status"] + (f" – **{rec['decision']}** (Aufnahme spielt nicht)" if rec.get("decision") else "")
+        out.append(f"| `{rec['line_id']}` | {rec['speaker_id']} | {rec['duration_s']} | {', '.join('`'+s+'`' for s in rec['bound_to']) or '–'} | {status} |")
     return "\n".join(out) + "\n"
 
 

@@ -447,7 +447,8 @@
         "subtitle": "Du: »Ich will wissen, wer dahintersteht. Nicht nur, wen alle am leichtesten beschuldigen.«",
         "binding": {
           "status": "unbound",
-          "note": "Originalzeile ohne Spielplatz im friedlichen ersten Morgen; Einsatzort (I-01 oder spätere Ermittlung) entscheidet die Leitung."
+          "note": "Originalzeile ohne Spielplatz im friedlichen ersten Morgen; Einsatzort (I-01 oder spätere Ermittlung) entscheidet die Leitung.",
+          "decision": "wartet auf Entscheidung Heinz"
         },
         "performance": {
           "sinnwort": "nur"
@@ -461,7 +462,8 @@
         "subtitle": "Julia: »Du darfst wütend sein. Aber entscheide nicht, solange nur die Wut für dich spricht.«",
         "binding": {
           "status": "unbound",
-          "note": "Originalzeile; kein Wut-Auslöser im aktuellen I-01-Ablauf. Einsatzort offen (Leitung)."
+          "note": "Originalzeile; kein Wut-Auslöser im aktuellen I-01-Ablauf. Einsatzort offen (Leitung).",
+          "decision": "wartet auf Entscheidung Heinz"
         },
         "performance": {
           "sinnwort": "solange"
@@ -475,7 +477,8 @@
         "subtitle": "Silvanus: »Mut ist leicht, wenn nichts auf dem Spiel steht.«",
         "binding": {
           "status": "unbound",
-          "note": "Gleicher Wortlaut ist in I-07 bereits im Spiel; in I-01 noch ohne Platz."
+          "note": "Gleicher Wortlaut ist in I-07 bereits im Spiel; in I-01 noch ohne Platz.",
+          "decision": "wartet auf Entscheidung Heinz"
         },
         "performance": {
           "sinnwort": "nichts"
@@ -489,7 +492,8 @@
         "subtitle": "Du: »Ich habe verstanden, worum es hier geht. Die Beziehung durch konkrete gemeinsame Handlung vertiefen oder belasten, statt sie über eine abstrakte Sympathieleiste zu erklären.«",
         "binding": {
           "status": "review",
-          "note": "Wortlaut zitiert das Primärziel der Mission (Meta-Satz); nicht vertonen, bis die Leitung entscheidet."
+          "note": "Wortlaut zitiert das Primärziel der Mission (Meta-Satz); nicht vertonen, bis die Leitung entscheidet.",
+          "decision": "wartet auf Entscheidung Heinz"
         },
         "performance": {
           "sinnwort": "Handlung"
@@ -525,7 +529,8 @@
         "subtitle": "Du: »Ich habe verstanden, worum es hier geht. Die Beziehung durch konkrete gemeinsame Handlung vertiefen oder belasten, statt sie über eine abstrakte Sympathieleiste zu erklären.«",
         "binding": {
           "status": "repeat",
-          "repeat_of": "B1.I01.L06"
+          "repeat_of": "B1.I01.L06",
+          "decision": "wartet auf Entscheidung Heinz"
         }
       },
       {
@@ -545,6 +550,7 @@
         "film": "I-01.VID-A",
         "source": "Shotlist VID-A SHOT 01–05",
         "beats": [
+          "i01_a_room",
           "i01_a_table",
           "i01_a_joke",
           "i01_a_bed",
@@ -552,9 +558,9 @@
           "i01_a_react"
         ],
         "gaps": [
-          "SHOT 01 (24–28 mm, 4–7 s Raum ohne Dialog) fehlt: der Film beginnt direkt mit dem Dialog-Detail i01_table_detail.",
           "SHOT 04 (Reaktionsshot 1–2 s länger halten) ist nur über i01_a_react mit Dialog belegt, ohne stillen Reaktionsbeat."
-        ]
+        ],
+        "shot01": "i01_a_room: stiller Raum-Shot i01_table_wide, 5 s, ohne Dialog (Band 1 SHOT 01)"
       },
       {
         "film": "I-01.play",
@@ -604,6 +610,36 @@
           "i01_c_parents",
           "i01_c_marcus|i01_c_cassia"
         ]
+      }
+    ],
+    "open_decisions": [
+      {
+        "topic": "Einsatzort der Originalzeilen 03, 04, 05 (unbound)",
+        "lines": [
+          "B1.I01.L03",
+          "B1.I01.L04",
+          "B1.I01.L05"
+        ],
+        "state": "unverändert, nicht im Spielablauf",
+        "decision": "wartet auf Entscheidung Heinz"
+      },
+      {
+        "topic": "Meta-Satz 06/09 (review)",
+        "lines": [
+          "B1.I01.L06",
+          "B1.I01.L09"
+        ],
+        "state": "unverändert, nicht vertont, nicht gestrichen",
+        "decision": "wartet auf Entscheidung Heinz"
+      },
+      {
+        "topic": "Aufnahmen mit nachträglich geändertem Text",
+        "recordings": [
+          "I-01.mother_morning",
+          "I-01.fill_water.result"
+        ],
+        "state": "Text der Schritte unverändert; die Aufnahmen passen nicht mehr exakt und werden nicht abgespielt (Untertitel bleibt)",
+        "decision": "wartet auf Entscheidung Heinz"
       }
     ]
   }

@@ -44,7 +44,7 @@ static func _choice_beat(id: String, shot_id: String, prompt: String, step_id: S
 	return beat
 
 
-## VID-A: table, cups and hands, Silvanus' joke, the boy at his bed, the
+## VID-A: silent room shot, table, cups and hands, Silvanus' joke, the boy at his bed, the
 ## choice beat, Julia's reaction; main appends the handoff at the bed.
 static func vid_a(data: Dictionary) -> Dictionary:
 	var choices: Array[Dictionary] = []
@@ -63,7 +63,10 @@ static func vid_a(data: Dictionary) -> Dictionary:
 	bed["cuts"] = [{"at":0.0, "shot_id":"i01_bed", "actor_id":"julia"},
 		{"at":0.56, "shot_id":"i01_react_boy", "actor_id":"julia"},
 		{"at":0.82, "shot_id":"i01_bed", "actor_id":"julia"}]
+	# Band 1 VID-A SHOT 01: wide room establishing, 4–7 s, no dialogue.
+	var room := _pause("i01_a_room", "i01_table_wide", 5.0, "julia")
 	var beats: Array[Dictionary] = [
+		room,
 		_beat("i01_a_table", "i01_table_detail", "I01_A_TABLE", 7.0, "julia"),
 		joke,
 		bed,
