@@ -3,86 +3,93 @@ workflow:
     - if: '$CI_PIPELINE_SOURCE == "api"'
     - when: never
 stages: [validate]
-well-rope-splash:
+variables:
+  GIT_STRATEGY: none
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+  GODOT_SILENCE_ROOT_WARNING: "1"
+  IMPERATHEN_ISOLATED_TEST: "1"
+  OMP_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
+  SOURCE_SHA: "b53fa64dcb41988801522e28cc1f27479bf44a83"
+valdora-native-i01:
   stage: validate
   image: python:3.12-slim
   tags: [saas-linux-small-amd64]
-  timeout: 12 minutes
+  timeout: 35 minutes
   script:
-    - apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates curl unzip libx11-6 libxcursor1 libxi6 libxinerama1 libxrandr2 libgl1 libasound2t64 libudev1 libfontconfig1
-    - mkdir -p qa/scripts/world/village qa/tests qa/assets/architecture godot-bin qa_logs qa_source
+    - apt-get update -qq && apt-get install -y --no-install-recommends git git-lfs ca-certificates curl unzip python3-numpy python3-scipy python3-pil python3-yaml libx11-6 libxcursor1 libxi6 libxinerama1 libxrandr2 libgl1 libasound2t64 libudev1 libfontconfig1
     - |
       set -eu
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/scripts/world/village/i01_water_motion.gd -o qa/scripts/world/village/i01_water_motion.gd
-      test "$(git hash-object qa/scripts/world/village/i01_water_motion.gd)" = "314604d907c8ef6cbf205b5eb86f141ca78b85fc"
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/scripts/world/village/well_splash.gd -o qa/scripts/world/village/well_splash.gd
-      test "$(git hash-object qa/scripts/world/village/well_splash.gd)" = "510c64b30cfad3a56e2ae1da127bd4dc91529004"
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/scripts/world/village/i01_props.gd -o qa_source/i01_props.gd
-      test "$(git hash-object qa_source/i01_props.gd)" = "9305bd74310140c1c7266a84dca94beab4d0488b"
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/tests/well_rope_splash_test.gd -o qa/tests/well_rope_splash_test.gd
-      test "$(git hash-object qa/tests/well_rope_splash_test.gd)" = "ad2e069a503efc1524f5eb75e905b7804bcc08bf"
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/tests/i01_well_asset_contract_test.gd -o qa/tests/i01_well_asset_contract_test.gd
-      test "$(git hash-object qa/tests/i01_well_asset_contract_test.gd)" = "e8df86354b22e248c005d9667d114bff5746373f"
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/assets/architecture/village_well.glb -o qa/assets/architecture/village_well.glb
-      test "$(git hash-object qa/assets/architecture/village_well.glb)" = "8398a658d02e685a90fcb0d73f8cd7616812313b"
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/assets/architecture/village_well.glb.import -o qa/assets/architecture/village_well.glb.import
-      test "$(git hash-object qa/assets/architecture/village_well.glb.import)" = "b495cf7a1699d66c4acf66166d8cc898c6b296d3"
-      echo EXACT_GITHUB_BLOBS_VERIFIED
-      echo 'eec26a01480d535920d6bc39e98c02d8ec3f2a521316f07b14c2407181f0b81b  qa/assets/architecture/village_well.glb' | sha256sum -c -
-      cp qa_village_art_stub.gd qa/scripts/world/village_art.gd
-      cat > qa/project.godot <<'CFG'
-      config_version=5
-      [application]
-      config/name="IMPERATHEN isolated original well QA"
-      [rendering]
-      renderer/rendering_method="gl_compatibility"
-      CFG
-    - |
+      mkdir -p qa_logs engine stage source
+      git -C source init -q
+      git -C source remote add origin https://github.com/Ullmann27/Imperathen.git
+      GIT_LFS_SKIP_SMUDGE=1 git -C source fetch --depth 1 --no-tags origin "$SOURCE_SHA"
+      GIT_LFS_SKIP_SMUDGE=1 git -C source checkout --detach FETCH_HEAD
+      test "$(git -C source rev-parse HEAD)" = "$SOURCE_SHA"
+      git -C source lfs pull
+      git -C source rev-parse HEAD HEAD^{tree} > qa_logs/product-source.txt
+      curl -fLsS --retry 2 --max-time 60 "https://api.github.com/repos/Ullmann27/Imperathen/git/commits/$SOURCE_SHA" -o qa_logs/github-commit.json
       python3 - <<'PY'
-      from pathlib import Path
-      s=Path("qa_source/i01_props.gd").read_text()
-      assert 'if seconds < 7.9 or seconds >= 9.7:\n\t\t_water_motion.clear_stream()' in s
-      assert 'if seconds < start or seconds >= start+span*I01.CUPS.size():\n\t\t_water_motion.clear_stream()' in s
-      assert 'func cancel_water_presentation() -> void:' in s and '_water_motion.finish()' in s
-      print('I01_PROPS_SOURCE_CONTRACT_PASS (source only, not full scene execution)')
+      import json, pathlib
+      d=json.loads(pathlib.Path("qa_logs/github-commit.json").read_text())
+      commit,tree=pathlib.Path("qa_logs/product-source.txt").read_text().splitlines()
+      assert d["sha"]==commit and d["tree"]["sha"]==tree
+      print("EXACT_GITHUB_COMMIT_AND_TREE_VERIFIED",commit,tree)
       PY
-    - curl -fLsS --retry 2 --connect-timeout 15 --max-time 180 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/SHA512-SUMS.txt -o godot-bin/SHA512-SUMS.txt
-    - curl -fLsS --retry 2 --connect-timeout 15 --max-time 180 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot-bin/godot.zip
+      git -C source status --porcelain
+      test -z "$(git -C source status --porcelain)"
+      echo "$CI_COMMIT_SHA" > qa_logs/gitlab-controller-commit.txt
     - |
+      set -eu
+      curl -fLsS --retry 2 --max-time 180 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o engine/godot.zip
       python3 - <<'PY'
-      import hashlib,pathlib
-      p=pathlib.Path("godot-bin")
-      name="Godot_v4.7.2-stable_linux.x86_64.zip"
-      sums={line.split()[-1].lstrip("*"): line.split()[0] for line in (p/"SHA512-SUMS.txt").read_text().splitlines() if line.strip()}
-      with (p/"godot.zip").open("rb") as f: actual=hashlib.file_digest(f,"sha512").hexdigest()
-      if actual != sums.get(name): raise SystemExit("Godot checksum mismatch")
-      print("GODOT_472_OFFICIAL_SHA512_PASS")
+      import json,hashlib,pathlib
+      p=pathlib.Path("engine/godot.zip")
+      pin=json.loads(pathlib.Path("source/config/local-android-toolchain.json").read_text())["godot_engine"]
+      assert p.stat().st_size==pin["bytes"]
+      with p.open("rb") as f: assert hashlib.file_digest(f,"sha256").hexdigest()==pin["sha256"]
+      print("PINNED_GODOT_ENGINE_VERIFIED")
       PY
-    - unzip -oq godot-bin/godot.zip -d godot-bin
-    - chmod +x godot-bin/Godot_v4.7.2-stable_linux.x86_64
-    - godot-bin/Godot_v4.7.2-stable_linux.x86_64 --version
+      unzip -oq engine/godot.zip -d engine
+      chmod +x engine/Godot_v4.7.2-stable_linux.x86_64
+      export GODOT_BIN="$CI_PROJECT_DIR/engine/Godot_v4.7.2-stable_linux.x86_64"
+      "$GODOT_BIN" --version | tee qa_logs/godot-version.txt
+      echo 'eec26a01480d535920d6bc39e98c02d8ec3f2a521316f07b14c2407181f0b81b  source/prototype/assets/architecture/village_well.glb' | sha256sum -c -
     - |
-      export GODOT_SILENCE_ROOT_WARNING=1
+      set -eu
+      cd source
+      # Exact original youth runtime, not a stand-in. The stager checks the archive and each source LOD.
+      /usr/bin/python3 tools/characters/stage_original_youth.py --archive "$CI_PROJECT_DIR/stage/original-youth.zip" --report "$CI_PROJECT_DIR/qa_logs/youth-stage.json"
+      curl -fLsS --retry 2 --max-time 120 'https://accad.ohio-state.edu/sites/accad.osu.edu/files/Male2_bvh.zip' -o "$CI_PROJECT_DIR/stage/accad-male2.zip"
+      /usr/bin/python3 tools/integration/stage_local_originals.py --source "$CI_PROJECT_DIR" --receipt "$CI_PROJECT_DIR/qa_logs/originals-receipt.json"
+    - |
+      set -eu
+      cd source
+      # Use the existing GitLab adapter to stage only the pinned Taberna/Fabrica payloads.
+      /usr/bin/python3 - <<'PY'
+      import sys, pathlib
+      sys.path.insert(0,"tools/ci")
+      import gitlab_nullstand as adapter
+      root=pathlib.Path.cwd()
+      adapter.write_json(pathlib.Path("../qa_logs/workplace-inputs.json"), adapter.stage_workplaces(root,adapter.source_module(root)))
+      PY
+      export GODOT_BIN="$CI_PROJECT_DIR/engine/Godot_v4.7.2-stable_linux.x86_64"
       set +e
-      timeout 120 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --editor --import > qa_logs/import.log 2>&1
-      code=$?
+      /usr/bin/python3 tools/check_prototype.py --godot "$GODOT_BIN" --keep-going --jobs 1 --report "$CI_PROJECT_DIR/qa_logs/native" --only import i01_water_interaction i01_well_asset_contract opening_well_camera i01_flow
+      rc=$?
       set -e
-      cat qa_logs/import.log
-      test "$code" -eq 0
-    - |
-      export GODOT_SILENCE_ROOT_WARNING=1
-      for name in i01_well_asset_contract_test well_rope_splash_test; do
-        set +e
-        timeout 120 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script "res://tests/$name.gd" > "qa_logs/$name.log" 2>&1
-        code=$?
-        set -e
-        cat "qa_logs/$name.log"
-        test "$code" -eq 0
-      done
-      grep -q '^I01_WELL_ASSET_PASS checks=' qa_logs/i01_well_asset_contract_test.log
-      grep -q '^WELL_ROPE_SPLASH_PASS$' qa_logs/well_rope_splash_test.log
-      if grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' qa_logs/*.log; then exit 1; fi
-      echo IMPERATHEN_ORIGINAL_WELL_ISOLATED_PASS
+      echo "$rc" > "$CI_PROJECT_DIR/qa_logs/native-exit-code.txt"
+      # A missing production bake must not be reclassified as a passed full mission.
+      set +e
+      timeout 180 "$GODOT_BIN" --headless --path prototype --fixed-fps 60 --script res://tests/well_rope_splash_test.gd > "$CI_PROJECT_DIR/qa_logs/well-rope-splash.log" 2>&1
+      rope_rc=$?
+      set -e
+      cat "$CI_PROJECT_DIR/qa_logs/well-rope-splash.log"
+      test "$rope_rc" -eq 0
+      grep -q '^WELL_ROPE_SPLASH_PASS$' "$CI_PROJECT_DIR/qa_logs/well-rope-splash.log"
+      if grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$CI_PROJECT_DIR/qa_logs/well-rope-splash.log"; then exit 1; fi
+      test "$rc" -eq 0
   artifacts:
     access: developer
     when: always
