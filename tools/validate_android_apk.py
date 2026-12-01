@@ -138,6 +138,21 @@ FIRST_MORNING_RESOURCES = (
     "scripts/story/i01_film.gd",
     "scripts/world/village/i01_props.gd",
 )
+VILLAGE_BARK_CATALOG = "assets/village/barks/village_barks.json"
+VALDORA_SMART_OBJECT_RESOURCES = (
+    "scripts/world/village/village_smart_objects.gd",
+    "scripts/world/village/village_barks.gd",
+    "scripts/world/village/well_splash.gd",
+    VILLAGE_BARK_CATALOG,
+)
+VALDORA_WATER_FX_RESOURCES = (
+    "scripts/world/village/i01_props.gd",
+    "scripts/world/village/i01_water_motion.gd",
+    "scripts/world/village/well_splash.gd",
+    "assets/architecture/village_well.glb",
+    "assets/legio/water_pitcher.glb",
+    *(f"assets/legio/cup_{owner}.glb" for owner in ("julia", "silvanus", "player")),
+)
 WORLD_HISTORY_RESOURCES = (
     "scripts/domain/world_calendar.gd",
     "scripts/domain/campaign_timeline.gd",
@@ -491,6 +506,8 @@ FEATURE_RESOURCE_GROUPS = (
     ("campaign_bible_content", CAMPAIGN_BIBLE_RESOURCES),
     ("chapter_story_content", CHAPTER_STORY_RESOURCES),
     ("first_morning_content", FIRST_MORNING_RESOURCES),
+    ("valdora_smart_objects_content", VALDORA_SMART_OBJECT_RESOURCES),
+    ("valdora_water_fx_content", VALDORA_WATER_FX_RESOURCES),
     ("world_history_content", WORLD_HISTORY_RESOURCES),
     ("tribal_world_content", TRIBAL_WORLD_RESOURCES),
     ("meshy_registry_content", MESHY_REGISTRY_RESOURCES),
@@ -503,6 +520,8 @@ FEATURE_RESOURCE_GROUPS = (
     ("world_state_content", WORLD_STATE_RESOURCES),
 )
 FEATURE_ACTIVATION_RESOURCES = {
+    "valdora_smart_objects_content": (VALDORA_SMART_OBJECT_RESOURCES[0], VALDORA_SMART_OBJECT_RESOURCES[1]),
+    "valdora_water_fx_content": (VALDORA_WATER_FX_RESOURCES[1],),
     "shared_humanoid_locomotion_content": ("assets/animations/shared_humanoid_gaits.json",),
     "authored_workplace_content": AUTHORED_WORKPLACE_MARKERS,
     "cc0_material_content": (CC0_MATERIAL_RESOURCES[0],),
@@ -1099,6 +1118,21 @@ def inspect_zip(apk: Path, report: dict, expected_abi: str, source_root: Path,
                               "pass" if matches else "fail" if source_hash is not None else "incomplete",
                               "The actual Android gait profile must match the measured source bytes exactly.",
                               resource=profile, source_sha256=source_hash, apk_sha256=exported.get("sha256"))
+                if identifier == "valdora_smart_objects_content":
+                    # The bark catalogue is loaded with FileAccess, not preload.
+                    # Exporting scripts alone would silently suppress resident speech.
+                    original = source_root / VILLAGE_BARK_CATALOG
+                    exported = next(item for item in payloads if item["source"] == VILLAGE_BARK_CATALOG)
+                    source_hash = sha256_file(original) if original.is_file() else None
+                    exact = (source_hash is not None
+                             and exported.get("mode") == "direct"
+                             and exported.get("sha256") == source_hash)
+                    status = ("incomplete" if not valid_config and packs else
+                              "pass" if exact else "fail" if source_hash is not None else "incomplete")
+                    add_check(report, "valdora_bark_catalog_source_match", status,
+                              "Resident bark catalogue must be present as exact raw source bytes in the APK.",
+                              resource=VILLAGE_BARK_CATALOG, source_sha256=source_hash,
+                              apk_sha256=exported.get("sha256"))
             inspect_workplace_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))
             inspect_fabrica_r4_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))
             inspect_voice_payload(archive, names, report, source_root, packed_only=bool(not valid_config and packs))
