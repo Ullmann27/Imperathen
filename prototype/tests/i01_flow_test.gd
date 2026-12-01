@@ -107,6 +107,25 @@ func _play_film(limit := 400.0) -> float:
 	return played
 
 
+## VID-A structure is read from the authored film, never from fixed indices.
+func _vid_a_index(beat_id: String) -> int:
+	var beats: Array = game.opening_sequence.beats
+	for index in beats.size():
+		if str(beats[index].get("id", "")) == beat_id:
+			return index
+	return -1
+
+
+func _vid_a_authored_shots() -> Array[String]:
+	var shots: Array[String] = []
+	for beat: Dictionary in game.opening_sequence.beats:
+		if bool(beat.get("await_choice", false)):
+			break
+		if not shots.has(str(beat.shot_id)):
+			shots.append(str(beat.shot_id))
+	return shots
+
+
 func _start() -> void:
 	game._start_new_game()
 	await frames()
@@ -218,12 +237,18 @@ func _check_exact_voice(text: String, speaker: String, id: String) -> void:
 func _test_vid_a_normal() -> void:
 	# T19: normal film start, AwaitChoice, commit, exact handoff to play.
 	await _start()
-	check(game.opening_voice.is_active() and str(game.opening_voice.current.get("line_id", "")) == "I01_A_TABLE" and game.opening_voice_duration > 0.0, "Production VID-A actually starts its restored original voice")
+	var opening_beat := _beat()
+	check(bool(opening_beat.get("silent", false)) and str(opening_beat.shot_id) == "i01_table_wide" and str(opening_beat.line_id).is_empty() and float(opening_beat.duration) >= 4.0 and float(opening_beat.duration) <= 7.0 and not game.opening_voice.is_active(), "VID-A SHOT 01: silent wide room shot of 4–7 s before the first line")
+	var choice_index := _vid_a_index("i01_a_choice")
+	check(choice_index > 0 and _vid_a_index("i01_a_room") == 0 and _vid_a_index("i01_a_table") == 1, "VID-A order is read from the authored beats: " + str(choice_index))
 	var before := JSON.stringify(game.model.data)
 	var shots: Array[String] = []
 	var played := 0.0
+	var table_voice := false
 	while game.screen == "opening" and played < 200.0:
 		var beat := _beat()
+		if str(beat.get("id", "")) == "i01_a_table" and not table_voice:
+			table_voice = game.opening_voice.is_active() and str(game.opening_voice.current.get("line_id", "")) == "I01_A_TABLE" and game.opening_voice_duration > 0.0
 		if not shots.has(str(beat.shot_id)):
 			shots.append(str(beat.shot_id))
 			await capture("vid-a-%d-%s" % [game.opening_index, beat.id])
@@ -234,14 +259,28 @@ func _test_vid_a_normal() -> void:
 	timing["vid_a_to_choice"] = snappedf(played, 0.1)
 	var beat := _beat()
 	check(beat.get("id", "") == "i01_a_choice" and game._film_choice_open(beat), "T19: VID-A reaches its choice beat in normal playback")
-	check(shots.slice(0, 3) == ["i01_table_detail", "i01_shelf_cups", "i01_bed"], "VID-A shows table, cups/shelf and bed in authored order: " + str(shots))
+	# Band 1 shot/reverse-shot in VID-A: main._beat_cut consumes the beat cuts;
+	# reduced motion keeps the single authored shot for the whole line.
+	var film_beats: Array = game.opening_sequence.beats
+	var bed_line: Dictionary = film_beats[_vid_a_index("i01_a_bed")]
+	var joke_line: Dictionary = film_beats[_vid_a_index("i01_a_joke")]
+	var saved_motion: bool = game.ui._reduce_motion
+	game.ui._reduce_motion = false
+	check(str(game._beat_cut(bed_line, 0.1).shot_id) == "i01_bed" and str(game._beat_cut(bed_line, 0.6).shot_id) == "i01_react_boy" and str(game._beat_cut(bed_line, 0.9).shot_id) == "i01_bed", "VID-A bed line cuts to the boy's reverse shot and back")
+	check(str(game._beat_cut(joke_line, 0.5).shot_id) == "i01_close_speaker" and str(game._beat_cut(joke_line, 0.8).shot_id) == "i01_react_boy" and str(game._beat_cut(joke_line, 0.8).actor_id) == "silvanus", "VID-A joke cuts from the cups to Silvanus and the boy's reaction")
+	game.ui._reduce_motion = true
+	check(str(game._beat_cut(bed_line, 0.6).shot_id) == "i01_bed" and str(game._beat_cut(joke_line, 0.8).shot_id) == "i01_shelf_cups", "Reduced motion keeps one authored shot per VID-A line")
+	game.ui._reduce_motion = saved_motion
+	check(table_voice, "Production VID-A actually starts its restored original voice on the first line")
+	var authored := _vid_a_authored_shots()
+	check(shots.slice(0, authored.size()) == authored and authored.slice(0, 4) == ["i01_table_wide", "i01_table_detail", "i01_shelf_cups", "i01_bed"], "VID-A shows room, table, cups/shelf and bed in authored order: " + str(shots))
 	check(JSON.stringify(game.model.data) == before, "Playing VID-A to the choice mutates nothing")
 	for i in 300:
 		game._opening_process(0.1)
-	check(game.opening_index == 3 and JSON.stringify(game.model.data) == before, "AwaitChoice holds the scene; 30 s idle neither advances nor chooses")
+	check(game.opening_index == choice_index and JSON.stringify(game.model.data) == before, "AwaitChoice holds the scene; 30 s idle neither advances nor chooses")
 	game.opening_overlay._request_advance()
 	await frames()
-	check(game.opening_index == 3, "Advance cannot pass an open choice")
+	check(game.opening_index == choice_index, "Advance cannot pass an open choice")
 	check(await _press_choice("i01_help"), "Choose help inside the film")
 	check(_events() == ["I-01.choice.help"] and _childhood().screenplay.i01_path == "help", "The film choice commits exactly one event through the model")
 	check(str(_beat().get("id", "")) == "i01_a_react" and str(_beat().text).contains("Becher vom oberen Brett"), "Julia reacts to the actual choice")
@@ -622,12 +661,13 @@ func _test_vid_a_skip_and_resume() -> void:
 	check(str(_beat().get("id", "")) == "i01_a_choice" and JSON.stringify(game.model.data) == before, "T20: skipping VID-A lands on the open choice and chooses nothing")
 	game.opening_overlay._request_skip()
 	await frames(2)
-	check(game.opening_index == 3, "A second skip cannot pass the open choice")
+	var choice_index := _vid_a_index("i01_a_choice")
+	check(choice_index > 0 and game.opening_index == choice_index, "A second skip cannot pass the open choice")
 	game.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 	game._show_menu()
 	game._continue_game()
 	await frames(6)
-	check(game.screen == "opening" and game.opening_sequence.id == I01Film.VID_A and game.opening_index == 3 and _childhood().screenplay.i01_events.is_empty() and _childhood().screenplay.i01_path == "", "T21: Continue resumes VID-A at the choice with an empty ledger")
+	check(game.screen == "opening" and game.opening_sequence.id == I01Film.VID_A and game.opening_index == _vid_a_index("i01_a_choice") and _childhood().screenplay.i01_events.is_empty() and _childhood().screenplay.i01_path == "", "T21: Continue resumes VID-A at the choice with an empty ledger")
 	await _press_choice("i01_yard")
 	check(I01.cups(game.model.data).values() == ["table", "table", "table"] and _childhood().screenplay.i01_table_by == "julia", "Yard: Julia sets the table herself")
 	game._opening_skip()

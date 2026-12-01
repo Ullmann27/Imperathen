@@ -801,6 +801,9 @@ func _change_speaker(next_shot: String) -> void:
 	_speaker_actor = mission_actor_id
 	if next_shot in ["caesar_orders", "labienus_orders"]:
 		var historical_id := "caesar" if next_shot == "caesar_orders" else "labienus"
+		# A reaction cut frames the listener; the line actor keeps speaking.
+		if _beat_owned and _line_actor_id in ["caesar", "labienus"]:
+			historical_id = _line_actor_id
 		var figure := _ensure_i00_stage().call("speaker", historical_id) as Node3D
 		if figure and figure.has_method("sample_pose") and figure.has_method("reset_motion"):
 			_speaker = figure

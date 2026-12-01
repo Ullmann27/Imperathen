@@ -76,6 +76,22 @@ static func campaign_year_label() -> String:
 static func historical_prologue() -> Dictionary:
 	var chapter := "Prolog · I-00 · Drei Legionen im Regen"
 	var location := "Aquileia und Umland · " + campaign_year_label()
+	var caesar := _beat("i00_caesar","caesar_orders","Caesar","Dramatisierter Produktionsdialog",
+		"»Berichte, was du gesehen hast. Nicht, was du glaubst, dass ich hören will.«",
+		7.5,chapter,location)
+	# Band 1 SHOT 02/04: Eyeline zum Gegenüber, Reaktion 1–2 s länger halten.
+	# Camera-only cuts; the line actor stays the speaker (main._beat_cut,
+	# reduced motion keeps the authored shot).
+	caesar["cuts"] = [{"at":0.0,"shot_id":"caesar_orders"},{"at":0.70,"shot_id":"labienus_orders"}]
+	var labienus := _beat("i00_labienus","labienus_orders","Labienus","Dramatisierter Produktionsdialog",
+		"»Wenn du Zweifel hast, melde sie. Wenn du Befehle hast, führe sie aus.«",
+		7.5,chapter,location)
+	labienus["cuts"] = [{"at":0.0,"shot_id":"labienus_orders"},{"at":0.74,"shot_id":"caesar_orders"}]
+	var departure := _beat("i00_departure","legions_depart","Caesar","Dramatisierter Produktionsdialog",
+		"»Eine Armee bewegt sich nicht durch Mut allein. Sie bewegt sich, weil Brot, Wege und Befehle zur gleichen Zeit ankommen.«",
+		8.0,chapter,location)
+	# The order is given at Caesar, then the line carries over the moving ranks.
+	departure["cuts"] = [{"at":0.0,"shot_id":"caesar_orders"},{"at":0.42,"shot_id":"legions_depart"}]
 	return {
 		"id":"i00_aquileia","version":2,"origin_id":"italia",
 		"source_mission_id":"I-00",
@@ -89,15 +105,9 @@ static func historical_prologue() -> Dictionary:
 			_beat("i00_legions","legions_rain","Chronik","Drei Legionen",
 				"Drei Legionen stehen bei Aquileia bereit. Männer ordnen Gepäck und Waffen, Befehle gehen durch die Reihen. Der Aufbruch hängt ebenso an Versorgung und Wegen wie am Mut.",
 				8.0,chapter,location),
-			_beat("i00_caesar","caesar_orders","Caesar","Dramatisierter Produktionsdialog",
-				"»Berichte, was du gesehen hast. Nicht, was du glaubst, dass ich hören will.«",
-				7.5,chapter,location),
-			_beat("i00_labienus","labienus_orders","Labienus","Dramatisierter Produktionsdialog",
-				"»Wenn du Zweifel hast, melde sie. Wenn du Befehle hast, führe sie aus.«",
-				7.5,chapter,location),
-			_beat("i00_departure","legions_depart","Caesar","Dramatisierter Produktionsdialog",
-				"»Eine Armee bewegt sich nicht durch Mut allein. Sie bewegt sich, weil Brot, Wege und Befehle zur gleichen Zeit ankommen.«",
-				8.0,chapter,location)
+			caesar,
+			labienus,
+			departure
 		],
 		"objective_title":"Valdora · Am selben Morgen",
 		"objective_text":"Im Raum Aquileia liegt Valdora. Dort beginnt am selben Morgen die Geschichte eines zwölfjährigen Kindes, seiner Familie und der drei Becher."

@@ -74,10 +74,14 @@ static func vid_a(data: Dictionary, ctx: Dictionary) -> Dictionary:
 		worry,
 		_pause("i03_a_pause", "duo_wide", 2.2, "marcus", LANE),
 		_choice("i03_a_choice", "i03_marcus", "marcus", LANE, data),
-		_beat("i03_a_react", "duo_close", "I03_A_REACT_" + (route.to_upper() if not route.is_empty() else "TOGETHER"), 4.0, "marcus", LANE)]
+		# Band 1 SHOT 05: Marcus answers, then the frame opens on the lane they take.
+		_cuts(_beat("i03_a_react", "duo_close", "I03_A_REACT_" + (route.to_upper() if not route.is_empty() else "TOGETHER"), 4.0, "marcus", LANE),
+			[{"at":0.0, "shot_id":"duo_close", "actor_id":"marcus"}, {"at":0.72, "shot_id":"duo_wide", "actor_id":"marcus"}])]
 	if I01.has_event(data, "I-01.contact.marcus"):
 		# Delayed hook of the I-01 encounter: a shared memory, not a loyalty value.
-		beats.insert(1, _beat("i03_a_hook", "duo_close", "I03_A_HOOK_WELL", 5.0, "marcus", LANE))
+		# The shared memory lands on the boy: reverse shot inside Marcus' line.
+		beats.insert(1, _cuts(_beat("i03_a_hook", "duo_close", "I03_A_HOOK_WELL", 5.0, "marcus", LANE),
+			[{"at":0.0, "shot_id":"duo_close", "actor_id":"marcus"}, {"at":0.62, "shot_id":"duo_react", "actor_id":"marcus"}]))
 	return _sequence(VID_A, "I-03.VID-A", "An der Gasse", LANE, beats, "Marcus kennt eine Abkürzung · Markt",
 		_objective(data, ctx, "Marcus wartet an der Gasse auf deine Antwort."))
 
@@ -98,7 +102,8 @@ static func vid_b(data: Dictionary, ctx: Dictionary) -> Dictionary:
 		_pause("i03_b_look", "duo_react", 2.2, "marcus", STALL),
 		marcus,
 		_choice("i03_b_choice", "i03_resolve", "cassia", STALL, data),
-		_beat("i03_b_reply", "duo_close", resolve_id if not resolve_id.is_empty() else "I03_B_RESOLVE_CLARIFY", 6.0, "cassia", STALL),
+		_cuts(_beat("i03_b_reply", "duo_close", resolve_id if not resolve_id.is_empty() else "I03_B_RESOLVE_CLARIFY", 6.0, "cassia", STALL),
+			[{"at":0.0, "shot_id":"duo_close", "actor_id":"cassia"}, {"at":0.66, "shot_id":"duo_react", "actor_id":"cassia"}]),
 		_pause("i03_b_after", "duo_close", 2.4, "marcus", STALL)]
 	return _sequence(VID_B, "I-03.VID-B", "Zwei Asse, drei Asse", STALL, beats, "Marcus kennt eine Abkürzung · Cassias Stand",
 		_objective(data, ctx, "Julia hat bei Cassia Brot und Grütze bestellt. Frag an ihrem Stand danach."))
@@ -114,7 +119,8 @@ static func vid_c(data: Dictionary, ctx: Dictionary) -> Dictionary:
 		_pause("i03_c_pot", "prop_insert", 2.6, "marcus", STALL, "i03_pot"),
 		open,
 		_choice("i03_c_choice", "i03_farewell", "marcus", STALL, data),
-		_beat("i03_c_reply", "duo_close", reply_id if not reply_id.is_empty() else "I03_C_TOGETHER", 4.0, "marcus", STALL),
+		_cuts(_beat("i03_c_reply", "duo_close", reply_id if not reply_id.is_empty() else "I03_C_TOGETHER", 4.0, "marcus", STALL),
+			[{"at":0.0, "shot_id":"duo_close", "actor_id":"marcus"}, {"at":0.65, "shot_id":"duo_react", "actor_id":"marcus"}]),
 		_pause("i03_c_after", "duo_wide", 2.4, "marcus", STALL)]
 	return _sequence(VID_C, "I-03.VID-C", "Der Heimweg", STALL, beats, "Marcus kennt eine Abkürzung · Heimweg",
 		_objective(data, ctx, "Bring Julias Bestellung nach Hause."))
