@@ -361,14 +361,23 @@ func reset_phase() -> void:
 	_previous_speed = 0.0
 	_has_previous_speed = false
 
-func _update_phase(delta: float, speed: float, signed_turn: float, grounded: bool, turn_threshold: float) -> void:
-	var measured: float = (speed-_previous_speed)/delta if _has_previous_speed else 0.0
-	_previous_speed = speed
-	_has_previous_speed = true
+## Shared, pure acceleration filter for next_phase(). Other presentation
+## owners (VillagePerson) call this instead of keeping their own copy.
+static func smooth_acceleration(previous_acceleration: float, previous_speed: float,
+		speed: float, delta: float, grounded: bool, has_previous: bool = true) -> float:
+	if not is_finite(delta) or delta <= 0.0:
+		return previous_acceleration
+	var measured: float = (speed-previous_speed)/delta if has_previous and is_finite(speed) and is_finite(previous_speed) else 0.0
 	if not grounded:
 		# Airborne travel is gravity/collision, not a gait acceleration.
 		measured = 0.0
-	ground_acceleration = lerpf(ground_acceleration,measured,1.0-exp(-ACCEL_SMOOTHING*delta))
+	var base: float = previous_acceleration if is_finite(previous_acceleration) else 0.0
+	return lerpf(base,measured,1.0-exp(-ACCEL_SMOOTHING*delta))
+
+func _update_phase(delta: float, speed: float, signed_turn: float, grounded: bool, turn_threshold: float) -> void:
+	ground_acceleration = smooth_acceleration(ground_acceleration,_previous_speed,speed,delta,grounded,_has_previous_speed)
+	_previous_speed = speed
+	_has_previous_speed = true
 	phase = next_phase(phase,speed,ground_acceleration,signed_turn,grounded,turn_threshold)
 	body_lean_rad = lerpf(body_lean_rad,lean_target(phase,ground_acceleration),1.0-exp(-10.0*delta))
 	body_twist_rad = lerpf(body_twist_rad,twist_target(phase,signed_turn),1.0-exp(-8.0*delta))

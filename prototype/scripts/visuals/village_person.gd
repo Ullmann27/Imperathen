@@ -15,6 +15,16 @@ const PoseDress := preload("res://scripts/visuals/pose_dress.gd")
 const SocialFocus := preload("res://scripts/visuals/social_focus.gd")
 const ResidentIdentity := preload("res://scripts/visuals/resident_identity.gd")
 const CharacterMotion := preload("res://scripts/visuals/character_motion.gd")
+## Start/stop/brake/turn-in-place phases come from the one shared pure
+## transition in LocomotionGraph; this presentation only maps them onto the
+## existing clips. The enclosing body keeps its own movement authority.
+const LocomotionPhases := preload("res://scripts/character_core/locomotion_graph.gd")
+signal locomotion_phase_changed(previous: int, current: int)
+## Raw rad/s, same split as CharacterCore's TURN state.
+const PHASE_TURN_THRESHOLD := 0.22
+const START_BLEND := 0.14
+const BRAKE_SETTLE_BLEND := 0.30
+const TURN_RELEASE_BLEND := 0.18
 const YouthSoleContact := preload("res://scripts/visuals/youth_sole_contact.gd")
 const AuthoredGround := preload("res://scripts/visuals/authored_ground.gd")
 const HandPose := preload("res://scripts/visuals/hand_pose.gd")
@@ -88,6 +98,11 @@ var _turn_rate := 0.0
 var _automatic_turn_rate := true
 var _previous_motion_yaw := INF
 var _stride_turn_rate := 0.0
+var locomotion_phase: int = LocomotionPhases.Phase.IDLE
+var _phase_acceleration := 0.0
+var _phase_previous_speed := 0.0
+var _phase_has_previous := false
+var _turn_contacts_active := false
 var _combat_id := ""
 var _combat_progress := 0.0
 var _combat_duration := 0.0
@@ -857,6 +872,7 @@ func reset_motion() -> void:
 	_previous_motion_yaw = INF
 	_stride_turn_rate = 0.0
 	_motion.reset_world_contacts()
+	reset_locomotion_phase()
 	_service_external = false
 	_conversation_focused = false
 	_combat_id = ""
@@ -1318,6 +1334,7 @@ func _process(delta: float) -> void:
 			_apply_gaze(delta)
 		_update_pose_dress()
 		return
+	_update_locomotion_phase(delta)
 	if clip != "death":
 		_remaining = maxf(0,_remaining - delta)
 		if _remaining <= 0 and not (_conversation_focused and clip == "talk"):
@@ -1326,7 +1343,7 @@ func _process(delta: float) -> void:
 				var carry_phase := phase if clip in ["march", "run"] and next in ["march", "run"] else 0.0
 				if next in ["march", "run"] and clip not in ["march", "run"]:
 					carry_phase = _step_off_phase(next)
-				_play(next, carry_phase, 0.20 if _uses_youth_mocap() else (ENEMY_RECOVER_BLEND if role == "enemy" and clip in ENEMY_CUE_BLENDS else 0.13))
+				_play(next, carry_phase, _locomotion_blend(next, 0.20 if _uses_youth_mocap() else (ENEMY_RECOVER_BLEND if role == "enemy" and clip in ENEMY_CUE_BLENDS else 0.13)))
 	if animator and animator.is_playing():
 		var advance := delta
 		if clip in ["march","run","retreat"]:
@@ -1347,6 +1364,55 @@ func _process(delta: float) -> void:
 	_face.advance(delta,clip,detail)
 	_apply_gaze(delta)
 	_update_cloth_sway(delta)
+
+
+func _uses_locomotion_phases() -> bool:
+	return role == "player"
+
+
+func _update_locomotion_phase(delta: float) -> void:
+	if not _uses_locomotion_phases() or delta <= 0.0:
+		return
+	var collision_owner := get_parent() as CharacterBody3D
+	var grounded := collision_owner == null or collision_owner.is_on_floor()
+	_phase_acceleration = LocomotionPhases.smooth_acceleration(_phase_acceleration, _phase_previous_speed, speed, delta, grounded, _phase_has_previous)
+	_phase_previous_speed = speed
+	_phase_has_previous = true
+	var next := LocomotionPhases.next_phase(locomotion_phase, speed, _phase_acceleration, _turn_rate, grounded, PHASE_TURN_THRESHOLD)
+	if next != locomotion_phase:
+		var previous := locomotion_phase
+		locomotion_phase = next
+		locomotion_phase_changed.emit(previous, next)
+
+
+func reset_locomotion_phase() -> void:
+	locomotion_phase = LocomotionPhases.Phase.IDLE
+	_phase_acceleration = 0.0
+	_phase_previous_speed = 0.0
+	_phase_has_previous = false
+	_turn_contacts_active = false
+
+
+## Crossfade for an automatic locomotion clip change. Only the existing
+## clips are used: Anlauf enters the authored stride a little faster,
+## Bremsen/Auslauf settles into idle more slowly. Other actors unchanged.
+func _locomotion_blend(next: String, fallback: float) -> float:
+	if not _uses_locomotion_phases():
+		return fallback
+	if next in ["march", "run"] and clip == "idle" and locomotion_phase == LocomotionPhases.Phase.START:
+		return START_BLEND
+	if next == "idle" and clip in ["march", "run"]:
+		return BRAKE_SETTLE_BLEND
+	return fallback
+
+
+## Turning on the spot keeps the planted soles with the existing
+## CharacterMotion alternating turn steps instead of rotating both feet
+## with the body. Held until the last step lands, then crossfaded out.
+func _turn_contacts_wanted() -> bool:
+	if not _uses_locomotion_phases() or clip != "idle":
+		return false
+	return locomotion_phase == LocomotionPhases.Phase.TURN_IN_PLACE or (_turn_contacts_active and not _motion._turn_step_side.is_empty())
 
 
 func gaze_anchor() -> Vector3:
@@ -1509,6 +1575,17 @@ func _plant_contacts(delta: float) -> void:
 	# The recorded defensive step already includes its own foot placement.
 	# Do not lock both ankles through a captured guard or flatten toe roll.
 	if _uses_youth_mocap() and clip in ["idle","block"]:
+		if _turn_contacts_wanted():
+			_turn_contacts_active = true
+			_motion.plant_world_feet(clip, phase, delta, 0.56)
+			return
+		if _turn_contacts_active:
+			# Fade from the last planted pose; never snap the soles back.
+			# Solve the held contacts once more so the captured pose is the
+			# planted one the viewer saw, then crossfade to the authored idle.
+			_turn_contacts_active = false
+			_motion.plant_world_feet(clip, phase, delta, 0.56)
+			_motion.capture_transition(TURN_RELEASE_BLEND)
 		_motion.reset_world_contacts()
 		return
 	var stance := 0.40 if clip == "run" else (0.51 if clip == "retreat" else 0.58)
