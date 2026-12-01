@@ -3,37 +3,31 @@ workflow:
     - if: '$CI_PIPELINE_SOURCE == "api"'
     - when: never
 stages: [validate]
-godot-472-head-and-import-parser:
+market-visual-policy:
   stage: validate
   image: python:3.12-slim
   tags: [saas-linux-small-amd64]
-  timeout: 20 minutes
+  timeout: 12 minutes
   script:
     - apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates curl unzip libx11-6 libxcursor1 libxi6 libxinerama1 libxrandr2 libgl1 libasound2t64 libudev1 libfontconfig1
-    - git clone --depth 1 --filter=blob:none --no-checkout --branch fix/evolution-completion-20261201 https://github.com/Ullmann27/Imperathen.git product
-    - cd product
-    - git sparse-checkout init --no-cone
-    - git sparse-checkout set prototype/tests/head_gaze_math_test.gd prototype/scripts/visuals/head_gaze.gd prototype/tests/runway_3d_import_acceptance.gd prototype/tests/runway3d_quality_loader_test.gd prototype/scripts/world/runway3d_quality_loader.gd prototype/tests/quality_summary_test.gd prototype/scripts/ui/roman_hud/quality_summary.gd prototype/assets/quality_profiles.json prototype/scripts/ui/game_ui.gd
-    - git fetch --no-tags origin 9f7081d91c4f74533ec726cc6ecbcd6a793b4c3e --depth 1
-    - git checkout --detach 9f7081d91c4f74533ec726cc6ecbcd6a793b4c3e
-    - test "$(git rev-parse HEAD)" = "9f7081d91c4f74533ec726cc6ecbcd6a793b4c3e"
-    - mkdir -p qa/tests qa/scripts/visuals qa/scripts/world qa/scripts/ui/roman_hud qa/assets qa_logs godot-bin
-    - cp prototype/tests/head_gaze_math_test.gd prototype/tests/runway_3d_import_acceptance.gd prototype/tests/runway3d_quality_loader_test.gd qa/tests/
-    - cp prototype/scripts/visuals/head_gaze.gd qa/scripts/visuals/
-    - cp prototype/scripts/world/runway3d_quality_loader.gd qa/scripts/world/
-    - cp prototype/tests/quality_summary_test.gd qa/tests/
-    - cp prototype/scripts/ui/roman_hud/quality_summary.gd qa/scripts/ui/roman_hud/
-    - cp prototype/assets/quality_profiles.json qa/assets/
+    - mkdir -p qa/scripts/visuals qa/tests godot-bin qa_logs
     - |
+      set -eu
+      curl -fLsS --retry 2 --connect-timeout 15 --max-time 60 https://raw.githubusercontent.com/Ullmann27/Imperathen/357cf784cbde9909853a09e30d8e39baa4fab604/prototype/scripts/visuals/valdora_market_visuals.gd -o qa/scripts/visuals/valdora_market_visuals.gd
+      test "$(git hash-object qa/scripts/visuals/valdora_market_visuals.gd)" = "37309288ec06a117ab0d37700a840b0564ac5886"
+      curl -fLsS --retry 2 --connect-timeout 15 --max-time 60 https://raw.githubusercontent.com/Ullmann27/Imperathen/357cf784cbde9909853a09e30d8e39baa4fab604/prototype/tests/market_visual_policy_test.gd -o qa/tests/market_visual_policy_test.gd
+      test "$(git hash-object qa/tests/market_visual_policy_test.gd)" = "57a7756241591463cf1bbfcc7c4cc8f285df8707"
+      echo EXACT_GITHUB_BLOBS_VERIFIED
       cat > qa/project.godot <<'CFG'
       config_version=5
       [application]
-      config/name="IMPERATHEN isolated Godot 4.7.2 motion QA"
+      config/name="IMPERATHEN isolated market policy QA"
       [rendering]
       renderer/rendering_method="gl_compatibility"
       CFG
-    - curl -fLsS --retry 3 --connect-timeout 15 --max-time 180 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/SHA512-SUMS.txt -o godot-bin/SHA512-SUMS.txt
-    - curl -fLsS --retry 3 --connect-timeout 15 --max-time 180 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot-bin/godot.zip
+    - python3 qa_market_policy_fixture.py
+    - curl -fLsS --retry 2 --connect-timeout 15 --max-time 180 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/SHA512-SUMS.txt -o godot-bin/SHA512-SUMS.txt
+    - curl -fLsS --retry 2 --connect-timeout 15 --max-time 180 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot-bin/godot.zip
     - |
       python3 - <<'PY'
       import hashlib,pathlib
@@ -47,32 +41,27 @@ godot-472-head-and-import-parser:
     - unzip -oq godot-bin/godot.zip -d godot-bin
     - chmod +x godot-bin/Godot_v4.7.2-stable_linux.x86_64
     - godot-bin/Godot_v4.7.2-stable_linux.x86_64 --version
-    - GODOT_SILENCE_ROOT_WARNING=1 timeout 90 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script res://tests/head_gaze_math_test.gd > qa_logs/head-gaze.log 2>&1
-    - grep -q HEAD_GAZE_MATH_PASS qa_logs/head-gaze.log
-    - cat qa_logs/head-gaze.log
-    - GODOT_SILENCE_ROOT_WARNING=1 timeout 90 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script res://tests/runway3d_quality_loader_test.gd > qa_logs/lod-policy.log 2>&1
-    - grep -q RUNWAY3D_LOD_POLICY_PASS qa_logs/lod-policy.log
-    - cat qa_logs/lod-policy.log
-    - GODOT_SILENCE_ROOT_WARNING=1 timeout 90 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script res://tests/quality_summary_test.gd > qa_logs/quality-summary.log 2>&1
-    - grep -q QUALITY_SUMMARY_PASS qa_logs/quality-summary.log
-    - cat qa_logs/quality-summary.log
     - |
+      export GODOT_SILENCE_ROOT_WARNING=1
       set +e
-      GODOT_SILENCE_ROOT_WARNING=1 timeout 45 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script res://tests/runway_3d_import_acceptance.gd > qa_logs/asset-script-parse.log 2>&1
+      timeout 90 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --editor --import > qa_logs/import.log 2>&1
       code=$?
       set -e
-      test "$code" -eq 2
-      grep -q 'RUNWAY3D_GODOT_IMPORT_BLOCKED: isolated test environment required' qa_logs/asset-script-parse.log
-      cat qa_logs/asset-script-parse.log
-    - python3 -c "from pathlib import Path; s=Path('prototype/scripts/ui/game_ui.gd').read_text(); assert 'QualitySummary.explain(_quality)' in s and 'GraphicsProfileDescription' in s and 'quality_select.custom_minimum_size.y = HudStyle.TOUCH_MIN' in s; assert 'Vertonte Gespräche sind noch nicht enthalten' not in s; print('FIGMA_GODOT_UI_SOURCE_CONTRACT_OK')"
+      cat qa_logs/import.log
+      test "$code" -eq 0
     - |
-      if grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' qa_logs/*.log; then
-        cat qa_logs/*.log
-        exit 1
-      fi
-      echo IMPERATHEN_GODOT_472_SOURCE_PARSE_PASS
+      export GODOT_SILENCE_ROOT_WARNING=1
+      set +e
+      timeout 90 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script res://tests/market_visual_policy_test.gd > qa_logs/policy.log 2>&1
+      code=$?
+      set -e
+      cat qa_logs/policy.log
+      test "$code" -eq 0
+      grep -q '^MARKET_POLICY_PASS$' qa_logs/policy.log
+      if grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' qa_logs/*.log; then exit 1; fi
+      echo IMPERATHEN_SYNTHETIC_MARKET_POLICY_PASS
   artifacts:
     access: developer
     when: always
     expire_in: 14 days
-    paths: [product/qa_logs/]
+    paths: [qa_logs/]
