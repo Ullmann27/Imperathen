@@ -103,6 +103,7 @@ var _phase_acceleration := 0.0
 var _phase_previous_speed := 0.0
 var _phase_has_previous := false
 var _turn_contacts_active := false
+var _terrain_floor_offset := 0.0
 var _combat_id := ""
 var _combat_progress := 0.0
 var _combat_duration := 0.0
@@ -1287,6 +1288,7 @@ func refresh_lod(camera: Camera3D) -> void:
 
 
 func _process(delta: float) -> void:
+	_terrain_floor_offset = 0.0
 	_gaze.restore()
 	_align_collision_feet()
 	# NPC controllers report the measured travel speed but do not all supply
@@ -1525,7 +1527,14 @@ func _update_cloth_sway(delta: float) -> void:
 
 func _ground_youth() -> void:
 	if _uses_youth_mocap() and is_finite(youth_ground_floor_y):
-		_youth_soles.apply_to_floor(youth_ground_floor_y,clip,phase)
+		# With per-foot terrain contacts the lowest sole belongs on its own
+		# (lower) ground, not on the capsule's centre support.
+		var uneven := _motion._terrain_active and _motion.terrain_uneven()
+		_youth_soles.apply_to_floor(youth_ground_floor_y + _terrain_floor_offset,clip,phase,0.0 if uneven else .16)
+
+
+func _terrain_contacts_enabled(collision_owner: CharacterBody3D) -> bool:
+	return role == "player" and collision_owner != null and detail <= 1 and is_finite(youth_ground_floor_y) and _uses_youth_mocap() and clip in ["idle", "march", "run"]
 
 
 func _align_collision_feet() -> void:
@@ -1570,7 +1579,16 @@ func _plant_contacts(delta: float) -> void:
 	var collision_owner := get_parent() as CharacterBody3D
 	if collision_owner != null and not collision_owner.is_on_floor():
 		_motion.reset_world_contacts()
+		_motion.reset_terrain()
 		return
+	# Paket 14: ground rays per foot only for the near player (Fold7 budget).
+	var terrain := _terrain_contacts_enabled(collision_owner)
+	_motion.terrain_enabled = terrain
+	if terrain:
+		_motion.terrain_exclude = [collision_owner.get_rid()]
+		_terrain_floor_offset = _motion.probe_terrain(youth_ground_floor_y, delta)
+	else:
+		_motion.reset_terrain()
 	# Recovered profile-gated far-foot optimisation. Never remove near,
 	# story, player, companion or combat contacts; authored gait remains.
 	if detail == 3 and role == "resident" and resident_id.is_empty() and clip in ["idle","march","run"] and not far_foot_contacts(profile):
@@ -1579,7 +1597,7 @@ func _plant_contacts(delta: float) -> void:
 	# The recorded defensive step already includes its own foot placement.
 	# Do not lock both ankles through a captured guard or flatten toe roll.
 	if _uses_youth_mocap() and clip in ["idle","block"]:
-		if _turn_contacts_wanted():
+		if _turn_contacts_wanted() or (clip == "idle" and terrain and _motion.terrain_uneven()):
 			_turn_contacts_active = true
 			_motion.plant_world_feet(clip, phase, delta, 0.56)
 			return
