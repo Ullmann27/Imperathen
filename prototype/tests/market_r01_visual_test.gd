@@ -35,12 +35,23 @@ func _run() -> void:
 	check(dressing._market_variants.size() == 6, "Five amphorae plus one crate; no changes elsewhere")
 	for group in dressing._groups:
 		Art.batch_static(group, dressing._interactive)
-	for profile in ["low", "balanced", "high", "very_high", "low"]:
+	for profile in ["low", "balanced", "high", "very_high", "low", "balanced", "low"]:
 		dressing.set_quality(profile)
 		for entry in dressing._market_variants:
-			check(is_instance_valid(entry.fallback) and is_instance_valid(entry.detail), "Batching must preserve both variants")
-			check(entry.fallback.visible == (profile == "low") and entry.detail.visible != entry.fallback.visible, "Only one variant visible")
-			check(entry.detail.find_children("*", "CollisionObject3D", true, false).is_empty(), "No imported collision authority")
+			check(is_instance_valid(entry.fallback), "Batching must preserve original visual")
+			var low := profile == "low"
+			check(entry.fallback.visible == low, "Only the selected variant is visible")
+			check(is_instance_valid(entry.detail) != low, "Low profile releases detail node")
+			if is_instance_valid(entry.detail):
+				check(entry.detail.find_children("*", "CollisionObject3D", true, false).is_empty(), "No imported collision authority")
+		check(is_instance_valid(dressing._crate_fill) == (profile != "low"), "Lower produce layer only exists for open detailed crate")
+		for fruit in dressing._crate_produce:
+			check(is_equal_approx(fruit.position.y, 0.36 if profile == "low" else Props.crate_produce_center_y(1)), "Fruit follows selected crate")
+		if is_instance_valid(dressing._crate_fill):
+			check(dressing._crate_fill.get_child_count() == 6, "Exactly six supporting lower fruits")
+			for lower: MeshInstance3D in dressing._crate_fill.get_children():
+				check(is_equal_approx(lower.position.y - Props.PRODUCE_HALF_HEIGHT, Props.CRATE_FLOOR_Y), "Lower fruit contacts crate floor")
+				check(is_equal_approx(lower.position.y + Props.PRODUCE_HALF_HEIGHT, Props.crate_produce_center_y(1) - Props.PRODUCE_HALF_HEIGHT), "Upper fruit supported")
 	check(market.find_children("*", "CollisionObject3D", true, false).is_empty(), "Market collision contract unchanged")
 	dressing.free()
 	print("MARKET_R01_RESULT checks=%d failures=%d" % [checks, failed])

@@ -70,9 +70,28 @@ static func make(asset_id: String, fallback: MeshInstance3D) -> Node3D:
 	holder.add_child(raw)
 	return holder
 
-static func apply_quality(fallback: MeshInstance3D, detail: Node3D, profile: String) -> void:
-	if not is_instance_valid(fallback) or not is_instance_valid(detail):
-		return
-	var detailed := profile in ["balanced", "high", "very_high"]
-	fallback.visible = not detailed
-	detail.visible = detailed
+# Measured against the exact hash-pinned crate R01 mesh fitted to its old envelope.
+const CRATE_FLOOR_Y := 0.0306556
+const PRODUCE_HALF_HEIGHT := 0.08
+
+static func crate_produce_center_y(layer: int) -> float:
+	return CRATE_FLOOR_Y + PRODUCE_HALF_HEIGHT * (1.0 + 2.0 * float(clampi(layer, 0, 1)))
+
+static func sync_variant(asset_id: String, fallback: MeshInstance3D, detail: Node3D, profile: String) -> Node3D:
+	# Do not instantiate the GLB for low quality. Release our scene's references
+	# on downgrade; actual GPU memory reclamation is renderer-dependent.
+	if not is_instance_valid(fallback) or fallback.get_parent() == null:
+		if is_instance_valid(detail):
+			detail.free()
+		return null
+	if profile not in ["balanced", "high", "very_high"]:
+		fallback.visible = true
+		if is_instance_valid(detail):
+			detail.free()
+		return null
+	if not is_instance_valid(detail):
+		detail = make(asset_id, fallback)
+		if detail != null:
+			fallback.get_parent().add_child(detail)
+	fallback.visible = not is_instance_valid(detail)
+	return detail
