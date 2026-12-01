@@ -249,6 +249,7 @@ def main():
             ("formation_levels", ["--fixed-fps", "60", "--script", "res://tests/formation_agents_test.gd", "++", "large"], "FORMATION_AGENTS_PASS"),
             ("village_people", ["--fixed-fps", "60", "--script", "res://tests/village_person_test.gd"], "checks, 0 failed"),
             ("youth_outfit_skin", ["--script", "res://tests/youth_outfit_skin_test.gd"], "YOUTH_OUTFIT_SKIN_PASS"),
+            ("runway3d_import", ["--script", "res://tests/runway_3d_import_acceptance.gd"], "RUNWAY3D_GODOT_IMPORT_PASS"),
             ("youth_outfit", ["--script", "res://tests/youth_outfit_test.gd"], "YOUTH_OUTFIT_PASS"),
             ("meshy_registry", ["--script", "res://tests/meshy_asset_registry_test.gd"], "MESHY_ASSET_REGISTRY"),
             ("meshy_characters", ["--fixed-fps", "60", "--script", "res://tests/meshy_character_test.gd"], "MESHY_CHARACTERS_PASS"),
