@@ -17,6 +17,9 @@ import stat
 import sys
 import zipfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "integration"))
+from authoring_review import require_articy_export_json, require_articy_export_member
+
 MAX_FILES = 4000
 MAX_JSON_FILES = 1000
 MAX_JSON_BYTES = 16 * 1024 * 1024
@@ -51,6 +54,7 @@ def load_json(source: bytes, origin: str) -> object:
         raise ValueError("JSON export must be UTF-8: " + origin) from error
     if not isinstance(result, (dict, list)) or not result:
         raise ValueError("JSON export requires a nonempty object/list: " + origin)
+    require_articy_export_json(result)
     return result
 
 
@@ -81,6 +85,7 @@ def entries(source: Path) -> list[tuple[str, bytes]]:
             if key in normalized:
                 raise ValueError("Duplicate articy archive name: " + name)
             normalized.add(key)
+            require_articy_export_member(name)
             mode = (member.external_attr >> 16) & 0xFFFF
             if stat.S_IFMT(mode) not in (0, stat.S_IFREG):
                 raise ValueError("Unsupported archive entry type: " + name)
@@ -123,7 +128,8 @@ def audit(source: Path, target: Path) -> dict:
                         "top_level_type": shape})
     receipt = {"schema": "imperathen.articy.generic-export-intake/v1",
                "export_sha256": digest(source), "package_count": len(records),
-               "packages": records, "gameplay_merged": False,
+               "packages": records, "provider_provenance_verified": False,
+               "native_export_verified": False, "gameplay_merged": False,
                "savegame_compatible": False, "dialogue_links_verified": False,
                "branch_conditions_verified": False, "characters_voice_mapped": False,
                "notes": "Ruleset-dependent JSON shapes are deliberately unconverted until an authentic export is inspected."}
@@ -143,7 +149,7 @@ def main() -> int:
         print("ARTICY_INTAKE_BLOCKED: " + type(error).__name__ + ": " + str(error),
               file=sys.stderr)
         return 2
-    print("ARTICY_INTAKE_PASS: staged %d JSON packages, gameplay unchanged" %
+    print("ARTICY_INTAKE_PASS: staged %d unverified JSON packages, native provenance and gameplay unapproved" %
           receipt["package_count"])
     return 0
 

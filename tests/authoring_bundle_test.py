@@ -78,6 +78,13 @@ class BundleTest(unittest.TestCase):
     def test_wrong_member_hash(self):
         self.map1['source_sha256']='0'*64;self.put(self.inputs/'map1.json',self.map1)
         with self.assertRaisesRegex(ValueError,'Wrong articy package'):self.build()
+    def test_import_source_archive_rejected_even_when_fdx_not_selected(self):
+        self.archive([('original.fdx',b'<FinalDraft/>')])
+        self.assertRaisesRegex(ValueError,'not an articy Generic Engine export',self.build)
+    def test_import_source_json_cannot_become_dialogue_candidate(self):
+        self.pkg1=bytes_json({'schema':'imperathen.author_source_articy_staging/v1','Objects':[{'Id':'0x01','Speaker':'0xAA','Text':'Neu eins'}]})
+        self.map1['source_sha256']=sha(self.pkg1);self.put(self.inputs/'map1.json',self.map1);self.archive()
+        self.assertRaisesRegex(ValueError,'not an articy Generic Engine export',self.build)
     def test_missing_package(self):
         self.manifest['story']['packages'][0]['member']='missing.json'
         with self.assertRaisesRegex(ValueError,'package missing'):self.build()

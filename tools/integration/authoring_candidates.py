@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import sys
 
-from authoring_review import decode, inventory, pointer, read, require, review_bvh, sha
+from authoring_review import decode, inventory, pointer, read, require, review_bvh, sha, require_articy_export_json
 
 
 def dialogue_candidate(band_dir, raw, mapping):
@@ -17,6 +17,7 @@ def dialogue_candidate(band_dir, raw, mapping):
     require(mapping.get("save_order_sha256") == targets["save_order_sha256"], "Save order changed")
     require(mapping.get("target_files_sha256") == targets["files_sha256"], "Target bytes changed")
     source = decode(raw)
+    require_articy_export_json(source)
     docs = {}
     for mission in targets["mission_order"]:
         filename = mission + ".json"
