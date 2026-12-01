@@ -15,11 +15,14 @@ const SHOW_SECONDS := 3.4
 const FADE_SECONDS := .6
 ## Above the 2.05 m nameplate so both can be read together.
 const HEIGHT := 2.32
+## Vendors call their goods across this distance (beyond ENTER_RANGE).
+const MARKET_EARSHOT := 9.0
 const SILENT := ["socialize", "absent", "yield"]
 static var _data: Dictionary = {}
 var _inside: Dictionary = {}
 var _last_spoken: Dictionary = {}
 var _last_any := -1000000.0
+var _last_called: Dictionary = {}
 var _showing: Dictionary = {}
 var spoken: Array[Dictionary] = []
 
@@ -124,7 +127,40 @@ func update(actors: Dictionary, player: Vector3, now: float, intents: Dictionary
 		if spoken.size() > 16:
 			spoken.pop_front()
 		started = id
+	if started.is_empty():
+		started = _market_calls(actors, player, now, intents, focused)
 	return started
+
+
+## Vendors at their stall call out their goods to a player within earshot,
+## at most every MARKET_CALL_SECONDS; never while the player stands in front.
+func _market_calls(actors: Dictionary, player: Vector3, now: float, intents: Dictionary, focused: String) -> String:
+	if now - _last_any < GLOBAL_GAP:
+		return ""
+	for id: String in SmartObjects.MARKETS:
+		var actor: Node3D = actors.get(id)
+		if not is_instance_valid(actor) or not actor.visible or id == focused:
+			continue
+		var intent: Dictionary = intents.get(id, {})
+		if str(intent.get("activity", "")) != "work" or str(intent.get("mood", "")) in ["wary", "tense"]:
+			continue
+		var distance := Vector2(player.x, player.z).distance_to(Vector2(actor.global_position.x, actor.global_position.z))
+		if distance <= ENTER_RANGE or distance > MARKET_EARSHOT:
+			continue
+		if now - float(_last_called.get(id, -1000000.0)) < SmartObjects.MARKET_CALL_SECONDS:
+			continue
+		var group := SmartObjects.market_call(id)
+		var text := line(group, id, int(now / SmartObjects.MARKET_CALL_SECONDS))
+		if text.is_empty():
+			continue
+		_last_called[id] = now
+		_last_any = now
+		_show(id, actor, text, now)
+		spoken.append({"id":id, "group":group, "text":text, "at":now})
+		if spoken.size() > 16:
+			spoken.pop_front()
+		return id
+	return ""
 
 
 func _show(id: String, actor: Node3D, text: String, now: float) -> void:

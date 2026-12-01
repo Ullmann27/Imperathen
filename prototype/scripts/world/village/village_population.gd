@@ -711,6 +711,7 @@ func _update_barks(player_position: Vector3, enabled: bool) -> void:
 	if enabled and Behavior.enabled(_behavior_state):
 		for id: String in actors:
 			var actor: Node3D = actors[id]
-			if actor.visible and Vector2(actor.global_position.x-player_position.x,actor.global_position.z-player_position.z).length() <= VillageBarks.ENTER_RANGE:
+			var reach := VillageBarks.MARKET_EARSHOT if SmartObjects.MARKETS.has(id) else VillageBarks.ENTER_RANGE
+			if actor.visible and Vector2(actor.global_position.x-player_position.x,actor.global_position.z-player_position.z).length() <= reach:
 				intents[id] = Behavior.view(_behavior_state,id)
 	barks.update(actors,player_position,seconds,intents,_water,VillageBarks.hour_of(_behavior_state),enabled and active and Behavior.enabled(_behavior_state),focused_id)

@@ -125,6 +125,18 @@ func _barks() -> void:
 	check(barks.update(actors, Vector3(9, 0, 0), 153.0, intents, {}, 9.0, false, "") == "" and not label.visible, "Disabled barks hide at once")
 	barks.update(actors, Vector3(9, 0, 0), 300.0, intents, {}, 9.0, true, "")
 	check(barks.update(actors, Vector3(2, 0, 0), 302.0, intents, {}, 9.0, true, "gaius") == "", "A focused dialogue partner does not bark")
+	# Market vendor calls across the street, rate-limited.
+	var vendor := Node3D.new()
+	vendor.name = "sabina"
+	root.add_child(vendor)
+	vendor.global_position = Vector3(40, 0, 0)
+	var market := {"sabina":vendor}
+	var vending := {"sabina":{"activity":"work", "mood":"calm", "interest":"trade"}}
+	check(barks.update(market, Vector3(46, 0, 0), 400.0, vending, {}, 10.0, true, "") == "sabina", "Vendor calls her goods within earshot")
+	check(Barks.data().lines["call.textiles"].has((vendor.get_node("Bark") as Label3D).text), "Vendor call uses the stall's goods")
+	check(barks.update(market, Vector3(46, 0, 0), 406.0, vending, {}, 10.0, true, "") == "", "Vendor calls are rate-limited")
+	check(barks.update(market, Vector3(46, 0, 0), 400.0 + Smart.MARKET_CALL_SECONDS + .1, vending, {}, 10.0, true, "") == "sabina", "Vendor calls again later")
+	check(barks.update(market, Vector3(60, 0, 0), 500.0, vending, {}, 10.0, true, "") == "", "No call out of earshot")
 	root.queue_free()
 
 
