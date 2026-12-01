@@ -282,7 +282,7 @@ func _line(item: MeshInstance3D, start: Vector3, finish: Vector3, width: float) 
 	item.global_transform = Transform3D(basis,(start+finish)*.5)
 	item.show()
 
-func water_between(start: Vector3, finish: Vector3, strength: float) -> void:
+func water_between(start: Vector3, finish: Vector3, strength: float, impact_radius: float = WellSplash.RING_RADIUS) -> void:
 	if not is_finite(strength) or strength <= STREAM_MIN_STRENGTH or not start.is_finite() \
 		or not finish.is_finite() or start.y <= finish.y:
 		clear_stream()
@@ -307,7 +307,7 @@ func water_between(start: Vector3, finish: Vector3, strength: float) -> void:
 		_line(stream[i],previous,next,flow_strength)
 		previous = next
 	if is_instance_valid(splash):
-		splash.flow_at(finish,flow_strength)
+		splash.flow_at(finish,flow_strength,impact_radius)
 
 func _stream_segment_count(distance: float) -> int:
 	if stream.is_empty():

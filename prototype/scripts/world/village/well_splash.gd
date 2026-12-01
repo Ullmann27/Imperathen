@@ -7,12 +7,32 @@ extends Node3D
 const DROPLETS := 14
 const RING_SECONDS := .55
 const RING_RADIUS := .22
+const DROPLET_TEXTURE_SIZE := 32
+static var _droplet_texture: ImageTexture
 var droplets: CPUParticles3D
 var ring: MeshInstance3D
 var _ring_clock := -1.0
+var _ring_radius := RING_RADIUS
 var _ring_material: StandardMaterial3D
 var _flowing := false
 var _burst_remaining := 0.0
+
+
+## Share a small, soft elliptical alpha mask across all splash instances.
+## Transparent corners remove the visible rectangular billboard silhouette.
+static func _soft_droplet_texture() -> ImageTexture:
+	if _droplet_texture != null:
+		return _droplet_texture
+	var image := Image.create(DROPLET_TEXTURE_SIZE,DROPLET_TEXTURE_SIZE,false,Image.FORMAT_RGBA8)
+	for y in DROPLET_TEXTURE_SIZE:
+		for x in DROPLET_TEXTURE_SIZE:
+			var uv := (Vector2(x,y)+Vector2(.5,.5))/float(DROPLET_TEXTURE_SIZE)*2.0-Vector2.ONE
+			var radius := Vector2(uv.x/.72,uv.y/.94).length()
+			var opacity := 1.0-smoothstep(.55,1.0,radius)
+			var glint := 1.0-smoothstep(0.0,.48,(uv-Vector2(-.18,-.25)).length())
+			image.set_pixel(x,y,Color(.86+.14*glint,.94+.06*glint,1.0,opacity))
+	_droplet_texture = ImageTexture.create_from_image(image)
+	return _droplet_texture
 
 
 func _init() -> void:
@@ -23,6 +43,7 @@ func _init() -> void:
 	water.albedo_color = Color(.78,.88,.9,.75)
 	water.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	water.vertex_color_use_as_albedo = true
+	water.albedo_texture = _soft_droplet_texture()
 	var quad := QuadMesh.new()
 	quad.size = Vector2(.018,.03)
 	quad.material = water
@@ -67,11 +88,12 @@ func _init() -> void:
 
 
 ## Continuous splash where a poured stream meets a surface. strength 0..1.
-func flow_at(point: Vector3, strength: float) -> void:
+func flow_at(point: Vector3, strength: float, impact_radius: float = RING_RADIUS) -> void:
 	if not is_inside_tree() or not point.is_finite() or not is_finite(strength) or strength <= .02:
 		stop()
 		return
 	global_position = point
+	_ring_radius = clampf(impact_radius,.012,RING_RADIUS) if is_finite(impact_radius) else RING_RADIUS
 	droplets.initial_velocity_max = lerpf(.6,1.05,clampf(strength,0.0,1.0))
 	if not _flowing:
 		_flowing = true
@@ -87,6 +109,7 @@ func burst_at(point: Vector3) -> void:
 	if not is_inside_tree() or not point.is_finite():
 		return
 	global_position = point
+	_ring_radius = RING_RADIUS
 	droplets.initial_velocity_max = 1.05
 	droplets.show()
 	droplets.restart()
@@ -121,7 +144,8 @@ func active() -> bool:
 
 func _start_ring() -> void:
 	_ring_clock = 0.0
-	ring.scale = Vector3(.03,.0045,.03)
+	var radius := minf(.03,_ring_radius*.2)
+	ring.scale = Vector3(radius,radius*.15,radius)
 	_ring_material.albedo_color.a = .55
 	ring.show()
 	set_process(true)
@@ -139,7 +163,7 @@ func _process(delta: float) -> void:
 		return
 	_ring_clock += dt
 	var t := clampf(_ring_clock/RING_SECONDS,0.0,1.0)
-	var radius := lerpf(.03,RING_RADIUS,t)
+	var radius := lerpf(minf(.03,_ring_radius*.2),_ring_radius,t)
 	ring.scale = Vector3(radius,radius*.15,radius)
 	_ring_material.albedo_color.a = .55*(1.0-t)
 	if t >= 1.0:
