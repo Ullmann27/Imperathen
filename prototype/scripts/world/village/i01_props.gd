@@ -507,7 +507,10 @@ func _sample_well(seconds: float) -> void:
 	var bucket_second := Vector3(-.08,.4275,0)
 	var bucket_support := Vector3(-.17,.15,0)
 	var ready_pose := Transform3D(jar_basis,well.to_global(Vector3(.51,.82,.18)))
-	_water_motion.clear_stream()
+	# The active pour branch updates the stream itself. Stopping every frame
+	# restarted the ripple and emitter continuously instead of advancing them.
+	if seconds < 7.9 or seconds >= 9.7:
+		_water_motion.clear_stream()
 	_jug.global_transform = jar_pose
 	if seconds < .8:
 		var t := smoothstep(0,.8,seconds)
@@ -661,9 +664,10 @@ func _pour_pose(owner: String, tilt: float) -> Transform3D:
 
 
 func _sample_pour(seconds: float) -> void:
-	_water_motion.clear_stream()
 	var start := POUR_START
 	var span := POUR_CUP_SPAN
+	if seconds < start or seconds >= start+span*I01.CUPS.size():
+		_water_motion.clear_stream()
 	for i in I01.CUPS.size():
 		var owner: String = I01.CUPS[i]
 		var local := clampf((seconds-start-float(i)*span)/span,0,1)
