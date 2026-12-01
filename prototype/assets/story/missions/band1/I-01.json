@@ -399,5 +399,212 @@
       "cassia": "»Früh unterwegs? Ich lege gerade die Waren aus. Sag deiner Mutter, ihre Bestellung liegt bereit, sobald jemand mit dem Denar kommt.«",
       "aelia": "»Siehst du diesen Stein? Er trägt drei andere. Wenn er fehlt, fällt die Ecke. So ist das mit vielen Dingen im Dorf.«"
     }
+  },
+  "screenplay_source": {
+    "version": 1,
+    "source": "Band 1 · „I-01 · Dialog-, Mimik- und Sprachregie“ Zeilen 01–10 und „VID-A/VID-B/VID-C“; Wortlaut identisch mit der articy-FDX „Gesamtimport 2026-12-01“.",
+    "rule": "Nur Referenz und Untertitel im Originalwortlaut. Ändert keine Schritt-IDs, keine Reihenfolge und keine bestehenden Produktionszeilen (deren Aufnahmen hängen am Text). Bindungen: embedded = Wortlaut steckt unverändert im Zieltext; adapted = Wortlaut steckt bis auf Satzanschluss/Großschreibung im Zieltext; unbound = Originalzeile ohne Spielplatz; review = Leitung entscheidet; repeat = Wiederholung im Drehbuch.",
+    "cast": [
+      "julia",
+      "silvanus",
+      "player"
+    ],
+    "lines": [
+      {
+        "id": "B1.I01.L01",
+        "speaker_id": "julia",
+        "speaker": "Julia",
+        "text": "»Wenn du gehst, sag mir wohin. Nicht weil ich dich halten will – weil du zurückkommen sollst.«",
+        "subtitle": "Julia: »Wenn du gehst, sag mir wohin. Nicht weil ich dich halten will – weil du zurückkommen sollst.«",
+        "binding": {
+          "status": "adapted",
+          "target": "I-01/step/mother_morning/text",
+          "note": "Im Zieltext als Satzende eingebettet (»Und wenn du gehst …«); Wortlaut sonst unverändert."
+        },
+        "performance": {
+          "sinnwort": "ich"
+        }
+      },
+      {
+        "id": "B1.I01.L02",
+        "speaker_id": "silvanus",
+        "speaker": "Silvanus",
+        "text": "»Mach erst die Arbeit. Reden können wir danach immer noch.«",
+        "subtitle": "Silvanus: »Mach erst die Arbeit. Reden können wir danach immer noch.«",
+        "binding": {
+          "status": "embedded",
+          "target": "I-01/step/father_morning/text"
+        },
+        "performance": {
+          "sinnwort": "können"
+        }
+      },
+      {
+        "id": "B1.I01.L03",
+        "speaker_id": "player",
+        "speaker": "Du",
+        "text": "»Ich will wissen, wer dahintersteht. Nicht nur, wen alle am leichtesten beschuldigen.«",
+        "subtitle": "Du: »Ich will wissen, wer dahintersteht. Nicht nur, wen alle am leichtesten beschuldigen.«",
+        "binding": {
+          "status": "unbound",
+          "note": "Originalzeile ohne Spielplatz im friedlichen ersten Morgen; Einsatzort (I-01 oder spätere Ermittlung) entscheidet die Leitung."
+        },
+        "performance": {
+          "sinnwort": "nur"
+        }
+      },
+      {
+        "id": "B1.I01.L04",
+        "speaker_id": "julia",
+        "speaker": "Julia",
+        "text": "»Du darfst wütend sein. Aber entscheide nicht, solange nur die Wut für dich spricht.«",
+        "subtitle": "Julia: »Du darfst wütend sein. Aber entscheide nicht, solange nur die Wut für dich spricht.«",
+        "binding": {
+          "status": "unbound",
+          "note": "Originalzeile; kein Wut-Auslöser im aktuellen I-01-Ablauf. Einsatzort offen (Leitung)."
+        },
+        "performance": {
+          "sinnwort": "solange"
+        }
+      },
+      {
+        "id": "B1.I01.L05",
+        "speaker_id": "silvanus",
+        "speaker": "Silvanus",
+        "text": "»Mut ist leicht, wenn nichts auf dem Spiel steht.«",
+        "subtitle": "Silvanus: »Mut ist leicht, wenn nichts auf dem Spiel steht.«",
+        "binding": {
+          "status": "unbound",
+          "note": "Gleicher Wortlaut ist in I-07 bereits im Spiel; in I-01 noch ohne Platz."
+        },
+        "performance": {
+          "sinnwort": "nichts"
+        }
+      },
+      {
+        "id": "B1.I01.L06",
+        "speaker_id": "player",
+        "speaker": "Du",
+        "text": "»Ich habe verstanden, worum es hier geht. Die Beziehung durch konkrete gemeinsame Handlung vertiefen oder belasten, statt sie über eine abstrakte Sympathieleiste zu erklären.«",
+        "subtitle": "Du: »Ich habe verstanden, worum es hier geht. Die Beziehung durch konkrete gemeinsame Handlung vertiefen oder belasten, statt sie über eine abstrakte Sympathieleiste zu erklären.«",
+        "binding": {
+          "status": "review",
+          "note": "Wortlaut zitiert das Primärziel der Mission (Meta-Satz); nicht vertonen, bis die Leitung entscheidet."
+        },
+        "performance": {
+          "sinnwort": "Handlung"
+        }
+      },
+      {
+        "id": "B1.I01.L07",
+        "speaker_id": "julia",
+        "speaker": "Julia",
+        "text": "»Wenn du gehst, sag mir wohin. Nicht weil ich dich halten will – weil du zurückkommen sollst.«",
+        "subtitle": "Julia: »Wenn du gehst, sag mir wohin. Nicht weil ich dich halten will – weil du zurückkommen sollst.«",
+        "binding": {
+          "status": "repeat",
+          "repeat_of": "B1.I01.L01"
+        }
+      },
+      {
+        "id": "B1.I01.L08",
+        "speaker_id": "silvanus",
+        "speaker": "Silvanus",
+        "text": "»Mut ist leicht, wenn nichts auf dem Spiel steht.«",
+        "subtitle": "Silvanus: »Mut ist leicht, wenn nichts auf dem Spiel steht.«",
+        "binding": {
+          "status": "repeat",
+          "repeat_of": "B1.I01.L05"
+        }
+      },
+      {
+        "id": "B1.I01.L09",
+        "speaker_id": "player",
+        "speaker": "Du",
+        "text": "»Ich habe verstanden, worum es hier geht. Die Beziehung durch konkrete gemeinsame Handlung vertiefen oder belasten, statt sie über eine abstrakte Sympathieleiste zu erklären.«",
+        "subtitle": "Du: »Ich habe verstanden, worum es hier geht. Die Beziehung durch konkrete gemeinsame Handlung vertiefen oder belasten, statt sie über eine abstrakte Sympathieleiste zu erklären.«",
+        "binding": {
+          "status": "repeat",
+          "repeat_of": "B1.I01.L06"
+        }
+      },
+      {
+        "id": "B1.I01.L10",
+        "speaker_id": "julia",
+        "speaker": "Julia",
+        "text": "»Wenn du gehst, sag mir wohin. Nicht weil ich dich halten will – weil du zurückkommen sollst.«",
+        "subtitle": "Julia: »Wenn du gehst, sag mir wohin. Nicht weil ich dich halten will – weil du zurückkommen sollst.«",
+        "binding": {
+          "status": "repeat",
+          "repeat_of": "B1.I01.L01"
+        }
+      }
+    ],
+    "scene_order": [
+      {
+        "film": "I-01.VID-A",
+        "source": "Shotlist VID-A SHOT 01–05",
+        "beats": [
+          "i01_a_table",
+          "i01_a_joke",
+          "i01_a_bed",
+          "i01_a_choice",
+          "i01_a_react"
+        ],
+        "gaps": [
+          "SHOT 01 (24–28 mm, 4–7 s Raum ohne Dialog) fehlt: der Film beginnt direkt mit dem Dialog-Detail i01_table_detail.",
+          "SHOT 04 (Reaktionsshot 1–2 s länger halten) ist nur über i01_a_react mit Dialog belegt, ohne stillen Reaktionsbeat."
+        ]
+      },
+      {
+        "film": "I-01.play",
+        "source": "Gameplay, Questlogik und Freiheit",
+        "steps": [
+          "i01_choice",
+          "i01_take_jug",
+          "i01_well",
+          "i01_park_jug",
+          "i01_take_cups",
+          "i01_set_table",
+          "i01_pour",
+          "i01_meal"
+        ]
+      },
+      {
+        "film": "I-01.VID-B",
+        "source": "VID-B · Wendepunkt (24–35 mm, 0,5–1,5 s Reaktionsraum vor Antworten)",
+        "beats": [
+          "i01_b_table",
+          "i01_b_cups",
+          "i01_b_sextus",
+          "i01_b_listen",
+          "i01_b_julia",
+          "i01_b_choice",
+          "i01_b_reply",
+          "i01_b_after"
+        ]
+      },
+      {
+        "film": "I-01.steps",
+        "source": "Tabelle 4 / Save-Schritte",
+        "steps": [
+          "mother_morning",
+          "fill_water",
+          "father_morning"
+        ],
+        "original_lines": {
+          "mother_morning": "B1.I01.L01",
+          "father_morning": "B1.I01.L02"
+        }
+      },
+      {
+        "film": "I-01.VID-C",
+        "source": "VID-C · Abschluss",
+        "beats": [
+          "i01_c_parents",
+          "i01_c_marcus|i01_c_cassia"
+        ]
+      }
+    ]
   }
 }
