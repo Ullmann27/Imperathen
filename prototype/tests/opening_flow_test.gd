@@ -37,6 +37,17 @@ func _run() -> void:
 	_check(FileAccess.file_exists(game.SAVE_PATH), "The campaign is saved before its introduction")
 	var campaign: String = JSON.stringify(game.model.data)
 	var player: Vector3 = game.world.get_player_position()
+	# Title-to-I-00 bridge (Regie A): picture only, before the first line.
+	_check(game.opening_bridge_seen and not game._opening_bridge_requested, "The bridge is recorded as seen for this session and the request is consumed")
+	_check(game.opening_bridge_elapsed == 0.0 and game.opening_director.intro_bridge_active() and game.opening_director.shot_id == "legions_halt" and game.opening_overlay._active and not game.opening_overlay._panel.visible, "A fresh I-00 opens on the title bridge without a subtitle panel")
+	root.go_back_requested.emit()
+	_advance_game(2.0)
+	_check(game.opening_paused and game.opening_bridge_elapsed == 0.0, "Android Back pauses the title bridge too")
+	root.go_back_requested.emit()
+	_advance_game(1.0)
+	_check(not game.opening_paused and is_equal_approx(game.opening_bridge_elapsed, 1.0) and game.opening_index == 0, "The bridge runs on the opening clock before the first beat")
+	_advance_game(game.opening_director.INTRO_BRIDGE_SECONDS)
+	_check(game.opening_bridge_elapsed < 0.0 and not game.opening_director.intro_bridge_active() and game.opening_index == 0 and game.opening_director.shot_id == "aquileia_detail" and game.opening_overlay._panel.visible, "After the bridge the I-00 film clock starts with the first line")
 	_advance_game(2.0)
 	_check(JSON.stringify(game.model.data) == campaign and game.world.get_player_position() == player, "Cinematic playback changes neither simulation nor player position")
 	game.ui.action_requested.emit("attack", {})
@@ -66,6 +77,15 @@ func _run() -> void:
 	# The campaign loader represents JSON strategy numbers as floats. Compare
 	# parsed values so 2 and 2.0 do not mask or imitate a gameplay change.
 	_check(JSON.parse_string(JSON.stringify(game.model.data)) == JSON.parse_string(campaign), "Continuing the opening introduces no age jump, payment or repeated rewards")
+	# Bridge session state: restores and later starts never replay the bridge.
+	_check(game.opening_bridge_elapsed < 0.0 and not game.opening_director.intro_bridge_active() and game.opening_director.shot_id != "legions_halt", "Continue restores I-00 without replaying the title bridge")
+	game._begin_opening(OpeningStory.historical_prologue(), 0)
+	_check(game.opening_bridge_elapsed < 0.0 and not game.opening_director.intro_bridge_active() and game.opening_director.shot_id == "aquileia_detail", "An I-00 start that is not a fresh New Life opens on the film, not the bridge")
+	game._opening_bridge_requested = true
+	game._begin_opening(OpeningStory.historical_prologue(), 0)
+	_check(game.opening_bridge_elapsed < 0.0 and not game._opening_bridge_requested and game.opening_director.shot_id == "aquileia_detail", "A second New Life in the same session skips the already seen bridge")
+	game._begin_opening(OpeningStory.historical_prologue(), 1)
+	_check(game.opening_index == 1 and game.opening_bridge_elapsed < 0.0, "Restoring the pending scene after the session checks keeps the bridge off")
 	game.opening_overlay._request_skip()
 	_check(game.screen == "opening" and game.opening_sequence.id == "i00_aquileia" and bool(game.opening_sequence.beats[game.opening_index].final), "Skip presents the I-00 handoff and waits for explicit confirmation")
 	_check(game.opening_director.camera.global_transform.is_equal_approx(game.world.get_node("WorldCamera").global_transform), "The I-00 handoff lands on the exact eventual Valdora gameplay camera")
