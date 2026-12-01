@@ -68,6 +68,8 @@ var opening_sequence: Dictionary = {}
 var opening_index := 0
 var opening_elapsed := 0.0
 var opening_paused := false
+## Title-to-I-00 bridge time (opening_director.begin_intro_bridge); -1 = none.
+var opening_bridge_elapsed := -1.0
 var opening_manual := false
 var opening_checkpoint_failed := false
 var pending_opening: Dictionary = {}
@@ -1140,7 +1142,13 @@ func _begin_opening(sequence: Dictionary, start_index: int = 0) -> void:
 	opening_overlay.skip_requested.connect(_opening_skip)
 	opening_overlay.reading_mode_changed.connect(_opening_reading_changed)
 	opening_overlay.choice_requested.connect(_opening_choose)
-	_opening_present()
+	# A fresh I-00 opens on the halted title legion and cuts to the standing
+	# 3D formation; its film clock starts after the bridge (Regie A).
+	if opening_index == 0 and str(opening_sequence.id) == "i00_aquileia" and opening_director.begin_intro_bridge(bool(preferences.get("reduce_motion", false))):
+		opening_bridge_elapsed = 0.0
+		opening_director.set_paused(opening_paused)
+	else:
+		_opening_present()
 	print("IMPERATHEN_OPENING_STARTED " + str(opening_sequence.id))
 
 
@@ -1388,6 +1396,13 @@ func _stop_opening_voice() -> void:
 func _opening_process(delta: float) -> void:
 	if opening_paused or not is_instance_valid(opening_overlay):
 		return
+	if opening_bridge_elapsed >= 0.0:
+		opening_bridge_elapsed += maxf(0.0, delta)
+		if opening_bridge_elapsed >= OpeningDirector.INTRO_BRIDGE_SECONDS:
+			_end_intro_bridge()
+		else:
+			opening_director.sample_intro_bridge(opening_bridge_elapsed)
+		return
 	var beat: Dictionary = opening_sequence.beats[opening_index]
 	if bool(beat.get("final", false)):
 		return
@@ -1449,8 +1464,22 @@ func _beat_cut(beat: Dictionary, fraction: float) -> Dictionary:
 	return result
 
 
+## Ends the title bridge and starts the first I-00 beat on its own clock.
+func _end_intro_bridge() -> void:
+	if opening_bridge_elapsed < 0.0:
+		return
+	opening_bridge_elapsed = -1.0
+	if is_instance_valid(opening_director):
+		opening_director.end_intro_bridge()
+	_opening_present()
+
+
 func _opening_next() -> void:
 	if screen != "opening" or opening_paused:
+		return
+	if opening_bridge_elapsed >= 0.0:
+		# Advance during the bridge shows the first line; it never skips it.
+		_end_intro_bridge()
 		return
 	if _film_choice_open(opening_sequence.beats[opening_index]):
 		return
@@ -1464,6 +1493,10 @@ func _opening_next() -> void:
 func _opening_skip() -> void:
 	if screen != "opening":
 		return
+	if opening_bridge_elapsed >= 0.0:
+		opening_bridge_elapsed = -1.0
+		if is_instance_valid(opening_director):
+			opening_director.end_intro_bridge()
 	# Skipping cinematics still explains the objective, then waits for the player.
 	# An open decision is never skipped or made for the player (HB S. 29, T20).
 	var target: int = opening_sequence.beats.size() - 1
@@ -1647,6 +1680,7 @@ func _release_opening() -> void:
 	if not opening_sequence.is_empty() and is_instance_valid(world.i01_props):
 		world.i01_props.settle_film_pour()
 	_stop_opening_voice()
+	opening_bridge_elapsed = -1.0
 	if is_instance_valid(opening_director):
 		opening_director.finish()
 		opening_director.queue_free()
