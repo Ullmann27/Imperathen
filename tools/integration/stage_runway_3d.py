@@ -33,7 +33,7 @@ def inspect(path: Path) -> dict:
         if len(binary_header) != 8:
             raise ValueError("Missing embedded geometry buffer")
         binary_length, binary_type = struct.unpack("<I4s", binary_header)
-        if binary_type != b"BIN\\x00" or binary_length <= 0 or 28 + length + binary_length != size:
+        if binary_type != b"BIN\x00" or binary_length <= 0 or 28 + length + binary_length != size:
             raise ValueError("Invalid embedded GLB binary chunk")
     if model.get("asset", {}).get("version") != "2.0":
         raise ValueError("Invalid glTF asset version")
