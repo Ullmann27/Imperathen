@@ -90,6 +90,9 @@ var _cloth_weight := Vector2.ZERO
 var _pose_dress := PoseDress.new()
 var _motion := CharacterMotion.new()
 var _carrying_jug := false
+## Arm hold weight for the jug; eases pickup/set-down over CARRY_BLEND_TIME.
+var _carry_weight := 0.0
+const CARRY_BLEND_TIME := 0.22
 const ResidentActivity := preload("res://scripts/visuals/resident_activity.gd")
 var _resident_prop_kind := ""
 var _resident_prop: Node3D
@@ -867,6 +870,8 @@ func _cue_blend(action: String) -> float:
 
 
 func reset_motion() -> void:
+	# A teleport, load or film cut has no visible pickup to ease.
+	_carry_weight = 1.0 if _carrying_jug else 0.0
 	_strike_windup = 0.0
 	_combat_preparing = ""
 	_authored_combat_anchors.clear()
@@ -1138,9 +1143,9 @@ func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weigh
 
 
 func _apply_jug_carry() -> void:
-	if _carrying_jug and role == "player" and clip in ["idle","march","run","talk"] and _combat_id.is_empty() and not _service_external:
-		_motion.carry_left()
-		_hands.set_grip(.65)
+	if _carry_weight > 0.0 and role == "player" and clip in ["idle","march","run","talk"] and _combat_id.is_empty() and not _service_external:
+		_motion.carry_left(smoothstep(0.0, 1.0, _carry_weight))
+		_hands.set_grip(lerpf(0.18, .65, _carry_weight))
 
 
 func _uses_owner_civilian() -> bool:
@@ -1289,6 +1294,7 @@ func refresh_lod(camera: Camera3D) -> void:
 
 func _process(delta: float) -> void:
 	_terrain_floor_offset = 0.0
+	_carry_weight = move_toward(_carry_weight, 1.0 if _carrying_jug else 0.0, maxf(0.0, delta) / CARRY_BLEND_TIME)
 	_gaze.restore()
 	_align_collision_feet()
 	# NPC controllers report the measured travel speed but do not all supply

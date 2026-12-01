@@ -1011,8 +1011,11 @@ func blend_transition() -> void:
 
 ## Carrying is a local two-bone presentation overlay, not a replacement
 ## locomotion clip. The spine, root, legs and authored arm lengths stay intact.
-func carry_left() -> void:
+func carry_left(weight: float = 1.0) -> void:
 	if not available or not is_instance_valid(skeleton):
+		return
+	weight = clampf(weight, 0.0, 1.0)
+	if weight <= 0.0:
 		return
 	for name: String in ["Arm_L","Forearm_L","Hand_L"]:
 		if not _ids.has(name):
@@ -1021,6 +1024,7 @@ func carry_left() -> void:
 	var fore: int = _ids.Forearm_L
 	var hand: int = _ids.Hand_L
 	skeleton.force_update_all_bone_transforms()
+	var authored := {arm: skeleton.get_bone_pose_rotation(arm), fore: skeleton.get_bone_pose_rotation(fore), hand: skeleton.get_bone_pose_rotation(hand)}
 	var shoulder := skeleton.get_bone_global_pose(arm).origin
 	var upper := _rest[fore].origin.length()
 	var lower := _rest[hand].origin.length()
@@ -1037,6 +1041,11 @@ func carry_left() -> void:
 	var parent_basis := skeleton.get_bone_global_pose(fore).basis.orthonormalized()
 	var upright := _global_rest[hand].basis.orthonormalized()
 	skeleton.set_bone_pose_rotation(hand,(parent_basis.inverse()*upright).get_rotation_quaternion())
+	if weight < 1.0:
+		# Picking up or setting down the jug eases the arm between the
+		# authored swing and the carry hold instead of snapping in one frame.
+		for bone: int in [arm, fore, hand]:
+			skeleton.set_bone_pose_rotation(bone, authored[bone].slerp(skeleton.get_bone_pose_rotation(bone), weight))
 	skeleton.force_update_all_bone_transforms()
 
 
