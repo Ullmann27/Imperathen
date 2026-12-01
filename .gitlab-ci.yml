@@ -13,14 +13,17 @@ godot-472-head-and-import-parser:
     - git clone --depth 1 --filter=blob:none --no-checkout --branch fix/evolution-completion-20261201 https://github.com/Ullmann27/Imperathen.git product
     - cd product
     - git sparse-checkout init --no-cone
-    - git sparse-checkout set prototype/tests/head_gaze_math_test.gd prototype/scripts/visuals/head_gaze.gd prototype/tests/runway_3d_import_acceptance.gd prototype/tests/runway3d_quality_loader_test.gd prototype/scripts/world/runway3d_quality_loader.gd
-    - git fetch --no-tags origin 728cea4a352a9a5f740d83050aeb84d99e920ea6 --depth 1
-    - git checkout --detach 728cea4a352a9a5f740d83050aeb84d99e920ea6
-    - test "$(git rev-parse HEAD)" = "728cea4a352a9a5f740d83050aeb84d99e920ea6"
-    - mkdir -p qa/tests qa/scripts/visuals qa/scripts/world qa_logs godot-bin
+    - git sparse-checkout set prototype/tests/head_gaze_math_test.gd prototype/scripts/visuals/head_gaze.gd prototype/tests/runway_3d_import_acceptance.gd prototype/tests/runway3d_quality_loader_test.gd prototype/scripts/world/runway3d_quality_loader.gd prototype/tests/quality_summary_test.gd prototype/scripts/ui/roman_hud/quality_summary.gd prototype/assets/quality_profiles.json prototype/scripts/ui/game_ui.gd
+    - git fetch --no-tags origin 9f7081d91c4f74533ec726cc6ecbcd6a793b4c3e --depth 1
+    - git checkout --detach 9f7081d91c4f74533ec726cc6ecbcd6a793b4c3e
+    - test "$(git rev-parse HEAD)" = "9f7081d91c4f74533ec726cc6ecbcd6a793b4c3e"
+    - mkdir -p qa/tests qa/scripts/visuals qa/scripts/world qa/scripts/ui/roman_hud qa/assets qa_logs godot-bin
     - cp prototype/tests/head_gaze_math_test.gd prototype/tests/runway_3d_import_acceptance.gd prototype/tests/runway3d_quality_loader_test.gd qa/tests/
     - cp prototype/scripts/visuals/head_gaze.gd qa/scripts/visuals/
     - cp prototype/scripts/world/runway3d_quality_loader.gd qa/scripts/world/
+    - cp prototype/tests/quality_summary_test.gd qa/tests/
+    - cp prototype/scripts/ui/roman_hud/quality_summary.gd qa/scripts/ui/roman_hud/
+    - cp prototype/assets/quality_profiles.json qa/assets/
     - |
       cat > qa/project.godot <<'CFG'
       config_version=5
@@ -50,6 +53,9 @@ godot-472-head-and-import-parser:
     - GODOT_SILENCE_ROOT_WARNING=1 timeout 90 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script res://tests/runway3d_quality_loader_test.gd > qa_logs/lod-policy.log 2>&1
     - grep -q RUNWAY3D_LOD_POLICY_PASS qa_logs/lod-policy.log
     - cat qa_logs/lod-policy.log
+    - GODOT_SILENCE_ROOT_WARNING=1 timeout 90 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script res://tests/quality_summary_test.gd > qa_logs/quality-summary.log 2>&1
+    - grep -q QUALITY_SUMMARY_PASS qa_logs/quality-summary.log
+    - cat qa_logs/quality-summary.log
     - |
       set +e
       GODOT_SILENCE_ROOT_WARNING=1 timeout 45 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script res://tests/runway_3d_import_acceptance.gd > qa_logs/asset-script-parse.log 2>&1
@@ -58,6 +64,7 @@ godot-472-head-and-import-parser:
       test "$code" -eq 2
       grep -q 'RUNWAY3D_GODOT_IMPORT_BLOCKED: isolated test environment required' qa_logs/asset-script-parse.log
       cat qa_logs/asset-script-parse.log
+    - python3 -c "from pathlib import Path; s=Path('prototype/scripts/ui/game_ui.gd').read_text(); assert 'QualitySummary.explain(_quality)' in s and 'GraphicsProfileDescription' in s and 'quality_select.custom_minimum_size.y = HudStyle.TOUCH_MIN' in s; assert 'Vertonte Gespräche sind noch nicht enthalten' not in s; print('FIGMA_GODOT_UI_SOURCE_CONTRACT_OK')"
     - |
       if grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' qa_logs/*.log; then
         cat qa_logs/*.log
