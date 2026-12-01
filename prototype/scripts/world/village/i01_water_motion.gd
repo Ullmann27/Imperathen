@@ -3,6 +3,7 @@ extends RefCounted
 ## mission never depends on a rendering frame. Original Blender objects are
 ## restored after the action or scene interruption.
 const Art = preload("res://scripts/world/village_art.gd")
+const WellSplash = preload("res://scripts/world/village/well_splash.gd")
 const BUCKET_PARTS := ["Well_Bucket_Staves", "Well_Bucket_Base", "Well_Bucket_Hoops", "Well_Bucket_Handle"]
 ## The original asset's 2.16 m ring and 2.12 m crank apex cannot be operated
 ## by the actual 1.50 m child rig. Calibrate the existing mesh assembly once,
@@ -28,6 +29,8 @@ var crank: Node3D
 var rope: MeshInstance3D
 var stream: Array[MeshInstance3D] = []
 var bucket_surface: MeshInstance3D
+## Presentation-only splash where the stream lands (jug mouth, cup, bucket).
+var splash: Node3D
 var root: Node3D
 var _rope_was_visible := true
 var _active := false
@@ -101,6 +104,8 @@ func setup(parent: Node3D) -> void:
 	bucket_surface.material_override = water
 	root.add_child(bucket_surface)
 	bucket_surface.hide()
+	splash = WellSplash.new()
+	root.add_child(splash)
 
 func _cylinder(id: String, radius: float, material: Material) -> MeshInstance3D:
 	var item := MeshInstance3D.new()
@@ -258,6 +263,8 @@ func water_between(start: Vector3, finish: Vector3, strength: float) -> void:
 		next.y += (start.y-finish.y)*.45*t*(1.0-t)
 		_line(stream[i],previous,next,flow_strength)
 		previous = next
+	if is_instance_valid(splash):
+		splash.flow_at(finish,flow_strength)
 
 func _stream_segment_count(distance: float) -> int:
 	if stream.is_empty():
@@ -271,6 +278,8 @@ func clear_stream() -> void:
 	for item: MeshInstance3D in stream:
 		if is_instance_valid(item):
 			item.hide()
+	if is_instance_valid(splash):
+		splash.stop()
 
 func finish() -> void:
 	clear_stream()

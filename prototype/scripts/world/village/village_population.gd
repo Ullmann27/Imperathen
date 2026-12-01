@@ -9,6 +9,9 @@ const Activities := preload("res://scripts/visuals/resident_activity.gd")
 const LocalNavigation = preload("res://scripts/world/village/village_local_navigation.gd")
 const WorkplaceCatalog = preload("res://scripts/world/village/authored_workplace_catalog.gd")
 const MissionRoute = preload("res://scripts/world/village/mission_route.gd")
+const SmartObjects = preload("res://scripts/world/village/village_smart_objects.gd")
+const VillageBarks = preload("res://scripts/world/village/village_barks.gd")
+const WellSplash = preload("res://scripts/world/village/well_splash.gd")
 const SOCIAL_DISTANCE := 1.3
 const SOCIAL_RANGE := 5.0
 var actors: Dictionary = {}
@@ -30,6 +33,10 @@ var _route_distances: Dictionary = {}
 var _route_directions: Dictionary = {}
 # Runtime-only path cache; the existing saved physical position is authoritative.
 var _local_paths: Dictionary = {}
+# Runtime-only presentation of smart-object use (water errands); never saved.
+var _water: Dictionary = {}
+var barks: Node3D
+var well_splash: Node3D
 
 
 func request_restore() -> void:
@@ -225,6 +232,24 @@ func _advance_behavior(elapsed: float) -> void:
 		var social_arrived := false
 		if activity in ["work","weather_pause"]:
 			goal = 0.0
+		var water: Dictionary = SmartObjects.water_stage(id,activity,actor.position,to_local(_player_position),_water.get(id,{}),elapsed)
+		if water.is_empty():
+			_water.erase(id)
+		else:
+			if bool(water.get("burst",false)):
+				_splash_at_well()
+			water.erase("burst")
+			_water[id] = water
+		var water_step := str(water.get("stage",""))
+		if water_step in ["approach","draw"]:
+			# The household's afternoon errand is a walk to its well station.
+			goal = distance
+			local_mode = "smart_object"
+			if water_step == "approach":
+				local_target = to_global(SmartObjects.approach_target(id,actor.position))
+		elif water_step == "carry":
+			# Carry the filled pitcher home along the authored corridor.
+			goal = 0.0
 		elif activity in ["socialize","explore","errand"]:
 			goal = total
 			var peer: String = intent.partner
@@ -311,7 +336,7 @@ func _advance_behavior(elapsed: float) -> void:
 		_route_distances[id] = _route_projection(route,actor.position)
 		var figure: Node3D = actor.get_node("Figure")
 		figure.drive(actual_speed)
-		figure.set_resident_prop(Activities.village_prop(activity))
+		figure.set_resident_prop(SmartObjects.prop_for(activity,water))
 		# Only physically present, mutually interested neighbors receive a
 		# persistent gaze target. The legacy routine above has no intent.
 		var social_peer: Node3D
@@ -326,7 +351,14 @@ func _advance_behavior(elapsed: float) -> void:
 			actor.rotation.y = rotate_toward(actor.rotation.y,atan2(-travelled.x,-travelled.z),minf(elapsed,.1)*3.5)
 		elif activity in ["greet","space","socialize","alert","assist"]:
 			_face_interest(actor,intent,elapsed)
-		if activity == "work" and actual_speed < .05 and actor.position.distance_to(item.at) < .15:
+		if water_step == "draw" and actual_speed < .05:
+			# Face the well and work the rope; the domain books no water here.
+			_face_point(actor,to_global(Vector3(SmartObjects.WELL.x,0.0,SmartObjects.WELL.y)),elapsed)
+			figure.keep_working()
+		elif activity == "work" and actual_speed < .05 and actor.position.distance_to(item.at) < .15:
+			var bench := SmartObjects.work_focus(id,activity,actor.position,item.at)
+			if bench != Vector2.INF:
+				_face_point(actor,to_global(Vector3(bench.x,0.0,bench.y)),elapsed)
 			figure.keep_working()
 		elif activity == "socialize" and social_arrived and actual_speed < .05:
 			var peer: String = intent.partner
@@ -364,6 +396,26 @@ func _local_motion(id: String, actor: CharacterBody3D, target: Vector3, mode: St
 	var motion := (next-actor.global_position).limit_length(speed*elapsed)
 	motion.y = 0.0
 	return motion
+
+
+func _face_point(actor: Node3D, target: Vector3, elapsed: float) -> void:
+	var offset := target-actor.global_position
+	if Vector2(offset.x,offset.z).length() > .1:
+		actor.rotation.y = rotate_toward(actor.rotation.y,atan2(-offset.x,-offset.z),minf(elapsed,.1)*3.2)
+
+
+func _splash_at_well() -> void:
+	if not is_inside_tree():
+		return
+	if not is_instance_valid(well_splash):
+		well_splash = WellSplash.new()
+		add_child(well_splash)
+	# Water surface inside the calibrated ring (i01_water_motion RIM_HEIGHT .62).
+	well_splash.burst_at(to_global(Vector3(SmartObjects.WELL.x,.5,SmartObjects.WELL.y)))
+
+
+func water_errand(id: String) -> Dictionary:
+	return _water.get(id,{}).duplicate()
 
 
 func _face_interest(actor: Node3D, intent: Dictionary, elapsed: float) -> void:
@@ -508,6 +560,7 @@ func _free_start(desired: Vector3, origin: Vector3, occupied: Array[Vector3], ex
 
 func update_nearby(player_position: Vector3, show_labels: bool) -> void:
 	_player_position = player_position
+	_update_barks(player_position,show_labels)
 	var closest := nearest_npc(player_position,5.0)
 	var camera := get_viewport().get_camera_3d()
 	for id: String in actors:
@@ -647,3 +700,18 @@ func _workplace_grid_rejoin(actor: CharacterBody3D, target: Vector3) -> Array[Ve
 					return []
 			previous = point
 	return result
+
+
+func _update_barks(player_position: Vector3, enabled: bool) -> void:
+	if not is_instance_valid(barks):
+		barks = VillageBarks.new()
+		barks.name = "VillageBarks"
+		add_child(barks)
+	var intents := {}
+	if enabled and Behavior.enabled(_behavior_state):
+		for id: String in actors:
+			var actor: Node3D = actors[id]
+			var reach := VillageBarks.MARKET_EARSHOT if SmartObjects.MARKETS.has(id) else VillageBarks.ENTER_RANGE
+			if actor.visible and Vector2(actor.global_position.x-player_position.x,actor.global_position.z-player_position.z).length() <= reach:
+				intents[id] = Behavior.view(_behavior_state,id)
+	barks.update(actors,player_position,seconds,intents,_water,VillageBarks.hour_of(_behavior_state),enabled and active and Behavior.enabled(_behavior_state),focused_id)
