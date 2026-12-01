@@ -10,7 +10,7 @@ import stat
 import sys
 import zipfile
 
-from authoring_review import decode, inventory, read, require, sha
+from authoring_review import decode, inventory, read, require, sha, require_articy_export_member
 from authoring_candidates import dialogue_candidate, gait_candidate, validate_profile
 
 BAND = "prototype/assets/story/missions/band1"
@@ -53,6 +53,8 @@ def zip_packages(path, wanted, expected):
             for i in entries:
                 name = i.filename.rstrip('/') if i.is_dir() else i.filename
                 clean_path(name)
+                if not i.is_dir():
+                    require_articy_export_member(name)
                 key = name.casefold()
                 require(key not in seen, "Duplicate archive path")
                 seen.add(key)
