@@ -34,6 +34,17 @@ func _test_historical_prologue() -> void:
 	for beat: Dictionary in sequence.beats:
 		valid = valid and beat.shot_id in Opening.SHOT_IDS and str(beat.text).length() > 0 and float(beat.duration) > 0.0
 	_check(valid, "Every historical cold-open beat uses a registered camera shot")
+	# Band 1 SHOT 02/04: reverse/reaction cuts inside the I-00 lines.
+	var cuts_valid := true
+	for index in [2, 3, 4]:
+		var cuts: Array = sequence.beats[index].get("cuts", [])
+		cuts_valid = cuts_valid and cuts.size() >= 2 and is_zero_approx(float(cuts[0].at))
+		var last := -1.0
+		for cut: Dictionary in cuts:
+			cuts_valid = cuts_valid and cut.shot_id in Opening.SHOT_IDS and float(cut.at) > last and float(cut.at) < 1.0
+			last = float(cut.at)
+	_check(cuts_valid and sequence.beats[2].cuts[1].shot_id == "labienus_orders" and sequence.beats[3].cuts[1].shot_id == "caesar_orders" and sequence.beats[4].cuts[1].shot_id == "legions_depart", "I-00 cuts to the listener and carries Caesar's last line over the departing ranks")
+	_check(not sequence.beats[0].has("cuts") and not sequence.beats[1].has("cuts"), "Detail and wide rain shots stay single continuous moves")
 	_check(str(sequence.beats[2].text).contains("was du gesehen hast") and str(sequence.beats[3].text).contains("Wenn du Zweifel hast") and str(sequence.beats[4].text).contains("Brot, Wege und Befehle"), "The Caesar and Labienus production dialogue remains source-derived")
 	var serialized := JSON.stringify(sequence)
 	_check(not serialized.contains("persistenten Weltzustand") and not serialized.contains("abstrakten Menü") and not serialized.contains("HISTORICAL CORE"), "The cinematic never exposes implementation or production jargon to the player")

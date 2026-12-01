@@ -44,6 +44,15 @@ class I01ScreenplaySourceTest(unittest.TestCase):
                 wording, target = wording.casefold(), target.casefold()
             self.assertIn(wording, target)
 
+    def test_open_decisions_are_marked_without_changing_content(self):
+        waiting = "wartet auf Entscheidung Heinz"
+        lines = {line["id"]: line for line in self.source["lines"]}
+        for line_id in ("B1.I01.L03", "B1.I01.L04", "B1.I01.L05", "B1.I01.L06", "B1.I01.L09"):
+            self.assertEqual(lines[line_id]["binding"]["decision"], waiting)
+        recordings = [r for item in self.source["open_decisions"] for r in item.get("recordings", [])]
+        self.assertEqual(recordings, ["I-01.mother_morning", "I-01.fill_water.result"])
+        self.assertTrue(all(item["decision"] == waiting for item in self.source["open_decisions"]))
+
     def test_scene_order_names_known_steps(self):
         known = set(STEP_IDS) | set(self.doc["slice"]["steps"].keys())
         for block in self.source["scene_order"]:

@@ -161,6 +161,12 @@ func sample_presentation(seconds: float) -> void:
 		return
 	var rewound := seconds < _legion_clock
 	_legion_clock = seconds
+	if rewound:
+		# Skip/restore moved the film clock back: restart the rain so it does
+		# not carry drops from a later moment into the replayed shot.
+		var rain := get_node_or_null("Rain") as GPUParticles3D
+		if rain:
+			rain.restart()
 	_wind_clock = fposmod(seconds,40.0)
 	for standard: Node3D in _standards:
 		standard.call("sample_wind",_wind_clock)
@@ -206,6 +212,8 @@ func _build_rain() -> void:
 	rain.name = "Rain"
 	rain.amount = 700
 	rain.lifetime = 1.35
+	# SHOT 01 opens in running rain: no empty first second after a cut or load.
+	rain.preprocess = 1.35
 	rain.randomness = 0.35
 	rain.position = Vector3(0.0, 11.0, -8.0)
 	rain.visibility_aabb = AABB(Vector3(-28,-12,-34), Vector3(56,26,68))
