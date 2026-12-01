@@ -51,14 +51,30 @@ static func vid_a(data: Dictionary) -> Dictionary:
 	for option: Dictionary in I01.slice().get("steps", {}).get("i01_choice", {}).get("options", []):
 		choices.append({"label":str(option.label), "action_id":str(option.id)})
 	var path := str(data.get("village", {}).get("childhood", {}).get("screenplay", {}).get("i01_path", ""))
+	# Band 1 VID-A: detail (SHOT 03) first, then shot/reverse-shot between the
+	# speaking parent and the listening boy with the existing dialogue camera
+	# (i01_close_speaker / i01_react_boy / i01_bed). Cuts are camera-only; the
+	# line, speaker and voice stay with the beat. Reduced motion keeps one shot.
+	var joke := _beat("i01_a_joke", "i01_shelf_cups", "I01_A_JOKE", 8.0, "silvanus")
+	joke["cuts"] = [{"at":0.0, "shot_id":"i01_shelf_cups", "actor_id":"silvanus"},
+		{"at":0.40, "shot_id":"i01_close_speaker", "actor_id":"silvanus"},
+		{"at":0.74, "shot_id":"i01_react_boy", "actor_id":"silvanus"}]
+	var bed := _beat("i01_a_bed", "i01_bed", "I01_A_BED", 8.0, "julia")
+	bed["cuts"] = [{"at":0.0, "shot_id":"i01_bed", "actor_id":"julia"},
+		{"at":0.56, "shot_id":"i01_react_boy", "actor_id":"julia"},
+		{"at":0.82, "shot_id":"i01_bed", "actor_id":"julia"}]
 	var beats: Array[Dictionary] = [
 		_beat("i01_a_table", "i01_table_detail", "I01_A_TABLE", 7.0, "julia"),
-		_beat("i01_a_joke", "i01_shelf_cups", "I01_A_JOKE", 8.0, "silvanus"),
-		_beat("i01_a_bed", "i01_bed", "I01_A_BED", 8.0, "julia"),
+		joke,
+		bed,
 		_choice_beat("i01_a_choice", "i01_choice", "Was tust du zuerst?", "i01_choice", choices)]
 	var reaction_id := {"talk":"I01_A_REACT_TALK", "help":"I01_A_REACT_HELP", "yard":"I01_A_REACT_YARD"}.get(path, "") as String
 	if not reaction_id.is_empty():
-		beats.append(_beat("i01_a_react", "mission_dialogue", reaction_id, 5.0, "julia"))
+		# SHOT 04: hold the boy's reaction 1–2 s longer than an action cut.
+		var react := _beat("i01_a_react", "mission_dialogue", reaction_id, 6.5, "julia")
+		react["cuts"] = [{"at":0.0, "shot_id":"i01_close_speaker", "actor_id":"julia"},
+			{"at":0.68, "shot_id":"i01_react_boy", "actor_id":"julia"}]
+		beats.append(react)
 	var objective := I01.current_step(data) if not path.is_empty() else {}
 	return {"id":VID_A, "version":3, "origin_id":"italia", "source_mission_id":"I-01",
 		"film_id":"I-01.VID-A", "title":"Ein Morgen zu Hause", "location":LOCATION, "chapter":CHAPTER,
