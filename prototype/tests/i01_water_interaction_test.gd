@@ -86,6 +86,10 @@ func _run() -> void:
 	var last_wrists := {}
 	var last_phase := ""
 	var paused_once := false
+	var pour_paused_once := false
+	var max_active_stream_samples := 0
+	var active_stream_samples := 0
+	var max_stream_anchor_error := 0.0
 	var elapsed := 0.0
 	var previous := world._player.global_position
 	for frame in 2400:
@@ -126,6 +130,43 @@ func _run() -> void:
 					if error.y > max_contact.y:
 						worst_right = {"phase":phase,"clock":props._jug_clock,"body":str(here),"target":str(contacts.right)}
 					max_contact.y = maxf(max_contact.y,error.y)
+			var splash: Node3D = props._water_motion.splash
+			var droplets := splash.get_node("Droplets") as CPUParticles3D
+			if phase == "pour_into_jug" and droplets.emitting:
+				active_stream_samples += 1
+				max_active_stream_samples = maxi(max_active_stream_samples, active_stream_samples)
+				var first: MeshInstance3D = null
+				var last: MeshInstance3D = null
+				for segment: MeshInstance3D in props._water_motion.stream:
+					if segment.visible:
+						if first == null:
+							first = segment
+						last = segment
+				if first != null and last != null:
+					var expected_start: Vector3 = props._water_motion.parts[0].node.global_transform.origin
+					# The actual stream terminates at the jug's original mouth.
+					var expected_end: Vector3 = props.jug_node().to_global(Props.JUG_MOUTH)
+					max_stream_anchor_error = maxf(max_stream_anchor_error, last.to_global(Vector3(0,.5,0)).distance_to(expected_end))
+					_check(first.global_position.is_finite() and expected_start.is_finite(), "Live stream and original bucket remain finite")
+				else:
+					_check(false, "An active well splash requires visible stream geometry")
+				if not pour_paused_once:
+					var clock_before: float = props._jug_clock
+					var ripple_before: float = splash.get("_ring_clock")
+					var ring: MeshInstance3D = splash.get_node("Ripple") as MeshInstance3D
+					var ring_before := ring.transform
+					props.set_world_active(false)
+					_check(not splash.can_process() and is_zero_approx(droplets.speed_scale), "Gameplay pause freezes splash and particle simulation")
+					for pause_frame in 5:
+						await process_frame
+						props._process(STEP)
+					_check(is_equal_approx(props._jug_clock,clock_before), "Pause during the actual pour freezes the jug clock")
+					_check(is_equal_approx(float(splash.get("_ring_clock")),ripple_before) and ring.transform.is_equal_approx(ring_before), "Paused ripple does not move or restart over real engine frames")
+					props.set_world_active(true)
+					_check(splash.can_process() and is_equal_approx(droplets.speed_scale,1.0), "Resume restores both native effect clocks")
+					pour_paused_once = true
+			else:
+				active_stream_samples = 0
 			if phase=="fill_bucket" and not paused_once:
 				var clock_before := props._jug_clock
 				var bucket_before: Transform3D = props._water_motion.parts[0].node.global_transform
@@ -143,6 +184,9 @@ func _run() -> void:
 	_check(not props.jug_animating(), "The complete interaction terminates through the real player controller")
 	_check(str(props.get_meta("well_approach_failure","" )).is_empty(), "The operator stations were reached without timeout/cancellation")
 	_check(paused_once, "The full bucket-fill phase actually ran")
+	_check(pour_paused_once, "The real pour emitted particles and was paused at least once")
+	_check(max_active_stream_samples >= 10, "The actual pour sustains continuous flow for at least ten 60 Hz samples")
+	_check(max_stream_anchor_error < .001, "Live water meets the original jug mouth within 1 mm: "+str(max_stream_anchor_error))
 	_check(max_root_step <= .026, "Approach uses bounded physical displacement, never a body teleport: "+str(max_root_step))
 	_check(min_ring_distance > .82, "The character capsule stays outside the calibrated stone ring: "+str(min_ring_distance))
 	_check(max_sole_overlay < .00002, "The water overlay does not move either supporting sole: "+str(max_sole_overlay))
@@ -154,10 +198,20 @@ func _run() -> void:
 	_check(props.full_jug_carried(), "The same full jug returns to carry")
 	_check(not props._water_motion.rope.visible and props._water_motion.hanging.visible, "End restores the imported rope and clears temporary geometry")
 	_check(outcomes == [{"action":"i01_well", "completed":true}], "The complete physical timeline reports exactly one successful action")
+	_check(not props._water_motion.splash.active() and not props._water_motion.splash.droplets.visible, "Successful interaction clears the last water effects")
 	metrics = {"elapsed_seconds":elapsed,"max_wrist_residual_m":[max_contact.x,max_contact.y],
-		"max_root_step_m":max_root_step,"min_ring_distance_m":min_ring_distance,"max_sole_overlay_m":max_sole_overlay,"phases":phases.keys(),"worst_right":worst_right,"max_segment_change_m":max_segment_change,"max_phase_wrist_step_m":max_phase_wrist_step}
+		"max_root_step_m":max_root_step,"min_ring_distance_m":min_ring_distance,"max_sole_overlay_m":max_sole_overlay,"phases":phases.keys(),"worst_right":worst_right,"max_segment_change_m":max_segment_change,"max_phase_wrist_step_m":max_phase_wrist_step,
+		"pour_paused":pour_paused_once,"max_active_stream_samples":max_active_stream_samples,"max_stream_anchor_error_m":max_stream_anchor_error}
 	_test_lod(props,world)
 	_test_cancel_and_reentry(props,world,outcomes)
+	# Cinematics deliberately drive the same props with gameplay inactive.
+	props.set_world_active(false)
+	props._jug_action = "i01_pour"
+	props.begin_film_pour()
+	_check(props._water_motion.splash.can_process() and is_equal_approx(props._water_motion.splash.droplets.speed_scale,1.0), "Film-driven pour retains its clocks while gameplay is inactive")
+	props.cancel_water_presentation()
+	_check(not props._water_motion.splash.can_process() and not props._water_motion.splash.active(), "Leaving the film clears effects and restores the inactive gameplay clock")
+	props.set_world_active(true)
 	world.free()
 	print("I01_WATER_INTERACTION_"+("PASS" if failures.is_empty() else "FAILED")+" checks=%d failures=%d " % [checks,failures.size()]+JSON.stringify(metrics))
 	quit(0 if failures.is_empty() else 1)
