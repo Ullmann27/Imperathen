@@ -1366,8 +1366,12 @@ func _process(delta: float) -> void:
 	_update_cloth_sway(delta)
 
 
+## Measurement switch (before/after); production player keeps it on.
+var locomotion_phases_enabled := true
+
+
 func _uses_locomotion_phases() -> bool:
-	return role == "player"
+	return role == "player" and locomotion_phases_enabled
 
 
 func _update_locomotion_phase(delta: float) -> void:
