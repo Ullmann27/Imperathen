@@ -46,6 +46,35 @@ def decode(raw):
                       parse_constant=invalid_number)
 
 
+# These are explicit schemas emitted by our FDX/source preparation, not
+# provider object IDs or native Generic Engine packages. A custom articy
+# ruleset is otherwise left uninterpreted until its provenance is reviewed.
+ARTICY_IMPORT_SOURCE_SCHEMAS = frozenset({
+    "imperathen.author_source_articy_staging/v1",
+    "imperathen.author_source_articy_staging_index/v1",
+    "imperathen.character_source_voice/v1",
+    "imperathen.source_dialogues/v1",
+    "imperathen.source_bundle_integrity/v1",
+    "imperathen.articy.fdx-combined/v1",
+})
+
+
+def require_articy_export_member(name):
+    require(Path(name).suffix.casefold() not in {".fdx", ".docx"},
+            "FDX/DOCX authoring import source is not an articy Generic Engine export")
+
+
+def require_articy_export_json(doc):
+    if isinstance(doc, dict):
+        schema = doc.get("schema")
+        require(not (isinstance(schema, str) and schema in ARTICY_IMPORT_SOURCE_SCHEMAS)
+                and doc.get("source_only") is not True
+                and doc.get("native_articy_project") is not False
+                and doc.get("articy_native_project_created") is not False
+                and doc.get("nature") != "authoring_reference_not_a_native_articy_project",
+                "Prepared authoring import source is not an articy Generic Engine export")
+
+
 def stable_id(value):
     require(isinstance(value, str) and SAFE_ID.fullmatch(value), "Invalid stable ID")
     return value
@@ -110,6 +139,7 @@ def pointer(doc, path):
 def review_mapping(source, mapping, targets):
     """Verify explicit IDs in one real exported JSON package; never execute conditions."""
     doc = decode(source)
+    require_articy_export_json(doc)
     require(mapping.get("source_sha256") == sha(source), "Wrong export bytes")
     require(mapping.get("save_order_sha256") == targets["save_order_sha256"], "Save order changed")
     require(mapping.get("target_files_sha256") == targets["files_sha256"], "Target bytes changed")
