@@ -469,31 +469,24 @@ func _cinematic() -> Dictionary:
 				figure._process(DT)
 			_observe_person(dialogue,figure.get_parent(),figure)
 	_add(family,subject,"dialogue_transition",dialogue)
-	# The actual54-instance stage formation has fixed, non-overlapping roots.
-	# Its mesh/vertex motion is measured separately under distant_ranks.
+	# The I-00 stage now owns 54 independently rigged VillagePerson figures.
+	# Do not read the retired far-rank MultiMesh tracks from its Node3D parent.
+	# Sample the same live skeletons and planted feet that the camera displays.
 	var formation := _observer()
-	var roots: Array[Vector3] = []
-	var tracks: Dictionary = stage._legions.instance_tracks.spear
-	for transform: Transform3D in tracks.ends:
-		roots.append(transform.origin)
-	var mesh: Mesh = Soldier.far_mesh("spear")
-	var vertices: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
-	var old_points := {}
-	for frame in 60:
-		stage._process(DT)
-		for a in roots.size():
-			for vertex_index in vertices.size():
-				if vertices[vertex_index].y > .1: continue
-				var point: Vector3 = tracks.ends[a]*Ranks.deformed_vertex(vertices[vertex_index],tracks.gaits[a],stage._legions._last_fraction)
-				formation.finite = bool(formation.finite) and point.is_finite()
-				var key := Vector2i(a,vertex_index)
-				if old_points.has(key):
-					formation.metrics.max_support_slip_m = maxf(formation.metrics.max_support_slip_m,point.distance_to(old_points[key]))
-				else:
-					old_points[key] = point
-			for b in range(a+1,roots.size()):
-				formation.metrics.max_collision_overlap_m = maxf(formation.metrics.max_collision_overlap_m,maxf(0.0,.56-roots[a].distance_to(roots[b])))
-		formation.count += roots.size()
+	var figures: Array[Node3D] = stage._formation
+	if figures.size() != 54:
+		family.errors.append("I-00 formation must contain 54 real rigged soldiers, got %d" % figures.size())
+	else:
+		var roots: Array[Vector3] = []
+		for figure: Node3D in figures:
+			roots.append(figure.global_position)
+		for frame in 60:
+			stage._process(DT)
+			for a in figures.size():
+				var figure: Node3D = figures[a]
+				_observe_person(formation,figure,figure)
+				for b in range(a+1,roots.size()):
+					_maximum(formation,"max_collision_overlap_m",maxf(0.0,0.56-roots[a].distance_to(roots[b])),{"slot_a":a,"slot_b":b,"frame":frame})
 	_add(family,subject,"formation",formation)
 	stage.free()
 	return family
