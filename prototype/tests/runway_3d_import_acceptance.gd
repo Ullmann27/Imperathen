@@ -31,6 +31,7 @@ func _require(condition: bool, message: String) -> void:
 func _triangles_and_materials(instance: Node3D) -> Dictionary:
 	var geometry := 0
 	var used_materials := 0
+	var textured_materials := 0
 	var meshes := 0
 	for child: Node in instance.find_children("*", "MeshInstance3D", true, false):
 		var mesh_instance := child as MeshInstance3D
@@ -48,9 +49,11 @@ func _triangles_and_materials(instance: Node3D) -> Dictionary:
 			var material := mesh_instance.get_surface_override_material(surface_index)
 			if material == null:
 				material = mesh.surface_get_material(surface_index)
-			if material != null:
+			if material is BaseMaterial3D:
 				used_materials += 1
-	return {"triangles": geometry, "materials": used_materials, "meshes": meshes}
+				if material.albedo_texture != null or material.normal_texture != null or material.roughness_texture != null:
+					textured_materials += 1
+	return {"triangles": geometry, "materials": used_materials, "textured_materials": textured_materials, "meshes": meshes}
 
 
 func _run() -> void:
@@ -74,8 +77,8 @@ func _run() -> void:
 			var measured := _triangles_and_materials(instance)
 			_require(int(measured.meshes) > 0 and int(measured.triangles) > 0,
 				"Real imported triangle geometry required: " + resource_path)
-			_require(int(measured.materials) > 0,
-				"Real imported PBR material assignments required: " + resource_path)
+			_require(int(measured.materials) > 0 and int(measured.textured_materials) > 0,
+				"Real imported texture-bearing PBR material assignments required: " + resource_path)
 			levels.append(measured)
 			instance.free()
 		if levels.size() == LOD_SUFFIXES.size():
