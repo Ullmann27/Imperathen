@@ -15,7 +15,7 @@ SPEC.loader.exec_module(INTAKE)
 def glb(*, external_texture=False, omit_bin=False):
     # Synthetic glTF 2.0 fixture with an embedded vertex buffer and image.
     vertices = struct.pack("<18f", *(float(i % 3) for i in range(18)))
-    pixels = b"\\x89PNG\\r\\n\\x1a\\n"
+    pixels = b"\x89PNG\r\n\x1a\n"
     blob = vertices + pixels
     data = {"asset": {"version": "2.0"}, "buffers": [{"byteLength": len(blob)}],
             "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": len(vertices)},
@@ -28,7 +28,7 @@ def glb(*, external_texture=False, omit_bin=False):
                       else [{"bufferView": 1, "mimeType": "image/png"}]}
     encoded = json.dumps(data).encode()
     encoded += b" " * (-len(encoded) % 4)
-    binchunk = b"" if omit_bin else struct.pack("<I4s", len(blob), b"BIN\\x00") + blob
+    binchunk = b"" if omit_bin else struct.pack("<I4s", len(blob), b"BIN\x00") + blob
     length = 20 + len(encoded) + len(binchunk)
     return struct.pack("<4sII", b"glTF", 2, length) + struct.pack(
         "<I4s", len(encoded), b"JSON") + encoded + binchunk
