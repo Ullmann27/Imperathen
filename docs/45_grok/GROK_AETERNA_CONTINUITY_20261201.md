@@ -26,7 +26,7 @@ in `_play_live_dialogue()` (siehe unten).
    pausierter Welt. Text, Knotennamen und Antworten bleiben unverändert.
 2. **Untertitel folgt der Stimme** (`game_ui.gd` `pace_dialogue_line()`, `main.gd` +5 Zeilen):
    Gibt es eine exakte Aufnahme der ganzen Zeile, endet die Einblendung mit der Aufnahme.
-3. **Tests**: `tests/roman_hud_test.gd` 384/0 (vorher 374 Prüfungen; 10 neue inkl.
+3. **Tests**: `tests/roman_hud_test.gd` 384/0 (374 bestehende + 10 neue Prüfungen inkl.
    Pausenplan, Teilanzeige nach 20 Frames, Skip per `ui_accept`, Reduced Motion, Stimmlänge).
 4. **Visueller Beleg** (Xvfb + llvmpipe, OpenGL 3 Compatibility – also lokal grafisch
    lauffähig): `prototype/tests/dialogue_reveal_capture.gd`, Frames nach 0,4 s (14/102
@@ -36,7 +36,7 @@ in `_play_live_dialogue()` (siehe unten).
    vergleicht die Gesamt-FDX textfrei mit den vier Original-DOCX: 113 Szenen,
    1.130 Character, 1.130 Dialogue, 1.251 Action = 3.624; alle 113 Szenen und
    **1.130/1.130 Dialogzeilen exakt identisch**, 0 Befunde. FDX-SHA-256
-   `b985ee46…a6b1`. Beleg: `evidence/fdx_docx_verify_20261201.json`.
+   `b985ee46…2614a`. Beleg: `evidence/fdx_docx_verify_20261201.json`.
 6. **Paket 4 – Befunde markiert, nichts umgeschrieben** (`tools/story/audit_screenplays.py`):
    nur 78 verschiedene Sprecherzeilen bei 1.130 Hauptdialogen, 291 Wiederholungen innerhalb
    von Szenen, 142 gesprochene Zeilen mit Produktionssprache (z. B. Save/NPC), 1 Alters-/
