@@ -480,7 +480,14 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 			# swing displacement, introducing a frame-rate-dependent delay.
 			contact.offset = Transform3D(contact.transform).origin - foot.origin
 			_world_contacts[side] = contact
-			targets[side] = _terrain_target(side, contact.transform)
+			var held: Transform3D = contact.transform
+			if _terrain_active:
+				# On sampled terrain the height comes from the current authored
+				# foot plus the probed ground offset. A contact captured during a
+				# crossfade can still contain last frame's terrain offset; holding
+				# its height would apply that offset twice.
+				held.origin.y = foot.origin.y
+			targets[side] = _terrain_target(side, held)
 		else:
 			# Releasing a planted foot must not snap its world-locked rotation
 			# to the now-turned body. Retain the real release transform and

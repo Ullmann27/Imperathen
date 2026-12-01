@@ -187,6 +187,9 @@ func _scenario(label: String, at: Vector3, yaw: float, speed: float, frames: int
 			below += 1
 	result.sole_below_floor_frames = below
 	result.frames = frames
+	result.terrain = figure._motion.terrain_report.duplicate()
+	result.held_contacts = figure._turn_contacts_active
+	result.sole_correction_cm = float(figure._youth_soles.last_correction_m) * 100.0
 	body.free()
 	return result
 
@@ -212,8 +215,8 @@ func _run() -> void:
 		"hill_cross_walk": hill_traverse, "hill_up_walk": hill_up, "stair_edge_idle": stair_edge}
 	if not measure_only:
 		_check(float(flat_walk.stance_slide_max_cm) < 1.0, "flat walk stance slide stays below 1 cm (%.2f)" % float(flat_walk.stance_slide_max_cm))
-		_check(float(hill_idle.worst_abs_gap_cm) < 2.5, "hill cross idle: both soles within 2.5 cm (%.1f)" % float(hill_idle.worst_abs_gap_cm))
-		_check(float(stair_edge.worst_abs_gap_cm) < 2.5, "stair edge idle: both soles within 2.5 cm (%.1f)" % float(stair_edge.worst_abs_gap_cm))
+		_check(float(hill_idle.worst_abs_gap_cm) < 1.0, "hill cross idle: both soles within 1 cm (%.1f)" % float(hill_idle.worst_abs_gap_cm))
+		_check(float(stair_edge.worst_abs_gap_cm) < 1.0, "stair edge idle: both soles within 1 cm (%.1f)" % float(stair_edge.worst_abs_gap_cm))
 		_check(absf(float(hill_traverse.gap_L_mean_cm)) < 2.5 and absf(float(hill_traverse.gap_R_mean_cm)) < 2.5, "hill traverse stance gap mean within 2.5 cm")
 		_check(float(hill_idle.pelvis_offset_cm) >= -16.5 and float(stair_edge.pelvis_offset_cm) >= -16.5, "pelvis lowered at most 16 cm")
 	_finish()
