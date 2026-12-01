@@ -224,6 +224,7 @@ def main():
             ("i01_flow", ["--fixed-fps", "60", "--script", "res://tests/i01_flow_test.gd"], "I01_FLOW_PASS"),
             ("i01_water_interaction", ["--fixed-fps", "60", "--script", "res://tests/i01_water_interaction_test.gd"], "I01_WATER_INTERACTION_PASS"),
             ("i01_well_asset_contract", ["--script", "res://tests/i01_well_asset_contract_test.gd"], "I01_WELL_ASSET_PASS"),
+            ("i01_water_fx_native", ["--fixed-fps", "60", "--script", "res://tests/i01_water_fx_native_test.gd"], "I01_NATIVE_FX_PASS"),
             ("i01_playthrough", ["--fixed-fps", "60", "--script", "res://tests/i01_playthrough_test.gd", "--", "--bis-marcus"], "I01_PLAYTHROUGH_PASS"),
             ("i03_slice", ["--script", "res://tests/i03_slice_test.gd"], "I03_SLICE_PASS"),
             ("i03_flow", ["--fixed-fps", "60", "--script", "res://tests/i03_flow_test.gd"], "I03_FLOW_PASS"),
