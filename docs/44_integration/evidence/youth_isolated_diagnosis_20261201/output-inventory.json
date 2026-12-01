@@ -1,0 +1,309 @@
+{
+  "schema": "imperathen.youth-isolated-diagnosis/v1",
+  "product_commit": "169265454f4efc531ed98f147b5655ea0b1363e4",
+  "controller_commit": "4ba4c550f8d4ae2149b204d64e916bb4291d9ada",
+  "pipeline_id": 3139501957,
+  "job_id": 18542084812,
+  "job_status": "failed",
+  "scope": "Actual candidate output inventory from provider job trace; no original asset bytes or secrets",
+  "youth_archive_sha256": "d70e0ba665c16f520d8c859c5c6285a61cbc3375682e21625c3ec70bc1fb47e1",
+  "accad_sha256": "f30dc56f8557d4b9f1bd6b8b0c4218c076471de0a9c1a20f3bc4a8b776cc14b1",
+  "all_output_pins_match": false,
+  "runtime_published": false,
+  "candidate_inventory": {
+    "prototype/assets/animations/accad_youth_civil_motion.json": {
+      "actual_sha256": "34e436967ca6dd450557835d7fbe918bf7e83b0fb4ab4ec1f7ddb6afbb583453",
+      "bytes": 83554,
+      "expected_sha256": "a0805e92f3d826a21368c5590bc2a20d8d92377b6e55b3c0501a9c39d0c01782",
+      "matches_pin": false,
+      "present": true,
+      "reported_clip_counts": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "prototype/assets/animations/accad_youth_motion.json": {
+      "actual_sha256": "11a500f1ca30b4cdf98f317ce57ae62016d51bb8a26975b57f6dd2fa578947b0",
+      "bytes": 79488,
+      "expected_sha256": "19cf84b398d0bf8529fb6306cdd3cd19816a2ae74063eca8e07b81ef8a955dfd",
+      "matches_pin": false,
+      "present": true,
+      "reported_clip_counts": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "prototype/assets/characters/hero_meshy_italia_0.glb": {
+      "actual_sha256": "05e755701cff42696d3030af8e8fb030afe49e8d1eb6f40510a285ab3f5373f8",
+      "animation_count": 19,
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "bytes": 6220124,
+      "expected_sha256": "fbdd24f808b97f0b0202dcb0e569090f34e0ba72663b504d650a01b95f24f785",
+      "matches_pin": false,
+      "present": true,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    "prototype/assets/characters/hero_meshy_italia_1.glb": {
+      "actual_sha256": "face24e74197bd8afbb238015b30b5e4e1e2f8110f3fcd75adf2c6dcc0a54b31",
+      "animation_count": 19,
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "bytes": 3510372,
+      "expected_sha256": "00b1541d15f37bb767e1b7b5ca5c8f3ebe87eadd8eb1d3a367a6727da06e89ca",
+      "matches_pin": false,
+      "present": true,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    "prototype/assets/characters/hero_meshy_italia_2.glb": {
+      "actual_sha256": "9748516823eb751c9612f1b77bee5166bcff9f75b83df63b0aa7cb93a61d7605",
+      "animation_count": 19,
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "bytes": 1831288,
+      "expected_sha256": "4c803f55431792582aa7026f3a3c9bbb04b05cecd6efcb7775debe305dee7794",
+      "matches_pin": false,
+      "present": true,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    "prototype/assets/characters/hero_meshy_italia_3.glb": {
+      "actual_sha256": "f6155e5bd980311ab47627c4bb229aef00735d0be32bde82d6f94a68fbd34895",
+      "animation_count": 19,
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "bytes": 1289336,
+      "expected_sha256": "efd8fd99ebcc9270a8e322409bbdd26d7b07ffd6be0d9ce7aeb1b79da9ef9297",
+      "matches_pin": false,
+      "present": true,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    "prototype/assets/characters/hero_meshy_italia_civil_0.glb": {
+      "actual_sha256": "07d132ffbdc9129b74aaa64c0ce4c09c1be1cf06149a67e993da7ea08c823e6b",
+      "animation_count": 19,
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "bytes": 7445660,
+      "expected_sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+      "matches_pin": false,
+      "present": true,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    "prototype/assets/characters/hero_meshy_italia_civil_1.glb": {
+      "actual_sha256": "3d42cb7335a2c4620e7f89dd9ae55668c2ca876090e1a809f9f2b583ee0be70a",
+      "animation_count": 19,
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "bytes": 3847352,
+      "expected_sha256": "f312bb1929a87544754ada9f37d72061f0ee02af9b18d637b287173d22503be8",
+      "matches_pin": false,
+      "present": true,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    "prototype/assets/characters/hero_meshy_italia_civil_2.glb": {
+      "actual_sha256": "f293ddfa5850833ff25b3de4182e851202cf18f3e63b5caf803ea46165fa68b1",
+      "animation_count": 19,
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "bytes": 1925376,
+      "expected_sha256": "7dc729b697f1930df1023d7aef911f6cd4dc257e740b01e475d2b68e2e994545",
+      "matches_pin": false,
+      "present": true,
+      "skin_joint_counts": [
+        35
+      ]
+    },
+    "prototype/assets/characters/hero_meshy_italia_civil_3.glb": {
+      "actual_sha256": "cdaf12707ae0aab0a13634209e4042d13316d10f56a96f85b2506f0e74c6de68",
+      "animation_count": 19,
+      "animation_names": [
+        "talk",
+        "work",
+        "gather",
+        "train",
+        "attack",
+        "hit",
+        "death",
+        "march",
+        "run",
+        "jab_left",
+        "jab_right",
+        "hook_left",
+        "hook_right",
+        "uppercut_left",
+        "uppercut_right",
+        "front_kick",
+        "side_kick",
+        "block",
+        "idle"
+      ],
+      "bytes": 1219388,
+      "expected_sha256": "5d81a533ee307c2d4a734cad0ba00e4930a30375405b4c7618d8d2c096392a7a",
+      "matches_pin": false,
+      "present": true,
+      "skin_joint_counts": [
+        35
+      ]
+    }
+  },
+  "mismatched_or_missing": [
+    "prototype/assets/characters/hero_meshy_italia_0.glb",
+    "prototype/assets/characters/hero_meshy_italia_1.glb",
+    "prototype/assets/characters/hero_meshy_italia_2.glb",
+    "prototype/assets/characters/hero_meshy_italia_3.glb",
+    "prototype/assets/characters/hero_meshy_italia_civil_0.glb",
+    "prototype/assets/characters/hero_meshy_italia_civil_1.glb",
+    "prototype/assets/characters/hero_meshy_italia_civil_2.glb",
+    "prototype/assets/characters/hero_meshy_italia_civil_3.glb",
+    "prototype/assets/animations/accad_youth_motion.json",
+    "prototype/assets/animations/accad_youth_civil_motion.json"
+  ]
+}
