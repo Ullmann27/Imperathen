@@ -24,6 +24,10 @@ const JUG_HAND := Vector3(0.0, -0.34, 0.06)
 const JUG_GRIP := Vector3(.168,.28,0)
 const JUG_SUPPORT := Vector3(-.149,.173,0)
 const JUG_MOUTH := Vector3(0,.389,0)
+# Actual imported mouth vertices (min radii: jug .04596 m; cups >= .07819 m).
+# Keep the presentation ring within the receiver opening, not on the table.
+const JUG_RIPPLE_RADIUS := .040
+const CUP_RIPPLE_RADIUS := .072
 const WELL_DURATION := 15.2
 ## The crank is on the well's +X side. Reach it around the stone ring; the
 ## player controller remains the only owner of collision and translation.
@@ -602,7 +606,7 @@ func _sample_well(seconds: float) -> void:
 		lean = 25.0
 		amount = 1.0-smoothstep(.28,.70,t)
 		var flow := smoothstep(.27,.34,t)*(1.0-smoothstep(.65,.72,t))
-		_water_motion.water_between(bucket*WaterMotion.BUCKET_LIP,jar_pose*JUG_MOUTH,flow)
+		_water_motion.water_between(bucket*WaterMotion.BUCKET_LIP,jar_pose*JUG_MOUTH,flow,JUG_RIPPLE_RADIUS)
 		left = bucket*Vector3(.08,.4275,0)
 		right = bucket*bucket_support
 		grip_basis = bucket.basis
@@ -703,7 +707,7 @@ func _sample_pour(seconds: float) -> void:
 		var pose := previous.interpolate_with(_pour_pose(owner,tilt),smoothstep(0,.25,phase))
 		_jug.global_transform = pose
 		var flow := smoothstep(.48,.53,phase)*(1.0-smoothstep(.74,.79,phase))
-		_water_motion.water_between(pose*JUG_MOUTH,_cup_mouth(owner),flow)
+		_water_motion.water_between(pose*JUG_MOUTH,_cup_mouth(owner),flow,CUP_RIPPLE_RADIUS)
 	else:
 		var end_pose := _pour_pose(I01.CUPS[-1],0)
 		_jug.global_transform = end_pose.interpolate_with(_jug_goal,smoothstep(start+span*I01.CUPS.size(),POUR_DURATION,seconds))
