@@ -36,3 +36,22 @@ Heute gibt es in `visuals/cc0_gestures.gd` nur `idle` und `talk`. Für die Früh
 10. Junge · Einschenken aus dem Krug – `i01_pour` (Focus-Anker `cinematic_pour_focus` existiert).
 11. Junge · Zuhören am Tisch: Gewichtswechsel, Blick zum Sprecher – alle `i01_react_boy`.
 12. Familie · Übergänge Sitzen ↔ Stehen am Tisch (alle drei) – VID-B Anfang/Ende.
+
+### Wer wertet `cuts` aus (Review der Leitung)
+- Consumer: `prototype/scripts/main.gd` → `_beat_cut(beat, fraction)` (liest `beat.cuts`, wählt Shot und `actor_id` nach Anteil der Zeile); aufgerufen in `_opening_present()` (Beat-Start) und `_opening_process()` (laufend). Kein neuer Player.
+- „Weniger Bewegung": dieselbe Funktion gibt bei `ui.opening_preferences().reduce_motion` den Beat-Shot unverändert zurück (eine Einstellung pro Zeile).
+- Test beider Fälle: `prototype/tests/i01_flow_test.gd` (`_test_vid_a_normal`, drei neue Prüfungen für Schnitt an/aus).
+
+## Schritt 3 · I-00-Prolog: Kamerafahrt, Regen- und Banner-Timing
+- `scripts/story/opening_story.gd`: Caesar-Zeile → Schnitt auf Labienus bei 0,70 (Reaktion); Labienus-Zeile → Schnitt auf Caesar bei 0,74; Abmarsch-Zeile beginnt bei Caesar und läuft ab 0,42 über die abrückenden Reihen (`legions_depart`). Detail- und Regentotale bleiben ungeschnittene Fahrten (SHOT 01/03).
+- `scripts/cinematic/opening_director.gd` `_change_speaker()`: Bei einem Gegenschnitt bleibt die Figur, die die Zeile spricht, der Sprecher (kein Lippensynchron am Zuhörer).
+- `scripts/cinematic/i00_stage.gd`: Banner liefen schon an der Filmuhr (`sample_presentation` → `sample_wind`). Neu: Regen mit Vorlauf (`preprocess` 1,35 s, die erste Einstellung beginnt in fallendem Regen) und Neustart, wenn die Filmuhr zurückspringt (Überspringen/Wiederherstellen).
+- Test: `prototype/tests/opening_story_test.gd` (Schnittstruktur I-00).
+
+## Schritt 4 · I-03 Marcus-Treffen
+- `scripts/story/i03_film.gd`: Gegenschüsse in der Erinnerungszeile (`i03_a_hook`), in Cassias Ergebnis (`i03_b_reply`) und in Marcus' Abschied (`i03_c_reply`); `i03_a_react` öffnet am Ende auf die Gasse (SHOT 05 Übergang).
+- `scripts/story/i01_three_cups.gd` ist reine Domänenlogik ohne Kamera, daher unverändert. Das Marcus-Treffen am Brunnen in I-01 nutzt den Shot `well` im Director, ebenfalls unverändert.
+
+## Schritt 5 · Stimmen
+- `docs/45_grok/VOICE_GAP_LIST_20261201.md`, erzeugt mit `tools/story/voice_gap_report.py` (Abgleich wie `voice_lines.gd`): 92 NPC-Texte in den Missionsdaten, 28 mit Aufnahme, **64 ohne**. Von den 45 Aufnahmen sind 36 gebunden, 2 haben einen nachträglich geänderten Text (`stale_text`: `I-01.mother_morning`, `I-01.fill_water.result`), 7 haben keine Stelle in den Missionsdaten (Texte vermutlich in `village_childhood.gd`/`main.gd`).
+- Die Zahl weicht von „27/34“ in der Bestandsaufnahme ab, weil hier alle Slice-Zeilen I-01 bis I-14 mitgezählt sind.
