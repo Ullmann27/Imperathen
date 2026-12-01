@@ -32,6 +32,8 @@ DIAGNOSTIC_DIRECTORIES = (
     "kick-rebake", "engine-checks", "mobile", "visual", "signing-recovery",
 )
 DIAGNOSTIC_SUFFIXES = {".json", ".txt", ".log", ".tsv", ".png", ".webp", ".sha256"}
+EVOLUTION_CAPTURE = "artifacts/test-snapshot/evolution-capture"
+CAPTURE_MEDIA_SUFFIXES = {".mp4", ".jpg"}
 
 
 def execution_environment(incoming: dict[str, str], *, release_signing: bool = False) -> dict[str, str]:
@@ -116,9 +118,56 @@ def run_control(command: list[str], root: Path, environment: dict, log: Path, ti
     CI.require(result.returncode == 0, "Required command failed; see " + log.name)
 
 
+def capture_transfer_contract(root: Path) -> tuple[dict, dict]:
+    """Admit media only from the complete existing native capture validator."""
+    directory = root / EVOLUTION_CAPTURE
+    manifest = directory / "capture-manifest.json"
+    if not directory.exists() and not directory.is_symlink():
+        return {"status": "not_available"}, {}
+    cursor = root
+    for part in Path(EVOLUTION_CAPTURE).parts:
+        cursor /= part
+        CI.require(not cursor.is_symlink(), "Capture directory symlink is forbidden")
+    if not manifest.exists() and not manifest.is_symlink():
+        return {"status": "incomplete"}, {}
+    manifest = CI.LEGACY.regular(root, manifest.relative_to(root).as_posix())
+    receipt = CI.LEGACY.read_json(manifest.read_bytes())
+    if receipt.get("capture_completed") is not True:
+        return {"status": "incomplete"}, {}
+    helper = CI._module("canonical_evolution_capture", root / "tools/cinematic/capture_evolution_snapshot.py")
+    proof = helper.validate_capture(root, directory)
+    bound = proof["artifact_sha256"]
+    CI.require(proof.get("status") == "captured_unreviewed" and proof.get("visual_quality_approved") is False
+               and isinstance(bound, dict) and bound, "Capture transfer has no complete unreviewed evidence")
+    for relative, metadata in bound.items():
+        CI.require(isinstance(relative, str) and Path(relative).as_posix() == relative,
+                   "Capture path is not canonical")
+        path = CI.LEGACY.regular(directory, relative)
+        cursor = directory
+        for part in Path(relative).parts:
+            cursor /= part
+            CI.require(not cursor.is_symlink(), "Capture file traverses a symlink")
+        CI.require(path.suffix.lower() in DIAGNOSTIC_SUFFIXES | CAPTURE_MEDIA_SUFFIXES,
+                   "Capture manifest contains an unsupported file type")
+        CI.require(isinstance(metadata, dict) and type(metadata.get("bytes")) is int
+                   and metadata["bytes"] >= 0 and isinstance(metadata.get("sha256"), str)
+                   and CI.SHA256.fullmatch(metadata["sha256"]), "Invalid capture file byte identity")
+    expected = {**bound, "capture-manifest.json": {
+        "sha256": proof["manifest_sha256"], "bytes": manifest.stat().st_size}}
+    return {"status": "validated_for_copy", "manifest_sha256": proof["manifest_sha256"],
+            "visual_quality_approved": False}, expected
+
+
 def collect_diagnostics(root: Path, output: Path) -> dict:
     """Retain diagnostics and the narrowly verified encrypted QA recovery bundle."""
     collected, omitted = [], []
+    try:
+        capture, capture_files = capture_transfer_contract(root)
+    except Exception as error:
+        # A failed/incomplete capture must not hide the rest of the failed job's
+        # logs. Its media stay excluded, and a successful candidate is blocked.
+        capture, capture_files = {"status": "rejected", "error": f"{type(error).__name__}: {error}"}, {}
+    capture_directory = root / EVOLUTION_CAPTURE
     recovery = None
     encrypted_backup = None
     if (root / "artifacts/signing-recovery").exists():
@@ -132,6 +181,12 @@ def collect_diagnostics(root: Path, output: Path) -> dict:
             CI.require(parent.is_dir() and not parent.is_symlink(), "Diagnostic directory is not regular")
             candidates.extend(sorted(parent.rglob("*")))
     for source in candidates:
+        in_capture = source.is_relative_to(capture_directory)
+        if in_capture and source.is_symlink():
+            capture = {"status": "rejected", "error": "Capture symlink is forbidden"}
+            capture_files = {}
+            omitted.append({"path": source.relative_to(root).as_posix(), "reason": "unsafe capture symlink"})
+            continue
         if source.is_dir():
             CI.require(not source.is_symlink(), "Diagnostic directory symlink is forbidden")
             continue
@@ -140,7 +195,9 @@ def collect_diagnostics(root: Path, output: Path) -> dict:
         relative = source.relative_to(root).as_posix()
         CI.require(source.is_file() and not source.is_symlink() and source.resolve().is_relative_to(root.resolve()),
                    "Diagnostic path escapes the actual product evidence")
-        if source.suffix.lower() not in DIAGNOSTIC_SUFFIXES and source != encrypted_backup:
+        capture_relative = source.relative_to(capture_directory).as_posix() if in_capture else None
+        identity = capture_files.get(capture_relative)
+        if source.suffix.lower() not in DIAGNOSTIC_SUFFIXES and source != encrypted_backup and identity is None:
             omitted.append({"path": relative, "reason": "not a diagnostic file type",
                             "bytes": source.stat().st_size})
             continue
@@ -150,10 +207,19 @@ def collect_diagnostics(root: Path, output: Path) -> dict:
         shutil.copyfile(source, target)
         digest = CI.sha256(source)
         CI.require(CI.sha256(target) == digest, "Diagnostic copy differs")
+        if identity is not None:
+            CI.require(digest == identity["sha256"] and source.stat().st_size == identity["bytes"]
+                       and target.stat().st_size == identity["bytes"], "Capture copy differs from its final manifest")
         collected.append({"path": relative, "bytes": source.stat().st_size, "sha256": digest})
+    if capture.get("status") == "validated_for_copy":
+        transferred = {row["path"][len(EVOLUTION_CAPTURE) + 1:]: {"sha256": row["sha256"], "bytes": row["bytes"]}
+                       for row in collected if row["path"].startswith(EVOLUTION_CAPTURE + "/")}
+        CI.require(transferred == capture_files, "Capture transfer is incomplete or contains unbound files")
+        capture.update(status="copied_and_verified", files=len(transferred),
+                       bytes=sum(row["bytes"] for row in transferred.values()))
     value = {"files": collected, "omitted_files": omitted,
-             "scope": "diagnostics and verified encrypted QA recovery only; no plaintext keys or raw APKs",
-             "encrypted_qa_recovery": recovery}
+             "scope": "diagnostics, manifest-bound unreviewed captures and verified encrypted QA recovery; no plaintext keys or raw APKs",
+             "encrypted_qa_recovery": recovery, "evolution_capture": capture}
     CI.LEGACY.write_json(output / "diagnostic-files.json", value)
     return value
 
@@ -387,10 +453,13 @@ def execute(mode: str, incoming: dict[str, str]) -> int:
                        "Fresh installation is incomplete or mislabeled")
             code = CI.run_job(root, recipe_name, kind, receipt, output / "execution",
                               workflow_environment, toolchain)
-            collect_diagnostics(root, output)
+            diagnostic_record = collect_diagnostics(root, output)
             diagnostics = True
             CI.require(code == 0, "Required " + recipe_name + "/" + kind
                        + " execution failed; no APK will be retained")
+            if mode == "candidate":
+                CI.require(diagnostic_record.get("evolution_capture", {}).get("status") == "copied_and_verified",
+                           "Complete manifest-bound Evolution media were not retained; no candidate publication")
             result = CI.LEGACY.read_json((output / "execution/result.json").read_bytes())
             CI.require(remote_head(environment) == resolved["resolved_commit"],
                        "Canonical branch moved during execution; preserve evidence and rebuild the new source")

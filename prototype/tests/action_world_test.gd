@@ -9,6 +9,9 @@ var game
 var checks := 0
 var failures: Array[String] = []
 var metrics := {}
+var attack_phases: Array[Dictionary] = []
+var _physics_ticks := 0
+var _attack_commands := 0
 
 
 func _initialize() -> void:
@@ -22,6 +25,7 @@ func _initialize() -> void:
 func _run() -> void:
 	game = Entry.instantiate()
 	root.add_child(game)
+	game.world.action_requested.connect(_observe_attack_command)
 	await process_frame
 	game.set_process(false)
 	game.set_physics_process(false)
@@ -90,7 +94,7 @@ func _run() -> void:
 	var resident_distance := Vector2(game.world._player.position.x - resident_at.x, game.world._player.position.z - resident_at.z).length()
 	_check(resident_distance > 0.53, "Walking toward the resident cannot merge the two bodies")
 
-	# All ten techniques are earned by actual contacts with the real practice
+	# All twelve techniques are earned by actual contacts with the real practice
 	# post. 0.5 m centre distance (6 cm between the 0.28 m player capsule and
 	# the 0.16 m post): inside every displayed unarmed reach, including the
 	# short hook (0.44 m), headbutt (0.44 m) and uppercut (0.38 m).
@@ -99,26 +103,32 @@ func _run() -> void:
 	var practice_count := int(game.model.data.village.unarmed.practice_hits)
 	var contact_frame := _contact_frame("jab_left", Vector2(0, -6.5), Combat.PRACTICE_POINT)
 	_check(contact_frame > 0, "The displayed jab reaches the post from 0.5 m (clip frame %d)" % contact_frame)
-	game.ui.action_requested.emit("attack", {"technique":"jab_left"})
+	await _start_attack("jab_left")
 	_check(game.model.data.village.unarmed.practice_hits == practice_count, "The real attack button grants no immediate contact")
-	await _frames(contact_frame - 1)
+	await _frames(maxi(0, contact_frame - 1))
 	_check(game.model.data.village.unarmed.practice_hits == practice_count, "No credit before the frame the displayed fist reaches the post")
-	await _frames(41 - (contact_frame - 1))
+	await _frames(1)
 	_check(game.model.data.village.unarmed.practice_hits == practice_count + 1, "One later contact with the actual post grants one practice hit")
+	_record_attack_phase("measured_first_contact", "jab_left")
+	await _finish_attack("jab_left")
 	for index in 13:
-		game.ui.action_requested.emit("attack", {"technique":"jab_left" if index % 2 == 0 else "jab_right"})
-		await _frames(46)
+		var technique := "jab_left" if index % 2 == 0 else "jab_right"
+		var previous_hits := int(game.model.data.village.unarmed.practice_hits)
+		await _start_attack(technique)
+		await _finish_attack(technique)
+		_check(int(game.model.data.village.unarmed.practice_hits) == previous_hits + 1, "Each admitted catalogue-learning attack earns exactly one contact: %d" % index)
 	_check(int(game.model.data.village.unarmed.practice_hits) == practice_count + 14, "Controlled repeated contacts earn the full technique catalogue")
 	for id: String in Combat.TECHNIQUES:
 		await _frames(100)
 		var before := int(game.model.data.village.unarmed.practice_hits)
-		game.ui.action_requested.emit("attack", {"technique":id})
 		if Combat.is_armed(id):
+			game.ui.action_requested.emit("attack", {"technique":id})
 			_check(not Combat.available(game.model.data,id) and not Combat.busy(game.model.data), "Child touch command cannot start a locked weapon or substitute a fist: " + id)
 			_check(int(game.model.data.village.unarmed.practice_hits)==before, "Rejected weapon command leaves practice unchanged: " + id)
 			continue
+		await _start_attack(id)
 		_check(game.model.data.village.unarmed.technique == id, "UI selects and starts the requested technique: " + id)
-		await _frames(ceili(float(Combat.TECHNIQUES[id].duration) * 60.0) + 2)
+		await _finish_attack(id)
 		_check(int(game.model.data.village.unarmed.practice_hits) == before + 1, "Exactly one world contact for " + id)
 	_check(game.model.data.player.age == 12 and game.model.data.progress.training_hits == 0, "Childhood practice neither ages the child nor awards adult certification")
 
@@ -129,24 +139,39 @@ func _run() -> void:
 	var blocker := Art.box_collider(game.world, Vector3(1.8, 1.8, 0.12), Vector3(0, 0.9, -6.65))
 	await _frames(2)
 	var before_wall := int(game.model.data.village.unarmed.practice_hits)
-	game.ui.action_requested.emit("attack", {"technique":"front_kick"})
-	await _frames(70)
+	await _start_attack("front_kick")
+	await _finish_attack("front_kick")
 	_check(game.model.data.village.unarmed.practice_hits == before_wall, "The real post grants no credit through an intervening wall")
 	blocker.queue_free()
 	await _frames(2)
-	game.ui.action_requested.emit("attack", {"technique":"front_kick"})
-	await _frames(70)
+	await _start_attack("front_kick")
+	await _finish_attack("front_kick")
 	_check(game.model.data.village.unarmed.practice_hits == before_wall + 1, "Without the wall the same kick from 0.7 m reaches the post")
 
-	# Pause/background interrupts both the body input and the accepted pending hit.
+	# Pause first cancels the real visual preparation before any domain command.
 	await _frames(60)
+	var preparation_stamina := float(game.model.data.village.unarmed.stamina)
+	var preparation_hits := int(game.model.data.village.unarmed.practice_hits)
+	var preparation_commands := _attack_commands
 	game.ui.action_requested.emit("attack", {"technique":"jab_left"})
+	_check(game.world._pending_attack == "jab_left" and not Combat.busy(game.model.data), "Actual UI input enters preparation before background cancellation")
+	game.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	await _frames(90)
+	_check(game.world._pending_attack.is_empty() and game.world._figure._combat_preparing.is_empty() and _attack_commands == preparation_commands, "Background discards preparation without emitting an attack command")
+	_check(float(game.model.data.village.unarmed.stamina) == preparation_stamina and int(game.model.data.village.unarmed.practice_hits) == preparation_hits, "Backgrounded preparation spends no stamina and awards no contact")
+	_record_attack_phase("paused_preparation", "jab_left")
+	game._resume()
+	await _frames(2)
+	# The original admitted-hit contract is retained separately from preparation.
+	await _start_attack("jab_left")
 	game.ui.action_requested.emit("move_axis", {"x":1.0, "y":0.0})
 	game.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 	var paused_count := int(game.model.data.village.unarmed.practice_hits)
 	await _frames(90)
 	_check(game.screen == "paused" and not Combat.busy(game.model.data) and game.world._touch_move == Vector2.ZERO, "Application background cancels accepted attack, movement and gesture state")
 	_check(game.model.data.village.unarmed.practice_hits == paused_count, "A paused pending attack cannot turn into a hit")
+	_check(game.world._pending_attack.is_empty() and game.world._figure._combat_preparing.is_empty(), "Background also leaves no second queued entry behind the interrupted accepted attack")
+	_record_attack_phase("paused_admitted_attack", "jab_left")
 	var saved: Dictionary = game._save(false)
 	_check(saved.ok, "The completed combined section writes a validated real campaign")
 	game.queue_free()
@@ -166,6 +191,8 @@ func _run() -> void:
 	metrics.engine = Engine.get_version_info().string
 	metrics.android_device_test = false
 	metrics.physics_step_hz = 60
+	metrics.attack_phases = attack_phases
+	metrics.attack_commands = _attack_commands
 	metrics.test_scenario = "Actual main scene; controlled placements isolate terrain, atrium, residents and practice. No claim of a continuous manual walk between fixtures."
 	var report_path := OS.get_environment("IMPERATHEN_ACTION_REPORT")
 	if not report_path.is_empty():
@@ -197,17 +224,92 @@ func _place(at: Vector3) -> void:
 ## First live clip frame at which the displayed technique touches the
 ## training post from `player` (facing -Z), from the measured track.
 func _contact_frame(technique: String, player: Vector2, post: Vector2) -> int:
-	var timing := Combat.measured(technique)
+	var timing := Combat.measured(technique, game.model.data)
+	var kit := Combat.strike_kit(technique, game.model.data)
+	var scale := Combat.strike_scale(game.model.data, technique)
 	for frame in range(maxi(1, int(timing.start)), int(timing.end) + 1):
-		var hit := Tracks.sweep_body(Combat.strike_kit(technique), technique, 1.0, Vector3(player.x, 0, player.y), 0.0, frame, Vector3(post.x, 0, post.y), Combat.PRACTICE_RADIUS, Combat.PRACTICE_HEIGHT)
+		var hit := Tracks.sweep_body(kit, technique, scale, Vector3(player.x, 0, player.y), 0.0, frame, Vector3(post.x, 0, post.y), Combat.PRACTICE_RADIUS, Combat.PRACTICE_HEIGHT)
 		if not hit.is_empty():
 			return frame
 	return -1
 
 
+func _observe_attack_command(action: String, payload: Dictionary) -> void:
+	if action == "village_unarmed_attack":
+		_attack_commands += 1
+		_record_attack_phase("domain_command", str(payload.get("technique", "")))
+
+
+func _record_attack_phase(phase: String, requested: String) -> void:
+	var combat: Dictionary = game.model.data.village.unarmed
+	var row := {"phase":phase, "requested":requested, "physics_tick":_physics_ticks,
+		"pending":game.world._pending_attack, "preparing":game.world._figure._combat_preparing,
+		"technique":str(combat.technique), "elapsed":float(combat.elapsed), "stamina":float(combat.stamina),
+		"practice_hits":int(combat.practice_hits), "resolved_hits":int(combat.resolved_hits),
+		"commands":_attack_commands, "contact_kit":Combat.strike_kit(requested, game.model.data),
+		"contact_scale":Combat.strike_scale(game.model.data, requested)}
+	attack_phases.append(row)
+	print("ACTION_WORLD_PHASE " + JSON.stringify(row))
+
+
+func _start_attack(technique: String) -> bool:
+	# A placement can still be settling onto the actual floor. This bounded
+	# wait runs the existing Main/World clocks; it never edits combat state.
+	for tick in 30:
+		if game.world._player.is_on_floor() and Vector2(game.world._player.velocity.x, game.world._player.velocity.z).length() <= 0.01:
+			break
+		await _frames(1)
+	var ready: bool = game.world._player.is_on_floor() and Vector2(game.world._player.velocity.x, game.world._player.velocity.z).length() <= 0.01 and not Combat.busy(game.model.data) and game.world._pending_attack.is_empty()
+	_check(ready, "Attack starts from the actual grounded idle boundary: " + technique)
+	_check(Combat.available(game.model.data, technique), "Requested technique is earned before input: " + technique)
+	if not ready or not Combat.available(game.model.data, technique):
+		return false
+	var before: Dictionary = game.model.data.village.unarmed.duplicate(true)
+	var commands_before := _attack_commands
+	var prior_stamina := float(before.stamina)
+	game.ui.action_requested.emit("attack", {"technique":technique})
+	_record_attack_phase("ui_preparation", technique)
+	_check(game.world._pending_attack == technique and game.world._figure._combat_preparing == technique and not Combat.busy(game.model.data), "UI prepares the requested original pose before domain admission: " + technique)
+	var entry_ticks := 0
+	var entry_budget := ceili(float(game.world._figure.COMBAT_ENTRY_SECONDS) * 60.0) + 2
+	while str(game.model.data.village.unarmed.technique) != technique and entry_ticks < entry_budget:
+		var waiting: Dictionary = game.model.data.village.unarmed
+		_check(_attack_commands == commands_before and float(waiting.elapsed) == 0.0 and str(waiting.technique).is_empty()
+			and float(waiting.stamina) + 0.000001 >= prior_stamina and int(waiting.practice_hits) == int(before.practice_hits)
+			and int(waiting.resolved_hits) == int(before.resolved_hits), "Preparation has no command, action clock, stamina charge or contact: " + technique)
+		prior_stamina = float(waiting.stamina)
+		if game.world._pending_attack != technique:
+			break
+		await _frames(1)
+		entry_ticks += 1
+	var active: Dictionary = game.model.data.village.unarmed
+	var admitted: bool = str(active.technique) == technique and float(active.elapsed) == 0.0 and _attack_commands == commands_before + 1
+	_check(admitted and entry_ticks >= ceili(float(game.world._figure.COMBAT_ENTRY_SECONDS) * 60.0) - 1
+		and game.world._pending_attack.is_empty() and game.world._figure._combat_preparing.is_empty(), "Exactly one command follows the full bounded entry and starts at domain time zero: " + technique)
+	_check(int(active.practice_hits) == int(before.practice_hits) and int(active.resolved_hits) == int(before.resolved_hits), "Admission itself never awards an early contact: " + technique)
+	_record_attack_phase("admitted" if admitted else "admission_failed", technique)
+	attack_phases.back()["entry_ticks"] = entry_ticks
+	return admitted
+
+
+func _finish_attack(technique: String) -> void:
+	var commands_before := _attack_commands
+	_check(str(game.model.data.village.unarmed.technique) == technique, "Recovery observes the admitted technique: " + technique)
+	var ticks := 0
+	var limit := ceili(float(Combat.TECHNIQUES[technique].duration) * 60.0) + 2
+	while (Combat.busy(game.model.data) or not game.world._pending_attack.is_empty()) and ticks < limit:
+		await _frames(1)
+		ticks += 1
+	_check(not Combat.busy(game.model.data) and game.world._pending_attack.is_empty() and game.world._figure._combat_preparing.is_empty(), "The authoritative action reaches idle within its unchanged duration: " + technique)
+	_check(_attack_commands == commands_before, "One admitted input cannot replay during recovery: " + technique)
+	_record_attack_phase("idle", technique)
+	attack_phases.back()["recovery_ticks"] = ticks
+
+
 func _frames(number: int) -> void:
 	for frame in number:
 		await physics_frame
+		_physics_ticks += 1
 		game._physics_process(1.0 / 60.0)
 		game.world._physics_process(1.0 / 60.0)
 		game._process(1.0 / 60.0)
