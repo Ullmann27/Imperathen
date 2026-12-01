@@ -171,7 +171,7 @@ class Server:
 
     def listing(self, rows, query, url):
         page = int(query.get("page", ["1"])[0])
-        size = self.page_size
+        size = min(self.page_size, int(query.get("per_page", ["20"])[0]))
         start = (page - 1) * size
         part = rows[start:start+size]
         headers = {"X-Next-Page": str(page+1) if start+size < len(rows) else ""}
@@ -239,6 +239,10 @@ class Server:
                         or row["file_name"] not in {package.inputs.apk.name, self.drop_receipt_after_delete}]
                 return self.listing(deepcopy(rows), query, url)
             if len(parts) == 2 and parts[1] == "pipelines":
+                # This endpoint has a stricter provider limit than package/file
+                # listings. The former permissive fixture hid real HTTP 400s.
+                if int(query.get("per_page", ["20"])[0]) > 20:
+                    self.error(url, 400)
                 return self.listing(deepcopy(package.pipelines), query, url)
             if len(parts) == 1 and method == "GET":
                 return Reply(g.local.encoded(package.metadata), url)
@@ -420,6 +424,24 @@ class RegistryTests(unittest.TestCase):
         self.assertTrue(any("page=2" in url for _, url, _ in self.server.calls))
         self.assertFalse(any("/packages/900" in url for _, url, _ in self.server.calls))
         self.assertEqual([101], self.server.retired())
+
+    def test_package_pipeline_limit_preserves_the_second_page_ci_binding(self):
+        # The correct controller is older than the first 20 pipeline entries;
+        # a legal page size must not truncate independent provenance checking.
+        expected = deepcopy(self.current.pipelines[0])
+        self.current.pipelines = [
+            {**expected, "id": 8000 + i, "sha": "0" * 40} for i in range(20)
+        ] + [expected]
+        result = self.invoke(apply=False)
+        self.assertEqual("planned", result["status"], result)
+        self.assertEqual(6, result["verified_versions"])
+        calls = [urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+                 for method, url, _ in self.server.calls
+                 if method == "GET" and f"/packages/{self.current.identifier}/pipelines?" in url]
+        self.assertGreaterEqual(len(calls), 2)
+        self.assertTrue(all(call["per_page"] == ["20"] for call in calls))
+        self.assertEqual({"1", "2"}, {call["page"][0] for call in calls})
+        self.assertFalse(any(method == "DELETE" for method, _, _ in self.server.calls))
 
     def test_failed_upload_receipt_cannot_trigger_any_rotation(self):
         receipt = self.current.receipt()

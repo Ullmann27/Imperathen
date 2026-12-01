@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from contextlib import ExitStack, redirect_stderr, redirect_stdout
 import copy
+import glob
 import importlib.util
 import io
 import json
@@ -213,7 +214,7 @@ class CandidatePublicationTest(unittest.TestCase):
         self.assertFalse(publication["same_commit_dual_platform_acceptance"])
         self.assertFalse((self.output / ".candidate-staging").exists())
 
-    def run_candidate_controller(self, *, retention_result=None):
+    def run_candidate_controller(self, *, retention_result=None, capture_status="copied_and_verified"):
         # Exercise the controller's real candidate branch. Heavy build/network work
         # is mocked; this is an environment handoff regression, not an APK test.
         control = Path(tempfile.mkdtemp(prefix="controller-", dir=self.base))
@@ -237,7 +238,7 @@ class CandidatePublicationTest(unittest.TestCase):
             (root / "tests").mkdir()
             for name in ("cloud_workflow_test.py", "cloud_candidate_status_test.py",
                          "canonical_source_test.py", "gitlab_candidate_package_test.py",
-                         "apk_registry_retention_test.py"):
+                         "apk_registry_retention_test.py", "qa_signing_backup_test.py"):
                 (root / "tests" / name).write_text("# handoff fixture; not executed\n")
             return {"resolved_commit": self.receipt["product_source_commit"],
                     "resolved_tree": self.receipt["product_source_tree"]}
@@ -283,7 +284,8 @@ class CandidatePublicationTest(unittest.TestCase):
             stack.enter_context(patch.object(CS, "run_control", side_effect=command))
             stack.enter_context(patch.object(CS.CI, "toolchain_receipt", return_value=toolchain))
             stack.enter_context(patch.object(CS.CI, "run_job", side_effect=run_job))
-            stack.enter_context(patch.object(CS, "collect_diagnostics", return_value={}))
+            stack.enter_context(patch.object(CS, "collect_diagnostics", return_value={
+                "evolution_capture": {"status": capture_status}}))
             stack.enter_context(patch.object(CS, "remote_head",
                                             return_value=self.receipt["product_source_commit"]))
             stack.enter_context(patch.object(CS, "publish_candidate", return_value={"fixture": "publication"}))
@@ -296,16 +298,22 @@ class CandidatePublicationTest(unittest.TestCase):
         signer = Path(toolchain["toolchain"]["android_sdk_root"]) / "build-tools/35.0.1/apksigner"
         expected = {"JAVA_HOME": toolchain["toolchain"]["java_home"],
                     "PATH": os.defpath, "LANG": "C.UTF-8"}
-        retention.guard.assert_called_once_with(
-            registry_path, signer, output / "registry-retention.json",
-            apply=True, token=token, signer_environment=expected)
+        if capture_status == "copied_and_verified":
+            retention.guard.assert_called_once_with(
+                registry_path, signer, output / "registry-retention.json",
+                apply=True, token=token, signer_environment=expected)
+        else:
+            retention.guard.assert_not_called()
         for environment in [expected, *seen_environments]:
             self.assertNotIn(token, environment.values())
             self.assertNotIn("CI_JOB_TOKEN", environment)
             self.assertNotIn("TOKEN_ALIAS", environment)
         self.assertEqual(incoming["JAVA_HOME"], "/unavailable/system/jdk")
         manifest = json.loads((output / "job.json").read_text())
-        self.assertEqual(manifest["registry_retention"], retention.guard.return_value)
+        if capture_status == "copied_and_verified":
+            self.assertEqual(manifest["registry_retention"], retention.guard.return_value)
+        else:
+            self.assertNotIn("registry_retention", manifest)
         return code, manifest, publisher
 
     def test_candidate_execution_passes_only_pinned_jdk_environment_to_registry_guard(self):
@@ -356,6 +364,165 @@ class CandidatePublicationTest(unittest.TestCase):
         other.mkdir()
         with self.assertRaisesRegex(ValueError, "escapes"):
             CS.collect_diagnostics(self.root, other)
+
+    def test_candidate_cannot_publish_without_complete_retained_capture_media(self):
+        for status in ("not_available", "incomplete", "rejected"):
+            with self.subTest(status=status):
+                code, manifest, publisher = self.run_candidate_controller(capture_status=status)
+                self.assertEqual(code, 1)
+                self.assertFalse(manifest["passed"])
+                self.assertIn("Evolution media were not retained", manifest["error"])
+                publisher.publish.assert_not_called()
+
+
+class CaptureDiagnosticTransferTest(unittest.TestCase):
+    """Real byte-copy/readback checks; native rendering/decoding is mocked here."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.base = Path(temporary.name)
+        self.root = self.base / "source"
+        self.output = self.base / "output"
+        self.output.mkdir()
+        self.capture = self.root / CS.EVOLUTION_CAPTURE
+        self.capture.mkdir(parents=True)
+        self.log = self.root / "artifacts/snapshot-core/failed-build.log"
+        self.log.parent.mkdir(parents=True)
+        self.log.write_text("actual transfer fixture log; no native build was run\n")
+        names = [name + "/capture.mp4" for name in
+                 ("i01", "motion-civil_youth", "motion-original_youth", "motion-marcus", "opening")]
+        names += ["motion-" + name + "/frames/frame-000000.jpg" for name in
+                  ("civil_youth", "original_youth", "marcus")]
+        names += ["i01/water/frame-00000.png", "opening/history-to-childhood-home.png",
+                  "i01/runtime.log", "opening/runtime-review.json"]
+        self.bound = {}
+        for relative in names:
+            path = self.capture / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(("synthetic transfer bytes, not real media: " + relative + "\n").encode())
+            self.bound[relative] = {"sha256": CS.CI.sha256(path), "bytes": path.stat().st_size}
+        self.manifest = self.capture / "capture-manifest.json"
+        self.manifest.write_text(json.dumps({"capture_completed": True, "status": "captured_unreviewed",
+                                              "files": self.bound}) + "\n")
+        self.proof = {"status": "captured_unreviewed", "visual_quality_approved": False,
+                      "artifact_sha256": self.bound, "manifest_sha256": CS.CI.sha256(self.manifest)}
+        self.validator = Mock()
+        self.validator.validate_capture.return_value = self.proof
+        module = patch.object(CS.CI, "_module", return_value=self.validator)
+        module.start()
+        self.addCleanup(module.stop)
+
+    def collected(self, relative):
+        return self.output / "evidence" / CS.EVOLUTION_CAPTURE / relative
+
+    def check_failed_log_survives(self):
+        copied = self.output / "evidence" / self.log.relative_to(self.root)
+        self.assertEqual(copied.read_bytes(), self.log.read_bytes())
+
+    def test_final_manifest_transfers_all_five_videos_frames_and_receipts(self):
+        result = CS.collect_diagnostics(self.root, self.output)
+        self.validator.validate_capture.assert_called_once_with(self.root, self.capture)
+        self.assertEqual(result["evolution_capture"]["status"], "copied_and_verified")
+        self.assertFalse(result["evolution_capture"]["visual_quality_approved"])
+        self.assertEqual(result["evolution_capture"]["manifest_sha256"], self.proof["manifest_sha256"])
+        self.assertEqual(result["evolution_capture"]["files"], len(self.bound) + 1)
+        for relative, expected in self.bound.items():
+            target = self.collected(relative)
+            self.assertEqual(target.read_bytes(), (self.capture / relative).read_bytes())
+            self.assertEqual(CS.CI.sha256(target), expected["sha256"])
+            self.assertEqual(target.stat().st_size, expected["bytes"])
+        self.assertEqual(self.collected("capture-manifest.json").read_bytes(), self.manifest.read_bytes())
+        self.assertEqual(len(list(self.output.rglob("*.mp4"))), 5)
+        self.assertEqual(len(list(self.output.rglob("*.jpg"))), 3)
+        self.check_failed_log_survives()
+
+    def test_media_admission_is_not_a_global_suffix_allowlist(self):
+        foreign = self.root / "artifacts/visual/foreign.mp4"
+        foreign.parent.mkdir()
+        foreign.write_bytes(b"not bound to the capture")
+        unbound = self.capture / "unbound.jpg"
+        unbound.write_bytes(b"a new unbound file after native validation")
+        result = CS.collect_diagnostics(self.root, self.output)
+        self.assertEqual(result["evolution_capture"]["status"], "copied_and_verified")
+        self.assertEqual({row["path"] for row in result["omitted_files"]},
+                         {foreign.relative_to(self.root).as_posix(), unbound.relative_to(self.root).as_posix()})
+        self.assertFalse(self.collected("unbound.jpg").exists())
+        self.assertFalse((self.output / "evidence/artifacts/visual/foreign.mp4").exists())
+
+    def test_missing_manifest_preserves_failure_logs_without_admitting_media(self):
+        self.manifest.unlink()
+        result = CS.collect_diagnostics(self.root, self.output)
+        self.assertEqual(result["evolution_capture"]["status"], "incomplete")
+        self.validator.validate_capture.assert_not_called()
+        self.assertFalse(list(self.output.rglob("*.mp4")))
+        self.assertFalse(list(self.output.rglob("*.jpg")))
+        self.check_failed_log_survives()
+
+    def test_incomplete_capture_preserves_failure_logs_without_admitting_media(self):
+        self.manifest.write_text('{"capture_completed":false,"errors":["native failure"]}\n')
+        result = CS.collect_diagnostics(self.root, self.output)
+        self.assertEqual(result["evolution_capture"]["status"], "incomplete")
+        self.validator.validate_capture.assert_not_called()
+        self.assertFalse(list(self.output.rglob("*.mp4")))
+        self.check_failed_log_survives()
+
+    def test_invalid_native_capture_still_retains_failed_job_logs(self):
+        self.validator.validate_capture.side_effect = ValueError("bad native frames or source identity")
+        result = CS.collect_diagnostics(self.root, self.output)
+        self.assertEqual(result["evolution_capture"]["status"], "rejected")
+        self.assertIn("bad native frames", result["evolution_capture"]["error"])
+        self.assertFalse(list(self.output.rglob("*.mp4")))
+        self.check_failed_log_survives()
+
+    def test_missing_bound_video_rejects_transfer_and_preserves_failed_job_logs(self):
+        (self.capture / "opening/capture.mp4").unlink()
+        result = CS.collect_diagnostics(self.root, self.output)
+        self.assertEqual(result["evolution_capture"]["status"], "rejected")
+        self.assertFalse(list(self.output.rglob("*.mp4")))
+        self.check_failed_log_survives()
+
+    def test_symlink_media_cannot_be_copied(self):
+        source = self.capture / "opening/capture.mp4"
+        outside = self.base / "outside.mp4"
+        source.replace(outside)
+        source.symlink_to(outside)
+        result = CS.collect_diagnostics(self.root, self.output)
+        self.assertEqual(result["evolution_capture"]["status"], "rejected")
+        self.assertFalse(self.collected("opening/capture.mp4").exists())
+        self.check_failed_log_survives()
+
+    def test_manifest_paths_cannot_escape_or_include_private_file_types(self):
+        for relative in ("../outside.mp4", "/absolute.mp4", "opening/../capture.mp4", "./capture.mp4", "private.jks"):
+            with self.subTest(relative=relative):
+                # Each attempted transfer has its own output directory.
+                self.output = self.base / ("output-" + str(len(list(self.base.iterdir()))))
+                self.output.mkdir()
+                if relative == "private.jks":
+                    (self.capture / relative).write_bytes(b"synthetic private fixture")
+                self.proof["artifact_sha256"] = {relative: {"sha256": "a" * 64, "bytes": 1}}
+                result = CS.collect_diagnostics(self.root, self.output)
+                self.assertEqual(result["evolution_capture"]["status"], "rejected")
+                self.assertFalse(list(self.output.rglob("*.mp4")))
+                self.assertFalse(list(self.output.rglob("*.jks")))
+                self.check_failed_log_survives()
+
+    def test_media_tampering_after_validation_cannot_pass_copy_readback(self):
+        (self.capture / "opening/capture.mp4").write_bytes(b"changed after the sealed native receipt")
+        with self.assertRaisesRegex(ValueError, "Capture copy differs"):
+            CS.collect_diagnostics(self.root, self.output)
+
+    def test_corrupted_destination_cannot_pass_copy_readback(self):
+        original = shutil.copyfile
+
+        def corrupt(source, target):
+            result = original(source, target)
+            if Path(source) == self.capture / "opening/capture.mp4":
+                Path(target).write_bytes(b"corrupt destination fixture")
+            return result
+
+        with patch.object(CS.shutil, "copyfile", side_effect=corrupt), self.assertRaisesRegex(ValueError, "Diagnostic copy differs"):
+            CS.collect_diagnostics(self.root, self.output)
 
 
 class PipelineBoundaryTest(unittest.TestCase):
@@ -505,6 +672,31 @@ class ReleaseContractTest(unittest.TestCase):
         for suffix in ("jks", "keystore", "p12", "env"):
             self.assertIn("artifacts/**/*." + suffix, template["artifacts"]["exclude"])
 
+    def test_large_candidates_are_excluded_but_their_receipts_survive(self):
+        # Exercise the actual inherited artifact patterns against both paths.
+        # The recovery controller once uploaded a 1.16-GB APK in this ZIP and
+        # lost all job diagnostics to GitLab's HTTP 413 response.
+        config = yaml.safe_load((ROOT / ".gitlab/ci/canonical-source.yml").read_text())
+        inherited = config[".canonical-source-manual"]["artifacts"]
+        cases = (("candidate", "verified-candidate"),
+                 ("release-build", "verified-release-candidate"))
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for mode, directory in cases:
+                path = root / "artifacts" / ("canonical-source-" + mode) / directory
+                path.mkdir(parents=True)
+                (path / "IMPERATHEN.apk").write_bytes(b"synthetic APK filename fixture")
+                (path / "IMPERATHEN.build.json").write_text("{}\n")
+                (path / "certificate-proof.txt").write_text("synthetic certificate fixture\n")
+            excluded = {str(Path(path).relative_to(root))
+                        for pattern in inherited["exclude"]
+                        for path in glob.glob(str(root / pattern), recursive=True)}
+            for mode, directory in cases:
+                parent = "artifacts/canonical-source-" + mode + "/" + directory
+                self.assertIn(parent + "/IMPERATHEN.apk", excluded)
+                self.assertNotIn(parent + "/IMPERATHEN.build.json", excluded)
+                self.assertNotIn(parent + "/certificate-proof.txt", excluded)
+
 
 class ReleaseEvidenceTest(unittest.TestCase):
     def setUp(self):
@@ -607,7 +799,7 @@ class ReleaseDispatchTest(unittest.TestCase):
             for relative in ("tools/ci/canonical_source.py", ".github/workflows/fold7-city-apk.yml",
                              "tests/cloud_workflow_test.py", "tests/cloud_candidate_status_test.py",
                              "tests/canonical_source_test.py", "tests/gitlab_candidate_package_test.py",
-                             "tests/apk_registry_retention_test.py"):
+                             "tests/apk_registry_retention_test.py", "tests/qa_signing_backup_test.py"):
                 target = root / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / relative, target)

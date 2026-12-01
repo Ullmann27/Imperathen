@@ -291,7 +291,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/check_prototype.py --godot "$GODOT_BIN" --keep-going --jobs 1 --report artifacts/test-snapshot --only \
-            import domain combat_model village_childhood locomotion_regression action_world quarter_street_walk qa_city_routes qa_real_walk youth_mocap marcus_character campaign_bible world_workshop_entry live_npc_voice mission_result_voice dialogue_lipsync vegetation_safe horse_rig party_city main_scene
+            import domain combat_model combat_actions melee_tracks city_training village_childhood locomotion_regression evolution_locomotion youth_authored_support youth_combat_profile youth_combat_entry youth_melee_presenter unmet_companion_ground action_world quarter_street_walk qa_city_routes qa_real_walk youth_mocap marcus_character campaign_bible world_workshop_entry fabrica_r4_runtime authored_workplace_bellows live_npc_voice mission_result_voice dialogue_lipsync i01_water_interaction i01_well_asset_contract i01_flow i01_playthrough i00_stage i00_weather opening_director opening_well_camera camera_collision camera_shoulder_framing companion_dialog_camera vegetation_safe horse_rig party_city main_scene
       - name: Regress repaired CharacterCore systems before test candidate export
         shell: bash
         run: |
@@ -308,6 +308,15 @@ jobs:
           test "$code" -le 1
           test -s artifacts/snapshot-motion/motion-gate.json
           cat artifacts/snapshot-motion/gate.log
+      - name: Capture actual Evolution playthrough and motion before the QA APK
+        shell: bash
+        env:
+          IMPERATHEN_FULL_ASSET_ACCEPTANCE: '1'
+          IMPERATHEN_REQUIRE_ORIGINAL_YOUTH: '1'
+        run: |
+          set -euo pipefail
+          xvfb-run -a -s '-screen 0 1280x720x24' python3 -B tools/cinematic/capture_evolution_snapshot.py \
+            --godot "$GODOT_BIN" --output artifacts/test-snapshot/evolution-capture --timeout 1200
       - name: Record still-open strict release requirements (not acceptance)
         shell: bash
         run: |
@@ -328,6 +337,8 @@ jobs:
             -storepass:env GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD -keypass:env GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD \
             -alias imperathen-qa -keyalg RSA -keysize 3072 -validity 365 \
             -dname 'CN=IMPERATHEN QA Prototype, O=IMPERATHEN, C=AT'
+          python3 -B tools/ci/qa_signing_backup.py --keystore "$RUNNER_TEMP/qa-debug.jks" \
+            --keytool "$JAVA_HOME_17_X64/bin/keytool" --source-commit "$GITHUB_SHA"
           echo "KEYSTORE_PATH=$RUNNER_TEMP/qa-debug.jks" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
       - name: Export and verify actual integrated ARM64 test APK
@@ -371,5 +382,6 @@ jobs:
             artifacts/voice/
             artifacts/marcus/
             artifacts/kick-rebake/
+            artifacts/signing-recovery/
           if-no-files-found: warn
           retention-days: 30

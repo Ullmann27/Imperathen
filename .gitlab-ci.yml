@@ -31,13 +31,14 @@ canonical-source-test-candidate:
   artifacts:
     access: developer
     when: always
-    expire_in: 1 day
+    expire_in: 30 days
     name: imperathen-canonical-$CI_JOB_NAME-$CI_PIPELINE_ID-$CI_JOB_ID
     paths:
     - artifacts/gitlab/
     - artifacts/canonical-source-diagnostic/
     - artifacts/canonical-source-candidate/
     exclude:
+    - artifacts/**/*.apk
     - artifacts/**/*.jks
     - artifacts/**/*.keystore
     - artifacts/**/*.p12
@@ -66,3 +67,4 @@ canonical-source-test-candidate:
     - artifacts/canonical-source-candidate/source.json
     - artifacts/canonical-source-candidate/job.json
     - artifacts/canonical-source-candidate/registry-receipt.json
+    - artifacts/canonical-source-candidate/evidence/artifacts/signing-recovery/
