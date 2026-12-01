@@ -1,0 +1,25 @@
+{
+  "format": "imperathen-canonical-generated-inputs-v1",
+  "staged_implementation": false,
+  "explanation": "Original source inputs materialized through the existing canonical production generators; regenerated assets remain local production inputs, not new implementation commits.",
+  "files": [
+    {
+      "path": "prototype/assets/vegetation/manifest.json",
+      "committed_sha256": "e86b2753330ca6d1386b460fecc5e08906a8552b3c99a33caddbeba3efac164d",
+      "generated_sha256": "ae0ede5152f8ef9f3b48f28657874fb322c57d5216612ed138fbf21cb8551acf",
+      "bytes": 8213
+    },
+    {
+      "path": "prototype/assets/world/city_catalog.json",
+      "committed_sha256": "3082d0c2534e2507830b1f83a189c61281f8b9ad2222e9410be0bf82d880ff96",
+      "generated_sha256": "1e134f806d5b7e2066d1bfb76cfd238cf8077b1ca9093e70c7ae3f65bda84328",
+      "bytes": 27190
+    },
+    {
+      "path": "prototype/assets/world/waystation/valdora_walk_grid.json",
+      "committed_sha256": "a8cf38e0a66cf09297373182b5d501d3958e439f9fb3a76e348f0681e16642d1",
+      "generated_sha256": "1a455739522b59ec6504a42b29375cdb5c4425b27cfb21e63392e59f6fcd3fe3",
+      "bytes": 70241
+    }
+  ]
+}

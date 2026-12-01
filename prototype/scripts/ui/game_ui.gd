@@ -33,6 +33,7 @@ const ImperialIntro = preload("res://scripts/ui/imperial_intro.gd")
 const Fx = preload("res://scripts/ui/imperial_fx.gd")
 const MenuGradeShader = preload("res://shaders/menu_grade.gdshader")
 const HudStyle = preload("res://scripts/ui/roman_hud/hud_style.gd")
+const QualitySummary = preload("res://scripts/ui/roman_hud/quality_summary.gd")
 const HudIcons = preload("res://scripts/ui/roman_hud/hud_icons.gd")
 const MedallionScript = preload("res://scripts/ui/roman_hud/medallion_button.gd")
 const CompassRibbon = preload("res://scripts/ui/roman_hud/compass_ribbon.gd")
@@ -2739,7 +2740,7 @@ func _show_settings(return_screen: String) -> void:
 	scale_slider.max_value = 1.25
 	scale_slider.step = 0.05
 	scale_slider.value = _ui_scale
-	scale_slider.custom_minimum_size.y = 32
+	scale_slider.custom_minimum_size.y = HudStyle.TOUCH_MIN
 	scale_slider.tooltip_text = "Schrift und Bedienelemente vergrößern oder verkleinern."
 	column.add_child(scale_slider)
 	scale_slider.value_changed.connect(func(value: float):
@@ -2785,18 +2786,25 @@ func _show_settings(return_screen: String) -> void:
 	column.add_child(_label("Grafikqualität", 16, CREAM))
 	var quality_select := OptionButton.new()
 	quality_select.name = "QualitySetting"
-	quality_select.add_item("Leicht · Limit 30 FPS")
-	quality_select.add_item("Ausgewogen · Limit 60 FPS")
-	quality_select.add_item("Hoch · bis 4K · Limit 60 FPS" if OS.has_feature("pc") else "Hoch · Limit 60 FPS")
-	quality_select.add_item("Ultra · Limit 30 FPS")
-	quality_select.custom_minimum_size.y = 46
+	quality_select.add_item("Leicht")
+	quality_select.add_item("Ausgewogen")
+	quality_select.add_item("Hoch")
+	quality_select.add_item("Sehr hoch")
+	quality_select.custom_minimum_size.y = HudStyle.TOUCH_MIN
 	var profiles := ["low", "balanced", "high", "very_high"]
 	quality_select.selected = profiles.find(_quality)
 	column.add_child(quality_select)
+	# Figma Tabula & Velum: selected graphics detail is explained by the
+	# imported Godot profile JSON, never by hard-coded promises of FPS.
+	var profile_note := _label(QualitySummary.explain(_quality), 15, CREAM)
+	profile_note.name = "GraphicsProfileDescription"
+	profile_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(profile_note)
 	quality_select.item_selected.connect(func(index: int):
 		set_quality(profiles[index])
+		profile_note.text = QualitySummary.explain(_quality)
 	)
-	var sustained_note := _label("Fold7-Grafikziel: Hoch · 60 FPS, Ultra · 30 FPS.\nBei dauerhaft langen Bildzeiten wird nur die 3D-Auflösung reduziert; Menü und Touch bleiben scharf. Kein gemessener Temperaturwert.", 14, MUTED)
+	var sustained_note := _label("Leistung, Akkubelastung und Temperatur müssen auf dem Gerät geprüft werden. Die 3D-Auflösung kann dynamisch reduziert werden; HUD und Touch bleiben in ihrer Displayauflösung.", 14, MUTED)
 	sustained_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(sustained_note)
 	var diagnostics := CheckButton.new()
@@ -2817,7 +2825,7 @@ func _show_settings(return_screen: String) -> void:
 	volume_slider.max_value = 1
 	volume_slider.step = 0.05
 	volume_slider.value = _volume
-	volume_slider.custom_minimum_size.y = 32
+	volume_slider.custom_minimum_size.y = HudStyle.TOUCH_MIN
 	column.add_child(volume_slider)
 	volume_slider.value_changed.connect(func(value: float):
 		_volume = value
@@ -2834,7 +2842,7 @@ func _show_settings(return_screen: String) -> void:
 	music_slider.max_value = 1
 	music_slider.step = 0.05
 	music_slider.value = _music_volume
-	music_slider.custom_minimum_size.y = 32
+	music_slider.custom_minimum_size.y = HudStyle.TOUCH_MIN
 	music_slider.tooltip_text = "Lautstärke des Menüthemas; ganz links schaltet die Musik stumm."
 	column.add_child(music_slider)
 	music_slider.value_changed.connect(func(value: float):
@@ -2858,7 +2866,7 @@ func _show_settings(return_screen: String) -> void:
 		var replay := _button("Vorspann jetzt ansehen", _replay_intro)
 		replay.name = "ReplayIntro"
 		column.add_child(replay)
-	var note := _label("Das Menüthema ist eine eigene, synthetisch erzeugte Komposition. Vertonte Gespräche sind noch nicht enthalten.\n\nDie Grundfunktionen sind ohne Mikrofon bedienbar.", 13, MUTED)
+	var note := _label("Das Menüthema ist eine eigene, synthetisch erzeugte Komposition. Ein Teil der Gespräche ist bereits vertont; nicht aufgenommene Zeilen bleiben als Text lesbar.\n\nDie Grundfunktionen sind ohne Mikrofon bedienbar.", 13, MUTED)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(note)
 	_spacer(column, 6)

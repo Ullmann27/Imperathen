@@ -1,0 +1,53 @@
+{
+	"android_device_test": false,
+	"checks": 422,
+	"failures": [
+		"The original rig owns the measured animation: elbow_left",
+		"The original rig owns the measured animation: elbow_right",
+		"The original rig owns the measured animation: headbutt",
+		"The original rig owns the measured animation: high_kick",
+		"The original rig owns the measured animation: elbow_left",
+		"The original rig owns the measured animation: elbow_right",
+		"The original rig owns the measured animation: headbutt",
+		"The original rig owns the measured animation: high_kick",
+		"The original rig owns the measured animation: elbow_left",
+		"The original rig owns the measured animation: elbow_right",
+		"The original rig owns the measured animation: headbutt",
+		"The original rig owns the measured animation: high_kick",
+		"The original rig owns the measured animation: elbow_left",
+		"The original rig owns the measured animation: elbow_right",
+		"The original rig owns the measured animation: headbutt",
+		"The original rig owns the measured animation: high_kick",
+		"The original rig owns the measured animation: elbow_left",
+		"The original rig owns the measured animation: elbow_right",
+		"The original rig owns the measured animation: headbutt",
+		"The original rig owns the measured animation: high_kick",
+		"The original rig owns the measured animation: elbow_left",
+		"The original rig owns the measured animation: elbow_right",
+		"The original rig owns the measured animation: headbutt",
+		"The original rig owns the measured animation: high_kick",
+		"The original rig owns the measured animation: elbow_left",
+		"The original rig owns the measured animation: elbow_right",
+		"The original rig owns the measured animation: headbutt",
+		"The original rig owns the measured animation: high_kick",
+		"The original rig owns the measured animation: elbow_left",
+		"The original rig owns the measured animation: elbow_right",
+		"The original rig owns the measured animation: headbutt",
+		"The original rig owns the measured animation: high_kick"
+	],
+	"profiles": [
+		{
+			"lods": 4,
+			"model": "res://assets/characters/hero_meshy_italia_civil_3.glb",
+			"outfit": "civil",
+			"technique_lod_pairs": 48
+		},
+		{
+			"lods": 4,
+			"model": "res://assets/characters/hero_meshy_italia_3.glb",
+			"outfit": "armoured",
+			"technique_lod_pairs": 48
+		}
+	],
+	"visual_quality_approved": false
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "imperathen.articy.continuity-checkpoint/v2",
+  "recorded_date": "2026-12-01",
+  "project": "IMPERATHEN – RISE OF AN EMPIRE",
+  "user_goal": "Minimal owner involvement: import source-grounded four-volume narrative to articy:draft X, then export to existing Godot 4.7.2 game; keep checkpoints across chats.",
+  "license_state": "user_reports_active",
+  "account_login_state": "user_reports_signed_in_to_provider_website",
+  "authenticated_native_client_access": false,
+  "articy_direct_connector_available": false,
+  "product_limitation": "Single-user project authoring and Final Draft FDX import require desktop articy:draft X (Windows/macOS). Browser login does not create access to local application. Official external automation API requires additional Multi-user articy:server license.",
+  "source": {
+    "original_four_docx_sha256_verified": true,
+    "v1_sha256": "cbc843c6d8d77c901ce2e636a05cd199f4766e67a58d854a2255095d519c9497",
+    "v2_sha256": "bc77e7a5a43259354b6c6ee088852029aa460efd049d65e8f22484fd1a3c3d84",
+    "unified_fdx_sha256": "7660c1d35575ec11d73625cea3b10fc18a98c52e25858e3d492c3e3001397c83",
+    "source_documents": 4,
+    "main_missions": 113,
+    "side_quests": 96,
+    "distinct_mission_ids": 209,
+    "source_dialogue_lines": 1130,
+    "zip_v2_members": 17,
+    "zip_v2_bytes": 397538,
+    "all_internal_sha256_checks_pass": true,
+    "combined_fdx_xml_well_formed": true,
+    "fdx_import_into_real_articy_completed": false
+  },
+  "persistent_copies": {
+    "chatgpt_library_path": "/IMPERATHEN/Articy/IMPERATHEN_Articy_Einmalimport_und_Quellensicherung_v2_20261201.zip",
+    "google_drive_path": "/Google Drive/Imperathen Projekt Rome/Articy – Autorensicherung/IMPERATHEN_Articy_Einmalimport_und_Quellensicherung_v2_20261201.zip",
+    "google_drive_readback": {
+      "name": "IMPERATHEN_Articy_Einmalimport_und_Quellensicherung_v2_20261201.zip",
+      "bytes": 397538
+    },
+    "original_v1_also_preserved": true,
+    "access_note": "Drive backup path is recorded without exposing a file link or file ID in the public GitHub repository. The account owner can retrieve it via the connected Drive app."
+  },
+  "code_status": {
+    "github_repo": "Ullmann27/Imperathen",
+    "branch": "fix/evolution-completion-20261201",
+    "pr_number": 235,
+    "existing_importer": "tools/story/stage_articy_generic_export.py",
+    "existing_importer_tests": "tests/articy_generic_export_intake_test.py",
+    "already_passed_ci": "https://gitlab.com/Ullmann27/Imperathen/-/pipelines/3136866113",
+    "script_workflow_doc": "docs/44_integration/ARTICY_DRAFT_X_STORY_PIPELINE_20261201.md"
+  },
+  "current_proof_limits": [
+    "No native ProjectInfo.aph generated",
+    "No live articy flow or conditions created",
+    "No savegame or runtime alterations",
+    "No claim of APK generated"
+  ],
+  "next_action": {
+    "only_blocking_owner_step": "On a Windows/Mac desktop with active articy:draft X, create or open the single-user IMPERATHEN project and use Navigator Flow > Import Final Draft file, choosing only IMPERATHEN_ALLE_4_BAENDE_UND_NEBENQUESTS.fdx from the verified ZIP. Do not separately re-import per-band FDX.",
+    "after_native_import": "Save the native articy project and export via Generic Engine ZIP/JSON to the same Drive folder. Bring that authentic export into the next conversation, then validate and implement only source-verified mapping to Godot's mission_data and existing savegame contracts."
+  },
+  "authority": {
+    "article_fdx": "https://www.articy.com/help/adx/Exports_ImportFinalDraft.html",
+    "article_desktop": "https://www.articy.com/help/adx/SystemRequirements.html",
+    "article_api_limit": "https://www.articy.com/help/adx/Integrations.html"
+  }
+}

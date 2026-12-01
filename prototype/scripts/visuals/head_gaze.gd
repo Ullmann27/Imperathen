@@ -167,7 +167,14 @@ func apply(delta: float, actor_basis: Basis, point: Vector3, action: String, ena
 	delta = minf(delta, 0.10)
 	_time += delta
 	if not _initialized:
-		_head_angles = angles_for(direction_world(), actor_basis)
+		# Freshly bound original rigs can have a rest-facing axis opposite to
+		# the actor's travel direction. Damping that initial +/-180-degree yaw
+		# through the first seconds makes the face visibly sweep sideways.
+		# A new, unfocused presentation begins looking along actor forward;
+		# live conversation targets are still solved normally below.
+		_head_angles = Vector2.ZERO if not point.is_finite() else Vector2(
+			clampf(angles_for(point - anchor_world(), actor_basis).x, -HEAD_YAW, HEAD_YAW),
+			clampf(angles_for(point - anchor_world(), actor_basis).y, -HEAD_PITCH, HEAD_PITCH))
 		_eye_angles = _head_angles
 		_initialized = true
 	var goal := Vector2(deg_to_rad(1.2) * sin(_time * 0.83), deg_to_rad(0.7) * sin(_time * 1.11))

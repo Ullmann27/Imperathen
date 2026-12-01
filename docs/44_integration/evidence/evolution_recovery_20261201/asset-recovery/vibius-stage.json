@@ -1,0 +1,39 @@
+{
+  "status": "STAGED_VERIFIED_QA_CANDIDATE",
+  "asset": "unit_legacy_tunic_villager",
+  "story_id": "vibius",
+  "files": [
+    {
+      "name": "unit_legacy_tunic_villager_0.glb",
+      "sha256": "38def67d17497244ea9b066f137480c106f97c40a55e833861253c5e4dece9b0",
+      "bytes": 9312776,
+      "triangles": 14231,
+      "tested_frames": 761,
+      "tear_events": 0
+    },
+    {
+      "name": "unit_legacy_tunic_villager_1.glb",
+      "sha256": "dd92e8f710dab8a06582586a4a8be96ee9bc0975f305244a3fdb790e88caa487",
+      "bytes": 1130372,
+      "triangles": 9975,
+      "tested_frames": 761,
+      "tear_events": 0
+    },
+    {
+      "name": "unit_legacy_tunic_villager_2.glb",
+      "sha256": "51a40cf1fc1532f257a4f95402da2c8be717e41342aae5d369756560cf2a010c",
+      "bytes": 490216,
+      "triangles": 3438,
+      "tested_frames": 761,
+      "tear_events": 0
+    },
+    {
+      "name": "unit_legacy_tunic_villager_3.glb",
+      "sha256": "18277372f3b3bf56665e1461b57e6b2b422820aac464151a0012a223d62d5c86",
+      "bytes": 270392,
+      "triangles": 1136,
+      "tested_frames": 761,
+      "tear_events": 0
+    }
+  ]
+}

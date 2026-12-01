@@ -133,30 +133,48 @@ func _rank_soldier(at: Vector3, slot: int, row: int, signifer: bool, phase: floa
 
 
 func set_presentation_paused(value: bool) -> void:
-	if _presentation_paused == value:
-		return
 	_presentation_paused = value
+	_sync_rain_clock()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED:
+		_sync_rain_clock()
+
+
+func _sync_rain_clock() -> void:
 	var rain := get_node_or_null("Rain") as GPUParticles3D
 	if rain:
-		rain.speed_scale = 0.0 if value else 1.0
+		rain.speed_scale = 0.0 if _presentation_paused or not is_visible_in_tree() else 1.0
 
 
 func _process(delta: float) -> void:
-	if not _built or not is_visible_in_tree() or _presentation_paused or not is_finite(delta) or delta <= 0.0:
+	if not is_finite(delta) or delta <= 0.0:
 		return
-	# Monotonic time avoids a phase jump every two seconds for distinct tempi.
-	_legion_clock += delta
-	_wind_clock = fposmod(_wind_clock+delta,40.0)
+	sample_presentation(_legion_clock + delta)
+
+
+## The director supplies its film time explicitly. Standalone stages keep
+## the same process clock; camera-owned stages disable that autonomous tick.
+func sample_presentation(seconds: float) -> void:
+	if not _built or not is_visible_in_tree() or _presentation_paused or not is_finite(seconds) or seconds < 0.0:
+		return
+	var rewound := seconds < _legion_clock
+	_legion_clock = seconds
+	_wind_clock = fposmod(seconds,40.0)
 	for standard: Node3D in _standards:
 		standard.call("sample_wind",_wind_clock)
 	for figure: Node3D in _formation:
-		if _legion_clock < float(figure.get_meta("i00_next_pose")):
+		if not rewound and _legion_clock < float(figure.get_meta("i00_next_pose")):
 			continue
 		var row := int(figure.get_meta("i00_row"))
 		figure.set_meta("i00_next_pose",_legion_clock+1.0/RANK_HZ[row])
 		var tempo := float(figure.get_meta("i00_tempo"))
 		var phase := fposmod(_legion_clock*.5*tempo+float(figure.get_meta("i00_phase")),1.0)
 		figure.call("sample_pose","idle",phase)
+	for id: String in _speakers:
+		var figure := _speakers[id] as Node3D
+		figure.call("sample_pose", "idle", fposmod(_legion_clock*.5 + (0.37 if id == "labienus" else 0.0), 1.0))
 
 
 func _build_commanders() -> void:
@@ -177,6 +195,9 @@ func _commander(label: String, at: Vector3, appearance: String, variation: int) 
 	figure.set_cinematic_detail(true)
 	root.add_child(figure)
 	figure.configure_resident("italia", 42, appearance, variation, null)
+	figure.set_process(false)
+	figure.set_physics_process(false)
+	figure.sample_pose("idle", float(variation)*0.37)
 	return figure
 
 
@@ -203,3 +224,4 @@ func _build_rain() -> void:
 	var rain_material := Art.transparent_material(Color(0.68, 0.76, 0.82, 0.38))
 	rain.material_override = rain_material
 	add_child(rain)
+	_sync_rain_clock()

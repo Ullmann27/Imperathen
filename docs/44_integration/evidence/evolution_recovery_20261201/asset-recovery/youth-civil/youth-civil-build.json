@@ -1,0 +1,445 @@
+{
+  "schema": 1,
+  "tool": "tools/characters/build_youth_civil_outfit.py",
+  "decision": "D-032",
+  "outfit": "civil",
+  "rig_joints": 35,
+  "inputs": [
+    {
+      "level": 0,
+      "sha256": "448eef8e689d74723d7533cdd7f4a8d4f4fb42021595f311e3a420cbfa1b4960"
+    },
+    {
+      "level": 1,
+      "sha256": "c157e088e7f121f69ecab5988ee98d6f6bfc95722ae1e1543a14dbf3cf396762"
+    },
+    {
+      "level": 2,
+      "sha256": "7e60f1d3fe5c655174bca5ef566412f91fe175ced962de713076375838a437ac"
+    },
+    {
+      "level": 3,
+      "sha256": "20fb8ab73c6f941a0ab937d1b4fc00dadb9c68593a4925c32f59f71d51dcb34c"
+    }
+  ],
+  "garment": {
+    "hem_y_m": 0.522,
+    "belt_y_m": 0.862,
+    "shoulder_ring_y_m": 1.15,
+    "sleeve_hem_t": 0.58
+  },
+  "lods": [
+    {
+      "cloth_hem_morphs": true,
+      "skirt_hand_weight_max": 0.0,
+      "level": 0,
+      "old_shell_faces": 31881,
+      "deleted_faces": 19531,
+      "kept_faces": 12350,
+      "old_shell_vertices": 33888,
+      "kept_vertices": 13484,
+      "garment_triangles": 15008,
+      "garment_vertices": 7935,
+      "hand_cut_cap_triangles": 14,
+      "hand_cut_cap_triangles_removed": 90,
+      "body_triangles": 27372,
+      "budget_triangles": 32000,
+      "atlas_texture": 2048,
+      "garment_texture": 1024,
+      "budget_texture": 2048,
+      "repainted_texels": 413713,
+      "head_texels": 187838,
+      "limbs": {
+        "forearm_L": {
+          "span_faces": 955,
+          "lod0_gear_faces": 882,
+          "folded_faces_removed": 68,
+          "moved_vertices": 952,
+          "median_skin_radius_m": 0.0391,
+          "tone_top_srgb": [
+            188.0,
+            137.0,
+            112.5
+          ],
+          "tone_bottom_srgb": [
+            190.0,
+            137.0,
+            113.0
+          ]
+        },
+        "shin_L": {
+          "span_faces": 1359,
+          "lod0_gear_faces": 1029,
+          "folded_faces_removed": 174,
+          "moved_vertices": 1493,
+          "median_skin_radius_m": 0.0485,
+          "tone_top_srgb": [
+            186.0,
+            133.0,
+            110.0
+          ],
+          "tone_bottom_srgb": [
+            148.0,
+            117.0,
+            96.0
+          ]
+        },
+        "forearm_R": {
+          "span_faces": 928,
+          "lod0_gear_faces": 854,
+          "folded_faces_removed": 94,
+          "moved_vertices": 1100,
+          "median_skin_radius_m": 0.0291,
+          "tone_top_srgb": [
+            191.0,
+            139.0,
+            115.0
+          ],
+          "tone_bottom_srgb": [
+            185.0,
+            139.0,
+            112.0
+          ]
+        },
+        "shin_R": {
+          "span_faces": 1331,
+          "lod0_gear_faces": 966,
+          "folded_faces_removed": 186,
+          "moved_vertices": 1438,
+          "median_skin_radius_m": 0.0451,
+          "tone_top_srgb": [
+            185.0,
+            133.0,
+            109.0
+          ],
+          "tone_bottom_srgb": [
+            139.0,
+            116.0,
+            89.0
+          ]
+        }
+      },
+      "collar_faces": 273,
+      "small_debris_faces": 203,
+      "hand_fin_faces_removed": 169,
+      "shell_vertices_following_cloth": 180,
+      "sole_vertices_sha256": "8f51f1baf5d88f25ee63f15bd99e061219d42dfce258e5083db5432d82af605d",
+      "sole_vertices_unchanged": true,
+      "sole_faces_kept": true,
+      "head_vertices_unchanged": true,
+      "head_texel_max_abs_diff": 168,
+      "head_texel_mean_abs_diff": 3.2283,
+      "sha256": "3a9edc78ef42fce473ecd49b3610841a3344a6d2cb135abc82080e623bca4eec",
+      "bytes": 6941448
+    },
+    {
+      "cloth_hem_morphs": true,
+      "skirt_hand_weight_max": 0.0,
+      "level": 1,
+      "old_shell_faces": 15912,
+      "deleted_faces": 9621,
+      "kept_faces": 6291,
+      "old_shell_vertices": 20170,
+      "kept_vertices": 8326,
+      "garment_triangles": 7120,
+      "garment_vertices": 3860,
+      "hand_cut_cap_triangles": 12,
+      "hand_cut_cap_triangles_removed": 68,
+      "body_triangles": 13423,
+      "budget_triangles": 16000,
+      "atlas_texture": 1024,
+      "garment_texture": 512,
+      "budget_texture": 1024,
+      "repainted_texels": 78602,
+      "head_texels": 43708,
+      "limbs": {
+        "forearm_L": {
+          "span_faces": 444,
+          "lod0_gear_faces": 882,
+          "folded_faces_removed": 31,
+          "moved_vertices": 547,
+          "median_skin_radius_m": 0.0391,
+          "tone_top_srgb": [
+            188.0,
+            137.0,
+            112.5
+          ],
+          "tone_bottom_srgb": [
+            190.0,
+            137.0,
+            113.0
+          ]
+        },
+        "shin_L": {
+          "span_faces": 675,
+          "lod0_gear_faces": 1029,
+          "folded_faces_removed": 95,
+          "moved_vertices": 895,
+          "median_skin_radius_m": 0.0485,
+          "tone_top_srgb": [
+            186.0,
+            133.0,
+            110.0
+          ],
+          "tone_bottom_srgb": [
+            148.0,
+            117.0,
+            96.0
+          ]
+        },
+        "forearm_R": {
+          "span_faces": 463,
+          "lod0_gear_faces": 854,
+          "folded_faces_removed": 55,
+          "moved_vertices": 687,
+          "median_skin_radius_m": 0.0291,
+          "tone_top_srgb": [
+            191.0,
+            139.0,
+            115.0
+          ],
+          "tone_bottom_srgb": [
+            185.0,
+            139.0,
+            112.0
+          ]
+        },
+        "shin_R": {
+          "span_faces": 656,
+          "lod0_gear_faces": 966,
+          "folded_faces_removed": 102,
+          "moved_vertices": 842,
+          "median_skin_radius_m": 0.0451,
+          "tone_top_srgb": [
+            185.0,
+            133.0,
+            109.0
+          ],
+          "tone_bottom_srgb": [
+            139.0,
+            116.0,
+            89.0
+          ]
+        }
+      },
+      "collar_faces": 123,
+      "small_debris_faces": 164,
+      "hand_fin_faces_removed": 142,
+      "shell_vertices_following_cloth": 100,
+      "sole_vertices_sha256": "2789ab48c8a147b30a4e958acc1f95eceb0130d9bd71317ab8ebd3b3ebf0a586",
+      "sole_vertices_unchanged": true,
+      "sole_faces_kept": true,
+      "head_vertices_unchanged": true,
+      "head_texel_max_abs_diff": 44,
+      "head_texel_mean_abs_diff": 0.6396,
+      "sha256": "3d3b84d3ec0e9ddeb8f576757e0310761e4ef211c2debc1787809dacc0932b00",
+      "bytes": 3267508
+    },
+    {
+      "cloth_hem_morphs": false,
+      "skirt_hand_weight_max": 0.0,
+      "level": 2,
+      "old_shell_faces": 5935,
+      "deleted_faces": 3750,
+      "kept_faces": 2185,
+      "old_shell_vertices": 9446,
+      "kept_vertices": 3665,
+      "garment_triangles": 2172,
+      "garment_vertices": 1252,
+      "hand_cut_cap_triangles": 7,
+      "hand_cut_cap_triangles_removed": 52,
+      "body_triangles": 4364,
+      "budget_triangles": 6000,
+      "atlas_texture": 512,
+      "garment_texture": 256,
+      "budget_texture": 512,
+      "repainted_texels": 16697,
+      "head_texels": 8550,
+      "limbs": {
+        "forearm_L": {
+          "span_faces": 119,
+          "lod0_gear_faces": 882,
+          "folded_faces_removed": 3,
+          "moved_vertices": 185,
+          "median_skin_radius_m": 0.0391,
+          "tone_top_srgb": [
+            188.0,
+            137.0,
+            112.5
+          ],
+          "tone_bottom_srgb": [
+            190.0,
+            137.0,
+            113.0
+          ]
+        },
+        "shin_L": {
+          "span_faces": 237,
+          "lod0_gear_faces": 1029,
+          "folded_faces_removed": 24,
+          "moved_vertices": 372,
+          "median_skin_radius_m": 0.0485,
+          "tone_top_srgb": [
+            186.0,
+            133.0,
+            110.0
+          ],
+          "tone_bottom_srgb": [
+            148.0,
+            117.0,
+            96.0
+          ]
+        },
+        "forearm_R": {
+          "span_faces": 137,
+          "lod0_gear_faces": 854,
+          "folded_faces_removed": 17,
+          "moved_vertices": 255,
+          "median_skin_radius_m": 0.0291,
+          "tone_top_srgb": [
+            191.0,
+            139.0,
+            115.0
+          ],
+          "tone_bottom_srgb": [
+            185.0,
+            139.0,
+            112.0
+          ]
+        },
+        "shin_R": {
+          "span_faces": 220,
+          "lod0_gear_faces": 966,
+          "folded_faces_removed": 23,
+          "moved_vertices": 334,
+          "median_skin_radius_m": 0.0451,
+          "tone_top_srgb": [
+            185.0,
+            133.0,
+            109.0
+          ],
+          "tone_bottom_srgb": [
+            139.0,
+            116.0,
+            89.0
+          ]
+        }
+      },
+      "collar_faces": 49,
+      "small_debris_faces": 83,
+      "hand_fin_faces_removed": 81,
+      "shell_vertices_following_cloth": 51,
+      "sole_vertices_sha256": "eda194916bed27a5ac7152ca10c0c2ecaf772d42597945d9c34591b60f31227a",
+      "sole_vertices_unchanged": true,
+      "sole_faces_kept": true,
+      "head_vertices_unchanged": true,
+      "head_texel_max_abs_diff": 52,
+      "head_texel_mean_abs_diff": 1.2874,
+      "sha256": "e0be59f23c3315fbcfef80291e79f4464a3f0073bb6b38ffeccf22109bbb3471",
+      "bytes": 1394800
+    },
+    {
+      "cloth_hem_morphs": false,
+      "skirt_hand_weight_max": 0.0,
+      "level": 3,
+      "old_shell_faces": 1950,
+      "deleted_faces": 1409,
+      "kept_faces": 541,
+      "old_shell_vertices": 3522,
+      "kept_vertices": 1094,
+      "garment_triangles": 712,
+      "garment_vertices": 455,
+      "hand_cut_cap_triangles": 5,
+      "hand_cut_cap_triangles_removed": 41,
+      "body_triangles": 1258,
+      "budget_triangles": 2000,
+      "atlas_texture": 256,
+      "garment_texture": 128,
+      "budget_texture": 256,
+      "repainted_texels": 2568,
+      "head_texels": 685,
+      "limbs": {
+        "forearm_L": {
+          "span_faces": 19,
+          "lod0_gear_faces": 882,
+          "folded_faces_removed": 0,
+          "moved_vertices": 39,
+          "median_skin_radius_m": 0.0391,
+          "tone_top_srgb": [
+            188.0,
+            137.0,
+            112.5
+          ],
+          "tone_bottom_srgb": [
+            190.0,
+            137.0,
+            113.0
+          ]
+        },
+        "shin_L": {
+          "span_faces": 62,
+          "lod0_gear_faces": 1029,
+          "folded_faces_removed": 11,
+          "moved_vertices": 90,
+          "median_skin_radius_m": 0.0485,
+          "tone_top_srgb": [
+            186.0,
+            133.0,
+            110.0
+          ],
+          "tone_bottom_srgb": [
+            148.0,
+            117.0,
+            96.0
+          ]
+        },
+        "forearm_R": {
+          "span_faces": 40,
+          "lod0_gear_faces": 854,
+          "folded_faces_removed": 19,
+          "moved_vertices": 90,
+          "median_skin_radius_m": 0.0291,
+          "tone_top_srgb": [
+            191.0,
+            139.0,
+            115.0
+          ],
+          "tone_bottom_srgb": [
+            185.0,
+            139.0,
+            112.0
+          ]
+        },
+        "shin_R": {
+          "span_faces": 42,
+          "lod0_gear_faces": 966,
+          "folded_faces_removed": 9,
+          "moved_vertices": 58,
+          "median_skin_radius_m": 0.0451,
+          "tone_top_srgb": [
+            185.0,
+            133.0,
+            109.0
+          ],
+          "tone_bottom_srgb": [
+            139.0,
+            116.0,
+            89.0
+          ]
+        }
+      },
+      "collar_faces": 10,
+      "small_debris_faces": 62,
+      "hand_fin_faces_removed": 53,
+      "shell_vertices_following_cloth": 16,
+      "sole_vertices_sha256": "f093b7928a100e37e2bc0c787e6a2db3498bb5c207b016a8cff7e9533b4c2b64",
+      "sole_vertices_unchanged": true,
+      "sole_faces_kept": true,
+      "head_vertices_unchanged": true,
+      "head_texel_max_abs_diff": 33,
+      "head_texel_mean_abs_diff": 1.256,
+      "sha256": "083754e89946df2906c351f1902af1e5cf06cbd6553afc046554911247fa67cc",
+      "bytes": 715648
+    }
+  ]
+}

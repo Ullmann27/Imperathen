@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+IMPERATHEN_VEGETATION_RENDER_PATH animated_world_space trees=2326 card_chunks=786
+UNMET_COMPANION_RESULT {"android_device_test":false,"capsule_bottom_y":-0.0094444751739502,"checks":8,"failures":[],"ground_y":-0.00999999046325684,"max_physics_step_m":0.0544444434344769,"model":"res://assets/characters/marcus_quality_0.glb","position":"(-3.0, -0.049444, 4.0)","skin_lowest_y":-0.00944445002824068,"visual_quality_approved":false}

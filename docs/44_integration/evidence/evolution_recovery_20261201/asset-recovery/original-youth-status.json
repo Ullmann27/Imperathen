@@ -1,0 +1,55 @@
+{
+  "status": "STAGED_VERIFIED_RUNTIME",
+  "task_id": "b6856033-bc9f-44fe-af12-e9843f161aed",
+  "source_sha256": "778daa5b777a6487668fcf684dd5e2f1db168bada9f060bbe3e544c84937861a",
+  "bones": 35,
+  "clips": [
+    "idle",
+    "march",
+    "run",
+    "talk",
+    "work",
+    "gather",
+    "train",
+    "attack",
+    "block",
+    "hit",
+    "death"
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "path": "prototype/assets/characters/hero_meshy_italia_0.glb",
+      "triangles": 34651,
+      "bytes": 3989200,
+      "sha256": "448eef8e689d74723d7533cdd7f4a8d4f4fb42021595f311e3a420cbfa1b4960",
+      "texture_max": 2048
+    },
+    {
+      "level": 1,
+      "path": "prototype/assets/characters/hero_meshy_italia_1.glb",
+      "triangles": 17325,
+      "bytes": 2019736,
+      "sha256": "c157e088e7f121f69ecab5988ee98d6f6bfc95722ae1e1543a14dbf3cf396762",
+      "texture_max": 1024
+    },
+    {
+      "level": 2,
+      "path": "prototype/assets/characters/hero_meshy_italia_2.glb",
+      "triangles": 6494,
+      "bytes": 1040692,
+      "sha256": "7e60f1d3fe5c655174bca5ef566412f91fe175ced962de713076375838a437ac",
+      "texture_max": 512
+    },
+    {
+      "level": 3,
+      "path": "prototype/assets/characters/hero_meshy_italia_3.glb",
+      "triangles": 2346,
+      "bytes": 604036,
+      "sha256": "20fb8ab73c6f941a0ab937d1b4fc00dadb9c68593a4925c32f59f71d51dcb34c",
+      "texture_max": 256
+    }
+  ],
+  "original_youth_active_in_source": true,
+  "original_private_source_included": false
+}

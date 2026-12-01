@@ -1,0 +1,31 @@
+{
+  "roman_city_test.glb": {
+    "sha256": "bb398da5be8f1ed592d7960e1ab602787a4fc940432ab5f59f1475c60a1d7391",
+    "bytes": 51030972,
+    "nodes": 704,
+    "named_group_counts": {
+      "Market_": 63,
+      "Street_Detail_": 120,
+      "Courtyard_Tree_": 22,
+      "Avenue_Tree_": 50,
+      "Garden_Pine_": 14
+    }
+  },
+  "roman_city_collision.glb": {
+    "sha256": "04aca1579bed3346786b9ef1e57433be21fb06ac1e3c76e41f0090ed5560b45d",
+    "bytes": 4336988,
+    "nodes": 378,
+    "named_group_counts": {
+      "Market_": 0,
+      "Street_Detail_": 0,
+      "Courtyard_Tree_": 0,
+      "Avenue_Tree_": 0,
+      "Garden_Pine_": 0
+    }
+  },
+  "failed_native_run": {
+    "original_path": "/tmp/imperathen-native-20261201/final-42/qa_city_routes.log",
+    "sha256": "e119823dfae1c260954f8b2c29326e0f2deb4e2bd7d0bebb88f2c443a5fdca4e",
+    "claims": "Previously executed by Root; not rerun by this build task"
+  }
+}

@@ -57,6 +57,9 @@ func _run() -> void:
 	world._state = {"player":{"age":12}}
 	world._active = true
 	var props := Props.new()
+	var outcomes: Array[Dictionary] = []
+	props.jug_action_finished.connect(func(action: String, completed: bool) -> void:
+		outcomes.append({"action":action, "completed":completed}))
 	world.i01_props = props
 	world.add_child(props)
 	props._build()
@@ -150,10 +153,11 @@ func _run() -> void:
 		_check(phases.has(phase),"Production timeline includes "+phase)
 	_check(props.full_jug_carried(), "The same full jug returns to carry")
 	_check(not props._water_motion.rope.visible and props._water_motion.hanging.visible, "End restores the imported rope and clears temporary geometry")
+	_check(outcomes == [{"action":"i01_well", "completed":true}], "The complete physical timeline reports exactly one successful action")
 	metrics = {"elapsed_seconds":elapsed,"max_wrist_residual_m":[max_contact.x,max_contact.y],
 		"max_root_step_m":max_root_step,"min_ring_distance_m":min_ring_distance,"max_sole_overlay_m":max_sole_overlay,"phases":phases.keys(),"worst_right":worst_right,"max_segment_change_m":max_segment_change,"max_phase_wrist_step_m":max_phase_wrist_step}
 	_test_lod(props,world)
-	_test_cancel_and_reentry(props,world)
+	_test_cancel_and_reentry(props,world,outcomes)
 	world.free()
 	print("I01_WATER_INTERACTION_"+("PASS" if failures.is_empty() else "FAILED")+" checks=%d failures=%d " % [checks,failures.size()]+JSON.stringify(metrics))
 	quit(0 if failures.is_empty() else 1)
@@ -191,7 +195,8 @@ func _test_lod(props: Node3D, world: Node3D) -> void:
 		_check(props._skeleton == world._figure._motion.skeleton and props.jug_node() == same_jug, "LOD %d rebinds the real rig without replacing the jug" % level)
 		_check(error.x < .012 and error.y < .012, "LOD %d maintains both real pouring contacts: %s" % [level,error])
 
-func _test_cancel_and_reentry(props: Node3D, world: Node3D) -> void:
+func _test_cancel_and_reentry(props: Node3D, world: Node3D, outcomes: Array[Dictionary]) -> void:
+	var before := outcomes.size()
 	props._jug_action = "i01_well"
 	props._jug_clock = 4.0
 	props._well_started = true
@@ -202,8 +207,19 @@ func _test_cancel_and_reentry(props: Node3D, world: Node3D) -> void:
 	_check(not props.water_interaction_active() and not props.jug_animating(), "Scene/load cancellation releases the movement lock")
 	_check(not props._water_motion.rope.visible and props._water_motion.hanging.visible, "Cancellation restores the original assembly")
 	_check(not props._well_started and not props._well_ready, "Cancellation discards the old route and choreography state")
+	_check(outcomes.size() == before + 1 and not outcomes.back().completed, "Scene/load cancellation reports failure, never water success")
 	props._jug_action = "i01_well"
 	props._jug_clock = 0.0
 	props._well_approach_clock = Props.WELL_APPROACH_TIMEOUT-.01
 	props.water_approach_motion(Vector3(-2,.9,0),STEP)
 	_check(not props.jug_animating() and props.get_meta("well_approach_failure")=="blocked_operator_station", "A blocked route releases control with a recorded failure")
+	_check(outcomes.size() == before + 2 and not outcomes.back().completed, "The timed-out physical approach reports cancellation exactly once")
+	# Remove the actual imported assembly at the final sampling boundary.
+	# A failed binding must not fall through to a success notification at t=1.
+	world.regional.water_well.free()
+	world.regional.water_well = null
+	props._jug_action = "i01_well"
+	props._jug_clock = props._jug_duration
+	props._sample_water_action()
+	_check(not props.jug_animating() and not props.get_meta("well_visual_bound",true), "A missing imported well cancels even at the last animation sample")
+	_check(outcomes.size() == before + 3 and not outcomes.back().completed, "Last-frame cancellation cannot also emit successful completion")

@@ -1,0 +1,449 @@
+{
+  "schema": 1,
+  "native_bake": "bake-02.log",
+  "native_log_sha256": "fcb08f9d025ad6b2884213bb864ca606fc6c4b1db219b7731184ccb5bed387aa",
+  "before_sha256": "92ce6eef7462af2084d351c839ee6bd38c05c24e398c51c80caeee3647d2c673",
+  "after_sha256": "cfb46183f5594855b7038be3d193385a6ee07d4c3b02e26c499380638d38bb42",
+  "changed_original_tracks": [
+    {
+      "move": "youth_armoured/elbow_left",
+      "old_window": [
+        11,
+        22,
+        43,
+        57
+      ],
+      "measured_window": [
+        11,
+        22,
+        43,
+        57
+      ],
+      "max_recorded_delta_m": 0.0,
+      "driving_bone_top_speed": 2.7359,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_armoured/elbow_right",
+      "old_window": [
+        12,
+        21,
+        42,
+        57
+      ],
+      "measured_window": [
+        12,
+        21,
+        42,
+        57
+      ],
+      "max_recorded_delta_m": 0.0,
+      "driving_bone_top_speed": 2.7025,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_armoured/front_kick",
+      "old_window": [
+        13,
+        24,
+        29,
+        64
+      ],
+      "measured_window": [
+        13,
+        24,
+        29,
+        64
+      ],
+      "max_recorded_delta_m": 0.7312,
+      "driving_bone_top_speed": 7.1333,
+      "support_slip_m": 0.0002
+    },
+    {
+      "move": "youth_armoured/headbutt",
+      "old_window": [
+        8,
+        18,
+        25,
+        46
+      ],
+      "measured_window": [
+        8,
+        18,
+        25,
+        46
+      ],
+      "max_recorded_delta_m": 0.0,
+      "driving_bone_top_speed": 3.4642,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_armoured/high_kick",
+      "old_window": [
+        8,
+        29,
+        42,
+        79
+      ],
+      "measured_window": [
+        8,
+        29,
+        42,
+        79
+      ],
+      "max_recorded_delta_m": 0.0,
+      "driving_bone_top_speed": 3.5182,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_armoured/hook_left",
+      "old_window": [
+        13,
+        17,
+        21,
+        50
+      ],
+      "measured_window": [
+        15,
+        20,
+        21,
+        50
+      ],
+      "max_recorded_delta_m": 0.47929999999999995,
+      "driving_bone_top_speed": 8.6075,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_armoured/hook_right",
+      "old_window": [
+        17,
+        22,
+        23,
+        50
+      ],
+      "measured_window": [
+        16,
+        20,
+        21,
+        50
+      ],
+      "max_recorded_delta_m": 0.33599999999999997,
+      "driving_bone_top_speed": 6.4937,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_armoured/jab_left",
+      "old_window": [
+        11,
+        16,
+        18,
+        38
+      ],
+      "measured_window": [
+        11,
+        14,
+        17,
+        38
+      ],
+      "max_recorded_delta_m": 0.7285999999999999,
+      "driving_bone_top_speed": 4.2894,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_armoured/jab_right",
+      "old_window": [
+        18,
+        20,
+        24,
+        41
+      ],
+      "measured_window": [
+        13,
+        18,
+        21,
+        41
+      ],
+      "max_recorded_delta_m": 0.6251,
+      "driving_bone_top_speed": 3.7988,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_armoured/side_kick",
+      "old_window": [
+        4,
+        22,
+        24,
+        73
+      ],
+      "measured_window": [
+        6,
+        21,
+        35,
+        73
+      ],
+      "max_recorded_delta_m": 1.0343,
+      "driving_bone_top_speed": 8.2397,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_armoured/uppercut_left",
+      "old_window": [
+        13,
+        19,
+        22,
+        55
+      ],
+      "measured_window": [
+        15,
+        21,
+        22,
+        55
+      ],
+      "max_recorded_delta_m": 0.48120000000000007,
+      "driving_bone_top_speed": 6.9004,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_armoured/uppercut_right",
+      "old_window": [
+        27,
+        32,
+        33,
+        55
+      ],
+      "measured_window": [
+        25,
+        30,
+        32,
+        55
+      ],
+      "max_recorded_delta_m": 0.7061999999999999,
+      "driving_bone_top_speed": 5.9822,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_civil/elbow_left",
+      "old_window": [
+        11,
+        22,
+        42,
+        57
+      ],
+      "measured_window": [
+        11,
+        22,
+        42,
+        57
+      ],
+      "max_recorded_delta_m": 0.0,
+      "driving_bone_top_speed": 2.7359,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_civil/elbow_right",
+      "old_window": [
+        12,
+        21,
+        42,
+        57
+      ],
+      "measured_window": [
+        12,
+        21,
+        42,
+        57
+      ],
+      "max_recorded_delta_m": 0.0,
+      "driving_bone_top_speed": 2.7025,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_civil/front_kick",
+      "old_window": [
+        13,
+        24,
+        29,
+        64
+      ],
+      "measured_window": [
+        13,
+        24,
+        29,
+        64
+      ],
+      "max_recorded_delta_m": 0.7312,
+      "driving_bone_top_speed": 7.1333,
+      "support_slip_m": 0.0002
+    },
+    {
+      "move": "youth_civil/headbutt",
+      "old_window": [
+        8,
+        18,
+        25,
+        46
+      ],
+      "measured_window": [
+        8,
+        18,
+        25,
+        46
+      ],
+      "max_recorded_delta_m": 0.0,
+      "driving_bone_top_speed": 3.4642,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_civil/high_kick",
+      "old_window": [
+        8,
+        29,
+        42,
+        79
+      ],
+      "measured_window": [
+        8,
+        29,
+        42,
+        79
+      ],
+      "max_recorded_delta_m": 0.0,
+      "driving_bone_top_speed": 3.5182,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_civil/hook_left",
+      "old_window": [
+        13,
+        17,
+        21,
+        50
+      ],
+      "measured_window": [
+        15,
+        20,
+        21,
+        50
+      ],
+      "max_recorded_delta_m": 0.47929999999999995,
+      "driving_bone_top_speed": 8.6075,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_civil/hook_right",
+      "old_window": [
+        17,
+        22,
+        23,
+        50
+      ],
+      "measured_window": [
+        16,
+        21,
+        22,
+        50
+      ],
+      "max_recorded_delta_m": 0.29600000000000004,
+      "driving_bone_top_speed": 6.4943,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_civil/jab_left",
+      "old_window": [
+        11,
+        16,
+        18,
+        38
+      ],
+      "measured_window": [
+        11,
+        14,
+        17,
+        38
+      ],
+      "max_recorded_delta_m": 0.7285999999999999,
+      "driving_bone_top_speed": 4.2894,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_civil/jab_right",
+      "old_window": [
+        13,
+        20,
+        23,
+        41
+      ],
+      "measured_window": [
+        13,
+        18,
+        21,
+        41
+      ],
+      "max_recorded_delta_m": 0.584,
+      "driving_bone_top_speed": 3.7988,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_civil/side_kick",
+      "old_window": [
+        4,
+        22,
+        24,
+        73
+      ],
+      "measured_window": [
+        6,
+        21,
+        35,
+        73
+      ],
+      "max_recorded_delta_m": 1.0343,
+      "driving_bone_top_speed": 8.2397,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_civil/uppercut_left",
+      "old_window": [
+        13,
+        19,
+        22,
+        55
+      ],
+      "measured_window": [
+        15,
+        21,
+        22,
+        55
+      ],
+      "max_recorded_delta_m": 0.48120000000000007,
+      "driving_bone_top_speed": 6.9004,
+      "support_slip_m": 0.0
+    },
+    {
+      "move": "youth_civil/uppercut_right",
+      "old_window": [
+        25,
+        32,
+        33,
+        55
+      ],
+      "measured_window": [
+        25,
+        29,
+        32,
+        55
+      ],
+      "max_recorded_delta_m": 0.6641,
+      "driving_bone_top_speed": 5.9822,
+      "support_slip_m": 0.0
+    }
+  ],
+  "other_strikes_preserved": 21,
+  "all_body_kits_and_guards_preserved": true,
+  "motion_thresholds_preserved": {
+    "support_slip_m": 0.015,
+    "driving_bone_m_s": 12.0,
+    "geometry_match_m": 0.002
+  },
+  "native_remeasurement_pending": true
+}

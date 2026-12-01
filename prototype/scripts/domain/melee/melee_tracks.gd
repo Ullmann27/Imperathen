@@ -11,6 +11,10 @@ const PLAYER_UNARMED := "youth_unarmed"
 const PLAYER_ARMED := "legionary"
 
 
+static func is_youth_kit(kit_id: String) -> bool:
+	return kit_id in [PLAYER_UNARMED, "youth_civil", "youth_armoured"]
+
+
 static func key(kit: String, move: String) -> String:
 	return kit + "/" + move
 

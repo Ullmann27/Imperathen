@@ -502,6 +502,7 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
             False if getattr(args, "qa_package", False) else "requires_actual_signer_match_and_device_install")
         build_report.update({"motion_gate_sha256": None if test_snapshot else proof_hash,
                              "test_snapshot_evidence_sha256": proof_hash if test_snapshot else None,
+                             "evolution_capture_manifest_sha256": proof["evolution_capture"]["manifest_sha256"] if test_snapshot else None,
                              "release_approved": False if test_snapshot else "motion_gate_passed_device_qa_pending",
                              "motion_source_fingerprint": proof["source_fingerprint"],
                              "source_commit": proof["source_commit"],

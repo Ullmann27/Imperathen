@@ -1,0 +1,14 @@
+{
+  "schema": "imperathen.framebuffer-capability/v1",
+  "status": "blocked_before_engine_start",
+  "attempts": 1,
+  "display": ":190",
+  "wrapper_exit_code": 1,
+  "wrapper_error": "xvfb-run: error: Xvfb failed to start",
+  "xvfb_log": "/home/agent/imperathen-framebuffer-probe-20261201/xvfb.log",
+  "xvfb_log_sha256": "af9f029c0c230427e2a9ac7874a22d337720f2b500b7d62c784be91b7010f5c5",
+  "godot_started": false,
+  "rendered_image_present": false,
+  "product_gate_passed": false,
+  "retry_or_transport_alternative_attempted": false
+}

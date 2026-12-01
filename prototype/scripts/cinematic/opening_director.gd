@@ -8,6 +8,7 @@ signal shot_finished(shot_id: String)
 const SafeVegetation := preload("res://scripts/vegetation/vegetation_safe.gd")
 const HistoricalStage = preload("res://scripts/cinematic/i00_stage.gd")
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
+const I00_SHOTS := ["aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart"]
 const SHOT_IDS := ["aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart", "valley", "market", "well", "plot", "player", "mission_dialogue", "mission_reaction", "i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "duo_wide", "duo_close", "duo_react", "duo_ots", "duo_hands", "prop_insert"]
 ## I-01 shots inside the real family home (HB S. 13): table, cups and hands,
 ## the shelf, the boy's bed, the breakfast table and the table-talk choice.
@@ -52,10 +53,13 @@ var _cinematic_cast: Array[Node3D] = []
 var _sun: DirectionalLight3D
 var _environment: Environment
 var _film_environment: Environment
+var _i00_environment: Environment
+var _original_camera_environment: Environment
 var _vegetation_hidden := false
 var _vegetation_was_visible := true
 var _lighting: Dictionary = {}
 var _i00_stage: Node3D
+var _i00_beat_origin := 0.0
 var _rig: Node3D
 var _forge_glow: OmniLight3D
 ## Anchor key of the prop framed by "prop_insert" (set by the film owner).
@@ -103,6 +107,8 @@ func play(next_shot: String, seconds: float, reduce_motion := false, beat_second
 	paused = false
 	_completed = false
 	_acting_seconds = beat_seconds if beat_seconds >= 0.0 else elapsed
+	if not _beat_owned:
+		_i00_beat_origin = 0.0
 	_apply_sample(elapsed / duration)
 	# Main drives beat-owned shots explicitly, including the first frame
 	# of a reaction cut. Standalone playback still owns its own process.
@@ -114,6 +120,7 @@ func play(next_shot: String, seconds: float, reduce_motion := false, beat_second
 ## Establish the line identity separately from the actor framed by the camera.
 ## The following cuts can change framing without resetting the same speaker.
 func begin_beat(actor_id: String) -> void:
+	_i00_beat_origin = float(_i00_stage.get("_legion_clock")) if active and is_instance_valid(_i00_stage) else 0.0
 	_beat_owned = true
 	_line_actor_id = actor_id
 	speaking = not actor_id.is_empty()
@@ -162,8 +169,11 @@ func finish() -> void:
 	_lighting.clear()
 	_restore_film_vegetation()
 	if is_instance_valid(camera):
-		camera.environment = null
+		camera.environment = _original_camera_environment
 	_film_environment = null
+	_i00_environment = null
+	_original_camera_environment = null
+	_i00_beat_origin = 0.0
 	if is_instance_valid(_i00_stage):
 		_i00_stage.visible = false
 	paused = false
@@ -187,11 +197,16 @@ func _begin() -> void:
 		return
 	active = true
 	_original_camera_current = _game_camera.current
+	_original_camera_environment = camera.environment
+	_i00_beat_origin = 0.0
 	_sun = _world.get_node_or_null("AfternoonSun") as DirectionalLight3D
 	var environments := _world.find_children("*", "WorldEnvironment", true, false)
 	_environment = (environments[0] as WorldEnvironment).environment if not environments.is_empty() else null
 	if _sun:
 		_lighting["sun_color"] = _sun.light_color
+		_lighting["sun_energy"] = _sun.light_energy
+		_lighting["sun_shadow_opacity"] = _sun.shadow_opacity
+		_lighting["sun_sky_mode"] = _sun.sky_mode
 	if _environment:
 		_lighting["ambient_energy"] = _environment.ambient_light_energy
 	_labels.clear()
@@ -219,6 +234,7 @@ func _ensure_i00_stage() -> Node3D:
 		_i00_stage.name = "I00AquileiaStage"
 		add_child(_i00_stage)
 		_i00_stage.call("ensure_built")
+		_i00_stage.set_process(false)
 	_i00_stage.visible = true
 	_i00_stage.call("set_presentation_paused",paused)
 	return _i00_stage
@@ -504,6 +520,8 @@ func _apply_sample(normalized_time: float) -> void:
 		camera.look_at(target, Vector3.UP)
 	camera.fov = lerpf(fov_start, fov_end, eased)
 	_apply_grade(1.0 - eased if shot_id == "player" else 1.0)
+	if shot_id in I00_SHOTS and is_instance_valid(_i00_stage):
+		_i00_stage.call("sample_presentation", _i00_beat_origin + _acting_seconds)
 	if shot_id not in ["duo_hands", "well"]:
 		_sample_speaker_pose()
 	if shot_id == "player" and t >= 1.0:
@@ -513,6 +531,8 @@ func _apply_sample(normalized_time: float) -> void:
 
 
 func _sample_speaker_pose() -> void:
+	if shot_id in I00_SHOTS and (paused or not is_visible_in_tree()):
+		return
 	if is_instance_valid(_speaker):
 		if speaking:
 			_speaker.sample_pose("talk", fposmod(_acting_seconds / 1.7, 1.0))
@@ -821,7 +841,7 @@ func _apply_grade(amount: float) -> void:
 	# Exterior shots reuse the existing sun and ambient fill. Interior I-01
 	# shots add the film rig below; no quality-profile override is introduced.
 	var weight := clampf(amount, 0.0, 1.0)
-	var historical := shot_id in ["aquileia_detail","legions_rain","caesar_orders","labienus_orders","legions_depart"]
+	var historical := shot_id in I00_SHOTS
 	var interior := _interior_weight()
 	# The historical camp is a separate authored stage, not the Valdora
 	# ecology. Do not draw village plants across the cinematic platform.
@@ -839,6 +859,10 @@ func _apply_grade(amount: float) -> void:
 		var grade := Color(0.70, 0.76, 0.83) if historical else Color(1.0, 0.89, 0.75)
 		var strength := 0.42 if historical else 0.26
 		_sun.light_color = (_lighting.sun_color as Color).lerp(grade, strength * weight)
+		var rain_weight := weight if historical and active else 0.0
+		_sun.light_energy = float(_lighting.sun_energy) * lerpf(1.0, 0.42, rain_weight)
+		_sun.shadow_opacity = float(_lighting.sun_shadow_opacity) * lerpf(1.0, 0.35, rain_weight)
+		_sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY if rain_weight > 0.001 else int(_lighting.sun_sky_mode)
 	if _environment and _lighting.has("ambient_energy"):
 		var floor_level := 0.72 if historical else lerpf(0.90, INTERIOR_AMBIENT, interior)
 		_environment.ambient_light_energy = float(_lighting.ambient_energy) * lerpf(1.0, floor_level, weight)
@@ -860,8 +884,11 @@ func _restore_film_vegetation() -> void:
 func _apply_safe_camera_grade(weight: float,historical: bool,interior: float) -> void:
 	if not is_instance_valid(camera):
 		return
+	if historical and active and weight > 0.001:
+		camera.environment = _historical_environment()
+		return
 	if not SafeVegetation.active() or not active or weight <= .001 or (not historical and interior < .5) or _environment == null:
-		camera.environment = null
+		camera.environment = _original_camera_environment
 		return
 	if _film_environment == null:
 		_film_environment = _environment.duplicate() as Environment
@@ -877,6 +904,35 @@ func _apply_safe_camera_grade(weight: float,historical: bool,interior: float) ->
 	_film_environment.adjustment_enabled = false
 	_film_environment.fog_enabled = historical and _environment.fog_enabled
 	camera.environment = _film_environment
+
+
+func _historical_environment() -> Environment:
+	if _i00_environment == null:
+		_i00_environment = _environment.duplicate() as Environment if _environment != null else Environment.new()
+		# This camera owns the storm sky. Never recolour the shared village sky
+		# resource or leave a sunny directional disc in the rain composition.
+		var sky := Sky.new()
+		var clouds := ProceduralSkyMaterial.new()
+		clouds.sky_top_color = Color("56616d")
+		clouds.sky_horizon_color = Color("8b969f")
+		clouds.ground_bottom_color = Color("333b42")
+		clouds.ground_horizon_color = Color("8b969f")
+		sky.sky_material = clouds
+		sky.radiance_size = Sky.RADIANCE_SIZE_64
+		_i00_environment.background_mode = Environment.BG_SKY
+		_i00_environment.sky = sky
+		_i00_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		_i00_environment.ambient_light_color = Color("aab8c7")
+		_i00_environment.ambient_light_sky_contribution = 0.0
+		_i00_environment.ambient_light_energy = 0.62
+		_i00_environment.tonemap_exposure = 0.94
+		_i00_environment.fog_enabled = true
+		_i00_environment.fog_density = 0.006
+		_i00_environment.fog_light_color = Color("788893")
+		_i00_environment.glow_enabled = false
+		_i00_environment.ssao_enabled = false
+		_i00_environment.adjustment_enabled = false
+	return _i00_environment
 
 
 const INTERIOR_AMBIENT := 0.50

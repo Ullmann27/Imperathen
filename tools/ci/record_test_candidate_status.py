@@ -70,6 +70,7 @@ def record(root: Path, functional: Path, motion: Path, output: Path) -> dict:
         "source_commit": proof["source_commit"],
         "source_fingerprint": proof["source_fingerprint"],
         "functional_validation_sha256": proof["validation_sha256"],
+        "evolution_capture_manifest_sha256": proof["evolution_capture"]["manifest_sha256"],
         "motion_gate_sha256": digest(motion / "motion-gate.json"),
         "motion_quality_gate": "passed" if gate["passed"] else "failed",
         "motion_scope": "actual source-bound measurements; selected producer subset, not full release suite",

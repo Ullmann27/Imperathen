@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+IMPERATHEN_VEGETATION_RENDER_PATH animated_world_space trees=2326 card_chunks=786
+HEAD_FOCUS_ACTUAL_MODELS res://assets/characters/hero_meshy_italia_civil_0.glb | res://assets/characters/marcus_quality_0.glb
+HEAD_FOCUS_RIGS player=35 neck=24 eyes=0 marcus=17 neck=-1 eyes=2
+MARCUS_CHARACTER_PASS 63 checks, 0 failed

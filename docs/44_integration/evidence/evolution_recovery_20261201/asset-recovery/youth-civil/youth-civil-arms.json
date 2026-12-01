@@ -1,0 +1,321 @@
+{
+  "tool": "tools/characters/clear_youth_civil_arms.py",
+  "clear_m": 0.003,
+  "solved_on": "hero_meshy_italia_0.glb",
+  "probe_lods": [
+    "hero_meshy_italia_0.glb",
+    "hero_meshy_italia_1.glb",
+    "hero_meshy_italia_2.glb",
+    "hero_meshy_italia_3.glb"
+  ],
+  "clips": {
+    "talk": {
+      "L": {
+        "keys": 35,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 2,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      }
+    },
+    "work": {
+      "L": {
+        "keys": 2,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 41,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      }
+    },
+    "gather": {
+      "L": {
+        "keys": 2,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 30,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      }
+    },
+    "train": {
+      "L": {
+        "keys": 23,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 23,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      }
+    },
+    "attack": {
+      "L": {
+        "keys": 21,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 21,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      }
+    },
+    "hit": {
+      "L": {
+        "keys": 2,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 13,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      }
+    },
+    "death": {
+      "L": {
+        "keys": 31,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 31,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      }
+    },
+    "march": {
+      "L": {
+        "keys": 61,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 61,
+        "before_m": 0.013859894675656011,
+        "after_m": 0.002700901707152446,
+        "max_angle_deg": 3.2091869125107864,
+        "cyclic": true
+      }
+    },
+    "run": {
+      "L": {
+        "keys": 47,
+        "before_m": 0.02609374459529302,
+        "after_m": 0.0010819507047578668,
+        "max_angle_deg": 4.303054073656376,
+        "cyclic": true
+      },
+      "R": {
+        "keys": 47,
+        "before_m": 0.04819169199997357,
+        "after_m": 0.0021106216868920567,
+        "max_angle_deg": 9.267499649209208,
+        "cyclic": true
+      }
+    },
+    "jab_left": {
+      "L": {
+        "keys": 38,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 38,
+        "before_m": 0.03649632674220982,
+        "after_m": 0.0002877668884647662,
+        "max_angle_deg": 12.100923550574137,
+        "cyclic": false
+      }
+    },
+    "jab_right": {
+      "L": {
+        "keys": 42,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 42,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      }
+    },
+    "hook_left": {
+      "L": {
+        "keys": 50,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 50,
+        "before_m": 0.049136281821932665,
+        "after_m": 0.0001807290171831695,
+        "max_angle_deg": 28.34515802599792,
+        "cyclic": false
+      }
+    },
+    "hook_right": {
+      "L": {
+        "keys": 50,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 50,
+        "before_m": 0.018667825908422638,
+        "after_m": 0.0,
+        "max_angle_deg": 5.16322995950945,
+        "cyclic": false
+      }
+    },
+    "uppercut_left": {
+      "L": {
+        "keys": 55,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 55,
+        "before_m": 0.027343013250186485,
+        "after_m": 0.0,
+        "max_angle_deg": 13.843239403463313,
+        "cyclic": false
+      }
+    },
+    "uppercut_right": {
+      "L": {
+        "keys": 55,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 55,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      }
+    },
+    "front_kick": {
+      "L": {
+        "keys": 64,
+        "before_m": 0.0001506799300276887,
+        "after_m": 0.0001506799300276887,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 64,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      }
+    },
+    "side_kick": {
+      "L": {
+        "keys": 73,
+        "before_m": 0.049996485234668674,
+        "after_m": 0.0,
+        "max_angle_deg": 29.918361218399546,
+        "cyclic": false
+      },
+      "R": {
+        "keys": 73,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      }
+    },
+    "block": {
+      "L": {
+        "keys": 52,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 52,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      }
+    },
+    "idle": {
+      "L": {
+        "keys": 121,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      },
+      "R": {
+        "keys": 121,
+        "before_m": 0.0,
+        "after_m": 0.0,
+        "max_angle_deg": 0.0
+      }
+    }
+  },
+  "guard_clearance": {
+    "clip": "hook_left",
+    "joint": "Arm_R",
+    "contact_s": 0.65,
+    "blend_s": 0.083,
+    "angle_deg": 9.0,
+    "world_axis": [
+      0.9929523466319224,
+      -0.008856929691450539,
+      0.11818287572486717
+    ]
+  },
+  "outputs": [
+    {
+      "path": "hero_meshy_italia_0.glb",
+      "sha256": "9fc2ee60e767871f3786d7f455ee4434ab1bac33675917919e352b282686c900",
+      "uppercut_left_guard_elbow_deg": 11.999258931643457
+    },
+    {
+      "path": "hero_meshy_italia_1.glb",
+      "sha256": "a97033a27fa0678fd5b21400ea2edc22eb61977565aff2497fdd77ab862fc8f0",
+      "uppercut_left_guard_elbow_deg": 11.999258931643457
+    },
+    {
+      "path": "hero_meshy_italia_2.glb",
+      "sha256": "abf18e7bbfaac5821dfbf66fbbee0566eabeb633bf4265687249a731bfa93304",
+      "uppercut_left_guard_elbow_deg": 11.999258931643457
+    },
+    {
+      "path": "hero_meshy_italia_3.glb",
+      "sha256": "83f81e588d31834ad26ed479aae556314adee5c53bed41ed0ef48ed4971e9c7a",
+      "uppercut_left_guard_elbow_deg": 11.999258931643457
+    }
+  ]
+}

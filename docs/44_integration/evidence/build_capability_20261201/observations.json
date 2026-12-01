@@ -1,0 +1,253 @@
+{
+  "schema": "imperathen.local-build-capability/v1",
+  "recorded_utc": "2026-12-01T03:58:43.483270+00:00",
+  "source_checkout": "/tmp/imperathen-recovery-20261201",
+  "checkout_head": "92cf09078d54e28a2310851b0d3dbf7a48272c1d",
+  "worktree_is_integration_in_progress": true,
+  "scope": "host inventory and one framebuffer capability attempt; no product acceptance",
+  "engine": {
+    "path": "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+    "bytes": 146414384,
+    "sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+    "matches_historical_pinned_member": true,
+    "historical_component_receipt": "docs/44_integration/evidence/r4_combined_20261130/native/engine-component.json",
+    "historical_component_receipt_sha256": "690880fb7c2d89358a84a3142b27356c9b6481a9fe4e1a6ac643ab8386cfc4a4"
+  },
+  "version_commands": [
+    {
+      "command": [
+        "/usr/local/bin/godot",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "godot-version.log",
+      "log_sha256": "edff16c1721dd4ae989cadf29a01f574ae8d51b118221f664725bd6980bbba5d"
+    },
+    {
+      "command": [
+        "/usr/bin/java",
+        "-version"
+      ],
+      "exit_code": 0,
+      "log": "java-version.log",
+      "log_sha256": "7cea7abc426b4798f1681847a714bf52182e4f83645f97903beb017efb22b4b6"
+    },
+    {
+      "command": [
+        "/usr/bin/blender",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "blender-version.log",
+      "log_sha256": "e8c2acc53fbac585a6becc0dbed623c375ac68a570efb4dba6d1ddcc59593ecc"
+    },
+    {
+      "command": [
+        "/usr/bin/ffmpeg",
+        "-version"
+      ],
+      "exit_code": 0,
+      "log": "ffmpeg-version.log",
+      "log_sha256": "b241942a091ee91966e5b04017a34f1f2a3bcfb1cf80a195e274db03874459d9"
+    }
+  ],
+  "blender_capability_observed_prior_to_bundle": {
+    "command_scope": "background factory-startup NumPy and glTF API probe; no scene rendering",
+    "exit_code": 0,
+    "version": [
+      4,
+      3,
+      2
+    ],
+    "version_string": "4.3.2",
+    "numpy_version": "2.2.4",
+    "numpy_dot": 14,
+    "gltf_exporter": "EXPORT_SCENE_OT_gltf",
+    "evidence_origin": "verbatim structured result of the earlier authorized local tool call; not repeated for this bundle"
+  },
+  "xvfb": {
+    "components": [
+      {
+        "path": "/workspace/scratch/2c007901863c/runtime/renderer/xvfb.deb",
+        "bytes": 3198660,
+        "sha256": "893d87bf159b6de077a929fc796a73c39f837d45310b2076e3eeebebb80552b6"
+      },
+      {
+        "path": "/workspace/scratch/2c007901863c/runtime/renderer/usr/bin/Xvfb",
+        "bytes": 2131520,
+        "sha256": "16667b1eaafbe0b09527c2152e45f81b4b8e977012281062fc2fb2427afa66ce"
+      },
+      {
+        "path": "/workspace/scratch/2c007901863c/runtime/renderer/usr/bin/xvfb-run",
+        "bytes": 6082,
+        "sha256": "97e86a102eee7212bfa3bf87d452b27dd4f16ef6e68658eeae20bca63db2ceee"
+      }
+    ],
+    "package": "xvfb",
+    "version": "2:21.1.16-1.3+deb13u4",
+    "architecture": "amd64",
+    "original_deb_member_byte_comparison_performed": true,
+    "ldd_exit_code": 0,
+    "ldd_missing_libraries": false,
+    "display": ":190",
+    "display_lock_and_socket_paths_absent_before_attempt": true,
+    "normal_wrapper_xauthority": true,
+    "tcp_listening_disabled": true,
+    "attempt_count": 1,
+    "result": "failed_before_godot_start",
+    "preserved_status": "capability-status.json",
+    "preserved_log": "xvfb.log",
+    "errno_not_reported": true,
+    "no_transport_alternative_attempted": true
+  },
+  "cached_sdk": {
+    "root": "/workspace/scratch/4b4db79c455b/toolchain/sdk",
+    "metadata": [
+      {
+        "path": "/workspace/scratch/4b4db79c455b/toolchain/sdk/build-tools/35.0.0/source.properties",
+        "bytes": 63,
+        "sha256": "084847d70abc41284feee7ea717e7c92eab0d1be05f048c27445a359cfe109d8",
+        "preserved_metadata": "cached-sdk-build-tools-35.0.0-source.properties"
+      },
+      {
+        "path": "/workspace/scratch/4b4db79c455b/toolchain/sdk/platforms/android-36/source.properties",
+        "bytes": 257,
+        "sha256": "72291ff6611dbfc46fdfb6de2821c4a62c87befa5200713847eda426e3a501c2",
+        "preserved_metadata": "cached-sdk-platforms-android-36-source.properties"
+      },
+      {
+        "path": "/workspace/scratch/4b4db79c455b/toolchain/sdk/platform-tools/source.properties",
+        "bytes": 38,
+        "sha256": "2dccd788c0234d8cf7f7457377e57f57527a86a629c6ed54feb8af0f549dac38",
+        "preserved_metadata": "cached-sdk-platform-tools-source.properties"
+      },
+      {
+        "path": "/workspace/scratch/4b4db79c455b/toolchain/sdk/cmdline-tools/latest/source.properties",
+        "bytes": 86,
+        "sha256": "bedcca88b02addf6585f79cee090c0c977682545a893438e13b3fed515dc8fcd",
+        "preserved_metadata": "cached-sdk-cmdline-tools-latest-source.properties"
+      }
+    ],
+    "matches_project_pins": false,
+    "observed": {
+      "api": 36,
+      "build_tools": "35.0.0",
+      "platform_tools": "37.0.1",
+      "command_line_tools": "19.0"
+    }
+  },
+  "cached_jdk": {
+    "root": "/workspace/scratch/4b4db79c455b/toolchain/jdk21",
+    "release_metadata": "cached-jdk-release.txt",
+    "java_present": true,
+    "javac_present": true,
+    "matches_project_pin": false
+  },
+  "missing_pinned_components": [
+    "Temurin JDK 17.0.21.1+2",
+    "Android platform API 35 revision 2",
+    "Android build-tools 35.0.1",
+    "Android platform-tools 37.0.3",
+    "Android command-line tools 23.0",
+    "Godot 4.7.2 Android debug/release export templates"
+  ],
+  "targeted_template_and_jdk17_search": {
+    "roots": [
+      "/workspace/scratch",
+      "/opt",
+      "/home/agent"
+    ],
+    "matching_pinned_files_found": false,
+    "scope": "targeted filenames for Android templates, template archives, JDK17 archives and JDK release metadata; not proof about arbitrary unrelated archive contents"
+  },
+  "locks": [
+    {
+      "path": "config/local-android-toolchain.json",
+      "sha256": "fbd172f94a7f2e5abf64097e4445f70f4695f591275171bead84e632a14d4db1"
+    },
+    {
+      "path": "config/android-sdk-packages.lock.json",
+      "sha256": "14895cddbc5f08c3928df5141a3fcbb3d6ba0202e4f3b3f0fa534e189391796c"
+    }
+  ],
+  "missing_original_archive_bytes_without_engine": 1791836785,
+  "historical_installed_payload_bytes_without_engine": 845052138,
+  "historical_payload_reference": "docs/44_integration/evidence/local_android_integration_20261130/verified-toolchain.json",
+  "historical_sizes_are_not_current_installed_components": true,
+  "storage_snapshot": [
+    {
+      "path": "/tmp",
+      "available_bytes": 1463889920,
+      "read_only": false,
+      "writable_access": true
+    },
+    {
+      "path": "/home/agent",
+      "available_bytes": 5225676800,
+      "read_only": false,
+      "writable_access": true
+    },
+    {
+      "path": "/workspace",
+      "available_bytes": 769343488,
+      "read_only": false,
+      "writable_access": true
+    },
+    {
+      "path": "/opt",
+      "available_bytes": 63950913536,
+      "read_only": true,
+      "writable_access": false
+    }
+  ],
+  "memory_snapshot": {
+    "MemTotal": "10206448 kB",
+    "MemAvailable": "3856600 kB",
+    "SwapTotal": "0 kB"
+  },
+  "tmp_and_home_share_physical_ram": true,
+  "mnt_exists": false,
+  "library_mount_used_for_scratch": false,
+  "external_access": {
+    "gitlab": {
+      "observed_by": "parent agent /root",
+      "observed_date": "2026-12-01",
+      "http_status": 403,
+      "reported_message": "Your account has been blocked",
+      "independently_retried_by_this_agent": false,
+      "raw_response_not_in_this_bundle": true
+    },
+    "github_actions": {
+      "historical_observation_only": true,
+      "source_commit": "001d671571c9207292a294cb4b5baa6fbd10d705",
+      "run_ids": [
+        46515566740,
+        46515566483,
+        46515566313
+      ],
+      "job_ids": [
+        142190089315,
+        142190090020,
+        142190088414
+      ],
+      "reported_annotation": "The job was not started because your account is locked due to a billing issue.",
+      "new_job_started_or_account_status_rechecked": false
+    },
+    "render": {
+      "connector_reachable": true,
+      "confirmed_project_workspace_available": false,
+      "workspace_selected_or_changed": false,
+      "service_created_or_deployed": false
+    }
+  },
+  "actions_not_performed": [
+    "downloads",
+    "SDK installation",
+    "new signing key generation",
+    "APK build",
+    "GitLab re-probe",
+    "GitHub workflow start",
+    "additional framebuffer attempt",
+    "changes to product runtime or CI files"
+  ]
+}

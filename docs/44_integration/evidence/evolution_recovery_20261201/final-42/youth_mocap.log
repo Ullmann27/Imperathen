@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+YOUTH_IMPORTED_FALL armoured LOD 0 lowest_m=-0.00037141982466
+YOUTH_IMPORTED_FALL armoured LOD 1 lowest_m=-0.00042642030166
+YOUTH_IMPORTED_FALL armoured LOD 2 lowest_m=0.00009746976139
+YOUTH_IMPORTED_FALL armoured LOD 3 lowest_m=0.01286685839295
+YOUTH_IMPORTED_FALL civil LOD 0 lowest_m=-0.00037141982466
+YOUTH_IMPORTED_FALL civil LOD 1 lowest_m=-0.00042642030166
+YOUTH_IMPORTED_FALL civil LOD 2 lowest_m=0.00009746976139
+YOUTH_IMPORTED_FALL civil LOD 3 lowest_m=0.01286685839295
+YOUTH_MOCAP_RUNTIME_RESULT {"checks":171039,"failures":[],"max_segment_error_m":0.000000238418579101562,"outfits":["armoured","civil"],"physical_fold7":false,"visual_quality_approved":false}
+YOUTH_MOCAP_RUNTIME_PASS

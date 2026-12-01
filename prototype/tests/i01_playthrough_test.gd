@@ -11,9 +11,13 @@ extends SceneTree
 const Entry = preload("res://main.tscn")
 const Childhood = preload("res://scripts/story/village_childhood.gd")
 const I01 = preload("res://scripts/story/i01_three_cups.gd")
+const I01Film = preload("res://scripts/story/i01_film.gd")
+const MissionCinematics = preload("res://scripts/story/mission_cinematics.gd")
 const Life = preload("res://scripts/story/village_life.gd")
+const Person = preload("res://scripts/visuals/village_person.gd")
 const STEP := 1.0 / 60.0
 const FILM_TEST_SPEED := 8.0
+const WATER_CAPTURE_STEP := 5
 var game
 var checks := 0
 var failures: Array[String] = []
@@ -21,6 +25,10 @@ var phases: Array[Dictionary] = []
 var walked := 0.0
 var capture_dir := ""
 var continue_to_marcus := false
+var observations: Array[Dictionary] = []
+var asset_hashes := {}
+var water_ticks := 0
+var water_frames := 0
 
 
 func _initialize() -> void:
@@ -59,7 +67,73 @@ func _capture(label: String) -> void:
 
 
 func _phase(name: String, seconds: float, kind: String) -> void:
-	phases.append({"phase":name, "seconds":snappedf(seconds, 0.01), "kind":kind})
+	var phase := _state_observation()
+	phase.merge({"phase":name, "seconds":snappedf(seconds, 0.01), "kind":kind})
+	phases.append(phase)
+
+
+func _state_observation() -> Dictionary:
+	var opening: bool = game.screen == "opening"
+	var beat: Dictionary = game.opening_sequence.beats[game.opening_index] if opening else {}
+	var at: Vector3 = game.world.get_player_position()
+	return {"screen":game.screen, "sequence_id":str(game.opening_sequence.get("id", "")) if opening else "",
+		"beat_id":str(beat.get("id", "")), "stage":Childhood.view(game.model.data).stage,
+		"water":str(game.model.data.village.childhood.screenplay.i01_water), "player_position":[at.x, at.y, at.z]}
+
+
+func _actor_observation(id: String) -> Dictionary:
+	var figure: Node3D = game.world.get_cinematic_figure(id)
+	if not is_instance_valid(figure):
+		return {"present":false}
+	var path: String = figure.active_model_path
+	if not asset_hashes.has(path):
+		asset_hashes[path] = FileAccess.get_sha256(path) if FileAccess.file_exists(path) else ""
+	var body: Node3D = figure.body
+	var rig: Skeleton3D = figure._motion.skeleton
+	var meshes := 0
+	var skinned := 0
+	if is_instance_valid(body):
+		for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+			if mesh.mesh != null and mesh.is_visible_in_tree():
+				meshes += 1
+				if mesh.skin != null:
+					skinned += 1
+	return {"present":true, "visible":figure.is_visible_in_tree(), "model_path":path,
+		"raw_sha256":str(asset_hashes[path]), "body_scene_path":body.scene_file_path if is_instance_valid(body) else "",
+		"detail":figure.detail, "visible_meshes":meshes, "visible_skinned_meshes":skinned,
+		"bones":rig.get_bone_count() if is_instance_valid(rig) else 0}
+
+
+func _observe_runtime(label: String, require_family := false, require_marcus := false) -> void:
+	var observed := _state_observation()
+	observed["label"] = label
+	observed["actors"] = {}
+	for id: String in ["player", "julia", "silvanus", "marcus"]:
+		observed.actors[id] = _actor_observation(id)
+	observations.append(observed)
+	if require_family:
+		for id: String in ["player", "julia", "silvanus"]:
+			var actor: Dictionary = observed.actors[id]
+			var prefix := "res://assets/characters/hero_meshy_italia_civil_" if id == "player" else "res://assets/characters/frontier_parent_" + id + "_"
+			var path := str(actor.get("model_path", ""))
+			var original_family := path.begins_with(prefix)
+			if id in ["julia", "silvanus"]:
+				# Dedicated parent anatomies are an optional source candidate.
+				# The versioned civilian family is the existing production body;
+				# report which actual original is loaded, without renaming it.
+				var civilian := "woman" if id == "julia" else "man"
+				original_family = original_family or path.begins_with("res://assets/characters/frontier_civilian_" + civilian + "_")
+			check(actor.get("present",false) and original_family and str(actor.get("body_scene_path", "")) == path
+				and str(actor.get("raw_sha256","")).length() == 64 and int(actor.get("bones",0)) > 0
+				and int(actor.get("visible_skinned_meshes",0)) > 0,
+				label + ": original imported figure and live skinned rig for " + id)
+	if require_marcus:
+		var actor: Dictionary = observed.actors.marcus
+		check(actor.get("present",false) and Person.MarcusModel.owns(str(actor.get("model_path","")))
+			and str(actor.get("body_scene_path", "")) == str(actor.get("model_path", ""))
+			and str(actor.get("raw_sha256","")).length() == 64 and int(actor.get("bones",0)) > 0
+			and int(actor.get("visible_skinned_meshes",0)) > 0,
+			label + ": actual imported Marcus identity and live skinned rig")
 
 
 ## Plays the current film on Main's clock until a choice or the handoff.
@@ -86,9 +160,16 @@ func _choose(action_id: String) -> void:
 
 
 func _confirm_handoff() -> void:
+	var source: String = str(game.opening_sequence.get("id", ""))
+	check(game.screen == "opening" and bool(game.opening_sequence.beats[game.opening_index].get("final",false)), "The actual final beat is reached before handoff: " + source)
+	_observe_runtime("before_handoff_" + source)
 	game.opening_overlay._request_advance()
 	for i in 6:
 		await process_frame
+	var i01_handoff: bool = source in [I01Film.VID_A, I01Film.VID_B, MissionCinematics.PREFIX + "father_morning"]
+	if i01_handoff:
+		check(game.screen == "playing", "The real I-01 final beat returns gameplay: " + source)
+	_observe_runtime("after_handoff_" + source, i01_handoff)
 
 
 ## Walks through waypoints with the regular camera-relative movement input.
@@ -132,7 +213,8 @@ func _walk(name: String, waypoints: Array, limit := 90.0) -> void:
 	for i in 30:
 		await physics_frame
 	elapsed += 30 * STEP
-	phases.append({"phase":name, "seconds":snappedf(elapsed, 0.01), "kind":"walk", "detours":detours})
+	_phase(name, elapsed, "walk")
+	phases[phases.size() - 1]["detours"] = detours
 
 
 func _interact(label: String) -> void:
@@ -140,6 +222,43 @@ func _interact(label: String) -> void:
 	for i in 6:
 		await process_frame
 	_phase(label, 6 * STEP, "action")
+
+
+func _capture_water_frame() -> void:
+	if capture_dir.is_empty():
+		return
+	# Rasterize this existing gameplay tick; no extra process/physics step
+	# or second water timeline is introduced for a frame.
+	RenderingServer.render_loop_enabled = true
+	RenderingServer.force_draw()
+	var image := root.get_texture().get_image()
+	var destination := capture_dir.path_join("water/frame-%05d.png" % water_frames)
+	if check(image != null and not image.is_empty() and image.save_png(destination) == OK, "Real water frame at gameplay tick %d" % water_ticks):
+		water_frames += 1
+	RenderingServer.render_loop_enabled = false
+
+
+func _perform_well_interaction() -> bool:
+	if not capture_dir.is_empty():
+		DirAccess.make_dir_recursive_absolute(capture_dir.path_join("water"))
+	game.ui.action_requested.emit("interact", {})
+	_phase("Wasser schöpfen", 0.0, "action")
+	var props = game.world.i01_props
+	if not check(props.jug_animating() and game.model.data.village.childhood.screenplay.i01_water == "empty_jug",
+		"The real interaction starts with an empty jug and an active well presentation"):
+		return false
+	while props.jug_animating() and water_ticks < 2100:
+		if water_ticks % WATER_CAPTURE_STEP == 0:
+			_capture_water_frame()
+		await process_frame
+		water_ticks += 1
+	var completed: bool = not props.jug_animating() and str(props.get_meta("well_approach_failure", "")).is_empty()
+	check(completed, "Die vollständige Brunneninteraktion erreicht alle Bedienplätze innerhalb des Bewegungsbudgets")
+	var booked: bool = game.model.data.village.childhood.screenplay.i01_water == "jug" and game.model.data.village.childhood.screenplay.i01_events.count("I-01.water.well") == 1
+	check(booked, "Only actual completion grants the full jug and exactly one well-water event")
+	_phase("Brunnen bedienen und Krug aufnehmen", float(water_ticks) * STEP, "interaction")
+	_observe_runtime("well_action_finished", true)
+	return completed and booked
 
 
 func _dialogue_choice(caption: String) -> void:
@@ -200,14 +319,9 @@ func _run() -> void:
 	check(game.model.data.village.childhood.screenplay.i01_water == "empty_jug", "Empty jug is actually collected before leaving")
 	await _walk("Krug -> Brunnen", to_well)
 	await _capture("04-brunnen")
-	await _interact("Wasser schöpfen")
-	var water_elapsed := 0.0
-	while game.world.i01_props.jug_animating() and water_elapsed < 35.0:
-		await process_frame
-		water_elapsed += STEP
-	check(not game.world.i01_props.jug_animating(), "Die vollständige Brunneninteraktion endet innerhalb des Bewegungsbudgets")
-	check(str(game.world.i01_props.get_meta("well_approach_failure","" )).is_empty(), "Alle Bedienplätze wurden physisch erreicht")
-	_phase("Brunnen bedienen und Krug aufnehmen",water_elapsed,"interaction")
+	if not await _perform_well_interaction():
+		await _finish()
+		return
 	await _capture("04b-gefuellter-krug")
 	await _walk("Brunnen -> Tisch", from_well)
 	await _interact("Becher füllen")
@@ -253,14 +367,36 @@ func _run() -> void:
 	await _reload_at_basket()
 	if continue_to_marcus and failures.is_empty():
 		await _walk_to_marcus()
-	var totals := {"film":0.0, "walk":0.0, "action":0.0}
+	if continue_to_marcus:
+		check(game.screen == "opening" and game.opening_sequence.get("id", "") == "i03_vid_a", "The requested complete route really reaches Marcus")
+	await _finish()
+
+
+func _finish() -> void:
+	var output: FileAccess
+	if not capture_dir.is_empty():
+		output = FileAccess.open(capture_dir.path_join("i01-playthrough-result.json"), FileAccess.WRITE)
+		check(output != null, "The graphical run can write its native result receipt")
+	var totals := {"film":0.0, "walk":0.0, "action":0.0, "interaction":0.0}
 	for phase: Dictionary in phases:
 		totals[phase.kind] += float(phase.seconds)
 	var report := {"route":"help path, workshop topic, scripted waypoints", "phases":phases,
 		"totals_seconds":totals, "walked_metres":snappedf(walked, 0.1),
 		"excluded":"reading pauses beyond authored beat durations, decision time, exploration, dialogue reading",
-		"events":game.model.data.village.childhood.screenplay.i01_events}
-	print("I01_PLAYTHROUGH_REPORT " + JSON.stringify(report))
+		"events":game.model.data.village.childhood.screenplay.i01_events, "observations":observations,
+		"final":_state_observation(), "requested_marcus":continue_to_marcus,
+		"checks":checks, "failures":failures, "water_capture":{"enabled":not capture_dir.is_empty(),
+			"display":DisplayServer.get_name(), "source_hz":60, "every_ticks":WATER_CAPTURE_STEP,
+			"fps":60.0 / WATER_CAPTURE_STEP if water_frames > 0 else 0.0, "frames":water_frames,
+			"gameplay_ticks":water_ticks, "seconds":float(water_ticks) * STEP,
+			"pattern":"water/frame-%05d.png" if water_frames > 0 else ""}}
+	if output != null:
+		output.store_string(JSON.stringify(report, "\t") + "\n")
+		if output.get_error() != OK:
+			check(false, "The native result receipt must be written completely")
+			report["checks"] = checks
+		output.close()
+	print("I01_PLAYTHROUGH_RESULT " + JSON.stringify(report))
 	game.queue_free()
 	for i in 3:
 		await process_frame
@@ -293,6 +429,7 @@ func _reload_at_basket() -> void:
 	check(after.world_id == before.world_id, "Fortsetzen behält die Welt-ID")
 	check(after.village.childhood.screenplay.i01_events == before.village.childhood.screenplay.i01_events, "I‑01-Erinnerungen überstehen Laden ohne Duplikate")
 	check(game.world.get_player_position().distance_to(before_position) < 0.25, "Fortsetzen setzt die Figur am gespeicherten Ort ab")
+	_observe_runtime("continued_at_basket", true)
 	await _capture("06-auf-der-schwelle")
 
 
@@ -314,6 +451,7 @@ func _walk_to_marcus() -> void:
 	await _interact("Marcus begrüßen")
 	check(game.screen == "opening" and game.opening_sequence.id == "i03_vid_a", "Persönlich bei Marcus, Film öffnet sich")
 	check(float(game.model.data.world_seconds) > before_time + 10.0, "Weltzeit schreitet während der Erkundung voran")
+	_observe_runtime("marcus_reached", true, true)
 	await _capture("07-marcus")
 
 

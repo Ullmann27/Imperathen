@@ -1,0 +1,37 @@
+{
+  "id": "wip14-dialogue-140",
+  "command": [
+    "/usr/local/bin/godot",
+    "--headless",
+    "--path",
+    "/tmp/imperathen-dialog-import-qa",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/companion_dialog_camera_test.gd"
+  ],
+  "started_utc": "2026-11-30T21:27:34.973965+00:00",
+  "seconds": 4.255,
+  "exit_code": 0,
+  "production_source_commit_before_camera_adjustment": "92cf09078d54e28a2310851b0d3dbf7a48272c1d",
+  "source_manifest": "sources-wip14.json",
+  "source_manifest_sha256": "872a3b10339dd910bbaafb368280e5f680cd69df499b626e76c9a6a8dd227ec3",
+  "game_world_sha256": "72970f0defabfe7a9b903e9cf57e79a5940ea0335e4bc7c9491efb0a2ca28428",
+  "dialogue_test_sha256": "e49cfa88a2368bb4fa72c9597fe82dba39b75efa05343fc8b2ae9e3bccc1ea60",
+  "raw_set_sha256": "d4bfbaee901b398cf6af0bd48ef73310ed66de96aaa3124cd95ce6f5f9a8a0a8",
+  "raw_changes_before": [],
+  "raw_changes_after": [],
+  "source_changes_before": [],
+  "source_changes_after": [],
+  "log": "/tmp/imperathen-dialog-integration-92cf-20261130/wip14-dialogue-140.log",
+  "log_bytes": 4301,
+  "log_sha256": "0104c2561c4828891dd1a3aa84c06970b0be6706dc6e9ccb997da16692df4a4a",
+  "error_line_count": 0,
+  "script_error_line_count": 0,
+  "warning_line_count": 0,
+  "leak_line_count": 0,
+  "result_lines": [
+    "COMPANION_DIALOG_CAMERA_RESULT checks=140 failures=0 visible_meshes=13",
+    "COMPANION_DIALOG_CAMERA_PASS"
+  ]
+}

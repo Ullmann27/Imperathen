@@ -1,0 +1,975 @@
+{
+  "format": "imperathen-rendered-runtime-stage-v2",
+  "requested": 19,
+  "staged": 19,
+  "assets": [
+    {
+      "stable_id": "armor_roman_muscle_cuirass",
+      "task_id": "e6687410-20ed-48a1-8823-e591df9cb1d1",
+      "source_sha256": "9a35f68bd73f999f270b7e9d0096ee32c91aec075d5a2d98f099d51698161d58",
+      "source_bytes": 142232400,
+      "source_textured": true,
+      "role": "static_review",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/recovery/armor_roman_muscle_cuirass_0.glb",
+          "sha256": "3fc740c31dd08568e294ce632aa2eb7805d0ba437ff792da74a665b0d5c7ad4e",
+          "bytes": 16290860,
+          "triangles": 30000,
+          "max_texture_edge": 2048,
+          "texture_count": 3
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/recovery/armor_roman_muscle_cuirass_1.glb",
+          "sha256": "8fddae096ae6f44613d5e485d6a7150f83a99b8f490e476aa97cf7c2c5ea9e7d",
+          "bytes": 4812548,
+          "triangles": 9000,
+          "max_texture_edge": 1024,
+          "texture_count": 3
+        }
+      ]
+    },
+    {
+      "stable_id": "building_roman_imperial_temple",
+      "task_id": "629bd668-c5ed-4057-bd6d-c02322c80e4e",
+      "source_sha256": "39d7c33c1f489410c90b74d7b787a30a600925e1fd85957451d6e1a1ac209325",
+      "source_bytes": 180997876,
+      "source_textured": true,
+      "role": "world_temple",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/world/roman_meshy_temple_0.glb",
+          "sha256": "3f772ee9ec51a546c9271dc040177eaf80e88ca5f42419d7d99b720997e5b503",
+          "bytes": 20869376,
+          "triangles": 120000,
+          "max_texture_edge": 2048,
+          "texture_count": 3
+        },
+        {
+          "level": 1,
+          "path": "assets/world/roman_meshy_temple_1.glb",
+          "sha256": "0a7753bbc4935231f31596a452c1aaa7c54bb229c87a71dab63facaec7760593",
+          "bytes": 6149108,
+          "triangles": 45000,
+          "max_texture_edge": 1024,
+          "texture_count": 3
+        },
+        {
+          "level": 2,
+          "path": "assets/world/roman_meshy_temple_2.glb",
+          "sha256": "632d8f98729192615ec5f9ba319d1cda76ead08354291a323e73b4a7a5f94c7b",
+          "bytes": 1913860,
+          "triangles": 15000,
+          "max_texture_edge": 512,
+          "texture_count": 3
+        }
+      ],
+      "additional_files": [
+        {
+          "path": "assets/world/roman_temple_review.json",
+          "bytes": 1386,
+          "sha256": "80707cf1eb54c7d8fc0176c6fb5b6467ca2e6dafb36f96570fe51b3c52721b01"
+        }
+      ]
+    },
+    {
+      "stable_id": "gear_roman_four_horn_saddle",
+      "task_id": "01a20924-cc2d-73ae-aeb5-2e8dbcdf2739",
+      "source_sha256": "231c99a8e485e84d05004bb54f4f975533c552919ab81f612230b7b5a653362d",
+      "source_bytes": 19204448,
+      "source_textured": true,
+      "role": "static_review",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/recovery/gear_roman_four_horn_saddle_0.glb",
+          "sha256": "a2d32fc1fd59178f6dcede71e7943d6ff5ee8de48db65199e59bb61d28d903d2",
+          "bytes": 11666980,
+          "triangles": 9455,
+          "max_texture_edge": 2048,
+          "texture_count": 3
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/recovery/gear_roman_four_horn_saddle_1.glb",
+          "sha256": "8a167d169fe9b29f8e9463fe10b912cd16fa092ea76d3d25c37ef09740ef2cc2",
+          "bytes": 3561144,
+          "triangles": 9000,
+          "max_texture_edge": 1024,
+          "texture_count": 3
+        }
+      ]
+    },
+    {
+      "stable_id": "historical_caesar_58bce_candidate",
+      "task_id": "01a20926-85e5-70be-a646-d57d40c474d0",
+      "source_sha256": "b9a8269042fdbfb63ec4c5ad5ec8d3f6c99d19499b8aa330f46b8b25ff73f9da",
+      "source_bytes": 570020,
+      "source_textured": false,
+      "role": "static_review",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/recovery/historical_caesar_58bce_candidate_0.glb",
+          "sha256": "35ac4b49fb299be2c65c65f9d3f6682fec0e6909662017bcc71976e790164000",
+          "bytes": 2489512,
+          "triangles": 30000,
+          "max_texture_edge": 2048,
+          "texture_count": 0
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/recovery/historical_caesar_58bce_candidate_1.glb",
+          "sha256": "a9d04443516ab99b833a3489f32ca56209acdda9deea670be235c35e47855094",
+          "bytes": 697812,
+          "triangles": 9000,
+          "max_texture_edge": 1024,
+          "texture_count": 0
+        }
+      ]
+    },
+    {
+      "stable_id": "historical_caesar_image",
+      "task_id": "daf2d776-1be5-4960-bdec-bbab84523699",
+      "source_sha256": "9b0889c2397296aa4ffc4ca83182a7ad64e5c0703b9a59de20e453be0ca0d051",
+      "source_bytes": 97248940,
+      "source_textured": true,
+      "role": "static_review",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/recovery/historical_caesar_image_0.glb",
+          "sha256": "0eaad6d49a75b2cbd09f65791f22a4731df04727ae8fd0da2a7446fc41265592",
+          "bytes": 14450652,
+          "triangles": 30000,
+          "max_texture_edge": 2048,
+          "texture_count": 3
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/recovery/historical_caesar_image_1.glb",
+          "sha256": "3a9ee236b49fcc24e19ccf11268668712b13709c5cc8d969f3f14b407c6f2257",
+          "bytes": 4247428,
+          "triangles": 9000,
+          "max_texture_edge": 1024,
+          "texture_count": 3
+        }
+      ]
+    },
+    {
+      "stable_id": "mount_ancient_cavalry_horse",
+      "task_id": "01a20934-c44a-77ea-95a7-5e2c2c804d5e",
+      "source_sha256": "01a7ca06bf72c6edb1311c9549c0668ee68e4f0188acd8e23cc9165730fed5df",
+      "source_bytes": 456332,
+      "source_textured": false,
+      "role": "static_review",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/recovery/mount_ancient_cavalry_horse_0.glb",
+          "sha256": "6dcff07e26693645b44b2c56b7e648c6b827045be9e51678ddbcb68ce6ffc955",
+          "bytes": 1934284,
+          "triangles": 23115,
+          "max_texture_edge": 2048,
+          "texture_count": 0
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/recovery/mount_ancient_cavalry_horse_1.glb",
+          "sha256": "a2f28b6909a47e4f4dc7bfb54f0b7346dbc5f9b6e84fd78b84af6bd18f4c6b5f",
+          "bytes": 701768,
+          "triangles": 9000,
+          "max_texture_edge": 1024,
+          "texture_count": 0
+        }
+      ]
+    },
+    {
+      "stable_id": "resource_galena",
+      "task_id": "01a20926-3f65-721f-9f63-6f5a42644d73",
+      "source_sha256": "9f666da9187d2cb39f98494bbd1953fd1bb974d4b81a323be9975288954307b2",
+      "source_bytes": 171680,
+      "source_textured": false,
+      "role": "static_review",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/recovery/resource_galena_0.glb",
+          "sha256": "49520ae7a26eaa3b0e2ea12fc040e7289768023cdd6a1903e1a25a29946a9b57",
+          "bytes": 717684,
+          "triangles": 9198,
+          "max_texture_edge": 2048,
+          "texture_count": 0
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/recovery/resource_galena_1.glb",
+          "sha256": "be050eb2edebd6b310c71286f02c35a6c8305f7e5af31151b19dc5a10ab0d090",
+          "bytes": 702840,
+          "triangles": 9000,
+          "max_texture_edge": 1024,
+          "texture_count": 0
+        }
+      ]
+    },
+    {
+      "stable_id": "unit_germanic_light_spearman",
+      "task_id": "01a20922-4d17-70f5-89b9-7a658e7dae82",
+      "source_sha256": "377b4559e4e1746df0377f80284883b3499761ad85f4594047dce41fa9acb08e",
+      "source_bytes": 25138612,
+      "source_textured": true,
+      "role": "static_review",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/recovery/unit_germanic_light_spearman_0.glb",
+          "sha256": "e6e6b104691f6d6bb4e3765c2122d5b452206932af4e8723a4dd420d55aa4bb2",
+          "bytes": 14990708,
+          "triangles": 29555,
+          "max_texture_edge": 2048,
+          "texture_count": 3
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/recovery/unit_germanic_light_spearman_1.glb",
+          "sha256": "bfaf23aa0e612e74c5a8f1baed2ee03b2e96aceef99f03b003e54b385b02d70e",
+          "bytes": 4331884,
+          "triangles": 9000,
+          "max_texture_edge": 1024,
+          "texture_count": 3
+        }
+      ]
+    },
+    {
+      "stable_id": "unit_germanic_mounted_retainer",
+      "task_id": "01a20922-790b-77dc-aa63-9cee4c47c625",
+      "source_sha256": "2a17910f5e33a49af1193b2693124bb33cb95ac6161af475f01e2e1d823902c3",
+      "source_bytes": 23457180,
+      "source_textured": true,
+      "role": "static_review",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/recovery/unit_germanic_mounted_retainer_0.glb",
+          "sha256": "9b1754f6ac4f9adcd89559b3ac47e7b801c55a163abd1b6082022690f9d67e92",
+          "bytes": 14597288,
+          "triangles": 29278,
+          "max_texture_edge": 2048,
+          "texture_count": 3
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/recovery/unit_germanic_mounted_retainer_1.glb",
+          "sha256": "aa016d1e5abfb48f8150b2be7076924d2061560cf6a1ca750c94b32522ff372b",
+          "bytes": 4382924,
+          "triangles": 9000,
+          "max_texture_edge": 1024,
+          "texture_count": 3
+        }
+      ]
+    },
+    {
+      "stable_id": "unit_legacy_blacksmith",
+      "task_id": "01a208fe-236f-731b-97da-2cd94a6e2e09",
+      "source_sha256": "9f972cab24f3ea8dd896e7d19058dc2c83688942c2cfffd46357670c2aa947e0",
+      "source_bytes": 8350208,
+      "source_textured": true,
+      "role": "owner_story",
+      "tiers": [
+        {
+          "name": "unit_legacy_blacksmith_0.glb",
+          "sha256": "9087d2b653bde81b6a3542d30561884fabc6b83b9070219922a2dd39e90f0a8d",
+          "bytes": 8612260,
+          "triangles": 15484,
+          "tested_frames": 761,
+          "tear_events": 0,
+          "level": 0,
+          "path": "assets/meshy/characters/unit_legacy_blacksmith_0.glb",
+          "bones": 15,
+          "clips": [
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "work",
+            "gather",
+            "train",
+            "attack",
+            "block",
+            "hit",
+            "death"
+          ],
+          "max_texture_edge": 2048
+        },
+        {
+          "name": "unit_legacy_blacksmith_1.glb",
+          "sha256": "b0fd3b707dc099fc26c0b09d719b1a29708304de9aeb9caefed672055dee1996",
+          "bytes": 924556,
+          "triangles": 10000,
+          "tested_frames": 761,
+          "tear_events": 0,
+          "level": 1,
+          "path": "assets/meshy/characters/unit_legacy_blacksmith_1.glb",
+          "bones": 15,
+          "clips": [
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "work",
+            "gather",
+            "train",
+            "attack",
+            "block",
+            "hit",
+            "death"
+          ],
+          "max_texture_edge": 1024
+        },
+        {
+          "name": "unit_legacy_blacksmith_2.glb",
+          "sha256": "74350801003b757b615507b98d34f003cf7d1396bb0460424bb0421eae152b00",
+          "bytes": 434136,
+          "triangles": 3497,
+          "tested_frames": 761,
+          "tear_events": 0,
+          "level": 2,
+          "path": "assets/meshy/characters/unit_legacy_blacksmith_2.glb",
+          "bones": 15,
+          "clips": [
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "work",
+            "gather",
+            "train",
+            "attack",
+            "block",
+            "hit",
+            "death"
+          ],
+          "max_texture_edge": 512
+        },
+        {
+          "name": "unit_legacy_blacksmith_3.glb",
+          "sha256": "df96173a9ee3f46805cf6d96324e7dadfd32fe994107529fb0e267f19b1495eb",
+          "bytes": 252908,
+          "triangles": 1196,
+          "tested_frames": 761,
+          "tear_events": 0,
+          "level": 3,
+          "path": "assets/meshy/characters/unit_legacy_blacksmith_3.glb",
+          "bones": 15,
+          "clips": [
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "work",
+            "gather",
+            "train",
+            "attack",
+            "block",
+            "hit",
+            "death"
+          ],
+          "max_texture_edge": 256
+        }
+      ]
+    },
+    {
+      "stable_id": "unit_legacy_gladiator",
+      "task_id": "01a20913-e8fb-7039-9639-f72d1d54cfdd",
+      "source_sha256": "977e0cc2190b9267711a8a353593f21173335460015a41b80a207f30471585b5",
+      "source_bytes": 8040208,
+      "source_textured": true,
+      "role": "animated_candidate",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/characters/unit_legacy_gladiator_0.glb",
+          "sha256": "85dc66b0f0162955d8d17e90f6c8722697e10bca1fa7495eaf27d5f09cb47123",
+          "bytes": 8434948,
+          "triangles": 15567,
+          "max_texture_edge": 2048,
+          "texture_count": 3,
+          "bones": 15,
+          "clips": [
+            "attack",
+            "block",
+            "death",
+            "gather",
+            "hit",
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "train",
+            "work"
+          ],
+          "tested_frames": 761,
+          "tear_events": 0
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/characters/unit_legacy_gladiator_1.glb",
+          "sha256": "f2ade0ca0ef8732022fe38165dd4392c769ceab6101d2afcc1726f1dcdac5d8b",
+          "bytes": 4547712,
+          "triangles": 10000,
+          "max_texture_edge": 1024,
+          "texture_count": 3,
+          "bones": 15,
+          "clips": [
+            "attack",
+            "block",
+            "death",
+            "gather",
+            "hit",
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "train",
+            "work"
+          ],
+          "tested_frames": 761,
+          "tear_events": 0
+        },
+        {
+          "level": 2,
+          "path": "assets/meshy/characters/unit_legacy_gladiator_2.glb",
+          "sha256": "92686b8cc50f0d98f53052ef72363dfb23ab9f7bcb8b95861ce366d9b6a712ae",
+          "bytes": 1424408,
+          "triangles": 3492,
+          "max_texture_edge": 512,
+          "texture_count": 3,
+          "bones": 15,
+          "clips": [
+            "attack",
+            "block",
+            "death",
+            "gather",
+            "hit",
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "train",
+            "work"
+          ],
+          "tested_frames": 761,
+          "tear_events": 0
+        },
+        {
+          "level": 3,
+          "path": "assets/meshy/characters/unit_legacy_gladiator_3.glb",
+          "sha256": "94b080281e00e07fa2ed0c0a695aaed3c49e4f78d4e9532540e1c5e6d5f650fb",
+          "bytes": 540092,
+          "triangles": 1191,
+          "max_texture_edge": 256,
+          "texture_count": 3,
+          "bones": 15,
+          "clips": [
+            "attack",
+            "block",
+            "death",
+            "gather",
+            "hit",
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "train",
+            "work"
+          ],
+          "tested_frames": 761,
+          "tear_events": 0
+        }
+      ]
+    },
+    {
+      "stable_id": "unit_legacy_mail_soldier",
+      "task_id": "01a20913-d021-722f-a1e0-10095201c6da",
+      "source_sha256": "3549d86c63a26fb90af84aa4241d3f04139a9c2e5552add7b6fc353954d20f6f",
+      "source_bytes": 8518648,
+      "source_textured": true,
+      "role": "animated_candidate",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/characters/unit_legacy_mail_soldier_0.glb",
+          "sha256": "08c2a0c4da2d5e07442290f29a2153057cf45edc61fc462faf63085ac8ad8543",
+          "bytes": 8806304,
+          "triangles": 14733,
+          "max_texture_edge": 2048,
+          "texture_count": 3,
+          "bones": 15,
+          "clips": [
+            "attack",
+            "block",
+            "death",
+            "gather",
+            "hit",
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "train",
+            "work"
+          ],
+          "tested_frames": 761,
+          "tear_events": 0
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/characters/unit_legacy_mail_soldier_1.glb",
+          "sha256": "4ba5fc09681e12a3ec891e34288fa3c082c3b786f8943f4200d3696d3dab0a82",
+          "bytes": 4792280,
+          "triangles": 10000,
+          "max_texture_edge": 1024,
+          "texture_count": 3,
+          "bones": 15,
+          "clips": [
+            "attack",
+            "block",
+            "death",
+            "gather",
+            "hit",
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "train",
+            "work"
+          ],
+          "tested_frames": 761,
+          "tear_events": 0
+        },
+        {
+          "level": 2,
+          "path": "assets/meshy/characters/unit_legacy_mail_soldier_2.glb",
+          "sha256": "0dc844d049cc272a54a41ad2be4cf24c6d70d490cb131c3dfc7045e92d37ab18",
+          "bytes": 1425112,
+          "triangles": 3496,
+          "max_texture_edge": 512,
+          "texture_count": 3,
+          "bones": 15,
+          "clips": [
+            "attack",
+            "block",
+            "death",
+            "gather",
+            "hit",
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "train",
+            "work"
+          ],
+          "tested_frames": 761,
+          "tear_events": 0
+        },
+        {
+          "level": 3,
+          "path": "assets/meshy/characters/unit_legacy_mail_soldier_3.glb",
+          "sha256": "c66720ad8f4abceca95a9dcc59d451f28570b2f7013410281ea3d7d7ba135d51",
+          "bytes": 532676,
+          "triangles": 1196,
+          "max_texture_edge": 256,
+          "texture_count": 3,
+          "bones": 15,
+          "clips": [
+            "attack",
+            "block",
+            "death",
+            "gather",
+            "hit",
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "train",
+            "work"
+          ],
+          "tested_frames": 761,
+          "tear_events": 0
+        }
+      ]
+    },
+    {
+      "stable_id": "unit_legacy_roman_legionary_segmentata",
+      "task_id": "01a208f9-5601-7111-8751-e447499039dc",
+      "source_sha256": "ed81d048a87d9c6e1118e56093c0dea130c9ad1a33f327efe74f111962858230",
+      "source_bytes": 8853336,
+      "source_textured": true,
+      "role": "animated_candidate",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_0.glb",
+          "sha256": "5abe84a09fe50b63c599b6236ccb0304800700e0b7c6baf1b10614424f363510",
+          "bytes": 9159996,
+          "triangles": 15218,
+          "max_texture_edge": 2048,
+          "texture_count": 3,
+          "bones": 15,
+          "clips": [
+            "attack",
+            "block",
+            "death",
+            "gather",
+            "hit",
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "train",
+            "work"
+          ],
+          "tested_frames": 761,
+          "tear_events": 0
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_1.glb",
+          "sha256": "850476a5f83bcade108ef6400dc94201325846257ce3ebf61d12180b5c75685f",
+          "bytes": 4937240,
+          "triangles": 10000,
+          "max_texture_edge": 1024,
+          "texture_count": 3,
+          "bones": 15,
+          "clips": [
+            "attack",
+            "block",
+            "death",
+            "gather",
+            "hit",
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "train",
+            "work"
+          ],
+          "tested_frames": 761,
+          "tear_events": 0
+        },
+        {
+          "level": 2,
+          "path": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_2.glb",
+          "sha256": "1c786533f698d8ff2f8767dc1b478b88d341a8e2686c0010f691e9e56f6d7cba",
+          "bytes": 1537112,
+          "triangles": 3498,
+          "max_texture_edge": 512,
+          "texture_count": 3,
+          "bones": 15,
+          "clips": [
+            "attack",
+            "block",
+            "death",
+            "gather",
+            "hit",
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "train",
+            "work"
+          ],
+          "tested_frames": 761,
+          "tear_events": 0
+        },
+        {
+          "level": 3,
+          "path": "assets/meshy/characters/unit_legacy_roman_legionary_segmentata_3.glb",
+          "sha256": "c0e57b979402cde4f066399981050210dd132577d5d6226bd0a5b92e07d35298",
+          "bytes": 575808,
+          "triangles": 1199,
+          "max_texture_edge": 256,
+          "texture_count": 3,
+          "bones": 15,
+          "clips": [
+            "attack",
+            "block",
+            "death",
+            "gather",
+            "hit",
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "train",
+            "work"
+          ],
+          "tested_frames": 761,
+          "tear_events": 0
+        }
+      ]
+    },
+    {
+      "stable_id": "unit_legacy_tunic_villager",
+      "task_id": "01a208fe-0855-74e0-b2ad-2f5c2791c0d0",
+      "source_sha256": "a7b1bcbe364ae636d7571886401d298099f5472bec2a82f0df45401d6e7e9507",
+      "source_bytes": 8958280,
+      "source_textured": true,
+      "role": "owner_story",
+      "tiers": [
+        {
+          "name": "unit_legacy_tunic_villager_0.glb",
+          "sha256": "38def67d17497244ea9b066f137480c106f97c40a55e833861253c5e4dece9b0",
+          "bytes": 9312776,
+          "triangles": 14231,
+          "tested_frames": 761,
+          "tear_events": 0,
+          "level": 0,
+          "path": "assets/meshy/characters/unit_legacy_tunic_villager_0.glb",
+          "bones": 15,
+          "clips": [
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "work",
+            "gather",
+            "train",
+            "attack",
+            "block",
+            "hit",
+            "death"
+          ],
+          "max_texture_edge": 2048
+        },
+        {
+          "name": "unit_legacy_tunic_villager_1.glb",
+          "sha256": "dd92e8f710dab8a06582586a4a8be96ee9bc0975f305244a3fdb790e88caa487",
+          "bytes": 1130372,
+          "triangles": 9975,
+          "tested_frames": 761,
+          "tear_events": 0,
+          "level": 1,
+          "path": "assets/meshy/characters/unit_legacy_tunic_villager_1.glb",
+          "bones": 15,
+          "clips": [
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "work",
+            "gather",
+            "train",
+            "attack",
+            "block",
+            "hit",
+            "death"
+          ],
+          "max_texture_edge": 1024
+        },
+        {
+          "name": "unit_legacy_tunic_villager_2.glb",
+          "sha256": "51a40cf1fc1532f257a4f95402da2c8be717e41342aae5d369756560cf2a010c",
+          "bytes": 490216,
+          "triangles": 3438,
+          "tested_frames": 761,
+          "tear_events": 0,
+          "level": 2,
+          "path": "assets/meshy/characters/unit_legacy_tunic_villager_2.glb",
+          "bones": 15,
+          "clips": [
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "work",
+            "gather",
+            "train",
+            "attack",
+            "block",
+            "hit",
+            "death"
+          ],
+          "max_texture_edge": 512
+        },
+        {
+          "name": "unit_legacy_tunic_villager_3.glb",
+          "sha256": "18277372f3b3bf56665e1461b57e6b2b422820aac464151a0012a223d62d5c86",
+          "bytes": 270392,
+          "triangles": 1136,
+          "tested_frames": 761,
+          "tear_events": 0,
+          "level": 3,
+          "path": "assets/meshy/characters/unit_legacy_tunic_villager_3.glb",
+          "bones": 15,
+          "clips": [
+            "idle",
+            "march",
+            "run",
+            "talk",
+            "work",
+            "gather",
+            "train",
+            "attack",
+            "block",
+            "hit",
+            "death"
+          ],
+          "max_texture_edge": 256
+        }
+      ]
+    },
+    {
+      "stable_id": "unit_roman_aux_archer",
+      "task_id": "01a20922-2cd0-7548-8505-5e2a143809ac",
+      "source_sha256": "79bf1148a66f23bfa8b9dd2b7c7a315be0cdb2ece47194e087d9b96a37342018",
+      "source_bytes": 21435244,
+      "source_textured": true,
+      "role": "static_review",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/recovery/unit_roman_aux_archer_0.glb",
+          "sha256": "eb18794f36d29207c875ecaadfb151eb06dbe8f1a7ffa62736ac92f07ac08ae8",
+          "bytes": 13202452,
+          "triangles": 29218,
+          "max_texture_edge": 2048,
+          "texture_count": 3
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/recovery/unit_roman_aux_archer_1.glb",
+          "sha256": "a2230d4b8e86547012cb0bb6a7489cfd348501c8b6cbaa51a0ba3ca29c840fcb",
+          "bytes": 3945324,
+          "triangles": 9000,
+          "max_texture_edge": 1024,
+          "texture_count": 3
+        }
+      ]
+    },
+    {
+      "stable_id": "unit_roman_heavy_cavalry_rider",
+      "task_id": "01a20922-0cce-7353-80a4-3d06dead3be3",
+      "source_sha256": "8277efdc7b388429a3ad1900b4592c92460643a0572dfa4bb80bfecb887a9e84",
+      "source_bytes": 21468276,
+      "source_textured": true,
+      "role": "static_review",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/recovery/unit_roman_heavy_cavalry_rider_0.glb",
+          "sha256": "b018bdce2293fc321657461087337e71c97f3029633821862293014e94cf1c39",
+          "bytes": 13134016,
+          "triangles": 26817,
+          "max_texture_edge": 2048,
+          "texture_count": 3
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/recovery/unit_roman_heavy_cavalry_rider_1.glb",
+          "sha256": "ac848d0b1fa13feb42f36d7076b0e69784c7e68889b5ea621da94a4b93a71eb6",
+          "bytes": 4239620,
+          "triangles": 9000,
+          "max_texture_edge": 1024,
+          "texture_count": 3
+        }
+      ]
+    },
+    {
+      "stable_id": "unit_roman_light_cavalry_rider",
+      "task_id": "01a20922-1d22-777f-b822-865f6b994efe",
+      "source_sha256": "ce951f45320868ea572fdb3d24a175b9e4872049727fe40e0689c52a846ffc3e",
+      "source_bytes": 20080968,
+      "source_textured": true,
+      "role": "static_review",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/recovery/unit_roman_light_cavalry_rider_0.glb",
+          "sha256": "7324ae3c2680e7827a97a93512fd34284339524377f4ef5e2e843ed8a0936432",
+          "bytes": 12431448,
+          "triangles": 25158,
+          "max_texture_edge": 2048,
+          "texture_count": 3
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/recovery/unit_roman_light_cavalry_rider_1.glb",
+          "sha256": "575cad3c62298053fc8a10b0cc286968249305054b3f8a8da06ad47cfe0796ad",
+          "bytes": 3988508,
+          "triangles": 9000,
+          "max_texture_edge": 1024,
+          "texture_count": 3
+        }
+      ]
+    },
+    {
+      "stable_id": "weap_crossbow_concept",
+      "task_id": "01a2091d-61c4-7096-8831-4b411f591505",
+      "source_sha256": "edea1f0d2b1e8f9526b0ae18e5c54a92715eb57c3cfe5ee8411770fbd4b08a5c",
+      "source_bytes": 4042944,
+      "source_textured": true,
+      "role": "static_review",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/recovery/weap_crossbow_concept_0.glb",
+          "sha256": "ca499df0801bf1d937df22cc824c21a20c6ab47791d589b5c1810b100bfdc045",
+          "bytes": 4027340,
+          "triangles": 2588,
+          "max_texture_edge": 2048,
+          "texture_count": 3
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/recovery/weap_crossbow_concept_1.glb",
+          "sha256": "2d6039bffaf4fff4ef2f8fe9965446cc8f610311b38863d27eb72704275a2e72",
+          "bytes": 1770780,
+          "triangles": 2588,
+          "max_texture_edge": 1024,
+          "texture_count": 3
+        }
+      ]
+    },
+    {
+      "stable_id": "weap_roman_aux_bow",
+      "task_id": "01a2091d-8656-76a6-bb5d-ed0e061dddb6",
+      "source_sha256": "2663515295088886d34b4b377c032c9bc6256d0df3ed1ae90c872c05e7ac4396",
+      "source_bytes": 7011756,
+      "source_textured": true,
+      "role": "static_review",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "assets/meshy/recovery/weap_roman_aux_bow_0.glb",
+          "sha256": "466d80bced951f050a828bce9d016198246fd5871bc1394b951dfa2231e129b2",
+          "bytes": 7000548,
+          "triangles": 1819,
+          "max_texture_edge": 2048,
+          "texture_count": 3
+        },
+        {
+          "level": 1,
+          "path": "assets/meshy/recovery/weap_roman_aux_bow_1.glb",
+          "sha256": "d113ae45b7952d09e9c97634dfd3c0ade76087cee467bf8debefb306a8c919bc",
+          "bytes": 3748964,
+          "triangles": 1819,
+          "max_texture_edge": 1024,
+          "texture_count": 3
+        }
+      ]
+    }
+  ],
+  "runtime_glbs": 49,
+  "static_review_families": 13,
+  "new_animated_families": 3,
+  "owner_story_families": 2,
+  "world_temple_families": 1,
+  "unique_derivative_bytes": 265138964,
+  "catalog_sha256": "8195307b856e25c1b5e1533502eb7c690168119172f103a8b31d423bf9d29c9d",
+  "city_catalog_sha256": "1e134f806d5b7e2066d1bfb76cfd238cf8077b1ca9093e70c7ae3f65bda84328",
+  "source_originals_committed": false,
+  "apk_verified": false
+}

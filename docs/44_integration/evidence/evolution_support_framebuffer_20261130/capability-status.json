@@ -1,0 +1,61 @@
+{
+  "schema": "imperathen.framebuffer-capability/v1",
+  "observed_utc": "2026-11-30T20:51:53.639699+00:00",
+  "attempts": 1,
+  "display": 190,
+  "auto_display_retry": false,
+  "xauth": "unchanged original xvfb-run wrapper",
+  "tcp_listening": false,
+  "download_or_install": false,
+  "sdk_touched": false,
+  "privilege_or_transport_alternative": false,
+  "command_exit_code": 1,
+  "image_created": false,
+  "renderer_report_created": false,
+  "product_gate_passed": false,
+  "files": {
+    "xvfb.log": {
+      "bytes": 526,
+      "sha256": "6350772936a0ffc68079a642c1dd8b107938d9a063e423733f17edc48cada2a5"
+    },
+    "godot.log": {
+      "bytes": 38,
+      "sha256": "e6bf0a0c17260f6c4a119316631c9eff46371958f961e235ec6832c2d0bee59e"
+    },
+    "probe.gd": {
+      "bytes": 4225,
+      "sha256": "160a73795b239ae1dde65dd8d4b6019fbc27b305e38a691ec04b22489d8df9d4"
+    },
+    "project.godot": {
+      "bytes": 415,
+      "sha256": "713c9b96046eca0589c0bc7e1ef5dbbe00726e3fe7185605d14fc5b5965046c0"
+    }
+  },
+  "command": [
+    "/workspace/scratch/2c007901863c/runtime/renderer/usr/bin/xvfb-run",
+    "--server-num=190",
+    "--error-file=/home/agent/imperathen-framebuffer-probe/xvfb.log",
+    "--server-args=-screen 0 1280x720x24 -nolisten tcp",
+    "/tmp/imperathen-android-toolchain/engine/godot",
+    "--display-driver",
+    "x11",
+    "--rendering-method",
+    "gl_compatibility",
+    "--path",
+    "/home/agent/imperathen-framebuffer-probe",
+    "--fixed-fps",
+    "30",
+    "--script",
+    "res://probe.gd"
+  ],
+  "environment_changes": {
+    "PATH_prefix": "/workspace/scratch/2c007901863c/runtime/renderer/usr/bin",
+    "LIBGL_ALWAYS_SOFTWARE": "1"
+  },
+  "display_190_lock_and_socket_absent_before_start": true,
+  "failure_scope": "Xvfb could not establish local/unix listening sockets; Godot was not started",
+  "errno_reported_in_current_log": null,
+  "renderer_name": null,
+  "renderer_version": null,
+  "xvfb_error": "_XSERVTransSocketOpenCOTSServer: Unable to open socket for local\n_XSERVTransOpen: transport open failed for local/c1709741ed63:190\n_XSERVTransMakeAllCOTSServerListeners: failed to open listener for local\n_XSERVTransSocketOpenCOTSServer: Unable to open socket for unix\n_XSERVTransOpen: transport open failed for unix/c1709741ed63:190\n_XSERVTransMakeAllCOTSServerListeners: failed to open listener for unix\n(EE) \nFatal server error:\n(EE) Cannot establish any listening sockets - Make sure an X server isn't already running(EE) \n"
+}

@@ -17,6 +17,8 @@ const REF_HEAD := 1.46
 const Core = preload("res://scripts/domain/melee/melee_core.gd")
 const KITS := {
 	"youth_unarmed": {"stance":"unarmed", "weapon_axis":Vector3.ZERO, "weapon_edge":Vector3.ZERO, "shield_normal":Vector3.ZERO},
+	"youth_civil": {"stance":"unarmed", "weapon_axis":Vector3.ZERO, "weapon_edge":Vector3.ZERO, "shield_normal":Vector3.ZERO},
+	"youth_armoured": {"stance":"unarmed", "weapon_axis":Vector3.ZERO, "weapon_edge":Vector3.ZERO, "shield_normal":Vector3.ZERO},
 	"legionary": {"stance":"roman", "weapon_axis":Vector3.UP, "weapon_edge":Vector3.RIGHT, "shield_normal":Vector3.BACK},
 	"axe_fighter": {"stance":"germanic", "weapon_axis":Vector3.UP, "weapon_edge":Vector3.BACK, "shield_normal":Vector3.BACK},
 	"spearman": {"stance":"roman", "weapon_axis":Vector3.ZERO, "weapon_edge":Vector3.RIGHT, "shield_normal":Vector3.BACK},

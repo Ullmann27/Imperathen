@@ -1,0 +1,967 @@
+{
+  "schema_version": 1,
+  "validator": "tools/characters/validate_hero.py",
+  "checked_at_utc": "2026-12-01T03:52:19.109665+00:00",
+  "scope": "Static decoded export bytes only; no visual, engine, or Android device approval.",
+  "status": "passed",
+  "triangles_strictly_decrease": true,
+  "errors": [],
+  "assets": [
+    {
+      "path": "prototype/assets/characters/marcus_quality_0.glb",
+      "lod": 0,
+      "status": "passed",
+      "errors": [],
+      "warnings": [
+        "Skin/animation runtime behavior is outside this static export gate"
+      ],
+      "bytes": 15301508,
+      "sha256": "65756ee748d11ffa75b4d957c7edd99cf8514847707ded9eafd223f710ae0460",
+      "geometry": {
+        "triangles_unique_meshes": 32820,
+        "meshes": 14,
+        "primitives": 14,
+        "materials": 5,
+        "textured_materials": 4
+      },
+      "textures": {
+        "maximum_edge": 2048,
+        "allowed_maximum_edge": 2048,
+        "unique_embedded_images": 9,
+        "rgba8_top_level_bytes_estimate": 59768832,
+        "memory_note": "Unique source images at 4 bytes/pixel, without mipmaps; not measured Android VRAM or compressed GPU allocation",
+        "images": [
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 423373,
+            "sha256": "88c18151a4f4757f612ca8acf4ee5e8e6fb6b980f7142c40cfff9d77dca28685",
+            "index": 0,
+            "name": "HeroSkin_micro_normal",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 2048,
+            "height": 2048,
+            "bytes": 6055603,
+            "sha256": "18346be22b3a91a3bb0c7e8c0860c5d3499b1b5181e272b3a220af5dcd1ca604",
+            "index": 1,
+            "name": "Marcus_skin_albedo",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 266342,
+            "sha256": "e26c5e4898af9e20811f453cc1e1c071fb129bf6da4712f38a634361fdd5094d",
+            "index": 2,
+            "name": "HeroSkin_roughness",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 5740,
+            "sha256": "0c12c174c08d9eaae4d79338bda138473722ad42842e22545dab53b2c7dcf014",
+            "index": 3,
+            "name": "HeroLinen_weave_normal",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 435008,
+            "sha256": "112f648a110cf3301498f9fff74a9687f56b845eca74a2c71a69eba50c502ae9",
+            "index": 4,
+            "name": "Marcus_warm_woven_tunic",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 268651,
+            "sha256": "ddf78f07fe4773416f0c8983fe45d77594996e7eb8fb55804b016426a2650415",
+            "index": 5,
+            "name": "HeroLinen_roughness",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 610817,
+            "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+            "index": 6,
+            "name": "brown_eye",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 2048,
+            "height": 2048,
+            "bytes": 1626745,
+            "sha256": "2cfac7619f8eec77dd90df979d912415058f4f0fc16940cba40a8eb1ae6d74b5",
+            "index": 7,
+            "name": "short02_normal",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 2048,
+            "height": 2048,
+            "bytes": 3434626,
+            "sha256": "878aca44d94ff9114f1a5c2a5220c9a40bb6412109fe59a9af3ab5c251f4b61d",
+            "index": 8,
+            "name": "Marcus_dark_brown_hair",
+            "embedded": true
+          }
+        ]
+      },
+      "skin_bones": [
+        [
+          "Pelvis",
+          "Spine",
+          "Head",
+          "Eye_L",
+          "Eye_R",
+          "Arm_L",
+          "Forearm_L",
+          "Hand_L",
+          "Arm_R",
+          "Forearm_R",
+          "Hand_R",
+          "Thigh_L",
+          "Shin_L",
+          "Foot_L",
+          "Thigh_R",
+          "Shin_R",
+          "Foot_R"
+        ]
+      ],
+      "skin_weights": {
+        "vertex_rows": 18007,
+        "maximum_sum_error": 1.1920928955078125e-07,
+        "invalid_joint_indices": 0,
+        "invalid_weights": 0
+      },
+      "independent_eye_vertices": {
+        "Eye_L": 544,
+        "Eye_R": 532
+      },
+      "body_morphs": {
+        "Mature": {
+          "nonzero_position_rows": 12109,
+          "maximum_displacement_m": 0.029594186820492602,
+          "position_delta_sha256": "71c9cbd0cd445401642af32ddbab7dd58e3d3ad9b88afd447ec2025a7a605363"
+        },
+        "Companion": {
+          "nonzero_position_rows": 4368,
+          "maximum_displacement_m": 0.005882561206817627,
+          "position_delta_sha256": "e336f9db67ef3865e5054a77e0a3afd8f0e1717b557351be086a6a58a7683d49"
+        },
+        "Blink_L": {
+          "nonzero_position_rows": 348,
+          "maximum_displacement_m": 0.01201851873501971,
+          "position_delta_sha256": "60e7f8fc97f84f40810742aead9c51fb1a2f69b93b43e96639604a21c201270e",
+          "maximum_difference_from_other_blink_m": 0.01201851873501971
+        },
+        "Blink_R": {
+          "nonzero_position_rows": 348,
+          "maximum_displacement_m": 0.01201851873501971,
+          "position_delta_sha256": "74e313a6d87ab7b1f2e907fd92b93139e7aeb9e6571cfb8067544080d9ca10d7",
+          "maximum_difference_from_other_blink_m": 0.01201851873501971
+        },
+        "JawOpen": {
+          "nonzero_position_rows": 959,
+          "maximum_displacement_m": 0.018237597775517974,
+          "position_delta_sha256": "2bf679f9154c8297049c112b753e73a9b3918067f4a755b06fdc8ba1d88917ea"
+        },
+        "Smile": {
+          "nonzero_position_rows": 940,
+          "maximum_displacement_m": 0.005134291417707762,
+          "position_delta_sha256": "ef440672262cab26ffb0faa3422175036105f1b4f26004cd4104214804414b82"
+        },
+        "BrowDown": {
+          "nonzero_position_rows": 1695,
+          "maximum_displacement_m": 0.0036257505416870117,
+          "position_delta_sha256": "c5283578fbd2224d94097e6c118704489a453294da5083d2517ef1d6ada1506b"
+        }
+      },
+      "clips": {
+        "idle": {
+          "duration_seconds": 2.0,
+          "varying_sampled_channels": 3
+        },
+        "march": {
+          "duration_seconds": 1.0,
+          "varying_sampled_channels": 13
+        },
+        "run": {
+          "duration_seconds": 0.7200000286102295,
+          "varying_sampled_channels": 13
+        },
+        "gather": {
+          "duration_seconds": 1.159999966621399,
+          "varying_sampled_channels": 10
+        },
+        "talk": {
+          "duration_seconds": 1.3600000143051147,
+          "varying_sampled_channels": 3
+        },
+        "train": {
+          "duration_seconds": 0.8799999952316284,
+          "varying_sampled_channels": 6
+        },
+        "work": {
+          "duration_seconds": 1.600000023841858,
+          "varying_sampled_channels": 4
+        },
+        "block": {
+          "duration_seconds": 1.2000000476837158,
+          "varying_sampled_channels": 1
+        },
+        "attack": {
+          "duration_seconds": 0.800000011920929,
+          "varying_sampled_channels": 6
+        },
+        "hit": {
+          "duration_seconds": 0.47999998927116394,
+          "varying_sampled_channels": 3
+        },
+        "death": {
+          "duration_seconds": 1.2000000476837158,
+          "varying_sampled_channels": 51
+        }
+      },
+      "belt_topology": {
+        "vertices": 96,
+        "triangles": 96,
+        "largest_circumferential_edge_degrees": 7.500002316556689,
+        "scope": "Rest topology only; animated garment clearance is checked separately"
+      }
+    },
+    {
+      "path": "prototype/assets/characters/marcus_quality_1.glb",
+      "lod": 1,
+      "status": "passed",
+      "errors": [],
+      "warnings": [
+        "Skin/animation runtime behavior is outside this static export gate"
+      ],
+      "bytes": 6441884,
+      "sha256": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0",
+      "geometry": {
+        "triangles_unique_meshes": 16465,
+        "meshes": 14,
+        "primitives": 14,
+        "materials": 5,
+        "textured_materials": 4
+      },
+      "textures": {
+        "maximum_edge": 1024,
+        "allowed_maximum_edge": 1024,
+        "unique_embedded_images": 9,
+        "rgba8_top_level_bytes_estimate": 22020096,
+        "memory_note": "Unique source images at 4 bytes/pixel, without mipmaps; not measured Android VRAM or compressed GPU allocation",
+        "images": [
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 423373,
+            "sha256": "88c18151a4f4757f612ca8acf4ee5e8e6fb6b980f7142c40cfff9d77dca28685",
+            "index": 0,
+            "name": "HeroSkin_micro_normal",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 1562839,
+            "sha256": "a155ea85c3da28970903430e0e5c3208ffe018a4e2e28299be79c366db4891ad",
+            "index": 1,
+            "name": "Marcus_skin_albedo",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 266342,
+            "sha256": "e26c5e4898af9e20811f453cc1e1c071fb129bf6da4712f38a634361fdd5094d",
+            "index": 2,
+            "name": "HeroSkin_roughness",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 5740,
+            "sha256": "0c12c174c08d9eaae4d79338bda138473722ad42842e22545dab53b2c7dcf014",
+            "index": 3,
+            "name": "HeroLinen_weave_normal",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 435008,
+            "sha256": "112f648a110cf3301498f9fff74a9687f56b845eca74a2c71a69eba50c502ae9",
+            "index": 4,
+            "name": "Marcus_warm_woven_tunic",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 268651,
+            "sha256": "ddf78f07fe4773416f0c8983fe45d77594996e7eb8fb55804b016426a2650415",
+            "index": 5,
+            "name": "HeroLinen_roughness",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 610817,
+            "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+            "index": 6,
+            "name": "brown_eye",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 551086,
+            "sha256": "0da14bf7738aff074e1190eb5f14285464757c7064eb420a188e8190d76ba8e3",
+            "index": 7,
+            "name": "short02_normal",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 915805,
+            "sha256": "5a251169d00f3989648814fc49f3f53b01f7f8d2e6eea1cbc18e6ce7112af365",
+            "index": 8,
+            "name": "Marcus_dark_brown_hair",
+            "embedded": true
+          }
+        ]
+      },
+      "skin_bones": [
+        [
+          "Pelvis",
+          "Spine",
+          "Head",
+          "Eye_L",
+          "Eye_R",
+          "Arm_L",
+          "Forearm_L",
+          "Hand_L",
+          "Arm_R",
+          "Forearm_R",
+          "Hand_R",
+          "Thigh_L",
+          "Shin_L",
+          "Foot_L",
+          "Thigh_R",
+          "Shin_R",
+          "Foot_R"
+        ]
+      ],
+      "skin_weights": {
+        "vertex_rows": 9317,
+        "maximum_sum_error": 1.1920928955078125e-07,
+        "invalid_joint_indices": 0,
+        "invalid_weights": 0
+      },
+      "independent_eye_vertices": {
+        "Eye_L": 285,
+        "Eye_R": 276
+      },
+      "body_morphs": {
+        "Mature": {
+          "nonzero_position_rows": 6191,
+          "maximum_displacement_m": 0.029607922251946972,
+          "position_delta_sha256": "cf1f9318a8e3e076497198d268afd91911efb9fb04db52e6ad0a5093bcb9ff20"
+        },
+        "Companion": {
+          "nonzero_position_rows": 1962,
+          "maximum_displacement_m": 0.00715081502076493,
+          "position_delta_sha256": "036b9317b08184424b1c2889e37e2bf6684e5b0d10e3887fbc8f2606083d6865"
+        },
+        "Blink_L": {
+          "nonzero_position_rows": 1907,
+          "maximum_displacement_m": 0.010896355595157997,
+          "position_delta_sha256": "040e372802cb6894bc7160c277f95342905c579286d26d01385b3088ed643843",
+          "maximum_difference_from_other_blink_m": 0.010968679313062576
+        },
+        "Blink_R": {
+          "nonzero_position_rows": 1907,
+          "maximum_displacement_m": 0.010894969000485956,
+          "position_delta_sha256": "5d4b49bab227e60fe1a3656ad2ddd4aa1cfda286f4294bce117010475ffe63ee",
+          "maximum_difference_from_other_blink_m": 0.010968679313062576
+        },
+        "JawOpen": {
+          "nonzero_position_rows": 1950,
+          "maximum_displacement_m": 0.018208091898138597,
+          "position_delta_sha256": "058b6fc7f57564d5ea564c29b2f533f7c474dc8e1380b1f80816c7b33e199baa"
+        },
+        "Smile": {
+          "nonzero_position_rows": 1907,
+          "maximum_displacement_m": 0.004378752680221925,
+          "position_delta_sha256": "f1f5468b8bf1cac708380cea813d23a9339f232189b02f43239d5be33536b921"
+        },
+        "BrowDown": {
+          "nonzero_position_rows": 1907,
+          "maximum_displacement_m": 0.0035606699348171953,
+          "position_delta_sha256": "ea2942de5925fea4bde377ebdeae2200f8be20e73dd3facc88acb8b2f8c4b787"
+        }
+      },
+      "clips": {
+        "idle": {
+          "duration_seconds": 2.0,
+          "varying_sampled_channels": 3
+        },
+        "march": {
+          "duration_seconds": 1.0,
+          "varying_sampled_channels": 13
+        },
+        "run": {
+          "duration_seconds": 0.7200000286102295,
+          "varying_sampled_channels": 13
+        },
+        "gather": {
+          "duration_seconds": 1.159999966621399,
+          "varying_sampled_channels": 10
+        },
+        "talk": {
+          "duration_seconds": 1.3600000143051147,
+          "varying_sampled_channels": 3
+        },
+        "train": {
+          "duration_seconds": 0.8799999952316284,
+          "varying_sampled_channels": 6
+        },
+        "work": {
+          "duration_seconds": 1.600000023841858,
+          "varying_sampled_channels": 4
+        },
+        "block": {
+          "duration_seconds": 1.2000000476837158,
+          "varying_sampled_channels": 1
+        },
+        "attack": {
+          "duration_seconds": 0.800000011920929,
+          "varying_sampled_channels": 6
+        },
+        "hit": {
+          "duration_seconds": 0.47999998927116394,
+          "varying_sampled_channels": 3
+        },
+        "death": {
+          "duration_seconds": 1.2000000476837158,
+          "varying_sampled_channels": 51
+        }
+      },
+      "belt_topology": {
+        "vertices": 96,
+        "triangles": 96,
+        "largest_circumferential_edge_degrees": 7.500002407358903,
+        "scope": "Rest topology only; animated garment clearance is checked separately"
+      }
+    },
+    {
+      "path": "prototype/assets/characters/marcus_quality_2.glb",
+      "lod": 2,
+      "status": "passed",
+      "errors": [],
+      "warnings": [
+        "Skin/animation runtime behavior is outside this static export gate"
+      ],
+      "bytes": 3255576,
+      "sha256": "fe11aff89c8bc81f8e6649234bb88b743ccafa0044a6f63c72577a35d4faecc2",
+      "geometry": {
+        "triangles_unique_meshes": 7297,
+        "meshes": 14,
+        "primitives": 14,
+        "materials": 5,
+        "textured_materials": 4
+      },
+      "textures": {
+        "maximum_edge": 512,
+        "allowed_maximum_edge": 512,
+        "unique_embedded_images": 9,
+        "rgba8_top_level_bytes_estimate": 9437184,
+        "memory_note": "Unique source images at 4 bytes/pixel, without mipmaps; not measured Android VRAM or compressed GPU allocation",
+        "images": [
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 423373,
+            "sha256": "88c18151a4f4757f612ca8acf4ee5e8e6fb6b980f7142c40cfff9d77dca28685",
+            "index": 0,
+            "name": "HeroSkin_micro_normal",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 424757,
+            "sha256": "f5c7eac825fbfcadd8a1ce53ac731b4edb7c7f78e12f31cf1e82e706942314ef",
+            "index": 1,
+            "name": "Marcus_skin_albedo",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 266342,
+            "sha256": "e26c5e4898af9e20811f453cc1e1c071fb129bf6da4712f38a634361fdd5094d",
+            "index": 2,
+            "name": "HeroSkin_roughness",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 5740,
+            "sha256": "0c12c174c08d9eaae4d79338bda138473722ad42842e22545dab53b2c7dcf014",
+            "index": 3,
+            "name": "HeroLinen_weave_normal",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 435008,
+            "sha256": "112f648a110cf3301498f9fff74a9687f56b845eca74a2c71a69eba50c502ae9",
+            "index": 4,
+            "name": "Marcus_warm_woven_tunic",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 268651,
+            "sha256": "ddf78f07fe4773416f0c8983fe45d77594996e7eb8fb55804b016426a2650415",
+            "index": 5,
+            "name": "HeroLinen_roughness",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 246739,
+            "sha256": "c74cc6b65f82046ffa99934424ef9409ecd2b379db68df894a4665bb5525dc16",
+            "index": 6,
+            "name": "brown_eye",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 186023,
+            "sha256": "858a8bd289026351587d6d5a84538b1d7615332b2d86cbab08cccbb4334a6440",
+            "index": 7,
+            "name": "short02_normal",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 512,
+            "height": 512,
+            "bytes": 239007,
+            "sha256": "ea89ff65b09b887133616a6c89f7921c83d014525bd0bb7b1c79fa975b9190be",
+            "index": 8,
+            "name": "Marcus_dark_brown_hair",
+            "embedded": true
+          }
+        ]
+      },
+      "skin_bones": [
+        [
+          "Pelvis",
+          "Spine",
+          "Head",
+          "Eye_L",
+          "Eye_R",
+          "Arm_L",
+          "Forearm_L",
+          "Hand_L",
+          "Arm_R",
+          "Forearm_R",
+          "Hand_R",
+          "Thigh_L",
+          "Shin_L",
+          "Foot_L",
+          "Thigh_R",
+          "Shin_R",
+          "Foot_R"
+        ]
+      ],
+      "skin_weights": {
+        "vertex_rows": 4408,
+        "maximum_sum_error": 1.1920928955078125e-07,
+        "invalid_joint_indices": 0,
+        "invalid_weights": 0
+      },
+      "independent_eye_vertices": {
+        "Eye_L": 140,
+        "Eye_R": 132
+      },
+      "body_morphs": {
+        "Mature": {
+          "nonzero_position_rows": 2899,
+          "maximum_displacement_m": 0.029489935404253965,
+          "position_delta_sha256": "8a8b312f0df12677eee69821f2fa61ac4b9e5e4762d6734e006a61dbf2b1d323"
+        },
+        "Companion": {
+          "nonzero_position_rows": 836,
+          "maximum_displacement_m": 0.007170557578924716,
+          "position_delta_sha256": "eee294ccfb830e1b7f1d01efb38b315871fc0280b8b05deac1f0c1bffbbfc0f2"
+        },
+        "Blink_L": {
+          "nonzero_position_rows": 814,
+          "maximum_displacement_m": 0.008691001098910791,
+          "position_delta_sha256": "5f1f7dcb462cc233fa70a9fe7882c23ca159b9613355f7641a5a8e96f8aeff20",
+          "maximum_difference_from_other_blink_m": 0.01069038407603987
+        },
+        "Blink_R": {
+          "nonzero_position_rows": 814,
+          "maximum_displacement_m": 0.010698054462533328,
+          "position_delta_sha256": "96511073fb15053f9e3748282897b29b2156dc0d0b099efb2d3a5cd819321ca1",
+          "maximum_difference_from_other_blink_m": 0.01069038407603987
+        },
+        "JawOpen": {
+          "nonzero_position_rows": 834,
+          "maximum_displacement_m": 0.017907430953665194,
+          "position_delta_sha256": "67f2d2dbde10fd97ba6a06f9729603c4e26919f1a46dd324ff049bf1d1943f3b"
+        },
+        "Smile": {
+          "nonzero_position_rows": 814,
+          "maximum_displacement_m": 0.0040826287314127815,
+          "position_delta_sha256": "9de0b284ad3136419139d56effcfa2290fa778a0a22b07004552f69c1771b39f"
+        },
+        "BrowDown": {
+          "nonzero_position_rows": 814,
+          "maximum_displacement_m": 0.0033433139324188232,
+          "position_delta_sha256": "5f760b4a5d5dcae70317da512da308863f37ea8accc825172866794b6c6f2e92"
+        }
+      },
+      "clips": {
+        "idle": {
+          "duration_seconds": 2.0,
+          "varying_sampled_channels": 3
+        },
+        "march": {
+          "duration_seconds": 1.0,
+          "varying_sampled_channels": 13
+        },
+        "run": {
+          "duration_seconds": 0.7200000286102295,
+          "varying_sampled_channels": 13
+        },
+        "gather": {
+          "duration_seconds": 1.159999966621399,
+          "varying_sampled_channels": 10
+        },
+        "talk": {
+          "duration_seconds": 1.3600000143051147,
+          "varying_sampled_channels": 3
+        },
+        "train": {
+          "duration_seconds": 0.8799999952316284,
+          "varying_sampled_channels": 6
+        },
+        "work": {
+          "duration_seconds": 1.600000023841858,
+          "varying_sampled_channels": 4
+        },
+        "block": {
+          "duration_seconds": 1.2000000476837158,
+          "varying_sampled_channels": 1
+        },
+        "attack": {
+          "duration_seconds": 0.800000011920929,
+          "varying_sampled_channels": 6
+        },
+        "hit": {
+          "duration_seconds": 0.47999998927116394,
+          "varying_sampled_channels": 3
+        },
+        "death": {
+          "duration_seconds": 1.2000000476837158,
+          "varying_sampled_channels": 51
+        }
+      },
+      "belt_topology": {
+        "vertices": 96,
+        "triangles": 96,
+        "largest_circumferential_edge_degrees": 7.50000434112582,
+        "scope": "Rest topology only; animated garment clearance is checked separately"
+      }
+    },
+    {
+      "path": "prototype/assets/characters/marcus_quality_3.glb",
+      "lod": 3,
+      "status": "passed",
+      "errors": [],
+      "warnings": [
+        "Skin/animation runtime behavior is outside this static export gate"
+      ],
+      "bytes": 1061152,
+      "sha256": "7eaead16a12e2150a99490914ce960d3bbb764a3afea9caf357ae095e17250e1",
+      "geometry": {
+        "triangles_unique_meshes": 2908,
+        "meshes": 14,
+        "primitives": 14,
+        "materials": 5,
+        "textured_materials": 4
+      },
+      "textures": {
+        "maximum_edge": 256,
+        "allowed_maximum_edge": 256,
+        "unique_embedded_images": 9,
+        "rgba8_top_level_bytes_estimate": 2359296,
+        "memory_note": "Unique source images at 4 bytes/pixel, without mipmaps; not measured Android VRAM or compressed GPU allocation",
+        "images": [
+          {
+            "mime_type": "image/png",
+            "width": 256,
+            "height": 256,
+            "bytes": 90730,
+            "sha256": "77b0eee955cdd80c532f851fd3cf3e906368ad19fb92bf960f5e6d24b10bcb5a",
+            "index": 0,
+            "name": "HeroSkin_micro_normal",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 256,
+            "height": 256,
+            "bytes": 113571,
+            "sha256": "9d1b9eb3c764ce4db6be63881f4659ef8aa68d769a2b90a1cfc755a615cc5ea5",
+            "index": 1,
+            "name": "Marcus_skin_albedo",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 256,
+            "height": 256,
+            "bytes": 56580,
+            "sha256": "0cc33a058353c32cd0507d0aad3d844c060b5729537a1a7cdc94b4d67efabb2c",
+            "index": 2,
+            "name": "HeroSkin_roughness",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 256,
+            "height": 256,
+            "bytes": 2090,
+            "sha256": "7bbfba8fbf4124f4c3483a19914a1e6dc236dc031c0a7c698bc048f48560525f",
+            "index": 3,
+            "name": "HeroLinen_weave_normal",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 256,
+            "height": 256,
+            "bytes": 100520,
+            "sha256": "ba6aa954f3d0a44dea72d95b14508ffbab9f1e71b0904fa50ac0421b859c1fba",
+            "index": 4,
+            "name": "Marcus_warm_woven_tunic",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 256,
+            "height": 256,
+            "bytes": 56474,
+            "sha256": "56e752f6de36461cc634dd1043b8dfbca0e6d21ca40197e9a6da2c35156bdd49",
+            "index": 5,
+            "name": "HeroLinen_roughness",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 256,
+            "height": 256,
+            "bytes": 71291,
+            "sha256": "2981ab1615717e9974a788ea4316b9dce501f62dab77a365ba40c67718c168af",
+            "index": 6,
+            "name": "brown_eye",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 256,
+            "height": 256,
+            "bytes": 60071,
+            "sha256": "3524254819145c0ef4d70a7c2b651033f9d2b57ef15e7a5f31ed6e2e934026c6",
+            "index": 7,
+            "name": "short02_normal",
+            "embedded": true
+          },
+          {
+            "mime_type": "image/png",
+            "width": 256,
+            "height": 256,
+            "bytes": 62395,
+            "sha256": "d96bc0b5ffc7b75a3096f3c876696d6eb5cad2b41f6649e68aba458dc142e840",
+            "index": 8,
+            "name": "Marcus_dark_brown_hair",
+            "embedded": true
+          }
+        ]
+      },
+      "skin_bones": [
+        [
+          "Pelvis",
+          "Spine",
+          "Head",
+          "Eye_L",
+          "Eye_R",
+          "Arm_L",
+          "Forearm_L",
+          "Hand_L",
+          "Arm_R",
+          "Forearm_R",
+          "Hand_R",
+          "Thigh_L",
+          "Shin_L",
+          "Foot_L",
+          "Thigh_R",
+          "Shin_R",
+          "Foot_R"
+        ]
+      ],
+      "skin_weights": {
+        "vertex_rows": 1955,
+        "maximum_sum_error": 8.335337042808533e-08,
+        "invalid_joint_indices": 0,
+        "invalid_weights": 0
+      },
+      "independent_eye_vertices": {
+        "Eye_L": 59,
+        "Eye_R": 52
+      },
+      "body_morphs": {
+        "Mature": {
+          "nonzero_position_rows": 1246,
+          "maximum_displacement_m": 0.02921229482208283,
+          "position_delta_sha256": "e5e59836ef002f57ec63d61ae979be0bcc59a9d9cc13e4421492059b8d0f5579"
+        },
+        "Companion": {
+          "nonzero_position_rows": 349,
+          "maximum_displacement_m": 0.006880176309218521,
+          "position_delta_sha256": "9f5cafe24f67898f0127d18e03a95eeb8740114025e2b05dce3c6498d8071cd1"
+        },
+        "Blink_L": {
+          "nonzero_position_rows": 337,
+          "maximum_displacement_m": 0.008206011056100216,
+          "position_delta_sha256": "6683c8a357c1de802741aa21317eb0618aa915ef43a592181b805ba3bac79858",
+          "maximum_difference_from_other_blink_m": 0.008547847334463695
+        },
+        "Blink_R": {
+          "nonzero_position_rows": 337,
+          "maximum_displacement_m": 0.00844633402335638,
+          "position_delta_sha256": "99f089169c62b37115189f74463577afbd8ba396fddeb0bf846cf1800bbfc3f7",
+          "maximum_difference_from_other_blink_m": 0.008547847334463695
+        },
+        "JawOpen": {
+          "nonzero_position_rows": 355,
+          "maximum_displacement_m": 0.017896602071217637,
+          "position_delta_sha256": "ac989168bb2838756c12144cbc903cebec24b850a8fde7f80917ada8eecaa93a"
+        },
+        "Smile": {
+          "nonzero_position_rows": 337,
+          "maximum_displacement_m": 0.004194087195598756,
+          "position_delta_sha256": "3a8c83508df42b8a3c856c9de9eda752fe927bbb95d8048930dcec89f6e82432"
+        },
+        "BrowDown": {
+          "nonzero_position_rows": 337,
+          "maximum_displacement_m": 0.003338143229484558,
+          "position_delta_sha256": "2e797846ef827414529621d0fe8a33e463d4447c41deeecec95bf736073e40e4"
+        }
+      },
+      "clips": {
+        "idle": {
+          "duration_seconds": 2.0,
+          "varying_sampled_channels": 3
+        },
+        "march": {
+          "duration_seconds": 1.0,
+          "varying_sampled_channels": 13
+        },
+        "run": {
+          "duration_seconds": 0.7200000286102295,
+          "varying_sampled_channels": 13
+        },
+        "gather": {
+          "duration_seconds": 1.159999966621399,
+          "varying_sampled_channels": 10
+        },
+        "talk": {
+          "duration_seconds": 1.3600000143051147,
+          "varying_sampled_channels": 3
+        },
+        "train": {
+          "duration_seconds": 0.8799999952316284,
+          "varying_sampled_channels": 6
+        },
+        "work": {
+          "duration_seconds": 1.600000023841858,
+          "varying_sampled_channels": 4
+        },
+        "block": {
+          "duration_seconds": 1.2000000476837158,
+          "varying_sampled_channels": 1
+        },
+        "attack": {
+          "duration_seconds": 0.800000011920929,
+          "varying_sampled_channels": 6
+        },
+        "hit": {
+          "duration_seconds": 0.47999998927116394,
+          "varying_sampled_channels": 3
+        },
+        "death": {
+          "duration_seconds": 1.2000000476837158,
+          "varying_sampled_channels": 51
+        }
+      },
+      "belt_topology": {
+        "vertices": 96,
+        "triangles": 96,
+        "largest_circumferential_edge_degrees": 7.500003704351547,
+        "scope": "Rest topology only; animated garment clearance is checked separately"
+      }
+    }
+  ]
+}

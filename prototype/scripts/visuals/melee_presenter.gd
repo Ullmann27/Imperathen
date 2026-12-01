@@ -85,7 +85,7 @@ func apply(state: Dictionary, delta: float = 1.0 / 60.0) -> void:
 	if f.action in ["idle", "guard"]:
 		_strike_feet = {}
 		pose.set_feet(_footwork(root_ground, float(f.yaw), delta))
-	elif f.action == "attack" and kit != "youth_unarmed":
+	elif f.action == "attack" and not Tracks.is_youth_kit(kit):
 		# The strike starts from the feet where footwork planted them.
 		if _strike_feet.is_empty():
 			_strike_feet = _planted_feet(root_ground, float(f.yaw))
@@ -101,7 +101,7 @@ func apply(state: Dictionary, delta: float = 1.0 / 60.0) -> void:
 		"attack":
 			var timing := Tracks.timing(kit, str(f.move))
 			var normalized := float(f.t) / float(timing.duration)
-			if kit == "youth_unarmed" and person != null:
+			if Tracks.is_youth_kit(kit) and person != null:
 				person.sample_combat(str(f.move), normalized)
 			else:
 				pose.strike(str(f.move), normalized)

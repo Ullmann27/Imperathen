@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-12-01T04:33:41.992409+00:00",
+  "files": {
+    "tools/world/build_roman_test_city.py": {
+      "sha256": "2bf382d05edcde7ccb22fcd0362a3746df509a6974c933701cca3a719a686546",
+      "bytes": 65905
+    },
+    "tools/world/viva_roma_surfaces.py": {
+      "sha256": "37f66af70d358f52d84eb9119df071e20e065eabc71c24654c69c65bd0a4f8c4",
+      "bytes": 7551
+    },
+    "tools/world/check_city_collision_match.py": {
+      "sha256": "23844da0ee24fea7efd88df6970770a95279878afaf29e13d1be78344ca5feef",
+      "bytes": 18589
+    },
+    "tests/roman_city_layout_test.py": {
+      "sha256": "990d1aedd4909acbd2301f692d318441b022233812a011f7ed1f3b229e99deae",
+      "bytes": 28022
+    },
+    ".github/workflows/fold7-playable-snapshot.yml": {
+      "sha256": "f2d783cf7b8401e0d9e585ee9cdbc3259fda0aca4d91a5d9ac58c07fb8e83d07",
+      "bytes": 24411
+    },
+    "prototype/assets/world/roman_city_test.glb": {
+      "sha256": "bb398da5be8f1ed592d7960e1ab602787a4fc940432ab5f59f1475c60a1d7391",
+      "bytes": 51030972
+    },
+    "prototype/assets/world/roman_city_collision.glb": {
+      "sha256": "04aca1579bed3346786b9ef1e57433be21fb06ac1e3c76e41f0090ed5560b45d",
+      "bytes": 4336988
+    },
+    "prototype/assets/world/roman_city_manifest.json": {
+      "sha256": "f266a75cca14f65219c70bf4e10d4359850171ecb4a9d2a5951d28ed14eab118",
+      "bytes": 226488
+    }
+  }
+}

@@ -26,6 +26,7 @@ var capture_on_demand := false
 var original_render_loop := true
 var captures: Array = []
 var timing := {}
+var runtime_observations: Array[Dictionary] = []
 var size := Vector2i(1280, 720)
 
 
@@ -134,19 +135,20 @@ func _run() -> void:
 	print("I01_PHASE vid_a_normal")
 	await _test_vid_a_normal()
 	print("I01_PHASE hud_and_props")
-	await _test_hud_and_props()
-	print("I01_PHASE vid_b_interrupted")
-	await _test_vid_b_interrupted()
-	print("I01_PHASE marcus_and_vid_c")
-	await _test_marcus_and_vid_c()
-	print("I01_PHASE vid_a_skip_and_resume")
-	await _test_vid_a_skip_and_resume()
-	print("I01_PHASE film_aborted_equivalence")
-	await _test_film_aborted_equivalence()
+	if await _test_hud_and_props():
+		print("I01_PHASE vid_b_interrupted")
+		await _test_vid_b_interrupted()
+		print("I01_PHASE marcus_and_vid_c")
+		await _test_marcus_and_vid_c()
+		print("I01_PHASE vid_a_skip_and_resume")
+		await _test_vid_a_skip_and_resume()
+		print("I01_PHASE film_aborted_equivalence")
+		await _test_film_aborted_equivalence()
 	RenderingServer.render_loop_enabled = original_render_loop
+	print("I01_FLOW_RUNTIME " + JSON.stringify(runtime_observations))
 	if not capture_dir.is_empty():
 		var file := FileAccess.open(capture_dir.path_join("i01-flow-report.json"), FileAccess.WRITE)
-		file.store_string(JSON.stringify({"checks":checks, "failures":failures, "captures":captures, "timing_film_seconds":timing,
+		file.store_string(JSON.stringify({"checks":checks, "failures":failures, "captures":captures, "timing_film_seconds":timing, "runtime":runtime_observations,
 			"size":[size.x, size.y], "renderer":RenderingServer.get_current_rendering_method(),
 			"capture_mode":"on_demand" if capture_on_demand else "continuous",
 			"note":"Engine frames from the production Main; travel between authored points is fixture placement, not a timed walk."}, "\t"))
@@ -257,7 +259,7 @@ func _test_vid_a_normal() -> void:
 	check(Childhood.view(game.model.data).stage == "i01_take_cups", "Help leads to the shelf objective")
 
 
-func _test_hud_and_props() -> void:
+func _test_hud_and_props() -> bool:
 	game.ui.show_game(game._ui_state())
 	await frames(4)
 	var objective: Array = game.ui._objective(game._ui_state())
@@ -324,9 +326,13 @@ func _test_hud_and_props() -> void:
 	await frames(40)
 	_check_jug_grip(props.jug_node(), "Empty family pitcher")
 	await capture("empty-jug")
+	if not await _test_well_transaction_guards(props):
+		# Preserve the actual failed state in the report; a broken water
+		# transaction cannot provide the breakfast required by later phases.
+		return false
 	_place(I01.POINTS.well + Vector2(1.5, 0.3))
 	await _interact()
-	check(_childhood().screenplay.i01_water == "jug", "Real well action fills the jug")
+	check(_childhood().screenplay.i01_water == "empty_jug" and not _events().has("I-01.water.well"), "Starting the real well action does not book water before completion")
 	check(props.jug_animating(), "Well action starts a visible pickup, not just a fixed hand prop")
 	var carried_jug: Node3D = props.jug_node()
 	actor._reload((actor.detail + 1) % 4)
@@ -339,6 +345,11 @@ func _test_hud_and_props() -> void:
 	await capture("well-bucket-pour")
 	check(await _wait_water_phase(props,""),"Well lift and filling have completed")
 	check(str(props.get_meta("well_approach_failure","" )).is_empty(), "The water action completed without a blocked approach")
+	check(_childhood().screenplay.i01_water == "jug" and _events().count("I-01.water.well") == 1, "Only the completed well action books one water success")
+	if props.has_signal("jug_action_finished"):
+		props.emit_signal("jug_action_finished", "i01_well", true)
+	check(_events().count("I-01.water.well") == 1 and not props.jug_animating(), "A repeated completion cannot book or restart the well action")
+	_observe_water_state("well_completed")
 	check(is_instance_valid(carried_jug) and props.jug_node() == carried_jug
 		and carried_jug.get_parent() == props and props.full_jug_carried(),
 		"The filled jug survives a second model replacement and remains in two-hand carry")
@@ -368,6 +379,58 @@ func _test_hud_and_props() -> void:
 	check(not props.cinematic_pour_focus().is_finite(), "Finished pour releases the dynamic camera focus")
 	for owner: String in I01.CUPS:
 		check(props._water[owner].visible,"Filled water remains visible in "+owner)
+	return true
+
+
+func _observe_water_state(label: String) -> void:
+	var props = game.world.i01_props
+	runtime_observations.append({"label":label, "screen":game.screen,
+		"sequence_id":str(game.opening_sequence.get("id", "")) if game.screen == "opening" else "",
+		"stage":Childhood.view(game.model.data).stage, "water":str(_childhood().screenplay.i01_water),
+		"events":_events(), "animating":props.jug_animating(), "action_clock":props._jug_clock,
+		"approach_failure":str(props.get_meta("well_approach_failure", ""))})
+
+
+func _test_well_transaction_guards(props: Node3D) -> bool:
+	var failures_before := failures.size()
+	var events_before := _events()
+	_place(I01.POINTS.well + Vector2(1.5, 0.3))
+	await _interact()
+	check(props.jug_animating(), "The transaction guard runs during an actual well presentation")
+	check(_childhood().screenplay.i01_water == "empty_jug" and _events() == events_before, "Pending well action leaves mission water and events unchanged")
+	_observe_water_state("well_started_pending")
+	var second: Dictionary = game._command("village_childhood_action", {"action_id":"i01_well"})
+	var breakfast: Dictionary = game._command("village_childhood_action", {"action_id":"i01_meal"})
+	check(not second.ok and not breakfast.ok and _events() == events_before, "A second well command or breakfast cannot overtake the unfinished action")
+	var clock: float = props._jug_clock
+	game._pause()
+	await frames(30)
+	check(game.screen == "paused" and is_equal_approx(props._jug_clock, clock) and props.jug_animating(), "Pause holds the same pending water action without advancing its clock")
+	var paused: Dictionary = game._command("village_childhood_action", {"action_id":"i01_well"})
+	check(not paused.ok and _childhood().screenplay.i01_water == "empty_jug", "Paused commands cannot book pending water")
+	game._resume()
+	await frames(2)
+	check(props.jug_animating() and _events() == events_before, "Resume preserves the pending action without a success event")
+	props.cancel_water_presentation()
+	check(not props.water_interaction_active() and _childhood().screenplay.i01_water == "empty_jug" and _events() == events_before, "Production cancellation releases control and leaves the jug empty")
+	if props.has_signal("jug_action_finished"):
+		props.emit_signal("jug_action_finished", "i01_well", true)
+	check(_childhood().screenplay.i01_water == "empty_jug" and _events() == events_before, "A stale completion after cancellation cannot book water")
+	_observe_water_state("well_cancelled")
+	# A new interaction starts afresh. Saving during it records the existing
+	# domain state; Continue cancels the unsaved presentation through setup.
+	await _interact()
+	check(props.jug_animating(), "The empty jug can retry the real interaction after cancellation")
+	check(game._save(false).ok, "The pending well action can be saved through Main")
+	game._show_menu()
+	game._continue_game()
+	await frames(6)
+	check(game.screen == "playing" and not props.jug_animating() and _childhood().screenplay.i01_water == "empty_jug" and _events() == events_before, "Continue restores an empty jug and cancels pending choreography without water success")
+	if props.has_signal("jug_action_finished"):
+		props.emit_signal("jug_action_finished", "i01_well", true)
+	check(_childhood().screenplay.i01_water == "empty_jug" and _events() == events_before, "An obsolete completion after Continue cannot alter the restored mission")
+	_observe_water_state("well_continue_pending_save")
+	return failures.size() == failures_before
 
 
 func _wait_water_phase(props: Node3D, phase: String) -> bool:

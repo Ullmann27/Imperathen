@@ -286,6 +286,8 @@ func _configure(actor: SourcePerson, path: String) -> void:
 		if path.contains("hero_meshy_italia_civil_"):
 			actor.configure_meshy_youth(true, "civil")
 		actor.configure("player", "italia", 28 if str(plan.kind) == "service" else 12)
+	elif path.contains("marcus_quality_"):
+		actor.configure("companion", "italia", 12)
 	elif path.contains("frontier_"):
 		var appearance := stem.trim_prefix("frontier_")
 		appearance = appearance.substr(0, appearance.length() - 2)

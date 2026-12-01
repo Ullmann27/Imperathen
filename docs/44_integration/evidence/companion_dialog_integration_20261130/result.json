@@ -1,0 +1,382 @@
+{
+  "schema": "imperathen.dialog-integration-precheck-result/v1",
+  "recorded_utc": "2026-11-30T21:26:28.366852+00:00",
+  "result": "FAILED_NATIVE_UI_OCCLUSION",
+  "source_commit_before_patch": "92cf09078d54e28a2310851b0d3dbf7a48272c1d",
+  "source_manifest": {
+    "path": "/tmp/imperathen-dialog-integration-92cf-20261130/sources.json",
+    "bytes": 221447,
+    "sha256": "bd019eb2390936bfe661cbe45c9091c12633c415efba285e460bde2d6869c8db"
+  },
+  "game_world": {
+    "path": "/tmp/imperathen-dialog-import-qa/scripts/world/game_world.gd",
+    "bytes": 89773,
+    "sha256": "5c1e2dd36abdaa044ab723441ed5f58150885d8351aaebb6bbd4b719c6ba9f7e"
+  },
+  "dialogue_test": {
+    "path": "/tmp/imperathen-dialog-import-qa/tests/companion_dialog_camera_test.gd",
+    "bytes": 16719,
+    "sha256": "e49cfa88a2368bb4fa72c9597fe82dba39b75efa05343fc8b2ae9e3bccc1ea60"
+  },
+  "engine": {
+    "path": "/usr/local/bin/godot",
+    "bytes": 146414384,
+    "sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e"
+  },
+  "engine_version": "4.7.2.stable.official.ed1daf0bf",
+  "runs": [
+    {
+      "id": "normal-import",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-dialog-import-qa",
+        "--editor",
+        "--import",
+        "--quit"
+      ],
+      "started_utc": "2026-11-30T21:23:40.313683+00:00",
+      "seconds": 5.399,
+      "exit_code": 0,
+      "production_source_commit_before_camera_patch": "92cf09078d54e28a2310851b0d3dbf7a48272c1d",
+      "source_manifest_sha256": "bd019eb2390936bfe661cbe45c9091c12633c415efba285e460bde2d6869c8db",
+      "game_world_sha256": "5c1e2dd36abdaa044ab723441ed5f58150885d8351aaebb6bbd4b719c6ba9f7e",
+      "dialogue_test_sha256": "e49cfa88a2368bb4fa72c9597fe82dba39b75efa05343fc8b2ae9e3bccc1ea60",
+      "raw_set_sha256": "d4bfbaee901b398cf6af0bd48ef73310ed66de96aaa3124cd95ce6f5f9a8a0a8",
+      "raw_changes_before": [],
+      "raw_changes_after": [],
+      "source_changes_before": [],
+      "source_changes_after": [],
+      "log": "/tmp/imperathen-dialog-integration-92cf-20261130/normal-import.log",
+      "log_bytes": 18383,
+      "log_sha256": "2cce30c8b0dfc45ef7cb284f958e719e599adec24b7b52ee66ad7993a7c8cf8c",
+      "error_line_count": 0,
+      "script_error_line_count": 0,
+      "warning_line_count": 0,
+      "leak_line_count": 0,
+      "result_lines": []
+    },
+    {
+      "id": "dialogue-140",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-dialog-import-qa",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/companion_dialog_camera_test.gd"
+      ],
+      "started_utc": "2026-11-30T21:23:57.024607+00:00",
+      "seconds": 4.73,
+      "exit_code": 1,
+      "production_source_commit_before_camera_patch": "92cf09078d54e28a2310851b0d3dbf7a48272c1d",
+      "source_manifest_sha256": "bd019eb2390936bfe661cbe45c9091c12633c415efba285e460bde2d6869c8db",
+      "game_world_sha256": "5c1e2dd36abdaa044ab723441ed5f58150885d8351aaebb6bbd4b719c6ba9f7e",
+      "dialogue_test_sha256": "e49cfa88a2368bb4fa72c9597fe82dba39b75efa05343fc8b2ae9e3bccc1ea60",
+      "raw_set_sha256": "d4bfbaee901b398cf6af0bd48ef73310ed66de96aaa3124cd95ce6f5f9a8a0a8",
+      "raw_changes_before": [],
+      "raw_changes_after": [],
+      "source_changes_before": [],
+      "source_changes_after": [],
+      "log": "/tmp/imperathen-dialog-integration-92cf-20261130/dialogue-140.log",
+      "log_bytes": 4647,
+      "log_sha256": "1e6cefb6c65e3bee3a33f18b98d80da4762a7cc3c56e1bcfd2e6ec0d146c4b0f",
+      "error_line_count": 1,
+      "script_error_line_count": 0,
+      "warning_line_count": 0,
+      "leak_line_count": 0,
+      "result_lines": [
+        "COMPANION_DIALOG_CAMERA_RESULT checks=140 failures=1 visible_meshes=13",
+        "COMPANION_DIALOG_CAMERA_FAIL"
+      ]
+    }
+  ],
+  "raw_set_sha256": "d4bfbaee901b398cf6af0bd48ef73310ed66de96aaa3124cd95ce6f5f9a8a0a8",
+  "raw_count": 206,
+  "raw_bytes": 113878508,
+  "raw_changes": [],
+  "raw_additions": [],
+  "source_changes_during_import_and_run": [],
+  "actual_private_rig_imports": [
+    {
+      "raw": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/marcus_quality_0.glb",
+        "bytes": 15301508,
+        "sha256": "65756ee748d11ffa75b4d957c7edd99cf8514847707ded9eafd223f710ae0460"
+      },
+      "import_settings": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/marcus_quality_0.glb.import",
+        "bytes": 1180,
+        "sha256": "f104db634f2480c45819c95827a44b787b37d06c0ff7fa1aec8e460dafa9a9be"
+      },
+      "compiled": [
+        {
+          "compiled_resource": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/marcus_quality_0.glb-91565c6710091140a258f3a7e3107136.scn",
+            "bytes": 2459352,
+            "sha256": "342f0fed6a10a879059a6199328cbac38e3fb304948161024125b14d656350b3"
+          },
+          "engine_md5_metadata": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/marcus_quality_0.glb-91565c6710091140a258f3a7e3107136.md5",
+            "bytes": 91,
+            "sha256": "2198fdeb8be18a2e2b0d9f388aec1808de98460f3d31924ddae26df30fe4f7f2"
+          },
+          "source_md5_matches_frozen_raw": true,
+          "dest_md5_matches_compiled_resource": true,
+          "origin": "Originally generated by normal private import; this integration ran the normal editor import again. No cache transfer or manual cache edit."
+        }
+      ]
+    },
+    {
+      "raw": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/marcus_quality_1.glb",
+        "bytes": 6441884,
+        "sha256": "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0"
+      },
+      "import_settings": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/marcus_quality_1.glb.import",
+        "bytes": 1181,
+        "sha256": "c4da7f435828620bf05480809f3995080c23b0664d5e8c1aa1c91229b4e21531"
+      },
+      "compiled": [
+        {
+          "compiled_resource": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/marcus_quality_1.glb-013ae77cd75926aff1bf96b5bc2840b1.scn",
+            "bytes": 1287746,
+            "sha256": "9f45630abbc10bb7d947e7ec220303d769339b8425cc9b992d2cb77d954a2380"
+          },
+          "engine_md5_metadata": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/marcus_quality_1.glb-013ae77cd75926aff1bf96b5bc2840b1.md5",
+            "bytes": 91,
+            "sha256": "83769f0ae104682935cd53015c1fff940ee548e6c7533c85fd3ec1c24f20c1eb"
+          },
+          "source_md5_matches_frozen_raw": true,
+          "dest_md5_matches_compiled_resource": true,
+          "origin": "Originally generated by normal private import; this integration ran the normal editor import again. No cache transfer or manual cache edit."
+        }
+      ]
+    },
+    {
+      "raw": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/marcus_quality_2.glb",
+        "bytes": 3255576,
+        "sha256": "fe11aff89c8bc81f8e6649234bb88b743ccafa0044a6f63c72577a35d4faecc2"
+      },
+      "import_settings": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/marcus_quality_2.glb.import",
+        "bytes": 1180,
+        "sha256": "67bae91d086a4fc5cea74de43fb359ae34dded2750d7b71115b7866f3f479bce"
+      },
+      "compiled": [
+        {
+          "compiled_resource": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/marcus_quality_2.glb-3ad8367aa2259017d79c200c427a2cc2.scn",
+            "bytes": 614451,
+            "sha256": "97ec3ef27cb3b30b82d6f0f6ac0317c2d2c753d2fc19d96976ce79123231a83e"
+          },
+          "engine_md5_metadata": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/marcus_quality_2.glb-3ad8367aa2259017d79c200c427a2cc2.md5",
+            "bytes": 91,
+            "sha256": "87b84ee6d2d04f21e458edfa8f59e1d9be900060366bccf5e1d962e5c6012826"
+          },
+          "source_md5_matches_frozen_raw": true,
+          "dest_md5_matches_compiled_resource": true,
+          "origin": "Originally generated by normal private import; this integration ran the normal editor import again. No cache transfer or manual cache edit."
+        }
+      ]
+    },
+    {
+      "raw": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/marcus_quality_3.glb",
+        "bytes": 1061152,
+        "sha256": "7eaead16a12e2150a99490914ce960d3bbb764a3afea9caf357ae095e17250e1"
+      },
+      "import_settings": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/marcus_quality_3.glb.import",
+        "bytes": 1181,
+        "sha256": "4b3939df20c302624fed8332cda751108a35823da17ca793c5a0e0cdc9cd07c2"
+      },
+      "compiled": [
+        {
+          "compiled_resource": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/marcus_quality_3.glb-ee634d67d16dbca5db25071f45c866f5.scn",
+            "bytes": 277073,
+            "sha256": "0bdb85d08101d7bb0e92a0a60c27f94a0fdc7c09df0d514eb76d9b024aba877c"
+          },
+          "engine_md5_metadata": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/marcus_quality_3.glb-ee634d67d16dbca5db25071f45c866f5.md5",
+            "bytes": 91,
+            "sha256": "bb34f3b54be314134030a0f5a5e47818d7271eb4c776e9f25854225122adb7d2"
+          },
+          "source_md5_matches_frozen_raw": true,
+          "dest_md5_matches_compiled_resource": true,
+          "origin": "Originally generated by normal private import; this integration ran the normal editor import again. No cache transfer or manual cache edit."
+        }
+      ]
+    },
+    {
+      "raw": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/hero_meshy_italia_civil_0.glb",
+        "bytes": 7445660,
+        "sha256": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1"
+      },
+      "import_settings": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/hero_meshy_italia_civil_0.glb.import",
+        "bytes": 1207,
+        "sha256": "e262b5a434961142d1b119315b561a6b4b39fc66cf37d5f686ea5fc42bb070b4"
+      },
+      "compiled": [
+        {
+          "compiled_resource": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/hero_meshy_italia_civil_0.glb-7530736f2b73845c5bcabb0003fd0919.scn",
+            "bytes": 1687852,
+            "sha256": "cbd2bfaef821df6bc32661510cb952fc91b3238e9c0b55135afd9917c7e6ce7b"
+          },
+          "engine_md5_metadata": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/hero_meshy_italia_civil_0.glb-7530736f2b73845c5bcabb0003fd0919.md5",
+            "bytes": 91,
+            "sha256": "f4bf933c4420998c2d003d7e05ed6d35b1bf01da63d59daa7f82642354818c86"
+          },
+          "source_md5_matches_frozen_raw": true,
+          "dest_md5_matches_compiled_resource": true,
+          "origin": "Originally generated by normal private import; this integration ran the normal editor import again. No cache transfer or manual cache edit."
+        }
+      ]
+    },
+    {
+      "raw": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/hero_meshy_italia_civil_1.glb",
+        "bytes": 3847352,
+        "sha256": "f312bb1929a87544754ada9f37d72061f0ee02af9b18d637b287173d22503be8"
+      },
+      "import_settings": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/hero_meshy_italia_civil_1.glb.import",
+        "bytes": 1208,
+        "sha256": "fc37e19562cc9fd9816c48723744f879275014676c699604929bcec4b6709ed2"
+      },
+      "compiled": [
+        {
+          "compiled_resource": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/hero_meshy_italia_civil_1.glb-ce21362b658ab9c6a72f9fe3233eb41d.scn",
+            "bytes": 997813,
+            "sha256": "61f0a4e293f0f69713a453526f293a8df3df6bba2e40a987c81828c40f2a72ef"
+          },
+          "engine_md5_metadata": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/hero_meshy_italia_civil_1.glb-ce21362b658ab9c6a72f9fe3233eb41d.md5",
+            "bytes": 91,
+            "sha256": "c52d5cbbe2b87b8b7c82ee4b5e7dc8fcd0decd373cc0d42becc6c2fdfd6988e9"
+          },
+          "source_md5_matches_frozen_raw": true,
+          "dest_md5_matches_compiled_resource": true,
+          "origin": "Originally generated by normal private import; this integration ran the normal editor import again. No cache transfer or manual cache edit."
+        }
+      ]
+    },
+    {
+      "raw": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/hero_meshy_italia_civil_2.glb",
+        "bytes": 1925376,
+        "sha256": "7dc729b697f1930df1023d7aef911f6cd4dc257e740b01e475d2b68e2e994545"
+      },
+      "import_settings": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/hero_meshy_italia_civil_2.glb.import",
+        "bytes": 1208,
+        "sha256": "4ddf774b4e65fabb35d8cc64f355b5adc5e21acc86a60ff61bc86b3aa1915387"
+      },
+      "compiled": [
+        {
+          "compiled_resource": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/hero_meshy_italia_civil_2.glb-ec9672c7687a438ce4b48715294000b9.scn",
+            "bytes": 331107,
+            "sha256": "4c4c4c8d3849364955ee69e8298825d8ac4bc43d07c56828f639531dd0608e3b"
+          },
+          "engine_md5_metadata": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/hero_meshy_italia_civil_2.glb-ec9672c7687a438ce4b48715294000b9.md5",
+            "bytes": 91,
+            "sha256": "8e65daa2472d25522ab685c8f9903babf7788f2ca0e03fc09df2284a41e30211"
+          },
+          "source_md5_matches_frozen_raw": true,
+          "dest_md5_matches_compiled_resource": true,
+          "origin": "Originally generated by normal private import; this integration ran the normal editor import again. No cache transfer or manual cache edit."
+        }
+      ]
+    },
+    {
+      "raw": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/hero_meshy_italia_civil_3.glb",
+        "bytes": 1219388,
+        "sha256": "5d81a533ee307c2d4a734cad0ba00e4930a30375405b4c7618d8d2c096392a7a"
+      },
+      "import_settings": {
+        "path": "/tmp/imperathen-dialog-import-qa/assets/characters/hero_meshy_italia_civil_3.glb.import",
+        "bytes": 1208,
+        "sha256": "d7a843af01bff63026ce9a3ca40da62082a16eff5e6a1f8882d12462e6996dbc"
+      },
+      "compiled": [
+        {
+          "compiled_resource": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/hero_meshy_italia_civil_3.glb-315922ae7e9066c93096c3a46be8f759.scn",
+            "bytes": 219652,
+            "sha256": "4c8e6d896e7d6b254ddf8f58b3455cd10bde3e4cbc857ca6d11e169b4973ff26"
+          },
+          "engine_md5_metadata": {
+            "path": "/tmp/imperathen-dialog-import-qa/.godot/imported/hero_meshy_italia_civil_3.glb-315922ae7e9066c93096c3a46be8f759.md5",
+            "bytes": 91,
+            "sha256": "722b7d29d2c4fb03d93e492de28b88f91388f3cd0d2217e1d2c4361557ae975d"
+          },
+          "source_md5_matches_frozen_raw": true,
+          "dest_md5_matches_compiled_resource": true,
+          "origin": "Originally generated by normal private import; this integration ran the normal editor import again. No cache transfer or manual cache edit."
+        }
+      ]
+    }
+  ],
+  "prior_evidence_files_checked": 33,
+  "prior_evidence_changes": [],
+  "ground_status": {
+    "path": "/tmp/imperathen-dialog-integration-92cf-20261130/ground-input-status.json",
+    "bytes": 2551,
+    "sha256": "882af5725765392030b591b3c9e93a3fb76d470d9fff736c54476ed73dce3097"
+  },
+  "failed_case": {
+    "viewport": [
+      1280,
+      2986
+    ],
+    "density_fixture": 3.14,
+    "ui_scale": 1.25,
+    "obstacle": "native wall retracts dialogue boom",
+    "head_pixels": [
+      639.9999,
+      477.76
+    ],
+    "torso_pixels": [
+      819.8277,
+      1272.257
+    ],
+    "actual_dialog_rect": {
+      "position": [
+        7.85,
+        1250.387
+      ],
+      "size": [
+        1264.3,
+        1672.16
+      ]
+    },
+    "torso_point_inside_panel_pixels": 21.87,
+    "frustum_and_four_percent_inset_passed": true,
+    "previous_support_torso_y_same_raw_and_test": 1200.598
+  },
+  "classification": "Reproduced regression at the composition boundary of combined production sources; precise per-change cause not isolated. Measured torso is the unchanged production-test point at companion_body+UP*0.95, not a traced mesh triangle.",
+  "no_test_or_product_repair_applied_after_failure": true,
+  "not_claimed": [
+    "Gravity runtime acceptance: required full-world resources absent, original test not started.",
+    "Water-approach runtime acceptance.",
+    "Visual render, Android, APK or overall product approval.",
+    "New full reimport of every raw asset: original normally imported private resources were retained, regular editor import was executed."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "status": "not_run_missing_full_world_inputs",
+  "test_commit": "92cf09078d54e28a2310851b0d3dbf7a48272c1d",
+  "test": {
+    "path": "/tmp/imperathen-dialog-import-qa/tests/unmet_companion_ground_test.gd",
+    "bytes": 3722,
+    "sha256": "8b0d3cef72109509c8d637d0a5eca75c132b7a91a0aeb47b3ea2c2e8a398dcdf"
+  },
+  "measurement_helper": {
+    "path": "/tmp/imperathen-dialog-import-qa/tests/motion_skin_measurement.gd",
+    "bytes": 13252,
+    "sha256": "2358f8ce00d164be90bd6e363dbe84ac064f130baf9ca1248ce13d294477ac12"
+  },
+  "reason": "The unchanged test constructs full World.new()/world.setup; the frozen dialogue fixture intentionally contains only the native dialogue and builder resource subset. These production load() paths are unconditional. No substitutes or test edits were made.",
+  "confirmed_dependencies": [
+    {
+      "relative_path": "assets/architecture/atrium_house.glb",
+      "needed_by": "RegionalVillage.set_origin -> _add_scene",
+      "fixture_has_raw": false,
+      "readonly_upstream_has_raw": true,
+      "readonly_upstream_bytes": 3005752
+    },
+    {
+      "relative_path": "assets/architecture/village_well.glb",
+      "needed_by": "RegionalVillage.set_origin -> _add_scene",
+      "fixture_has_raw": false,
+      "readonly_upstream_has_raw": true,
+      "readonly_upstream_bytes": 4318928
+    },
+    {
+      "relative_path": "assets/legio/cup_julia.glb",
+      "needed_by": "GameWorld.setup -> sync_state -> I01Props.sync_state -> _build",
+      "fixture_has_raw": false,
+      "readonly_upstream_has_raw": true,
+      "readonly_upstream_bytes": 29236
+    },
+    {
+      "relative_path": "assets/legio/cup_silvanus.glb",
+      "needed_by": "GameWorld.setup -> sync_state -> I01Props.sync_state -> _build",
+      "fixture_has_raw": false,
+      "readonly_upstream_has_raw": true,
+      "readonly_upstream_bytes": 29240
+    },
+    {
+      "relative_path": "assets/legio/cup_player.glb",
+      "needed_by": "GameWorld.setup -> sync_state -> I01Props.sync_state -> _build",
+      "fixture_has_raw": false,
+      "readonly_upstream_has_raw": true,
+      "readonly_upstream_bytes": 29236
+    },
+    {
+      "relative_path": "assets/architecture/valdora/valdora_t2_render.glb",
+      "needed_by": "RegionalVillage.set_origin -> ValdoraHouseFamily.instantiate (baker_home)",
+      "fixture_has_raw": false,
+      "readonly_upstream_has_raw": true,
+      "readonly_upstream_bytes": 4404836
+    }
+  ],
+  "missing_list_is_exhaustive": false,
+  "full_world_raw_resources_copied": false,
+  "native_ground_test_started": false
+}

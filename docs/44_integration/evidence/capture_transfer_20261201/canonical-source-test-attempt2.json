@@ -1,0 +1,28 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "canonical_source_test.py",
+    "-v"
+  ],
+  "cwd": "/tmp/imperathen-recovery-20261201",
+  "started_utc": "2026-12-01T04:27:40.035615+00:00",
+  "source_sha256_before": {
+    "tools/ci/canonical_source.py": "dc060c1b13bce599c0d02688942864814210ced435fb25f8c079b66b4ae5d2e8",
+    "tests/canonical_source_test.py": "9bece072063121439b3b19d9c309d51f628e3f58d0adfcc98d806260816c398d"
+  },
+  "scope": "local real byte transfer and controller unit regressions; native rendering, APK, provider transport are mocked or not run",
+  "returncode": 0,
+  "duration_seconds": 0.7652713810002751,
+  "source_sha256_after": {
+    "tools/ci/canonical_source.py": "dc060c1b13bce599c0d02688942864814210ced435fb25f8c079b66b4ae5d2e8",
+    "tests/canonical_source_test.py": "9bece072063121439b3b19d9c309d51f628e3f58d0adfcc98d806260816c398d"
+  },
+  "sources_unchanged": true
+}

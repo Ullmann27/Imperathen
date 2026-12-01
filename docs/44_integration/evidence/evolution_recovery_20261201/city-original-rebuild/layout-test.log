@@ -1,0 +1,16 @@
+test_city_wall_is_closed_up_to_every_gate (tests.roman_city_layout_test.RomanCityLayoutTest.test_city_wall_is_closed_up_to_every_gate) ... ok
+test_every_house_front_and_gate_has_a_nearby_ground_tile (tests.roman_city_layout_test.RomanCityLayoutTest.test_every_house_front_and_gate_has_a_nearby_ground_tile) ... ok
+test_every_prop_stall_and_tree_has_a_collider_in_body_height (tests.roman_city_layout_test.RomanCityLayoutTest.test_every_prop_stall_and_tree_has_a_collider_in_body_height)
+Nobody walks through a market counter, a crate, a planter or a trunk. ... ok
+test_main_street_kerbs_are_solid_low_and_open_at_the_crossing (tests.roman_city_layout_test.RomanCityLayoutTest.test_main_street_kerbs_are_solid_low_and_open_at_the_crossing) ... ok
+test_market_anchor_stalls_keep_their_authored_sites (tests.roman_city_layout_test.RomanCityLayoutTest.test_market_anchor_stalls_keep_their_authored_sites) ... ok
+test_no_prop_or_tree_intersects_a_building (tests.roman_city_layout_test.RomanCityLayoutTest.test_no_prop_or_tree_intersects_a_building) ... ok
+test_nothing_stands_on_the_main_streets (tests.roman_city_layout_test.RomanCityLayoutTest.test_nothing_stands_on_the_main_streets) ... ok
+test_object_inventory_is_preserved (tests.roman_city_layout_test.RomanCityLayoutTest.test_object_inventory_is_preserved) ... ok
+test_portico_steps_stay_below_the_player_step_limit (tests.roman_city_layout_test.RomanCityLayoutTest.test_portico_steps_stay_below_the_player_step_limit) ... ok
+test_surface_tiles_partition_ground_and_streets (tests.roman_city_layout_test.RomanCityLayoutTest.test_surface_tiles_partition_ground_and_streets) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.553s
+
+OK

@@ -93,6 +93,10 @@ var _combat_progress := 0.0
 var _combat_duration := 0.0
 var _combat_external := false
 var _authored_combat_anchors: Dictionary = {}
+## Transient presentation before the existing domain attack starts. Neither
+## this pose nor its crossfade books stamina, time, contact or damage.
+var _combat_preparing := ""
+const COMBAT_ENTRY_SECONDS := 0.12
 var _has_sword := false
 var _has_shield := false
 var _lod_profile := ""
@@ -409,7 +413,8 @@ func _reload(level: int) -> void:
 	var keep_gaze := _motion_identity == identity and not previous_path.is_empty()
 	var eye_offsets := MarcusModel.eye_offsets(age >= 18) if MarcusModel.owns(path) else {}
 	_gaze.bind(_motion.skeleton if is_instance_valid(_motion.skeleton) else null, keep_gaze, eye_offsets)
-	_youth_soles.bind(body if imported_youth else null,detail,String(MESHY_YOUTH_OUTFITS[youth_outfit].motion))
+	var youth_motion := String(MESHY_YOUTH_OUTFITS[youth_outfit].motion) if imported_youth and MESHY_YOUTH_OUTFITS.has(youth_outfit) else ""
+	_youth_soles.bind(body if imported_youth else null, detail, youth_motion)
 	_motion_identity = identity
 	_motion.restore_world_contacts(contacts)
 	# The external tracks target this authored hero family. Never reuse them
@@ -560,7 +565,7 @@ func drive(metres_per_second: float, turn_radians_per_second: float = INF) -> vo
 	speed = maxf(0.0, metres_per_second) if is_finite(metres_per_second) else 0.0
 	_automatic_turn_rate = not is_finite(turn_radians_per_second)
 	_turn_rate = clampf(turn_radians_per_second, -3.0, 3.0) if is_finite(turn_radians_per_second) else 0.0
-	if _combat_id.is_empty() and not _service_external:
+	if _combat_id.is_empty() and _combat_preparing.is_empty() and not _service_external:
 		_posed = false
 		# Work and speech are stationary activities. An actual moving body
 		# must not glide while its previous gesture is still playing.
@@ -632,23 +637,72 @@ func sample_service_combat(style: String, normalized: float) -> bool:
 	return accepted
 
 
+func needs_combat_preparation(technique: String) -> bool:
+	return technique in CharacterMotion.TECHNIQUES and _uses_youth_mocap()
+
+
+## The collision owner first stops the body, then asks this existing pose
+## owner to settle into the measured first frame. The attack command follows
+## only after combat_preparation_ready; active frames never contain a blend.
+func prepare_combat(technique: String) -> bool:
+	if not needs_combat_preparation(technique) or not _combat_id.is_empty():
+		return false
+	if _combat_preparing == technique:
+		return true
+	_gaze.suspend()
+	_align_collision_feet()
+	_motion.capture_transition(COMBAT_ENTRY_SECONDS)
+	_authored_combat_anchors = _canonical_combat_support()
+	_motion.reset_world_contacts()
+	_combat_preparing = technique
+	_service_external = false
+	_conversation_focused = false
+	_posed = true
+	_sample_combat_pose(technique, 0.0, true)
+	_ground_youth()
+	return true
+
+
+func combat_preparation_ready(technique: String) -> bool:
+	return _combat_preparing == technique and _motion._transition_remaining <= 0.0
+
+
+func cancel_combat_preparation() -> void:
+	if not _combat_preparing.is_empty():
+		cancel_action()
+
+
+func _canonical_combat_support() -> Dictionary:
+	# A frame-zero source reference makes replay, save/resume, LOD and live
+	# entry use the same measured support. Capturing the last running frame
+	# instead moved both the rendered hand and its pelvis away from the table.
+	animator.play("idle", 0.0)
+	animator.seek(0.0, true)
+	animator.advance(0.0)
+	return _motion.capture_authored_support()
+
+
 func sample_combat(technique: String, normalized: float) -> void:
 	_set_cloth_sway(Vector2.ZERO)
 	_gaze.suspend()
 	_align_collision_feet()
-	if not technique in CharacterMotion.TECHNIQUES:
+	if not technique in CharacterMotion.TECHNIQUES or not is_finite(normalized):
 		return
 	_service_external = false
 	_armed_style = ""
 	_conversation_focused = false
 	if _combat_id != technique or normalized + 0.00001 < _combat_progress:
-		_authored_combat_anchors = _motion.capture_authored_support() if _uses_youth_mocap() and animator.has_animation(technique) else {}
-	if _combat_id.is_empty():
-		if _uses_youth_mocap() and animator.has_animation(technique):
-			_motion.capture_transition(0.10)
+		if needs_combat_preparation(technique):
+			if _combat_preparing != technique or _authored_combat_anchors.is_empty():
+				_authored_combat_anchors = _canonical_combat_support()
+			_motion.capture_transition(0.0)
 			_motion.reset_world_contacts()
 		else:
+			_authored_combat_anchors = {}
+	if _combat_id.is_empty():
+		if not needs_combat_preparation(technique):
 			_play("idle", 0.0, 0.0)
+	_combat_preparing = ""
 	_combat_id = technique
 	_combat_progress = clampf(normalized, 0.0, 1.0)
 	_combat_external = true
@@ -674,6 +728,7 @@ func cue_combat(technique: String, duration: float) -> void:
 
 func cancel_action() -> void:
 	_strike_windup = 0.0
+	_combat_preparing = ""
 	_authored_combat_anchors.clear()
 	_service_external = false
 	_conversation_focused = false
@@ -717,6 +772,7 @@ func _strike_clip_time(elapsed: float) -> float:
 
 func cue(action: String, preferred_style: String = "") -> void:
 	if action == "death" and clip == "death": return
+	_combat_preparing = ""
 	_authored_combat_anchors.clear()
 	_strike_windup = 0.0
 	_service_external = false
@@ -796,6 +852,7 @@ func _cue_blend(action: String) -> float:
 
 func reset_motion() -> void:
 	_strike_windup = 0.0
+	_combat_preparing = ""
 	_authored_combat_anchors.clear()
 	_previous_motion_yaw = INF
 	_stride_turn_rate = 0.0
@@ -878,7 +935,7 @@ func _uses_youth_mocap() -> bool:
 	return active_model_path.begins_with("res://assets/characters/hero_meshy_italia_") and is_instance_valid(animator) and animator.has_animation("jab_right")
 
 
-func _sample_combat_pose(technique: String, progress: float) -> void:
+func _sample_combat_pose(technique: String, progress: float, preparing: bool = false) -> void:
 	if _uses_youth_mocap() and animator.has_animation(technique):
 		# The domain owns elapsed time and contact windows. Use that exact
 		# phase, not an independently advancing cosmetic attack timer.
@@ -887,10 +944,11 @@ func _sample_combat_pose(technique: String, progress: float) -> void:
 			animator.play(technique,0.0)
 		animator.seek(clampf(progress,0.0,1.0)*animation.length,true)
 		animator.advance(0.0)
-		_motion.blend_transition()
 		_motion.stabilize_authored_support(_authored_combat_anchors, "R" if technique.ends_with("kick") else "")
 	else:
 		_motion.combat(technique,progress)
+	if preparing:
+		_motion.blend_transition()
 
 
 func locomotion_stride(action: String) -> float:
@@ -915,6 +973,7 @@ func sample_pose(action: String, normalized: float) -> void:
 	if action in CharacterMotion.TECHNIQUES:
 		sample_combat(action, normalized)
 		return
+	_combat_preparing = ""
 	_authored_combat_anchors.clear()
 	_armed_style = ""
 	_conversation_focused = false
@@ -1230,6 +1289,10 @@ func _process(delta: float) -> void:
 	if _check_lod <= 0:
 		_check_lod = 0.32
 		refresh_lod(get_viewport().get_camera_3d())
+	if not _combat_preparing.is_empty():
+		_sample_combat_pose(_combat_preparing, 0.0, true)
+		_ground_youth()
+		return
 	if not _combat_id.is_empty():
 		_set_cloth_sway(Vector2.ZERO)
 		if is_instance_valid(_resident_prop):

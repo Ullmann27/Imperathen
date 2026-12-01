@@ -305,6 +305,7 @@
 - `func anchor(key: String) -> Vector3`
 - `func speaker(id: String) -> Node3D`
 - `func set_presentation_paused(value: bool) -> void`
+- `func sample_presentation(seconds: float) -> void`
 
 ## prototype/scripts/cinematic/i00_vexillum.gd
 
@@ -748,6 +749,7 @@
 ## prototype/scripts/domain/melee/melee_tracks.gd
 
 - `extends RefCounted`
+- `static func is_youth_kit(kit_id: String) -> bool`
 - `static func key(kit: String, move: String) -> String`
 - `static func has_move(kit: String, move: String) -> bool`
 - `static func move(kit: String, move_id: String) -> Dictionary`
@@ -2516,6 +2518,10 @@
 - `func set_service_gear(enabled: bool) -> void`
 - `func set_market_gear(pieces: Array) -> void`
 - `func sample_service_combat(style: String, normalized: float) -> bool`
+- `func needs_combat_preparation(technique: String) -> bool`
+- `func prepare_combat(technique: String) -> bool`
+- `func combat_preparation_ready(technique: String) -> bool`
+- `func cancel_combat_preparation() -> void`
 - `func sample_combat(technique: String, normalized: float) -> void`
 - `func cue_combat(technique: String, duration: float) -> void`
 - `func cancel_action() -> void`
@@ -3003,6 +3009,7 @@
 ## prototype/scripts/world/village/i01_props.gd
 
 - `extends Node3D`
+- `signal jug_action_finished(action: String, completed: bool)`
 - `func set_world_active(active: bool) -> void`
 - `func cancel_water_presentation() -> void`
 - `func water_approach_motion(from: Vector3, delta: float) -> Dictionary`

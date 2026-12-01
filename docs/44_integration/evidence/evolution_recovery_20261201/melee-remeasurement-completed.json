@@ -1,0 +1,12 @@
+{
+  "source_table_sha256": "cfb46183f5594855b7038be3d193385a6ee07d4c3b02e26c499380638d38bb42",
+  "original_profile_measurements": 24,
+  "all_melee_tracks_passed": true,
+  "native_pass_log": "first-42/melee_tracks.log",
+  "native_pass_log_sha256": "c0af1767faa4525d53694f4af1df4369a3518e581e0a4454131dd0d33a3ad80d",
+  "original_reconciliation_record": "melee-measurement/reconcile-02.json",
+  "reconciliation_record_kept_unchanged": true,
+  "native_remeasurement_pending": false,
+  "visual_quality_approved": false,
+  "android_device_test": false
+}

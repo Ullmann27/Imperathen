@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "tools/world/check_city_collision_match.py",
+    "--city",
+    "prototype/assets/world/roman_city_test.glb",
+    "--collision",
+    "prototype/assets/world/roman_city_collision.glb",
+    "--output",
+    "/home/agent/imperathen-city-original-20261201/evidence/collision-match.json"
+  ],
+  "exit_code": 0,
+  "seconds": 30.433
+}

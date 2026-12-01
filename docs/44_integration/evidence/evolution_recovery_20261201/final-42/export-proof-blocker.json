@@ -1,0 +1,11 @@
+{
+  "functional_checks_passed": true,
+  "functional_groups": 42,
+  "source_commit": "0bdfc1fd04dcec40a96cd0e0f12b425a44c64ac8",
+  "source_fingerprint": "bb47f1a611801faba88b454b099df78d84cd530bff2fdda0aa4bf7cbc63c5770",
+  "export_proof_accepted": false,
+  "observed_blocker": "Missing or escaping capture artifact: capture-manifest.json",
+  "operation": "read-only exact test-snapshot proof validation before export",
+  "godot_android_export_started": false,
+  "apk_created": false
+}

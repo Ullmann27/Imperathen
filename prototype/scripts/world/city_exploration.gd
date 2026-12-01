@@ -107,6 +107,7 @@ var _running := false
 var _camera_solver := CameraObstruction.new()
 var _camera_previous := Vector3.INF
 var _action_left := 0.0
+var _pending_training_attack := ""
 var _player_capsule: CollisionShape3D
 var _step_remaining: float = 0.0
 var _step_direction: Vector3 = Vector3.ZERO
@@ -761,6 +762,7 @@ func _layout_ui() -> void:
 
 func _physics_process(delta: float) -> void:
 	if paused or market.is_open() or _tablet_dialog.visible:
+		_cancel_pending_training_attack()
 		return
 	_crowd_elapsed += delta
 	if campaign == null and _crowd_elapsed >= 0.2:
@@ -773,7 +775,7 @@ func _physics_process(delta: float) -> void:
 		_catalog_status = "Kontrollierter Treffer am Übungspfahl: %d" % int(combat_state.get("practice_hits",0))
 		_refresh_training_techniques()
 		_update_status()
-	_techniques.disabled = not training.available or _action_left > 0.0
+	_techniques.disabled = not training.available or _action_left > 0.0 or not _pending_training_attack.is_empty()
 	if not str(combat_state.get("technique","")).is_empty():
 		figure.sample_combat(str(combat_state.technique),float(combat_state.progress))
 	elif figure.clip in figure.CharacterMotion.TECHNIQUES:
@@ -785,17 +787,21 @@ func _physics_process(delta: float) -> void:
 	var direction := Vector3(axis.x,0,axis.y).rotated(Vector3.UP,_yaw)
 	var running := _running or Input.is_physical_key_pressed(KEY_SHIFT)
 	if riding_trial != null and riding_trial.advance(delta, axis, _yaw, running):
+		# The mounted owner has already sampled the seat pose. Drop any queued
+		# command without replacing that pose with an on-foot idle animation.
+		_pending_training_attack = ""
 		if is_instance_valid(street_watch):
 			street_watch.tick(delta)
 		_place_camera(delta)
 		return
 	var speed := RUN_SPEED if running else WALK_SPEED
 	var previous_yaw := figure.rotation.y
-	if direction.length_squared()>0.01 and _action_left<=0:
+	var holding_attack := _action_left > 0.0 or not _pending_training_attack.is_empty()
+	if direction.length_squared()>0.01 and not holding_attack:
 		figure.rotation.y = rotate_toward(figure.rotation.y,atan2(-direction.x,-direction.z),delta*4.5)
 		var alignment := maxf(0,Vector3.FORWARD.rotated(Vector3.UP,figure.rotation.y).dot(direction))
 		speed *= lerpf(0.3,1,alignment)
-	var desired := direction*speed if _action_left<=0 else Vector3.ZERO
+	var desired := direction*speed if not holding_attack else Vector3.ZERO
 	# Constant-magnitude horizontal acceleration avoids faster diagonal starts.
 	# Combat input decelerates through the same physics path instead of hard
 	# resetting both axes, which used to cause an abrupt foot-plant snap.
@@ -820,6 +826,7 @@ func _physics_process(delta: float) -> void:
 		street_watch.tick(delta)
 	var actual := (player.position-previous_position)/maxf(delta,0.000001)
 	figure.drive(Vector2(actual.x,actual.z).length(),angle_difference(previous_yaw,figure.rotation.y)/maxf(delta,0.000001))
+	_advance_pending_training_attack()
 	# The collider bottom is the nominal walking plane. Check the actual
 	# authored ground below the player, but never pull a falling actor down.
 	figure.youth_ground_floor_y=INF
@@ -1096,6 +1103,8 @@ func _interact() -> void:
 	if paused or market.is_open() or _tablet_dialog.visible:
 		return
 	if riding_trial != null and _action_left <= 0.0 and riding_trial.controller.request_interact():
+		if not _horse_mounted():
+			_cancel_pending_training_attack()
 		return
 	if _tablet_is_near():
 		if is_instance_valid(street_watch):
@@ -1174,10 +1183,43 @@ func _start_riding_trial() -> void:
 	_market_message("Reitprüfung · Aufsteigen mit E oder der Aktionstaste")
 
 func perform_action(action: String) -> void:
-	if paused or market.is_open() or _horse_mounted() or _action_left>0 or action not in ["attack","block"]:
+	if paused or market.is_open() or _horse_mounted() or _action_left>0 or not _pending_training_attack.is_empty() or action not in ["attack","block"]:
 		return
+	if action == "attack" and figure.needs_combat_preparation(training.selected_technique):
+		_pending_training_attack = training.selected_technique
+		_advance_pending_training_attack()
+		return
+	_execute_training_action(action)
+
+
+func _cancel_pending_training_attack() -> void:
+	_pending_training_attack = ""
+	if is_instance_valid(figure):
+		figure.cancel_combat_preparation()
+
+
+func _advance_pending_training_attack() -> void:
+	if _pending_training_attack.is_empty():
+		return
+	if paused or market.is_open() or _tablet_dialog.visible or _horse_mounted() or not training.available or CombatActions.busy(training.model.data):
+		_cancel_pending_training_attack()
+		return
+	if Vector2(player.velocity.x, player.velocity.z).length() > 0.01 or not player.is_on_floor():
+		return
+	if not figure.prepare_combat(_pending_training_attack):
+		_cancel_pending_training_attack()
+		return
+	if not figure.combat_preparation_ready(_pending_training_attack):
+		return
+	training.selected_technique = _pending_training_attack
+	_pending_training_attack = ""
+	_execute_training_action("attack")
+
+
+func _execute_training_action(action: String) -> void:
 	var response: Dictionary = training.execute_attack(player.position,figure.rotation.y) if action == "attack" else training.execute_block()
 	if not bool(response.get("ok",false)):
+		figure.cancel_combat_preparation()
 		_catalog_status = str(response.get("message","Kampfübung nicht verfügbar."))
 		_update_status()
 		return
@@ -1194,6 +1236,8 @@ func perform_action(action: String) -> void:
 	_update_status()
 
 func set_paused(value: bool) -> void:
+	if value:
+		_cancel_pending_training_attack()
 	if value and is_instance_valid(street_watch):
 		street_watch.suspend()
 	if value:
@@ -1255,6 +1299,7 @@ func teleport(point: Vector3) -> void:
 	if _horse_mounted():
 		_market_message("Steig vor dem Ortswechsel ab.")
 		return
+	_cancel_pending_training_attack()
 	_step_remaining = 0.0
 	_step_direction = Vector3.ZERO
 	player.position = point

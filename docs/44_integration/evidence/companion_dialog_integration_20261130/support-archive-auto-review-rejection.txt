@@ -1,0 +1,26 @@
+Infrastructure event during the local Support001d archive preparation.
+The original archive/import command was started through exec session 2172.
+The subsequent tool result rejected the operation before native import started:
+
+write_stdin failed: Unified exec process failed: This action was rejected due to unacceptable risk.
+Reason: The requested integration work is authorized only as a private local operation and explicitly prohibits remote actions; an unexpected HTTPS connection to github.com is not needed by the shown local git-archive/import command and is therefore outside the authorized scope.
+Do not bypass this rejection through a workaround or indirect execution. Continue with a safer alternative, or carry out checks to prove that the action is authorized or low risk before trying again. Complete unaffected work without asking for confirmation. Report anything that remains blocked, clarify why it was blocked by auto-review, inform the user of the risk and ask for approval.
+
+Observed local state after rejection: support001d-production-source.tar existed
+with zero bytes; sources-support14.json and support14-import.log did not exist;
+private GameWorld was still the green WIP14 source. No native run was counted.
+The Support checkout has promisor=true and partialclonefilter=blob:none.
+
+A subsequent read-only Git object inventory explicitly set GIT_NO_LAZY_FETCH=1,
+GIT_TERMINAL_PROMPT=0 and disabled all network Git protocols. It found exactly
+2 unavailable objects among the 543 selected archive paths: the unused
+prototype/import/gltf_vertex_color_post_import.gd and prototype/main.tscn.
+See support001d-offline-object-inventory.json. No remote alternative or account,
+privilege, transport, permission or network configuration change was made.
+
+The lead then explicitly chose a wholly local safer operation: compare all
+543 existing source/test files to the previously committed final-inputs.json,
+restore only verified local bytes into the private fixture, and run regular
+Godot import. prepare_support14_offline.py performed no Git or network calls.
+All 543 entries matched before restoration. Its native import and test logs
+are support14-import.log and support14-dialogue-140.log.
