@@ -11,7 +11,7 @@ variables:
   PYTHONDONTWRITEBYTECODE: "1"
   PYTHONUNBUFFERED: "1"
   DEBIAN_FRONTEND: noninteractive
-  SOURCE_SHA: "3d90753ab388278b13d3ddb0437facc60fec119a"
+  SOURCE_SHA: "44ceb2b5c81ad61ab620604a8400e6ddf50d7809"
 snapshot-45-android-build:
   stage: validate
   image: ubuntu:24.04
@@ -47,6 +47,8 @@ snapshot-45-android-build:
         tail -5 "$CI_PROJECT_DIR/evidence/$suite.log"
         grep -Eq '^Ran [1-9][0-9]* tests? in ' "$CI_PROJECT_DIR/evidence/$suite.log"
       done
+      python3 -B -m unittest discover -s tests -p 'android_*_test.py' -v > "$CI_PROJECT_DIR/evidence/all-android-tests.log" 2>&1 || { tail -180 "$CI_PROJECT_DIR/evidence/all-android-tests.log"; exit 1; }
+      tail -8 "$CI_PROJECT_DIR/evidence/all-android-tests.log"
       node tools/architecture/test_index.mjs > "$CI_PROJECT_DIR/evidence/architecture-test.log" 2>&1 || { cat "$CI_PROJECT_DIR/evidence/architecture-test.log"; exit 1; }
       cat "$CI_PROJECT_DIR/evidence/architecture-test.log"
       node tools/architecture/build_index.mjs --check > "$CI_PROJECT_DIR/evidence/architecture-index.log" 2>&1 || { cat "$CI_PROJECT_DIR/evidence/architecture-index.log"; exit 1; }
