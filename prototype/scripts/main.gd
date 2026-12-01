@@ -70,11 +70,6 @@ var opening_elapsed := 0.0
 var opening_paused := false
 ## Title-to-I-00 bridge time (opening_director.begin_intro_bridge); -1 = none.
 var opening_bridge_elapsed := -1.0
-## Session state of the bridge: it plays once per app session, and only when
-## "Neues Leben" starts I-00 fresh. Continue/checkpoint restores, rebuilds after
-## a reading-mode change and later replays go straight to the film.
-var opening_bridge_seen := false
-var _opening_bridge_requested := false
 var opening_manual := false
 var opening_checkpoint_failed := false
 var pending_opening: Dictionary = {}
@@ -378,7 +373,6 @@ func _start_new_game() -> void:
 	world.set_active(false)
 	var saved := _save(false)
 	if saved.get("ok", false):
-		_opening_bridge_requested = true
 		_begin_opening(OpeningStory.historical_prologue() if Childhood.enabled(model.data) else OpeningStory.sequence(str(model.data.origin_id)))
 		print("IMPERATHEN_SESSION_STARTED: saved frontier world")
 	else:
@@ -1108,8 +1102,6 @@ func _show_companion() -> void:
 
 
 func _begin_opening(sequence: Dictionary, start_index: int = 0) -> void:
-	var bridge_wanted := _opening_bridge_requested and not opening_bridge_seen
-	_opening_bridge_requested = false
 	_release_opening()
 	if sequence.get("beats", []).is_empty():
 		screen = "playing"
@@ -1152,9 +1144,8 @@ func _begin_opening(sequence: Dictionary, start_index: int = 0) -> void:
 	opening_overlay.choice_requested.connect(_opening_choose)
 	# A fresh I-00 opens on the halted title legion and cuts to the standing
 	# 3D formation; its film clock starts after the bridge (Regie A).
-	if bridge_wanted and opening_index == 0 and str(opening_sequence.id) == "i00_aquileia" and opening_director.begin_intro_bridge(bool(preferences.get("reduce_motion", false))):
+	if opening_index == 0 and str(opening_sequence.id) == "i00_aquileia" and opening_director.begin_intro_bridge(bool(preferences.get("reduce_motion", false))):
 		opening_bridge_elapsed = 0.0
-		opening_bridge_seen = true
 		# Picture only, through the overlay's existing silent presentation, so
 		# Back, Pause, Weiter and Überspringen work during the bridge too. No
 		# beat is added: the sequence, its IDs and checkpoints are unchanged.

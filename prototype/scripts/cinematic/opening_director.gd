@@ -74,6 +74,8 @@ var _vegetation_was_visible := true
 var _lighting: Dictionary = {}
 var _i00_stage: Node3D
 var _intro_bridge: CanvasLayer
+## True when the running bridge opened on the title's halt frame.
+var intro_bridge_from_title := false
 var _intro_frame: Control
 var _i00_beat_origin := 0.0
 var _rig: Node3D
@@ -143,21 +145,31 @@ func begin_beat(actor_id: String) -> void:
 
 
 ## Opens the bridge on the film owner's clock (main drives sample_intro_bridge).
+## Decides its form from the session state of the title (ImperialIntro.halt_seen,
+## consumed here): seen to the halt = 2D halt frame, then dissolve (reduced
+## motion: hard cut); not seen (skipped, menu, savegame) = hard cut straight
+## onto the standing formation. Both hold legions_halt for the same 4.6 s
+## without dialogue before beat 0.
 func begin_intro_bridge(reduce_motion: bool, quality := "balanced") -> bool:
 	end_intro_bridge()
+	var title_seen := ImperialIntro.consume_halt_seen()
 	begin_beat("")
 	if not play(INTRO_BRIDGE_SHOT, INTRO_BRIDGE_SECONDS, reduce_motion, 0.0):
 		_beat_owned = false
 		return false
+	intro_bridge_from_title = title_seen
 	_intro_bridge = CanvasLayer.new()
 	_intro_bridge.name = "IntroBridge"
 	_intro_bridge.layer = INTRO_BRIDGE_LAYER
 	add_child(_intro_bridge)
-	_intro_frame = ImperialIntro.new()
-	_intro_frame.name = "TitleHaltFrame"
-	_intro_frame.set_quality(quality)
-	_intro_bridge.add_child(_intro_frame)
-	_intro_frame.call("show_halt_frame", reduce_motion)
+	if title_seen:
+		_intro_frame = ImperialIntro.new()
+		_intro_frame.name = "TitleHaltFrame"
+		_intro_frame.set_quality(quality)
+		_intro_bridge.add_child(_intro_frame)
+		_intro_frame.call("show_halt_frame", reduce_motion)
+		# The frame itself marks the halt as shown; this bridge used it up.
+		ImperialIntro.consume_halt_seen()
 	sample_intro_bridge(0.0)
 	return true
 
@@ -173,7 +185,7 @@ static func intro_bridge_mix(seconds: float, reduce_motion: bool) -> float:
 
 
 func sample_intro_bridge(seconds: float) -> float:
-	var mix := intro_bridge_mix(seconds, reduced_motion)
+	var mix := intro_bridge_mix(seconds, reduced_motion) if is_instance_valid(_intro_frame) else 0.0
 	if is_instance_valid(_intro_frame):
 		_intro_frame.call("set_bridge_mix", mix)
 	sample(INTRO_BRIDGE_SHOT, clampf(seconds / INTRO_BRIDGE_SECONDS, 0.0, 1.0), maxf(0.0, seconds))
@@ -190,6 +202,7 @@ func end_intro_bridge() -> void:
 		remove_child(_intro_bridge)
 	_intro_bridge = null
 	_intro_frame = null
+	intro_bridge_from_title = false
 
 
 func set_paused(value: bool) -> void:

@@ -82,6 +82,12 @@ var _title_rect := Rect2()
 var _eagle_home := Vector2.ZERO
 var _portrait := false
 var _content := Rect2()
+## Session-wide: the title ran (in this app session) until its legion stood.
+## Set when the halt is reached during playback or by show_halt_frame(); a
+## title skipped before the halt does not set it. consume_halt_seen() reads and
+## clears it (opening_director.begin_intro_bridge decides the bridge form).
+static var halt_seen := false
+
 ## Bridge mode: only the halted legion layers, no title, sound or input.
 var _bridge := false
 var bridge_mix := 1.0
@@ -396,6 +402,7 @@ func show_halt_frame(reduced_motion: bool) -> void:
 	_done = true
 	_sound_played = true
 	bridge_mix = 1.0
+	halt_seen = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_process(false)
 	if is_instance_valid(_embers):
@@ -428,6 +435,17 @@ func legion_halted() -> bool:
 	return is_equal_approx(march_clock(elapsed), march_clock(elapsed + 0.5))
 
 
+## The halt mark of the running variant (full title or short card).
+func halt_mark() -> float:
+	return HALT_END if full else SHORT_HALT_END
+
+
+static func consume_halt_seen() -> bool:
+	var seen := halt_seen
+	halt_seen = false
+	return seen
+
+
 func set_quality(profile: String) -> void:
 	quality = profile
 
@@ -451,6 +469,8 @@ func advance(delta: float) -> void:
 	if _done:
 		return
 	elapsed += delta
+	if not _bridge and elapsed >= halt_mark() and legion_halted():
+		halt_seen = true
 	if not _sound_played and _sound.stream != null:
 		_sound_played = true
 		if RomanStyle.audio_available():
@@ -626,7 +646,17 @@ func _apply() -> void:
 	_flash.color.a = hit_flash * (0.12 if calm else 0.24)
 	# Cohorts march through the haze; light from the eagle rims them, then halt.
 	var march := march_clock(t)
+	# After the halt each figure runs out to a closed cell and stands (B's
+	# stand column when present); reduced motion stands from the start.
+	var standing := reduce_motion and not full
+	var settle := -1.0
+	if _bridge:
+		settle = FULL_DURATION - HALT_END
+		standing = reduce_motion
+	elif not standing and t >= halt_mark():
+		settle = t - halt_mark()
 	if _far != null:
+		_far.set_halt(settle, standing)
 		_far.set_clock(march)
 		_far.modulate.a = legion_on
 		_far_standards.set_state(march, standards_on)
@@ -634,6 +664,7 @@ func _apply() -> void:
 		_far_standards.modulate.a = legion_on * 0.75
 		(_fog_back.material as ShaderMaterial).set_shader_parameter("clock", clock)
 		_fog_back.modulate.a = 0.35 + 0.65 * legion_on
+	_near.set_halt(settle, standing)
 	_near.set_clock(march)
 	_near.modulate.a = legion_on
 	(_near.material as ShaderMaterial).set_shader_parameter("rim_strength", 0.5 + 0.7 * eagle_on + impact * 0.6)
