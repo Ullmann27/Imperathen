@@ -26,7 +26,7 @@ func _check(ok: bool, label: String) -> void:
 ## A valid skeleton alone cannot prove that the rendered arm geometry exists.
 ## Count actually skinned vertices of shoulder/upper arm, elbow/forearm and hand
 ## on both sides, across the same imported original surfaces used by the skin QA.
-func _arm_vertex_coverage(skin: RefCounted) -> Dictionary:
+func _arm_vertex_coverage(skin) -> Dictionary:
 	var coverage := {}
 	for side: String in ["L", "R"]:
 		for part: String in ["Arm", "Forearm", "Hand"]:
@@ -42,7 +42,7 @@ func _arm_vertex_coverage(skin: RefCounted) -> Dictionary:
 			for slot: int in stride:
 				var offset: int = vertex * stride + slot
 				var index: int = joints[offset]
-				if index < 0 or index >= bones.size() or float(weights[offset]) < 0.10:
+				if index < 0 or index >= bones.size() or bones[index] < 0 or float(weights[offset]) < 0.10:
 					continue
 				var name := String(rig.get_bone_name(bones[index]))
 				if coverage.has(name):
