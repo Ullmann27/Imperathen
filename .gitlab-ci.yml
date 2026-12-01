@@ -13,14 +13,16 @@ evolution-source-check:
     - git clone --depth 1 --filter=blob:none --no-checkout --branch fix/evolution-completion-20261201 https://github.com/Ullmann27/Imperathen.git product
     - cd product
     - git sparse-checkout init --no-cone
-    - git sparse-checkout set tools/integration/stage_runway_3d.py tests/runway_3d_intake_test.py tools/ci/runway_3d_pack_gate.py tests/runway_3d_pack_gate_test.py tools/ci/first_pass_voice_audit.py prototype/assets/audio/voice/manifest.json prototype/assets/quality_profiles.json prototype/tests/youth_outfit_skin_test.gd prototype/tests/motion_world_measurement.gd prototype/scripts/visuals/head_gaze.gd
+    - git sparse-checkout set tools/integration/stage_runway_3d.py tests/runway_3d_intake_test.py tools/ci/runway_3d_pack_gate.py tests/runway_3d_pack_gate_test.py tools/art/build_runway3d_pack.py tests/runway_3d_pack_builder_test.py docs/44_integration/RUNWAY_3D_SOURCE_REGISTRY_20261201.json tools/ci/first_pass_voice_audit.py prototype/assets/audio/voice/manifest.json prototype/assets/quality_profiles.json prototype/tests/youth_outfit_skin_test.gd prototype/tests/motion_world_measurement.gd prototype/scripts/visuals/head_gaze.gd
     - git checkout
-    - test "$(git rev-parse HEAD)" = "7e36c5ac6cb753057dc56fea17cdb60408b2ebec"
-    - python3 -m py_compile tools/integration/stage_runway_3d.py tools/ci/runway_3d_pack_gate.py tools/ci/first_pass_voice_audit.py tests/runway_3d_intake_test.py tests/runway_3d_pack_gate_test.py
+    - test "$(git rev-parse HEAD)" = "887fa21bb808645e75d078435ff0d597f53f116b"
+    - python3 -m py_compile tools/integration/stage_runway_3d.py tools/ci/runway_3d_pack_gate.py tools/art/build_runway3d_pack.py tools/ci/first_pass_voice_audit.py tests/runway_3d_intake_test.py tests/runway_3d_pack_gate_test.py tests/runway_3d_pack_builder_test.py
     - python3 -m unittest discover -s tests -p runway_3d_intake_test.py -v
     - python3 -m unittest discover -s tests -p runway_3d_pack_gate_test.py -v
+    - python3 -m unittest discover -s tests -p runway_3d_pack_builder_test.py -v
     - python3 tools/ci/first_pass_voice_audit.py --manifest prototype/assets/audio/voice/manifest.json
     - python3 -c "from pathlib import Path; s=Path('prototype/tests/youth_outfit_skin_test.gd').read_text(); assert all(x in s for x in ('elbow_left', 'elbow_right', 'headbutt', 'high_kick', 'skin.sample()')); assert 'instance_tracks' not in Path('prototype/tests/motion_world_measurement.gd').read_text(); print('CHARACTER_SOURCE_CONTRACT_OK')"
+    - echo IMPERATHEN_SOURCE_13_CHECKS_PASS
   artifacts:
     when: always
     expire_in: 7 days
