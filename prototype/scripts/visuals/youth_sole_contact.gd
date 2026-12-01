@@ -194,7 +194,10 @@ func measure_lowest() -> float:
 	return lowest
 
 
-func apply_to_floor(floor_y: float, action: String, phase: float) -> void:
+## max_raise: on uneven per-foot terrain the leg IK already placed each sole;
+## the owner passes 0 so this pass may only remove floating, never lift the
+## body off a tilted downhill sole edge. Flat ground keeps the full range.
+func apply_to_floor(floor_y: float, action: String, phase: float, max_raise: float = .16) -> void:
 	last_lowest_world_y=measure_lowest()
 	last_correction_m=0.0
 	last_target_y=INF
@@ -203,7 +206,7 @@ func apply_to_floor(floor_y: float, action: String, phase: float) -> void:
 	last_target_y=floor_y+.003+clearance(action,phase)
 	# Keep the recorded flight phase of a run. Only translate the visual
 	# pelvis, never stretch a limb, alter the capsule or move the player.
-	var correction := clampf(last_target_y-last_lowest_world_y,-.16,.16)
+	var correction := clampf(last_target_y-last_lowest_world_y,-.16,clampf(max_raise,0.0,.16))
 	if absf(correction)<.001:
 		return
 	var pelvis := rig.find_bone("Pelvis")

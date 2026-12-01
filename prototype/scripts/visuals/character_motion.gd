@@ -51,6 +51,22 @@ var _turn_step_side := ""
 var _turn_step_time := 0.0
 var _turn_step_from := Transform3D.IDENTITY
 var authored_support_report: Dictionary = {}
+## Paket 14 terrain contact inside the one world-contact path: a ground ray
+## per foot (static layer 1), a smoothed height offset relative to the body's
+## support floor and a bounded sole tilt. plant_world_feet() applies it, so the
+## existing two-bone leg solve and the minimal pelvis drop resolve it. The
+## owner enables it only for the near player; never moves the collision body.
+const TERRAIN_MAX_OFFSET := 0.22
+const TERRAIN_MAX_TILT := deg_to_rad(20.0)
+const TERRAIN_RESPONSE := 20.0
+const TERRAIN_PROBE_UP := 0.45
+const TERRAIN_PROBE_DOWN := 0.50
+var terrain_enabled := false
+var terrain_exclude: Array[RID] = []
+var terrain_report: Dictionary = {}
+var _terrain_active := false
+var _terrain_offsets := {"L": 0.0, "R": 0.0}
+var _terrain_normals := {"L": Vector3.UP, "R": Vector3.UP}
 
 
 static func playback_animation(source: Animation, mode: Animation.LoopMode) -> Animation:
@@ -326,6 +342,78 @@ func restore_world_contacts(state: Dictionary) -> void:
 	_world_initialized = true
 
 
+func reset_terrain() -> void:
+	_terrain_active = false
+	_terrain_offsets = {"L": 0.0, "R": 0.0}
+	_terrain_normals = {"L": Vector3.UP, "R": Vector3.UP}
+	terrain_report = {}
+
+
+## Sample the ground under each animated ankle once per frame (two rays).
+## Returns the lowest smoothed foot offset so the sole-floor pass can keep
+## the downhill/lower-step foot on its own ground instead of the centre floor.
+func probe_terrain(floor_y: float, delta: float) -> float:
+	if not available or not terrain_enabled or not is_finite(floor_y) or not skeleton.is_inside_tree():
+		reset_terrain()
+		return 0.0
+	var space := skeleton.get_world_3d().direct_space_state
+	skeleton.force_update_all_bone_transforms()
+	var current := skeleton.global_transform
+	var weight := 1.0 - exp(-TERRAIN_RESPONSE * maxf(0.0, delta)) if _terrain_active else 1.0
+	var lowest := INF
+	var raw := {}
+	for side: String in ["L", "R"]:
+		var ankle := current * skeleton.get_bone_global_pose(_ids["Foot_" + side]).origin
+		var query := PhysicsRayQueryParameters3D.create(Vector3(ankle.x, floor_y + TERRAIN_PROBE_UP, ankle.z), Vector3(ankle.x, floor_y - TERRAIN_PROBE_DOWN, ankle.z), 1, terrain_exclude)
+		var hit := space.intersect_ray(query)
+		var offset := 0.0
+		var normal := Vector3.UP
+		if not hit.is_empty():
+			var n: Vector3 = hit.normal
+			var point: Vector3 = hit.position
+			if n.is_finite() and point.is_finite() and n.normalized().dot(Vector3.UP) >= cos(deg_to_rad(50.0)):
+				offset = clampf(point.y - floor_y, -TERRAIN_MAX_OFFSET, TERRAIN_MAX_OFFSET)
+				normal = n.normalized()
+		raw[side] = offset
+		_terrain_offsets[side] = lerpf(float(_terrain_offsets[side]), offset, weight)
+		_terrain_normals[side] = (_terrain_normals[side] as Vector3).slerp(normal, weight).normalized()
+		# Only a supporting sole defines the floor; a lifted swing/toe-off
+		# foot over lower ground must not pull the whole body down.
+		if bool(_world_supported.get(side, true)):
+			lowest = minf(lowest, float(_terrain_offsets[side]))
+	if not is_finite(lowest):
+		lowest = 0.0
+	_terrain_active = true
+	terrain_report = {"offset_L": _terrain_offsets.L, "offset_R": _terrain_offsets.R, "raw_L": raw.L, "raw_R": raw.R}
+	return lowest
+
+
+func terrain_uneven() -> bool:
+	if not _terrain_active:
+		return false
+	for side: String in ["L", "R"]:
+		if absf(float(_terrain_offsets[side])) > 0.01 or (_terrain_normals[side] as Vector3).dot(Vector3.UP) < cos(deg_to_rad(3.0)):
+			return true
+	return false
+
+
+func _terrain_target(side: String, target: Transform3D) -> Transform3D:
+	if not _terrain_active:
+		return target
+	var offset := float(_terrain_offsets[side])
+	var normal: Vector3 = _terrain_normals[side]
+	var tilt := Vector3.UP.angle_to(normal)
+	if absf(offset) < 0.002 and tilt < deg_to_rad(1.0):
+		return target
+	var adjusted := target
+	adjusted.origin.y += offset
+	if tilt >= deg_to_rad(1.0):
+		var axis := Vector3.UP.cross(normal)
+		if axis.length_squared() > 0.000001:
+			adjusted.basis = Basis(axis.normalized(), minf(tilt, TERRAIN_MAX_TILT)) * adjusted.basis
+	return adjusted
+
+
 func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false) -> void:
 	# Root translation and turning are owned by the collision body. A local
 	# animation alone cannot keep a planted sole at its world contact while the
@@ -379,7 +467,7 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 			else:
 				_world_contacts.erase(side)
 			_world_swings.erase(side)
-			targets[side] = corrected
+			targets[side] = _terrain_target(side, corrected)
 			_world_supported[side] = central_stance
 			continue
 		if supported:
@@ -392,7 +480,7 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 			# swing displacement, introducing a frame-rate-dependent delay.
 			contact.offset = Transform3D(contact.transform).origin - foot.origin
 			_world_contacts[side] = contact
-			targets[side] = contact.transform
+			targets[side] = _terrain_target(side, contact.transform)
 		else:
 			# Releasing a planted foot must not snap its world-locked rotation
 			# to the now-turned body. Retain the real release transform and
@@ -406,7 +494,7 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 			var released: Transform3D = swing.from
 			var stepping := released.interpolate_with(foot,smoothstep(0.0,1.0,progress))
 			stepping.origin = foot.origin+Vector3(swing.offset)*(1.0-smoothstep(0.0,.65,progress))
-			targets[side] = stepping
+			targets[side] = _terrain_target(side, stepping)
 			_world_contacts.erase(side)
 		_world_supported[side] = supported
 	# A stationary actor turns with short alternating steps. Keeping both feet
@@ -417,7 +505,7 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 			var largest := 0.0
 			for side: String in ["L", "R"]:
 				var anchor: Transform3D = targets[side]
-				var wanted: Transform3D = desired[side]
+				var wanted: Transform3D = _terrain_target(side, desired[side])
 				var horizontal := Vector2(wanted.origin.x-anchor.origin.x, wanted.origin.z-anchor.origin.z).length()
 				var turn := anchor.basis.orthonormalized().get_rotation_quaternion().angle_to(wanted.basis.orthonormalized().get_rotation_quaternion())
 				var demand := maxf(horizontal / 0.09, turn / 0.32)
@@ -430,13 +518,13 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 		if not _turn_step_side.is_empty():
 			_turn_step_time += maxf(0.0, delta)
 			var t := minf(1.0, _turn_step_time / 0.24)
-			var wanted: Transform3D = desired[_turn_step_side]
+			var wanted: Transform3D = _terrain_target(_turn_step_side, desired[_turn_step_side])
 			var step := _turn_step_from.interpolate_with(wanted, smoothstep(0.0, 1.0, t))
 			step.origin.y += sin(t * PI) * 0.065 * current.basis.get_scale().y
 			targets[_turn_step_side] = step
 			_world_supported[_turn_step_side] = t >= 1.0
 			if t >= 1.0:
-				_world_contacts[_turn_step_side] = {"transform": wanted, "phase": phase}
+				_world_contacts[_turn_step_side] = {"transform": desired[_turn_step_side], "phase": phase}
 				_turn_step_side = ""
 	# Lower the pelvis only as far as a saved contact requires. This keeps both
 	# the upper and lower leg at their actual rest lengths during a hard stop.
