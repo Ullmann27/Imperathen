@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/brick_floor_albedo.jpg-34bb30c9161fd300a788ce
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/Travertino_color.png-746794d7b2021749fb3de7ad
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

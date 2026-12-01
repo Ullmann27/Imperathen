@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/leaf_poplar_albedo.png-fc0354f17fa561140e0c11
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

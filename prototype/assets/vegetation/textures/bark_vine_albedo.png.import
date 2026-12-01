@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/bark_vine_albedo.png-629368dc266dbe8bbabf0db2
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
