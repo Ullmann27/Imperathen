@@ -76,6 +76,21 @@ func _well_operator_at(seconds: float) -> Vector3:
 
 func set_world_active(active: bool) -> void:
 	_world_active = active
+	_sync_water_fx_clock()
+
+
+## Water particles and ripples use their own process clocks. Hold them with
+## the gameplay timeline, but keep the explicitly film-driven pour alive.
+## This changes presentation only; the action and save owners stay intact.
+func _sync_water_fx_clock() -> void:
+	var splash: Node3D = _water_motion.splash
+	if not is_instance_valid(splash):
+		return
+	var running := _world_active or _film_pour
+	splash.process_mode = Node.PROCESS_MODE_INHERIT if running else Node.PROCESS_MODE_DISABLED
+	var particles := splash.get_node_or_null("Droplets") as CPUParticles3D
+	if is_instance_valid(particles):
+		particles.speed_scale = 1.0 if running else 0.0
 
 
 ## Loading another save or leaving the scene cancels presentation only.
@@ -86,6 +101,7 @@ func cancel_water_presentation() -> void:
 	_jug_action = ""
 	_jug_pending = ""
 	_film_pour = false
+	_sync_water_fx_clock()
 	_well_ready = false
 	_well_approach_clock = 0.0
 	_well_arrival_time = 0.0
@@ -166,6 +182,7 @@ func water_interaction_active() -> bool:
 
 func begin_film_pour() -> void:
 	_film_pour = _jug_action == "i01_pour"
+	_sync_water_fx_clock()
 
 func sample_film_pour(seconds: float) -> void:
 	if _film_pour and _jug_action == "i01_pour":
@@ -197,6 +214,7 @@ func settle_film_pour() -> void:
 		_jug_clock = _jug_duration
 		_sample_water_action()
 	_film_pour = false
+	_sync_water_fx_clock()
 
 
 
@@ -250,6 +268,7 @@ func _build() -> void:
 	_jug.name = "FamilyJug"
 	add_child(_jug)
 	_water_motion.setup(self)
+	_sync_water_fx_clock()
 
 
 ## Called from GameWorld.sync_state with the authoritative state.
@@ -436,6 +455,7 @@ func _sample_water_action() -> void:
 		_water_motion.finish()
 		_jug_action = ""
 		_film_pour = false
+		_sync_water_fx_clock()
 		_jug.global_transform = _jug_goal
 		_jug.visible = _jug_mode != "away"
 		set_process(_holding_jug or not _held_cups.is_empty())
