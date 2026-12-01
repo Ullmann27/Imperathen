@@ -27,13 +27,12 @@
   "persistent_copies": {
     "chatgpt_library_path": "/IMPERATHEN/Articy/IMPERATHEN_Articy_Einmalimport_und_Quellensicherung_v2_20261201.zip",
     "google_drive_path": "/Google Drive/Imperathen Projekt Rome/Articy – Autorensicherung/IMPERATHEN_Articy_Einmalimport_und_Quellensicherung_v2_20261201.zip",
-    "google_drive_url": "https://drive.google.com/file/d/1nLhy_XaydmLXF-EgphafffkHXBhmVx4B/view?usp=drivesdk",
-    "google_drive_file_id": "1nLhy_XaydmLXF-EgphafffkHXBhmVx4B",
     "google_drive_readback": {
       "name": "IMPERATHEN_Articy_Einmalimport_und_Quellensicherung_v2_20261201.zip",
       "bytes": 397538
     },
-    "original_v1_also_preserved": true
+    "original_v1_also_preserved": true,
+    "access_note": "Drive backup path is recorded without exposing a file link or file ID in the public GitHub repository. The account owner can retrieve it via the connected Drive app."
   },
   "code_status": {
     "github_repo": "Ullmann27/Imperathen",
