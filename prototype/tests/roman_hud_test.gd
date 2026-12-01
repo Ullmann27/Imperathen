@@ -43,6 +43,7 @@ func _run() -> void:
 	await _medallion()
 	await _director()
 	await _dialogue_stage()
+	await _dialogue_line_reveal()
 	if has_method("_integration"):
 		await call("_integration")
 	print("ROMAN_HUD_RESULT checks=%d failures=%d" % [checks, failures.size()])
@@ -155,6 +156,54 @@ func _dialogue_stage() -> void:
 	close.pressed.emit()
 	_check(pressed == ["yes", "close"], "Answers and exit run their own actions exactly once")
 	screen.queue_free()
+	await process_frame
+
+
+func _dialogue_line_reveal() -> void:
+	# Pacing plan: beats after commas and sentence ends, bounded total length.
+	var plan: PackedFloat32Array = Stage.LineReveal.plan("Ja, gern. Komm")
+	_check(plan.size() == 14, "The reveal plan covers every character of the spoken line")
+	var step := plan[1] - plan[0]
+	_check(plan[3] - plan[2] > step * 3.0, "A comma is followed by a short spoken beat")
+	_check(plan[9] - plan[8] > plan[3] - plan[2], "A sentence end pauses longer than a comma")
+	var long_plan: PackedFloat32Array = Stage.LineReveal.plan("Wort ".repeat(200))
+	_check(long_plan[long_plan.size() - 1] <= Stage.LineReveal.MAX_DURATION + 0.001, "Long speeches never take longer than the reveal limit")
+	var screen := Control.new()
+	screen.size = Vector2(1280, 720)
+	root.add_child(screen)
+	var text := "Marcus wartet am Brunnen. Komm, bevor die Sonne steigt!"
+	var built: Dictionary = Stage.build(screen, {"name": "FrontierConversation", "speaker": "Julia", "text": text,
+		"choices": [{"caption": "Ich gehe", "name": "FrontierChoice_go"}], "area": Vector2(1280, 720), "reduce_motion": false})
+	var line: Label = built.line
+	var reveal = built.reveal
+	_check(reveal != null and line.text == text, "Without reduced motion the full line is set and revealed at speaking pace")
+	_check(line.visible_characters == 0, "The spoken line starts unrevealed")
+	for _i in range(20):
+		await process_frame
+	var partial := line.visible_characters
+	_check(partial > 0 and partial < text.length(), "After a third of a second the line is partly spoken (%d/%d)" % [partial, text.length()])
+	var accept := InputEventAction.new()
+	accept.action = "ui_accept"
+	accept.pressed = true
+	Input.parse_input_event(accept)
+	await process_frame
+	await process_frame
+	_check(line.visible_characters == -1 and reveal.done, "Accept shows the rest of the line at once (skip)")
+	var spoken := Label.new()
+	spoken.text = text
+	var voiced = Stage.LineReveal.new(spoken)
+	voiced.retime(6.5)
+	_check(is_equal_approx(voiced.duration(), 6.5), "An exact recording sets when the subtitle completes")
+	voiced.label.free()
+	voiced.free()
+	screen.queue_free()
+	await process_frame
+	var calm := Control.new()
+	calm.size = Vector2(1280, 720)
+	root.add_child(calm)
+	var still: Dictionary = Stage.build(calm, {"speaker": "Julia", "text": text, "area": Vector2(1280, 720), "reduce_motion": true})
+	_check(still.reveal == null and (still.line as Label).visible_characters == -1, "Reduced motion shows the spoken line complete immediately")
+	calm.queue_free()
 	await process_frame
 
 

@@ -1247,6 +1247,11 @@ func _play_live_dialogue(text: String, speaker: String, figure: Node3D) -> void:
 	_claim_speech_face(figure, true)
 	opening_voice.set_paused(false)
 	_advance_live_dialogue()
+	# One exact recording of the whole line: the subtitle follows its length.
+	if phrases.size() == 1 and phrases[0] == text:
+		var stream: AudioStream = VoiceLines.stream_for(whole)
+		if stream != null:
+			ui.pace_dialogue_line(stream.get_length())
 
 
 func _claim_speech_face(figure: Node3D, near_detail: bool) -> void:
