@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/sand_albedo.jpg-6c1e5fc85b977f9ad57e5292f2c2d
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

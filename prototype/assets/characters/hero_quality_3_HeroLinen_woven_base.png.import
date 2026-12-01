@@ -18,8 +18,8 @@ dest_files=["res://.godot/imported/hero_quality_3_HeroLinen_woven_base.png-dd299
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

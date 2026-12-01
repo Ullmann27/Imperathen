@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/hearth_clay_albedo.png-59f984d59a466e280e53a8
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
