@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/food_albedo.png-ac4be481f602337746dc22b7241a5
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
