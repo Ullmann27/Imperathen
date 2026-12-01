@@ -1,0 +1,73 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+COMPANION_DIALOG_FRAME gap 2.8 / (1280, 720) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.51644, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 2.8 / (2184, 1968) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.526337, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 2.8 / (1080, 2520) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.568197, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_LAYOUT {"density_fixture":1.0,"head":"(640.0, 360.0)","panel":"[P: (2.0, 483.7), S: (1276.0, 221.0)]","screen_scale":1.0,"torso":"(660.9677, 445.9676)","ui_scale":1.0,"viewport":"(1280, 720)"}
+COMPANION_DIALOG_LAYOUT {"density_fixture":1.0,"head":"(1092.0, 984.0)","panel":"[P: (2.0, 1633.18), S: (2180.0, 293.0)]","screen_scale":1.0,"torso":"(1148.493, 1220.344)","ui_scale":1.0,"viewport":"(2184, 1968)"}
+COMPANION_DIALOG_LAYOUT {"density_fixture":1.0,"head":"(540.0004, 1260.0)","panel":"[P: (2.0, 2143.45), S: (1076.0, 323.0)]","screen_scale":1.0,"torso":"(611.2963, 1563.576)","ui_scale":1.0,"viewport":"(1080, 2520)"}
+ERROR: Actual dialog panel leaves the eye anchor clear on (1680, 720) / scale 1.00
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/companion_dialog_camera_test.gd:64)
+       [1] _check_dialog_layout (res://tests/companion_dialog_camera_test.gd:131)
+ERROR: Actual dialog panel leaves the torso clear on (1680, 720) / scale 1.00
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/companion_dialog_camera_test.gd:64)
+       [1] _check_dialog_layout (res://tests/companion_dialog_camera_test.gd:132)
+COMPANION_DIALOG_LAYOUT {"density_fixture":1.76,"head":"(840.0, 360.0)","panel":"[P: (3.52, 349.2), S: (1672.96, 360.0)]","screen_scale":1.76,"torso":"(860.0673, 446.7772)","ui_scale":1.0,"viewport":"(1680, 720)"}
+ERROR: Actual dialog panel leaves the torso clear on (1280, 1153) / scale 1.00
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/companion_dialog_camera_test.gd:64)
+       [1] _check_dialog_layout (res://tests/companion_dialog_camera_test.gd:132)
+COMPANION_DIALOG_LAYOUT {"density_fixture":1.35,"head":"(640.0001, 576.5)","panel":"[P: (2.7, 692.4487), S: (1274.6, 436.05)]","screen_scale":1.35,"torso":"(671.6691, 715.2189)","ui_scale":1.0,"viewport":"(1280, 1153)"}
+ERROR: Actual dialog panel leaves the torso clear on (1280, 2986) / scale 1.00
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/companion_dialog_camera_test.gd:64)
+       [1] _check_dialog_layout (res://tests/companion_dialog_camera_test.gd:132)
+COMPANION_DIALOG_LAYOUT {"density_fixture":3.14,"head":"(639.9996, 1493.0)","panel":"[P: (6.28, 1625.727), S: (1267.44, 1296.82)]","screen_scale":3.14,"torso":"(720.9984, 1851.054)","ui_scale":1.0,"viewport":"(1280, 2986)"}
+COMPANION_DIALOG_LAYOUT {"density_fixture":1.0,"head":"(640.0001, 360.0)","panel":"[P: (2.5, 448.45), S: (1275.0, 256.25)]","screen_scale":1.25,"torso":"(659.379, 445.9915)","ui_scale":1.25,"viewport":"(1280, 720)"}
+COMPANION_DIALOG_LAYOUT {"density_fixture":1.0,"head":"(1092.0, 984.0)","panel":"[P: (2.5, 1559.93), S: (2179.0, 366.25)]","screen_scale":1.25,"torso":"(1144.94, 1218.181)","ui_scale":1.25,"viewport":"(2184, 1968)"}
+COMPANION_DIALOG_LAYOUT {"density_fixture":1.0,"head":"(540.0001, 1260.0)","panel":"[P: (2.5, 2062.7), S: (1075.0, 403.75)]","screen_scale":1.25,"torso":"(608.3759, 1559.125)","ui_scale":1.25,"viewport":"(1080, 2520)"}
+ERROR: Actual dialog panel leaves the eye anchor clear on (1680, 720) / scale 1.25
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/companion_dialog_camera_test.gd:64)
+       [1] _check_dialog_layout (res://tests/companion_dialog_camera_test.gd:131)
+ERROR: Actual dialog panel leaves the torso clear on (1680, 720) / scale 1.25
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/companion_dialog_camera_test.gd:64)
+       [1] _check_dialog_layout (res://tests/companion_dialog_camera_test.gd:132)
+COMPANION_DIALOG_LAYOUT {"density_fixture":1.76,"head":"(840.0001, 360.0)","panel":"[P: (4.4, 262.8), S: (1671.2, 446.4)]","screen_scale":2.2,"torso":"(859.8976, 445.4084)","ui_scale":1.25,"viewport":"(1680, 720)"}
+ERROR: Actual dialog panel leaves the eye anchor clear on (1280, 1153) / scale 1.25
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/companion_dialog_camera_test.gd:64)
+       [1] _check_dialog_layout (res://tests/companion_dialog_camera_test.gd:131)
+ERROR: Actual dialog panel leaves the torso clear on (1280, 1153) / scale 1.25
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/companion_dialog_camera_test.gd:64)
+       [1] _check_dialog_layout (res://tests/companion_dialog_camera_test.gd:132)
+COMPANION_DIALOG_LAYOUT {"density_fixture":1.35,"head":"(639.9999, 576.5)","panel":"[P: (3.375, 532.8113), S: (1273.25, 595.6874)]","screen_scale":1.6875,"torso":"(672.7346, 713.4602)","ui_scale":1.25,"viewport":"(1280, 1153)"}
+ERROR: Actual dialog panel leaves the eye anchor clear on (1280, 2986) / scale 1.25
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/companion_dialog_camera_test.gd:64)
+       [1] _check_dialog_layout (res://tests/companion_dialog_camera_test.gd:131)
+ERROR: Actual dialog panel leaves the torso clear on (1280, 2986) / scale 1.25
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/companion_dialog_camera_test.gd:64)
+       [1] _check_dialog_layout (res://tests/companion_dialog_camera_test.gd:132)
+COMPANION_DIALOG_LAYOUT {"density_fixture":3.14,"head":"(639.9999, 1493.0)","panel":"[P: (7.85, 1250.387), S: (1264.3, 1672.16)]","screen_scale":3.925,"torso":"(727.6138, 1848.828)","ui_scale":1.25,"viewport":"(1280, 2986)"}
+COMPANION_DIALOG_FRAME wall / portrait {"camera":"(-4.044317, 1.490225, 2.889024)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.639561, 0.733237)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 0.8 / (1280, 720) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.51644, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 0.8 / (2184, 1968) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.526337, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_FRAME gap 0.8 / (1080, 2520) {"camera":"(-5.12132, 1.65, 1.87868)","head_uv":"(0.5, 0.5)","head_visible":true,"torso_uv":"(0.568197, 0.618774)","torso_visible":true}
+COMPANION_DIALOG_CAMERA_RESULT checks=111 failures=10 visible_meshes=13
+COMPANION_DIALOG_CAMERA_FAIL

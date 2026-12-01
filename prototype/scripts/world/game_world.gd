@@ -100,6 +100,7 @@ var _city_zoom := 43.0
 var _city_focus := Vector3(7, 0, 1)
 var _attack_cooldown := 0.0
 var _attack_animation := 0.0
+var _pending_attack := ""
 var _enemy_attack_cooldown := 1.3
 var _animation_time := 0.0
 var _resolve_requested := false
@@ -157,6 +158,7 @@ func _ready() -> void:
 
 
 func setup(state: Dictionary) -> void:
+	_cancel_pending_attack()
 	if state.get("world_id","") != _state.get("world_id",""):
 		_route_destination = "mission"
 	clear_frontier_focus()
@@ -298,6 +300,7 @@ func set_mode(mode: String) -> void:
 	if is_instance_valid(_figure):
 		_figure.set_ambient_gaze(_active and mode == "person")
 	if mode != "person":
+		_cancel_pending_attack()
 		action_requested.emit("combat_interrupt", {})
 		_actions.reset()
 		_dodge_remaining = 0.0
@@ -334,6 +337,7 @@ func is_menu_flight() -> bool:
 
 func set_active(active: bool) -> void:
 	if not active:
+		_cancel_pending_attack()
 		_impact_remaining = 0.0
 		if is_instance_valid(_figure):
 			# Scripted film poses and suspended worlds own their presentation.
@@ -713,7 +717,17 @@ func _set_dialog_gaze(target: Node3D) -> void:
 
 func focus_companion_gaze() -> void:
 	if is_instance_valid(_companion) and _companion.is_visible_in_tree():
-		_set_dialog_gaze(_companion.get_node_or_null("Figure") as Node3D)
+		var figure := _companion.get_node_or_null("Figure") as VillagePerson
+		if not is_instance_valid(figure) or not figure.is_visible_in_tree():
+			return
+		figure.set_conversation_focus(true)
+		_set_dialog_gaze(figure)
+		var direction := get_player_position() - _companion.global_position
+		direction.y = 0.0
+		# Stay beside the conversation axis so the listener does not cover
+		# the speaker. The user's orbit/zoom remain untouched for resume.
+		_frontier_camera_direction = (direction.normalized() if direction.length() > .1 else Vector3.BACK).rotated(Vector3.UP, PI * .25)
+		_camera_initialized = false
 
 
 func _reset_touch_input() -> void:
@@ -1352,10 +1366,12 @@ func _physics_process(delta: float) -> void:
 	_enemy_attack_cooldown = maxf(0.0, _enemy_attack_cooldown - delta)
 	var player_data: Dictionary = _state.get("player", {})
 	if int(player_data.get("health", 100)) <= 0:
+		_cancel_pending_attack()
 		_player.velocity = Vector3.ZERO
 		return
 	if _mode == "person":
 		_move_player(delta)
+		_advance_pending_attack()
 	elif _mode == "city" and not _build_mode:
 		_pan_city_camera(delta)
 	_animate_figure()
@@ -1383,7 +1399,7 @@ func _movement_axis() -> Vector2:
 
 
 func _can_show_player_work() -> bool:
-	return _active and _mode == "person" and _figure.speed < 0.10 and _movement_axis().length_squared() <= 0.0001 and not CombatActions.busy(_actions.state)
+	return _active and _mode == "person" and _pending_attack.is_empty() and _figure.speed < 0.10 and _movement_axis().length_squared() <= 0.0001 and not CombatActions.busy(_actions.state)
 
 
 func _at_active_work_station() -> bool:
@@ -1426,7 +1442,7 @@ func _move_player(delta: float) -> void:
 		top_speed *= 0.76
 	if not water_motion.is_empty():
 		top_speed = minf(top_speed, float(water_motion.speed))
-	var in_action := CombatActions.busy(_actions.state)
+	var in_action := CombatActions.busy(_actions.state) or not _pending_attack.is_empty()
 	var previous_yaw := _figure.rotation.y
 	var facing: Vector3 = water_motion.get("facing", direction)
 	if facing.length_squared() > 0.01 and not in_action:
@@ -1534,7 +1550,16 @@ func _update_camera(delta: float) -> void:
 	var desired: Vector3
 	var collision_anchor := Vector3.INF
 	var normal_shoulder := false
-	if not _village_focus.is_empty() and village_life_world != null and village_life_world.actors.has(_village_focus):
+	var companion_focus := not _active and _mode == "person" and is_instance_valid(_companion) \
+		and _companion.is_visible_in_tree() and is_instance_valid(_gaze_dialog_actor) \
+		and _gaze_dialog_actor.is_visible_in_tree() and _gaze_dialog_actor == _companion.get_node_or_null("Figure")
+	if companion_focus:
+		# Main's ordinary greeting uses the same transient gaze ownership as
+		# other dialogues; clear_frontier_focus() releases it on resume.
+		collision_anchor = (_gaze_dialog_actor as VillagePerson).gaze_anchor()
+		target = collision_anchor
+		desired = _companion.global_position + Vector3.UP * 1.65 + _frontier_camera_direction * 3.0
+	elif not _village_focus.is_empty() and village_life_world != null and village_life_world.actors.has(_village_focus):
 		var actor: Vector3 = village_life_world.actor_position(_village_focus)
 		var right := Vector3.UP.cross(_frontier_camera_direction)
 		collision_anchor = actor + Vector3.UP * 1.48
@@ -1609,6 +1634,34 @@ func _update_camera(delta: float) -> void:
 	if _camera_obstructed_mask >= 0:
 		_camera.cull_mask = _camera_obstructed_mask
 		_camera_obstructed_mask = -1
+	if companion_focus:
+		# Start with the live eye line at 16% image height. A shortened boom
+		# enlarges the actual head-to-torso angle; preserve the upper body
+		# above the dialogue instead of keeping that eye line at any cost.
+		var eye_ray := collision_anchor - _camera.global_position
+		var side := eye_ray.cross(Vector3.UP)
+		if side.length_squared() > 0.0001:
+			# The projection matrix includes keep_aspect and the current viewport.
+			var vertical_scale := absf(_camera.get_camera_projection().y.y)
+			var tilt := atan(0.68 / maxf(vertical_scale, 0.0001))
+			var speaker := _gaze_dialog_actor as VillagePerson
+			var rig: Skeleton3D = speaker._motion.skeleton
+			if is_instance_valid(rig):
+				var spine := rig.find_bone("Spine")
+				if spine >= 0:
+					# Read the cached production rig's live pose, including its
+					# grounded pelvis and anatomical proportions, without moving it.
+					var torso_ray := rig.to_global(rig.get_bone_global_pose(spine).origin) - _camera.global_position
+					var forward := eye_ray.normalized()
+					var down := forward.cross(side.normalized())
+					var depth := torso_ray.dot(forward)
+					if depth > _camera.near:
+						var torso_angle := atan2(torso_ray.dot(down), depth)
+						var fit := torso_angle + atan(0.20 / maxf(vertical_scale, 0.0001))
+						# Keep the torso near the upper 40%; limit the correction
+						# to a 12% eye line so the head retains top-frame clearance.
+						tilt = clampf(fit, tilt, atan(0.76 / maxf(vertical_scale, 0.0001)))
+			target = _camera.global_position + eye_ray.rotated(side.normalized(), -tilt)
 	if _camera.global_position.distance_squared_to(target) > 0.01:
 		_camera.look_at(target, Vector3.UP)
 
@@ -1932,10 +1985,48 @@ func _nearest_visible_npc() -> String:
 	return npc if get_world_3d().direct_space_state.intersect_ray(query).is_empty() else ""
 
 
+func _cancel_pending_attack() -> void:
+	_pending_attack = ""
+	if is_instance_valid(_figure):
+		_figure.cancel_combat_preparation()
+
+
+func _advance_pending_attack() -> void:
+	if _pending_attack.is_empty():
+		return
+	var water_active: bool = is_instance_valid(i01_props) and i01_props.water_interaction_active()
+	if not _active or _mode != "person" or water_active or CombatActions.busy(_actions.state) or not CombatActions.available(_actions.state, _pending_attack) or int(_actions.state.get("player", {}).get("health", 0)) <= 0:
+		_cancel_pending_attack()
+		return
+	# Braking remains in the single CharacterBody3D movement owner. Until
+	# it is grounded and stationary no attack time or resource is booked.
+	if Vector2(_player.velocity.x, _player.velocity.z).length() > 0.01 or not _player.is_on_floor():
+		return
+	if not _figure.prepare_combat(_pending_attack):
+		_cancel_pending_attack()
+		return
+	if not _figure.combat_preparation_ready(_pending_attack):
+		return
+	var technique := _pending_attack
+	_pending_attack = ""
+	_actions.selected = technique
+	_actions.attack()
+	# The existing model can still reject the command (for example stamina
+	# spent by another action). Release the preview instead of leaving a pose.
+	if str(_actions.state.get("village", {}).get("unarmed", {}).get("technique", "")) != technique:
+		_figure.cancel_combat_preparation()
+
+
 func _attack() -> void:
 	if _mode != "person" or _attack_cooldown > 0.0:
 		return
 	if CombatActions.enabled(_actions.state):
+		if not _pending_attack.is_empty() or CombatActions.busy(_actions.state):
+			return
+		if _figure.needs_combat_preparation(_actions.selected):
+			_pending_attack = _actions.selected
+			_advance_pending_attack()
+			return
 		_actions.attack()
 		return
 	_attack_cooldown = 0.65

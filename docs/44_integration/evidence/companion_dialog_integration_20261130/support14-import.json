@@ -1,0 +1,33 @@
+{
+  "id": "support14-import",
+  "command": [
+    "/usr/local/bin/godot",
+    "--headless",
+    "--path",
+    "/tmp/imperathen-dialog-import-qa",
+    "--editor",
+    "--import",
+    "--quit"
+  ],
+  "started_utc": "2026-11-30T21:31:05.057380+00:00",
+  "seconds": 4.062,
+  "exit_code": 0,
+  "production_source_commit_before_camera_adjustment": "001d671571c9207292a294cb4b5baa6fbd10d705",
+  "source_manifest": "sources-support14.json",
+  "source_manifest_sha256": "be5fe932a1b75f8a008b2171f1f204b63166c71fb8537c4cfe7c66946807237c",
+  "game_world_sha256": "40f4c4f55f13f16eb1daa84f61c9a8a596d138db214034f909f937b81af4bd00",
+  "dialogue_test_sha256": "e49cfa88a2368bb4fa72c9597fe82dba39b75efa05343fc8b2ae9e3bccc1ea60",
+  "raw_set_sha256": "d4bfbaee901b398cf6af0bd48ef73310ed66de96aaa3124cd95ce6f5f9a8a0a8",
+  "raw_changes_before": [],
+  "raw_changes_after": [],
+  "source_changes_before": [],
+  "source_changes_after": [],
+  "log": "/tmp/imperathen-dialog-integration-92cf-20261130/support14-import.log",
+  "log_bytes": 18325,
+  "log_sha256": "9f8839c0f69b59916e8174da698aafa8915389e592149fa2b61e954b60116468",
+  "error_line_count": 0,
+  "script_error_line_count": 0,
+  "warning_line_count": 0,
+  "leak_line_count": 0,
+  "result_lines": []
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "imperathen.native-dialog-regression/v1",
+  "runs": [
+    {
+      "id": "baseline",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-dialog-qa",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/companion_dialog_camera_test.gd"
+      ],
+      "started_utc": "2026-11-30T20:52:42.055624+00:00",
+      "seconds": 4.64,
+      "exit_code": 1,
+      "game_world_sha256": "48d4070f351f1b0277fd1b7dccb6c471968e409ffd6a25afb98a850ff57fd77f",
+      "test_sha256": "5c4e0c7f2ba76550a08843336097e8347f6aecfc9c87364a5eba62a7f3f9b0dc",
+      "log_sha256": "5fcbd81a08df944193d8deac88dd5d0f0650faa083030f7f774652740f700fbf"
+    },
+    {
+      "id": "fix",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-dialog-qa",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/companion_dialog_camera_test.gd"
+      ],
+      "started_utc": "2026-11-30T20:52:46.696274+00:00",
+      "seconds": 4.447,
+      "exit_code": 0,
+      "game_world_sha256": "7bd5fad43ca0ed223c58aa1a99a09e9e602c200dc34381fedf5f5c6015674ff4",
+      "test_sha256": "5c4e0c7f2ba76550a08843336097e8347f6aecfc9c87364a5eba62a7f3f9b0dc",
+      "log_sha256": "9fe825ecf732c2d3f71e09f5006d13acf5256d25c209c56393cf92f133796f7c"
+    },
+    {
+      "id": "camera-collision",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-dialog-qa",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/camera_collision_test.gd"
+      ],
+      "started_utc": "2026-11-30T20:52:51.143962+00:00",
+      "seconds": 1.838,
+      "exit_code": 0,
+      "game_world_sha256": "7bd5fad43ca0ed223c58aa1a99a09e9e602c200dc34381fedf5f5c6015674ff4",
+      "test_sha256": "c73571ba48413a7c6f4d5cee79f9811621c009aba94706198ade6a2ec86fd334",
+      "log_sha256": "805c39ed3a37044ced34bc7081f9d8ce7c19d315b3b0c9ab6898e7146f5ec265"
+    },
+    {
+      "id": "camera-shoulder",
+      "command": [
+        "/usr/local/bin/godot",
+        "--headless",
+        "--path",
+        "/tmp/imperathen-dialog-qa",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/camera_shoulder_framing_test.gd"
+      ],
+      "started_utc": "2026-11-30T20:52:52.981970+00:00",
+      "seconds": 0.157,
+      "exit_code": 0,
+      "game_world_sha256": "7bd5fad43ca0ed223c58aa1a99a09e9e602c200dc34381fedf5f5c6015674ff4",
+      "test_sha256": "293aa5d25c4a3df4cabf91c3469372903110955feb46737cd27c0041fc89e9e1",
+      "log_sha256": "23f60026f3bbb8e3234b099c8f4af214f3d0c19f41ea751d33ae90ac57543460"
+    }
+  ]
+}

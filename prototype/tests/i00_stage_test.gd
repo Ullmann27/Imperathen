@@ -60,22 +60,30 @@ func _run() -> void:
 	stage.ensure_built()
 	_check(stage.find_children("CampScenery", "Node3D", false, false).size() == 1, "Repeated setup does not duplicate scenery")
 	var ranks: Node3D = stage.get_node_or_null("LegionBlocks")
-	_check(ranks != null and ranks._batches.has("spear"),"I-00 uses the shared animated soldier silhouette batch")
-	var bodies: MultiMeshInstance3D = ranks._batches.spear
-	_check(bodies.multimesh.visible_instance_count == 45 and stage._foreground.size() == 9, "54 formation slots are preserved: 45 far, nine actual near rigs")
+	_check(ranks != null and ranks.get_child_count() == 54, "All 54 authored formation slots own actual figures")
+	_check(stage._formation.size() == 54 and stage._foreground.size() == 9, "54 animated figures retain the nine authored front-row slots")
 	var seen := {}
 	var signifers := 0
-	for figure in stage._foreground:
+	for figure: Node3D in stage._formation:
 		var source: String = figure.active_model_path
-		_check(figure.detail == 0 and figure.body != null and figure.animator != null, "Front rank owns a real close-detail animated body")
-		_check(source.begins_with("res://assets/characters/frontier_legionary_") or source.begins_with("res://assets/meshy/characters/unit_roman_signifer_"), "Front rank uses the installed military asset, not a civilian or distant proxy")
+		var row: int = int(figure.get_meta("i00_row", -1))
+		_check(row >= 0 and row < Stage.RANK_LODS.size(), "Every real figure has an authored formation row")
+		_check(figure.detail == Stage.RANK_LODS[clampi(row, 0, 5)] and figure.body != null and figure.animator != null, "Every row owns its intended real animated LOD")
+		_check(source.begins_with("res://assets/characters/frontier_legionary_") or source.begins_with("res://assets/meshy/characters/unit_roman_signifer_"), "Every formation figure uses the installed military asset")
+		if figure.body != null:
+			var rig_nodes: Array[Node] = figure.body.find_children("*", "Skeleton3D", true, false)
+			_check(not rig_nodes.is_empty() and (rig_nodes[0] as Skeleton3D).get_bone_count() > 0, "Every figure contains an actual imported skeleton")
+			_check(not figure.body.find_children("*", "MeshInstance3D", true, false).is_empty(), "Every figure contains visible model geometry")
+			if source.begins_with("res://assets/characters/frontier_legionary_"):
+				_check(figure.body.find_child("FrontierRomanKit", true, false) != null, "Legionaries retain their imported Roman equipment")
 		var slot: int = figure.get_meta("i00_slot")
-		_check(not seen.has(slot), "Front rank slot is unique")
+		_check(slot >= 0 and slot < 54 and not seen.has(slot), "All 54 formation slots are distinct and in range")
 		seen[slot] = true
 		if source.contains("unit_roman_signifer"):
 			signifers += 1
 			_check(figure.body.find_child("MeshyEquipment_gear_roman_signum",true,false) != null, "Meshy signifer has its imported hand-attached signum")
 	_check(signifers == 1, "The existing Meshy standard bearer is used once, not as the whole legion")
+	_check(seen.size() == 54, "No authored formation slot is missing or duplicated")
 	_check(stage._standards.size() == 3, "All three stands use woven cloth rather than a solid slab")
 	for banner in stage._standards:
 		_check(banner.cloth.mesh is ArrayMesh and banner.cloth.mesh.surface_get_array_len(0) > 500, "Cloth has a tessellated deformation surface")
@@ -98,14 +106,20 @@ func _run() -> void:
 	var fold_a := Vexillum.displaced(hem,Vector2(.5,1),0.0)
 	var fold_b := Vexillum.displaced(hem,Vector2(.5,1),.6)
 	_check(fold_a.distance_to(fold_b) > .005 and fold_a.distance_to(hem) < .20 and fold_b.distance_to(hem) < .20, "Hem moves in a bounded wind fold")
-	_check(bodies.multimesh.mesh == ranks.SoldierVisual.far_mesh("spear"),"Cinematic bodies include the authored attached spear and shield")
-	var before: float = ranks._last_fraction
-	stage._process(1.0/60.0)
-	_check(ranks._last_fraction > before,"Cinematic formation advances its measured idle phase")
+	var figure := stage._formation[0] as Node3D
+	var rig: Skeleton3D = figure._motion.skeleton
+	var head: int = rig.find_bone("Head") if rig != null else -1
+	_check(head >= 0, "The actual first legionary has a measurable head bone")
+	var pose_before := rig.get_bone_global_pose(head) if head >= 0 else Transform3D.IDENTITY
+	var before: float = stage._legion_clock
+	stage._process(0.5)
+	_check(stage._legion_clock > before,"Cinematic formation advances its measured idle phase")
+	if head >= 0:
+		_check(not rig.get_bone_global_pose(head).is_equal_approx(pose_before), "The actual imported legionary bone changes with presentation time")
 	stage.hide()
-	before = ranks._last_fraction
+	before = stage._legion_clock
 	stage._process(1.0/60.0)
-	_check(ranks._last_fraction == before,"Hidden cinematic formations stop their presentation clock")
+	_check(stage._legion_clock == before,"Hidden cinematic formations stop their presentation clock")
 	stage.show()
 	stage.set_presentation_paused(true)
 	var wind_before: float = front.textile.get_shader_parameter("wind_seconds")

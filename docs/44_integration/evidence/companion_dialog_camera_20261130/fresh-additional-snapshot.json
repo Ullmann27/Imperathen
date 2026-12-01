@@ -1,0 +1,106 @@
+{
+  "raw_assets": [
+    {
+      "relative_path": "assets/soldiers/officer_mid.glb",
+      "bytes": 361940,
+      "sha256": "208d257927908bb2e7d8e635529533a13a000577236e6c0a3decd18392660fa9"
+    },
+    {
+      "relative_path": "assets/soldiers/officer_mid.glb.import",
+      "bytes": 1232,
+      "sha256": "5c14c910ffc8cfb43f9dce2f5c499181caccdc16f9194213b71dea748ee68b9a"
+    },
+    {
+      "relative_path": "assets/soldiers/officer_near.glb",
+      "bytes": 471844,
+      "sha256": "27ac95ab96d5257a1b58c26cdc757f7267cf9e4963aac216b086fd7915c19264"
+    },
+    {
+      "relative_path": "assets/soldiers/officer_near.glb.import",
+      "bytes": 1236,
+      "sha256": "7d507670927b3d12c17f3bd577350f3cedbdd957bfeb922fbb86eef904be8c78"
+    },
+    {
+      "relative_path": "assets/ui/aquila.svg",
+      "bytes": 55489,
+      "sha256": "bc80d650d62d29d6a82880db20ae9f64fd0bbc558c5d37009b2dd32ad97dca1a"
+    },
+    {
+      "relative_path": "assets/ui/aquila.svg.import",
+      "bytes": 1028,
+      "sha256": "3a6e3a570bd2b9c77e772d72a21b116828462f089ac3f7ba4b15c61dcae28cc4"
+    },
+    {
+      "relative_path": "assets/ui/menu_theme.ogg",
+      "bytes": 986048,
+      "sha256": "6b52b494f1f70f0d367c5704bcc521dc5072bacc7a398bb72dbfa19d4b71031f"
+    },
+    {
+      "relative_path": "assets/ui/menu_theme.ogg.import",
+      "bytes": 395,
+      "sha256": "0972ff792545e1cbed78ccdee816f7ba0ea89300b362e2fe63ddc68f6738672e"
+    },
+    {
+      "relative_path": "assets/village/training_dummy.glb",
+      "bytes": 72560,
+      "sha256": "35a52c450db47733ff044ebfda9ebb4b670f9c24ade6384fb323c701534c1f10"
+    },
+    {
+      "relative_path": "assets/village/training_dummy.glb.import",
+      "bytes": 1171,
+      "sha256": "0ff1f29e77a097e356969df10de31e9c4eeae629cca954126f9d543c33ee6c2f"
+    },
+    {
+      "relative_path": "assets/village/valdorf_color.png",
+      "bytes": 526491,
+      "sha256": "66766588c6cf421b51e4cbce9d6d627067468e0033e6f6ad635dda3b98659e3e"
+    },
+    {
+      "relative_path": "assets/village/valdorf_color.png.import",
+      "bytes": 1200,
+      "sha256": "ec8ed90d26a4f00348e463fe7ae6bd4cfba1dcbb00cc0cceacc87ebc9b215ec5"
+    },
+    {
+      "relative_path": "assets/village/valdorf_normal.png",
+      "bytes": 492765,
+      "sha256": "9b36c4e8aca2445ca5ad94cf80e9470498a3ca8d0279fa5cd144a1fcf56745ed"
+    },
+    {
+      "relative_path": "assets/village/valdorf_normal.png.import",
+      "bytes": 1204,
+      "sha256": "148f086d7cc96c5985f01eac59b61cedede11ce9bad18e7fed2c16f0caf3b238"
+    },
+    {
+      "relative_path": "assets/village/valdorf_orm.png",
+      "bytes": 9508,
+      "sha256": "a8699bab88c3fd9f9585197523908a713bb7729641a1ff023ecfe430bfa2a349"
+    },
+    {
+      "relative_path": "assets/village/valdorf_orm.png.import",
+      "bytes": 1190,
+      "sha256": "6338bce5eabe8b0e3d12289656ce5ce909227ac665360831720d64bdff2b0aa0"
+    },
+    {
+      "relative_path": "assets/village_characters/officer_2.glb",
+      "bytes": 255004,
+      "sha256": "972c40acda9909bb8086a2347f5b3410a92f868ec5242df840fd3abedf2dd9b8"
+    },
+    {
+      "relative_path": "assets/village_characters/officer_2.glb.import",
+      "bytes": 1237,
+      "sha256": "78549be7918fc1625ae6a08d0d55fac516051655b0e9965128f9899dc6a9a6e6"
+    },
+    {
+      "relative_path": "assets/village_characters/officer_3.glb",
+      "bytes": 200488,
+      "sha256": "3de5753ddb72dd36c5310ea92983547da2d3512752c5769fbfde4f76095ebaff"
+    },
+    {
+      "relative_path": "assets/village_characters/officer_3.glb.import",
+      "bytes": 1237,
+      "sha256": "a2204eae6603e6242814beaba70bfc9213fff84dd11df9203f8853eb1e00cf09"
+    }
+  ],
+  "reason": "Required dynamic companion-builder and real UI resources found by the first native fixture run",
+  "cache_copied": false
+}

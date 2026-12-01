@@ -4,6 +4,8 @@ extends Node3D
 ## table) and never changes it. The jug follows the live wrist with a
 ## bounded procedural pickup/pour/setdown transition; saves settle directly.
 
+signal jug_action_finished(action: String, completed: bool)
+
 const Objects := preload("res://scripts/story/mission_documents.gd")
 const I01 = preload("res://scripts/story/i01_three_cups.gd")
 const Art = preload("res://scripts/world/village_art.gd")
@@ -79,6 +81,7 @@ func set_world_active(active: bool) -> void:
 ## Loading another save or leaving the scene cancels presentation only.
 ## The saved mission state is authoritative and sync_state settles its prop.
 func cancel_water_presentation() -> void:
+	var action := _jug_action if not _jug_action.is_empty() else _jug_pending
 	_water_motion.finish()
 	_jug_action = ""
 	_jug_pending = ""
@@ -90,6 +93,8 @@ func cancel_water_presentation() -> void:
 	if is_instance_valid(_jug):
 		_jug.global_transform = _jug_goal
 		_jug.visible = visible and _jug_mode != "away"
+	if not action.is_empty():
+		jug_action_finished.emit(action, false)
 
 
 ## A request to GameWorld's existing movement authority, never a teleport or
@@ -104,7 +109,7 @@ func water_approach_motion(from: Vector3, delta: float) -> Dictionary:
 	_well_approach_clock += maxf(delta, 0.0)
 	if _well_approach_clock >= WELL_APPROACH_TIMEOUT:
 		# An obstructed operator station must not trap the player forever.
-		# Preserve the completed mission command and settle the carried prop.
+		# Report cancellation; Main must not book water for an unfinished action.
 		set_meta("well_approach_failure", "blocked_operator_station")
 		cancel_water_presentation()
 		return {}
@@ -320,6 +325,9 @@ func sync_state(state: Dictionary, figure: Node3D) -> void:
 		_well_approach_clock = 0.0
 		_well_arrival_time = 0.0
 		_well_started = false
+		if _jug_action == "i01_well":
+			set_meta("well_approach_failure", "")
+			set_meta("well_phase", "")
 		_jug_duration = POUR_DURATION if _jug_action == "i01_pour" else WELL_DURATION if _jug_action == "i01_well" else .32
 		_jug_from = prior
 		if _holding_jug and (_jug_action == "i07_water_fetch" or not prior_visible or prior.origin.distance_to(_jug_goal.origin) > 1.25):
@@ -406,6 +414,9 @@ func _process(delta: float) -> void:
 
 
 func _sample_water_action() -> void:
+	var action := _jug_action
+	if action.is_empty():
+		return
 	var t := clampf(_jug_clock/_jug_duration,0.0,1.0)
 	match _jug_action:
 		"i01_well": _sample_well(_jug_clock)
@@ -414,6 +425,10 @@ func _sample_water_action() -> void:
 			_jug.global_transform = _jug_from.interpolate_with(_jug_goal,smoothstep(0,1,t))
 			if _jug_action == "i01_take_jug":
 				_grip(_jug.global_transform,false)
+	# Binding can fail and cancel inside the sample, including the last frame.
+	# Such an abort must never be followed by a successful completion signal.
+	if _jug_action != action:
+		return
 	if t >= 1.0:
 		if _jug_action == "i01_pour":
 			for owner: String in I01.CUPS:
@@ -424,6 +439,7 @@ func _sample_water_action() -> void:
 		_jug.global_transform = _jug_goal
 		_jug.visible = _jug_mode != "away"
 		set_process(_holding_jug or not _held_cups.is_empty())
+		jug_action_finished.emit(action, true)
 
 
 func _set_water_level(owner: String, amount: float) -> void:

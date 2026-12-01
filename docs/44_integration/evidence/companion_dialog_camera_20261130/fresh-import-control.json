@@ -1,0 +1,12 @@
+{
+  "first_attempt_exit_code": 137,
+  "first_attempt_cause": "Process killed; cause not verified",
+  "cache_copied_or_manually_changed": false,
+  "normal_import_resume": true,
+  "test_project_only": true,
+  "project_settings": {
+    "editor/import/use_multiple_threads": false,
+    "threading/worker_pool/max_threads": 1
+  },
+  "project_sha256": "c1d67fef1273f02fe8bffce098f7f4efb8cd1a8bd0c23e8b907e01560e09151d"
+}

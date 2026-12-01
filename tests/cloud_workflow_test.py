@@ -1,10 +1,12 @@
 """Transport/provenance controls only; no simulated engine or APK acceptance."""
 from __future__ import annotations
 
+import ast
 import importlib.util
 import json
 from pathlib import Path
 import shutil
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -159,18 +161,63 @@ class RecipeExecutionTest(unittest.TestCase):
         self.assertEqual(len(visual["steps"]), 16)
         self.assertIn("motion_quality", "\n".join(s.get("run", "") for s in build["steps"]))
         snapshot_spec, snapshot = CI.recipe(ROOT, "playable-snapshot", "build", execute=True)
-        self.assertEqual(snapshot_spec["sha256"], "ab65e4218df4c73c0ee6ee06d22258bc555f8d43793274ee1f150e316234710c")
-        self.assertEqual(len(snapshot["steps"]), 30)
+        self.assertEqual(snapshot_spec["sha256"], "f2d783cf7b8401e0d9e585ee9cdbc3259fda0aca4d91a5d9ac58c07fb8e83d07")
+        self.assertEqual(len(snapshot["steps"]), 31)
         self.assertEqual(snapshot["steps"][:22], build["steps"][:22])
         self.assertIn("--only import motion_measurement", snapshot["steps"][24]["run"])
-        self.assertIn("record_test_candidate_status.py", snapshot["steps"][25]["run"])
-        self.assertIn("--test-snapshot --qa-package", snapshot["steps"][27]["run"])
+        self.assertIn("xvfb-run -a", snapshot["steps"][25]["run"])
+        self.assertIn("capture_evolution_snapshot.py", snapshot["steps"][25]["run"])
+        self.assertIn("artifacts/test-snapshot/evolution-capture", snapshot["steps"][25]["run"])
+        self.assertNotIn("continue-on-error", snapshot["steps"][25])
+        self.assertIn("record_test_candidate_status.py", snapshot["steps"][26]["run"])
+        self.assertIn("--test-snapshot --qa-package", snapshot["steps"][28]["run"])
         with self.assertRaisesRegex(ValueError, "does not define"):
             CI.recipe(ROOT, "playable-snapshot", "visual", execute=False)
 
+    def test_snapshot_executes_exact_registered_gameplay_groups_once(self):
+        sys.path.insert(0,str(ROOT/"tools"))
+        from android_test_snapshot_evidence import REQUIRED_CHECKS, RESULT_FILES
+        _,job=CI.recipe(ROOT,"playable-snapshot","build",execute=True)
+        core=job["steps"][22]["run"].replace("\\\n","")
+        command=shlex.split(core[core.index("python3"):])
+        selected=command[command.index("--only")+1:]
+        self.assertEqual(len(selected),42)
+        self.assertEqual(len(selected),len(set(selected)))
+        self.assertEqual(set(selected),set(REQUIRED_CHECKS))
+        source=(ROOT/"tools/check_prototype.py").read_text()
+        entries={}
+        for node in ast.walk(ast.parse(source)):
+            if (isinstance(node,ast.Tuple) and len(node.elts)==3
+                    and isinstance(node.elts[0],ast.Constant) and isinstance(node.elts[0].value,str)
+                    and isinstance(node.elts[1],ast.List)):
+                entries.setdefault(node.elts[0].value,[]).append(node)
+        for name,marker in REQUIRED_CHECKS.items():
+            with self.subTest(check=name):
+                self.assertEqual(len(entries.get(name,[])),1)
+                entry=entries[name][0]
+                self.assertEqual(ast.literal_eval(entry.elts[2]),marker)
+                arguments=[part.value if isinstance(part,ast.Constant) else None for part in entry.elts[1].elts]
+                if "--script" in arguments:
+                    path=arguments[arguments.index("--script")+1]
+                    self.assertTrue(path.startswith("res://tests/"))
+                    self.assertTrue((ROOT/"prototype"/path.removeprefix("res://")).is_file())
+                if name=="i01_playthrough":
+                    self.assertIn("--bis-marcus",arguments)
+                if name in RESULT_FILES:
+                    self.assertIn("--",arguments)
+                    self.assertIn("--output=",ast.get_source_segment(source,entry))
+                    self.assertIn(RESULT_FILES[name],ast.get_source_segment(source,entry))
+        self.assertTrue({"youth_combat_profile","youth_combat_entry","youth_melee_presenter","i00_weather"}<=set(RESULT_FILES))
+
     def test_changed_workflow_cannot_remove_a_gate(self):
-        for recipe, gate in (("release", "motion_quality"), ("playable-snapshot", "opening_well_camera")):
-            with self.subTest(recipe=recipe), tempfile.TemporaryDirectory() as folder:
+        for recipe, gate in (("release", "motion_quality"), ("playable-snapshot", "opening_well_camera"),
+                             ("playable-snapshot", "companion_dialog_camera"),
+                             ("playable-snapshot", "evolution_locomotion"),
+                             ("playable-snapshot", "i01_playthrough"), ("playable-snapshot", "i00_stage"),
+                             ("playable-snapshot", "youth_combat_profile"), ("playable-snapshot", "youth_combat_entry"),
+                             ("playable-snapshot", "youth_melee_presenter"), ("playable-snapshot", "i00_weather"),
+                             ("playable-snapshot", "capture_evolution_snapshot.py")):
+            with self.subTest(recipe=recipe, gate=gate), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
                 path = root / CI.RECIPES[recipe]["path"]
                 path.parent.mkdir(parents=True)
@@ -315,6 +362,43 @@ class RecipeExecutionTest(unittest.TestCase):
                 CI.verify_candidate(root, {"product_source_commit": "a" * 40}, "playable-snapshot")
             with self.assertRaisesRegex(ValueError, "verified APK signing"):
                 CI.verify_candidate(root, {"product_source_commit": "b" * 40}, "playable-snapshot")
+
+    def test_candidate_receipts_bind_the_same_capture_manifest(self):
+        # Transport-only fixture; APK validation and key recovery are not run.
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);mobile=root/"artifacts/mobile";mobile.mkdir(parents=True)
+            apk=mobile/"IMPERATHEN-contract-fixture.apk";apk.write_bytes(b"not an APK; receipt-binding fixture")
+            source={"source_commit":"a"*40,"source_fingerprint":"b"*64}
+            capture_path=root/"artifacts/test-snapshot/evolution-capture/capture-manifest.json"
+            capture_path.parent.mkdir(parents=True)
+            capture={"status":"captured_unreviewed","capture_completed":True,"errors":[],"source_before":source,"source_after":source}
+            capture_path.write_text(json.dumps(capture))
+            gate_path=root/"artifacts/snapshot-motion/motion-gate.json";gate_path.parent.mkdir(parents=True)
+            gate_path.write_text(json.dumps({**source,"failures":["existing motion failure"]}))
+            build={"source_commit":source["source_commit"],"motion_source_fingerprint":source["source_fingerprint"],
+                   "status":"verified_test_snapshot_apk","apk":apk.name,"apk_sha256":CI.sha256(apk),"apk_size_bytes":apk.stat().st_size,
+                   "package":"at.heinz.imperathen.qa","release_approved":False,"update_compatible_with_installed_imperathen":False,
+                   "test_snapshot_evidence_sha256":"c"*64,"evolution_capture_manifest_sha256":CI.sha256(capture_path),
+                   "signing_identity":{"status":"verified","apk_sha256":CI.sha256(apk),"signer_certificates_sha256":["d"*64]}}
+            delivery={**source,"release_approved":False,"same_commit_dual_platform_acceptance":False,
+                      "motion_gate_sha256":CI.sha256(gate_path),"open_motion_and_coverage_failures":["existing motion failure"],
+                      "evolution_capture_manifest_sha256":CI.sha256(capture_path)}
+            apk.with_suffix(".validation.json").write_text(json.dumps({"passed":True}))
+            from types import SimpleNamespace
+            with patch.object(CI,"_module",return_value=SimpleNamespace(validate=lambda *_: {"qa_signer_sha256":"d"*64})):
+                for changed in (None,"build","delivery"):
+                    with self.subTest(changed=changed):
+                        current_build=dict(build);current_delivery=dict(delivery)
+                        if changed=="build": current_build["evolution_capture_manifest_sha256"]="e"*64
+                        if changed=="delivery": current_delivery["evolution_capture_manifest_sha256"]="e"*64
+                        apk.with_suffix(".build.json").write_text(json.dumps(current_build))
+                        (mobile/"DELIVERY_STATUS.json").write_text(json.dumps(current_delivery))
+                        if changed is None:
+                            result=CI.verify_candidate(root,{"product_source_commit":source["source_commit"]},"playable-snapshot")
+                            self.assertIs(result["release_approved"],False)
+                        else:
+                            with self.assertRaisesRegex(ValueError,"exact current capture manifest"):
+                                CI.verify_candidate(root,{"product_source_commit":source["source_commit"]},"playable-snapshot")
 
 
 class ToolchainReuseTest(unittest.TestCase):

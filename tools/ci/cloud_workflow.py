@@ -51,7 +51,7 @@ RECIPES = {
     },
     "playable-snapshot": {
         "path": ".github/workflows/fold7-playable-snapshot.yml",
-        "sha256": "ab65e4218df4c73c0ee6ee06d22258bc555f8d43793274ee1f150e316234710c",
+        "sha256": "f2d783cf7b8401e0d9e585ee9cdbc3259fda0aca4d91a5d9ac58c07fb8e83d07",
         "jobs": {"build": "real-city-arm64-qa-apk"},
         "execution_blocker": None,
     },
@@ -450,6 +450,15 @@ def verify_candidate(root: Path, receipt: dict, name: str) -> dict:
         require(signing["signer_certificates_sha256"] == [recovery["qa_signer_sha256"]],
                 "Snapshot APK signer differs from the preserved encrypted QA key")
         delivery = LEGACY.read_json(LEGACY.regular(root, "artifacts/mobile/DELIVERY_STATUS.json").read_bytes())
+        capture_path = LEGACY.regular(root, "artifacts/test-snapshot/evolution-capture/capture-manifest.json")
+        capture = LEGACY.read_json(capture_path.read_bytes())
+        require(build.get("evolution_capture_manifest_sha256") == sha256(capture_path)
+                and delivery.get("evolution_capture_manifest_sha256") == sha256(capture_path)
+                and capture.get("status") == "captured_unreviewed" and capture.get("capture_completed") is True
+                and capture.get("errors") == [] and capture.get("source_before") == capture.get("source_after")
+                and capture.get("source_after", {}).get("source_commit") == receipt["product_source_commit"]
+                and capture.get("source_after", {}).get("source_fingerprint") == build.get("motion_source_fingerprint"),
+                "Snapshot APK and delivery must bind the exact current capture manifest")
         gate_path = LEGACY.regular(root, "artifacts/snapshot-motion/motion-gate.json")
         gate = LEGACY.read_json(gate_path.read_bytes())
         require(delivery.get("source_commit") == receipt["product_source_commit"]

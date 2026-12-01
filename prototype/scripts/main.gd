@@ -82,6 +82,10 @@ var _workshop_paused_for_focus := false
 var _campaign_market_visit := false
 ## True only while a film choice beat commits its childhood action.
 var _film_committing := false
+## A physical well action is transient. Only its completed presentation may
+## submit the existing childhood command to the authoritative WorldModel.
+var _pending_well_action: Dictionary = {}
+var _well_committing := false
 
 
 func _init() -> void:
@@ -100,6 +104,7 @@ func _ready() -> void:
 	add_child(world)
 	world.setup(model.data)
 	world.action_requested.connect(_on_world_action)
+	world.i01_props.jug_action_finished.connect(_on_jug_action_finished)
 	model.combat_sight_check = world.combat_sight_clear
 	model.confirmed_combat_contact.connect(_on_confirmed_combat_contact)
 	model.npc_sight_check = world.npc_sight_clear
@@ -636,7 +641,7 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 	var gear_choice := screen == "gear_panel" and GearMarket.COMMAND_FIELDS.has(command)
 	if screen != "playing" and not chapter_choice and not village_choice and not political_choice and not party_choice and not gear_choice and not _film_committing:
 		return {"ok": false, "message": "Die Welt ist pausiert."}
-	if command == "village_childhood_action" and screen == "playing" and is_instance_valid(world.i01_props) and world.i01_props.water_interaction_active() and str(payload.get("action_id","")) != "i01_meal":
+	if command == "village_childhood_action" and not _well_committing and (not _pending_well_action.is_empty() or (screen == "playing" and is_instance_valid(world.i01_props) and world.i01_props.water_interaction_active() and str(payload.get("action_id","")) != "i01_meal")):
 		return {"ok":false,"message":"Warte, bis die Wasserhandlung abgeschlossen ist."}
 	_flush_simulation()
 	model.set_player_position(world.get_player_position())
@@ -654,8 +659,19 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 		# they stand now, not an older observation.
 		model.capture_npc_observations()
 	var previous_childhood_step: Dictionary = Childhood.current_step(model.data) if command == "village_childhood_action" and Childhood.enabled(model.data) else {}
+	if command == "village_childhood_action" and not _well_committing and payload.size() == 1 and typeof(payload.get("action_id")) == TYPE_STRING and payload.action_id == "i01_well":
+		var why := I01.reason(model.data, "i01_well")
+		if not why.is_empty():
+			ui.notify(why)
+			return {"ok":false,"message":why}
+		if not is_instance_valid(world.i01_props):
+			return {"ok":false,"message":"Die Wasserhandlung ist gerade nicht verfügbar."}
+		_pending_well_action = {"world_id":str(model.data.world_id), "payload":payload.duplicate(true)}
+		world.i01_props.begin_jug_action("i01_well")
+		_refresh()
+		return {"ok":true,"pending":true,"message":"Du schöpfst Wasser. Der Krug ist noch leer."}
 	var result: Dictionary = model.execute(command, payload, command_id)
-	if result.get("ok",false) and command == "village_childhood_action" and is_instance_valid(world.i01_props):
+	if result.get("ok",false) and command == "village_childhood_action" and not _well_committing and is_instance_valid(world.i01_props):
 		world.i01_props.begin_jug_action(str(payload.get("action_id","")))
 	if not _film_committing and (not result.get("ok", false) or (not realtime_combat and command not in ["receive_damage", "train"])):
 		ui.notify(str(result.get("message", "")))
@@ -701,6 +717,24 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 		elif persisted and screen == "playing":
 			_play_mission_notice(str(result.get("message","")),previous_childhood_step,following)
 	return result
+
+
+func _on_jug_action_finished(action: String, completed: bool) -> void:
+	if action != "i01_well" or _pending_well_action.is_empty():
+		return
+	# Clear before invoking the command: repeated notifications and scene/save
+	# cancellation cannot submit the same physical action a second time.
+	var pending := _pending_well_action
+	_pending_well_action = {}
+	if not completed:
+		if screen == "playing" and str(model.data.world_id) == str(pending.world_id):
+			ui.notify("Die Wasserhandlung wurde abgebrochen. Der Krug bleibt leer.")
+		return
+	if screen != "playing" or str(model.data.world_id) != str(pending.world_id):
+		return
+	_well_committing = true
+	_command("village_childhood_action", pending.payload)
+	_well_committing = false
 
 
 func _refresh_gear_sites() -> void:

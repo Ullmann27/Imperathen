@@ -20,6 +20,7 @@ import tempfile
 import time
 
 from motion_quality_gate import source_fingerprint as motion_fingerprint, source_commit
+from android_test_snapshot_evidence import RESULT_FILES, validate_native_result
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "prototype"
@@ -28,6 +29,11 @@ FAILURE = re.compile(r"SCRIPT ERROR:|Parse Error:|^ERROR:|^USER ERROR:", re.MULT
 
 def run_check(engine, name, arguments, marker, environment, report):
     started = time.monotonic()
+    report.mkdir(parents=True, exist_ok=True)
+    if name in RESULT_FILES:
+        # A previous invocation must not supply a missing result to this run.
+        (report / RESULT_FILES[name]).unlink(missing_ok=True)
+    result_error = None
     # The full authored-world traversal took 164.74 s in the unaccelerated
     # native run. Its process budget must not truncate the unchanged checks.
     timeout = {"import": 600, "vegetation_safe": 360, "motion_measurement": 2400, "formation_agents": 600, "formation_levels": 600, "meshy_core": 420, "authored_workplaces": 300, "character_phase1": 420, "character_phase2": 420, "world_workshop_entry": 240, "world_expansion": 240, "waystation_workshop_assets": 240, "waystation_journey": 240}.get(name, 120)
@@ -37,6 +43,12 @@ def run_check(engine, name, arguments, marker, environment, report):
                                 errors="replace", capture_output=True, timeout=timeout)
         combined = result.stdout + result.stderr
         success = result.returncode == 0 and FAILURE.search(combined) is None and (marker is None or marker in combined)
+        if success:
+            try:
+                validate_native_result(name, combined, report)
+            except (OSError, ValueError) as error:
+                success = False
+                result_error = str(error)
         code = result.returncode
     except subprocess.TimeoutExpired as exc:
         stdout = (exc.stdout or b"").decode("utf-8", errors="replace")
@@ -50,8 +62,12 @@ def run_check(engine, name, arguments, marker, environment, report):
               "elapsed_seconds": round(time.monotonic() - started, 3),
               "expected_marker": marker, "log": f"{name}.log",
               "warnings": [line for line in combined.splitlines() if "WARNING:" in line]}
+    if result_error is not None:
+        record["result_error"] = result_error
     print(f"{'PASS' if success else 'FAIL'} {name}: exit={code}", flush=True)
     if not success:
+        if result_error is not None:
+            print(result_error, flush=True)
         print(combined[-6000:], flush=True)
     return record
 
@@ -88,6 +104,7 @@ def main():
             ("import", ["--import"], None),
             ("domain", ["--script", "res://tests/domain_test.gd"], "DOMAIN_TEST_PASS"),
             ("combat_actions", ["--script", "res://tests/combat_actions_test.gd"], "COMBAT_ACTIONS_PASS"),
+            ("city_training", ["--fixed-fps", "60", "--script", "res://tests/city_training_test.gd"], "CITY_TRAINING_PASS"),
             ("combat_model", ["--script", "res://tests/combat_model_integration_test.gd"], "COMBAT_MODEL_PASS"),
             ("melee_tracks", ["--fixed-fps", "60", "--script", "res://tests/melee_strike_bake.gd"], "MELEE_TRACKS_PASS"),
             ("melee_core", ["--script", "res://tests/melee_core_test.gd"], "MELEE_CORE_PASS"),
@@ -132,6 +149,12 @@ def main():
             ("unarmed_combat", ["--script", "res://tests/unarmed_combat_test.gd"], "UNARMED_COMBAT_PASS"),
             ("childhood_integration", ["--fixed-fps", "60", "--script", "res://tests/childhood_integration_test.gd"], "CHILDHOOD_INTEGRATION_PASS"),
             ("locomotion_regression", ["--fixed-fps", "60", "--script", "res://tests/locomotion_regression_test.gd"], "LOCOMOTION_PASS"),
+            ("evolution_locomotion", ["--fixed-fps", "60", "--script", "res://tests/evolution_locomotion_test.gd"], "EVOLUTION_LOCOMOTION_RESULT"),
+            ("youth_authored_support", ["--fixed-fps", "60", "--script", "res://tests/youth_authored_support_test.gd", "--", f"--output={report / 'youth-authored-support.json'}"], "YOUTH_AUTHORED_SUPPORT_RESULT"),
+            ("youth_combat_profile", ["--fixed-fps", "60", "--script", "res://tests/youth_combat_profile_test.gd", "--", f"--output={report / 'youth-combat-profile.json'}"], "YOUTH_COMBAT_PROFILE_RESULT"),
+            ("youth_combat_entry", ["--fixed-fps", "60", "--script", "res://tests/youth_combat_entry_test.gd", "--", f"--output={report / 'youth-combat-entry.json'}"], "YOUTH_COMBAT_ENTRY_RESULT"),
+            ("youth_melee_presenter", ["--fixed-fps", "60", "--script", "res://tests/youth_melee_presenter_test.gd", "--", f"--output={report / 'youth-melee-presenter.json'}"], "YOUTH_MELEE_PRESENTER_RESULT"),
+            ("unmet_companion_ground", ["--fixed-fps", "60", "--script", "res://tests/unmet_companion_ground_test.gd"], "UNMET_COMPANION_RESULT"),
             ("npc_behavior_ui", ["--fixed-fps", "60", "--script", "res://tests/npc_behavior_ui_test.gd"], "NPC_BEHAVIOR_UI_PASS"),
             ("world_stream_plan", ["--script", "res://tests/world_stream_plan_test.gd"], "failures=0"),
             ("regional_terrain", ["--fixed-fps", "60", "--script", "res://tests/regional_terrain_test.gd"], "failures=0"),
@@ -171,10 +194,14 @@ def main():
             ("mission_result_voice", ["--fixed-fps", "60", "--script", "res://tests/mission_result_voice_test.gd"], "MISSION_RESULT_VOICE_PASS"),
             ("dialogue_lipsync", ["--fixed-fps", "60", "--script", "res://tests/dialogue_lipsync_test.gd"], "DIALOGUE_LIPSYNC_PASS"),
             ("i00_stage", ["--script", "res://tests/i00_stage_test.gd"], "I00_STAGE_PASS"),
+            ("i00_weather", ["--fixed-fps", "60", "--script", "res://tests/i00_weather_test.gd", "--", f"--output={report / 'i00-weather.json'}"], "I00_WEATHER_RESULT"),
             ("campaign_bible", ["--script", "res://tests/campaign_bible_test.gd"], "CAMPAIGN_BIBLE_TEST"),
             ("band1_alignment", ["--script", "res://tests/band1_alignment_test.gd"], "BAND1_ALIGNMENT_PASS"),
             ("i01_slice", ["--script", "res://tests/i01_slice_test.gd"], "I01_SLICE_PASS"),
             ("i01_flow", ["--fixed-fps", "60", "--script", "res://tests/i01_flow_test.gd"], "I01_FLOW_PASS"),
+            ("i01_water_interaction", ["--fixed-fps", "60", "--script", "res://tests/i01_water_interaction_test.gd"], "I01_WATER_INTERACTION_PASS"),
+            ("i01_well_asset_contract", ["--script", "res://tests/i01_well_asset_contract_test.gd"], "I01_WELL_ASSET_PASS"),
+            ("i01_playthrough", ["--fixed-fps", "60", "--script", "res://tests/i01_playthrough_test.gd", "--", "--bis-marcus"], "I01_PLAYTHROUGH_PASS"),
             ("i03_slice", ["--script", "res://tests/i03_slice_test.gd"], "I03_SLICE_PASS"),
             ("i03_flow", ["--fixed-fps", "60", "--script", "res://tests/i03_flow_test.gd"], "I03_FLOW_PASS"),
             ("i04_slice", ["--script", "res://tests/i04_slice_test.gd"], "I04_SLICE_PASS"),
@@ -197,6 +224,7 @@ def main():
             ("roman_hud", ["--fixed-fps", "60", "--script", "res://tests/roman_hud_test.gd"], "ROMAN_HUD_PASS"),
             ("camera_collision", ["--fixed-fps", "60", "--script", "res://tests/camera_collision_test.gd"], "CAMERA_COLLISION_PASS"),
             ("camera_shoulder_framing", ["--fixed-fps", "60", "--script", "res://tests/camera_shoulder_framing_test.gd"], "CAMERA_SHOULDER_FRAMING_PASS"),
+            ("companion_dialog_camera", ["--fixed-fps", "60", "--script", "res://tests/companion_dialog_camera_test.gd"], "COMPANION_DIALOG_CAMERA_PASS"),
             ("runtime_display_lifecycle", ["--fixed-fps", "60", "--script", "res://tests/runtime_display_lifecycle_test.gd"], "RUNTIME_DISPLAY_LIFECYCLE_PASS"),
             ("fold7_graphics_policy", ["--fixed-fps", "60", "--script", "res://tests/fold7_graphics_policy_test.gd"], "FOLD7_GRAPHICS_POLICY_PASS"),
             ("render_profile", ["--fixed-fps", "60", "--script", "res://tests/render_profile_test.gd"], "RENDER_PROFILE_PASS"),
