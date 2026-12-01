@@ -36,6 +36,12 @@ static func run(tree: SceneTree, check: Callable) -> void:
 	if OS.get_environment("IMPERATHEN_FULL_ASSET_ACCEPTANCE") == "1":
 		check.call(player.active_model_path.contains("hero_meshy_italia_civil_"), "Focus QA uses actual civil player")
 		check.call(Person.MarcusModel.owns(first.active_model_path), "Focus QA uses actual Marcus")
+	# Fresh import must never sweep its previously reversed rest head through
+	# a visible sideways pose during the first displayed frames.
+	_tick(player, 1.0 / 60.0)
+	_tick(first, 1.0 / 60.0)
+	check.call(absf(_angle(player)) < 4.0 and absf(_angle(first)) < 4.0,
+		"Fresh original player and Marcus look forward on first simulated frame")
 	_tick(player, 1.0)
 	_tick(first, 1.0)
 	check.call(absf(_angle(player)) < 3.0 and absf(_angle(first)) < 3.0, "Idle front on actual imported player and Marcus")
