@@ -19,6 +19,11 @@ class VoiceGapReportTest(unittest.TestCase):
             self.assertEqual(gap["line_ids"], [])
         self.assertTrue(all(entry["line_ids"] for entry in data["covered"]))
 
+    def test_stale_recordings_wait_for_decision(self):
+        stale = [r for r in report.report()["recordings"] if r["status"] == "stale_text"]
+        self.assertEqual(sorted(r["line_id"] for r in stale), ["I-01.fill_water.result", "I-01.mother_morning"])
+        self.assertTrue(all(r["decision"] == report.WAITING for r in stale))
+
     def test_prologue_lines_bind_to_their_recordings(self):
         bound = {r["line_id"]: r for r in report.report()["recordings"]}
         self.assertEqual(bound["I-00.i00_caesar"]["status"], "bound")

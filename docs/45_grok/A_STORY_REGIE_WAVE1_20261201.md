@@ -55,3 +55,14 @@ Heute gibt es in `visuals/cc0_gestures.gd` nur `idle` und `talk`. Für die Früh
 ## Schritt 5 · Stimmen
 - `docs/45_grok/VOICE_GAP_LIST_20261201.md`, erzeugt mit `tools/story/voice_gap_report.py` (Abgleich wie `voice_lines.gd`): 92 NPC-Texte in den Missionsdaten, 28 mit Aufnahme, **64 ohne**. Von den 45 Aufnahmen sind 36 gebunden, 2 haben einen nachträglich geänderten Text (`stale_text`: `I-01.mother_morning`, `I-01.fill_water.result`), 7 haben keine Stelle in den Missionsdaten (Texte vermutlich in `village_childhood.gd`/`main.gd`).
 - Die Zahl weicht von „27/34“ in der Bestandsaufnahme ab, weil hier alle Slice-Zeilen I-01 bis I-14 mitgezählt sind.
+
+## Nachtrag 14:00 · VID-A SHOT 01 und offene Entscheidungen
+- `i01_film.gd`: VID-A beginnt jetzt mit `i01_a_room`, einem stillen Raum-Shot (`i01_table_wide`, 5 s, ohne Zeile und Stimme). Danach folgen Detail, Witz, Bett und die Wahl wie bisher.
+- `i01_flow_test.gd` liest Wahl-Index, Beat-Positionen und Shot-Reihenfolge aus dem Film (`_vid_a_index`, `_vid_a_authored_shots`) statt aus festen Zahlen. Die Stimme der ersten Zeile wird beim Beat `i01_a_table` geprüft. Ebenso angepasst: `operation_prima_story_test.gd` (Wahl-Index) und `operation_prima_table_capture.gd` (überspringt den stillen Beat).
+
+### Wartet auf Entscheidung Heinz (Ist-Zustand, Inhalt unverändert)
+| Punkt | Ist-Zustand | Markierung |
+|---|---|---|
+| I-01-Zeilen 03, 04, 05 | Originalwortlaut in `screenplay_source`, nicht im Spielablauf | `binding.decision` + `open_decisions` in `I-01.json` |
+| I-01-Zeilen 06/09 (Meta-Satz) | nicht vertont, nicht gestrichen | `binding.decision` + `open_decisions` |
+| Aufnahmen `I-01.mother_morning`, `I-01.fill_water.result` | Text nach der Aufnahme geändert; die Aufnahme passt nicht exakt und wird nicht abgespielt, Untertitel bleibt | `open_decisions` in `I-01.json`, Lückenliste (Abschnitt + Status) |

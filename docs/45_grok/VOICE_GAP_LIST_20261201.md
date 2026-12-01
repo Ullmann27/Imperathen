@@ -8,6 +8,10 @@ Erzähler/Chronik und Spielerzeilen sind ausgenommen. I-00 steht nicht in den Mi
 - **ohne Aufnahme: 64**
 - Aufnahmen im Manifest: 45, davon über Missionsdaten gebunden: 36
 
+## Wartet auf Entscheidung Heinz
+
+Ist-Zustand, nichts geändert: `I-01.fill_water.result`, `I-01.mother_morning` haben einen nach der Aufnahme geänderten Text und werden nicht abgespielt (Untertitel bleibt). Neu aufnehmen oder Text zurücksetzen entscheidet Heinz.
+
 ## Lücken (NPC-Text ohne Aufnahme)
 
 | # | Mission | Stelle | Sprecher | Text |
@@ -91,10 +95,10 @@ Status: `bound` = exakter Text+Sprecher in den Daten; `stale_text` = Ziel-ID exi
 | `I-01.family_voice` | julia | 9.409 | – | unbound |
 | `I-01.father_morning` | silvanus | 14.863 | `I-01/steps/father_morning/text` | bound |
 | `I-01.father_morning.result` | narrator | 4.72 | `I-01/steps/father_morning/result` | bound |
-| `I-01.fill_water.result` | narrator | 7.671 | – | stale_text |
+| `I-01.fill_water.result` | narrator | 7.671 | – | stale_text – **wartet auf Entscheidung Heinz** (Aufnahme spielt nicht) |
 | `I-01.fill_water.result.78742b072f1202c1` | narrator | 6.004 | `I-01/steps/fill_water/result` | bound |
 | `I-01.home_morning` | narrator | 10.763 | – | unbound |
-| `I-01.mother_morning` | julia | 19.669 | – | stale_text |
+| `I-01.mother_morning` | julia | 19.669 | – | stale_text – **wartet auf Entscheidung Heinz** (Aufnahme spielt nicht) |
 | `I-01.mother_morning.a771eeeb079f266c` | julia | 16.258 | `I-01/steps/mother_morning/text` | bound |
 | `I-01.mother_morning.result` | narrator | 6.736 | `I-01/steps/mother_morning/result` | bound |
 | `I-01.village_lives` | narrator | 9.324 | – | unbound |
