@@ -234,6 +234,18 @@ func _test_vid_a_normal() -> void:
 	timing["vid_a_to_choice"] = snappedf(played, 0.1)
 	var beat := _beat()
 	check(beat.get("id", "") == "i01_a_choice" and game._film_choice_open(beat), "T19: VID-A reaches its choice beat in normal playback")
+	# Band 1 shot/reverse-shot in VID-A: main._beat_cut consumes the beat cuts;
+	# reduced motion keeps the single authored shot for the whole line.
+	var film_beats: Array = game.opening_sequence.beats
+	var bed_line: Dictionary = film_beats[2]
+	var joke_line: Dictionary = film_beats[1]
+	var saved_motion: bool = game.ui._reduce_motion
+	game.ui._reduce_motion = false
+	check(str(game._beat_cut(bed_line, 0.1).shot_id) == "i01_bed" and str(game._beat_cut(bed_line, 0.6).shot_id) == "i01_react_boy" and str(game._beat_cut(bed_line, 0.9).shot_id) == "i01_bed", "VID-A bed line cuts to the boy's reverse shot and back")
+	check(str(game._beat_cut(joke_line, 0.5).shot_id) == "i01_close_speaker" and str(game._beat_cut(joke_line, 0.8).shot_id) == "i01_react_boy" and str(game._beat_cut(joke_line, 0.8).actor_id) == "silvanus", "VID-A joke cuts from the cups to Silvanus and the boy's reaction")
+	game.ui._reduce_motion = true
+	check(str(game._beat_cut(bed_line, 0.6).shot_id) == "i01_bed" and str(game._beat_cut(joke_line, 0.8).shot_id) == "i01_shelf_cups", "Reduced motion keeps one authored shot per VID-A line")
+	game.ui._reduce_motion = saved_motion
 	check(shots.slice(0, 3) == ["i01_table_detail", "i01_shelf_cups", "i01_bed"], "VID-A shows table, cups/shelf and bed in authored order: " + str(shots))
 	check(JSON.stringify(game.model.data) == before, "Playing VID-A to the choice mutates nothing")
 	for i in 300:
