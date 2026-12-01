@@ -23,6 +23,33 @@ func _check(ok: bool, label: String) -> void:
 		printerr("YOUTH_OUTFIT_SKIN_FAIL: " + label)
 
 
+## A valid skeleton alone cannot prove that the rendered arm geometry exists.
+## Count actually skinned vertices of shoulder/upper arm, elbow/forearm and hand
+## on both sides, across the same imported original surfaces used by the skin QA.
+func _arm_vertex_coverage(skin: RefCounted) -> Dictionary:
+	var coverage := {}
+	for side: String in ["L", "R"]:
+		for part: String in ["Arm", "Forearm", "Hand"]:
+			coverage[part + "_" + side] = 0
+	for surface: Dictionary in skin.surfaces:
+		var rig: Skeleton3D = surface.rig
+		var bones: PackedInt32Array = surface.bones
+		var joints: PackedInt32Array = surface.joints
+		var weights: PackedFloat32Array = surface.weights
+		var stride: int = int(surface.influences)
+		var vertices: PackedVector3Array = surface.vertices
+		for vertex: int in vertices.size():
+			for slot: int in stride:
+				var offset: int = vertex * stride + slot
+				var index: int = joints[offset]
+				if index < 0 or index >= bones.size() or float(weights[offset]) < 0.10:
+					continue
+				var name := String(rig.get_bone_name(bones[index]))
+				if coverage.has(name):
+					coverage[name] += 1
+	return coverage
+
+
 func _run() -> void:
 	for outfit: String in ["armoured", "civil"]:
 		if not Person.youth_outfit_installed(outfit):
@@ -41,6 +68,11 @@ func _run() -> void:
 			var skin := SkinFixture.new()
 			skin.bind(actor.body)
 			_check(skin.errors.is_empty(), "%s LOD%d skin fixture binds: %s" % [outfit, level, str(skin.errors)])
+			var coverage := _arm_vertex_coverage(skin)
+			for side: String in ["L", "R"]:
+				for part: String in ["Arm", "Forearm", "Hand"]:
+					var name := part + "_" + side
+					_check(int(coverage[name]) >= 3, "%s LOD%d: %s has real visible skinned vertices (%d)" % [outfit, level, name, int(coverage[name])])
 			var per_clip := {}
 			var total := 0
 			var lowest := INF
