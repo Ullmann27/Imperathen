@@ -66,3 +66,7 @@ Heute gibt es in `visuals/cc0_gestures.gd` nur `idle` und `talk`. Für die Früh
 | I-01-Zeilen 03, 04, 05 | Originalwortlaut in `screenplay_source`, nicht im Spielablauf | `binding.decision` + `open_decisions` in `I-01.json` |
 | I-01-Zeilen 06/09 (Meta-Satz) | nicht vertont, nicht gestrichen | `binding.decision` + `open_decisions` |
 | Aufnahmen `I-01.mother_morning`, `I-01.fill_water.result` | Text nach der Aufnahme geändert; die Aufnahme passt nicht exakt und wird nicht abgespielt, Untertitel bleibt | `open_decisions` in `I-01.json`, Lückenliste (Abschnitt + Status) |
+
+### Prüfung Nachtrag (Godot 4.7.2 headless, je Test frische XDG-Verzeichnisse, Stand 74b52d68)
+opening_story 70/0, dialogue_lipsync 483/0, operation_prima_story 31/0, opening_director 455/0, childhood_integration 102/0, opening_flow 49/0, integration 79 PASS, i01_flow 282/0 (35 s), frontier_integration 122/0 – alle bestanden. i03_flow: 5 Prüfungen, 1 Fehler („I-01 water action settles naturally…“), schon vor dieser Änderung vorhanden. In allen Welttests zwei ERROR-Zeilen „Missing offline workplace bake“ (Umgebung).
+Hinweis: Ein Lauf mit gemeinsam genutzten Speicherverzeichnissen verfälscht die Ergebnisse (Altspielstände). Das erklärt den früheren 120-s-Timeout von i01_flow.
