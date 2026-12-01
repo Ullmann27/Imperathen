@@ -35,6 +35,40 @@ class ArticyIntakeTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 INTAKE.audit(source, out)
 
+    def test_import_source_fdx_archive_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            p = root / "combined.zip"
+            with zipfile.ZipFile(p, "w") as z:
+                z.writestr("original/band_01.fdx", b"<FinalDraft/>")
+                z.writestr("Objects.json", '{"Objects":[{"Id":"0x1"}]}')
+            with self.assertRaisesRegex(ValueError, "not an articy Generic Engine export"):
+                INTAKE.audit(p, root / "out")
+            self.assertFalse((root / "out").exists())
+
+    def test_direct_authoring_source_markers_rejected(self):
+        samples = [{"schema": name} for name in INTAKE.require_articy_export_json.__globals__["ARTICY_IMPORT_SOURCE_SCHEMAS"]]
+        samples += [{"source_only": True}, {"native_articy_project": False},
+                    {"articy_native_project_created": False},
+                    {"nature": "authoring_reference_not_a_native_articy_project"}]
+        for doc in samples:
+            with self.subTest(doc=doc), tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                p = root / "package.json"
+                p.write_text(json.dumps(doc))
+                with self.assertRaisesRegex(ValueError, "not an articy Generic Engine export"):
+                    INTAKE.audit(p, root / "out")
+                self.assertFalse((root / "out").exists())
+
+    def test_structural_success_does_not_verify_native_provenance(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            p = root / "package.json"
+            p.write_text('{"Objects":[{"Id":"0x1"}]}')
+            receipt = INTAKE.audit(p, root / "out")
+            self.assertFalse(receipt["provider_provenance_verified"])
+            self.assertFalse(receipt["native_export_verified"])
+
     def test_unsafe_archive_paths_rejected(self):
         for dangerous in ("../escape.json", "/absolute.json", "x\\y.json", "C:/bad.json"):
             with self.subTest(dangerous=dangerous), tempfile.TemporaryDirectory() as td:
