@@ -161,7 +161,7 @@ class RecipeExecutionTest(unittest.TestCase):
         self.assertEqual(len(visual["steps"]), 16)
         self.assertIn("motion_quality", "\n".join(s.get("run", "") for s in build["steps"]))
         snapshot_spec, snapshot = CI.recipe(ROOT, "playable-snapshot", "build", execute=True)
-        self.assertEqual(snapshot_spec["sha256"], "f2d783cf7b8401e0d9e585ee9cdbc3259fda0aca4d91a5d9ac58c07fb8e83d07")
+        self.assertEqual(snapshot_spec["sha256"], "329ffb3b8f1b3ce39d82c332c9291e127d6aa8a910c2993dd184d3b8b16611ec")
         self.assertEqual(len(snapshot["steps"]), 31)
         self.assertEqual(snapshot["steps"][:22], build["steps"][:22])
         self.assertIn("--only import motion_measurement", snapshot["steps"][24]["run"])
@@ -181,7 +181,7 @@ class RecipeExecutionTest(unittest.TestCase):
         core=job["steps"][22]["run"].replace("\\\n","")
         command=shlex.split(core[core.index("python3"):])
         selected=command[command.index("--only")+1:]
-        self.assertEqual(len(selected),42)
+        self.assertEqual(len(selected),45)
         self.assertEqual(len(selected),len(set(selected)))
         self.assertEqual(set(selected),set(REQUIRED_CHECKS))
         source=(ROOT/"tools/check_prototype.py").read_text()
@@ -216,6 +216,9 @@ class RecipeExecutionTest(unittest.TestCase):
                              ("playable-snapshot", "i01_playthrough"), ("playable-snapshot", "i00_stage"),
                              ("playable-snapshot", "youth_combat_profile"), ("playable-snapshot", "youth_combat_entry"),
                              ("playable-snapshot", "youth_melee_presenter"), ("playable-snapshot", "i00_weather"),
+                             ("playable-snapshot", "well_rope_splash"),
+                             ("playable-snapshot", "i01_water_fx_native"),
+                             ("playable-snapshot", "locomotion_phase"),
                              ("playable-snapshot", "capture_evolution_snapshot.py")):
             with self.subTest(recipe=recipe, gate=gate), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
