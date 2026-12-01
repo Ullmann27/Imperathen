@@ -14,7 +14,8 @@ evolution-source-check:
     - cd product
     - git sparse-checkout init --no-cone
     - git sparse-checkout set tools/integration/stage_runway_3d.py tests/runway_3d_intake_test.py tools/ci/runway_3d_pack_gate.py tests/runway_3d_pack_gate_test.py tools/art/build_runway3d_pack.py tests/runway_3d_pack_builder_test.py docs/44_integration/RUNWAY_3D_SOURCE_REGISTRY_20261201.json tools/ci/first_pass_voice_audit.py prototype/assets/audio/voice/manifest.json prototype/assets/quality_profiles.json prototype/tests/youth_outfit_skin_test.gd prototype/tests/motion_world_measurement.gd prototype/scripts/visuals/head_gaze.gd
-    - git checkout
+    - git fetch --no-tags origin 887fa21bb808645e75d078435ff0d597f53f116b --depth 1
+    - git checkout --detach 887fa21bb808645e75d078435ff0d597f53f116b
     - test "$(git rev-parse HEAD)" = "887fa21bb808645e75d078435ff0d597f53f116b"
     - python3 -m py_compile tools/integration/stage_runway_3d.py tools/ci/runway_3d_pack_gate.py tools/art/build_runway3d_pack.py tools/ci/first_pass_voice_audit.py tests/runway_3d_intake_test.py tests/runway_3d_pack_gate_test.py tests/runway_3d_pack_builder_test.py
     - python3 -m unittest discover -s tests -p runway_3d_intake_test.py -v
