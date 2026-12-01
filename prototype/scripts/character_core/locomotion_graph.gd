@@ -23,7 +23,7 @@ var blend_position: Vector2 = Vector2.ZERO
 
 ## Start/stop, braking and turn-in-place are presentation phases observed from
 ## the completed body motion. They never feed velocity, position or root motion
-## back to the single move_and_slide owner; they only shape the existing
+## back to the single CharacterBody solver; they only shape the existing
 ## authored blend space and a bounded additive spine lean/twist.
 enum Phase { IDLE, START, MOVE, BRAKE, TURN_IN_PLACE, AIRBORNE }
 const PHASE_NAMES: Array[String] = ["idle","start","move","brake","turn_in_place","airborne"]

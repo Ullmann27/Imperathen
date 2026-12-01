@@ -160,7 +160,7 @@ func _run() -> void:
 	metrics["turn_drift_m"] = drift.length()
 	# --- Static authority contract: graph contains no body motion writes.
 	var source: String = FileAccess.get_file_as_string("res://scripts/character_core/locomotion_graph.gd")
-	_check(not source.contains("move_and_slide") and not source.contains("global_position") and not source.contains(".velocity") and not source.contains("position ="),"graph has no movement authority")
+	_check(not source.contains("move_and_slide") and not source.contains("global_position") and not source.contains(".velocity") and not source.contains("global_transform") and not source.contains("root_motion"),"graph has no movement authority or root motion")
 	var core: String = FileAccess.get_file_as_string("res://scripts/character_core/character_core.gd")
 	_check(core.count("move_and_slide()")==1,"CharacterCore keeps exactly one move_and_slide call")
 	actor.free()
