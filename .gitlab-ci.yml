@@ -2,89 +2,44 @@ workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "api"'
     - when: never
-stages: [validate]
-well-rope-splash:
-  stage: validate
+stages: [transport]
+variables:
+  GIT_STRATEGY: none
+  PYTHONUNBUFFERED: "1"
+  SOURCE_SHA: "ce77f73928acf848ea8abf401db54ca7221ea95c"
+android-template-transport:
+  stage: transport
   image: python:3.12-slim
   tags: [saas-linux-small-amd64]
-  timeout: 12 minutes
+  timeout: 15 minutes
   script:
-    - apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates curl unzip libx11-6 libxcursor1 libxi6 libxinerama1 libxrandr2 libgl1 libasound2t64 libudev1 libfontconfig1
-    - mkdir -p qa/scripts/world/village qa/tests qa/assets/architecture godot-bin qa_logs qa_source
+    - apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates curl
     - |
       set -eu
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/scripts/world/village/i01_water_motion.gd -o qa/scripts/world/village/i01_water_motion.gd
-      test "$(git hash-object qa/scripts/world/village/i01_water_motion.gd)" = "314604d907c8ef6cbf205b5eb86f141ca78b85fc"
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/scripts/world/village/well_splash.gd -o qa/scripts/world/village/well_splash.gd
-      test "$(git hash-object qa/scripts/world/village/well_splash.gd)" = "510c64b30cfad3a56e2ae1da127bd4dc91529004"
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/scripts/world/village/i01_props.gd -o qa_source/i01_props.gd
-      test "$(git hash-object qa_source/i01_props.gd)" = "9305bd74310140c1c7266a84dca94beab4d0488b"
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/tests/well_rope_splash_test.gd -o qa/tests/well_rope_splash_test.gd
-      test "$(git hash-object qa/tests/well_rope_splash_test.gd)" = "ad2e069a503efc1524f5eb75e905b7804bcc08bf"
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/tests/i01_well_asset_contract_test.gd -o qa/tests/i01_well_asset_contract_test.gd
-      test "$(git hash-object qa/tests/i01_well_asset_contract_test.gd)" = "e8df86354b22e248c005d9667d114bff5746373f"
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/assets/architecture/village_well.glb -o qa/assets/architecture/village_well.glb
-      test "$(git hash-object qa/assets/architecture/village_well.glb)" = "8398a658d02e685a90fcb0d73f8cd7616812313b"
-      curl -fLsS --retry 2 --connect-timeout 15 --max-time 90 https://raw.githubusercontent.com/Ullmann27/Imperathen/cc1fa06fb3dce1968e419d0e4a2d9b9cd353936e/prototype/assets/architecture/village_well.glb.import -o qa/assets/architecture/village_well.glb.import
-      test "$(git hash-object qa/assets/architecture/village_well.glb.import)" = "b495cf7a1699d66c4acf66166d8cc898c6b296d3"
-      echo EXACT_GITHUB_BLOBS_VERIFIED
-      echo 'eec26a01480d535920d6bc39e98c02d8ec3f2a521316f07b14c2407181f0b81b  qa/assets/architecture/village_well.glb' | sha256sum -c -
-      cp qa_village_art_stub.gd qa/scripts/world/village_art.gd
-      cat > qa/project.godot <<'CFG'
-      config_version=5
-      [application]
-      config/name="IMPERATHEN isolated original well QA"
-      [rendering]
-      renderer/rendering_method="gl_compatibility"
-      CFG
-    - |
-      python3 - <<'PY'
+      mkdir -p source/tools/ci source/config downloads evidence
+      base="https://raw.githubusercontent.com/Ullmann27/Imperathen/$SOURCE_SHA"
+      curl -fLsS --retry 2 --max-time 60 "$base/tools/ci/pinned_archive_transfer.py" -o source/tools/ci/pinned_archive_transfer.py
+      test "$(git hash-object source/tools/ci/pinned_archive_transfer.py)" = "890cda3a335cfb796ecff99dce9de0e8384a0bcf"
+      curl -fLsS --retry 2 --max-time 60 "$base/config/local-android-toolchain.json" -o source/config/local-android-toolchain.json
+      test "$(git hash-object source/config/local-android-toolchain.json)" = "9b1c5be1bcf12a9825d4e194f192e8ac4f2cd3d1"
+      echo "$SOURCE_SHA" > evidence/github-source.txt
+      echo "$CI_COMMIT_SHA" > evidence/gitlab-controller.txt
+      curl -fLsS --retry 2 --connect-timeout 20 --max-time 600 'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz' -o downloads/templates.tpz
+      python source/tools/ci/pinned_archive_transfer.py android-members --source downloads/templates.tpz --destination android > evidence/extraction.json
+      cat evidence/extraction.json
+      sha256sum android/receipt.json | tee evidence/receipt.sha256
+      python - <<'PY'
       from pathlib import Path
-      s=Path("qa_source/i01_props.gd").read_text()
-      assert 'if seconds < 7.9 or seconds >= 9.7:\n\t\t_water_motion.clear_stream()' in s
-      assert 'if seconds < start or seconds >= start+span*I01.CUPS.size():\n\t\t_water_motion.clear_stream()' in s
-      assert 'func cancel_water_presentation() -> void:' in s and '_water_motion.finish()' in s
-      print('I01_PROPS_SOURCE_CONTRACT_PASS (source only, not full scene execution)')
+      import zipfile
+      with zipfile.ZipFile("evidence/IMPERATHEN_Godot_Android_Templates_4.7.2.zip","w",compression=zipfile.ZIP_STORED) as out:
+          for p in sorted(Path("android").iterdir()):
+              out.write(p,p.name)
+      p=Path("evidence/IMPERATHEN_Godot_Android_Templates_4.7.2.zip")
+      print("ANDROID_TRANSPORT_PACK_BYTES",p.stat().st_size)
+      print("ANDROID_TRANSPORT_UNDER_DRIVE_LIMIT",p.stat().st_size<268435456)
       PY
-    - curl -fLsS --retry 2 --connect-timeout 15 --max-time 180 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/SHA512-SUMS.txt -o godot-bin/SHA512-SUMS.txt
-    - curl -fLsS --retry 2 --connect-timeout 15 --max-time 180 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o godot-bin/godot.zip
-    - |
-      python3 - <<'PY'
-      import hashlib,pathlib
-      p=pathlib.Path("godot-bin")
-      name="Godot_v4.7.2-stable_linux.x86_64.zip"
-      sums={line.split()[-1].lstrip("*"): line.split()[0] for line in (p/"SHA512-SUMS.txt").read_text().splitlines() if line.strip()}
-      with (p/"godot.zip").open("rb") as f: actual=hashlib.file_digest(f,"sha512").hexdigest()
-      if actual != sums.get(name): raise SystemExit("Godot checksum mismatch")
-      print("GODOT_472_OFFICIAL_SHA512_PASS")
-      PY
-    - unzip -oq godot-bin/godot.zip -d godot-bin
-    - chmod +x godot-bin/Godot_v4.7.2-stable_linux.x86_64
-    - godot-bin/Godot_v4.7.2-stable_linux.x86_64 --version
-    - |
-      export GODOT_SILENCE_ROOT_WARNING=1
-      set +e
-      timeout 120 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --editor --import > qa_logs/import.log 2>&1
-      code=$?
-      set -e
-      cat qa_logs/import.log
-      test "$code" -eq 0
-    - |
-      export GODOT_SILENCE_ROOT_WARNING=1
-      for name in i01_well_asset_contract_test well_rope_splash_test; do
-        set +e
-        timeout 120 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script "res://tests/$name.gd" > "qa_logs/$name.log" 2>&1
-        code=$?
-        set -e
-        cat "qa_logs/$name.log"
-        test "$code" -eq 0
-      done
-      grep -q '^I01_WELL_ASSET_PASS checks=' qa_logs/i01_well_asset_contract_test.log
-      grep -q '^WELL_ROPE_SPLASH_PASS$' qa_logs/well_rope_splash_test.log
-      if grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' qa_logs/*.log; then exit 1; fi
-      echo IMPERATHEN_ORIGINAL_WELL_ISOLATED_PASS
   artifacts:
     access: developer
     when: always
     expire_in: 14 days
-    paths: [qa_logs/]
+    paths: [evidence/]
