@@ -1146,6 +1146,13 @@ func _begin_opening(sequence: Dictionary, start_index: int = 0) -> void:
 	# 3D formation; its film clock starts after the bridge (Regie A).
 	if opening_index == 0 and str(opening_sequence.id) == "i00_aquileia" and opening_director.begin_intro_bridge(bool(preferences.get("reduce_motion", false))):
 		opening_bridge_elapsed = 0.0
+		# Picture only, through the overlay's existing silent presentation, so
+		# Back, Pause, Weiter and Überspringen work during the bridge too. No
+		# beat is added: the sequence, its IDs and checkpoints are unchanged.
+		var first: Dictionary = opening_sequence.beats[0]
+		opening_overlay.present({"id": "", "silent": true, "speaker": "", "text": "",
+			"chapter": str(first.get("chapter", "")), "location": str(first.get("location", ""))}, 0, beats.size())
+		opening_overlay.set_progress(0.0)
 		opening_director.set_paused(opening_paused)
 	else:
 		_opening_present()
