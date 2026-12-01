@@ -2,56 +2,75 @@ workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "api"'
     - when: never
-stages: [diagnose]
+stages: [validate]
 variables:
-  GIT_STRATEGY: none
+  GIT_STRATEGY: clone
+  GIT_DEPTH: "1"
+  GIT_LFS_SKIP_SMUDGE: "1"
+  GIT_SUBMODULE_STRATEGY: none
   PYTHONDONTWRITEBYTECODE: "1"
   PYTHONUNBUFFERED: "1"
-  OPENBLAS_NUM_THREADS: "2"
-  OMP_NUM_THREADS: "2"
-  SOURCE_SHA: "d2518fbf3bd9a3cab4592f4822097ad825af56ee"
-original-youth-pin-diagnosis:
-  stage: diagnose
+  DEBIAN_FRONTEND: noninteractive
+  SOURCE_SHA: "4cbcdfc3013badcd17dc7c51df47e0a6404e0333"
+snapshot-45-integrated-diagnostic:
+  stage: validate
   image: ubuntu:24.04
   tags: [saas-linux-small-amd64]
-  timeout: 20 minutes
+  resource_group: imperathen-canonical-source-candidate
+  timeout: 3 hours
+  retry: 0
   script:
-    - apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates curl python3-numpy python3-scipy python3-pil
+    - mkdir -p evidence
     - |
       set -eu
-      mkdir -p source evidence stage
-      git -C source init -q
-      git -C source remote add origin https://github.com/Ullmann27/Imperathen.git
-      git -C source config remote.origin.promisor true
-      git -C source config remote.origin.partialclonefilter blob:none
-      git -C source sparse-checkout init --no-cone
-      git -C source sparse-checkout set --no-cone '/.gitignore' '/tools/characters/*.py' '/tools/art/inspect_meshy_glb.py' '/tools/integration/stage_local_originals.py' '/tests/stage_local_originals_safety_test.py' '/docs/28_city_sandbox/original-youth-runtime.json'
-      GIT_LFS_SKIP_SMUDGE=1 git -C source fetch --depth 1 --filter=blob:none --no-tags origin "$SOURCE_SHA"
-      GIT_LFS_SKIP_SMUDGE=1 git -C source checkout --detach FETCH_HEAD
-      test "$(git -C source rev-parse HEAD)" = "$SOURCE_SHA"
-      git -C source rev-parse HEAD HEAD^{tree} > evidence/source.txt
-      test -z "$(git -C source status --porcelain)"
-      echo "$CI_COMMIT_SHA" > evidence/controller.txt
-      cd source
-      /usr/bin/python3 -m unittest discover -s tests -p stage_local_originals_safety_test.py -v > ../evidence/tests.log 2>&1 || { cat ../evidence/tests.log; exit 1; }
-      cat ../evidence/tests.log
-      /usr/bin/python3 - <<'PY'
-      import hashlib,json,pathlib,urllib.request,sys,numpy,scipy,PIL
-      cfg=json.loads(pathlib.Path("docs/28_city_sandbox/original-youth-runtime.json").read_text())
-      with urllib.request.urlopen(cfg["url"],timeout=60) as response:
-          data=response.read(cfg["bytes"]+1)
-      if len(data)!=cfg["bytes"] or hashlib.sha256(data).hexdigest()!=cfg["sha256"]:
-          raise SystemExit("Original source mismatch")
-      pathlib.Path("../stage/original-youth.zip").write_bytes(data)
-      pathlib.Path("../evidence/producer-environment.json").write_text(json.dumps({"python":sys.version,"numpy":numpy.__version__,"scipy":scipy.__version__,"pillow":PIL.__version__},indent=2))
-      PY
-      cat ../evidence/producer-environment.json
-      dpkg-query -W python3 python3-numpy python3-scipy python3-pil > ../evidence/producer-packages.tsv
-      cat ../evidence/producer-packages.tsv
-      curl -fLsS --retry 2 --max-time 120 'https://accad.ohio-state.edu/sites/accad.osu.edu/files/Male2_bvh.zip' -o ../stage/accad-male2.zip
-      /usr/bin/python3 tools/integration/stage_local_originals.py --source "$CI_PROJECT_DIR" --receipt "$CI_PROJECT_DIR/evidence/youth-receipt.json"
+      apt-get update -qq
+      apt-get install -y --no-install-recommends git git-lfs ca-certificates curl unzip xz-utils sudo python3 python3-yaml python3-numpy python3-scipy python3-pil nodejs blender ffmpeg xvfb xauth mesa-utils libx11-6 libxcursor1 libxi6 libxrandr2 libxxf86vm1 libsm6 libxrender1 libasound2t64 libgl1-mesa-dri libvulkan1 libxkbcommon0 fontconfig
+      test "$(git rev-parse HEAD)" = "$CI_COMMIT_SHA"
+      git rev-parse HEAD HEAD^{tree} > evidence/controller.txt
+      df -h . /tmp > evidence/disk.txt
+    - |
+      set -eu
+      product="$CI_PROJECT_DIR/canonical-product"
+      git init -q "$product"
+      git -C "$product" remote add origin https://github.com/Ullmann27/Imperathen.git
+      GIT_LFS_SKIP_SMUDGE=1 git -C "$product" fetch --depth 1 --no-tags origin "$SOURCE_SHA"
+      GIT_LFS_SKIP_SMUDGE=1 git -C "$product" checkout --detach FETCH_HEAD
+      test "$(git -C "$product" rev-parse HEAD)" = "$SOURCE_SHA"
+      git -C "$product" lfs pull
+      git -C "$product" rev-parse HEAD HEAD^{tree} > evidence/product-source.txt
+      test -z "$(git -C "$product" status --porcelain)"
+      cd "$product"
+      for suite in cloud_workflow_test.py android_test_snapshot_test.py stage_local_originals_safety_test.py pinned_archive_transfer_test.py; do
+        if ! python3 -B -m unittest discover -s tests -p "$suite" -v > "$CI_PROJECT_DIR/evidence/$suite.log" 2>&1; then
+          cat "$CI_PROJECT_DIR/evidence/$suite.log"; exit 1
+        fi
+        tail -5 "$CI_PROJECT_DIR/evidence/$suite.log"
+        grep -Eq '^Ran [1-9][0-9]* tests? in ' "$CI_PROJECT_DIR/evidence/$suite.log"
+      done
+      node tools/architecture/test_index.mjs > "$CI_PROJECT_DIR/evidence/architecture-test.log" 2>&1
+      node tools/architecture/build_index.mjs --check > "$CI_PROJECT_DIR/evidence/architecture-index.log" 2>&1
+      python3 -B tools/ci/cloud_workflow.py --provider gitlab --source-root "$product" --expected-source-sha "$SOURCE_SHA" --recipe playable-snapshot --kind build --contract-only --output "$CI_PROJECT_DIR/evidence/contract"
+    - |
+      set -eu
+      product="$CI_PROJECT_DIR/canonical-product"
+      cd "$product"
+      python3 -B tools/ci/bootstrap_local_android.py --provider gitlab --tool-root "$CI_PROJECT_DIR/pinned-tools" --download-cache "$CI_PROJECT_DIR/pinned-downloads" --receipt "$CI_PROJECT_DIR/evidence/toolchain-installation.json" --components engine jdk sdk templates > "$CI_PROJECT_DIR/evidence/toolchain-installation.log" 2>&1 || { tail -100 "$CI_PROJECT_DIR/evidence/toolchain-installation.log"; exit 1; }
+      tail -20 "$CI_PROJECT_DIR/evidence/toolchain-installation.log"
+      python3 -B tools/ci/cloud_workflow.py --provider gitlab --source-root "$product" --expected-source-sha "$SOURCE_SHA" --recipe playable-snapshot --kind build --toolchain-receipt "$CI_PROJECT_DIR/evidence/toolchain-installation.json" --output "$CI_PROJECT_DIR/evidence/execution"
+      # Additional delivery guard: no existing reviewed character pin is waived.
+      # This isolated evaluation must never publish an APK with mismatched youth bytes.
+      python3 -B tools/integration/stage_local_originals.py --check > "$CI_PROJECT_DIR/evidence/youth-delivery-pin-check.log" 2>&1 || { cat "$CI_PROJECT_DIR/evidence/youth-delivery-pin-check.log"; exit 1; }
+      # This is a private diagnostic run, not the canonical package-registry
+      # publication or a release. Retain the already verified result metadata.
+      echo "FULL_SNAPSHOT_AND_EXISTING_YOUTH_PINS_PASSED_NO_AUTOMATIC_PUBLICATION"
   artifacts:
     access: developer
     when: always
     expire_in: 14 days
     paths: [evidence/]
+    exclude:
+      - evidence/**/*.apk
+      - evidence/**/*.jks
+      - evidence/**/*.keystore
+      - evidence/**/*.p12
+      - evidence/**/*.env
