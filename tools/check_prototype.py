@@ -150,6 +150,10 @@ def main():
             ("childhood_integration", ["--fixed-fps", "60", "--script", "res://tests/childhood_integration_test.gd"], "CHILDHOOD_INTEGRATION_PASS"),
             ("locomotion_regression", ["--fixed-fps", "60", "--script", "res://tests/locomotion_regression_test.gd"], "LOCOMOTION_PASS"),
             ("evolution_locomotion", ["--fixed-fps", "60", "--script", "res://tests/evolution_locomotion_test.gd"], "EVOLUTION_LOCOMOTION_RESULT"),
+            # Bot B wave 1 (#240 @f0ca190b): start/stop, braking and turn-in-place phases.
+            ("locomotion_phase", ["--fixed-fps", "60", "--script", "res://tests/locomotion_phase_test.gd"], "LOCOMOTION_PHASE_PASS"),
+            # Bot C wave 1: village smart objects, water errands, approach barks, well splash.
+            ("village_smart_objects", ["--script", "res://tests/village_smart_objects_test.gd"], "VILLAGE_SMART_OBJECTS_PASS"),
             ("youth_authored_support", ["--fixed-fps", "60", "--script", "res://tests/youth_authored_support_test.gd", "--", f"--output={report / 'youth-authored-support.json'}"], "YOUTH_AUTHORED_SUPPORT_RESULT"),
             ("youth_combat_profile", ["--fixed-fps", "60", "--script", "res://tests/youth_combat_profile_test.gd", "--", f"--output={report / 'youth-combat-profile.json'}"], "YOUTH_COMBAT_PROFILE_RESULT"),
             ("youth_combat_entry", ["--fixed-fps", "60", "--script", "res://tests/youth_combat_entry_test.gd", "--", f"--output={report / 'youth-combat-entry.json'}"], "YOUTH_COMBAT_ENTRY_RESULT"),

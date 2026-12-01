@@ -79,3 +79,12 @@ prototype/assets/city_detail/architecture/city_architecture_library_*.png.import
 # Separate texture graphics packages are built locally (tools/render/build_texture_package.py)
 prototype/packages/*.pck
 prototype/packages/*.json
+
+# Locally staged/baked workplace inputs and outputs (CI: fold7-playable-snapshot
+# "Stage only the exact reviewed Taberna and Fabrica originals" + bake step).
+prototype/assets/architecture/workplaces/valdora_taberna_01.glb
+prototype/assets/architecture/workplaces/valdora_fabrica_01.glb
+prototype/assets/architecture/workplaces/fabrica_r4/
+prototype/assets/architecture/workplaces/*.tscn
+prototype/assets/architecture/workplaces/*_collision.tres
+prototype/assets/architecture/workplaces/build_manifest.json
