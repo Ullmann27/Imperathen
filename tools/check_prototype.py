@@ -36,7 +36,15 @@ def run_check(engine, name, arguments, marker, environment, report):
     result_error = None
     # The full authored-world traversal took 164.74 s in the unaccelerated
     # native run. Its process budget must not truncate the unchanged checks.
-    timeout = {"import": 600, "vegetation_safe": 360, "motion_measurement": 2400, "formation_agents": 600, "formation_levels": 600, "meshy_core": 420, "authored_workplaces": 300, "character_phase1": 420, "character_phase2": 420, "world_workshop_entry": 240, "world_expansion": 240, "waystation_workshop_assets": 240, "waystation_journey": 240}.get(name, 120)
+    timeout = {"import": 600, "vegetation_safe": 360, "motion_measurement": 2400, "formation_agents": 600, "formation_levels": 600, "meshy_core": 420, "authored_workplaces": 300, "character_phase1": 420, "character_phase2": 420, "world_workshop_entry": 240, "world_expansion": 240, "waystation_workshop_assets": 240, "waystation_journey": 240,
+               # Measured 24.2 s / 22.9 s in the unloaded final-42 runs
+               # (docs/44_integration/evidence/evolution_recovery_20261201/final-42,
+               # action_world_phase_20261201); on the shared box at load ~50 on
+               # 8 cores it exceeded 120 s (Bot A #238, Bot C 01.12.2026).
+               # i01_playthrough: 68.5 s / 68.8 s unloaded in the same runs.
+               "i01_flow": 300, "childhood_integration": 300, "i01_playthrough": 300}.get(name, 120)
+    # Shared or throttled machines may scale every budget; CI keeps 1.0.
+    timeout = int(timeout * max(1.0, float(os.environ.get("IMPERATHEN_CHECK_TIMEOUT_SCALE", "1") or 1)))
     try:
         result = subprocess.run([engine, "--headless", "--path", str(PROJECT), *arguments],
                                 cwd=ROOT, env=environment, text=True, encoding="utf-8",
@@ -93,6 +101,15 @@ def main():
     checked_fingerprint = None
     checked_commit = source_commit(ROOT)
     start_fingerprint = motion_fingerprint(ROOT)
+    workplace_scenes = [PROJECT / f"assets/architecture/workplaces/valdora_{site}_01.tscn" for site in ("taberna", "fabrica")]
+    if not all(scene.is_file() for scene in workplace_scenes):
+        # Every check that builds the Valdora village then fails on
+        # "Missing offline workplace bake"; CI bakes before this runner.
+        print("IMPERATHEN_WORKPLACE_BAKE_MISSING run first: python3 tools/integration/prepare_local_workplaces.py --godot "
+              + args.godot, flush=True)
+    if not (PROJECT / "assets/characters/hero_meshy_italia_0.glb").is_file():
+        print("IMPERATHEN_LOCAL_ORIGINALS_MISSING original-youth checks (e.g. melee_tracks) cannot pass; run: "
+              "python3 tools/integration/stage_local_originals.py --source <dir>", flush=True)
     report.mkdir(parents=True, exist_ok=True)
     (report / "motion-measurements.json").unlink(missing_ok=True)
     (report / "motion-gate.json").unlink(missing_ok=True)
