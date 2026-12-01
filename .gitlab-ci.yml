@@ -13,12 +13,14 @@ godot-472-head-and-import-parser:
     - git clone --depth 1 --filter=blob:none --no-checkout --branch fix/evolution-completion-20261201 https://github.com/Ullmann27/Imperathen.git product
     - cd product
     - git sparse-checkout init --no-cone
-    - git sparse-checkout set prototype/tests/head_gaze_math_test.gd prototype/scripts/visuals/head_gaze.gd prototype/tests/runway_3d_import_acceptance.gd
-    - git checkout
-    - test "$(git rev-parse HEAD)" = "7369dd97371614c1c7592b69ce485142efb1b652"
-    - mkdir -p qa/tests qa/scripts/visuals qa_logs godot-bin
-    - cp prototype/tests/head_gaze_math_test.gd prototype/tests/runway_3d_import_acceptance.gd qa/tests/
+    - git sparse-checkout set prototype/tests/head_gaze_math_test.gd prototype/scripts/visuals/head_gaze.gd prototype/tests/runway_3d_import_acceptance.gd prototype/tests/runway3d_quality_loader_test.gd prototype/scripts/world/runway3d_quality_loader.gd
+    - git fetch --no-tags origin 728cea4a352a9a5f740d83050aeb84d99e920ea6 --depth 1
+    - git checkout --detach 728cea4a352a9a5f740d83050aeb84d99e920ea6
+    - test "$(git rev-parse HEAD)" = "728cea4a352a9a5f740d83050aeb84d99e920ea6"
+    - mkdir -p qa/tests qa/scripts/visuals qa/scripts/world qa_logs godot-bin
+    - cp prototype/tests/head_gaze_math_test.gd prototype/tests/runway_3d_import_acceptance.gd prototype/tests/runway3d_quality_loader_test.gd qa/tests/
     - cp prototype/scripts/visuals/head_gaze.gd qa/scripts/visuals/
+    - cp prototype/scripts/world/runway3d_quality_loader.gd qa/scripts/world/
     - |
       cat > qa/project.godot <<'CFG'
       config_version=5
@@ -45,6 +47,9 @@ godot-472-head-and-import-parser:
     - GODOT_SILENCE_ROOT_WARNING=1 timeout 90 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script res://tests/head_gaze_math_test.gd > qa_logs/head-gaze.log 2>&1
     - grep -q HEAD_GAZE_MATH_PASS qa_logs/head-gaze.log
     - cat qa_logs/head-gaze.log
+    - GODOT_SILENCE_ROOT_WARNING=1 timeout 90 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script res://tests/runway3d_quality_loader_test.gd > qa_logs/lod-policy.log 2>&1
+    - grep -q RUNWAY3D_LOD_POLICY_PASS qa_logs/lod-policy.log
+    - cat qa_logs/lod-policy.log
     - |
       set +e
       GODOT_SILENCE_ROOT_WARNING=1 timeout 45 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script res://tests/runway_3d_import_acceptance.gd > qa_logs/asset-script-parse.log 2>&1
