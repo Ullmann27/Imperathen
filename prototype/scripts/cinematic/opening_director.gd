@@ -8,8 +8,9 @@ signal shot_finished(shot_id: String)
 const SafeVegetation := preload("res://scripts/vegetation/vegetation_safe.gd")
 const HistoricalStage = preload("res://scripts/cinematic/i00_stage.gd")
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
-const I00_SHOTS := ["aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart"]
-const SHOT_IDS := ["aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart", "valley", "market", "well", "plot", "player", "mission_dialogue", "mission_reaction", "i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "duo_wide", "duo_close", "duo_react", "duo_ots", "duo_hands", "prop_insert"]
+const ImperialIntro = preload("res://scripts/ui/imperial_intro.gd")
+const I00_SHOTS := ["legions_halt", "aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart"]
+const SHOT_IDS := ["legions_halt", "aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart", "valley", "market", "well", "plot", "player", "mission_dialogue", "mission_reaction", "i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "duo_wide", "duo_close", "duo_react", "duo_ots", "duo_hands", "prop_insert"]
 ## I-01 shots inside the real family home (HB S. 13): table, cups and hands,
 ## the shelf, the boy's bed, the breakfast table and the table-talk choice.
 const I01_SHOTS := ["i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia"]
@@ -32,6 +33,19 @@ const DEFAULT_ANCHORS := {
 	"player": Vector3(0, 1, 8),
 	"training": Vector3(0, 0, -7),
 }
+
+## Title-to-I-00 bridge (Regie A, 01.12.2026). The halted 2D legion of the
+## title sequence is held, then dissolves (reduced motion: one hard cut) into
+## the standing 3D formation, seen frontally like the title frieze. Static
+## camera, no third sequence: the halt frame is ImperialIntro itself and the
+## formation is the existing I-00 stage. Afterwards the I-00 film clock runs.
+## Band 1 I-00 SHOT 01: spatial entry, 4-7 s, no dialogue (3D part = 4.0 s).
+const INTRO_BRIDGE_SHOT := "legions_halt"
+const INTRO_BRIDGE_HOLD := 0.6
+const INTRO_BRIDGE_DISSOLVE := 0.8
+const INTRO_BRIDGE_SECONDS := 4.6
+## Under the opening overlay (35), above the 3D picture.
+const INTRO_BRIDGE_LAYER := 34
 
 var camera: Camera3D
 var active := false
@@ -59,6 +73,8 @@ var _vegetation_hidden := false
 var _vegetation_was_visible := true
 var _lighting: Dictionary = {}
 var _i00_stage: Node3D
+var _intro_bridge: CanvasLayer
+var _intro_frame: Control
 var _i00_beat_origin := 0.0
 var _rig: Node3D
 var _forge_glow: OmniLight3D
@@ -126,6 +142,56 @@ func begin_beat(actor_id: String) -> void:
 	speaking = not actor_id.is_empty()
 
 
+## Opens the bridge on the film owner's clock (main drives sample_intro_bridge).
+func begin_intro_bridge(reduce_motion: bool, quality := "balanced") -> bool:
+	end_intro_bridge()
+	begin_beat("")
+	if not play(INTRO_BRIDGE_SHOT, INTRO_BRIDGE_SECONDS, reduce_motion, 0.0):
+		_beat_owned = false
+		return false
+	_intro_bridge = CanvasLayer.new()
+	_intro_bridge.name = "IntroBridge"
+	_intro_bridge.layer = INTRO_BRIDGE_LAYER
+	add_child(_intro_bridge)
+	_intro_frame = ImperialIntro.new()
+	_intro_frame.name = "TitleHaltFrame"
+	_intro_frame.set_quality(quality)
+	_intro_bridge.add_child(_intro_frame)
+	_intro_frame.call("show_halt_frame", reduce_motion)
+	sample_intro_bridge(0.0)
+	return true
+
+
+## Opacity of the 2D halt frame at bridge time: hold, then dissolve; reduced
+## motion replaces the dissolve by one hard cut at the same mark.
+static func intro_bridge_mix(seconds: float, reduce_motion: bool) -> float:
+	if seconds < INTRO_BRIDGE_HOLD:
+		return 1.0
+	if reduce_motion:
+		return 0.0
+	return 1.0 - smoothstep(INTRO_BRIDGE_HOLD, INTRO_BRIDGE_HOLD + INTRO_BRIDGE_DISSOLVE, seconds)
+
+
+func sample_intro_bridge(seconds: float) -> float:
+	var mix := intro_bridge_mix(seconds, reduced_motion)
+	if is_instance_valid(_intro_frame):
+		_intro_frame.call("set_bridge_mix", mix)
+	sample(INTRO_BRIDGE_SHOT, clampf(seconds / INTRO_BRIDGE_SECONDS, 0.0, 1.0), maxf(0.0, seconds))
+	return mix
+
+
+func intro_bridge_active() -> bool:
+	return is_instance_valid(_intro_bridge)
+
+
+func end_intro_bridge() -> void:
+	if is_instance_valid(_intro_bridge):
+		_intro_bridge.queue_free()
+		remove_child(_intro_bridge)
+	_intro_bridge = null
+	_intro_frame = null
+
+
 func set_paused(value: bool) -> void:
 	paused = value
 	if is_instance_valid(_i00_stage):
@@ -156,6 +222,7 @@ func snapshot() -> Dictionary:
 
 func finish() -> void:
 	set_process(false)
+	end_intro_bridge()
 	if not active:
 		return
 	active = false
@@ -278,6 +345,18 @@ func _apply_sample(normalized_time: float) -> void:
 	var fov_start := 49.0
 	var fov_end := 46.0
 	match shot_id:
+		"legions_halt":
+			# Frontal on the standing formation (rotation PI: the ranks face this
+			# lens), just in front of the commanders, at eye height, like the
+			# title frieze: ranks low in frame, sky above, centre standard in
+			# the middle. Start == end: no camera travel in either mode.
+			var anchor := _anchor("i00_legions")
+			start = anchor + Vector3(0.0, 1.75, 12.4)
+			end = start
+			target_start = anchor + Vector3(0.0, 2.1, 0.0)
+			target_end = target_start
+			fov_start = 56.0
+			fov_end = 56.0
 		"aquileia_detail":
 			var anchor := _anchor("i00_standard")
 			# Compose around the real fabric, then pull back to reveal the ranks.
