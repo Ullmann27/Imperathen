@@ -12,15 +12,26 @@ SPEC = importlib.util.spec_from_file_location("runway3d_intake", ROOT / "tools/i
 INTAKE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(INTAKE)
 
-def glb(*, external_texture=False):
-    data = {"asset": {"version": "2.0"}, "meshes": [{"primitives": [{
-        "attributes": {"POSITION": 0}, "material": 0}]}],
-        "accessors": [{"count": 6}], "materials": [{"pbrMetallicRoughness": {}}],
-        "images": [{"uri": "https://example.invalid/texture.png"}] if external_texture else []}
+def glb(*, external_texture=False, omit_bin=False):
+    # Synthetic glTF 2.0 fixture with an embedded vertex buffer and image.
+    vertices = struct.pack("<18f", *(float(i % 3) for i in range(18)))
+    pixels = b"\\x89PNG\\r\\n\\x1a\\n"
+    blob = vertices + pixels
+    data = {"asset": {"version": "2.0"}, "buffers": [{"byteLength": len(blob)}],
+            "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": len(vertices)},
+                            {"buffer": 0, "byteOffset": len(vertices), "byteLength": len(pixels)}],
+            "meshes": [{"primitives": [{"attributes": {"POSITION": 0}, "material": 0}]}],
+            "accessors": [{"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 6}],
+            "materials": [{"pbrMetallicRoughness": {"baseColorTexture": {"index": 0}}}],
+            "textures": [{"source": 0}],
+            "images": [{"uri": "https://example.invalid/texture.png"}] if external_texture
+                      else [{"bufferView": 1, "mimeType": "image/png"}]}
     encoded = json.dumps(data).encode()
     encoded += b" " * (-len(encoded) % 4)
-    return struct.pack("<4sII", b"glTF", 2, 20 + len(encoded)) + struct.pack(
-        "<I4s", len(encoded), b"JSON") + encoded
+    binchunk = b"" if omit_bin else struct.pack("<I4s", len(blob), b"BIN\\x00") + blob
+    length = 20 + len(encoded) + len(binchunk)
+    return struct.pack("<4sII", b"glTF", 2, length) + struct.pack(
+        "<I4s", len(encoded), b"JSON") + encoded + binchunk
 
 class Runway3DIntakeTest(unittest.TestCase):
     def test_valid_glb_reports_real_triangle_count(self):
@@ -39,6 +50,9 @@ class Runway3DIntakeTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 INTAKE.inspect(p)
             p.write_bytes(glb(external_texture=True))
+            with self.assertRaises(ValueError):
+                INTAKE.inspect(p)
+            p.write_bytes(glb(omit_bin=True))
             with self.assertRaises(ValueError):
                 INTAKE.inspect(p)
 
