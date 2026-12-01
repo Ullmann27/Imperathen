@@ -17,28 +17,61 @@ def sha256(path: Path) -> str:
 
 def inspect(path: Path) -> dict:
     size = path.stat().st_size
-    if not 32 <= size <= MAX_BYTES:
+    if not 64 <= size <= MAX_BYTES:
         raise ValueError(f"Invalid GLB size: {path.name} ({size})")
     with path.open("rb") as handle:
-        magic, version, declared, length, chunk = struct.unpack("<4sIII4s", handle.read(20))
+        header = handle.read(20)
+        if len(header) != 20:
+            raise ValueError("Truncated GLB header")
+        magic, version, declared, length, chunk = struct.unpack("<4sIII4s", header)
         if magic != b"glTF" or version != 2 or declared != size or chunk != b"JSON":
             raise ValueError("Invalid GLB v2 header")
-        if length > min(size - 20, 20_000_000):
+        if length == 0 or length % 4 or length > min(size - 28, 20_000_000):
             raise ValueError("Invalid JSON chunk length")
         model = json.loads(handle.read(length).decode("utf-8"))
+        binary_header = handle.read(8)
+        if len(binary_header) != 8:
+            raise ValueError("Missing embedded geometry buffer")
+        binary_length, binary_type = struct.unpack("<I4s", binary_header)
+        if binary_type != b"BIN\\x00" or binary_length <= 0 or 28 + length + binary_length != size:
+            raise ValueError("Invalid embedded GLB binary chunk")
     if model.get("asset", {}).get("version") != "2.0":
         raise ValueError("Invalid glTF asset version")
+    buffers, views = model.get("buffers", []), model.get("bufferViews", [])
+    if len(buffers) != 1 or not isinstance(views, list) or "uri" in buffers[0]:
+        raise ValueError("GLB must contain one embedded buffer")
+    declared_bin = buffers[0].get("byteLength")
+    if not isinstance(declared_bin, int) or not declared_bin <= binary_length <= declared_bin + 3:
+        raise ValueError("Embedded buffer byte length mismatch")
+    for view in views:
+        if not isinstance(view, dict) or view.get("buffer") != 0:
+            raise ValueError("External or malformed bufferView")
+        offset, count = view.get("byteOffset", 0), view.get("byteLength")
+        if not isinstance(offset, int) or not isinstance(count, int) or offset < 0 or count <= 0 or offset + count > declared_bin:
+            raise ValueError("Out-of-range bufferView")
     meshes, accessors, materials = (model.get(k, []) for k in ("meshes", "accessors", "materials"))
-    if not meshes or not materials or not isinstance(accessors, list):
-        raise ValueError("Textured meshes with materials required")
+    images = model.get("images", [])
+    if not meshes or not materials or not isinstance(accessors, list) or not images:
+        raise ValueError("Real textured meshes with embedded images and materials required")
+    for accessor in accessors:
+        view = accessor.get("bufferView") if isinstance(accessor, dict) else None
+        if not isinstance(view, int) or not 0 <= view < len(views):
+            raise ValueError("Missing embedded accessor bufferView")
+    for image in images:
+        index = image.get("bufferView")
+        if not isinstance(index, int) or not 0 <= index < len(views) or image.get("uri"):
+            raise ValueError("Missing embedded texture or external image")
     triangles = 0
     for mesh in meshes:
         for primitive in mesh.get("primitives", []):
             if primitive.get("mode", 4) != 4:
                 raise ValueError("Only GL_TRIANGLES admitted")
-            index = primitive.get("indices", primitive.get("attributes", {}).get("POSITION"))
+            position = primitive.get("attributes", {}).get("POSITION")
+            if not isinstance(position, int) or not 0 <= position < len(accessors) or accessors[position].get("type") != "VEC3":
+                raise ValueError("Missing VEC3 position accessor")
+            index = primitive.get("indices", position)
             if not isinstance(index, int) or not 0 <= index < len(accessors):
-                raise ValueError("Missing or invalid accessor")
+                raise ValueError("Missing or invalid index accessor")
             count = accessors[index].get("count")
             if not isinstance(count, int) or count < 3 or count % 3:
                 raise ValueError("Invalid triangle count")
@@ -46,12 +79,10 @@ def inspect(path: Path) -> dict:
                 raise ValueError("Invalid material reference")
             triangles += count // 3
     if triangles <= 0:
-        raise ValueError("Empty mesh")
-    for image in model.get("images", []):
-        if "uri" in image and not str(image["uri"]).startswith("data:"):
-            raise ValueError("GLB contains an external texture URL")
+        raise ValueError("Empty triangle mesh")
     return {"size_bytes": size, "sha256": sha256(path), "triangles": triangles,
-            "meshes": len(meshes), "materials": len(materials), "images": len(model.get("images", []))}
+            "meshes": len(meshes), "materials": len(materials), "images": len(images),
+            "embedded_bin_bytes": declared_bin}
 
 def stage(manifest: Path, source: Path, output: Path) -> dict:
     catalog = json.loads(manifest.read_text(encoding="utf-8"))
