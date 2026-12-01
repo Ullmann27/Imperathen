@@ -115,7 +115,8 @@ class TestSnapshotEvidence(unittest.TestCase):
     def test_missing_evolution_group_blocks_snapshot_export(self):
         for name in ("evolution_locomotion","youth_authored_support","unmet_companion_ground",
                      "city_training","combat_actions","melee_tracks","i01_water_interaction",
-                     "i01_well_asset_contract","i01_flow","i01_playthrough","i00_stage","i00_weather",
+                     "i01_well_asset_contract","well_rope_splash","i01_water_fx_native","locomotion_phase",
+                     "i01_flow","i01_playthrough","i00_stage","i00_weather",
                      "youth_combat_profile","youth_combat_entry","youth_melee_presenter"):
             with self.subTest(check=name), tempfile.TemporaryDirectory() as work:
                 self.assertIn(name,gate.REQUIRED_CHECKS)

@@ -40,7 +40,30 @@ class TestQAIdentifierIsolation(unittest.TestCase):
             Path(export.__file__).resolve().parents[1] / "prototype/export_presets.cfg"
         ).get("preset.0", "exclude_filter")).split(",")
         actual = json.loads(modified.get("preset.0", "exclude_filter")).split(",")
-        self.assertEqual(actual, [*original_filters, "scripts/tests/*"])
+        # The source preset now already excludes test scripts. Preserve every
+        # original filter in order and require exactly one exclusion, not a
+        # duplicate merely because a QA copy was configured.
+        expected = list(original_filters)
+        if "scripts/tests/*" not in expected:
+            expected.append("scripts/tests/*")
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual.count("scripts/tests/*"), 1)
+
+    def test_qa_copy_adds_missing_test_exclusion_without_duplicates(self):
+        path = self.folder / "export_presets.cfg"
+        config = export.read_config(path)
+        filters = json.loads(config.get("preset.0", "exclude_filter")).split(",")
+        filters = [item for item in filters if item != "scripts/tests/*"]
+        config.set("preset.0", "exclude_filter", json.dumps(",".join(filters)))
+        with path.open("w", encoding="utf-8") as stream:
+            config.write(stream, space_around_delimiters=False)
+        export.configure_copy(self.folder, self.toolchain, package_id=export.QA_PACKAGE)
+        once = json.loads(export.read_config(path).get("preset.0", "exclude_filter")).split(",")
+        export.configure_copy(self.folder, self.toolchain, package_id=export.QA_PACKAGE)
+        twice = json.loads(export.read_config(path).get("preset.0", "exclude_filter")).split(",")
+        self.assertEqual(once, [*filters, "scripts/tests/*"])
+        self.assertEqual(twice, once)
+        self.assertEqual(twice.count("scripts/tests/*"), 1)
 
     def test_default_keeps_installed_app_identifier(self):
         export.configure_copy(self.folder,self.toolchain)

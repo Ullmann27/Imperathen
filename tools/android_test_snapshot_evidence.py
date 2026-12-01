@@ -36,6 +36,9 @@ REQUIRED_CHECKS = {
     "dialogue_lipsync": "DIALOGUE_LIPSYNC_PASS",
     "i01_water_interaction": "I01_WATER_INTERACTION_PASS",
     "i01_well_asset_contract": "I01_WELL_ASSET_PASS",
+    "well_rope_splash": "WELL_ROPE_SPLASH_PASS",
+    "i01_water_fx_native": "I01_NATIVE_FX_PASS",
+    "locomotion_phase": "LOCOMOTION_PHASE_PASS",
     "i01_flow": "I01_FLOW_PASS",
     "i01_playthrough": "I01_PLAYTHROUGH_PASS",
     "i00_stage": "I00_STAGE_PASS",
@@ -55,6 +58,7 @@ FAILURE = re.compile(r"SCRIPT ERROR:|Parse Error:|^ERROR:|^USER ERROR:", re.MULT
 # These native producers print their result on both success and failure. A
 # RESULT name is not a pass marker: read the actual counters and failure list.
 JSON_RESULTS = {
+    "i01_water_fx_native": "I01_NATIVE_FX_RESULT",
     "evolution_locomotion": "EVOLUTION_LOCOMOTION_RESULT",
     "youth_authored_support": "YOUTH_AUTHORED_SUPPORT_RESULT",
     "youth_combat_profile": "YOUTH_COMBAT_PROFILE_RESULT",
@@ -65,6 +69,8 @@ JSON_RESULTS = {
     "city_training": "CITY_TRAINING_RESULT",
 }
 COUNT_RESULTS = {
+    "well_rope_splash": "WELL_ROPE_SPLASH_RESULT",
+    "locomotion_phase": "LOCOMOTION_PHASE_RESULT",
     "i01_water_interaction": "I01_WATER_INTERACTION_PASS",
     "i01_well_asset_contract": "I01_WELL_ASSET_PASS",
     "i01_flow": "I01_FLOW_PASS",
