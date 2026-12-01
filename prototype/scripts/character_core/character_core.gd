@@ -8,6 +8,8 @@ signal grounded_changed(grounded: bool)
 signal movement_sampled(world_velocity: Vector3, grounded: bool)
 signal animation_intent_sampled(world_velocity: Vector3, speed: float, yaw_rate: float, grounded: bool)
 signal command_rejected(reason: String)
+## Presentation-only start/stop/brake/turn-in-place phase (LocomotionGraph.Phase).
+signal locomotion_phase_changed(previous: int, current: int)
 
 enum Gait { IDLE, WALK, RUN, SPRINT, TURN, AIRBORNE }
 const LocomotionGraph = preload("res://scripts/character_core/locomotion_graph.gd")
@@ -162,6 +164,19 @@ func get_animation_tree() -> AnimationTree:
 
 func get_motion_state() -> int:
 	return _state
+
+func get_locomotion_phase() -> int:
+	return _graph.phase
+
+func get_locomotion_phase_name() -> String:
+	return LocomotionGraph.phase_name(_graph.phase)
+
+func get_ground_acceleration() -> float:
+	return _graph.ground_acceleration
+
+## Additive spine (lean, twist) in radians actually handed to the pose modifier.
+func get_body_lean() -> Vector2:
+	return _feet.get_body_lean() if is_character_ready() else Vector2.ZERO
 
 func get_planar_speed() -> float:
 	return _planar_speed
@@ -390,9 +405,15 @@ func _physics_process(delta: float) -> void:
 		motion_state_changed.emit(previous,next)
 		if not _require_live_runtime():
 			return
-	_graph.advance(delta,_planar_speed,_yaw_rate/maxf(0.01,turn_speed),grounded)
+	var previous_phase: int = _graph.phase
+	_graph.advance(delta,_planar_speed,_yaw_rate/maxf(0.01,turn_speed),grounded,0.22/maxf(0.01,turn_speed))
 	if not _require_live_runtime():
 		return
+	if _graph.phase != previous_phase:
+		locomotion_phase_changed.emit(previous_phase,_graph.phase)
+		if not _require_live_runtime():
+			return
+	_feet.set_body_lean(_graph.body_lean_rad,_graph.body_twist_rad)
 	_feet.update_pose(delta,grounded,_planar_speed,_yaw_rate)
 	if not _require_live_runtime():
 		return
