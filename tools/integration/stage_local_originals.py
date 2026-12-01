@@ -25,6 +25,8 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -89,66 +91,203 @@ def verify_source(source: Path) -> tuple[Path, Path]:
     return youth, accad
 
 
-def run(command: list[str]) -> None:
+def run(command: list[str], cwd: Path = ROOT) -> None:
     environment = dict(os.environ, OPENBLAS_NUM_THREADS="2", OMP_NUM_THREADS="2")
     print("+", " ".join(command), flush=True)
-    subprocess.run(command, cwd=ROOT, env=environment, check=True)
+    subprocess.run(command, cwd=cwd, env=environment, check=True)
 
 
-def verify_outputs() -> list[str]:
-    return [item for item in OUTPUTS if not (ROOT / item).is_file() or sha(ROOT / item) != PINNED_OUTPUTS[item]]
+def regular_beneath(root: Path, relative: str) -> Path:
+    """Reject symlinks in any part of an input or destination path."""
+    target = root / relative
+    if not target.resolve().is_relative_to(root.resolve()):
+        raise ValueError("Path escapes its staging root: " + relative)
+    current = root
+    for part in Path(relative).parts:
+        if part in ("..", ".") or Path(part).is_absolute():
+            raise ValueError("Unsafe relative path: " + relative)
+        current = current / part
+        if current.is_symlink():
+            raise ValueError("Symlink in staging path: " + relative)
+    return target
+
+
+def output_inventory(root: Path) -> dict:
+    """Read candidate bytes, without treating a structural result as approval."""
+    records = {}
+    for item in OUTPUTS:
+        path = regular_beneath(root, item)
+        record = {"expected_sha256": PINNED_OUTPUTS[item], "present": path.is_file(),
+                  "matches_pin": False}
+        if path.is_file():
+            observed = sha(path)
+            record.update(bytes=path.stat().st_size, actual_sha256=observed,
+                          matches_pin=observed == PINNED_OUTPUTS[item])
+            try:
+                if path.suffix == ".glb":
+                    with path.open("rb") as stream:
+                        header = stream.read(20)
+                        magic, version, length, size, kind = struct.unpack("<4sIIII", header)
+                        if (magic != b"glTF" or version != 2 or length != path.stat().st_size
+                                or kind != 0x4E4F534A or size > min(length - 20, 32_000_000)):
+                            raise ValueError("Invalid GLB JSON header")
+                        doc = json.loads(stream.read(size))
+                    record["animation_names"] = [a.get("name") for a in doc.get("animations", [])]
+                    record["animation_count"] = len(record["animation_names"])
+                    record["skin_joint_counts"] = [len(skin.get("joints", [])) for skin in doc.get("skins", [])]
+                elif path.stat().st_size <= 16_000_000:
+                    doc = json.loads(path.read_text(encoding="utf-8"))
+                    record["reported_clip_counts"] = [len(lod.get("clips", {})) for lod in doc.get("lods", [])]
+            except (OSError, ValueError, TypeError, KeyError, AttributeError, struct.error) as error:
+                record["structure_error"] = type(error).__name__ + ": " + str(error)
+        records[item] = record
+    return records
+
+
+def verify_outputs(root: Path | None = None) -> list[str]:
+    return [item for item, row in output_inventory(ROOT if root is None else root).items()
+            if not row["matches_pin"]]
+
+
+def require_destination(item: str) -> Path:
+    if item not in PINNED_OUTPUTS or tracked(item) or not ignored(item):
+        raise SystemExit(f"Refusing to write {item}: tracked, unknown or not git-ignored")
+    path = regular_beneath(ROOT, item)
+    if path.exists() and not path.is_file():
+        raise ValueError("Destination is not a regular file: " + item)
+    return path
+
+
+def publish_verified(candidates: dict[str, Path]) -> None:
+    """Validate the entire requested batch before changing any runtime file.
+
+    Each replacement is atomic. Existing bytes are backed up for rollback on
+    ordinary exceptions. No claim of multi-file atomicity on a process crash.
+    """
+    if not candidates:
+        raise ValueError("Empty candidate set")
+    destinations = {}
+    for item, source in candidates.items():
+        dest = require_destination(item)
+        if source.is_symlink() or not source.is_file() or sha(source) != PINNED_OUTPUTS[item]:
+            raise ValueError("Unpinned candidate: " + item)
+        destinations[item] = dest
+    with tempfile.TemporaryDirectory(prefix="imperathen-publish-", dir=ROOT) as folder:
+        temporary = Path(folder)
+        prepared, backups, changed = {}, {}, []
+        for i, (item, source) in enumerate(candidates.items()):
+            dest = destinations[item]
+            temp = temporary / f"candidate-{i}"
+            shutil.copyfile(source, temp)
+            if sha(temp) != PINNED_OUTPUTS[item]:
+                raise ValueError("Candidate changed during copy: " + item)
+            prepared[item] = temp
+            if dest.exists():
+                backup = temporary / f"previous-{i}"
+                shutil.copyfile(dest, backup)
+                backups[item] = backup
+        try:
+            for item, dest in destinations.items():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(prepared[item], dest)
+                changed.append(item)
+                if sha(dest) != PINNED_OUTPUTS[item]:
+                    raise ValueError("Installed readback mismatch: " + item)
+        except BaseException:
+            for item in reversed(changed):
+                dest = destinations[item]
+                if item in backups:
+                    os.replace(backups[item], dest)
+                else:
+                    dest.unlink(missing_ok=True)
+            raise
 
 
 def copy_prebuilt(prebuilt: Path) -> None:
-    """Copy an already staged 19-clip set (youth-mocap/*.glb + motion JSONs)
-    after checking its SHA256SUMS and the pinned output hashes."""
-    sums = prebuilt / "SHA256SUMS"
+    """Validate the complete listed subset before publishing any pinned file."""
+    sums = regular_beneath(prebuilt, "SHA256SUMS")
     if not sums.is_file():
         raise SystemExit(f"{MISSING} no SHA256SUMS in {prebuilt}")
+    candidates = {}
     for line in sums.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         checksum, name = line.split(maxsplit=1)
-        source = prebuilt / name.strip().lstrip("*")
-        if sha(source) != checksum:
-            raise SystemExit(f"{MISSING} prebuilt file differs from SHA256SUMS: {source}")
+        source = regular_beneath(prebuilt, name.strip().lstrip("*"))
         base = source.name
         target = f"{CHARACTERS}/{base}" if base.endswith(".glb") else f"prototype/assets/animations/{base}"
-        if target not in PINNED_OUTPUTS or PINNED_OUTPUTS[target] != checksum:
-            raise SystemExit(f"{MISSING} prebuilt {base} is not the pinned 19-clip output")
-        if tracked(target) or not ignored(target):
-            raise SystemExit(f"Refusing to write {target}: it is tracked or not git-ignored")
-        (ROOT / target).write_bytes(source.read_bytes())
+        if target in candidates or target not in PINNED_OUTPUTS or PINNED_OUTPUTS[target] != checksum:
+            raise SystemExit(f"{MISSING} duplicate or unpinned prebuilt output: {base}")
+        candidates[target] = source
+    publish_verified(candidates)
+
+
+def prepare_producer(work: Path) -> Path:
+    """Copy the existing Python producer and its manifest, not runtime assets."""
+    producer = work / "producer"
+    files = sorted((ROOT / "tools/characters").glob("*.py"))
+    relatives = [str(path.relative_to(ROOT)) for path in files]
+    relatives += ["tools/art/inspect_meshy_glb.py", "docs/28_city_sandbox/original-youth-runtime.json"]
+    for relative in relatives:
+        source = regular_beneath(ROOT, relative)
+        if not source.is_file():
+            raise ValueError("Missing producer dependency: " + relative)
+        target = producer / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    for item in OUTPUTS:
+        (producer / item).parent.mkdir(parents=True, exist_ok=True)
+    return producer
+
+
+def write_report(path: Path, value: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        temp = Path(stream.name)
+        json.dump(value, stream, indent=2, sort_keys=True)
+        stream.write("\n")
+    try:
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def stage(source: Path, receipt: Path) -> dict:
     for item in OUTPUTS:
-        if tracked(item) or not ignored(item):
-            raise SystemExit(f"Refusing to write {item}: it is tracked or not git-ignored")
+        require_destination(item)
     youth, accad = verify_source(source)
     python = sys.executable
+    failure_receipt = receipt.with_name(receipt.name + ".failure.json")
     with tempfile.TemporaryDirectory(prefix="imperathen-originals-") as work:
         work_path = Path(work)
-        run([python, "tools/characters/stage_original_youth.py", "--archive", str(youth),
-             "--report", str(work_path / "original-youth-status.json")])
+        producer = prepare_producer(work_path)
+        run([python, "tools/characters/stage_original_youth.py", "--archive", str(youth.resolve()),
+             "--report", str(work_path / "original-youth-status.json")], cwd=producer)
         run([python, "tools/characters/stage_youth_civil.py", "--source", CHARACTERS,
-             "--accad-archive", str(accad), "--work", str(work_path / "youth-civil")])
+             "--accad-archive", str(accad.resolve()), "--work", str(work_path / "youth-civil")], cwd=producer)
         mocap = work_path / "youth-mocap"
         mocap.mkdir()
         report = work_path / "youth-mocap-report.json"
-        run([python, "tools/characters/retarget_accad_youth.py", "--archive", str(accad),
-             "--input", CHARACTERS, "--output", str(mocap), "--report", str(report)])
+        run([python, "tools/characters/retarget_accad_youth.py", "--archive", str(accad.resolve()),
+             "--input", CHARACTERS, "--output", str(mocap), "--report", str(report)], cwd=producer)
         for index in range(4):
-            (ROOT / CHARACTERS / f"hero_meshy_italia_{index}.glb").write_bytes(
-                (mocap / f"hero_meshy_italia_{index}.glb").read_bytes())
-        (ROOT / "prototype/assets/animations/accad_youth_motion.json").write_bytes(report.read_bytes())
-    missing = verify_outputs()
-    if missing:
-        raise SystemExit(f"{MISSING} after staging, wrong or absent: {missing}")
-    result = {"source": str(source), "youth_archive_sha256": sha(youth), "accad_sha256": ACCAD_SHA256,
-              "outputs": {item: sha(ROOT / item) for item in OUTPUTS}}
-    receipt.parent.mkdir(parents=True, exist_ok=True)
-    receipt.write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+            shutil.copyfile(mocap / f"hero_meshy_italia_{index}.glb",
+                            producer / CHARACTERS / f"hero_meshy_italia_{index}.glb")
+        shutil.copyfile(report, producer / "prototype/assets/animations/accad_youth_motion.json")
+        inventory = output_inventory(producer)
+        wrong = [item for item, row in inventory.items() if not row["matches_pin"]]
+        result = {"source": str(source), "youth_archive_sha256": sha(youth),
+                  "accad_sha256": ACCAD_SHA256, "candidate_inventory": inventory,
+                  "all_output_pins_match": not wrong, "runtime_published": False}
+        if wrong:
+            result["mismatched_or_missing"] = wrong
+            write_report(failure_receipt, result)
+            print("IMPERATHEN_LOCAL_ORIGINALS_DIAGNOSTIC", json.dumps(result, sort_keys=True), flush=True)
+            raise SystemExit(f"{MISSING} isolated candidate mismatch; runtime unchanged: {wrong}")
+        publish_verified({item: producer / item for item in OUTPUTS})
+    result["outputs"] = {item: sha(ROOT / item) for item in OUTPUTS}
+    result["runtime_published"] = True
+    write_report(receipt, result)
     print("IMPERATHEN_LOCAL_ORIGINALS_STAGED", len(result["outputs"]), flush=True)
     return result
 
