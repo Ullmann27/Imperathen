@@ -3,12 +3,15 @@ extends Node3D
 
 const Art = preload("res://scripts/world/village_art.gd")
 const Layout = preload("res://scripts/world/village/village_layout.gd")
+const MarketVisuals = preload("res://scripts/visuals/valdora_market_visuals.gd")
 var _materials: Dictionary = {}
 var _groups: Array[Node3D] = []
 var _jar_mesh: ArrayMesh
 var _cup_mesh: ArrayMesh
 var _ember: MeshInstance3D
 var _interactive: Array[Node] = []
+var _market_variants: Array[Dictionary] = []
+var _market_profile := "balanced"
 
 
 func build(houses: Node3D) -> void:
@@ -43,6 +46,9 @@ func build(houses: Node3D) -> void:
 
 
 func set_quality(profile: String) -> void:
+	_market_profile = profile if profile in ["low", "balanced", "high", "very_high"] else "balanced"
+	for entry: Dictionary in _market_variants:
+		MarketVisuals.apply_quality(entry.fallback, entry.detail, _market_profile)
 	var distance := float({"low":24,"balanced":38,"high":56,"very_high":72}.get(profile,38))
 	for group: Node3D in _groups:
 		for mesh: GeometryInstance3D in group.find_children("*","GeometryInstance3D",true,false):
@@ -176,17 +182,32 @@ func _make_market_goods() -> void:
 	# The existing trading shelter supplies the table and roof. These goods
 	# distinguish it from the working forge without occupying customer space.
 	for index in 5:
-		_jar(market,Vector3(-1.18+index*.55,.94,.10),.34,index%2==0)
+		var jar := _jar(market,Vector3(-1.18+index*.55,.94,.10),.34,index%2==0)
+		_attach_market_variant(jar, "amphora_storage")
 	for index in 3:
 		var sack := Art.sphere(market,.32,Vector3(-1.55+index*.5,.33,-.87),_materials.linen,Vector3(.73,1.0,.86))
 		sack.rotation.z = -.12+index*.1
 		Art.cylinder(market,.09,.08,Vector3(-1.55+index*.5,.64,-.87),_materials.straw)
 	var crate := _group(market,"VegetableCrate",Vector3(1.20,0,-.65))
-	Art.box(crate,Vector3(.67,.31,.65),Vector3(0,.155,0),_materials.wood)
+	var crate_visual := Art.box(crate,Vector3(.67,.31,.65),Vector3(0,.155,0),_materials.wood)
+	_attach_market_variant(crate_visual, "crate_market")
 	for index in 6:
 		Art.sphere(crate,.10,Vector3(-.18+(index%3)*.18,.36,-.12+floori(index/3)*.23),_materials.leaf,Vector3(1,.8,1))
 	var pennant := Art.box(market,Vector3(1.1,.48,.035),Vector3(0,1.84,1.36),_materials.red_cloth)
 	pennant.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _attach_market_variant(fallback: MeshInstance3D, asset_id: String) -> void:
+	var detail := MarketVisuals.make(asset_id, fallback)
+	if detail == null:
+		return
+	fallback.get_parent().add_child(detail)
+	_market_variants.append({"fallback": fallback, "detail": detail})
+	# Both tiers must survive Art.batch_static and future quality switches.
+	_interactive.append(fallback)
+	for mesh in detail.find_children("*", "MeshInstance3D", true, false):
+		_interactive.append(mesh)
+	MarketVisuals.apply_quality(fallback, detail, _market_profile)
 
 
 func _make_watering_place() -> void:
