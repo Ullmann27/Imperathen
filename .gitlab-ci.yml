@@ -9,10 +9,10 @@ variables:
   PYTHONUNBUFFERED: "1"
   OPENBLAS_NUM_THREADS: "2"
   OMP_NUM_THREADS: "2"
-  SOURCE_SHA: "169265454f4efc531ed98f147b5655ea0b1363e4"
+  SOURCE_SHA: "d2518fbf3bd9a3cab4592f4822097ad825af56ee"
 original-youth-pin-diagnosis:
   stage: diagnose
-  image: python:3.12-slim
+  image: ubuntu:24.04
   tags: [saas-linux-small-amd64]
   timeout: 20 minutes
   script:
@@ -45,6 +45,9 @@ original-youth-pin-diagnosis:
       pathlib.Path("../stage/original-youth.zip").write_bytes(data)
       pathlib.Path("../evidence/producer-environment.json").write_text(json.dumps({"python":sys.version,"numpy":numpy.__version__,"scipy":scipy.__version__,"pillow":PIL.__version__},indent=2))
       PY
+      cat ../evidence/producer-environment.json
+      dpkg-query -W python3 python3-numpy python3-scipy python3-pil > ../evidence/producer-packages.tsv
+      cat ../evidence/producer-packages.tsv
       curl -fLsS --retry 2 --max-time 120 'https://accad.ohio-state.edu/sites/accad.osu.edu/files/Male2_bvh.zip' -o ../stage/accad-male2.zip
       /usr/bin/python3 tools/integration/stage_local_originals.py --source "$CI_PROJECT_DIR" --receipt "$CI_PROJECT_DIR/evidence/youth-receipt.json"
   artifacts:
