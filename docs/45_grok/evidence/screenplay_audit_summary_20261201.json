@@ -1,0 +1,39 @@
+{
+ "schema_version": 1,
+ "auditor_version": 1,
+ "source_coverage": {
+  "audited_bands": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "not_audited_bands": [],
+  "require_all_volumes": true
+ },
+ "scope": {
+  "text": "word/document.xml paragraphs, including table cells; notes, comments and layout excluded",
+  "dialogue": "numbered main-mission dialogue only; side-quest and unnumbered dialogue excluded",
+  "repetition": "identical normalized speaker/text within one mission; editorial review, not an automatic defect",
+  "age": "calendar-year comparison to campaign start; exact birthdays and open-ended dates are not inferred",
+  "privacy": "no dialogue/full-text export; only hashes, IDs, markers and paragraph locations",
+  "historical_accuracy": "not automatically verified"
+ },
+ "summary": {
+  "main_missions": 113,
+  "side_quests": 96,
+  "main_dialogue_lines": 1130,
+  "distinct_speaker_lines": 78,
+  "scenes_with_repeated_lines": 109,
+  "within_scene_repeated_line_instances": 340,
+  "spoken_production_language_lines": 142,
+  "blocking_findings": 142,
+  "findings_by_code": {
+   "age_calendar_review": 1,
+   "repeated_line_within_scene": 291,
+   "spoken_production_language": 142
+  }
+ },
+ "automated_status": "needs_revision",
+ "production_clearance": "not_assessed"
+}
