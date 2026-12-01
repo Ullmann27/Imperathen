@@ -158,7 +158,7 @@ func _run() -> void:
 	props.cancel_water_presentation()
 	_check(_no_fx(props),"Reentry cancellation clears FX")
 	world.free()
-	print("I01_NATIVE_FX_RESULT "+JSON.stringify({"checks":checks,"failures":failures.size(),"well_flow_samples":well_flow_samples,"cup_flow_samples":cup_flow_samples,"max_stream_error_m":max_stream_error_m,"scope":"original props; isolated material/collider adapter; no character"}))
+	print("I01_NATIVE_FX_RESULT "+JSON.stringify({"checks":checks,"failures":failures.size(),"well_flow_samples":well_flow_samples,"cup_flow_samples":cup_flow_samples,"max_stream_error_m":max_stream_error_m,"scope":"original props; isolated presentation fixture; no character"}))
 	if failures.is_empty():
 		print("I01_NATIVE_FX_PASS")
 	quit(0 if failures.is_empty() else 1)
