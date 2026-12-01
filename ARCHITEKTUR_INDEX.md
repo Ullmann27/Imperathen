@@ -3036,11 +3036,13 @@
 - `static func configure_ring_collision(model: Node3D) -> void`
 - `func setup(parent: Node3D) -> void`
 - `func bind_well() -> bool`
+- `static func spool_contact(handle: Vector3) -> Vector3`
+- `static func winding_lift(handle: Vector3) -> float`
 - `func windlass(lift_m: float) -> Vector3`
 - `func bucket_base() -> Transform3D`
 - `func windlass_for_bucket(pose: Transform3D) -> Vector3`
 - `func bucket_at(pose: Transform3D, filled: float, tilt: float = 0.0) -> void`
-- `func water_between(start: Vector3, finish: Vector3, strength: float) -> void`
+- `func water_between(start: Vector3, finish: Vector3, strength: float, impact_radius: float = WellSplash.RING_RADIUS) -> void`
 - `func clear_stream() -> void`
 - `func finish() -> void`
 
@@ -3172,6 +3174,15 @@
 - `func add_businesses(parent: Node3D) -> void`
 - `func palisade_bays(parent: Node3D,poses: Array) -> void`
 - `func sow_field(parent: Node3D) -> void`
+
+## prototype/scripts/world/village/well_splash.gd
+
+- `extends Node3D`
+- `func flow_at(point: Vector3, strength: float, impact_radius: float = RING_RADIUS) -> void`
+- `func burst_at(point: Vector3) -> void`
+- `func stop() -> void`
+- `func reset_immediate() -> void`
+- `func active() -> bool`
 
 ## prototype/scripts/world/village_art.gd
 
