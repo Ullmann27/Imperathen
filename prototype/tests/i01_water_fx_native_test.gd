@@ -17,6 +17,9 @@ var outcomes: Array[Dictionary] = []
 var max_stream_error_m: float = 0.0
 var well_flow_samples: int = 0
 var cup_flow_samples: Dictionary = {}
+var vessel_clearances: Dictionary = {}
+var max_well_ripple_m: float = 0.0
+var max_cup_ripple_m: Dictionary = {}
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -41,6 +44,18 @@ func _stream_check(props: Node3D, from: Vector3, to: Vector3) -> void:
 	var err := maxf(first.to_global(Vector3(0,-.5,0)).distance_to(from), last.to_global(Vector3(0,.5,0)).distance_to(to))
 	max_stream_error_m = maxf(max_stream_error_m,err)
 	_check(err < .001,"Stream meets both original prop anchors")
+
+## Measure the real imported mouth vertices, including the offset player cup.
+func _mouth_clearance(prop: Node3D, mouth: Vector3) -> float:
+	var minimum := INF
+	for mesh: MeshInstance3D in prop.find_children("*","MeshInstance3D",true,false):
+		if mesh.mesh == null or mesh.name == "Water":
+			continue
+		for vertex: Vector3 in mesh.mesh.get_faces():
+			var local := prop.to_local(mesh.to_global(vertex))
+			if absf(local.y-mouth.y)<.008:
+				minimum = minf(minimum,Vector2(local.x-mouth.x,local.z-mouth.z).length())
+	return minimum
 
 func _no_fx(props: Node3D) -> bool:
 	var s: Node3D = props._water_motion.splash
@@ -82,6 +97,22 @@ func _run() -> void:
 		var cup: Node3D = props.cup_node(owner)
 		_check(is_instance_valid(cup) and cup.scene_file_path.ends_with("cup_"+owner+".glb"),"Original cup scene "+owner)
 	_check(props.jug_node().scene_file_path.ends_with("water_pitcher.glb"),"Original jug scene")
+	vessel_clearances["jug"] = _mouth_clearance(props.jug_node(),Props.JUG_MOUTH)
+	_check(is_finite(vessel_clearances["jug"]) and vessel_clearances["jug"]>.04,"Real jug opening has measurable clearance")
+	for owner: String in I01.CUPS:
+		vessel_clearances[owner] = _mouth_clearance(props.cup_node(owner),Vector3(.033 if owner=="player" else 0,.147,0))
+		_check(is_finite(vessel_clearances[owner]) and vessel_clearances[owner]>.072,"Real cup opening has measurable clearance: "+owner)
+		max_cup_ripple_m[owner] = 0.0
+	var droplet_material: StandardMaterial3D = s.droplets.mesh.material
+	var droplet_texture: Texture2D = droplet_material.albedo_texture
+	_check(droplet_texture != null,"Droplet billboard uses a shape mask instead of an opaque rectangle")
+	if droplet_texture != null:
+		var image := droplet_texture.get_image()
+		_check(image != null and not image.is_empty(),"Droplet alpha mask is readable")
+		if image != null and not image.is_empty():
+			var center := Vector2i(image.get_width()/2,image.get_height()/2)
+			_check(image.get_pixel(0,0).a < .01 and image.get_pixel(image.get_width()-1,0).a < .01 and image.get_pixel(0,image.get_height()-1).a < .01 and image.get_pixel(image.get_width()-1,image.get_height()-1).a < .01,"All four billboard corners are transparent")
+			_check(image.get_pixelv(center).a>.95,"Droplet centre is visible")
 	props.set_world_active(true)
 	_check(s.can_process() and is_equal_approx(s.droplets.speed_scale,1.0),"World activation enables native FX")
 	props._jug_action = "i01_well"
@@ -95,6 +126,8 @@ func _run() -> void:
 		await process_frame
 		if s.droplets.emitting:
 			well_flow_samples += 1
+			max_well_ripple_m = maxf(max_well_ripple_m,s.ring.scale.x)
+			_check(s.ring.scale.x <= float(vessel_clearances["jug"])-.003,"Jug ripple stays inside the measured mouth")
 			var entry: Dictionary = props._water_motion.parts[0]
 			var bucket: Node3D = entry.node
 			var offset: Transform3D = entry.offset
@@ -140,6 +173,8 @@ func _run() -> void:
 			await process_frame
 			if s.droplets.emitting:
 				cup_flow_samples[owner] += 1
+				max_cup_ripple_m[owner] = maxf(max_cup_ripple_m[owner],s.ring.scale.x)
+				_check(s.ring.scale.x <= float(vessel_clearances[owner])-.003,"Cup ripple stays inside the measured mouth: "+owner)
 				_stream_check(props,props.jug_node().to_global(Props.JUG_MOUTH),props._cup_mouth(owner))
 		_check(cup_flow_samples[owner]>=10,"Sustained original cup pour: "+owner)
 		_check(props._water[owner].visible and is_equal_approx(props._water[owner].position.y,.118),"Cup fills to calibrated surface: "+owner)
@@ -158,7 +193,7 @@ func _run() -> void:
 	props.cancel_water_presentation()
 	_check(_no_fx(props),"Reentry cancellation clears FX")
 	world.free()
-	print("I01_NATIVE_FX_RESULT "+JSON.stringify({"checks":checks,"failures":failures.size(),"well_flow_samples":well_flow_samples,"cup_flow_samples":cup_flow_samples,"max_stream_error_m":max_stream_error_m,"scope":"original props; isolated presentation fixture; no character"}))
+	print("I01_NATIVE_FX_RESULT "+JSON.stringify({"checks":checks,"failures":failures.size(),"well_flow_samples":well_flow_samples,"cup_flow_samples":cup_flow_samples,"max_stream_error_m":max_stream_error_m,"vessel_clearances_m":vessel_clearances,"max_well_ripple_m":max_well_ripple_m,"max_cup_ripple_m":max_cup_ripple_m,"scope":"original props; isolated presentation fixture; no character"}))
 	if failures.is_empty():
 		print("I01_NATIVE_FX_PASS")
 	quit(0 if failures.is_empty() else 1)
