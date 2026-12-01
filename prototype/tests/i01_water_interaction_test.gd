@@ -143,11 +143,14 @@ func _run() -> void:
 							first = segment
 						last = segment
 				if first != null and last != null:
-					var expected_start: Vector3 = props._water_motion.parts[0].node.global_transform.origin
-					# The actual stream terminates at the jug's original mouth.
+					var entry: Dictionary = props._water_motion.parts[0]
+					var bucket_node: Node3D = entry.node
+					var bucket_offset: Transform3D = entry.offset
+					var bucket_pose := bucket_node.global_transform * bucket_offset.affine_inverse()
+					var expected_start: Vector3 = bucket_pose * Water.BUCKET_LIP
 					var expected_end: Vector3 = props.jug_node().to_global(Props.JUG_MOUTH)
+					max_stream_anchor_error = maxf(max_stream_anchor_error, first.to_global(Vector3(0,-.5,0)).distance_to(expected_start))
 					max_stream_anchor_error = maxf(max_stream_anchor_error, last.to_global(Vector3(0,.5,0)).distance_to(expected_end))
-					_check(first.global_position.is_finite() and expected_start.is_finite(), "Live stream and original bucket remain finite")
 				else:
 					_check(false, "An active well splash requires visible stream geometry")
 				if not pour_paused_once:
@@ -186,7 +189,7 @@ func _run() -> void:
 	_check(paused_once, "The full bucket-fill phase actually ran")
 	_check(pour_paused_once, "The real pour emitted particles and was paused at least once")
 	_check(max_active_stream_samples >= 10, "The actual pour sustains continuous flow for at least ten 60 Hz samples")
-	_check(max_stream_anchor_error < .001, "Live water meets the original jug mouth within 1 mm: "+str(max_stream_anchor_error))
+	_check(max_stream_anchor_error < .001, "Live water meets the original bucket lip and jug mouth within 1 mm: "+str(max_stream_anchor_error))
 	_check(max_root_step <= .026, "Approach uses bounded physical displacement, never a body teleport: "+str(max_root_step))
 	_check(min_ring_distance > .82, "The character capsule stays outside the calibrated stone ring: "+str(min_ring_distance))
 	_check(max_sole_overlay < .00002, "The water overlay does not move either supporting sole: "+str(max_sole_overlay))
