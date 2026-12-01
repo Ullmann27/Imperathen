@@ -44,6 +44,7 @@ godot-472-head-and-import-parser:
     - godot-bin/Godot_v4.7.2-stable_linux.x86_64 --version
     - GODOT_SILENCE_ROOT_WARNING=1 timeout 90 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script res://tests/head_gaze_math_test.gd > qa_logs/head-gaze.log 2>&1
     - grep -q HEAD_GAZE_MATH_PASS qa_logs/head-gaze.log
+    - cat qa_logs/head-gaze.log
     - |
       set +e
       GODOT_SILENCE_ROOT_WARNING=1 timeout 45 godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path qa --script res://tests/runway_3d_import_acceptance.gd > qa_logs/asset-script-parse.log 2>&1
@@ -51,6 +52,7 @@ godot-472-head-and-import-parser:
       set -e
       test "$code" -eq 2
       grep -q 'RUNWAY3D_GODOT_IMPORT_BLOCKED: isolated test environment required' qa_logs/asset-script-parse.log
+      cat qa_logs/asset-script-parse.log
     - |
       if grep -Eq 'SCRIPT ERROR:|Parse Error:|^ERROR:' qa_logs/*.log; then
         cat qa_logs/*.log
@@ -61,4 +63,4 @@ godot-472-head-and-import-parser:
     access: developer
     when: always
     expire_in: 14 days
-    paths: [qa_logs/]
+    paths: [product/qa_logs/]
