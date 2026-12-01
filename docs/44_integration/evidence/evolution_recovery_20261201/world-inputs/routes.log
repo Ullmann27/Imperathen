@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+IMPERATHEN_VEGETATION_RENDER_PATH animated_world_space trees=2326 card_chunks=786
+ROUTE_FIRE_SITES 31 ValdoraRouteFires
+WORKPLACE_DETAIL_GRID valdora_taberna_01 cells=10545 size=(111, 95) passed=true
+WORKPLACE_DETAIL_GRID valdora_fabrica_01 cells=9603 size=(99, 97) passed=true
+WORKPLACE_DETAIL_GRID_TOTAL samples=20148 seconds=1.335976
+VALDORA_ROUTE_GRID samples=46689 blocked=5513

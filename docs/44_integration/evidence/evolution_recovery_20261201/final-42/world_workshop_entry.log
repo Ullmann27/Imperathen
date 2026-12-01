@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+IMPERATHEN_VEGETATION_RENDER_PATH animated_world_space trees=2326 card_chunks=786
+IMPERATHEN_READY: Godot prototype, intro -> menu -> persistent frontier loop
+ROUTE_FIRE_SITES 31 ValdoraRouteFires
+IMPERATHEN_MENU_READY {"new_game":[252.5,495.0]}
+IMPERATHEN_MENU_READY {"new_game":[252.5,495.0]}
+IMPERATHEN_MENU_READY {"new_game":[252.5,495.0]}
+WORLD_WORKSHOP_ENTRY_RESULT checks=18 failures=0
+WORLD_WORKSHOP_ENTRY_PASS

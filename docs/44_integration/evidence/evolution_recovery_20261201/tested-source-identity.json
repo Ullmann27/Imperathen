@@ -1,0 +1,12 @@
+{
+  "local_runtime_commit": "6818a4eb19aa1f2c7027e1d0d7bfaa988ea4b195",
+  "published_runtime_commit": "129d5edd90376f2dd670c49d681b38328a4c733f",
+  "identical_source_tree": "5e9ed908917d7871144bbddb0e5de5e97c84c4cf",
+  "same_ordered_parents": [
+    "92cf09078d54e28a2310851b0d3dbf7a48272c1d",
+    "6caff0efb36acf741a4f2dcc336eb98e4b466f51"
+  ],
+  "publication": "GitHub authenticated connector; local git push had no username credential",
+  "note": "The remote tree was compared byte-for-byte via its Git object hash. Connector-created commit metadata yields a different commit ID. Native final-42 tests use the recorded local commit and actual generated-input source fingerprint, not a claim that the later documentation/controller commit was exported.",
+  "apk_created": false
+}

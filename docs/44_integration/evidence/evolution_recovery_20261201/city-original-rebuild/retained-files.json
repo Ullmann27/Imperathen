@@ -1,0 +1,122 @@
+[
+  {
+    "file": "SHA256SUMS.json",
+    "bytes": 1316,
+    "sha256": "aabad25b720d3330947669d1c8773fe2e24a1bc69f7efc178e50933bcd1ccdf4",
+    "original_file": "SHA256SUMS.json",
+    "original_bytes": 1316,
+    "original_sha256": "aabad25b720d3330947669d1c8773fe2e24a1bc69f7efc178e50933bcd1ccdf4"
+  },
+  {
+    "file": "before-observations.json",
+    "bytes": 909,
+    "sha256": "6a2200d3e9dda497e13b4887c4e60a1d5c5727f632945dcedf54bf2f90eb81ee",
+    "original_file": "before-observations.json",
+    "original_bytes": 909,
+    "original_sha256": "6a2200d3e9dda497e13b4887c4e60a1d5c5727f632945dcedf54bf2f90eb81ee"
+  },
+  {
+    "file": "blender-process.json",
+    "bytes": 357,
+    "sha256": "c58bd2baf7d76366b88e074c8756e70941e272c9988319a82b6a928f62991a01",
+    "original_file": "blender-process.json",
+    "original_bytes": 357,
+    "original_sha256": "c58bd2baf7d76366b88e074c8756e70941e272c9988319a82b6a928f62991a01"
+  },
+  {
+    "file": "blender-version.log",
+    "bytes": 14,
+    "sha256": "e8c2acc53fbac585a6becc0dbed623c375ac68a570efb4dba6d1ddcc59593ecc",
+    "original_file": "blender-version.log",
+    "original_bytes": 14,
+    "original_sha256": "e8c2acc53fbac585a6becc0dbed623c375ac68a570efb4dba6d1ddcc59593ecc"
+  },
+  {
+    "file": "blender.log",
+    "bytes": 19922,
+    "sha256": "6bc25366cd1c15a66c060bd9729671c4cc9e2068ed3524ee65ef2ea5bdc06240",
+    "original_file": "blender.log",
+    "original_bytes": 19922,
+    "original_sha256": "6bc25366cd1c15a66c060bd9729671c4cc9e2068ed3524ee65ef2ea5bdc06240"
+  },
+  {
+    "file": "collision-match-process.json",
+    "bytes": 437,
+    "sha256": "1a2b97ad1700264f7a352a9d63ba0cf7317fbdfcb062db4c44b388946e220f10",
+    "original_file": "collision-match-process.json",
+    "original_bytes": 437,
+    "original_sha256": "1a2b97ad1700264f7a352a9d63ba0cf7317fbdfcb062db4c44b388946e220f10"
+  },
+  {
+    "file": "collision-match.json",
+    "bytes": 4188,
+    "sha256": "a819b780e361f21e470130e883ce84791dd7f2cc4a99ca9feb462bc8075311a0",
+    "original_file": "collision-match.json",
+    "original_bytes": 4188,
+    "original_sha256": "a819b780e361f21e470130e883ce84791dd7f2cc4a99ca9feb462bc8075311a0"
+  },
+  {
+    "file": "collision-match.log",
+    "bytes": 4214,
+    "sha256": "da2bb3cf917deb4b7aadfd541ed1646dea721d92b2fc8040015e2614eec7078a",
+    "original_file": "collision-match.log",
+    "original_bytes": 4214,
+    "original_sha256": "da2bb3cf917deb4b7aadfd541ed1646dea721d92b2fc8040015e2614eec7078a"
+  },
+  {
+    "file": "commands.json",
+    "bytes": 742,
+    "sha256": "02e4da238d2e54294f790a0988e663efec00ccf12971f2d474f2ec3b6f064955",
+    "original_file": "commands.json",
+    "original_bytes": 742,
+    "original_sha256": "02e4da238d2e54294f790a0988e663efec00ccf12971f2d474f2ec3b6f064955"
+  },
+  {
+    "file": "final-build-receipt.json",
+    "bytes": 1928,
+    "sha256": "9b3902ad8aea3aec1bb22dc1ff41cf5d15d099f4b6b76c873867ba562779197f",
+    "original_file": "final-build-receipt.json",
+    "original_bytes": 1928,
+    "original_sha256": "9b3902ad8aea3aec1bb22dc1ff41cf5d15d099f4b6b76c873867ba562779197f"
+  },
+  {
+    "file": "inputs-before.json",
+    "bytes": 1376,
+    "sha256": "37843ae6a3cbcbe8ef12571605cfe9e2579680584ed3a3a53c36f0ee7ca58755",
+    "original_file": "inputs-before.json",
+    "original_bytes": 1376,
+    "original_sha256": "37843ae6a3cbcbe8ef12571605cfe9e2579680584ed3a3a53c36f0ee7ca58755"
+  },
+  {
+    "file": "layout-test-process.json",
+    "bytes": 225,
+    "sha256": "7f6e3b1734a649e0d86596de8905773549472d444401dbfe8cbb475ed71da841",
+    "original_file": "layout-test-process.json",
+    "original_bytes": 225,
+    "original_sha256": "7f6e3b1734a649e0d86596de8905773549472d444401dbfe8cbb475ed71da841"
+  },
+  {
+    "file": "layout-test.log",
+    "bytes": 1733,
+    "sha256": "9cc56923d16254f9f7d73e6c5ad8954d2575bc5641bc8ac06b201eb9e020fb59",
+    "original_file": "layout-test.log",
+    "original_bytes": 1733,
+    "original_sha256": "9cc56923d16254f9f7d73e6c5ad8954d2575bc5641bc8ac06b201eb9e020fb59"
+  },
+  {
+    "file": "qa-city-routes-before.log",
+    "bytes": 21326,
+    "sha256": "e119823dfae1c260954f8b2c29326e0f2deb4e2bd7d0bebb88f2c443a5fdca4e",
+    "original_file": "qa-city-routes-before.log",
+    "original_bytes": 21326,
+    "original_sha256": "e119823dfae1c260954f8b2c29326e0f2deb4e2bd7d0bebb88f2c443a5fdca4e"
+  },
+  {
+    "file": "staged-files.json",
+    "bytes": 900,
+    "sha256": "275f6ccf143e7454f19017e54d3b178aef71b6a87a30f93d2cb981aceba7a598",
+    "original_file": "staged-files.json",
+    "original_bytes": 900,
+    "original_sha256": "275f6ccf143e7454f19017e54d3b178aef71b6a87a30f93d2cb981aceba7a598"
+  }
+]

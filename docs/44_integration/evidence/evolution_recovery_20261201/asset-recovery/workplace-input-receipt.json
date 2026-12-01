@@ -1,0 +1,63 @@
+{
+  "source_artifact": 15318821940,
+  "archive_sha256": "0423192f39308ad5747ffd0e48839df0b1c0683fcafa2c7343bfa281096692e9",
+  "transport": "authenticated_github_connector_download",
+  "files": [
+    {
+      "path": "prototype/assets/architecture/workplaces/valdora_taberna_01.glb",
+      "bytes": 27904796,
+      "sha256": "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/valdora_fabrica_01.glb",
+      "bytes": 26173932,
+      "sha256": "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_cold_chisel.glb",
+      "bytes": 597600,
+      "sha256": "6aecc2a49c8d2cf250ed4f9383ae2a97dff40bb40b5382b034bd10cfdc37507d"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_cross_peen_hammer.glb",
+      "bytes": 3604628,
+      "sha256": "988a9ae3db7719b6fa4405f0d9cfbbbabf25949e4a026e5a02874626781c83e8"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_double_bellows.glb",
+      "bytes": 4957848,
+      "sha256": "8504bcfe37d919e3370d5857de9d2de8a90c85a0e819eb84459db8b0da12aac5"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_hearth_poker.glb",
+      "bytes": 3604608,
+      "sha256": "595712cf6e77aca474c69cf2255ed0ce24e42b83da44a0dcd518a9cafb1a71b4"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_iron_file.glb",
+      "bytes": 3682556,
+      "sha256": "5ffca361ac445364cc6b49454ae90f9cbb4a376cde0f5bf1e2cb08df9fc286ea"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_long_tongs.glb",
+      "bytes": 624240,
+      "sha256": "6e026485be1478a66b30c29f2f1e8599e1124ca2959defbeab316f7c88299d45"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_round_punch.glb",
+      "bytes": 597600,
+      "sha256": "d651539ac03dbef14479202edeedf34499b95b9c0252fb0e75be5ec616e90de0"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_wooden_mallet.glb",
+      "bytes": 3013188,
+      "sha256": "007604d07496f13669fbc60a0632f9cb6c7df6ed8592b3dec2e621e45d61fa08"
+    },
+    {
+      "path": "prototype/assets/architecture/workplaces/fabrica_r4/fabrica01_work_knife.glb",
+      "bytes": 3596064,
+      "sha256": "6878391d5ad998194fdaace5718ca1409ce4a73c279c5af0af9d3314144cd099"
+    }
+  ],
+  "release_approved": false
+}

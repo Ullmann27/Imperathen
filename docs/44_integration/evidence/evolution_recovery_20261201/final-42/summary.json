@@ -1,0 +1,423 @@
+{
+  "source_commit": "0bdfc1fd04dcec40a96cd0e0f12b425a44c64ac8",
+  "motion_source_fingerprint": "bb47f1a611801faba88b454b099df78d84cd530bff2fdda0aa4bf7cbc63c5770",
+  "passed": true,
+  "scope": "selected check groups",
+  "source_unchanged_during_checks": true,
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "motion_quality_measurement": "not_run_selected_subset",
+  "renderer": "headless/dummy; no graphical FPS or screenshot claim",
+  "groups": 42,
+  "passed_groups": 42,
+  "failed_groups": [],
+  "seconds": 367.04,
+  "original_logs_retained": true,
+  "checks": [
+    {
+      "check": "import",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 8.137,
+      "expected_marker": null,
+      "log": "import.log",
+      "warnings": []
+    },
+    {
+      "check": "domain",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 1.555,
+      "expected_marker": "DOMAIN_TEST_PASS",
+      "log": "domain.log",
+      "warnings": []
+    },
+    {
+      "check": "combat_actions",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.647,
+      "expected_marker": "COMBAT_ACTIONS_PASS",
+      "log": "combat_actions.log",
+      "warnings": []
+    },
+    {
+      "check": "city_training",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 1.398,
+      "expected_marker": "CITY_TRAINING_PASS",
+      "log": "city_training.log",
+      "warnings": []
+    },
+    {
+      "check": "combat_model",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 3.13,
+      "expected_marker": "COMBAT_MODEL_PASS",
+      "log": "combat_model.log",
+      "warnings": []
+    },
+    {
+      "check": "melee_tracks",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 2.662,
+      "expected_marker": "MELEE_TRACKS_PASS",
+      "log": "melee_tracks.log",
+      "warnings": []
+    },
+    {
+      "check": "horse_rig",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.292,
+      "expected_marker": "HORSE_RIG_PASS",
+      "log": "horse_rig.log",
+      "warnings": []
+    },
+    {
+      "check": "quarter_street_walk",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 14.404,
+      "expected_marker": "QUARTER_STREET_WALK_PASS",
+      "log": "quarter_street_walk.log",
+      "warnings": []
+    },
+    {
+      "check": "village_childhood",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 17.17,
+      "expected_marker": "VILLAGE_CHILDHOOD_PASS",
+      "log": "village_childhood.log",
+      "warnings": []
+    },
+    {
+      "check": "locomotion_regression",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 19.143,
+      "expected_marker": "LOCOMOTION_PASS",
+      "log": "locomotion_regression.log",
+      "warnings": []
+    },
+    {
+      "check": "evolution_locomotion",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 2.296,
+      "expected_marker": "EVOLUTION_LOCOMOTION_RESULT",
+      "log": "evolution_locomotion.log",
+      "warnings": []
+    },
+    {
+      "check": "youth_authored_support",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 13.567,
+      "expected_marker": "YOUTH_AUTHORED_SUPPORT_RESULT",
+      "log": "youth_authored_support.log",
+      "warnings": []
+    },
+    {
+      "check": "youth_combat_profile",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 3.042,
+      "expected_marker": "YOUTH_COMBAT_PROFILE_RESULT",
+      "log": "youth_combat_profile.log",
+      "warnings": []
+    },
+    {
+      "check": "youth_combat_entry",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 5.829,
+      "expected_marker": "YOUTH_COMBAT_ENTRY_RESULT",
+      "log": "youth_combat_entry.log",
+      "warnings": []
+    },
+    {
+      "check": "youth_melee_presenter",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 2.862,
+      "expected_marker": "YOUTH_MELEE_PRESENTER_RESULT",
+      "log": "youth_melee_presenter.log",
+      "warnings": []
+    },
+    {
+      "check": "unmet_companion_ground",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 8.183,
+      "expected_marker": "UNMET_COMPANION_RESULT",
+      "log": "unmet_companion_ground.log",
+      "warnings": []
+    },
+    {
+      "check": "fabrica_r4_runtime",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 2.673,
+      "expected_marker": "FABRICA_R4_RUNTIME PASS",
+      "log": "fabrica_r4_runtime.log",
+      "warnings": []
+    },
+    {
+      "check": "authored_workplace_bellows",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 2.488,
+      "expected_marker": "AUTHORED_WORKPLACE_BELLOWS PASS",
+      "log": "authored_workplace_bellows.log",
+      "warnings": []
+    },
+    {
+      "check": "live_npc_voice",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 9.846,
+      "expected_marker": "LIVE_NPC_VOICE_PASS",
+      "log": "live_npc_voice.log",
+      "warnings": []
+    },
+    {
+      "check": "mission_result_voice",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 9.509,
+      "expected_marker": "MISSION_RESULT_VOICE_PASS",
+      "log": "mission_result_voice.log",
+      "warnings": []
+    },
+    {
+      "check": "dialogue_lipsync",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 3.128,
+      "expected_marker": "DIALOGUE_LIPSYNC_PASS",
+      "log": "dialogue_lipsync.log",
+      "warnings": []
+    },
+    {
+      "check": "i00_stage",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 1.265,
+      "expected_marker": "I00_STAGE_PASS",
+      "log": "i00_stage.log",
+      "warnings": []
+    },
+    {
+      "check": "i00_weather",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 1.173,
+      "expected_marker": "I00_WEATHER_RESULT",
+      "log": "i00_weather.log",
+      "warnings": []
+    },
+    {
+      "check": "campaign_bible",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.233,
+      "expected_marker": "CAMPAIGN_BIBLE_TEST",
+      "log": "campaign_bible.log",
+      "warnings": []
+    },
+    {
+      "check": "i01_flow",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 24.225,
+      "expected_marker": "I01_FLOW_PASS",
+      "log": "i01_flow.log",
+      "warnings": []
+    },
+    {
+      "check": "i01_water_interaction",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 4.064,
+      "expected_marker": "I01_WATER_INTERACTION_PASS",
+      "log": "i01_water_interaction.log",
+      "warnings": []
+    },
+    {
+      "check": "i01_well_asset_contract",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.799,
+      "expected_marker": "I01_WELL_ASSET_PASS",
+      "log": "i01_well_asset_contract.log",
+      "warnings": []
+    },
+    {
+      "check": "i01_playthrough",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 68.47,
+      "expected_marker": "I01_PLAYTHROUGH_PASS",
+      "log": "i01_playthrough.log",
+      "warnings": []
+    },
+    {
+      "check": "opening_director",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 1.271,
+      "expected_marker": "checks []",
+      "log": "opening_director.log",
+      "warnings": []
+    },
+    {
+      "check": "opening_well_camera",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.898,
+      "expected_marker": "OPENING_WELL_CAMERA_PASS",
+      "log": "opening_well_camera.log",
+      "warnings": []
+    },
+    {
+      "check": "world_workshop_entry",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 11.92,
+      "expected_marker": "WORLD_WORKSHOP_ENTRY_PASS",
+      "log": "world_workshop_entry.log",
+      "warnings": []
+    },
+    {
+      "check": "camera_collision",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 1.733,
+      "expected_marker": "CAMERA_COLLISION_PASS",
+      "log": "camera_collision.log",
+      "warnings": []
+    },
+    {
+      "check": "camera_shoulder_framing",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.241,
+      "expected_marker": "CAMERA_SHOULDER_FRAMING_PASS",
+      "log": "camera_shoulder_framing.log",
+      "warnings": []
+    },
+    {
+      "check": "companion_dialog_camera",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 4.243,
+      "expected_marker": "COMPANION_DIALOG_CAMERA_PASS",
+      "log": "companion_dialog_camera.log",
+      "warnings": []
+    },
+    {
+      "check": "action_world",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 47.514,
+      "expected_marker": "ACTION_WORLD_PASS",
+      "log": "action_world.log",
+      "warnings": []
+    },
+    {
+      "check": "party_city",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 14.434,
+      "expected_marker": "PARTY_CITY_PASS",
+      "log": "party_city.log",
+      "warnings": [
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended.",
+        "WARNING: AnimationNodeBlendSpace2D::add_blend_point: No name provided, using safe index as reference. In the future, empty names will be deprecated, so explicitly passing a name is recommended."
+      ]
+    },
+    {
+      "check": "vegetation_safe",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 11.351,
+      "expected_marker": "VEGETATION_SAFE_PASS",
+      "log": "vegetation_safe.log",
+      "warnings": []
+    },
+    {
+      "check": "main_scene",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 9.383,
+      "expected_marker": "IMPERATHEN_READY",
+      "log": "main_scene.log",
+      "warnings": []
+    },
+    {
+      "check": "youth_mocap",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 3.338,
+      "expected_marker": "YOUTH_MOCAP_RUNTIME_PASS",
+      "log": "youth_mocap.log",
+      "warnings": []
+    },
+    {
+      "check": "marcus_character",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 9.296,
+      "expected_marker": "MARCUS_CHARACTER_PASS",
+      "log": "marcus_character.log",
+      "warnings": []
+    },
+    {
+      "check": "qa_city_routes",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 15.799,
+      "expected_marker": "ROMAN_CITY_ROUTES_PASS",
+      "log": "qa_city_routes.log",
+      "warnings": []
+    },
+    {
+      "check": "qa_real_walk",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 3.426,
+      "expected_marker": "ROMAN_CITY_REAL_WALK_PASS",
+      "log": "qa_real_walk.log",
+      "warnings": []
+    }
+  ],
+  "visual_quality_approved": false,
+  "android_device_test": false,
+  "apk_created": false
+}

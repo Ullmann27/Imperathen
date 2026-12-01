@@ -1,0 +1,172 @@
+{
+ "schema_version": 1,
+ "band_m": [
+  0.25,
+  1.5
+ ],
+ "sample_spacing_m": 0.1,
+ "cell_m": 0.15,
+ "allowed_unmatched_share": 0.02,
+ "allowed_unmatched_samples": 8,
+ "objects": 648,
+ "colliders": 647,
+ "colliders_without_visual_object": [],
+ "categories": {
+  "amphitheatre": {
+   "objects": 13,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 89989,
+   "walk_through_samples": 0,
+   "collider_samples": 12012,
+   "invisible_collider_samples": 0
+  },
+  "aqueduct": {
+   "objects": 4,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 29997,
+   "walk_through_samples": 0,
+   "collider_samples": 3907,
+   "invisible_collider_samples": 0
+  },
+  "baths": {
+   "objects": 1,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 37811,
+   "walk_through_samples": 0,
+   "collider_samples": 9699,
+   "invisible_collider_samples": 0
+  },
+  "city_wall": {
+   "objects": 104,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 370576,
+   "walk_through_samples": 0,
+   "collider_samples": 41248,
+   "invisible_collider_samples": 0
+  },
+  "civic": {
+   "objects": 1,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 23891,
+   "walk_through_samples": 0,
+   "collider_samples": 6126,
+   "invisible_collider_samples": 0
+  },
+  "craft_shop": {
+   "objects": 3,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 19280,
+   "walk_through_samples": 128,
+   "collider_samples": 2527,
+   "invisible_collider_samples": 0
+  },
+  "detail": {
+   "objects": 1,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 0,
+   "walk_through_samples": 0,
+   "collider_samples": 0,
+   "invisible_collider_samples": 0
+  },
+  "fountain": {
+   "objects": 2,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 2464,
+   "walk_through_samples": 0,
+   "collider_samples": 624,
+   "invisible_collider_samples": 0
+  },
+  "gate": {
+   "objects": 4,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 24588,
+   "walk_through_samples": 0,
+   "collider_samples": 2964,
+   "invisible_collider_samples": 0
+  },
+  "ground": {
+   "objects": 1,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 0,
+   "walk_through_samples": 0,
+   "collider_samples": 0,
+   "invisible_collider_samples": 0
+  },
+  "market_stall": {
+   "objects": 63,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 50145,
+   "walk_through_samples": 33,
+   "collider_samples": 8751,
+   "invisible_collider_samples": 0
+  },
+  "portico": {
+   "objects": 2,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 21810,
+   "walk_through_samples": 0,
+   "collider_samples": 6572,
+   "invisible_collider_samples": 0
+  },
+  "public_space": {
+   "objects": 1,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 0,
+   "walk_through_samples": 0,
+   "collider_samples": 0,
+   "invisible_collider_samples": 0
+  },
+  "residential": {
+   "objects": 240,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 3470177,
+   "walk_through_samples": 11280,
+   "collider_samples": 435182,
+   "invisible_collider_samples": 0
+  },
+  "road": {
+   "objects": 2,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 1502724,
+   "walk_through_samples": 0,
+   "collider_samples": 300834,
+   "invisible_collider_samples": 0
+  },
+  "street_detail": {
+   "objects": 120,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 36880,
+   "walk_through_samples": 160,
+   "collider_samples": 9400,
+   "invisible_collider_samples": 0
+  },
+  "vegetation": {
+   "objects": 86,
+   "objects_walk_through": 0,
+   "objects_invisible_collider": 0,
+   "visible_samples": 17761,
+   "walk_through_samples": 0,
+   "collider_samples": 5311,
+   "invisible_collider_samples": 0
+  }
+ },
+ "failure_count": 0,
+ "failures": [],
+ "passed": true
+}

@@ -1,0 +1,11 @@
+{
+	"android_device_test": false,
+	"checks": 63,
+	"failures": [],
+	"measurements": {
+		"rain_shadow_opacity": 0.238000005483627,
+		"rain_sun_energy": 0.587999999523163,
+		"sampled_stage_seconds": 2.75
+	},
+	"visual_quality_approved": false
+}

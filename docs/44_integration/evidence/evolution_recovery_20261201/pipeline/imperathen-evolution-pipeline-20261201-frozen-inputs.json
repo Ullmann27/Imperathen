@@ -1,0 +1,19 @@
+{
+  ".github/workflows/fold7-playable-snapshot.yml": "f2d783cf7b8401e0d9e585ee9cdbc3259fda0aca4d91a5d9ac58c07fb8e83d07",
+  "tools/check_prototype.py": "0c244daa8548df2ca679a80e2076bced68de872f05b5b8dbd7afb0435659468b",
+  "tools/android_test_snapshot_evidence.py": "d9d7164b4e35120a61448e49ca109767c5cc6099ad99d2a11c88dcc5ef731ce1",
+  "tools/ci/cloud_workflow.py": "7f189fb03827bff138bf9f76e8a1be453c4aa19d803a0cfac5b272da47cf950f",
+  "tests/cloud_workflow_test.py": "02c658fbbc2343c444fd7b2a6712e48e0575f087f2c43d62e11d1c9c3571c2da",
+  "tests/android_test_snapshot_test.py": "9c9d6c4d361b8926413c96360b7e9cb49275e010f3155cbbd1206530d73aed9f",
+  "prototype/scripts/cinematic/opening_director.gd": "ba456d43a8967a2eba27d6d7a491a1e9e9ccde2c69118187bc59043d6847174d",
+  "prototype/scripts/cinematic/i00_stage.gd": "2b30ee3e0a83cfe07cda2a6fadaddc3c6b4a2a81d67110baf654a13f95fbf960",
+  "prototype/tests/i00_stage_test.gd": "c91eadede4019b1ed2a8a7afbf21cc583aeb361159c382de435eddb54b115312",
+  "prototype/tests/i00_weather_test.gd": "ed8829c810f7df62b1641a1a64e364da86485240c3d9c6d07ca939fd59a0b90a",
+  "tools/cinematic/capture_evolution_snapshot.py": "806b276c875259e1faa21e8f2e38d37279d6e3f8cde007f135775368da85dd1a",
+  "tests/evolution_capture_test.py": "38115bf9cdc8477069894e0cb1e50f5a2ddd36b86a2ff2d84b971748ced65737",
+  "prototype/tests/opening_graphics_review.gd": "1b99316631f4d1f969e741d151943eb19d629ee72165935310999c5eee18eea8",
+  "prototype/tests/motion_quality_review.gd": "2090e249d3db13ded51f7b89f21d58856094e654087516829d7bc83827b5147c",
+  "tools/build_android_prototype.py": "b8822078b0b300f85495f408150d5b34172e23a0d311504dfdc70be498beb703",
+  "tools/ci/record_test_candidate_status.py": "242d69afaf59a695e898f7e9369d6af6707132a157d0e575701b849a89400f11",
+  "tests/cloud_candidate_status_test.py": "51aa5a9c67ac9612b5fb792501882b5182510765afba1984c9da3fcf97681bd2"
+}

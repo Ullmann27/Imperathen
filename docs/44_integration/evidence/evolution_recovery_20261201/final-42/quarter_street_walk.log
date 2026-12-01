@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+IMPERATHEN_FORUM_SOURCE {"duplicate_external_loaded":false,"mortar_surfaces_tuned":1,"source":"original_roman_city_glb"}
+IMPERATHEN_CITY_DETAIL {"created_groups":3,"local_collision_bodies":3,"lod":2,"missing_nodes":[],"ok":true,"paving_instances":15,"profile":"low","reason":"Local architecture details installed; existing city authority preserved.","removed_groups":0,"status":"installed","surface_height":0.115,"visibility_distance":45.0}
+IMPERATHEN_CITY_MARKET {"missing_stalls":[],"ok":true,"read_only":true,"removed":0,"shops":6,"signs":0,"status":"disabled_for_low","trading_enabled":false,"world_model_created":false}
+IMPERATHEN_FACADE_DETAIL {"added_colliders":0,"brick_instances":0,"fountain_water_surfaces":2,"houses":0,"materials":3,"ok":true,"plaster_instances":0,"profile":"low","replaced_original_meshes":0,"status":"disabled_for_low","street_instances":0,"wood_instances":0}
+IMPERATHEN_VIVA_PROPS {"colliders_added":0,"helmets":0,"loaded_lod":-1,"missing":[],"ok":true,"originals_modified":0,"portals":0,"profile":"low","status":"disabled_low"}
+IMPERATHEN_CITY_PEOPLE {"actors":0,"campaign_changed":false,"merchants":0,"ok":true,"status":"disabled_for_low","transaction_authority":false,"visitors":0}
+IMPERATHEN_CITY_READY {"campaign_started":false,"catalog_families":77,"city":true,"combat_mode":"authoritative_unarmed_training","meshy_youth":true,"mocap_active":true,"original_youth_active":true,"selected_player_model":"res://assets/characters/hero_meshy_italia_2.glb"}
+ROUTE_FIRE_SITES 120 CityRouteFires
+QUARTER_STREET_WALK_PASS {"haendler_erreicht":true,"schritte_ohne_bodenkontakt":0,"weg_m":127.45,"ziele":[{"weg_m":21.19,"wegpunkte":6,"ziel":"smith"},{"weg_m":10.4,"wegpunkte":4,"ziel":"taberna"},{"weg_m":13.46,"wegpunkte":5,"ziel":"domus"},{"weg_m":30.66,"wegpunkte":7,"ziel":"west"},{"weg_m":12.0,"wegpunkte":3,"ziel":"crossing"},{"weg_m":12.0,"wegpunkte":3,"ziel":"east"},{"weg_m":27.75,"wegpunkte":7,"ziel":"stable"}]}

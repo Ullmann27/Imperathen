@@ -1,5 +1,74 @@
 # IMPERATHEN – aktueller Session-Handoff
 
+## Aktueller Integrationsstand – 1. Dezember 2026
+
+**Die gemeinsame native Snapshotprüfung besteht mit 42/42 Pflichtgruppen,
+Exit 0 und unveränderten Quell-/Ressourcenbytes. Eine neue APK ist noch nicht
+erzeugt.** Die nachstehenden früheren Abschnitte bleiben historische Belege.
+
+Die gemeinsame Quelle aus `92cf09078d54e28a2310851b0d3dbf7a48272c1d` und
+`6caff0efb36acf741a4f2dcc336eb98e4b466f51` ist mit beiden Merge-Eltern
+erhalten. Arbeitszweig: `fix/evolution-completion-20261201`.
+[Entwurfs-PR #235](https://github.com/Ullmann27/Imperathen/pull/235) richtet sich
+gegen den bisherigen Entwicklungszweig von PR #234.
+
+Der zuletzt nativ geprüfte Code-/Test-/Controllercheckpoint heißt lokal
+`0bdfc1fd04dcec40a96cd0e0f12b425a44c64ac8`, auf GitHub
+`e0d983af42fd11feb3e231ce5e9f274b1fb688d7`. Beide haben den identischen Tree
+`79790f8e2260f7fb9b82138ffa36b63c7ba85d31`. Die abweichenden Metadaten des
+Veröffentlichungswegs werden nicht als identische Commit-ID ausgegeben.
+Die abschließenden Belegänderungen betreffen ausschließlich Dokumentation.
+Der geprüfte tatsächliche Runtimefingerprint lautet
+`bb47f1a611801faba88b454b099df78d84cd530bff2fdda0aa4bf7cbc63c5770`.
+
+### Abgeschlossene nächste Punkte
+
+- Wasser wird erst nach der wirklichen Brunnenhandlung gebucht. Der vorherige
+  Erfolg bei Animationszeit null ist mit roter Negativkontrolle reproduziert;
+  Abbruch, Pause, doppelte Meldung und Save/Continue sind abgesichert.
+- Originale zivile/gerüstete Jugendprofile und ihre Kontaktkurven sind verbunden.
+  Der bestehende Bewegungsowner bremst vor der begrenzten Posevorbereitung;
+  Domainzeit, Ausdauer und Kontakte beginnen erst nach tatsächlicher Zulassung.
+  Weltwechsel, Teleport und Reiten verwerfen wartende Angriffe.
+- Adaptive Marcus-Dialogkamera: unveränderter Test 140/0. Echter I-01-Weg bis
+  Marcus: 55/0, 101,0 Meter und genau ein Brunnenereignis. I-01-Funktionstest: 277/0.
+- Kampfprofil 424/0, Eintritt 720/0, Presenter 984/0; 45 Technik-/Rigkombinationen
+  und 18 Abwehrprofile bestanden. Der verstärkte tatsächliche UI-/Kampffluss
+  besteht mit 538/0 einschließlich 14 Lernkontakten, zwölf Techniken, Wänden und Save.
+- Prologzeit/Wetter auf 54 vorhandenen Originalrigs: Bühne 439/0, Wetter 63/0,
+  Director 455/0. Die echte Render-/Sichtprüfung bleibt offen.
+- Originalressourcen, Workplacebakes und Vegetationsatlanten sind wiederhergestellt
+  und regulär importiert. Die zunächst veralteten Stadtinputs wurden mit dem
+  kanonischen Generator erneuert: 648 Objekte / 647 Collider ohne Matchfehler;
+  nativer unveränderter Routentest 309/0, Werkstattlauf 2477/0.
+- 42 Pflichtgruppen, an die Quellen gebundene Capturestufe sowie vollständige manifestgebundene
+  MP4-/JPEG-Übernahme sind implementiert. 79 relevante Pipeline-/Capture-Pythontests,
+  41 Controller-Transferprüfungen, zehn City-Layouttests und 14 Architekturregressionen
+  bestehen. Grafische Ausführung wird aus diesen Tests nicht abgeleitet.
+
+Der erste 42er-Lauf mit 40/42 und beide ursprünglichen Befunde bleiben vollständig
+erhalten. Die abschließende komplette Wiederholung nach den Korrekturen bestand
+42/42 in 367,04 Sekunden Prüfgruppenzeit. Bericht und Originalbelege:
+[EVOLUTION_NEXT_STEPS_20261201.md](EVOLUTION_NEXT_STEPS_20261201.md).
+
+### Konkrete verbleibende Grenze und nächste Ausführung
+
+Die tatsächliche lesende Export-Belegprüfung lehnt den Stand wegen des noch
+fehlenden `capture-manifest.json` ab. Neue Renderaufnahmen, vollständige
+Motion-Qualitätsfreigabe, APK-/PCK-/ARM64-/Signatur-/Downloadbelege und Fold7-Abnahme
+sind noch nicht vorhanden. Der GitLab-Zugang meldete HTTP 403 mit
+`Your account has been blocked`; der lokale Xvfb-Versuch scheiterte vor dem
+Enginestart, die gepinnte lokale Android-Toolchain ist unvollständig.
+
+Nach wieder verfügbarem autorisiertem Buildzugang die konkrete Controller-
+Produkt-Bytegleichheit regulär herstellen und den aktuellen gemeinsamen Stand
+einmal durch den vorgesehenen kanonischen Snapshotweg führen. Dieser muss
+seine eigenen tatsächlich materialisierten Inputs, Gates und grafischen
+Aufnahmen vor dem Export prüfen. Anschließend die echte QA-APK unabhängig
+vollständig zurücklesen und prüfen. Der [28-Punkte-Abgleich](EVOLUTION_REQUIREMENTS_COVERAGE_SUPPORT_20261130.md)
+führt die darüber hinaus offenen Masteranforderungen weiter; kein Nullstand
+oder vollständiger Abschlussrelease wird behauptet.
+
 ## AETERNA EVOLUTION – laufender Integrationsstand, 30.11.2026
 
 **Dieser Abschnitt ist ein gesicherter Arbeitsstand, keine Abnahme und kein Nullstand.**

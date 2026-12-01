@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+IMPERATHEN_VEGETATION_RENDER_PATH android_static trees=2326 card_chunks=786
+IMPERATHEN_READY: Godot prototype, intro -> menu -> persistent frontier loop
+IMPERATHEN_OPENING_STARTED i00_aquileia
+IMPERATHEN_SESSION_STARTED: saved frontier world
+ROUTE_FIRE_SITES 31 ValdoraRouteFires
+IMPERATHEN_OPENING_STARTED childhood_home
+IMPERATHEN_OPENING_CHAINED i00_aquileia -> childhood_home
+IMPERATHEN_OPENING_STARTED childhood_home
+IMPERATHEN_FILM_CHOICE i01_yard
+IMPERATHEN_OPENING_COMPLETE
+VEGETATION_SAFE_RESULT checks=3985 failures=0 profiles=[0, 1336, 4997, 15657]
+VEGETATION_SAFE_PASS

@@ -1,0 +1,22 @@
+{
+  "check": "authored_workplaces",
+  "exit_code": 0,
+  "seconds": 41.16,
+  "errors": [],
+  "pass_marker": "AUTHORED_WORKPLACES_PASS",
+  "marker_found": true,
+  "source_unchanged": true,
+  "inputs_before": {
+    "prototype/assets/world/roman_city_test.glb": "8c8e4c3d8e5cb6b1a3f0d005d23fa00141b4019367fd58c4052d820840681594",
+    "prototype/assets/world/roman_city_collision.glb": "9490a24e9886f7f3724fc22e070571e7fdf600e1317798725d3caaaae7bf2ad4",
+    "prototype/assets/world/roman_city_manifest.json": "5c60545ce33f100afc6dceaea2f44156d4fbaa4ccc257ded20a87309cce2719b",
+    "prototype/tests/authored_workplaces_test.gd": "931cb7fd3cbfc6b2c1b19fa45e960eae5f4196664a4369efd305acfba3824f2f"
+  },
+  "inputs_after": {
+    "prototype/assets/world/roman_city_test.glb": "8c8e4c3d8e5cb6b1a3f0d005d23fa00141b4019367fd58c4052d820840681594",
+    "prototype/assets/world/roman_city_collision.glb": "9490a24e9886f7f3724fc22e070571e7fdf600e1317798725d3caaaae7bf2ad4",
+    "prototype/assets/world/roman_city_manifest.json": "5c60545ce33f100afc6dceaea2f44156d4fbaa4ccc257ded20a87309cce2719b",
+    "prototype/tests/authored_workplaces_test.gd": "931cb7fd3cbfc6b2c1b19fa45e960eae5f4196664a4369efd305acfba3824f2f"
+  },
+  "log_sha256": "9de7a8877873278eff1296c8c942628eec1199b8756b880f365dd3986eedc7b4"
+}

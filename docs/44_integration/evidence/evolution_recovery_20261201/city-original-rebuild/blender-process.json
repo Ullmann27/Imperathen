@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/usr/bin/blender",
+    "-b",
+    "-t",
+    "2",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "tools/world/build_roman_test_city.py",
+    "--",
+    "--output",
+    "/home/agent/imperathen-city-original-20261201",
+    "--surface-style",
+    "viva",
+    "--texture-size",
+    "1024"
+  ],
+  "exit_code": 0,
+  "seconds": 12.073
+}

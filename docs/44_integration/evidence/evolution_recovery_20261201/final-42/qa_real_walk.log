@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+IMPERATHEN_FORUM_SOURCE {"duplicate_external_loaded":false,"mortar_surfaces_tuned":1,"source":"original_roman_city_glb"}
+IMPERATHEN_CITY_DETAIL {"created_groups":3,"local_collision_bodies":3,"lod":1,"missing_nodes":[],"ok":true,"paving_instances":15,"profile":"balanced","reason":"Local architecture details installed; existing city authority preserved.","removed_groups":0,"status":"installed","surface_height":0.115,"visibility_distance":75.0}
+IMPERATHEN_CITY_MARKET {"missing_stalls":[],"ok":true,"read_only":true,"removed":0,"shops":6,"signs":6,"status":"installed","trading_enabled":false,"world_model_created":false}
+IMPERATHEN_FACADE_DETAIL {"added_colliders":0,"brick_instances":126,"fountain_water_surfaces":2,"houses":14,"materials":3,"ok":true,"plaster_instances":42,"profile":"balanced","replaced_original_meshes":0,"status":"installed","street_instances":60,"wood_instances":42}
+IMPERATHEN_VIVA_PROPS {"colliders_added":0,"helmets":1,"loaded_lod":1,"missing":[],"ok":true,"originals_modified":0,"portals":3,"profile":"balanced","status":"installed"}
+IMPERATHEN_CITY_PEOPLE {"actors":4,"campaign_changed":false,"merchants":2,"ok":true,"status":"ready","transaction_authority":false,"visitors":2}
+IMPERATHEN_CITY_READY {"campaign_started":false,"catalog_families":77,"city":true,"combat_mode":"authoritative_unarmed_training","meshy_youth":true,"mocap_active":true,"original_youth_active":true,"selected_player_model":"res://assets/characters/hero_meshy_italia_1.glb"}
+ROUTE_FIRE_SITES 120 CityRouteFires
+ROMAN_CITY_REAL_WALK_RESULT {"actual_city_import":true,"android_device":false,"checks":30,"failures":[],"fps_measured":false,"passed":true,"test_positions_explicit":true}
+ROMAN_CITY_REAL_WALK_PASS

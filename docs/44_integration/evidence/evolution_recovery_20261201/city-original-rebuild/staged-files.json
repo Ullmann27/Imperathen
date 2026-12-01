@@ -1,0 +1,22 @@
+{
+  "at_utc": "2026-12-01T04:34:57.007567+00:00",
+  "files": {
+    "prototype/assets/world/roman_city_test.glb": {
+      "generated": "/home/agent/imperathen-city-original-20261201/imperathen_roman_test_city.glb",
+      "sha256": "8c8e4c3d8e5cb6b1a3f0d005d23fa00141b4019367fd58c4052d820840681594",
+      "bytes": 51036052
+    },
+    "prototype/assets/world/roman_city_collision.glb": {
+      "generated": "/home/agent/imperathen-city-original-20261201/roman_city_collision.glb",
+      "sha256": "9490a24e9886f7f3724fc22e070571e7fdf600e1317798725d3caaaae7bf2ad4",
+      "bytes": 5437512
+    },
+    "prototype/assets/world/roman_city_manifest.json": {
+      "generated": "/home/agent/imperathen-city-original-20261201/city_manifest.json",
+      "sha256": "5c60545ce33f100afc6dceaea2f44156d4fbaa4ccc257ded20a87309cce2719b",
+      "bytes": 226488
+    }
+  },
+  "git_add": false,
+  "godot_import": false
+}
