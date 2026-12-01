@@ -31,7 +31,7 @@ class TransferTests(unittest.TestCase):
         self.source.write_bytes(self.data)
         self.parts = self.root / "parts"
         self.output = self.root / "assembled"
-        self.patch = patch.object(TRANSFER, "read_pin", return_value=pin(self.data))
+        self.patch = patch.object(TRANSFER, "read_pin", side_effect=lambda component: pin(self.data))
         self.patch.start()
         self.addCleanup(self.patch.stop)
 
