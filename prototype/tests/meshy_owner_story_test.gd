@@ -20,6 +20,16 @@ func check(ok: bool, why: String) -> void:
 		failures += 1
 		push_error(why)
 
+func _check_rejected_override(figure: Person, other_asset: String) -> void:
+	figure.sample_pose("march", 0.41)
+	var original_body: Node3D = figure.body
+	var original_path: String = figure.active_model_path
+	check(not figure.configure_meshy(other_asset), "Reject a different resident’s private body")
+	check(is_instance_valid(original_body) and figure.body == original_body and figure.active_model_path == original_path
+		and figure._uses_owner_civilian() and figure.clip == "march" and is_equal_approx(figure.phase, 0.41),
+		"Rejected override keeps the exact loaded story body and displayed stride phase")
+
+
 func _run() -> void:
 	var model := Model.new()
 	model.new_game("italia",true,true,false,true)
@@ -45,6 +55,7 @@ func _run() -> void:
 	else:
 		figure.set_process(false)
 		check(figure._uses_owner_civilian(),"Sextus uses the owner model on the actual story actor")
+		_check_rejected_override(figure, "unit_legacy_tunic_villager")
 		for level in 4:
 			figure._reload(level)
 			check(figure.active_model_path == Registry.PATH % ["unit_legacy_blacksmith",level],"Sextus retains exact identity in LOD " + str(level))
@@ -92,6 +103,7 @@ func _run() -> void:
 	if is_instance_valid(farmer) and Registry.has_complete_set("unit_legacy_tunic_villager"):
 		farmer.set_process(false)
 		check(farmer._uses_owner_civilian() and farmer.active_model_path.contains("unit_legacy_tunic_villager"),"Original villager assigned to Vibius, not Sextus")
+		_check_rejected_override(farmer, "unit_legacy_blacksmith")
 		for level in 4:
 			farmer._reload(level)
 			check(farmer.active_model_path==Registry.PATH%["unit_legacy_tunic_villager",level],"Vibius actual LOD "+str(level))
