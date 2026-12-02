@@ -107,9 +107,22 @@ func _run() -> void:
 				break
 		visits[action] = {"screen":str(game.screen),"return_button":is_instance_valid(notice),
 			"session":bool(game.session_started),"city":is_instance_valid(game.city_exploration)}
-		var available: bool = City.has_admitted_public_cast() if action == "imperial_city_exploration" else game._village_cast_ready()
-		if not available and (game.screen != "cast_notice" or not is_instance_valid(notice) or game.session_started or is_instance_valid(game.city_exploration)):
-			guard_failures.append("Incomplete cast entry failed to show a visible blocking notice: "+action)
+		match action:
+			"continue":
+				if game.screen != "saved_life" or game.session_started or game.world.is_visible_in_tree() or not is_instance_valid(notice):
+					guard_failures.append("Incomplete cast must preserve the real saved chronicle and hide the uncast world")
+			"imperial_city_exploration":
+				var tour = game.city_exploration
+				if City.can_tour_architecture():
+					if game.screen != "city_exploration" or not is_instance_valid(tour) or not tour.architecture_only or tour.market.available or tour.ambient_people != null or not tour.catalog.is_empty():
+						guard_failures.append("Independent architecture tour must exclude adult models and shop actions")
+					if is_instance_valid(tour):
+						game._leave_city_exploration()
+				elif game.screen != "cast_notice":
+					guard_failures.append("Tour requires its own original city resources")
+			"new_game":
+				if not game._start_cast_problem().is_empty() and (game.screen != "cast_notice" or not is_instance_valid(notice) or game.session_started):
+					guard_failures.append("Uncast opening requires a visible notice")
 		if is_instance_valid(notice):
 			notice.pressed.emit()
 			await _frames(2)

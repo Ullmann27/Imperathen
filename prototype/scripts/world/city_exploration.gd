@@ -54,6 +54,7 @@ const RUN_ACCELERATION := 6.0
 const BRAKING_DECELERATION := 8.0
 var profile := "balanced"
 var persist := true
+var architecture_only := false
 var enable_riding_trial := false
 var campaign
 var campaign_path := ""
@@ -137,6 +138,10 @@ static func has_admitted_public_cast() -> bool:
 	return false
 
 
+static func can_tour_architecture() -> bool:
+	return ResourceLoader.exists(CITY_PATH, "PackedScene") and ResourceLoader.exists(CITY_COLLISION, "PackedScene") and YouthOutfit.installed(YouthOutfit.ARMOURED)
+
+
 func _ready() -> void:
 	name = "CityExploration"
 	_build_ground()
@@ -158,15 +163,16 @@ func _ready() -> void:
 	training.avatar_age = figure.age
 	training.avatar_childhood = campaign != null and campaign.data.get("village", {}).has("childhood")
 	add_child(training)
-	if campaign == null:
-		_build_ambient_people()
-	crowd.profile = profile
-	if is_instance_valid(ambient_people):
-		for record: Dictionary in ambient_people.citizens:
-			crowd.exclude_market_shop(str(record.get("shop", "")))
-	add_child(crowd)
-	if campaign == null:
-		_read_catalog()
+	if not architecture_only:
+		if campaign == null:
+			_build_ambient_people()
+		crowd.profile = profile
+		if is_instance_valid(ambient_people):
+			for record: Dictionary in ambient_people.citizens:
+				crowd.exclude_market_shop(str(record.get("shop", "")))
+		add_child(crowd)
+		if campaign == null:
+			_read_catalog()
 	_build_ui()
 	_restore(State.read(save_path) if persist and campaign == null else State.defaults())
 	if start_at_colosseum:
@@ -202,7 +208,7 @@ func _ready() -> void:
 					_update_bakery()
 				else:
 					display.free()
-	else:
+	elif not architecture_only:
 		market.setup(city, player, persist, stable)
 	if enable_living_city_qa and not persist and market.available:
 		var session := CityLifeSession.new()
@@ -286,10 +292,11 @@ func _load_city() -> void:
 		monument.profile = profile
 		monument.world_jdn = world_jdn
 		add_child(monument)
-		arena_rehearsal = ArenaRehearsal.new()
-		arena_rehearsal.name = "ArenaRehearsal"
-		arena_rehearsal.position.x = -0.4 * float(monument.layout.dimensions_m.arena_major)
-		monument.add_child(arena_rehearsal)
+		if not architecture_only:
+			arena_rehearsal = ArenaRehearsal.new()
+			arena_rehearsal.name = "ArenaRehearsal"
+			arena_rehearsal.position.x = -0.4 * float(monument.layout.dimensions_m.arena_major)
+			monument.add_child(arena_rehearsal)
 	var temple_level := 2 if profile=="low" else (1 if profile=="balanced" else 0)
 	var temple := _scene(TEMPLE_PATH % temple_level)
 	if temple!=null:
@@ -635,7 +642,8 @@ func _build_ui() -> void:
 	_toolbar.add_theme_constant_override("separation",8)
 	if campaign == null:
 		_toolbar.add_child(_button("Stadt",func(): teleport(State.SPAWN)))
-		_toolbar.add_child(_button("Modelle",func(): teleport(CATALOG_ORIGIN+Vector3(0,0.92,12))))
+		if not architecture_only:
+			_toolbar.add_child(_button("Modelle",func(): teleport(CATALOG_ORIGIN+Vector3(0,0.92,12))))
 		_toolbar.add_child(_button("Übung",func(): teleport(Vector3(0,0.92,-5.8))))
 		_day_button = _button("Zeit: 12 Uhr", _advance_free_light)
 
@@ -651,12 +659,14 @@ func _build_ui() -> void:
 	_bag_button = _button("Beutel",func(): _open_market(true))
 	_trade_button.disabled = true
 	_bag_button.disabled = true
+	_bag_button.visible = not architecture_only
 	_trade_bar.add_child(_trade_button)
 	_trade_bar.add_child(_bag_button)
 	add_child(street_chart)
-	_trade_bar.add_child(_button("Stadtplan",func():
-		if market.available:
-			street_chart.open_chart(player,market.sites,living_city.life.streets if living_city != null else null)))
+	if not architecture_only:
+		_trade_bar.add_child(_button("Stadtplan",func():
+			if market.available:
+				street_chart.open_chart(player,market.sites,living_city.life.streets if living_city != null else null)))
 	_safe.add_child(_trade_bar)
 	_pad = TouchPad.new()
 	_pad.axis_changed.connect(func(axis: Vector2): _touch_move=axis)
@@ -779,7 +789,7 @@ func _physics_process(delta: float) -> void:
 		_cancel_pending_training_attack()
 		return
 	_crowd_elapsed += delta
-	if campaign == null and _crowd_elapsed >= 0.2:
+	if not architecture_only and campaign == null and _crowd_elapsed >= 0.2:
 		_crowd_elapsed = 0.0
 		crowd.tick(player.position)
 	_action_left = maxf(0,_action_left-delta)
@@ -973,7 +983,7 @@ func _process(delta: float) -> void:
 	_catalog_elapsed += delta
 	if _catalog_elapsed>=0.15:
 		_catalog_elapsed = 0
-		if campaign == null:
+		if not architecture_only and campaign == null:
 			_stream_catalog()
 		_refresh_market_buttons()
 		_update_street_caption()
@@ -1097,6 +1107,11 @@ func _update_street_caption() -> void:
 func _refresh_market_buttons() -> void:
 	if not is_instance_valid(_trade_button):
 		return
+	if architecture_only:
+		_trade_button.visible = _tablet_is_near()
+		_trade_button.disabled = not _trade_button.visible
+		_trade_button.text = "Tafel lesen"
+		return
 	var riding_action := riding_trial.controller.interaction_label() if riding_trial != null else ""
 	_bag_button.disabled = not market.available or _horse_mounted()
 	if not riding_action.is_empty():
@@ -1146,6 +1161,8 @@ func _interact() -> void:
 		_open_market(false)
 
 func _open_market(inventory: bool) -> void:
+	if architecture_only:
+		return
 	party_visit.pause()
 	if paused or _action_left > 0 or market.is_open() or _horse_mounted():
 		return
@@ -1379,7 +1396,9 @@ func _request_story() -> void:
 
 func _update_status() -> void:
 	var description := "Stadt · Modellpark · Gehen · Rennen · unbewaffnetes Übungstraining"
-	if campaign != null:
+	if architecture_only:
+		description = "Architekturrundgang · Stadtviertel · Kolosseum · Übungspfahl"
+	elif campaign != null:
 		description = "Marktviertel · Gehe an einen Stand, um zu handeln."
 	if not _street_caption.is_empty():
 		description = _street_caption
@@ -1400,6 +1419,8 @@ func _update_status() -> void:
 	_status.text = description
 
 func _exit_tree() -> void:
+	if architecture_only and is_instance_valid(crowd) and crowd.get_parent() == null:
+		crowd.free()
 	var renderer := get_node_or_null("/root/RuntimeDisplay")
 	if is_instance_valid(renderer):
 		renderer.set_sustained_scene(false)
