@@ -185,11 +185,31 @@ func _run() -> void:
 		var data := observer.contract()
 		data.merge(_identity(figure), true)
 		data["model_sha256"] = FileAccess.get_sha256(figure.active_model_path)
+		if figure._motion.civilian:
+			var rig: Skeleton3D = figure._motion.skeleton
+			var leg := 0.0
+			for side: String in ["L", "R"]:
+				for segment: String in ["Shin_", "Foot_"]:
+					leg += 0.5 * rig.get_bone_rest(rig.find_bone(segment + side)).origin.length()
+			# Stride per actual leg length at the same model-local speed removes
+			# differences caused purely by character height or walking route.
+			data["stride_per_leg_at_1_m_s"] = figure._motion.gait_stride("march", 1.0) / leg
 		evidence.measured[id] = data
 		if data.sampled_sole_vertices != [24, 24] or data.model_sha256.length() != 64:
 			errors.append("Incomplete sole sampling or missing model source for " + id)
 		if OWNERS.has(id) and (figure.meshy_asset_id != OWNERS[id] or figure.active_model_path.get_file() != str(OWNERS[id]) + "_0.glb"):
 			errors.append("Expected original fitted " + str(OWNERS[id]) + " for " + id)
+	var adult_strides: Array[float] = []
+	for id: String in ["marcellus", "flavia", "julia", "silvanus"]:
+		var receipt: Dictionary = evidence.measured.get(id, {})
+		if receipt.has("stride_per_leg_at_1_m_s"):
+			adult_strides.append(float(receipt.stride_per_leg_at_1_m_s))
+	if adult_strides.size() == 4:
+		var ratio := float(adult_strides.max()) / float(adult_strides.min())
+		if ratio < 1.001 or ratio > 1.07:
+			findings.append("Adult stride variation at matched speed outside its calibrated range")
+	else:
+		errors.append("Could not compare the four original adult civilian strides")
 	# Keep authored jobs and placements. For the four route owners only, ask
 	# their existing behavior controller to explore and rest in this test game.
 	await _phase("authored", 36)
