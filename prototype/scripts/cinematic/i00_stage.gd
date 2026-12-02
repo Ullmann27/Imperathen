@@ -1,8 +1,8 @@
 extends Node3D
 ## Original cinematic staging for I-00 "Drei Legionen im Regen".
 ##
-## This is deliberately presentation-only. Caesar has no visual actor.
-## The Labienus figure is used only in Labienus's own camera setup.
+## This is deliberately presentation-only. Caesar and Labienus remain offscreen.
+## No generic commander belongs to either historical identity.
 ## The legion blocks have no collision, AI, inventory, morale or combat authority.
 
 const Person = preload("res://scripts/visuals/village_person.gd")
@@ -24,11 +24,11 @@ const ANCHORS := {
 	"i00_caesar": Vector3(-2.4, 0.0, 2.2),
 	"i00_listening_ranks": Vector3(0.0, 0.0, -8.0),
 	"i00_labienus": Vector3(2.4, 0.0, 2.0),
+	"i00_standard_bearer_ranks": Vector3(-9.0, 0.0, -8.0),
 	"i00_road": Vector3(0.0, 0.0, -24.0),
 }
 
 var _built := false
-var _speakers: Dictionary = {}
 var _iron: StandardMaterial3D
 var _shield: StandardMaterial3D
 var _wood: StandardMaterial3D
@@ -55,7 +55,6 @@ func ensure_built() -> void:
 	_wood = Art.material(Color("554638"), 0.94)
 	_build_ground()
 	_build_legions()
-	_build_commanders()
 	_build_rain()
 
 
@@ -69,17 +68,6 @@ func anchor(key: String) -> Vector3:
 	if not is_inside_tree():
 		return position + local_anchor
 	return to_global(local_anchor)
-
-
-func speaker(id: String) -> Node3D:
-	ensure_built()
-	return _speakers.get(id) as Node3D
-
-
-func show_labienus_for_own_cut(visible_in_cut: bool) -> void:
-	var figure := speaker("labienus")
-	if is_instance_valid(figure):
-		(figure.get_parent() as Node3D).visible = visible_in_cut
 
 
 func _build_ground() -> void:
@@ -186,33 +174,6 @@ func sample_presentation(seconds: float) -> void:
 		var tempo := float(figure.get_meta("i00_tempo"))
 		var phase := fposmod(_legion_clock*.5*tempo+float(figure.get_meta("i00_phase")),1.0)
 		figure.call("sample_pose","idle",phase)
-	for id: String in _speakers:
-		var figure := _speakers[id] as Node3D
-		figure.call("sample_pose", "idle", fposmod(_legion_clock*.5 + (0.37 if id == "labienus" else 0.0), 1.0))
-
-
-func _build_commanders() -> void:
-	_speakers["labienus"] = _commander("Labienus", ANCHORS.i00_labienus, "officer", 1)
-	show_labienus_for_own_cut(false)
-
-
-func _commander(label: String, at: Vector3, appearance: String, variation: int) -> Node3D:
-	var root := Node3D.new()
-	root.name = label
-	root.position = at
-	root.set_meta("historical_visual_status", "placeholder_pending_reference_review")
-	add_child(root)
-	var figure := Person.new()
-	figure.name = "Figure"
-	figure.position.y = 0.90
-	figure.detail = 0
-	figure.set_cinematic_detail(true)
-	root.add_child(figure)
-	figure.configure_resident("italia", 42, appearance, variation, null)
-	figure.set_process(false)
-	figure.set_physics_process(false)
-	figure.sample_pose("idle", float(variation)*0.37)
-	return figure
 
 
 func _build_rain() -> void:

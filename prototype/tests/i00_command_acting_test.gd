@@ -29,7 +29,7 @@ func _run() -> void:
 	game.opening_manual = true
 	var director: Node = game.opening_director
 	var stage: Node3D = director.get("_i00_stage")
-	var labienus: Node3D = stage.speaker("labienus")
+	_no_historical_cast(stage)
 	_line(game, "i00_caesar", "Caesar")
 	for fraction: float in [0.0, 0.32, 0.68, 0.79]:
 		var expected := "legions_rain" if fraction >= 0.70 else "caesar_orders"
@@ -37,6 +37,10 @@ func _run() -> void:
 		_expect(director.shot_id == expected, "Caesar's actual order cut " + str(fraction))
 		_offscreen(director, stage)
 		_line(game, "i00_caesar", "Caesar")
+	var caesar_near: Vector3
+	director.sample("caesar_orders", 0.35, game.opening_elapsed)
+	caesar_near = director.camera.global_position
+	director.sample("legions_rain", 0.30, game.opening_elapsed)
 	var camera_before: Transform3D = director.camera.global_transform
 	var stage_time: float = stage.get("_legion_clock")
 	var line_time: float = game.opening_elapsed
@@ -49,9 +53,12 @@ func _run() -> void:
 	_expect(is_instance_valid(audio) and not audio.stream_paused, "Resume resumes original recording")
 	game._opening_next()
 	_line(game, "i00_labienus", "Labienus")
-	_seek_forward(game, 0.28)
-	_expect(labienus != null and labienus.is_visible_in_tree() and labienus.clip == "talk" and director._speaker == labienus, "Labienus keeps his own filmed delivery")
-	_expect(director.camera.is_position_in_frustum(labienus.gaze_anchor()), "Clearly framed Labienus in his own shot")
+	for fraction: float in [0.0, 0.28, 0.71]:
+		_seek_forward(game, fraction)
+		_expect(director.shot_id == "labienus_orders", "Labienus's actual reply cut " + str(fraction))
+		_offscreen(director, stage)
+		_line(game, "i00_labienus", "Labienus")
+		_expect(director.camera.global_position.distance_to(caesar_near) > 5.0, "Labienus has a distinct left-banner countershot")
 	_seek_forward(game, 0.81)
 	_expect(director.shot_id == "caesar_orders", "Labienus's response cuts away to the actual formation")
 	_offscreen(director, stage)
@@ -71,6 +78,15 @@ func _run() -> void:
 	_line(game, "i00_departure", "Caesar")
 	_offscreen(director, stage)
 	_expect(JSON.stringify(game.model.data) == state, "Sampling, pausing and restoring the prologue do not mutate saved campaign state")
+	# Clicking through immediately must obey the same no-cast invariant
+	# before a single process frame has had a chance to tidy up the cut.
+	game._begin_opening(prologue, 2)
+	director = game.opening_director
+	stage = director.get("_i00_stage")
+	for row: Array in [["i00_caesar", "Caesar"], ["i00_labienus", "Labienus"], ["i00_departure", "Caesar"]]:
+		_line(game, row[0], row[1])
+		_offscreen(director, stage)
+		game._opening_next()
 	game.ui._reduce_motion = true
 	game._begin_opening(prologue, 2)
 	game.opening_manual = true
@@ -79,6 +95,11 @@ func _run() -> void:
 	_seek_forward(game, 0.80)
 	_expect(director.shot_id == "caesar_orders" and director.reduced_motion, "Reduced motion safely keeps the single countershot")
 	_line(game, "i00_caesar", "Caesar")
+	_offscreen(director, stage)
+	game._opening_next()
+	_seek_forward(game, 0.80)
+	_expect(director.shot_id == "labienus_orders" and director.reduced_motion, "Reduced motion safely keeps Labienus's separate countershot")
+	_line(game, "i00_labienus", "Labienus")
 	_offscreen(director, stage)
 	game._opening_skip()
 	_expect(game.opening_sequence.beats[game.opening_index].id == "objective_handoff" and not game.opening_voice.is_active(), "Skip stops the original voice and retains the objective handoff")
@@ -108,16 +129,23 @@ func _line(game: Node, id: String, speaker: String) -> void:
 	_expect(str(beat.id) == id and str(beat.speaker) == speaker, "Existing beat and speaker: " + id)
 	_expect(voice.is_active() and str(voice.current.get("line_id", "")) == "I-00." + id, "Original recorded line: " + id)
 	_expect(game.opening_overlay._speaker.text.begins_with(speaker.to_upper()) and game.opening_overlay._text.text == str(beat.text), "Exact caption and speaker retained: " + id)
-	if speaker == "Caesar":
-		_expect(voice.face == null, "Offscreen Caesar audio is not bound to any other face")
+	_expect(voice.face == null and voice._player is AudioStreamPlayer and bool(voice.current.get("voiced", false)), "Original offscreen voice has a real audio stream and no borrowed face: " + id)
 
 
 func _offscreen(director: Node, stage: Node3D) -> void:
-	_expect(stage.speaker("caesar") == null and stage.find_child("Caesar", true, false) == null, "No Caesar body in the stage")
-	_expect(not stage.speaker("labienus").is_visible_in_tree() and director._speaker == null, "No officer body substitutes for offscreen Caesar")
-	var subject: Node3D = stage._foreground[4]
-	_expect(director.camera.is_position_in_frustum(subject.gaze_anchor()), "Camera shows the actual central legion in " + director.shot_id)
+	_no_historical_cast(stage)
+	_expect(director._speaker == null, "No body substitutes for either offscreen historical voice")
+	var subject: Node3D = stage._foreground[1 if director.shot_id == "labienus_orders" else 4]
+	_expect(director.camera.is_position_in_frustum(subject.gaze_anchor()), "Camera shows its actual legion subject in " + director.shot_id)
 	_expect(director.camera.global_transform.is_finite(), "Finite live camera pose")
+
+
+func _no_historical_cast(stage: Node3D) -> void:
+	var offender := false
+	for node: Node in stage.find_children("*", "Node3D", true, false):
+		if node.has_method("sample_pose") and str(node.get("active_model_path")).contains("frontier_officer_"):
+			offender = true
+	_expect(not offender and stage.find_child("Caesar", true, false) == null and stage.find_child("Labienus", true, false) == null, "No frontier officer or named historical body anywhere in I-00")
 
 
 func _expect(ok: bool, label: String) -> void:

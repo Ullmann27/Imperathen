@@ -450,27 +450,25 @@ func _cinematic() -> Dictionary:
 	stage.set_process(false)
 	_manual_people(stage)
 	# Keep two live actor measurements without casting an offscreen line.
-	var labienus: Node3D = stage.speaker("labienus")
-	var listener: Node3D = stage._foreground[4]
-	var speakers: Array[Node3D] = [labienus, listener]
+	var listeners: Array[Node3D] = [stage._foreground[4], stage._foreground[1]]
 	var sample := _observer()
 	for frame in 180:
 		stage._process(DT)
-		for figure: Node3D in speakers:
+		for figure: Node3D in listeners:
 			figure._process(DT)
-			_observe_person(sample,labienus.get_parent() if figure == labienus else figure,figure)
+			_observe_person(sample,figure,figure)
 	_add(family,subject,"cinematic_body_motion",sample)
 	_add(family,subject,"contact_and_weight",sample)
 	var dialogue := _observer()
 	for frame in 180:
-		for index in speakers.size():
-			var figure: Node3D = speakers[index]
+		for index in listeners.size():
+			var figure: Node3D = listeners[index]
 			if frame < 120 and index == 0:
 				figure.sample_pose("talk",fposmod(float(frame)*DT/1.7,1.0))
 			else:
 				if frame == 120: figure.reset_motion()
 				figure._process(DT)
-			_observe_person(dialogue,labienus.get_parent() if figure == labienus else figure,figure)
+			_observe_person(dialogue,figure,figure)
 	_add(family,subject,"dialogue_transition",dialogue)
 	# The I-00 stage now owns 54 independently rigged VillagePerson figures.
 	# Do not read the retired far-rank MultiMesh tracks from its Node3D parent.

@@ -397,26 +397,26 @@ func _apply_sample(normalized_time: float) -> void:
 			target_end = anchor+Vector3(0,1.2,-.25)
 			fov_start = 57.0
 			fov_end = 55.0
-		"caesar_orders", "labienus_orders":
-			if _is_labienus_own_cut(shot_id):
-				var anchor := _anchor("i00_labienus")
-				start = anchor + Vector3(-3.0, 1.9, 3.0)
-				end = anchor + Vector3(-2.35, 1.68, 2.45)
-				target_start = anchor + Vector3(0.0, 1.35, 0.0)
-				target_end = anchor + Vector3(0.0, 1.40, 0.0)
-				fov_start = 48.0
-				fov_end = 44.0
-			else:
-				# The legacy shot ID still resolves when loading an old checkpoint.
-				# The composition looks from the command side toward the actual
-				# centre rank and standards, never toward an empty actor mark.
-				var anchor := _anchor("i00_listening_ranks")
-				start = anchor + Vector3(3.9, 2.85, 10.1)
-				end = anchor + Vector3(3.1, 2.48, 8.7)
-				target_start = anchor + Vector3(-0.15, 1.67, -0.75)
-				target_end = anchor + Vector3(-0.3, 1.59, -0.55)
-				fov_start = 50.0
-				fov_end = 47.0
+		"caesar_orders":
+			# The legacy shot ID still resolves when loading an old checkpoint.
+			# Look across the real centre rank and standards, not an actor mark.
+			var anchor := _anchor("i00_listening_ranks")
+			start = anchor + Vector3(3.9, 2.85, 10.1)
+			end = anchor + Vector3(3.1, 2.48, 8.7)
+			target_start = anchor + Vector3(-0.15, 1.67, -0.75)
+			target_end = anchor + Vector3(-0.3, 1.59, -0.55)
+			fov_start = 50.0
+			fov_end = 47.0
+		"labienus_orders":
+			# Labienus's reply looks in from the other side, along the standard
+			# bearer's real left block. Neither voice has an onscreen stand-in.
+			var anchor := _anchor("i00_standard_bearer_ranks")
+			start = anchor + Vector3(-3.3, 2.43, 8.5)
+			end = anchor + Vector3(-2.2, 2.10, 7.3)
+			target_start = anchor + Vector3(0.1, 1.66, -0.68)
+			target_end = anchor + Vector3(0.05, 1.50, -0.48)
+			fov_start = 46.0
+			fov_end = 43.0
 		"legions_depart":
 			# The old road anchor let the lens travel beyond the formation
 			# and finish on an empty field. Keep the route behind the ranks.
@@ -625,7 +625,6 @@ func _apply_sample(normalized_time: float) -> void:
 	camera.fov = lerpf(fov_start, fov_end, eased)
 	_apply_grade(1.0 - eased if shot_id == "player" else 1.0)
 	if shot_id in I00_SHOTS and is_instance_valid(_i00_stage):
-		_i00_stage.call("show_labienus_for_own_cut", _is_labienus_own_cut(shot_id))
 		_i00_stage.call("sample_presentation", _i00_beat_origin + _acting_seconds)
 	if shot_id not in ["duo_hands", "well"]:
 		_sample_speaker_pose()
@@ -950,10 +949,6 @@ func _release_cinematic_cast() -> void:
 	_cinematic_cast.clear()
 
 
-func _is_labienus_own_cut(next_shot: String) -> bool:
-	return next_shot == "labienus_orders" and (not _beat_owned or _line_actor_id == "labienus")
-
-
 func _change_speaker(next_shot: String) -> void:
 	prepare_cinematic_cast(next_shot, mission_actor_id)
 	if _beat_owned and (next_shot in I01_SHOTS or next_shot in DUO_SHOTS or next_shot in ["mission_dialogue", "mission_reaction"]):
@@ -980,14 +975,9 @@ func _change_speaker(next_shot: String) -> void:
 		return
 	_release_family()
 	if next_shot in I00_SHOTS:
-		# Off-screen lines must not reuse a body cached by the prior cut.
-		var figure: Node3D
-		if _is_labienus_own_cut(next_shot):
-			figure = _ensure_i00_stage().call("speaker", "labienus") as Node3D
-		if _speaker != figure:
-			_release_speaker()
-			if figure and figure.has_method("sample_pose") and figure.has_method("reset_motion"):
-				_speaker = figure
+		# Both historical lines play offscreen. A prior cut's actor, if
+		# any, may not survive this boundary as an apparent speaker.
+		_release_speaker()
 		return
 	if next_shot == shot_id and _speaker_actor == mission_actor_id and (is_instance_valid(_speaker) or next_shot in ["mission_dialogue","mission_reaction"]) and (next_shot != "well" or _speaker == _well_figure()):
 		return

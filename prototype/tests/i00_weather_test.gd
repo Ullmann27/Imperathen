@@ -86,18 +86,18 @@ func _run() -> void:
 	_check(not environment.fog_enabled and is_equal_approx(environment.tonemap_exposure, 1.12), "Historical fog and exposure never leak into the shared environment")
 	var near := stage._formation[0] as Node3D
 	var far := stage._formation[17] as Node3D
-	var commander := stage.call("speaker", "labienus") as Node3D
-	_check(not near.is_processing() and not far.is_processing() and not commander.is_processing(), "Formation and commanders leave their bone clock to the stage")
+	var listener := stage._foreground[1] as Node3D
+	_check(not near.is_processing() and not far.is_processing() and not listener.is_processing(), "Formation and listeners leave their bone clock to the stage")
 	var near_before := _head(near)
 	var far_before := _head(far)
-	var commander_before := _head(commander)
+	var listener_before := _head(listener)
 	var banner := stage._standards[0] as Node3D
 	var wind_before := float(banner.textile.get_shader_parameter("wind_seconds"))
 	director.sample("legions_rain", 0.2, 1.0)
 	_check(is_equal_approx(stage._legion_clock, 1.0), "The actual stage consumes the explicit film second")
 	_check(not _head(near).is_equal_approx(near_before), "Explicit film time changes the original front-row bone pose")
 	_check(not _head(far).is_equal_approx(far_before), "Explicit film time also changes the original far-row rig")
-	_check(not _head(commander).is_equal_approx(commander_before), "Silent commanders follow the same sampled film clock")
+	_check(not _head(listener).is_equal_approx(listener_before), "Silent listeners follow the same sampled film clock")
 	_check(not is_equal_approx(float(banner.textile.get_shader_parameter("wind_seconds")), wind_before), "Explicit film time reaches the actual cloth shader")
 	var sampled_head := _head(near)
 	var sampled_wind := float(banner.textile.get_shader_parameter("wind_seconds"))
@@ -125,13 +125,13 @@ func _run() -> void:
 	director.begin_beat("labienus")
 	_check(director.play("labienus_orders", 5.0, false, 0.0), "A following spoken historical beat starts")
 	_check(is_equal_approx(stage._legion_clock, 2.0), "A new beat keeps the stage's cumulative presentation time")
-	var speaking_before := _head(commander)
+	var speaking_before := _head(listener)
 	director.sample("labienus_orders", 0.15, 0.75)
-	_check(is_equal_approx(stage._legion_clock, 2.75) and not _head(commander).is_equal_approx(speaking_before), "The new beat advances the actual speaking rig and cumulative stage time")
-	speaking_before = _head(commander)
+	_check(is_equal_approx(stage._legion_clock, 2.75) and not _head(listener).is_equal_approx(speaking_before), "The new beat advances the actual listening rig and cumulative stage time")
+	speaking_before = _head(listener)
 	director.set_paused(true)
 	director.sample("labienus_orders", 0.4, 2.0)
-	_check(_head(commander).is_equal_approx(speaking_before), "Paused historical dialogue also freezes the actual speaker's bones")
+	_check(_head(listener).is_equal_approx(speaking_before), "Paused historical dialogue also freezes the actual listener's bones")
 	director.set_paused(false)
 	measurements["sampled_stage_seconds"] = stage._legion_clock
 	measurements["rain_sun_energy"] = sun.light_energy

@@ -127,18 +127,18 @@ func _run() -> void:
 			elif shot == "aquileia_detail":
 				var banner: Node3D = stage._standards[0]
 				subject_in_frame = camera.is_position_in_frustum(banner.to_global(Vector3(0,Vexillum.TOP - Vexillum.HEIGHT * 0.5,Vexillum.FRONT)))
-			elif shot == "caesar_orders":
-				var subject: Node3D = stage._foreground[4]
-				var other: Node3D = stage.speaker("labienus")
-				_check(stage.speaker("caesar") == null and not other.is_visible_in_tree(), "No officer on the offscreen Caesar cut")
-				subject_in_frame = camera.is_position_in_frustum(subject.gaze_anchor())
 			else:
-				var commander: Node3D = stage.speaker("labienus")
-				subject_in_frame = is_instance_valid(commander) and commander.is_visible_in_tree() and camera.is_position_in_frustum(commander.gaze_anchor())
+				var subject: Node3D = stage._foreground[1 if shot == "labienus_orders" else 4]
+				var playing_officer := false
+				for node: Node in stage.find_children("*", "Node3D", true, false):
+					if node.has_method("sample_pose") and str(node.get("active_model_path")).contains("frontier_officer_"):
+						playing_officer = true
+				_check(not playing_officer, "No frontier officer in either offscreen historical countershot")
+				subject_in_frame = camera.is_position_in_frustum(subject.gaze_anchor())
 			if not subject_in_frame:
 				coverage_failures.append(shot + " fraction=" + str(fraction) + ": intended subject outside camera frustum")
 			var filename := ""
-			if not countershot_only or shot == "caesar_orders":
+			if not countershot_only or shot in ["caesar_orders", "labienus_orders"]:
 				filename = await _capture("%s-%02d" % [shot,roundi(fraction*100.0)])
 			var record := {"shot":shot,"fraction":fraction,"camera_clearance_m":clearance,"projected_rank_centres":ranks,"subject_in_frustum":subject_in_frame,"file":filename}
 			samples.append(record)

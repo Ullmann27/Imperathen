@@ -130,12 +130,17 @@ func _run() -> void:
 	_check(not is_equal_approx(float(front.textile.get_shader_parameter("wind_seconds")),wind_before), "Resume continues the wind clock")
 	var rain := stage.get_node_or_null("Rain") as GPUParticles3D
 	_check(rain != null and rain.amount >= 700 and rain.lifetime > 1.0, "The Aquileia cold open owns a real rain layer")
-	_check(stage.speaker("caesar") == null and stage.find_child("Caesar", true, false) == null, "The rejected Caesar body is not instantiated")
-	_check(stage._speakers.keys() == ["labienus"], "No replacement officer enters the stage under Caesar's identity")
-	var labienus := stage.speaker("labienus")
-	_check(is_instance_valid(labienus) and not labienus.is_visible_in_tree(), "Only Labienus has a figure, hidden until his own shot")
-	_check(is_instance_valid(labienus) and str(labienus.get_parent().get_meta("historical_visual_status", "")) == "placeholder_pending_reference_review", "Labienus retains his distinct presentation identity")
-	var anchors := ["i00_standard","i00_legions","i00_caesar","i00_labienus","i00_road","i00_listening_ranks"]
+	_check(stage.find_child("Caesar", true, false) == null and stage.find_child("Labienus", true, false) == null, "Both historical voices remain uncast")
+	var actual_figures := 0
+	var officer_figures := 0
+	for node: Node in stage.find_children("*", "Node3D", true, false):
+		if node.has_method("sample_pose"):
+			actual_figures += 1
+			if str(node.get("active_model_path")).contains("frontier_officer_"):
+				officer_figures += 1
+	_check(actual_figures == 54, "The only character bodies in I-00 are the real authored formation")
+	_check(officer_figures == 0, "The rejected frontier officer family is not instantiated, even hidden")
+	var anchors := ["i00_standard","i00_legions","i00_caesar","i00_labienus","i00_road","i00_listening_ranks","i00_standard_bearer_ranks"]
 	var positions: Array[Vector3] = []
 	for key: String in anchors:
 		var at: Vector3 = stage.anchor(key)
