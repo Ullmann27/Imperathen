@@ -58,8 +58,55 @@ func _run() -> void:
 				check(is_equal_approx(lower.position.y - Props.PRODUCE_HALF_HEIGHT, Props.CRATE_FLOOR_Y), "Lower fruit contacts crate floor")
 				check(is_equal_approx(lower.position.y + Props.PRODUCE_HALF_HEIGHT, Props.crate_produce_center_y(1) - Props.PRODUCE_HALF_HEIGHT), "Upper fruit supported")
 	check(market.find_children("*", "CollisionObject3D", true, false).is_empty(), "Market collision contract unchanged")
+	_check_lifetime(dressing, not fallback_only)
 	dressing.free()
 	print("MARKET_R01_RESULT checks=%d failures=%d mode=%s" % [checks, failed, "fallback" if fallback_only else "original"])
 	if failed == 0:
 		print("MARKET_R01_PASS")
 	quit(1 if failed else 0)
+
+
+func _check_lifetime(dressing: Node3D, sources_staged: bool) -> void:
+	var entry: Dictionary = dressing._market_variants[0]
+	var fallback: MeshInstance3D = entry.fallback
+	var dead_detail := Node3D.new()
+	fallback.get_parent().add_child(dead_detail)
+	entry.detail = dead_detail
+	dead_detail.free()
+	dressing.set_quality("high")
+	check(is_instance_valid(entry.detail) == sources_staged, "Externally freed detail is normalized before variant selection")
+
+	var queued_detail := Node3D.new()
+	fallback.get_parent().add_child(queued_detail)
+	var current_detail: Variant = entry.detail
+	if is_instance_valid(current_detail):
+		current_detail.free()
+	entry.detail = queued_detail
+	var queued_id: int = queued_detail.get_instance_id()
+	queued_detail.queue_free()
+	dressing.set_quality("high")
+	check(not is_instance_id_valid(queued_id), "Queued detail is removed before selecting a replacement")
+	check(is_instance_valid(entry.detail) == sources_staged, "Queued detail cannot block variant selection")
+
+	var orphan := Node3D.new()
+	fallback.get_parent().add_child(orphan)
+	current_detail = entry.detail
+	if is_instance_valid(current_detail):
+		current_detail.free()
+	entry.detail = orphan
+	var orphan_id: int = orphan.get_instance_id()
+	fallback.free()
+	dressing.set_quality("high")
+	check(dressing._market_variants.size() == 5, "Externally freed fallback is pruned before typed policy call")
+	check(not is_instance_id_valid(orphan_id), "Detail is freed alongside an externally removed fallback")
+
+	var queued_fallback: MeshInstance3D = dressing._market_variants[0].fallback
+	queued_fallback.queue_free()
+	dressing.set_quality("low")
+	check(dressing._market_variants.size() == 4, "Queued fallback is not reused")
+	var market: Node3D = dressing.get_node("MarketDeliveries")
+	var released: Node3D = dressing.release_site("MarketDeliveries")
+	check(released == market and released.get_child_count() == 0, "HouseInteriors receives the unchanged empty site anchor")
+	check(dressing._market_variants.is_empty() and dressing._crate_produce.is_empty(), "Site release retires every legacy market binding")
+	dressing.set_quality("balanced")
+	check(released.get_child_count() == 0 and not is_instance_valid(dressing._crate_fill), "Quality refresh cannot repopulate the site after handoff")

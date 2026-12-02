@@ -51,6 +51,7 @@ func build(houses: Node3D) -> void:
 
 func set_quality(profile: String) -> void:
 	_market_profile = profile if profile in ["low", "balanced", "high", "very_high"] else "balanced"
+	_prune_market_variants()
 	var crate_detailed := false
 	for entry: Dictionary in _market_variants:
 		entry.detail = MarketVisuals.sync_variant(entry.asset_id, entry.fallback, entry.detail, _market_profile)
@@ -58,10 +59,33 @@ func set_quality(profile: String) -> void:
 			crate_detailed = is_instance_valid(entry.detail)
 	_sync_crate_fill(crate_detailed)
 	var distance := float({"low":24,"balanced":38,"high":56,"very_high":72}.get(profile,38))
-	for group: Node3D in _groups:
+	for group: Variant in _groups:
+		if not is_instance_valid(group) or group.is_queued_for_deletion():
+			continue
 		for mesh: GeometryInstance3D in group.find_children("*","GeometryInstance3D",true,false):
 			mesh.visibility_range_end = distance
 			mesh.visibility_range_end_margin = 2.5
+
+
+func _live_market_node(value: Variant) -> bool:
+	return is_instance_valid(value) and value is Node3D and not value.is_queued_for_deletion() and value.get_parent() != null
+
+
+func _prune_market_variants() -> void:
+	# A freed Object in a Dictionary is not null. The VM rejects it at the
+	# typed call boundary before sync_variant() can perform its own checks.
+	for index: int in range(_market_variants.size() - 1, -1, -1):
+		var entry: Dictionary = _market_variants[index]
+		var fallback: Variant = entry.fallback
+		var detail: Variant = entry.detail
+		if not _live_market_node(fallback):
+			if is_instance_valid(detail):
+				detail.free()
+			_market_variants.remove_at(index)
+		elif not _live_market_node(detail) or detail.get_parent() != fallback.get_parent():
+			if is_instance_valid(detail):
+				detail.free()
+			entry.detail = null
 
 
 func _group(parent: Node3D, title: String, at := Vector3.ZERO) -> Node3D:
@@ -217,20 +241,21 @@ func _sync_crate_fill(detailed: bool) -> void:
 	# The pinned R01 crate has an open interior, unlike the original solid box.
 	# Its fitted floor was measured at y=0.0306556 m under all six fruit centres.
 	# Two supported layers replace the original solid-box top display.
-	if _crate_produce.is_empty() or not is_instance_valid(_crate_produce[0]):
-		return
+	for index: int in range(_crate_produce.size() - 1, -1, -1):
+		if not _live_market_node(_crate_produce[index]):
+			_crate_produce.remove_at(index)
 	for fruit: MeshInstance3D in _crate_produce:
-		if not is_instance_valid(fruit):
-			continue
 		fruit.position.y = MarketVisuals.crate_produce_center_y(1) if detailed else 0.36
 		fruit.scale.x = 0.9 if detailed else 1.0
-	if not detailed:
+	if not detailed or _crate_produce.is_empty():
 		if is_instance_valid(_crate_fill):
 			_crate_fill.free()
 		_crate_fill = null
 		return
-	if is_instance_valid(_crate_fill):
+	if _live_market_node(_crate_fill):
 		return
+	if is_instance_valid(_crate_fill):
+		_crate_fill.free()
 	_crate_fill = Node3D.new()
 	_crate_fill.name = "R01SupportedProduce"
 	_crate_produce[0].get_parent().add_child(_crate_fill)
@@ -320,13 +345,19 @@ func release_household(id: String) -> void:
 			_drop(entry)
 
 
-## Empties a craft site (the forge) for house_interiors.gd and returns its
-## node; the node, its position and its anchors stay.
+## Empties a craft or market site for house_interiors.gd and returns its
+## unchanged anchor. The authored furnishings take ownership of the site.
 func release_site(title: String) -> Node3D:
 	var site := get_node_or_null(NodePath(title)) as Node3D
 	if site:
 		for child in site.get_children():
 			_drop(child)
+		_prune_market_variants()
+		if title == "MarketDeliveries":
+			_sync_crate_fill(false)
+		for index: int in range(_interactive.size() - 1, -1, -1):
+			if not is_instance_valid(_interactive[index]):
+				_interactive.remove_at(index)
 	return site
 
 
