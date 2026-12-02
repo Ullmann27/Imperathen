@@ -1,4 +1,4 @@
-"""Probe two independent contact digits on the exact private Valdora parents.
+"""Probe three independent contact digits on the exact private Valdora parents.
 
 Run in Blender 4.3.2:
   blender -b --python-exit-code 1 --python this.py -- path/{JuliaLap,Silvanus}.glb
@@ -62,10 +62,12 @@ def surface_pair(px, offset):
     if not .003<width<.036: raise ValueError(f"ambiguous section {px}: {width}")
     return (a+b)/2
 idx_base,idx_tip={"JuliaLap":((297,267),(305,351)), "Silvanus":((316,274),(301,351))}[source.stem]
+middle_base,middle_tip={"JuliaLap":((257,285),(262,367)), "Silvanus":((271,285),(249,371))}[source.stem]
 specs=[]
 for name, p0, p1, offset, radius in [
     ('Thumb_R_Trial',base_px,tip_px,Vector((-.20,-.55,.09)),.0145),
-    ('IndexTip_R_Trial',idx_base,idx_tip,Vector((-.50,.1,-.03)),.0115)]:
+    ('IndexTip_R_Trial',idx_base,idx_tip,Vector((-.50,.1,-.03)),.0115),
+    ('MiddleTip_R_Trial',middle_base,middle_tip,Vector((-.50,.1,-.03)),.0095)]:
     base=surface_pair(p0,offset);tip=surface_pair(p1,offset);axis=tip-base
     if not .018<axis.length<.070: raise ValueError(f"{name} candidate length invalid: {axis.length}")
     specs.append((name,base,tip,radius))
@@ -97,7 +99,7 @@ for o in skin:
             t=max(0,min(1,alpha/.35))*max(0,min(1,(radius-r)/.0040))
             if t>=.02: proposals.append((n,t))
         if not proposals: continue
-        if len(proposals)>1: raise ValueError('Thumb/index trial envelopes overlap')
+        if len(proposals)>1: raise ValueError('Finger trial envelopes overlap')
         n,t=proposals[0];transfer=w*t
         group.add([k],w-transfer,'REPLACE')
         groups[n].add([k],transfer,'REPLACE')
@@ -125,5 +127,5 @@ for name,*_ in specs:
     assert reset<.00005,reset
     cert[name]={'weighted_vertices':n,'movement_mm':peak*1000,'non_target_mm':stray*1000,'reset_mm':reset*1000}
 assert hashlib.sha256(source.read_bytes()).hexdigest()==actual
-print('PINCH_TRIAL',json.dumps({'exact_asset':source.stem,'sha256':actual,'neutral_delta_mm':neutral*1000,
+print('THREE_DIGIT_TRIAL',json.dumps({'exact_asset':source.stem,'sha256':actual,'neutral_delta_mm':neutral*1000,
  'isolated_digits':cert,'grasp_approved':False,'original_untouched':True}))
