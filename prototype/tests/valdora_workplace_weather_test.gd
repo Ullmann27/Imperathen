@@ -8,6 +8,7 @@ const Calendar := preload("res://scripts/domain/world_calendar.gd")
 const Weather := preload("res://scripts/domain/local_weather.gd")
 const Workplaces := preload("res://scripts/world/village/authored_workplace_catalog.gd")
 const Layout := preload("res://scripts/world/village/village_layout.gd")
+const Person := preload("res://scripts/visuals/village_person.gd")
 
 var failures: PackedStringArray
 
@@ -80,6 +81,7 @@ func _run() -> void:
 		var now := _work_hand(figure)
 		_check(before.is_finite() and now.is_finite() and before.distance_to(now) > 0.008, id + " visibly moves its actual working hand at the station")
 	_check(residents.size() == original_count and people.keys() == original_roster and Behavior.validate(model.data).is_empty(), "Rain activity requires no new resident IDs, state schema or save migration")
+	await _greeting(world, residents.flavia, people.flavia)
 	world.free()
 	for failure: String in failures:
 		printerr("FAIL: ", failure)
@@ -104,6 +106,45 @@ func _work_hand(figure: Node3D) -> Vector3:
 	var rig: Skeleton3D = figure._motion.skeleton
 	var index := rig.find_bone("Hand_R") if rig != null else -1
 	return rig.get_bone_global_pose(index).origin if index >= 0 else Vector3.INF
+
+
+func _greeting(world: World, actress: CharacterBody3D, intention: Dictionary) -> void:
+	var player := world.get_node("Player") as CharacterBody3D
+	var boy := player.get_node("Figure") as Person
+	var figure := actress.get_node("Figure") as Person
+	var foot := actress.global_position
+	var target := Vector3.INF
+	for offset: Vector3 in [Vector3.RIGHT, Vector3.FORWARD, Vector3.LEFT, Vector3.BACK]:
+		if world.npc_sight_clear(foot, foot + offset * 2.0):
+			target = foot + offset * 2.0
+			break
+	_check(target.is_finite(), "Flavia has one real unobstructed greeting side in Valdora")
+	if not target.is_finite():
+		return
+	player.global_position = target + Vector3.UP * 0.9
+	world.population.update_nearby(player.global_position, true)
+	intention.activity = "greet"
+	intention.reason = "friendly"
+	intention.partner = "player"
+	for tick: int in 8:
+		await physics_frame
+		world.population.advance_to(world.population.seconds + 0.1)
+	_check(figure._social_focus.target() == boy and figure.clip == "talk", "Flavia looks at the real boy while greeting him")
+	var wall := StaticBody3D.new()
+	wall.collision_layer = 1
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.65, 2.2, 0.65)
+	shape.shape = box
+	wall.add_child(shape)
+	wall.position = (target + foot) * 0.5 + Vector3.UP
+	world.add_child(wall)
+	await physics_frame
+	await physics_frame
+	world.population.advance_to(world.population.seconds + 0.1)
+	_check(not world.npc_sight_clear(foot, target) and figure._social_focus.target() == null and figure.clip != "talk",
+		"A real occluder immediately releases greeting gaze and speech")
+	wall.queue_free()
 
 
 func _check(ok: bool, label: String) -> void:
