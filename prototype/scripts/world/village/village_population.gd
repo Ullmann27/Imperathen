@@ -15,6 +15,10 @@ const VillageBarks = preload("res://scripts/world/village/village_barks.gd")
 const WellSplash = preload("res://scripts/world/village/well_splash.gd")
 const SOCIAL_DISTANCE := 1.3
 const SOCIAL_RANGE := 5.0
+## Budget a half step for the last footfall at a physical bench. In the
+## 14 cm arrival band, the extra lead keeps a 60 Hz rest stop below 1 cm.
+## Ordinary routes and voluntary rest retain the regular movement envelope.
+const WORK_STATION_SETTLE_SECONDS := 0.48
 var actors: Dictionary = {}
 var origin_id := ""
 var active := false
@@ -319,7 +323,8 @@ func _advance_behavior(elapsed: float) -> void:
 			motion.y = 0.0
 		else:
 			_local_paths.erase(id)
-		if not WorkplaceCatalog.resident_site(String(item.id)).is_empty():
+		var authored_station := not WorkplaceCatalog.resident_site(id).is_empty()
+		if authored_station:
 			motion = _workplace_step(actor, motion)
 		var figure: Person = actor.get_node("Figure")
 		if activity == "rest" and motion.is_zero_approx() and not actor.get_meta("yielding", false):
@@ -329,7 +334,10 @@ func _advance_behavior(elapsed: float) -> void:
 			var stopping_speed := maxf(0.0, last_velocity.length() - PedestrianStep.BRAKING * elapsed)
 			motion = last_velocity.normalized() * stopping_speed * elapsed
 			remaining = INF
-		motion = PedestrianStep.toward(actor, motion, figure.speed, elapsed, 3.5, remaining)
+		var settle_seconds := PedestrianStep.DEFAULT_SETTLE_SECONDS
+		if authored_station and activity == "work" and local_mode.is_empty() and goal == 0.0:
+			settle_seconds = WORK_STATION_SETTLE_SECONDS
+		motion = PedestrianStep.toward(actor, motion, figure.speed, elapsed, 3.5, remaining, 0.0, settle_seconds)
 		var before := actor.position
 		var hit: KinematicCollision3D
 		if motion.length_squared() > .00000001:

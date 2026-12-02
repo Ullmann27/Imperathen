@@ -155,6 +155,7 @@ def main():
             ("village_childhood", ["--script", "res://tests/village_childhood_test.gd"], "VILLAGE_CHILDHOOD_PASS"),
             ("npc_behavior", ["--script", "res://tests/npc_behavior_test.gd"], "checks passed"),
             ("valdora_workplace_weather", ["--fixed-fps", "60", "--script", "res://tests/valdora_workplace_weather_test.gd"], "VALDORA_WORKPLACE_WEATHER_RESULT failures=0"),
+            ("valdora_workplace_stopping", ["--fixed-fps", "60", "--script", "res://tests/valdora_workplace_stopping_test.gd"], "VALDORA_WORKPLACE_STOPPING_RESULT failures=0"),
             ("valdora_trade_routines", ["--fixed-fps", "60", "--script", "res://tests/valdora_trade_routines_test.gd"], "VALDORA_TRADE_ROUTINES_RESULT failures=0"),
             ("valdora_household_members", ["--fixed-fps", "60", "--script", "res://tests/valdora_household_members_test.gd"], "VALDORA_HOUSEHOLD_MEMBERS_RESULT failures=0"),
             ("npc_social_memory", ["--script", "res://tests/npc_social_memory_test.gd"], "checks passed"),
