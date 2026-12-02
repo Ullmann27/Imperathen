@@ -65,6 +65,7 @@ var mission_actor_id := ""
 var _speaker_actor := ""
 var _mission_rotations: Array[Dictionary] = []
 var _family_rotations: Dictionary = {}
+var _breakfast_table_yaw := INF
 var _cinematic_cast: Array[Node3D] = []
 var _sun: DirectionalLight3D
 var _environment: Environment
@@ -348,6 +349,8 @@ func _anchor(key: String) -> Vector3:
 
 
 func _apply_sample(normalized_time: float) -> void:
+	if is_finite(_breakfast_table_yaw) and _line_beat_id in ["i01_a_room", "i01_a_table"]:
+		_turn_to_son_before_breakfast()
 	var t := clampf(normalized_time, 0.0, 1.0)
 	# A calm, fixed composition replaces all camera travel in reduced-motion mode.
 	if reduced_motion:
@@ -658,6 +661,12 @@ func _i01_framing(id: String) -> Array:
 			return [shelf + Vector3(1.45, 0.25, -0.55), shelf + Vector3(1.0, 0.12, -0.30),
 				shelf + Vector3(0.0, 0.05, 0.0), shelf + Vector3(0.0, 0.02, 0.02), 44.0, 36.0]
 		"i01_table_wide":
+			if _line_beat_id == "i01_a_room":
+				# From the bedside the father's silhouette hides Julia behind the table.
+				# See the family across the table while she turns away from the cups.
+				var family := table + Vector3(0.55, 0.18, -0.12)
+				return [table + Vector3(3.30, 0.98, -0.50), table + Vector3(3.05, 0.90, -0.42),
+					family, family, 60.0, 57.0]
 			return [table + Vector3(2.85, 1.10, 2.55), table + Vector3(2.55, 0.95, 2.30),
 				table + Vector3(0.0, -0.10, 0.0), table + Vector3(-0.15, -0.05, 0.0), 58.0, 54.0]
 		"i01_cups_insert":
@@ -882,11 +891,32 @@ func _face_family(adult_id: String) -> void:
 			_family_rotations[figure] = figure.rotation
 			var angle := figure.global_rotation
 			angle.y = atan2(-heading.x, -heading.z)
+			if figure == mother and _line_beat_id == "i01_a_room":
+				var table := _anchor("i01_table") - mother.global_position
+				_breakfast_table_yaw = atan2(-table.x, -table.z)
+				angle.y = _breakfast_table_yaw
 			figure.global_rotation = angle
 		figure.set_gaze_target(partner)
 
 
+## The opening room beat is silent. Julia turns from the cups to the live
+## boy on that clock. Skipping the establishing shot lands on its settled pose.
+func _turn_to_son_before_breakfast() -> void:
+	var mother := _mission_figure("julia")
+	var boy := _mission_figure("player")
+	if not is_instance_valid(mother) or not is_instance_valid(boy):
+		return
+	var to_boy := (boy.global_position - mother.global_position).slide(Vector3.UP)
+	if to_boy.length() < 0.25 or to_boy.length() > 5.5:
+		return
+	var progress := smoothstep(0.0, 0.9, _acting_seconds) if _line_beat_id == "i01_a_room" else 1.0
+	var angle := mother.global_rotation
+	angle.y = lerp_angle(_breakfast_table_yaw, atan2(-to_boy.x, -to_boy.z), progress)
+	mother.global_rotation = angle
+
+
 func _release_family() -> void:
+	_breakfast_table_yaw = INF
 	for figure: Variant in _family_rotations:
 		if is_instance_valid(figure):
 			figure.clear_gaze_target()
