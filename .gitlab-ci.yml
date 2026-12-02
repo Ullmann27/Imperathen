@@ -11,7 +11,7 @@ variables:
   PYTHONDONTWRITEBYTECODE: "1"
   PYTHONUNBUFFERED: "1"
   DEBIAN_FRONTEND: noninteractive
-  SOURCE_SHA: "0c0f20c463752ffaaac066a3baa3806b756dc824"
+  SOURCE_SHA: "d828ed2331a13b55c2f2a87b6dd65e77b59c5c7c"
 snapshot-45-android-build:
   stage: validate
   image: ubuntu:24.04
@@ -74,6 +74,14 @@ snapshot-45-android-build:
       if fresh.is_dir(): shutil.copytree(fresh,out/"voice-current")
       receipt=voice/"recovered-runtime-proof.json"
       if receipt.is_file(): shutil.copy2(receipt,out/receipt.name)
+      for label in ("test-snapshot", "snapshot-core", "snapshot-motion"):
+          directory=root/"artifacts"/label
+          if not directory.is_dir(): continue
+          target=out/"native-checks"/label
+          target.mkdir(parents=True,exist_ok=True)
+          for file in sorted(directory.iterdir()):
+              if file.is_file() and not file.is_symlink() and file.suffix in (".log",".txt",".json"):
+                  shutil.copy2(file,target/file.name)
       result_path=out/"execution/result.json"
       if result_path.exists():
           result=json.loads(result_path.read_text())
