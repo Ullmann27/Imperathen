@@ -672,7 +672,8 @@ func info(id: String) -> Dictionary:
 func focus(id: String, viewer: Vector3) -> bool:
 	if not actors.has(id) or not actors[id].visible:
 		return false
-	if focused_id != id:
+	var entering := focused_id != id
+	if entering:
 		clear_focus()
 	focused_id = id
 	var actor: Node3D = actors[id]
@@ -680,12 +681,20 @@ func focus(id: String, viewer: Vector3) -> bool:
 	_focus_yaw = actor.rotation.y
 	if Vector2(offset.x,offset.z).length() > .1:
 		_focus_yaw = atan2(-offset.x,-offset.z)
-	actor.get_node("Figure").set_conversation_focus(true)
+	var figure := actor.get_node("Figure") as Person
+	figure.set_conversation_focus(true)
+	if entering:
+		match id:
+			"flavia": figure.play_motion18("NPC_GreetWarm")
+			"livia": figure.play_motion18("NPC_ExplainMarket")
 	return true
 
 func clear_focus() -> void:
 	if not focused_id.is_empty() and actors.has(focused_id):
-		actors[focused_id].get_node("Figure").set_conversation_focus(false)
+		var figure := actors[focused_id].get_node("Figure") as Person
+		if focused_id in ["flavia", "livia"]:
+			figure.stop_motion18()
+		figure.set_conversation_focus(false)
 	focused_id = ""
 
 func set_wagon_work(enabled: bool) -> void:

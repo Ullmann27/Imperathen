@@ -789,20 +789,28 @@ func set_active(value: bool) -> void:
 
 
 func focus(id: String, player: Vector3) -> void:
-	if focused != id:
+	var entering := focused != id
+	if entering:
 		clear_focus()
 	focused = id
 	if actors.has(id):
 		var actor: Node3D = actors[id]
 		var direction := player - actor.global_position
 		_focus_yaw = atan2(-direction.x,-direction.z) if Vector2(direction.x,direction.z).length() > .1 else actor.rotation.y
-		actor.get_node("Figure").set_conversation_focus(true)
+		var figure := actor.get_node("Figure") as Person
+		var work_break := entering and id == "sextus" and figure.clip == "work" and Childhood.enabled(state) and actor.visible
+		figure.set_conversation_focus(true)
+		if work_break and Vector2(actor.position.x, actor.position.z).distance_to(Childhood.POINTS.smith) <= 1.8:
+			figure.play_motion18("NPC_ForgeRest")
 	_update_nameplates()
 
 
 func clear_focus() -> void:
 	if actors.has(focused):
-		actors[focused].get_node("Figure").set_conversation_focus(false)
+		var figure := actors[focused].get_node("Figure") as Person
+		if focused == "sextus":
+			figure.stop_motion18()
+		figure.set_conversation_focus(false)
 	focused = ""
 	_update_nameplates()
 
