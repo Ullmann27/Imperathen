@@ -1,4 +1,5 @@
 extends Node3D
+const PedestrianStep := preload("res://scripts/world/pedestrian_step.gd")
 ## Stable residents and authored routines. No production, recruitment or narrative rewards.
 
 const Layout = preload("res://scripts/world/village/village_layout.gd")
@@ -181,10 +182,13 @@ func advance_to(time: float, force := false) -> void:
 		_route_clocks[item.id] = clock
 		var pose: Dictionary = Layout.pose_at(item,clock,index)
 		var target: Vector3 = pose.position
+		var remaining := INF if pose.activity == "march" else actor.position.distance_to(target)
 		var motion := (target-actor.position).limit_length((.82+float(index%5)*.085)*elapsed)
 		motion.y = 0
 		if not WorkplaceCatalog.resident_site(String(item.id)).is_empty():
 			motion = _workplace_step(actor, motion)
+		var figure: Person = actor.get_node("Figure")
+		motion = PedestrianStep.toward(actor, motion, figure.speed, elapsed, 3.5, remaining)
 		var before := actor.position
 		var hit: KinematicCollision3D
 		if motion.length_squared() > .00000001:
@@ -200,9 +204,6 @@ func advance_to(time: float, force := false) -> void:
 		actor.set_meta("yielding",hit != null)
 		var travelled := actor.position-before
 		var actual_speed := travelled.length()/maxf(.0001,elapsed)
-		if travelled.length_squared() > .00000001:
-			actor.rotation.y = rotate_toward(actor.rotation.y,atan2(-travelled.x,-travelled.z),minf(elapsed,.1)*3.5)
-		var figure: Node3D = actor.get_node("Figure")
 		figure.drive(actual_speed)
 		figure.set_resident_prop("")
 		figure.clear_gaze_target()
@@ -293,12 +294,15 @@ func _advance_behavior(elapsed: float) -> void:
 			if gap > .72 or cached.get("mode","") == "rejoin" and gap > LocalNavigation.ARRIVAL:
 				local_mode = "rejoin"
 				local_target = rejoin
+		var remaining := absf(goal - distance)
 		if not local_mode.is_empty():
+			remaining = INF if local_target == Vector3.INF else actor.global_position.distance_to(local_target)
 			if local_target != Vector3.INF:
 				motion = _local_motion(id,actor,local_target,local_mode,speed,elapsed)
 			else:
 				_local_paths.erase(id)
 		elif activity == "yield":
+			remaining = INF
 			_local_paths.erase(id)
 			var away := actor.global_position-_player_position
 			away.y = 0.0
@@ -316,6 +320,15 @@ func _advance_behavior(elapsed: float) -> void:
 			_local_paths.erase(id)
 		if not WorkplaceCatalog.resident_site(String(item.id)).is_empty():
 			motion = _workplace_step(actor, motion)
+		var figure: Person = actor.get_node("Figure")
+		if activity == "rest" and motion.is_zero_approx() and not actor.get_meta("yielding", false):
+			# A voluntary rest can finish the last step. A blocked or occupied
+			# station, a greeting or a working hand stays exactly at its target.
+			var last_velocity: Vector3 = actor.get_meta("walking_velocity", Vector3.ZERO)
+			var stopping_speed := maxf(0.0, last_velocity.length() - PedestrianStep.BRAKING * elapsed)
+			motion = last_velocity.normalized() * stopping_speed * elapsed
+			remaining = INF
+		motion = PedestrianStep.toward(actor, motion, figure.speed, elapsed, 3.5, remaining)
 		var before := actor.position
 		var hit: KinematicCollision3D
 		if motion.length_squared() > .00000001:
@@ -332,9 +345,10 @@ func _advance_behavior(elapsed: float) -> void:
 				if (actor.position+side-_route_point(route,distance)).length() < .72 and not actor.test_move(actor.global_transform,side):
 					actor.move_and_collide(side)
 		var travelled := actor.position-before
-		var actual_speed := travelled.length()/maxf(.0001,elapsed)
+		var travel_velocity := Vector3(travelled.x, 0.0, travelled.z) / maxf(0.0001, elapsed)
+		var actual_speed := travel_velocity.length()
+		actor.set_meta("walking_velocity", travel_velocity)
 		_route_distances[id] = _route_projection(route,actor.position)
-		var figure: Node3D = actor.get_node("Figure")
 		figure.drive(actual_speed)
 		figure.set_resident_prop(SmartObjects.prop_for(activity,water))
 		# Only physically present, mutually interested neighbors receive a
@@ -347,9 +361,7 @@ func _advance_behavior(elapsed: float) -> void:
 			if is_instance_valid(peer_actor) and other.get("activity","") == "socialize" and other.get("partner","") == id:
 				social_peer = peer_actor.get_node_or_null("Figure") as Node3D
 		figure.set_gaze_target(social_peer)
-		if actual_speed > .05:
-			actor.rotation.y = rotate_toward(actor.rotation.y,atan2(-travelled.x,-travelled.z),minf(elapsed,.1)*3.5)
-		elif activity in ["greet","space","socialize","alert","assist"]:
+		if motion.is_zero_approx() and local_target == Vector3.INF and actual_speed <= .05 and activity in ["greet","space","socialize","alert","assist"]:
 			_face_interest(actor,intent,elapsed)
 		if water_step == "draw" and actual_speed < .05:
 			# Face the well and work the rope; the domain books no water here.
@@ -511,6 +523,8 @@ func _place_routines(time: float) -> void:
 		if not actors.has(item.id):
 			continue
 		var actor: CharacterBody3D = actors[item.id]
+		if actor.has_meta("walking_velocity"):
+			actor.remove_meta("walking_velocity")
 		var pose := Layout.pose_at(item,time,index)
 		if Behavior.enabled(_behavior_state):
 			var intent := Behavior.view(_behavior_state,item.id)

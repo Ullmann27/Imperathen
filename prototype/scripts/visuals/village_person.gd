@@ -153,6 +153,10 @@ var _market_gear: Array = []
 var _market_nodes: Array[Node3D] = []
 var _service_external := false
 var _motion_identity := ""
+var _npc_floor_frame := -1
+var _npc_floor_at := Transform3D.IDENTITY
+var _npc_floor_drop := INF
+var _npc_floor_contact := KinematicCollision3D.new()
 var youth_ground_floor_y := INF
 var _youth_soles := YouthSoleContact.new()
 var _overlay_offsets: Array[Quaternion] = []
@@ -431,7 +435,16 @@ func _reload(level: int) -> void:
 	var imported_youth := active_model_path.begins_with("res://assets/characters/hero_meshy_italia_")
 	var civilian_motion := role in ["player", "companion", "regional_worker"] or (role == "resident" and _frontier_identity() in ["", "civilian_man", "civilian_woman", "elder"])
 	_gait_comparison = null
-	_motion.bind(body, civilian_motion and not imported_youth and not _uses_owner_civilian(), identity)
+	var stride_scale := 1.0
+	if role in ["resident", "regional_worker"]:
+		# Stable across reloads and LODs. Both the foot trajectory and the
+		# playback clock receive this scale through CharacterMotion.gait_stride.
+		var seed_value := face_seed if role == "resident" else home.hash()
+		stride_scale = lerpf(0.97, 1.03, float(posmod(seed_value, 101)) / 100.0)
+		if _frontier_identity() == "elder":
+			stride_scale *= 0.96
+	_motion.bind(body, civilian_motion and not imported_youth and not _uses_owner_civilian(), identity, stride_scale)
+	_motion.settle_npc_landing = role in ["resident", "regional_worker"]
 	_pose_dress.clear()
 	if resident_id == "julia":
 		_pose_dress.bind(body)
@@ -1594,6 +1607,10 @@ func _align_collision_feet() -> void:
 		var capsule := shape.shape as CapsuleShape3D
 		var foot := shape.transform * Vector3(0.0, -capsule.height * 0.5, 0.0)
 		var anchor := (transform.affine_inverse() * foot).y
+		if _motion.civilian and role in ["resident", "regional_worker"] and not collision_owner.is_on_floor() and _swept_npc_support(collision_owner):
+			# Horizontally swept residents keep capsule clearance even on a level
+			# street. Attach the sole to the real floor beneath that clearance.
+			anchor -= (global_transform.basis.inverse() * collision_owner.up_direction * _npc_floor_drop).y
 		if absf(body.position.y - anchor) > 0.00001:
 			body.position.y = anchor
 			_motion.reset_world_contacts()
@@ -1615,7 +1632,7 @@ func _plant_contacts(delta: float) -> void:
 	# Capturing idle feet during spawn settling (or after leaving a ledge)
 	# leaves the soles hanging at their old world height as the capsule falls.
 	var collision_owner := get_parent() as CharacterBody3D
-	if collision_owner != null and not collision_owner.is_on_floor() and not _standing_smith_support(collision_owner):
+	if collision_owner != null and not collision_owner.is_on_floor() and ((clip == "work" and resident_id != "sextus") or not _swept_npc_support(collision_owner)):
 		_motion.reset_world_contacts()
 		_motion.reset_terrain()
 		return
@@ -1659,13 +1676,24 @@ func _plant_contacts(delta: float) -> void:
 	if _gait_comparison != null and _gait_comparison.stance.has(clip):
 		stance = float(_gait_comparison.stance[clip])
 	var surface_target := Callable()
-	if role == "companion" and detail <= 1 and MarcusModel.owns(active_model_path) and clip in ["idle", "march", "run"]:
-		if collision_owner != null and collision_owner.is_on_floor() and collision_owner.get_floor_normal().dot(Vector3.UP) < cos(deg_to_rad(3.0)):
-			surface_target = _marcus_surface_target.bind(collision_owner)
+	if collision_owner != null and detail <= 1 and clip in ["idle", "march", "run"]:
+		var floor_normal := collision_owner.get_floor_normal() if collision_owner.is_on_floor() else Vector3.UP
+		var tilt_limit := cos(deg_to_rad(3.0))
+		if role == "companion" and MarcusModel.owns(active_model_path) and floor_normal.dot(Vector3.UP) < tilt_limit:
+			surface_target = _authored_surface_target.bind(collision_owner)
+		elif role == "resident" and age >= 18 and _motion.civilian \
+				and active_model_path in ["res://assets/characters/frontier_civilian_man_0.glb", "res://assets/characters/frontier_civilian_man_1.glb",
+				"res://assets/characters/frontier_civilian_woman_0.glb", "res://assets/characters/frontier_civilian_woman_1.glb"]:
+			if not collision_owner.is_on_floor() and _swept_npc_support(collision_owner):
+				floor_normal = _npc_floor_contact.get_normal()
+			if floor_normal.dot(Vector3.UP) < tilt_limit:
+				var soles := AuthoredGround.civilian_sandal_patches(active_model_path, body, _motion.skeleton)
+				if not soles.is_empty():
+					surface_target = _authored_surface_target.bind(collision_owner, soles)
 	_motion.plant_world_feet(clip, phase, delta, stance, preserve_roll, surface_target)
 
 
-func _marcus_surface_target(side: String, target: Transform3D, supported: bool, owner: CharacterBody3D) -> Transform3D:
+func _authored_surface_target(side: String, target: Transform3D, supported: bool, owner: CharacterBody3D, soles: Dictionary = {}) -> Transform3D:
 	# Solve at the final world-space support target, which can trail the capsule on a slope.
 	var ankle := target.origin
 	var space := owner.get_world_3d().direct_space_state
@@ -1685,15 +1713,18 @@ func _marcus_surface_target(side: String, target: Transform3D, supported: bool, 
 		var up := (target.basis * rest_inverse * Vector3.UP).normalized()
 		target.basis = Basis(Quaternion(up, normal)) * target.basis
 	var footprint := target.basis * rest_inverse
-	# These points are in the Marcus boot's model-space rest frame (metres from the ankle).
-	var toe := Vector3(0, -0.051, 0.167)
+	# Footprint data are in the model's rest frame (metres from its ankle).
+	# The fallback covers only the original Marcus boot.
+	var sole: Dictionary = soles.get(side, {})
+	var toe: Vector3 = sole.get("toe", Vector3(0, -0.051, 0.167))
+	var depth: float = sole.get("depth", 0.061)
 	if supported:
 		var forward := (footprint * Vector3.BACK).normalized()
 		var hip := rig.global_transform * _motion._point("Thigh_" + side)
 		var rig_scale := rig.global_transform.basis.get_scale().y
 		var reach := (rig.get_bone_rest(shin).origin.length() + rig.get_bone_rest(foot).origin.length()) * rig_scale
 		var lowest_hip := hip - Vector3.UP * 0.16 * rig_scale
-		var grounded_ankle := Vector3(ankle.x, surface.y + 0.061 * rig_scale / maxf(normal.y, 0.1), ankle.z)
+		var grounded_ankle := Vector3(ankle.x, surface.y + depth * rig_scale / maxf(normal.y, 0.1), ankle.z)
 		if lowest_hip.distance_to(grounded_ankle) > reach and (hip - ankle).dot(forward) > 0.0:
 			# Roll the heel up around the planted toe only when the trailing leg needs it.
 			var toe_offset := footprint * toe
@@ -1715,22 +1746,32 @@ func _marcus_surface_target(side: String, target: Transform3D, supported: bool, 
 			target.origin = ankle
 	var minimum := INF
 	var across := -1.0 if side == "L" else 1.0
-	for corner: Vector3 in [Vector3(0, -0.054, -0.057), toe, Vector3(-0.055, -0.053, 0.055),
-			Vector3(0.055, -0.053, 0.055), Vector3(across * 0.012, -0.061, 0.106)]:
+	var corners: PackedVector3Array = sole["points"] if not sole.is_empty() else PackedVector3Array([Vector3(0, -0.054, -0.057), toe, Vector3(-0.055, -0.053, 0.055),
+			Vector3(0.055, -0.053, 0.055), Vector3(across * 0.012, -0.061, 0.106)])
+	for corner: Vector3 in corners:
 		minimum = minf(minimum, (ankle + footprint * corner - surface).dot(normal))
 	var correction := -minimum / normal.y
 	target.origin.y += correction if supported else maxf(0.0, correction)
 	return target
 
 
-func _standing_smith_support(owner: CharacterBody3D) -> bool:
-	# VillageLife places Sextus at his authored story point without moving
-	# the capsule every tick. A stationary turn cannot rely on is_on_floor(),
-	# which is only populated by move_and_slide(). Probe without moving him.
-	if resident_id != "sextus" or not is_visible_in_tree() or not _uses_owner_civilian() or speed >= 0.06 or clip not in ["idle", "talk", "work"]:
+func _swept_npc_support(owner: CharacterBody3D) -> bool:
+	# Horizontal sweeps and story placements never populate is_on_floor().
+	# Check actual support under the capsule without translating the actor.
+	var smith_at_work := resident_id == "sextus" and _uses_owner_civilian() and speed < 0.06 and clip in ["idle", "talk", "work"]
+	if not smith_at_work and (detail > 1 or role not in ["resident", "regional_worker", "enemy", "mentor", "recruit"] or clip not in ["idle", "march", "run", "talk", "work"]):
 		return false
-	var contact := KinematicCollision3D.new()
-	return owner.test_move(owner.global_transform, -owner.up_direction * 0.10, contact) and contact.get_normal().dot(owner.up_direction) >= cos(owner.floor_max_angle)
+	if not _motion.available or not is_visible_in_tree():
+		return false
+	var tick := Engine.get_physics_frames()
+	var at := owner.global_transform
+	if tick != _npc_floor_frame or not at.is_equal_approx(_npc_floor_at):
+		_npc_floor_frame = tick
+		_npc_floor_at = at
+		_npc_floor_drop = INF
+		if owner.test_move(at, -owner.up_direction * 0.10, _npc_floor_contact, owner.safe_margin, true) and _npc_floor_contact.get_normal().dot(owner.up_direction) >= cos(owner.floor_max_angle):
+			_npc_floor_drop = maxf(0.0, -_npc_floor_contact.get_travel().dot(owner.up_direction))
+	return is_finite(_npc_floor_drop)
 
 
 func world_foot_supported(side: String) -> bool:

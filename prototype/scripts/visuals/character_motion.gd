@@ -30,6 +30,7 @@ var _pose: Array[Transform3D] = []
 var _parent := PackedInt32Array()
 var _height := 1.5
 var _leg_length := 0.73
+var _personal_stride := 1.0
 var _pelvis := Vector3.ZERO
 var _feet := {}
 var _transition_positions: Array[Vector3] = []
@@ -47,6 +48,8 @@ var _world_swings := {}
 var _world_previous := Transform3D.IDENTITY
 var _world_initialized := false
 var _world_action := ""
+var settle_npc_landing := false
+var _landing_from_stride := false
 var _turn_step_side := ""
 var _turn_step_time := 0.0
 var _turn_step_from := Transform3D.IDENTITY
@@ -92,10 +95,11 @@ static func playback_animation(source: Animation, mode: Animation.LoopMode) -> A
 	return variant
 
 
-func bind(model: Node3D, is_civilian: bool, actor_identity: String = "") -> void:
+func bind(model: Node3D, is_civilian: bool, actor_identity: String = "", stride_scale: float = 1.0) -> void:
 	available = false
 	skeleton = null
 	civilian = is_civilian
+	_personal_stride = stride_scale
 	# Stable individuality across LOD replacement and independent actors.
 	_style_phase = float(posmod(actor_identity.hash(), 997)) / 997.0
 	_ids.clear()
@@ -480,6 +484,7 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 	if _world_initialized and current.origin.distance_to(_world_previous.origin) > 0.75:
 		reset_world_contacts()
 	if action != _world_action:
+		_landing_from_stride = settle_npc_landing and action == "idle" and _world_action in ["march", "run", "retreat"]
 		_world_contacts.clear()
 		_world_swings.clear()
 		_turn_step_side = ""
@@ -513,6 +518,11 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 			contact.offset = Transform3D(contact.transform).origin - foot.origin
 			_world_contacts[side] = contact
 			var held: Transform3D = contact.transform
+			if _landing_from_stride:
+				# The first idle frame can still be a blended airborne foot.
+				# Hold its bearing and let it descend until the idle pose settles.
+				held.origin.y = minf(held.origin.y, foot.origin.y)
+				contact.transform = held
 			if _terrain_active:
 				# On sampled terrain the height comes from the current authored
 				# foot plus the probed ground offset. A contact captured during a
@@ -536,6 +546,8 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 			targets[side] = _terrain_target(side, stepping)
 			_world_contacts.erase(side)
 		_world_supported[side] = supported
+	if _transition_remaining <= 0.0:
+		_landing_from_stride = false
 	# A stationary actor turns with short alternating steps. Keeping both feet
 	# glued through an arbitrarily large turn would cross the legs. These are
 	# real lifted swing arcs, while the other foot remains at its saved contact.
@@ -625,8 +637,8 @@ func gait_stride(action: String, metres_per_second: float, turn_rate: float = 0.
 	var curve_stride := lerpf(1.0, 0.68, smoothstep(0.35, 2.4, absf(turn_rate)))
 	var captured := _gait_profile(action)
 	if not captured.is_empty():
-		return float(captured.stride_per_leg) * _leg_length * _gait_amount(action, metres_per_second) * curve_stride
-	return (1.04 if action == "march" else 2.0) * _height / 1.5 * _gait_amount(action, metres_per_second) * curve_stride
+		return float(captured.stride_per_leg) * _leg_length * _gait_amount(action, metres_per_second) * curve_stride * _personal_stride
+	return (1.04 if action == "march" else 2.0) * _height / 1.5 * _gait_amount(action, metres_per_second) * curve_stride * _personal_stride
 
 
 static func _gait_profile(action: String) -> Dictionary:

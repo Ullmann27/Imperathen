@@ -13,6 +13,7 @@ const FOOT_BINDS := ["Foot_L", "Foot_R", "Toe_L", "Toe_R"]
 const FOOT_WEIGHT := .5
 
 static var _lift_by_path := {}
+static var _sandal_patches_by_path: Dictionary[String, Dictionary] = {}
 
 
 ## Lowest bind-pose height of the foot-skinned vertices in model space.
@@ -55,3 +56,93 @@ static func sole_lift(path: String, model: Node3D) -> float:
 	var lift := lowest if is_finite(lowest) else 0.0
 	_lift_by_path[path] = lift
 	return lift
+
+
+## The actual rigidly skinned soles of a frontier civilian. Model-space
+## offsets from each rest ankle, not Marcus's measurements. Neither a worn
+## texture nor a skin with partially skinned toes implies a rigid sandal.
+static func civilian_sandal_patches(path: String, model: Node3D, rig: Skeleton3D) -> Dictionary:
+	if _sandal_patches_by_path.has(path):
+		return _sandal_patches_by_path[path]
+	var patches: Dictionary = _sample_sandal_patches(model, rig)
+	if not patches.is_empty():
+		_sandal_patches_by_path[path] = patches
+	return patches
+
+
+static func _sample_sandal_patches(model: Node3D, rig: Skeleton3D) -> Dictionary:
+	if model == null or rig == null:
+		return {}
+	var left: int = rig.find_bone("Foot_L")
+	var right: int = rig.find_bone("Foot_R")
+	if left < 0 or right < 0:
+		return {}
+	var feet: Array[Array] = [[], []]
+	for mesh: MeshInstance3D in model.find_children("HeroSandal*", "MeshInstance3D", true, false):
+		if not mesh.visible or mesh.mesh == null or mesh.skin == null or mesh.get_node_or_null(mesh.skeleton) != rig:
+			continue
+		var sides: PackedInt32Array = []
+		var local: Array[Transform3D] = []
+		for i: int in mesh.skin.get_bind_count():
+			var name: StringName = mesh.skin.get_bind_name(i)
+			var bone: int = rig.find_bone(name) if not name.is_empty() else mesh.skin.get_bind_bone(i)
+			var side: int = 0 if bone == left else (1 if bone == right else -1)
+			sides.append(side)
+			local.append(Transform3D(rig.get_bone_global_rest(bone).basis, Vector3.ZERO) * mesh.skin.get_bind_pose(i) if side != -1 else Transform3D.IDENTITY)
+		for surface: int in mesh.mesh.get_surface_count():
+			var arrays: Array = mesh.mesh.surface_get_arrays(surface)
+			if not arrays[Mesh.ARRAY_BONES] is PackedInt32Array or not arrays[Mesh.ARRAY_WEIGHTS] is PackedFloat32Array:
+				return {}
+			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var joints: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+			if joints.size() != weights.size() or joints.size() != vertices.size() * 4:
+				return {}
+			for vertex: int in vertices.size():
+				for influence: int in 4:
+					var at: int = vertex * 4 + influence
+					var joint: int = joints[at]
+					if joint < 0 or joint >= sides.size() or sides[joint] < 0 or weights[at] < 0.999:
+						continue
+					var point: Vector3 = local[joint] * vertices[vertex]
+					if not point.is_finite():
+						return {}
+					feet[sides[joint]].append(point)
+					break
+	var out: Dictionary = {}
+	for side: int in 2:
+		var peak_data: Dictionary = _sole_outline(PackedVector3Array(feet[side]))
+		if peak_data.is_empty():
+			return {}
+		out["L" if side == 0 else "R"] = peak_data
+	return out
+
+
+static func _sole_outline(points: PackedVector3Array) -> Dictionary:
+	if points.size() < 12:
+		return {}
+	var bottom: float = INF
+	for p: Vector3 in points:
+		bottom = minf(bottom, p.y)
+	if bottom > -0.015 or bottom < -0.16:
+		return {}
+	# Bound a supporting patch, including both edges, the heel and toe. The
+	# slightly raised straps aren't ground-contact geometry.
+	var outline: PackedVector3Array = []
+	var low: Vector3 = Vector3.INF
+	var high: Vector3 = -Vector3.INF
+	for p: Vector3 in points:
+		if p.y <= bottom + 0.016:
+			outline.append(p)
+			low = low.min(p)
+			high = high.max(p)
+	var extent: Vector3 = high - low
+	if outline.size() < 8 or extent.x < 0.035 or extent.x > 0.20 or extent.z < 0.12 or extent.z > 0.34:
+		return {}
+	var toe: Vector3 = Vector3.ZERO
+	var count: int = 0
+	for p: Vector3 in outline:
+		if p.z >= high.z - 0.012:
+			toe += p
+			count += 1
+	return {"points": outline, "toe": toe / float(count), "depth": -bottom} if count > 0 else {}
