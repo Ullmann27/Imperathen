@@ -7,7 +7,6 @@ signal shot_finished(shot_id: String)
 
 const SafeVegetation := preload("res://scripts/vegetation/vegetation_safe.gd")
 const HistoricalStage = preload("res://scripts/cinematic/i00_stage.gd")
-const CommandActing := preload("res://scripts/cinematic/i00_command_acting.gd")
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
 const ImperialIntro = preload("res://scripts/ui/imperial_intro.gd")
 const I00_SHOTS := ["legions_halt", "aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart"]
@@ -398,22 +397,26 @@ func _apply_sample(normalized_time: float) -> void:
 			target_end = anchor+Vector3(0,1.2,-.25)
 			fov_start = 57.0
 			fov_end = 55.0
-		"caesar_orders":
-			var anchor := _anchor("i00_caesar")
-			start = anchor + Vector3(3.2, 1.95, 3.1)
-			end = anchor + Vector3(2.45, 1.72, 2.55)
-			target_start = anchor + Vector3(0.0, 1.35, 0.0)
-			target_end = anchor + Vector3(0.0, 1.42, 0.0)
-			fov_start = 48.0
-			fov_end = 43.0
-		"labienus_orders":
-			var anchor := _anchor("i00_labienus")
-			start = anchor + Vector3(-3.0, 1.9, 3.0)
-			end = anchor + Vector3(-2.35, 1.68, 2.45)
-			target_start = anchor + Vector3(0.0, 1.35, 0.0)
-			target_end = anchor + Vector3(0.0, 1.40, 0.0)
-			fov_start = 48.0
-			fov_end = 44.0
+		"caesar_orders", "labienus_orders":
+			if _is_labienus_own_cut(shot_id):
+				var anchor := _anchor("i00_labienus")
+				start = anchor + Vector3(-3.0, 1.9, 3.0)
+				end = anchor + Vector3(-2.35, 1.68, 2.45)
+				target_start = anchor + Vector3(0.0, 1.35, 0.0)
+				target_end = anchor + Vector3(0.0, 1.40, 0.0)
+				fov_start = 48.0
+				fov_end = 44.0
+			else:
+				# The legacy shot ID still resolves when loading an old checkpoint.
+				# The composition looks from the command side toward the actual
+				# centre rank and standards, never toward an empty actor mark.
+				var anchor := _anchor("i00_listening_ranks")
+				start = anchor + Vector3(3.9, 2.85, 10.1)
+				end = anchor + Vector3(3.1, 2.48, 8.7)
+				target_start = anchor + Vector3(-0.15, 1.67, -0.75)
+				target_end = anchor + Vector3(-0.3, 1.59, -0.55)
+				fov_start = 50.0
+				fov_end = 47.0
 		"legions_depart":
 			# The old road anchor let the lens travel beyond the formation
 			# and finish on an empty field. Keep the route behind the ranks.
@@ -622,6 +625,7 @@ func _apply_sample(normalized_time: float) -> void:
 	camera.fov = lerpf(fov_start, fov_end, eased)
 	_apply_grade(1.0 - eased if shot_id == "player" else 1.0)
 	if shot_id in I00_SHOTS and is_instance_valid(_i00_stage):
+		_i00_stage.call("show_labienus_for_own_cut", _is_labienus_own_cut(shot_id))
 		_i00_stage.call("sample_presentation", _i00_beat_origin + _acting_seconds)
 	if shot_id not in ["duo_hands", "well"]:
 		_sample_speaker_pose()
@@ -643,8 +647,6 @@ func _sample_speaker_pose() -> void:
 			# A silent pause or reaction: nobody mouths a line.
 			_speaker.reset_motion()
 			_speaker_posed = false
-	if historical and speaking and _beat_owned and not _line_beat_id.is_empty() and is_instance_valid(_i00_stage):
-		CommandActing.sample(_i00_stage.speaker("caesar"), _line_beat_id, _line_actor_id, _acting_seconds)
 
 
 ## Over-the-shoulder and table framings derived from the live figures, with
@@ -948,6 +950,10 @@ func _release_cinematic_cast() -> void:
 	_cinematic_cast.clear()
 
 
+func _is_labienus_own_cut(next_shot: String) -> bool:
+	return next_shot == "labienus_orders" and (not _beat_owned or _line_actor_id == "labienus")
+
+
 func _change_speaker(next_shot: String) -> void:
 	prepare_cinematic_cast(next_shot, mission_actor_id)
 	if _beat_owned and (next_shot in I01_SHOTS or next_shot in DUO_SHOTS or next_shot in ["mission_dialogue", "mission_reaction"]):
@@ -973,19 +979,21 @@ func _change_speaker(next_shot: String) -> void:
 		_speaker = line_figure
 		return
 	_release_family()
+	if next_shot in I00_SHOTS:
+		# Off-screen lines must not reuse a body cached by the prior cut.
+		var figure: Node3D
+		if _is_labienus_own_cut(next_shot):
+			figure = _ensure_i00_stage().call("speaker", "labienus") as Node3D
+		if _speaker != figure:
+			_release_speaker()
+			if figure and figure.has_method("sample_pose") and figure.has_method("reset_motion"):
+				_speaker = figure
+		return
 	if next_shot == shot_id and _speaker_actor == mission_actor_id and (is_instance_valid(_speaker) or next_shot in ["mission_dialogue","mission_reaction"]) and (next_shot != "well" or _speaker == _well_figure()):
 		return
 	_release_speaker()
 	_speaker_actor = mission_actor_id
-	if next_shot in ["caesar_orders", "labienus_orders"] or next_shot == "legions_depart" and _beat_owned and _line_actor_id == "caesar":
-		var historical_id := "caesar" if next_shot == "caesar_orders" else "labienus"
-		# A reaction cut frames the listener; the line actor keeps speaking.
-		if _beat_owned and _line_actor_id in ["caesar", "labienus"]:
-			historical_id = _line_actor_id
-		var figure := _ensure_i00_stage().call("speaker", historical_id) as Node3D
-		if figure and figure.has_method("sample_pose") and figure.has_method("reset_motion"):
-			_speaker = figure
-	elif next_shot in I01_SHOTS or next_shot in DUO_SHOTS:
+	if next_shot in I01_SHOTS or next_shot in DUO_SHOTS:
 		# The named speaker of an I-01 shot uses the existing talk pose and
 		# turns toward the boy (restored when the film releases the figures).
 		_face_mission_pair(mission_actor_id)

@@ -79,10 +79,9 @@ static func historical_prologue() -> Dictionary:
 	var caesar := _beat("i00_caesar","caesar_orders","Caesar","Dramatisierter Produktionsdialog",
 		"»Berichte, was du gesehen hast. Nicht, was du glaubst, dass ich hören will.«",
 		7.5,chapter,location)
-	# Band 1 SHOT 02/04: Eyeline zum Gegenüber, Reaktion 1–2 s länger halten.
-	# Camera-only cuts; the line actor stays the speaker (main._beat_cut,
-	# reduced motion keeps the authored shot).
-	caesar["cuts"] = [{"at":0.0,"shot_id":"caesar_orders"},{"at":0.70,"shot_id":"labienus_orders"}]
+	# Caesar speaks offscreen. Stay with the listening ranks, then show
+	# the three blocks. Timing, recording and subtitle stay with the line.
+	caesar["cuts"] = [{"at":0.0,"shot_id":"caesar_orders"},{"at":0.70,"shot_id":"legions_rain"}]
 	var labienus := _beat("i00_labienus","labienus_orders","Labienus","Dramatisierter Produktionsdialog",
 		"»Wenn du Zweifel hast, melde sie. Wenn du Befehle hast, führe sie aus.«",
 		7.5,chapter,location)
@@ -90,7 +89,7 @@ static func historical_prologue() -> Dictionary:
 	var departure := _beat("i00_departure","legions_depart","Caesar","Dramatisierter Produktionsdialog",
 		"»Eine Armee bewegt sich nicht durch Mut allein. Sie bewegt sich, weil Brot, Wege und Befehle zur gleichen Zeit ankommen.«",
 		8.0,chapter,location)
-	# The order is given at Caesar, then the line carries over the moving ranks.
+	# The offscreen order carries from the listening ranks into the wide shot.
 	departure["cuts"] = [{"at":0.0,"shot_id":"caesar_orders"},{"at":0.42,"shot_id":"legions_depart"}]
 	return {
 		"id":"i00_aquileia","version":2,"origin_id":"italia",

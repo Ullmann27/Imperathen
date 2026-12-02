@@ -1,8 +1,8 @@
 extends Node3D
 ## Original cinematic staging for I-00 "Drei Legionen im Regen".
 ##
-## This is deliberately presentation-only. Caesar/Labienus use replaceable
-## placeholder character visuals until historically reviewed hero assets exist.
+## This is deliberately presentation-only. Caesar has no visual actor.
+## The Labienus figure is used only in Labienus's own camera setup.
 ## The legion blocks have no collision, AI, inventory, morale or combat authority.
 
 const Person = preload("res://scripts/visuals/village_person.gd")
@@ -20,7 +20,9 @@ const OFFSET := Vector3(180.0, 0.0, 160.0)
 const ANCHORS := {
 	"i00_standard": Vector3(-9.0, 0.0, -3.0),
 	"i00_legions": Vector3(0.0, 0.0, -11.0),
+	# Retain the old layout anchor for tooling, but do not place a figure there.
 	"i00_caesar": Vector3(-2.4, 0.0, 2.2),
+	"i00_listening_ranks": Vector3(0.0, 0.0, -8.0),
 	"i00_labienus": Vector3(2.4, 0.0, 2.0),
 	"i00_road": Vector3(0.0, 0.0, -24.0),
 }
@@ -72,6 +74,12 @@ func anchor(key: String) -> Vector3:
 func speaker(id: String) -> Node3D:
 	ensure_built()
 	return _speakers.get(id) as Node3D
+
+
+func show_labienus_for_own_cut(visible_in_cut: bool) -> void:
+	var figure := speaker("labienus")
+	if is_instance_valid(figure):
+		(figure.get_parent() as Node3D).visible = visible_in_cut
 
 
 func _build_ground() -> void:
@@ -184,8 +192,8 @@ func sample_presentation(seconds: float) -> void:
 
 
 func _build_commanders() -> void:
-	_speakers["caesar"] = _commander("Caesar", ANCHORS.i00_caesar, "officer", 0)
 	_speakers["labienus"] = _commander("Labienus", ANCHORS.i00_labienus, "officer", 1)
+	show_labienus_for_own_cut(false)
 
 
 func _commander(label: String, at: Vector3, appearance: String, variation: int) -> Node3D:

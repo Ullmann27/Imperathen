@@ -1,12 +1,12 @@
 extends SceneTree
-## Uses the actual Main entry, screenplay, director, and filmed officer rigs.
+## The actual prologue must retain both Caesar recordings without casting a model.
 
 const Entry := preload("res://main.tscn")
 const Story := preload("res://scripts/story/opening_story.gd")
 const MixerTeardown := preload("res://tests/audio_mixer_teardown.gd")
-const BONES := ["Hand_L", "Hand_R", "Head", "Foot_L", "Foot_R"]
 
 var failures: PackedStringArray
+var checks := 0
 
 
 func _initialize() -> void:
@@ -24,104 +24,103 @@ func _run() -> void:
 	game.ui._finish_intro()
 	game.ui.action_requested.emit("new_game", {})
 	var state := JSON.stringify(game.model.data)
-	game._begin_opening(Story.historical_prologue(), 2)
-	_expect(game.opening_sequence.beats[game.opening_index].id == "i00_caesar", "Reached the original Caesar orders beat")
-	_expect(game.opening_voice.is_active() and game.opening_voice.current.get("line_id") == "I-00.i00_caesar", "Only the existing verified Caesar recording plays")
+	var prologue := Story.historical_prologue()
+	game._begin_opening(prologue, 2)
+	game.opening_manual = true
 	var director: Node = game.opening_director
-	var stage: Node = director.get("_i00_stage")
-	var caesar: Node3D = stage.speaker("caesar")
+	var stage: Node3D = director.get("_i00_stage")
 	var labienus: Node3D = stage.speaker("labienus")
-	var original := caesar.global_transform
-	var t := 1.02
-	game._opening_process(t)
-	var orders := _pose(caesar)
-	if _present(orders):
-		game._opening_process(0.0)
-		_expect(_same(orders, _pose(caesar)), "The same cinematic timestamp may not accumulate a gesture")
-		game._opening_set_paused(true)
-		game._opening_process(1.0)
-		_expect(_same(orders, _pose(caesar)), "Pause freezes the real gesturing skeleton")
-		game._opening_set_paused(false)
-		caesar.sample_pose("talk", fposmod(t / 1.7, 1.0))
-		var neutral := _pose(caesar)
-		var command_m := _hand_delta(orders, neutral, "Hand_R")
-		print("I00_ACTING orders_right_m=", command_m)
-		_expect(command_m > 0.075 and command_m < 0.40, "Caesar's command needs a bounded right-hand accent beyond the generic talk clip")
-		_expect(_hand_delta(orders, neutral, "Hand_L") < 0.035, "The non-leading hand is not pulled in by the command")
-		_expect(_feet_match(orders, neutral), "The command changes no foot placement")
+	_line(game, "i00_caesar", "Caesar")
+	for fraction: float in [0.0, 0.32, 0.68, 0.79]:
+		var expected := "legions_rain" if fraction >= 0.70 else "caesar_orders"
+		_seek_forward(game, fraction)
+		_expect(director.shot_id == expected, "Caesar's actual order cut " + str(fraction))
+		_offscreen(director, stage)
+		_line(game, "i00_caesar", "Caesar")
+	var camera_before: Transform3D = director.camera.global_transform
+	var stage_time: float = stage.get("_legion_clock")
+	var line_time: float = game.opening_elapsed
+	var audio: AudioStreamPlayer = game.opening_voice._player
+	game._opening_set_paused(true)
+	game._opening_process(1.0)
+	_expect(is_instance_valid(audio) and audio.stream_paused and game.opening_elapsed == line_time, "Pause freezes original voice and beat")
+	_expect(director.camera.global_transform.is_equal_approx(camera_before) and stage.get("_legion_clock") == stage_time, "Pause freezes camera and formation")
+	game._opening_set_paused(false)
+	_expect(is_instance_valid(audio) and not audio.stream_paused, "Resume resumes original recording")
 	game._opening_next()
-	_expect(game.opening_sequence.beats[game.opening_index].id == "i00_labienus", "Real sequence advances to Labienus")
-	var beat_duration := maxf(float(game.opening_sequence.beats[game.opening_index].duration), float(game.opening_voice_duration))
-	game._opening_process(beat_duration * 0.80)
-	var waiting := _pose(caesar)
-	_expect(director.shot_id == "caesar_orders" and labienus.clip == "talk" and caesar.clip == "idle", "The reverse shot keeps Labienus speaking and Caesar silently listening")
-	var wall_time: float = stage.get("_legion_clock")
-	caesar.sample_pose("idle", fposmod(wall_time * 0.5, 1.0))
-	var seated_line := _pose(caesar)
-	if _present(waiting) and _present(seated_line):
-		var from: Transform3D = seated_line.Head
-		var to: Transform3D = waiting.Head
-		var listening_angle := from.basis.get_rotation_quaternion().angle_to(to.basis.get_rotation_quaternion())
-		print("I00_ACTING listening_deg=", rad_to_deg(listening_angle))
-		_expect(listening_angle > 0.065 and listening_angle < 0.22, "The listener gives a distinct, closed-mouth head response")
-		_expect(_feet_match(waiting, seated_line), "The reaction changes no foot placement")
+	_line(game, "i00_labienus", "Labienus")
+	_seek_forward(game, 0.28)
+	_expect(labienus != null and labienus.is_visible_in_tree() and labienus.clip == "talk" and director._speaker == labienus, "Labienus keeps his own filmed delivery")
+	_expect(director.camera.is_position_in_frustum(labienus.gaze_anchor()), "Clearly framed Labienus in his own shot")
+	_seek_forward(game, 0.81)
+	_expect(director.shot_id == "caesar_orders", "Labienus's response cuts away to the actual formation")
+	_offscreen(director, stage)
+	_line(game, "i00_labienus", "Labienus")
 	game._opening_next()
-	_expect(game.opening_sequence.beats[game.opening_index].id == "i00_departure", "Real sequence advances to the original Caesar departure line")
-	_expect(game.opening_voice.is_active() and game.opening_voice.current.get("line_id") == "I-00.i00_departure", "Departure retains its own existing Caesar recording")
-	game._opening_process(t)
-	var departure := _pose(caesar)
-	if _present(departure) and _present(orders):
-		var departure_m := _hand_delta(departure, orders, "Hand_L")
-		print("I00_ACTING departure_left_m=", departure_m)
-		_expect(departure_m > 0.09 and departure_m < 0.40, "The departure cue uses a recognizably different left-hand sweep")
-		_expect(_feet_match(departure, orders) and caesar.global_transform.is_equal_approx(original), "Root and feet stay with the authored shot")
-	game._opening_process(maxf(float(game.opening_sequence.beats[game.opening_index].duration), float(game.opening_voice_duration)) * 0.5 - t)
-	_expect(director.shot_id == "legions_depart" and caesar.clip == "talk", "The established Caesar line still owns the speaking pose in the departure wide shot")
-	_expect(JSON.stringify(game.model.data) == state, "Playing or re-sampling the gestures changes no saved campaign data")
+	_line(game, "i00_departure", "Caesar")
+	for fraction: float in [0.0, 0.34, 0.49, 0.93]:
+		var expected := "legions_depart" if fraction >= 0.42 else "caesar_orders"
+		_seek_forward(game, fraction)
+		_expect(director.shot_id == expected, "Departure cut " + str(fraction))
+		_offscreen(director, stage)
+		_line(game, "i00_departure", "Caesar")
+	# The old beat index remains a genuine checkpoint, not a reconstruction.
+	_expect(game._restore_opening(), "Restore existing production checkpoint")
+	director = game.opening_director
+	stage = director.get("_i00_stage")
+	_line(game, "i00_departure", "Caesar")
+	_offscreen(director, stage)
+	_expect(JSON.stringify(game.model.data) == state, "Sampling, pausing and restoring the prologue do not mutate saved campaign state")
+	game.ui._reduce_motion = true
+	game._begin_opening(prologue, 2)
+	game.opening_manual = true
+	director = game.opening_director
+	stage = director.get("_i00_stage")
+	_seek_forward(game, 0.80)
+	_expect(director.shot_id == "caesar_orders" and director.reduced_motion, "Reduced motion safely keeps the single countershot")
+	_line(game, "i00_caesar", "Caesar")
+	_offscreen(director, stage)
+	game._opening_skip()
+	_expect(game.opening_sequence.beats[game.opening_index].id == "objective_handoff" and not game.opening_voice.is_active(), "Skip stops the original voice and retains the objective handoff")
+	_expect(not stage.is_visible_in_tree(), "Skip hides the authentic wartime camp")
+	game._opening_next()
+	_expect(game.opening_sequence.id == "childhood_home", "The prologue still hands off to the existing family film")
 	game._show_menu()
 	game.free()
 	await process_frame
 	await MixerTeardown.drain(self)
 	for failure: String in failures:
 		printerr("FAIL: ", failure)
+	print("I00_OFFSCREEN_CHECKS ", checks - failures.size(), "/", checks)
 	print("I00_COMMAND_ACTING_RESULT failures=", failures.size())
 	quit(0 if failures.is_empty() else 1)
 
 
-func _pose(figure: Node3D) -> Dictionary:
-	var rig: Skeleton3D = figure._motion.skeleton
-	var pose := {}
-	if rig == null:
-		return pose
-	rig.force_update_all_bone_transforms()
-	for bone: String in BONES:
-		var index := rig.find_bone(bone)
-		if index >= 0:
-			pose[bone] = rig.get_bone_global_pose(index)
-	return pose
+func _seek_forward(game: Node, fraction: float) -> void:
+	var beat: Dictionary = game.opening_sequence.beats[game.opening_index]
+	var duration := maxf(float(beat.duration), game.opening_voice_duration)
+	game._opening_process(maxf(0.0, fraction * duration - game.opening_elapsed))
 
 
-func _present(pose: Dictionary) -> bool:
-	var present := pose.size() == BONES.size()
-	_expect(present, "The scene must provide both original officer-rig hands, head and feet")
-	return present
+func _line(game: Node, id: String, speaker: String) -> void:
+	var beat: Dictionary = game.opening_sequence.beats[game.opening_index]
+	var voice: Node = game.opening_voice
+	_expect(str(beat.id) == id and str(beat.speaker) == speaker, "Existing beat and speaker: " + id)
+	_expect(voice.is_active() and str(voice.current.get("line_id", "")) == "I-00." + id, "Original recorded line: " + id)
+	_expect(game.opening_overlay._speaker.text.begins_with(speaker.to_upper()) and game.opening_overlay._text.text == str(beat.text), "Exact caption and speaker retained: " + id)
+	if speaker == "Caesar":
+		_expect(voice.face == null, "Offscreen Caesar audio is not bound to any other face")
 
 
-func _same(a: Dictionary, b: Dictionary) -> bool:
-	for key: String in BONES:
-		if not Transform3D(a[key]).is_equal_approx(b[key]):
-			return false
-	return true
-
-
-func _hand_delta(a: Dictionary, b: Dictionary, hand: String) -> float:
-	return Vector3(Transform3D(a[hand]).origin).distance_to(Transform3D(b[hand]).origin)
-
-
-func _feet_match(a: Dictionary, b: Dictionary) -> bool:
-	return Transform3D(a.Foot_L).is_equal_approx(b.Foot_L) and Transform3D(a.Foot_R).is_equal_approx(b.Foot_R)
+func _offscreen(director: Node, stage: Node3D) -> void:
+	_expect(stage.speaker("caesar") == null and stage.find_child("Caesar", true, false) == null, "No Caesar body in the stage")
+	_expect(not stage.speaker("labienus").is_visible_in_tree() and director._speaker == null, "No officer body substitutes for offscreen Caesar")
+	var subject: Node3D = stage._foreground[4]
+	_expect(director.camera.is_position_in_frustum(subject.gaze_anchor()), "Camera shows the actual central legion in " + director.shot_id)
+	_expect(director.camera.global_transform.is_finite(), "Finite live camera pose")
 
 
 func _expect(ok: bool, label: String) -> void:
+	checks += 1
 	if not ok:
 		failures.append(label)

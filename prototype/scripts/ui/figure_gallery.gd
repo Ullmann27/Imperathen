@@ -3,8 +3,6 @@ extends MarginContainer
 signal closed
 
 const Origins := preload("res://scripts/strategy/origins.gd")
-const People := preload("res://scripts/domain/political_persons.gd")
-const MotionPreview := preload("res://scripts/ui/historical_motion_preview.gd")
 const TROOPS := ["legionary","auxiliary_spear","archer","centurion","signifer","emperor"]
 const ORIGIN_IDS := ["italia","germania","han","wa","vistula"]
 const FRIENDS := {"italia":"marcus","germania":"albrun","han":"lin","wa":"aki","vistula":"mira"}
@@ -31,8 +29,6 @@ var _picker := OptionButton.new()
 var _title := Label.new()
 var _caption := Label.new()
 var _details := VBoxContainer.new()
-var _motion_preview: SubViewportContainer
-var _pose_toggle := CheckButton.new()
 
 
 static func arrival_ids(home: String, years: int = 12) -> Array:
@@ -50,8 +46,6 @@ static func texture(id: String) -> Texture2D:
 
 
 static func caption(id: String) -> Dictionary:
-	if id == People.CAESAR:
-		return {"name":People.PEOPLE[id].name, "context":"Gangstudie am Platz auf dem vorläufigen I-00-Offiziersmodell. Keine Missionsszene."}
 	if ROLE_NAMES.has(id):
 		return {"name":ROLE_NAMES[id],"context":ROLE_INFO[id]}
 	if id in ["adult_italia","adult_marcus"]:
@@ -120,9 +114,6 @@ func _ready() -> void:
 	if from_journal:
 		_filters.append("journal")
 		_section.add_item("Mein Lebensweg")
-	else:
-		_filters.append("historical_motion")
-		_section.add_item("Historische Bewegungsprobe")
 	_section.item_selected.connect(func(index: int): _set_filter(_filters[index]))
 	_picker.item_selected.connect(func(index: int): _select(index))
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -132,14 +123,6 @@ func _ready() -> void:
 	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_caption.add_theme_color_override("font_color",GOLD)
 	_details.add_child(_caption)
-	_pose_toggle.name = "HistoricalMotionUseAuthored"
-	_pose_toggle.text = "Angepasste Bewegung"
-	_pose_toggle.button_pressed = true
-	_pose_toggle.hide()
-	_pose_toggle.toggled.connect(func(enabled: bool):
-		if is_instance_valid(_motion_preview):
-			_motion_preview.authored = enabled)
-	_details.add_child(_pose_toggle)
 	var navigation := HBoxContainer.new()
 	_details.add_child(navigation)
 	for spec in [["‹ Vorige",-1],["Nächste ›",1]]:
@@ -174,8 +157,6 @@ func _set_filter(group: String, prefer: String = "") -> void:
 			_ids = TROOPS.duplicate()
 		"journal":
 			_ids = arrival_ids(origin,age)
-		"historical_motion":
-			_ids = [People.CAESAR]
 		_:
 			for home in ORIGIN_IDS:
 				_ids.append_array(arrival_ids(home))
@@ -193,29 +174,13 @@ func _set_filter(group: String, prefer: String = "") -> void:
 func _select(index: int) -> void:
 	current_id = _ids[index]
 	_picker.select(index)
-	_update_motion_preview(current_id == People.CAESAR)
 	_image.texture = texture(current_id)
-	var historical := current_id == People.CAESAR
-	var motion_ready: bool = historical and is_instance_valid(_motion_preview) and _motion_preview.is_bound()
-	_missing.text = "Gangstudie nicht verfügbar" if historical else "Bild noch nicht verfügbar"
-	_missing.visible = not motion_ready if historical else _image.texture == null
-	_pose_toggle.visible = motion_ready
+	_missing.visible = _image.texture == null
 	if _image.texture != null and OS.is_debug_build() and OS.has_feature("android"):
 		RenderingServer.frame_post_draw.connect(_report_drawn.bind(current_id,_image.texture),CONNECT_ONE_SHOT)
 	var data := caption(current_id)
 	_title.text = data.name
 	_caption.text = data.context
-
-func _update_motion_preview(enabled: bool) -> void:
-	if enabled and not is_instance_valid(_motion_preview):
-		_motion_preview = MotionPreview.new()
-		_motion_preview.name = "HistoricalMotionPreview"
-		_stage.add_child(_motion_preview)
-	if is_instance_valid(_motion_preview):
-		_motion_preview.visible = enabled and _motion_preview.is_bound()
-		_motion_preview.set_process(_motion_preview.visible)
-	_image.visible = not enabled
-
 
 func _report_drawn(id: String, shown: Texture2D) -> void:
 	if is_visible_in_tree() and current_id == id and _image.texture == shown:

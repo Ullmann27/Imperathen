@@ -569,7 +569,8 @@ func _build_world_fixture() -> void:
 			cinematic.ensure_built()
 			cinematic.position = Vector3.ZERO
 			world_fixture["cinematic"] = cinematic
-			world_fixture["focus"] = cinematic.speaker("caesar")
+			world_fixture["focus"] = cinematic.speaker("labienus")
+			cinematic.show_labienus_for_own_cut(true)
 			_pause_tree(cinematic)
 		"distant_ranks":
 			slot.ground.queue_free()
@@ -622,11 +623,11 @@ func _tick_world(segment: Dictionary, t: float, delta: float) -> void:
 		"cinematic_people":
 			var cinematic: Variant = world_fixture.cinematic
 			cinematic._process(delta)
-			for id: String in ["caesar", "labienus"]:
-				var figure: Variant = cinematic.speaker(id)
-				if str(segment.action) == "world_interact": figure.keep_talking()
-				figure._process(delta)
-			target = Vector3(0, 1, -5) if str(segment.action) == "world_move" else Vector3(-2.4, 1, 2.2)
+			var figure: Node3D = world_fixture.focus
+			if str(segment.action) == "world_interact":
+				figure.keep_talking()
+			figure._process(delta)
+			target = Vector3(0, 1, -5) if str(segment.action) == "world_move" else cinematic.anchor("i00_labienus") + Vector3.UP
 		"distant_ranks":
 			var valley: Variant = world_fixture.valley
 			valley.paused = str(segment.action) == "world_stop"

@@ -86,7 +86,7 @@ func _run() -> void:
 	_check(not environment.fog_enabled and is_equal_approx(environment.tonemap_exposure, 1.12), "Historical fog and exposure never leak into the shared environment")
 	var near := stage._formation[0] as Node3D
 	var far := stage._formation[17] as Node3D
-	var commander := stage.call("speaker", "caesar") as Node3D
+	var commander := stage.call("speaker", "labienus") as Node3D
 	_check(not near.is_processing() and not far.is_processing() and not commander.is_processing(), "Formation and commanders leave their bone clock to the stage")
 	var near_before := _head(near)
 	var far_before := _head(far)
@@ -122,15 +122,15 @@ func _run() -> void:
 	_check(is_equal_approx(float(banner.textile.get_shader_parameter("wind_seconds")), sampled_wind) and is_zero_approx(rain.speed_scale), "Parent visibility also freezes wind and rain")
 	world.show()
 	_check(is_equal_approx(rain.speed_scale, 1.0), "Restoring parent visibility resumes the rain layer")
-	director.begin_beat("caesar")
-	_check(director.play("caesar_orders", 5.0, false, 0.0), "A following spoken historical beat starts")
+	director.begin_beat("labienus")
+	_check(director.play("labienus_orders", 5.0, false, 0.0), "A following spoken historical beat starts")
 	_check(is_equal_approx(stage._legion_clock, 2.0), "A new beat keeps the stage's cumulative presentation time")
 	var speaking_before := _head(commander)
-	director.sample("caesar_orders", 0.15, 0.75)
+	director.sample("labienus_orders", 0.15, 0.75)
 	_check(is_equal_approx(stage._legion_clock, 2.75) and not _head(commander).is_equal_approx(speaking_before), "The new beat advances the actual speaking rig and cumulative stage time")
 	speaking_before = _head(commander)
 	director.set_paused(true)
-	director.sample("caesar_orders", 0.4, 2.0)
+	director.sample("labienus_orders", 0.4, 2.0)
 	_check(_head(commander).is_equal_approx(speaking_before), "Paused historical dialogue also freezes the actual speaker's bones")
 	director.set_paused(false)
 	measurements["sampled_stage_seconds"] = stage._legion_clock

@@ -130,12 +130,12 @@ func _run() -> void:
 	_check(not is_equal_approx(float(front.textile.get_shader_parameter("wind_seconds")),wind_before), "Resume continues the wind clock")
 	var rain := stage.get_node_or_null("Rain") as GPUParticles3D
 	_check(rain != null and rain.amount >= 700 and rain.lifetime > 1.0, "The Aquileia cold open owns a real rain layer")
-	var caesar := stage.speaker("caesar")
+	_check(stage.speaker("caesar") == null and stage.find_child("Caesar", true, false) == null, "The rejected Caesar body is not instantiated")
+	_check(stage._speakers.keys() == ["labienus"], "No replacement officer enters the stage under Caesar's identity")
 	var labienus := stage.speaker("labienus")
-	_check(caesar != null and labienus != null and caesar != labienus, "Caesar and Labienus have separate presentation figures")
-	_check(str(caesar.get_parent().get_meta("historical_visual_status", "")) == "placeholder_pending_reference_review", "Caesar preview is explicitly blocked from being mistaken for a reviewed historical likeness")
-	_check(str(labienus.get_parent().get_meta("historical_visual_status", "")) == "placeholder_pending_reference_review", "Labienus preview is explicitly blocked from being mistaken for a reviewed historical likeness")
-	var anchors := ["i00_standard","i00_legions","i00_caesar","i00_labienus","i00_road"]
+	_check(is_instance_valid(labienus) and not labienus.is_visible_in_tree(), "Only Labienus has a figure, hidden until his own shot")
+	_check(is_instance_valid(labienus) and str(labienus.get_parent().get_meta("historical_visual_status", "")) == "placeholder_pending_reference_review", "Labienus retains his distinct presentation identity")
+	var anchors := ["i00_standard","i00_legions","i00_caesar","i00_labienus","i00_road","i00_listening_ranks"]
 	var positions: Array[Vector3] = []
 	for key: String in anchors:
 		var at: Vector3 = stage.anchor(key)
