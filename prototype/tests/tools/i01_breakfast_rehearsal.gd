@@ -273,11 +273,18 @@ func _pose_candidate(id: String, actor: ActorView) -> bool:
 	var probe := HandProbe.new()
 	var use_rehearsal_reach := str(_args.get("reach-ik","0")) == "1"
 	var solved := 0
+	var min_exterior := INF
 	if _cups.has(id) and (not reach.is_empty() or use_rehearsal_reach):
 		var cup: Node3D = _cups[id]
 		var samples := 32
 		var probe_ready := probe.bind(actor.rig, actor.get_node("Model"), cup)
 		_check(probe_ready, id + " actual right-hand mesh samples bound to cup")
+		if probe_ready and use_rehearsal_reach:
+			var seated_clearance := probe.exterior_clearance_m()
+			_check(is_finite(seated_clearance) and seated_clearance >= .002,
+				id + " known seated hand remains outside ceramic and mouth")
+			_rows[id+"_seated_cup_clearance_m"] = seated_clearance if is_finite(seated_clearance) else null
+
 		for i in samples + 1:
 			var t := float(i) / float(samples)
 			if use_rehearsal_reach:
@@ -291,6 +298,9 @@ func _pose_candidate(id: String, actor: ActorView) -> bool:
 			else:
 				actor.motion.play(reach)
 				actor.motion.seek(actor.motion.get_animation(reach).length * t, true)
+			if use_rehearsal_reach and probe_ready:
+				var clearance := probe.exterior_clearance_m()
+				min_exterior = minf(min_exterior,clearance)
 			var wrist := _bone(actor,"Hand_R")
 			if wrist.is_finite():
 				contact = minf(contact, wrist.distance_to(cup.global_position + Vector3.UP * .09))
@@ -302,11 +312,30 @@ func _pose_candidate(id: String, actor: ActorView) -> bool:
 				longest_contact = maxi(longest_contact, consecutive_contact)
 			else:
 				consecutive_contact = 0
+		if probe_ready and use_rehearsal_reach and id == "silvanus" and reach == "Breakfast_Reach":
+			# Interim safe partial reach demonstration, not a way to pass grasp.
+			actor.motion.play(reach)
+			actor.motion.advance(0.0)
+			var safe_min := INF
+			for i in range(151):
+				actor.motion.seek(.38 * float(i) / 150.0, true)
+				safe_min = minf(safe_min,probe.exterior_clearance_m())
+			_rows["silvanus_partial_reach"] = {
+				"authored_clip":reach,"clip_limit_s":.38,"samples":151,
+				"minimum_outer_plane_clearance_m":safe_min if is_finite(safe_min) else null,
+				"grasp_proved":false
+			}
+			_check(is_finite(safe_min) and safe_min >= .002, "Silvanus partial native reach keeps clear of the cup")
 		actor.motion.play(clip)
 		actor.motion.seek(maxf(0.0, duration - .001), true)
 		actor.motion.pause()
 	_rows[id + "_reach"] = {"clip":reach,"minimum_wrist_to_cup_centre_m":contact if is_finite(contact) else null, "minimum_surface_sample_distance_m":skin_contact if is_finite(skin_contact) else null, "peak_near_skin_vertices":max_contact_vertices,"consecutive_3_vertex_contact_samples":longest_contact,"finger_grasp_proved":false,"rehearsal_reach_ik":use_rehearsal_reach,"solved_samples":solved}
 	_check(longest_contact >= 4, id + " sustained actual hand proximity against cup, not a wrist-only match")
+	if use_rehearsal_reach:
+		_rows[id+"_reach"]["minimum_outer_plane_clearance_m"] = min_exterior if is_finite(min_exterior) else null
+		_rows[id+"_reach"]["sampled_exterior_separation_certified"] = is_finite(min_exterior) and min_exterior >= .002
+		_check(bool(_rows[id+"_reach"]["sampled_exterior_separation_certified"]),
+			id + " no certified exterior separation at every sampled pose; do not approve this cup contact")
 	return true
 
 func _julia_seated_reaction_contract(actor: ActorView) -> void:

@@ -5,6 +5,9 @@ const GRIP_RADIUS := .018
 var _rig: Skeleton3D
 var _vertices: Array[Dictionary] = []
 var _cup: Dictionary = {}
+var _clearance_vertices: Array[Dictionary] = []
+var _outside := Vector3.ZERO
+var _cup_support := -INF
 
 func _cell(at: Vector3) -> Vector3i:
 	return Vector3i(floori(at.x / CELL), floori(at.y / CELL), floori(at.z / CELL))
@@ -12,10 +15,18 @@ func _cell(at: Vector3) -> Vector3i:
 func bind(rig: Skeleton3D, model: Node3D, cup: Node3D) -> bool:
 	_rig = rig
 	_vertices.clear()
+	_clearance_vertices.clear()
 	_cup.clear()
+	_cup_support = -INF
 	var hand := rig.find_bone("Hand_R")
-	if hand < 0:
+	var shoulder := rig.find_bone("Arm_R")
+	if hand < 0 or shoulder < 0:
 		return false
+	_outside = rig.to_global(rig.get_bone_global_pose(shoulder).origin) - cup.global_position
+	_outside.y = 0.0
+	if _outside.length_squared() <= .001:
+		return false
+	_outside = _outside.normalized()
 	for piece: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		if piece.skin == null or piece.mesh == null:
 			continue
@@ -42,6 +53,8 @@ func bind(rig: Skeleton3D, model: Node3D, cup: Node3D) -> bool:
 			var amount := roundi(float(bonds.size()) / float(vertices.size()))
 			if amount not in [4,8] or bonds.size() != amount * vertices.size() or weights.size() != bonds.size():
 				return false
+			var has_hand_weight := PackedByteArray()
+			has_hand_weight.resize(vertices.size())
 			for n in vertices.size():
 				var score := 0.0
 				for w in amount:
@@ -50,6 +63,7 @@ func bind(rig: Skeleton3D, model: Node3D, cup: Node3D) -> bool:
 						return false
 					if names[bonds[k]] != 0:
 						score += weights[k]
+				has_hand_weight[n] = 1 if score > 0.000001 else 0
 				if score < .65:
 					continue
 				var influences: Array[Dictionary] = []
@@ -59,6 +73,35 @@ func bind(rig: Skeleton3D, model: Node3D, cup: Node3D) -> bool:
 						var b := bonds[k]
 						influences.append({"bone":ids[b],"local":inverse[b] * vertices[n],"weight":weights[k]})
 				_vertices.append({"binds":influences})
+			# For exterior separation include all vertices of triangles with
+			# any hand weight, not only the sparse majority-hand samples.
+			var marked := has_hand_weight.duplicate()
+			var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+			var total := indices.size() if not indices.is_empty() else vertices.size()
+			if total % 3 != 0:
+				return false
+			for i in range(0,total,3):
+				var a := indices[i] if not indices.is_empty() else i
+				var b := indices[i+1] if not indices.is_empty() else i+1
+				var c := indices[i+2] if not indices.is_empty() else i+2
+				if mini(a,mini(b,c)) < 0 or maxi(a,maxi(b,c)) >= vertices.size():
+					return false
+				if has_hand_weight[a] or has_hand_weight[b] or has_hand_weight[c]:
+					marked[a] = 1
+					marked[b] = 1
+					marked[c] = 1
+			for n in vertices.size():
+				if not marked[n]:
+					continue
+				var bindings: Array[Dictionary] = []
+				for w in amount:
+					var wi := n*amount+w
+					var joint: int = bonds[wi]
+					if weights[wi] > 0.0:
+						bindings.append({"bone":ids[joint],"local":inverse[joint]*vertices[n],"weight":weights[wi]})
+				if bindings.is_empty():
+					return false
+				_clearance_vertices.append({"binds":bindings})
 	for piece: MeshInstance3D in cup.find_children("*", "MeshInstance3D", true, false):
 		if piece.mesh == null:
 			continue
@@ -67,13 +110,32 @@ func bind(rig: Skeleton3D, model: Node3D, cup: Node3D) -> bool:
 			var vertices: PackedVector3Array = array[Mesh.ARRAY_VERTEX]
 			for vertex: Vector3 in vertices:
 				var at := piece.to_global(vertex)
+				_cup_support = maxf(_cup_support, at.dot(_outside))
 				if at.y - cup.global_position.y < .025:
 					continue # The underside does not count as a grasp.
 				var cell := _cell(at)
 				if not _cup.has(cell):
 					_cup[cell] = PackedVector3Array()
 				_cup[cell].append(at)
-	return _vertices.size() >= 16 and not _cup.is_empty()
+	return (_vertices.size() >= 16 and _clearance_vertices.size() >= 16
+		and not _cup.is_empty() and is_finite(_cup_support))
+
+
+## Sufficient separator at a sampled pose, not a penetration-depth query.
+## Negative cannot clear the pose; positive is not evidence of a grasp.
+func exterior_clearance_m() -> float:
+	if not is_finite(_cup_support) or _clearance_vertices.is_empty():
+		return -INF
+	var pose: Array[Transform3D] = []
+	for i in _rig.get_bone_count():
+		pose.append(_rig.global_transform * _rig.get_bone_global_pose(i))
+	var least := INF
+	for vertex: Dictionary in _clearance_vertices:
+		var at := Vector3.ZERO
+		for binding: Dictionary in vertex.binds:
+			at += (pose[binding.bone] * Vector3(binding.local)) * float(binding.weight)
+		least = minf(least, at.dot(_outside) - _cup_support)
+	return least
 
 func measure() -> Dictionary:
 	var pose: Array[Transform3D] = []
