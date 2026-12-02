@@ -126,6 +126,7 @@ def main():
             ("military_cast_gate", ["--fixed-fps", "60", "--script", "res://tests/military_cast_gate_test.gd"], "MILITARY_CAST_GATE"),
             ("adult_cast_entry", ["--fixed-fps", "60", "--script", "res://tests/adult_cast_entry_test.gd"], "ADULT_CAST_ENTRY"),
             ("adult_cast_inventory", ["--fixed-fps", "60", "--script", "res://tests/adult_cast_inventory_test.gd", "--", f"--report={report / 'adult-cast-inventory.json'}"], "ADULT_CAST_INVENTORY"),
+            ("combat_motion_roles", ["--fixed-fps", "60", "--script", "res://tests/combat_motion_roles_test.gd"], '"errors":[]'),
             ("combat_actions", ["--script", "res://tests/combat_actions_test.gd"], "COMBAT_ACTIONS_PASS"),
             ("city_training", ["--fixed-fps", "60", "--script", "res://tests/city_training_test.gd"], "CITY_TRAINING_PASS"),
             ("combat_model", ["--script", "res://tests/combat_model_integration_test.gd"], "COMBAT_MODEL_PASS"),
