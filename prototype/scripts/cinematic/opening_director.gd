@@ -370,6 +370,17 @@ func _apply_sample(normalized_time: float) -> void:
 			target_end = anchor+Vector3(0,1.2,-.25)
 			fov_start = 57.0
 			fov_end = 55.0
+			# The licensed, exact cast candidate is mounted only by the
+			# isolated I-00 review; normal intro stays on the campsite.
+			var review := _i00_stage.get_node_or_null("MeshyMailSoldierReview") as Node3D
+			if is_instance_valid(review):
+				var mark := review.global_position
+				start = mark + Vector3(.32,1.53,2.52)
+				end = mark + Vector3(.24,1.48,2.44)
+				target_start = mark + Vector3(0,1.0,0)
+				target_end = target_start
+				fov_start = 46.0
+				fov_end = 46.0
 		"caesar_orders":
 			# The legacy shot ID still resolves when loading an old checkpoint.
 			# Hold the central field sign and tent line, not an actor mark.
