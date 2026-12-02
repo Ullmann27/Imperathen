@@ -28,6 +28,9 @@ from build_android_prototype import (
     run, source_fingerprint, atomic_copy, file_sha256,
 )
 from android_signing_identity import verify_signing_identity, SigningIdentityError
+from imperathen_delivery_quality import APPROVALS as WORLD_APPROVALS, FILENAME as WORLD_QUALITY_FILENAME
+from imperathen_delivery_quality import QualityError, verify as verify_world_quality
+from motion_quality_gate import source_commit, source_fingerprint as motion_fingerprint
 
 
 def build(args: argparse.Namespace) -> Path:
@@ -50,6 +53,13 @@ def build(args: argparse.Namespace) -> Path:
     # Prevent accidental use of a real production signing alias on this branch.
     if args.keystore_user != "imperathen-qa":
         raise BuildError("Only the dedicated test key alias imperathen-qa is accepted.")
+    revision = source_commit(REPOSITORY)
+    fingerprint = motion_fingerprint(REPOSITORY)
+    quality_proof = REPOSITORY / "artifacts" / "quality" / WORLD_QUALITY_FILENAME
+    try:
+        quality_hash = verify_world_quality(quality_proof, revision, fingerprint, REPOSITORY / WORLD_APPROVALS)
+    except QualityError as err:
+        raise BuildError(str(err)) from err
     original_preset = (source / "export_presets.cfg").read_bytes()
     baseline = source_fingerprint(source)
     output = args.output.resolve()
@@ -97,7 +107,16 @@ def build(args: argparse.Namespace) -> Path:
             raise BuildError("Signer and static APK report refer to different APK bytes.")
         if source_fingerprint(source) != baseline or (source/"export_presets.cfg").read_bytes() != original_preset:
             raise BuildError("The original game source or package preset was modified.")
+        if (motion_fingerprint(REPOSITORY) != fingerprint
+                or verify_world_quality(quality_proof, revision, fingerprint,
+                                        REPOSITORY / WORLD_APPROVALS) != quality_hash):
+            raise BuildError("Exact world quality evidence changed during export.")
+        staged_quality = folder / WORLD_QUALITY_FILENAME
+        staged_quality.write_bytes(quality_proof.read_bytes())
+        if file_sha256(staged_quality) != quality_hash:
+            raise BuildError("Exact world quality proof changed before copying.")
         atomic_copy(export_path,output)
+        atomic_copy(staged_quality, output.with_suffix(".world-quality.json"))
         report = {
             "schema_version":1,"status":"SIGNED_UNRELEASED_QA_APK",
             "package":QA_PACKAGE,
@@ -112,7 +131,8 @@ def build(args: argparse.Namespace) -> Path:
             "apk":output.name,"apk_size_bytes":output.stat().st_size,
             "apk_sha256":exact_hash,
             "created_utc":datetime.now(timezone.utc).isoformat(),
-            "source_commit":environment.get("GITHUB_SHA"),
+            "source_commit":revision,
+            "world_quality_sha256":quality_hash,
             "renderer":"gl_compatibility",
             "abi":"arm64-v8a",
             "signature_verified":True,
