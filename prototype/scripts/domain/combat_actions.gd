@@ -15,6 +15,7 @@ const STAMINA_LIMIT := 100.0
 const STAMINA_RECOVERY := 12.0
 const EPSILON := 0.000001
 const MIN_CONTACT_DISTANCE := 0.25
+const GUARD_COST := 10.0
 const GUARD_SECONDS := 0.85
 const Abilities = preload("res://scripts/story/chapter_abilities.gd")
 const CityTrade = preload("res://scripts/city_trade.gd")
@@ -117,7 +118,7 @@ static func execute(data: Dictionary, command: String, args: Dictionary) -> Dict
 		return _result(false, "Lass die aktuelle Bewegung ausklingen.")
 	if command != "village_unarmed_attack":
 		var dodge := command == "village_unarmed_dodge"
-		var cost := 16.0 if dodge else 10.0
+		var cost := 16.0 if dodge else GUARD_COST
 		if float(combat.stamina) + EPSILON < cost:
 			return _result(false, "Du brauchst einen Augenblick, um wieder Luft zu bekommen.")
 		combat.stamina = maxf(0.0, float(combat.stamina) - cost)

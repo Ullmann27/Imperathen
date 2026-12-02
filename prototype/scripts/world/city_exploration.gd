@@ -131,6 +131,12 @@ var _actions: HBoxContainer
 var _techniques: OptionButton
 var _tablet_dialog := AcceptDialog.new()
 
+## Street extras, vendors and the watch must all have approved casting.
+## The exported city layout currently supplies anonymous shared bodies.
+static func has_admitted_public_cast() -> bool:
+	return false
+
+
 func _ready() -> void:
 	name = "CityExploration"
 	_build_ground()
@@ -802,23 +808,9 @@ func _physics_process(delta: float) -> void:
 			street_watch.tick(delta)
 		_place_camera(delta)
 		return
-	var speed := RUN_SPEED if running else WALK_SPEED
 	var previous_yaw := figure.rotation.y
 	var holding_attack := _action_left > 0.0 or not _pending_training_attack.is_empty()
-	if direction.length_squared()>0.01 and not holding_attack:
-		figure.rotation.y = rotate_toward(figure.rotation.y,atan2(-direction.x,-direction.z),delta*4.5)
-		var alignment := maxf(0.0, Vector3.FORWARD.rotated(Vector3.UP, figure.rotation.y).dot(direction.normalized()))
-		speed *= alignment * alignment
-	var desired := direction*speed if not holding_attack else Vector3.ZERO
-	# Constant-magnitude horizontal acceleration avoids faster diagonal starts.
-	# Combat input decelerates through the same physics path instead of hard
-	# resetting both axes, which used to cause an abrupt foot-plant snap.
-	var planar := Vector3(player.velocity.x,0.0,player.velocity.z)
-	var accelerating := desired.length_squared() > 0.0001 and planar.dot(desired) >= 0.0
-	var acceleration := (RUN_ACCELERATION if running else WALK_ACCELERATION) if accelerating else BRAKING_DECELERATION
-	planar = planar.move_toward(desired,maxf(delta,0.0)*acceleration)
-	player.velocity.x = planar.x
-	player.velocity.z = planar.z
+	advance_planar_motion(player, figure, direction, running, holding_attack, delta)
 	player.velocity.y = -0.3 if player.is_on_floor() else player.velocity.y-19.6*delta
 	var previous_position := player.position
 	var horizontal_motion := Vector3(player.velocity.x,0,player.velocity.z)*delta
@@ -847,6 +839,24 @@ func _physics_process(delta: float) -> void:
 		else:
 			figure.youth_ground_floor_y=nominal
 	_place_camera(delta)
+
+## Shared input-to-motion law for the city and the independent arena floor.
+static func advance_planar_motion(body: CharacterBody3D, visual: Node3D, direction: Vector3, running: bool, holding_action: bool, delta: float) -> void:
+	var speed := RUN_SPEED if running else WALK_SPEED
+	if direction.length_squared()>0.01 and not holding_action:
+		visual.rotation.y = rotate_toward(visual.rotation.y,atan2(-direction.x,-direction.z),delta*4.5)
+		var alignment := maxf(0.0, Vector3.FORWARD.rotated(Vector3.UP, visual.rotation.y).dot(direction.normalized()))
+		speed *= alignment * alignment
+	var desired := direction*speed if not holding_action else Vector3.ZERO
+	# Constant-magnitude horizontal acceleration avoids faster diagonal starts.
+	# Combat input decelerates through the same physics path instead of hard
+	# resetting both axes, which used to cause an abrupt foot-plant snap.
+	var planar := Vector3(body.velocity.x,0.0,body.velocity.z)
+	var accelerating := desired.length_squared() > 0.0001 and planar.dot(desired) >= 0.0
+	var acceleration := (RUN_ACCELERATION if running else WALK_ACCELERATION) if accelerating else BRAKING_DECELERATION
+	planar = planar.move_toward(desired,maxf(delta,0.0)*acceleration)
+	body.velocity.x = planar.x
+	body.velocity.z = planar.z
 
 ## Adapt the independently tested CharacterCore swept-capsule entry to the
 ## existing city controller. The city still owns its original body, visuals,

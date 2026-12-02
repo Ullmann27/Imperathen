@@ -214,6 +214,9 @@ func _observe_sole(actor: CharacterBody3D, figure: Node3D, side: int, bones: Arr
 	anchor.frames += 1
 	row.longest_stance_frames = maxi(row.longest_stance_frames, anchor.frames)
 	foot["stance_frames"] = anchor.frames
+	var tracked: Vector3 = points[int(anchor.vertex)]
+	foot["stance_vertex"] = int(anchor.vertex)
+	foot["stance_world"] = [tracked.x, tracked.y, tracked.z]
 	if int(anchor.frames) >= 3:
 		var drift: float = _planar(points[int(anchor.vertex)], anchor.point)
 		foot["stance_drift_m"] = drift

@@ -50,6 +50,7 @@ const MESHY_YOUTH_OUTFITS := YouthOutfit.RESOURCES
 # ACCAD measured cycle distance, retargeted to the original 1.50 m youth.
 # The retarget report and the source-specific test verify these values.
 const YOUTH_MOCAP_STRIDES := {"march":1.36795,"run":2.38253}
+const AdultCast := preload("res://scripts/visuals/adult_cast.gd")
 const FRONTIER_PATH := "res://assets/characters/frontier_%s_%d.glb"
 const PARENT_PATH := "res://assets/characters/frontier_parent_%s_%d.glb"
 const APPEARANCES := ["civilian_man", "civilian_woman", "elder", "legionary", "officer", "spearman", "archer"]
@@ -165,6 +166,8 @@ var _npc_floor_frame := -1
 var _npc_floor_at := Transform3D.IDENTITY
 var _npc_floor_drop := INF
 var _npc_floor_contact := KinematicCollision3D.new()
+## The controlled arena Marcus also plants his original boots through a standing practice cue.
+var fit_marcus_arena_floor := false
 var youth_ground_floor_y := INF
 var _youth_soles := YouthSoleContact.new()
 var _overlay_offsets: Array[Quaternion] = []
@@ -216,6 +219,8 @@ func configure_meshy(stable_id: String) -> bool:
 	# Keep authored child/player identity and retain the current live fallback
 	# until a complete imported derivative set exists.
 	var selected := stable_id if age >= 18 and role not in ["player", "companion"] and MeshyCharacters.owner_asset_allowed(stable_id, resident_id) and MeshyCharacters.has_complete_set(stable_id) and MeshyEquipment.has_complete_set(stable_id) else ""
+	if age >= 18 and not selected.is_empty() and not AdultCast.accepts(resident_id, MeshyCharacters.PATH % [selected, 0]):
+		selected = ""
 	# A rejected override must not remove the already loaded named original.
 	# Explicit clearing and the other Meshy actor routes retain their contract.
 	if selected.is_empty() and not stable_id.is_empty() and _uses_owner_civilian():
@@ -315,6 +320,11 @@ func _frontier_identity() -> String:
 
 
 func _path(level: int) -> String:
+	if age >= 18:
+		if AdultCast.complete(resident_id):
+			var adult_path := MeshyCharacters.PATH % [MeshyCharacters.OWNER_STORY[resident_id], level]
+			return adult_path if AdultCast.accepts(resident_id, adult_path) else ""
+		return ""
 	if role == "regional_worker":
 		var worker_name := home + "_farmer" if home in ["han", "wa"] else "farmer"
 		return "res://assets/landscape/" + worker_name + ".glb"
@@ -335,21 +345,6 @@ func _path(level: int) -> String:
 				complete_set = false
 		if complete_set:
 			return HERO_PATH % level
-	if role == "resident" and age >= 18 and resident_id in ["julia", "silvanus"]:
-		var complete_parent := true
-		for tier in 4:
-			if not ResourceLoader.exists(PARENT_PATH % [resident_id, tier], "PackedScene"):
-				complete_parent = false
-		if complete_parent:
-			return PARENT_PATH % [resident_id, level]
-	var frontier := _frontier_identity()
-	if not frontier.is_empty():
-		var complete_set := true
-		for candidate in 4:
-			if not ResourceLoader.exists(FRONTIER_PATH % [frontier, candidate], "PackedScene"):
-				complete_set = false
-		if complete_set:
-			return FRONTIER_PATH % [frontier, level]
 	return _legacy_path(level)
 
 
@@ -376,6 +371,9 @@ func _reload(level: int) -> void:
 	var previous_scale := body.scale if body else Vector3.ONE
 	var previous_detail := detail
 	var path := _path(level)
+	if path.is_empty():
+		_withhold_body(level)
+		return
 	var replacement := _instantiate(path)
 	if not replacement and is_instance_valid(body) and _motion_identity == identity and previous_detail >= 0:
 		# A broken import of another tier is not a request to change the
@@ -386,10 +384,12 @@ func _reload(level: int) -> void:
 		if previous_path.ends_with(old_suffix) and path.ends_with(new_suffix) and previous_path.trim_suffix(old_suffix) == path.trim_suffix(new_suffix):
 			push_warning("Character LOD unavailable; retaining working model: " + path)
 			return
-	if not replacement and path != _legacy_path(level):
+	if not replacement and age < 18 and path != _legacy_path(level):
 		path = _legacy_path(level)
 		replacement = _instantiate(path)
 	if not replacement:
+		if age >= 18:
+			_withhold_body(level)
 		push_warning("Character model unavailable: " + path)
 		return
 	var previous_suffix := "_%d.glb" % previous_detail
@@ -529,6 +529,33 @@ func _reload(level: int) -> void:
 		for cached_path: String in scenes.keys():
 			if cached_path.begins_with(family) and cached_path != path:
 				scenes.erase(cached_path)
+
+
+## A role change can reuse a live node. Release the previous person's rig and
+## attachments before that node represents someone whose model is still missing.
+func _withhold_body(level: int) -> void:
+	detail = level
+	active_model_path = ""
+	if not is_instance_valid(body):
+		return
+	_clear_motion18()
+	set_resident_prop("")
+	_gaze.bind(null)
+	_motion = CharacterMotion.new()
+	_face = FacialMotion.new()
+	_hands = HandPose.new()
+	_pose_dress = PoseDress.new()
+	_cloth_targets.clear()
+	_animation_sources.clear()
+	_gear_nodes.clear()
+	_market_nodes.clear()
+	_service_nodes.clear()
+	_blade = null
+	animator = null
+	_motion_identity = ""
+	remove_child(body)
+	body.free()
+	body = null
 
 
 func _instantiate(path: String) -> Node3D:
@@ -1417,6 +1444,8 @@ func refresh_lod(camera: Camera3D) -> void:
 
 
 func _process(delta: float) -> void:
+	if not is_instance_valid(body):
+		return
 	_terrain_floor_offset = 0.0
 	_carry_weight = move_toward(_carry_weight, 1.0 if _carrying_jug else 0.0, maxf(0.0, delta) / CARRY_BLEND_TIME)
 	_gaze.restore()
@@ -1763,7 +1792,10 @@ func _plant_contacts(delta: float) -> void:
 	if _gait_comparison != null and _gait_comparison.stance.has(clip):
 		stance = float(_gait_comparison.stance[clip])
 	var surface_target := Callable()
-	if collision_owner != null and detail <= 1 and clip in ["idle", "march", "run"]:
+	var arena_contact := fit_marcus_arena_floor and role == "companion" and MarcusModel.owns(active_model_path) and clip in ["idle", "march", "run", "block", "train"]
+	if arena_contact and collision_owner != null and collision_owner.is_on_floor():
+		surface_target = _authored_surface_target.bind(collision_owner)
+	elif collision_owner != null and detail <= 1 and clip in ["idle", "march", "run"]:
 		var floor_normal := collision_owner.get_floor_normal() if collision_owner.is_on_floor() else Vector3.UP
 		var tilt_limit := cos(deg_to_rad(3.0))
 		if role == "companion" and MarcusModel.owns(active_model_path) and floor_normal.dot(Vector3.UP) < tilt_limit:
