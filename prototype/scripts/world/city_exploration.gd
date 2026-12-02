@@ -799,8 +799,8 @@ func _physics_process(delta: float) -> void:
 	var holding_attack := _action_left > 0.0 or not _pending_training_attack.is_empty()
 	if direction.length_squared()>0.01 and not holding_attack:
 		figure.rotation.y = rotate_toward(figure.rotation.y,atan2(-direction.x,-direction.z),delta*4.5)
-		var alignment := maxf(0,Vector3.FORWARD.rotated(Vector3.UP,figure.rotation.y).dot(direction))
-		speed *= lerpf(0.3,1,alignment)
+		var alignment := maxf(0.0, Vector3.FORWARD.rotated(Vector3.UP, figure.rotation.y).dot(direction.normalized()))
+		speed *= alignment * alignment
 	var desired := direction*speed if not holding_attack else Vector3.ZERO
 	# Constant-magnitude horizontal acceleration avoids faster diagonal starts.
 	# Combat input decelerates through the same physics path instead of hard

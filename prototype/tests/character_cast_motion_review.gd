@@ -1,5 +1,5 @@
 extends SceneTree
-## Disposable cast proof using exact GLBs and the existing Godot CharacterCore.
+## Reproduces the visually rejected 02.12.2026 cast recording for comparison.
 ## Not a campaign, game combat test or fully accepted motion capture.
 const CoreScene := preload("res://scenes/character_core/imperathen_character.tscn")
 const SkinProbe := preload("res://tests/motion_skin_measurement.gd")
@@ -98,7 +98,7 @@ func _run() -> void:
 	if report == null:
 		quit(2)
 		return
-	report.store_string(JSON.stringify({"scope":"isolated native CharacterCore, original rigs; not game or motion acceptance","tests":results},"  ") + "\n")
+	report.store_string(JSON.stringify({"scope":"archived cast recording using CharacterCore", "visual_review":"rejected", "motion_accepted":false, "tests":results},"  ") + "\n")
 	report.close()
 	quit(1 if failed else 0)
 

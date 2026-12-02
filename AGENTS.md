@@ -8,6 +8,8 @@ nutzen, Runway für Filmaufnahmen und visuelle Bewegungsreferenzen. Vorhandene
 Originale im Konto und im Projekt zuerst wiederverwenden. Vorhandene Abonnements
 nutzen, nichts kaufen oder buchen und keine zusätzlichen Kosten verursachen.
 
+Heinz genehmigt den Upload von IMPERATHEN-Figuren und Animationsdateien an die für diesen Auftrag ausgewählten Animationsdienste. Bei Higgsfield das ausdrücklich genannte Basic-Konto nutzen, Kosten vorab prüfen und einen gezielten Entwurf prüfen, bevor weitere Credits eingesetzt werden.
+
 Zwischen Runway-Film, 3D-Modell, importierter Skelettanimation und spielbarer
 Szene strikt unterscheiden. Godot zeigt und prüft das tatsächliche Modell und die
 Bewegung. Rokoko-Originalexporte nur als echte Skelettdateien zählen. Kein

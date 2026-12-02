@@ -1449,7 +1449,11 @@ func _move_player(delta: float) -> void:
 		var desired_yaw := atan2(-facing.x, -facing.z)
 		_figure.rotation.y = rotate_toward(_figure.rotation.y, desired_yaw, delta * (5.5 if running else 4.2))
 		var alignment := maxf(0.0, Vector3.FORWARD.rotated(Vector3.UP, _figure.rotation.y).dot(direction.normalized()))
-		top_speed *= lerpf(0.3, 1.0, alignment)
+		# Jug approach can intentionally face the prop while sidestepping.
+		if not water_motion.is_empty():
+			top_speed *= lerpf(0.3, 1.0, alignment)
+		else:
+			top_speed *= alignment * alignment
 	_turn_rate = angle_difference(previous_yaw, _figure.rotation.y) / maxf(delta, 0.000001)
 	var desired := direction * top_speed if not in_action else Vector3.ZERO
 	# Match the CityExploration speed response. A single planar movement vector
