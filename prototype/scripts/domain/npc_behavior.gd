@@ -312,7 +312,10 @@ static func daily_window(data: Dictionary, id: String) -> String:
 	var stagger := float(_seed(id)%45)/60.0
 	if hour >= 11.5+stagger and hour < 12.25+stagger:
 		return "meal"
-	if hour >= 15.5+stagger and hour < 16.75+stagger:
+	var errand := SmartObjects.errand_hours(id)
+	if errand == Vector2.INF:
+		errand = Vector2(15.5 + stagger, 16.75 + stagger)
+	if hour >= errand.x and hour < errand.y:
 		return "errand"
 	if hour >= 18.0+stagger or hour < 5.0:
 		return "evening"
@@ -405,7 +408,8 @@ static func view(data: Dictionary, id: String) -> Dictionary:
 	elif person.activity in ["greet","socialize"] and not person.partner.is_empty():
 		mood = "content"
 	var mood_label: String = {"calm":"ruhig","tense":"angespannt","tired":"müde","wary":"zurückhaltend","content":"zufrieden"}[mood]
-	return {"activity":person.activity,"activity_label":ACTIVITY_LABELS[person.activity],"reason":EXPLANATIONS[person.reason],
+	var errand_label := SmartObjects.errand_label(id) if person.activity == "errand" else ""
+	return {"activity":person.activity,"activity_label":ACTIVITY_LABELS[person.activity] if errand_label.is_empty() else errand_label,"reason":EXPLANATIONS[person.reason],
 		"interest":traits.interest,"interest_label":INTEREST_LABELS[traits.interest],"temperament":"gesellig" if traits.sociability >= 0.6 else "bedachtsam",
 		"mood":mood,"mood_label":mood_label,"greeting":_greeting(data,id,person),"decision_since":person.since,
 		"fatigue":person.fatigue,"social_need":person.social_need,"stress":person.stress,"partner":person.partner,

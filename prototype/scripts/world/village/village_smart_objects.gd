@@ -38,6 +38,12 @@ const MARKETS := {
 	"titus":{"object":"wagon", "face":Vector2(7.4, 24.0), "call":"call.general", "range":4.8},
 }
 const MARKET_CALL_SECONDS := 14.0
+## These traders use the original safe corridors. Only the time of each
+## occupation-specific trip and its presentation label are authored here.
+const TRADE_ERRANDS := {
+	"gaius": {"hours": Vector2(9.0, 10.0), "label": "Geht vom Töpferhof zur nördlichen Quergasse"},
+	"sabina": {"hours": Vector2(14.0, 15.0), "label": "Geht vom Tuchstand zu Tullias Weberei"},
+}
 
 
 static func water_station(id: String) -> Vector2:
@@ -117,6 +123,14 @@ static func has_covered_workplace(id: String) -> bool:
 		return false
 	var site := Workplaces.resident_site(id)
 	return ResourceLoader.exists(Workplaces.scene_path(site)) and ResourceLoader.exists(Workplaces.collision_path(site))
+
+
+static func errand_hours(id: String) -> Vector2:
+	return TRADE_ERRANDS.get(id, {}).get("hours", Vector2.INF)
+
+
+static func errand_label(id: String) -> String:
+	return TRADE_ERRANDS.get(id, {}).get("label", "")
 
 
 static func market_call(id: String) -> String:
