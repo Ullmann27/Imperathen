@@ -15,7 +15,12 @@ import zipfile
 from pathlib import Path
 
 PACKAGE = "at.heinz.imperathen.qa"
-PIN = "65756ee748d11ffa75b4d957c7edd99cf8514847707ded9eafd223f710ae0460"
+MARCUS_PINS = (
+    "65756ee748d11ffa75b4d957c7edd99cf8514847707ded9eafd223f710ae0460",
+    "aaffa59ad673f165d8ab8de2cf83d9555fdd906eeed52478b65ef2fe5955cef0",
+    "fe11aff89c8bc81f8e6649234bb88b743ccafa0044a6f63c72577a35d4faecc2",
+    "7eaead16a12e2150a99490914ce960d3bbb764a3afea9caf357ae095e17250e1",
+)
 HERE = Path(__file__).resolve().parent
 PARTS = ("arena", "collision", "structure", "modules", "far")
 ENGINE_ERRORS = re.compile(r"^(?:SCRIPT ERROR:|Parse Error:|ERROR:|USER ERROR:)", re.M)
@@ -70,7 +75,8 @@ def main() -> None:
     names += [f"assets/monuments/colosseum/colosseum_{part}.glb" for part in PARTS]
     names += ["assets/monuments/colosseum/colosseum_layout.json", "assets/characters/marcus_eye_calibration.json"]
     proof = {name: hash_file(original/name) for name in names}
-    require(proof[names[0]] == PIN, "Marcus close model is not the previously reviewed original")
+    for name, pin in zip(names[:4], MARCUS_PINS, strict=True):
+        require(proof[name] == pin, f"Reviewed Marcus asset changed: {name}; actual={proof[name]} expected={pin}")
     for name in names[4:10]:
         require(git(root,"hash-object","prototype/"+name)==git(root,"rev-parse","HEAD:prototype/"+name), f"Arena source changed: {name}")
     sys.path.insert(0,str(root/"tools"))

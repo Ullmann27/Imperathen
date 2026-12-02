@@ -17,7 +17,7 @@ variables:
   OMP_NUM_THREADS: "2"
 arena-only-arm64-test:
   stage: validate
-  image: ubuntu:24.04
+  image: debian:13
   tags: [saas-linux-small-amd64]
   timeout: 2 hours
   retry: 0
@@ -39,8 +39,10 @@ arena-only-arm64-test:
       git -C "$product" rev-parse HEAD HEAD^{tree} > evidence/product-source.txt
       git rev-parse HEAD HEAD^{tree} > evidence/controller.txt
       cd "$product"
-      bash tools/characters/install_marcus_blender.sh "$CI_PROJECT_DIR/pinned-blender" > "$CI_PROJECT_DIR/evidence/marcus-blender-install.log" 2>&1 || { tail -30 "$CI_PROJECT_DIR/evidence/marcus-blender-install.log"; exit 1; }
-      "$CI_PROJECT_DIR/pinned-blender/blender" -b -t 2 --python-exit-code 1 -P tools/characters/build_marcus.py -- --evidence "$CI_PROJECT_DIR/temporary-marcus" > "$CI_PROJECT_DIR/evidence/marcus-build.log" 2>&1 || { tail -30 "$CI_PROJECT_DIR/evidence/marcus-build.log"; exit 1; }
+      test "$(blender --version | head -1)" = "Blender 4.3.2"
+      dpkg-query -W blender blender-data python3-numpy python3-scipy > "$CI_PROJECT_DIR/evidence/marcus-blender-install.log"
+      sha256sum "$(command -v blender)" >> "$CI_PROJECT_DIR/evidence/marcus-blender-install.log"
+      blender -b -t 2 --python-exit-code 1 -P tools/characters/build_marcus.py -- --evidence "$CI_PROJECT_DIR/temporary-marcus" > "$CI_PROJECT_DIR/evidence/marcus-build.log" 2>&1 || { tail -30 "$CI_PROJECT_DIR/evidence/marcus-build.log"; exit 1; }
       python3 -B tools/characters/validate_hero.py prototype/assets/characters/marcus_quality_0.glb prototype/assets/characters/marcus_quality_1.glb prototype/assets/characters/marcus_quality_2.glb prototype/assets/characters/marcus_quality_3.glb --report "$CI_PROJECT_DIR/evidence/marcus-validation.json"
       cp "$CI_PROJECT_DIR/temporary-marcus/marcus-build.json" "$CI_PROJECT_DIR/evidence/marcus-build.json"
       python3 -B tools/ci/bootstrap_local_android.py --provider gitlab --tool-root "$CI_PROJECT_DIR/pinned-tools" --download-cache "$CI_PROJECT_DIR/pinned-downloads" --receipt "$CI_PROJECT_DIR/evidence/toolchain.json" --components engine jdk sdk templates > "$CI_PROJECT_DIR/evidence/toolchain.log" 2>&1 || { tail -70 "$CI_PROJECT_DIR/evidence/toolchain.log"; exit 1; }
