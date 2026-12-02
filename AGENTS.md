@@ -1,5 +1,27 @@
 # Arbeitsauftrag für Agenten – IMPERATHEN
 
+## Werkzeugvorgabe für Figuren, Animation und Film – Heinz, 02.12.2026
+
+Bei beauftragter Figuren-, Bewegungs-, Sprach- und Filmszenenproduktion die vorhandenen
+Werkzeuge selbständig einsetzen. Meshy für individuelle 3D-Quellen und Texturen
+nutzen, Runway für Filmaufnahmen und visuelle Bewegungsreferenzen. Vorhandene
+Originale im Konto und im Projekt zuerst wiederverwenden. Vorhandene Abonnements
+nutzen, nichts kaufen oder buchen und keine zusätzlichen Kosten verursachen.
+
+Zwischen Runway-Film, 3D-Modell, importierter Skelettanimation und spielbarer
+Szene strikt unterscheiden. Godot zeigt und prüft das tatsächliche Modell und die
+Bewegung. Rokoko-Originalexporte nur als echte Skelettdateien zählen. Kein
+Ersatz durch Standbilder, Videopixel oder umbenannte Dateien.
+
+Sextus, Vibius und der junge Hauptcharakter geben die visuelle Messlatte vor.
+Benannte Figuren, insbesondere Caesar und Brutus, brauchen eigene Gesichter,
+Proportionen, zeitgerechte Kleidung, Rollengestik und eine eigene Stimme. Keine
+generischen umgefärbten Doppelrollen. Aussehen unter gleichen Bildbedingungen
+vergleichen. Gehen mit belastetem Standfuß, Laufen, Bremsen, Drehen, Greifen,
+passende Spielkampfanimationen sowie Sprechen mit Stimme und Lippenbewegung
+getrennt am echten Modell abnehmen. Figurenquellen, Missions-IDs und Spielstände
+erhalten. Kein Ersatz der freigegebenen Modelle und kein Main-Merge.
+
 ## Plattformübergreifende Produktion und fünf aktuelle APKs – jüngster Auftrag 30.11.2026
 
 Verbindlich gilt [CLOUD_ANDROID_PRODUCTION.md](docs/engineering/CLOUD_ANDROID_PRODUCTION.md)
