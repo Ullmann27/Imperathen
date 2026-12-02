@@ -169,6 +169,8 @@ func setup(state: Dictionary) -> void:
 	_build_scene()
 	if is_instance_valid(i01_props):
 		i01_props.cancel_water_presentation()
+	if is_instance_valid(i03_props):
+		i03_props.cancel_handoff()
 	for actor in get_tree().get_nodes_in_group("village_people"):
 		if is_ancestor_of(actor): actor.reset_motion()
 	set_build_mode(false)
@@ -260,7 +262,8 @@ func sync_state(state: Dictionary) -> void:
 	if is_instance_valid(i02_props):
 		i02_props.sync_state(state, _figure)
 	if is_instance_valid(i03_props):
-		i03_props.sync_state(state, _figure)
+		var cassia: Node3D = village_life_world.actors.get("cassia")
+		i03_props.sync_state(state, _figure, cassia.get_node_or_null("Figure") if is_instance_valid(cassia) else null)
 	_figure.set_jug_carry((is_instance_valid(i01_props) and i01_props.jug_in_hand()) or (is_instance_valid(i03_props) and i03_props.jug_in_hand()))
 	if is_instance_valid(i04_props):
 		var visit: Dictionary = Childhood.i04_ctx(state) if Childhood.enabled(state) else {"index":-1, "trial_index":-1}
@@ -337,6 +340,8 @@ func is_menu_flight() -> bool:
 
 func set_active(active: bool) -> void:
 	if not active:
+		if is_instance_valid(i03_props):
+			i03_props.cancel_handoff()
 		_cancel_pending_attack()
 		_impact_remaining = 0.0
 		if is_instance_valid(_figure):
@@ -1428,6 +1433,11 @@ func _move_player(delta: float) -> void:
 		axis = Vector2.ZERO
 		water_motion = i01_props.water_approach_motion(_player.global_position, delta)
 		_dodge_remaining = 0.0
+	elif is_instance_valid(i03_props) and i03_props.handoff.active():
+		axis = Vector2.ZERO
+		water_motion = i03_props.handoff.approach()
+		water_active = true
+		_dodge_remaining = 0.0
 	var direction := Vector3(axis.x, 0, axis.y).rotated(Vector3.UP, _camera_yaw)
 	if not water_motion.is_empty():
 		direction = water_motion.direction
@@ -1999,7 +2009,7 @@ func _advance_pending_attack() -> void:
 	if _pending_attack.is_empty():
 		return
 	var water_active: bool = is_instance_valid(i01_props) and i01_props.water_interaction_active()
-	if not _active or _mode != "person" or water_active or CombatActions.busy(_actions.state) or not CombatActions.available(_actions.state, _pending_attack) or int(_actions.state.get("player", {}).get("health", 0)) <= 0:
+	if not _active or _mode != "person" or water_active or (is_instance_valid(i03_props) and i03_props.handoff.active()) or CombatActions.busy(_actions.state) or not CombatActions.available(_actions.state, _pending_attack) or int(_actions.state.get("player", {}).get("health", 0)) <= 0:
 		_cancel_pending_attack()
 		return
 	# Braking remains in the single CharacterBody3D movement owner. Until

@@ -87,6 +87,7 @@ var _film_committing := false
 ## A physical well action is transient. Only its completed presentation may
 ## submit the existing childhood command to the authoritative WorldModel.
 var _pending_well_action: Dictionary = {}
+var _market_handoff_committing := false
 var _well_committing := false
 
 
@@ -107,6 +108,7 @@ func _ready() -> void:
 	world.setup(model.data)
 	world.action_requested.connect(_on_world_action)
 	world.i01_props.jug_action_finished.connect(_on_jug_action_finished)
+	world.i03_props.transfer_contact.connect(_on_market_jug_contact)
 	model.combat_sight_check = world.combat_sight_clear
 	model.confirmed_combat_contact.connect(_on_confirmed_combat_contact)
 	model.npc_sight_check = world.npc_sight_clear
@@ -672,6 +674,15 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 		world.i01_props.begin_jug_action("i01_well")
 		_refresh()
 		return {"ok":true,"pending":true,"message":"Du schöpfst Wasser. Der Krug ist noch leer."}
+	if command == "village_childhood_action" and not _market_handoff_committing and payload.size() == 1 and payload.get("action_id") == "i03_service_bring":
+		var reason := Childhood.i03_reason(model.data, "i03_service_bring")
+		if not reason.is_empty():
+			return {"ok": false, "message": reason}
+		if screen in ["village_dialog", "village_panel"]:
+			_resume()
+		if screen != "playing" or not world.i03_props.begin_handoff():
+			return {"ok": false, "message": "Die Übergabe ist gerade nicht möglich."}
+		return {"ok": true, "pending": true, "message": "Du reichst Cassia den Krug."}
 	var result: Dictionary = model.execute(command, payload, command_id)
 	if result.get("ok",false) and command == "village_childhood_action" and not _well_committing and is_instance_valid(world.i01_props):
 		world.i01_props.begin_jug_action(str(payload.get("action_id","")))
@@ -719,6 +730,14 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 		elif persisted and screen == "playing":
 			_play_mission_notice(str(result.get("message","")),previous_childhood_step,following)
 	return result
+
+
+func _on_market_jug_contact(world_id: String) -> void:
+	if screen != "playing" or world_id != str(model.data.get("world_id", "")) or _market_handoff_committing:
+		return
+	_market_handoff_committing = true
+	_command("village_childhood_action", {"action_id": "i03_service_bring"})
+	_market_handoff_committing = false
 
 
 func _on_jug_action_finished(action: String, completed: bool) -> void:

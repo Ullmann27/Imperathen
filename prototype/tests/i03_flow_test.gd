@@ -18,6 +18,7 @@ var game
 var checks := 0
 var failures: Array[String] = []
 var capture_dir := ""
+var handoff_fixture := ""
 var capture_on_demand := false
 var original_render_loop := true
 var captures: Array = []
@@ -30,7 +31,9 @@ func _initialize() -> void:
 		quit(2)
 		return
 	for arg: String in OS.get_cmdline_user_args():
-		if arg.begins_with("--capture-dir="):
+		if arg.begins_with("--handoff-fixture="):
+			handoff_fixture = arg.trim_prefix("--handoff-fixture=")
+		elif arg.begins_with("--capture-dir="):
 			capture_dir = arg.trim_prefix("--capture-dir=")
 		elif arg == "--capture-on-demand":
 			capture_on_demand = true
@@ -405,10 +408,39 @@ func _test_vid_b_and_service() -> void:
 	await capture("well-jug")
 	_place((_ctx().cassia as Vector2) + Vector2(0.4, 2.2))
 	game.model.capture_npc_observations()
-	var bring: Dictionary = game._command("village_childhood_action", {"action_id":"i03_service_bring"})
-	await frames(4)
-	check(bool(bring.get("ok", false)) and not props.jug_in_hand() and not props.coins_visible() and props.pot_fill() == "large", "After the service the jug is gone, Cassia has the coins, the pot holds the large measure")
-	check(not props.is_physics_processing() and not props.is_processing(), "Released pitcher no longer schedules pose synchronization")
+	if not handoff_fixture.is_empty() and not FileAccess.file_exists(handoff_fixture):
+		check(game.model.save_game(handoff_fixture).get("ok", false), "Save an untouched pre-handoff mission for matched native cameras")
+	var deliver := {"action_id": "i03_service_bring"}
+	var first: Dictionary = game._command("village_childhood_action", deliver)
+	check(first.get("pending", false) and props.jug_in_hand(), "Market action starts before transferring the carried jug")
+	game.world.set_active(false)
+	check(not props.handoff.active() and props.jug_in_hand() and _sp().i03_task == "service_bring", "Pausing before contact returns the same pitcher to the sender")
+	game.world.set_active(true)
+	var bring: Dictionary = game._command("village_childhood_action", deliver)
+	check(bring.get("pending", false) and not game._command("village_childhood_action", deliver).get("ok", false), "A second request cannot start another handoff")
+	var steps: Array[String] = []
+	var contacts := Vector2(INF, INF)
+	var receipt_id: int = props._jug.get_instance_id()
+	var visible_all := true
+	for frame: int in 480:
+		await process_frame
+		visible_all = visible_all and props._jug.is_visible_in_tree() and props._jug.get_instance_id() == receipt_id
+		var stage: String = props.handoff.phase
+		if stage not in steps:
+			steps.append(stage)
+		if _sp().i03_task == "done":
+			contacts = props.handoff.contact
+		if stage == "hold" and _sp().i03_task == "done":
+			break
+	check(steps.has("approach") and steps.has("offer") and steps.has("received") and steps.has("hold"), "Approach, overlap, receipt and stable hold occur on the live bodies: " + str(steps))
+	check(visible_all and maxf(contacts.x, contacts.y) < 0.025, "Both real wrists reach their separate grip patches on the single visible pitcher: " + str(contacts))
+	check(not props.jug_in_hand() and props._jug.is_visible_in_tree() and not props.coins_visible() and props.pot_fill() == "large", "Cassia keeps the visible jug, takes the coins and fills the large salt measure")
+	check(not props.is_physics_processing() and props.is_processing(), "Released pitcher drops sender physics updates; Cassia's two-hand hold follows her posed skeleton")
+	game.world.set_active(false)
+	game.world.set_active(true)
+	game.world.sync_state(game.model.data)
+	check(props.handoff.phase == "hold" and not props.jug_in_hand() and not game.model.data.village.childhood.carried.has("stall_water") and _sp().i03_events.count("I-03.service.done") == 1, "Suspension after the handoff preserves one receipt and the same owner")
+	print("MARKET_HANDOFF_NATIVE phases=", steps, " palm_contact_m=", contacts, " same_visible_pitcher=", visible_all)
 	var again: Dictionary = game._command("village_childhood_action", {"action_id":"i03_service_bring"})
 	check(not again.get("ok", false) and str(again.get("message", "")).contains("bereits"), "Gegenstand bereits bezahlt: " + str(again.get("message", "")))
 	await capture("stall-paid")
@@ -468,6 +500,8 @@ func _test_farewell() -> void:
 	game._continue_game()
 	await frames(6)
 	check(_stage() == "deliver_food" and _sp().i03s == "complete" and game.model.data.companion.met, "Continue keeps the finished errand")
+	var market: Node3D = game.world.i03_props
+	check(not market.jug_in_hand() and market._jug.is_visible_in_tree() and market._jug.position.is_equal_approx(I03.STALL_TABLE + Vector3(0.80, 0.0, 0.38)) and not market.is_processing(), "Reload places the received pitcher on Cassia's existing table without replaying or rescheduling the handoff")
 
 
 func capture(id: String) -> void:

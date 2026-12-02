@@ -4,6 +4,8 @@ extends Node3D
 ## the water jug of the alternative service. Presentation only – everything
 ## is derived from the saved I-03 state and never changes it.
 
+signal transfer_contact(world_id: String)
+
 const I03 = preload("res://scripts/story/i03_shortcut.gd")
 const Art = preload("res://scripts/world/village_art.gd")
 ## Free front strip of the existing table (its own goods stand further back).
@@ -27,6 +29,10 @@ var _skeleton: Skeleton3D
 var _left_bone := -1
 var _figure_body: Node3D
 var _carrying := false
+var _received := false
+var _delivered := false
+var _world_id := ""
+var handoff := preload("res://scripts/world/village/market_jug_handoff.gd").new()
 var _stall: Node3D
 # One visual representation per location: carried by the actual Marcus
 # before the market stance, then on Cassia's existing table.
@@ -157,12 +163,20 @@ func _make_jug() -> Node3D:
 
 
 ## Called from GameWorld.sync_state with the authoritative state.
-func sync_state(state: Dictionary, figure: Node3D) -> void:
+func sync_state(state: Dictionary, figure: Node3D, cassia: Node3D = null) -> void:
+	var session := str(state.get("world_id", ""))
+	if session != _world_id:
+		handoff.clear()
+	_world_id = session
+	handoff.bind(figure, cassia)
 	var enabled: bool = state.get("village", {}).has("childhood")
 	visible = enabled
 	_carrier = figure
 	if not enabled:
 		_carrying = false
+		_received = false
+		_delivered = false
+		handoff.clear()
 		_lane_carrying = false
 		_hide_lane_props()
 		set_process(false)
@@ -184,15 +198,29 @@ func sync_state(state: Dictionary, figure: Node3D) -> void:
 	_salt.scale = Vector3.ONE * (0.92 if salt == "small" else 1.0)
 	_notch.visible = salt == "debt" and open
 	_carrying = state.village.childhood.get("carried", []).has("stall_water")
+	_delivered = s.get("i03_events", []).has("I-03.service.done") and not _carrying
+	_received = open and _delivered and handoff.receiver_available()
+	if _carrying and handoff.phase in ["received", "hold"]:
+		handoff.clear()
+	if _received:
+		handoff.received(_jug)
+	elif not _carrying:
+		handoff.clear()
 	_lane_carrying = I03.errand_open(state) and stance.is_empty()
 	# When the stance is committed, the same objects belong to the stall.
 	# Nothing is awarded to either player or NPC by this visual transition.
-	set_process(_carrying or _lane_carrying)
+	set_process(_carrying or _lane_carrying or _received)
 	set_physics_process(_carrying or _lane_carrying)
 	_sync_lane_props()
 	if _carrying:
 		_ensure_hand()
 		_place_in_hand()
+	elif _received:
+		if handoff.phase == "hold":
+			handoff.sample(0.0, _jug)
+		_jug.show()
+	elif _delivered:
+		_place_on_stall()
 	else:
 		_jug.hide()
 
@@ -213,8 +241,36 @@ func jug_in_hand() -> bool:
 	return _built and _carrying and is_instance_valid(_jug) and _jug.visible
 
 
-func _process(_delta: float) -> void:
+func begin_handoff() -> bool:
+	return _carrying and handoff.start()
+
+
+func cancel_handoff() -> void:
+	handoff.clear()
+	if _received and handoff.receiver_available():
+		handoff.received(_jug)
+	elif _delivered:
+		_place_on_stall()
+	elif _carrying:
+		_sync_held_jug()
+
+
+func _place_on_stall() -> void:
+	# Ownership persists when Cassia leaves or the family finishes its market errand.
+	_jug.transform = Transform3D(Basis.IDENTITY, I03.STALL_TABLE + Vector3(0.80, 0.0, 0.38))
+	_jug.show()
+
+
+func _process(delta: float) -> void:
 	_sync_held_jug()
+	if not handoff.phase.is_empty():
+		var outcome := handoff.sample(delta, _jug)
+		if outcome == "contact":
+			transfer_contact.emit(_world_id)
+			if handoff.phase == "contact":
+				cancel_handoff()
+		elif outcome == "cancel":
+			cancel_handoff()
 
 
 func _physics_process(_delta: float) -> void:
@@ -297,7 +353,9 @@ func _sync_lane_props() -> void:
 
 func _place_in_hand() -> void:
 	# The actual jug remains owned by the market props, not a disposable LOD.
-	if not _carrying or not is_instance_valid(_skeleton) or _left_bone < 0:
+	if not _carrying or handoff.phase not in ["", "approach"]:
+		return
+	if not is_instance_valid(_skeleton) or _left_bone < 0:
 		_jug.hide()
 		return
 	# Carry the pitcher upright with the actual handle at the palm, rather
