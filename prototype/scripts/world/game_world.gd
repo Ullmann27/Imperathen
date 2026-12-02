@@ -36,6 +36,7 @@ var _political_survey_pending := false
 var _political_survey_at := Vector2.ZERO
 var _political_survey_range := 1.6
 var _village_focus := ""
+var _seat := preload("res://scripts/world/village/seat_action.gd").new()
 var _gaze_dialog_actor: Node3D
 var _dodge_remaining := 0.0
 var _dodge_direction := Vector3.ZERO
@@ -158,6 +159,7 @@ func _ready() -> void:
 
 
 func setup(state: Dictionary) -> void:
+	_seat.cancel()
 	_cancel_pending_attack()
 	if state.get("world_id","") != _state.get("world_id",""):
 		_route_destination = "mission"
@@ -303,6 +305,7 @@ func set_mode(mode: String) -> void:
 	if is_instance_valid(_figure):
 		_figure.set_ambient_gaze(_active and mode == "person")
 	if mode != "person":
+		_seat.cancel()
 		_cancel_pending_attack()
 		action_requested.emit("combat_interrupt", {})
 		_actions.reset()
@@ -340,6 +343,7 @@ func is_menu_flight() -> bool:
 
 func set_active(active: bool) -> void:
 	if not active:
+		_seat.cancel()
 		if is_instance_valid(i03_props):
 			i03_props.cancel_handoff()
 		_cancel_pending_attack()
@@ -1371,6 +1375,7 @@ func _physics_process(delta: float) -> void:
 	_enemy_attack_cooldown = maxf(0.0, _enemy_attack_cooldown - delta)
 	var player_data: Dictionary = _state.get("player", {})
 	if int(player_data.get("health", 100)) <= 0:
+		_seat.cancel()
 		_cancel_pending_attack()
 		_player.velocity = Vector3.ZERO
 		return
@@ -1404,7 +1409,7 @@ func _movement_axis() -> Vector2:
 
 
 func _can_show_player_work() -> bool:
-	return _active and _mode == "person" and _pending_attack.is_empty() and _figure.speed < 0.10 and _movement_axis().length_squared() <= 0.0001 and not CombatActions.busy(_actions.state)
+	return _active and _mode == "person" and _seat.state.is_empty() and _pending_attack.is_empty() and _figure.speed < 0.10 and _movement_axis().length_squared() <= 0.0001 and not CombatActions.busy(_actions.state)
 
 
 func _at_active_work_station() -> bool:
@@ -1427,6 +1432,20 @@ func _at_active_work_station() -> bool:
 
 func _move_player(delta: float) -> void:
 	var axis := _movement_axis()
+	var seat_approach := {}
+	if not _seat.state.is_empty():
+		if not _can_sit():
+			_seat.cancel()
+		else:
+			if axis.length_squared() > 0.0001:
+				_seat.stand()
+			if _seat.state == "approach":
+				seat_approach = _seat.approach(delta)
+			if seat_approach.is_empty() and not _seat.state.is_empty():
+				_player.velocity = Vector3.DOWN * 0.3
+				_player.move_and_slide()
+				_seat.advance_seat(delta)
+				return
 	var water_active: bool = is_instance_valid(i01_props) and i01_props.water_interaction_active()
 	var water_motion: Dictionary = {}
 	if water_active:
@@ -1438,6 +1457,9 @@ func _move_player(delta: float) -> void:
 		water_motion = i03_props.handoff.approach()
 		water_active = true
 		_dodge_remaining = 0.0
+	if not seat_approach.is_empty():
+		water_motion = seat_approach
+		water_active = true
 	var direction := Vector3(axis.x, 0, axis.y).rotated(Vector3.UP, _camera_yaw)
 	if not water_motion.is_empty():
 		direction = water_motion.direction
@@ -1681,6 +1703,8 @@ func _update_camera(delta: float) -> void:
 
 
 func _animate_figure() -> void:
+	if _seat.state in ["turn", "sit", "seated", "rise"]:
+		return
 	var actual := _player.get_real_velocity()
 	var speed := Vector2(actual.x, actual.z).length()
 	_figure.drive(speed if _mode == "person" else 0.0, _turn_rate)
@@ -1914,8 +1938,19 @@ func _at_council_records() -> bool:
 	return village_life_world != null and village_life_world.at_council_records(_player.position)
 
 
+func _can_sit() -> bool:
+	return _mode == "person" and _active and _seat.supports(_figure) and not bool(_state.get("encounter", {}).get("active", false)) \
+		and not bool(_state.get("village", {}).get("raid", {}).get("active", false)) and not CombatActions.busy(_actions.state) \
+		and _pending_attack.is_empty() and not _figure._carrying_jug and _dodge_remaining <= 0.0 \
+		and (not is_instance_valid(i01_props) or (not i01_props.jug_in_hand() and not i01_props.water_interaction_active())) \
+		and (not is_instance_valid(i03_props) or (not i03_props.jug_in_hand() and not i03_props.handoff.active()))
+
+
 func _interact() -> void:
 	if _mode != "person":
+		return
+	if not _seat.state.is_empty():
+		_seat.stand()
 		return
 	if _near_freight(Freight.DESK):
 		action_requested.emit("village_dispatch_grain",{})
@@ -1933,6 +1968,10 @@ func _interact() -> void:
 				_figure.cue("gather")
 				action_requested.emit(item.command,item.payload)
 				return
+	if _can_sit() and _figure.speed < 0.12:
+		var seat := _seat.nearest(_player)
+		if seat != null and _seat.begin(_player, _figure, seat):
+			return
 	if _state.get("village", {}).get("enabled", false):
 		var raid: Dictionary = _state.village.raid
 		var point := Vector2(_player.position.x, _player.position.z)
@@ -2032,6 +2071,9 @@ func _advance_pending_attack() -> void:
 
 
 func _attack() -> void:
+	if not _seat.state.is_empty():
+		_seat.stand()
+		return
 	if _mode != "person" or _attack_cooldown > 0.0:
 		return
 	if CombatActions.enabled(_actions.state):
@@ -2140,6 +2182,9 @@ func _update_context_hint() -> void:
 	_hint.text = ""
 	if not showing:
 		return
+	if not _seat.state.is_empty():
+		_hint.text = "E · Aufstehen"
+		return
 	if _near_freight(Freight.DESK):
 		var receipt: Dictionary = _state.village.economy.get("freight",{})
 		_hint.text = "16 Getreide nach Valdora liefern · %d Denare" % TravelEconomy.emergency_food_price(_state) if receipt.get("leg",Freight.READY) == Freight.READY else Freight.status(_state.village.economy)
@@ -2159,6 +2204,9 @@ func _update_context_hint() -> void:
 		if at.distance_to(CombatActions.PRACTICE_POINT)<2.4:
 			_hint.text="Am Pfahl üben\nTechniken wählen"
 			return
+	if _can_sit() and _figure.speed < 0.12 and _seat.nearest(_player) != null:
+		_hint.text = "E · Hinsetzen"
+		return
 	var objective_villager := _objective_villager()
 	if not objective_villager.is_empty():
 		_hint.text = "Mit %s sprechen" % str(village_life_world.actors[objective_villager].get_meta("display_name", objective_villager))
