@@ -320,6 +320,9 @@ func _frontier_identity() -> String:
 
 
 func _path(level: int) -> String:
+	# Marcus is a separate authored identity, never the private player model.
+	if role == "companion" and home == "italia" and MarcusModel.installed():
+		return MarcusModel.PATH % level
 	if age >= 18:
 		if AdultCast.complete(resident_id):
 			var adult_path := MeshyCharacters.PATH % [MeshyCharacters.OWNER_STORY[resident_id], level]
@@ -332,9 +335,6 @@ func _path(level: int) -> String:
 		var meshy_path := MeshyCharacters.path_for(meshy_asset_id, age, level)
 		if not meshy_path.is_empty():
 			return meshy_path
-	# Marcus is a separate authored identity, never the private player model.
-	if role == "companion" and home == "italia" and MarcusModel.installed():
-		return MarcusModel.PATH % level
 	# Other origins retain their own appearances.
 	if role == "player" and home == "italia":
 		if _meshy_youth and age>=12 and age<18 and youth_outfit_installed(youth_outfit):
