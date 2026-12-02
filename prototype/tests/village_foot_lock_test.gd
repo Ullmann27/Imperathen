@@ -12,6 +12,7 @@ var failures: Array[String] = []
 var metrics := {}
 var stage: Node3D
 var measure_only := false
+var outfit := "armoured"
 
 func _initialize() -> void:
 	if OS.get_environment("IMPERATHEN_ISOLATED_TEST") != "1":
@@ -19,6 +20,8 @@ func _initialize() -> void:
 		quit(2)
 		return
 	measure_only = OS.get_cmdline_user_args().has("--mode=measure")
+	if OS.get_cmdline_user_args().has("--civil"):
+		outfit = "civil"
 	_run.call_deferred()
 
 func _check(ok: bool, label: String) -> bool:
@@ -65,7 +68,7 @@ func _actor(at: Vector3, yaw: float) -> CharacterBody3D:
 	body.add_child(figure)
 	figure.configure("player", "italia", 12)
 	figure._check_lod = 100000.0
-	figure.configure_meshy_youth(true, "armoured")
+	figure.configure_meshy_youth(true, outfit)
 	figure.rotation.y = yaw
 	return body
 
@@ -106,7 +109,7 @@ func _tick(body: CharacterBody3D, figure: Node, target_speed: float) -> void:
 func _scenario(label: String, at: Vector3, yaw: float, speed: float, frames: int, reference: Dictionary) -> Dictionary:
 	var body := _actor(at, yaw)
 	var figure: Node = body.get_node("Figure")
-	if not figure._uses_youth_mocap():
+	if not figure._uses_youth_mocap() or figure.youth_outfit != outfit:
 		body.free()
 		return {"youth_mocap": false}
 	for i in 45:

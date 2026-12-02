@@ -1587,7 +1587,7 @@ func _plant_contacts(delta: float) -> void:
 	# Capturing idle feet during spawn settling (or after leaving a ledge)
 	# leaves the soles hanging at their old world height as the capsule falls.
 	var collision_owner := get_parent() as CharacterBody3D
-	if collision_owner != null and not collision_owner.is_on_floor():
+	if collision_owner != null and not collision_owner.is_on_floor() and not _standing_smith_support(collision_owner):
 		_motion.reset_world_contacts()
 		_motion.reset_terrain()
 		return
@@ -1629,6 +1629,16 @@ func _plant_contacts(delta: float) -> void:
 	if preserve_roll:
 		stance = 0.35 if clip == "run" else 0.56
 	_motion.plant_world_feet(clip, phase, delta, stance,preserve_roll)
+
+
+func _standing_smith_support(owner: CharacterBody3D) -> bool:
+	# VillageLife places Sextus at his authored story point without moving
+	# the capsule every tick. A stationary turn cannot rely on is_on_floor(),
+	# which is only populated by move_and_slide(). Probe without moving him.
+	if resident_id != "sextus" or not is_visible_in_tree() or not _uses_owner_civilian() or speed >= 0.06 or clip not in ["idle", "talk", "work"]:
+		return false
+	var contact := KinematicCollision3D.new()
+	return owner.test_move(owner.global_transform, -owner.up_direction * 0.10, contact) and contact.get_normal().dot(owner.up_direction) >= cos(owner.floor_max_angle)
 
 
 func world_foot_supported(side: String) -> bool:
