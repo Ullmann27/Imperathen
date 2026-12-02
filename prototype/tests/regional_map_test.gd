@@ -43,6 +43,14 @@ func _run() -> void:
 	await _check_touch_layout(map, Vector2i(480, 854), 1.5)
 	await _check_touch_layout(map, Vector2i(1280, 720), 1.0)
 	HudStyle.dp_override = 0.0
+	var collapsing_canvas := Map.MapCanvas.new()
+	root.add_child(collapsing_canvas)
+	collapsing_canvas.size = Vector2(16, 12)
+	collapsing_canvas.queue_redraw()
+	await process_frame
+	await process_frame
+	check(collapsing_canvas.size.is_equal_approx(Vector2(16, 12)), "Transient canvas under the marker inset can be exercised")
+	collapsing_canvas.free()
 	var args := OS.get_cmdline_user_args()
 	if DisplayServer.get_name()!="headless" and not args.is_empty():
 		var out := args[0]

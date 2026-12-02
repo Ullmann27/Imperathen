@@ -103,6 +103,7 @@ func _route() -> void:
 
 class MapCanvas extends Control:
 	signal place_selected(id: String)
+	const LABEL_INSET := Vector2(12, 12)
 	var view := {}
 	var center := Vector2.ZERO
 	var level := 1
@@ -238,6 +239,10 @@ class MapCanvas extends Control:
 		return "%d km" % int(float(ruler) / 1000.0) if ruler >= 1000 else "%d m" % ruler
 
 	func _draw() -> void:
+		# A wrapping toolbar can briefly collapse the canvas during a resize.
+		# No markers can fit until there is room for the label inset.
+		if size.x <= LABEL_INSET.x * 2.0 or size.y <= LABEL_INSET.y * 2.0:
+			return
 		draw_rect(Rect2(Vector2.ZERO,size),Color("34443c"))
 		var scale := pixels_per_m()
 		var bounds := Rect2(project(Vector2.ONE*-Plan.WORLD_HALF_M),Vector2.ONE*Plan.WORLD_SIZE_M*scale)
@@ -274,9 +279,10 @@ class MapCanvas extends Control:
 		_line(route,Color("ffe3a0"),2.5)
 		var font := ThemeDB.fallback_font
 		var occupied: Array[Rect2] = []
+		var marker_area := Rect2(LABEL_INSET, size - LABEL_INSET * 2.0)
 		for place: Dictionary in Plan.POIS:
 			var at := project(Vector2(place.position[0],place.position[2]))
-			if not Rect2(Vector2(12,12),size-Vector2(24,24)).has_point(at):
+			if not marker_area.has_point(at):
 				continue
 			var live := Footpath.DESTINATIONS.has(place.id)
 			var marker_color := Color("ffe4aa") if live else Color("b4b9ac")
