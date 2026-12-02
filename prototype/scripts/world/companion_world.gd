@@ -10,7 +10,7 @@ const I03 = preload("res://scripts/story/i03_shortcut.gd")
 const Layout = preload("res://scripts/world/village/village_layout.gd")
 const Gear = preload("res://scripts/visuals/party_gear.gd")
 var world: Node3D
-var controllers: Dictionary = {"marcus":Follow.new(), "silvanus":Follow.new()}
+var controllers: Dictionary = {"marcus":Follow.new(true), "silvanus":Follow.new()}
 # Recent player footfalls let a group file through the same doorway. Only
 # local actors have controllers. No persistent count depends on this trail.
 var _trail: Array[Vector3] = []

@@ -3,6 +3,7 @@ extends SceneTree
 ## Keep physical movement, the imported Marcus rig and the actual pose driver.
 
 const Follow := preload("res://scripts/story/companion_follow.gd")
+const CompanionWorld := preload("res://scripts/world/companion_world.gd")
 const Person := preload("res://scripts/visuals/village_person.gd")
 const MarcusModel := preload("res://scripts/visuals/marcus_model.gd")
 const Measurement := preload("res://tests/motion_world_measurement.gd")
@@ -64,7 +65,7 @@ func _turn_and_retarget(hz: int, sign: float) -> void:
 	figure.set_process(false)
 	figure.configure("companion", "italia", 12)
 	figure._check_lod = 10000.0
-	var nav := Follow.new()
+	var nav = CompanionWorld.new(stage).controllers.marcus
 	var observer := Measurement.new()
 	var sample := observer._observer()
 	var target := Vector3(12.0 * sign, 0.0, 10.0)
@@ -77,6 +78,8 @@ func _turn_and_retarget(hz: int, sign: float) -> void:
 	var max_turn := 0.0
 	var max_step := 0.0
 	var previous_speed := 0.0
+	var maximum_arrival_braking := 0.0
+	var braking_frames := 0
 	var maximum_acceleration := 0.0
 	await physics_frame
 	await physics_frame
@@ -91,6 +94,10 @@ func _turn_and_retarget(hz: int, sign: float) -> void:
 		var travel := actor.global_position - before
 		var speed := Vector2(travel.x, travel.z).length() / dt
 		maximum_acceleration = maxf(maximum_acceleration,(speed-previous_speed)/dt)
+		var gap := Vector2(before.x - target.x, before.z - target.z).length()
+		if frame > hz * 2 and gap < 1.8 and previous_speed > speed:
+			maximum_arrival_braking = maxf(maximum_arrival_braking, (previous_speed - speed) / dt)
+			braking_frames += 1
 		previous_speed = speed
 		figure.drive(speed)
 		figure._process(dt)
@@ -114,6 +121,9 @@ func _turn_and_retarget(hz: int, sign: float) -> void:
 		if alignment > 0.999:
 			aligned_speed = maxf(aligned_speed, speed)
 	var label := "%d Hz, turn %+.0f: " % [hz, sign]
+	_check(nav.status == "arrived", label + "Marcus reaches his destination")
+	_check(maximum_arrival_braking <= 8.0 and braking_frames > hz / 6, label + "approach slows across multiple frames within the player's braking limit")
+	print("MARCUS_ARRIVAL ", JSON.stringify({"hz": hz, "turn": sign, "max_deceleration_mps2": maximum_arrival_braking, "decelerating_frames": braking_frames, "arrival_status": nav.status}))
 	var expected := MarcusModel.PATH % 0 if MarcusModel.installed() else "res://assets/village_characters/villager_0.glb"
 	_check(figure.active_model_path == expected and figure.identity == "marcus", label + "uses the actual installed Marcus model, not the player rig")
 	_check(backwards_samples > 0, label + "observes a destination behind the body")

@@ -418,6 +418,52 @@ func _terrain_target(side: String, target: Transform3D) -> Transform3D:
 	return adjusted
 
 
+func _rolling_foot_target(side: String, u: float, stance: float, current: Transform3D, foot: Transform3D) -> Transform3D:
+	# Capture only central stance. The recorded heel strike, toe-off,
+	# vertical arc and ankle roll are part of the human gait; freezing
+	# them would turn the captured walk back into a mechanical march.
+	# Some authored jogging takes have a shorter loaded interval than ACCAD.
+	var window_scale := minf(1.0, stance / 0.35)
+	var central_stance := u >= 0.08 * window_scale and u <= stance - 0.05 * window_scale
+	var corrected := foot
+	var body_yaw := atan2(current.basis.z.x, current.basis.z.z)
+	var contact: Dictionary = _world_contacts.get(side, {})
+	if central_stance:
+		if contact.is_empty() or u + 0.00001 < float(contact.phase):
+			contact = {"transform":foot, "phase":u, "body_yaw":body_yaw}
+		contact.phase = u
+		var correction := Transform3D(contact.transform).origin - foot.origin
+		correction.y = 0.0
+		var loading := smoothstep(0.08 * window_scale, 0.17 * window_scale, u)
+		var unloading := smoothstep(stance - 0.13 * window_scale, stance - 0.05 * window_scale, u)
+		var yaw_offset := angle_difference(body_yaw, float(contact.body_yaw))
+		var turning := smoothstep(0.05, 0.30, absf(yaw_offset))
+		var weight := loading * (1.0 - unloading * (1.0 - turning))
+		corrected.origin += correction.limit_length(lerpf(0.075, 0.18, turning) * current.basis.get_scale().y) * weight
+		# Keep the boot bearing while its sole supports the turn. Pitch
+		# remains authored so that heel strike and toe-off can roll.
+		var counter_yaw := yaw_offset * turning * weight
+		corrected.basis = Basis(Vector3.UP, counter_yaw) * foot.basis
+		contact.offset = corrected.origin - foot.origin
+		contact.counter_yaw = counter_yaw
+		_world_contacts[side] = contact
+		_world_swings.erase(side)
+	else:
+		if not contact.is_empty() and absf(float(contact.get("counter_yaw", 0.0))) > 0.0001:
+			_world_swings[side] = {"offset":contact.offset, "yaw":contact.counter_yaw, "phase":u}
+		_world_contacts.erase(side)
+		var release: Dictionary = _world_swings.get(side, {})
+		if not release.is_empty():
+			var elapsed := fposmod(u - float(release.phase), 1.0)
+			var release_weight := 1.0 - smoothstep(0.0, 0.16, elapsed)
+			corrected.origin += Vector3(release.offset) * release_weight
+			corrected.basis = Basis(Vector3.UP, float(release.yaw) * release_weight) * foot.basis
+			if release_weight <= 0.0:
+				_world_swings.erase(side)
+	_world_supported[side] = central_stance
+	return corrected
+
+
 func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false) -> void:
 	# Root translation and turning are owned by the collision body. A local
 	# animation alone cannot keep a planted sole at its world contact while the
@@ -452,28 +498,10 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 		var supported := standing or u <= stance
 		var foot: Transform3D = current * _pose[_ids["Foot_" + side]]
 		desired[side] = foot
-		var contact: Dictionary = _world_contacts.get(side, {})
 		if walking and preserve_authored_roll:
-			# Capture only central stance. The recorded heel strike, toe-off,
-			# vertical arc and ankle roll are part of the human gait; freezing
-			# them would turn the captured walk back into a mechanical march.
-			var central_stance := u >= 0.08 and u <= stance - 0.05
-			var corrected := foot
-			if central_stance:
-				if contact.is_empty() or u + 0.00001 < float(contact.phase):
-					contact = {"transform":foot,"phase":u}
-				contact.phase = u
-				var correction := Transform3D(contact.transform).origin - foot.origin
-				correction.y = 0.0
-				var envelope := smoothstep(0.08,0.17,u) * (1.0-smoothstep(stance-0.13,stance-0.05,u))
-				corrected.origin += correction.limit_length(0.075*current.basis.get_scale().y)*envelope
-				_world_contacts[side] = contact
-			else:
-				_world_contacts.erase(side)
-			_world_swings.erase(side)
-			targets[side] = _terrain_target(side, corrected)
-			_world_supported[side] = central_stance
+			targets[side] = _terrain_target(side, _rolling_foot_target(side, u, stance, current, foot))
 			continue
+		var contact: Dictionary = _world_contacts.get(side, {})
 		if supported:
 			_world_swings.erase(side)
 			if contact.is_empty() or (walking and u + 0.00001 < float(contact.phase)):
@@ -558,7 +586,7 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 			_pose[bone] = skeleton.get_bone_global_pose(bone)
 	for side: String in targets:
 		var world_target: Transform3D = targets[side]
-		if walking and preserve_authored_roll and world_target.origin.distance_to(Transform3D(desired[side]).origin)<0.001 and lower_pelvis<=0.0:
+		if walking and preserve_authored_roll and world_target.origin.distance_to(Transform3D(desired[side]).origin)<0.001 and lower_pelvis<=0.0 and world_target.basis.is_equal_approx(Transform3D(desired[side]).basis):
 			continue
 		var local_target := local_from_world * world_target
 		# Keep the authored knee's bend plane. Forcing every imported rig to

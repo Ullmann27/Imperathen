@@ -89,6 +89,7 @@ var _cloth_targets: Array[Dictionary] = []
 var _cloth_weight := Vector2.ZERO
 var _pose_dress := PoseDress.new()
 var _motion := CharacterMotion.new()
+var _gait_comparison: RefCounted
 var _carrying_jug := false
 ## Arm hold weight for the jug; eases pickup/set-down over CARRY_BLEND_TIME.
 var _carry_weight := 0.0
@@ -429,6 +430,7 @@ func _reload(level: int) -> void:
 	_bind_cloth_sway()
 	var imported_youth := active_model_path.begins_with("res://assets/characters/hero_meshy_italia_")
 	var civilian_motion := role in ["player", "companion", "regional_worker"] or (role == "resident" and _frontier_identity() in ["", "civilian_man", "civilian_woman", "elder"])
+	_gait_comparison = null
 	_motion.bind(body, civilian_motion and not imported_youth and not _uses_owner_civilian(), identity)
 	_pose_dress.clear()
 	if resident_id == "julia":
@@ -945,6 +947,8 @@ func _locomotion_clip() -> String:
 func _step_off_phase(action: String) -> float:
 	if action not in ["march", "run"]:
 		return 0.0
+	if _gait_comparison != null:
+		return float(_gait_comparison.stance[action]) * 0.5
 	if role == "enemy":
 		return ENEMY_STEP_OFF_PHASE
 	# Standing soles are beneath the hips, not at a forward heel strike.
@@ -977,11 +981,30 @@ func _sample_combat_pose(technique: String, progress: float, preparing: bool = f
 		_motion.blend_transition()
 
 
+func set_gait_comparison(profile_path: String) -> bool:
+	_gait_comparison = null
+	if OS.get_environment("IMPERATHEN_ISOLATED_TEST") != "1":
+		return false
+	if active_model_path != MarcusModel.PATH % 0 and active_model_path != "res://assets/characters/hero_meshy_italia_civil_0.glb":
+		return false
+	var candidate := preload("res://scripts/visuals/gait_comparison.gd").new()
+	if not candidate.bind(profile_path, active_model_path, _motion.skeleton):
+		return false
+	_gait_comparison = candidate
+	return true
+
+
+func get_gait_comparison_receipt() -> Dictionary:
+	return _gait_comparison.sampled.duplicate() if _gait_comparison != null else {}
+
+
 func locomotion_stride(action: String) -> float:
 	# One complete cycle advances this distance in world metres. It must match
 	# the actual imported family, including attached Meshy and legacy soldiers;
 	# using the old villager stride for these rigs made their planted feet slide.
 	var model_scale := maxf(body.scale.y, 0.01) if body else 1.0
+	if _gait_comparison != null and _gait_comparison.strides.has(action):
+		return float(_gait_comparison.strides[action]) * model_scale
 	if _uses_youth_mocap() and YOUTH_MOCAP_STRIDES.has(action):
 		return float(YOUTH_MOCAP_STRIDES[action])*model_scale
 	if _motion.available and _motion.civilian:
@@ -1157,6 +1180,11 @@ func _uses_owner_civilian() -> bool:
 
 
 func _apply_motion(review: bool = false) -> void:
+	if _gait_comparison != null and clip in ["march", "run"]:
+		_gait_comparison.apply(_motion.skeleton, clip, phase)
+		_motion.blend_transition()
+		_apply_jug_carry()
+		return
 	if _uses_owner_civilian():
 		# These are the actual fitted and tested imported body clips. Never
 		# replace them with the procedural base-rig pose at the same time.
@@ -1628,6 +1656,8 @@ func _plant_contacts(delta: float) -> void:
 	var preserve_roll := _uses_youth_mocap() and clip in ["march","run"]
 	if preserve_roll:
 		stance = 0.35 if clip == "run" else 0.56
+	if _gait_comparison != null and _gait_comparison.stance.has(clip):
+		stance = float(_gait_comparison.stance[clip])
 	_motion.plant_world_feet(clip, phase, delta, stance,preserve_roll)
 
 
