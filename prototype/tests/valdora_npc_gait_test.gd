@@ -97,6 +97,12 @@ var output := ""
 var errors: Array[String] = []
 var findings: Array[String] = []
 var evidence := {"roster": {}, "measured": {}, "segments": {}}
+var frames_dir := ""
+var reference_path := ""
+var reference_frames: Array = []
+var frame_manifest: Array[Dictionary] = []
+var capture_view: SubViewport
+var capture_camera: Camera3D
 var world: World
 var model := Model.new()
 var clock := 0.0
@@ -106,12 +112,31 @@ var observers: Dictionary[String, Contact] = {}
 
 func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--frames-dir="):
+			frames_dir = arg.trim_prefix("--frames-dir=")
+		if arg.begins_with("--baseline="):
+			reference_path = arg.trim_prefix("--baseline=")
 		if arg.begins_with("--output="):
 			output = arg.trim_prefix("--output=")
 	if OS.get_environment("IMPERATHEN_ISOLATED_TEST") != "1" or output.is_empty() or FileAccess.file_exists(output):
 		printerr("Use IMPERATHEN_ISOLATED_TEST=1 and -- --output=/fresh/file.json")
 		quit(2)
 		return
+	if not frames_dir.is_empty():
+		if DisplayServer.get_name() == "headless" or not DirAccess.dir_exists_absolute(frames_dir) or not DirAccess.get_files_at(frames_dir).is_empty():
+			printerr("Native frame capture needs a graphical renderer and an empty frame directory")
+			quit(2)
+			return
+		if not reference_path.is_empty():
+			var base: Variant = JSON.parse_string(FileAccess.get_file_as_string(reference_path))
+			if not base is Dictionary or base.get("native_excerpts", {}).get("frames", []).size() != 51:
+				printerr("The before report must contain all 51 matched camera samples")
+				quit(2)
+				return
+			reference_frames = base.native_excerpts.frames
+		OS.set_environment("IMPERATHEN_VEGETATION_SAFE", "1")
+		RenderingServer.render_loop_enabled = false
+		root.disable_3d = true
 	_run.call_deferred()
 
 
@@ -121,8 +146,23 @@ func _run() -> void:
 	world = World.new()
 	root.add_child(world)
 	world.set_physics_process(false)
+	if not frames_dir.is_empty():
+		world.set_quality("low")
 	world.setup(model.data)
 	world.set_active(true)
+	if not frames_dir.is_empty():
+		world.set_presentation_time(14.0)
+		world.look.set_conditions(14.0, {})
+		capture_view = SubViewport.new()
+		capture_view.size = Vector2i(480, 270)
+		capture_view.world_3d = world.get_world_3d()
+		capture_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		root.add_child(capture_view)
+		capture_camera = Camera3D.new()
+		capture_camera.fov = 38.0
+		capture_camera.far = 35.0
+		capture_view.add_child(capture_camera)
+		capture_camera.make_current()
 	model.npc_observations = world.npc_observations
 	await physics_frame
 	_register("population", world.population.actors, Layout.RESIDENTS)
@@ -168,6 +208,19 @@ func _run() -> void:
 	evidence["sample_hz"] = 60
 	evidence["scope"] = "Live story and frontier residents, near LOD for measured subjects. Authored, explore and rest intents. No forced clip, floor or placement."
 	evidence["contact_policy"] = "Runtime support drift and measured near-ground skin motion are separate. Missing values are unobserved, not zero motion. Near-ground includes passing feet."
+	if not frames_dir.is_empty():
+		if frame_manifest.size() != 51 or not frame_manifest.all(func(row: Dictionary) -> bool: return bool(row.shoes_in_frame)):
+			errors.append("Incomplete native timeline or shoes outside the review camera")
+		evidence["native_excerpts"] = {"plan": "npc", "frames": frame_manifest}
+		evidence["variant"] = "A"
+		evidence["control_sha256"] = {"poses": FileAccess.get_sha256("res://scripts/visuals/village_person.gd"),
+			"motion": FileAccess.get_sha256("res://scripts/visuals/character_motion.gd")}
+		evidence["source"] = {}
+		for id: String in evidence.measured:
+			var row: Dictionary = evidence.measured[id]
+			evidence.source[id] = [row.model_sha256, row.rest_sha256, row.sampled_sole_vertices]
+		evidence["conditions"] = {"engine": evidence.engine, "sample_hz": 60, "renderer": RenderingServer.get_current_rendering_method(),
+			"presentation": "Valdora low profile, 14:00 clear, safe plants, native side-follow, vertical 38 degree FOV, original LOD0"}
 	evidence["failures"] = errors
 	evidence["quality_findings"] = findings
 	var file := FileAccess.open(output, FileAccess.WRITE)
@@ -225,6 +278,8 @@ func _phase(label: String, frames: int) -> void:
 			figure._process(DT)
 			var before: Array = previous[id]
 			observers[id].measure(people[id], figure, before[0], before[1], before[2])
+		if capture_view != null and observers.has("flavia") and label in ["explore", "rest"] and tick % 4 == 0:
+			await _capture_flavia(label, tick)
 	evidence.segments[label] = {}
 	for id: String in observers:
 		var stat := observers[id].finish_measurement()
@@ -235,3 +290,44 @@ func _phase(label: String, frames: int) -> void:
 			findings.append("%s/%s repeated sole penetration over 2.5 cm" % [label, id])
 		if stat.observed_skin.stationary_frames >= 24 and stat.observed_skin.stationary_both_soles == 0:
 			findings.append("%s/%s no double ground contact during observed stillness" % [label, id])
+
+func _capture_flavia(segment: String, tick: int) -> void:
+	var target := people.flavia.global_position + Vector3.UP * 0.80
+	var camera_position := target + Vector3(2.85, 0.44, 0.65)
+	if not reference_frames.is_empty():
+		var row: Dictionary = reference_frames[frame_manifest.size()]
+		if row.segment != segment or row.tick != tick:
+			errors.append("Camera timeline mismatch")
+			return
+		var point: Array = row.camera
+		camera_position = Vector3(point[0], point[1], point[2])
+		point = row.target
+		target = Vector3(point[0], point[1], point[2])
+	capture_camera.global_position = camera_position
+	capture_camera.look_at(target, Vector3.UP)
+	capture_camera.force_update_transform()
+	RenderingServer.viewport_attach_camera(capture_view.get_viewport_rid(), capture_camera.get_camera_rid())
+	RenderingServer.camera_set_transform(capture_camera.get_camera_rid(), capture_camera.global_transform)
+	await process_frame
+	capture_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+	RenderingServer.render_loop_enabled = true
+	await RenderingServer.frame_post_draw
+	var image := capture_view.get_texture().get_image()
+	RenderingServer.render_loop_enabled = false
+	var filename := "flavia_%s_%03d.png" % [segment, tick]
+	if image == null or image.is_empty() or image.save_png(frames_dir.path_join(filename)) != OK:
+		errors.append("Could not save native frame " + filename)
+		return
+	var shoes_in_frame := true
+	var bounds := Rect2(Vector2(5, 5), Vector2(capture_view.size) - Vector2(10, 10))
+	for side: String in ["L", "R"]:
+		var low: Array = observers.flavia.trace.feet.get(side, {}).get("lowest_sole", [])
+		if low.size() != 3:
+			shoes_in_frame = false
+			continue
+		var shoe := Vector3(low[0], low[1], low[2])
+		shoes_in_frame = shoes_in_frame and not capture_camera.is_position_behind(shoe) and bounds.has_point(capture_camera.unproject_position(shoe))
+	frame_manifest.append({"file": filename, "segment": segment, "actor": "Flavia", "tick": tick,
+		"source_hz": 15, "pixels": [image.get_width(), image.get_height()],
+		"camera": [camera_position.x, camera_position.y, camera_position.z], "target": [target.x, target.y, target.z],
+		"fov": capture_camera.fov, "viewport_camera_is_review_camera": capture_view.get_camera_3d() == capture_camera, "shoes_in_frame": shoes_in_frame})
