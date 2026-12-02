@@ -48,6 +48,13 @@ func _process(_delta: float) -> bool:
 	if _done:
 		return true
 	_done = true
+	var blockers := _check_rig_inputs()
+	if not blockers.is_empty():
+		for blocker: String in blockers:
+			printerr("MELEE_TRACKS_INPUT_BLOCKER " + blocker)
+		printerr("MELEE_TRACKS_INPUT_BLOCKED count=%d; no table written" % blockers.size())
+		quit(2)
+		return true
 	_bake_youth()
 	_bake_youth("civil")
 	_bake_youth("armoured")
@@ -82,6 +89,51 @@ func _process(_delta: float) -> bool:
 
 
 # --- rigs ---------------------------------------------------------------
+
+
+func _add_rig_blocker(blockers: Array[String], label: String, model: Node3D) -> void:
+	if not is_instance_valid(model):
+		blockers.append(label + ": no admitted model was instantiated")
+	elif Probe.skeleton_of(model) == null or Probe.body_mesh(model) == null:
+		blockers.append(label + ": model lacks an imported skeleton or skinned mesh")
+
+
+func _check_rig_inputs() -> Array[String]:
+	# Measure only real admitted rigs. An absent input must never reach the
+	# sampler, produce null-node errors, or write a partial candidate.
+	var blockers: Array[String] = []
+	var child := _hero(12, false)
+	_add_rig_blocker(blockers, "youth_unarmed", child.body)
+	for outfit: String in ["civil", "armoured"]:
+		if not child.configure_meshy_youth(true, outfit) or child.youth_outfit != outfit:
+			blockers.append("youth_" + outfit + ": exact original outfit is not installed")
+		else:
+			_add_rig_blocker(blockers, "youth_" + outfit, child.body)
+	child.free()
+
+	var adult := _hero(18, false)
+	_add_rig_blocker(blockers, "adult_scale_reference", adult.body)
+	adult.free()
+	var legionary := _hero(18, true)
+	_add_rig_blocker(blockers, "legionary", legionary.body)
+	legionary.free()
+
+	var axe := Person.new()
+	get_root().add_child(axe)
+	axe.configure("enemy", "germania", 30)
+	if not axe.configure_meshy("unit_germanic_axe_fighter"):
+		blockers.append("axe_fighter: exact registered rig and equipment were not admitted")
+	else:
+		_add_rig_blocker(blockers, "axe_fighter", axe.body)
+	axe.free()
+	var raider := Person.new()
+	get_root().add_child(raider)
+	raider.configure("enemy", "germania", 28)
+	raider.configure_appearance("spearman", 0)
+	_add_rig_blocker(blockers, "raider", raider.body)
+	raider.free()
+	return blockers
+
 
 func _hero(years: int, gear: bool) -> Node3D:
 	var p := Person.new()
