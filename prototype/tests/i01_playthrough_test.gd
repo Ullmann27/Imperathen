@@ -29,6 +29,7 @@ var observations: Array[Dictionary] = []
 var asset_hashes := {}
 var water_ticks := 0
 var water_frames := 0
+var capture_started_ms := 0
 
 
 func _initialize() -> void:
@@ -43,6 +44,8 @@ func _initialize() -> void:
 			capture_dir = arg.trim_prefix("--capture-dir=")
 			DirAccess.make_dir_recursive_absolute(capture_dir)
 			RenderingServer.render_loop_enabled = false
+	capture_started_ms = Time.get_ticks_msec()
+	_capture_progress("initialized")
 	_run.call_deferred()
 
 
@@ -54,22 +57,34 @@ func check(value: bool, message: String) -> bool:
 	return value
 
 
+func _capture_progress(label: String) -> void:
+	if not capture_dir.is_empty():
+		print("I01_CAPTURE_PROGRESS %s elapsed_ms=%d water_tick=%d water_frames=%d" % [
+			label, Time.get_ticks_msec() - capture_started_ms, water_ticks, water_frames])
+
+
 func _capture(label: String) -> void:
 	if capture_dir.is_empty():
 		return
 	# Keep QA movement at 60 Hz without drawing every intermediate frame.
+	_capture_progress("still_wait " + label)
 	RenderingServer.render_loop_enabled = true
 	await process_frame
+	_capture_progress("still_draw " + label)
 	RenderingServer.force_draw()
+	_capture_progress("still_readback " + label)
 	var image := root.get_texture().get_image()
+	_capture_progress("still_encode " + label)
 	check(image != null and not image.is_empty() and image.save_png(capture_dir.path_join(label + ".png")) == OK, "Engine-Aufnahme: " + label)
 	RenderingServer.render_loop_enabled = false
+	_capture_progress("still_done " + label)
 
 
 func _phase(name: String, seconds: float, kind: String) -> void:
 	var phase := _state_observation()
 	phase.merge({"phase":name, "seconds":snappedf(seconds, 0.01), "kind":kind})
 	phases.append(phase)
+	_capture_progress("phase %s screen=%s stage=%s" % [name, phase.screen, phase.stage])
 
 
 func _state_observation() -> Dictionary:
@@ -229,13 +244,22 @@ func _capture_water_frame() -> void:
 		return
 	# Rasterize this existing gameplay tick; no extra process/physics step
 	# or second water timeline is introduced for a frame.
+	var report_tick := water_ticks % 60 == 0
+	if report_tick:
+		_capture_progress("water_draw")
 	RenderingServer.render_loop_enabled = true
 	RenderingServer.force_draw()
+	if report_tick:
+		_capture_progress("water_readback")
 	var image := root.get_texture().get_image()
+	if report_tick:
+		_capture_progress("water_encode")
 	var destination := capture_dir.path_join("water/frame-%05d.png" % water_frames)
 	if check(image != null and not image.is_empty() and image.save_png(destination) == OK, "Real water frame at gameplay tick %d" % water_ticks):
 		water_frames += 1
 	RenderingServer.render_loop_enabled = false
+	if report_tick:
+		_capture_progress("water_done")
 
 
 func _perform_well_interaction() -> bool:
@@ -273,21 +297,37 @@ func _dialogue_choice(caption: String) -> void:
 
 
 func _run() -> void:
+	_capture_progress("start_main_scene")
 	root.content_scale_size = Vector2i.ZERO
 	root.size = Vector2i(1280, 720)
 	game = Entry.instantiate()
 	root.add_child(game)
 	for i in 4:
 		await process_frame
+	if not is_instance_valid(game.get("ui")):
+		check(false, "Das Hauptmenü wurde nicht initialisiert: Hauptszene und Ressourcenimport prüfen.")
+		_capture_progress("main_scene_unavailable")
+		quit(1)
+		return
 	game.ui._finish_intro()
 	var new_life := _find_button(game.ui, "Neues Leben")
 	if not check(new_life != null, "Neues Leben ist im Hauptmenü erreichbar"):
 		quit(1)
 		return
+	_capture_progress("request_new_life")
 	new_life.pressed.emit()
 	for i in 4:
 		await process_frame
-	check(game.screen == "opening" and game.opening_sequence.id == "i00_aquileia", "I-00 öffnet mit echtem Filmablauf")
+	if not check(game.screen == "opening" and game.opening_sequence.get("id", "") == "i00_aquileia",
+		"I-00 öffnet mit echtem Filmablauf (screen=%s)" % game.screen):
+		if game.screen == "cast_notice":
+			printerr("I01_PLAYTHROUGH_BLOCKED: " + game._start_cast_problem())
+		# A blocked start never initialized model.data.village.childhood.
+		# The full result receipt belongs only to a started route.
+		_capture_progress("campaign_start_unavailable")
+		print("I01_PLAYTHROUGH_FAILED checks=%d failures=%d" % [checks, failures.size()])
+		quit(1)
+		return
 	await _capture("01-prolog")
 	await _watch("I-00 Prolog")
 	await _confirm_handoff()
@@ -378,6 +418,7 @@ func _run() -> void:
 
 
 func _finish() -> void:
+	_capture_progress("finish")
 	var output: FileAccess
 	if not capture_dir.is_empty():
 		output = FileAccess.open(capture_dir.path_join("i01-playthrough-result.json"), FileAccess.WRITE)
