@@ -136,6 +136,11 @@ func observe(actor: CharacterBody3D, figure: Node3D, yaw: float) -> void:
 	row.peak_speed_m_s = maxf(row.peak_speed_m_s, speed)
 	trace = {"root": [at.x, at.y, at.z], "facing_deg": rad_to_deg(yaw), "clip": figure.clip,
 		"phase": figure.phase, "speed_m_s": speed, "grounded": actor.is_on_floor(), "feet": {}}
+	# Smoothed versus raw per-foot ground height of the production probe: the
+	# difference is the sampling lag a landing foot inherits on a grade.
+	var probe: Dictionary = figure.terrain_probe_report()
+	if not probe.is_empty():
+		trace["terrain"] = probe
 	if not _start_position.is_finite():
 		_start_position = at
 		_initial_yaw = yaw

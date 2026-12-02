@@ -33,6 +33,17 @@ func _run() -> void:
 	game.ui._touch_enabled = true
 	game.ui._finish_intro()
 	game.ui.action_requested.emit("new_game", {})
+	# An unadmitted cast keeps the campaign closed. Report that prerequisite
+	# instead of running into a missing prologue until the job times out.
+	if not (game.screen == "opening" and is_instance_valid(game.opening_overlay)):
+		checks += 1
+		failures.append("Prerequisite: campaign entry must open the native prologue; " + str(game._start_cast_problem()))
+		for failure: String in failures:
+			printerr("LOCOMOTION_FAIL: " + failure)
+		print("LOCOMOTION_RESULT checks=%d failures=%d" % [checks, failures.size()])
+		print("LOCOMOTION_FAIL")
+		quit(1)
+		return
 	game._opening_skip()
 	game._opening_next()
 	game._opening_skip()

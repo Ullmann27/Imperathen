@@ -1698,6 +1698,45 @@ func _ground_youth() -> void:
 		# (lower) ground, not on the capsule's centre support.
 		var uneven := _motion._terrain_active and _motion.terrain_uneven()
 		_youth_soles.apply_to_floor(youth_ground_floor_y + _terrain_floor_offset,clip,phase,0.0 if uneven else .16)
+		if uneven:
+			_clear_youth_soles()
+
+
+## The recorded stride reaches below the body's support plane before each
+## landing. Level ground absorbs that in the pelvis pass above; on a grade
+## that pass may only remove floating, so the landing sole sank into the
+## rising ground (20° jog: 35 samples deeper than 2.5 cm, 9.1 cm at most).
+## Each foot now clears its own sampled ground: only a penetrating foot is
+## lifted, with unchanged leg lengths. Never the body, capsule or a planted
+## sole that already rests on its ground.
+const YOUTH_SOLE_CLEAR_MAX_M := .16
+func _clear_youth_soles() -> void:
+	var collision_owner := get_parent() as CharacterBody3D
+	if collision_owner == null or not _terrain_contacts_enabled(collision_owner):
+		return
+	var rig := _motion.skeleton
+	var space := collision_owner.get_world_3d().direct_space_state
+	for side in 2:
+		var label := "L" if side == 0 else "R"
+		var bone := rig.find_bone("Foot_" + label)
+		if bone < 0:
+			continue
+		var ankle := rig.global_transform * rig.get_bone_global_pose(bone).origin
+		var query := PhysicsRayQueryParameters3D.create(ankle + Vector3.UP * .22, ankle + Vector3.DOWN * .50, 1, [collision_owner.get_rid()])
+		var hit := space.intersect_ray(query)
+		if hit.is_empty():
+			continue
+		var normal: Vector3 = hit.normal
+		if not normal.is_finite() or normal.dot(Vector3.UP) < cos(collision_owner.floor_max_angle):
+			continue
+		var gap := _youth_soles.side_gap(side, hit.position, normal)
+		if is_finite(gap) and gap < 0.0:
+			_motion.raise_foot(label, minf(-gap / normal.y, YOUTH_SOLE_CLEAR_MAX_M), clip in ["march", "run"])
+
+
+## Read-only copy of the per-foot ground probe for measurements.
+func terrain_probe_report() -> Dictionary:
+	return _motion.terrain_report.duplicate() if _motion._terrain_active else {}
 
 
 func _terrain_contacts_enabled(collision_owner: CharacterBody3D) -> bool:

@@ -630,6 +630,31 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 	skeleton.force_update_all_bone_transforms()
 
 
+## Lift one already solved foot straight up by world metres. The same
+## two-bone solve keeps thigh and shin at rest length and the authored knee
+## plane; the foot's world orientation, the pelvis and the body stay put.
+func raise_foot(side: String, metres: float, preserve_authored_roll: bool = false) -> void:
+	if not available or not is_finite(metres) or metres <= 0.0 or not skeleton.is_inside_tree():
+		return
+	skeleton.force_update_all_bone_transforms()
+	for bone in skeleton.get_bone_count():
+		_pose[bone] = skeleton.get_bone_global_pose(bone)
+	var current := skeleton.global_transform
+	var foot: Transform3D = _pose[_ids["Foot_" + side]]
+	var target := current.affine_inverse() * (current * foot.origin + Vector3.UP * metres)
+	var hip := _point("Thigh_" + side)
+	var axis := (foot.origin - hip).normalized()
+	var bend := _pose[_ids["Shin_" + side]].origin - hip
+	bend -= axis * bend.dot(axis)
+	bend = bend.normalized() if bend.length_squared() > .00000001 else Vector3.BACK
+	if preserve_authored_roll:
+		_leg_from_pose(side, target, bend)
+	else:
+		_leg(side, target, bend)
+	_orient("Foot_" + side, foot.basis)
+	skeleton.force_update_all_bone_transforms()
+
+
 func gait_stride(action: String, metres_per_second: float, turn_rate: float = 0.0) -> float:
 	# Tight curves require shorter, quicker steps. Retaining a straight-line
 	# stride while the capsule turns 4.5 rad/s can put a locked ankle beyond

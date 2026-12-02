@@ -1,0 +1,10 @@
+PASS production world instantiates both live actors
+PASS camera uses distinct real roles
+PASS authored station film identity
+PASS actual silent reverse shot from station film
+PASS camera plays the real station reaction
+PASS close-up uses exact original civilian LOD0
+PASS Marcus keeps his separate mesh
+PASS reaction camera points to the player face
+PASS the alternate close camera points to Marcus
+I03_REVERSE_CUT_NATIVE checks=9 failures=0

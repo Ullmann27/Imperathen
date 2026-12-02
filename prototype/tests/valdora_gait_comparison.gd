@@ -453,9 +453,13 @@ func _validate_coverage() -> void:
 			var floor_motion: int = 0
 			var contact: int = 0
 			var grade: float = 0.0
-			for row: Dictionary in run.segments.values():
+			for segment: String in run.segments:
+				var row: Dictionary = run.segments[segment]
 				var stat: Dictionary = row[id]
 				_check(stat.finite, "Finite actual bone transforms in " + terrain + "/" + id)
+				# Measured on the posed skin against the ground under that foot.
+				_check(int(stat.below_floor_025m_samples) == 0, "No sole deeper than 2.5 cm in its ground: %s/%s/%s has %d samples, %.1f cm at most" % [
+					terrain, segment, id, int(stat.below_floor_025m_samples), float(stat.max_penetration_m) * 100.0])
 				floor_motion += int(stat.foot_floor_samples)
 				contact += int(stat.stance_samples)
 				grade = maxf(grade, float(stat.max_floor_grade_deg))
