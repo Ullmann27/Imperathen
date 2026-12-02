@@ -22,6 +22,7 @@ class ActorView extends Node3D:
 	var seated_clip: String = ""
 	var use_seated_head_reaction := false
 	var _head_delta := Quaternion.IDENTITY
+	var _head_gaze_yaw := 0.0
 	func gaze_anchor() -> Vector3:
 		var head := rig.find_bone("Head")
 		return rig.to_global(rig.get_bone_global_pose(head).origin) + Vector3.UP * 0.10
@@ -69,11 +70,16 @@ class ActorView extends Node3D:
 		forward.y = 0.0
 		var yaw := clampf(forward.normalized().signed_angle_to(target.normalized(), Vector3.UP), -.52, .52)
 		var pose := rig.get_bone_global_pose(head)
-		pose.basis = Basis(rig.global_basis.inverse() * Vector3.UP, yaw) * pose.basis
+		# Apply the change from the previous gaze; repeated samples must
+		# not rotate the head beyond the intended limit or disturb its pose.
+		var up := (rig.global_basis.inverse() * Vector3.UP).normalized()
+		pose.basis = Basis(up, yaw - _head_gaze_yaw) * pose.basis
 		rig.set_bone_global_pose(head, pose)
+		_head_gaze_yaw = yaw
 		return rad_to_deg(yaw)
 	func reset_motion() -> void:
 		_head_delta = Quaternion.IDENTITY
+		_head_gaze_yaw = 0.0
 		if not seated_clip.is_empty():
 			rig.reset_bone_poses()
 			motion.play(seated_clip)
@@ -329,6 +335,30 @@ func _julia_seated_reaction_contract(actor: ActorView) -> void:
 	_check(seam < .1, "Julia head reaction returns to the seated pose without drift")
 	actor.reset_motion()
 
+func _silvanus_gaze_contract(actor: ActorView) -> void:
+	var rig := actor.rig
+	var head := rig.find_bone("Head")
+	var initial := rig.get_bone_global_pose(head).basis.get_rotation_quaternion()
+	var origin := actor.gaze_anchor()
+	var forward := actor.global_basis.z
+	forward.y = 0.0
+	forward = forward.normalized()
+	var target := origin + forward.rotated(Vector3.UP, deg_to_rad(20.0))
+	var first_angle := actor.aim_head_at(target)
+	var first := rig.get_bone_global_pose(head).basis.get_rotation_quaternion()
+	for i in 8:
+		actor.aim_head_at(target)
+	var last := rig.get_bone_global_pose(head).basis.get_rotation_quaternion()
+	actor.aim_head_at(origin + forward)
+	var return_pose := rig.get_bone_global_pose(head).basis.get_rotation_quaternion()
+	var drift := rad_to_deg(first.angle_to(last))
+	var return_error := rad_to_deg(initial.angle_to(return_pose))
+	_rows["silvanus_repeated_gaze"] = {"yaw_deg":first_angle,"drift_deg":drift,"return_error_deg":return_error}
+	_check(absf(first_angle - 20.0) < .1 and rad_to_deg(initial.angle_to(first)) > 1.0,
+		"Silvanus turns the original head toward a scene target")
+	_check(drift < .1 and return_error < .1, "Silvanus repeated gaze does not accumulate or carry over")
+	actor.reset_motion()
+
 func _voice_contract(id: String, actor: ActorView, line_id: String) -> void:
 	var face := Face.new()
 	_world.add_child(face)
@@ -374,6 +404,8 @@ func _run() -> void:
 		if actor != null and _pose_candidate(id, actor):
 			if id == "julia":
 				_julia_seated_reaction_contract(actor)
+			else:
+				_silvanus_gaze_contract(actor)
 			_voice_contract(id,actor,"I01_B_JULIA_FULL" if id == "julia" else "I01_B_SEXTUS")
 	var boy := _cast("player", str(_args.get("youth", YOUTH)), Props.anchor("i01_player_table"), PI)
 	if boy != null and boy.motion.has_animation("idle"):
