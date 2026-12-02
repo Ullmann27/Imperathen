@@ -34,7 +34,7 @@ func _run() -> void:
 	model.npc_observations = world.npc_observations
 	await physics_frame
 	await physics_frame
-	_check(world.population.actors.size() == 26 and world.village_life_world.actors.size() == 15,"Decisions reuse all existing residents without duplicate bodies")
+	_check(world.population.actors.size() == 28 and world.village_life_world.actors.size() == 15,"Decisions reuse all existing residents without duplicate bodies")
 	var population: Node3D = world.population
 	var actor: CharacterBody3D = population.actors.marcellus
 	var behavior: Dictionary = model.data.village.behavior.people.marcellus

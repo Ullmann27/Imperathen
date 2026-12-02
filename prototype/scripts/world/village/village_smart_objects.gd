@@ -32,6 +32,8 @@ const WORKBENCHES := {
 	# Original GLB anchors fabrica01_anvil_Interaction_Target / TAB_Counter_top.
 	"nerva":{"object":"anvil", "face":Vector2(Workplaces.FABRICA_ORIGIN.x - 1.95, Workplaces.FABRICA_ORIGIN.z + 0.30), "range":0.26},
 	"octavia":{"object":"taberna_counter", "face":Vector2(Workplaces.TABERNA_ORIGIN.x - 4.05, Workplaces.TABERNA_ORIGIN.z + 0.31), "range":0.26},
+	"terentia":{"object":"pottery", "face":Vector2(-13.45, -24.0), "range":1.0},
+	"licinia":{"object":"weaving_household", "face":Vector2(-5.0, 24.0), "range":1.0},
 }
 const MARKETS := {
 	"sabina":{"object":"cloth_market", "face":Vector2(34.0, 18.0), "call":"call.textiles", "range":1.6},
@@ -43,6 +45,8 @@ const MARKET_CALL_SECONDS := 14.0
 const TRADE_ERRANDS := {
 	"gaius": {"hours": Vector2(9.0, 10.0), "label": "Geht vom Töpferhof zur nördlichen Quergasse"},
 	"sabina": {"hours": Vector2(14.0, 15.0), "label": "Geht vom Tuchstand zu Tullias Weberei"},
+	"terentia": {"hours": Vector2(10.0, 11.0), "label": "Bringt Töpferware vom Hof an den nördlichen Weg"},
+	"licinia": {"hours": Vector2(15.0, 16.0), "label": "Bringt Gewebe aus Minas Haushalt an die Südstraße"},
 }
 
 

@@ -27,7 +27,7 @@ func _run() -> void:
 	await physics_frame
 	await physics_frame
 	require(world.regional.house_count == 20,"Italian quarter contains twenty real residential instances")
-	require(world.population.actors.size() == 26,"Twenty-six unique resident nodes are present")
+	require(world.population.actors.size() == 28,"Twenty-eight unique ambient resident nodes are present")
 	var identities := {}
 	var appearances := {}
 	for person: Dictionary in Layout.RESIDENTS:

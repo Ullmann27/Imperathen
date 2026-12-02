@@ -52,7 +52,7 @@ func _run() -> void:
 		return
 	var people: Dictionary = model.data.village.behavior.people
 	var roster := people.keys()
-	_check(roster.size() == 42 and IDS.all(func(id: String) -> bool: return people.has(id)), "Existing roster and both person IDs load without migration")
+	_check(roster.size() == 44 and IDS.all(func(id: String) -> bool: return people.has(id)), "The expanded roster retains both unchanged former resident IDs")
 	for id: String in IDS:
 		_check(is_equal_approx(float(people[id].route_distance), 0.4) and people[id].route_direction == -1, "The saved route position and direction survive on " + id)
 	var world := World.new()

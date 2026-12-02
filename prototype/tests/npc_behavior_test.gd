@@ -27,7 +27,7 @@ func _run() -> void:
 	_check(not Behavior.enabled(legacy.data),"Legacy village keeps its published simulation")
 	var model := Model.new()
 	model.new_game("italia",true,true)
-	_check(Behavior.enabled(model.data) and model.data.village.behavior.people.size() == 42,"All 42 existing villagers and companion have one saved decision record")
+	_check(Behavior.enabled(model.data) and model.data.village.behavior.people.size() == 44,"All 43 villagers and the companion have one saved decision record each")
 	_check(model._validate_state(model.data).is_empty(),"New childhood world is strictly valid")
 	_check(Behavior.profile("julia").interest == "family" and Behavior.profile("sextus").interest == "craft" and Behavior.profile("marcus").interest == "learning","Canonical family and mentor have distinct interests")
 	_check(Behavior.profile("flavia") != Behavior.profile("marius"),"Residents have stable individual traits")
