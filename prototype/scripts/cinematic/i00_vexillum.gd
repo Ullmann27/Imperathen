@@ -9,7 +9,7 @@ const HEIGHT := .68
 const TOP := 2.82
 const FRONT := .082
 const GRID := 24
-const FRINGE := 24
+const FRINGE := 72
 var cloth: MeshInstance3D
 var textile: ShaderMaterial
 var imported := false
