@@ -64,6 +64,7 @@ var _speaker: Node3D
 var mission_actor_id := ""
 var _speaker_actor := ""
 var _mission_rotations: Array[Dictionary] = []
+var _family_rotations: Dictionary = {}
 var _cinematic_cast: Array[Node3D] = []
 var _sun: DirectionalLight3D
 var _environment: Environment
@@ -243,6 +244,7 @@ func finish() -> void:
 		return
 	active = false
 	_release_speaker()
+	_release_family()
 	_beat_owned = false
 	_line_actor_id = ""
 	_line_beat_id = ""
@@ -853,6 +855,45 @@ func _face_mission_pair(actor_id: String) -> void:
 		figure.global_rotation=angle
 
 
+## Stage the three people for the whole breakfast. A camera cut or answer
+## prompt may change who listens without resetting anyone to their spawn yaw.
+func _face_family(adult_id: String) -> void:
+	var boy := _mission_figure("player")
+	var mother := _mission_figure("julia")
+	var father := _mission_figure("silvanus")
+	var adult := father if adult_id == "silvanus" else mother
+	for figure: Node3D in [boy, mother, father]:
+		if not is_instance_valid(figure) or not figure.has_method("set_gaze_target"):
+			continue
+		var partner := adult if figure != adult else boy
+		if not is_instance_valid(partner) or partner == figure:
+			continue
+		if not _family_rotations.has(figure):
+			var heading := Vector3.ZERO
+			for other: Node3D in [boy, mother, father]:
+				if other == figure or not is_instance_valid(other):
+					continue
+				var offset := other.global_position - figure.global_position
+				offset.y = 0.0
+				if offset.length() >= 0.25 and offset.length() <= 5.5:
+					heading += offset.normalized()
+			if heading.length_squared() < 0.01:
+				continue
+			_family_rotations[figure] = figure.rotation
+			var angle := figure.global_rotation
+			angle.y = atan2(-heading.x, -heading.z)
+			figure.global_rotation = angle
+		figure.set_gaze_target(partner)
+
+
+func _release_family() -> void:
+	for figure: Variant in _family_rotations:
+		if is_instance_valid(figure):
+			figure.clear_gaze_target()
+			figure.rotation = _family_rotations[figure]
+	_family_rotations.clear()
+
+
 ## Keep the actual live rig stable throughout the film, including reaction
 ## cuts. Replacing a LOD after FaceDriver.bind() invalidates its mesh targets.
 func prepare_cinematic_cast(next_shot: String, actor_id: String) -> void:
@@ -884,6 +925,9 @@ func _change_speaker(next_shot: String) -> void:
 		# with a cut to Marcus). Keep the line actor's real rig and gaze.
 		var pair_actor := _line_actor_id if not _line_actor_id.is_empty() else mission_actor_id
 		prepare_cinematic_cast(next_shot, pair_actor)
+		var family_scene := next_shot in I01_SHOTS or (_interior_film and next_shot in ["mission_dialogue", "mission_reaction"])
+		if family_scene and pair_actor not in ["julia", "silvanus"]:
+			pair_actor = "silvanus" if next_shot == "i01_topic_choice" else "julia"
 		var line_figure := _mission_figure(_line_actor_id)
 		if is_instance_valid(line_figure) and (not line_figure.has_method("sample_pose") or not line_figure.has_method("reset_motion")):
 			line_figure = null
@@ -891,9 +935,14 @@ func _change_speaker(next_shot: String) -> void:
 			return
 		_release_speaker()
 		_speaker_actor = pair_actor
-		_face_mission_pair(pair_actor)
+		if family_scene:
+			_face_family(pair_actor)
+		else:
+			_release_family()
+			_face_mission_pair(pair_actor)
 		_speaker = line_figure
 		return
+	_release_family()
 	if next_shot == shot_id and _speaker_actor == mission_actor_id and (is_instance_valid(_speaker) or next_shot in ["mission_dialogue","mission_reaction"]) and (next_shot != "well" or _speaker == _well_figure()):
 		return
 	_release_speaker()

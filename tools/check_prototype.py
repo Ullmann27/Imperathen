@@ -225,6 +225,7 @@ def main():
             ("campaign_bible", ["--script", "res://tests/campaign_bible_test.gd"], "CAMPAIGN_BIBLE_TEST"),
             ("band1_alignment", ["--script", "res://tests/band1_alignment_test.gd"], "BAND1_ALIGNMENT_PASS"),
             ("i01_slice", ["--script", "res://tests/i01_slice_test.gd"], "I01_SLICE_PASS"),
+            ("i01_family_eyeline", ["--fixed-fps", "60", "--script", "res://tests/i01_family_eyeline_test.gd"], "I01_FAMILY_EYELINE"),
             ("i01_flow", ["--fixed-fps", "60", "--script", "res://tests/i01_flow_test.gd"], "I01_FLOW_PASS"),
             ("i01_water_interaction", ["--fixed-fps", "60", "--script", "res://tests/i01_water_interaction_test.gd"], "I01_WATER_INTERACTION_PASS"),
             ("i01_well_asset_contract", ["--script", "res://tests/i01_well_asset_contract_test.gd"], "I01_WELL_ASSET_PASS"),
