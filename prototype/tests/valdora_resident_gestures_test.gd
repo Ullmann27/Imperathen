@@ -2,10 +2,16 @@ extends SceneTree
 ## Original residents, real interaction UI and a fresh isolated childhood.
 const Entry := preload("res://main.tscn")
 const Person := preload("res://scripts/visuals/village_person.gd")
+const Model := preload("res://scripts/domain/world_model.gd")
+const Childhood := preload("res://scripts/story/village_childhood.gd")
+const Life := preload("res://scripts/story/village_life.gd")
+const Documents := preload("res://scripts/story/mission_documents.gd")
+const I03Support := preload("res://tests/i03_support.gd")
 const EXAMPLES := {
 	"flavia": ["NPC_GreetWarm", 2.0833],
 	"livia": ["NPC_ExplainMarket", 3.0833],
-	"sextus": ["NPC_ForgeRest", 2.75]
+	"sextus": ["NPC_ForgeRest", 2.75],
+	"aurelia": ["NPC_ListenConcern", 2.5833]
 }
 var game
 var failures: Array[String] = []
@@ -76,6 +82,8 @@ func _run() -> void:
 			cutaway.far = 18.0
 			root.msaa_3d = Viewport.MSAA_DISABLED
 		for id: String in EXAMPLES:
+			if id == "aurelia" and not await _reach_healer():
+				continue
 			await _encounter(id)
 			if game.screen != "playing":
 				game._resume()
@@ -94,7 +102,9 @@ func _run() -> void:
 
 func _encounter(id: String) -> void:
 	var smith := id == "sextus"
-	var population = game.world.village_life_world if smith else game.world.population
+	var story_resident := id in ["sextus", "aurelia"]
+	var capture_this := is_instance_valid(cutaway) and id != "aurelia"
+	var population = game.world.village_life_world if story_resident else game.world.population
 	var actor: Node3D = population.actors[id]
 	var figure := actor.get_node("Figure") as Person
 	# Fixture placement precedes the normal proximity, selection and UI path.
@@ -112,8 +122,8 @@ func _encounter(id: String) -> void:
 		_check(was_working, "Sextus was working before the player interrupts")
 	game.ui.action_requested.emit("interact", {})
 	await _frames(2)
-	var screen_id: String = game.village_npc if smith else game.frontier_npc
-	if not _check(screen_id == id and game.screen == ("village_dialog" if smith else "frontier_dialog"), "Physical Interact selected " + id + " (screen=" + str(game.screen) + ", speaker=" + screen_id + ")"):
+	var screen_id: String = game.village_npc if story_resident else game.frontier_npc
+	if not _check(screen_id == id and game.screen == ("village_dialog" if story_resident else "frontier_dialog"), "Physical Interact selected " + id + " (screen=" + str(game.screen) + ", speaker=" + screen_id + ")"):
 		return
 	var before: Dictionary = game.model.data.duplicate(true)
 	_check(game.model.data.resources == resources_before, id + " dialogue entry changes no currency, stock or goods")
@@ -141,7 +151,7 @@ func _encounter(id: String) -> void:
 	var frame_files: Array[String] = []
 	var duration: float = EXAMPLES[id][1]
 	var completed_at := -1
-	if is_instance_valid(cutaway):
+	if capture_this:
 		var face := (target - origin).slide(Vector3.UP).normalized()
 		cutaway.global_position = origin + face * 3.5 + face.cross(Vector3.UP) * 1.8 + Vector3.UP * 1.62
 		cutaway.look_at(origin + Vector3.UP * 1.02)
@@ -170,12 +180,12 @@ func _encounter(id: String) -> void:
 			completed_at = frame
 		max_root_drift = maxf(max_root_drift, actor.global_position.distance_to(origin))
 		if frame == 33:
-			if smith:
+			if story_resident:
 				game.world.focus_village_npc(id)
 			else:
 				game.world.focus_frontier_npc(id)
 			_check(float(figure.motion18_receipt().get("elapsed",0.0)) >= last_elapsed - 0.001, "Same-speaker refresh preserves " + id + " playhead")
-		if is_instance_valid(cutaway) and frame % 6 == 0:
+		if capture_this and frame % 6 == 0:
 			RenderingServer.render_loop_enabled = true
 			await RenderingServer.frame_post_draw
 			var image := root.get_texture().get_image()
@@ -192,7 +202,7 @@ func _encounter(id: String) -> void:
 	result[id] = {"clip":clip_id,"model":figure.active_model_path,"model_sha256":FileAccess.get_sha256(figure.active_model_path),"peak_arm_delta_rad":max_arm_delta,
 		"root_drift_m":max_root_drift,"upper_bones":max_bones,"weight":max_weight,"pre_dialogue_lod":distance_tier,"last_elapsed_s":last_elapsed,"first_done_frame":completed_at,
 		"interact_position":[target.x,target.y,target.z],"upstream_at_peak":before_overlay,"rendered_at_peak":after_overlay,"frames":frame_files}
-	if is_instance_valid(cutaway):
+	if capture_this:
 		game.world._camera.make_current()
 		game.ui.show()
 	game._resume()
@@ -203,6 +213,65 @@ func _encounter(id: String) -> void:
 	await _frames(26)
 	var again := figure.motion18_receipt()
 	_check(again.get("id","") == clip_id and float(again.get("weight",0.0)) > 0.55, id + " re-entry can start a fresh performance")
+	if id == "aurelia":
+		_check(not Documents.held(game.model.data).has("medicine_parcel"), "Listening to a concern has not awarded the medicine")
+		var question: Button
+		for candidate: Button in game.ui._screen.find_children("*","Button",true,false):
+			if candidate.get_meta("village_command","") == "village_childhood_action" and candidate.get_meta("village_args",{}).get("action_id","") == "healer_request":
+				question = candidate
+				break
+		if _check(is_instance_valid(question) and question.is_visible_in_tree() and not question.disabled, "Aurelia's real I-07 choice button is available"):
+			question.pressed.emit()
+		await _frames(16)
+		_check(Childhood.current_step(game.model.data).get("id") == "deliver_medicine" and Documents.held(game.model.data).has("medicine_parcel"), "The player's explicit I-07 choice issues exactly its authored medicine parcel")
+		_check(figure.motion18_receipt().is_empty(), "Aurelia releases her gesture when its mission step ends inside the open conversation")
 	game._resume()
 	await _frames(16)
 	_check(figure.motion18_receipt().is_empty() and game.screen == "playing", id + " leaves the active gesture on returning to play")
+
+# Prepare a reproducible campaign through ordinary WorldModel commands. The
+# actor, interaction, dialogue choices and mission completion then run in Main.
+func _reach_healer() -> bool:
+	var ordinary: Node3D = game.world.village_life_world.actors.aurelia
+	var spot := ordinary.global_position + Vector3(0, 1, 1.15)
+	game.world._player.global_position = spot
+	game.model.set_player_position(spot)
+	game._refresh()
+	game.ui.action_requested.emit("interact", {})
+	await _frames(12)
+	_check(game.screen == "village_dialog" and game.village_npc == "aurelia" and ordinary.get_node("Figure").motion18_receipt().is_empty(), "Aurelia has no illness gesture during an unrelated childhood greeting")
+	game._resume()
+	var campaign := Model.new()
+	campaign.new_game("italia",true,true,false,true)
+	for _attempt in Childhood.STEPS.size() + 40:
+		var step := Childhood.view(campaign.data)
+		var stage := str(step.get("stage",""))
+		if stage == "healer_request":
+			var saved: Dictionary = campaign.save_game(game.SAVE_PATH)
+			if not _check(saved.get("ok",false), "Existing I-07 step saves through WorldModel"):
+				return false
+			game._show_menu()
+			game.ui.action_requested.emit("continue",{})
+			await _frames(4)
+			return _check(game.screen == "playing" and Childhood.current_step(game.model.data).get("id") == stage, "Continue restores the actual sick-watchman question in I-07")
+		if stage.begins_with("i03_"):
+			if not _check(I03Support.play_stage(campaign).get("ok",false), "Existing I-03 route: "+stage):
+				return false
+			continue
+		var point: Vector2 = step.point
+		campaign.set_player_position(Vector3(point.x, 1, point.y))
+		var npc: String = step.get("target_npc","")
+		if not npc.is_empty() and not Life.relationship(campaign.data,npc).get("met",false):
+			if not _check(campaign.execute("village_talk", {"npc_id":npc,"choice":"meet"}).get("ok",false), "Reach I-07 through meeting "+npc):
+				return false
+		var actions: Array = step.actions
+		if not _check(not actions.is_empty(), "Available mission choice at "+stage):
+			return false
+		var option: Dictionary = actions[0]
+		var action: Dictionary = campaign.execute("village_childhood_action", option.payload)
+		if not _check(action.get("ok",false), "Authoritative mission progression "+stage+" "+str(action.get("message",""))):
+			return false
+		var seconds: float = float(Childhood.current_step(campaign.data).get("seconds", 0.0))
+		if seconds > 0.0:
+			campaign.advance(seconds)
+	return _check(false, "I-07 reached within the authored campaign length")

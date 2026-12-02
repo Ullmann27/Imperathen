@@ -802,13 +802,20 @@ func focus(id: String, player: Vector3) -> void:
 		figure.set_conversation_focus(true)
 		if work_break and Vector2(actor.position.x, actor.position.z).distance_to(Childhood.POINTS.smith) <= 1.8:
 			figure.play_motion18("NPC_ForgeRest")
+		if id == "aurelia":
+			var step := Childhood.current_step(state)
+			if step.get("id", "") == "healer_request" and step.get("npc", "") == id:
+				if entering:
+					figure.play_motion18("NPC_ListenConcern")
+			else:
+				figure.stop_motion18()
 	_update_nameplates()
 
 
 func clear_focus() -> void:
 	if actors.has(focused):
 		var figure := actors[focused].get_node("Figure") as Person
-		if focused == "sextus":
+		if focused in ["sextus", "aurelia"]:
 			figure.stop_motion18()
 		figure.set_conversation_focus(false)
 	focused = ""
