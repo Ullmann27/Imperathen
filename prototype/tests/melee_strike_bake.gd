@@ -1,6 +1,7 @@
 extends SceneTree
 ## Measures every level-A strike, guard and shield pose on the actual rigs at
 ## 60 Hz and derives contact data from the displayed geometry.
+##   --preflight-only   check required inputs without measuring or writing
 ##   --write   regenerate res://scripts/domain/melee/melee_track_data.gd
 ##   (default) re-measure and fail if the committed data drifted
 ## Derivation rules (documented in the generated header):
@@ -15,6 +16,10 @@ extends SceneTree
 
 const Probe = preload("res://tests/melee_rig_probe.gd")
 const Person = preload("res://scripts/visuals/village_person.gd")
+const Characters = preload("res://scripts/visuals/meshy_character_registry.gd")
+const Equipment = preload("res://scripts/visuals/meshy_equipment.gd")
+const AXE_RIG := "unit_germanic_axe_fighter"
+const SPEAR_RIG := "res://assets/soldiers/spear_near.glb"
 const Pose = preload("res://scripts/visuals/melee_pose.gd")
 const Combat = preload("res://scripts/domain/combat_actions.gd")
 const OUT := "res://scripts/domain/melee/melee_track_data.gd"
@@ -29,6 +34,7 @@ const GUARD_FRAMES := 12
 
 var _done := false
 var _write := false
+var _preflight_only := false
 var _write_path := OUT
 var _kits := {}
 var _moves := {}
@@ -39,6 +45,7 @@ var _log: Array[String] = []
 
 func _initialize() -> void:
 	_write = "--write" in OS.get_cmdline_user_args()
+	_preflight_only = "--preflight-only" in OS.get_cmdline_user_args()
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--output="):
 			_write_path = arg.trim_prefix("--output=")
@@ -48,7 +55,15 @@ func _process(_delta: float) -> bool:
 	if _done:
 		return true
 	_done = true
+	if _preflight_only and _write:
+		printerr("MELEE_PREFLIGHT_USAGE --preflight-only cannot be combined with --write")
+		quit(64)
+		return true
 	var blockers := _check_rig_inputs()
+	if _preflight_only:
+		print("MELEE_PREFLIGHT " + JSON.stringify({"passed": blockers.is_empty(), "blockers": blockers}))
+		quit(0 if blockers.is_empty() else 2)
+		return true
 	if not blockers.is_empty():
 		for blocker: String in blockers:
 			printerr("MELEE_TRACKS_INPUT_BLOCKER " + blocker)
@@ -121,11 +136,23 @@ func _check_rig_inputs() -> Array[String]:
 	var axe := Person.new()
 	get_root().add_child(axe)
 	axe.configure("enemy", "germania", 30)
-	if not axe.configure_meshy("unit_germanic_axe_fighter"):
-		blockers.append("axe_fighter: exact registered rig and equipment were not admitted")
+	if not Characters.has_complete_set(AXE_RIG):
+		blockers.append("axe_fighter: four original model tiers are not imported")
+	elif not Equipment.has_complete_set(AXE_RIG):
+		blockers.append("axe_fighter: exact equipment tiers are not imported")
+	elif not axe.configure_meshy(AXE_RIG):
+		blockers.append("axe_fighter: original model and equipment are imported, but actor admission rejected this input")
 	else:
 		_add_rig_blocker(blockers, "axe_fighter", axe.body)
 	axe.free()
+	var spear_scene := load(SPEAR_RIG) as PackedScene if ResourceLoader.exists(SPEAR_RIG, "PackedScene") else null
+	if spear_scene == null:
+		blockers.append("spearman: battle rig is not imported")
+	else:
+		var spear_model := spear_scene.instantiate() as Node3D
+		_add_rig_blocker(blockers, "spearman", spear_model)
+		if is_instance_valid(spear_model):
+			spear_model.free()
 	var raider := Person.new()
 	get_root().add_child(raider)
 	raider.configure("enemy", "germania", 28)
@@ -334,7 +361,7 @@ func _bake_axe_fighter() -> void:
 func _bake_spearman() -> void:
 	var actor := Node3D.new()
 	get_root().add_child(actor)
-	var model := (load("res://assets/soldiers/spear_near.glb") as PackedScene).instantiate() as Node3D
+	var model := (load(SPEAR_RIG) as PackedScene).instantiate() as Node3D
 	model.rotation.y = PI
 	actor.add_child(model)
 	var skeleton := Probe.skeleton_of(model)
