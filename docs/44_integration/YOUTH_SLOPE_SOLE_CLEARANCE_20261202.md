@@ -94,7 +94,7 @@ Sperre wurde nicht ausgehebelt.
 |---|---|
 | #254 `72ec766c`, #255 `6c0ffd77`, #256 `b3eff718`, #257 `c08bff09`, #258 `eb1a724b`, #259 `224f533d`, `7a6ff574` | im Produkt (Vorfahren) |
 | `qa/i03-civil-player-camera-20261202` `4a881454` | in diesen Zweig übernommen |
-| `qa/imperathen-actor-admission-preflight` `e9555e66` (1 Commit) | zu integrieren, hier nicht geprüft |
+| `qa/imperathen-actor-admission-preflight` `e9555e66` (1 Commit) | in diesen Zweig übernommen; `melee_strike_bake.gd -- --preflight-only` endet mit Exit 2 und nennt genau `adult_scale_reference`, `legionary`, `axe_fighter`, `raider` (kein `spearman`); erzeugt keine APK |
 | `qa/imperathen-world-release-quality-gates` `03981409` (7) | zu integrieren, hier nicht geprüft |
 | `qa/imperathen-real-cup-separation` `b764ca69` (8), `qa/valdora-parent-three-digit-probe-20261202` `ea0d1431` (12), `qa/imperathen-parent-thumb-*` | isolierte Prüfung, kein belegter Griff – nicht zulassen |
 | `qa/imperathen-i00-original-mail-soldier` `1980eadf` (6), `qa/imperathen-i00-aquileia-linen` `26e082ea` (5), `qa/imperathen-julia-seated-reaction` `a3d70493` (4) | isolierte Prüfung, hier nicht geprüft |
