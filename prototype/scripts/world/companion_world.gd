@@ -143,6 +143,13 @@ func advance(delta: float) -> void:
 				else:
 					figure.clear_gaze_target()
 			continue
+		if id == "silvanus" and is_instance_valid(world.i01_props) and world.i01_props.handoff.active():
+			# The real father can still be on his way from breakfast to the
+			# door. His usual swept mover brakes before the son's offering.
+			controllers[id].move(body, body.global_position, delta, 0.0, 0.05)
+			body.get_node("Figure").drive(controllers[id].actual_speed)
+			body.set_meta("activity", "rest")
+			continue
 		var night_call: bool = id in ["silvanus", "julia", "sextus"] and (night == "pending" or str(step.get("id", "")) in ["family_evening", "night_rest", "i11_forge", "i12_father"])
 		if night == "pending" and not night_call:
 			controllers[id].pause(body)

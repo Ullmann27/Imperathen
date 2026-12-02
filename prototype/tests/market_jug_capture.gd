@@ -2,6 +2,7 @@ extends SceneTree
 ## Render the same real I-03 save and the same user command on either revision.
 ## Generate the save with i03_flow_test.gd -- --handoff-fixture=/tmp/before.json.
 var detail_view := false
+var family := false
 var fixture := ""
 var output := ""
 var frames: Array[Dictionary] = []
@@ -11,6 +12,8 @@ var failures: PackedStringArray
 
 func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
+		if arg == "--father":
+			family = true
 		if arg == "--detail":
 			detail_view = true
 		if arg.begins_with("--fixture="):
@@ -46,13 +49,14 @@ func _run() -> void:
 	game.world.set_presentation_time(14)
 	game.world.look.set_conditions(14, {})
 	var giver: Node3D = game.world._figure
-	var taker: Node3D = game.world.village_life_world.actors.cassia.get_node("Figure")
+	var receiver_id := "silvanus" if family else "cassia"
+	var taker: Node3D = game.world.village_life_world.actors[receiver_id].get_node("Figure")
 	for figure: Node3D in [giver, taker]:
 		figure._reload(0)
 		figure._check_lod = 1000000.0
 	for tick: int in 24:
 		await process_frame
-	var props: Node3D = game.world.i03_props
+	var props: Node3D = game.world.i01_props if family else game.world.i03_props
 	var jug: Node3D = props._jug
 	var view := SubViewport.new()
 	view.size = Vector2i(640, 360)
@@ -70,23 +74,35 @@ func _run() -> void:
 		camera.fov = 33.0
 		camera.global_position = station + Vector3(-2.10, 1.35, 0.72)
 		camera.look_at(station + Vector3(0, 0.99, 0.42))
+	if family:
+		var pair := (giver.global_position - taker.global_position).slide(Vector3.UP).normalized()
+		var centre := station + pair * 0.41 + Vector3.UP * 0.98
+		var side := pair.cross(Vector3.UP)
+		camera.fov = 43.0 if detail_view else 40.0
+		camera.global_position = centre + side * (1.45 if detail_view else 3.2) + pair * 0.29 + Vector3.UP * 0.48
+		camera.look_at(centre + Vector3.UP * 0.02)
 	camera.make_current()
 	var baseline_handle: int = jug.get_instance_id()
 	var has_layer: bool = props.has_method("begin_handoff")
+	if has_layer and props.handoff.has_signal("grip_confirmed"):
+		props.handoff.grip_confirmed.connect(func() -> void:
+			skin_contact = {"giver_handle":_nearest_skin(giver, "Hand_L", jug, props.JUG_GRIP),
+				"receiver_support":_nearest_skin(taker, "Hand_R", jug, Vector3(-0.149,0.173,0))}
+		)
 	var command_result: Dictionary = {}
 	var seen := false
 	for tick: int in 240:
 		await process_frame
 		if tick == 16:
-			command_result = game._command("village_childhood_action", {"action_id":"i03_service_bring"})
+			command_result = game._command("village_childhood_action", {"action_id":"father_morning" if family else "i03_service_bring"})
 		var phase := str(props.handoff.phase) if has_layer else ""
-		if has_layer and phase == "offer" and props.handoff.clock >= 0.55 and skin_contact.is_empty():
+		if has_layer and not props.handoff.has_signal("grip_confirmed") and phase == "offer" and props.handoff.clock >= 0.55 and skin_contact.is_empty():
 			skin_contact = {"giver_handle": _nearest_skin(giver, "Hand_L", jug, props.JUG_GRIP),
 				"receiver_support": _nearest_skin(taker, "Hand_R", jug, Vector3(-0.149, 0.173, 0))}
 		seen = seen or phase == "hold"
-		if tick % 4 or (detail_view and (tick < 128 or tick > 172)):
+		if tick % 4 or (detail_view and not family and (tick < 128 or tick > 172)):
 			continue
-		var carried: bool = game.model.data.village.childhood.carried.has("stall_water")
+		var carried: bool = game.model.data.village.childhood.carried.has("water_jug" if family else "stall_water")
 		var file := "%03d.png" % tick
 		if DisplayServer.get_name() != "headless":
 			view.render_target_update_mode = SubViewport.UPDATE_ONCE
@@ -109,9 +125,9 @@ func _run() -> void:
 	report.store_string(JSON.stringify({"failures": Array(failures), "source_hz":15, "physics_hz":60,
 		"fixture_sha256":FileAccess.get_sha256(fixture), "giver":giver.active_model_path, "receiver":taker.active_model_path,
 		"pitcher_sha256":FileAccess.get_sha256("res://assets/legio/water_pitcher.glb"), "renderer":RenderingServer.get_current_rendering_method(),
-		"camera":str(camera.global_transform), "fov":camera.fov, "skin_distance_m":skin_contact, "frames":frames}, "\t"))
+		"camera":str(camera.global_transform), "fov":camera.fov, "skin_distance_m":skin_contact, "receiver_id":receiver_id, "frames":frames}, "\t"))
 	report.close()
-	print("I03_NATIVE_CAPTURE ", failures, " skin=", skin_contact)
+	print("I01_FATHER_CAPTURE " if family else "I03_NATIVE_CAPTURE ", failures, " skin=", skin_contact)
 	game.queue_free()
 	await process_frame
 	quit(0 if failures.is_empty() else 1)

@@ -1,10 +1,13 @@
 extends RefCounted
-## I-03 uses the market's existing pitcher and the two live posed skeletons.
-## The childhood transaction alone confirms Cassia as owner.
+## Shared by the family and market pitchers. Both actors must reach the
+## original ceramic before the childhood transaction changes its owner.
+signal grip_confirmed
+
 const GRIP := Vector3(0.168, 0.280, 0.0)
 const SUPPORT := Vector3(-0.149, 0.173, 0.0)
 const PALM := Vector3(0, 0, 0.035)
 const CONTACT_M := 0.025
+var wait_for_facing := false
 var phase := ""
 var elapsed := 0.0
 var clock := 0.0
@@ -61,6 +64,10 @@ func sample(delta: float, jug: Node3D) -> String:
 		var owner := receiver.get_parent() as CharacterBody3D
 		if owner != null and Vector2(gap.x, gap.z).length() > 0.02:
 			owner.rotation.y = rotate_toward(owner.rotation.y, atan2(-gap.x, -gap.z), 3.2 * delta)
+		if wait_for_facing and owner != null:
+			var toward := gap.slide(Vector3.UP).normalized()
+			if (-owner.global_basis.z).dot(toward) < 0.97 or (-sender.global_basis.z).dot(-toward) < 0.97:
+				return ""
 		if Vector2(gap.x, gap.z).length() > 0.85 or sender.get("speed") > 0.14:
 			return ""
 		offer_start = jug.global_transform
@@ -86,6 +93,7 @@ func sample(delta: float, jug: Node3D) -> String:
 		contact = Vector2(_reach(sender, "L", jug.global_transform, GRIP, 1.0), _reach(receiver, "R", jug.global_transform, SUPPORT, t))
 		if phase == "offer" and clock >= 0.60 and maxf(contact.x, contact.y) <= CONTACT_M:
 			phase = "contact"
+			grip_confirmed.emit()
 			return "contact"
 	elif phase in ["received", "hold"]:
 		var rig: Skeleton3D = receiver._motion.skeleton

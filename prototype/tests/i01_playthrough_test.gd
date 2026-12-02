@@ -361,6 +361,11 @@ func _run() -> void:
 		await _walk("Silvanus folgen", [approach], 30.0)
 	await _interact("Silvanus ansprechen")
 	await _dialogue_choice("Vater den Krug bringen")
+	for tick in 430:
+		if game.screen == "opening":
+			break
+		await process_frame
+	check(game.screen == "opening", "Erst nach dem Handkontakt mit Silvanus beginnt VID-C")
 	await _watch("VID-C Übergang zu I-02")
 	await _confirm_handoff()
 	check(Childhood.view(game.model.data).stage == "i02_basket", "I-01 is complete and I-02 begins")

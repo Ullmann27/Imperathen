@@ -188,6 +188,9 @@ func _to_lane() -> bool:
 		# child beside it; a body dropped onto the ring cannot walk to the
 		# operator station and the action times out as blocked.
 		var point: Vector2 = view.point
+		if stage == "father_morning":
+			var father: Vector3 = game.world.village_life_world.actor_position("silvanus")
+			point = Vector2(father.x + 0.6, father.z + 0.6)
 		if point.distance_to(I01.POINTS.well) < 0.5:
 			point = I01.POINTS.well + Vector2(1.5, 0.3)
 		_place(point)
@@ -199,6 +202,13 @@ func _to_lane() -> bool:
 		var result: Dictionary = game._command("village_childhood_action", {"action_id":action})
 		if not check(bool(result.get("ok", false)), "Reach the lane, step %s: %s" % [stage, str(result.get("message", ""))]):
 			return false
+		if stage == "father_morning":
+			for tick in 430:
+				if game.screen == "opening":
+					break
+				await process_frame
+			if not check(game.screen == "opening" and game.model.data.village.childhood.completed.count(stage) == 1, "Genuine family contact before the market story"):
+				return false
 		await frames(2)
 	if game.screen == "opening":
 		game._opening_skip()

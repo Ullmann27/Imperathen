@@ -260,7 +260,8 @@ func sync_state(state: Dictionary) -> void:
 	_figure.set_service_gear(CombatActions.service_gear(state))
 	_figure.set_market_gear(GearMarket.equipped_models(state))
 	if is_instance_valid(i01_props):
-		i01_props.sync_state(state, _figure)
+		var father: Node3D = village_life_world.actors.get("silvanus")
+		i01_props.sync_state(state, _figure, father.get_node_or_null("Figure") if is_instance_valid(father) else null)
 	if is_instance_valid(i02_props):
 		i02_props.sync_state(state, _figure)
 	if is_instance_valid(i03_props):
@@ -306,6 +307,8 @@ func set_mode(mode: String) -> void:
 		_figure.set_ambient_gaze(_active and mode == "person")
 	if mode != "person":
 		_seat.cancel()
+		if is_instance_valid(i01_props):
+			i01_props.cancel_father_handoff()
 		_cancel_pending_attack()
 		action_requested.emit("combat_interrupt", {})
 		_actions.reset()
@@ -1452,6 +1455,11 @@ func _move_player(delta: float) -> void:
 		axis = Vector2.ZERO
 		water_motion = i01_props.water_approach_motion(_player.global_position, delta)
 		_dodge_remaining = 0.0
+	elif is_instance_valid(i01_props) and i01_props.handoff.active():
+		axis = Vector2.ZERO
+		water_motion = i01_props.handoff.approach()
+		water_active = true
+		_dodge_remaining = 0.0
 	elif is_instance_valid(i03_props) and i03_props.handoff.active():
 		axis = Vector2.ZERO
 		water_motion = i03_props.handoff.approach()
@@ -1942,7 +1950,7 @@ func _can_sit() -> bool:
 	return _mode == "person" and _active and _seat.supports(_figure) and not bool(_state.get("encounter", {}).get("active", false)) \
 		and not bool(_state.get("village", {}).get("raid", {}).get("active", false)) and not CombatActions.busy(_actions.state) \
 		and _pending_attack.is_empty() and not _figure._carrying_jug and _dodge_remaining <= 0.0 \
-		and (not is_instance_valid(i01_props) or (not i01_props.jug_in_hand() and not i01_props.water_interaction_active())) \
+		and (not is_instance_valid(i01_props) or (not i01_props.jug_in_hand() and not i01_props.water_interaction_active() and not i01_props.handoff.active())) \
 		and (not is_instance_valid(i03_props) or (not i03_props.jug_in_hand() and not i03_props.handoff.active()))
 
 
