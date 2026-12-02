@@ -40,6 +40,7 @@ const REVIEW_FRAMES := {
 	"slope/hill_walk": [[48, 8, 6, "marcus"], [48, 8, 6, "boy"]],
 }
 const BRAKE_FRAMES := {"flat/brake": [[82, 17, 4, "marcus"]]}
+const TURN_FRAMES := {"flat_reverse/turn_180": [[15, 19, 3, "boy"]]}
 
 var world: World
 var boy: CharacterBody3D
@@ -104,8 +105,8 @@ func _initialize() -> void:
 		# llvmpipe geometry artifacts from the desktop instanced wind path.
 		OS.set_environment("IMPERATHEN_VEGETATION_SAFE", "1")
 	if not frames_dir.is_empty():
-		if frame_plan not in ["review", "brake"] or not DirAccess.dir_exists_absolute(frames_dir) or not DirAccess.get_files_at(frames_dir).is_empty():
-			printerr("Selected native capture requires a fresh empty directory and --frame-plan=review|brake")
+		if frame_plan not in ["review", "brake", "turn"] or not DirAccess.dir_exists_absolute(frames_dir) or not DirAccess.get_files_at(frames_dir).is_empty():
+			printerr("Selected native capture requires a fresh empty directory and --frame-plan=review|brake|turn")
 			quit(2)
 			return
 		RenderingServer.render_loop_enabled = false
@@ -355,7 +356,7 @@ func _ticks(count: int, axis: Vector2, running: bool, measure: bool = false) -> 
 
 
 func _capture_due_frames(tick: int) -> void:
-	var schedule: Dictionary = BRAKE_FRAMES if frame_plan == "brake" else REVIEW_FRAMES
+	var schedule: Dictionary = {"brake": BRAKE_FRAMES, "review": REVIEW_FRAMES, "turn": TURN_FRAMES}[frame_plan]
 	var windows: Array = schedule.get(segment_key, [])
 	for window: Array in windows:
 		var offset: int = tick - int(window[0])
@@ -381,7 +382,21 @@ func _capture_due_frames(tick: int) -> void:
 			continue
 		frame_manifest.append({"segment": segment_key, "actor": camera_actor, "tick": tick,
 			"source_hz": 60.0 / float(stride), "file": name, "pixels": [image.get_width(), image.get_height()],
-			"camera": _vec(camera.global_position), "viewport_camera_is_review_camera": excerpt_view.get_camera_3d() == camera})
+			"camera": _vec(camera.global_position), "viewport_camera_is_review_camera": excerpt_view.get_camera_3d() == camera,
+			"shoes_in_frame": _project_shoes(camera_actor, image.get_size())})
+
+
+func _project_shoes(id: String, image_bounds: Vector2i) -> bool:
+	var feet: Dictionary = observers[id].trace.get("feet", {})
+	var inset := Rect2(Vector2(8, 8), Vector2(image_bounds) - Vector2(16, 16))
+	for side: String in ["L", "R"]:
+		var point: Array = feet.get(side, {}).get("lowest_sole", [])
+		if point.size() != 3:
+			return false
+		var pos := Vector3(point[0], point[1], point[2])
+		if camera.is_position_behind(pos) or not inset.has_point(camera.unproject_position(pos)):
+			return false
+	return true
 
 
 func _update_camera() -> void:
@@ -391,13 +406,16 @@ func _update_camera() -> void:
 	var subject: Vector3 = actor.global_position
 	if actor == boy:
 		subject.y -= 0.9
-	var target: Vector3 = subject + Vector3.UP * (0.32 if close_feet else 0.78)
+	var turn_close: bool = not frames_dir.is_empty() and frame_plan == "turn"
+	var target: Vector3 = subject + Vector3.UP * (0.64 if turn_close else (0.32 if close_feet else 0.78))
 	var side: Vector2 = Vector2(-camera_axis.y, camera_axis.x)
 	# Inclination and distance never depend on which animation wins. Use the
 	# exact same side profile and the same foot-level inserts in both renders.
 	var offset: Vector2 = (side * 1.65 + camera_axis * 0.23) if close_feet else (side * 3.05 + camera_axis * 1.35)
-	camera.fov = 34.0 if close_feet else 38.0
-	camera.global_position = target + Vector3(offset.x, 0.31 if close_feet else 0.69, offset.y)
+	if turn_close:
+		offset = side * 2.55 + camera_axis * 0.90
+	camera.fov = 42.0 if turn_close else (34.0 if close_feet else 38.0)
+	camera.global_position = target + Vector3(offset.x, 0.47 if turn_close else (0.31 if close_feet else 0.69), offset.y)
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(target, camera.global_position, 1, [boy.get_rid(), marcus.get_rid()])
 	var blocked: Dictionary = world.get_world_3d().direct_space_state.intersect_ray(query)
 	if not blocked.is_empty():
@@ -533,6 +551,8 @@ func _finish() -> void:
 	if not frames_dir.is_empty():
 		evidence["native_excerpts"] = {"plan": frame_plan, "frames": frame_manifest}
 		_check(not frame_manifest.is_empty(), "No native framebuffer excerpts were captured")
+		if frame_plan == "turn":
+			_check(frame_manifest.any(func(frame: Dictionary) -> bool: return bool(frame.shoes_in_frame)), "At least one turn framebuffer contains both projected shoes")
 	var report := FileAccess.open(output, FileAccess.WRITE)
 	if report == null:
 		failures.append("Could not write receipt")
