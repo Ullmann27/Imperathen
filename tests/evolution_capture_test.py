@@ -4,6 +4,8 @@ No renderer, display server, gameplay process or APK is started by this suite.
 Video decoding is separately tested with controlled ffprobe process results.
 """
 import copy
+from contextlib import redirect_stderr
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -262,6 +264,34 @@ class CaptureProcessBoundaries(unittest.TestCase):
             self.assertTrue(receipt["timed_out"])
             self.assertIsNone(receipt["exit_code"])
             self.assertTrue((path / "runtime.log").is_file())
+
+
+    def test_timeout_prints_partial_progress_without_marking_capture_successful(self):
+        def stop_after_progress(command, **kwargs):
+            kwargs["stdout"].write("outside retained tail\n" + "x" * 5000 + "\nI01_CAPTURE_PROGRESS water_readback\n")
+            raise subprocess.TimeoutExpired(command, kwargs["timeout"])
+
+        with tempfile.TemporaryDirectory() as work, mock.patch.object(capture.subprocess, "run", side_effect=stop_after_progress):
+            path = Path(work)
+            console = io.StringIO()
+            with redirect_stderr(console), self.assertRaises(subprocess.TimeoutExpired):
+                capture.run_logged(path, ["fixture-engine"], path, "runtime", {}, 10)
+            self.assertIn("I01_CAPTURE_PROGRESS water_readback", console.getvalue())
+            self.assertNotIn("outside retained tail", console.getvalue())
+            self.assertIn("outside retained tail", (path / "runtime.log").read_text())
+            self.assertTrue(json.loads((path / "runtime-process.json").read_text())["timed_out"])
+
+    def test_no_capture_success_for_failed_renderer_with_reason(self):
+        command = [sys.executable, "-c", "import sys; print('Cast blocked'); sys.exit(1)"]
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work)
+            console = io.StringIO()
+            with redirect_stderr(console), self.assertRaisesRegex(ValueError, "Capture subprocess failed"):
+                capture.run_logged(path, command, path, "runtime", {}, 10)
+            self.assertIn("Cast blocked", console.getvalue())
+            receipt = json.loads((path / "runtime-process.json").read_text())
+            self.assertEqual(receipt["exit_code"], 1)
+            self.assertFalse(receipt["timed_out"])
 
 
 if __name__ == "__main__":

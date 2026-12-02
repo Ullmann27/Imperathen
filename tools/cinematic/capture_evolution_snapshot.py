@@ -292,20 +292,37 @@ def validate_capture(root: Path, output: Path) -> dict:
             "artifact_sha256": bound, "source": current, "visual_quality_approved": False}
 
 
+def report_failed_process_log(log_path: Path) -> None:
+    """Keep the failing renderer's last milestones in restricted CI stdout."""
+    try:
+        with log_path.open("rb") as log:
+            log.seek(max(0, log_path.stat().st_size - 4096))
+            tail = log.read(4096).decode("utf-8", errors="replace").rstrip()
+    except OSError:
+        return
+    if tail:
+        print(f"EVOLUTION_CAPTURE_PROCESS_TAIL {log_path.parent.name}/{log_path.name}\n{tail}",
+              file=sys.stderr, flush=True)
+
+
 def run_logged(root: Path, command: list[str], output: Path, name: str, environment: dict, timeout: int) -> str:
     record = {"command": command, "timed_out": False, "exit_code": None}
+    log_path = output / (name + ".log")
     try:
-        with (output / (name + ".log")).open("w", encoding="utf-8") as log:
+        with log_path.open("w", encoding="utf-8") as log:
             result = subprocess.run(command, cwd=root, env=environment, stdout=log, stderr=subprocess.STDOUT,
                                     text=True, check=False, timeout=timeout)
         record["exit_code"] = result.returncode
     except subprocess.TimeoutExpired:
         record["timed_out"] = True
+        report_failed_process_log(log_path)
         raise
     finally:
         (output / (name + "-process.json")).write_text(json.dumps(record, indent=2) + "\n")
-    require(record["exit_code"] == 0, "Capture subprocess failed; see " + str(output / (name + ".log")))
-    return (output / (name + ".log")).read_text(encoding="utf-8")
+    if record["exit_code"] != 0:
+        report_failed_process_log(log_path)
+    require(record["exit_code"] == 0, "Capture subprocess failed; see " + str(log_path))
+    return log_path.read_text(encoding="utf-8")
 
 
 def capture(root: Path, output: Path, engine: str, timeout: int) -> dict:
