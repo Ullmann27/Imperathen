@@ -405,6 +405,15 @@ def recovery_targets(root: Path) -> dict:
 
 
 def validate_voice_outputs(root: Path, run: dict, proof: dict[str, bytes], candidates: dict[str, bytes]) -> dict:
+    receipt = validate_voice_archive_contents(root, run, proof, candidates)
+    if read_json(proof_file(proof, "production-script-hashes.json")) != production_script_hashes(root):
+        raise ValueError("Reviewed production audio scripts differ from the current checkout")
+    return receipt
+
+
+def validate_voice_archive_contents(root: Path, run: dict, proof: dict[str, bytes],
+                                    candidates: dict[str, bytes]) -> dict:
+    """Check immutable upstream evidence without granting current-runtime approval."""
     receipt_bytes = proof_file(proof, "runtime-receipt.json")
     if candidates.get("runtime-receipt.json") != receipt_bytes:
         raise ValueError("Candidate and proof runtime receipts differ")
@@ -414,8 +423,9 @@ def validate_voice_outputs(root: Path, run: dict, proof: dict[str, bytes], candi
             or proof_file(proof, "source-commit.txt").decode().strip() != run["head_sha"]):
         raise ValueError("Voice runtime receipt is not bound to the successful source")
     hashes = read_json(proof_file(proof, "production-script-hashes.json"))
-    if hashes != production_script_hashes(root):
-        raise ValueError("Reviewed production audio scripts differ from the current checkout")
+    if (not set(VOICE_SCRIPTS).issubset(hashes)
+            or any(not isinstance(value, str) or not HASH.fullmatch(value) for value in hashes.values())):
+        raise ValueError("Invalid historic production audio script hashes")
     for field, filename in (("onset_derivation_sha256", "onset-derivation.json"),
                             ("lipsync_log_sha256", "lipsync.log")):
         if receipt.get(field) != sha(proof_file(proof, filename)):
@@ -459,7 +469,8 @@ def validate_voice_outputs(root: Path, run: dict, proof: dict[str, bytes], candi
     return receipt
 
 
-def stage_voices(root: Path, api: ReadOnlyGitHub, run_id: int, output: Path) -> dict:
+def stage_voices(root: Path, api: ReadOnlyGitHub, run_id: int, output: Path, *,
+                 godot: str | None = None, evidence: Path | None = None) -> dict:
     if output.exists():
         raise ValueError("Reviewed candidate output must be a new directory")
     run = api.json(f"/actions/runs/{run_id}")
@@ -476,19 +487,40 @@ def stage_voices(root: Path, api: ReadOnlyGitHub, run_id: int, output: Path) -> 
             raise ValueError("Missing or ambiguous successful reviewed voice artifact: " + name)
         selected[kind] = matches[0]
         payloads[kind] = fetch_voice_artifact(api, matches[0], run, name)
-    receipt = validate_voice_outputs(root, run, payloads["proof"], payloads["candidates"])
+    proof, candidates = payloads["proof"], payloads["candidates"]
+    historical_hashes = read_json(proof_file(proof, "production-script-hashes.json"))
+    current_hashes = production_script_hashes(root)
+    fresh_receipt = None
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".reviewed-voice-", dir=output.parent) as temporary:
         staged = Path(temporary) / "candidates"
         staged.mkdir()
-        for relative, data in payloads["candidates"].items():
+        for relative, data in candidates.items():
             target = staged / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
+        if historical_hashes == current_hashes:
+            receipt = validate_voice_outputs(root, run, proof, candidates)
+        else:
+            # The pinned archives are still the originals, not a proof for this checkout.
+            receipt = validate_voice_archive_contents(root, run, proof, candidates)
+            if not godot or evidence is None:
+                raise ValueError("Reviewed production audio scripts differ from the current checkout; "
+                                 "fresh native Godot proof and an evidence directory are required")
+            program = regular(root, "tools/integration/reprove_nullstand_voices.py")
+            spec = importlib.util.spec_from_file_location("nullstand_current_voice_proof", program)
+            reprove = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(reprove)
+            fresh_receipt = reprove.verify(root, staged, godot, evidence, current_hashes,
+                                         historical_hashes, recovery_targets(root), receipt)
+            if (fresh_receipt.get("technical_runtime_verified") is not True
+                    or fresh_receipt.get("production_script_hashes") != production_script_hashes(root)):
+                raise ValueError("Fresh native voice receipt is not bound to the current script closure")
         staged.rename(output)
     return {"run_id": run_id, "source_commit": run["head_sha"], "artifacts": {
         kind: {key: item[key] for key in ("id", "name", "digest", "size_in_bytes")}
         for kind, item in selected.items()}, "runtime_receipt": receipt,
+        "current_runtime_receipt": fresh_receipt,
         "release_approved": False, "next_gate": "existing current-authored decode, onset, coverage and lipsync gates"}
 
 
@@ -543,7 +575,9 @@ def main() -> None:
         else:
             if args.run_id <= 0:
                 parser.error("--run-id must identify an actual reviewed voice run")
-            result = stage_voices(root, api, args.run_id, args.output.resolve())
+            result = stage_voices(root, api, args.run_id, args.output.resolve(),
+                                  godot=os.environ.get("GODOT_BIN"),
+                                  evidence=args.report.resolve().parent / "recovered-current")
         save(args.report, result)
         print("NULLSTAND_INPUTS_VERIFIED " + args.command)
 

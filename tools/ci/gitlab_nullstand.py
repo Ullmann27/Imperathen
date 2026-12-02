@@ -490,7 +490,9 @@ def run_job(root: Path, kind: str) -> int:
                     elif name == REVIEWED_VOICE_STEP:
                         if api is None:
                             api = SnapshotAPI(regular(root, LOCK), cache)
-                        voices = module.stage_voices(root, api, module.VOICE_RUN, temporary / "nullstand-reviewed-voices")
+                        voices = module.stage_voices(root, api, module.VOICE_RUN, temporary / "nullstand-reviewed-voices",
+                                                     godot=environment.get("GODOT_BIN"),
+                                                     evidence=root / "artifacts/voice/recovered-current")
                         voices["metadata_provenance"] = api.receipt()
                         write_json(root / "artifacts/voice/recovered-runtime-proof.json", voices)
                         returncode = 0

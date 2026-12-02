@@ -528,7 +528,9 @@ def run_job(root: Path, name: str, kind: str, receipt: dict, output: Path,
                     elif title == LEGACY.REVIEWED_VOICE_STEP:
                         if api is None:
                             api = LEGACY.SnapshotAPI(LEGACY.regular(root, LEGACY.LOCK), temporary / "inputs")
-                        voices = module.stage_voices(root, api, module.VOICE_RUN, temporary / "nullstand-reviewed-voices")
+                        voices = module.stage_voices(root, api, module.VOICE_RUN, temporary / "nullstand-reviewed-voices",
+                                                     godot=environment.get("GODOT_BIN"),
+                                                     evidence=root / "artifacts/voice/recovered-current")
                         voices["metadata_provenance"] = api.receipt()
                         LEGACY.write_json(root / "artifacts/voice/recovered-runtime-proof.json", voices)
                         code = 0
