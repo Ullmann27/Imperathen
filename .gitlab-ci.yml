@@ -11,7 +11,7 @@ variables:
   PYTHONDONTWRITEBYTECODE: "1"
   PYTHONUNBUFFERED: "1"
   DEBIAN_FRONTEND: noninteractive
-  SOURCE_SHA: "d828ed2331a13b55c2f2a87b6dd65e77b59c5c7c"
+  SOURCE_SHA: "43965504a10e494328476721d8b572be517834a6"
 snapshot-45-android-build:
   stage: validate
   image: ubuntu:24.04
@@ -82,6 +82,11 @@ snapshot-45-android-build:
           for file in sorted(directory.iterdir()):
               if file.is_file() and not file.is_symlink() and file.suffix in (".log",".txt",".json"):
                   shutil.copy2(file,target/file.name)
+                  if file.suffix == ".log":
+                      errors = dict.fromkeys(line for line in file.read_text(errors="replace").splitlines()
+                                             if line.startswith(("SCRIPT ERROR:", "ERROR:", "USER ERROR:")))
+                      for line in list(errors)[:2]:
+                          print("NATIVE_GROUP_ERROR", label, file.stem, line[:320])
       result_path=out/"execution/result.json"
       if result_path.exists():
           result=json.loads(result_path.read_text())
