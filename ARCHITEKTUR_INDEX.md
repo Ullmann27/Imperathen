@@ -311,6 +311,11 @@
 - `static func grounded_elevation(at: Vector2) -> float`
 - `static func build(parent: Node3D) -> Node3D`
 
+## prototype/scripts/cinematic/i00_command_acting.gd
+
+- `extends RefCounted`
+- `static func sample(caesar: Node3D, beat_id: String, speaker: String, seconds: float) -> void`
+
 ## prototype/scripts/cinematic/i00_stage.gd
 
 - `extends Node3D`
@@ -341,7 +346,7 @@
 - `signal shot_finished(shot_id: String)`
 - `func setup(world: Node3D) -> bool`
 - `func play(next_shot: String, seconds: float, reduce_motion := false, beat_seconds: float = -1.0, shot_fraction: float = 0.0) -> bool`
-- `func begin_beat(actor_id: String) -> void`
+- `func begin_beat(actor_id: String, beat_id := "") -> void`
 - `func begin_intro_bridge(reduce_motion: bool, quality := "balanced") -> bool`
 - `static func intro_bridge_mix(seconds: float, reduce_motion: bool) -> float`
 - `func sample_intro_bridge(seconds: float) -> float`
@@ -809,6 +814,7 @@
 - `static func roster() -> Dictionary`
 - `static func profile(id: String) -> Dictionary`
 - `static func start(data: Dictionary) -> void`
+- `static func migrate_household_additions(data: Dictionary) -> bool`
 - `static func resume_after_interlude(data: Dictionary) -> void`
 - `static func ensure_social(data: Dictionary) -> void`
 - `static func observe(data: Dictionary, observations: Variant, complete_snapshot := false) -> void`
@@ -816,7 +822,7 @@
 - `static func daily_window(data: Dictionary, id: String) -> String`
 - `static func view(data: Dictionary, id: String) -> Dictionary`
 - `static func social_neighbors(data: Dictionary, id: String) -> Array`
-- `static func validate(data: Dictionary) -> String`
+- `static func validate(data: Dictionary, allow_old_roster := false) -> String`
 
 ## prototype/scripts/domain/npc_social_memory.gd
 
@@ -1255,6 +1261,13 @@
 ## prototype/scripts/main.gd
 
 - `extends Node`
+
+## prototype/scripts/monuments/arena_rehearsal.gd
+
+- `extends Node3D`
+- `func reachable(visitor: Node3D) -> bool`
+- `func interact(visitor: Node3D) -> bool`
+- `func cancel() -> void`
 
 ## prototype/scripts/monuments/colosseum.gd
 
@@ -2911,7 +2924,7 @@
 ## prototype/scripts/world/pedestrian_step.gd
 
 - `extends RefCounted`
-- `static func toward(facing: Node3D, wish: Vector3, actual_speed: float, delta: float, turn_rate: float, remaining := INF, turning_pace := 0.0) -> Vector3`
+- `static func toward(facing: Node3D, wish: Vector3, actual_speed: float, delta: float, turn_rate: float, remaining := INF, turning_pace := 0.0, settle_seconds := DEFAULT_SETTLE_SECONDS) -> Vector3`
 
 ## prototype/scripts/world/player_action_world.gd
 
@@ -3138,11 +3151,14 @@
 ## prototype/scripts/world/village/i03_props.gd
 
 - `extends Node3D`
+- `signal transfer_contact(world_id: String)`
 - `func anchor(key: String) -> Vector3`
-- `func sync_state(state: Dictionary, figure: Node3D) -> void`
+- `func sync_state(state: Dictionary, figure: Node3D, cassia: Node3D = null) -> void`
 - `func coins_visible() -> bool`
 - `func pot_fill() -> String`
 - `func jug_in_hand() -> bool`
+- `func begin_handoff() -> bool`
+- `func cancel_handoff() -> void`
 
 ## prototype/scripts/world/village/i04_props.gd
 
@@ -3166,6 +3182,18 @@
 - `static func hanging(prop: String) -> bool`
 - `static func collision(prop: String) -> Array`
 
+## prototype/scripts/world/village/market_jug_handoff.gd
+
+- `extends RefCounted`
+- `func bind(giver: Node3D, taker: Node3D) -> void`
+- `func start() -> bool`
+- `func receiver_available() -> bool`
+- `func active() -> bool`
+- `func approach() -> Dictionary`
+- `func sample(delta: float, jug: Node3D) -> String`
+- `func received(jug: Node3D) -> void`
+- `func clear() -> void`
+
 ## prototype/scripts/world/village/mission_route.gd
 
 - `extends RefCounted`
@@ -3176,6 +3204,17 @@
 
 - `extends Node3D`
 - `func sync_state(state: Dictionary) -> void`
+
+## prototype/scripts/world/village/seat_action.gd
+
+- `extends "res://scripts/world/mounted_rider_pose.gd"`
+- `func supports(figure: Node3D) -> bool`
+- `func nearest(owner: CharacterBody3D) -> Marker3D`
+- `func begin(owner: CharacterBody3D, figure: Node3D, marker: Marker3D) -> bool`
+- `func approach(delta: float) -> Dictionary`
+- `func stand() -> void`
+- `func cancel() -> void`
+- `func advance_seat(delta: float) -> void`
 
 ## prototype/scripts/world/village/settlement_dressing.gd
 
@@ -3274,6 +3313,9 @@
 - `static func water_stage(id: String, activity: String, at: Vector3, player: Vector3, stage: Dictionary, elapsed: float) -> Dictionary`
 - `static func prop_for(activity: String, water: Dictionary) -> String`
 - `static func work_focus(id: String, activity: String, at: Vector3, home: Vector3) -> Vector2`
+- `static func has_covered_workplace(id: String) -> bool`
+- `static func errand_hours(id: String) -> Vector2`
+- `static func errand_label(id: String) -> String`
 - `static func market_call(id: String) -> String`
 
 ## prototype/scripts/world/village/well_splash.gd
