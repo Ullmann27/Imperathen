@@ -11,8 +11,9 @@ variables:
   PYTHONDONTWRITEBYTECODE: "1"
   PYTHONUNBUFFERED: "1"
   DEBIAN_FRONTEND: noninteractive
-  SOURCE_SHA: "6c0ffd779eeec1b3d255c9183304a2142f7d073b"
-  SOURCE_TREE: "e9cae0e8b79ebc1a00bf7d8d5056f048dab685bb"
+  RUNNER_AFTER_SCRIPT_TIMEOUT: "15m"
+  SOURCE_SHA: "b3eff718d04d04d54b41ae29b3100ed448306edc"
+  SOURCE_TREE: "b059cc04ebd0724c568f52a4b9e7b2f3ea3c1545"
 snapshot-45-android-build:
   stage: validate
   image: ubuntu:24.04
@@ -107,6 +108,8 @@ snapshot-45-android-build:
           if result.get("error"): print("ACTUAL_BUILD_BLOCKER",result["error"])
       PY
       test "$build_rc" -eq 0
+      python3 -B "$CI_PROJECT_DIR/qa/valdora_npc_probe.py"
+      python3 -B "$CI_PROJECT_DIR/qa/valdora_gait_probe.py"
       # Private QA handoff. Require the original byte pins before staging any downloadable APK.
       python3 -B tools/integration/stage_local_originals.py --check > "$CI_PROJECT_DIR/evidence/youth-delivery-pin-check.log" 2>&1 || { cat "$CI_PROJECT_DIR/evidence/youth-delivery-pin-check.log"; echo "PRIVATE_QA_CANDIDATE_ONLY_NO_DELIVERY_APPROVAL"; exit 1; }
       python3 -B - <<'PY'
@@ -126,7 +129,11 @@ snapshot-45-android-build:
       # are already inside evidence/verified-candidate. GitLab collects these developer-only
       # job artifacts. No registry upload, package rotation, deployment or store operation runs.
   after_script:
-    - python3 -B qa/valdora_gait_probe.py
+    - |
+      rc=0
+      if [ ! -f evidence/valdora-npcs/status.json ]; then python3 -B qa/valdora_npc_probe.py || rc=1; fi
+      if [ ! -f evidence/valdora-gait/status.json ]; then python3 -B qa/valdora_gait_probe.py || rc=1; fi
+      exit "$rc"
   artifacts:
     access: developer
     when: always

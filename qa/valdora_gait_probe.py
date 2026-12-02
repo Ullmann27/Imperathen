@@ -106,6 +106,22 @@ def main():
                 checked = json.loads((evidence/(variant+".json")).read_bytes())
                 if checked.get("variant") != variant or checked.get("failures") != []:
                     raise RuntimeError("Native A/B receipt did not validate")
+                applied = checked.get("comparison", {})
+                if variant == "A" and applied:
+                    raise RuntimeError("The production baseline unexpectedly applied comparison data")
+                if variant == "B":
+                    if set(applied) != set(actors):
+                        raise RuntimeError("Both original rigs must apply independent profiles")
+                    digests = {}
+                    for actor, original in actors.items():
+                        track = (tmp / (actor+".json")).read_bytes()
+                        profile = json.loads(track)
+                        digests[actor] = hashlib.sha256(track).hexdigest()
+                        if profile.get("target_sha256") != hashlib.sha256(original.read_bytes()).hexdigest() or applied[actor] != {"applied":True,"track_sha256":digests[actor]}:
+                            raise RuntimeError("Native receipt did not apply the profile fitted to "+actor)
+                    if len(set(digests.values())) != len(actors):
+                        raise RuntimeError("The two comparison profiles must differ")
+                    receipt["applied_profiles"] = digests
             receipt.update(status="native_comparison_recorded", archive_sha256=ARCHIVE_HASH)
     except Exception as error:
         receipt.update(status="blocked", failure_class=type(error).__name__)
