@@ -5,6 +5,7 @@ signal battle_finished
 const Rules = preload("res://scripts/battle/battle_model.gd")
 const Landscape = preload("res://scripts/tactics/valley_landscape.gd")
 const HUD = preload("res://scripts/tactics/valley_hud.gd")
+const MotionRoles = preload("res://scripts/visuals/combat_motion_roles.gd")
 const Soldier = preload("res://scripts/visuals/soldier_visual.gd")
 const Agents = preload("res://scripts/formation/formation_agents.gd")
 const Levels = preload("res://scripts/formation/formation_levels.gd")
@@ -320,6 +321,10 @@ func _take_rig(a: Agents.Agent):
 		if node.has_method("reset_presentation"):
 			node.reset_presentation()
 		rig_instantiations += 1
+	var motion_profile := MotionRoles.troop_profile(a.kind, a.role, a.troop_id)
+	node.set_meta("formation_motion_profile", motion_profile)
+	if node.has_method("set_motion_profile"):
+		node.set_motion_profile(motion_profile)
 	node.set_meta("formation_uid", a.uid)
 	return node
 
@@ -386,6 +391,10 @@ func _present_agents(elapsed: float) -> void:
 			continue
 		var state: Dictionary = agents.present_state(a, fraction)
 		var node = actors[uid]
+		var squad: Dictionary = model.squads.get(a.squad, {})
+		var cue := MotionRoles.formation_cue(str(squad.get("formation", "")))
+		if str(node.get_meta("formation_presentation_cue", "")) != cue:
+			node.set_meta("formation_presentation_cue", cue)
 		node.position = state.position
 		node.rotation.y = state.yaw
 		node.present(state.pose, state.phase, elapsed)

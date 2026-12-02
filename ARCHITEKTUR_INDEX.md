@@ -2299,6 +2299,14 @@
 - `func reach_world_wrist(side: String, target: Vector3, world_basis: Basis, weight: float = 1.0) -> float`
 - `func water_upper_body(lean_degrees: float) -> void`
 
+## prototype/scripts/visuals/combat_motion_roles.gd
+
+- `extends RefCounted`
+- `static func troop_profile(kind: String, visual_role: String, troop_id: String) -> String`
+- `static func settling_blend(profile: String, previous: String, next: String, paired: bool) -> float`
+- `static func formation_cue(shape: String) -> String`
+- `static func player_phase(combat: Dictionary, measured: Dictionary, selected_cost: float) -> String`
+
 ## prototype/scripts/visuals/facial_motion.gd
 
 - `extends RefCounted`
@@ -2546,6 +2554,7 @@
 
 - `extends Node3D`
 - `func configure(new_role: String, new_variant: int = 0) -> void`
+- `func set_motion_profile(profile: String) -> void`
 - `func set_detail(level: int) -> void`
 - `func play_state(new_state: String, phase: float = 0.0) -> void`
 - `func present(pose: String, phase: float, delta: float) -> void`

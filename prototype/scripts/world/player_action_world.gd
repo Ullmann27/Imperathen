@@ -2,6 +2,7 @@ extends RefCounted
 ## Geometry adapter for the authoritative combat state. Never awards damage.
 
 const Combat = preload("res://scripts/domain/combat_actions.gd")
+const MotionRoles = preload("res://scripts/visuals/combat_motion_roles.gd")
 const MeleePose = preload("res://scripts/visuals/melee_pose.gd")
 const Tracks = preload("res://scripts/domain/melee/melee_tracks.gd")
 ## Selection margin beyond the measured reach; the swept contact decides.
@@ -58,7 +59,15 @@ func sync(data: Dictionary) -> void:
 		world._dodge_remaining = 0.0
 	_guarding = guarding
 	_dodging = dodging
-	world._training_label.text = ("Übungsplatz · Gladius und Schild\nKontrollierte Treffer: %d" if Combat.service_gear(data) else "Übungsplatz\nKontrollierte Treffer: %d") % int(combat.practice_hits)
+	var measured := Combat.measured(technique, data) if not technique.is_empty() else {}
+	var selection: Dictionary = Combat.TECHNIQUES.get(selected, {})
+	var phase := MotionRoles.player_phase(combat, measured, float(selection.get("cost", 0.0)))
+	var title := "Übungsplatz · Gladius und Schild" if Combat.service_gear(data) else "Übungsplatz"
+	var stamina := clampi(floori(float(combat.stamina)), 0, 100)
+	var text := "%s\n%s · Ausdauer %d/100\nKontrollierte Treffer: %d" % [
+		title, MotionRoles.PHASE_LABELS[phase], stamina, int(combat.practice_hits)]
+	if world._training_label.text != text:
+		world._training_label.text = text
 
 
 func _pose_armed(technique: String, progress: float) -> void:
