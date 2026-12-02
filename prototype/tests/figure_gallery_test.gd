@@ -57,7 +57,7 @@ func _run() -> void:
 	var gallery = game.ui._screen.find_child("FigureGallery",true,false)
 	_check(game.screen == "menu" and game.ui._view_state == "gallery","Gallery opens over main menu")
 	var ids := {}
-	for group in 2:
+	for group in gallery._section.item_count:
 		gallery._section.select(group)
 		gallery._section.item_selected.emit(group)
 		for i in gallery._picker.item_count:
@@ -65,11 +65,24 @@ func _run() -> void:
 			gallery._picker.item_selected.emit(i)
 			ids[gallery.current_id] = true
 			var image: Texture2D = gallery._image.texture
-			if strict:
+			if gallery.current_id in Gallery.OWNER_IDS:
+				var v = gallery._model_view
+				var expected := "unit_legacy_blacksmith" if gallery.current_id == "sextus" else "unit_legacy_tunic_villager"
+				if strict:
+					_check(v.actor_id == gallery.current_id and v.model_path == "res://assets/meshy/characters/%s_0.glb" % expected and is_instance_valid(v.model), "The authenticated adult loads only their own LOD0 original")
+					_check(image == null and not gallery._missing.visible and v.bounds.size.y > 0.01 and v._camera.size >= v.bounds.size.y, "Native gallery frame encompasses " + gallery.current_id)
+				else:
+					_check(image == null and gallery._missing.visible == not is_instance_valid(v.model),"Missing original stays visibly unavailable")
+			elif strict:
 				_check(image != null and image.get_width() >= 200 and image.get_height() >= 200 and not gallery._missing.visible,"Load real portrait " + gallery.current_id)
 			else:
 				_check(gallery._missing.visible == (image == null), "Missing artwork has a visible fallback")
-	_check(ids.size() == 18 and Gallery.texture("absent_fixture") == null, "Exactly 18 catalogue identities and a safe missing-file result")
+	for home: String in Gallery.ORIGIN_IDS:
+		for id: String in Gallery.arrival_ids(home):
+			_check(ids.has(id), "Original illustrated youth identity remains accessible: " + id)
+	for blocked: String in ["legionary","auxiliary_spear","archer","centurion","signifer","emperor","adult_italia","adult_marcus","caesar","brutus","absent_fixture"]:
+		_check(not ids.has(blocked) and Gallery.texture(blocked) == null, "An old or unapproved key cannot display " + blocked)
+	_check(ids.size() == 12 and ids.has("sextus") and ids.has("vibius"), "The five youth origin pairs and the two verified originals exhaust the gallery")
 	var before: String = gallery.current_id
 	_click("Nächste ›")
 	_check(before != gallery.current_id,"Next changes image")
@@ -88,6 +101,40 @@ func _run() -> void:
 	picker.select(wa)
 	picker.item_selected.emit(wa)
 	_click("Neues Leben")
+	if not game._village_cast_ready():
+		await _frames()
+		_check(game.screen == "cast_notice" and not game.session_started and game.model.data == menu_state, "Incomplete village cast shows its visible notice and leaves the campaign closed")
+		_click("Zum Hauptmenü")
+		await _frames()
+		_check(game.screen == "menu","The casting notice returns to the real menu")
+		# The current public menu cannot enter a rejected cast. Exercise the
+		# normal journal renderer with an independent, complete world state.
+		var fixture := preload("res://scripts/domain/world_model.gd").new()
+		fixture.new_game("wa",true,true)
+		game.ui.update_state(fixture.data)
+		game.ui._show_journal(false)
+		await _frames()
+		for id: String in ["hero_wa","aki"]:
+			_check(game.ui._screen.find_child("Journal_"+id,true,false) != null, "Archived Wa arrival " + id)
+		_click("Aki")
+		await _frames()
+		gallery = game.ui._screen.find_child("FigureGallery",true,false)
+		_check(gallery.current_id == "aki" and gallery._picker.item_count == 2, "Archived companion is the selected arrival illustration")
+		_click("Zurück")
+		await _frames()
+		_check(game.ui._view_state == "journal","Archive gallery returns to its journal")
+		fixture.new_game("italia",true,true)
+		fixture.data.player.age = 18
+		game.ui.update_state(fixture.data)
+		game.ui._show_journal(false)
+		await _frames()
+		_check(game.ui._screen.find_child("Journal_hero_italia",true,false) != null and game.ui._screen.find_child("Journal_marcus",true,false) != null, "Adult journal preserves illustrated youth history")
+		_check(game.ui._screen.find_child("Journal_adult_italia",true,false) == null and game.ui._screen.find_child("Journal_adult_marcus",true,false) == null, "Adult journal omits both rejected adult pictures")
+		game.ui.show_dialog("Begegnung","Ein Gespräch.",[{"label":"Helfen","action":"companion_help"}])
+		_check(game.ui._screen.find_child("Speaker_marcus",true,false) == null,"Adult encounter avoids a present-day youth portrait")
+		_check(game.model.data == menu_state and not game.session_started,"Archive inspection has no effect on a live or saved campaign")
+		_finish()
+		return
 	if game.ui._view_state == "dialog":
 		_click("Neues Leben beginnen")
 	await _frames()
@@ -125,15 +172,21 @@ func _run() -> void:
 	game.ui.update_state(adult_fixture)
 	game.ui._show_journal(false)
 	await _frames()
-	for id in ["hero_italia","marcus","adult_italia","adult_marcus"]:
-		_check(game.ui._screen.find_child("Journal_"+id,true,false) != null,"Adult chronicle retains youth and adult image " + id)
+	for id in ["hero_italia","marcus"]:
+		_check(game.ui._screen.find_child("Journal_"+id,true,false) != null,"Adult chronicle retains illustrated arrival history " + id)
+	for id in ["adult_italia","adult_marcus"]:
+		_check(game.ui._screen.find_child("Journal_"+id,true,false) == null,"Adult chronicle omits rejected adult image " + id)
 	_click("Figuren")
 	await _frames()
 	gallery = game.ui._screen.find_child("FigureGallery",true,false)
-	_check(gallery._picker.item_count == 4 and game.model.data == saved,"Adult gallery presentation leaves the authority untouched")
+	_check(gallery._picker.item_count == 2 and game.model.data == saved,"Adult gallery presentation leaves the authority untouched")
 	game.ui.show_dialog("Begegnung","Ein Gespräch.",[{"label":"Helfen","action":"companion_help"}])
 	await _frames()
 	_check(game.ui._screen.find_child("Speaker_marcus",true,false) == null,"Adult encounter avoids a present-day youth portrait")
+	_finish()
+
+
+func _finish() -> void:
 	game.queue_free()
 	await _frames()
 	print("FIGURE_GALLERY_RESULT checks=%d failures=%d real_textures=%s" % [checks,failures,strict])
