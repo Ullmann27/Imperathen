@@ -56,6 +56,10 @@ ARTICY_IMPORT_SOURCE_SCHEMAS = frozenset({
     "imperathen.source_dialogues/v1",
     "imperathen.source_bundle_integrity/v1",
     "imperathen.articy.fdx-combined/v1",
+    "imperathen.authoring-production-index/v1",
+    "imperathen.desktop-source-preflight/v1",
+    "imperathen.desktop-workspace/v1",
+    "imperathen.desktop-export-transfer/v1",
 })
 
 

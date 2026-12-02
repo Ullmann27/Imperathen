@@ -203,6 +203,10 @@ func configure_meshy(stable_id: String) -> bool:
 	# Keep authored child/player identity and retain the current live fallback
 	# until a complete imported derivative set exists.
 	var selected := stable_id if age >= 18 and role not in ["player", "companion"] and MeshyCharacters.owner_asset_allowed(stable_id, resident_id) and MeshyCharacters.has_complete_set(stable_id) and MeshyEquipment.has_complete_set(stable_id) else ""
+	# A rejected override must not remove the already loaded named original.
+	# Explicit clearing and the other Meshy actor routes retain their contract.
+	if selected.is_empty() and not stable_id.is_empty() and _uses_owner_civilian():
+		return false
 	if selected != meshy_asset_id:
 		meshy_asset_id = selected
 		_reload(maxi(0, detail))

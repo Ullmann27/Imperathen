@@ -166,17 +166,6 @@ func apply(delta: float, actor_basis: Basis, point: Vector3, action: String, ena
 		return
 	delta = minf(delta, 0.10)
 	_time += delta
-	if not _initialized:
-		# Freshly bound original rigs can have a rest-facing axis opposite to
-		# the actor's travel direction. Damping that initial +/-180-degree yaw
-		# through the first seconds makes the face visibly sweep sideways.
-		# A new, unfocused presentation begins looking along actor forward;
-		# live conversation targets are still solved normally below.
-		_head_angles = Vector2.ZERO if not point.is_finite() else Vector2(
-			clampf(angles_for(point - anchor_world(), actor_basis).x, -HEAD_YAW, HEAD_YAW),
-			clampf(angles_for(point - anchor_world(), actor_basis).y, -HEAD_PITCH, HEAD_PITCH))
-		_eye_angles = _head_angles
-		_initialized = true
 	var goal := Vector2(deg_to_rad(1.2) * sin(_time * 0.83), deg_to_rad(0.7) * sin(_time * 1.11))
 	var anchor := anchor_world()
 	var focused := point.is_finite() and anchor.is_finite() and point.distance_squared_to(anchor) > 0.01
@@ -200,7 +189,14 @@ func apply(delta: float, actor_basis: Basis, point: Vector3, action: String, ena
 	var yaw_limit := HEAD_YAW if action != "march" else deg_to_rad(40.0)
 	var pitch_limit := HEAD_PITCH if action != "march" else deg_to_rad(18.0)
 	var head_goal := Vector2(clampf(goal.x, -yaw_limit, yaw_limit), clampf(goal.y, -pitch_limit, pitch_limit))
-	_head_angles = damp(_head_angles, head_goal, 5.5 if point.is_finite() else 7.0, delta)
+	if not _initialized:
+		# Start from actor forward unless the normal focus validation accepted
+		# a real target. The first focused frame obeys the current clip's
+		# limits too, instead of inheriting the wider standing limits.
+		_head_angles = head_goal if focused else Vector2.ZERO
+		_eye_angles = _head_angles
+		_initialized = true
+	_head_angles = damp(_head_angles, head_goal, 5.5 if focused else 7.0, delta)
 	_eye_angles = damp(_eye_angles, goal, 20.0, delta)
 	if upper_body and chest >= 0:
 		var chest_yaw := clampf(_head_angles.x*0.10,deg_to_rad(-3.0),deg_to_rad(3.0))
@@ -219,7 +215,7 @@ func apply(delta: float, actor_basis: Basis, point: Vector3, action: String, ena
 			clampf(_eye_angles.y - _head_angles.y, -EYE_PITCH, EYE_PITCH))
 		for eye: int in eyes:
 			var adjusted := eye_goal
-			if point.is_finite():
+			if focused:
 				var centre := eye_center_world(eye)
 				var eye_direction := point - centre
 				var midpoint_direction := point - anchor_world()

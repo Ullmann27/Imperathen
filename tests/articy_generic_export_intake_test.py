@@ -60,6 +60,18 @@ class ArticyIntakeTest(unittest.TestCase):
                     INTAKE.audit(p, root / "out")
                 self.assertFalse((root / "out").exists())
 
+    def test_desktop_preflight_and_receipts_rejected_even_without_flags(self):
+        schemas = ("imperathen.desktop-source-preflight/v1", "imperathen.authoring-production-index/v1",
+                   "imperathen.desktop-workspace/v1", "imperathen.desktop-export-transfer/v1")
+        for schema in schemas:
+            with self.subTest(schema=schema), tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                p = root / "package.json"
+                p.write_text(json.dumps({"schema": schema, "scene_and_dialogue_ledger": []}))
+                with self.assertRaisesRegex(ValueError, "not an articy Generic Engine export"):
+                    INTAKE.audit(p, root / "out")
+                self.assertFalse((root / "out").exists())
+
     def test_structural_success_does_not_verify_native_provenance(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
