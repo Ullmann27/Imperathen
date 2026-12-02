@@ -25,6 +25,11 @@ func _frames() -> void:
 
 
 func _run() -> void:
+	if "--profile-only" in OS.get_cmdline_user_args():
+		_test_concern(load("res://scripts/visuals/motion18_profile.gd"))
+		print("MOTION18_PROFILE ", checks - failures, "/", checks)
+		quit(1 if failures else 0)
+		return
 	if "--capture-gallery-only" in OS.get_cmdline_user_args():
 		await _capture_gallery_only()
 		return
@@ -105,6 +110,7 @@ func _run() -> void:
 			_check(registry.select_clip("Brutus_RestrainedWalk", "hist:caesar").is_empty(), "Brutus walk cannot bind Caesar")
 			_check(registry.select_clip("Brutus_Guilt", "hist:caesar").is_empty(), "Brutus guilt cannot bind Caesar")
 			_check(registry.select_clip("Caesar_BetrayalShock", "hist:caesar").is_empty(), "unassigned shock isn't admitted")
+			_test_concern(registry)
 			_check(registry.select_clip("Brutus_Guilt", "").is_empty(), "Brutus cannot bind a generic resident")
 			var guilt: Dictionary = registry.select_clip("Brutus_Guilt", "hist:brutus")
 			var walk: Dictionary = registry.select_clip("Brutus_RestrainedWalk", "hist:brutus")
@@ -181,3 +187,21 @@ func _capture_gallery_only() -> void:
 		await _capture(preview, output)
 	print("MOTION18_GALLERY_CAPTURE ", checks - failures, "/", checks)
 	quit(1 if failures or output.is_empty() else 0)
+
+
+func _test_concern(registry: GDScript) -> void:
+	var profile: Dictionary = registry.select_clip("NPC_ListenConcern", "npc:adult")
+	_check(not profile.is_empty(), "delivered listen-concern profile is readable for ordinary adults")
+	_check(registry.select_clip("NPC_ListenConcern", "hist:brutus").is_empty(), "concern cannot bind a historical figure")
+	if profile.is_empty():
+		return
+	_check(profile.mode == "once" and profile.frames == 63 and profile.rotation_model_deltas.size() == 8, "one-shot has 63 source keys and eight adult upper-body tracks")
+	var head := Quaternion.IDENTITY
+	var angle := 0.0
+	for frame in int(profile.frames):
+		head = registry.rotation_at(profile, "Head", float(frame) / 24.0)
+		angle = maxf(angle, rad_to_deg(head.get_angle()))
+	var ended: Quaternion = registry.rotation_at(profile, "Head", float(profile.duration) + 1.0)
+	_check(angle > 4.0, "source concern has a distinct head movement")
+	_check(absf(ended.dot(head)) > 0.999999, "one-shot stays on final authored pose without wrapping")
+	print("MOTION18_NPC_CONCERN head_deg=", angle)

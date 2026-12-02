@@ -24,6 +24,7 @@ PROFILES = {
     "NPC_GreetWarm": ("npc:adult", "once", 51),
     "NPC_ExplainMarket": ("npc:adult", "once", 75),
     "NPC_ForgeRest": ("npc:adult", "once", 67),
+    "NPC_ListenConcern": ("npc:adult", "once", 63),
 }
 BONES = {"Spine": ("spine_01", "spine_02", "spine_03"),
          "Head": ("neck_01", "Head")}

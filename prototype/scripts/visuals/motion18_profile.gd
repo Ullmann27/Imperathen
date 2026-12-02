@@ -1,5 +1,5 @@
 extends RefCounted
-## Model-axis rotation deltas from six explicitly admitted Motion_18 actions.
+## Model-axis rotation deltas from explicitly admitted Motion_18 actions.
 ## This does not own actor position, joint translations, root motion or grounding.
 
 const PATH := "res://assets/animations/motion18_profiles.json"
@@ -10,7 +10,8 @@ const PARENTS := {"Spine":"Pelvis", "Head":"Spine", "Arm_L":"Spine", "Forearm_L"
 	"Arm_R":"Spine", "Forearm_R":"Arm_R", "Hand_R":"Forearm_R", "Thigh_L":"Pelvis", "Shin_L":"Thigh_L",
 	"Foot_L":"Shin_L", "Thigh_R":"Pelvis", "Shin_R":"Thigh_R", "Foot_R":"Shin_R"}
 const IDENTITIES := {"Caesar_ProudWalk":"hist:caesar", "Brutus_RestrainedWalk":"hist:brutus", "Brutus_Guilt":"hist:brutus",
-	"NPC_GreetWarm":"npc:adult", "NPC_ExplainMarket":"npc:adult", "NPC_ForgeRest":"npc:adult"}
+	"NPC_GreetWarm":"npc:adult", "NPC_ExplainMarket":"npc:adult", "NPC_ForgeRest":"npc:adult",
+	"NPC_ListenConcern":"npc:adult"}
 
 static var _cache: Dictionary = {}
 static var _loaded := false
