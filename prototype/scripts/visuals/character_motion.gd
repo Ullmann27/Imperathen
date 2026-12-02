@@ -48,8 +48,12 @@ var _world_swings := {}
 ## Feet that were in the air when one gait replaced another. They land along
 ## the crossfade first; only then may a world contact be captured for them.
 var _crossfade_airborne := {}
+## Sides that were bearing weight when the gait changed, until they lift off.
+var _gait_change_hold := {}
 var _world_previous := Transform3D.IDENTITY
 var _world_initialized := false
+## Horizontal speed of the body over the last solved frame, in metres per second.
+var _world_speed := 0.0
 var _world_action := ""
 var settle_npc_landing := false
 var _landing_from_stride := false
@@ -229,6 +233,7 @@ func reset_world_contacts() -> void:
 	_world_supported.clear()
 	_world_swings.clear()
 	_crossfade_airborne.clear()
+	_gait_change_hold.clear()
 	_world_initialized = false
 	_world_action = ""
 	_turn_step_side = ""
@@ -481,6 +486,15 @@ func _rolling_foot_target(side: String, u: float, stance: float, current: Transf
 		correction.y = 0.0
 		var loading := smoothstep(0.08 * window_scale, 0.17 * window_scale, u)
 		var unloading := smoothstep(stance - 0.13 * window_scale, stance - 0.05 * window_scale, u)
+		# Unloading hands the sole back to the recorded toe-off of a stride that
+		# continues. An actor who is coming to rest keeps standing on this foot;
+		# releasing its hold then would slide a sole that still bears weight.
+		unloading *= smoothstep(0.35, 1.1, _world_speed)
+		# The hold a change of gait left under a sole that is still down is not
+		# let go either; it dissolves in the swing. A stride that simply goes on
+		# keeps its recorded toe-off.
+		if _gait_change_hold.has(side):
+			unloading *= 1.0 - smoothstep(0.02, 0.045, correction.length())
 		var yaw_offset := angle_difference(body_yaw, float(contact.body_yaw))
 		var turning := smoothstep(0.05, 0.30, absf(yaw_offset))
 		var weight := loading * (1.0 - unloading * (1.0 - turning))
@@ -494,9 +508,10 @@ func _rolling_foot_target(side: String, u: float, stance: float, current: Transf
 		_world_contacts[side] = contact
 		_world_swings.erase(side)
 	else:
-		if not contact.is_empty() and absf(float(contact.get("counter_yaw", 0.0))) > 0.0001:
+		if not contact.is_empty() and (absf(float(contact.get("counter_yaw", 0.0))) > 0.0001 or Vector3(contact.get("offset", Vector3.ZERO)).length() > 0.002):
 			_world_swings[side] = {"offset":contact.offset, "yaw":contact.counter_yaw, "phase":u}
 		_world_contacts.erase(side)
+		_gait_change_hold.erase(side)
 		var release: Dictionary = _world_swings.get(side, {})
 		if not release.is_empty():
 			var elapsed := fposmod(u - float(release.phase), 1.0)
@@ -524,13 +539,18 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 	var current := skeleton.global_transform
 	if _world_initialized and current.origin.distance_to(_world_previous.origin) > 0.75:
 		reset_world_contacts()
+	var travelled := current.origin - _world_previous.origin
+	_world_speed = Vector2(travelled.x, travelled.z).length() / delta if _world_initialized and delta > 0.0 else 0.0
 	if action != _world_action:
 		_landing_from_stride = settle_npc_landing and action == "idle" and _world_action in ["march", "run", "retreat"]
 		_crossfade_airborne.clear()
-		if ((walking and preserve_authored_roll) or (standing and _terrain_active)) and _world_action in ["march", "run", "retreat"]:
+		_gait_change_hold.clear()
+		if (walking or (standing and (_terrain_active or _landing_from_stride))) and _world_action in ["march", "run", "retreat"]:
 			for side: String in ["L", "R"]:
 				if not bool(_world_supported.get(side, false)):
 					_crossfade_airborne[side] = true
+				elif walking:
+					_gait_change_hold[side] = true
 		_world_contacts.clear()
 		_world_swings.clear()
 		_turn_step_side = ""
@@ -549,12 +569,19 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 		var supported := standing or u <= stance
 		# On sampled ground a foot that was still swinging when the actor
 		# stopped is descending through the crossfade; it carries no weight yet.
-		var landing := standing and _terrain_active and _transition_remaining > 0.0 and _crossfade_airborne.has(side)
+		var landing := (walking or _terrain_active or _landing_from_stride) and _transition_remaining > 0.0 and _crossfade_airborne.has(side)
 		var foot: Transform3D = current * _pose[_ids["Foot_" + side]]
 		desired[side] = foot
 		if walking and preserve_authored_roll:
 			targets[side] = _terrain_target(side, _rolling_foot_target(side, u, stance, current, foot))
 			continue
+		if walking:
+			# A foot that was in the air when the gait changed keeps following the
+			# blend until it is down; capturing it now would hold it in mid-air.
+			if landing:
+				supported = false
+			elif _transition_remaining <= 0.0:
+				_crossfade_airborne.erase(side)
 		var contact: Dictionary = _world_contacts.get(side, {})
 		if supported:
 			_world_swings.erase(side)

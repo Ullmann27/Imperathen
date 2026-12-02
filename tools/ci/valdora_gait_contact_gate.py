@@ -18,6 +18,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ACTORS = ("boy", "marcus")
 KEYS = ("below_floor_025m_samples", "max_penetration_m", "max_floor_gap_m", "sole_drift_max_m")
+## The civil player figure is the owner's original and never the arena Marcus.
+## Its LOD0 has two documented builds of the same pinned source archive:
+## tools/integration/stage_local_originals.py (PINNED_OUTPUTS) and the
+## Debian/Ubuntu producers in
+## docs/44_integration/evidence/youth_reproducibility_20261201/comparison.json.
+IDENTITY = {
+    "boy": {"model": "res://assets/characters/hero_meshy_italia_civil_0.glb", "joints": 35, "sha256": (
+        "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
+        "07d132ffbdc9129b74aaa64c0ce4c09c1be1cf06149a67e993da7ea08c823e6b")},
+    "marcus": {"model": "res://assets/characters/marcus_quality_0.glb", "joints": 17, "sha256": ()},
+}
+## Every segment, not only braking: a loaded sole may not slide further than
+## this, and no segment may fall back behind the recorded state by more than
+## the tolerance (walking, jogging, turning and the slope have no other rule).
+BASELINE = ROOT / "tools" / "ci" / "valdora_gait_contact_baseline.json"
+DRIFT_LIMIT_M = 0.06
+TOLERANCE_M = 0.01
+RATCHET = ("sole_drift_max_m", "max_floor_gap_m")
 
 
 def run(godot: str, shift: int, out: Path) -> dict:
@@ -37,20 +55,69 @@ def run(godot: str, shift: int, out: Path) -> dict:
     data = json.loads(report.read_text())
     row["failures"] = list(data.get("failures", []))
     row["source"] = {actor: data.get("source", {}).get(actor, {}).get("sha256") for actor in ACTORS}
+    row["figure"] = {actor: {key: data.get("source", {}).get(actor, {}).get(key) for key in ("model", "joints")} for actor in ACTORS}
     for terrain, run_ in data.get("passes", {}).items():
         for segment, entry in run_.get("segments", {}).items():
             row["segments"][f"{terrain}/{segment}"] = {actor: {key: entry[actor][key] for key in KEYS} for actor in ACTORS}
     return row
 
 
+def identity(row: dict, actors: tuple[str, ...]) -> list[str]:
+    """A missing, replaced or shared figure never passes as the original."""
+    found = []
+    shas = row.get("source", {})
+    for actor in actors:
+        want = IDENTITY[actor]
+        figure = row.get("figure", {}).get(actor, {})
+        if figure.get("model") != want["model"] or figure.get("joints") != want["joints"]:
+            found.append(f"{actor} is not its own figure: {figure.get('model')} with {figure.get('joints')} joints")
+        if want["sha256"] and shas.get(actor) not in want["sha256"]:
+            found.append(f"{actor} model checksum {shas.get(actor)} is not a documented build of the original")
+    if not shas.get("boy") or shas.get("boy") == shas.get("marcus"):
+        found.append("player and Marcus do not have separate models")
+    return found
+
+
 def blocking(row: dict, actors: tuple[str, ...]) -> list[str]:
     if row["failures"] is None:
         return [f"shift {row['shift_ticks']}: no report written (exit {row['exit']})"]
     found = [f"shift {row['shift_ticks']}: {row['script_errors']} script errors"] if row["script_errors"] else []
+    found += [f"shift {row['shift_ticks']}: {line}" for line in identity(row, actors)]
     for failure in row["failures"]:
         named = [actor for actor in ACTORS if f"/{actor}" in failure or failure.rstrip().endswith(actor)]
         if not named or any(actor in actors for actor in named):
             found.append(f"shift {row['shift_ticks']}: {failure}")
+    return found
+
+
+def worst(rows: list[dict]) -> dict:
+    found: dict = {}
+    for row in rows:
+        for name, stats in row["segments"].items():
+            for actor in ACTORS:
+                cell = found.setdefault(name, {}).setdefault(actor, {})
+                for key in RATCHET:
+                    cell[key] = max(cell.get(key, 0.0), stats[actor][key])
+    return found
+
+
+def contact(rows: list[dict], actors: tuple[str, ...]) -> list[str]:
+    """Sliding or lifting soles outside the brake segment do not pass either."""
+    if not BASELINE.exists():
+        return [f"{BASELINE.name} is missing"]
+    known = json.loads(BASELINE.read_text())["segments"]
+    found = []
+    for name, per_actor in sorted(worst(rows).items()):
+        for actor in actors:
+            now = per_actor[actor]
+            if now["sole_drift_max_m"] > DRIFT_LIMIT_M:
+                found.append(f"{name}/{actor}: loaded sole slides {now['sole_drift_max_m'] * 100:.1f} cm")
+            for key in RATCHET:
+                before = known.get(name, {}).get(actor, {}).get(key)
+                if before is None:
+                    found.append(f"{name}/{actor}: no recorded {key}")
+                elif now[key] > before + TOLERANCE_M:
+                    found.append(f"{name}/{actor}: {key} fell back from {before * 100:.1f} to {now[key] * 100:.1f} cm")
     return found
 
 
@@ -61,6 +128,7 @@ def main() -> int:
     parser.add_argument("--shifts", nargs="+", type=int, default=[0, 3, 6, 9, 12, 15, 18])
     parser.add_argument("--strict-actors", nargs="+", choices=ACTORS, default=list(ACTORS))
     parser.add_argument("--reuse", action="store_true", help="evaluate the runs already recorded in --out")
+    parser.add_argument("--write-baseline", action="store_true", help="record this run as the state no later run may fall behind")
     args = parser.parse_args()
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -75,7 +143,12 @@ def main() -> int:
         summary_path.write_text(json.dumps({"schema": "imperathen.valdora-gait-contact/v1", "commit": commit,
             "presentation": "headless Linux, 60 Hz", "android_device_test": False, "graphical": False, "runs": rows}, indent=1) + "\n")
     strict = tuple(args.strict_actors)
+    if args.write_baseline:
+        BASELINE.write_text(json.dumps({"schema": "imperathen.valdora-gait-contact-baseline/v1",
+            "shifts": [row["shift_ticks"] for row in rows], "segments": worst(rows)}, indent=1, sort_keys=True) + "\n")
     problems = [line for row in rows for line in blocking(row, strict)]
+    if all(row["failures"] is not None for row in rows):
+        problems += contact(rows, strict)
     for row in rows:
         brake = {name: stats for name, stats in row["segments"].items() if name.endswith("/brake")}
         cells = [f"{name} {actor}: drift {stats[actor]['sole_drift_max_m'] * 100:.1f} cm, hover {stats[actor]['max_floor_gap_m'] * 100:.1f} cm, deep {stats[actor]['below_floor_025m_samples']}"

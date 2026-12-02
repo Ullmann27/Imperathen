@@ -459,7 +459,7 @@ func _reload(level: int) -> void:
 		if _frontier_identity() == "elder":
 			stride_scale *= 0.96
 	_motion.bind(body, civilian_motion and not imported_youth and not _uses_owner_civilian(), identity, stride_scale)
-	_motion.settle_npc_landing = role in ["resident", "regional_worker"]
+	_motion.settle_npc_landing = role in ["resident", "regional_worker", "companion"]
 	_pose_dress.clear()
 	if resident_id == "julia":
 		_pose_dress.bind(body)
@@ -1011,14 +1011,25 @@ func _locomotion_clip() -> String:
 ## instead: run stance onto march stance and run flight onto the march
 ## toe-off, per half cycle, so both feet keep their opposition.
 func _brake_carry_phase(run_phase: float) -> float:
-	var run_stance := 0.35
-	var march_stance := 0.56
-	if _gait_comparison != null:
-		run_stance = float(_gait_comparison.stance.get("run", run_stance))
-		march_stance = float(_gait_comparison.stance.get("march", march_stance))
+	var run_stance := _contact_stance("run")
+	var march_stance := _contact_stance("march")
 	var half := fposmod(run_phase, 0.5)
 	var mapped := half * march_stance / run_stance if half <= run_stance else march_stance + (half - run_stance) * 0.1
 	return fposmod(run_phase - half + mapped, 1.0)
+
+
+## Share of one stride a foot bears weight, per figure family and gait.
+func _contact_stance(action: String) -> float:
+	var stance := 0.40 if action == "run" else (0.51 if action == "retreat" else 0.58)
+	if _motion.civilian:
+		stance = 0.32 if action == "run" else 0.53
+	elif active_model_path.contains("meshy/") or active_model_path.begins_with("res://assets/characters/hero_meshy_italia_"):
+		stance = 0.40 if action == "run" else 0.56
+	if _uses_youth_mocap() and action in ["march", "run"]:
+		stance = 0.35 if action == "run" else 0.56
+	if _gait_comparison != null and _gait_comparison.stance.has(action):
+		stance = float(_gait_comparison.stance[action])
+	return stance
 
 
 func _step_off_phase(action: String) -> float:
@@ -1526,7 +1537,7 @@ func _process(delta: float) -> void:
 			var next := _locomotion_clip()
 			if next != clip:
 				var carry_phase := phase if clip in ["march", "run"] and next in ["march", "run"] else 0.0
-				if clip == "run" and next == "march" and _uses_youth_mocap():
+				if clip == "run" and next == "march":
 					carry_phase = _brake_carry_phase(phase)
 				if next in ["march", "run"] and clip not in ["march", "run"]:
 					carry_phase = _step_off_phase(next)
@@ -1839,16 +1850,8 @@ func _plant_contacts(delta: float) -> void:
 			_motion.capture_transition(TURN_RELEASE_BLEND)
 		_motion.reset_world_contacts()
 		return
-	var stance := 0.40 if clip == "run" else (0.51 if clip == "retreat" else 0.58)
-	if _motion.civilian:
-		stance = 0.32 if clip == "run" else 0.53
-	elif active_model_path.contains("meshy/") or active_model_path.begins_with("res://assets/characters/hero_meshy_italia_"):
-		stance = 0.40 if clip == "run" else 0.56
+	var stance := _contact_stance(clip)
 	var preserve_roll := _uses_youth_mocap() and clip in ["march","run"]
-	if preserve_roll:
-		stance = 0.35 if clip == "run" else 0.56
-	if _gait_comparison != null and _gait_comparison.stance.has(clip):
-		stance = float(_gait_comparison.stance[clip])
 	var surface_target := Callable()
 	var arena_contact := fit_marcus_arena_floor and role == "companion" and MarcusModel.owns(active_model_path) and clip in ["idle", "march", "run", "block", "train"]
 	if arena_contact and collision_owner != null and collision_owner.is_on_floor():

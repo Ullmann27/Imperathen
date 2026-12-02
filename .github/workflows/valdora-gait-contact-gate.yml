@@ -34,13 +34,13 @@ jobs:
           sudo apt-get install -y --no-install-recommends python3-numpy python3-scipy python3-pil unzip xz-utils
           bash tools/ci/valdora_gait_contact_stage.sh "$RUNNER_TEMP/valdora-gait"
           echo "GODOT_BIN=$(cat "$RUNNER_TEMP/valdora-gait/godot_bin")" >> "$GITHUB_ENV"
-      - name: Civil player youth keeps every loaded sole at its contact (reference route and six shifted stops)
+      - name: Civil player youth is the documented original and keeps every loaded sole at its contact (reference route and six shifted stops)
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p artifacts/valdora-gait-contact
           python3 tools/ci/valdora_gait_contact_gate.py --godot "$GODOT_BIN" --out artifacts/valdora-gait-contact --strict-actors boy
-      - name: Marcus keeps every loaded sole at its contact (same runs)
+      - name: Marcus is his own separate figure and keeps every loaded sole at its contact (same runs)
         if: always()
         shell: bash
         run: |

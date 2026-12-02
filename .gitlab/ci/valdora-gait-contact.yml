@@ -1,4 +1,6 @@
 # Same sole-contact gate as .github/workflows/valdora-gait-contact-gate.yml.
+# It also fails when the player is not the documented original figure or shares
+# a model with Marcus.
 # Headless measurement only: no device, emulator or visual acceptance.
 valdora-gait-contact:
   stage: validate

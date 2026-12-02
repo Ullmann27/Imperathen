@@ -1,0 +1,144 @@
+{
+ "schema": "imperathen.valdora-gait-contact-baseline/v1",
+ "segments": {
+  "flat/brake": {
+   "boy": {
+    "max_floor_gap_m": 0.00978559162467718,
+    "sole_drift_max_m": 0.0214168503880501
+   },
+   "marcus": {
+    "max_floor_gap_m": 0.00554518029093742,
+    "sole_drift_max_m": 9.5367431640625e-07
+   }
+  },
+  "flat/jog": {
+   "boy": {
+    "max_floor_gap_m": 0.010024031624198,
+    "sole_drift_max_m": 0.0231653731316328
+   },
+   "marcus": {
+    "max_floor_gap_m": 0.000840604305267334,
+    "sole_drift_max_m": 1.9073486328125e-06
+   }
+  },
+  "flat/settle": {
+   "boy": {
+    "max_floor_gap_m": 0.00510443281382322,
+    "sole_drift_max_m": 0.00485979951918125
+   },
+   "marcus": {
+    "max_floor_gap_m": 0.0008433498442173,
+    "sole_drift_max_m": 7.70446240494493e-06
+   }
+  },
+  "flat/stand": {
+   "boy": {
+    "max_floor_gap_m": 0.0,
+    "sole_drift_max_m": 0.0
+   },
+   "marcus": {
+    "max_floor_gap_m": 0.000838078558444977,
+    "sole_drift_max_m": 1.9073486328125e-06
+   }
+  },
+  "flat/step_off": {
+   "boy": {
+    "max_floor_gap_m": 0.0248453579843044,
+    "sole_drift_max_m": 0.0190640427172184
+   },
+   "marcus": {
+    "max_floor_gap_m": 0.0432871356606483,
+    "sole_drift_max_m": 1.9073486328125e-06
+   }
+  },
+  "flat/turn_90": {
+   "boy": {
+    "max_floor_gap_m": 0.0308162849396467,
+    "sole_drift_max_m": 0.0330435559153557
+   },
+   "marcus": {
+    "max_floor_gap_m": 0.0323733016848564,
+    "sole_drift_max_m": 1.14664217107929e-05
+   }
+  },
+  "flat/walk": {
+   "boy": {
+    "max_floor_gap_m": 0.0270207393914461,
+    "sole_drift_max_m": 0.0322389230132103
+   },
+   "marcus": {
+    "max_floor_gap_m": 0.000840481370687485,
+    "sole_drift_max_m": 1.9073486328125e-06
+   }
+  },
+  "flat_reverse/settle": {
+   "boy": {
+    "max_floor_gap_m": 0.00433922605589032,
+    "sole_drift_max_m": 0.0034120820928365
+   },
+   "marcus": {
+    "max_floor_gap_m": 0.00170765072107315,
+    "sole_drift_max_m": 1.16019491542829e-05
+   }
+  },
+  "flat_reverse/turn_180": {
+   "boy": {
+    "max_floor_gap_m": 0.0317621007561684,
+    "sole_drift_max_m": 0.0513271205127239
+   },
+   "marcus": {
+    "max_floor_gap_m": 0.0606112591922283,
+    "sole_drift_max_m": 1.18443895189557e-05
+   }
+  },
+  "slope/brake": {
+   "boy": {
+    "max_floor_gap_m": 0.0367588698863983,
+    "sole_drift_max_m": 0.0344811975955963
+   },
+   "marcus": {
+    "max_floor_gap_m": 0.0285623632371426,
+    "sole_drift_max_m": 0.00268554850481451
+   }
+  },
+  "slope/hill_jog": {
+   "boy": {
+    "max_floor_gap_m": 0.0246883556246758,
+    "sole_drift_max_m": 0.0244175773113966
+   },
+   "marcus": {
+    "max_floor_gap_m": 0.0286070965230465,
+    "sole_drift_max_m": 0.00808435399085283
+   }
+  },
+  "slope/hill_walk": {
+   "boy": {
+    "max_floor_gap_m": 0.0298549868166447,
+    "sole_drift_max_m": 0.0248551499098539
+   },
+   "marcus": {
+    "max_floor_gap_m": 0.000372471287846565,
+    "sole_drift_max_m": 1.52590509969741e-05
+   }
+  },
+  "slope/stand": {
+   "boy": {
+    "max_floor_gap_m": 0.00301779434084892,
+    "sole_drift_max_m": 0.0088481018319726
+   },
+   "marcus": {
+    "max_floor_gap_m": 0.000370429828763008,
+    "sole_drift_max_m": 1.52588545461185e-05
+   }
+  }
+ },
+ "shifts": [
+  0,
+  3,
+  6,
+  9,
+  12,
+  15,
+  18
+ ]
+}

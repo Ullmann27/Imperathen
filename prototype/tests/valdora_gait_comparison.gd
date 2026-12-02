@@ -41,6 +41,13 @@ const REVIEW_FRAMES := {
 }
 const BRAKE_FRAMES := {"flat/brake": [[82, 17, 4, "marcus"]]}
 const TURN_FRAMES := {"flat_reverse/turn_180": [[15, 19, 3, "boy"]]}
+## Stop review at 30 source frames per second from the brake onset; Marcus
+## follows and stops later. Every due tick is rendered three times: side
+## review camera, foot-level insert and the production gameplay camera.
+const STOP_FRAMES := {
+	"flat/brake": [[0, 30, 2, "boy"], [70, 30, 2, "marcus"]],
+	"slope/brake": [[0, 30, 2, "boy"], [70, 30, 2, "marcus"]],
+}
 
 var world: World
 var boy: CharacterBody3D
@@ -110,8 +117,8 @@ func _initialize() -> void:
 		# llvmpipe geometry artifacts from the desktop instanced wind path.
 		OS.set_environment("IMPERATHEN_VEGETATION_SAFE", "1")
 	if not frames_dir.is_empty():
-		if frame_plan not in ["review", "brake", "turn"] or not DirAccess.dir_exists_absolute(frames_dir) or not DirAccess.get_files_at(frames_dir).is_empty():
-			printerr("Selected native capture requires a fresh empty directory and --frame-plan=review|brake|turn")
+		if frame_plan not in ["review", "brake", "turn", "stop"] or not DirAccess.dir_exists_absolute(frames_dir) or not DirAccess.get_files_at(frames_dir).is_empty():
+			printerr("Selected native capture requires a fresh empty directory and --frame-plan=review|brake|turn|stop")
 			quit(2)
 			return
 		RenderingServer.render_loop_enabled = false
@@ -191,7 +198,7 @@ func _setup_camera() -> void:
 	var target_view: Viewport = root
 	if not frames_dir.is_empty():
 		excerpt_view = SubViewport.new()
-		excerpt_view.size = Vector2i(480, 270)
+		excerpt_view.size = Vector2i(960, 540) if frame_plan == "stop" else Vector2i(480, 270)
 		excerpt_view.world_3d = world.get_world_3d()
 		excerpt_view.msaa_3d = root.msaa_3d
 		excerpt_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -351,6 +358,9 @@ func _ticks(count: int, axis: Vector2, running: bool, measure: bool = false) -> 
 			observers.marcus.observe(marcus, figures.marcus, marcus.global_rotation.y)
 			current_trace.append({"tick": tick, "boy": observers.boy.trace, "marcus": observers.marcus.trace})
 		if capture:
+			if frame_plan == "stop" and not frames_dir.is_empty():
+				# The gameplay camera eases towards the player; keep it running.
+				world._update_camera(DT)
 			if frames_dir.is_empty():
 				if view_actor == "both" and measure and tick == count / 2:
 					camera_actor = "marcus" if camera_actor == "boy" else "boy"
@@ -361,7 +371,7 @@ func _ticks(count: int, axis: Vector2, running: bool, measure: bool = false) -> 
 
 
 func _capture_due_frames(tick: int) -> void:
-	var schedule: Dictionary = {"brake": BRAKE_FRAMES, "review": REVIEW_FRAMES, "turn": TURN_FRAMES}[frame_plan]
+	var schedule: Dictionary = {"brake": BRAKE_FRAMES, "review": REVIEW_FRAMES, "turn": TURN_FRAMES, "stop": STOP_FRAMES}[frame_plan]
 	var windows: Array = schedule.get(segment_key, [])
 	for window: Array in windows:
 		var offset: int = tick - int(window[0])
@@ -370,28 +380,38 @@ func _capture_due_frames(tick: int) -> void:
 			continue
 		camera_actor = str(window[3])
 		_paint_label()
-		_update_camera()
-		camera.force_update_transform()
-		# This viewport shares the real world and its posed bodies, but not the
-		# production viewport's camera or framebuffer. Do not copy any actors.
-		RenderingServer.viewport_attach_camera(excerpt_view.get_viewport_rid(), camera.get_camera_rid())
-		RenderingServer.camera_set_transform(camera.get_camera_rid(), camera.global_transform)
-		await process_frame
-		excerpt_view.render_target_update_mode = SubViewport.UPDATE_ONCE
-		RenderingServer.render_loop_enabled = true
-		await RenderingServer.frame_post_draw
-		var image: Image = excerpt_view.get_texture().get_image()
-		RenderingServer.render_loop_enabled = false
-		var name: String = "%s_%s_%04d.png" % [segment_key.replace("/", "_"), camera_actor, tick]
-		if not _check(image != null and not image.is_empty() and image.save_png(frames_dir.path_join(name)) == OK, "Native framebuffer did not capture " + name):
-			continue
-		frame_manifest.append({"segment": segment_key, "actor": camera_actor, "tick": tick,
-			"source_hz": 60.0 / float(stride), "file": name, "pixels": [image.get_width(), image.get_height()],
-			"camera": _vec(camera.global_position), "viewport_camera_is_review_camera": excerpt_view.get_camera_3d() == camera,
-			"shoes_in_frame": _project_shoes(camera_actor, image.get_size())})
+		for view: String in (["side", "feet", "game"] if frame_plan == "stop" else ["side"]):
+			var lens: Camera3D = camera
+			if view == "game":
+				lens = world._camera
+			else:
+				var wide: bool = close_feet
+				if view == "feet":
+					close_feet = true
+				_update_camera()
+				close_feet = wide
+				camera.force_update_transform()
+			# This viewport shares the real world and its posed bodies, but not the
+			# production viewport's framebuffer. Do not copy any actors.
+			RenderingServer.viewport_attach_camera(excerpt_view.get_viewport_rid(), lens.get_camera_rid())
+			RenderingServer.camera_set_transform(lens.get_camera_rid(), lens.global_transform)
+			await process_frame
+			excerpt_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+			RenderingServer.render_loop_enabled = true
+			await RenderingServer.frame_post_draw
+			var image: Image = excerpt_view.get_texture().get_image()
+			RenderingServer.render_loop_enabled = false
+			var name: String = "%s_%s_%04d.png" % [segment_key.replace("/", "_"), camera_actor if view == "side" else camera_actor + "_" + view, tick]
+			if not _check(image != null and not image.is_empty() and image.save_png(frames_dir.path_join(name)) == OK, "Native framebuffer did not capture " + name):
+				continue
+			frame_manifest.append({"segment": segment_key, "actor": camera_actor, "view": view, "tick": tick,
+				"source_hz": 60.0 / float(stride), "file": name, "pixels": [image.get_width(), image.get_height()],
+				"camera": _vec(lens.global_position), "viewport_camera_is_review_camera": view != "game" and excerpt_view.get_camera_3d() == camera,
+				"gameplay_camera": view == "game",
+				"shoes_in_frame": _project_shoes(camera_actor, image.get_size(), lens)})
 
 
-func _project_shoes(id: String, image_bounds: Vector2i) -> bool:
+func _project_shoes(id: String, image_bounds: Vector2i, lens: Camera3D) -> bool:
 	var feet: Dictionary = observers[id].trace.get("feet", {})
 	var inset := Rect2(Vector2(8, 8), Vector2(image_bounds) - Vector2(16, 16))
 	for side: String in ["L", "R"]:
@@ -399,7 +419,9 @@ func _project_shoes(id: String, image_bounds: Vector2i) -> bool:
 		if point.size() != 3:
 			return false
 		var pos := Vector3(point[0], point[1], point[2])
-		if camera.is_position_behind(pos) or not inset.has_point(camera.unproject_position(pos)):
+		# The gameplay camera projects for its own viewport; scale to the excerpt.
+		var scale := Vector2(image_bounds) / lens.get_viewport().get_visible_rect().size if lens != camera else Vector2.ONE
+		if lens.is_position_behind(pos) or not inset.has_point(lens.unproject_position(pos) * scale):
 			return false
 	return true
 
