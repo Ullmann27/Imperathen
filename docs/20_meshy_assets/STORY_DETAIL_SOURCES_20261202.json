@@ -18,7 +18,8 @@
       "triangles": 92390,
       "skins": 0,
       "animations": 0,
-      "embedded_images": 3
+      "embedded_images": 3,
+      "use": "Private rotating model workbench. Static expression and no facial rig."
     },
     {
       "name": "Silvanus",
@@ -32,7 +33,8 @@
       "triangles": 93196,
       "skins": 0,
       "animations": 0,
-      "embedded_images": 3
+      "embedded_images": 3,
+      "use": "Private rotating model workbench. Static expression and no facial rig."
     },
     {
       "name": "Cassia",
@@ -46,7 +48,8 @@
       "triangles": 92283,
       "skins": 0,
       "animations": 0,
-      "embedded_images": 3
+      "embedded_images": 3,
+      "use": "Cast rejected. Native and provider views show conspicuous facial hair inconsistent with the commissioned Cassia design. Archive only."
     },
     {
       "name": "Aurelia",
@@ -60,7 +63,8 @@
       "triangles": 92024,
       "skins": 0,
       "animations": 0,
-      "embedded_images": 3
+      "embedded_images": 3,
+      "use": "Static story reference, no rig or dialogue animation."
     },
     {
       "name": "Decimus",
@@ -74,7 +78,8 @@
       "triangles": 92511,
       "skins": 0,
       "animations": 0,
-      "embedded_images": 3
+      "embedded_images": 3,
+      "use": "Static story reference, no rig or dialogue animation."
     },
     {
       "name": "Brutus",
@@ -88,7 +93,8 @@
       "triangles": 90427,
       "skins": 0,
       "animations": 0,
-      "embedded_images": 3
+      "embedded_images": 3,
+      "use": "Static story reference, no rig or emotion animation."
     },
     {
       "name": "Medizinpaeckchen",
@@ -102,7 +108,8 @@
       "triangles": 3872,
       "skins": 0,
       "animations": 0,
-      "embedded_images": 1
+      "embedded_images": 1,
+      "use": "Comparison only. Existing tied linen healer_parcel.glb stays in I-07; new source lacks the woven-colour distinction."
     }
   ]
 }

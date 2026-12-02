@@ -57,7 +57,8 @@ func _run() -> void:
 				picker.select(index)
 				picker.item_selected.emit(index)
 				_check(gallery.current_id != "hist:caesar" and not gallery._title.text.contains("Caesar"), "No substitute Caesar is reachable in the normal catalogue")
-	_check(gallery.find_child("HistoricalMotionPreview", true, false) == null and gallery.find_children("*", "SubViewport", true, false).is_empty(), "No hidden or active native substitute viewer")
+				_check(_only_assigned_geometry(gallery), "Every native mesh belongs to the selected original: " + gallery.current_id)
+	_check(gallery.find_child("HistoricalMotionPreview", true, false) == null, "No hidden or active native substitute viewer")
 	_check(not ResourceLoader.exists("res://scripts/ui/historical_motion_preview.gd"), "Rejected figure viewer cannot be loaded")
 	var registry: GDScript = load("res://scripts/visuals/motion18_profile.gd")
 	if registry:
@@ -131,3 +132,23 @@ func _test_concern(registry: GDScript) -> void:
 	_check(angle > 4.0, "source concern has a distinct head movement")
 	_check(absf(ended.dot(head)) > 0.999999, "one-shot stays on final authored pose without wrapping")
 	print("MOTION18_NPC_CONCERN head_deg=", angle)
+
+
+func _only_assigned_geometry(gallery: Control) -> bool:
+	var view: Control = gallery._model_view
+	var viewports := gallery.find_children("*", "SubViewport", true, false)
+	if viewports.size() != 1 or viewports[0].get_parent() != view:
+		return false
+	var meshes := viewports[0].find_children("*", "MeshInstance3D", true, false)
+	var originals := {"sextus":"unit_legacy_blacksmith", "vibius":"unit_legacy_tunic_villager"}
+	if not originals.has(gallery.current_id):
+		return meshes.is_empty() and not is_instance_valid(view.model)
+	var expected := "res://assets/meshy/characters/%s_0.glb" % originals[gallery.current_id]
+	if not ResourceLoader.exists(expected, "PackedScene"):
+		return meshes.is_empty() and not is_instance_valid(view.model)
+	if not is_instance_valid(view.model) or view.model.scene_file_path != expected or meshes.is_empty():
+		return false
+	for mesh: MeshInstance3D in meshes:
+		if not view.model.is_ancestor_of(mesh) and view.model != mesh:
+			return false
+	return true
