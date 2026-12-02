@@ -3,6 +3,7 @@ extends SceneTree
 ## formation movement: wheel, march stride, charge into contact, LOD crossing.
 ## Needs a graphical display (xvfb is fine) and an isolated user directory:
 ##   godot --path prototype --resolution 1280x720 --script res://tests/formation_capture_review.gd ++ <out_dir> <profile>
+## An optional third argument `group-halt` records the normal joint stop order.
 ## The scene is advanced manually at 60 Hz so every run shows the same moments.
 
 const Valley = preload("res://scripts/tactics/valley_scene.gd")
@@ -15,6 +16,7 @@ const SHOTS := {
 }
 var output := ""
 var profile := "balanced"
+var group_halt := false
 var v
 var log_lines: Array[String] = []
 
@@ -27,6 +29,7 @@ func _initialize() -> void:
 		return
 	output = args[0]
 	profile = args[1]
+	group_halt = args.size() > 2 and args[2] == "group-halt"
 	DirAccess.make_dir_recursive_absolute(output)
 	_run.call_deferred()
 
@@ -35,7 +38,11 @@ func _camera(t: float) -> void:
 	var m = v.model
 	var guard: Dictionary = m.squads.valley_guard
 	var spears: Dictionary = m.squads.valley_spears
-	if t < 4.0:
+	if group_halt:
+		v.focus = Vector2(-1, 5)
+		v.distance = 19.0
+		v.azimuth = 0.3
+	elif t < 4.0:
 		v.focus = Vector2(spears.x, spears.z)
 		v.distance = 15.0
 		v.azimuth = -0.25
@@ -57,6 +64,13 @@ func _camera(t: float) -> void:
 
 func _script(t: float) -> void:
 	var m = v.model
+	if group_halt:
+		var ids := ["valley_guard", "valley_spears"]
+		match roundi(t * HZ):
+			1: m.order(ids, "move", Vector2(-1, -5))
+			121: m.order(ids, "hold")
+			403: m.order(ids, "move", Vector2(-1, -8))
+		return
 	if t >= 0.05 and t - 1.0 / HZ < 0.05:
 		m.order(["valley_spears"], "deploy", {"start": Vector2(1, 6), "end": Vector2(8, 3.5)})
 	if t >= 4.0 and t - 1.0 / HZ < 4.0:
@@ -79,9 +93,13 @@ func _run() -> void:
 	v.hud.hide()
 	v.paused = false
 	var pending := []
-	for scenario: String in SHOTS:
-		for at: float in SHOTS[scenario]:
-			pending.append([at, scenario])
+	if group_halt:
+		for tick in range(1, 485, 5):
+			pending.append([float(tick) / HZ, "group-halt"])
+	else:
+		for scenario: String in SHOTS:
+			for at: float in SHOTS[scenario]:
+				pending.append([at, scenario])
 	pending.sort_custom(func(a, b): return a[0] < b[0])
 	var frame := 0
 	var shot := 0

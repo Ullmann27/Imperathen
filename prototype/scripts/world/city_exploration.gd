@@ -32,6 +32,7 @@ const Calendar := preload("res://scripts/domain/world_calendar.gd")
 const EraRegistry := preload("res://scripts/domain/era_registry.gd")
 const RomanQuarter := preload("res://scripts/world/roman_quarter.gd")
 const RidingTrial := preload("res://scripts/world/city_riding_trial.gd")
+const ArenaRehearsal := preload("res://scripts/monuments/arena_rehearsal.gd")
 const FlavianAmphitheatre := preload("res://scripts/monuments/colosseum.gd")
 const CITY_PATH := "res://assets/world/roman_city_test.glb"
 const CITY_COLLISION := "res://assets/world/roman_city_collision.glb"
@@ -76,6 +77,7 @@ var _living_city_clock: Dictionary = {}
 var world_jdn := Calendar.campaign_start_jdn()
 # Only the independently dated free city uses the new monument until the full campaign assets are accepted.
 var use_flavian_kit := false
+var arena_rehearsal: ArenaRehearsal
 var start_at_colosseum := false
 # Review toggle: keep an exact legacy light/ground path for comparison.
 var viva_visuals := true
@@ -278,6 +280,10 @@ func _load_city() -> void:
 		monument.profile = profile
 		monument.world_jdn = world_jdn
 		add_child(monument)
+		arena_rehearsal = ArenaRehearsal.new()
+		arena_rehearsal.name = "ArenaRehearsal"
+		arena_rehearsal.position.x = -0.4 * float(monument.layout.dimensions_m.arena_major)
+		monument.add_child(arena_rehearsal)
 	var temple_level := 2 if profile=="low" else (1 if profile=="balanced" else 0)
 	var temple := _scene(TEMPLE_PATH % temple_level)
 	if temple!=null:
@@ -761,6 +767,8 @@ func _layout_ui() -> void:
 	_pause_panel.position = (_safe.size-_pause_panel.size)*0.5
 
 func _physics_process(delta: float) -> void:
+	if arena_rehearsal != null and is_instance_valid(arena_rehearsal.lead) and (paused or market.is_open() or not arena_rehearsal.reachable(player)):
+		arena_rehearsal.cancel()
 	if paused or market.is_open() or _tablet_dialog.visible:
 		_cancel_pending_training_attack()
 		return
@@ -1086,6 +1094,11 @@ func _refresh_market_buttons() -> void:
 		_trade_button.text = riding_action
 		_trade_button.tooltip_text = "Reitprüfung"
 		return
+	if arena_rehearsal != null and not _horse_mounted() and arena_rehearsal.reachable(player):
+		_trade_button.disabled = false
+		_trade_button.text = "Arenaprobe starten" if arena_rehearsal.phase == &"idle" else "Arenaprobe beenden"
+		_trade_button.tooltip_text = "Vorführung im Amphitheater"
+		return
 	if _tablet_is_near():
 		_trade_button.disabled = false
 		_trade_button.text = "Tafel lesen"
@@ -1105,6 +1118,9 @@ func _interact() -> void:
 	if riding_trial != null and _action_left <= 0.0 and riding_trial.controller.request_interact():
 		if not _horse_mounted():
 			_cancel_pending_training_attack()
+		return
+	if arena_rehearsal != null and not _horse_mounted() and arena_rehearsal.interact(player):
+		_refresh_market_buttons()
 		return
 	if _tablet_is_near():
 		if is_instance_valid(street_watch):
@@ -1236,6 +1252,8 @@ func _execute_training_action(action: String) -> void:
 	_update_status()
 
 func set_paused(value: bool) -> void:
+	if value and arena_rehearsal != null:
+		arena_rehearsal.cancel()
 	if value:
 		_cancel_pending_training_attack()
 	if value and is_instance_valid(street_watch):
