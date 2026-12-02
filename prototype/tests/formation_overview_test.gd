@@ -83,12 +83,22 @@ func _test_shape(shape: String) -> void:
 	_check(counts.size() == ROLE_COMPANIES.size() and initial.size() == scene.agents.agents.size(), "All eight real profiles are represented")
 	role_counts = counts
 	var checks_before: int = scene.model.steps
-	scene._action("select", "valley_guard")
-	scene._action("form", shape)
-	var guard: Dictionary = scene.model.squads.valley_guard
-	_check(guard.pending_formation == shape or guard.formation == shape, "Existing UI issues legal " + shape + " order")
+	var commanded := ["valley_guard"]
+	var other_allies := ["valley_spears", "valley_bows", "overview_slingers", "muster_aux_eques_gallicus"]
+	if shape != "testudo":
+		commanded.append_array(other_allies)
+	else:
+		for id: String in other_allies:
+			_check(not scene.model.order([id], "form", shape).ok, "Ineligible company cannot enter testudo: " + id)
+	for id: String in commanded:
+		scene._action("select", id)
+		scene._action("form", shape)
+		var squad: Dictionary = scene.model.squads[id]
+		_check(squad.pending_formation == shape or squad.formation == shape, "Existing UI issues legal " + shape + " order to " + id)
 	_check(not scene.model.order(["valley_guard"], "form", shape, "praefectus_valley_bows").ok, "Overview cannot grant a new command right")
-	_check(not scene.model.order(["valley_bows"], "form", "testudo").ok, "Unqualified archers still cannot form testudo")
+	for id: String in ["ridge_guard", "ridge_bows"]:
+		_check(not scene.model.order([id], "form", shape).ok, "Hostile role keeps its original authority")
+	var guard: Dictionary = scene.model.squads.valley_guard
 	var position_before: Vector2 = Vector2(guard.x, guard.z)
 	_check(scene.model.order(["valley_guard"], "face", position_before + Vector2(12, -3)).ok, "Real face command")
 	scene._action("pause")
@@ -115,24 +125,31 @@ func _test_shape(shape: String) -> void:
 				moved_marks = maxf(moved_marks, Vector3(initial[uid].position).distance_to(row.position))
 			if pos_delta < 0.00001 and yaw_delta < 0.00001 and row.marker_visible and row.source == "tactical_marker" and row.slot == actor.slot:
 				finite_samples += 1
-	_check(scene.model.steps > checks_before and guard.formation == shape, "Local model really resolved " + shape)
+	_check(scene.model.steps > checks_before, "The production local formation clock advanced")
+	for id: String in commanded:
+		_check(scene.model.squads[id].formation == shape, "Local model really resolved " + shape + " for " + id)
 	_check(moved_marks > 0.10 and moved_yaw > 0.08, "Slots and heading react to the actual live model")
 	_check(finite_samples >= initial.size() * 10, "Every marker follows the live solver trajectory, slots and facing: " + shape)
 	var guard_slots := {}
+	var commanded_roles := {}
 	var active_count := 0
 	for row: Dictionary in live.values():
-		if row.company != "valley_guard":
+		if row.company not in commanded:
 			continue
-		_check(row.shape == shape and row.formation_cue == SHAPES[shape], "Correct cue on an actually settled " + shape + " agent")
-		guard_slots[row.slot] = true
-		active_count += 1
+		_check(row.shape == shape and row.formation_cue == SHAPES[shape], "Correct cue on actually settled " + shape + " role " + String(row.motion_profile))
+		commanded_roles[row.motion_profile] = int(commanded_roles.get(row.motion_profile, 0)) + 1
+		if row.company == "valley_guard":
+			guard_slots[row.slot] = true
+			active_count += 1
+	_check(commanded_roles.size() == (2 if shape == "testudo" else 6), "All roles allowed for this local exercise's commanded formation are observed")
 	_check(guard_slots.size() == active_count and guard_slots.size() == int(guard.strength), "One unique authoritative slot per real agent")
 	_check(scene.formation_rig_nodes().is_empty() and scene.far_index.is_empty() and scene.find_children("*", "Skeleton3D", true, false).is_empty(), "No generic adult, body rig, or far silhouette may load")
 	scene.set_quality("low")
 	scene.set_quality("very_high")
 	_check(scene.formation_rig_nodes().is_empty() and scene.formation_overview_states().size() == live.size(), "Display quality cannot change representation or IDs")
 	stages[shape] = {"cue": SHAPES[shape], "steps": scene.model.steps, "solver_samples": finite_samples,
-		"guard_slots": guard_slots.size(), "max_heading_change_deg":rad_to_deg(moved_yaw), "max_marker_travel_m":moved_marks}
+		"guard_slots": guard_slots.size(), "commanded_roles":commanded_roles,
+		"max_heading_change_deg":rad_to_deg(moved_yaw), "max_marker_travel_m":moved_marks}
 	scene.free()
 
 
