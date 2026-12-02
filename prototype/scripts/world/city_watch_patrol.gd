@@ -304,9 +304,11 @@ func _drive(body: CharacterBody3D, target: Vector3, speed: float, delta: float) 
 		body.set_meta("city_watch_gait_phase",gait_phase)
 		model.present("march",gait_phase,delta)
 	else:
-		gait_phase = fposmod(gait_phase+delta/2.0,1.0)
-		body.set_meta("city_watch_gait_phase",gait_phase)
-		model.present("idle",gait_phase,delta)
+		# Breathing advances in time. Keep the march phase at the last
+		# collision-resolved footfall for the first step after a stop.
+		var idle_phase := fposmod(float(body.get_meta("city_watch_idle_phase", gait_phase)) + delta / 2.0, 1.0)
+		body.set_meta("city_watch_idle_phase", idle_phase)
+		model.present("idle", idle_phase, delta)
 
 func _update_detail(body: CharacterBody3D) -> void:
 	if body is CharacterCore:
