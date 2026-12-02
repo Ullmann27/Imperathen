@@ -24,6 +24,16 @@ passende Spielkampfanimationen sowie Sprechen mit Stimme und Lippenbewegung
 getrennt am echten Modell abnehmen. Figurenquellen, Missions-IDs und Spielstände
 erhalten. Kein Ersatz der freigegebenen Modelle und kein Main-Merge.
 
+## Abgelehnte Figurendarstellung – Heinz, 02.12.2026
+
+Caesar darf im Prolog, in der Figurengalerie und in weiteren Spielansichten
+ausschließlich mit seiner eigenen realistischen Figur dargestellt werden.
+Das bisher verwendete generische Offiziersmodell ist als Caesar verworfen.
+Bis ein geeigneter Darsteller vorliegt, kann seine Originalstimme über
+einer Einstellung des Lagers oder der zuhörenden Legion zu hören sein.
+Für bereits verworfene Darsteller keine weiteren Varianten oder
+Animationsvorschauen rendern und kein Generierungskontingent verwenden.
+
 ## Plattformübergreifende Produktion und fünf aktuelle APKs – jüngster Auftrag 30.11.2026
 
 Verbindlich gilt [CLOUD_ANDROID_PRODUCTION.md](docs/engineering/CLOUD_ANDROID_PRODUCTION.md)
