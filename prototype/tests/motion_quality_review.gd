@@ -562,16 +562,12 @@ func _build_world_fixture() -> void:
 			obstacle.add_child(mesh)
 			stage.add_child(obstacle)
 		"cinematic_people":
-			slot.ground.queue_free()
-			slot.grid.queue_free()
-			var cinematic := Cinematic.new()
-			stage.add_child(cinematic)
-			cinematic.ensure_built()
-			cinematic.position = Vector3.ZERO
-			world_fixture["cinematic"] = cinematic
-			world_fixture["focus"] = cinematic._foreground[1]
-			_pause_tree(cinematic)
+			errors.append("I-00 has no admitted adult cast and cannot provide a person-render proof")
+			return
 		"distant_ranks":
+			if not Soldier.has_admitted_formation_cast():
+				errors.append("No combat roster has approved visual bodies; refused to render replacement silhouettes")
+				return
 			slot.ground.queue_free()
 			slot.grid.queue_free()
 			slot.sun.queue_free()
@@ -619,14 +615,6 @@ func _tick_world(segment: Dictionary, t: float, delta: float) -> void:
 			for actor: Node3D in village.raiders.values():
 				actor.get_node("Figure")._process(delta)
 			target = world_fixture.focus.position + Vector3(0, .9, 0)
-		"cinematic_people":
-			var cinematic: Variant = world_fixture.cinematic
-			cinematic._process(delta)
-			var figure: Node3D = world_fixture.focus
-			if str(segment.action) == "world_interact":
-				figure.keep_talking()
-			figure._process(delta)
-			target = Vector3(0, 1, -5) if str(segment.action) == "world_move" else cinematic.anchor("i00_standard_bearer_ranks") + Vector3.UP
 		"distant_ranks":
 			var valley: Variant = world_fixture.valley
 			valley.paused = str(segment.action) == "world_stop"

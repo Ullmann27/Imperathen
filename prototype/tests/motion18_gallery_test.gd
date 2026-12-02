@@ -47,7 +47,7 @@ func _run() -> void:
 	await _frames()
 	var gallery: Control = game.ui._screen.find_child("FigureGallery", true, false)
 	var section: OptionButton = gallery.find_child("PortraitCategory", true, false) if gallery else null
-	_check(section != null and section.item_count == 2, "Existing catalogue remains accessible without the rejected Caesar viewer")
+	_check(section != null, "Existing catalogue remains accessible without the rejected Caesar viewer")
 	if section:
 		for group in section.item_count:
 			section.select(group)

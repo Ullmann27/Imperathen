@@ -20,13 +20,6 @@ func _check(ok: bool, label: String) -> void:
 		printerr("FAIL: " + label)
 
 
-func _head(figure: Node3D) -> Transform3D:
-	var rig: Skeleton3D = figure._motion.skeleton
-	var bone := rig.find_bone("Head") if rig != null else -1
-	_check(bone >= 0, "The original figure has an actual measurable head bone")
-	return rig.get_bone_global_pose(bone) if bone >= 0 else Transform3D.IDENTITY
-
-
 func _run() -> void:
 	var world := Node3D.new()
 	root.add_child(world)
@@ -71,7 +64,7 @@ func _run() -> void:
 	_check(director.play("legions_rain", 5.0, false, 0.0), "The historical rain shot starts with the film owner's explicit clock")
 	_check(not director.is_processing(), "Explicit beat sampling disables the director's autonomous tick")
 	var stage := director._i00_stage as Node3D
-	_check(stage != null and stage._formation.size() == 54, "The original historical stage supplies all 54 actual rigs")
+	_check(stage != null and stage._standards.size() == 3 and not stage.has_node("LegionBlocks"), "The historical stage supplies three actual standards and no cast")
 	_check(not stage.is_processing(), "The film stage has exactly one clock owner")
 	var rain := stage.get_node_or_null("Rain") as GPUParticles3D
 	_check(rain != null and is_equal_approx(rain.speed_scale, 1.0), "The original rain layer runs during visible playback")
@@ -84,54 +77,43 @@ func _run() -> void:
 	_check(sun.sky_mode == DirectionalLight3D.SKY_MODE_LIGHT_ONLY, "The real directional sun cannot add a bright sky disc to the storm")
 	_check(environment.sky == sky and sky.sky_material == sky_material and sky_material.sky_top_color == original_sky_color, "The original village sky resources are unchanged")
 	_check(not environment.fog_enabled and is_equal_approx(environment.tonemap_exposure, 1.12), "Historical fog and exposure never leak into the shared environment")
-	var near := stage._formation[0] as Node3D
-	var far := stage._formation[17] as Node3D
-	var listener := stage._foreground[1] as Node3D
-	_check(not near.is_processing() and not far.is_processing() and not listener.is_processing(), "Formation and listeners leave their bone clock to the stage")
-	var near_before := _head(near)
-	var far_before := _head(far)
-	var listener_before := _head(listener)
 	var banner := stage._standards[0] as Node3D
 	var wind_before := float(banner.textile.get_shader_parameter("wind_seconds"))
 	director.sample("legions_rain", 0.2, 1.0)
 	_check(is_equal_approx(stage._legion_clock, 1.0), "The actual stage consumes the explicit film second")
-	_check(not _head(near).is_equal_approx(near_before), "Explicit film time changes the original front-row bone pose")
-	_check(not _head(far).is_equal_approx(far_before), "Explicit film time also changes the original far-row rig")
-	_check(not _head(listener).is_equal_approx(listener_before), "Silent listeners follow the same sampled film clock")
-	_check(not is_equal_approx(float(banner.textile.get_shader_parameter("wind_seconds")), wind_before), "Explicit film time reaches the actual cloth shader")
-	var sampled_head := _head(near)
+	for sign: Node3D in stage._standards:
+		_check(not is_equal_approx(float(sign.textile.get_shader_parameter("wind_seconds")), wind_before), "Explicit film time reaches each actual cloth shader")
 	var sampled_wind := float(banner.textile.get_shader_parameter("wind_seconds"))
 	director.sample("legions_rain", 0.2, 1.0)
-	_check(_head(near).is_equal_approx(sampled_head) and is_equal_approx(float(banner.textile.get_shader_parameter("wind_seconds")), sampled_wind), "Sampling the same timestamp does not double-advance the presentation")
+	_check(is_equal_approx(float(banner.textile.get_shader_parameter("wind_seconds")), sampled_wind), "Sampling the same timestamp does not double-advance the presentation")
 	for frame in 3:
 		await process_frame
-	_check(is_equal_approx(stage._legion_clock, 1.0) and _head(near).is_equal_approx(sampled_head), "Idle engine frames cannot advance a manually owned stage")
+	_check(is_equal_approx(stage._legion_clock, 1.0), "Idle engine frames cannot advance a manually owned stage")
 	director.set_paused(true)
 	director.sample("legions_rain", 0.6, 3.0)
 	stage.call("sample_presentation", 4.0)
-	_check(is_equal_approx(stage._legion_clock, 1.0) and _head(near).is_equal_approx(sampled_head), "Pause blocks both explicit director and stage bone sampling")
+	_check(is_equal_approx(stage._legion_clock, 1.0), "Pause blocks both explicit director and stage sampling")
 	_check(is_equal_approx(float(banner.textile.get_shader_parameter("wind_seconds")), sampled_wind) and is_zero_approx(rain.speed_scale), "Pause freezes cloth and the real rain clock")
 	director.set_paused(false)
 	director.sample("legions_rain", 0.4, 2.0)
-	_check(is_equal_approx(stage._legion_clock, 2.0) and not _head(near).is_equal_approx(sampled_head), "Resume samples the caller's film time without a hidden extra tick")
-	sampled_head = _head(near)
+	_check(is_equal_approx(stage._legion_clock, 2.0) and not is_equal_approx(float(banner.textile.get_shader_parameter("wind_seconds")), sampled_wind), "Resume samples the caller's film time without a hidden extra tick")
 	sampled_wind = float(banner.textile.get_shader_parameter("wind_seconds"))
 	world.hide()
 	director.sample("legions_rain", 0.8, 4.0)
-	_check(is_equal_approx(stage._legion_clock, 2.0) and _head(near).is_equal_approx(sampled_head), "A hidden parent freezes actual stage bones despite explicit camera sampling")
+	_check(is_equal_approx(stage._legion_clock, 2.0), "A hidden parent freezes the camp despite explicit camera sampling")
 	_check(is_equal_approx(float(banner.textile.get_shader_parameter("wind_seconds")), sampled_wind) and is_zero_approx(rain.speed_scale), "Parent visibility also freezes wind and rain")
 	world.show()
 	_check(is_equal_approx(rain.speed_scale, 1.0), "Restoring parent visibility resumes the rain layer")
 	director.begin_beat("labienus")
 	_check(director.play("labienus_orders", 5.0, false, 0.0), "A following spoken historical beat starts")
 	_check(is_equal_approx(stage._legion_clock, 2.0), "A new beat keeps the stage's cumulative presentation time")
-	var speaking_before := _head(listener)
+	var speaking_before := float(banner.textile.get_shader_parameter("wind_seconds"))
 	director.sample("labienus_orders", 0.15, 0.75)
-	_check(is_equal_approx(stage._legion_clock, 2.75) and not _head(listener).is_equal_approx(speaking_before), "The new beat advances the actual listening rig and cumulative stage time")
-	speaking_before = _head(listener)
+	_check(is_equal_approx(stage._legion_clock, 2.75) and not is_equal_approx(float(banner.textile.get_shader_parameter("wind_seconds")), speaking_before), "The spoken cut advances the field sign and cumulative stage time")
+	speaking_before = float(banner.textile.get_shader_parameter("wind_seconds"))
 	director.set_paused(true)
 	director.sample("labienus_orders", 0.4, 2.0)
-	_check(_head(listener).is_equal_approx(speaking_before), "Paused historical dialogue also freezes the actual listener's bones")
+	_check(is_equal_approx(float(banner.textile.get_shader_parameter("wind_seconds")), speaking_before), "Paused historical dialogue also freezes the actual field sign")
 	director.set_paused(false)
 	measurements["sampled_stage_seconds"] = stage._legion_clock
 	measurements["rain_sun_energy"] = sun.light_energy

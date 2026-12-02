@@ -31,13 +31,17 @@ var _next_lod := 0
 var _day := -1
 var _slot_points := PackedVector3Array()
 var _heading := Vector3.RIGHT
-var _panel := PanelContainer.new()
-var _statement := Label.new()
-var _choices := HBoxContainer.new()
-var _yield := Touch.new()
-var _answer := Touch.new()
+var _panel: PanelContainer
+var _statement: Label
+var _choices: HBoxContainer
+var _yield: Touch
+var _answer: Touch
 
 func setup(host: Node3D, streets: Streets, hud: Control) -> bool:
+	if not Soldier.has_admitted_formation_cast():
+		# No active collisions, threats or invisible interactable quest bodies.
+		host._market_message("Stadtwache · Die Begegnung ist ohne freigegebene Figuren noch nicht verfügbar.")
+		return false
 	city = host
 	records = Watch.roster(city.campaign.data)
 	if records.size() != Watch.COUNT or records[0].status != "active" or not _build_circuit(streets):
@@ -129,6 +133,11 @@ func _project_slots() -> void:
 		_slot_points.append(sample[0] + right*slot.x)
 
 func _build_panel(hud: Control) -> void:
+	_panel = PanelContainer.new()
+	_statement = Label.new()
+	_choices = HBoxContainer.new()
+	_yield = Touch.new()
+	_answer = Touch.new()
 	_panel.name = "WatchDialogue"
 	hud.add_child(_panel)
 	_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)

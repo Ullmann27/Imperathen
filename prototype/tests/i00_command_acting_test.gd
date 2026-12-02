@@ -23,6 +23,16 @@ func _run() -> void:
 	game.set_process(false)
 	game.ui._finish_intro()
 	game.ui.action_requested.emit("new_game", {})
+	var bridge_director: Node = game.opening_director
+	if bridge_director == null:
+		# The gallery-only build blocks the public campaign entry. This
+		# isolated test still exercises the underlying production director.
+		game.model.new_game("italia", true, true, false, true)
+		game.world.setup(game.model.data)
+		game._begin_opening(Story.historical_prologue())
+		bridge_director = game.opening_director
+	_expect(bridge_director.intro_bridge_active() and bridge_director.shot_id == "legions_halt", "Real camp opening preserves the silent bridge")
+	_expect(bridge_director.find_child("TitleHaltFrame", true, false) == null, "Bridge cannot replay a generic title cast")
 	var state := JSON.stringify(game.model.data)
 	var prologue := Story.historical_prologue()
 	game._begin_opening(prologue, 2)
@@ -48,7 +58,7 @@ func _run() -> void:
 	game._opening_set_paused(true)
 	game._opening_process(1.0)
 	_expect(is_instance_valid(audio) and audio.stream_paused and game.opening_elapsed == line_time, "Pause freezes original voice and beat")
-	_expect(director.camera.global_transform.is_equal_approx(camera_before) and stage.get("_legion_clock") == stage_time, "Pause freezes camera and formation")
+	_expect(director.camera.global_transform.is_equal_approx(camera_before) and stage.get("_legion_clock") == stage_time, "Pause freezes the camera and camp clock")
 	game._opening_set_paused(false)
 	_expect(is_instance_valid(audio) and not audio.stream_paused, "Resume resumes original recording")
 	game._opening_next()
@@ -60,7 +70,7 @@ func _run() -> void:
 		_line(game, "i00_labienus", "Labienus")
 		_expect(director.camera.global_position.distance_to(caesar_near) > 5.0, "Labienus has a distinct left-banner countershot")
 	_seek_forward(game, 0.81)
-	_expect(director.shot_id == "caesar_orders", "Labienus's response cuts away to the actual formation")
+	_expect(director.shot_id == "caesar_orders", "Labienus's response cuts back to the central standard")
 	_offscreen(director, stage)
 	_line(game, "i00_labienus", "Labienus")
 	game._opening_next()
@@ -135,17 +145,17 @@ func _line(game: Node, id: String, speaker: String) -> void:
 func _offscreen(director: Node, stage: Node3D) -> void:
 	_no_historical_cast(stage)
 	_expect(director._speaker == null, "No body substitutes for either offscreen historical voice")
-	var subject: Node3D = stage._foreground[1 if director.shot_id == "labienus_orders" else 4]
-	_expect(director.camera.is_position_in_frustum(subject.gaze_anchor()), "Camera shows its actual legion subject in " + director.shot_id)
+	var standard: Node3D = stage._standards[0 if director.shot_id == "labienus_orders" else 1]
+	_expect(director.camera.is_position_in_frustum(standard.to_global(Vector3(0, 2.0, 0))), "Camera shows its actual field sign in " + director.shot_id)
 	_expect(director.camera.global_transform.is_finite(), "Finite live camera pose")
 
 
 func _no_historical_cast(stage: Node3D) -> void:
-	var offender := false
+	var actors := 0
 	for node: Node in stage.find_children("*", "Node3D", true, false):
-		if node.has_method("sample_pose") and str(node.get("active_model_path")).contains("frontier_officer_"):
-			offender = true
-	_expect(not offender and stage.find_child("Caesar", true, false) == null and stage.find_child("Labienus", true, false) == null, "No frontier officer or named historical body anywhere in I-00")
+		if node.has_method("sample_pose") or node is Skeleton3D:
+			actors += 1
+	_expect(actors == 0 and not stage.has_node("LegionBlocks"), "No shown or hidden generic troops or historical bodies anywhere in I-00")
 
 
 func _expect(ok: bool, label: String) -> void:

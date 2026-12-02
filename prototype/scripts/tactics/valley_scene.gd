@@ -16,10 +16,10 @@ const SIDES := {"ally":Color("#67d7c4"),"enemy":Color("#e58663")}
 const ENEMY_PICK := ["attack","flank","focus_fire","charge","pila"]
 const GROUND_PICK := ["move","attack_move","face"]
 var model = Rules.new()
-var hud = HUD.new()
-var land = Landscape.new()
-var far_ranks = preload("res://scripts/visuals/far_ranks.gd").new()
-var camera := Camera3D.new()
+var hud = HUD.new() if Soldier.has_admitted_formation_cast() else null
+var land = Landscape.new() if Soldier.has_admitted_formation_cast() else null
+var far_ranks = preload("res://scripts/visuals/far_ranks.gd").new() if Soldier.has_admitted_formation_cast() else null
+var camera: Camera3D = Camera3D.new() if Soldier.has_admitted_formation_cast() else null
 var focus := Vector2(0,4.5)
 var distance := 38.0
 var azimuth := 0.0
@@ -40,7 +40,7 @@ var gesture := ""
 var origin := Vector2.ZERO
 var cursor := Vector2.ZERO
 var pressed_at := 0
-var ghost := MultiMeshInstance3D.new()
+var ghost: MultiMeshInstance3D = MultiMeshInstance3D.new() if Soldier.has_admitted_formation_cast() else null
 var agents: Agents
 var levels: Levels
 var presentation_clock := 0.0
@@ -57,18 +57,27 @@ var _initial_materialization := true
 const INSTANCES_PER_PASS := 3
 const MAX_POOLED_RIGS := 24
 
+static func has_admitted_formation_cast() -> bool:
+	return Soldier.has_admitted_formation_cast()
+
+
 func set_quality(new_profile: String) -> void:
 	if new_profile not in ["low", "balanced", "high", "very_high"]:
 		return
 	profile = new_profile
 	if levels != null:
 		levels.profile = profile
-	if is_inside_tree():
+	if is_inside_tree() and levels != null:
 		land.apply_quality(profile)
 		_sync_units()
 
 
 func _ready() -> void:
+	if not has_admitted_formation_cast():
+		# Do not run a battle with unrepresented or unselectable combatants.
+		set_process(false)
+		set_process_input(false)
+		return
 	frame_remainder = float(model.snapshot().remainder)
 	agents = Agents.new()
 	levels = Levels.new()

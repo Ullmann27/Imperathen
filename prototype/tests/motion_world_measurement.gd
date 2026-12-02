@@ -443,53 +443,7 @@ func _raid(world: Node3D, data: Dictionary) -> Dictionary:
 
 func _cinematic() -> Dictionary:
 	var family := _family()
-	var subject := "family:cinematic_people"
-	var stage := Stage.new()
-	_tree.root.add_child(stage)
-	stage.ensure_built()
-	stage.set_process(false)
-	_manual_people(stage)
-	# Keep two live actor measurements without casting an offscreen line.
-	var listeners: Array[Node3D] = [stage._foreground[4], stage._foreground[1]]
-	var sample := _observer()
-	for frame in 180:
-		stage._process(DT)
-		for figure: Node3D in listeners:
-			figure._process(DT)
-			_observe_person(sample,figure,figure)
-	_add(family,subject,"cinematic_body_motion",sample)
-	_add(family,subject,"contact_and_weight",sample)
-	var dialogue := _observer()
-	for frame in 180:
-		for index in listeners.size():
-			var figure: Node3D = listeners[index]
-			if frame < 120 and index == 0:
-				figure.sample_pose("talk",fposmod(float(frame)*DT/1.7,1.0))
-			else:
-				if frame == 120: figure.reset_motion()
-				figure._process(DT)
-			_observe_person(dialogue,figure,figure)
-	_add(family,subject,"dialogue_transition",dialogue)
-	# The I-00 stage now owns 54 independently rigged VillagePerson figures.
-	# Do not read the retired far-rank MultiMesh tracks from its Node3D parent.
-	# Sample the same live skeletons and planted feet that the camera displays.
-	var formation := _observer()
-	var figures: Array[Node3D] = stage._formation
-	if figures.size() != 54:
-		family.errors.append("I-00 formation must contain 54 real rigged soldiers, got %d" % figures.size())
-	else:
-		var roots: Array[Vector3] = []
-		for figure: Node3D in figures:
-			roots.append(figure.global_position)
-		for frame in 60:
-			stage._process(DT)
-			for a in figures.size():
-				var figure: Node3D = figures[a]
-				_observe_person(formation,figure,figure)
-				for b in range(a+1,roots.size()):
-					_maximum(formation,"max_collision_overlap_m",maxf(0.0,0.56-roots[a].distance_to(roots[b])),{"slot_a":a,"slot_b":b,"frame":frame})
-	_add(family,subject,"formation",formation)
-	stage.free()
+	family.errors.append("No approved military cast in I-00. Camp, weather and voices are verified separately, not reported as body-motion evidence.")
 	return family
 
 

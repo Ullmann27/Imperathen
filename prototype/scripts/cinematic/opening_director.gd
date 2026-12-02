@@ -34,12 +34,8 @@ const DEFAULT_ANCHORS := {
 	"training": Vector3(0, 0, -7),
 }
 
-## Title-to-I-00 bridge (Regie A, 01.12.2026). The halted 2D legion of the
-## title sequence is held, then dissolves (reduced motion: one hard cut) into
-## the standing 3D formation, seen frontally like the title frieze. Static
-## camera, no third sequence: the halt frame is ImperialIntro itself and the
-## formation is the existing I-00 stage. Afterwards the I-00 film clock runs.
-## Band 1 I-00 SHOT 01: spatial entry, 4-7 s, no dialogue (3D part = 4.0 s).
+## The historical entry keeps its original silent timing, now on the real
+## camp and centre standard. It no longer replays a generic title formation.
 const INTRO_BRIDGE_SHOT := "legions_halt"
 const INTRO_BRIDGE_HOLD := 0.6
 const INTRO_BRIDGE_DISSOLVE := 0.8
@@ -76,9 +72,7 @@ var _vegetation_was_visible := true
 var _lighting: Dictionary = {}
 var _i00_stage: Node3D
 var _intro_bridge: CanvasLayer
-## True when the running bridge opened on the title's halt frame.
 var intro_bridge_from_title := false
-var _intro_frame: Control
 var _i00_beat_origin := 0.0
 var _rig: Node3D
 var _forge_glow: OmniLight3D
@@ -148,32 +142,18 @@ func begin_beat(actor_id: String, beat_id := "") -> void:
 	speaking = not actor_id.is_empty()
 
 
-## Opens the bridge on the film owner's clock (main drives sample_intro_bridge).
-## Decides its form from the session state of the title (ImperialIntro.halt_seen,
-## consumed here): seen to the halt = 2D halt frame, then dissolve (reduced
-## motion: hard cut); not seen (skipped, menu, savegame) = hard cut straight
-## onto the standing formation. Both hold legions_halt for the same 4.6 s
-## without dialogue before beat 0.
-func begin_intro_bridge(reduce_motion: bool, quality := "balanced") -> bool:
+## Keep the silent camera beat and its timing, not the rejected title cast.
+func begin_intro_bridge(reduce_motion: bool, _quality := "balanced") -> bool:
 	end_intro_bridge()
-	var title_seen := ImperialIntro.consume_halt_seen()
+	ImperialIntro.consume_halt_seen()
 	begin_beat("")
 	if not play(INTRO_BRIDGE_SHOT, INTRO_BRIDGE_SECONDS, reduce_motion, 0.0):
 		_beat_owned = false
 		return false
-	intro_bridge_from_title = title_seen
 	_intro_bridge = CanvasLayer.new()
 	_intro_bridge.name = "IntroBridge"
 	_intro_bridge.layer = INTRO_BRIDGE_LAYER
 	add_child(_intro_bridge)
-	if title_seen:
-		_intro_frame = ImperialIntro.new()
-		_intro_frame.name = "TitleHaltFrame"
-		_intro_frame.set_quality(quality)
-		_intro_bridge.add_child(_intro_frame)
-		_intro_frame.call("show_halt_frame", reduce_motion)
-		# The frame itself marks the halt as shown; this bridge used it up.
-		ImperialIntro.consume_halt_seen()
 	sample_intro_bridge(0.0)
 	return true
 
@@ -189,11 +169,8 @@ static func intro_bridge_mix(seconds: float, reduce_motion: bool) -> float:
 
 
 func sample_intro_bridge(seconds: float) -> float:
-	var mix := intro_bridge_mix(seconds, reduced_motion) if is_instance_valid(_intro_frame) else 0.0
-	if is_instance_valid(_intro_frame):
-		_intro_frame.call("set_bridge_mix", mix)
 	sample(INTRO_BRIDGE_SHOT, clampf(seconds / INTRO_BRIDGE_SECONDS, 0.0, 1.0), maxf(0.0, seconds))
-	return mix
+	return 0.0
 
 
 func intro_bridge_active() -> bool:
@@ -205,7 +182,6 @@ func end_intro_bridge() -> void:
 		_intro_bridge.queue_free()
 		remove_child(_intro_bridge)
 	_intro_bridge = null
-	_intro_frame = null
 	intro_bridge_from_title = false
 
 
@@ -367,20 +343,18 @@ func _apply_sample(normalized_time: float) -> void:
 	var fov_end := 46.0
 	match shot_id:
 		"legions_halt":
-			# Frontal on the standing formation (rotation PI: the ranks face this
-			# lens), just in front of the commanders, at eye height, like the
-			# title frieze: ranks low in frame, sky above, centre standard in
-			# the middle. Start == end: no camera travel in either mode.
-			var anchor := _anchor("i00_legions")
-			start = anchor + Vector3(0.0, 1.75, 12.4)
+			# A fixed tableau of the real centre field sign and camp. The
+			# bridge never substitutes a procedural or generic adult rank.
+			var anchor := _anchor("i00_centre_standard")
+			start = anchor + Vector3(1.0, 2.45, 10.1)
 			end = start
-			target_start = anchor + Vector3(0.0, 2.1, 0.0)
+			target_start = anchor + Vector3(0.0, 2.12, -0.5)
 			target_end = target_start
 			fov_start = 56.0
 			fov_end = 56.0
 		"aquileia_detail":
 			var anchor := _anchor("i00_standard")
-			# Compose around the real fabric, then pull back to reveal the ranks.
+			# Compose around the real fabric, then reveal the camp.
 			start = anchor+Vector3(.32,2.53,1.50)
 			end = anchor+Vector3(1.25,2.26,3.60)
 			target_start = anchor+Vector3(0,2.48,.13)
@@ -389,8 +363,7 @@ func _apply_sample(normalized_time: float) -> void:
 			fov_end = 49.0
 		"legions_rain":
 			var anchor := _anchor("i00_legions")
-			# Retain all three actual rank blocks throughout the wide shot,
-			# including the narrower 1180x1312 Fold-style viewport.
+			# Reveal the actual campsite and its standards in the storm.
 			start = anchor+Vector3(10.0,7.8,29.0)
 			end = anchor+Vector3(4.0,5.7,25.0)
 			target_start = anchor+Vector3(0,1.3,-.25)
@@ -399,27 +372,25 @@ func _apply_sample(normalized_time: float) -> void:
 			fov_end = 55.0
 		"caesar_orders":
 			# The legacy shot ID still resolves when loading an old checkpoint.
-			# Look across the real centre rank and standards, not an actor mark.
-			var anchor := _anchor("i00_listening_ranks")
-			start = anchor + Vector3(3.9, 2.85, 10.1)
-			end = anchor + Vector3(3.1, 2.48, 8.7)
-			target_start = anchor + Vector3(-0.15, 1.67, -0.75)
-			target_end = anchor + Vector3(-0.3, 1.59, -0.55)
+			# Hold the central field sign and tent line, not an actor mark.
+			var anchor := _anchor("i00_centre_standard")
+			start = anchor + Vector3(3.9, 2.85, 8.1)
+			end = anchor + Vector3(3.1, 2.48, 6.7)
+			target_start = anchor + Vector3(-0.15, 1.82, -0.75)
+			target_end = anchor + Vector3(-0.3, 1.78, -0.55)
 			fov_start = 50.0
 			fov_end = 47.0
 		"labienus_orders":
-			# Labienus's reply looks in from the other side, along the standard
-			# bearer's real left block. Neither voice has an onscreen stand-in.
-			var anchor := _anchor("i00_standard_bearer_ranks")
-			start = anchor + Vector3(-3.3, 2.43, 8.5)
-			end = anchor + Vector3(-2.2, 2.10, 7.3)
-			target_start = anchor + Vector3(0.1, 1.66, -0.68)
-			target_end = anchor + Vector3(0.05, 1.50, -0.48)
+			# A separate look from the left over the actual outer field sign.
+			var anchor := _anchor("i00_standard")
+			start = anchor + Vector3(-3.3, 2.43, 7.5)
+			end = anchor + Vector3(-2.2, 2.10, 6.3)
+			target_start = anchor + Vector3(0.1, 1.85, -0.68)
+			target_end = anchor + Vector3(0.05, 1.77, -0.48)
 			fov_start = 46.0
 			fov_end = 43.0
 		"legions_depart":
-			# The old road anchor let the lens travel beyond the formation
-			# and finish on an empty field. Keep the route behind the ranks.
+			# Retain the camp in the foreground and look along the road.
 			var anchor := _anchor("i00_legions")
 			start = anchor + Vector3(-10.0, 9.0, 29.0)
 			end = anchor + Vector3(-4.0, 7.0, 26.0)
