@@ -64,6 +64,12 @@ func _run() -> void:
 	for banner in stage._standards:
 		_check(banner.cloth.mesh is ArrayMesh and banner.cloth.mesh.surface_get_array_len(0) > 500, "Cloth has a tessellated deformation surface")
 		_check(banner.cloth.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON, "The cloth participates in lighting and shadows")
+		_check(banner.textile.get_shader_parameter("aquileia_linen") == true, "Each I-00 standard uses the subdued linen reconstruction")
+		var tone: Variant = banner.textile.get_shader_parameter("linen_dye")
+		_check(tone is Color and (tone as Color).r < .40 and (tone as Color).r > (tone as Color).g * 2.0,
+			"The new cloth is muted madder, not the bright original atlas hue")
+		var thread: Variant = banner.textile.get_shader_parameter("linen_thread")
+		_check(thread is Color and (thread as Color).r < .55, "The stitched device is dyed thread, not bright metal")
 		if OS.get_environment("IMPERATHEN_REQUIRE_I00_VEXILLUM") == "1" or FileAccess.file_exists(Vexillum.ASSET) or ResourceLoader.exists(Vexillum.ASSET, "PackedScene"):
 			_check(banner.imported and banner.textile.get_shader_parameter("use_atlas") == true, "Installed/required Blender GLB must bind its real textile atlas")
 			_check(Vexillum.has_original_textile(banner.cloth), "Installed cloth has a deformable UV mesh and genuine textile material")

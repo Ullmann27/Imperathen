@@ -38,6 +38,11 @@ func build(wood: Material, bronze: Material, phase_offset: float) -> void:
 	var source := cloth.mesh.surface_get_material(0) as StandardMaterial3D
 	textile = ShaderMaterial.new()
 	textile.shader = ClothShader
+	# Aquileia's rain-soaked linen is a separate art treatment; keep the
+	# original GLB's rigged cloth, source-atlas provenance and pinned hem.
+	textile.set_shader_parameter("aquileia_linen", true)
+	textile.set_shader_parameter("linen_dye", Color(.35, .089, .071))
+	textile.set_shader_parameter("linen_thread", Color(.49, .348, .218))
 	if source and source.albedo_texture:
 		textile.set_shader_parameter("textile_atlas", source.albedo_texture)
 		textile.set_shader_parameter("use_atlas", true)
