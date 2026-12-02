@@ -12,8 +12,8 @@ variables:
   PYTHONUNBUFFERED: "1"
   DEBIAN_FRONTEND: noninteractive
   RUNNER_AFTER_SCRIPT_TIMEOUT: "15m"
-  SOURCE_SHA: "c08bff09d7fdd06335beb755e34c7828751fe621"
-  SOURCE_TREE: "8f9dc417332e44457c03eb7549cc063db6a3965b"
+  SOURCE_SHA: "a639f3558251c0081f6b176b1556e4ca4a65feb0"
+  SOURCE_TREE: "2e685e71aebcc038575277284a7254b23f9e09e4"
 snapshot-45-android-build:
   stage: validate
   image: ubuntu:24.04
