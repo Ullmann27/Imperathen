@@ -321,7 +321,6 @@
 - `extends Node3D`
 - `func ensure_built() -> void`
 - `func anchor(key: String) -> Vector3`
-- `func speaker(id: String) -> Node3D`
 - `func set_presentation_paused(value: bool) -> void`
 - `func sample_presentation(seconds: float) -> void`
 
@@ -347,7 +346,7 @@
 - `func setup(world: Node3D) -> bool`
 - `func play(next_shot: String, seconds: float, reduce_motion := false, beat_seconds: float = -1.0, shot_fraction: float = 0.0) -> bool`
 - `func begin_beat(actor_id: String, beat_id := "") -> void`
-- `func begin_intro_bridge(reduce_motion: bool, quality := "balanced") -> bool`
+- `func begin_intro_bridge(reduce_motion: bool, _quality := "balanced") -> bool`
 - `static func intro_bridge_mix(seconds: float, reduce_motion: bool) -> float`
 - `func sample_intro_bridge(seconds: float) -> float`
 - `func intro_bridge_active() -> bool`
@@ -1809,6 +1808,14 @@
 - `static func region_info(data: Dictionary, id: String) -> Dictionary`
 - `static func act(data: Dictionary, command: String, target_id: String = "") -> Dictionary`
 
+## prototype/scripts/tactics/formation_overview_marks.gd
+
+- `extends Node3D`
+- `static func practice_scenario() -> Dictionary`
+- `func attach_key() -> void`
+- `func present(samples: Dictionary) -> void`
+- `func states() -> Dictionary`
+
 ## prototype/scripts/tactics/valley_hud.gd
 
 - `extends CanvasLayer`
@@ -1832,7 +1839,10 @@
 - `extends Node3D`
 - `signal leave_requested`
 - `signal battle_finished`
+- `static func has_admitted_formation_cast() -> bool`
+- `func set_tactical_overview(enabled: bool = true) -> bool`
 - `func set_quality(new_profile: String) -> void`
+- `func formation_overview_states() -> Dictionary`
 - `func formation_render_states() -> Dictionary`
 - `func formation_far_gait(uid: String) -> Color`
 - `func formation_rig_nodes() -> Dictionary`
@@ -1849,6 +1859,12 @@
 - `extends Node`
 - `func snapshot() -> Dictionary`
 
+## prototype/scripts/ui/approved_resident_view.gd
+
+- `extends SubViewportContainer`
+- `func clear_model() -> void`
+- `func present(id: String) -> bool`
+
 ## prototype/scripts/ui/combat_action.gd
 
 - `extends "res://scripts/ui/touch_action.gd"`
@@ -1863,7 +1879,7 @@
 
 - `extends MarginContainer`
 - `signal closed`
-- `static func arrival_ids(home: String, years: int = 12) -> Array`
+- `static func arrival_ids(home: String, _years: int = 12) -> Array`
 - `static func texture(id: String) -> Texture2D`
 - `static func caption(id: String) -> Dictionary`
 
@@ -2257,6 +2273,12 @@
 - `static func merge_cards(source: Mesh, data: PackedFloat32Array, count: int, centre: Vector3, atlas := true) -> ArrayMesh`
 - `static func crossed_impostor(size: float, bottom: float, views: int, material: Material) -> ArrayMesh`
 
+## prototype/scripts/visuals/adult_cast.gd
+
+- `extends RefCounted`
+- `static func accepts(actor_id: String, path: String) -> bool`
+- `static func complete(actor_id: String) -> bool`
+
 ## prototype/scripts/visuals/authored_ground.gd
 
 - `extends RefCounted`
@@ -2298,6 +2320,14 @@
 - `func carry_left(weight: float = 1.0) -> void`
 - `func reach_world_wrist(side: String, target: Vector3, world_basis: Basis, weight: float = 1.0) -> float`
 - `func water_upper_body(lean_degrees: float) -> void`
+
+## prototype/scripts/visuals/combat_motion_roles.gd
+
+- `extends RefCounted`
+- `static func troop_profile(kind: String, visual_role: String, troop_id: String) -> String`
+- `static func settling_blend(profile: String, previous: String, next: String, paired: bool) -> float`
+- `static func formation_cue(shape: String) -> String`
+- `static func player_phase(combat: Dictionary, measured: Dictionary, selected_cost: float) -> String`
 
 ## prototype/scripts/visuals/facial_motion.gd
 
@@ -2368,6 +2398,10 @@
 - `static func direction_for(angles: Vector2, actor_basis: Basis) -> Vector3`
 - `static func damp(current: Vector2, goal: Vector2, rate: float, delta: float) -> Vector2`
 - `func apply(delta: float, actor_basis: Basis, point: Vector3, action: String, enabled: bool, natural_scan: bool = false, upper_body: bool = false) -> void`
+
+## prototype/scripts/visuals/marcus_arena_figure.gd
+
+- `extends "res://scripts/visuals/village_person.gd"`
 
 ## prototype/scripts/visuals/marcus_model.gd
 
@@ -2466,6 +2500,16 @@
 - `extends RefCounted`
 - `static func instantiate(stable_id: String, tier: int = 1) -> Node3D`
 
+## prototype/scripts/visuals/motion18_profile.gd
+
+- `extends RefCounted`
+- `static func select_clip(id: String, identity: String) -> Dictionary`
+- `static func rotation_at(profile: Dictionary, bone: String, time: float) -> Quaternion`
+- `func bind(rig: Skeleton3D, id: String, identity: String, upper_only: bool = true) -> bool`
+- `func duration() -> float`
+- `func apply(time: float, weight: float) -> int`
+- `func restore() -> void`
+
 ## prototype/scripts/visuals/natural_motion.gd
 
 - `extends RefCounted`
@@ -2546,6 +2590,7 @@
 
 - `extends Node3D`
 - `func configure(new_role: String, new_variant: int = 0) -> void`
+- `func set_motion_profile(profile: String) -> void`
 - `func set_detail(level: int) -> void`
 - `func play_state(new_state: String, phase: float = 0.0) -> void`
 - `func present(pose: String, phase: float, delta: float) -> void`
@@ -2553,8 +2598,9 @@
 - `func switch_ready() -> bool`
 - `func reset_presentation() -> void`
 - `func prepare_reuse(new_variant: int, new_seed: int) -> void`
-- `static func clip_length(role_name: String, clip: String) -> float`
-- `static func far_mesh(role_name: String) -> Mesh`
+- `static func has_admitted_formation_cast() -> bool`
+- `static func clip_length(_role_name: String, clip: String) -> float`
+- `static func far_mesh(_role_name: String) -> Mesh`
 
 ## prototype/scripts/visuals/valdora_market_visuals.gd
 
@@ -2618,6 +2664,9 @@
 - `func set_jug_carry(enabled: bool) -> void`
 - `func set_resident_prop(kind: String) -> void`
 - `func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0) -> void`
+- `func play_motion18(id: String) -> bool`
+- `func stop_motion18() -> void`
+- `func motion18_receipt() -> Dictionary`
 - `func set_cinematic_detail(enabled: bool) -> void`
 - `func refresh_lod(camera: Camera3D) -> void`
 - `func reset_locomotion_phase() -> void`
@@ -2706,9 +2755,12 @@
 - `extends Node3D`
 - `signal leave_requested`
 - `signal story_requested`
+- `static func has_admitted_public_cast() -> bool`
+- `static func can_tour_architecture() -> bool`
 - `static func tune_forum_mortar(city: Node) -> int`
 - `static func prune_future_city_nodes(root: Node, jdn: int, excluded: Dictionary) -> void`
 - `static func surface_tile_extra_reach(mesh: MeshInstance3D) -> float`
+- `static func advance_planar_motion(body: CharacterBody3D, visual: Node3D, direction: Vector3, running: bool, holding_action: bool, delta: float) -> void`
 - `func set_living_city_clock(clock: Dictionary) -> bool`
 - `func set_solar_hour(hours: float, season: int = 0, weather_sample: Dictionary = {}) -> void`
 - `func perform_action(action: String) -> void`
@@ -2897,6 +2949,14 @@
 - `static func follow_village_ground(ground: ShaderMaterial, others: Array) -> void`
 - `static func apply_season(materials: Array, season: int, tint: Color) -> void`
 - `static func sync_haze(materials: Array, environment: Environment, horizon: Color) -> void`
+
+## prototype/scripts/world/marcus_arena.gd
+
+- `extends Node3D`
+- `signal leave_requested`
+- `static func originals_installed() -> bool`
+- `func request_beat(with_beat: bool = true) -> void`
+- `func set_paused(value: bool) -> void`
 
 ## prototype/scripts/world/mount_controller.gd
 
@@ -3101,6 +3161,7 @@
 
 - `extends Node3D`
 - `signal jug_action_finished(action: String, completed: bool)`
+- `signal transfer_contact(world_id: String)`
 - `func set_world_active(active: bool) -> void`
 - `func cancel_water_presentation() -> void`
 - `func water_approach_motion(from: Vector3, delta: float) -> Dictionary`
@@ -3115,7 +3176,9 @@
 - `func settle_film_pour() -> void`
 - `static func world_point(local: Vector3) -> Vector3`
 - `static func anchor(key: String) -> Vector3`
-- `func sync_state(state: Dictionary, figure: Node3D) -> void`
+- `func begin_handoff() -> bool`
+- `func cancel_father_handoff() -> void`
+- `func sync_state(state: Dictionary, figure: Node3D, father: Node3D = null) -> void`
 - `func cup_location(owner: String) -> String`
 - `func cup_node(owner: String) -> Node3D`
 - `func jug_node() -> Node3D`
@@ -3185,6 +3248,7 @@
 ## prototype/scripts/world/village/market_jug_handoff.gd
 
 - `extends RefCounted`
+- `signal grip_confirmed`
 - `func bind(giver: Node3D, taker: Node3D) -> void`
 - `func start() -> bool`
 - `func receiver_available() -> bool`
