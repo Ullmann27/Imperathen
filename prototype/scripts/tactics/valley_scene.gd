@@ -5,6 +5,8 @@ signal battle_finished
 const Rules = preload("res://scripts/battle/battle_model.gd")
 const Landscape = preload("res://scripts/tactics/valley_landscape.gd")
 const HUD = preload("res://scripts/tactics/valley_hud.gd")
+const MotionRoles = preload("res://scripts/visuals/combat_motion_roles.gd")
+const OverviewMarks = preload("res://scripts/tactics/formation_overview_marks.gd")
 const Soldier = preload("res://scripts/visuals/soldier_visual.gd")
 const Agents = preload("res://scripts/formation/formation_agents.gd")
 const Levels = preload("res://scripts/formation/formation_levels.gd")
@@ -16,6 +18,9 @@ const SIDES := {"ally":Color("#67d7c4"),"enemy":Color("#e58663")}
 const ENEMY_PICK := ["attack","flank","focus_fire","charge","pila"]
 const GROUND_PICK := ["move","attack_move","face"]
 var model = Rules.new()
+var tactical_overview := false
+var overview_marks: Node3D
+
 var hud = HUD.new() if Soldier.has_admitted_formation_cast() else null
 var land = Landscape.new() if Soldier.has_admitted_formation_cast() else null
 var far_ranks = preload("res://scripts/visuals/far_ranks.gd").new() if Soldier.has_admitted_formation_cast() else null
@@ -61,6 +66,24 @@ static func has_admitted_formation_cast() -> bool:
 	return Soldier.has_admitted_formation_cast()
 
 
+## Separate local exercise. This must not be used to continue a campaign.
+func set_tactical_overview(enabled: bool = true) -> bool:
+	if is_inside_tree() or not enabled:
+		return false
+	var scenario: Dictionary = OverviewMarks.practice_scenario()
+	if scenario.is_empty():
+		return false
+	tactical_overview = true
+	if hud == null:
+		hud = HUD.new()
+		land = Landscape.new()
+		camera = Camera3D.new()
+		ghost = MultiMeshInstance3D.new()
+	model = Rules.new(Rules.DEFAULT_SEED, scenario)
+	message = "Übersicht ohne Figurendarstellung. Wähle einen Verband und vergleiche seine Formation."
+	return true
+
+
 func set_quality(new_profile: String) -> void:
 	if new_profile not in ["low", "balanced", "high", "very_high"]:
 		return
@@ -73,7 +96,7 @@ func set_quality(new_profile: String) -> void:
 
 
 func _ready() -> void:
-	if not has_admitted_formation_cast():
+	if not has_admitted_formation_cast() and not tactical_overview:
 		# Do not run a battle with unrepresented or unselectable combatants.
 		set_process(false)
 		set_process_input(false)
@@ -82,7 +105,12 @@ func _ready() -> void:
 	agents = Agents.new()
 	levels = Levels.new()
 	add_child(land)
-	add_child(far_ranks)
+	if tactical_overview:
+		overview_marks = OverviewMarks.new()
+		overview_marks.name = "TacticalOverviewMarks"
+		add_child(overview_marks)
+	else:
+		add_child(far_ranks)
 	land.apply_quality(profile)
 	add_child(camera)
 	var environment := Environment.new()
@@ -119,6 +147,8 @@ func _ready() -> void:
 	add_child(hud)
 	hud.populate(model)
 	hud.requested.connect(_action)
+	if tactical_overview:
+		overview_marks.attach_key()
 	_sync_units()
 	_refresh()
 	hud.report_ready(model.steps)
@@ -150,7 +180,8 @@ func _process(delta: float) -> void:
 		model.tick(elapsed)
 		if model.outcome != "ongoing":
 			paused = true
-			battle_finished.emit()
+			if not tactical_overview:
+				battle_finished.emit()
 	presentation_clock += maxf(0.0, delta)
 	var turn := float(Input.is_key_pressed(KEY_E))-float(Input.is_key_pressed(KEY_Q))
 	if turn != 0:
@@ -173,7 +204,7 @@ func _process(delta: float) -> void:
 		sampled_step = model.steps
 		_sync_units()
 		_refresh()
-	elif substeps > 0:
+	elif substeps > 0 and not tactical_overview:
 		_sync_formation_instances()
 	_present_agents(elapsed)
 	if gesture == "touch" and not selected.is_empty() and Time.get_ticks_msec()-pressed_at >= 360:
@@ -186,6 +217,9 @@ func _process(delta: float) -> void:
 ## individual formation presentation, also used by ordinary campaign battles.
 func _sync_units() -> void:
 	agents.sync_model(model)
+	if tactical_overview:
+		_present_overview()
+		return
 	# Transfer real casualties to the death timeline before assigning budgets.
 	for uid: String in actors.keys():
 		if agents.agents.has(uid):
@@ -329,6 +363,10 @@ func _take_rig(a: Agents.Agent):
 		if node.has_method("reset_presentation"):
 			node.reset_presentation()
 		rig_instantiations += 1
+	var motion_profile := MotionRoles.troop_profile(a.kind, a.role, a.troop_id)
+	node.set_meta("formation_motion_profile", motion_profile)
+	if node.has_method("set_motion_profile"):
+		node.set_motion_profile(motion_profile)
 	node.set_meta("formation_uid", a.uid)
 	return node
 
@@ -387,6 +425,9 @@ func _sync_formation_instances() -> void:
 
 
 func _present_agents(elapsed: float) -> void:
+	if tactical_overview:
+		_present_overview()
+		return
 	var fraction: float = agents.render_fraction(model)
 	far_ranks.set_step_fraction(fraction)
 	for uid: String in actors:
@@ -395,6 +436,10 @@ func _present_agents(elapsed: float) -> void:
 			continue
 		var state: Dictionary = agents.present_state(a, fraction)
 		var node = actors[uid]
+		var squad: Dictionary = model.squads.get(a.squad, {})
+		var cue := MotionRoles.formation_cue(str(squad.get("formation", "")))
+		if str(node.get_meta("formation_presentation_cue", "")) != cue:
+			node.set_meta("formation_presentation_cue", cue)
 		node.position = state.position
 		node.rotation.y = state.yaw
 		node.present(state.pose, state.phase, elapsed)
@@ -410,6 +455,28 @@ func _present_agents(elapsed: float) -> void:
 		node.rotation.y = state.yaw
 		node.present("death", state.phase, elapsed)
 	_place_agent_flags()
+
+
+func _present_overview() -> void:
+	var fraction: float = agents.render_fraction(model)
+	var samples := {}
+	for uid: String in agents.agents:
+		var actor: Agents.Agent = agents.agents[uid]
+		var squad: Dictionary = model.squads.get(actor.squad, {})
+		var sample: Dictionary = agents.present_state(actor, fraction)
+		sample["motion_profile"] = MotionRoles.troop_profile(actor.kind, actor.role, actor.troop_id)
+		sample["formation_cue"] = MotionRoles.formation_cue(str(squad.get("formation", "")))
+		sample["shape"] = str(squad.get("formation", ""))
+		sample["side"] = actor.side
+		sample["company"] = actor.squad
+		sample["slot"] = actor.slot
+		samples[uid] = sample
+	overview_marks.present(samples)
+	_place_agent_flags()
+
+
+func formation_overview_states() -> Dictionary:
+	return overview_marks.states() if is_instance_valid(overview_marks) else {}
 
 
 func _place_agent_flags() -> void:
@@ -440,13 +507,15 @@ func formation_render_states() -> Dictionary:
 		state.visual_family = _visual_family(a)
 		state.leaving = a.leaving
 		state.represented = actors.has(uid) or far_index.has(uid)
+		if tactical_overview:
+			state["representation"] = "tactical_marker"
 		result[uid] = state
 	return result
 
 
 func formation_far_gait(uid: String) -> Color:
 	var a = agents.agents.get(uid)
-	if a == null:
+	if a == null or far_ranks == null:
 		return Color()
 	var phase: float = agents.present_state(a, agents.render_fraction(model)).phase
 	return far_ranks.gait_data(a.pose, phase, phase)
@@ -484,6 +553,8 @@ func formation_counters() -> Dictionary:
 
 func _refresh() -> void:
 	hud.refresh(model,selected,paused,speed,message)
+	if tactical_overview:
+		hud.heading.text = "Formationsübersicht · Lokale Übung"
 
 func _action(action: String,arg: String = "") -> void:
 	match action:

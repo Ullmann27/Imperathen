@@ -20,6 +20,7 @@ const SOURCE_CLIP_LENGTHS := {"idle":2.0, "march":1.0, "run":0.720000028610229,
 	"wall":1.20000004768372, "testudo":1.27999997138977, "hit":0.479999989271164,
 	"retreat":0.879999995231628, "death":1.20000004768372}
 const FacialMotion := preload("res://scripts/visuals/facial_motion.gd")
+const MotionRoles := preload("res://scripts/visuals/combat_motion_roles.gd")
 const CharacterMotion := preload("res://scripts/visuals/character_motion.gd")
 
 static var _materials: Dictionary = {}
@@ -29,6 +30,7 @@ var face_seed := -1
 var _appearance_seed := 0
 var detail := 0
 var state := "idle"
+var _motion_profile := ""
 var player: AnimationPlayer
 var _animation_sources: Dictionary = {}
 var _body: Node3D
@@ -50,6 +52,10 @@ func configure(new_role: String, new_variant: int = 0) -> void:
 	role = resolved
 	variant = tint
 	_replace_body()
+
+func set_motion_profile(profile: String) -> void:
+	_motion_profile = profile
+
 
 func set_detail(level: int) -> void:
 	level = clampi(level, 0, LODS.size() - 1)
@@ -84,7 +90,8 @@ func present(pose: String, phase: float, delta: float) -> void:
 	var looping := clip in LOOPING
 	var animation := _playback_animation(clip, looping)
 	if not _manual_live or state != clip or player.assigned_animation != clip:
-		var blend := .12 if _manual_live else 0.0
+		var profile := _motion_profile if not _motion_profile.is_empty() else role
+		var blend := MotionRoles.settling_blend(profile, state, clip, _manual_live)
 		_manual_live = true
 		state = clip
 		player.play(clip,blend)
