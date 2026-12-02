@@ -42,8 +42,9 @@ CharacterCore. Separater Boden und Aufnahme, keine Änderung an Kampagnenszenen,
 Missions-IDs, Rollen oder Speicherständen. Die Bedingungen des Tests verpflichten
 zu getrenntem Gehen und Laufen, gemessener Bremsphase mit Resttempo unter
 0,05 m/s, Drehphase und erfassten Standfußzuständen. Die Höhenmessung ist ein
-Knöchel-Proxy. Sie bewertet weder die tatsächlich deformierten Sohlen noch
-Fußrutschen, und ist keine Abnahme des Fußkontakts. Gemeinsame Bewegungsquellen
+Knöchel-Proxy. Zusätzlich werden 32 native Hautstichproben je Figur beim
+Gehen mit dem bestehenden Messwerkzeug abgenommen. Die Messprobe ist keine
+visuelle oder formale Abnahme des Fußkontakts. Gemeinsame Bewegungsquellen
 sind noch kein individuelles Motion-Capture für die drei Rollen.
 
 Der grafische Lauf mit Godot 4.7.2 erzielte auf dem flachen Laborboden bei
@@ -53,6 +54,13 @@ auch dokumentierte Drehphasen und Standfußzustände. Als weitere Rig-Proben
 spielten der Held seinen Kampfclip ohne Gegner, Sextus die Arbeitsgeste und
 Vibius die Sprechgeste ohne Stimme. Kein Kampfschaden, Missionsfortschritt oder
 angesteuertes Lippenmodell wird aus diesen Proben abgeleitet.
+
+Der separate Headless-Lauf nach der grafischen Aufnahme hat auch die
+deformierten Sohlen ausgewertet. Die größte lokale Durchdringung des Bodens
+betrug etwa 18,5 mm beim Helden, 12,2 mm bei Sextus und 15,1 mm bei Vibius.
+Gesperrte Kontaktabschnitte zeigten weiter Sohlenverschiebung. Der
+Versuch benutzt einen kurzen 24-FPS-Ablauf inklusive Anlaufen und kein
+freigegebenes Rokoko-Material. Sauberer Spiel-Fußkontakt bleibt offen.
 
 Reproduzierbar mit einem Material-Checkout und dem verifizierten Archiv-GLB:
 

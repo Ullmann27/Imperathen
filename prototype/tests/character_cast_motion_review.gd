@@ -2,6 +2,7 @@ extends SceneTree
 ## Disposable cast proof using exact GLBs and the existing Godot CharacterCore.
 ## Not a campaign, game combat test or fully accepted motion capture.
 const CoreScene := preload("res://scenes/character_core/imperathen_character.tscn")
+const SkinProbe := preload("res://tests/motion_skin_measurement.gd")
 const Floor := preload("res://tests/motion_core_sources.gd")
 const HERO_HASH := "448eef8e689d74723d7533cdd7f4a8d4f4fb42021595f311e3a420cbfa1b4960"
 const SEXTUS_HASH := "9087d2b653bde81b6a3542d30561884fabc6b83b9070219922a2dd39e90f0a8d"
@@ -107,6 +108,12 @@ func _pass(label: String, glb: String, gesture: StringName) -> void:
 		failed = true
 		printerr("Rig did not bind: " + label)
 		return
+	var skin := SkinProbe.new()
+	skin.bind(actor.get_node("RigRoot") as Node3D)
+	var sole_samples: int = 0
+	var max_sole_penetration: float = 0.0
+	var max_support_slip: float = 0.0
+	var previous_anchors: Dictionary = {}
 	var speeds := {}
 	var locks: int = 0
 	var max_contact_height_error: float = 0.0
@@ -136,6 +143,22 @@ func _pass(label: String, glb: String, gesture: StringName) -> void:
 			await process_frame
 			peak = maxf(peak,actor.get_planar_speed())
 			if stage_no == 0:
+				var sample: Dictionary = skin.sample()
+				if bool(sample.get("finite", false)) and sample.get("max_sole_penetration_m") != null:
+					sole_samples += 1
+					max_sole_penetration = maxf(max_sole_penetration,float(sample.max_sole_penetration_m))
+					var anchors: Dictionary = {}
+					for key: int in sample.contact_points:
+						var side := 1 if key % 2 == 1 else 0
+						if not actor.get_foot_contact(side).get("locked", false):
+							continue
+						var at: Vector3 = sample.contact_points[key]
+						var anchor: Vector3 = previous_anchors.get(key,at)
+						max_support_slip = maxf(max_support_slip,Vector2(at.x-anchor.x,at.z-anchor.z).length())
+						anchors[key] = anchor
+					previous_anchors = anchors
+				else:
+					previous_anchors.clear()
 				for side in [0,1]:
 					var contact := actor.get_foot_contact(side)
 					if contact.get("locked", false) and contact.get("weight", 0.0) > .9:
@@ -149,10 +172,11 @@ func _pass(label: String, glb: String, gesture: StringName) -> void:
 			stop_mps = actor.get_planar_speed()
 		stage_no += 1
 	# Observed phase and speed are evidence, not a pass/fail for the art or sole mesh.
-	var bound_motion := float(speeds["Gehen"]) > .8 and float(speeds["Laufen"]) > float(speeds["Gehen"]) and stop_mps < .05 and "brake" in observed and "turn_in_place" in observed and locks > 0
+	var bound_motion := float(speeds["Gehen"]) > .8 and float(speeds["Laufen"]) > float(speeds["Gehen"]) and stop_mps < .05 and "brake" in observed and "turn_in_place" in observed and locks > 0 and sole_samples == 32
 	if not bound_motion:
 		failed = true
 	results[label] = {"asset_sha256":FileAccess.get_sha256(glb), "bones":actor.get_character_skeleton().get_bone_count(),
 		"peak_mps":speeds, "observed_phases":observed, "locked_walk_side_samples":locks, "max_locked_walk_ankle_height_proxy_error_m":max_contact_height_error if locks > 0 else null, "speed_at_end_of_braking_mps":stop_mps,
-		"demonstrated_animation":String(gesture), "live_motion_bound":bound_motion}
+		"walk_skinned_sole_samples":sole_samples, "skin_errors":skin.errors, "max_walk_sole_penetration_m":max_sole_penetration if sole_samples > 0 else null,
+		"max_locked_walk_sole_patch_slip_m":max_support_slip if sole_samples > 0 else null, "demonstrated_animation":String(gesture), "live_motion_bound":bound_motion}
 	actor.free()
