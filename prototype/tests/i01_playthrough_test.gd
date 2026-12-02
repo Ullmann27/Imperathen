@@ -322,7 +322,11 @@ func _run() -> void:
 		"I-00 öffnet mit echtem Filmablauf (screen=%s)" % game.screen):
 		if game.screen == "cast_notice":
 			printerr("I01_PLAYTHROUGH_BLOCKED: " + game._start_cast_problem())
-		await _finish()
+		# A blocked start never initialized model.data.village.childhood.
+		# The full result receipt belongs only to a started route.
+		_capture_progress("campaign_start_unavailable")
+		print("I01_PLAYTHROUGH_FAILED checks=%d failures=%d" % [checks, failures.size()])
+		quit(1)
 		return
 	await _capture("01-prolog")
 	await _watch("I-00 Prolog")
