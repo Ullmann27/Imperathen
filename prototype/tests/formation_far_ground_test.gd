@@ -1,6 +1,7 @@
 extends SceneTree
-## Actual imported Roman far meshes, no fabricated sole positions.
+## Imported formation silhouettes and their authored foot contact.
 const Soldier := preload("res://scripts/visuals/soldier_visual.gd")
+const Tribal := preload("res://scripts/visuals/valley_tribal_soldier.gd")
 var checks: int = 0
 var failures: int = 0
 
@@ -57,6 +58,25 @@ func _run() -> void:
 		_check(grounded == Soldier.far_mesh(role), role + " one cached mesh for all instances")
 		print("FORMATION_FAR_GROUND_CASE ", JSON.stringify({"role":role,"source_floor_m":min_original,"grounded_floor_m":min_moved,"max_translation_error_m":max_delta_error}))
 		template.free()
+	_check_skirmisher_soles()
 	print("FORMATION_FAR_GROUND_RESULT checks=%d failures=%d" % [checks, failures])
 	print("FORMATION_FAR_GROUND_PASS" if failures == 0 else "FORMATION_FAR_GROUND_FAIL")
 	quit(0 if failures == 0 else 1)
+
+
+func _check_skirmisher_soles() -> void:
+	var mesh := Tribal.silhouette("forest_skirmisher")
+	_check(mesh.get_surface_count() == 1, "Skirmisher retains one batched material")
+	var arrays := mesh.surface_get_arrays(0)
+	var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	_check(indices.size() / 3 <= 900, "Skirmisher stays inside the far triangle budget")
+	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var left := INF
+	var right := INF
+	for vertex: Vector3 in vertices:
+		if vertex.x > 0.0:
+			left = minf(left, vertex.y)
+		elif vertex.x < 0.0:
+			right = minf(right, vertex.y)
+	_check(absf(left) <= 0.00001 and absf(right) <= 0.00001, "Both skirmisher shoes reach the formation floor")
+	print("FORMATION_SKIRMISHER_SOLES ", JSON.stringify({"left_m":left, "right_m":right, "triangles":indices.size()/3}))

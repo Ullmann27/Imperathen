@@ -2248,6 +2248,7 @@
 
 - `extends RefCounted`
 - `static func sole_lift(path: String, model: Node3D) -> float`
+- `static func civilian_sandal_patches(path: String, model: Node3D, rig: Skeleton3D) -> Dictionary`
 
 ## prototype/scripts/visuals/cc0_gestures.gd
 
@@ -2259,7 +2260,7 @@
 
 - `extends RefCounted`
 - `static func playback_animation(source: Animation, mode: Animation.LoopMode) -> Animation`
-- `func bind(model: Node3D, is_civilian: bool, actor_identity: String = "") -> void`
+- `func bind(model: Node3D, is_civilian: bool, actor_identity: String = "", stride_scale: float = 1.0) -> void`
 - `func capture_transition(seconds: float, follow_motion: bool = false) -> void`
 - `func advance(delta: float) -> void`
 - `func capture_lod_transition() -> Dictionary`
@@ -2906,6 +2907,11 @@
 - `func seated(lean: float) -> bool`
 - `func pelvis_world() -> Vector3`
 - `func stop() -> void`
+
+## prototype/scripts/world/pedestrian_step.gd
+
+- `extends RefCounted`
+- `static func toward(facing: Node3D, wish: Vector3, actual_speed: float, delta: float, turn_rate: float, remaining := INF, turning_pace := 0.0) -> Vector3`
 
 ## prototype/scripts/world/player_action_world.gd
 

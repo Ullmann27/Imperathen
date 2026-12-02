@@ -17,6 +17,19 @@ target.mkdir(parents=True, exist_ok=True)
 for tier in (0, 1):
     shutil.copyfile(source / f"germanic_{family}_{tier}.glb", target / f"{family}_{tier}.glb")
 
+# The 900-triangle skirmisher loses the outline and floor of both shoes
+# during decimation. Match its own mid-detail shoes before palette baking.
+shoe_bounds = {}
+if family == "forest_skirmisher":
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.gltf(filepath=str(target / f"{family}_1.glb"))
+    for name in ("Shoe_L", "Shoe_R"):
+        shoe = bpy.data.objects[name]
+        points = np.array([tuple(shoe.matrix_world @ v.co) for v in shoe.data.vertices])
+        low = points.min(axis=0)
+        low[2] = 0.0  # Blender Z is the formation floor.
+        shoe_bounds[name] = (low, points.max(axis=0))
+
 # Freeze the lowest authored mesh in its idle pose, preserving all surfaces.
 # Each face samples its old pigment into a single small palette texture, so a
 # whole company can be rendered with one material in the existing MultiMesh.
@@ -55,7 +68,12 @@ for obj in bpy.context.scene.objects:
     mesh = evaluated.to_mesh()
     mesh.calc_loop_triangles()
     offset = len(positions)
-    positions.extend(tuple(evaluated.matrix_world @ vert.co) for vert in mesh.vertices)
+    points = [tuple(evaluated.matrix_world @ vert.co) for vert in mesh.vertices]
+    if obj.name in shoe_bounds:
+        points = np.asarray(points)
+        low, high = shoe_bounds[obj.name]
+        points = low + (points - points.min(axis=0)) * (high - low) / np.ptp(points, axis=0)
+    positions.extend(points)
     uv = mesh.uv_layers.active
     for tri in mesh.loop_triangles:
         faces.append(tuple(offset + idx for idx in tri.vertices))

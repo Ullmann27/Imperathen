@@ -54,3 +54,19 @@ python3 tools/characters/capture_valdora_gait.py assemble \
 ```
 
 Für den Versionsvergleich dieselben Aufnahmeskripte im Basisstand von PR #254 und im neuen Stand verwenden. `--plan brake` zeigt Marcus beim Abbremsen. `--plan turn` zeigt die Kehrtwende des Jungen. Beim Zusammenstellen der beiden Versionsaufnahmen `--versions` angeben. Kamera, Tageszeit und die ausgewählten Physikticks sind in den Berichten aufgeführt. Das Produktionsprofil Leicht hält die Schuhe in der 480 × 270 Pixel großen Ansicht sichtbar. Die Quelldateien und Belege des Vergleichs gehören außerhalb des APK-Ressourcenverzeichnisses abgelegt.
+
+## Bewohner in der laufenden Kampagne prüfen
+
+Der Nachfolgetest startet die italienische Kampagne und erfasst die Dorfbevölkerung und die Geschichtenfiguren an ihren eigenen Arbeitsplätzen. Flavia, Marcellus, Nerva und Lucius erhalten über ihren vorhandenen Verhaltenscontroller die Tagesaktivitäten Erkunden und Ruhen. Die übrigen beobachteten Personen gehen ihrer bisherigen Tätigkeit nach. Der Test zeichnet auf, wie weit der Kollisionskörper tatsächlich läuft und wie sich die gewichteten Punkte der beiden Sohlen zum Boden bewegen. Das Vorzeichen des Bodenabstands gibt an, ob ein Punkt über oder unter dem Boden liegt.
+
+```sh
+export IMPERATHEN_ISOLATED_TEST=1
+godot --headless --path prototype --fixed-fps 60 \
+  --script res://tests/valdora_npc_gait_test.gd -- --output="$GAIT_QA/bewohner.json"
+godot --headless --path prototype --fixed-fps 60 \
+  --script res://tests/valdora_civilian_slope_test.gd -- --report="$GAIT_QA/bewohner-hang.json"
+```
+
+Der zweite Lauf bewegt Julia, Flavia und Marius im vorhandenen Gelände. Er prüft ihre sichtbaren Sohlen in den beiden nahen Detailstufen beim Gehen, beim Joggen bis zum Stillstand und auf einem seitlich geneigten Weg. Für die Zivilmodelle berechnet das Spiel die Sohlenform aus den tatsächlich an den Fuß gewichteten Sandalenpunkten. Bei Darstellern mit eigener Ausrüstung und bei Fernformationen gelten die Bewegungen und Prüfungen ihres jeweiligen Modells.
+
+Die Bewohner halten ihre Schrittlänge über Detailstufen und erneutes Laden hinweg. Der Prüfbericht enthält für die zivilen Figuren zusätzlich die Schrittlänge bei derselben Geschwindigkeit von 1 m/s, geteilt durch ihre jeweilige Beinlänge. Damit lässt sich die persönliche Gangart unabhängig von Körpergröße und Weg vergleichen.

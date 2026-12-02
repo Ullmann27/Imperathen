@@ -1,4 +1,5 @@
 extends Node3D
+const PedestrianStep := preload("res://scripts/world/pedestrian_step.gd")
 ## Static settlement dressing never owns the player's building, labour or resource ledger.
 const Art = preload("res://scripts/world/village_art.gd")
 const Origins = preload("res://scripts/strategy/origins.gd")
@@ -165,11 +166,10 @@ func _physics_process(delta: float) -> void:
 		return
 	var before := worker.position
 	var step := offset.limit_length(1.05 * minf(delta, .1))
+	step = PedestrianStep.toward(worker, step, worker_figure.speed, delta, 3.0, offset.length())
 	var hit := worker.move_and_collide(step)
 	var travel := worker.position - before
 	worker_figure.drive(Vector2(travel.x, travel.z).length() / delta)
-	if travel.length_squared() > .000001:
-		worker.rotation.y = rotate_toward(worker.rotation.y, atan2(-travel.x, -travel.z), 3.0 * delta)
 	if hit != null:
 		# A player or obstacle blocks the body and the visible stride together.
 		# Retry after a pause instead of walking through it or moving only skin.
