@@ -7,38 +7,26 @@ variables:
   GIT_STRATEGY: clone
   GIT_DEPTH: "1"
   GIT_LFS_SKIP_SMUDGE: "1"
-  GIT_SUBMODULE_STRATEGY: none
+  DEBIAN_FRONTEND: noninteractive
   PYTHONDONTWRITEBYTECODE: "1"
   PYTHONUNBUFFERED: "1"
-  DEBIAN_FRONTEND: noninteractive
-  RUNNER_AFTER_SCRIPT_TIMEOUT: "15m"
-  SOURCE_SHA: "b3eff718d04d04d54b41ae29b3100ed448306edc"
-  SOURCE_TREE: "b059cc04ebd0724c568f52a4b9e7b2f3ea3c1545"
-snapshot-45-android-build:
+  SOURCE_SHA: "c08bff09d7fdd06335beb755e34c7828751fe621"
+  SOURCE_TREE: "8f9dc417332e44457c03eb7549cc063db6a3965b"
+  IMPERATHEN_ISOLATED_TEST: "1"
+  OPENBLAS_NUM_THREADS: "2"
+  OMP_NUM_THREADS: "2"
+arena-only-arm64-test:
   stage: validate
   image: ubuntu:24.04
   tags: [saas-linux-small-amd64]
-  resource_group: imperathen-canonical-source-candidate
-  timeout: 3 hours
+  timeout: 2 hours
   retry: 0
   script:
     - mkdir -p evidence
     - |
       set -eu
       apt-get update -qq
-      apt-get install -y --no-install-recommends git git-lfs ca-certificates curl unzip xz-utils sudo python3 python3-yaml python3-numpy python3-scipy python3-pil nodejs blender ffmpeg xvfb xauth mesa-utils libx11-6 libxcursor1 libxi6 libxrandr2 libxxf86vm1 libsm6 libxrender1 libasound2t64 libgl1-mesa-dri libvulkan1 libxkbcommon0 fontconfig
-      test "$(git rev-parse HEAD)" = "$CI_COMMIT_SHA"
-      git rev-parse HEAD HEAD^{tree} > evidence/controller.txt
-      cat > evidence/qa-artifact-scope.txt <<'EOF'
-      Private CI evidence for Valdora gait QA. The official 45 groups, source checks, verified QA builder,
-      signature, package contents, original input pins and complete byte readback apply before an APK
-      enters evidence/verified-candidate. The restricted job artifact expires after 14 days. The source
-      checks and diagnostics are retained on failure. The separate A/B receipt records its own status.
-      This control branch has no package-registry upload, deletion or rotation and no Store operation.
-      EOF
-      df -h . /tmp > evidence/disk.txt
-    - |
-      set -eu
+      apt-get install -y --no-install-recommends git git-lfs ca-certificates curl unzip xz-utils sudo python3 python3-yaml python3-numpy python3-scipy python3-pil blender libx11-6 libxcursor1 libxi6 libxrandr2 libxxf86vm1 libsm6 libxrender1 libasound2t64 libgl1-mesa-dri libvulkan1 libxkbcommon0 fontconfig
       product="$CI_PROJECT_DIR/canonical-product"
       git init -q "$product"
       git -C "$product" remote add origin https://github.com/Ullmann27/Imperathen.git
@@ -47,100 +35,19 @@ snapshot-45-android-build:
       test "$(git -C "$product" rev-parse HEAD)" = "$SOURCE_SHA"
       test "$(git -C "$product" rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
       git -C "$product" lfs pull
-      git -C "$product" rev-parse HEAD HEAD^{tree} > evidence/product-source.txt
       test -z "$(git -C "$product" status --porcelain)"
+      git -C "$product" rev-parse HEAD HEAD^{tree} > evidence/product-source.txt
+      git rev-parse HEAD HEAD^{tree} > evidence/controller.txt
       cd "$product"
-      for suite in cloud_workflow_test.py android_test_snapshot_test.py stage_local_originals_safety_test.py pinned_archive_transfer_test.py; do
-        if ! python3 -B -m unittest discover -s tests -p "$suite" -v > "$CI_PROJECT_DIR/evidence/$suite.log" 2>&1; then
-          cat "$CI_PROJECT_DIR/evidence/$suite.log"; exit 1
-        fi
-        tail -5 "$CI_PROJECT_DIR/evidence/$suite.log"
-        grep -Eq '^Ran [1-9][0-9]* tests? in ' "$CI_PROJECT_DIR/evidence/$suite.log"
-      done
-      python3 -B -m unittest discover -s tests -p 'android_*_test.py' -v > "$CI_PROJECT_DIR/evidence/all-android-tests.log" 2>&1 || { tail -180 "$CI_PROJECT_DIR/evidence/all-android-tests.log"; exit 1; }
-      tail -8 "$CI_PROJECT_DIR/evidence/all-android-tests.log"
-      node tools/architecture/test_index.mjs > "$CI_PROJECT_DIR/evidence/architecture-test.log" 2>&1 || { cat "$CI_PROJECT_DIR/evidence/architecture-test.log"; exit 1; }
-      cat "$CI_PROJECT_DIR/evidence/architecture-test.log"
-      node tools/architecture/build_index.mjs --check > "$CI_PROJECT_DIR/evidence/architecture-index.log" 2>&1 || { cat "$CI_PROJECT_DIR/evidence/architecture-index.log"; exit 1; }
-      cat "$CI_PROJECT_DIR/evidence/architecture-index.log"
-      python3 -B tools/ci/cloud_workflow.py --provider gitlab --source-root "$product" --expected-source-sha "$SOURCE_SHA" --recipe playable-snapshot --kind build --contract-only --output "$CI_PROJECT_DIR/evidence/contract"
-    - |
-      set -eu
-      product="$CI_PROJECT_DIR/canonical-product"
-      cd "$product"
-      python3 -B tools/ci/bootstrap_local_android.py --provider gitlab --tool-root "$CI_PROJECT_DIR/pinned-tools" --download-cache "$CI_PROJECT_DIR/pinned-downloads" --receipt "$CI_PROJECT_DIR/evidence/toolchain-installation.json" --components engine jdk sdk templates > "$CI_PROJECT_DIR/evidence/toolchain-installation.log" 2>&1 || { tail -100 "$CI_PROJECT_DIR/evidence/toolchain-installation.log"; exit 1; }
-      tail -20 "$CI_PROJECT_DIR/evidence/toolchain-installation.log"
-      set +e
-      python3 -B tools/ci/cloud_workflow.py --provider gitlab --source-root "$product" --expected-source-sha "$SOURCE_SHA" --recipe playable-snapshot --kind build --toolchain-receipt "$CI_PROJECT_DIR/evidence/toolchain-installation.json" --output "$CI_PROJECT_DIR/evidence/execution"
-      build_rc=$?
-      set -e
-      python3 -B - <<'PY'
-      import json,os,pathlib,sys
-      root=pathlib.Path.cwd()
-      out=pathlib.Path(os.environ["CI_PROJECT_DIR"])/"evidence"
-      import shutil
-      voice=root/"artifacts/voice"
-      fresh=voice/"recovered-current"
-      if fresh.is_dir(): shutil.copytree(fresh,out/"voice-current")
-      receipt=voice/"recovered-runtime-proof.json"
-      if receipt.is_file(): shutil.copy2(receipt,out/receipt.name)
-      for label in ("test-snapshot", "snapshot-core", "snapshot-motion"):
-          directory=root/"artifacts"/label
-          if not directory.is_dir(): continue
-          target=out/"native-checks"/label
-          target.mkdir(parents=True,exist_ok=True)
-          for file in sorted(directory.iterdir()):
-              if file.is_file() and not file.is_symlink() and file.suffix in (".log",".txt",".json"):
-                  shutil.copy2(file,target/file.name)
-                  if file.suffix == ".log":
-                      errors = dict.fromkeys(line for line in file.read_text(errors="replace").splitlines()
-                                             if line.startswith(("SCRIPT ERROR:", "ERROR:", "USER ERROR:")))
-                      for line in list(errors)[:2]:
-                          print("NATIVE_GROUP_ERROR", label, file.stem, line[:320])
-      result_path=out/"execution/result.json"
-      if result_path.exists():
-          result=json.loads(result_path.read_text())
-          for step in result.get("steps",[]):
-              if step.get("status")=="failed":
-                  print("ACTUAL_BUILD_BLOCKER",step.get("name"),step.get("error"))
-                  log=out/"execution/logs"/("%02d.log"%step["index"])
-                  if log.is_file(): print(log.read_text(errors="replace")[-6000:])
-          if result.get("error"): print("ACTUAL_BUILD_BLOCKER",result["error"])
-      PY
-      test "$build_rc" -eq 0
-      python3 -B "$CI_PROJECT_DIR/qa/valdora_npc_probe.py"
-      python3 -B "$CI_PROJECT_DIR/qa/valdora_gait_probe.py"
-      # Private QA handoff. Require the original byte pins before staging any downloadable APK.
-      python3 -B tools/integration/stage_local_originals.py --check > "$CI_PROJECT_DIR/evidence/youth-delivery-pin-check.log" 2>&1 || { cat "$CI_PROJECT_DIR/evidence/youth-delivery-pin-check.log"; echo "PRIVATE_QA_CANDIDATE_ONLY_NO_DELIVERY_APPROVAL"; exit 1; }
-      python3 -B - <<'PY'
-      import json,os,pathlib,sys
-      root=pathlib.Path.cwd()
-      out=pathlib.Path(os.environ["CI_PROJECT_DIR"])/"evidence"
-      sys.path.insert(0,str(root/"tools/ci"))
-      import canonical_source as canonical
-      result=json.loads((out/"execution/result.json").read_text())
-      receipt={k:result[k] for k in ("repository","provider","ci_control_commit","ci_control_tree","project_id","pipeline_id","pipeline_url","job_id","job_url","product_source_commit","product_source_tree","source_tree_entries_sha256")}
-      transfer=canonical.collect_diagnostics(root,out/"retained-diagnostics")
-      canonical.CI.require(transfer.get("evolution_capture",{}).get("status")=="copied_and_verified","Capture transfer incomplete")
-      publication=canonical.publish_candidate(root,out,receipt,result)
-      print("VERIFIED_PRIVATE_QA_APK",json.dumps(publication["candidate"],sort_keys=True))
-      PY
-      # The checked APK, complete signature and package reports, checksum and source receipts
-      # are already inside evidence/verified-candidate. GitLab collects these developer-only
-      # job artifacts. No registry upload, package rotation, deployment or store operation runs.
-  after_script:
-    - |
-      rc=0
-      if [ ! -f evidence/valdora-npcs/status.json ]; then python3 -B qa/valdora_npc_probe.py || rc=1; fi
-      if [ ! -f evidence/valdora-gait/status.json ]; then python3 -B qa/valdora_gait_probe.py || rc=1; fi
-      exit "$rc"
+      bash tools/characters/install_marcus_blender.sh "$CI_PROJECT_DIR/pinned-blender" > "$CI_PROJECT_DIR/evidence/marcus-blender-install.log" 2>&1 || { tail -30 "$CI_PROJECT_DIR/evidence/marcus-blender-install.log"; exit 1; }
+      "$CI_PROJECT_DIR/pinned-blender/blender" -b -t 2 --python-exit-code 1 -P tools/characters/build_marcus.py -- --evidence "$CI_PROJECT_DIR/temporary-marcus" > "$CI_PROJECT_DIR/evidence/marcus-build.log" 2>&1 || { tail -30 "$CI_PROJECT_DIR/evidence/marcus-build.log"; exit 1; }
+      python3 -B tools/characters/validate_hero.py prototype/assets/characters/marcus_quality_0.glb prototype/assets/characters/marcus_quality_1.glb prototype/assets/characters/marcus_quality_2.glb prototype/assets/characters/marcus_quality_3.glb --report "$CI_PROJECT_DIR/evidence/marcus-validation.json"
+      cp "$CI_PROJECT_DIR/temporary-marcus/marcus-build.json" "$CI_PROJECT_DIR/evidence/marcus-build.json"
+      python3 -B tools/ci/bootstrap_local_android.py --provider gitlab --tool-root "$CI_PROJECT_DIR/pinned-tools" --download-cache "$CI_PROJECT_DIR/pinned-downloads" --receipt "$CI_PROJECT_DIR/evidence/toolchain.json" --components engine jdk sdk templates > "$CI_PROJECT_DIR/evidence/toolchain.log" 2>&1 || { tail -70 "$CI_PROJECT_DIR/evidence/toolchain.log"; exit 1; }
+      tail -12 "$CI_PROJECT_DIR/evidence/toolchain.log"
+      python3 -B "$CI_PROJECT_DIR/qa/arena_qa_build.py" --product "$product" --receipt "$CI_PROJECT_DIR/evidence/toolchain.json" --output "$CI_PROJECT_DIR/evidence/arena" --scratch "$CI_PROJECT_DIR/arena-work" --source-sha "$SOURCE_SHA" --source-tree "$SOURCE_TREE"
   artifacts:
     access: developer
     when: always
     expire_in: 14 days
     paths: [evidence/]
-    exclude:
-      - evidence/**/*.jks
-      - evidence/**/*.keystore
-      - evidence/**/*.p12
-      - evidence/**/*.env
