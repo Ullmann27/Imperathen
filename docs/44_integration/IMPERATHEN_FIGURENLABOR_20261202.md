@@ -14,6 +14,9 @@ Werkzeugnutzung steht für Folgeaufträge in [AGENTS.md](../../AGENTS.md).
   Bildtexturen, keine Hautbindung, keine Animationsspur. Geeignet als Quelle für
   Gesicht und Material, nicht als direkt installierbares Modell. Die Kranz- und
   Prunkausstattung ist nicht das Design für den Feldauftakt 58 v. Chr.
+  Zwei lokale Blender-Arbeitsfassungen mit 30.000 bzw. 120.000 Dreiecken
+  wurden in Godot gerendert. Beide zeigen noch sichtbare Material- bzw.
+  Geometrienähte im Nahbild. Kein automatischer Ersatz für das Original.
 - **Meshy-Alternative Caesar** `01a20926-85e5-70be-a646-d57d40c474d0`: echte
   separate Geometrie, 31.457 Dreiecke, ohne Texturen und ohne Skelett. Nicht
   eingewechselt. Der Preis für die Texturverfeinerung überschritt das Guthaben.
