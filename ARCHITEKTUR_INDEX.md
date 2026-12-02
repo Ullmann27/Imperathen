@@ -2536,6 +2536,14 @@
 - `static func clip_length(role_name: String, clip: String) -> float`
 - `static func far_mesh(role_name: String) -> Mesh`
 
+## prototype/scripts/visuals/valdora_market_visuals.gd
+
+- `extends RefCounted`
+- `static func fitted_transform(source: AABB, target: AABB, exact_envelope: bool) -> Transform3D`
+- `static func make(asset_id: String, fallback: MeshInstance3D) -> Node3D`
+- `static func crate_produce_center_y(layer: int) -> float`
+- `static func sync_variant(asset_id: String, fallback: MeshInstance3D, detail: Node3D, profile: String) -> Node3D`
+
 ## prototype/scripts/visuals/valley_rider.gd
 
 - `extends Node3D`

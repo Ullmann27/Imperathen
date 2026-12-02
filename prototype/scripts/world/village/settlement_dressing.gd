@@ -3,12 +3,17 @@ extends Node3D
 
 const Art = preload("res://scripts/world/village_art.gd")
 const Layout = preload("res://scripts/world/village/village_layout.gd")
+const MarketVisuals = preload("res://scripts/visuals/valdora_market_visuals.gd")
 var _materials: Dictionary = {}
 var _groups: Array[Node3D] = []
 var _jar_mesh: ArrayMesh
 var _cup_mesh: ArrayMesh
 var _ember: MeshInstance3D
 var _interactive: Array[Node] = []
+var _market_variants: Array[Dictionary] = []
+var _market_profile := "balanced"
+var _crate_produce: Array[MeshInstance3D] = []
+var _crate_fill: Node3D
 
 
 func build(houses: Node3D) -> void:
@@ -40,9 +45,18 @@ func build(houses: Node3D) -> void:
 	_make_gardens()
 	for group: Node3D in _groups:
 		Art.batch_static(group,_interactive)
+	# Register fallback nodes before batching; load optional details only after it.
+	set_quality(_market_profile)
 
 
 func set_quality(profile: String) -> void:
+	_market_profile = profile if profile in ["low", "balanced", "high", "very_high"] else "balanced"
+	var crate_detailed := false
+	for entry: Dictionary in _market_variants:
+		entry.detail = MarketVisuals.sync_variant(entry.asset_id, entry.fallback, entry.detail, _market_profile)
+		if entry.asset_id == "crate_market":
+			crate_detailed = is_instance_valid(entry.detail)
+	_sync_crate_fill(crate_detailed)
 	var distance := float({"low":24,"balanced":38,"high":56,"very_high":72}.get(profile,38))
 	for group: Node3D in _groups:
 		for mesh: GeometryInstance3D in group.find_children("*","GeometryInstance3D",true,false):
@@ -176,17 +190,59 @@ func _make_market_goods() -> void:
 	# The existing trading shelter supplies the table and roof. These goods
 	# distinguish it from the working forge without occupying customer space.
 	for index in 5:
-		_jar(market,Vector3(-1.18+index*.55,.94,.10),.34,index%2==0)
+		var jar := _jar(market,Vector3(-1.18+index*.55,.94,.10),.34,index%2==0)
+		_attach_market_variant(jar, "amphora_storage")
 	for index in 3:
 		var sack := Art.sphere(market,.32,Vector3(-1.55+index*.5,.33,-.87),_materials.linen,Vector3(.73,1.0,.86))
 		sack.rotation.z = -.12+index*.1
 		Art.cylinder(market,.09,.08,Vector3(-1.55+index*.5,.64,-.87),_materials.straw)
 	var crate := _group(market,"VegetableCrate",Vector3(1.20,0,-.65))
-	Art.box(crate,Vector3(.67,.31,.65),Vector3(0,.155,0),_materials.wood)
+	var crate_visual := Art.box(crate,Vector3(.67,.31,.65),Vector3(0,.155,0),_materials.wood)
+	_attach_market_variant(crate_visual, "crate_market")
 	for index in 6:
-		Art.sphere(crate,.10,Vector3(-.18+(index%3)*.18,.36,-.12+floori(index/3)*.23),_materials.leaf,Vector3(1,.8,1))
+		var produce := Art.sphere(crate,.10,Vector3(-.18+(index%3)*.18,.36,-.12+floori(index/3)*.23),_materials.leaf,Vector3(1,.8,1))
+		_crate_produce.append(produce)
+		_interactive.append(produce)
 	var pennant := Art.box(market,Vector3(1.1,.48,.035),Vector3(0,1.84,1.36),_materials.red_cloth)
 	pennant.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _attach_market_variant(fallback: MeshInstance3D, asset_id: String) -> void:
+	# Keep originals unbatched so the quality policy can restore them later.
+	_market_variants.append({"fallback": fallback, "asset_id": asset_id, "detail": null})
+	_interactive.append(fallback)
+
+
+func _sync_crate_fill(detailed: bool) -> void:
+	# The pinned R01 crate has an open interior, unlike the original solid box.
+	# Its fitted floor was measured at y=0.0306556 m under all six fruit centres.
+	# Two supported layers replace the original solid-box top display.
+	if _crate_produce.is_empty() or not is_instance_valid(_crate_produce[0]):
+		return
+	for fruit: MeshInstance3D in _crate_produce:
+		if not is_instance_valid(fruit):
+			continue
+		fruit.position.y = MarketVisuals.crate_produce_center_y(1) if detailed else 0.36
+		fruit.scale.x = 0.9 if detailed else 1.0
+	if not detailed:
+		if is_instance_valid(_crate_fill):
+			_crate_fill.free()
+		_crate_fill = null
+		return
+	if is_instance_valid(_crate_fill):
+		return
+	_crate_fill = Node3D.new()
+	_crate_fill.name = "R01SupportedProduce"
+	_crate_produce[0].get_parent().add_child(_crate_fill)
+	for fruit: MeshInstance3D in _crate_produce:
+		if not is_instance_valid(fruit):
+			continue
+		var lower := MeshInstance3D.new()
+		lower.mesh = fruit.mesh
+		lower.material_override = fruit.material_override
+		lower.position = Vector3(fruit.position.x, MarketVisuals.crate_produce_center_y(0), fruit.position.z)
+		lower.scale = fruit.scale
+		_crate_fill.add_child(lower)
 
 
 func _make_watering_place() -> void:
