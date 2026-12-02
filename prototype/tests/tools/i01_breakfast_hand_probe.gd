@@ -165,6 +165,19 @@ func measure() -> Dictionary:
 # Opt-in rehearsal solve. Preserve both original bone lengths, the seat pose
 # and the actual ceramic cup. No wrist translation or cup teleport is written.
 func solve_right_reach(cup: Node3D, blend: float, lean_degrees := 0.0) -> bool:
+	if not is_instance_valid(_rig):
+		return false
+	var original: Array[Transform3D] = []
+	for bone in _rig.get_bone_count():
+		original.append(_rig.get_bone_pose(bone))
+	if _try_right_reach(cup, blend, lean_degrees):
+		return true
+	for bone in original.size():
+		if not _rig.get_bone_pose(bone).is_equal_approx(original[bone]):
+			_rig.set_bone_pose(bone, original[bone])
+	return false
+
+func _try_right_reach(cup: Node3D, blend: float, lean_degrees: float) -> bool:
 	if _vertices.is_empty() or blend <= .0:
 		return false
 	var upper := _rig.find_bone("Arm_R")
@@ -246,8 +259,7 @@ func solve_right_reach(cup: Node3D, blend: float, lean_degrees := 0.0) -> bool:
 	if not _rotate_bone_to(lower, now_hand.origin-now_lower,wrist-now_lower,1.0,1.95):
 		return false
 	now_hand = _rig.get_bone_global_pose(hand)
-	_rotate_bone_to(hand,now_hand.basis*local_guide,_rig.to_local(contact)-now_hand.origin,blend,1.05)
-	return true
+	return _rotate_bone_to(hand,now_hand.basis*local_guide,_rig.to_local(contact)-now_hand.origin,blend,1.05)
 
 func _rotate_bone_to(bone: int, from: Vector3, to: Vector3, fraction: float, limit: float) -> bool:
 	if from.length_squared() < 0.000001 or to.length_squared() < 0.000001:
