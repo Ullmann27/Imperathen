@@ -14,7 +14,7 @@ Die vorhandenen einfach gemessenen Korridore vom Arbeitsplatz zur Marktseite sin
 
 Der separate ältere `npc_behavior_world_test` hat auf demselben lokalen Assetstand fünf unveränderte Fehler in Anhalte-, Arbeitsankunfts- und Ausweichdistanzen. Die fünf identischen Meldungen wurden auf der Kontrollfassung `b3eff718` ohne Storyänderungen reproduziert. Die gezielte neue native Wetter-/Grußprobe besteht unabhängig davon.
 
-Gaius geht für die Töpferei zwischen 09:00 und 10:00 zur nördlichen Quergasse. Sabina arbeitet dann am Tuchstand und nimmt erst von 14:00 bis 15:00 ihren Weg zu Tullias Weberei. Der native Routenversuch mit unverändertem älteren Speicherstand misst morgens Gaius bei 12,27 m, Sabina am eigenen Stand und nach dem Zeitwechsel Gaius bis auf 1,4 cm zurück am Töpferhof sowie Sabina bei 11,71 m auf dem Ostweg. Die alten Erkundungs-/Arbeitswege, die Vorräte und die Datei bleiben unverändert.
+Gaius geht für die Töpferei zwischen 09:00 und 10:00 zur nördlichen Quergasse. Sabina arbeitet dann am Tuchstand und nimmt erst von 14:00 bis 15:00 ihren Weg zu Tullias Arbeitsstand am Ostweg. Der native Routenversuch mit unverändertem älteren Speicherstand misst morgens Gaius bei 12,27 m, Sabina am eigenen Stand und nach dem Zeitwechsel Gaius bis auf 1,4 cm zurück am Töpferhof sowie Sabina bei 11,71 m auf dem Ostweg. Die alten Erkundungs-/Arbeitswege, die Vorräte und die Datei bleiben unverändert.
 
 ## Brutus und zusätzliche Bewohner
 

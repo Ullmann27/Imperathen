@@ -44,7 +44,7 @@ const MARKET_CALL_SECONDS := 14.0
 ## occupation-specific trip and its presentation label are authored here.
 const TRADE_ERRANDS := {
 	"gaius": {"hours": Vector2(9.0, 10.0), "label": "Geht vom Töpferhof zur nördlichen Quergasse"},
-	"sabina": {"hours": Vector2(14.0, 15.0), "label": "Geht vom Tuchstand zu Tullias Weberei"},
+	"sabina": {"hours": Vector2(14.0, 15.0), "label": "Geht vom Tuchstand zu Tullia am Ostweg"},
 	"terentia": {"hours": Vector2(10.0, 11.0), "label": "Bringt Töpferware vom Hof an den nördlichen Weg"},
 	"licinia": {"hours": Vector2(15.0, 16.0), "label": "Bringt Gewebe aus Minas Haushalt an die Südstraße"},
 }
