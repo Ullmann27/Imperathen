@@ -11,7 +11,7 @@ variables:
   PYTHONDONTWRITEBYTECODE: "1"
   PYTHONUNBUFFERED: "1"
   DEBIAN_FRONTEND: noninteractive
-  SOURCE_SHA: "44ceb2b5c81ad61ab620604a8400e6ddf50d7809"
+  SOURCE_SHA: "0c0f20c463752ffaaac066a3baa3806b756dc824"
 snapshot-45-android-build:
   stage: validate
   image: ubuntu:24.04
@@ -68,6 +68,12 @@ snapshot-45-android-build:
       import json,os,pathlib,sys
       root=pathlib.Path.cwd()
       out=pathlib.Path(os.environ["CI_PROJECT_DIR"])/"evidence"
+      import shutil
+      voice=root/"artifacts/voice"
+      fresh=voice/"recovered-current"
+      if fresh.is_dir(): shutil.copytree(fresh,out/"voice-current")
+      receipt=voice/"recovered-runtime-proof.json"
+      if receipt.is_file(): shutil.copy2(receipt,out/receipt.name)
       result_path=out/"execution/result.json"
       if result_path.exists():
           result=json.loads(result_path.read_text())
