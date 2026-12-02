@@ -575,7 +575,8 @@ func _sync_actor(id: String, caption: String, profession: String, person: Dictio
 	if id == "sextus" and Childhood.enabled(state):
 		profession = "Dorfschmied"
 	var at: Vector2 = Life.actor_position(state, id)
-	if not actors.has(id):
+	var spawned := not actors.has(id)
+	if spawned:
 		var actor := CharacterBody3D.new()
 		actor.name = "Resident_" + id
 		actor.position = Vector3(at.x,0,at.y)
@@ -620,6 +621,11 @@ func _sync_actor(id: String, caption: String, profession: String, person: Dictio
 	var controlled: bool = can_walk and (id == "silvanus" and Childhood.enabled(state) or not member.is_empty())
 	actor.set_meta("companion_controlled", controlled)
 	if not controlled:
+		# At her breakfast mark Julia is waiting for her family. Set this
+		# on arrival only; an active conversation owns all later turns.
+		if id == "julia" and at.is_equal_approx(Childhood.I01.POINTS.julia_table) and (spawned or not Vector2(actor.position.x, actor.position.z).is_equal_approx(at)):
+			var family := (Vector2(Childhood.I01.POINTS.home_bed) + Vector2(Childhood.I01.POINTS.silvanus_table)) * 0.5 - at
+			actor.rotation.y = atan2(-family.x, -family.y)
 		# Inside a house the figure stands on the raised floor, not in it.
 		actor.position = Vector3(at.x, Layout.HOUSE_FLOOR if _indoors(at) else 0.0, at.y)
 	actor.visible = bool(person.get("alive", true)) and not state.village.get("militia", []).has(id)
@@ -783,20 +789,35 @@ func set_active(value: bool) -> void:
 
 
 func focus(id: String, player: Vector3) -> void:
-	if focused != id:
+	var entering := focused != id
+	if entering:
 		clear_focus()
 	focused = id
 	if actors.has(id):
 		var actor: Node3D = actors[id]
 		var direction := player - actor.global_position
 		_focus_yaw = atan2(-direction.x,-direction.z) if Vector2(direction.x,direction.z).length() > .1 else actor.rotation.y
-		actor.get_node("Figure").set_conversation_focus(true)
+		var figure := actor.get_node("Figure") as Person
+		var work_break := entering and id == "sextus" and figure.clip == "work" and Childhood.enabled(state) and actor.visible
+		figure.set_conversation_focus(true)
+		if work_break and Vector2(actor.position.x, actor.position.z).distance_to(Childhood.POINTS.smith) <= 1.8:
+			figure.play_motion18("NPC_ForgeRest")
+		if id == "aurelia":
+			var step := Childhood.current_step(state)
+			if step.get("id", "") == "healer_request" and step.get("npc", "") == id:
+				if entering:
+					figure.play_motion18("NPC_ListenConcern")
+			else:
+				figure.stop_motion18()
 	_update_nameplates()
 
 
 func clear_focus() -> void:
 	if actors.has(focused):
-		actors[focused].get_node("Figure").set_conversation_focus(false)
+		var figure := actors[focused].get_node("Figure") as Person
+		if focused in ["sextus", "aurelia"]:
+			figure.stop_motion18()
+		figure.set_conversation_focus(false)
 	focused = ""
 	_update_nameplates()
 

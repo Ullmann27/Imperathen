@@ -31,6 +31,11 @@ const I01Film = preload("res://scripts/story/i01_film.gd")
 const I03 = preload("res://scripts/story/i03_shortcut.gd")
 const I03Film = preload("res://scripts/story/i03_film.gd")
 const I04Film = preload("res://scripts/story/i04_film.gd")
+const MarcusModel := preload("res://scripts/visuals/marcus_model.gd")
+const MarcusArenaScene := preload("res://scripts/world/marcus_arena.gd")
+const AdultCast := preload("res://scripts/visuals/adult_cast.gd")
+const VillageLayout := preload("res://scripts/world/village/village_layout.gd")
+const CAST_NOTICE := "Die individuellen Erwachsenenmodelle für diesen Bereich sind noch in Arbeit."
 const SAVE_PATH = "user://imperathen_campaign.json"
 
 var model
@@ -43,6 +48,8 @@ var atlas_return := ""
 var valley
 var valley_demo := false
 var session_started := false
+var _partial_village := false
+var _prologue_preview := false
 var refresh_pending := true
 var refresh_elapsed := 0.0
 var autosave_elapsed := 0.0
@@ -79,6 +86,7 @@ var village_tab := "overview"
 var gear_shop := "market"
 var simulation_elapsed := 0.0
 var city_exploration
+var _marcus_arena: MarcusArenaScene
 var _world_workshop: Node3D
 var _workshop_paused_for_focus := false
 var _campaign_market_visit := false
@@ -87,6 +95,7 @@ var _film_committing := false
 ## A physical well action is transient. Only its completed presentation may
 ## submit the existing childhood command to the authoritative WorldModel.
 var _pending_well_action: Dictionary = {}
+var _jug_handoff_committing := ""
 var _well_committing := false
 
 
@@ -107,6 +116,8 @@ func _ready() -> void:
 	world.setup(model.data)
 	world.action_requested.connect(_on_world_action)
 	world.i01_props.jug_action_finished.connect(_on_jug_action_finished)
+	world.i01_props.transfer_contact.connect(_on_jug_contact.bind("father_morning"))
+	world.i03_props.transfer_contact.connect(_on_jug_contact.bind("i03_service_bring"))
 	model.combat_sight_check = world.combat_sight_clear
 	model.confirmed_combat_contact.connect(_on_confirmed_combat_contact)
 	model.npc_sight_check = world.npc_sight_clear
@@ -124,7 +135,7 @@ func _ready() -> void:
 	_setup_ambient()
 	# The title sequence is opaque; the village is not drawn underneath it.
 	world.hide()
-	if "--city-test" in OS.get_cmdline_user_args():
+	if "--city-test" in OS.get_cmdline_user_args() and CityExploration.has_admitted_public_cast():
 		screen = "menu"
 		_open_city_exploration()
 		return
@@ -139,7 +150,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_advance_live_dialogue()
 	_advance_mission_notice()
-	if screen in ["city_exploration", "world_workshop"]:
+	if screen in ["city_exploration", "world_workshop", "marcus_arena", "saved_life", "saved_chronicle"]:
 		return
 	if screen == "opening":
 		_opening_process(delta)
@@ -198,11 +209,15 @@ func _flush_simulation() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if screen == "city_exploration":
+	if screen in ["city_exploration", "marcus_arena"]:
 		return
 	if screen == "opening":
 		return
 	if event.is_action_pressed("ui_cancel"):
+		if screen in ["saved_life", "saved_chronicle", "cast_notice", "save_notice"]:
+			_on_go_back_requested()
+			get_viewport().set_input_as_handled()
+			return
 		if screen == "world_workshop":
 			_leave_world_workshop()
 			get_viewport().set_input_as_handled()
@@ -219,6 +234,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_go_back_requested() -> void:
+	if screen in ["cast_notice","save_notice","saved_life"]:
+		_show_menu()
+		return
+	if screen == "marcus_arena" and is_instance_valid(_marcus_arena):
+		_marcus_arena.set_paused(not _marcus_arena.paused)
+		return
 	# The window signal is the single Android Back entry point. Handling the
 	# preceding node notification too would process one request twice.
 	if screen == "city_exploration" and is_instance_valid(city_exploration):
@@ -239,6 +260,12 @@ func _on_go_back_requested() -> void:
 
 
 func _notification(what: int) -> void:
+	if screen == "marcus_arena" and is_instance_valid(_marcus_arena):
+		if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]:
+			_marcus_arena.set_paused(true)
+		elif what == NOTIFICATION_WM_CLOSE_REQUEST:
+			get_tree().quit()
+		return
 	if not _live_dialogue_screen.is_empty() and screen == _live_dialogue_screen:
 		if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]:
 			_live_dialogue_paused = true
@@ -337,7 +364,10 @@ func _show_menu() -> void:
 	frontier_npc = ""
 	world.clear_frontier_focus()
 	screen = "menu"
-	world.show()
+	ui.journal_from_save = false
+	_partial_village = false
+	session_started = false
+	world.visible = _village_cast_ready()
 	world.set_active(false)
 	world.set_mode("city")
 	world.set_menu_flight(not bool(ui.opening_preferences().get("reduce_motion", false)))
@@ -346,7 +376,127 @@ func _show_menu() -> void:
 	_log_menu_geometry.call_deferred()
 
 
+func _village_cast_ready() -> bool:
+	for resident: Dictionary in VillageLayout.RESIDENTS:
+		if int(resident.age) >= 18 and not AdultCast.complete(resident.id):
+			return false
+	for resident: Dictionary in VillageEconomy.PEOPLE:
+		if not AdultCast.complete(resident.id):
+			return false
+	return AdultCast.complete("decimus")
+
+
+func _show_cast_notice(message: String = CAST_NOTICE) -> void:
+	if not session_started:
+		screen = "cast_notice"
+		ui.show_dialog("Figuren in Arbeit", message, [{"label":"Zum Hauptmenü", "action":"cancel_new_game"}])
+	else:
+		ui.notify(message)
+
+
+func _start_cast_problem() -> String:
+	if ui.origin_id == "italia":
+		if not AdultCast.complete("julia") or not AdultCast.complete("silvanus"):
+			return "Für den ersten Familienmorgen fehlen Julias und Silvanus’ individuelle Figuren."
+	else:
+		# The regional player and companion currently resolve to the same
+		# legacy villager mesh. The Italian original belongs to another pair.
+		return "Für die begehbare Geschichte dieser Herkunft fehlen die individuellen Figuren des Spielerpaars."
+	return ""
+
+
+func _supported_village_chapter() -> bool:
+	if not Childhood.active(model.data) or model.data.origin_id != "italia" or model.data.player.age != 12:
+		return false
+	if model.data.encounter.active or model.data.village.raid.active or not model.data.story.choices.is_empty():
+		return false
+	var outfit := preload("res://scripts/visuals/youth_outfit.gd")
+	if not outfit.installed(outfit.for_state(model.data)) or not preload("res://scripts/visuals/marcus_model.gd").installed():
+		return false
+	var step := Childhood.current_step(model.data)
+	var target := str(step.get("npc", ""))
+	if target not in ["", "player", "marcus"] and not AdultCast.complete(target):
+		return false
+	var id := str(step.get("id",""))
+	var mission := str(step.get("mission", Childhood.SOURCE_MISSION_BY_STEP.get(id,"")))
+	match mission:
+		"I-01":
+			return AdultCast.complete("julia") and AdultCast.complete("silvanus")
+		"I-04":
+			# The delivered bundle can open the two-adult introduction. The
+			# independent work and later anvil conversation feature only Sextus.
+			if id in ["i04_stack_take","i04_stack_put","i04_topic","smith_trial"]:
+				return AdultCast.complete("sextus")
+			return AdultCast.complete("silvanus") and AdultCast.complete("sextus")
+		"I-05":
+			return AdultCast.complete("sextus") and id in ["forge_bellows","forge_anvil","forge_quench"]
+	return false
+
+
+func _available_speaker(actor_id: String) -> bool:
+	var figure = world.get_cinematic_figure(actor_id)
+	if not is_instance_valid(figure):
+		var actor = world.population.actors.get(actor_id)
+		figure = actor.get_node_or_null("Figure") if is_instance_valid(actor) and actor.visible else null
+	if not is_instance_valid(figure) or not is_instance_valid(figure.body) or not figure.body.is_visible_in_tree():
+		return false
+	if figure.age >= 18:
+		return AdultCast.complete(actor_id) and AdultCast.accepts(actor_id, figure.active_model_path)
+	return actor_id in ["player", "marcus"]
+
+
+func _hold_loaded_scene() -> void:
+	_release_opening()
+	_stop_opening_voice()
+	pending_opening = {}
+	session_started = false
+	_partial_village = false
+	_show_saved_life()
+
+
+func _show_saved_life() -> void:
+	# The loaded campaign stays authoritative. The detached campaign view has
+	# no world clock, NPC prompts or automatic position/checkpoint writes.
+	screen = "saved_life"
+	world.hide()
+	world.set_active(false)
+	var objective := str(model.get_frontier_objective().get("title", ""))
+	if Childhood.enabled(model.data):
+		var step := Childhood.current_step(model.data)
+		objective = str(step.get("objective", objective))
+	var message := "Alter: %d Jahre." % int(model.data.player.age)
+	if not objective.is_empty():
+		message += " Aktuelle Aufgabe: " + objective
+	message += "\nFür die begehbare Kampagnenwelt fehlen individuelle Figuren. Chronik und Weltatlas öffnen deinen gespeicherten Stand."
+	ui.show_dialog("Dein Spielstand", message, [
+		{"label":"Chronik lesen", "action":"saved_chronicle"},
+		{"label":"Weltatlas öffnen", "action":"atlas"},
+		{"label":"Zum Hauptmenü", "action":"cancel_new_game"}])
+
+
+func _open_saved_chronicle() -> void:
+	screen = "saved_chronicle"
+	ui.journal_from_save = true
+	ui.update_state(_ui_state())
+	ui._show_journal(false, "chronicle")
+
+
+func _preview_historical_prologue() -> void:
+	if screen != "menu" or session_started:
+		return
+	_prologue_preview = true
+	var sequence: Dictionary = OpeningStory.historical_prologue().duplicate(true)
+	sequence["objective_title"] = "Ende des Prologs"
+	sequence["objective_text"] = "Aquileia, 58 v. Chr."
+	sequence["handoff_label"] = "Zurück zum Hauptmenü"
+	_begin_opening(sequence)
+
+
 func _request_new_game() -> void:
+	var problem := _start_cast_problem()
+	if not problem.is_empty():
+		_show_cast_notice(problem)
+		return
 	if FileAccess.file_exists(SAVE_PATH) or FileAccess.file_exists(SAVE_PATH + ".bak"):
 		screen = "dialog"
 		world.set_active(false)
@@ -359,6 +509,10 @@ func _request_new_game() -> void:
 
 
 func _start_new_game() -> void:
+	var problem := _start_cast_problem()
+	if not problem.is_empty():
+		_show_cast_notice(problem)
+		return
 	_release_opening()
 	pending_opening = {}
 	# The player-facing entry is the only regular start: no own money (Game
@@ -367,6 +521,8 @@ func _start_new_game() -> void:
 	simulation_elapsed = 0.0
 	last_story_id = ""
 	world.setup(model.data)
+	world.show()
+	_partial_village = not _village_cast_ready()
 	session_started = true
 	autosave_elapsed = 0.0
 	mode = "person"
@@ -380,11 +536,22 @@ func _start_new_game() -> void:
 
 
 func _continue_game() -> void:
+	if screen != "menu":
+		return
+	session_started = false
 	simulation_elapsed = 0.0
 	var result: Dictionary = model.load_game(SAVE_PATH)
 	if not result.get("ok", false):
-		ui.notify(str(result.get("message", "Der Spielstand konnte nicht geladen werden.")))
+		screen = "save_notice"
+		ui.show_dialog("Spielstand konnte nicht geladen werden", str(result.get("message", "")), [{"label":"Zum Hauptmenü","action":"cancel_new_game"}])
 		return
+	_partial_village = not _village_cast_ready()
+	if _partial_village and not _supported_village_chapter():
+		_partial_village = false
+		refresh_pending = false
+		_show_saved_life()
+		return
+	world.show()
 	world.setup(model.data)
 	pending_opening = {}
 	session_started = true
@@ -396,6 +563,9 @@ func _continue_game() -> void:
 
 
 func _resume() -> void:
+	if _partial_village and not _supported_village_chapter():
+		_hold_loaded_scene()
+		return
 	if not _live_dialogue_screen.is_empty() or not _mission_notice_text.is_empty():
 		_stop_opening_voice()
 	if screen == "opening":
@@ -479,6 +649,12 @@ func _set_mode(next_mode: String) -> void:
 
 
 func _on_ui_action(action: String, payload: Dictionary) -> void:
+	if screen == "saved_life" and action not in ["saved_chronicle", "atlas", "cancel_new_game"]:
+		return
+	if screen == "saved_chronicle":
+		if action == "resume":
+			_show_saved_life()
+		return
 	if screen == "opening" and action != "quality_changed":
 		return
 	match action:
@@ -521,10 +697,15 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 			if screen == "village_panel":
 				world.select_route(str(payload.get("id","mission")))
 				_resume()
+		"saved_chronicle":
+			if screen == "saved_life":
+				_open_saved_chronicle()
 		"atlas": _open_atlas(false)
+		"marcus_arena": _open_marcus_arena()
 		"valley_demo": _open_valley(true)
 		"valley": _open_valley(false)
 		"intro_finished": _show_menu()
+		"preview_prologue": _preview_historical_prologue()
 		"new_game": _request_new_game()
 		"confirm_new_game": _start_new_game()
 		"cancel_new_game": _show_menu()
@@ -636,6 +817,14 @@ func _on_world_action(action: String, payload: Dictionary) -> void:
 
 
 func _command(command: String, payload: Dictionary) -> Dictionary:
+	if _partial_village:
+		var npc := str(payload.get("npc_id", ""))
+		var action := str(payload.get("action_id", ""))
+		if action.begins_with("i01_contact_"):
+			npc = action.trim_prefix("i01_contact_")
+		if not npc.is_empty() and not _available_speaker(npc):
+			ui.notify(CAST_NOTICE)
+			return {"ok":false, "message":CAST_NOTICE}
 	var chapter_choice := screen == "frontier_dialog" and command == "frontier_choice"
 	var political_choice := screen == "village_dialog" and village_npc == "decimus" and command in ["politics_help", "politics_audience"]
 	var party_choice := screen in ["party_wheel","party_folio","village_dialog","dialog"] and (command == "choose_adult_path" or TravelParty.COMMAND_FIELDS.has(command) or Allegiance.COMMAND_FIELDS.has(command))
@@ -672,6 +861,24 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 		world.i01_props.begin_jug_action("i01_well")
 		_refresh()
 		return {"ok":true,"pending":true,"message":"Du schöpfst Wasser. Der Krug ist noch leer."}
+	if command == "village_childhood_action" and payload.size() == 1 and payload.get("action_id") in ["father_morning", "i03_service_bring"] and _jug_handoff_committing != payload.action_id:
+		var father: bool = payload.action_id == "father_morning"
+		var reason := "Die Übergabe ist noch nicht an der Reihe."
+		if father and previous_childhood_step.get("id") == "father_morning":
+			for choice: Dictionary in Childhood.view(model.data).actions:
+				if choice.payload.get("action_id") == "father_morning":
+					reason = str(choice.reason)
+					break
+		elif not father:
+			reason = Childhood.i03_reason(model.data, "i03_service_bring")
+		if not reason.is_empty():
+			return {"ok": false, "message": reason}
+		if screen in ["village_dialog", "village_panel"]:
+			_resume()
+		var props: Node3D = world.i01_props if father else world.i03_props
+		if screen != "playing" or not props.begin_handoff():
+			return {"ok": false, "message": "Die Übergabe ist gerade nicht möglich."}
+		return {"ok": true, "pending": true, "message": "Du reichst deinem Vater den Krug." if father else "Du reichst Cassia den Krug."}
 	var result: Dictionary = model.execute(command, payload, command_id)
 	if result.get("ok",false) and command == "village_childhood_action" and not _well_committing and is_instance_valid(world.i01_props):
 		world.i01_props.begin_jug_action(str(payload.get("action_id","")))
@@ -693,6 +900,12 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 				save_feedback = "Der Ladeschein konnte nicht gespeichert werden. Getreide und Denare bleiben am Ausgangsort."
 			ui.notify(save_feedback)
 			return {"ok": false, "message": save_feedback}
+	if _partial_village and result.get("ok",false) and not _supported_village_chapter():
+		if persisted:
+			_hold_loaded_scene()
+		else:
+			_pause()
+		return result
 	# The return with water starts the next film; do not make the boy repeat
 	# breakfast as a second interaction after his actual pouring action.
 	if result.get("ok",false) and persisted and screen == "playing" and command == "village_childhood_action" and str(payload.get("action_id","")) == "i01_pour":
@@ -719,6 +932,14 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 		elif persisted and screen == "playing":
 			_play_mission_notice(str(result.get("message","")),previous_childhood_step,following)
 	return result
+
+
+func _on_jug_contact(world_id: String, action: String) -> void:
+	if screen != "playing" or world_id != str(model.data.get("world_id", "")) or not _jug_handoff_committing.is_empty():
+		return
+	_jug_handoff_committing = action
+	_command("village_childhood_action", {"action_id": action})
+	_jug_handoff_committing = ""
 
 
 func _on_jug_action_finished(action: String, completed: bool) -> void:
@@ -848,6 +1069,9 @@ func _show_village_panel(tab := "overview") -> void:
 func _show_village_npc(npc_id: String) -> void:
 	if screen != "playing" or not VillageLife.has_npc(model.data,npc_id):
 		return
+	if _partial_village and not _available_speaker(npc_id):
+		_show_cast_notice()
+		return
 	model.set_player_position(world.get_player_position())
 	model.capture_npc_observations()
 	var at: Vector2 = VillageLife.actor_position(model.data, npc_id)
@@ -880,7 +1104,7 @@ func _village_command(command: String, args: Dictionary) -> void:
 		return
 	var previous_screen := screen
 	var result := _command(command, args)
-	if screen == "opening" or screen == "paused":
+	if screen in ["opening", "paused", "saved_life"]:
 		return
 	if previous_screen == "village_panel":
 		var state := _ui_state()
@@ -961,6 +1185,9 @@ func _dialog_with_behavior(original: Dictionary, npc_id: String) -> Dictionary:
 
 func _show_frontier(npc_id: String) -> void:
 	if screen != "playing":
+		return
+	if _partial_village and not _available_speaker(npc_id):
+		_show_cast_notice()
 		return
 	var dialog: Dictionary = {} if Childhood.enabled(model.data) else model.get_frontier_dialog(npc_id)
 	if dialog.is_empty():
@@ -1102,6 +1329,12 @@ func _show_companion() -> void:
 
 
 func _begin_opening(sequence: Dictionary, start_index: int = 0) -> void:
+	if _partial_village:
+		for beat: Dictionary in sequence.get("beats", []):
+			var id := str(beat.get("actor_id", ""))
+			if id not in ["", "chronik", "player", "marcus"] and not _available_speaker(id):
+				_hold_loaded_scene()
+				return
 	_release_opening()
 	if sequence.get("beats", []).is_empty():
 		screen = "playing"
@@ -1182,7 +1415,7 @@ func _opening_present() -> void:
 	_update_opening_voice(beat)
 	opening_director.mission_actor_id = str(cut.actor_id)
 	opening_director.focus_key = str(beat.get("anchor", ""))
-	opening_director.begin_beat(_film_line_actor(beat))
+	opening_director.begin_beat(_film_line_actor(beat), str(beat.get("id", "")))
 	opening_director.play(str(cut.shot_id), maxf(0.1, maxf(float(beat.duration), opening_voice_duration) * float(cut.span)), bool(ui.opening_preferences().reduce_motion), 0.0)
 	# One clock drives subtitle timing and camera travel. Reading mode can hold
 	# the finished composition without skipping a sentence or simulating time.
@@ -1614,7 +1847,7 @@ func _opening_reading_changed(value: bool) -> void:
 
 
 func _write_opening_checkpoint(completed: bool) -> void:
-	if opening_sequence.is_empty() or model == null:
+	if _prologue_preview or opening_sequence.is_empty() or model == null:
 		return
 	var result := OpeningCheckpoint.write(str(model.data.world_id), str(opening_sequence.id), opening_index, completed)
 	opening_checkpoint_failed = result != OK
@@ -1651,6 +1884,10 @@ func _restore_opening() -> bool:
 
 func _opening_finish() -> void:
 	if screen != "opening":
+		return
+	if _prologue_preview:
+		_prologue_preview = false
+		_show_menu()
 		return
 	var chain_to := str(opening_sequence.get("chain_to", ""))
 	var finished_id := str(opening_sequence.get("id", ""))
@@ -1781,7 +2018,41 @@ func _find_start_button(node: Node) -> Button:
 	return null
 
 
+func _open_marcus_arena() -> void:
+	if screen != "menu" or is_instance_valid(_marcus_arena):
+		return
+	if not MarcusModel.installed():
+		ui.notify("Marcus’ Originalmodell ist in dieser Installation nicht vollständig.")
+		return
+	_marcus_arena = MarcusArenaScene.new()
+	_marcus_arena.profile = ui.get_quality()
+	_marcus_arena.leave_requested.connect(_leave_marcus_arena)
+	world.set_active(false)
+	world.hide()
+	remove_child(world)
+	ui.hide()
+	ui.process_mode = Node.PROCESS_MODE_DISABLED
+	screen = "marcus_arena"
+	add_child(_marcus_arena)
+
+
+func _leave_marcus_arena() -> void:
+	if not is_instance_valid(_marcus_arena):
+		return
+	remove_child(_marcus_arena)
+	_marcus_arena.queue_free()
+	_marcus_arena = null
+	add_child(world)
+	world.get_node("WorldCamera").current = true
+	ui.process_mode = Node.PROCESS_MODE_INHERIT
+	ui.show()
+	_show_menu()
+
+
 func _open_valley(demo: bool) -> void:
+	if not demo and not ValleyScene.has_admitted_formation_cast():
+		_show_cast_notice()
+		return
 	if valley != null:
 		return
 	if demo:
@@ -1792,8 +2063,8 @@ func _open_valley(demo: bool) -> void:
 		return
 	valley = ValleyScene.new()
 	if demo:
-		valley.model = valley.Rules.new(valley.Rules.DEFAULT_SEED, valley.Rules.Muster.scenario(valley.Rules.VALLEY_SCENARIO, []))
-		valley.message = "Erwachsenenprüfung · Vor Übungsbeginn kannst du im Aufgebot weitere Freiwillige ausrüsten."
+		valley.set_tactical_overview(true)
+		valley.message = "Formationsübersicht · Die Marken zeigen Position und Blickrichtung."
 	valley.hud.requested.connect(func(action: String, arg: String):
 		if action == "quality":
 			ui.set_quality(arg)
@@ -1849,7 +2120,7 @@ func _leave_valley() -> void:
 
 
 func _open_atlas(demo: bool) -> void:
-	if atlas or (screen != "menu" if demo else screen not in ["paused","playing"]):
+	if atlas or (screen != "menu" if demo else screen not in ["paused","playing","saved_life"]):
 		return
 	atlas_return = screen
 	atlas = AtlasScreen.new()
@@ -1864,7 +2135,8 @@ func _open_atlas(demo: bool) -> void:
 		# while the atlas pauses the walkable world.
 		atlas.time = model.world_time()
 		atlas.tribes = model.data.tribes
-		atlas.tribes_pump = model.pump_tribes
+		if atlas_return != "saved_life":
+			atlas.tribes_pump = model.pump_tribes
 	atlas.can_act = demo or (model.data.progress.skirmish_won and model.data.story.choices.is_empty() and not model.data.progress.career_terminal)
 	world.hide()
 	world.set_active(false)
@@ -1884,20 +2156,30 @@ func _act_atlas(command: String,target: String) -> void:
 	if atlas.demo:
 		result = Seasons.act(atlas.data,command,target)
 	else:
+		var previous: Dictionary = model.data.duplicate(true) if atlas_return == "saved_life" else {}
 		result = model.act_region(command,target)
 		atlas.data = model.data.strategy
 		atlas.time = model.world_time()
 		if result.ok:
-			var saved := _save(false)
+			# The detached atlas has no loaded village body whose position
+			# could be saved. Persist only the actual authoritative state.
+			var saved: Dictionary = model.save_game(SAVE_PATH) if atlas_return == "saved_life" else _save(false)
 			if not saved.ok:
-				result.message += " " + saved.message
+				if not previous.is_empty():
+					model.data = previous
+					atlas.data = model.data.strategy
+					atlas.time = model.world_time()
+					atlas.tribes = model.data.tribes
+					result.message = str(saved.message)
+				else:
+					result.message += " " + saved.message
 	atlas.refresh(result.message)
 
 
 func _leave_atlas() -> void:
 	if not atlas:
 		return
-	if not atlas.demo and not _save(false).ok:
+	if not atlas.demo and atlas_return != "saved_life" and not _save(false).ok:
 		atlas.refresh("Der Spielstand konnte nicht geschrieben werden.")
 		return
 	remove_child(atlas)
@@ -1907,7 +2189,9 @@ func _leave_atlas() -> void:
 	world.process_mode = Node.PROCESS_MODE_INHERIT
 	ui.process_mode = Node.PROCESS_MODE_INHERIT
 	ui.show()
-	if atlas_return == "menu":
+	if atlas_return == "saved_life":
+		_show_saved_life()
+	elif atlas_return == "menu":
 		_show_menu()
 	elif atlas_return == "paused":
 		_pause()
@@ -1978,6 +2262,12 @@ func _leave_world_workshop() -> void:
 
 
 func _open_city_exploration(campaign_visit := false, from_road := false, imperial_visit := false, monument_entry := false) -> void:
+	if campaign_visit and not CityExploration.has_admitted_public_cast():
+		_show_cast_notice("Für den Kampagnenmarkt fehlen die individuellen Händler und Stadtbewohner.")
+		return
+	if not campaign_visit and not CityExploration.can_tour_architecture():
+		_show_cast_notice("Für den Stadtrundgang fehlen die Stadtgeometrie oder das Originalmodell des Jungen.")
+		return
 	var passengers: Array[CharacterBody3D] = []
 	if is_instance_valid(city_exploration):
 		return
@@ -1998,6 +2288,7 @@ func _open_city_exploration(campaign_visit := false, from_road := false, imperia
 	ui.hide()
 	ui.process_mode = Node.PROCESS_MODE_DISABLED
 	city_exploration = CityExploration.new()
+	city_exploration.architecture_only = not campaign_visit and not CityExploration.has_admitted_public_cast()
 	city_exploration.profile = ui.get_quality()
 	if campaign_visit:
 		city_exploration.campaign = model

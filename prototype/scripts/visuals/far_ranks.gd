@@ -188,6 +188,8 @@ func set_step_fraction(fraction: float) -> void:
 
 
 func sync(by_role: Dictionary, gait_by_role: Dictionary = {}, starts_by_role: Dictionary = {}) -> void:
+	if not SoldierVisual.has_admitted_formation_cast():
+		return
 	for role: String in SoldierVisual.ROLES + TribalFigure.FAMILIES.values():
 		var transforms: Array = by_role.get(role,[])
 		var batch: MultiMeshInstance3D = _batches.get(role)

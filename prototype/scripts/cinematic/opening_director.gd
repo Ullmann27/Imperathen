@@ -34,12 +34,8 @@ const DEFAULT_ANCHORS := {
 	"training": Vector3(0, 0, -7),
 }
 
-## Title-to-I-00 bridge (Regie A, 01.12.2026). The halted 2D legion of the
-## title sequence is held, then dissolves (reduced motion: one hard cut) into
-## the standing 3D formation, seen frontally like the title frieze. Static
-## camera, no third sequence: the halt frame is ImperialIntro itself and the
-## formation is the existing I-00 stage. Afterwards the I-00 film clock runs.
-## Band 1 I-00 SHOT 01: spatial entry, 4-7 s, no dialogue (3D part = 4.0 s).
+## The historical entry keeps its original silent timing, now on the real
+## camp and centre standard. It no longer replays a generic title formation.
 const INTRO_BRIDGE_SHOT := "legions_halt"
 const INTRO_BRIDGE_HOLD := 0.6
 const INTRO_BRIDGE_DISSOLVE := 0.8
@@ -63,6 +59,8 @@ var _speaker: Node3D
 var mission_actor_id := ""
 var _speaker_actor := ""
 var _mission_rotations: Array[Dictionary] = []
+var _family_rotations: Dictionary = {}
+var _breakfast_table_yaw := INF
 var _cinematic_cast: Array[Node3D] = []
 var _sun: DirectionalLight3D
 var _environment: Environment
@@ -74,9 +72,7 @@ var _vegetation_was_visible := true
 var _lighting: Dictionary = {}
 var _i00_stage: Node3D
 var _intro_bridge: CanvasLayer
-## True when the running bridge opened on the title's halt frame.
 var intro_bridge_from_title := false
-var _intro_frame: Control
 var _i00_beat_origin := 0.0
 var _rig: Node3D
 var _forge_glow: OmniLight3D
@@ -89,6 +85,7 @@ var _speaker_posed := false
 # Standalone playback/review retains its original shot-clock contract.
 var _beat_owned := false
 var _line_actor_id := ""
+var _line_beat_id := ""
 var _acting_seconds := 0.0
 var _interior_film := false
 
@@ -137,39 +134,26 @@ func play(next_shot: String, seconds: float, reduce_motion := false, beat_second
 
 ## Establish the line identity separately from the actor framed by the camera.
 ## The following cuts can change framing without resetting the same speaker.
-func begin_beat(actor_id: String) -> void:
+func begin_beat(actor_id: String, beat_id := "") -> void:
 	_i00_beat_origin = float(_i00_stage.get("_legion_clock")) if active and is_instance_valid(_i00_stage) else 0.0
 	_beat_owned = true
 	_line_actor_id = actor_id
+	_line_beat_id = beat_id
 	speaking = not actor_id.is_empty()
 
 
-## Opens the bridge on the film owner's clock (main drives sample_intro_bridge).
-## Decides its form from the session state of the title (ImperialIntro.halt_seen,
-## consumed here): seen to the halt = 2D halt frame, then dissolve (reduced
-## motion: hard cut); not seen (skipped, menu, savegame) = hard cut straight
-## onto the standing formation. Both hold legions_halt for the same 4.6 s
-## without dialogue before beat 0.
-func begin_intro_bridge(reduce_motion: bool, quality := "balanced") -> bool:
+## Keep the silent camera beat and its timing, not the rejected title cast.
+func begin_intro_bridge(reduce_motion: bool, _quality := "balanced") -> bool:
 	end_intro_bridge()
-	var title_seen := ImperialIntro.consume_halt_seen()
+	ImperialIntro.consume_halt_seen()
 	begin_beat("")
 	if not play(INTRO_BRIDGE_SHOT, INTRO_BRIDGE_SECONDS, reduce_motion, 0.0):
 		_beat_owned = false
 		return false
-	intro_bridge_from_title = title_seen
 	_intro_bridge = CanvasLayer.new()
 	_intro_bridge.name = "IntroBridge"
 	_intro_bridge.layer = INTRO_BRIDGE_LAYER
 	add_child(_intro_bridge)
-	if title_seen:
-		_intro_frame = ImperialIntro.new()
-		_intro_frame.name = "TitleHaltFrame"
-		_intro_frame.set_quality(quality)
-		_intro_bridge.add_child(_intro_frame)
-		_intro_frame.call("show_halt_frame", reduce_motion)
-		# The frame itself marks the halt as shown; this bridge used it up.
-		ImperialIntro.consume_halt_seen()
 	sample_intro_bridge(0.0)
 	return true
 
@@ -185,11 +169,8 @@ static func intro_bridge_mix(seconds: float, reduce_motion: bool) -> float:
 
 
 func sample_intro_bridge(seconds: float) -> float:
-	var mix := intro_bridge_mix(seconds, reduced_motion) if is_instance_valid(_intro_frame) else 0.0
-	if is_instance_valid(_intro_frame):
-		_intro_frame.call("set_bridge_mix", mix)
 	sample(INTRO_BRIDGE_SHOT, clampf(seconds / INTRO_BRIDGE_SECONDS, 0.0, 1.0), maxf(0.0, seconds))
-	return mix
+	return 0.0
 
 
 func intro_bridge_active() -> bool:
@@ -201,7 +182,6 @@ func end_intro_bridge() -> void:
 		_intro_bridge.queue_free()
 		remove_child(_intro_bridge)
 	_intro_bridge = null
-	_intro_frame = null
 	intro_bridge_from_title = false
 
 
@@ -240,8 +220,10 @@ func finish() -> void:
 		return
 	active = false
 	_release_speaker()
+	_release_family()
 	_beat_owned = false
 	_line_actor_id = ""
+	_line_beat_id = ""
 	_acting_seconds = 0.0
 	_release_cinematic_cast()
 	_interior_film = false
@@ -342,6 +324,8 @@ func _anchor(key: String) -> Vector3:
 
 
 func _apply_sample(normalized_time: float) -> void:
+	if is_finite(_breakfast_table_yaw) and _line_beat_id in ["i01_a_room", "i01_a_table"]:
+		_turn_to_son_before_breakfast()
 	var t := clampf(normalized_time, 0.0, 1.0)
 	# A calm, fixed composition replaces all camera travel in reduced-motion mode.
 	if reduced_motion:
@@ -359,20 +343,18 @@ func _apply_sample(normalized_time: float) -> void:
 	var fov_end := 46.0
 	match shot_id:
 		"legions_halt":
-			# Frontal on the standing formation (rotation PI: the ranks face this
-			# lens), just in front of the commanders, at eye height, like the
-			# title frieze: ranks low in frame, sky above, centre standard in
-			# the middle. Start == end: no camera travel in either mode.
-			var anchor := _anchor("i00_legions")
-			start = anchor + Vector3(0.0, 1.75, 12.4)
+			# A fixed tableau of the real centre field sign and camp. The
+			# bridge never substitutes a procedural or generic adult rank.
+			var anchor := _anchor("i00_centre_standard")
+			start = anchor + Vector3(1.0, 2.45, 10.1)
 			end = start
-			target_start = anchor + Vector3(0.0, 2.1, 0.0)
+			target_start = anchor + Vector3(0.0, 2.12, -0.5)
 			target_end = target_start
 			fov_start = 56.0
 			fov_end = 56.0
 		"aquileia_detail":
 			var anchor := _anchor("i00_standard")
-			# Compose around the real fabric, then pull back to reveal the ranks.
+			# Compose around the real fabric, then reveal the camp.
 			start = anchor+Vector3(.32,2.53,1.50)
 			end = anchor+Vector3(1.25,2.26,3.60)
 			target_start = anchor+Vector3(0,2.48,.13)
@@ -381,8 +363,7 @@ func _apply_sample(normalized_time: float) -> void:
 			fov_end = 49.0
 		"legions_rain":
 			var anchor := _anchor("i00_legions")
-			# Retain all three actual rank blocks throughout the wide shot,
-			# including the narrower 1180x1312 Fold-style viewport.
+			# Reveal the actual campsite and its standards in the storm.
 			start = anchor+Vector3(10.0,7.8,29.0)
 			end = anchor+Vector3(4.0,5.7,25.0)
 			target_start = anchor+Vector3(0,1.3,-.25)
@@ -390,24 +371,26 @@ func _apply_sample(normalized_time: float) -> void:
 			fov_start = 57.0
 			fov_end = 55.0
 		"caesar_orders":
-			var anchor := _anchor("i00_caesar")
-			start = anchor + Vector3(3.2, 1.95, 3.1)
-			end = anchor + Vector3(2.45, 1.72, 2.55)
-			target_start = anchor + Vector3(0.0, 1.35, 0.0)
-			target_end = anchor + Vector3(0.0, 1.42, 0.0)
-			fov_start = 48.0
-			fov_end = 43.0
+			# The legacy shot ID still resolves when loading an old checkpoint.
+			# Hold the central field sign and tent line, not an actor mark.
+			var anchor := _anchor("i00_centre_standard")
+			start = anchor + Vector3(3.9, 2.85, 8.1)
+			end = anchor + Vector3(3.1, 2.48, 6.7)
+			target_start = anchor + Vector3(-0.15, 1.82, -0.75)
+			target_end = anchor + Vector3(-0.3, 1.78, -0.55)
+			fov_start = 50.0
+			fov_end = 47.0
 		"labienus_orders":
-			var anchor := _anchor("i00_labienus")
-			start = anchor + Vector3(-3.0, 1.9, 3.0)
-			end = anchor + Vector3(-2.35, 1.68, 2.45)
-			target_start = anchor + Vector3(0.0, 1.35, 0.0)
-			target_end = anchor + Vector3(0.0, 1.40, 0.0)
-			fov_start = 48.0
-			fov_end = 44.0
+			# A separate look from the left over the actual outer field sign.
+			var anchor := _anchor("i00_standard")
+			start = anchor + Vector3(-3.3, 2.43, 7.5)
+			end = anchor + Vector3(-2.2, 2.10, 6.3)
+			target_start = anchor + Vector3(0.1, 1.85, -0.68)
+			target_end = anchor + Vector3(0.05, 1.77, -0.48)
+			fov_start = 46.0
+			fov_end = 43.0
 		"legions_depart":
-			# The old road anchor let the lens travel beyond the formation
-			# and finish on an empty field. Keep the route behind the ranks.
+			# Retain the camp in the foreground and look along the road.
 			var anchor := _anchor("i00_legions")
 			start = anchor + Vector3(-10.0, 9.0, 29.0)
 			end = anchor + Vector3(-4.0, 7.0, 26.0)
@@ -623,7 +606,8 @@ func _apply_sample(normalized_time: float) -> void:
 
 
 func _sample_speaker_pose() -> void:
-	if shot_id in I00_SHOTS and (paused or not is_visible_in_tree()):
+	var historical := shot_id in I00_SHOTS
+	if historical and (paused or not is_visible_in_tree()):
 		return
 	if is_instance_valid(_speaker):
 		if speaking:
@@ -649,6 +633,12 @@ func _i01_framing(id: String) -> Array:
 			return [shelf + Vector3(1.45, 0.25, -0.55), shelf + Vector3(1.0, 0.12, -0.30),
 				shelf + Vector3(0.0, 0.05, 0.0), shelf + Vector3(0.0, 0.02, 0.02), 44.0, 36.0]
 		"i01_table_wide":
+			if _line_beat_id == "i01_a_room":
+				# From the bedside the father's silhouette hides Julia behind the table.
+				# See the family across the table while she turns away from the cups.
+				var family := table + Vector3(0.55, 0.18, -0.12)
+				return [table + Vector3(3.30, 0.98, -0.50), table + Vector3(3.05, 0.90, -0.42),
+					family, family, 60.0, 57.0]
 			return [table + Vector3(2.85, 1.10, 2.55), table + Vector3(2.55, 0.95, 2.30),
 				table + Vector3(0.0, -0.10, 0.0), table + Vector3(-0.15, -0.05, 0.0), 58.0, 54.0]
 		"i01_cups_insert":
@@ -846,6 +836,66 @@ func _face_mission_pair(actor_id: String) -> void:
 		figure.global_rotation=angle
 
 
+## Stage the three people for the whole breakfast. A camera cut or answer
+## prompt may change who listens without resetting anyone to their spawn yaw.
+func _face_family(adult_id: String) -> void:
+	var boy := _mission_figure("player")
+	var mother := _mission_figure("julia")
+	var father := _mission_figure("silvanus")
+	var adult := father if adult_id == "silvanus" else mother
+	for figure: Node3D in [boy, mother, father]:
+		if not is_instance_valid(figure) or not figure.has_method("set_gaze_target"):
+			continue
+		var partner := adult if figure != adult else boy
+		if not is_instance_valid(partner) or partner == figure:
+			continue
+		if not _family_rotations.has(figure):
+			var heading := Vector3.ZERO
+			for other: Node3D in [boy, mother, father]:
+				if other == figure or not is_instance_valid(other):
+					continue
+				var offset := other.global_position - figure.global_position
+				offset.y = 0.0
+				if offset.length() >= 0.25 and offset.length() <= 5.5:
+					heading += offset.normalized()
+			if heading.length_squared() < 0.01:
+				continue
+			_family_rotations[figure] = figure.rotation
+			var angle := figure.global_rotation
+			angle.y = atan2(-heading.x, -heading.z)
+			if figure == mother and _line_beat_id == "i01_a_room":
+				var table := _anchor("i01_table") - mother.global_position
+				_breakfast_table_yaw = atan2(-table.x, -table.z)
+				angle.y = _breakfast_table_yaw
+			figure.global_rotation = angle
+		figure.set_gaze_target(partner)
+
+
+## The opening room beat is silent. Julia turns from the cups to the live
+## boy on that clock. Skipping the establishing shot lands on its settled pose.
+func _turn_to_son_before_breakfast() -> void:
+	var mother := _mission_figure("julia")
+	var boy := _mission_figure("player")
+	if not is_instance_valid(mother) or not is_instance_valid(boy):
+		return
+	var to_boy := (boy.global_position - mother.global_position).slide(Vector3.UP)
+	if to_boy.length() < 0.25 or to_boy.length() > 5.5:
+		return
+	var progress := smoothstep(0.0, 0.9, _acting_seconds) if _line_beat_id == "i01_a_room" else 1.0
+	var angle := mother.global_rotation
+	angle.y = lerp_angle(_breakfast_table_yaw, atan2(-to_boy.x, -to_boy.z), progress)
+	mother.global_rotation = angle
+
+
+func _release_family() -> void:
+	_breakfast_table_yaw = INF
+	for figure: Variant in _family_rotations:
+		if is_instance_valid(figure):
+			figure.clear_gaze_target()
+			figure.rotation = _family_rotations[figure]
+	_family_rotations.clear()
+
+
 ## Keep the actual live rig stable throughout the film, including reaction
 ## cuts. Replacing a LOD after FaceDriver.bind() invalidates its mesh targets.
 func prepare_cinematic_cast(next_shot: String, actor_id: String) -> void:
@@ -877,6 +927,9 @@ func _change_speaker(next_shot: String) -> void:
 		# with a cut to Marcus). Keep the line actor's real rig and gaze.
 		var pair_actor := _line_actor_id if not _line_actor_id.is_empty() else mission_actor_id
 		prepare_cinematic_cast(next_shot, pair_actor)
+		var family_scene := next_shot in I01_SHOTS or (_interior_film and next_shot in ["mission_dialogue", "mission_reaction"])
+		if family_scene and pair_actor not in ["julia", "silvanus"]:
+			pair_actor = "silvanus" if next_shot == "i01_topic_choice" else "julia"
 		var line_figure := _mission_figure(_line_actor_id)
 		if is_instance_valid(line_figure) and (not line_figure.has_method("sample_pose") or not line_figure.has_method("reset_motion")):
 			line_figure = null
@@ -884,22 +937,24 @@ func _change_speaker(next_shot: String) -> void:
 			return
 		_release_speaker()
 		_speaker_actor = pair_actor
-		_face_mission_pair(pair_actor)
+		if family_scene:
+			_face_family(pair_actor)
+		else:
+			_release_family()
+			_face_mission_pair(pair_actor)
 		_speaker = line_figure
+		return
+	_release_family()
+	if next_shot in I00_SHOTS:
+		# Both historical lines play offscreen. A prior cut's actor, if
+		# any, may not survive this boundary as an apparent speaker.
+		_release_speaker()
 		return
 	if next_shot == shot_id and _speaker_actor == mission_actor_id and (is_instance_valid(_speaker) or next_shot in ["mission_dialogue","mission_reaction"]) and (next_shot != "well" or _speaker == _well_figure()):
 		return
 	_release_speaker()
 	_speaker_actor = mission_actor_id
-	if next_shot in ["caesar_orders", "labienus_orders"]:
-		var historical_id := "caesar" if next_shot == "caesar_orders" else "labienus"
-		# A reaction cut frames the listener; the line actor keeps speaking.
-		if _beat_owned and _line_actor_id in ["caesar", "labienus"]:
-			historical_id = _line_actor_id
-		var figure := _ensure_i00_stage().call("speaker", historical_id) as Node3D
-		if figure and figure.has_method("sample_pose") and figure.has_method("reset_motion"):
-			_speaker = figure
-	elif next_shot in I01_SHOTS or next_shot in DUO_SHOTS:
+	if next_shot in I01_SHOTS or next_shot in DUO_SHOTS:
 		# The named speaker of an I-01 shot uses the existing talk pose and
 		# turns toward the boy (restored when the film releases the figures).
 		_face_mission_pair(mission_actor_id)

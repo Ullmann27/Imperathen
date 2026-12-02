@@ -5,6 +5,7 @@ extends RefCounted
 ## Never grants goods, water, money, quest progress or relationships; the
 ## domain (NpcBehavior / VillageEconomy / I-01 water booking) stays authoritative.
 
+const Workplaces := preload("res://scripts/world/village/authored_workplace_catalog.gd")
 const WELL := Vector2(-7.0, 6.0)
 ## Ring radius .49 m (village_well.glb at FOOTPRINT .53) plus a .29 m citizen
 ## capsule and clearance. The player's operator stations lie on the east side
@@ -28,12 +29,25 @@ const APPROACH_LEG := 4.5
 const WORKBENCHES := {
 	"gaius":{"object":"pottery", "face":Vector2(-14.0, -24.0), "range":1.6},
 	"cassian":{"object":"scribe_desk", "face":Vector2(15.7, -23.3), "range":2.2},
+	# Original GLB anchors fabrica01_anvil_Interaction_Target / TAB_Counter_top.
+	"nerva":{"object":"anvil", "face":Vector2(Workplaces.FABRICA_ORIGIN.x - 1.95, Workplaces.FABRICA_ORIGIN.z + 0.30), "range":0.26},
+	"octavia":{"object":"taberna_counter", "face":Vector2(Workplaces.TABERNA_ORIGIN.x - 4.05, Workplaces.TABERNA_ORIGIN.z + 0.31), "range":0.26},
+	"terentia":{"object":"pottery", "face":Vector2(-13.45, -24.0), "range":1.0},
+	"licinia":{"object":"weaving_household", "face":Vector2(-5.0, 24.0), "range":1.0},
 }
 const MARKETS := {
 	"sabina":{"object":"cloth_market", "face":Vector2(34.0, 18.0), "call":"call.textiles", "range":1.6},
 	"titus":{"object":"wagon", "face":Vector2(7.4, 24.0), "call":"call.general", "range":4.8},
 }
 const MARKET_CALL_SECONDS := 14.0
+## These traders use the original safe corridors. Only the time of each
+## occupation-specific trip and its presentation label are authored here.
+const TRADE_ERRANDS := {
+	"gaius": {"hours": Vector2(9.0, 10.0), "label": "Geht vom Töpferhof zur nördlichen Quergasse"},
+	"sabina": {"hours": Vector2(14.0, 15.0), "label": "Geht vom Tuchstand zu Tullia am Ostweg"},
+	"terentia": {"hours": Vector2(10.0, 11.0), "label": "Bringt Töpferware vom Hof an den nördlichen Weg"},
+	"licinia": {"hours": Vector2(15.0, 16.0), "label": "Bringt Gewebe aus Minas Haushalt an die Südstraße"},
+}
 
 
 static func water_station(id: String) -> Vector2:
@@ -104,6 +118,23 @@ static func work_focus(id: String, activity: String, at: Vector3, home: Vector3)
 	if Vector2(at.x, at.z).distance_to(Vector2(home.x, home.z)) > float(spec.range):
 		return Vector2.INF
 	return spec.face
+
+
+## Weather protection belongs to a specific authored place, not to an
+## occupation or all citizens. No shelter is assumed in a stripped build.
+static func has_covered_workplace(id: String) -> bool:
+	if id not in ["nerva", "octavia"]:
+		return false
+	var site := Workplaces.resident_site(id)
+	return ResourceLoader.exists(Workplaces.scene_path(site)) and ResourceLoader.exists(Workplaces.collision_path(site))
+
+
+static func errand_hours(id: String) -> Vector2:
+	return TRADE_ERRANDS.get(id, {}).get("hours", Vector2.INF)
+
+
+static func errand_label(id: String) -> String:
+	return TRADE_ERRANDS.get(id, {}).get("label", "")
 
 
 static func market_call(id: String) -> String:

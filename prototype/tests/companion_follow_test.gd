@@ -129,7 +129,7 @@ func _test_world() -> void:
 		var id: String = cases[stage].id
 		var actor: CharacterBody3D = world._story_companions.actor(id)
 		_check(actor != null and actor.collision_layer == Layout.CITIZEN_LAYER, "Bestehende Figur besitzt genau einen realen Begleitkörper: " + stage)
-		_check(world.population.actors.size() == 26 and world.village_life_world.actors.size() == 15, "Begleitung erzeugt keine doppelten Dorfbewohner: " + stage)
+		_check(world.population.actors.size() == 28 and world.village_life_world.actors.size() == 15, "Begleitung erzeugt keine doppelten Dorfbewohner: " + stage)
 		var before := actor.global_position
 		for tick in int(cases[stage].ticks):
 			await physics_frame

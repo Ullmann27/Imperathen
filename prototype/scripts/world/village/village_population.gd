@@ -15,6 +15,10 @@ const VillageBarks = preload("res://scripts/world/village/village_barks.gd")
 const WellSplash = preload("res://scripts/world/village/well_splash.gd")
 const SOCIAL_DISTANCE := 1.3
 const SOCIAL_RANGE := 5.0
+## Budget a half step for the last footfall at a physical bench. In the
+## 14 cm arrival band, the extra lead keeps a 60 Hz rest stop below 1 cm.
+## Ordinary routes and voluntary rest retain the regular movement envelope.
+const WORK_STATION_SETTLE_SECONDS := 0.48
 var actors: Dictionary = {}
 var origin_id := ""
 var active := false
@@ -148,6 +152,7 @@ func set_active(enabled: bool) -> void:
 			actor.get_node("Figure").clear_gaze_target()
 			actor.get_node("Figure").set_resident_prop("")
 			actor.get_node("Nameplate").hide()
+			actor.set_meta("greeting_connected", false)
 
 func advance_to(time: float, force := false) -> void:
 	if not active and not force:
@@ -318,7 +323,8 @@ func _advance_behavior(elapsed: float) -> void:
 			motion.y = 0.0
 		else:
 			_local_paths.erase(id)
-		if not WorkplaceCatalog.resident_site(String(item.id)).is_empty():
+		var authored_station := not WorkplaceCatalog.resident_site(id).is_empty()
+		if authored_station:
 			motion = _workplace_step(actor, motion)
 		var figure: Person = actor.get_node("Figure")
 		if activity == "rest" and motion.is_zero_approx() and not actor.get_meta("yielding", false):
@@ -328,7 +334,10 @@ func _advance_behavior(elapsed: float) -> void:
 			var stopping_speed := maxf(0.0, last_velocity.length() - PedestrianStep.BRAKING * elapsed)
 			motion = last_velocity.normalized() * stopping_speed * elapsed
 			remaining = INF
-		motion = PedestrianStep.toward(actor, motion, figure.speed, elapsed, 3.5, remaining)
+		var settle_seconds := PedestrianStep.DEFAULT_SETTLE_SECONDS
+		if authored_station and activity == "work" and local_mode.is_empty() and goal == 0.0:
+			settle_seconds = WORK_STATION_SETTLE_SECONDS
+		motion = PedestrianStep.toward(actor, motion, figure.speed, elapsed, 3.5, remaining, 0.0, settle_seconds)
 		var before := actor.position
 		var hit: KinematicCollision3D
 		if motion.length_squared() > .00000001:
@@ -353,7 +362,10 @@ func _advance_behavior(elapsed: float) -> void:
 		figure.set_resident_prop(SmartObjects.prop_for(activity,water))
 		# Only physically present, mutually interested neighbors receive a
 		# persistent gaze target. The legacy routine above has no intent.
-		var social_peer: Node3D
+		var greeting_target: Node3D = _greeting_target(actor, intent) if actual_speed < 0.05 else null
+		var greeting_connected := is_instance_valid(greeting_target)
+		var previous_greeting: bool = actor.get_meta("greeting_connected", false)
+		var social_peer: Node3D = greeting_target
 		if activity == "socialize" and social_arrived and actual_speed < .05:
 			var peer_id := str(intent.get("partner",""))
 			var peer_actor: Node3D = actors.get(peer_id)
@@ -361,13 +373,18 @@ func _advance_behavior(elapsed: float) -> void:
 			if is_instance_valid(peer_actor) and other.get("activity","") == "socialize" and other.get("partner","") == id:
 				social_peer = peer_actor.get_node_or_null("Figure") as Node3D
 		figure.set_gaze_target(social_peer)
-		if motion.is_zero_approx() and local_target == Vector3.INF and actual_speed <= .05 and activity in ["greet","space","socialize","alert","assist"]:
+		if previous_greeting and not greeting_connected and activity != "socialize" and figure.clip == "talk":
+			# Ambient greeting owns only its own short gesture. The normal
+			# clip transition releases it without replacing a conversation.
+			figure.cancel_action()
+		if motion.is_zero_approx() and local_target == Vector3.INF and actual_speed <= .05 \
+				and (greeting_connected or activity in ["space","socialize","alert","assist"]):
 			_face_interest(actor,intent,elapsed)
 		if water_step == "draw" and actual_speed < .05:
 			# Face the well and work the rope; the domain books no water here.
 			_face_point(actor,to_global(Vector3(SmartObjects.WELL.x,0.0,SmartObjects.WELL.y)),elapsed)
 			figure.keep_working()
-		elif activity == "work" and actual_speed < .05 and actor.position.distance_to(item.at) < .15:
+		elif activity == "work" and actual_speed < .05 and _at_work_station(actor.position, item.at, id):
 			var bench := SmartObjects.work_focus(id,activity,actor.position,item.at)
 			if bench != Vector2.INF:
 				_face_point(actor,to_global(Vector3(bench.x,0.0,bench.y)),elapsed)
@@ -379,12 +396,45 @@ func _advance_behavior(elapsed: float) -> void:
 				figure.keep_talking()
 			elif not actor.get_meta("social_arrived",false):
 				figure.cue("talk")
-		elif actor.get_meta("intent","") != activity and activity in ["greet","space"]:
+		elif greeting_connected and not previous_greeting:
 			figure.cue("talk")
+		actor.set_meta("greeting_connected", greeting_connected)
 		actor.set_meta("social_arrived",social_arrived)
 		actor.set_meta("intent",activity)
 		actor.set_meta("activity","march" if actual_speed > .05 else activity)
 		actor.set_meta("yielding",hit != null or activity == "yield" or local_target != Vector3.INF and motion.length_squared() < .00000001)
+
+
+func _at_work_station(at: Vector3, station: Vector3, id: String) -> bool:
+	# The two exact indoor routes ride their baked floor above the layout
+	# origin. Keep the usual arrival radius elsewhere and reject another level.
+	if SmartObjects.has_covered_workplace(id):
+		var offset := at - station
+		return Vector2(offset.x, offset.z).length() < 0.15 and absf(offset.y) < 0.35
+	return at.distance_to(station) < 0.15
+
+
+func _greeting_target(actor: CharacterBody3D, intent: Dictionary) -> Node3D:
+	if intent.activity != "greet" or intent.partner != "player":
+		return null
+	var world := get_parent()
+	# Population is nested under the authored FrontierVillage grouping.
+	while world != null and not world.has_method("npc_sight_clear"):
+		world = world.get_parent()
+	if world == null:
+		return null
+	var player := world.get_node_or_null("Player") as CharacterBody3D
+	var figure := player.get_node_or_null("Figure") as Person if player != null else null
+	if not is_instance_valid(figure) or not figure.is_visible_in_tree() or figure.clip == "death":
+		return null
+	var feet := player.global_position - Vector3.UP * Behavior.PLAYER_CENTER_HEIGHT
+	var offset := feet - actor.global_position
+	var distance := Vector2(offset.x, offset.z).length()
+	if distance < 1.1 or distance > 3.0 or absf(offset.y) > 0.65:
+		return null
+	# The deciding tick may be older than the current door/wall/player pose.
+	# Reuse the production scene's visibility check before owning a gesture.
+	return figure if bool(world.call("npc_sight_clear", actor.global_position, feet)) else null
 
 
 func _local_motion(id: String, actor: CharacterBody3D, target: Vector3, mode: String, speed: float, elapsed: float) -> Vector3:
@@ -622,7 +672,8 @@ func info(id: String) -> Dictionary:
 func focus(id: String, viewer: Vector3) -> bool:
 	if not actors.has(id) or not actors[id].visible:
 		return false
-	if focused_id != id:
+	var entering := focused_id != id
+	if entering:
 		clear_focus()
 	focused_id = id
 	var actor: Node3D = actors[id]
@@ -630,12 +681,20 @@ func focus(id: String, viewer: Vector3) -> bool:
 	_focus_yaw = actor.rotation.y
 	if Vector2(offset.x,offset.z).length() > .1:
 		_focus_yaw = atan2(-offset.x,-offset.z)
-	actor.get_node("Figure").set_conversation_focus(true)
+	var figure := actor.get_node("Figure") as Person
+	figure.set_conversation_focus(true)
+	if entering:
+		match id:
+			"flavia": figure.play_motion18("NPC_GreetWarm")
+			"livia": figure.play_motion18("NPC_ExplainMarket")
 	return true
 
 func clear_focus() -> void:
 	if not focused_id.is_empty() and actors.has(focused_id):
-		actors[focused_id].get_node("Figure").set_conversation_focus(false)
+		var figure := actors[focused_id].get_node("Figure") as Person
+		if focused_id in ["flavia", "livia"]:
+			figure.stop_motion18()
+		figure.set_conversation_focus(false)
 	focused_id = ""
 
 func set_wagon_work(enabled: bool) -> void:

@@ -14,6 +14,7 @@ var failures: Array[String] = []
 var coverage_failures: Array[String] = []
 var samples: Array[Dictionary] = []
 var checks := 0
+var countershot_only := false
 
 func _initialize() -> void:
 	if OS.get_environment("IMPERATHEN_ISOLATED_TEST") != "1" or DisplayServer.get_name() == "headless":
@@ -21,7 +22,9 @@ func _initialize() -> void:
 		quit(2)
 		return
 	for arg: String in OS.get_cmdline_user_args():
-		if arg.begins_with("--capture-dir="):
+		if arg == "--countershot-only":
+			countershot_only = true
+		elif arg.begins_with("--capture-dir="):
 			out = arg.trim_prefix("--capture-dir=")
 		elif arg.begins_with("--size="):
 			var parts := arg.trim_prefix("--size=").split("x")
@@ -43,19 +46,11 @@ func _frames(count: int) -> void:
 	for i in range(count):
 		await process_frame
 
-func _projected_ranks(stage: Node3D, camera: Camera3D) -> Array[int]:
-	var counts: Array[int] = [0,0,0]
-	for figure: Node3D in stage._foreground:
-		var block := floori(float(figure.get_meta("i00_slot")) / 18.0)
-		if camera.is_position_in_frustum(figure.global_position + Vector3.UP * 0.1):
-			counts[block] += 1
-	var bodies: MultiMeshInstance3D = stage._legions._batches.spear
-	for i in range(bodies.multimesh.visible_instance_count):
-		var block := floori(float(i) / 15.0)
-		var point := bodies.to_global(bodies.multimesh.get_instance_transform(i).origin + Vector3.UP)
-		if camera.is_position_in_frustum(point):
-			counts[block] += 1
-	return counts
+func _projected_standards(stage: Node3D, camera: Camera3D) -> Array[bool]:
+	var coverage: Array[bool] = []
+	for banner: Node3D in stage._standards:
+		coverage.append(camera.is_position_in_frustum(banner.to_global(Vector3(0, 2.0, 0))))
+	return coverage
 
 func _capture(name: String) -> String:
 	RenderingServer.render_loop_enabled = true
@@ -76,6 +71,8 @@ func _run() -> void:
 	root.size = size
 	DirAccess.make_dir_recursive_absolute(out)
 	var original_loop := RenderingServer.render_loop_enabled
+	if countershot_only:
+		RenderingServer.render_loop_enabled = false
 	game = Entry.instantiate()
 	root.add_child(game)
 	await _frames(3)
@@ -88,6 +85,8 @@ func _run() -> void:
 		game.queue_free()
 		quit(1)
 		return
+	if game.opening_bridge_elapsed >= 0.0:
+		game._end_intro_bridge()
 	game.world.set_quality("high")
 	var director: Node3D = game.opening_director
 	director.reduced_motion = false
@@ -104,13 +103,13 @@ func _run() -> void:
 			break
 		await process_frame
 	_check(game.world.regional_terrain.get_node_or_null(path) is MeshInstance3D, "Actual terrain mesh below the stage is loaded")
-	_check(stage._foreground.size() == 9, "Actual nine near soldier rigs")
+	_check(stage._standards.size() == 3 and not stage.has_node("LegionBlocks"), "Actual three field signs, no unapproved cast")
 	var wide_coverage := {}
 	for shot: String in SHOTS:
 		var beat: Dictionary = game.opening_sequence.beats[game.opening_index]
 		if not _check(str(beat.shot_id) == shot, "Real production beat " + shot):
 			break
-		var all_three := true
+		var central_always := true
 		for fraction: float in [0.0,0.5,1.0]:
 			director.reduced_motion = false
 			director.sample(shot,fraction,float(beat.duration)*fraction)
@@ -118,32 +117,34 @@ func _run() -> void:
 			var at := camera.global_position
 			var clearance := at.y - Terrain.surface_height(Vector2(at.x,at.z))
 			_check(clearance > camera.near, "Camera above streamed terrain: " + shot + " " + str(fraction))
-			var ranks := _projected_ranks(stage,camera)
+			var standards := _projected_standards(stage,camera)
 			var subject_in_frame := true
 			if shot in ["legions_rain","legions_depart"]:
-				subject_in_frame = ranks[0] > 0 and ranks[1] > 0 and ranks[2] > 0
-				all_three = all_three and subject_in_frame
+				subject_in_frame = standards[1]
+				central_always = central_always and subject_in_frame
 			elif shot == "aquileia_detail":
 				var banner: Node3D = stage._standards[0]
 				subject_in_frame = camera.is_position_in_frustum(banner.to_global(Vector3(0,Vexillum.TOP - Vexillum.HEIGHT * 0.5,Vexillum.FRONT)))
 			else:
-				var commander: Node3D = stage.speaker("caesar" if shot == "caesar_orders" else "labienus")
-				subject_in_frame = is_instance_valid(commander) and camera.is_position_in_frustum(commander.gaze_anchor())
+				_check(stage.find_children("*", "Skeleton3D", true, false).is_empty(), "No hidden or visible stand-in in either offscreen historical countershot")
+				subject_in_frame = standards[0 if shot == "labienus_orders" else 1]
 			if not subject_in_frame:
 				coverage_failures.append(shot + " fraction=" + str(fraction) + ": intended subject outside camera frustum")
-			var filename: String = await _capture("%s-%02d" % [shot,roundi(fraction*100.0)])
-			var record := {"shot":shot,"fraction":fraction,"camera_clearance_m":clearance,"projected_rank_centres":ranks,"subject_in_frustum":subject_in_frame,"file":filename}
+			var filename := ""
+			if not countershot_only or shot in ["caesar_orders", "labienus_orders"]:
+				filename = await _capture("%s-%02d" % [shot,roundi(fraction*100.0)])
+			var record := {"shot":shot,"fraction":fraction,"camera_clearance_m":clearance,"projected_field_signs":standards,"subject_in_frustum":subject_in_frame,"file":filename}
 			samples.append(record)
 			print("I00_CAPTURE ", JSON.stringify(record))
 		if shot in ["legions_rain","legions_depart"]:
-			wide_coverage[shot] = all_three
-			if not all_three:
-				coverage_failures.append(shot + ": at least one sampled frame loses a legion block")
+			wide_coverage[shot] = central_always
+			if not central_always:
+				coverage_failures.append(shot + ": at least one sampled frame loses the central field sign")
 		game._opening_next()
 		await _frames(2)
 	RenderingServer.render_loop_enabled = original_loop
 	_check(samples.size() == 15, "Every historical shot sampled at three points")
-	var report := {"checks":checks,"failures":failures,"coverage_failures":coverage_failures,"samples":samples,"size":[size.x,size.y],"quality":game.world.get_quality_profile(),"renderer":RenderingServer.get_current_rendering_method(),"three_block_coverage":wide_coverage,"stage_y":stage.position.y,"status":"REVIEW_PENDING","note":"Real framebuffer plus point-frustum diagnostic; no occlusion, temporal quality or device acceptance."}
+	var report := {"checks":checks,"failures":failures,"coverage_failures":coverage_failures,"samples":samples,"size":[size.x,size.y],"quality":game.world.get_quality_profile(),"renderer":RenderingServer.get_current_rendering_method(),"wide_camp_coverage":wide_coverage,"stage_y":stage.position.y,"status":"REVIEW_PENDING","note":"Real framebuffer plus point-frustum diagnostic; no occlusion, temporal quality or device acceptance."}
 	var file := FileAccess.open(out.path_join("i00-report-%dx%d.json" % [size.x,size.y]),FileAccess.WRITE)
 	if file:
 		file.store_string(JSON.stringify(report,"\t"))

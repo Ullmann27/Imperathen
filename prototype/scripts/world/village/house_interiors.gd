@@ -570,7 +570,18 @@ func _collide(room: Node3D, placed: Array) -> void:
 	body.collision_layer = 1
 	body.collision_mask = 0
 	room.add_child(body)
+	var occupied_surfaces := {}
+	for item: Dictionary in placed:
+		occupied_surfaces[item.on] = true
 	for record: Dictionary in placed:
+		if record.prop in ["stool_three", "stool_log", "bench_short", "bench_plain"] and not occupied_surfaces.has(record.id):
+			var seat := Marker3D.new()
+			seat.name = "Seat_" + str(body.get_child_count())
+			var top := float(Kit.TOPS[record.prop][0])
+			seat.transform = record.transform * Transform3D(Basis.IDENTITY, Vector3.UP * top)
+			seat.set_meta("seat_prop", record.prop)
+			body.add_child(seat)
+			seat.add_to_group("valdora_seats")
 		if not record.collides:
 			continue
 		for part: Dictionary in Kit.collision(record.prop):

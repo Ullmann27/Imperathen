@@ -1270,7 +1270,7 @@ func _validate_arguments(command: String, args: Dictionary) -> String:
 	return ""
 
 
-func _validate_state(state: Variant) -> String:
+func _validate_state(state: Variant, allow_old_resident_roster := false) -> String:
 	if not _exact_keys(state, ["schema_version", "world_id", "revision", "world_seconds", "resources", "player", "companion", "progress", "buildings", "resource_nodes", "squad", "population", "encounter", "timers", "chronicle", "story", "command_log", "valley", "origin_id", "strategy", "frontier", "village", "tribes", "calendar", "world_state"]):
 		return "Unvollständiger oder unbekannter Datenvertrag."
 	if not _integer(state.schema_version, SCHEMA_VERSION, SCHEMA_VERSION):
@@ -1309,7 +1309,7 @@ func _validate_state(state: Variant) -> String:
 	var life_error := VillageLife.validate(state)
 	if not life_error.is_empty():
 		return life_error
-	var behavior_error := NpcBehavior.validate(state)
+	var behavior_error := NpcBehavior.validate(state, allow_old_resident_roster)
 	if not behavior_error.is_empty():
 		return behavior_error
 	if float(state.village.social.accumulator) >= VillageLife.STEP + 0.00000001:
@@ -1590,7 +1590,11 @@ func _read_save(path: String) -> Dictionary:
 		_migrate_world_state(state)
 		WorldState.migrate(state)
 		CityTrade.migrate(state)
-	var error := _validate_state(state)
+	var error := _validate_state(state, true)
+	# Only a fully validated old roster receives these two new ambient
+	# household records. The on-disk save is untouched until normal saving.
+	if error.is_empty() and NpcBehavior.migrate_household_additions(state):
+		error = _validate_state(state)
 	if error.is_empty() and state.world_state.has("city"):
 		var city := CityCheckpoint.unpack_city(state.world_state.city)
 		if city.is_empty():

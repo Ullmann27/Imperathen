@@ -5,6 +5,11 @@ extends Node3D
 ## bounded procedural pickup/pour/setdown transition; saves settle directly.
 
 signal jug_action_finished(action: String, completed: bool)
+signal transfer_contact(world_id: String)
+
+var handoff := preload("res://scripts/world/village/market_jug_handoff.gd").new()
+var _world_id := ""
+var _father_holds := false
 
 const Objects := preload("res://scripts/story/mission_documents.gd")
 const I01 = preload("res://scripts/story/i01_three_cups.gd")
@@ -80,6 +85,8 @@ func _well_operator_at(seconds: float) -> Vector3:
 
 func set_world_active(active: bool) -> void:
 	_world_active = active
+	if not active:
+		cancel_father_handoff()
 	_sync_water_fx_clock()
 
 
@@ -100,6 +107,7 @@ func _sync_water_fx_clock() -> void:
 ## Loading another save or leaving the scene cancels presentation only.
 ## The saved mission state is authoritative and sync_state settles its prop.
 func cancel_water_presentation() -> void:
+	cancel_father_handoff()
 	var action := _jug_action if not _jug_action.is_empty() else _jug_pending
 	_water_motion.finish()
 	_jug_action = ""
@@ -169,7 +177,7 @@ func water_approach_motion(from: Vector3, delta: float) -> Dictionary:
 		"facing":facing if remaining < .007 else to.normalized()}
 
 func begin_jug_action(action: String) -> void:
-	if action in ["i01_take_jug","i01_well","i01_park_jug","i01_pour","fill_water","father_morning","i07_water_fetch","i07_water_bring"]:
+	if action in ["i01_take_jug","i01_well","i01_park_jug","i01_pour","fill_water","i07_water_fetch","i07_water_bring"]:
 		_jug_pending = action
 
 func jug_in_hand() -> bool:
@@ -224,6 +232,7 @@ func settle_film_pour() -> void:
 
 func _init() -> void:
 	name = "I01FamilyProps"
+	handoff.wait_for_facing = true
 	# Follow the hands after VillagePerson updates the skeleton for this frame.
 	process_priority = 10
 	set_process(false)
@@ -276,8 +285,24 @@ func _build() -> void:
 
 
 ## Called from GameWorld.sync_state with the authoritative state.
-func sync_state(state: Dictionary, figure: Node3D) -> void:
+func begin_handoff() -> bool:
+	return _holding_jug and visible and (_jug_action.is_empty() or _jug_action == "fill_water") and handoff.start()
+
+
+func cancel_father_handoff() -> void:
+	if handoff.phase in ["approach", "offer", "contact"]:
+		handoff.clear()
+		if _holding_jug:
+			_sync_hands()
+
+
+func sync_state(state: Dictionary, figure: Node3D, father: Node3D = null) -> void:
 	_build()
+	var session := str(state.get("world_id", ""))
+	if _world_id != session:
+		handoff.clear()
+	_world_id = session
+	handoff.bind(figure, father)
 	var prior := _jug.global_transform
 	var prior_visible := _jug.visible
 	var enabled: bool = state.get("village", {}).has("childhood")
@@ -289,6 +314,8 @@ func sync_state(state: Dictionary, figure: Node3D) -> void:
 	_full_jug = false
 	_family_carry = false
 	if not enabled:
+		_father_holds = false
+		handoff.clear()
 		cancel_water_presentation()
 		_jug_mode = ""
 		_jug.hide()
@@ -322,6 +349,12 @@ func sync_state(state: Dictionary, figure: Node3D) -> void:
 		next_mode = "hand"
 	elif watch_water == "complete" and child.get("gear","") == "loaned":
 		next_mode = "gate"
+	var steps: Array = child.get("completed", [])
+	_father_holds = next_mode == "away" and not steps.is_empty() and steps.back() == "father_morning" and handoff.receiver_available()
+	if _father_holds:
+		handoff.received(_jug)
+	elif handoff.phase in ["received", "hold"] or (not child.get("carried", []).has("water_jug") and handoff.active()):
+		handoff.clear()
 	if next_mode != _jug_mode and _jug_pending.is_empty():
 		cancel_water_presentation()
 	_jug_mode = next_mode
@@ -332,8 +365,6 @@ func sync_state(state: Dictionary, figure: Node3D) -> void:
 			_jug_goal = _carry_transform()
 	elif next_mode == "away":
 		_jug_goal = prior
-		if _jug_pending == "father_morning" and is_instance_valid(_carrier):
-			_jug_goal.origin += -_carrier.global_basis.z.normalized()*.15
 	elif next_mode == "gate":
 		# Next to, rather than in the middle of, the authored gate route.
 		_jug_goal = global_transform*Transform3D(Basis.IDENTITY,Vector3(1.0,.04,-46.0))
@@ -373,7 +404,11 @@ func sync_state(state: Dictionary, figure: Node3D) -> void:
 	else:
 		_jug.global_transform = prior
 		_jug.visible = prior_visible
-	var carrying := not _held_cups.is_empty() or _holding_jug or jug_animating()
+	if _father_holds:
+		_jug.show()
+		if handoff.phase == "hold":
+			handoff.sample(0.0, _jug)
+	var carrying := not _held_cups.is_empty() or _holding_jug or jug_animating() or _father_holds
 	set_process(carrying)
 	if carrying:
 		_sync_hands()
@@ -411,6 +446,18 @@ func _place(item: Node3D, at: Vector3, basis: Basis) -> void:
 
 func _process(delta: float) -> void:
 	_sync_hands()
+	if not handoff.phase.is_empty() and not jug_animating():
+		var outcome := handoff.sample(delta, _jug)
+		if outcome == "contact":
+			transfer_contact.emit(_world_id)
+			cancel_father_handoff()
+		elif outcome == "cancel":
+			handoff.clear()
+			if _father_holds:
+				_jug.hide()
+			elif _holding_jug:
+				_sync_hands()
+		return
 	if jug_animating():
 		if _jug_action == "i01_well" and not _well_ready:
 			# During the collision-driven approach the empty vessel stays in
@@ -726,7 +773,7 @@ func _move_held_props() -> void:
 		_follow_hand(_cups[owner], _right_bone, _right_rest, HAND_CUPS[owner], 1.0)
 	if _holding_jug and is_instance_valid(_skeleton) and _left_bone >= 0:
 		_jug_goal = _carry_transform()
-		if not jug_animating():
+		if not jug_animating() and handoff.phase not in ["offer","contact"]:
 			_jug.global_transform = _jug_goal
 			_jug.show()
 

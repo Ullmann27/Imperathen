@@ -161,8 +161,12 @@ func _run() -> void:
 	var father:=Life.actor_position(game.model.data,"silvanus")
 	game.world.get_node("Player").position=Vector3(father.x+.6,1,father.y+.6)
 	game.model.set_player_position(game.world.get_player_position())
-	check(game._command("village_childhood_action",{"action_id":"father_morning"}).ok,"Silvanus receives the jug; I-01 hands over to I-02")
-	await frames(4)
+	check(game._command("village_childhood_action",{"action_id":"father_morning"}).get("pending",false),"Silvanus takes hold before I-02")
+	for tick in 430:
+		if game.screen == "opening":
+			break
+		await frames(1)
+	check(game.screen == "opening" and game.model.data.village.childhood.completed.count("father_morning") == 1,"Silvanus receives the jug; I-01 hands over to I-02")
 	game._opening_skip()
 	game._opening_next()
 	await frames(8)

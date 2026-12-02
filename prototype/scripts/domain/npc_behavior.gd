@@ -12,6 +12,7 @@ const SocialMemory = preload("res://scripts/domain/npc_social_memory.gd")
 const VERSION := 1
 const STEP := 0.5
 const PLAYER_CENTER_HEIGHT := 0.9
+const SmartObjects := preload("res://scripts/world/village/village_smart_objects.gd")
 const ACTIVITIES := ["work", "patrol", "explore", "socialize", "rest", "meal", "errand", "weather_pause", "greet", "yield", "space", "flee", "alert", "assist", "absent"]
 const REASONS := ["daily_work", "watch", "curiosity", "company", "shared_interest", "familiar_neighbor", "tired", "injured", "rain", "familiar_face", "friendly", "distrust", "personal_space", "danger", "alarm", "help_injured", "unavailable", "midday_break", "household_errand", "evening_rest"]
 const INTEREST_LABELS := {
@@ -107,15 +108,36 @@ static func start(data: Dictionary) -> void:
 	var people := {}
 	var catalog := roster()
 	for id: String in catalog:
-		var hash := _seed(id)
 		var point := _initial_position(data, id)
 		var guard_duty: bool = id in GUARDS and str(_economic_person(data,id).get("assignment","idle")) in ["idle","watchpost"]
-		people[id] = {"fatigue":8.0+float(hash%25), "social_need":22.0+float((hash/7)%48), "stress":0.0,
-			"activity":"patrol" if guard_duty else "work", "reason":"watch" if guard_duty else "daily_work",
-			"since":now, "next_decision":now, "last_greet":-1000.0, "last_trust":_trust(data,id), "partner":"",
-			"position":[point.x, point.y, point.z], "route_distance":0.0, "route_direction":1, "observed":false, "memories":[]}
+		people[id] = _resident_record(id, now, point, guard_duty, _trust(data,id))
 	data.village.behavior = {"version":VERSION, "seconds":now, "accumulator":0.0, "people":people,"social":SocialMemory.initial_state()}
 	_decide_all(data, 0.0)
+
+
+static func _resident_record(id: String, now: float, point: Vector3, guard_duty: bool, trust: int) -> Dictionary:
+	var hash := _seed(id)
+	return {"fatigue":8.0+float(hash%25), "social_need":22.0+float((hash/7)%48), "stress":0.0,
+		"activity":"patrol" if guard_duty else "work", "reason":"watch" if guard_duty else "daily_work",
+		"since":now, "next_decision":now, "last_greet":-1000.0, "last_trust":trust, "partner":"",
+		"position":[point.x, point.y, point.z], "route_distance":0.0, "route_direction":1, "observed":false, "memories":[]}
+
+
+## Called only after WorldModel validates an exact old resident roster.
+## Do not fill an incomplete roster, overwrite records, or invent memories.
+static func migrate_household_additions(data: Dictionary) -> bool:
+	if not enabled(data):
+		return false
+	var current: Dictionary = data.village.behavior.people
+	var old_ids := roster().keys()
+	for id: String in Layout.ADDED_HOUSEHOLD_IDS:
+		old_ids.erase(id)
+	if not _keys(current, old_ids):
+		return false
+	var now := float(data.village.behavior.seconds)
+	for id: String in Layout.ADDED_HOUSEHOLD_IDS:
+		current[id] = _resident_record(id, now, Layout.resident(id).at, false, 0)
+	return true
 
 
 ## Retain people, observations' last positions and dated memories. Decisions
@@ -253,7 +275,8 @@ static func _decide_all(data: Dictionary, delta: float, sight_check: Callable = 
 			person.last_greet = now
 			person.next_decision = now+2.5
 			continue
-		if rain and not guard_duty and (catalog[id].ambient or str(actual.get("assignment","idle")) in ["farm","woodcamp","quarry"]):
+		if rain and not guard_duty and (catalog[id].ambient or str(actual.get("assignment","idle")) in ["farm","woodcamp","quarry"]) \
+				and not (data.get("origin_id", "") == "italia" and SmartObjects.has_covered_workplace(id)):
 			_choose(person,"weather_pause","rain",now)
 			continue
 		var partner := _nearby_partner(id,perceived,traits,previous,behavior.social,available,sight_check,visibility_cache)
@@ -310,7 +333,10 @@ static func daily_window(data: Dictionary, id: String) -> String:
 	var stagger := float(_seed(id)%45)/60.0
 	if hour >= 11.5+stagger and hour < 12.25+stagger:
 		return "meal"
-	if hour >= 15.5+stagger and hour < 16.75+stagger:
+	var errand := SmartObjects.errand_hours(id)
+	if errand == Vector2.INF:
+		errand = Vector2(15.5 + stagger, 16.75 + stagger)
+	if hour >= errand.x and hour < errand.y:
 		return "errand"
 	if hour >= 18.0+stagger or hour < 5.0:
 		return "evening"
@@ -403,7 +429,8 @@ static func view(data: Dictionary, id: String) -> Dictionary:
 	elif person.activity in ["greet","socialize"] and not person.partner.is_empty():
 		mood = "content"
 	var mood_label: String = {"calm":"ruhig","tense":"angespannt","tired":"müde","wary":"zurückhaltend","content":"zufrieden"}[mood]
-	return {"activity":person.activity,"activity_label":ACTIVITY_LABELS[person.activity],"reason":EXPLANATIONS[person.reason],
+	var errand_label := SmartObjects.errand_label(id) if person.activity == "errand" else ""
+	return {"activity":person.activity,"activity_label":ACTIVITY_LABELS[person.activity] if errand_label.is_empty() else errand_label,"reason":EXPLANATIONS[person.reason],
 		"interest":traits.interest,"interest_label":INTEREST_LABELS[traits.interest],"temperament":"gesellig" if traits.sociability >= 0.6 else "bedachtsam",
 		"mood":mood,"mood_label":mood_label,"greeting":_greeting(data,id,person),"decision_since":person.since,
 		"fatigue":person.fatigue,"social_need":person.social_need,"stress":person.stress,"partner":person.partner,
@@ -454,18 +481,22 @@ static func _greeting(data: Dictionary, id: String, person: Dictionary) -> Strin
 	return "»Ich bin gerade bei meiner Arbeit. Für ein paar Worte reicht die Zeit.«"
 
 
-static func validate(data: Dictionary) -> String:
+static func validate(data: Dictionary, allow_old_roster := false) -> String:
 	if not data.get("village",{}).has("behavior"):
 		return ""
 	var value: Variant = data.village.behavior
 	if (not _keys(value,["version","seconds","accumulator","people"]) and not _keys(value,["version","seconds","accumulator","people","social"])) or value.version != VERSION or not _number(value.seconds,0.0,1000000000000.0) or not _number(value.accumulator,0.0,STEP):
 		return "Ungültiger Bewohnerentscheidungsvertrag."
-	if not _keys(value.people,roster().keys()):
+	var ids := roster().keys()
+	if allow_old_roster and not _keys(value.people, ids):
+		for id: String in Layout.ADDED_HOUSEHOLD_IDS:
+			ids.erase(id)
+	if not _keys(value.people, ids):
 		return "Bewohnerentscheidungen passen nicht zur vorhandenen Bevölkerung."
 	if absf(float(value.seconds)+float(value.accumulator)-float(data.get("world_seconds",0.0))) > 0.001:
 		return "Bewohner und Spielwelt verwenden verschiedene Zeitstände."
 	if value.has("social"):
-		var social_error := SocialMemory.validate(value.social,roster().keys(),float(value.seconds))
+		var social_error := SocialMemory.validate(value.social,ids,float(value.seconds))
 		if not social_error.is_empty():
 			return social_error
 	for id: String in value.people:

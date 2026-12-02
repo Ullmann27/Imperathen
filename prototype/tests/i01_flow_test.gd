@@ -22,6 +22,7 @@ var game
 var checks := 0
 var failures: Array[String] = []
 var capture_dir := ""
+var handoff_fixture := ""
 var capture_on_demand := false
 var original_render_loop := true
 var captures: Array = []
@@ -36,7 +37,9 @@ func _initialize() -> void:
 		quit(2)
 		return
 	for arg: String in OS.get_cmdline_user_args():
-		if arg.begins_with("--capture-dir="):
+		if arg.begins_with("--handoff-fixture="):
+			handoff_fixture = arg.trim_prefix("--handoff-fixture=")
+		elif arg.begins_with("--capture-dir="):
 			capture_dir = arg.trim_prefix("--capture-dir=")
 		elif arg == "--capture-on-demand":
 			capture_on_demand = true
@@ -610,6 +613,14 @@ func _test_vid_b_interrupted() -> void:
 	check(game.world.i01_props.cup_location("player") == "table", "Visible cup stays at its place after the film")
 
 
+func _wait_father_contact() -> void:
+	for tick in 430:
+		if game.screen == "opening":
+			return
+		await frames(1)
+	check(false, "Vaterübergabe erreicht vor dem Film beide Hände; Phase " + game.world.i01_props.handoff.phase)
+
+
 func _test_marcus_and_vid_c() -> void:
 	# Marcus before I-03: greeting only, no hut dialogue, no companion decision.
 	var marcus: Vector3 = game.world._companion.global_position
@@ -633,8 +644,23 @@ func _test_marcus_and_vid_c() -> void:
 	await capture("father-delivery-jug")
 	var father: Vector2 = Life.actor_position(game.model.data, "silvanus")
 	_place(father + Vector2(0.6, 0.6))
-	check(game._command("village_childhood_action", {"action_id":"father_morning"}).ok, "Jug handed to Silvanus")
-	await frames(4)
+	if not handoff_fixture.is_empty():
+		check(game.model.save_game(handoff_fixture).ok, "Reproducible pre-contact family save")
+	var receiver: Node3D = game.world.village_life_world.actors.silvanus.get_node("Figure")
+	var identity := jug.get_instance_id()
+	var action := {"action_id":"father_morning"}
+	var awaiting: Dictionary = game._command("village_childhood_action", action)
+	check(awaiting.get("pending",false) and _childhood().carried.has("water_jug") and not _childhood().completed.has("father_morning"), "Sohn behält den Familienkrug bis beide Figuren greifen")
+	check(not game._command("village_childhood_action",action).ok, "Kein zweiter paralleler Familienauftrag")
+	game.world.set_active(false)
+	check(not props.handoff.active() and props.jug_in_hand() and not _childhood().completed.has("father_morning"), "Pause vor Kontakt gibt den Krug dem Jungen zurück")
+	game.world.set_active(true)
+	check(game._command("village_childhood_action",action).get("pending",false), "Handlung kann nach Abbruch erneut beginnen")
+	await _wait_father_contact()
+	check(not _childhood().carried.has("water_jug") and _childhood().completed.count("father_morning") == 1, "Ein einziger fachlicher Besitzwechsel an Silvanus")
+	check(props.handoff.receiver == receiver and receiver._motion.available and str(receiver.active_model_path) != "" and jug.get_instance_id() == identity, "Der Originalvater und der ursprüngliche Krug bleiben erhalten")
+	check(maxf(props.handoff.contact.x,props.handoff.contact.y) <= props.handoff.CONTACT_M, "Beide ursprünglichen Handknochen erreichen die Keramik")
+	print("I01_FATHER_CONTACT ",str(receiver.active_model_path)," ",props.handoff.contact," ",props.handoff.phase)
 	check(game.screen == "opening" and str(game.opening_sequence.id) == "mission_transition_father_morning", "VID-C plays at the I-01/I-02 border")
 	var ids: Array = game.opening_sequence.beats.map(func(b): return str(b.id))
 	check(ids.has("i01_c_parents") and not ids.has("i01_c_marcus"), "VID-C has the parents' variant and no contact offer without a contact: " + str(ids))
@@ -645,7 +671,9 @@ func _test_marcus_and_vid_c() -> void:
 	await frames(4)
 	check(game.screen == "playing", "VID-C hands back to play")
 	await frames(40)
-	check(not props.jug_in_hand() and not jug.visible,"Father handoff never leaves a jug stuck to the player")
+	check(not props.jug_in_hand() and jug.is_visible_in_tree() and props.handoff.phase in ["received","hold"], "Originalkrug bleibt nach VID-C sichtbar beim Vater")
+	game.world.setup(game.model.data)
+	check(props.handoff.phase == "hold" and not props.jug_in_hand() and jug.is_visible_in_tree() and _childhood().completed.count("father_morning") == 1, "Wiederaufbau nach Kontakt stellt die eindeutige Vaterhaltung her")
 	# HUD after I-01: combat controls return in ordinary village life.
 	game.ui.show_game(game._ui_state())
 	await frames(3)
@@ -710,7 +738,9 @@ func _test_vid_a_skip_and_resume() -> void:
 		var target: Vector2 = Childhood.view(game.model.data).point
 		_place(target + Vector2(0.5, 0.5) if step != "fill_water" else I01.POINTS.player_table)
 		check(game._command("village_childhood_action", {"action_id":step}).ok, "Family step after the yard morning: " + step)
-	await frames(3)
+		if step == "fill_water":
+			await frames(32)
+	await _wait_father_contact()
 	var ids: Array = game.opening_sequence.beats.map(func(b): return str(b.id)) if game.screen == "opening" else []
 	check(ids.has("i01_c_marcus") and ids.has("i01_c_parents"), "VID-C names the place Marcus mentioned, only after the real encounter: " + str(ids))
 	check(ids.has("i01_c_parents") and str(game.opening_sequence.beats[ids.find("i01_c_parents")].text).begins_with("»Geh nur"), "VID-C bids a friendly farewell when the boy did not help")

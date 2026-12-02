@@ -15,6 +15,7 @@ const PoseDress := preload("res://scripts/visuals/pose_dress.gd")
 const SocialFocus := preload("res://scripts/visuals/social_focus.gd")
 const ResidentIdentity := preload("res://scripts/visuals/resident_identity.gd")
 const CharacterMotion := preload("res://scripts/visuals/character_motion.gd")
+const Motion18Profile := preload("res://scripts/visuals/motion18_profile.gd")
 ## Start/stop/brake/turn-in-place phases come from the one shared pure
 ## transition in LocomotionGraph; this presentation only maps them onto the
 ## existing clips. The enclosing body keeps its own movement authority.
@@ -49,6 +50,7 @@ const MESHY_YOUTH_OUTFITS := YouthOutfit.RESOURCES
 # ACCAD measured cycle distance, retargeted to the original 1.50 m youth.
 # The retarget report and the source-specific test verify these values.
 const YOUTH_MOCAP_STRIDES := {"march":1.36795,"run":2.38253}
+const AdultCast := preload("res://scripts/visuals/adult_cast.gd")
 const FRONTIER_PATH := "res://assets/characters/frontier_%s_%d.glb"
 const PARENT_PATH := "res://assets/characters/frontier_parent_%s_%d.glb"
 const APPEARANCES := ["civilian_man", "civilian_woman", "elder", "legionary", "officer", "spearman", "archer"]
@@ -89,6 +91,13 @@ var _cloth_targets: Array[Dictionary] = []
 var _cloth_weight := Vector2.ZERO
 var _pose_dress := PoseDress.new()
 var _motion := CharacterMotion.new()
+var _motion18 := Motion18Profile.new()
+var _motion18_id := ""
+var _motion18_elapsed := 0.0
+var _motion18_weight := 0.0
+var _motion18_stopping := false
+var _motion18_bones := 0
+
 var _gait_comparison: RefCounted
 var _carrying_jug := false
 ## Arm hold weight for the jug; eases pickup/set-down over CARRY_BLEND_TIME.
@@ -157,6 +166,8 @@ var _npc_floor_frame := -1
 var _npc_floor_at := Transform3D.IDENTITY
 var _npc_floor_drop := INF
 var _npc_floor_contact := KinematicCollision3D.new()
+## The controlled arena Marcus also plants his original boots through a standing practice cue.
+var fit_marcus_arena_floor := false
 var youth_ground_floor_y := INF
 var _youth_soles := YouthSoleContact.new()
 var _overlay_offsets: Array[Quaternion] = []
@@ -208,6 +219,8 @@ func configure_meshy(stable_id: String) -> bool:
 	# Keep authored child/player identity and retain the current live fallback
 	# until a complete imported derivative set exists.
 	var selected := stable_id if age >= 18 and role not in ["player", "companion"] and MeshyCharacters.owner_asset_allowed(stable_id, resident_id) and MeshyCharacters.has_complete_set(stable_id) and MeshyEquipment.has_complete_set(stable_id) else ""
+	if age >= 18 and not selected.is_empty() and not AdultCast.accepts(resident_id, MeshyCharacters.PATH % [selected, 0]):
+		selected = ""
 	# A rejected override must not remove the already loaded named original.
 	# Explicit clearing and the other Meshy actor routes retain their contract.
 	if selected.is_empty() and not stable_id.is_empty() and _uses_owner_civilian():
@@ -307,6 +320,14 @@ func _frontier_identity() -> String:
 
 
 func _path(level: int) -> String:
+	# Marcus is a separate authored identity, never the private player model.
+	if role == "companion" and home == "italia" and MarcusModel.installed():
+		return MarcusModel.PATH % level
+	if age >= 18:
+		if AdultCast.complete(resident_id):
+			var adult_path := MeshyCharacters.PATH % [MeshyCharacters.OWNER_STORY[resident_id], level]
+			return adult_path if AdultCast.accepts(resident_id, adult_path) else ""
+		return ""
 	if role == "regional_worker":
 		var worker_name := home + "_farmer" if home in ["han", "wa"] else "farmer"
 		return "res://assets/landscape/" + worker_name + ".glb"
@@ -314,9 +335,6 @@ func _path(level: int) -> String:
 		var meshy_path := MeshyCharacters.path_for(meshy_asset_id, age, level)
 		if not meshy_path.is_empty():
 			return meshy_path
-	# Marcus is a separate authored identity, never the private player model.
-	if role == "companion" and home == "italia" and MarcusModel.installed():
-		return MarcusModel.PATH % level
 	# Other origins retain their own appearances.
 	if role == "player" and home == "italia":
 		if _meshy_youth and age>=12 and age<18 and youth_outfit_installed(youth_outfit):
@@ -327,21 +345,6 @@ func _path(level: int) -> String:
 				complete_set = false
 		if complete_set:
 			return HERO_PATH % level
-	if role == "resident" and age >= 18 and resident_id in ["julia", "silvanus"]:
-		var complete_parent := true
-		for tier in 4:
-			if not ResourceLoader.exists(PARENT_PATH % [resident_id, tier], "PackedScene"):
-				complete_parent = false
-		if complete_parent:
-			return PARENT_PATH % [resident_id, level]
-	var frontier := _frontier_identity()
-	if not frontier.is_empty():
-		var complete_set := true
-		for candidate in 4:
-			if not ResourceLoader.exists(FRONTIER_PATH % [frontier, candidate], "PackedScene"):
-				complete_set = false
-		if complete_set:
-			return FRONTIER_PATH % [frontier, level]
 	return _legacy_path(level)
 
 
@@ -357,6 +360,7 @@ func _legacy_path(level: int) -> String:
 
 func _reload(level: int) -> void:
 	_gaze.restore()
+	_motion18.restore()
 	# Every caller (including resident reconfiguration) must respect the
 	# director's near-rig pin, not just the periodic distance update.
 	level = 0 if _cinematic_detail else clampi(level, 0, 3)
@@ -367,6 +371,9 @@ func _reload(level: int) -> void:
 	var previous_scale := body.scale if body else Vector3.ONE
 	var previous_detail := detail
 	var path := _path(level)
+	if path.is_empty():
+		_withhold_body(level)
+		return
 	var replacement := _instantiate(path)
 	if not replacement and is_instance_valid(body) and _motion_identity == identity and previous_detail >= 0:
 		# A broken import of another tier is not a request to change the
@@ -377,12 +384,20 @@ func _reload(level: int) -> void:
 		if previous_path.ends_with(old_suffix) and path.ends_with(new_suffix) and previous_path.trim_suffix(old_suffix) == path.trim_suffix(new_suffix):
 			push_warning("Character LOD unavailable; retaining working model: " + path)
 			return
-	if not replacement and path != _legacy_path(level):
+	if not replacement and age < 18 and path != _legacy_path(level):
 		path = _legacy_path(level)
 		replacement = _instantiate(path)
 	if not replacement:
+		if age >= 18:
+			_withhold_body(level)
 		push_warning("Character model unavailable: " + path)
 		return
+	var previous_suffix := "_%d.glb" % previous_detail
+	var next_suffix := "_%d.glb" % level
+	var same_family := previous_path.ends_with(previous_suffix) and path.ends_with(next_suffix) and previous_path.trim_suffix(previous_suffix) == path.trim_suffix(next_suffix)
+	var keep_motion18 := not _motion18_id.is_empty() and _motion_identity == identity and same_family and role == "resident" and age >= 18
+	if not keep_motion18:
+		_clear_motion18()
 	# Load and validate before removing the current model. A failed optional
 	# asset must not make a visible actor disappear during a quality transition.
 	_blade = null
@@ -480,8 +495,13 @@ func _reload(level: int) -> void:
 	# Restore the exact displayed crossfade pose only between tiers of the
 	# same character family, after sampling and contact reconstruction.
 	# Keep the original transition clock; never restart it on each LOD swap.
-	if previous_path.ends_with("_%d.glb" % previous_detail) and path.ends_with("_%d.glb" % level) and previous_path.trim_suffix("_%d.glb" % previous_detail)==path.trim_suffix("_%d.glb" % level) and previous_scale.is_equal_approx(body.scale):
+	if same_family and previous_scale.is_equal_approx(body.scale):
 		_motion.restore_lod_transition(transition)
+	if keep_motion18:
+		if _motion18.bind(_motion.skeleton, _motion18_id, "npc:adult"):
+			_motion18_bones = _motion18.apply(_motion18_elapsed, _motion18_weight)
+		else:
+			_clear_motion18()
 	if keep_gaze and not _posed:
 		_apply_gaze(0.0)
 	_update_pose_dress()
@@ -509,6 +529,33 @@ func _reload(level: int) -> void:
 		for cached_path: String in scenes.keys():
 			if cached_path.begins_with(family) and cached_path != path:
 				scenes.erase(cached_path)
+
+
+## A role change can reuse a live node. Release the previous person's rig and
+## attachments before that node represents someone whose model is still missing.
+func _withhold_body(level: int) -> void:
+	detail = level
+	active_model_path = ""
+	if not is_instance_valid(body):
+		return
+	_clear_motion18()
+	set_resident_prop("")
+	_gaze.bind(null)
+	_motion = CharacterMotion.new()
+	_face = FacialMotion.new()
+	_hands = HandPose.new()
+	_pose_dress = PoseDress.new()
+	_cloth_targets.clear()
+	_animation_sources.clear()
+	_gear_nodes.clear()
+	_market_nodes.clear()
+	_service_nodes.clear()
+	_blade = null
+	animator = null
+	_motion_identity = ""
+	remove_child(body)
+	body.free()
+	body = null
 
 
 func _instantiate(path: String) -> Node3D:
@@ -1050,6 +1097,7 @@ func sample_pose(action: String, normalized: float) -> void:
 
 func _play(action: String, normalized: float, blend: float) -> void:
 	_gaze.restore()
+	_motion18.restore()
 	if action != "attack":
 		_strike_windup = 0.0
 	var continuous_gait := action in ["march", "run"] and clip in ["idle", "march", "run"]
@@ -1190,6 +1238,64 @@ func _apply_jug_carry() -> void:
 
 func _uses_owner_civilian() -> bool:
 	return MeshyCharacters.is_owner_civilian(meshy_asset_id) and active_model_path.begins_with(MeshyCharacters.family_prefix(meshy_asset_id))
+
+
+## Adult, explicit contextual gesture. Historical clips cannot enter this NPC path.
+func play_motion18(id: String) -> bool:
+	if Motion18Profile.IDENTITIES.get(id) != "npc:adult":
+		return false
+	if role != "resident" or age < 18 or _posed or _service_external or not _combat_id.is_empty() or not _combat_preparing.is_empty() or not _motion.available or speed > 0.12:
+		return false
+	if id == _motion18_id and not _motion18_stopping:
+		return true
+	_gaze.restore()
+	if not _motion18.bind(_motion.skeleton, id, "npc:adult"):
+		_clear_motion18()
+		return false
+	_motion18_id = id
+	_motion18_elapsed = 0.0
+	_motion18_weight = 0.0
+	_motion18_bones = 0
+	_motion18_stopping = false
+	return true
+
+
+func stop_motion18() -> void:
+	_motion18_stopping = true
+
+
+func motion18_receipt() -> Dictionary:
+	if _motion18_id.is_empty():
+		return {}
+	return {"id": _motion18_id, "elapsed": _motion18_elapsed, "weight": _motion18_weight, "bones": _motion18_bones}
+
+
+func _clear_motion18() -> void:
+	_motion18.restore()
+	_motion18_id = ""
+	_motion18_weight = 0.0
+	_motion18_elapsed = 0.0
+	_motion18_bones = 0
+	_motion18_stopping = false
+
+
+func _advance_motion18(delta: float) -> void:
+	if _motion18_id.is_empty() or delta <= 0.0:
+		return
+	if role != "resident" or age < 18 or speed > 0.12 or clip not in ["idle", "talk", "work", "gather"]:
+		stop_motion18()
+	const BLEND := 0.20
+	if _motion18_stopping:
+		_motion18_weight = move_toward(_motion18_weight, 0.0, delta / BLEND)
+	else:
+		var end := _motion18.duration()
+		_motion18_elapsed = minf(_motion18_elapsed + delta, end)
+		var ease := smoothstep(0.0, BLEND, _motion18_elapsed) * smoothstep(0.0, BLEND, end - _motion18_elapsed)
+		_motion18_weight = ease * 0.70
+	if _motion18_weight <= 0.0:
+		_clear_motion18()
+	else:
+		_motion18_bones = _motion18.apply(_motion18_elapsed, _motion18_weight)
 
 
 func _apply_motion(review: bool = false) -> void:
@@ -1338,9 +1444,14 @@ func refresh_lod(camera: Camera3D) -> void:
 
 
 func _process(delta: float) -> void:
+	if not is_instance_valid(body):
+		return
 	_terrain_floor_offset = 0.0
 	_carry_weight = move_toward(_carry_weight, 1.0 if _carrying_jug else 0.0, maxf(0.0, delta) / CARRY_BLEND_TIME)
 	_gaze.restore()
+	_motion18.restore()
+	if not _motion18_id.is_empty() and (_posed or _service_external or not _combat_id.is_empty() or not _combat_preparing.is_empty()):
+		_clear_motion18()
 	_align_collision_feet()
 	# NPC controllers report the measured travel speed but do not all supply
 	# angular speed. Observe their completed body rotation; never rotate or
@@ -1357,7 +1468,11 @@ func _process(delta: float) -> void:
 	_check_lod -= delta
 	if _check_lod <= 0:
 		_check_lod = 0.32
+		var previous_detail := detail
 		refresh_lod(get_viewport().get_camera_3d())
+		if detail != previous_detail and not _motion18_id.is_empty():
+			_gaze.restore()
+			_motion18.restore()
 	if not _combat_preparing.is_empty():
 		_sample_combat_pose(_combat_preparing, 0.0, true)
 		_ground_youth()
@@ -1411,6 +1526,7 @@ func _process(delta: float) -> void:
 		if animator.current_animation != "":
 			phase = animator.current_animation_position / animator.current_animation_length
 	_apply_motion()
+	_advance_motion18(delta)
 	_sync_resident_prop()
 	_plant_contacts(delta)
 	_ground_youth()
@@ -1676,7 +1792,10 @@ func _plant_contacts(delta: float) -> void:
 	if _gait_comparison != null and _gait_comparison.stance.has(clip):
 		stance = float(_gait_comparison.stance[clip])
 	var surface_target := Callable()
-	if collision_owner != null and detail <= 1 and clip in ["idle", "march", "run"]:
+	var arena_contact := fit_marcus_arena_floor and role == "companion" and MarcusModel.owns(active_model_path) and clip in ["idle", "march", "run", "block", "train"]
+	if arena_contact and collision_owner != null and collision_owner.is_on_floor():
+		surface_target = _authored_surface_target.bind(collision_owner)
+	elif collision_owner != null and detail <= 1 and clip in ["idle", "march", "run"]:
 		var floor_normal := collision_owner.get_floor_normal() if collision_owner.is_on_floor() else Vector3.UP
 		var tilt_limit := cos(deg_to_rad(3.0))
 		if role == "companion" and MarcusModel.owns(active_model_path) and floor_normal.dot(Vector3.UP) < tilt_limit:

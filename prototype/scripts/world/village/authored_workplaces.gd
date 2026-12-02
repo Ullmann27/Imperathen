@@ -101,6 +101,11 @@ func site_node(id: String) -> Node3D:
 
 func set_active(enabled: bool) -> void:
 	_active = enabled
+	if enabled and build_succeeded and is_instance_valid(_bellows_player) and _bellows_player.current_animation.is_empty():
+		# The city tour detaches and later reattaches the existing village.
+		# Restore the imported visual clock stopped by _exit_tree().
+		_bellows_player.play(BELLOWS_CLIP)
+		_bellows_player.advance(0.0)
 	set_process(enabled and build_succeeded and is_instance_valid(_bellows_player))
 
 

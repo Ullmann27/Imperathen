@@ -1,6 +1,7 @@
 extends Node3D
 ## Stream authored city occupants from the optional private model pack.
 ## Market sellers represented by the active pedestrian system are not duplicated.
+const AdultCast := preload("res://scripts/visuals/adult_cast.gd")
 const LAYOUT := "res://assets/world/city_crowd_layout.json"
 const RenderProfile := preload("res://scripts/rendering/render_profile.gd")
 ## Streamed figures at crowd density 1.0 (Hoch). Higher profile densities ask
@@ -30,7 +31,8 @@ func _ready() -> void:
 		return
 	for item: Variant in data.get("entries",[]):
 		if item is Dictionary and item.get("position") is Array and item.position.size()==3 and item.has("path") and item.has("id"):
-			entries.append(item)
+			if AdultCast.accepts(str(item.id), str(item.path)):
+				entries.append(item)
 
 func limit() -> int:
 	return roundi(REFERENCE_CROWD * RenderProfile.density(profile, "crowd"))

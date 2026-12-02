@@ -86,6 +86,7 @@ func _run() -> void:
 			unique[uid] = true
 	_check(unique.size() == unit.members.size() and views.last_match[guard].source == "fallback", "Duplicate visual slot input triggers one-to-one fallback rather than hiding a soldier")
 	_check(reform.squads[guard].uids.size() == original.size(), "Visual fallback cannot modify the authoritative roster")
+	_test_group_halt()
 	_test_casualty_rank_fill()
 	_test_front_turn_contract()
 	print("FORMATION_SLOT_AUTHORITY_RESULT checks=%d failures=%d" % [checks, failures])
@@ -204,3 +205,50 @@ func _test_front_turn_contract() -> void:
 	_check(discrete > 0, "The reverse movement contains a real discrete rule turn")
 	_check(consistent and reverse.refiles - before_refiles == discrete, "Each real discrete turn refiles exactly once; no rollback to old front and no duplicate owner")
 	print("FORMATION_WHEEL_EVIDENCE ", JSON.stringify({"max_lag_deg":rad_to_deg(max_lag),"max_rule_turn_deg":rad_to_deg(max_rule_turn),"wheel_excess_rad":max_wheel_excess,"discrete_turns":discrete,"reverse_refiles":reverse.refiles-before_refiles,"global_refiles":agents.counters.refiles,"global_rematches":agents.counters.rematches}))
+
+
+func _test_group_halt() -> void:
+	var model := Battle.new()
+	var agents := Agents.new()
+	agents.sync_model(model)
+	var ids := ["valley_guard", "valley_spears"]
+	var roster := {}
+	for id: String in ids:
+		roster[id] = model.squads[id].uids.duplicate()
+	_check(model.order(ids, "move", Vector2(-1, -5)).ok, "Two companies receive the normal shared march order")
+	_drive(model, agents, 2.0)
+	var moving := 0
+	for id: String in ids:
+		for uid: String in roster[id]:
+			moving += int(absf(agents.agents[uid].speed) > 0.3)
+	_check(moving == 22, "All 22 original rank owners are actually marching")
+	_check(model.order(ids, "hold").ok, "The shared halt reaches the battle authority")
+	_drive(model, agents, 2.7)
+	var roots := {}
+	var drums := {}
+	for id: String in ids:
+		drums[id] = agents.units[id].drum
+		for uid: String in roster[id]:
+			roots[uid] = agents.agents[uid].pos
+	var drift := 0.0
+	var phase_drift := 0.0
+	var stray_steps := 0
+	for tick in 120:
+		model.tick(1.0 / 60.0)
+		agents.advance(model)
+		for id: String in ids:
+			phase_drift = maxf(phase_drift, absf(wrapf(agents.units[id].drum - float(drums[id]), -0.5, 0.5)))
+			for uid: String in roster[id]:
+				var actor = agents.agents[uid]
+				drift = maxf(drift, actor.pos.distance_to(roots[uid]))
+				stray_steps += int(actor.pose not in ["idle", "wall"])
+	_check(drift <= 0.002 and phase_drift <= 0.002 and stray_steps == 0, "Two seconds of settled hold preserve roots, company step and readiness poses")
+	_check(model.order(ids, "move", Vector2(-1, -8)).ok, "A subsequent march leaves the shared halt")
+	_drive(model, agents, 1.0)
+	var resumed := 0
+	for id: String in ids:
+		_check(model.squads[id].uids == roster[id] and _valid_owners(model, agents, id), "Halt and resume preserve every rank in " + id)
+		for uid: String in roster[id]:
+			resumed += int(agents.agents[uid].pos.distance_to(roots[uid]) > 0.08)
+	_check(resumed == 22, "Every owner resumes from the observed position")
+	print("FORMATION_GROUP_HALT ", JSON.stringify({"moving": moving, "resumed": resumed, "max_root_drift_m": drift, "max_drum_drift": phase_drift, "stray_step_samples": stray_steps}))

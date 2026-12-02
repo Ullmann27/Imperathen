@@ -31,6 +31,9 @@ const HOMES := [
 ]
 
 const VOLUNTEERS := ["marius", "marcellus", "domitius"]
+## Appended household members. Never insert into the old layout slots: the
+## existing residents' appearance variations and timing use their indices.
+const ADDED_HOUSEHOLD_IDS := ["terentia", "licinia"]
 const RESIDENTS := [
 	{"id":"livia", "name":"Livia", "occupation":"Händlerin", "appearance":"civilian_woman", "age":38, "at":Vector3(-14,0,4), "route":[], "work":"work", "greeting":"An dieser Straße hängt das ganze Dorf: Was auf den Wagen fehlt, fehlt später in unseren Vorratskammern."},
 	{"id":"cassian", "name":"Cassian", "occupation":"Schreiber", "appearance":"civilian_man", "age":44, "at":Vector3(14,0,-22), "route":[], "work":"work", "greeting":"Ein Siegel ersetzt kein ehrliches Wort. Ich schreibe auf, was jemand wirklich gesehen hat."},
@@ -58,6 +61,12 @@ const RESIDENTS := [
 	{"id":"leontius", "name":"Leontius", "occupation":"Hirte", "appearance":"elder", "age":57, "at":Vector3(33,0,-35), "route":[Vector3(30,0,-35),Vector3(30,0,-39)], "work":"idle", "greeting":"Ich komme vor Einbruch der Dunkelheit zurück. An den leeren Trögen merkt man sofort, wie warm der Tag war."},
 	{"id":"mina", "name":"Mina", "occupation":"Spinnerin", "appearance":"civilian_woman", "age":23, "at":Vector3(-.8,0,-24), "route":[Vector3(-.8,0,-20),Vector3(-.8,0,-17)], "work":"idle", "greeting":"Ein ganzer Mantel beginnt mit einem einzigen Faden. Ich kann dir zeigen, wie man ihn gleichmäßig hält."},
 	{"id":"naso", "name":"Naso", "occupation":"Ölhändler", "appearance":"civilian_man", "age":51, "at":Vector3(4,0,-38), "route":[Vector3(4,0,-41),Vector3(4,0,-45)], "work":"idle", "greeting":"Die kleinen Krüge sind für die Küchen, die großen reisen mit den Wagen. Jeder Verschluss wird geprüft."},
+	{"id":"terentia", "name":"Terentia", "occupation":"Töpferhelferin", "household":"potter_home", "appearance":"civilian_woman", "age":44,
+		"at":Vector3(-12.2,0,-23.9), "route":[Vector3(-10.2,0,-23.9),Vector3(-10.2,0,-26),Vector3(-10.2,0,-29.4)],
+		"work":"work", "greeting":"Gaius formt die Krüge. Ich prüfe am Hof, welche Stücke trocken genug für den nächsten Weg sind."},
+	{"id":"licinia", "name":"Licinia", "occupation":"Weberin", "household":"south_weaver_home", "appearance":"civilian_woman", "age":49,
+		"at":Vector3(-5,0,28.6), "route":[Vector3(-1.5,0,28.6),Vector3(5,0,28.6),Vector3(11,0,28.6)],
+		"work":"work", "greeting":"Meine Tochter Mina spinnt das Garn. Ich halte die Kette gespannt und bringe das fertige Tuch an die Südstraße."},
 ]
 
 static func resident(id: String) -> Dictionary:
