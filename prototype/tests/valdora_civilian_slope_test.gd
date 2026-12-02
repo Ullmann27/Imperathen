@@ -8,11 +8,12 @@ const World := preload("res://scripts/world/game_world.gd")
 const WorldModel := preload("res://scripts/domain/world_model.gd")
 const Person := preload("res://scripts/visuals/village_person.gd")
 const Follow := preload("res://scripts/story/companion_follow.gd")
+const Pedestrian := preload("res://scripts/world/pedestrian_step.gd")
 const SoleObserver := preload("res://tests/valdora_gait_sole_observer.gd")
 const DT := 1.0 / 60.0
 const TICKS := 190
 const PEOPLE := ["julia", "marius", "flavia"]
-const ROUTES := ["flat_walk", "hill_walk", "hill_jog_stop"]
+const ROUTES := ["flat_walk", "hill_walk", "hill_jog_stop", "hill_sweep"]
 const MAX_PENETRATION_M := 0.025
 
 var world: World
@@ -83,18 +84,26 @@ func _run() -> void:
 
 func _drive(actor: CharacterBody3D, figure: Person, route: String) -> Dictionary:
 	var flat := route == "flat_walk"
-	var start := Vector2(-14, -62) if flat else Vector2(0, -77.7)
-	var delta := Vector2(8, 0) if flat else Vector2(0, -8)
+	var sweep := route == "hill_sweep"
+	var start := Vector2(-14, -62) if flat else (Vector2(-6, -78) if sweep else Vector2(0, -77.7))
+	var delta := Vector2(8, 0) if flat else (Vector2(5, 0) if sweep else Vector2(0, -8))
 	await physics_frame
 	var origin := _floor_at(start)
 	var destination := _floor_at(start + delta)
+	if sweep and origin.is_finite():
+		origin = world.population._workplace_ground_point(actor, origin)
 	if not origin.is_finite() or not destination.is_finite():
 		return {}
-	# Only scenario placement is direct. All subsequent root motion and
-	# collision use the game's physical follow controller on the live map.
-	actor.global_position = origin + Vector3.UP * 0.05
-	actor.rotation.y = -PI / 2.0 if flat else 0.0
+	# Only scenario placement is direct. Subsequent rotation, displacement
+	# and collision come from either the physical follow or the workplace sweep.
 	actor.velocity = Vector3.ZERO
+	if sweep:
+		# move_and_collide does not clear a previous move_and_slide floor flag.
+		# Start without that stale flag, as on a genuine sweep-only resident.
+		actor.global_position = origin + Vector3.UP
+		actor.move_and_slide()
+	actor.global_position = origin if sweep else origin + Vector3.UP * 0.05
+	actor.rotation.y = -PI / 2.0 if flat or sweep else 0.0
 	figure.reset_motion()
 	var steer := Follow.new()
 	var probe := SoleObserver.new()
@@ -102,21 +111,34 @@ func _drive(actor: CharacterBody3D, figure: Person, route: String) -> Dictionary
 		return {}
 	for frame: int in 24:
 		await physics_frame
-		steer.move(actor, actor.global_position, DT, 0.0, 0.0)
+		if not sweep:
+			steer.move(actor, actor.global_position, DT, 0.0, 0.0)
 		figure.drive(0.0)
 		figure._process(DT)
 	probe.begin()
 	var limit := 3.2 if route == "hill_jog_stop" else 1.45
+	var sweep_support_ticks := 0
 	for frame: int in TICKS:
 		await physics_frame
 		var before := actor.global_position
-		steer.move(actor, destination, DT, limit, 0.15)
+		if sweep:
+			var step := destination - before
+			step.y = 0.0
+			step = Pedestrian.toward(actor, step.limit_length(0.92 * DT), figure.speed, DT, 3.5, step.length())
+			step = world.population._workplace_step(actor, step)
+			if step.length_squared() > 0.00000001:
+				actor.move_and_collide(step)
+			if figure._swept_npc_support(actor):
+				sweep_support_ticks += 1
+		else:
+			steer.move(actor, destination, DT, limit, 0.15)
 		var travel := actor.global_position - before
 		figure.drive(Vector2(travel.x, travel.z).length() / DT)
 		figure._process(DT)
 		probe.observe(actor, figure, actor.global_rotation.y)
 	var stats := probe.result()
 	stats["contract"] = probe.contract()
+	stats["sweep_support_ticks"] = sweep_support_ticks
 	return stats
 
 
@@ -126,11 +148,15 @@ func _verify(label: String, route: String, stats: Dictionary) -> void:
 		return
 	var slope := route != "flat_walk"
 	var jog := route == "hill_jog_stop"
-	if stats.grounded_samples != TICKS or stats.foot_floor_samples != TICKS * 2:
+	var sweep := route == "hill_sweep"
+	var has_support: bool = stats.sweep_support_ticks == TICKS and stats.grounded_samples == 0 if sweep else stats.grounded_samples == TICKS
+	if not has_support or stats.foot_floor_samples != TICKS * 2:
 		failures.append(label + " missing floor coverage")
-	if (slope and stats.max_floor_grade_deg < 17.0) or (not slope and stats.max_floor_grade_deg > 3.0):
+	var minimum_grade := 7.0 if sweep else 17.0
+	if (slope and stats.max_floor_grade_deg < minimum_grade) or (not slope and stats.max_floor_grade_deg > 3.0):
 		failures.append(label + " wrong terrain grade")
-	if stats.travel_m < (7.5 if jog else 3.9) or not stats.clips.has("march"):
+	var minimum_travel := 2.7 if sweep else (7.5 if jog else 3.9)
+	if stats.travel_m < minimum_travel or not stats.clips.has("march"):
 		failures.append(label + " route did not exercise the production walk")
 	if jog and (not stats.clips.has("run") or not stats.clips.has("idle") or stats.final_speed_m_s > 0.02):
 		failures.append(label + " route did not exercise jog followed by a full stop")
