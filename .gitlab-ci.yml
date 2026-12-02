@@ -12,8 +12,8 @@ variables:
   PYTHONUNBUFFERED: "1"
   DEBIAN_FRONTEND: noninteractive
   RUNNER_AFTER_SCRIPT_TIMEOUT: "15m"
-  SOURCE_SHA: "b3eff718d04d04d54b41ae29b3100ed448306edc"
-  SOURCE_TREE: "b059cc04ebd0724c568f52a4b9e7b2f3ea3c1545"
+  SOURCE_SHA: "c08bff09d7fdd06335beb755e34c7828751fe621"
+  SOURCE_TREE: "8f9dc417332e44457c03eb7549cc063db6a3965b"
 snapshot-45-android-build:
   stage: validate
   image: ubuntu:24.04
@@ -30,7 +30,7 @@ snapshot-45-android-build:
       test "$(git rev-parse HEAD)" = "$CI_COMMIT_SHA"
       git rev-parse HEAD HEAD^{tree} > evidence/controller.txt
       cat > evidence/qa-artifact-scope.txt <<'EOF'
-      Private CI evidence for Valdora gait QA. The official 45 groups, source checks, verified QA builder,
+      Private CI evidence for the frozen Valdora PR #257. The official 45 groups, source checks, verified QA builder,
       signature, package contents, original input pins and complete byte readback apply before an APK
       enters evidence/verified-candidate. The restricted job artifact expires after 14 days. The source
       checks and diagnostics are retained on failure. The separate A/B receipt records its own status.
