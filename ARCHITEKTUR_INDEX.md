@@ -1882,6 +1882,7 @@
 - `static func arrival_ids(home: String, _years: int = 12) -> Array`
 - `static func texture(id: String) -> Texture2D`
 - `static func caption(id: String) -> Dictionary`
+- `func dismiss_workbench() -> bool`
 
 ## prototype/scripts/ui/game_ui.gd
 
@@ -1984,6 +1985,13 @@
 - `func set_progress(fraction: float) -> void`
 - `func finish() -> void`
 - `func handle_back() -> bool`
+
+## prototype/scripts/ui/parent_model_workbench.gd
+
+- `extends VBoxContainer`
+- `signal source_unavailable`
+- `static func available() -> bool`
+- `func present(id: String) -> bool`
 
 ## prototype/scripts/ui/party_panel.gd
 

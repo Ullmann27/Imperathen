@@ -3,6 +3,7 @@ extends MarginContainer
 signal closed
 
 const ApprovedResidentView := preload("res://scripts/ui/approved_resident_view.gd")
+const ParentWorkbench := preload("res://scripts/ui/parent_model_workbench.gd")
 const OWNER_IDS := ["sextus","vibius"]
 const Origins := preload("res://scripts/strategy/origins.gd")
 const ORIGIN_IDS := ["italia","germania","han","wa","vistula"]
@@ -27,6 +28,10 @@ var _picker := OptionButton.new()
 var _title := Label.new()
 var _caption := Label.new()
 var _details := VBoxContainer.new()
+var _frame: VBoxContainer
+var _back: Button
+var _workbench_launcher: Button
+var _workbench: ParentWorkbench
 
 
 static func arrival_ids(home: String, _years: int = 12) -> Array:
@@ -62,22 +67,22 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for edge in ["left","right","top","bottom"]:
 		add_theme_constant_override("margin_" + edge,16)
-	var frame := VBoxContainer.new()
-	frame.add_theme_constant_override("separation",10)
-	add_child(frame)
+	_frame = VBoxContainer.new()
+	_frame.add_theme_constant_override("separation",10)
+	add_child(_frame)
 	var header := HBoxContainer.new()
-	frame.add_child(header)
+	_frame.add_child(header)
 	var heading := Label.new()
 	heading.text = "Figuren"
 	heading.add_theme_font_size_override("font_size",30)
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(heading)
-	var back := _button("Zurück",func(): closed.emit())
-	back.name = "GalleryBack"
-	header.add_child(back)
+	_back = _button("Zurück",_go_back)
+	_back.name = "GalleryBack"
+	header.add_child(_back)
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.add_theme_constant_override("separation",16)
-	frame.add_child(_body)
+	_frame.add_child(_body)
 	_stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_stage.size_flags_stretch_ratio = 1.9
@@ -131,10 +136,55 @@ func _ready() -> void:
 		var button := _button(spec[0],func(): _select(posmod(_picker.selected + delta,_ids.size())))
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		navigation.add_child(button)
+	if not from_journal and ParentWorkbench.available():
+		_workbench_launcher = _button("Eltern-Werkstatt", _open_workbench)
+		_details.add_child(_workbench_launcher)
 	resized.connect(_resize)
 	_resize()
 	_set_filter(filter, current_id)
-	back.grab_focus.call_deferred()
+	_back.grab_focus.call_deferred()
+
+
+func dismiss_workbench() -> bool:
+	if not is_instance_valid(_workbench):
+		return false
+	_frame.remove_child(_workbench)
+	_workbench.queue_free()
+	_workbench = null
+	_body.show()
+	_back.text = "Zurück"
+	_back.grab_focus.call_deferred()
+	return true
+
+
+func _go_back() -> void:
+	if not dismiss_workbench():
+		closed.emit()
+
+
+func _open_workbench() -> void:
+	if from_journal or not ParentWorkbench.available():
+		_workbench_launcher.hide()
+		return
+	var workbench := ParentWorkbench.new()
+	workbench.name = "ParentModelWorkbench"
+	workbench.hide()
+	_frame.add_child(workbench)
+	if not workbench.present("Julia"):
+		workbench.queue_free()
+		_workbench_launcher.hide()
+		return
+	_workbench = workbench
+	_workbench.source_unavailable.connect(_close_unavailable_workbench)
+	_body.hide()
+	_workbench.show()
+	_back.text = "Zurück zu Figuren"
+	_back.grab_focus.call_deferred()
+
+
+func _close_unavailable_workbench() -> void:
+	dismiss_workbench()
+	_workbench_launcher.hide()
 
 
 func _button(title: String, callable: Callable) -> Button:
