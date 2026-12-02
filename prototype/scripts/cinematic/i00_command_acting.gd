@@ -15,7 +15,7 @@ static func sample(caesar: Node3D, beat_id: String, speaker: String, seconds: fl
 		"i00_caesar":
 			if speaker != "caesar":
 				return
-			# "Berichte": a measured open right-hand accent, then let it drop.
+			# "Berichte": a measured right-arm accent, then let it drop.
 			var request := _accent(seconds, 0.18, 0.95, 1.16, 2.45)
 			var correction := _accent(seconds, 3.40, 4.12, 4.30, 5.20)
 			_rotate(rig, "Arm_R", Vector3.RIGHT, -12.0 * request)
