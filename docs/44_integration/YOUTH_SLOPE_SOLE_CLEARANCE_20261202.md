@@ -65,8 +65,8 @@ Regression (einzeln, mit Fix): `village_foot_lock_test` 6/6 mit und ohne `--civi
 `evolution_locomotion_test` 49 Checks, `locomotion_phase_test`, `unmet_companion_ground_test` 8 Checks,
 `village_collision_test` – alle bestanden.
 
-Offen: Beim Abbremsen am Hang bleibt die Sohlendrift 16,9 cm (vorher 16,9 cm) – eigener Befund, nicht
-behoben. LOD1 und Treppen wurden nicht gesondert vermessen; ab LOD2 ist die Bodenabtastung ohnehin aus.
+Die Sohlendrift beim Abbremsen am Hang (16,9 cm, hier unverändert) ist im Folgebericht
+[YOUTH_BRAKE_SOLE_DRIFT_20261202.md](YOUTH_BRAKE_SOLE_DRIFT_20261202.md) bearbeitet. Offen: LOD1 und Treppen wurden nicht gesondert vermessen; ab LOD2 ist die Bodenabtastung ohnehin aus.
 Keine Aufnahme im echten Viewport, daher keine Vorher/Nachher-Bilder.
 
 ## 2 · I-03 und Locomotion stoppen sauber statt falsch zu bestehen

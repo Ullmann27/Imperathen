@@ -1,0 +1,36 @@
+# Same sole-contact gate as .github/workflows/valdora-gait-contact-gate.yml.
+# Headless measurement only: no device, emulator or visual acceptance.
+valdora-gait-contact:
+  stage: validate
+  needs: []
+  timeout: 60 minutes
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - prototype/scripts/visuals/**/*
+        - prototype/tests/valdora_gait_*.gd
+        - tools/ci/valdora_gait_contact_*
+        - .gitlab/ci/valdora-gait-contact.yml
+    - when: never
+  variables:
+    DEBIAN_FRONTEND: noninteractive
+    GODOT_VERSION: "4.7.2"
+    GODOT_SILENCE_ROOT_WARNING: "1"
+    IMPERATHEN_ISOLATED_TEST: "1"
+  before_script:
+    - bash tools/ci/gitlab_bootstrap.sh full
+    - apt-get install -y --no-install-recommends python3-numpy python3-scipy python3-pil
+  script:
+    - bash tools/ci/valdora_gait_contact_stage.sh /tmp/valdora-gait
+    - mkdir -p artifacts/valdora-gait-contact
+    - python3 tools/ci/valdora_gait_contact_gate.py --godot "$(cat /tmp/valdora-gait/godot_bin)" --out artifacts/valdora-gait-contact --strict-actors boy
+    - python3 tools/ci/valdora_gait_contact_gate.py --out artifacts/valdora-gait-contact --reuse --strict-actors marcus
+  artifacts:
+    access: developer
+    when: always
+    expire_in: 30 days
+    name: 'imperathen-valdora-gait-contact-$CI_PIPELINE_ID-$CI_JOB_ID'
+    paths:
+      - artifacts/valdora-gait-contact/summary.json
+      - artifacts/valdora-gait-contact/*.log
+      - artifacts/gitlab/

@@ -45,6 +45,9 @@ var _style_phase := 0.0
 var _world_contacts := {}
 var _world_supported := {}
 var _world_swings := {}
+## Feet that were in the air when one gait replaced another. They land along
+## the crossfade first; only then may a world contact be captured for them.
+var _crossfade_airborne := {}
 var _world_previous := Transform3D.IDENTITY
 var _world_initialized := false
 var _world_action := ""
@@ -70,6 +73,12 @@ var terrain_report: Dictionary = {}
 var _terrain_active := false
 var _terrain_offsets := {"L": 0.0, "R": 0.0}
 var _terrain_normals := {"L": Vector3.UP, "R": Vector3.UP}
+## Ground offset and tilt that the last solve put into each foot. A crossfade
+## starts from that solved pose, so its fading remainder already contains them.
+var _terrain_applied := {"L": 0.0, "R": 0.0}
+var _terrain_tilted := {"L": false, "R": false}
+var _transition_terrain := {"L": 0.0, "R": 0.0}
+var _transition_tilted := {"L": false, "R": false}
 
 
 static func playback_animation(source: Animation, mode: Animation.LoopMode) -> Animation:
@@ -139,6 +148,8 @@ func capture_transition(seconds: float, follow_motion: bool = false) -> void:
 	_transition_offsets_ready = false
 	_transition_position_offsets.clear()
 	_transition_rotation_offsets.clear()
+	_transition_terrain = _terrain_applied.duplicate() if _terrain_active else {"L": 0.0, "R": 0.0}
+	_transition_tilted = _terrain_tilted.duplicate() if _terrain_active else {"L": false, "R": false}
 	if not available or seconds <= 0.0:
 		return
 	_transition_positions.clear()
@@ -217,6 +228,7 @@ func reset_world_contacts() -> void:
 	_world_contacts.clear()
 	_world_supported.clear()
 	_world_swings.clear()
+	_crossfade_airborne.clear()
 	_world_initialized = false
 	_world_action = ""
 	_turn_step_side = ""
@@ -364,6 +376,8 @@ func probe_terrain(floor_y: float, delta: float) -> float:
 	skeleton.force_update_all_bone_transforms()
 	var current := skeleton.global_transform
 	var weight := 1.0 - exp(-TERRAIN_RESPONSE * maxf(0.0, delta)) if _terrain_active else 1.0
+	_terrain_applied = {"L": 0.0, "R": 0.0}
+	_terrain_tilted = {"L": false, "R": false}
 	var lowest := INF
 	var raw := {}
 	for side: String in ["L", "R"]:
@@ -389,6 +403,15 @@ func probe_terrain(floor_y: float, delta: float) -> float:
 		# foot over lower ground must not pull the whole body down.
 		if bool(_world_supported.get(side, true)):
 			lowest = minf(lowest, float(_terrain_offsets[side]))
+	# A foot that lands while the actor comes to rest takes over its own
+	# ground gradually. Counting it at once dropped the body by the whole
+	# height difference between both feet in a single frame.
+	if _world_action == "idle" and _transition_remaining > 0.0 and _transition_duration > 0.0:
+		var settled := smoothstep(0.0, 1.0, 1.0 - _transition_remaining / _transition_duration)
+		for side: String in _crossfade_airborne:
+			if not bool(_world_supported.get(side, true)):
+				var own := float(_terrain_offsets[side])
+				lowest = minf(lowest, lerpf(lowest if is_finite(lowest) else own, own, settled))
 	if not is_finite(lowest):
 		lowest = 0.0
 	_terrain_active = true
@@ -413,12 +436,22 @@ func _terrain_target(side: String, target: Transform3D) -> Transform3D:
 	var tilt := Vector3.UP.angle_to(normal)
 	if absf(offset) < 0.002 and tilt < deg_to_rad(1.0):
 		return target
+	_terrain_applied[side] = offset
+	_terrain_tilted[side] = tilt >= deg_to_rad(1.0)
+	# While a crossfade fades out the previous solved pose, the authored foot
+	# still carries that share of the earlier ground offset and tilt. Adding
+	# the full offset again lifted the foot by up to the whole grade step at
+	# every clip change on a slope and let it sink back during the blend.
+	var carried := 0.0
+	if _transition_remaining > 0.0 and _transition_duration > 0.0:
+		carried = 1.0 - smoothstep(0.0, 1.0, 1.0 - _transition_remaining / _transition_duration)
 	var adjusted := target
-	adjusted.origin.y += offset
+	adjusted.origin.y += offset - float(_transition_terrain[side]) * carried
 	if tilt >= deg_to_rad(1.0):
 		var axis := Vector3.UP.cross(normal)
 		if axis.length_squared() > 0.000001:
-			adjusted.basis = Basis(axis.normalized(), minf(tilt, TERRAIN_MAX_TILT)) * adjusted.basis
+			var share := 1.0 - carried if bool(_transition_tilted[side]) else 1.0
+			adjusted.basis = Basis(axis.normalized(), minf(tilt, TERRAIN_MAX_TILT) * share) * adjusted.basis
 	return adjusted
 
 
@@ -429,6 +462,14 @@ func _rolling_foot_target(side: String, u: float, stance: float, current: Transf
 	# Some authored jogging takes have a shorter loaded interval than ACCAD.
 	var window_scale := minf(1.0, stance / 0.35)
 	var central_stance := u >= 0.08 * window_scale and u <= stance - 0.05 * window_scale
+	if _crossfade_airborne.has(side):
+		# A swing foot of the previous gait is still descending through the
+		# crossfade. Capturing it now would lock a sole that hangs in the air
+		# and stall its landing; it becomes a support once the blend is done.
+		if _transition_remaining > 0.0:
+			central_stance = false
+		else:
+			_crossfade_airborne.erase(side)
 	var corrected := foot
 	var body_yaw := atan2(current.basis.z.x, current.basis.z.z)
 	var contact: Dictionary = _world_contacts.get(side, {})
@@ -485,6 +526,11 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 		reset_world_contacts()
 	if action != _world_action:
 		_landing_from_stride = settle_npc_landing and action == "idle" and _world_action in ["march", "run", "retreat"]
+		_crossfade_airborne.clear()
+		if ((walking and preserve_authored_roll) or (standing and _terrain_active)) and _world_action in ["march", "run", "retreat"]:
+			for side: String in ["L", "R"]:
+				if not bool(_world_supported.get(side, false)):
+					_crossfade_airborne[side] = true
 		_world_contacts.clear()
 		_world_swings.clear()
 		_turn_step_side = ""
@@ -501,6 +547,9 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 	for side: String in ["L", "R"]:
 		var u := fposmod(phase + (0.5 if side == "L" else 0.0), 1.0)
 		var supported := standing or u <= stance
+		# On sampled ground a foot that was still swinging when the actor
+		# stopped is descending through the crossfade; it carries no weight yet.
+		var landing := standing and _terrain_active and _transition_remaining > 0.0 and _crossfade_airborne.has(side)
 		var foot: Transform3D = current * _pose[_ids["Foot_" + side]]
 		desired[side] = foot
 		if walking and preserve_authored_roll:
@@ -545,9 +594,11 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 			stepping.origin = foot.origin+Vector3(swing.offset)*(1.0-smoothstep(0.0,.65,progress))
 			targets[side] = _terrain_target(side, stepping)
 			_world_contacts.erase(side)
-		_world_supported[side] = supported
+		_world_supported[side] = supported and not landing
 	if _transition_remaining <= 0.0:
 		_landing_from_stride = false
+		if standing:
+			_crossfade_airborne.clear()
 	# A stationary actor turns with short alternating steps. Keeping both feet
 	# glued through an arbitrarily large turn would cross the legs. These are
 	# real lifted swing arcs, while the other foot remains at its saved contact.

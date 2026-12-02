@@ -1004,6 +1004,23 @@ func _locomotion_clip() -> String:
 	return "idle" if speed < stop_threshold else ("march" if speed < run_threshold else "run")
 
 
+## A jog has a flight phase where a walk has double support. Carrying the
+## phase unchanged from run into march declared a foot that was just leaving
+## the ground a loaded mid-stance walking foot; the crossfade then dragged
+## that planted sole forward (20° brake: 16.9 cm drift). Map the gait events
+## instead: run stance onto march stance and run flight onto the march
+## toe-off, per half cycle, so both feet keep their opposition.
+func _brake_carry_phase(run_phase: float) -> float:
+	var run_stance := 0.35
+	var march_stance := 0.56
+	if _gait_comparison != null:
+		run_stance = float(_gait_comparison.stance.get("run", run_stance))
+		march_stance = float(_gait_comparison.stance.get("march", march_stance))
+	var half := fposmod(run_phase, 0.5)
+	var mapped := half * march_stance / run_stance if half <= run_stance else march_stance + (half - run_stance) * 0.1
+	return fposmod(run_phase - half + mapped, 1.0)
+
+
 func _step_off_phase(action: String) -> float:
 	if action not in ["march", "run"]:
 		return 0.0
@@ -1509,6 +1526,8 @@ func _process(delta: float) -> void:
 			var next := _locomotion_clip()
 			if next != clip:
 				var carry_phase := phase if clip in ["march", "run"] and next in ["march", "run"] else 0.0
+				if clip == "run" and next == "march" and _uses_youth_mocap():
+					carry_phase = _brake_carry_phase(phase)
 				if next in ["march", "run"] and clip not in ["march", "run"]:
 					carry_phase = _step_off_phase(next)
 				_play(next, carry_phase, _locomotion_blend(next, 0.20 if _uses_youth_mocap() else (ENEMY_RECOVER_BLEND if role == "enemy" and clip in ENEMY_CUE_BLENDS else 0.13)))

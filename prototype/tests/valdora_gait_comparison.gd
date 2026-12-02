@@ -60,6 +60,9 @@ var baseline_path: String
 var capture: bool = false
 var frames_dir: String
 var frame_plan: String = "review"
+## Extra jog ticks before each brake. The stop then begins at another point of
+## the stride, so one lucky phase cannot hide a sliding sole. 0 = reference.
+var brake_shift: int = 0
 var segment_key: String
 var frame_manifest: Array[Dictionary] = []
 var close_feet: bool = false
@@ -81,6 +84,8 @@ func _initialize() -> void:
 			view_actor = arg.trim_prefix("--view=")
 		elif arg.begins_with("--baseline="):
 			baseline_path = arg.trim_prefix("--baseline=")
+		elif arg.begins_with("--brake-shift="):
+			brake_shift = clampi(int(arg.trim_prefix("--brake-shift=")), 0, 60)
 		elif arg.begins_with("--frames-dir="):
 			frames_dir = arg.trim_prefix("--frames-dir=")
 			capture = true
@@ -133,7 +138,7 @@ func _run() -> void:
 		"youth_sole_contact": FileAccess.get_sha256("res://scripts/visuals/youth_sole_contact.gd"),
 		"comparison_retarget": FileAccess.get_sha256("res://scripts/visuals/gait_comparison.gd") if FileAccess.file_exists("res://scripts/visuals/gait_comparison.gd") else "",
 	}
-	evidence["conditions"] = {"sample_hz": 60, "view": view_actor, "graphical": capture, "android_device_test": false,
+	evidence["conditions"] = {"sample_hz": 60, "brake_shift_ticks": brake_shift, "view": view_actor, "graphical": capture, "android_device_test": false,
 		"engine": Engine.get_version_info().string, "renderer": RenderingServer.get_current_rendering_method(),
 		"presentation": "Leicht/low production shadows, static Android-safe plants, 14:00 clear production light" if capture else "balanced physics observation, headless",
 		"rig_policy": "Original LOD0; B changes the gait only; no root motion; unchanged collision and follow controller",
@@ -313,7 +318,7 @@ func _play_run(label: String, sequence: Array) -> void:
 		if input.length_squared() > 0.1:
 			camera_axis = input
 		_label(str(entry[4]), false)
-		await _ticks(int(entry[1]), entry[2], bool(entry[3]), true)
+		await _ticks(int(entry[1]) + (brake_shift if str(entry[0]) in ["jog", "hill_jog"] else 0), entry[2], bool(entry[3]), true)
 		log.segments[entry[0]] = {"axis": [entry[2].x, entry[2].y], "run_button": entry[3],
 			"boy": observers.boy.result(), "marcus": observers.marcus.result(), "trace": current_trace}
 	log["final"] = {"boy": _vec(boy.global_position), "marcus": _vec(marcus.global_position)}
@@ -460,6 +465,10 @@ func _validate_coverage() -> void:
 				# Measured on the posed skin against the ground under that foot.
 				_check(int(stat.below_floor_025m_samples) == 0, "No sole deeper than 2.5 cm in its ground: %s/%s/%s has %d samples, %.1f cm at most" % [
 					terrain, segment, id, int(stat.below_floor_025m_samples), float(stat.max_penetration_m) * 100.0])
+				if segment == "brake":
+					# A loaded sole keeps its contact point while the actor stops.
+					_check(float(stat.sole_drift_max_m) <= 0.06 and float(stat.max_floor_gap_m) <= 0.05, "Loaded sole stays at its contact while braking: %s/%s/%s drifts %.1f cm, hovers %.1f cm" % [
+						terrain, segment, id, float(stat.sole_drift_max_m) * 100.0, float(stat.max_floor_gap_m) * 100.0])
 				floor_motion += int(stat.foot_floor_samples)
 				contact += int(stat.stance_samples)
 				grade = maxf(grade, float(stat.max_floor_grade_deg))

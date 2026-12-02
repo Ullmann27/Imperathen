@@ -1,0 +1,57 @@
+name: IMPERATHEN Valdora sole-contact gate (headless, no device proof)
+on:
+  pull_request:
+    branches: ['integration/valdora-zero-20261202']
+    paths:
+      - 'prototype/scripts/visuals/**'
+      - 'prototype/tests/valdora_gait_*.gd'
+      - 'tools/ci/valdora_gait_contact_*'
+      - '.github/workflows/valdora-gait-contact-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: valdora-gait-contact-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  sole-contact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GODOT_VERSION: '4.7.2'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      IMPERATHEN_ISOLATED_TEST: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Stage the original youth, Marcus and the checksum-verified engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends python3-numpy python3-scipy python3-pil unzip xz-utils
+          bash tools/ci/valdora_gait_contact_stage.sh "$RUNNER_TEMP/valdora-gait"
+          echo "GODOT_BIN=$(cat "$RUNNER_TEMP/valdora-gait/godot_bin")" >> "$GITHUB_ENV"
+      - name: Civil player youth keeps every loaded sole at its contact (reference route and six shifted stops)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/valdora-gait-contact
+          python3 tools/ci/valdora_gait_contact_gate.py --godot "$GODOT_BIN" --out artifacts/valdora-gait-contact --strict-actors boy
+      - name: Marcus keeps every loaded sole at its contact (same runs)
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/ci/valdora_gait_contact_gate.py --out artifacts/valdora-gait-contact --reuse --strict-actors marcus
+      - name: Retain measurements (no models, no archives)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: valdora-gait-contact-${{ github.run_number }}
+          path: |
+            artifacts/valdora-gait-contact/summary.json
+            artifacts/valdora-gait-contact/*.log
+          if-no-files-found: error

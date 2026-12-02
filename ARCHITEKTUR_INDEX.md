@@ -2318,6 +2318,7 @@
 - `func probe_terrain(floor_y: float, delta: float) -> float`
 - `func terrain_uneven() -> bool`
 - `func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false, surface_target: Callable = Callable()) -> void`
+- `func raise_foot(side: String, metres: float, preserve_authored_roll: bool = false) -> void`
 - `func gait_stride(action: String, metres_per_second: float, turn_rate: float = 0.0) -> float`
 - `func locomotion(action: String, phase: float, metres_per_second: float, turn_rate: float = 0.0, curve_turn_rate: float = INF) -> void`
 - `func imported_ambient(action: String, phase: float) -> void`
@@ -2683,6 +2684,7 @@
 - `func set_gaze_speaker(target: Node3D) -> void`
 - `func clear_gaze_target() -> void`
 - `func set_ambient_gaze(enabled: bool) -> void`
+- `func terrain_probe_report() -> Dictionary`
 - `static func far_foot_contacts(profile_id: String) -> bool`
 - `func world_foot_supported(side: String) -> bool`
 
@@ -2707,6 +2709,7 @@
 - `func bind(model: Node3D, level: int, report_path: String = MOTION_REPORT) -> void`
 - `func clearance(action: String, phase: float) -> float`
 - `func measure_lowest() -> float`
+- `func side_gap(side: int, surface: Vector3, normal: Vector3) -> float`
 - `func apply_to_floor(floor_y: float, action: String, phase: float, max_raise: float = .16) -> void`
 
 ## prototype/scripts/viva_country/country_field.gd
