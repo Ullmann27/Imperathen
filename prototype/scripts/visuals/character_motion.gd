@@ -376,7 +376,11 @@ func probe_terrain(floor_y: float, delta: float) -> float:
 				normal = n.normalized()
 		raw[side] = offset
 		_terrain_offsets[side] = lerpf(float(_terrain_offsets[side]), offset, weight)
-		_terrain_normals[side] = (_terrain_normals[side] as Vector3).slerp(normal, weight).normalized()
+		var previous: Vector3 = _terrain_normals[side]
+		# Nearby upward normals have the same linear and spherical limit, but
+		# slerp would try to normalize their potentially subnormal cross axis.
+		var tiny_axis := previous.cross(normal).length_squared() <= 1.0e-8
+		_terrain_normals[side] = (previous.lerp(normal, weight) if tiny_axis else previous.slerp(normal, weight)).normalized()
 		# Only a supporting sole defines the floor; a lifted swing/toe-off
 		# foot over lower ground must not pull the whole body down.
 		if bool(_world_supported.get(side, true)):
