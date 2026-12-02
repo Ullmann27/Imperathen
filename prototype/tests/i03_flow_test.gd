@@ -144,6 +144,9 @@ func _let_marcus_walk(seconds: float, until: Callable) -> float:
 func _to_lane() -> bool:
 	game._start_new_game()
 	await frames()
+	if not check(game.screen == "opening" and is_instance_valid(game.opening_overlay),
+			"I-03 prerequisite: campaign entry must open the native prologue; " + game._start_cast_problem()):
+		return false
 	game._opening_skip()
 	game._opening_next()
 	await frames(6)
