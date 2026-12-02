@@ -14,6 +14,8 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from qa_motion_port import make_qa_motion_test
+
 PACKAGE = "at.heinz.imperathen.qa"
 MARCUS_PINS = (
     "65756ee748d11ffa75b4d957c7edd99cf8514847707ded9eafd223f710ae0460",
@@ -91,6 +93,7 @@ def main() -> None:
         shutil.copytree(original, project, ignore=shutil.ignore_patterns(".godot", ".git", "android", "*.tmp", "*.bak"))
         for name in ("arena_qa.gd", "arena_qa.tscn", "arena_qa_launch_test.gd"):
             shutil.copyfile(HERE/name, project/name)
+        make_qa_motion_test(original / "tests/marcus_arena_play_test.gd", project / "arena_qa_motion_test.gd")
         is_project = project / "project.godot"
         config = is_project.read_text()
         require(config.count('run/main_scene="res://main.tscn"')==1, "Unrecognized main scene")
@@ -100,7 +103,7 @@ def main() -> None:
         config = module.read_config(preset)
         config.set("preset.0.options", "package/name", json.dumps("IMPERATHEN Arena QA"))
         exclusions = json.loads(config.get("preset.0","exclude_filter"))
-        config.set("preset.0","exclude_filter",json.dumps(exclusions+",arena_qa_launch_test.gd"))
+        config.set("preset.0","exclude_filter",json.dumps(exclusions+",arena_qa_launch_test.gd,arena_qa_motion_test.gd"))
         with preset.open("w",encoding="utf-8") as handle:
             config.write(handle,space_around_delimiters=False)
         env = dict(os.environ, GODOT_SILENCE_ROOT_WARNING="1", IMPERATHEN_ISOLATED_TEST="1",
@@ -119,12 +122,13 @@ def main() -> None:
         # the resulting exact export project before any APK can be promoted.
         command([*base,"--import","--quit"],project,env,evidence/"import-materialize.log",1050)
         command([*base,"--import","--quit"],project,env,evidence/"import.log",480,clean_engine=True)
-        for test,mark in (("res://tests/marcus_arena_play_test.gd","MARCUS_ARENA_NATIVE 26/26"),("res://arena_qa_launch_test.gd","ARENA_QA_LAUNCH_PASS")):
+        for test,mark in (("res://arena_qa_motion_test.gd","MARCUS_ARENA_QA_NATIVE 26/26"),("res://arena_qa_launch_test.gd","ARENA_QA_LAUNCH_PASS")):
             command([*base,"--fixed-fps","60","--script",test],project,env,evidence/(Path(test).stem+".log"),240,clean_engine=True,marker=mark)
         command([*base,"--quit-after","180"],project,env,evidence/"startup.log",90,clean_engine=True)
         draft = stage/"ArenaQA.apk"
         command([*base,"--export-debug","Android ARM64",str(draft)],project,env,evidence/"export.log",900,clean_engine=True)
         info=command([str(tools/"aapt"),"dump","badging",str(draft)],project,env,evidence/"android-manifest.log",45)
+        require("application-label:'IMPERATHEN Arena QA'" in info, "APK does not identify itself as Arena QA")
         expected_code=config.get("preset.0.options","version/code")
         expected_name=json.loads(config.get("preset.0.options","version/name"))
         require(f"package: name='{PACKAGE}' versionCode='{expected_code}' versionName='{expected_name}'" in info, "Final manifest package or source version mismatch")
