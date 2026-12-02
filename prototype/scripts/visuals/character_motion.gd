@@ -464,7 +464,7 @@ func _rolling_foot_target(side: String, u: float, stance: float, current: Transf
 	return corrected
 
 
-func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false) -> void:
+func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false, surface_target: Callable = Callable()) -> void:
 	# Root translation and turning are owned by the collision body. A local
 	# animation alone cannot keep a planted sole at its world contact while the
 	# body turns or changes speed. Solve those same, unstretched leg lengths to
@@ -565,9 +565,13 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 			if t >= 1.0:
 				_world_contacts[_turn_step_side] = {"transform": desired[_turn_step_side], "phase": phase}
 				_turn_step_side = ""
+	if surface_target.is_valid():
+		for side: String in targets:
+			targets[side] = surface_target.call(side, targets[side], world_foot_supported(side))
 	# Lower the pelvis only as far as a saved contact requires. This keeps both
 	# the upper and lower leg at their actual rest lengths during a hard stop.
 	var lower_pelvis := 0.0
+	var support_shift := Vector2.ZERO
 	for side: String in targets:
 		if walking and preserve_authored_roll and Transform3D(targets[side]).origin.distance_to(Transform3D(desired[side]).origin)<0.001:
 			continue
@@ -577,9 +581,18 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 		var horizontal := Vector2(target.x-hip.x, target.z-hip.z).length()
 		var vertical := sqrt(maxf(0.0001, reach*reach-horizontal*horizontal))
 		lower_pelvis = maxf(lower_pelvis, hip.y-target.y-vertical)
+		if surface_target.is_valid() and world_foot_supported(side) and horizontal > 0.001:
+			# When the downhill support foot trails the hip, shift a little weight towards it.
+			# This affects only the visual pelvis. The capsule remains the movement authority.
+			var drop := maxf(0.0, hip.y - target.y - 0.16)
+			var reachable := sqrt(maxf(0.0, reach * reach - drop * drop))
+			var needed := maxf(0.0, horizontal - reachable)
+			if needed > support_shift.length():
+				support_shift = Vector2(target.x - hip.x, target.z - hip.z).normalized() * needed
 	if lower_pelvis > 0.0:
 		var pelvis_pose: Transform3D = _pose[_ids.Pelvis]
-		_place("Pelvis", pelvis_pose.basis, pelvis_pose.origin-Vector3.UP*minf(lower_pelvis,0.16))
+		var weight_shift := Vector3(support_shift.x, 0.0, support_shift.y).limit_length(0.055)
+		_place("Pelvis", pelvis_pose.basis, pelvis_pose.origin - Vector3.UP * minf(lower_pelvis, 0.16) + weight_shift)
 		# Preserve the authored local upper body after its parent has moved.
 		skeleton.force_update_all_bone_transforms()
 		for bone in skeleton.get_bone_count():

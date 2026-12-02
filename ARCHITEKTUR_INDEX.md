@@ -2273,7 +2273,7 @@
 - `func reset_terrain() -> void`
 - `func probe_terrain(floor_y: float, delta: float) -> float`
 - `func terrain_uneven() -> bool`
-- `func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false) -> void`
+- `func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false, surface_target: Callable = Callable()) -> void`
 - `func gait_stride(action: String, metres_per_second: float, turn_rate: float = 0.0) -> float`
 - `func locomotion(action: String, phase: float, metres_per_second: float, turn_rate: float = 0.0, curve_turn_rate: float = INF) -> void`
 - `func imported_ambient(action: String, phase: float) -> void`
@@ -2304,6 +2304,12 @@
 - `static func deformed_vertex(vertex: Vector3, gait: Color, fraction: float) -> Vector3`
 - `func set_step_fraction(fraction: float) -> void`
 - `func sync(by_role: Dictionary, gait_by_role: Dictionary = {}, starts_by_role: Dictionary = {}) -> void`
+
+## prototype/scripts/visuals/gait_comparison.gd
+
+- `extends RefCounted`
+- `func bind(profile_path: String, model_path: String, skeleton: Skeleton3D) -> bool`
+- `func apply(skeleton: Skeleton3D, action: String, cycle: float) -> void`
 
 ## prototype/scripts/visuals/gear_visuals.gd
 
@@ -2591,6 +2597,8 @@
 - `func set_conversation_focus(enabled: bool) -> void`
 - `func keep_talking() -> void`
 - `func keep_working() -> void`
+- `func set_gait_comparison(profile_path: String) -> bool`
+- `func get_gait_comparison_receipt() -> Dictionary`
 - `func locomotion_stride(action: String) -> float`
 - `func sample_pose(action: String, normalized: float) -> void`
 - `func set_jug_carry(enabled: bool) -> void`

@@ -1658,7 +1658,69 @@ func _plant_contacts(delta: float) -> void:
 		stance = 0.35 if clip == "run" else 0.56
 	if _gait_comparison != null and _gait_comparison.stance.has(clip):
 		stance = float(_gait_comparison.stance[clip])
-	_motion.plant_world_feet(clip, phase, delta, stance,preserve_roll)
+	var surface_target := Callable()
+	if role == "companion" and detail <= 1 and MarcusModel.owns(active_model_path) and clip in ["idle", "march", "run"]:
+		if collision_owner != null and collision_owner.is_on_floor() and collision_owner.get_floor_normal().dot(Vector3.UP) < cos(deg_to_rad(3.0)):
+			surface_target = _marcus_surface_target.bind(collision_owner)
+	_motion.plant_world_feet(clip, phase, delta, stance, preserve_roll, surface_target)
+
+
+func _marcus_surface_target(side: String, target: Transform3D, supported: bool, owner: CharacterBody3D) -> Transform3D:
+	# Solve at the final world-space support target, which can trail the capsule on a slope.
+	var ankle := target.origin
+	var space := owner.get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.create(ankle + Vector3.UP * 0.35, ankle + Vector3.DOWN * 0.60, 1, [owner.get_rid()])
+	var hit := space.intersect_ray(query)
+	if hit.is_empty():
+		return target
+	var normal: Vector3 = hit.normal
+	var surface: Vector3 = hit.position
+	if normal.dot(Vector3.UP) < cos(owner.floor_max_angle):
+		return target
+	var rig := _motion.skeleton
+	var foot := rig.find_bone("Foot_" + side)
+	var shin := rig.find_bone("Shin_" + side)
+	var rest_inverse := rig.get_bone_global_rest(foot).basis.orthonormalized().inverse()
+	if supported:
+		var up := (target.basis * rest_inverse * Vector3.UP).normalized()
+		target.basis = Basis(Quaternion(up, normal)) * target.basis
+	var footprint := target.basis * rest_inverse
+	# These points are in the Marcus boot's model-space rest frame (metres from the ankle).
+	var toe := Vector3(0, -0.051, 0.167)
+	if supported:
+		var forward := (footprint * Vector3.BACK).normalized()
+		var hip := rig.global_transform * _motion._point("Thigh_" + side)
+		var rig_scale := rig.global_transform.basis.get_scale().y
+		var reach := (rig.get_bone_rest(shin).origin.length() + rig.get_bone_rest(foot).origin.length()) * rig_scale
+		var lowest_hip := hip - Vector3.UP * 0.16 * rig_scale
+		var grounded_ankle := Vector3(ankle.x, surface.y + 0.061 * rig_scale / maxf(normal.y, 0.1), ankle.z)
+		if lowest_hip.distance_to(grounded_ankle) > reach and (hip - ankle).dot(forward) > 0.0:
+			# Roll the heel up around the planted toe only when the trailing leg needs it.
+			var toe_offset := footprint * toe
+			var planted_toe := ankle + toe_offset
+			planted_toe.y -= (planted_toe - surface).dot(normal) / normal.y
+			var axis := normal.cross(forward).normalized()
+			var low := 0.0
+			var high := deg_to_rad(68.0)
+			for iteration in 6:
+				var angle := (low + high) * 0.5
+				var trial_ankle := planted_toe - Basis(axis, angle) * toe_offset
+				if trial_ankle.distance_to(lowest_hip) > reach:
+					low = angle
+				else:
+					high = angle
+			target.basis = Basis(axis, high) * target.basis
+			footprint = target.basis * rest_inverse
+			ankle = planted_toe - footprint * toe
+			target.origin = ankle
+	var minimum := INF
+	var across := -1.0 if side == "L" else 1.0
+	for corner: Vector3 in [Vector3(0, -0.054, -0.057), toe, Vector3(-0.055, -0.053, 0.055),
+			Vector3(0.055, -0.053, 0.055), Vector3(across * 0.012, -0.061, 0.106)]:
+		minimum = minf(minimum, (ankle + footprint * corner - surface).dot(normal))
+	var correction := -minimum / normal.y
+	target.origin.y += correction if supported else maxf(0.0, correction)
+	return target
 
 
 func _standing_smith_support(owner: CharacterBody3D) -> bool:
