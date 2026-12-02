@@ -26,6 +26,12 @@ erhalten. Kein Ersatz der freigegebenen Modelle und kein Main-Merge.
 
 ## Abgelehnte Figurendarstellung – Heinz, 02.12.2026
 
+Heinz lehnt alle generischen Erwachsenen als sichtbare Darsteller ab. Das gilt
+für Eltern, Dorfbewohner, Handwerker, Stadtbevölkerung, Truppen und historische
+Figuren, einschließlich Galerie, Distanzmodellen und Ladefehlern. Sextus und
+Vibius behalten ihre eigenen geprüften Originale. Unbesetzte Interaktionen
+werden für die Produktion zurückgestellt. Vorhandene Spielstände bleiben lesbar.
+
 Caesar darf im Prolog, in der Figurengalerie und in weiteren Spielansichten
 ausschließlich mit seiner eigenen realistischen Figur dargestellt werden.
 Das bisher verwendete generische Offiziersmodell ist als Caesar verworfen.

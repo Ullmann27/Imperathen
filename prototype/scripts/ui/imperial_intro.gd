@@ -252,6 +252,7 @@ func _ready() -> void:
 	_camera.add_child(_stage)
 	if _level >= 1:
 		_far = Fx.LegionColumn.new()
+		_far.hide()
 		_far.name = "FarCohort"
 		_stage.add_child(_far)
 		_far_standards = Fx.StandardBearers.new()
@@ -277,6 +278,7 @@ func _ready() -> void:
 	eagle_metal.set_shader_parameter("ramp", 0.0)
 	_eagle.material = eagle_metal
 	_near = Fx.LegionColumn.new()
+	_near.hide()
 	_near.name = "NearCohort"
 	_stage.add_child(_near)
 	_near_standards = Fx.StandardBearers.new()

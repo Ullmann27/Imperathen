@@ -1,10 +1,31 @@
 # Storygestik und unterschiedliche Werkreaktionen
 
-## Die erreichbare Caesar-Szene
+## Übergabe und Bewegungsquellen vom 2. Dezember
 
-Der normale Einstieg in I‑00 lädt weiterhin das vorhandene Drehbuch, die realen Godot-Lagerbilder sowie die exakt zugeordneten Caesar-/Labienus-Originalaufnahmen. Der Regisseur gibt jetzt die unveränderte Beat-ID an die additive Godot-Gestik weiter. In „Berichte“ betont Caesar die Aufforderung mit der rechten Hand. Beim Aufbruch verwendet er eine breitere, linke Bewegung. Auf Labienus folgt eine stille Kopfreaktion. Filmzeit, Untertitel, Stimmen und Gegen-/Totalenschnitte bleiben im vorhandenen Regisseur. Die Fuß- und Wurzelposen und die Männer im Hintergrund erhalten keine neuen Bewegungsbefehle.
+Das Drive-Original `IMPERATHEN_Codex_Uebergabe.zip` ist 9.504.877 Byte groß. SHA-256 `89bfc1801100dbd9583b4999700c0bf9a66330930e3cc3845ddbf1c672778136`. Die Prüfsummen beider Archive stimmen. Blender öffnet die Quelle mit 18 benannten Aktionen. Godot 4.7.2 importiert das GLB mit 65 Knochen. Bei der Abtastung bewegen sich je nach Entwurf 17 bis 41 Knochen.
 
-Der lokale Produktionstest am echten Szenenrig misst 19,1 cm zusätzliche Bewegung rechts, 23,0 cm Unterschied links und 9,0° stille Kopfreaktion. Pause, erneute Abtastung derselben Zeit, Audioidentität, Framingwechsel und unveränderte Kampagnendaten sind getrennt geprüft. Das vorhandene Caesar-Modell bleibt als vorläufiges Offiziersmodell markiert. Diese Arbeit ist native additive Figurenanimation auf dem eingebundenen Rig, keine Freigabe der historischen Gesichtsähnlichkeit und kein Rokoko-Originalexport.
+| Eingangsdatei | SHA-256 |
+| --- | --- |
+| `IMPERATHEN_Motion_18.glb` | `4ebeb193f4ef97ccaef88e3f3765a656e4a0e2eda6f14ecc7f19e8ef43e145f0` |
+| `IMPERATHEN_Motion_Source.blend` | `66975126af5bba6e38a1ba6827fabbfade6150a89b1a7abf292b54aa8cc93dea` |
+
+Die Grundbewegungen stammen aus der [Universal Animation Library von Quaternius](https://quaternius.com/packs/universalanimationlibrary.html). Die mitgelieferte [CC0-Lizenz](../19_motion_combat/quaternius_ual/License.txt) stimmt bytegenau mit der Lizenz im Projekt überein. Das Skript `tools/characters/extract_motion18.py` reproduziert die 131.245 Byte der sieben ausgewählten Rotationsprofile. Es prüft die Quellprüfsumme. Körpergröße, Basisgang, Position und Bodenkontakt kommen vom Zielrig und seiner Steuerung.
+
+Der CSV-Katalog nennt 74 unterschiedliche Rokoko-Suchpräfixe aus Welle 3 und 4. Die Storydatei beschreibt weitere zwölf Abläufe. Der Eintrag zur Familienübergabe und die Gruppe `INNEN` geben die Prüfsituationen für den echten Hauskrug und die Sitzmöbel vor. Die verwendeten Kontaktbewegungen werden im Spiel auf Hände, Gefäß und Sitzhöhe abgestimmt. Das Paket enthält für diese Übergänge keinen fertigen GLB-Clip. Im vorliegenden Auftrag wurde keine Rokoko-FBX-Datei importiert.
+
+## Aktueller Darstellerstand
+
+Heinz hat alle generischen Erwachsenen als Darsteller abgelehnt. Sextus und Vibius haben eigene, ihrer Identität zugeordnete Originalmodelle. Beide sind über „Figuren“ erreichbar. Die übrigen Orts- und Dialogrollen sind in der Entwicklungsfassung zurückgestellt, solange ihre Modelle fehlen. Die normalen Missionseinstiege prüfen die Besetzung vor dem Lesen oder Ersetzen eines vorhandenen Spielstands.
+
+Caesars echte Meshy-Quelldatei ließ sich aus der privaten Drive-Sicherung wiederherstellen und mit der vom Eigentümer zugeordneten Quellprüfsumme verifizieren. Sie umfasst 97.248.940 Byte und 2.245.620 Dreiecke mit drei eingebetteten Bildern. Die lokale Blender-Nahansicht zeigt die ausgearbeitete Kinnlinie im Original. In der älteren 30.000-Dreieck-Fassung brechen Kinnkontur und Haaransatz sichtbar auf. Beide Modelle haben null Skins und null Animationsclips. Die Quelldatei steht für die Charakterentwicklung bereit. Die Spielkamera zeigt während der beiden historischen Stimmen Lager oder Feldzeichen. Das Menü kann die Originalstimmen separat abspielen. Diese Ansicht schreibt keinen Spielstand. Die untexturierte Alternativfassung ist ebenfalls statisch.
+
+Die folgenden Valdora-Messungen stammen aus der vorausgegangenen Funktionsprüfung. Sie dokumentieren die erhaltene Missions-, Bewegungs- und Kontaktlogik. Eine neue Sichtprüfung der Familienszenen erfordert eigene, geeignete Darsteller für Julia und Silvanus. Die archivierten Kandidaten beider Eltern enthalten vier Detailstufen und zeigen im Gesicht und an der Kleidung die beanstandete Ausführung. Sie bleiben gesperrt.
+
+## Vorherige Funktionsprüfung im Elternhaus
+
+Bei der Antwortauswahl schaute Julia durch die Wand am Spieler vorbei. Der alte Regisseur gab die Familienaufstellung bei Einstellungswechseln frei. Die Familie hält ihre Position jetzt über die Schnitte. Julia dreht sich im stillen Eröffnungsbild in 0,9 Sekunden vom Tisch zum tatsächlichen Sohn. Beim ersten Wort betrug die Blickabweichung 0,27° am Bett und 0,14° auf der anderen Tischseite. Bis dahin hatte sie sich um 56,3° bzw. 19,7° gedreht. Die Kamera blickt quer über den Tisch, damit Silvanus die Drehung nicht verdeckt.
+
+Die Familienkrug-Übergabe in I‑01 hält Silvanus an, bis seine Hand am Krug ist. Im Buchungstakt betrug der Abstand Haut–Keramik 2,50 mm beim Jungen und 0 mm beim Vater. Der Durchlauf über Brunnen, Tisch und Vater bis VID‑C bestand 45/45, der ausführliche Ablauf 289/289 Prüfungen. Die frühere Übergabe an Cassia in I‑03 und das Hinsetzen auf dem dreibeinigen Hocker behalten ihre eigenen Anker und Regeln. Die Sitzprüfung des Jungen maß im unteren Prozent der ausgewerteten Körper-/Stoffpunkte 6,5 mm Eindringen in die Sitzfläche.
 
 ## Valdora im selben Wetter
 
@@ -16,9 +37,12 @@ Der separate ältere `npc_behavior_world_test` hat auf demselben lokalen Assetst
 
 Gaius geht für die Töpferei zwischen 09:00 und 10:00 zur nördlichen Quergasse. Sabina arbeitet dann am Tuchstand und nimmt erst von 14:00 bis 15:00 ihren Weg zu Tullias Arbeitsstand am Ostweg. Der native Routenversuch mit unverändertem älteren Speicherstand misst morgens Gaius bei 12,27 m, Sabina am eigenen Stand und nach dem Zeitwechsel Gaius bis auf 1,4 cm zurück am Töpferhof sowie Sabina bei 11,71 m auf dem Ostweg. Die alten Erkundungs-/Arbeitswege, die Vorräte und die Datei bleiben unverändert.
 
-## Brutus und zusätzliche Bewohner
+## Caesar und Brutus auf ihren eigenen Profilen
 
-Brutus hat die bestehende Katalog-ID `hist:brutus` und einen zeitgebundenen Eintrag `III-18` („Brutus’ Frage“, Privathaus in Rom, 44 v. Chr., Originalblatt PDF S. 200). Das Produktionsspiel liefert bislang ausführbare Missionsdaten von I‑01 bis I‑14. Die vorhandene Brutus-Studie hat kein nachgewiesenes Produktionsrig, und der vorliegende Szenenaudit meldet wiederholte Zeilen und Produktionssprache. Deshalb wird kein bestehender erwachsener Stellvertreter als Brutus ausgegeben, keine Stimme ersetzt, keine Chronik als spielbare Szene bezeichnet und kein früherer Storytrigger erfunden. Die zwölfjährige Valdora-Figur behält ihre eigene Identität.
+Die eigene Gangstudie für Caesar ist in den Bewegungsdaten erhalten. Ihr früherer Galerieeinsatz auf einem Offiziersmodell wurde entfernt.
+
+Brutus erhält für die bestehende ID `hist:brutus` die Profile `Brutus_RestrainedWalk` und `Brutus_Guilt`. Der native Test liest Gang und Reaktion auf einem technischen Prüfskelett und verwirft die Zuordnung an fremde Figuren. Das dokumentierte Brutus-Atelier enthält eine statische Studie ohne Armatur. In der Kampagne sind I‑01 bis I‑14 ausführbar. „Brutus’ Frage“ gehört zum späteren Eintrag III‑18 in Rom, 44 v. Chr. Für einen sichtbaren Auftritt fehlen das skinnierte Brutus-Modell und die ausführbare Szene.
+
 
 ## Zwei zusätzliche Einwohner
 
