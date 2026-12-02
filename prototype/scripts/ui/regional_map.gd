@@ -8,12 +8,14 @@ signal atlas_requested
 const Plan := preload("res://scripts/world/world_stream_plan.gd")
 const Footpath := preload("res://scripts/world/regional_footpath.gd")
 const Layout := preload("res://scripts/world/village/village_layout.gd")
+const HudStyle := preload("res://scripts/ui/roman_hud/hud_style.gd")
 const SPANS := [90.0,360.0,1800.0,8000.0,32000.0]
 var canvas: MapCanvas
 var details: Label
 var route_button: Button
 var selected := ""
 var view := {}
+var _actions: Array[Button] = []
 
 func _ready() -> void:
 	name = "RegionalMap"
@@ -27,7 +29,9 @@ func _ready() -> void:
 	layout.add_theme_constant_override("separation",6)
 	add_child(layout)
 	layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT,Control.PRESET_MODE_MINSIZE,10)
-	var header := HBoxContainer.new()
+	var header := HFlowContainer.new()
+	header.add_theme_constant_override("h_separation", 6)
+	header.add_theme_constant_override("v_separation", 4)
 	layout.add_child(header)
 	var title := Label.new()
 	title.text = "IMPERATHEN  /  REGION"
@@ -52,21 +56,30 @@ func _ready() -> void:
 	details.add_theme_color_override("font_color",Color("e1d9bc"))
 	details.add_theme_font_size_override("font_size",13)
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	details.clip_text = true
+	details.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	footer.add_child(details)
 	route_button = _button(footer,"Route setzen",_route)
 	route_button.disabled = true
+	resized.connect(_refresh_action_sizes)
+	get_viewport().size_changed.connect(_refresh_action_sizes)
+	_refresh_action_sizes()
 	update_view(view)
 	canvas.focus_player()
 
 func _button(parent: Control, caption: String, handler: Callable) -> Button:
 	var button := Button.new()
 	button.text = caption
-	button.custom_minimum_size = Vector2(46,44)
 	button.add_theme_font_size_override("font_size",14)
 	button.pressed.connect(handler)
 	parent.add_child(button)
+	_actions.append(button)
 	return button
+
+func _refresh_action_sizes() -> void:
+	var side := ceilf(HudStyle.TOUCH_MIN * HudStyle.units_per_dp(get_viewport()))
+	for button in _actions:
+		button.custom_minimum_size = Vector2.ONE * side
 
 func update_view(next: Dictionary) -> void:
 	view = next
