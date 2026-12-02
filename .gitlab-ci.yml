@@ -11,7 +11,8 @@ variables:
   PYTHONDONTWRITEBYTECODE: "1"
   PYTHONUNBUFFERED: "1"
   DEBIAN_FRONTEND: noninteractive
-  SOURCE_SHA: "43965504a10e494328476721d8b572be517834a6"
+  SOURCE_SHA: "6c0ffd779eeec1b3d255c9183304a2142f7d073b"
+  SOURCE_TREE: "e9cae0e8b79ebc1a00bf7d8d5056f048dab685bb"
 snapshot-45-android-build:
   stage: validate
   image: ubuntu:24.04
@@ -27,6 +28,13 @@ snapshot-45-android-build:
       apt-get install -y --no-install-recommends git git-lfs ca-certificates curl unzip xz-utils sudo python3 python3-yaml python3-numpy python3-scipy python3-pil nodejs blender ffmpeg xvfb xauth mesa-utils libx11-6 libxcursor1 libxi6 libxrandr2 libxxf86vm1 libsm6 libxrender1 libasound2t64 libgl1-mesa-dri libvulkan1 libxkbcommon0 fontconfig
       test "$(git rev-parse HEAD)" = "$CI_COMMIT_SHA"
       git rev-parse HEAD HEAD^{tree} > evidence/controller.txt
+      cat > evidence/qa-artifact-scope.txt <<'EOF'
+      Private CI evidence for Valdora gait QA. The official 45 groups, source checks, verified QA builder,
+      signature, package contents, original input pins and complete byte readback apply before an APK
+      enters evidence/verified-candidate. The restricted job artifact expires after 14 days. The source
+      checks and diagnostics are retained on failure. The separate A/B receipt records its own status.
+      This control branch has no package-registry upload, deletion or rotation and no Store operation.
+      EOF
       df -h . /tmp > evidence/disk.txt
     - |
       set -eu
@@ -36,6 +44,7 @@ snapshot-45-android-build:
       GIT_LFS_SKIP_SMUDGE=1 git -C "$product" fetch --depth 1 --no-tags origin "$SOURCE_SHA"
       GIT_LFS_SKIP_SMUDGE=1 git -C "$product" checkout --detach FETCH_HEAD
       test "$(git -C "$product" rev-parse HEAD)" = "$SOURCE_SHA"
+      test "$(git -C "$product" rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
       git -C "$product" lfs pull
       git -C "$product" rev-parse HEAD HEAD^{tree} > evidence/product-source.txt
       test -z "$(git -C "$product" status --porcelain)"
@@ -98,8 +107,8 @@ snapshot-45-android-build:
           if result.get("error"): print("ACTUAL_BUILD_BLOCKER",result["error"])
       PY
       test "$build_rc" -eq 0
-      # Preserve the actual verified diagnostic candidate before testing the
-      # historical output pins. This does not publish to the registry.
+      # Private QA handoff. Require the original byte pins before staging any downloadable APK.
+      python3 -B tools/integration/stage_local_originals.py --check > "$CI_PROJECT_DIR/evidence/youth-delivery-pin-check.log" 2>&1 || { cat "$CI_PROJECT_DIR/evidence/youth-delivery-pin-check.log"; echo "PRIVATE_QA_CANDIDATE_ONLY_NO_DELIVERY_APPROVAL"; exit 1; }
       python3 -B - <<'PY'
       import json,os,pathlib,sys
       root=pathlib.Path.cwd()
@@ -113,29 +122,11 @@ snapshot-45-android-build:
       publication=canonical.publish_candidate(root,out,receipt,result)
       print("VERIFIED_PRIVATE_QA_APK",json.dumps(publication["candidate"],sort_keys=True))
       PY
-      # No existing pin changed or waived for ordinary delivery.
-      # The private candidate can be inspected, but is not accepted for delivery
-      # if this additional comparison fails.
-      python3 -B tools/integration/stage_local_originals.py --check > "$CI_PROJECT_DIR/evidence/youth-delivery-pin-check.log" 2>&1 || { cat "$CI_PROJECT_DIR/evidence/youth-delivery-pin-check.log"; echo "PRIVATE_QA_CANDIDATE_ONLY_NO_DELIVERY_APPROVAL"; exit 1; }
-      # Original verified registry publisher and retention contract, no custom
-      # upload of unvalidated game content or plaintext signing keys.
-      python3 -B - <<'PY'
-      import json,os,pathlib,sys
-      root=pathlib.Path.cwd()
-      out=pathlib.Path(os.environ["CI_PROJECT_DIR"])/"evidence"
-      sys.path.insert(0,str(root/"tools/ci"))
-      import gitlab_candidate_package as publisher
-      import apk_registry_retention as retention
-      from cloud_workflow import toolchain_receipt
-      publication=json.loads((out/"verified-candidate/PUBLICATION.json").read_text())
-      registry=publisher.publish(out/"verified-candidate",publication,os.environ.get("CI_JOB_TOKEN",""),out/"registry-receipt.json")
-      tools=toolchain_receipt(out/"toolchain-installation.json",root)
-      signer=pathlib.Path(tools["toolchain"]["android_sdk_root"])/"build-tools/35.0.1/apksigner"
-      retained=retention.guard(out/"registry-receipt.json",signer,out/"registry-retention.json",apply=True,token=os.environ.get("CI_JOB_TOKEN",""),signer_environment={"JAVA_HOME":tools["toolchain"]["java_home"],"PATH":os.defpath,"LANG":"C.UTF-8"})
-      assert retained.get("rotation_complete") is True
-      assert retained.get("current_state")=="retained" and retained.get("current_package_id")==registry["package_id"]
-      print("VERIFIED_RETAINED_QA_DOWNLOAD",json.dumps({"bytes":registry["apk"]["bytes"],"sha256":registry["apk"]["sha256"],"download_url":registry["download_url"],"source_commit":registry["source_commit"],"release_approved":False}))
-      PY
+      # The checked APK, complete signature and package reports, checksum and source receipts
+      # are already inside evidence/verified-candidate. GitLab collects these developer-only
+      # job artifacts. No registry upload, package rotation, deployment or store operation runs.
+  after_script:
+    - python3 -B qa/valdora_gait_probe.py
   artifacts:
     access: developer
     when: always
