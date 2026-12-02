@@ -367,7 +367,7 @@ func _advance_behavior(elapsed: float) -> void:
 			# Face the well and work the rope; the domain books no water here.
 			_face_point(actor,to_global(Vector3(SmartObjects.WELL.x,0.0,SmartObjects.WELL.y)),elapsed)
 			figure.keep_working()
-		elif activity == "work" and actual_speed < .05 and actor.position.distance_to(item.at) < .15:
+		elif activity == "work" and actual_speed < .05 and _at_work_station(actor.position, item.at, id):
 			var bench := SmartObjects.work_focus(id,activity,actor.position,item.at)
 			if bench != Vector2.INF:
 				_face_point(actor,to_global(Vector3(bench.x,0.0,bench.y)),elapsed)
@@ -385,6 +385,15 @@ func _advance_behavior(elapsed: float) -> void:
 		actor.set_meta("intent",activity)
 		actor.set_meta("activity","march" if actual_speed > .05 else activity)
 		actor.set_meta("yielding",hit != null or activity == "yield" or local_target != Vector3.INF and motion.length_squared() < .00000001)
+
+
+func _at_work_station(at: Vector3, station: Vector3, id: String) -> bool:
+	# The two exact indoor routes ride their baked floor above the layout
+	# origin. Keep the usual arrival radius elsewhere and reject another level.
+	if SmartObjects.has_covered_workplace(id):
+		var offset := at - station
+		return Vector2(offset.x, offset.z).length() < 0.15 and absf(offset.y) < 0.35
+	return at.distance_to(station) < 0.15
 
 
 func _local_motion(id: String, actor: CharacterBody3D, target: Vector3, mode: String, speed: float, elapsed: float) -> Vector3:

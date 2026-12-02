@@ -12,6 +12,7 @@ const SocialMemory = preload("res://scripts/domain/npc_social_memory.gd")
 const VERSION := 1
 const STEP := 0.5
 const PLAYER_CENTER_HEIGHT := 0.9
+const SmartObjects := preload("res://scripts/world/village/village_smart_objects.gd")
 const ACTIVITIES := ["work", "patrol", "explore", "socialize", "rest", "meal", "errand", "weather_pause", "greet", "yield", "space", "flee", "alert", "assist", "absent"]
 const REASONS := ["daily_work", "watch", "curiosity", "company", "shared_interest", "familiar_neighbor", "tired", "injured", "rain", "familiar_face", "friendly", "distrust", "personal_space", "danger", "alarm", "help_injured", "unavailable", "midday_break", "household_errand", "evening_rest"]
 const INTEREST_LABELS := {
@@ -253,7 +254,8 @@ static func _decide_all(data: Dictionary, delta: float, sight_check: Callable = 
 			person.last_greet = now
 			person.next_decision = now+2.5
 			continue
-		if rain and not guard_duty and (catalog[id].ambient or str(actual.get("assignment","idle")) in ["farm","woodcamp","quarry"]):
+		if rain and not guard_duty and (catalog[id].ambient or str(actual.get("assignment","idle")) in ["farm","woodcamp","quarry"]) \
+				and not (data.get("origin_id", "") == "italia" and SmartObjects.has_covered_workplace(id)):
 			_choose(person,"weather_pause","rain",now)
 			continue
 		var partner := _nearby_partner(id,perceived,traits,previous,behavior.social,available,sight_check,visibility_cache)

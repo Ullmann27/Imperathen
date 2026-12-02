@@ -1,0 +1,17 @@
+# Storygestik und unterschiedliche Werkreaktionen
+
+## Die erreichbare Caesar-Szene
+
+Der normale Einstieg in I‑00 lädt weiterhin das vorhandene Drehbuch, die realen Godot-Lagerbilder sowie die exakt zugeordneten Caesar-/Labienus-Originalaufnahmen. Der Regisseur gibt jetzt die unveränderte Beat-ID an die additive Godot-Gestik weiter. In „Berichte“ betont Caesar die Aufforderung mit der rechten Hand. Beim Aufbruch verwendet er eine breitere, linke Bewegung. Auf Labienus folgt eine stille Kopfreaktion. Filmzeit, Untertitel, Stimmen und Gegen-/Totalenschnitte bleiben im vorhandenen Regisseur. Die Fuß- und Wurzelposen und die Männer im Hintergrund erhalten keine neuen Bewegungsbefehle.
+
+Der lokale Produktionstest am echten Szenenrig misst 19,1 cm zusätzliche Bewegung rechts, 23,0 cm Unterschied links und 9,0° stille Kopfreaktion. Pause, erneute Abtastung derselben Zeit, Audioidentität, Framingwechsel und unveränderte Kampagnendaten sind getrennt geprüft. Das vorhandene Caesar-Modell bleibt als vorläufiges Offiziersmodell markiert. Diese Arbeit ist native additive Figurenanimation auf dem eingebundenen Rig, keine Freigabe der historischen Gesichtsähnlichkeit und kein Rokoko-Originalexport.
+
+## Valdora im selben Wetter
+
+Nerva und Octavia arbeiten bei Regen weiter, wenn ihre originalen überdachten Orte vorhanden sind und die gewöhnliche Bewohnerentscheidung „Arbeit“ auswählt. Ihre vorhandenen Routen führen zur Fabrica oder Taberna. Am Ort wenden sie sich dem tatsächlichen Amboss- bzw. Tresenanker zu und spielen die bestehende Arbeitsbewegung. Die offen stehende Flavia legt weiter eine Regenpause ein. Lucius versieht weiter Wachdienst. Der native Test prüft die tatsächliche Dachkollision und bewegte Handknochen. Simulationsuhr, Inventarregeln, Ortswechsel, Routenautorität und Spielstandsformat bleiben unverändert.
+
+## Brutus und zusätzliche Bewohner
+
+Brutus hat die bestehende Katalog-ID `hist:brutus` und einen zeitgebundenen Eintrag `III-18` („Brutus’ Frage“, Privathaus in Rom, 44 v. Chr., Originalblatt PDF S. 200). Das Produktionsspiel liefert bislang ausführbare Missionsdaten von I‑01 bis I‑14. Die vorhandene Brutus-Studie hat kein nachgewiesenes Produktionsrig, und der vorliegende Szenenaudit meldet wiederholte Zeilen und Produktionssprache. Deshalb wird kein bestehender erwachsener Stellvertreter als Brutus ausgegeben, keine Stimme ersetzt, keine Chronik als spielbare Szene bezeichnet und kein früherer Storytrigger erfunden. Die zwölfjährige Valdora-Figur behält ihre eigene Identität.
+
+Es wurden vorhandene Bewohner und Aufgaben unterschieden. Der strenge Bewohnervertrag validiert den vollständigen gespeicherten Roster. Neue persistente Bewohner-IDs brauchen eine explizit geprüfte Migration und wurden hier nicht ergänzt.

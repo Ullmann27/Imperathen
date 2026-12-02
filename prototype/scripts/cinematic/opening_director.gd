@@ -7,6 +7,7 @@ signal shot_finished(shot_id: String)
 
 const SafeVegetation := preload("res://scripts/vegetation/vegetation_safe.gd")
 const HistoricalStage = preload("res://scripts/cinematic/i00_stage.gd")
+const CommandActing := preload("res://scripts/cinematic/i00_command_acting.gd")
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
 const ImperialIntro = preload("res://scripts/ui/imperial_intro.gd")
 const I00_SHOTS := ["legions_halt", "aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart"]
@@ -89,6 +90,7 @@ var _speaker_posed := false
 # Standalone playback/review retains its original shot-clock contract.
 var _beat_owned := false
 var _line_actor_id := ""
+var _line_beat_id := ""
 var _acting_seconds := 0.0
 var _interior_film := false
 
@@ -137,10 +139,11 @@ func play(next_shot: String, seconds: float, reduce_motion := false, beat_second
 
 ## Establish the line identity separately from the actor framed by the camera.
 ## The following cuts can change framing without resetting the same speaker.
-func begin_beat(actor_id: String) -> void:
+func begin_beat(actor_id: String, beat_id := "") -> void:
 	_i00_beat_origin = float(_i00_stage.get("_legion_clock")) if active and is_instance_valid(_i00_stage) else 0.0
 	_beat_owned = true
 	_line_actor_id = actor_id
+	_line_beat_id = beat_id
 	speaking = not actor_id.is_empty()
 
 
@@ -242,6 +245,7 @@ func finish() -> void:
 	_release_speaker()
 	_beat_owned = false
 	_line_actor_id = ""
+	_line_beat_id = ""
 	_acting_seconds = 0.0
 	_release_cinematic_cast()
 	_interior_film = false
@@ -623,7 +627,8 @@ func _apply_sample(normalized_time: float) -> void:
 
 
 func _sample_speaker_pose() -> void:
-	if shot_id in I00_SHOTS and (paused or not is_visible_in_tree()):
+	var historical := shot_id in I00_SHOTS
+	if historical and (paused or not is_visible_in_tree()):
 		return
 	if is_instance_valid(_speaker):
 		if speaking:
@@ -633,6 +638,8 @@ func _sample_speaker_pose() -> void:
 			# A silent pause or reaction: nobody mouths a line.
 			_speaker.reset_motion()
 			_speaker_posed = false
+	if historical and speaking and _beat_owned and not _line_beat_id.is_empty() and is_instance_valid(_i00_stage):
+		CommandActing.sample(_i00_stage.speaker("caesar"), _line_beat_id, _line_actor_id, _acting_seconds)
 
 
 ## Over-the-shoulder and table framings derived from the live figures, with
@@ -891,7 +898,7 @@ func _change_speaker(next_shot: String) -> void:
 		return
 	_release_speaker()
 	_speaker_actor = mission_actor_id
-	if next_shot in ["caesar_orders", "labienus_orders"]:
+	if next_shot in ["caesar_orders", "labienus_orders"] or next_shot == "legions_depart" and _beat_owned and _line_actor_id == "caesar":
 		var historical_id := "caesar" if next_shot == "caesar_orders" else "labienus"
 		# A reaction cut frames the listener; the line actor keeps speaking.
 		if _beat_owned and _line_actor_id in ["caesar", "labienus"]:

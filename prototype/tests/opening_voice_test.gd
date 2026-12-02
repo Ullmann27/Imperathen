@@ -26,6 +26,11 @@ func _run() -> void:
 	game.ui._finish_intro()
 	game.ui.action_requested.emit("new_game", {})
 	var voice = game.opening_voice
+	# New Life now has a silent authored title-to-world bridge before beat 0.
+	# Verify the silence, then drive the same film clock into the spoken line.
+	if game.opening_bridge_elapsed >= 0.0:
+		check(not voice.is_active(), "The historical title bridge remains silent")
+		game._opening_process(game.opening_director.INTRO_BRIDGE_SECONDS)
 	check(voice.is_active() and voice.current.get("line_id") == "I-00.i00_detail", "I-00 starts the correct recording")
 	game._opening_set_paused(true)
 	check(is_instance_valid(voice._player) and voice._player.stream_paused and not voice.is_processing(), "Pause stops the stream and phoneme clock")
