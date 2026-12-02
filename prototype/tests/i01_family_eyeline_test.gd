@@ -18,8 +18,15 @@ func _observe(label: String, listener_id: String) -> void:
 	check(error < 25.0, label + " mother faces " + listener_id)
 	check(mother._social_focus.target() == listener, label + " tracks the actual conversation partner")
 	observations.append({"moment":label, "listener":listener_id, "error_deg":snappedf(error,0.01), "obstructed":blocked, "model":mother.active_model_path})
-	if label in ["i01_a_choice_cut","i01_a_react"]:
-		await capture(label)
+	if not capture_dir.is_empty() and label in ["i01_a_choice_cut","i01_a_react"]:
+		# Draw the exact measured pose without advancing the film or its actors.
+		DirAccess.make_dir_recursive_absolute(capture_dir)
+		var overlay_visible: bool = game.opening_overlay.visible
+		game.opening_overlay.hide()
+		RenderingServer.force_draw(false)
+		var image := root.get_texture().get_image()
+		check(image != null and not image.is_empty() and image.save_png(capture_dir.path_join(label + ".png")) == OK, "saved native frame " + label)
+		game.opening_overlay.visible = overlay_visible
 
 
 func _run() -> void:
@@ -34,6 +41,8 @@ func _run() -> void:
 	game.set_physics_process(false)
 	game.ui._finish_intro()
 	await _start()
+	if not capture_dir.is_empty():
+		game.world.set_quality("low")
 	var before := JSON.stringify(game.model.data)
 	var mother: Person = game.world.get_cinematic_figure("julia")
 	var start_position := mother.global_position
