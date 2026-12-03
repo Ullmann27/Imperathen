@@ -14,6 +14,8 @@ func _initialize() -> void:
 		quit(2)
 		return
 	images = OS.get_environment("IMPERATHEN_PORT_CAPTURE_PATH")
+	if not images.is_empty():
+		RenderingServer.render_loop_enabled = false
 	run.call_deferred()
 
 func check(ok: bool, label: String) -> void:
@@ -113,6 +115,10 @@ func run() -> void:
 		var choice: String = {"aquileia":"weigh","ostia":"share","capua":"letter"}[id]
 		if not press(visit, Ports.CITIES[id].choices[choice].label): break
 		check(Ports.state(game.model.data).answers[id]==choice and visit.status.text.contains(Ports.CITIES[id].choices[choice].reply),"Reply and persistent decision: "+id)
+		# A frame at the exact button press precedes the actor's first gesture.
+		# Let the normal speaker/listener performance reach its authored beat.
+		for tick in 57:
+			await physics_frame
 		await photograph(id+"-gespraech")
 		game._save(false)
 		var restored := Model.new()
