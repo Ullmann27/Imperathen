@@ -121,13 +121,19 @@ func _run() -> void:
 	if not (is_instance_valid(actor._resident_prop) and Hook.fits(actor._motion.skeleton)):
 		_finish()
 		return
-	var near := _measure(actor, "nearest detail")
-	actor._reload(1)
-	for frame in 10:
-		actor._process(1.0 / 60.0)
-		await process_frame
-	var next := _measure(actor, "next detail")
-	_check(near.distance_to(next) <= MAX_MOVED_ON_DETAIL_CHANGE_M, "The handle keeps its place in the hand over the detail change (moved %.1f mm)" % (near.distance_to(next) * 1000.0))
+	var previous := Vector3.INF
+	for level in 4:
+		actor._reload(level)
+		actor._check_lod = 100000.0
+		for step in 4:
+			actor.drive(0.0 if step == 0 else 1.15)
+			for frame in 9:
+				actor._process(1.0 / 60.0)
+			var at := _measure(actor,"LOD %d / %s" % [level,"idle" if step == 0 else "walk %d" % step])
+			if previous.is_finite():
+				_check(previous.distance_to(at) <= MAX_MOVED_ON_DETAIL_CHANGE_M,
+					"The handle keeps its place across walking and detail changes (%.2f mm)" % (previous.distance_to(at)*1000.0))
+			previous = at
 	actor.free()
 	_finish()
 

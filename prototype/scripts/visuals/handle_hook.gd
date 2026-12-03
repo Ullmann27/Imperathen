@@ -9,10 +9,7 @@ extends RefCounted
 ## space. A hand without finger joints has no hook (fits() is false); nothing
 ## is closed on its behalf.
 ##
-## What this does not do: a hand whose four fingers are one piece of surface
-## closes as a whole, so it cannot follow a handle that is bowed. Such a
-## handle bears on the outer fingers and stands clear of the middle ones
-## (tests/resident_basket_grip_test.gd measures both).
+## Named rigs can supply their measured knuckle angles for a bowed handle.
 
 const FINGERS := ["Index", "Middle", "Ring", "Pinky"]
 ## Bend of a finger's first, second and third joint toward the palm, within
@@ -71,7 +68,7 @@ static func turn(skeleton: Skeleton3D, side: String) -> Basis:
 
 
 ## Closes the four fingers to a hook and lays the thumb over it.
-static func close(skeleton: Skeleton3D, side: String) -> void:
+static func close(skeleton: Skeleton3D, side: String, knuckle_degrees: Dictionary = {}) -> void:
 	var word := _word(side)
 	var palm := rest_frame(skeleton, side).y
 	for finger: String in FINGERS + ["Thumb"]:
@@ -88,6 +85,8 @@ static func close(skeleton: Skeleton3D, side: String) -> void:
 				continue
 			var own := (rest.basis.orthonormalized().inverse() * axis.normalized()).normalized()
 			var degrees := THUMB_DEG if finger == "Thumb" else float(HOOK_DEG[joint])
+			if joint == 1 and knuckle_degrees.has(finger):
+				degrees = float(knuckle_degrees[finger])
 			skeleton.set_bone_pose_rotation(bone, (skeleton.get_bone_rest(bone).basis.get_rotation_quaternion() * Quaternion(own, deg_to_rad(degrees))).normalized())
 
 

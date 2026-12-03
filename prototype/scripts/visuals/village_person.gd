@@ -49,6 +49,10 @@ const HandleHook = preload("res://scripts/visuals/handle_hook.gd")
 ## The neighbour's basket as it is carried: its size, and where its handle
 ## stands above the rim, in the basket's own metres.
 const BASKET_SIZE := 0.75
+## Metres in Gaius's posed wrist frame. All four original skins share this
+## basket contact; the four knuckles follow its measured wicker arc.
+const GAIUS_BASKET_CONTACT := Vector3(.027142, .074443, -.019830)
+const GAIUS_BASKET_KNUCKLES := {"Index":-9.49,"Middle":19.11,"Ring":14.42,"Pinky":-17.60}
 const BASKET_HANDLE_FROM_M := 0.19
 const BASKET_HANDLE_HALF_M := 0.067
 ## Half the width of a hand on the handle, in world metres.
@@ -1413,15 +1417,20 @@ func _hang_basket_from_hook(skeleton: Skeleton3D) -> void:
 	var upright := skeleton.global_basis.orthonormalized()
 	var scale := skeleton.global_basis.get_scale().y
 	_motion.reach_world_wrist("L", skeleton.to_global(skeleton.get_bone_global_pose(hand).origin), upright * HandleHook.turn(skeleton, "L"))
-	HandleHook.close(skeleton, "L")
+	var gaius := meshy_asset_id == "story_gaius"
+	HandleHook.close(skeleton, "L", GAIUS_BASKET_KNUCKLES if gaius else {})
 	skeleton.force_update_all_bone_transforms()
 	var handle: Dictionary = HandleHook.handle(_resident_prop, "basket", BASKET_HANDLE_FROM_M, BASKET_HANDLE_HALF_M)
-	# The handle's line under the hand, in the skeleton's metres.
-	var line := PackedVector3Array()
-	for point: Vector3 in handle.line:
-		if absf(point.x - Vector3(handle.middle).x) * BASKET_SIZE <= BASKET_HAND_HALF_M:
-			line.append((point - Vector3(handle.middle)) * BASKET_SIZE / scale)
-	var crook := HandleHook.crook(skeleton, body, "L", active_model_path, line, float(handle.radius) * BASKET_SIZE / scale)
+	var crook: Vector3
+	if gaius:
+		crook = skeleton.get_bone_global_pose(hand) * (GAIUS_BASKET_CONTACT / scale)
+		upright *= Basis(Vector3.UP,deg_to_rad(5.10)) * Basis(Vector3.BACK,deg_to_rad(-2.63))
+	else:
+		var line := PackedVector3Array()
+		for point: Vector3 in handle.line:
+			if absf(point.x - Vector3(handle.middle).x) * BASKET_SIZE <= BASKET_HAND_HALF_M:
+				line.append((point - Vector3(handle.middle)) * BASKET_SIZE / scale)
+		crook = HandleHook.crook(skeleton, body, "L", active_model_path, line, float(handle.radius) * BASKET_SIZE / scale)
 	var basis := upright.scaled(Vector3.ONE * BASKET_SIZE)
 	_resident_prop.global_transform = Transform3D(basis, skeleton.to_global(crook) - basis * Vector3(handle.middle))
 	_resident_prop.show()
@@ -1979,13 +1988,14 @@ func _process(delta: float) -> void:
 			phase = animator.current_animation_position / animator.current_animation_length
 	_apply_motion()
 	_advance_motion18(delta)
-	_sync_resident_prop()
 	_plant_contacts(delta)
 	_ground_youth()
 	_face.advance(delta,clip,detail)
 	_apply_fidgets(delta)
 	_apply_gaze(delta)
 	_update_cloth_sway(delta)
+	# Setting a carried prop earlier leaves it above the planted hand.
+	_sync_resident_prop()
 
 
 ## Standing with nothing to do: the player's figure and the named story

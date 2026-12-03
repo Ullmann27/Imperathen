@@ -2496,7 +2496,7 @@
 - `static func fits(skeleton: Skeleton3D, side: String = "L") -> bool`
 - `static func rest_frame(skeleton: Skeleton3D, side: String) -> Basis`
 - `static func turn(skeleton: Skeleton3D, side: String) -> Basis`
-- `static func close(skeleton: Skeleton3D, side: String) -> void`
+- `static func close(skeleton: Skeleton3D, side: String, knuckle_degrees: Dictionary = {}) -> void`
 - `static func handle(prop: Node3D, key: String, from_height: float, half_width: float) -> Dictionary`
 - `static func hand_triangles(body: Node, skeleton: Skeleton3D, side: String) -> PackedVector3Array`
 - `static func nearest_on_triangle(point: Vector3, a: Vector3, b: Vector3, c: Vector3) -> Vector3`
