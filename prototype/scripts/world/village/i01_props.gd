@@ -868,8 +868,8 @@ func _sample_well(seconds: float) -> void:
 		bucket = ready_pose.interpolate_with(pickup,t)
 		lean = lerpf(ready_lean,55.0,t)
 		right = bucket*bucket_grip
-		# It opens and stays out while the bucket swings away from under it.
-		left = bucket*bucket_second
+		# Once the fingers open, lift away from the near stave.
+		left = bucket*bucket_second + Vector3.UP*(0.10*_leaving(10.1,10.6,seconds))
 		weights.x = minf(1.0-smoothstep(.68,1.0,t),lerpf(1.0,HAND_REACHING,smoothstep(0.0,.1,t)))
 		grip_basis = hand_basis
 		hold = Vector2(_opening(10.1,10.9,seconds),HAND_CLOSED)
@@ -919,7 +919,18 @@ func _sample_well(seconds: float) -> void:
 		hold = Vector2(HAND_CLOSED,lerpf(HAND_LOOSE,HAND_BEARING,t))
 	var crank := _water_motion.windlass_for_bucket(bucket)
 	if phase in ["reach_crank","lower_bucket","fill_bucket","raise_bucket","secure_bucket","release_crank"]:
-		right = crank
+		# Grip near the projecting end of the 15.9 cm peg. The thumb and
+		# fingers can then surround its two faces clear of the lever.
+		right = crank + basis.x * 0.054
+		if phase == "reach_crank":
+			var start := 1.1 if seconds < 6.0 else 11.5
+			var gather := smoothstep(start,start + 0.32,seconds)
+			right += basis.x * (0.12 * (1.0 - gather))
+			weights.y = smoothstep(start,start + 0.12,seconds)
+		elif phase == "release_crank":
+			var start := 5.3 if seconds < 6.0 else 12.8
+			right += basis.x * (0.14 * _leaving(start,start + 0.55,seconds))
+			weights.y = 1.0 - smoothstep(start + 0.38,start + 0.6,seconds)
 		grip_basis = basis
 		on[1] = _on_crank(basis,crank)
 	_wrists(left,right,grip_basis,weights,lean,hold,on)

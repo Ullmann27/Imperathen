@@ -386,6 +386,37 @@ func _solids(nodes: Array) -> Array:
 	return solids
 
 
+## Minimum skin-to-wood gap at the projecting grip. Rays hit the visible
+## bevelled peg triangles, limited to the actual length between lever and tip.
+func _peg_clearance(points: PackedVector3Array, solid: Dictionary, axis: Vector3) -> float:
+	var node: Node3D = solid.instance
+	var inverse := node.global_transform.affine_inverse()
+	# Resolve the rotating handle centre from the outer cap of the actual mesh.
+	var maximum := -INF
+	var cap := AABB()
+	for local: Vector3 in solid.faces:
+		var corner := node.global_transform * local
+		var axial := corner.dot(axis)
+		if axial > maximum + 0.0001:
+			maximum = axial
+			cap = AABB(corner,Vector3.ZERO)
+		elif absf(axial - maximum) < 0.0001:
+			cap = cap.expand(corner)
+	var centre := cap.get_center() - axis * (0.15 * Water.FOOTPRINT)
+	var nearest := INF
+	for point in points:
+		var axial := (point - centre).dot(axis)
+		if axial < 0.0 or axial > 0.15 * Water.FOOTPRINT:
+			continue
+		var toward := centre + axis * axial - point
+		if toward.length_squared() > 0.042 * 0.042:
+			continue
+		var hit: Dictionary = solid.triangles.intersect_ray(inverse * point, inverse.basis * toward.normalized())
+		if not hit.is_empty():
+			nearest = minf(nearest,point.distance_to(node.global_transform * Vector3(hit.position)))
+	return nearest
+
+
 func _face_normal(faces: PackedVector3Array, face: int) -> Vector3:
 	return (faces[face * 3 + 1] - faces[face * 3]).cross(faces[face * 3 + 2] - faces[face * 3])
 
@@ -759,6 +790,14 @@ func _run() -> void:
 		whole_hands[side] = _skin(world._figure, skeleton, hand_bones, 0.5, 2.0, 1)
 	var in_solid := {}
 	var solid_samples := 0
+	var winding := {}
+	for phase in ["lower_bucket", "fill_bucket", "raise_bucket", "secure_bucket"]:
+		winding[phase] = {"frames": 0, "depth_m": 0.0, "near_m": 0.0, "touch_samples": 0}
+	var crank_solid: Dictionary = {}
+	for solid: Dictionary in solids:
+		if solid.name == "Well_Crank":
+			crank_solid = solid
+			break
 	var last_hands := {}
 	var last_wrists := {}
 	var last_engaged := {}
@@ -812,6 +851,8 @@ func _run() -> void:
 		var poses: Array = []
 		for bone in skeleton.get_bone_count():
 			poses.append(skeleton.get_bone_global_pose(bone))
+		if winding.has(phase):
+			winding[phase].frames += 1
 		var groups := {"hand L": whole_hands.L, "hand R": whole_hands.R}
 		if frame % 2 == 0:
 			groups["arms"] = arm_skin
@@ -819,7 +860,13 @@ func _run() -> void:
 		solid_samples += 1
 		for group: String in groups:
 			var world_points := _skin_world(skeleton, groups[group], poses)
+			if group == "hand R" and winding.has(phase) and frame % 6 == 0 and not crank_solid.is_empty():
+				var near := _peg_clearance(world_points, crank_solid, props._water_motion.well.global_basis.x.normalized())
+				winding[phase].touch_samples += 1
+				winding[phase].near_m = maxf(winding[phase].near_m,near)
 			for met: Dictionary in _in_solids(world_points, solids):
+				if winding.has(phase) and met.what == "Well_Crank":
+					winding[phase].depth_m = maxf(winding[phase].depth_m,float(met.depth_m))
 				var key := "%s in %s" % [group, str(met.what)]
 				var known: Dictionary = in_solid.get(key, {"depth_m": 0.0, "samples": 0, "over": 0})
 				known.samples = int(known.samples) + 1
@@ -997,6 +1044,9 @@ func _run() -> void:
 	_check(float(gaze.fastest_step_deg) <= MAX_HEAD_STEP_DEG, "The head never snaps between two samples (fastest %.1f degrees: %s)" % [float(gaze.fastest_step_deg), str(gaze.fastest_at)])
 	_check(props.full_jug_carried(), "The full jug returns to carry")
 	_check(_flexion(skeleton, "L") >= CLOSED, "The carrying left hand stays closed on the jug afterwards (closure %.2f)" % _flexion(skeleton, "L"))
+	for phase: String in winding:
+		var hold: Dictionary = winding[phase]
+		_check(hold.frames >= 30 and hold.touch_samples >= 5 and hold.depth_m <= MAX_SKIN_IN_SOLID_M and hold.near_m <= 0.004, "%s: real hand and arm clear the rotating wood and the skin stays on the finite peg (%d samples, %.1f mm inside, %.1f mm gap)" % [phase,hold.touch_samples,hold.depth_m*1000.0,hold.near_m*1000.0])
 	# Real skin against the real triangles of well and jug: the handles' own
 	# meshes, not the bars the enclosure pre-check models.
 	_check(solids.size() >= 8 and solid_samples >= 600, "The skin was measured against %d closed meshes of well and jug in %d samples" % [solids.size(), solid_samples])
@@ -1012,7 +1062,7 @@ func _run() -> void:
 		var where := "nothing met" if float(deepest.depth_m) <= 0.0 else "deepest %.1f mm in %s at %s %.2f s, %s, %d samples over %.0f mm" % [float(deepest.depth_m) * 1000.0, str(deepest.what), str(deepest.phase), float(deepest.second), str(deepest.joint), over, MAX_SKIN_IN_SOLID_M * 1000.0]
 		_check(float(deepest.depth_m) <= MAX_SKIN_IN_SOLID_M, "The skin of %s never lies inside a solid of well or jug (%s)" % [group, where])
 	_finish({"phases": phases, "worst": worst, "enclosure": enclosed.values(), "body_in_bucket": through_by_phase, "gaze": gaze, "body_skin_points": body_skin.size(), "bucket_samples": bucket_frames, "jug_points": jug_points.size(),
-		"skin_in_solids": {"limit_m": MAX_SKIN_IN_SOLID_M, "samples": solid_samples, "meshes": solids.map(func(solid: Dictionary) -> String: return str(solid.name)), "met": in_solid.values()}, "dump": dumps, "timeline": rows, "frames": shot})
+		"winding_contact": winding, "skin_in_solids": {"limit_m": MAX_SKIN_IN_SOLID_M, "samples": solid_samples, "meshes": solids.map(func(solid: Dictionary) -> String: return str(solid.name)), "met": in_solid.values()}, "dump": dumps, "timeline": rows, "frames": shot})
 
 
 func _finish(extra: Dictionary) -> void:

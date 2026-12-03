@@ -34,6 +34,7 @@ var _sides := Vector2(0.18, 0.18)
 var _grip_centre := {}
 var _palm_centre := {}
 var _knuckles := {}
+var _civil_youth := false
 ## Thickness of what the left and right hand hold, in metres.
 var spans := Vector2.ZERO
 ## Least closure per hand (left, right) while something is held in it.
@@ -41,6 +42,7 @@ var held := Vector2(-1.0, -1.0)
 
 
 func bind(model: Node3D, asset_path: String) -> void:
+	_civil_youth = asset_path.begins_with("res://assets/characters/hero_meshy_italia_civil_")
 	_targets.clear()
 	_joints.clear()
 	_grip_centre.clear()
@@ -198,6 +200,10 @@ func contact_centre(side: String, bearing: float = 0.0, span: float = 0.0) -> Ve
 	if not _grip_centre.has(side):
 		return Vector3.ZERO
 	var closed: Vector3 = _grip_centre[side]
+	if _civil_youth and side == "R" and span >= THICK_SPAN and bearing < 0.01:
+		# The civil right hand was mirrored from his left. Its real pads
+		# wrap the wooden crank at this offset from the thin-grip crook.
+		return closed + Vector3(0.0, -0.015, 0.044)
 	if span >= THICK_SPAN:
 		var knuckles: Dictionary = _knuckles[side]
 		closed = knuckles.origin + knuckles.along * (0.008 - span * 0.5) + knuckles.inward * (0.024 + span * 0.5)
