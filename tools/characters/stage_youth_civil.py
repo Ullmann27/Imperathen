@@ -8,6 +8,7 @@ Runs, in order, the committed steps
      in the retargeted clips (shoulder rotation and the returning guard elbow),
   4. rebuild_youth_civil_arms.py, which replaces the loose skin remnants
      between sleeve and hand by one closed arm surface per side,
+  5. straighten_youth_head.py, followed by the original neckline and brow finish,
 and installs the untracked runtime derivatives:
   prototype/assets/characters/hero_meshy_italia_civil_{0..3}.glb
   prototype/assets/animations/accad_youth_civil_motion.json
@@ -31,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 from ground_youth_fall import ground_final_youth
+from finish_youth_civil_neck import finish_neck_and_brow
 ORIGINAL_MANIFEST = ROOT / "docs/28_city_sandbox/original-youth-runtime.json"
 
 
@@ -79,7 +81,9 @@ def main() -> int:
                 # The scratch directory is not part of the result: the report is pinned by digest.
                 grounding["path"] = Path(grounding["path"]).name
             final_motion["lods"][level]["death_grounding"] = grounding
-            shutil.copyfile(source, target)
+            front = work / f"head-front-{level}.glb"
+            subprocess.run([sys.executable, str(HERE / "straighten_youth_head.py"), str(source), str(front)], check=True)
+            target.write_bytes(finish_neck_and_brow(front.read_bytes()))
             final_motion["lods"][level]["installed_sha256"] = digest(target)
             installed.append({"path": str(target.relative_to(ROOT)) if target.is_relative_to(ROOT) else str(target),
                               "sha256": digest(target), "bytes": target.stat().st_size})

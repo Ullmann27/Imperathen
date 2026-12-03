@@ -18,16 +18,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ACTORS = ("boy", "marcus")
 KEYS = ("below_floor_025m_samples", "max_penetration_m", "max_floor_gap_m", "sole_drift_max_m")
-## The civil player figure is the owner's original and never the arena Marcus.
-## Its LOD0 is the build of the pinned source archive recorded in
-## tools/integration/stage_local_originals.py (PINNED_OUTPUTS), since
-## 03.12.2026 with the closed arm skin of rebuild_youth_civil_arms.py. The
-## Debian/Ubuntu producers of
-## docs/44_integration/evidence/youth_reproducibility_20261201/comparison.json
-## have not built that pipeline yet: their checksum is added when they have.
+## Hash the currently admitted original bodies. The youth includes the
+## closed civil arms, frontal head and fitted neckline. Older report hashes
+## continue to belong to the branches that produced those private meshes.
 IDENTITY = {
     "boy": {"model": "res://assets/characters/hero_meshy_italia_civil_0.glb", "joints": 35, "sha256": (
-        "ed71106ed8a3cccd9cd3486a2700332dbc2b6728e7d75bb1aa8efed1b49462f6",)},
+        "9e239c976974c27cd1eeaabadc90b1af84aed70d916d30728df81adeb0e04c42",)},
     "marcus": {"model": "res://assets/characters/marcus_quality_0.glb", "joints": 17, "sha256": ()},
 }
 ## Every segment, not only braking: a loaded sole may not slide further than
