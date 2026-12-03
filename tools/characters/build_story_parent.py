@@ -607,6 +607,35 @@ def lay_hair_spikes(body, arm, limit: float) -> int:
     return moved
 
 
+def fit_rutilus_smile(tier) -> int:
+    """Raise the two mouth corners of this specific closed-mouth original.
+
+    Landmarks and radii are metres on the authenticated 1.81 m model.
+    Only soft tissue at the commissures and adjacent cheeks may move.
+    """
+    tier.shape_key_add(name="Basis")
+    key = tier.shape_key_add(name="Smile")
+    to_local = tier.matrix_world.to_3x3().inverted()
+    count = 0
+    for point in key.data:
+        x, depth, height = tier.matrix_world @ point.co
+        forward = min(1.0, max(0.0, (-depth - .021) / .024))
+        if height < 1.57 or height > 1.69 or abs(x) > .079 or forward == 0:
+            continue
+        forward *= forward * (3.0 - 2.0 * forward)
+        delta = Vector((0, 0, 0))
+        for side in (-1, 1):
+            corner = math.exp(-((x-side*.025)/.016)**2 - ((height-1.6175)/.011)**2) * forward
+            cheek = math.exp(-((x-side*.0305)/.017)**2 - ((height-1.630)/.014)**2) * forward
+            delta += Vector((side*.0032*corner, .00165*corner-.0010*cheek, .0059*corner+.0014*cheek))
+        if delta.length >= .000045:
+            point.co += to_local @ delta
+            count += 1
+    if count < 30:
+        raise ValueError("Rutilus near tier has insufficient original lip-corner geometry")
+    return count
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--person", choices=sorted(PEOPLE), required=True)
@@ -761,6 +790,8 @@ def main() -> None:
         bpy.ops.object.select_all(action="DESELECT")
         tier.select_set(True)
         arm.select_set(True)
+        if args.person == "rutilus" and level < 2:
+            fit_rutilus_smile(tier)
         path = args.out / ("%s_%d.glb" % (person["asset"], level))
         bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", use_selection=True, export_apply=False,
                                   export_animations=True, export_animation_mode="NLA_TRACKS", export_skins=True,

@@ -2486,7 +2486,7 @@
 - `func bind(model: Node3D, actor_identity: String) -> void`
 - `func advance(delta: float, action: String, detail: int) -> void`
 - `func pose(action: String, normalized: float, detail: int) -> void`
-- `func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float) -> void`
+- `func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0) -> void`
 
 ## prototype/scripts/visuals/far_ranks.gd
 

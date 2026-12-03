@@ -138,7 +138,7 @@ func _expression(action: String, at_time: float) -> PackedFloat32Array:
 	return result
 
 
-func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float) -> void:
+func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0) -> void:
 	if _distant:
 		return
 	# The two actors blink at different times. Use the same clock as the
@@ -149,6 +149,7 @@ func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, w
 		_values[side] = smoothstep(0, .058, t) * (1.0 - smoothstep(.065, .17, t))
 	if pleased:
 		_values[3] = maxf(_values[3], .22 * weight)
+	_values[3] = maxf(_values[3], smile)
 	_apply()
 
 

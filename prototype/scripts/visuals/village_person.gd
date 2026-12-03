@@ -1198,7 +1198,10 @@ func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: floa
 		return false
 	sample_pose("talk" if is_speaker else "idle",fposmod(seconds / (1.7 if is_speaker else 3.6),1.0))
 	_dialog_performance.sample(animator,_motion.skeleton,_library_asset(),is_speaker,cue_id,seconds,span)
-	_face.sample_dialogue_expression(seconds, is_speaker, "joke" in cue_id or "react_help" in cue_id, _dialog_performance.last_weight)
+	var smile := 0.0
+	if is_speaker and meshy_asset_id == "story_rutilus" and cue_id == "capua_rutilus_hearth":
+		smile = smoothstep(.20, .64, seconds) * (1.0 - smoothstep(.89, 1.48, seconds))
+	_face.sample_dialogue_expression(seconds, is_speaker, "joke" in cue_id or "react_help" in cue_id, _dialog_performance.last_weight, smile)
 	_apply_gaze(1.0/60)
 	_update_pose_dress()
 	return true
