@@ -1,5 +1,7 @@
 extends Node
 
+const Survival := preload("res://scripts/domain/player_survival.gd")
+const Provisions := preload("res://scripts/city_trade_catalog.gd")
 const AudioBuses = preload("res://scripts/audio/audio_buses.gd")
 const DialoguePlayer = preload("res://scripts/audio/dialogue_player.gd")
 const VoiceLines = preload("res://scripts/audio/voice_lines.gd")
@@ -45,6 +47,8 @@ var world
 var ui
 var screen := "intro"
 var mode := "person"
+var _drink_remaining := 0.0
+var _drink_origin := Vector3.ZERO
 var atlas
 var atlas_return := ""
 var valley
@@ -119,6 +123,7 @@ func _ready() -> void:
 	model = ModelScript.new()
 	model.new_game()
 	model.changed.connect(_mark_changed)
+	model.player_rescued.connect(_on_player_rescued)
 	world = WorldScript.new()
 	add_child(world)
 	world.setup(model.data)
@@ -187,7 +192,10 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if screen != "playing" or not is_instance_valid(world):
+		_drink_remaining = 0.0
 		return
+	if _drink_remaining > 0.0:
+		_advance_drink(delta)
 	# Geometry queries, authoritative motion and contact windows share the
 	# physics clock. Rendering or a slow UI refresh cannot create extra hits.
 	model.set_player_position(world.get_player_position())
@@ -197,7 +205,7 @@ func _physics_process(delta: float) -> void:
 		if fighting or simulation_elapsed + 0.000001 >= 0.1:
 			_flush_simulation()
 	else:
-		model.advance(delta)
+		model.advance(delta,world.take_survival_travel(),world.take_survival_sprint())
 	world.sync_combat_state(model.data)
 
 
@@ -212,7 +220,7 @@ func _flush_simulation() -> void:
 	var elapsed := simulation_elapsed
 	simulation_elapsed = 0.0
 	model.set_player_position(world.get_player_position())
-	model.advance(elapsed)
+	model.advance(elapsed,world.take_survival_travel(),world.take_survival_sprint())
 	world.sync_combat_state(model.data)
 
 
@@ -222,6 +230,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if screen == "opening":
 		return
 	if event.is_action_pressed("ui_cancel"):
+		if screen == "provisions":
+			_pause()
+			get_viewport().set_input_as_handled()
+			return
 		if screen in ["saved_life", "saved_chronicle", "cast_notice", "save_notice"]:
 			_on_go_back_requested()
 			get_viewport().set_input_as_handled()
@@ -242,6 +254,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_go_back_requested() -> void:
+	if screen == "provisions":
+		_pause()
+		return
 	if screen in ["cast_notice","save_notice","saved_life"]:
 		_show_menu()
 		return
@@ -338,6 +353,84 @@ func _notification(what: int) -> void:
 		get_tree().quit()
 
 
+func _on_player_rescued() -> void:
+	# Return the live capsule before the next autosave samples its position.
+	if not session_started:
+		return
+	world.return_home_after_collapse()
+	if screen == "city_exploration":
+		_leave_city_exploration.call_deferred()
+	ui.notify("Du bist ohnmächtig geworden. Nach zwei Stunden Versorgung wachst du zu Hause auf.")
+
+
+func _show_provisions(feedback := "") -> void:
+	if not session_started or not Survival.available(model.data):
+		return
+	screen = "provisions"
+	var d: Dictionary = model.data
+	var s: Dictionary = d.world_state.get("survival",Survival.fresh())
+	var text := "Sättigung %d / 100 · Wasser %d / 100\nAusdauer %d / %d · Stufe %d · %.0f m unter Belastung" % [roundi(s.food),roundi(s.water),roundi(d.village.unarmed.stamina),roundi(Survival.limit(s)),Survival.level(s,d.player.age),s.trained_m]
+	var choices: Array = []
+	var water := Survival.source(d)
+	if not water.is_empty():
+		choices.append({"label":water+" · trinken","action":"drink_at_water","enabled":s.water<99.999})
+	if Survival.at_hearth(d):
+		choices.append({"label":"Getreidebrei essen · 1 Getreide","action":"eat_porridge","enabled":s.food<99.999 and d.resources.grain>0})
+	var bag: Dictionary = d.village.get("city_trade",{}).get("inventory",{})
+	for id: String in Survival.ITEMS:
+		if int(bag.get(id,0)) > 0:
+			choices.append({"label":"%s · %d im Beutel" % [Provisions.ITEMS[id].name,bag[id]],"action":"city_consume","payload":{"item_id":id}})
+	if choices.is_empty():
+		text += "\nAm Dorfbrunnen kannst du trinken. Am Familientisch kannst du aus dem Dorfvorrat Brei essen."
+	if not feedback.is_empty():
+		text += "\n" + feedback
+	choices.append({"label":"Zur Pause","action":"provisions_back"})
+	ui.show_dialog("Versorgung",text,choices)
+
+
+func _begin_drink() -> void:
+	if not session_started or screen not in ["playing","provisions"] or _drink_remaining > 0.0:
+		return
+	model.set_player_position(world.get_player_position())
+	if not Survival.available(model.data) or Survival.source(model.data).is_empty() or Survival.state(model.data).water >= 99.999:
+		return
+	if screen == "provisions":
+		_resume()
+	if screen == "playing":
+		_drink_origin = world.get_player_position()
+		_drink_remaining = 2.5
+		ui.notify("Du trinkst. Bleib kurz an der Wasserstelle.")
+
+
+func _advance_drink(delta: float) -> void:
+	var position: Vector3 = world.get_player_position()
+	var moved := Vector2(position.x-_drink_origin.x,position.z-_drink_origin.z).length()
+	if moved > 0.22 or CombatActions.busy(model.data) or model.data.encounter.active or model.data.village.raid.active:
+		_drink_remaining = 0.0
+		return
+	_drink_remaining = maxf(0.0,_drink_remaining-delta)
+	if _drink_remaining <= .000001:
+		_drink_remaining = 0.0
+		_use_provision("drink_at_water",{})
+
+
+func _use_provision(action: String, payload: Dictionary) -> void:
+	model.set_player_position(world.get_player_position())
+	command_serial += 1
+	var before: Dictionary = model.data.duplicate(true)
+	var result: Dictionary = model.execute(action,payload,"%s_%d" % [run_id,command_serial])
+	if result.ok:
+		var saved := _save(false)
+		if not saved.ok:
+			model.data = before
+			result = saved
+	ui.update_state(_ui_state())
+	if screen == "provisions":
+		_show_provisions(str(result.message))
+	else:
+		ui.notify(str(result.message))
+
+
 func _mark_changed() -> void:
 	refresh_pending = true
 
@@ -365,6 +458,7 @@ func _ui_state() -> Dictionary:
 		state["combat_view"] = CombatActions.view(model.data)
 		state["training_view"] = MoveUnlocks.view(model.data)
 		state["running"] = world.is_running()
+		state["sprinting"] = world.is_sprinting()
 	return state
 
 
@@ -697,6 +791,17 @@ func _set_mode(next_mode: String) -> void:
 
 
 func _on_ui_action(action: String, payload: Dictionary) -> void:
+	if action == "provisions" and screen == "paused":
+		_show_provisions()
+		return
+	if screen == "provisions":
+		if action == "provisions_back":
+			_pause()
+		elif action == "drink_at_water":
+			_begin_drink()
+		elif action in ["eat_porridge","city_consume"]:
+			_use_provision(action,payload)
+		return
 	if screen == "saved_life" and action not in ["saved_chronicle", "atlas", "cancel_new_game"]:
 		return
 	if screen == "saved_chronicle":
@@ -709,7 +814,7 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 		"touch_camera_managed": world.set_touch_camera_managed(bool(payload.get("enabled", false)))
 		"movement_pace":
 			if screen == "playing":
-				world.set_running(bool(payload.get("running", false)))
+				world.set_running(bool(payload.get("running", false)),bool(payload.get("sprinting", false)))
 		"select_technique": world.set_selected_technique(str(payload.get("technique", "jab_left")))
 		"camera_look":
 			if screen == "playing":
@@ -839,6 +944,9 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 
 
 func _on_world_action(action: String, payload: Dictionary) -> void:
+	if action == "drink_at_water" and screen == "playing":
+		_begin_drink()
+		return
 	if action == "combat_interrupt":
 		_flush_simulation()
 		model.interrupt_combat()

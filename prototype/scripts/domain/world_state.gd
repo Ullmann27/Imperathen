@@ -32,6 +32,7 @@ const VERSION := 3
 const LEGACY_KEYS := ["version", "time", "raids", "military"]
 const POLITICAL_KEYS := LEGACY_KEYS + ["politics"]
 const KEYS := POLITICAL_KEYS + ["party"]
+const Survival := preload("res://scripts/domain/player_survival.gd")
 const RAID_STATUS := ["committed", "booked", "no_band"]
 ## Balance value (central): a promoted soldier serves a season in grade first.
 const MIN_DAYS_IN_GRADE := 90
@@ -327,6 +328,10 @@ static func validate(world: Dictionary) -> String:
 	if has_city and not CityCheckpoint.valid_header(state.city):
 		return "Der Stadtstand ist beschädigt."
 	var keys := KEYS.duplicate()
+	if state is Dictionary and state.has("survival"):
+		if not Survival.valid(state.survival):
+			return "Die Versorgung des Spielers ist beschädigt."
+		keys.append("survival")
 	if has_city:
 		keys.append("city")
 	if state is Dictionary and state.has("allegiance"):

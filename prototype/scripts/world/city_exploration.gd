@@ -970,7 +970,7 @@ func _process(delta: float) -> void:
 			var seconds := floori(_visit_elapsed)
 			if seconds > 0:
 				_visit_elapsed -= seconds
-				var moved: Dictionary = campaign.advance_city_visit(seconds)
+				var moved: Dictionary = campaign.advance_city_visit(seconds,true)
 				if not moved.ok:
 					_market_message(str(moved.message))
 					set_paused(true)

@@ -149,7 +149,7 @@ static func execute(data: Dictionary, command: String, args: Dictionary) -> Dict
 ## sight_check(Vector2 from, Vector2 to) -> bool must confirm world geometry.
 ## apply_hit(Dictionary data, String target_id, int damage) -> bool owns health,
 ## encounter outcome and progression. Missing callbacks grant no combat hit.
-static func advance(data: Dictionary, delta: float, sight_check: Callable = Callable(), apply_hit: Callable = Callable()) -> Dictionary:
+static func advance(data: Dictionary, delta: float, sight_check: Callable = Callable(), apply_hit: Callable = Callable(), recovery_rate: float = STAMINA_RECOVERY) -> Dictionary:
 	var event := {"hit":false, "practice":false, "interrupted":false, "finished":false, "technique":"", "target_id":""}
 	if not enabled(data) or not is_finite(delta) or delta <= 0.0 or delta > 3600.0 or not validate(data).is_empty():
 		return event
@@ -172,7 +172,7 @@ static func advance(data: Dictionary, delta: float, sight_check: Callable = Call
 		if old_dodge > 0.0 and float(combat.dodge_remaining) <= EPSILON and raid.has("dodge_window"):
 			raid.dodge_window = 0.0
 	if combat.technique.is_empty():
-		combat.stamina = minf(STAMINA_LIMIT, float(combat.stamina) + maxf(0.0, delta - busy_seconds) * STAMINA_RECOVERY)
+		combat.stamina = minf(STAMINA_LIMIT, float(combat.stamina) + maxf(0.0, delta - busy_seconds) * recovery_rate)
 		return event
 	var spec: Dictionary = TECHNIQUES[combat.technique]
 	var timing := measured(combat.technique, data)
@@ -216,7 +216,7 @@ static func advance(data: Dictionary, delta: float, sight_check: Callable = Call
 		_clear_motion(combat)
 		event.finished = true
 	var idle_seconds := maxf(0.0, delta - maxf(0.0, float(spec.duration) - previous))
-	combat.stamina = minf(STAMINA_LIMIT, float(combat.stamina) + idle_seconds * STAMINA_RECOVERY)
+	combat.stamina = minf(STAMINA_LIMIT, float(combat.stamina) + idle_seconds * recovery_rate)
 	return event
 
 

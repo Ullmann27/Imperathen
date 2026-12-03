@@ -124,6 +124,8 @@ def main():
             ("formation_overview", ["--fixed-fps", "60", "--script", "res://tests/formation_overview_test.gd", "--", f"--output={report / 'formation-overview.json'}"], "FORMATION_OVERVIEW_RESULT"),
             ("formation_overview_menu", ["--fixed-fps", "60", "--script", "res://tests/formation_overview_test.gd", "--", "--menu"], "FORMATION_OVERVIEW_MAIN"),
             ("military_cast_gate", ["--fixed-fps", "60", "--script", "res://tests/military_cast_gate_test.gd"], "MILITARY_CAST_GATE"),
+            ("player_survival", ["--script", "res://tests/player_survival_test.gd"], "PLAYER_SURVIVAL "),
+            ("player_survival_main", ["--fixed-fps", "60", "--script", "res://tests/player_survival_main_test.gd"], "PLAYER_SURVIVAL_MAIN "),
             ("adult_cast_entry", ["--fixed-fps", "60", "--script", "res://tests/adult_cast_entry_test.gd"], "ADULT_CAST_ENTRY"),
             ("adult_cast_inventory", ["--fixed-fps", "60", "--script", "res://tests/adult_cast_inventory_test.gd", "--", f"--report={report / 'adult-cast-inventory.json'}"], "ADULT_CAST_INVENTORY"),
             ("combat_motion_roles", ["--fixed-fps", "60", "--script", "res://tests/combat_motion_roles_test.gd"], '"errors":[]'),

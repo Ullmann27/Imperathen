@@ -107,6 +107,10 @@ var _active := false
 ## The Roman HUD names the context action itself (touch medallion caption or
 ## desktop key prompt); the label above the boy then stays hidden.
 var hud_prompts := false
+const Survival := preload("res://scripts/domain/player_survival.gd")
+var _survival_travel := Vector4.ZERO
+var _measured_sprint := 0.0
+var _sprinting := false
 var _running := false
 var _built := false
 var _mode := "person"
@@ -178,6 +182,9 @@ func _ready() -> void:
 
 
 func setup(state: Dictionary) -> void:
+	_survival_travel = Vector4.ZERO
+	_measured_sprint = 0.0
+	_sprinting = false
 	_seat.cancel()
 	_cancel_pending_attack()
 	if state.get("world_id","") != _state.get("world_id",""):
@@ -367,6 +374,32 @@ func set_menu_flight(enabled: bool) -> void:
 
 func is_menu_flight() -> bool:
 	return _menu_flight
+
+
+func _needs_water_here() -> bool:
+	return Survival.available(_state) and float(_state.get("world_state",{}).get("survival",{}).get("water",100)) < 50.0 and not Survival.source(_state).is_empty()
+
+
+func take_survival_sprint() -> float:
+	var distance := _measured_sprint
+	_measured_sprint = 0.0
+	return distance
+
+
+func take_survival_travel() -> Vector4:
+	var travel := _survival_travel
+	_survival_travel = Vector4.ZERO
+	return travel
+
+
+func return_home_after_collapse() -> void:
+	_player.velocity = Vector3.ZERO
+	_player.position = Survival.HOME
+	_sprinting = false
+	_measured_sprint = 0.0
+	_running = false
+	_dodge_remaining = 0.0
+	_survival_travel = Vector4.ZERO
 
 
 func set_active(active: bool) -> void:
@@ -638,8 +671,13 @@ func perform_attack(technique := "") -> void:
 		_attack()
 
 
-func set_running(value: bool) -> void:
+func set_running(value: bool, sprint := false) -> void:
 	_running = value
+	_sprinting = value and sprint and Survival.available(_state)
+
+
+func is_sprinting() -> bool:
+	return _sprinting
 
 
 func set_selected_technique(technique: String) -> void:
@@ -1608,9 +1646,18 @@ func _move_player(delta: float) -> void:
 	var editing_text := focus is LineEdit or focus is TextEdit
 	var running := _running or (not editing_text and Input.is_physical_key_pressed(KEY_SHIFT))
 	var full_family_jug: bool = is_instance_valid(i01_props) and i01_props.full_jug_carried()
-	if full_family_jug or water_active:
+	if full_family_jug or water_active or not Survival.can_run(_state):
 		running = false
+	if not Survival.can_run(_state):
+		_running = false
+		_sprinting = false
+	var sprinting := running and Survival.available(_state) and (_sprinting or (not editing_text and Input.is_physical_key_pressed(KEY_SHIFT) and Input.is_physical_key_pressed(KEY_CTRL)))
 	var top_speed := (CHILD_RUN_SPEED if int(_state.get("player", {}).get("age", 12)) < 18 else PLAYER_SPEED) if running else WALK_SPEED
+	if sprinting:
+		top_speed *= 1.25
+	var supplies: Dictionary = _state.get("world_state",{}).get("survival",{})
+	if not supplies.is_empty() and minf(supplies.food,supplies.water) < 10.0:
+		top_speed = minf(top_speed,WALK_SPEED*0.8)
 	if full_family_jug:
 		top_speed *= 0.76
 	if not water_motion.is_empty():
@@ -1645,9 +1692,16 @@ func _move_player(delta: float) -> void:
 		_player.velocity.y -= delta * 19.6
 	else:
 		_player.velocity.y = -0.3
+	var previous_position := _player.position
+	var measured_motion := not in_action and not water_active and _dodge_remaining <= 0.0 and direction.length_squared() > .0001
 	_player.move_and_slide()
 	_player.position.x = clampf(_player.position.x, -15999.0, 15999.0)
 	_player.position.z = clampf(_player.position.z, -15999.0, 15999.0)
+	if measured_motion and Survival.available(_state):
+		var measured := Survival.measured(previous_position,_player.position,delta,running,_player.is_on_floor(),maxf(PLAYER_SPEED,CHILD_RUN_SPEED)*1.25)
+		_survival_travel += measured
+		if sprinting:
+			_measured_sprint += measured.y
 	# The original rig uses the existing calibrated visual-only sole solver.
 	# Supply the real support after this completed physics move, as the city
 	# already does; never drag a falling body or alter collision/quest state.
@@ -2160,6 +2214,9 @@ func _interact() -> void:
 				_figure.cue("gather")
 				action_requested.emit(item.command,item.payload)
 				return
+	if _needs_water_here():
+		action_requested.emit("drink_at_water",{})
+		return
 	if _can_sit() and _figure.speed < 0.12:
 		var seat := _seat.nearest(_player)
 		if seat != null and _seat.begin(_player, _figure, seat):
@@ -2408,6 +2465,9 @@ func _update_context_hint() -> void:
 		if at.distance_to(CombatActions.PRACTICE_POINT)<2.4:
 			_hint.text="Am Pfahl üben\nTechniken wählen"
 			return
+	if _needs_water_here():
+		_hint.text = "E · An der Wasserstelle trinken"
+		return
 	if _can_sit() and _figure.speed < 0.12 and _seat.nearest(_player) != null:
 		_hint.text = "E · Hinsetzen"
 		return

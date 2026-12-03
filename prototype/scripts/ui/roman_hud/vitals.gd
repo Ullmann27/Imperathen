@@ -13,6 +13,8 @@ var stamina := 100.0:
 	set(value):
 		stamina = clampf(value, 0.0, 100.0)
 		queue_redraw()
+var food := 100.0
+var water := 100.0
 var show_stamina := true:
 	set(value):
 		show_stamina = value
@@ -40,6 +42,10 @@ func _draw() -> void:
 	var rows: Array = [["LEBENSKRAFT", _shown_health, health]]
 	if show_stamina:
 		rows.append(["AUSDAUER", _shown_stamina, stamina])
+	if water < 50.0:
+		rows.append(["WASSER",water,water])
+	if food < 50.0:
+		rows.append(["SÄTTIGUNG",food,food])
 	var font := Style.display_font(600, 2)
 	var y := 2.0
 	var width := size.x - 4.0

@@ -47,6 +47,7 @@ const TRADE_SECONDS := 1800
 const LEGACY_ORIGIN_YEAR := 100
 const CAMPAIGN_ORIGIN_YEAR := -58
 const START_AGE := 12
+const Survival := preload("res://scripts/domain/player_survival.gd")
 const BOOKED := ["sleep", "night", "travel", "wait", "rest", "trade", "jump", "season", "migration"]
 const COUNTED := ["sleep", "night", "travel", "wait", "rest", "trade", "jump", "season"]
 ## Causes a caller of WorldModel.pass_calendar_days may name -> ledger cause.
@@ -182,7 +183,7 @@ static func _sync_ages(world: Dictionary) -> void:
 
 
 ## Books a passage of time and moves the clock; returns the seconds booked.
-static func book(world: Dictionary, cause: String, seconds: int, reason: String) -> int:
+static func book(world: Dictionary, cause: String, seconds: int, reason: String, recovery := false) -> int:
 	if cause not in BOOKED or seconds < 0:
 		return 0
 	var ledger: Dictionary = world.world_state.time
@@ -190,6 +191,13 @@ static func book(world: Dictionary, cause: String, seconds: int, reason: String)
 	if COUNTED.has(cause):
 		ledger.counts[cause] = int(ledger.counts[cause]) + 1
 	ledger.last = {"cause": cause, "reason": reason.left(160), "seconds": seconds}
+	if not recovery and seconds > 0 and cause in ["sleep","night","rest","travel","wait","trade"] and Survival.available(world):
+		var s := Survival.state(world)
+		var before := int(s.rescues)
+		var sleeping := cause in ["sleep","night"]
+		Survival.needs(world,seconds/3600.0,0.5 if sleeping else 1.0,0.3 if sleeping else 1.0)
+		if int(s.rescues) > before:
+			book(world,"rest",3600*Survival.RECOVERY_HOURS,"Versorgung zu Hause",true)
 	sync(world)
 	return seconds
 

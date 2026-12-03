@@ -5,6 +5,8 @@ extends RefCounted
 
 signal changed
 ## Presentation-only event emitted after the complete candidate validates.
+const Survival := preload("res://scripts/domain/player_survival.gd")
+signal player_rescued
 signal confirmed_combat_contact(event: Dictionary)
 
 const BattleModel = preload("res://scripts/battle/battle_model.gd")
@@ -61,6 +63,7 @@ const STAGES := ["prologue", "settlement", "civil", "training", "trained", "skir
 const NODE_POSITIONS := [[-8.0, 2.0], [-11.0, -3.0], [-5.0, -7.0]]
 const ENEMY_POSITIONS := [[6.0, -10.0], [10.0, -11.0], [14.0, -10.0]]
 const COMMAND_FIELDS := {
+	"drink_at_water":[], "eat_porridge":[],
 	"gather": ["node_id"], "choose_companion": ["choice"], "build": ["x", "z"],
 	"choose_adult_path": ["path"], "train": [], "training_hit": [], "recruit": [], "start_skirmish": [],
 	"strike_enemy": ["enemy_id"], "receive_damage": ["amount"],
@@ -237,6 +240,12 @@ func _run_command(command: String, args: Dictionary, command_id: String, session
 	result.message = _regional_text(candidate, result.message)
 	if not result.ok:
 		return result
+	if Survival.available(candidate) and int(candidate.player.health)>int(data.player.health):
+		var needs := Survival.state(candidate)
+		var gain := int(candidate.player.health)-int(data.player.health)
+		if minf(needs.food,needs.water)<25.0 and int(needs.rescues)==int(data.world_state.get("survival",{}).get("rescues",0)):
+			candidate.player.health = data.player.health
+			candidate.village.health_delta -= gain
 	_after_command(data, candidate, command, result)
 	candidate.story.text = _regional_text(candidate,candidate.story.text)
 	candidate.revision = int(data.revision) + 1
@@ -265,9 +274,16 @@ func _run_command(command: String, args: Dictionary, command_id: String, session
 		if not staged_city.is_empty():
 			session.life.state = staged_city
 		session.generation += 1
-	data = candidate
+	_accept_player_state(candidate)
 	changed.emit()
 	return result
+
+
+func _accept_player_state(candidate: Dictionary) -> void:
+	var before := int(data.get("world_state",{}).get("survival",{}).get("rescues",0))
+	data = candidate
+	if int(data.world_state.get("survival",{}).get("rescues",0)) > before:
+		player_rescued.emit()
 
 
 func _capture_people(state: Dictionary) -> void:
@@ -320,7 +336,7 @@ func interrupt_combat() -> void:
 		changed.emit()
 
 
-func advance(delta: float) -> void:
+func advance(delta: float, travel := Vector4.ZERO, sprint_m := 0.0) -> void:
 	if not is_finite(delta) or delta <= 0.0 or delta > 3600.0 or data.is_empty():
 		return
 	if not _validate_state(data).is_empty() or data.progress.career_terminal:
@@ -328,6 +344,9 @@ func advance(delta: float) -> void:
 	if float(data.world_seconds) + delta > 1000000000000.0:
 		return
 	var candidate := _world_copy()
+	if not is_finite(sprint_m) or sprint_m < 0.0 or sprint_m > travel.y+.000001 or not travel.is_finite() or minf(minf(travel.x,travel.y),minf(travel.z,travel.w)) < 0 or travel.x+travel.y > delta*7.0 + 0.02 or travel.z+travel.w > travel.y+.00001:
+		return
+	var use_survival := Survival.available(candidate)
 	var confirmed_contact: Dictionary = {}
 	var observed_raiders := _observe_raid_positions(candidate)
 	var notify_ui := int(candidate.world_seconds) != int(float(candidate.world_seconds) + delta)
@@ -356,7 +375,18 @@ func advance(delta: float) -> void:
 			NpcBehavior.advance(candidate, step, npc_sight_check)
 			if int(candidate.player.health) < previous_health:
 				CombatActions.interrupt(candidate)
-			var contact := CombatActions.advance(candidate, step, combat_sight_check, _apply_combat_hit)
+			# Existing world health changes have a separate integrity ledger.
+			candidate.village.health_delta += int(candidate.player.health) - previous_health
+			var rate := CombatActions.STAMINA_RECOVERY
+			if use_survival:
+				var count := int(Survival.state(candidate).rescues)
+				rate = Survival.exert(candidate,step,travel*(step/delta),sprint_m*(step/delta))
+				if int(candidate.world_state.survival.rescues) > count:
+					WorldClock.book(candidate,"rest",3600*Survival.RECOVERY_HOURS,"Versorgung zu Hause",true)
+			previous_health = int(candidate.player.health)
+			var contact := CombatActions.advance(candidate, step, combat_sight_check, _apply_combat_hit,rate)
+			if use_survival:
+				Survival.settle(candidate)
 			if contact.hit:
 				confirmed_contact = contact.duplicate(true)
 			if contact.practice and int(candidate.player.age) >= 18 and candidate.progress.stage == "training":
@@ -380,7 +410,7 @@ func advance(delta: float) -> void:
 	candidate.revision = int(data.revision) + 1
 	if not _validate_state(candidate).is_empty():
 		return
-	data = candidate
+	_accept_player_state(candidate)
 	if not confirmed_contact.is_empty():
 		confirmed_combat_contact.emit(confirmed_contact)
 	if notify_ui:
@@ -477,7 +507,7 @@ func finish_tribes(max_frames: int = 100000) -> int:
 ## Travel, waiting or sleeping away from the village book their days on the
 ## one world clock; the tribal world (in frame budgets), recovering soldiers
 ## and every date reader then live through them like any other time.
-func advance_city_visit(seconds: int) -> Dictionary:
+func advance_city_visit(seconds: int, active_seconds := false) -> Dictionary:
 	if seconds < 1 or seconds > WorldClock.DAY or data.is_empty() or data.progress.career_terminal:
 		return _fail("Ungültiger Zeitabschnitt für den Stadtbesuch.")
 	if data.encounter.active or data.village.get("raid", {}).get("status", "") in ["warning", "active"]:
@@ -486,12 +516,22 @@ func advance_city_visit(seconds: int) -> Dictionary:
 	if next.is_empty():
 		return _fail("Dieser Tag liegt außerhalb des Weltkalenders.")
 	var continuing: bool = data.world_state.time.last.reason == "Aufenthalt in der Stadt"
+	var rescues := int(data.world_state.get("survival",{}).get("rescues",0))
 	var prior_day := WorldClock.jdn(data)
-	WorldClock.book(data, "wait", seconds, "Aufenthalt in der Stadt")
+	# The city already books its visits on the calendar. Actual unpaused
+	# seconds use the same metabolism as Valdora; a wait uses game hours.
+	WorldClock.book(data, "wait", seconds, "Aufenthalt in der Stadt",active_seconds)
+	if active_seconds and Survival.available(data):
+		var climate := Survival.climate_factors(data)
+		Survival.needs(data,seconds/Survival.REAL_SECONDS_PER_GAME_HOUR,climate.x,climate.y)
+		if int(data.world_state.survival.rescues) > rescues:
+			WorldClock.book(data,"rest",3600*Survival.RECOVERY_HOURS,"Versorgung zu Hause",true)
 	Party.settle_days(data, WorldClock.jdn(data) - prior_day)
 	if continuing:
 		data.world_state.time.counts.wait -= 1
 	data.revision = int(data.revision) + 1
+	if int(data.world_state.get("survival",{}).get("rescues",0)) > rescues:
+		player_rescued.emit()
 	return _ok("Stadtzeit fortgeschrieben.")
 
 
@@ -931,6 +971,8 @@ func politics_view() -> Dictionary:
 
 
 func _apply_command(state: Dictionary, command: String, args: Dictionary, sites: Dictionary, quote: Dictionary) -> Dictionary:
+	if command in ["drink_at_water", "eat_porridge"]:
+		return Survival.use(state,command)
 	if Allegiance.COMMAND_FIELDS.has(command):
 		return Allegiance.apply(state,command,args)
 	if command in ["recruit","start_skirmish","city_issue_service"] and not Allegiance.roman_command(state):
@@ -1512,6 +1554,7 @@ func _validate_state(state: Variant, allow_old_resident_roster := false) -> Stri
 		return "Die Steinbilanz wurde verletzt."
 	var expected_grain := 12 - 2 * int(state.squad.recruits) + (4 if progress.skirmish_won else 0) + (4 if state.story.choice == "protect" else 0)
 	var expected_money := int(state.player.get("start_funds", DEVELOPMENT_START_DENARII)) - 5 * int(state.squad.recruits) + (15 if progress.skirmish_won else 0) + (12 if state.story.choice == "pursue" else 0)
+	expected_grain -= int(state.world_state.get("survival",{}).get("meals",0))
 	expected_grain += int(frontier_effects.grain)
 	expected_money += int(frontier_effects.denarii)
 	expected_grain += int(village_ledger.grain) - Party.grain_issued(state.world_state.party) - Allegiance.donated_grain(state)

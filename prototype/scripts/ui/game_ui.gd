@@ -144,6 +144,7 @@ var _touch_attack_button: Button
 var _touch_technique_button: Button
 var _pace_button: Button
 var _running := false
+var _sprinting := false
 var _selected_technique := "jab_left"
 var _cancel_build_button: Button
 var _build_active := false
@@ -819,6 +820,7 @@ func update_state(state: Dictionary) -> void:
 			_hud_labels["status"].text = "SPUREN VOR DEM DORF · %d s" % ceili(float(raid.remaining))
 		elif raid.active:
 			_hud_labels["status"].text = "ÜBERFALL · AUSDAUER %d" % int(raid.stamina)
+	var needs: Dictionary = state.get("world_state",{}).get("survival",{})
 	var danger := _danger(state)
 	if is_instance_valid(_alert):
 		# Danger and its count-down sit under the compass; calm leaves it empty.
@@ -827,11 +829,17 @@ func update_state(state: Dictionary) -> void:
 		_vitals.health = health
 		_vitals.stamina = stamina
 		_vitals.show_stamina = CombatActions.enabled(state)
+		_vitals.water = float(needs.get("water",100.0))
+		_vitals.food = float(needs.get("food",100.0))
+		var next_height := 52.0 + (26.0 if _vitals.water < 50.0 else 0.0) + (26.0 if _vitals.food < 50.0 else 0.0)
+		if _vitals.size.y != next_height:
+			_vitals.size.y = next_height
+			_place_vitals()
 	var announce := 0.0
 	if is_instance_valid(_navigation):
 		announce = float(_navigation.announce)
 	_director.observe({"objective": objective[0] + "|" + objective[1], "resources": {"wood": int(resources.get("wood", 0)), "grain": int(resources.get("grain", 0)), "denarii": int(resources.get("denarii", 0))},
-		"health": int(health), "stamina": stamina, "danger": danger, "mode": _mode, "build": _build_active,
+		"health": int(health), "stamina": stamina, "low_provisions":minf(needs.get("food",100.0),needs.get("water",100.0)) < 50.0, "danger": danger, "mode": _mode, "build": _build_active,
 		"overlay": _touch_overlay_open(), "prompt": _context, "announce": announce, "no_stock": calm_child})
 	_update_combat_controls()
 	_update_touch_visibility()
@@ -896,6 +904,8 @@ func show_pause() -> void:
 	var resume_button := _tablet_button("Weiterspielen", func(): _emit("resume"), true)
 	column.add_child(resume_button)
 	column.add_child(_tablet_button("Chronik", func(): _show_journal(false)))
+	if preload("res://scripts/domain/player_survival.gd").available(_state):
+		column.add_child(_tablet_button("Versorgung", _emit.bind("provisions", {})))
 	if _state.get("village", {}).get("enabled", false):
 		column.add_child(_tablet_button("Dorfleben und Wiederaufbau", _emit.bind("village_panel", {})))
 		if int(_state.get("player", {}).get("age", 0)) >= 18:
@@ -2337,23 +2347,29 @@ func _touch_action(action: String) -> void:
 		"dodge": _emit("village_unarmed_dodge" if CombatActions.enabled(_state) else "village_dodge")
 		"techniques": _show_technique_menu()
 		"pace":
-			_running = not _running
+			if _running and not _sprinting and preload("res://scripts/domain/player_survival.gd").available(_state):
+				_sprinting = true
+			else:
+				_running = not _running
+				_sprinting = false
 			_state["running"] = _running
+			_state["sprinting"] = _sprinting
 			_update_pace_caption()
-			_emit("movement_pace", {"running": _running})
+			_emit("movement_pace", {"running": _running, "sprinting":_sprinting})
 		_: _emit(action)
 
 
 func _sync_pace_from_state(state: Dictionary) -> void:
 	if state.has("running"):
 		_running = bool(state.running)
+		_sprinting = bool(state.get("sprinting",false))
 	elif state.get("world_id", "") != _state.get("world_id", ""):
 		_running = false
 
 
 func _update_pace_caption() -> void:
 	if is_instance_valid(_pace_button):
-		_pace_button.text = "Laufen" if _running else "Gehen"
+		_pace_button.text = "Sprint" if _sprinting else ("Laufen" if _running else "Gehen")
 		_pace_button.set_action_icon("run" if _running else "pace")
 		_pace_button.tooltip_text = "Antippen: zum Gehen wechseln." if _running else "Antippen: zum Laufen wechseln."
 		if "primary" in _pace_button:
