@@ -108,3 +108,6 @@ prototype/assets/meshy/motions/*.glb.import
 # Private Meshy wildlife runtime overlay (restored alongside the named cast).
 /prototype/assets/meshy/wildlife/
 /prototype/assets/cinematic/valdora_films/
+
+# Private spoken versions of the two Capua tablets.
+/prototype/assets/audio/capua_tablets/

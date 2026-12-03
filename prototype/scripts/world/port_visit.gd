@@ -8,10 +8,23 @@ const AdultCast := preload("res://scripts/visuals/adult_cast.gd")
 const DISTRICT := "res://scripts/world/port_district.gd"
 const SCHOOL_SCENE := "res://scripts/world/capua_ludus_scene.gd"
 const SCHOOL_STORY := "res://scripts/domain/capua_ludus.gd"
+const TABLETS := {
+	"calavius": {
+		"title": "Tafel des Hauses Calavius",
+		"words": "Eine Ladung Gerste, vom Fuhrmann besiegelt. Rutilus bleibt in unserem Hof, bis seine vereinbarte Schuld beglichen ist. So steht es im ersten Buch.",
+		"audio": "res://assets/audio/capua_tablets/calavius.ogg"
+	},
+	"vibius": {
+		"title": "Tafel des Hauses Vibius",
+		"words": "Dasselbe Siegel, dieselbe Ladung. Uns fehlt die Gerste. Zahlt Rutilus nicht, soll Malchios Arbeit den Verlust ersetzen. Der Verwalter verlangt einen Zeugen.",
+		"audio": "res://assets/audio/capua_tablets/vibius.ogg"
+	},
+}
 signal returned
 var game
 var world
 var district
+var reading := AudioStreamPlayer.new()
 var city := ""
 var parked := Transform3D.IDENTITY
 var saved_yaw := 0.0
@@ -46,6 +59,8 @@ static func installed(id: String) -> bool:
 
 func open(main, id: String) -> void:
 	game = main
+	reading.bus = preload("res://scripts/audio/audio_buses.gd").VOICE
+	add_child(reading)
 	world = game.world
 	city = id
 	body = world._player
@@ -212,6 +227,7 @@ func _begin_dialogue(actor: Node3D, cue: String, line: String) -> void:
 
 
 func _release_dialogue() -> void:
+	reading.stop()
 	if is_instance_valid(interlocutor):
 		interlocutor.reset_motion()
 		interlocutor.clear_gaze_target()
@@ -232,10 +248,33 @@ func _school_visit(id: String) -> void:
 	look.hide()
 	_reset_actions()
 	status.text = "%s\n%s" % [offer.title, offer.text]
-	_begin_dialogue(district.speaker_by_id(id), "capua_" + id, offer.text)
+	var stage := str(school.view(game.model.data).get("stage", "arrival"))
+	var cue := "capua_rutilus_hearth" if id == "rutilus" and stage == "arrival" else "capua_" + id
+	_begin_dialogue(district.speaker_by_id(id), cue, offer.text)
+	if id == "ledgers" and stage in ["malchio", "ledger", "decision"]:
+		for house: String in TABLETS:
+			_button(TABLETS[house].title, _read_tablet.bind(house))
 	for choice: Dictionary in offer.choices:
 		var button := _button(choice.label, _school_answer.bind(choice.id))
 		button.disabled = not choice.get("enabled", true)
+	_button("Weitergehen", _walk)
+
+
+func _read_tablet(house: String) -> void:
+	if city != "capua" or not modal or not TABLETS.has(house):
+		return
+	remember()
+	if not school.site_action(game.model.data, "ledgers").get("enabled", false):
+		return
+	var tablet: Dictionary = TABLETS[house]
+	_release_dialogue()
+	_reset_actions()
+	status.text = "%s\n»%s«" % [tablet.title, tablet.words]
+	if ResourceLoader.exists(tablet.audio, "AudioStream"):
+		reading.stream = load(tablet.audio) as AudioStream
+		reading.play()
+		_button("Noch einmal anhören", reading.play)
+	_button("Zurück zu den Wachstafeln", _school_visit.bind("ledgers"))
 	_button("Weitergehen", _walk)
 
 

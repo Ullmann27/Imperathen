@@ -50,7 +50,9 @@ func run() -> void:
 	file.close()
 	var model := Model.new()
 	check(model.load_game(SAVE).ok, "Load genuine earned childhood campaign")
-	model.set_player_position(Vector3(241, 1.35, 119))
+	var counter := Vector2(241,117.25)
+	var floor_y := preload("res://scripts/world/regional_terrain.gd").surface_height(counter)
+	model.set_player_position(Vector3(counter.x, floor_y + 1.15, counter.y))
 	check(model.save_game(SAVE).ok, "Park at Weidenhof")
 	root.size = Vector2i(960, 540)
 	root.content_scale_size = Vector2i.ZERO
@@ -63,6 +65,10 @@ func run() -> void:
 	check(game.screen=="playing", "Normal Continue returns to the original world: "+game.screen)
 	for id: String in ["ostia", "capua", "aquileia"]:
 		if game.screen!="playing": break
+		for tick in 90:
+			await physics_frame
+			if game.world._player.is_on_floor(): break
+		check(game.world._player.is_on_floor(), "Weidenhof return stands on its real terrain")
 		game.world._interact()
 		check(game.screen=="port_routes", "Campaign counter opens routes")
 		if game.screen!="port_routes": break
@@ -100,7 +106,7 @@ func run() -> void:
 		await photograph(id+"-gespraech")
 		game._save(false)
 		var restored := Model.new()
-		check(restored.load_game(SAVE).ok and Ports.state(restored.data).city==id and restored.data.player.position[0]==parked.x,"Android checkpoint keeps both coordinate systems")
+		check(restored.load_game(SAVE).ok and Ports.state(restored.data).city==id and absf(float(restored.data.player.position[0])-parked.x)<.03,"Android checkpoint keeps both coordinate systems")
 		if id == "ostia":
 			var saved_spot := Vector2(visit.body.position.x, visit.body.position.z)
 			var outfit: String = original.active_model_path

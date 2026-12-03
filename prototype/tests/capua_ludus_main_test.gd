@@ -75,6 +75,17 @@ func _run() -> void:
 	await _walk("malchio")
 	_act("malchio","Seine Aussage anhören")
 	await _walk("ledgers")
+	var original_revision: int = game.model.data.revision
+	for house: String in ["calavius", "vibius"]:
+		_act("ledgers", "Tafel des Hauses " + house.capitalize())
+		var shown = game.harbor
+		_check(shown.reading.playing and shown.reading.stream.resource_path.ends_with(house+".ogg") and shown.reading.stream.get_length() > 5, "Original German tablet reading: "+house)
+		_check(shown.status.text.contains(shown.TABLETS[house].words), "Visible text matches this recording")
+		var back := _button(shown, "Zurück zu den Wachstafeln")
+		_check(is_instance_valid(back), "Return to the other account or the choice")
+		if is_instance_valid(back): back.pressed.emit()
+		_check(not shown.reading.playing and game.model.data.revision == original_revision, "Interrupting or rereading commits no decision")
+		_button(shown, "Weitergehen").pressed.emit()
 	_act("ledgers","Beide Einträge vergleichen")
 	_act("ledgers","Beide Tafeln öffentlich bezeugen")
 	_check(School.view(game.model.data).get("choice","") == "attest_both", "Choice came through normal conversation UI")
