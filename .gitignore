@@ -105,4 +105,6 @@ prototype/assets/meshy/characters/unit_legacy_*
 prototype/assets/meshy/motions/*.glb
 prototype/assets/meshy/motions/*.glb.import
 
+# Private Meshy wildlife runtime overlay (restored alongside the named cast).
+/prototype/assets/meshy/wildlife/
 /prototype/assets/cinematic/valdora_films/

@@ -32,6 +32,7 @@ const VERSION := 3
 const LEGACY_KEYS := ["version", "time", "raids", "military"]
 const POLITICAL_KEYS := LEGACY_KEYS + ["politics"]
 const KEYS := POLITICAL_KEYS + ["party"]
+const Wildlife := preload("res://scripts/domain/western_wildlife.gd")
 const Survival := preload("res://scripts/domain/player_survival.gd")
 const RAID_STATUS := ["committed", "booked", "no_band"]
 ## Balance value (central): a promoted soldier serves a season in grade first.
@@ -332,6 +333,10 @@ static func validate(world: Dictionary) -> String:
 		if not preload("res://scripts/domain/port_journeys.gd").valid(state.port_journeys):
 			return "Die gespeicherten Hafenreisen sind beschädigt."
 		keys.append("port_journeys")
+	if state is Dictionary and state.has("west_roe"):
+		if not Wildlife.valid(state.west_roe):
+			return "Der gespeicherte Wildbestand ist beschädigt."
+		keys.append("west_roe")
 	if state is Dictionary and state.has("survival"):
 		if not Survival.valid(state.survival):
 			return "Die Versorgung des Spielers ist beschädigt."

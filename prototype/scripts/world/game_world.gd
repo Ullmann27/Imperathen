@@ -35,6 +35,8 @@ const CameraObstruction = preload("res://scripts/world/camera_obstruction.gd")
 const Vegetation = preload("res://scripts/vegetation/vegetation_field.gd")
 const VegetationGround = preload("res://scripts/vegetation/vegetation_ground.gd")
 var village_life_world: Node3D
+const WesternDoe := preload("res://scripts/world/western_doe.gd")
+var western_doe: WesternDoe
 var regional_terrain: Node3D
 var far_relief: Node3D
 var _political_survey_pending := false
@@ -885,6 +887,9 @@ func _build_scene() -> void:
 	regional_terrain = RegionalTerrain.new()
 	regional_terrain.name = "RegionalTerrain"
 	add_child(regional_terrain)
+	western_doe = WesternDoe.new()
+	western_doe.name = "WestWildlife"
+	add_child(western_doe)
 	far_relief = FarRelief.new()
 	far_relief.name = "FarRelief"
 	add_child(far_relief)
@@ -1536,6 +1541,7 @@ func _physics_process(delta: float) -> void:
 		regional_terrain.waystation._update_workshop_grove(get_player_position(),_quality_profile,
 			_vegetation_wind_time if _vegetation_wind_time >= 0.0 else _animation_time,
 			float(_weather_view.get("wind",1.0)),delta)
+	western_doe.follow(_state,get_player_position(),_player.get_real_velocity(),_active and _mode == "person",delta)
 	population.update_nearby(get_player_position(),_active and _mode == "person")
 	_update_village_talks()
 	if is_instance_valid(vegetation):

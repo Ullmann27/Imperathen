@@ -1157,6 +1157,18 @@
 - `static func can_attack(weapon: Dictionary, attacker: Dictionary, distance_m: float, now_s: float) -> bool`
 - `static func attack_preview(weapon: Dictionary, attacker: Dictionary, defender: Dictionary, distance_m: float, now_s: float) -> Dictionary`
 
+## prototype/scripts/domain/western_wildlife.gd
+
+- `extends RefCounted`
+- `static func trail() -> Curve2D`
+- `static func fresh() -> Dictionary`
+- `static func valid(value: Variant) -> bool`
+- `static func position(record: Dictionary) -> Vector2`
+- `static func facing(record: Dictionary) -> Vector2`
+- `static func animation(mode: String) -> String`
+- `static func sense(r: Dictionary, observer: Vector2, moving: bool, hour: float, dt: float) -> void`
+- `static func advance(r: Dictionary, metres: float) -> void`
+
 ## prototype/scripts/domain/world_calendar.gd
 
 - `extends RefCounted`
@@ -3271,6 +3283,13 @@
 - `func setup(height: Callable) -> void`
 - `func update_nearby(player: Vector3, receipt: Dictionary, delta := 1.0) -> void`
 
+## prototype/scripts/world/roe_foot_placement.gd
+
+- `extends RefCounted`
+- `func bind(actor: Node3D) -> bool`
+- `func restore() -> void`
+- `func plant(actor: Node3D, clip: String, soles: Array, desired: PackedFloat32Array) -> void`
+
 ## prototype/scripts/world/roman_quarter.gd
 
 - `extends Node3D`
@@ -3706,6 +3725,11 @@
 - `func focus(id: String, player: Vector3) -> void`
 - `func clear_focus() -> void`
 - `func hint(position: Vector3) -> String`
+
+## prototype/scripts/world/western_doe.gd
+
+- `extends Node3D`
+- `func follow( world: Dictionary, observer: Vector3, velocity: Vector3, active: bool, delta: float ) -> void`
 
 ## prototype/scripts/world/world_smoke.gd
 
