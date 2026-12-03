@@ -87,15 +87,22 @@ def github_tree(repository: str, expected_sha: str) -> str:
     require(bool(REPOSITORY.fullmatch(repository)), "Invalid GitHub repository identity")
     require(bool(SHA1.fullmatch(expected_sha)), "GitHub lookup requires an exact commit")
     url = f"https://api.github.com/repos/{repository}/git/commits/{expected_sha}"
-    request = urllib.request.Request(
-        url, headers={"Accept": "application/vnd.github+json",
-                      "User-Agent": "dual-platform-source-provenance/1",
-                      "X-GitHub-Api-Version": "2022-11-28"},
-    )
+    headers = {"Accept": "application/vnd.github+json",
+               "User-Agent": "dual-platform-source-provenance/1",
+               "X-GitHub-Api-Version": "2022-11-28"}
+    # Anonymous calls share the runner address's small hourly limit and fail
+    # intermittently; the workflow's own read-only token avoids that. The
+    # returned commit and tree are checked exactly as before.
+    token = os.environ.get("GITHUB_TOKEN", "")
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    request = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=45) as response:
             require(response.status == 200, "GitHub did not return the expected commit")
             data = json.loads(response.read(1_000_001))
+    except urllib.error.HTTPError as error:
+        raise ProvenanceError("GitHub commit lookup unavailable: HTTP %d" % error.code) from None
     except (OSError, urllib.error.URLError, json.JSONDecodeError) as error:
         raise ProvenanceError("GitHub commit lookup unavailable: " + type(error).__name__) from None
     require(data.get("sha") == expected_sha, "GitHub returned a different commit")
