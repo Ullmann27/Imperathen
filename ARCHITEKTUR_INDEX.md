@@ -3006,6 +3006,7 @@
 - `func speaker() -> Person`
 - `func speaker_by_id(id: String) -> Person`
 - `func sync_state(world: Dictionary) -> void`
+- `func practice_phase() -> String`
 
 ## prototype/scripts/world/city_ambient_people.gd
 

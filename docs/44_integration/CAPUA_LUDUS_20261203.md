@@ -22,3 +22,18 @@ IMPERATHEN_ISOLATED_TEST=1 godot --headless --path prototype --script res://test
 ```
 
 Für jeden Main-Lauf ein leeres separates `XDG_DATA_HOME` und die echten Privatassets verwenden. Beide Zweige bestehen die Speicherprüfung (42/42). Die öffentliche Bedienfolge im Original-Main besteht 32/32 einschließlich tatsächlichem Gang zu allen drei Stationen und zweiter Fahrt. Die bewegten Rigs bestehen 12/12 Bewegungsprüfungen. Der unveränderte Händetest bleibt **6/32 rot**: Den vier Händen fehlen selbständig animierbare Finger, außerdem liegen Malchios Hände mit 1.166 und 1.117 Dreiecken unter der vorgegebenen Nahdetailgrenze. Die Nahaufnahmen dokumentieren die Ruheform und sind keine Freigabe für Griffe, Gesten mit einzelnen Fingern oder eine APK.
+
+## Beobachtbare Hofübung
+
+Auf der normalen Reise ab Weidenhof im Hof vor dem Schild „Übungsstunde · hier zuschauen“ stehen bleiben. Wenn beide Männer da sind und miteinander üben, gehen sie auf getrennte Markierungen, halten inne, machen einen kurzen Schritt und kehren zurück. Das Kind bleibt Zuschauer. Gespräche und das Verlassen des Zuschauerbereichs unterbrechen die Übung. Nach einer Versetzung oder Entfremdung findet sie nicht mehr statt. Die Übung ändert weder den Spielstand noch Inventar, Tagebuch oder die Wahl der Häuser.
+
+Die Bewegungen verwenden `march` und `idle` aus den jeweiligen Originalfiguren. Die Übung ist eine fiktionale Inszenierung mit zwei verschieden langen Wegen, keine Rekonstruktion einer überlieferten Kampflektion. Sie benutzt weder Waffen noch Griffe oder Körperkontakt und schaltet keine Kampffunktion frei.
+
+```sh
+XDG_DATA_HOME="$(mktemp -d)" IMPERATHEN_ISOLATED_TEST=1 \
+  godot --headless --fixed-fps 60 --path prototype --script res://tests/capua_drill_main_test.gd
+```
+
+Die Prüfung reist über den normalen Menüweg an, geht mit echter Touch-Eingabe und Kollisionskörper zur Markierung, misst Körperabstand und Hautpunkte der Originalschuhe und öffnet mitten im Schritt den vorhandenen Rutilus-Dialog. Sie prüft beide Haushaltsfolgen auch ohne laufende Wartezeit. Im 60-Hz-Lauf bestanden alle 21 Prüfungen. Rutilus legt beim Vor- und Rückweg zusammen 2,095 m zurück, Malchio 2,171 m. Ihr kleinster Körperabstand beträgt 2,793 m, beim Gespräch bewegen sich beide 0,000 m weiter. Die jeweils tiefste Schuhstelle lag an den Messpunkten zwischen 19 mm unter und 63 mm über der sichtbaren Hoffläche. Das ist keine perfekte Fußfixierung. Die unveränderte Handfreigabe bleibt davon getrennt.
+
+Die Kameraprüfung zeigt dieselbe laufende Szene aus der üblichen Spielkamera und ergänzend aus einer erhöhten Ansicht. Die vorhandenen Kampagnen-, Hof- und Haushaltsprüfungen bleiben unverändert.

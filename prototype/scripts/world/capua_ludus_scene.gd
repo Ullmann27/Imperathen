@@ -11,10 +11,25 @@ const BASKET := preload("res://assets/legio/neighbour_basket.glb")
 const ACTORS := {"rutilus":29,"malchio":36}
 const ROUNDS := {"rutilus":Vector2(2.07,-1.08),"malchio":Vector2(-3.00,-4.42)}
 const WALK := {"rutilus":0.94,"malchio":0.82}
+## The spectator stands at the southern edge. Adults use separate measured
+## lanes, their original march/idle, and never reach into the other's space.
+const WATCH := Vector2(0,.90)
+const PRACTICE_START := {"rutilus":Vector2(1.34,-1.03),"malchio":Vector2(-2.95,-3.36)}
+const PRACTICE_END := {"rutilus":Vector2(.25,-1.24),"malchio":Vector2(-1.95,-2.86)}
+const PRACTICE_WATCH_DISTANCE := 1.22
+const PRACTICE_SAFE_DISTANCE := 1.05
+const PRACTICE_LABELS := {
+	"":"Übungsstunde · hier zuschauen", "line_up":"Übungsstunde · Aufstellung",
+	"ready":"Übungsstunde · ruhiger Stand", "step_in":"Übungsstunde · Schritt nach vorn",
+	"hold":"Übungsstunde · Stand halten", "step_out":"Übungsstunde · zur Markierung zurück",
+	"finish":"Übungsstunde · Ende",
+}
 ## The imported rolling walking toes reach ~3 cm below this hard courtyard.
 ## Ease the clearance into the scene presentation while moving, not the idle
 ## base. CharacterCore still applies its own support-foot correction.
 const WALK_SOLE_CLEARANCE := .028
+const PRACTICE_TURN_CLEARANCE := .017
+const PRACTICE_WALK_CLEARANCE := {"rutilus":.064,"malchio":.051}
 var _figures: Dictionary = {}
 var _anchors: Dictionary = {}
 var _rounds: Dictionary = {}
@@ -23,6 +38,11 @@ var _built := false
 var _reported := ""
 var _plaque: Label3D
 var _folded: Node3D
+var _practice_sign: Label3D
+var _practice_phase := ""
+var _practice_seconds := 0.0
+var _watch_seconds := 0.0
+var _next_practice := 0.0
 
 static func installed() -> bool:
 	return Cast.complete("rutilus") and Cast.complete("malchio")
@@ -43,7 +63,9 @@ func build(city: String) -> void:
 	yard.name = "TrainingCourtyard"
 	add_child(yard)
 	Art.box(yard,Vector3(15.5,.20,15.0),Vector3(0,-.10,-2.1),_materials.sand,true)
-	Art.box(yard,Vector3(7.7,.015,5.9),Vector3(0,.012,-2.1),_materials.dust)
+	# Keep the visual dust just above the physical courtyard, not 2 cm
+	# above the real shoe contact surface.
+	Art.box(yard,Vector3(7.7,.015,5.9),Vector3(0,-.0055,-2.1),_materials.dust)
 	_wall(yard,Vector3(-7.65,0,-1.9),Vector3(.32,1,14.4),2.3)
 	_wall(yard,Vector3(7.65,0,-1.9),Vector3(.32,1,14.4),2.3)
 	_wall(yard,Vector3(0,0,-9.25),Vector3(15.5,1,.34),2.5)
@@ -57,6 +79,13 @@ func build(city: String) -> void:
 	for x: float in [-3.9,3.9]:
 		for z: float in [1.0,-5.18]:
 			Art.cylinder(yard,.075,1.02,Vector3(x,.51,z),_materials.beam,.068)
+	_practice_sign = _sign(yard,PRACTICE_LABELS[""],Vector3(WATCH.x,1.65,WATCH.y-.90),24)
+	_practice_sign.name = "PracticeNotice"
+	_practice_sign.visibility_range_end = 10.0
+	_practice_sign.hide()
+	# Flat marks, not tools or targets. They don't have colliders.
+	for point: Vector2 in PRACTICE_START.values():
+		Art.box(yard,Vector3(.32,.004,.075),Vector3(point.x,.004,point.y),_materials.lime)
 	_quarters()
 	_accounts()
 	for id: String in ACTORS:
@@ -189,12 +218,17 @@ func sync_state(world: Dictionary) -> void:
 		place.rotation.y = PI if status != "estranged" else -PI * .64
 	_folded.visible = status == "transferred"
 	_plaque.text = {"present":"Zwei Häuser · zwei Tafeln","transferred":"Doppelbuchung vermerkt","estranged":"Nur ein Vertrag bestätigt"}.get(status,"Zwei Häuser · zwei Tafeln")
+	if status != "present":
+		_finish_practice()
+	_practice_sign.visible = _practice_cast_present()
 
 func _physics_process(delta: float) -> void:
 	# Unequal short rounds on the real floor portray ordinary life indoors.
 	# Preserve each actor's measured stride, pause at talk, no object in hand.
 	var step := minf(delta,.10)
 	if step <= .000001:
+		return
+	if _tick_practice(step):
 		return
 	for id: String in _figures:
 		var person := speaker_by_id(id)
@@ -238,3 +272,130 @@ func _drive_round(person: Person, speed: float, delta: float) -> void:
 	person.drive(speed)
 	var clearance := WALK_SOLE_CLEARANCE * smoothstep(.10,.60,speed)
 	person.position.y = move_toward(person.position.y,.90 + clearance,.14*delta)
+
+
+func _drive_practice(id: String, person: Person, speed: float, delta: float) -> void:
+	person.drive(speed)
+	# Keep a small allowance while planted to turn, and another while
+	# rolling through the original walking pose. Idle settles separately.
+	var clearance := lerpf(PRACTICE_TURN_CLEARANCE,float(PRACTICE_WALK_CLEARANCE[id]),smoothstep(.10,.60,speed))
+	person.position.y = move_toward(person.position.y,.90 + clearance,.14*delta)
+
+
+func practice_phase() -> String:
+	return _practice_phase
+
+
+func _practice_cast_present() -> bool:
+	if _reported != "present":
+		return false
+	for id: String in ACTORS:
+		var person := speaker_by_id(id)
+		if not is_instance_valid(person) or not Cast.accepts(id,person.active_model_path) or not person.can_play("march"):
+			return false
+	return true
+
+
+func _tick_practice(step: float) -> bool:
+	_next_practice = maxf(0.0,_next_practice-step)
+	var host := get_parent()
+	var visitor := host.get_node_or_null("Player") as CharacterBody3D
+	var acceptable := is_instance_valid(visitor) and _practice_cast_present()
+	var still := false
+	if acceptable:
+		var player := to_local(visitor.global_position)
+		var here := Vector2(player.x,player.z)
+		acceptable = not bool(host.get("modal")) and here.distance_to(WATCH) <= PRACTICE_WATCH_DISTANCE
+		still = visitor.is_on_floor() and Vector2(visitor.velocity.x,visitor.velocity.z).length() < .12
+		for id: String in ACTORS:
+			var adult: Person = _figures[id]
+			var anchor: CharacterBody3D = _anchors[id]
+			acceptable = acceptable and not adult._conversation_focused and not adult._posed \
+				and here.distance_to(Vector2(anchor.position.x,anchor.position.z)) > PRACTICE_SAFE_DISTANCE
+	if not acceptable:
+		var was_active := not _practice_phase.is_empty()
+		if was_active:
+			_finish_practice()
+		_watch_seconds = 0.0
+		return was_active
+	if _practice_phase.is_empty():
+		_watch_seconds = _watch_seconds+step if still and _next_practice <= 0.0 else 0.0
+		if _watch_seconds < .72:
+			return false
+		_set_practice("line_up")
+	_practice_seconds += step
+	match _practice_phase:
+		"line_up", "step_in", "step_out":
+			var all_ready := true
+			for id: String in ACTORS:
+				var at: Vector2 = PRACTICE_END[id] if _practice_phase == "step_in" else PRACTICE_START[id]
+				var moved := _practice_step(id,at,step)
+				if moved < 0:
+					_finish_practice()
+					return true
+				all_ready = all_ready and moved > 0
+			if all_ready:
+				_set_practice({"line_up":"ready","step_in":"hold","step_out":"finish"}[_practice_phase])
+			elif _practice_seconds > 5.0:
+				_finish_practice()
+		"ready", "hold", "finish":
+			_practice_stand(step)
+			if _practice_phase == "ready" and _practice_seconds >= .58:
+				_set_practice("step_in")
+			elif _practice_phase == "hold" and _practice_seconds >= .88:
+				_set_practice("step_out")
+			elif _practice_phase == "finish" and _practice_seconds >= .48:
+				_finish_practice()
+	return true
+
+
+func _set_practice(phase: String) -> void:
+	_practice_phase = phase
+	_practice_seconds = 0.0
+	if is_instance_valid(_practice_sign):
+		_practice_sign.text = PRACTICE_LABELS[phase]
+
+
+func _finish_practice() -> void:
+	if _practice_phase.is_empty():
+		return
+	_set_practice("")
+	_watch_seconds = 0.0
+	_next_practice = 5.0
+	for id: String in _figures:
+		var person: Person = _figures[id]
+		if is_instance_valid(person) and not person._posed and not person._conversation_focused:
+			_drive_round(person,0.0,0.0)
+
+
+## A positive receipt means this actor has reached the mark, a negative
+## receipt means a collider interrupted the exercise. No reposition jump.
+func _practice_step(id: String, goal: Vector2, delta: float) -> int:
+	var anchor: CharacterBody3D = _anchors[id]
+	var person: Person = _figures[id]
+	var offset := goal-Vector2(anchor.position.x,anchor.position.z)
+	var remaining := offset.length()
+	if remaining < .035:
+		_drive_practice(id,person,0.0,delta)
+		return 1
+	var facing := atan2(-offset.x,-offset.y)
+	anchor.rotation.y = rotate_toward(anchor.rotation.y,facing,3.8*delta)
+	if absf(wrapf(facing-anchor.rotation.y,-PI,PI)) > .24:
+		_drive_practice(id,person,0.0,delta)
+		return 0
+	var speed := minf(float(WALK[id]),maxf(.27,remaining*3.6))
+	var motion := offset.limit_length(speed*delta)
+	var before := anchor.position
+	var hit := anchor.move_and_collide(Vector3(motion.x,0,motion.y))
+	_drive_practice(id,person,before.distance_to(anchor.position)/delta,delta)
+	return -1 if hit != null else 0
+
+
+func _practice_stand(delta: float) -> void:
+	for id: String in ACTORS:
+		var person: Person = _figures[id]
+		var anchor: CharacterBody3D = _anchors[id]
+		var other: CharacterBody3D = _anchors["malchio" if id == "rutilus" else "rutilus"]
+		var toward := other.position-anchor.position
+		anchor.rotation.y = rotate_toward(anchor.rotation.y,atan2(-toward.x,-toward.z),3.8*delta)
+		_drive_round(person,0.0,delta)
