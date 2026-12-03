@@ -32,7 +32,7 @@ func _initialize() -> void:
 	var old_revision: int = model.data.revision
 	check(not model.execute_port("port_depart",{"city":"aquileia"},SAVE + "/file.save").ok and model.data.revision==old_revision,"Failed disk checkpoint leaves no booked journey")
 	for city: String in Story.CITIES:
-		var key: String = "weigh" if city=="aquileia" else "share"
+		var key: String = {"capua":"letter","aquileia":"weigh","ostia":"share"}[city]
 		var departure := model.execute_port("port_depart",{"city":city},SAVE)
 		check(departure.ok,"Departure to "+city+": "+str(departure.message))
 		if not departure.ok: break
@@ -48,7 +48,7 @@ func _initialize() -> void:
 		check(model.execute_port("port_return",{},SAVE).ok,"Return to the same campaign")
 		check(Story.state(model.data).city=="" and Vector3(float(model.data.player.position[0]),float(model.data.player.position[1]),float(model.data.player.position[2])).is_equal_approx(Vector3(parked[0],parked[1],parked[2])),"Village position preserved")
 		check(model.data.village.childhood.completed==objectives,"All previously completed mission IDs survive")
-	check(Story.reports(model.data).size()==2 and Story.first_words(model.data,"ostia").contains("Terentia"),"Port stories cross-reference one another and Valdora")
+	check(Story.reports(model.data).size()==3 and Story.first_words(model.data,"ostia").contains("Terentia"),"Port stories cross-reference one another and Valdora")
 	check(not Story.valid({"city":"ostia","spot":[NAN,22],"answers":{}}),"Reject non-finite saved position")
 	print("PORT_JOURNEYS_RESULT checks=%d failures=%d"%[checks,failures])
 	quit(1 if failures else 0)

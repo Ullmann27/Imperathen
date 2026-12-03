@@ -1,5 +1,5 @@
 extends RefCounted
-## Two fictional households in historical ports. A trip parks the campaign
+## Fictional households on late Republican trade routes. A trip parks the campaign
 ## capsule at Weidenhof. District coordinates never replace the village save.
 const Calendar := preload("res://scripts/domain/world_calendar.gd")
 const Party := preload("res://scripts/domain/travel_party.gd")
@@ -8,6 +8,15 @@ const SPAWN := Vector2(0,4)
 const SPEAKER := Vector2(1.25,-1)
 const COMMANDS := {"port_depart":["city"],"port_answer":["choice"],"port_return":[]}
 const CITIES := {
+	"capua": {
+		"name": "Capua", "quarter": "Hof der Gladiatorenschule", "actor": "rutilus", "speaker": "Rutilus",
+		"role": "Freiwilliger in der Schule", "route": "Mit dem Kornwagen nach Capua",
+		"opening": "Rutilus stellt seine Trinkschale auf den Brunnenrand. »Malchio und ich teilen das Brot. In den Büchern der Häuser stehen wir auf verschiedenen Seiten. Gehst du nach Valdora zurück? Dann nimm etwas für seine Schwester mit.«",
+		"choices": {
+			"letter": {"label": "Seinen Brief persönlich überbringen", "reply": "»Lies ihn ihr vor, falls sie darum bittet.« Rutilus nennt dir ihren Namen und die Gasse am Brunnen.", "record": "Rutilus vertraut dir einen Brief für Malchios Schwester in Valdora an."},
+			"word": {"label": "Eine mündliche Nachricht mitnehmen", "reply": "»Sag ihr, wir essen noch zusammen. Mehr muss sie heute nicht wissen.« Malchio sieht kurz vom Hof herüber.", "record": "Am Hof in Capua hast du eine Nachricht für Malchios Schwester erhalten."}
+		}
+	},
 	"aquileia":{
 		"name":"Aquileia", "quarter":"Die Speicher am Fluss", "actor":"terentia", "speaker":"Terentia Prima",
 		"role":"Lagerverwalterin", "route":"Mit dem Fuhrwerk nach Aquileia",
