@@ -139,8 +139,12 @@ func _observe_runtime(label: String, require_family := false, require_marcus := 
 				and int(actor.get("visible_skinned_meshes",0)) > 0,
 				label + ": original imported figure and live skinned rig for " + id)
 	if require_marcus:
+		# The village friend is his own figure (story_marcus); the arena Marcus
+		# never stands in for him (Heinz, 03.12.2026).
 		var actor: Dictionary = observed.actors.marcus
-		check(actor.get("present",false) and Person.MarcusModel.owns(str(actor.get("model_path","")))
+		var marcus_path := str(actor.get("model_path",""))
+		check(actor.get("present",false) and marcus_path.begins_with("res://assets/meshy/characters/story_marcus_")
+			and not Person.MarcusModel.owns(marcus_path)
 			and str(actor.get("body_scene_path", "")) == str(actor.get("model_path", ""))
 			and str(actor.get("raw_sha256","")).length() == 64 and int(actor.get("bones",0)) > 0
 			and int(actor.get("visible_skinned_meshes",0)) > 0,

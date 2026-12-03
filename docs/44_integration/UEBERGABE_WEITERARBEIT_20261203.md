@@ -5,6 +5,11 @@ anderer KI-Assistent in der Kommandozeile oder im Editor). Sie ist so geschriebe
 bisherigen Chat fortgesetzt werden kann. Sie enthält keine Zugangsdaten, keine privaten Download-Adressen und keine
 privaten Dateien.
 
+> **Nachtrag 03.12.2026 abends:** Die Arbeit ist an Astra übergeben. Die jüngere Datei
+> [`UEBERGABE_ASTRA_20261203.md`](UEBERGABE_ASTRA_20261203.md) enthält den Start-Prompt für Astra, die geänderte
+> Meshy-Regel, die Figuren mit Herkunft, Geschichte, Stimmen, Animationssystem, alle Schranken, die vollständige
+> private Sicherung, die drei Test-APKs und die Arbeitsreihenfolge. Wo sich beide Dateien widersprechen, gilt sie.
+
 ---
 
 ## 0. So beginnst du (kopierbare Einstiege)
@@ -88,8 +93,10 @@ Wörtlich bzw. sinngemäß aus den Aufträgen; sie gelten weiter, bis Heinz sie 
 - GitHub und GitLab ohne Unterschiede: jeder Commit mit demselben Hash auf beide (`git push origin <zweig>` und
   `git push -o ci.skip gitlab <zweig>`). Keine Zweige liegen lassen.
 - „Kein Push auf Main, kein Store-Upload, keine Käufe.“ Keine neuen Abos, keine neuen Konten, keine ungeplanten
-  kostenpflichtigen Läufe. Meshy-Guthaben nur nach Freigabe von Heinz ausgeben; bei Zeitüberschreitung erst die
-  bestehende Aufgaben-ID prüfen, nichts doppelt bestellen.
+  kostenpflichtigen Läufe. Meshy-Guthaben (geändert am 03.12.2026 abends): zuerst sparen; wer Guthaben braucht, sagt
+  es Heinz; größere Mengen darf man nehmen, aber nur, wenn man sie wirklich braucht (Wortlaut in
+  `UEBERGABE_ASTRA_20261203.md`, Abschnitt 2). Bei Zeitüberschreitung erst die bestehende Aufgaben-ID prüfen, nichts
+  doppelt bestellen.
 - Beide Projekte `Ullmann27/Imperathen` (GitHub und GitLab, samt Paketregister) sind **öffentlich**. Dorthin niemals:
   private Figuren (`hero_meshy_italia*`, `story_*`, `marcus_quality*`, `unit_legacy_*`), Meshy-Rohdaten,
   Bewegungspakete (`assets/meshy/motions/*.glb`), Bilder privater Modelle, Drive-Adressen, signierte Adressen,
@@ -126,12 +133,12 @@ Wörtlich bzw. sinngemäß aus den Aufträgen; sie gelten weiter, bis Heinz sie 
 | GitHub | `Ullmann27/Imperathen` (öffentlich), Konto `Ullmann27` | Zweig `qa/imperathen-valdora-playable-kuwojo`, PR **#260** (Entwurf) → `integration/valdora-zero-20261202` |
 | GitLab | `gitlab.com/Ullmann27/Imperathen`, Projekt 89577832 (öffentlich), Konto `Ullmann27` | gleicher Zweig, MR **!205**; CI-Minuten dort erschöpft (`ci_quota_exceeded`), deshalb Push mit `-o ci.skip` |
 | Private Figuren und Testkandidat | privates GitLab-Projekt `Ullmann27/imperathen-figuren-privat` (nur mit Anmeldung), Zweig `main` | `runtime/` (919 Laufzeitdateien mit Pfaden unter `prototype/assets/…`), `originals/` (Meshy-Originale, Rigs, Clips, Bestellnachweise), `reports/`, `signing/` (QA-Schlüssel des Testkandidaten), `apk/` (Testkandidat, über Git LFS), `MANIFEST.sha256` |
-| Meshy | Meshy-Konto des Auftraggebers, über die API `api.meshy.ai` | Guthaben am 03.12.2026: **272** (268 dauerhaft, 4 monatlich). Nichts ausgeben ohne Freigabe |
+| Meshy | Meshy-Konto des Auftraggebers, über die API `api.meshy.ai` | Guthaben am 03.12.2026 abends: **272** (268 dauerhaft, 4 monatlich). Sparsam ausgeben, Bedarf Heinz melden (Regel oben) |
 | Google Drive | Drive-Konnektor des Auftraggebers | nur gelesen (Suche nach Bewegungs- und Figurendateien); Freigaben unverändert „Eingeschränkt“ |
 | Godot | 4.7.2 stable (Linux, headless und mit Xvfb) | Prüfungen, Import, Export |
 | Blender | 4.3.2 | Bau der Detailstufen, Hände, Gesichter |
 | Android | JDK Temurin 17, SDK API 35, Build-Tools 35.0.1, Godot-Templates 4.7.2 | per `tools/ci/bootstrap_local_android.py` installiert (gepinnte Prüfsummen) |
-| Nicht verwendet | Rokoko, KinemIQ, Runway, Higgsfield, Figma, articy, ElevenLabs, Miro, SketchUp, DocuSign, Gmail, Kalender | kein Export vorhanden bzw. kein Bedarf; keine privaten Daten dorthin geladen |
+| Weitere Dienste | Runway (neun 3D-Aufträge vom 01.12., Dateien nie heruntergeladen), Higgsfield (zwei Gegenstände vom 01.12.), KinemIQ/Quaternius CC0 (Gesten über `cc0_gestures.gd`), Rokoko (kein Export), articy (kein echter Export), Figma (UX-Plan), ElevenLabs, Miro, SketchUp, DocuSign, Gmail, Kalender (nicht verwendet) | Einzelheiten in `UEBERGABE_ASTRA_20261203.md`, Abschnitt 3.3; keine privaten Daten dorthin geladen |
 
 **Zweige:** Gearbeitet wird auf `qa/imperathen-valdora-playable-kuwojo` (Basis des PR:
 `integration/valdora-zero-20261202`). `main` enthält nur Dokumentation und den APK-Standard (`AGENTS.md`,
@@ -195,6 +202,10 @@ Ausführliche Belege stehen in den Dokumenten unter `docs/44_integration/` (Absc
 - **Neu am 03.12. abends:** namentliche Bewohner führen ihre Absicht „sucht Gesellschaft“ körperlich aus
   (`resident_rounds.gd`): Besuch beim nächsten Nachbarn, Rückkehr zum Posten; gemessen Aurelia 54,9 m,
   Sextus 28,4 m, Decimus 20,0 m in 5 Spielminuten, Gesprächspaar Aurelia–Decimus entsteht.
+- **Nachtrag später Abend (Commit `4b8929e0`):** Severus geht seinen Rundgang entlang des Rings (vorher 0,0 m, weil
+  sein Posten genau 7,0 m vom Platz liegt); der Dorffreund Marcus wird nie mehr durch den Arena-Marcus ersetzt, das
+  Kapitel wartet auf seine eigene Figur; `.gitignore` schützt `marcus_quality_*`, `unit_legacy_*` und die
+  Bewegungspakete auch vor `git add -A`.
 
 **Bau- und Prüfweg**
 - I‑01‑Renderlauf: Werkstatt-Vorbereitung, Besetzungs-Vorprüfung (`i01_cast_preflight_test`), sauberer Abbruch mit
@@ -233,7 +244,14 @@ Ein Test: `godot --headless --path prototype --fixed-fps 60 -s res://tests/<name
 Echtbild: `xvfb-run -a -s '-screen 0 1280x720x24' godot --path prototype --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 -s res://tests/<skript>.gd`
 (Software-Rendering, langsam; jedes Mal frisches Profil).
 
-**Grün am 03.12.2026 (lokal, Linux, mit privaten Figuren):** village_childhood 632/0, i01_flow 289/0,
+**Nachtrag später Abend:** `i01_flow` steht seit der neuen Griffprüfung beim Eingießen auf **295/3** (rot, Krug
+gießt allein; siehe `UEBERGABE_ASTRA_20261203.md` 7.1); bei der Krugübergabe steckt die Kamera im Kopf von Silvanus
+(7.2). Grün nach Commit `4b8929e0`: marcus_character 64/0, evolution_locomotion 49/0, resident_rounds 20/0,
+village_life 167/0, npc_behavior 88. Rot: `companion_turn_motion` (Dorffreund Marcus rutscht beim Drehen 0,95–1,09 m,
+bestand schon vorher), `valdora_npc_gait` (7 bekannte Befunde, Bewohner ohne Figur).
+
+**Grün am 03.12.2026 (lokal, Linux, mit privaten Figuren):** village_childhood 632/0, i01_flow 289/0 (vor der
+Griffprüfung),
 i01_cast_preflight 28/0, i03_flow 106/0, i04_flow 44/0, campaign_watch_continuity 235/0, npc_behavior 88,
 npc_behavior_world 60, npc_behavior_ui 20/0, npc_physical_conversation 14/0, village_talks 52/0,
 live_npc_voice 19/0, village_nameplates 16/0, village_collision 191/0, party_ui 79/0, party_transactions 77/0,
@@ -254,6 +272,10 @@ ist grün. Stand und Begründung stehen im PR-Kommentar 7383222865.
 ---
 
 ## 6. APK
+
+**Nachtrag später Abend:** Es gibt inzwischen drei Testkandidaten (`d8361241`, `afa98b3f`, `4b8929e0`); der neueste
+enthält alle Neuerungen. Tabelle mit Größen und SHA-256: `UEBERGABE_ASTRA_20261203.md`, Abschnitt 6. Die Angaben
+unten beschreiben den ersten Kandidaten; Bauweg und Status gelten für alle drei.
 
 **Ergebnis vom 03.12.2026:** Es gibt einen **lokal gebauten Testkandidaten** mit dem gesamten entwickelten Stand.
 Er ist statisch geprüft, aber **nicht** über das abgesicherte Baurezept gebaut, **nicht freigegeben** und **nicht auf
@@ -332,7 +354,8 @@ SHA-256 vor jedem Downloadlink zurücklesen, Abnahme auf dem Fold7.
 4. **Private Figuren im öffentlichen Prüflauf:** soll der GitHub-Lauf sie über ein von Heinz in den
    GitHub-Einstellungen hinterlegtes Geheimnis aus dem privaten GitLab-Projekt holen dürfen? Ohne das bleiben die
    figurenabhängigen Läufe rot.
-5. **Meshy-Guthaben** (272): Freigabe für die fehlenden Figuren (siehe 9.1).
+5. **Meshy-Guthaben** (272): seit dem 03.12. abends keine Einzelfreigabe mehr nötig – sparsam ausgeben, Bedarf
+   melden, größere Mengen nur bei echtem Bedarf (siehe Abschnitt 1).
 
 ---
 
@@ -356,7 +379,7 @@ SHA-256 vor jedem Downloadlink zurücklesen, Abnahme auf dem Fold7.
    Kampffiguren (`adult_scale_reference`, `legionary`, `raider`, `axe_fighter`) – sie sperren `melee_tracks` und
    damit den regulären APK-Bauweg. Neue Fingerrigs für Sextus und Vibius. Tiere mit Pfoten.
 2. **I‑10 bis I‑14 mit Schluss** spielbar machen (Geschichte braucht einen Abschluss).
-3. **Eigenleben weiter:** Rundgang des Wächters Severus findet noch keinen Weg (0,0 m); Julia und Silvanus bleiben
+3. **Eigenleben weiter:** Rundgang des Wächters Severus läuft seit `4b8929e0`; Julia und Silvanus bleiben
    im Haus; Spieltag über die Uhr (in I‑01 steht die Stunde auf 9,0) – Wohnhaus morgens, Arbeit, Markt, Abend.
    Wer unterwegs ist, wird derzeit erst am Posten wieder angesprochen.
 4. **Sperrkriterien Hände:** Brunnen-Griff (65/3), Korbgriff 2 mm (17/4), `hand_posture` (727/8).
