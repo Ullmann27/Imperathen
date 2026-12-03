@@ -3439,6 +3439,7 @@
 - `func forget(id: String) -> void`
 - `func keeps_post(id: String, post: Vector3) -> bool`
 - `func advance(id: String, actor: CharacterBody3D, post: Vector3, activity: String, may_leave: bool, neighbours: Dictionary, now: float, delta: float) -> float`
+- `static func beat_goals(here: Vector2, now: float) -> Array[Vector2]`
 
 ## prototype/scripts/world/village/seat_action.gd
 
