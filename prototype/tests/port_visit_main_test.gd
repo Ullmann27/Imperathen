@@ -99,6 +99,16 @@ func run() -> void:
 		check(travelled>2.3 and visit.body.is_on_floor() and not visit.talk_button.disabled, "Real touch motion on district floor")
 		await photograph(id+"-hof")
 		var greeting: String = "Rutilus nach Valdora fragen" if id == "capua" else "Mit %s sprechen" % Ports.CITIES[id].speaker
+		var pre_talk: Transform3D = lens.global_transform
+		var pre_talk_fov := lens.fov
+		if not press(visit, greeting): break
+		for i in 3: await physics_frame
+		var eye: Vector3 = visit.district.speaker().gaze_anchor()
+		var screen_point := lens.unproject_position(eye) / Vector2(root.get_visible_rect().size)
+		check(lens.is_position_in_frustum(eye) and screen_point.y > .22 and screen_point.y < .65, "The named speaker's face clears the choice panel: "+id+" "+str(screen_point))
+		check(lens.global_position.distance_to(eye) < 2.15 and lens.global_position.distance_to(eye) > .55, "Read the original face in conversation: "+id)
+		press(visit, "Weitergehen")
+		check(lens.global_transform.is_equal_approx(pre_talk) and is_equal_approx(lens.fov,pre_talk_fov), "Dismissing the line restores the player's chosen lens: "+id)
 		if not press(visit, greeting): break
 		var choice: String = {"aquileia":"weigh","ostia":"share","capua":"letter"}[id]
 		if not press(visit, Ports.CITIES[id].choices[choice].label): break

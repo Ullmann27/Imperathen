@@ -42,6 +42,8 @@ var modal := false
 var conversation_time := 0.0
 var conversation_span := 0.0
 var conversation_cue := ""
+var walking_view := Transform3D.IDENTITY
+var walking_fov := 0.0
 var interlocutor: Node3D
 var school_buttons := {}
 var school
@@ -221,14 +223,56 @@ func _begin_dialogue(actor: Node3D, cue: String, line: String) -> void:
 	interlocutor.set_conversation_focus(true)
 	interlocutor.set_gaze_target(world._figure, true)
 	world._figure.set_gaze_target(interlocutor, true)
+	_frame_speaker()
 	conversation_cue = cue
 	conversation_time = 0
 	conversation_span = clampf(line.length() / 13.0, 2.8, 18.0)
 
 
+## Frame the real contact from the visitor's side of the conversation axis.
+## The borrowed camera resumes its exact walking pose after a reply or cancel.
+func _frame_speaker() -> void:
+	var eyes: Vector3 = interlocutor.gaze_anchor()
+	var towards_player: Vector3 = world._figure.gaze_anchor() - eyes
+	towards_player.y = 0.0
+	if towards_player.length_squared() < .0025:
+		towards_player = camera.global_position - eyes
+		towards_player.y = 0.0
+	if towards_player.length_squared() < .0025:
+		return
+	towards_player = towards_player.normalized()
+	var side := towards_player.cross(Vector3.UP)
+	var aim := eyes - Vector3.UP * .21
+	var space := get_world_3d().direct_space_state
+	var best := Vector3.ZERO
+	var room := 0.0
+	for shoulder: float in [1.0,-1.0]:
+		var point := eyes + towards_player * 1.36 + side * .85 * shoulder + Vector3.UP * .09
+		var ray := PhysicsRayQueryParameters3D.create(aim, point, 1, [body.get_rid()])
+		var hit := space.intersect_ray(ray)
+		if not hit.is_empty():
+			point = (hit.position as Vector3).move_toward(aim, .14)
+		var distance := point.distance_to(aim)
+		if distance > room + .05:
+			room = distance
+			best = point
+	if room < .65:
+		return
+	walking_view = camera.global_transform
+	walking_fov = camera.fov
+	camera.global_position = best
+	camera.look_at(aim, Vector3.UP)
+	camera.fov = 58.0
+
+
 func _release_dialogue() -> void:
 	reading.stop()
+	if walking_fov > 0:
+		camera.global_transform = walking_view
+		camera.fov = walking_fov
+		walking_fov = 0.0
 	if is_instance_valid(interlocutor):
+		interlocutor.set_conversation_focus(false)
 		interlocutor.reset_motion()
 		interlocutor.clear_gaze_target()
 		world._figure.reset_motion()
