@@ -28,7 +28,9 @@ const JUG_BENCH := Vector3(1.93, 0.515, 0.18)
 const JUG_HAND := Vector3(0.0, -0.34, 0.06)
 # Measured from water_pitcher.glb: handle is on +X; rim is 0.389 m high.
 const JUG_GRIP := Vector3(.168,.28,0)
-const JUG_SUPPORT := Vector3(-.149,.173,0)
+# The bearing landmark is behind the skin. In this open right hand it must
+# lie 13 mm outside the clay belly, whose radius here is 149 mm.
+const JUG_SUPPORT := Vector3(-.162,.173,0)
 ## Finger closure, -1 flat open, 0 hanging loose, 1 closed: reaching, loose,
 ## bearing a load on the open palm, sliding along a handle, closed around it.
 const HAND_OPEN := -.7
@@ -606,7 +608,8 @@ func _on_bail(bucket: Transform3D, side: String, taken := Transform3D(), at := V
 ## Way of a hand between the bail and the staves' outer side, in the bucket's
 ## own space: out over the rim first, never through the staves.
 func _around_rim(from: Vector3, to: Vector3, blend: float) -> Vector3:
-	var over := Vector3(maxf(from.x,to.x)+.05,maxf(from.y,to.y)+.02,(from.z+to.z)*.5)
+	# The wrist travels outside the upper hoop while the fingers open.
+	var over := Vector3(maxf(from.x,to.x)+.13,maxf(from.y,to.y)+.02,(from.z+to.z)*.5)
 	return from.lerp(over,blend).lerp(over.lerp(to,blend),blend)
 
 
@@ -739,7 +742,8 @@ func _sample_well(seconds: float) -> void:
 	# to .194 m from the bucket's axis).
 	var bucket_grip := Vector3(.143,.37,0)
 	var bucket_second := Vector3(.085,.4275,0)
-	var bucket_support := Vector3(.199,.10,0)
+	# The skinned heel of the open palm lies inside its solver landmark.
+	var bucket_support := Vector3(.2055,.10,0)
 	# The bucket is drawn toward the carrier with its lip to the jug and is
 	# tipped sideways over it while it is raised: it stays in front of him,
 	# never in his chest, the jug, the post or the axle above.
