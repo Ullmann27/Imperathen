@@ -806,6 +806,33 @@
 - `static func ranged_timing(id: String) -> Dictionary`
 - `static func validate(doc: Variant) -> Array[String]`
 
+## prototype/scripts/domain/move_unlocks.gd
+
+- `extends RefCounted`
+- `static func sets() -> Dictionary`
+- `static func completed(data: Dictionary) -> Array`
+- `static func open_sets(data: Dictionary) -> Array`
+- `static func moves(data: Dictionary) -> Array`
+- `static func knows(data: Dictionary, move: String) -> bool`
+- `static func attempts(id: String) -> int`
+- `static func max_points(id: String) -> int`
+- `static func best(data: Dictionary, id: String) -> int`
+- `static func skill(data: Dictionary, discipline: String) -> int`
+- `static func gear(data: Dictionary, discipline: String) -> int`
+- `static func gear_entry(discipline: String, tier: int) -> Dictionary`
+- `static func grade(id: String, points: int) -> String`
+- `static func active(data: Dictionary) -> Dictionary`
+- `static func move_of(id: String, attempt: int) -> String`
+- `static func place_built(id: String) -> bool`
+- `static func at_place(data: Dictionary, id: String) -> bool`
+- `static func aim(id: String, lesson: int, attempt: int, tier: int, experience: int, seconds: float) -> Vector2`
+- `static func rings(point: Vector2) -> int`
+- `static func validate_arguments(command: String, args: Dictionary) -> String`
+- `static func execute(data: Dictionary, command: String, args: Dictionary, seconds: float) -> Dictionary`
+- `static func validate(data: Dictionary) -> String`
+- `static func restore_integers(data: Dictionary) -> void`
+- `static func view(data: Dictionary) -> Dictionary`
+
 ## prototype/scripts/domain/npc_behavior.gd
 
 - `extends RefCounted`
@@ -903,6 +930,15 @@
 - `static func point_at(metres: float) -> Vector2`
 - `static func pose(receipt: Dictionary) -> Dictionary`
 - `static func status(economy: Dictionary) -> String`
+
+## prototype/scripts/domain/story_reactions.gd
+
+- `extends RefCounted`
+- `static func bond(graph: Dictionary, observer: String, subject: String, years_known: float = FULL_YEARS) -> Dictionary`
+- `static func temper(graph: Dictionary, observer: String, subject: String, years_known: float = FULL_YEARS) -> String`
+- `static func betrayal(graph: Dictionary, observer: String, subject: String, severity: float = 1.0, years_known: float = FULL_YEARS) -> Dictionary`
+- `static func table_scene(acts: Array) -> Dictionary`
+- `static func moves() -> Array`
 
 ## prototype/scripts/domain/time_jump_contract.gd
 
@@ -1908,6 +1944,7 @@
 - `func update_navigation(value: Dictionary) -> void`
 - `func select_combat_technique(id: String) -> void`
 - `func show_combat_palette(state: Dictionary) -> void`
+- `func show_training_palette(state: Dictionary) -> void`
 - `func clear_notification() -> void`
 - `func notify(message: String) -> void`
 - `func set_mode(mode: String) -> void`
@@ -1966,6 +2003,12 @@
 - `func skip() -> void`
 - `func is_done() -> bool`
 - `func advance(delta: float) -> void`
+
+## prototype/scripts/ui/lesson_target.gd
+
+- `extends Control`
+- `func set_lesson(active: Dictionary, world_seconds: float) -> void`
+- `func mark() -> Vector2`
 
 ## prototype/scripts/ui/opening_overlay.gd
 
@@ -2358,6 +2401,13 @@
 - `func set_step_fraction(fraction: float) -> void`
 - `func sync(by_role: Dictionary, gait_by_role: Dictionary = {}, starts_by_role: Dictionary = {}) -> void`
 
+## prototype/scripts/visuals/forearm_twist.gd
+
+- `extends SkeletonModifier3D`
+- `static func attach(skeleton: Skeleton3D) -> SkeletonModifier3D`
+- `static func hand_turn(skeleton: Skeleton3D, side: String) -> float`
+- `static func apply(skeleton: Skeleton3D) -> void`
+
 ## prototype/scripts/visuals/gait_comparison.gd
 
 - `extends RefCounted`
@@ -2387,6 +2437,13 @@
 - `func set_quality(profile: String) -> void`
 - `static func set_wind_time(seconds: float) -> void`
 
+## prototype/scripts/visuals/hand_care.gd
+
+- `extends SkeletonModifier3D`
+- `static func whole_hands(asset_id: String) -> Array`
+- `static func attach(skeleton: Skeleton3D, asset_id: String) -> SkeletonModifier3D`
+- `static func apply(skeleton: Skeleton3D, asset_id: String) -> void`
+
 ## prototype/scripts/visuals/hand_pose.gd
 
 - `extends RefCounted`
@@ -2415,6 +2472,18 @@
 - `static func direction_for(angles: Vector2, actor_basis: Basis) -> Vector3`
 - `static func damp(current: Vector2, goal: Vector2, rate: float, delta: float) -> Vector2`
 - `func apply(delta: float, actor_basis: Basis, point: Vector3, action: String, enabled: bool, natural_scan: bool = false, upper_body: bool = false) -> void`
+
+## prototype/scripts/visuals/idle_fidgets.gd
+
+- `extends RefCounted`
+- `func seed_with(identity: String) -> void`
+- `func kind() -> String`
+- `func weight() -> float`
+- `func side() -> String`
+- `func restore() -> void`
+- `func reset() -> void`
+- `func advance(delta: float, free: bool) -> void`
+- `func apply(motion: RefCounted, head_forward: Vector3, eyes: Vector3) -> void`
 
 ## prototype/scripts/visuals/marcus_arena_figure.gd
 
@@ -2488,9 +2557,11 @@
 ## prototype/scripts/visuals/meshy_character_registry.gd
 
 - `extends RefCounted`
+- `static func owner_stride(asset_id: String, action: String) -> float`
 - `static func story_asset(id: String, origin: String, years: int, appearance: String) -> String`
 - `static func owner_asset_allowed(asset: String, named_id: String) -> bool`
 - `static func is_owner_civilian(asset: String) -> bool`
+- `static func youth_friend_installed() -> bool`
 - `static func has_complete_set(stable_id: String) -> bool`
 - `static func path_for(stable_id: String, age: int, level: int) -> String`
 - `static func family_prefix(stable_id: String) -> String`
@@ -2511,6 +2582,20 @@
 - `static func resource_asset(economy_key: String) -> String`
 - `static func all_metadata() -> Array[Dictionary]`
 - `static func reset_cache_for_tests() -> void`
+
+## prototype/scripts/visuals/meshy_motion_library.gd
+
+- `extends RefCounted`
+- `static func catalog() -> Dictionary`
+- `static func has_clip(key: String) -> bool`
+- `static func clips_of(sub_category: String) -> Array`
+- `static func bridge(asset_id: String) -> Dictionary`
+- `static func set_bridge(asset_id: String, value: Dictionary) -> void`
+- `static func can_carry(animator: AnimationPlayer, asset_id: String) -> bool`
+- `static func figure_ground(asset_id: String) -> Dictionary`
+- `static func own_ground(asset_id: String) -> Dictionary`
+- `static func ground_own(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String) -> int`
+- `static func ensure(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String, key: String) -> bool`
 
 ## prototype/scripts/visuals/meshy_world_props.gd
 
@@ -2583,6 +2668,16 @@
 - `static func apply(body: Node3D, look: Dictionary, level: int) -> void`
 - `static func parent_skin(look: Dictionary, source: StandardMaterial3D) -> ShaderMaterial`
 
+## prototype/scripts/visuals/role_performer.gd
+
+- `extends Node`
+- `static func roles() -> Dictionary`
+- `static func attach(person: Node3D, role: String, seed_value: int = 0) -> Node`
+- `func next_move() -> String`
+- `func show(move: String) -> bool`
+- `func address() -> bool`
+- `func shown() -> String`
+
 ## prototype/scripts/visuals/roman_faces.gd
 
 - `extends RefCounted`
@@ -2619,6 +2714,19 @@
 - `static func clip_length(_role_name: String, clip: String) -> float`
 - `static func far_mesh(_role_name: String) -> Mesh`
 
+## prototype/scripts/visuals/story_actor.gd
+
+- `extends Node`
+- `signal beat_started(index: int, beat: Dictionary)`
+- `signal finished`
+- `static func attach(person: Node3D) -> Node`
+- `func perform(list: Array, places: Dictionary = {}) -> void`
+- `func playing() -> bool`
+- `func speechless() -> bool`
+- `func feeling() -> String`
+- `func stop() -> void`
+- `func heading_for(face: String) -> Variant`
+
 ## prototype/scripts/visuals/valdora_market_visuals.gd
 
 - `extends RefCounted`
@@ -2647,6 +2755,7 @@
 - `func configure(kind: String, origin: String, years: int) -> void`
 - `func configure_appearance(new_appearance: String, variation: int = 0) -> void`
 - `func configure_meshy(stable_id: String) -> bool`
+- `func configure_named_adult(named_id: String, years: int) -> bool`
 - `func configure_meshy_youth(enabled: bool = true, outfit: String = "") -> bool`
 - `static func youth_outfit_installed(outfit: String) -> bool`
 - `func youth_path(level: int) -> String`
@@ -2678,6 +2787,8 @@
 - `func get_gait_comparison_receipt() -> Dictionary`
 - `func locomotion_stride(action: String) -> float`
 - `func sample_pose(action: String, normalized: float) -> void`
+- `func can_play(action: String) -> bool`
+- `func greet() -> void`
 - `func set_jug_carry(enabled: bool) -> void`
 - `func set_resident_prop(kind: String) -> void`
 - `func hand_joints() -> bool`
@@ -2686,6 +2797,9 @@
 - `func apply_hand_grasps(left: Dictionary, right: Dictionary, lean_degrees: float = 0.0) -> void`
 - `func hand_crook(side: String, span: float = 0.0) -> Vector3`
 - `func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0, hold: Vector2 = Vector2(.72, .72)) -> void`
+- `func finger_hand(side: String) -> Dictionary`
+- `func present_hands(amount: float) -> void`
+- `func is_marcus_figure() -> bool`
 - `func play_motion18(id: String) -> bool`
 - `func stop_motion18() -> void`
 - `func motion18_receipt() -> Dictionary`
@@ -2949,9 +3063,14 @@
 - `func cue_village_defense(action: String) -> void`
 - `func focus_village_npc(id: String) -> void`
 - `func focus_companion_gaze() -> void`
+- `static func archery_stand() -> Vector3`
+- `func show_lesson(result: Dictionary) -> void`
+- `func trainer_figure() -> Node3D`
 - `func npc_observations() -> Dictionary`
 - `func show_confirmed_impact(event: Dictionary, age: int, enabled: bool) -> void`
 - `func set_political_context(view: Dictionary) -> void`
+- `func village_figures() -> Dictionary`
+- `func talk_offer() -> Dictionary`
 
 ## prototype/scripts/world/land/far_relief.gd
 
@@ -3406,6 +3525,21 @@
 - `static func errand_hours(id: String) -> Vector2`
 - `static func errand_label(id: String) -> String`
 - `static func market_call(id: String) -> String`
+
+## prototype/scripts/world/village/village_talks.gd
+
+- `extends Node3D`
+- `static func data() -> Dictionary`
+- `static func topic(id: String) -> Dictionary`
+- `static func pair_key(first: String, second: String) -> String`
+- `static func day_part(hour: float) -> String`
+- `static func stable_seed(text: String) -> int`
+- `static func topic_for(key: String, hour: float, meeting: int) -> String`
+- `static func talking_pairs(actors: Dictionary, intents: Dictionary) -> Array`
+- `static func join_offer(topic_id: String, first_name: String, second_name: String) -> Dictionary`
+- `static func answer(topic_id: String, reply_id: String, first_name: String, second_name: String) -> Dictionary`
+- `func update(actors: Dictionary, intents: Dictionary, player: Vector3, now: float, hour: float, enabled: bool) -> Dictionary`
+- `func active_pairs() -> Dictionary`
 
 ## prototype/scripts/world/village/well_splash.gd
 
