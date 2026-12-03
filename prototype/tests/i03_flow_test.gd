@@ -301,6 +301,10 @@ func _test_vid_a() -> void:
 		if right >= 0 and left >= 0:
 			check(coins.global_position.distance_to(rig.to_global(rig.get_bone_global_pose(right).origin)) < 0.08, "Copper coins are in the live right-hand envelope")
 			check(pot.global_position.distance_to(rig.to_global(rig.get_bone_global_pose(left).origin)) < 0.08, "The pot follows the opposite live hand")
+		# The game samples the composition on every frame; this harness holds
+		# Main's own processing. Marcus' presenting hands settle over the first
+		# frames, so take the one sample the running game would have taken now.
+		game._opening_process(0.0)
 		var lens: Camera3D = game.opening_director.camera
 		check((-lens.global_basis.z).normalized().dot((coins.global_position - lens.global_position).normalized()) > 0.999, "Lane insert aims at the exact carried coin geometry")
 	check(_norm(game.model.data.village.childhood) == before, "A film start alone changes nothing")

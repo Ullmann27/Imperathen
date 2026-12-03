@@ -92,6 +92,7 @@ sys.exit(int(os.environ["FIXTURE_EXIT"]))
         with mock.patch.object(builder, "REPOSITORY", self.root), \
                 mock.patch.object(builder, "require_export", return_value=self.proof), \
                 mock.patch.object(builder, "gate_digest", return_value="c" * 64), \
+                mock.patch.object(builder, "verify_world_quality", return_value="e" * 64), \
                 mock.patch.object(builder, "verify_build_source"), \
                 mock.patch.object(builder, "configure_copy"), \
                 mock.patch.object(builder, "write_isolated_settings"), \

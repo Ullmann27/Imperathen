@@ -1553,6 +1553,16 @@ func finger_hand(side: String) -> Dictionary:
 ## Film pose for a figure with real fingers: both forearms come up in front of
 ## the belly, palms up - the right hand shows what lies on it, the left one
 ## bears what stands on it. Shoulders, elbows and wrists turn; nothing is stretched.
+## Hold both hands out from this frame on. What lies on a palm is placed from
+## the live pose in the same frame; waiting for the next pose update left the
+## first picture of a hand insert aimed at the hanging hand.
+func present_hands(amount: float) -> void:
+	var raised := amount > 0.0 and presenting_hands <= 0.0
+	presenting_hands = amount
+	if raised:
+		_apply_presenting_hands()
+
+
 func _apply_presenting_hands() -> void:
 	if presenting_hands <= 0.0 or not _motion.available or clip not in ["idle", "talk", "look"]:
 		return

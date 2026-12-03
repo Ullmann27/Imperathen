@@ -34,6 +34,11 @@ func is_original_youth(person: Person) -> bool:
 	return person.active_model_path.begins_with("res://assets/characters/hero_meshy_italia_")
 
 
+## A figure is shown when it carries at least one mesh.
+func shown(person: Person) -> bool:
+	return is_instance_valid(person.body) and not person.body.find_children("*","MeshInstance3D",true,false).is_empty()
+
+
 func blade_visible(person: Person) -> bool:
 	# The original youth's source sword is removed offline; a missing blade
 	# node is the expected bare-handed state, never a hidden test failure.
@@ -201,23 +206,32 @@ func run() -> void:
 	state.buildings[0].progress = .12
 	world.sync_state(state)
 	check(hero.clip == "work" and is_equal_approx(hero.phase,time_before),"construction progress preserves work phase")
-	var hero_asset := hero.active_model_path.begins_with("res://assets/characters/hero_quality_")
-	var adult: MeshInstance3D = hero.body.find_child("HeroBody" if hero_asset else "Civilian",true,false)
-	check(hero.body.scale.y > 1.10 and adult.get_blend_shape_value(adult.find_blend_shape_by_name("Mature")) > .99,"adult height and proportions")
-	if hero_asset:
-		check(surface(adult,"HeroSkin").albedo_texture != null,"adult keeps authored skin UV")
-	else:
-		check(surface(adult,"PortraitSkin").albedo_texture.resource_path.ends_with("/adult_italia.webp"),"adult Italian portrait UV")
-	hero.sample_pose("train",.4)
-	check(not blade_visible(hero),"adulthood alone does not grant equipment")
-	hero.set_equipment(true)
-	hero.sample_pose("train",.4)
-	check(blade_visible(hero),"explicitly equipped adult blade follows action")
-	hero.sample_pose("idle",.4)
-	check(not blade_visible(hero),"idle stows equipment")
-	hero.set_equipment(false)
+	# An adult without an approved figure of his own shows nobody (AdultCast,
+	# owner's rule of 03.12.2026: no old kit figure steps in). His look and his
+	# blade are judged only when such a figure exists.
+	var adult_shown := shown(hero)
+	check(adult_shown or hero.active_model_path.is_empty(),"an adult hero without an approved figure shows no body and names no model")
+	if adult_shown:
+		var hero_asset := hero.active_model_path.begins_with("res://assets/characters/hero_quality_")
+		var adult: MeshInstance3D = hero.body.find_child("HeroBody" if hero_asset else "Civilian",true,false)
+		check(hero.body.scale.y > 1.10 and adult.get_blend_shape_value(adult.find_blend_shape_by_name("Mature")) > .99,"adult height and proportions")
+		if hero_asset:
+			check(surface(adult,"HeroSkin").albedo_texture != null,"adult keeps authored skin UV")
+		else:
+			check(surface(adult,"PortraitSkin").albedo_texture.resource_path.ends_with("/adult_italia.webp"),"adult Italian portrait UV")
+		hero.sample_pose("train",.4)
+		check(not blade_visible(hero),"adulthood alone does not grant equipment")
+		hero.set_equipment(true)
+		hero.sample_pose("train",.4)
+		check(blade_visible(hero),"explicitly equipped adult blade follows action")
+		hero.sample_pose("idle",.4)
+		check(not blade_visible(hero),"idle stows equipment")
+		hero.set_equipment(false)
 	for node_path in ["TrainingGround/Mentor/Figure","Squad/Recruit1/Figure","Encounter/rover/Figure"]:
 		var soldier: Person = world.get_node(node_path)
+		if not shown(soldier):
+			check(soldier.active_model_path.is_empty(),"%s without an approved figure shows no body and names no model" % node_path)
+			continue
 		var previous := 1000000
 		soldier.sample_pose("block",.43)
 		for level in 4:

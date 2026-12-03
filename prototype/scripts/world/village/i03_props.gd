@@ -334,7 +334,12 @@ func _sync_lane_props() -> void:
 	var left_hand: Dictionary = marcus.call("finger_hand", "L") if marcus.has_method("finger_hand") else {}
 	if not right_hand.is_empty() and not left_hand.is_empty():
 		_lane_holder = marcus
-		marcus.set("presenting_hands", 1.0)
+		if marcus.has_method("present_hands"):
+			marcus.call("present_hands", 1.0)
+		else:
+			marcus.set("presenting_hands", 1.0)
+		right_hand = marcus.call("finger_hand", "R")
+		left_hand = marcus.call("finger_hand", "L")
 		var to_world: Transform3D = rig.global_transform
 		var up_r: Vector3 = (to_world.basis * (right_hand.palm as Vector3)).normalized()
 		var along_r: Vector3 = (to_world.basis * (right_hand.fingers as Vector3)).normalized()

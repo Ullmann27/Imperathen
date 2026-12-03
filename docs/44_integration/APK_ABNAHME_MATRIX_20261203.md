@@ -18,16 +18,16 @@ Gerätebeleg oder mit benanntem Rest, **grün** = erfüllt und auf dem Gerät be
 | 1 | Alle Charaktere erstellt, ausnahmslos | **rot** | Eigene Figuren haben: der zivile Junge, Marcus, Julia, Silvanus, Aurelia, Decimus, Cassia, Severus, Ausbilder Titus, Gaius, Felix, Octavia; dazu die älteren Originale Sextus und Vibius | 23 von 26 Dorfbewohnern und 7 von 14 Leuten der Dorfwirtschaft ohne Figur (auch der Wagenführer Titus); Händler der Stadt (18), Marktwache (6), Wegstation (1), Stadtbild (12), Stadtbevölkerung (1 396); Reiter, Pferde und Angreifer für I-10. `adult_cast_inventory_test`: 1 476 verlangt, 1 474 offen |
 | 2 | Dorfbewohner alle menschlich | **gelb** | Ein benannter Erwachsener wird nur als seine eigene Figur gezeigt oder gar nicht; alte Baukasten-Figuren springen nicht ein (`adult_cast.gd`, Besetzungssperre). Die gezeigten Figuren sind realistische Meshy-Modelle | Das Dorf ist dadurch fast leer. Keine der Figuren ist vom Auftraggeber angesehen und freigegeben. Sextus und Vibius fallen bei den Händen durch (#13) |
 | 3 | Shops passen | **gelb** | Regeln und Bestand: `village_economy_test` 191/0, `gear_market_test` 445/0, `city_trade_test` 169/0, `valdora_trade_routines_test` 0 Fehler | Hinter den Ständen der Stadt steht niemand (Händlerfiguren fehlen, #1). Kein Bild eines Kaufs, kein Gerätetest |
-| 4 | Einkaufen nach Mission und Verdienst | **gelb** | Kauf, Preis, Geldabzug und Ausrüstung über die Regeln geprüft (Tests aus #3) | Durchgespielt vom verdienten Lohn bis zum Kauf nicht belegt: `campaign_market_visit_test` war zuletzt rot (heute nicht erneut gelaufen) |
-| 5 | Man kommt weiter | **gelb** | `i01_flow_test` 289/0, `i04_flow_test` 44/0, `village_childhood_test` 632/0, Ausbildung im echten `Main` gespielt (`training_lesson_play_test` 33/0) | `i03_flow_test` 105 von 106 (Münz-Kamera, geparkt); `campaign_watch_continuity_test` zuletzt rot; `opening_flow_test` läuft nicht (der Test greift auf ein Feld zu, das es nicht mehr gibt). Kein durchgehender Lauf vom Vorspann bis I-09 |
+| 4 | Einkaufen nach Mission und Verdienst | **gelb** | Kauf, Preis, Geldabzug und Ausrüstung über die Regeln geprüft (Tests aus #3) | Der Stadtmarkt der Kampagne bleibt geschlossen, solange die Händler und Stadtbewohner keine eigenen Figuren haben (`campaign_market_visit_test` rot: „Für den Kampagnenmarkt fehlen die individuellen Händler und Stadtbewohner“). Der Test wurde bewusst nicht angepasst: sein Bestehen ist der Beleg für den Kauf im Lieferweg |
+| 5 | Man kommt weiter | **gelb** | `i01_flow_test` 289/0, `i04_flow_test` 44/0, `village_childhood_test` 632/0, Ausbildung im echten `Main` gespielt (`training_lesson_play_test` 33/0) | `i03_flow_test` 106/0 und `campaign_watch_continuity_test` 235/0 seit der Reparatur der Münz-Kamera (siehe „Nullstand“ unten). `opening_flow_test` läuft wieder und meldet fünf benannte Fehler, alle im alten Sechs-Jahres-Spielstand, den die Besetzungssperre anhält. Kein durchgehender Lauf vom Vorspann bis I-09 |
 | 6 | Die Geschichte hat einen Schluss | **rot** | Kampagne bis vor I-10 | I-10 bis I-14 sind nicht gebaut; für I-10 fehlen Reiter, Pferde und Angreifer. Es gibt kein Ende |
 | 7 | Grafik auf höchstem Niveau | **rot** | Nahaufnahmen aller Hände im echten Renderer unter Linux; Finger, Beugung und Unterarmdrehung überarbeitet (#13) | Gesichter starr (kein Blinzeln, keine Mundbewegung); Severus' Umhang reißt beim Reden in Splitter; Bemalungsfehler an einzelnen Händen; der Junge taucht am Brunnen 10–19 mm in Kurbel und Eimer ein; kein Bild auf dem Gerät |
 | 8 | Alles läuft flüssig | **rot** | – | Keine Messung der Bildrate, weder im Emulator noch auf dem Fold7 |
 | 9 | Gehen funktioniert | **gelb** | Sohlenkontakt der elf Meshy-Figuren neu gemessen und im Spiel ausgeglichen (4 722 Clips), `meshy_motion_library_test` 135/0, `frontier_population_test` 1 081 Prüfungen | Der zivile Junge fällt in GitHub in seiner eigenen Sohlenprüfung durch (Rückmeldung zu PR #260); kein Gerätetest |
-| 10 | Sprechen mit NPCs funktioniert | **gelb** | `npc_behavior_ui_test` 20/0, `npc_physical_conversation_test` 14/0, `party_conversations_test` 92/0, `story_reactions_test` 62/0 | `live_npc_voice_test` lief zuletzt in die Zeitgrenze; Stimmen und Lippen fehlen für die neuen Texte; kein Gerätetest |
-| 11 | NPCs führen ein eigenes Leben | **gelb** | Tagesabläufe, Arbeit, Handelswege, Gesellschaft: `valdora_trade_routines_test`, `frontier_population_test` | `npc_behavior_world_test` zuletzt rot; mit 3 von 26 sichtbaren Bewohnern ist davon im Bild wenig zu sehen |
+| 10 | Sprechen mit NPCs funktioniert | **gelb** | `npc_behavior_ui_test` 20/0, `npc_physical_conversation_test` 14/0, `party_conversations_test` 92/0, `story_reactions_test` 62/0 | `live_npc_voice_test` rot: Er verlangt Julias Mundbewegung als Form „JawOpen“ am alten Baukasten-Körper; die neue Julia hat keine Gesichtsformen (#7). Stimmen und Lippen fehlen für die neuen Texte; kein Gerätetest |
+| 11 | NPCs führen ein eigenes Leben | **gelb** | Tagesabläufe, Arbeit, Handelswege, Gesellschaft: `valdora_trade_routines_test`, `frontier_population_test` | `npc_behavior_world_test` 60/0 (an Bremsweg und Wendezeit der Fußgänger vom 02.12. angepasst); mit 3 von 26 sichtbaren Bewohnern ist davon im Bild wenig zu sehen |
 | 12 | NPCs reden untereinander, der Spieler kann sich einmischen | **gelb** | Neu: acht Themen, Sprechzeilen über den Köpfen, „E · Mitreden“, drei Antworten, im echten Dorf und im Spieldialog geprüft (`village_talks_test` 52/0) | Kein Bild im echten Renderer, kein Gerätetest; Antworten haben noch keine Folgen |
-| 13 | Finger, Handgelenke, Handdrehung bei jeder Figur, Pfoten bei Tieren | **rot** | Elf Meshy-Figuren bestehen `hand_posture_test` (Fingergelenke, Handfläche, Beugung ≤ 80°, Unterarmdrehung je Gelenk ≤ 60°), auch als Figur im Spiel; Nahaufnahmen jeder Hand vorher/nachher | Sextus und Vibius ohne Fingergelenke; der Junge greift am Brunnen durch (`i01_well_grip_test` 62 von 65: bis 19 mm in der Kurbel); verbleibende Bildmängel einzelner Hände; noch kein Tier mit Skelett im Spiel |
+| 13 | Finger, Handgelenke, Handdrehung bei jeder Figur, Pfoten bei Tieren | **rot** | Elf Meshy-Figuren bestehen `hand_posture_test` (Fingergelenke, Handfläche, Beugung ≤ 80°, Unterarmdrehung je Gelenk ≤ 60°), auch als Figur im Spiel; Nahaufnahmen jeder Hand vorher/nachher | Sextus und Vibius ohne Fingergelenke; der Junge greift am Brunnen durch (`i01_well_grip_test` 62 von 65: Krughenkel 9 mm, Eimerbügel 9 mm, Dauben 13 mm, Kurbel 19 mm – Ursache siehe „Nullstand“); verbleibende Bildmängel einzelner Hände; noch kein Tier mit Skelett im Spiel |
 
 ## Technische Voraussetzungen für einen Bau
 
@@ -45,11 +45,46 @@ Heinz hat verlangt, streng zu prüfen und trotzdem keine Dauerschleife zu fahren
 
 - Heute neu gelaufen sind die Prüfungen, deren Gegenstand sich geändert hat (Hände, Besetzung, Ausbilder,
   Dorfgespräche, Sohlen) und je ein Lauf für Handel, Gespräch, Bevölkerung und Ablauf.
-- **Nicht erneut gelaufen**, weil seit dem letzten roten Ergebnis vom selben Tag nichts daran geändert wurde:
-  `campaign_watch_continuity_test`, `campaign_market_visit_test`, `npc_behavior_world_test`, `live_npc_voice_test`.
-  Sie gelten als rot. `village_person_test` bricht mit Skriptfehler ab (Zeile 205: erwartet einen erwachsenen Helden,
-  den die Besetzungssperre nicht mehr zeigt).
+- Die zunächst nicht erneut gelaufenen roten Abläufe sind im Abschnitt „Nullstand“ aufgearbeitet.
 - Nicht ausgeführt: der volle Testbestand (352 Dateien), jede Bild-, Leistungs- und Geräteprüfung.
+
+## Nullstand: Reparatur der roten Prüfungen ohne Guthaben (03.12.2026, zweiter Durchgang)
+
+Auftrag von Heinz: alles reparieren, was ohne Meshy-Guthaben geht. Jede Prüfung bekam höchstens zwei bis drei
+Versuche; was darüber hinausgeht, ist unten als geparkt benannt.
+
+| Prüfung | Vorher | Jetzt | Ursache und Änderung |
+|---|---|---|---|
+| `i03_flow_test` | 105/106 | **106/0** | Marcus hob die Hände erst ein Bild nach dem Auflegen der Münzen; das erste Bild der Großaufnahme zielte 25° daneben. `present_hands()` hebt sie im selben Bild (`village_person.gd`, `i03_props.gd`). Der Test nimmt zusätzlich die eine Kameraabtastung, die das laufende Spiel in jedem Bild macht (er hält `Main` an) |
+| `campaign_watch_continuity_test` | rot | **235/0** | scheiterte an derselben Münz-Kamera |
+| `village_person_test` | Skriptfehler | **218/0** | prüfte den erwachsenen Helden und die Soldaten als alte Baukasten-Figur. Jetzt: ohne eigene Figur ist niemand zu sehen und kein Modell benannt; Aussehen und Klinge werden nur an einer vorhandenen Figur geprüft |
+| `npc_behavior_world_test` | Skriptfehler + 5 | **60/0** | Angreifer ohne eigene Figur wie oben. Vier Zeitmaße stammten von vor dem 02.12.: Ein Bewohner bremst seither in höchstens 8,1 cm aus (statt im Schritt einzufrieren) und dreht sich mit 3,5 rad/s, bevor er ausweicht |
+| `resident_activity_test` | 2 rot (auch in GitHub) | **grün** | Der Korb wird an einem Bewohner mit eigener Figur geprüft (Gaius, wo er installiert ist); ohne Träger darf kein Korb in der Luft hängen |
+| Python `android_*_test.py` (367) | 7 Fehler, 4 Abbrüche | **367 grün** | Drei Testaufbauten kannten die Weltqualitätssperre vom 02.12. (`03981409`) nicht und scheiterten an ihr statt am geprüften Punkt. Sie bekommen denselben Stellvertreter wie `android_motion_build_test.py`; die Sperre selbst ist unverändert |
+| `opening_flow_test` | Absturz, Zeitgrenze | 5 benannte Fehler | Drei Verweise auf ein entferntes Feld ersetzt. Die fünf Fehler liegen im alten Sechs-Jahres-Spielstand, den die Besetzungssperre anhält – gewollt, bis die Figuren da sind |
+
+**Geparkt und benannt (nicht behoben):**
+
+- **Griff des Jungen am Brunnen** (`i01_well_grip_test` 62/65, Sperrkriterium, Grenze 2 mm unverändert). Gemessen: Jeder
+  Griff taucht ein – Krughenkel 9,2 mm, Eimerbügel 8,5/8,9 mm, Dauben 12,8 mm, Kurbel 19,0 mm. Ursache ist kein
+  Versatz: Die Hand des Jungen hat für alle vier Finger **ein** gemeinsames Beugegelenk (`FingerCurl`), dazu `Palm`
+  und `Thumb`. Eine so geschlossene Hand bildet keine Höhlung; die Eichhilfe `--calibrate-wrap` findet für Stäbe von
+  10 bis 20,5 mm Radius bei keiner Schließung Platz in der Fingerbeuge. Der Kurbelgriff ist außerdem ein 3,8 cm
+  dicker Vierkant, den eine Kinderhand mit 5,5 cm langen Fingern nicht umschließt. Nötig: gegliederte Finger am
+  Original des Jungen (mindestens Grund-, Mittel- und Endglied, Daumen zweigliedrig), Griffwinkel je Stabdicke aus
+  der Eichung und ein runder, dünnerer Kurbelgriff. Kostet kein Guthaben, ist aber ein eigener Arbeitsblock.
+- **`live_npc_voice_test`**: braucht Gesichtsformen an den neuen Figuren (Block „Gesichter“).
+- **`campaign_market_visit_test`**, **`adult_cast_inventory_test`**, alter Spielstand in `opening_flow_test`: rot, weil
+  Figuren fehlen. Das ist die gewollte Sperre und verlangt Guthaben.
+- **Vier Python-Prüfungen der alten Einheiten** (`attack_lead_foot_test`, `death_ground_contact_test`,
+  `meshy_body_seam_test`, `meshy_gait_reach_test`): scheitern nur lokal an den privaten Dateien von Sextus und Vibius
+  (`unit_legacy_*`, Importeinstellungen und Kennzahlen passen nicht zum hinterlegten Stand). In GitHub liegen diese
+  Dateien nicht. Beide Figuren brauchen ohnehin ein neues Skelett mit Fingern.
+
+GitHub-Prüfungen auf `d67a9805` (vor diesem Durchgang): fünf rot – `headless-regressions` (Korb, behoben),
+`physics-contacts` (NPC-Verhalten, behoben), `regression` und `signed-independent-arm64-city` (Python-Aufbauten,
+behoben), `render` (I-01 ohne private Figuren: dort beginnt kein Spiel, weil Julia und Silvanus fehlen). Der neue
+Lauf nach dem Hochladen ist noch nicht ausgewertet.
 
 ## Reihenfolge bis zur APK
 

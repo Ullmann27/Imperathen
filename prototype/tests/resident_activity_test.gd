@@ -4,6 +4,7 @@ const Person := preload("res://scripts/visuals/village_person.gd")
 const Behavior := preload("res://scripts/domain/npc_behavior.gd")
 const Model := preload("res://scripts/domain/world_model.gd")
 const Stock := preload("res://scripts/visuals/workplace_stock.gd")
+const AdultCast := preload("res://scripts/visuals/adult_cast.gd")
 var failed := 0
 func _initialize() -> void:
 	_run.call_deferred()
@@ -56,16 +57,20 @@ func _run() -> void:
 	workplace.free()
 	var actor := Person.new()
 	root.add_child(actor)
-	actor.configure_resident("italia",35,"civilian_man",3,null,"test-resident")
+	# The basket's bearer is a resident with an approved figure of his own where
+	# one is installed. Without it nobody is shown (AdultCast, owner's rule of
+	# 03.12.2026) and a basket must not hang in the air.
+	actor.configure_resident("italia",35,"civilian_man",3,null,"vil:gaius" if AdultCast.complete("gaius") else "test-resident")
 	actor.set_resident_prop("basket")
 	check(is_instance_valid(actor._resident_prop),"Real imported basket instantiated")
 	actor.drive(0.0)
 	actor._process(0.1)
-	check(is_instance_valid(actor._resident_prop) and actor._resident_prop.visible,"Real prop follows resident in idle")
+	var borne: bool = is_instance_valid(actor.body) and not actor.body.find_children("*","MeshInstance3D",true,false).is_empty()
+	check(is_instance_valid(actor._resident_prop) and actor._resident_prop.visible == borne,"Real prop follows a shown resident in idle; without its bearer nothing hangs in the air (bearer shown: %s)" % borne)
 	var first := actor._resident_prop
 	actor._reload(1)
 	actor._process(0.1)
-	check(actor._resident_prop==first and first.visible,"LOD replacement preserves actual activity prop")
+	check(actor._resident_prop==first and first.visible == borne,"LOD replacement preserves actual activity prop")
 	actor.set_resident_prop("")
 	check(not is_instance_valid(actor._resident_prop),"Ending task removes visible prop")
 	actor.free()
