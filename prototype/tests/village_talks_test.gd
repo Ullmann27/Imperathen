@@ -158,6 +158,18 @@ func _run() -> void:
 	world._mode = "person"
 	world._update_village_talks()
 	var real_offer: Dictionary = world.talk_offer()
+	var resident_a: Node3D = one.get_node("Figure")
+	var resident_b: Node3D = other.get_node("Figure")
+	world._animation_time += 2.0
+	world._update_village_talks()
+	resident_a._physics_process(1.0/60)
+	resident_b._physics_process(1.0/60)
+	_check(resident_a._social_focus.target() == resident_b and resident_b._social_focus.target() == resident_a, "Both original residents attend to each other before the player joins")
+	var a_take: String = resident_a._dialog_performance.last_source
+	var b_take: String = resident_b._dialog_performance.last_source
+	print("VILLAGE_TAKES ", pair_ids[0],"=",a_take," ",pair_ids[1],"=",b_take," held=",resident_a._resident_prop_kind,"/",resident_b._resident_prop_kind)
+	_check(not a_take.is_empty() or not b_take.is_empty(), "An available original upper body responds to the social line")
+
 	_check([real_offer.get("a"), real_offer.get("b")] == [pair_ids[0], pair_ids[1]] and not str(real_offer.get("topic", "")).is_empty(), "In the real village the two residents talk and the player beside them may join (%s, %s)" % [str(pair_ids), str(real_offer.keys())])
 	var asked: Array = []
 	world.action_requested.connect(func(action: String, payload: Dictionary) -> void: asked.append([action, payload]))

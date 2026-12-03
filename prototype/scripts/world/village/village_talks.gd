@@ -20,6 +20,7 @@ const HEIGHT := 2.32
 const PROMPT := "E · Mitreden"
 static var _data: Dictionary = {}
 var _pairs: Dictionary = {}
+var _performers: Dictionary = {}
 var _prompt: Label3D
 var spoken: Array[Dictionary] = []
 
@@ -145,11 +146,14 @@ func update(actors: Dictionary, intents: Dictionary, player: Vector3, now: float
 			talk.line = -1
 			continue
 		var index := int((now - float(talk.since)) / LINE_SECONDS) % lines.size()
+		var line: Array = lines[index]
+		var speaker: String = talk.a if int(line[0]) == 0 else talk.b
+		var listener: String = talk.b if int(line[0]) == 0 else talk.a
+		var line_time := fposmod(now - float(talk.since), LINE_SECONDS)
+		_act(speaker, actors[speaker], actors[listener], true, talk.topic, line_time)
+		_act(listener, actors[listener], actors[speaker], false, talk.topic, line_time)
 		if index != int(talk.line):
 			talk.line = index
-			var line: Array = lines[index]
-			var speaker: String = talk.a if int(line[0]) == 0 else talk.b
-			var listener: String = talk.b if int(line[0]) == 0 else talk.a
 			_say(actors[speaker], str(line[1]))
 			_silence(actors[listener])
 			spoken.append({"pair": key, "speaker": speaker, "topic": talk.topic, "text": str(line[1]), "at": now})
@@ -164,6 +168,19 @@ func update(actors: Dictionary, intents: Dictionary, player: Vector3, now: float
 
 func active_pairs() -> Dictionary:
 	return _pairs.duplicate(true)
+
+
+func _act(id: String, participant: Node3D, other: Node3D, speaking: bool, cue: String, seconds: float) -> void:
+	var actor := participant.get_node_or_null("Figure")
+	var partner := other.get_node_or_null("Figure")
+	if not is_instance_valid(partner) or not is_instance_valid(actor) or not actor.has_method("sample_dialogue_performance"):
+		return
+	if not actor.shown() or not partner.shown():
+		return
+	if not _performers.has(id):
+		_performers[id] = [weakref(actor), weakref(partner)]
+		actor.set_gaze_target(partner, false)
+	actor.sample_dialogue_performance(speaking, cue, seconds, LINE_SECONDS)
 
 
 func _say(actor: Node3D, text: String) -> void:
@@ -195,7 +212,17 @@ func _silence(actor: Node3D) -> void:
 
 func _hide(actors: Dictionary, talk: Dictionary) -> void:
 	for id: String in [str(talk.get("a", "")), str(talk.get("b", ""))]:
-		_silence(actors.get(id))
+		var body: Node3D = actors.get(id)
+		_silence(body)
+		if not _performers.has(id):
+			continue
+		var record: Array = _performers[id]
+		var actor: Node3D = record[0].get_ref()
+		if is_instance_valid(actor) and actor._social_focus.partner == record[1].get_ref():
+			actor.clear_gaze_target()
+			if actor._posed and actor.clip in ["idle", "talk"]:
+				actor.drive(actor.speed)
+		_performers.erase(id)
 
 
 func _show_prompt(offer: Dictionary) -> void:
