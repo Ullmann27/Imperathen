@@ -173,11 +173,46 @@ acht bekannten bei Sextus und Vibius. Grenzen des Belegs: gemessen an Skelettpos
 (jeder Clip an jeder Figur, 5 170 Kombinationen) ist nicht gelaufen; die Begrenzung schneidet eine überzogene Pose ab,
 sie macht aus einer schlechten Bibliotheksbewegung keine gute; kein Bild auf dem Gerät.
 
+## Nachtrag: Gesichter – Blinzeln, Mund, Lächeln, Brauen
+
+Die Spielseite war fertig (`facial_motion.gd` bewegt fünf Formen: `Blink_L`, `Blink_R`, `JawOpen`, `Smile`,
+`BrowDown`; `face_driver.gd` führt den Kiefer aus aufgenommener Sprache). Den Meshy-Figuren fehlten die Formen; ihre
+Gesichter standen still.
+
+| Punkt | Angabe |
+|---|---|
+| Werkzeug | `tools/characters/add_face_shapes.py` (Python mit numpy, Pillow, mediapipe 1.2.3; öffentliches Modell `face_landmarker.task`, float16, Version 1, von Googles Modellablage) |
+| Eingabe | die gebaute nächste Detailstufe je Figur, `story_<name>_0.glb` (privat) |
+| Vorgehen | Kopf von vorn mit eigener Textur gezeichnet, 478 Gesichtspunkte gelesen, jeden Punkt auf die Fläche zurückgeführt, von der er gezeichnet wurde; daraus Lidlinien, Lippenlinie, Mundwinkel, Brauen |
+| Was sich am Modell ändert | Die Fläche wird nur an Lidern und Lippen feiner geteilt (1 544 bis 3 236 Punkte mehr je Figur; vorher etwa zehn Punkte je Auge). Form, Textur und Hautgewichte bleiben; in Ruhe sieht jede Figur aus wie zuvor. Kein Gesicht kopiert, kein Punkt eines anderen Modells |
+| Formen | Lid schließt 90 % der Augenöffnung (6,6–9,2 mm); Kiefer dreht 6° um sein Gelenk (10–14 mm an der Unterlippe), die Lippen teilen sich an der Innenkante der Unterlippe, gemalte Zähne bleiben oben; Mundwinkel 4 mm; Brauen 2,5 mm |
+| Export | dieselbe Datei mit fünf Formen; nur Stufe 0 (ferne Stufen bleiben still, wie das Spiel es vorsieht) |
+| Zielszene | jede Szene, in der eine der elf Figuren nah steht; beim Reden öffnet das Spiel den Kiefer auf 7–20 %, geblinzelt wird alle 2,4–5,6 s |
+| Prüfung | `face_shapes_test` 297/0: Formen vorhanden, bewegen nur Punkte am Kopf, Lid ≥ 3 mm, nichts über 20 mm, Blinzeln und Sprechen kommen über die Spielbewegung an, fernes Gesicht bleibt still |
+| Bild | sechs Figuren im echten Godot-Renderer unter Linux (Ruhe, halbes und volles Blinzeln, Reden, voll offen, Lächeln mit Brauen); alle elf im Werkzeugbild. Privat, nicht im Repo |
+
+Nicht bestanden und offen:
+
+- **Kein Mundraum.** Hinter den Lippen ist nichts modelliert. Beim Reden (bis 20 %) teilen sich die Lippen um
+  2–3 mm; voll geöffnet zeigt der Mund gestreckte Lippenfarbe mit Streifen statt Dunkel und Zähnen. Aufgenommene
+  Sprache kann weiter öffnen als das stumme Reden.
+- **Geschlossenes Auge** ist die zusammengeschobene Bemalung des offenen Auges: eine dunkle Wimpernlinie, bei Marcus,
+  Decimus und Octavia zackig. Für ein Blinzeln von 0,2 s gedacht, kein Bild für langes Augenschließen.
+- **Aurelias linkes Auge** hat schon in Ruhe einen dunklen Fleck (Meshys Bemalung); nicht behoben.
+- **Der zivile Junge** blinzelt weiter nicht. Das Werkzeug findet sein Gesicht und trägt seine Saumformen mit, aber
+  seine Datei ist in `tools/ci/valdora_gait_contact_gate.py` und `tools/integration/stage_local_originals.py` per
+  SHA-256 festgeschrieben. Eine geänderte Datei hieße, diese Prüfsummen zu ändern; das ist nicht ohne Freigabe des
+  Auftraggebers geschehen. Sextus und Vibius: nicht versucht.
+- `live_npc_voice_test` bleibt rot (startet im angehaltenen alten Spielstand, Welt ausgeblendet); der Weg von
+  aufgenommener Stimme zum Mund der neuen Julia ist damit nicht belegt.
+- Kein Bild auf dem Gerät, keine Abnahme durch den Auftraggeber.
+
 ## Prüfstand
 
 | Prüfung | Ergebnis |
 |---|---|
 | `hand_posture_test` | 727 Prüfungen (mit Bibliothek), 8 Fehler – alle acht bei Sextus und Vibius; die elf Meshy-Figuren und die Figur im Spiel bestehen |
+| `face_shapes_test` | 297 / 0 (elf Figuren) |
 | `village_talks_test` | 52 / 0 |
 | `meshy_sole_contact_test --own-only` | 147 / 0 (135 Clips gemessen); Sohlenhöhen aller elf Figuren neu gemessen und gespeichert (4 722 Clips, `ground.json`) |
 | `meshy_motion_library_test` | 135 / 0 |
