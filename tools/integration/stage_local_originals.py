@@ -44,16 +44,19 @@ MISSING = "IMPERATHEN_LOCAL_ORIGINALS_MISSING"
 ## Deterministic outputs of the three CI steps (19-clip youth mocap), measured
 ## 01.12.2026 by Bot C; the armoured LODs and both motion manifests match the
 ## Leitung backup /tmp/imperathen-leitung/sicherung-youth-mocap-19/SHA256SUMS.
+## The civil LODs are pinned after straighten_youth_head.py (03.12.2026): the
+## sculpted head faces the front. accad_youth_civil_motion.json keeps the
+## checksums of the step before it.
 PINNED_OUTPUTS = {
     "prototype/assets/characters/hero_meshy_italia_0.glb": "fbdd24f808b97f0b0202dcb0e569090f34e0ba72663b504d650a01b95f24f785",
     "prototype/assets/characters/hero_meshy_italia_1.glb": "00b1541d15f37bb767e1b7b5ca5c8f3ebe87eadd8eb1d3a367a6727da06e89ca",
     "prototype/assets/characters/hero_meshy_italia_2.glb": "4c803f55431792582aa7026f3a3c9bbb04b05cecd6efcb7775debe305dee7794",
     "prototype/assets/characters/hero_meshy_italia_3.glb": "efd8fd99ebcc9270a8e322409bbdd26d7b07ffd6be0d9ce7aeb1b79da9ef9297",
-    "prototype/assets/characters/hero_meshy_italia_civil_0.glb": "83182a006350287ac9235d452721e090b68f5bb5615fe4bc3d326c029dc27b4a",
-    "prototype/assets/characters/hero_meshy_italia_civil_1.glb": "fa40fff84e4f3f4367cff90b2e27fbee01870b8a187c2cb18161aa7364b4d5ed",
-    "prototype/assets/characters/hero_meshy_italia_civil_2.glb": "e427b6a846621d0d5a08cfdac7e20928f2e7c7960624b639410844ed6b1019f6",
-    "prototype/assets/characters/hero_meshy_italia_civil_3.glb": "ef5b3b2da678a8eeeeb4bfaef7bc450be2e4d5d5b3d5c5e03268afa562db70d9",
-    "prototype/assets/animations/accad_youth_motion.json": "19cf84b398d0bf8529fb6306cdd3cd19816a2ae74063eca8e07b81ef8a955dfd",
+    "prototype/assets/characters/hero_meshy_italia_civil_0.glb": "ed71106ed8a3cccd9cd3486a2700332dbc2b6728e7d75bb1aa8efed1b49462f6",
+    "prototype/assets/characters/hero_meshy_italia_civil_1.glb": "feba76722e8aedc274c4db635d59125569ef1c00952db0ef4aee345e57956814",
+    "prototype/assets/characters/hero_meshy_italia_civil_2.glb": "730fe2080bd7f45e06b50dd223581e6c4599b1e651a4b9f17ddef9e9977c64f3",
+    "prototype/assets/characters/hero_meshy_italia_civil_3.glb": "7982bbbec304a4e1189dbb37f4f08c885dd10265786e1400c2c981b939d2c12d",
+    "prototype/assets/animations/accad_youth_motion.json": "886b91683fd70c5f5464a07fa18ce12b18a12bccaa11cf74ada6643521180d0d",
     "prototype/assets/animations/accad_youth_civil_motion.json": "0f9e66cc25c488be48d84af30e0407c5e298d113af76a9f71fbf830391b50ead"
 }
 
@@ -265,6 +268,11 @@ def stage(source: Path, receipt: Path) -> dict:
              "--report", str(work_path / "original-youth-status.json")], cwd=producer)
         run([python, "tools/characters/stage_youth_civil.py", "--source", CHARACTERS,
              "--accad-archive", str(accad.resolve()), "--work", str(work_path / "youth-civil")], cwd=producer)
+        for index in range(4):
+            civil = producer / CHARACTERS / f"hero_meshy_italia_civil_{index}.glb"
+            fronted = work_path / f"civil-front-{index}.glb"
+            run([python, "tools/characters/straighten_youth_head.py", str(civil), str(fronted)], cwd=producer)
+            shutil.copyfile(fronted, civil)
         mocap = work_path / "youth-mocap"
         mocap.mkdir()
         report = work_path / "youth-mocap-report.json"
