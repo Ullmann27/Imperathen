@@ -29,6 +29,8 @@ extends SceneTree
 const Registry = preload("res://scripts/visuals/meshy_character_registry.gd")
 const ForearmTwist = preload("res://scripts/visuals/forearm_twist.gd")
 const Person = preload("res://scripts/visuals/village_person.gd")
+const HandCare = preload("res://scripts/visuals/hand_care.gd")
+const Library = preload("res://scripts/visuals/meshy_motion_library.gd")
 const FINGERS := ["Thumb", "Index", "Middle", "Ring", "Pinky"]
 const WRIST_BEND_LIMIT := 85.0
 ## Largest turn about the forearm's line between two neighbouring parts.
@@ -46,6 +48,10 @@ var failures: Array[String] = []
 var rows: Array = []
 var output := ""
 var only: Array = []
+## "spread": every library clip on one figure of the cast in turn; "all": every
+## clip on every figure; "none".
+var library_mode := "spread"
+var _cast_size := 1
 
 
 func _initialize() -> void:
@@ -54,6 +60,8 @@ func _initialize() -> void:
 			output = arg.trim_prefix("--output=")
 		elif arg.begins_with("--only="):
 			only = Array(arg.trim_prefix("--only=").split(","))
+		elif arg.begins_with("--library="):
+			library_mode = arg.trim_prefix("--library=")
 	_run.call_deferred()
 
 
@@ -64,9 +72,10 @@ func _run() -> void:
 		if asset not in cast:
 			cast.append(asset)
 	cast.sort()
-	for asset: String in cast:
-		if only.is_empty() or asset in only:
-			_figure(asset)
+	_cast_size = cast.size()
+	for index in cast.size():
+		if only.is_empty() or cast[index] in only:
+			_figure(cast[index], index)
 	if only.is_empty():
 		await _in_game()
 	if not output.is_empty():
@@ -132,7 +141,7 @@ func _check(ok: bool, text: String) -> void:
 		failures.append(text)
 
 
-func _figure(asset: String) -> void:
+func _figure(asset: String, turn: int = 0) -> void:
 	var path: String = Registry.PATH % [asset, 0]
 	if not ResourceLoader.exists(path, "PackedScene"):
 		_check(false, asset + ": figure is not installed")
@@ -183,8 +192,62 @@ func _figure(asset: String) -> void:
 			turned_palms.append(clip)
 	if not turned_palms.is_empty():
 		(row.notes as Array).append("a hanging arm's palm is turned to the front or outward in: " + ", ".join(turned_palms))
+	if library_mode != "none" and Library.can_carry(player, asset):
+		row.library = _library(asset, turn, skeleton, player)
 	rows.append(row)
 	scene.free()
+
+
+## The motion library on this figure, as the game shows it: carried over to
+## the figure, then tended by HandCare and ForearmTwist. Also counts what the
+## clips would do to the hand untended.
+func _library(asset: String, turn: int, skeleton: Skeleton3D, player: AnimationPlayer) -> Dictionary:
+	var keys: Array = Library.catalog().keys()
+	keys.sort()
+	var worst := {"bend": 0.0, "turn": 0.0, "turn_step": 0.0, "finger": 0.0}
+	var where := {"bend": "", "turn": "", "turn_step": "", "finger": ""}
+	var raw_worst := {"bend": 0.0, "finger": 0.0}
+	var raw_over := {"bend": 0, "finger": 0}
+	var sampled := 0
+	var not_carried: Array[String] = []
+	for index in keys.size():
+		if library_mode == "spread" and index % _cast_size != turn % _cast_size:
+			continue
+		var key: String = keys[index]
+		if not Library.ensure(player, skeleton, asset, key):
+			not_carried.append(key)
+			continue
+		sampled += 1
+		var length := player.get_animation(key).length
+		var clip_raw := {"bend": 0.0, "finger": 0.0}
+		player.play(key)
+		var time := 0.0
+		while time <= length:
+			player.seek(time, true)
+			for side: String in ["L", "R"]:
+				var raw := _hand(skeleton, side)
+				for name: String in clip_raw:
+					clip_raw[name] = maxf(float(clip_raw[name]), float(raw[name]))
+			HandCare.apply(skeleton, asset)
+			ForearmTwist.apply(skeleton)
+			for side: String in ["L", "R"]:
+				var measured := _hand(skeleton, side)
+				for name: String in worst:
+					if float(measured[name]) > float(worst[name]):
+						worst[name] = float(measured[name])
+						where[name] = key if name != "finger" else "%s (%s)" % [key, str(measured.finger_joint)]
+			time += STEP
+		for name: String in clip_raw:
+			raw_worst[name] = maxf(float(raw_worst[name]), float(clip_raw[name]))
+		if float(clip_raw.bend) > WRIST_BEND_LIMIT:
+			raw_over.bend = int(raw_over.bend) + 1
+		if float(clip_raw.finger) > FINGER_BEND_LIMIT:
+			raw_over.finger = int(raw_over.finger) + 1
+	_check(sampled > 0 and not_carried.is_empty(), "%s: %d library clips could not be carried over (%s)" % [asset, not_carried.size(), ", ".join(not_carried.slice(0, 4))])
+	_check(float(worst.bend) <= WRIST_BEND_LIMIT, "%s library: wrist bends %.0f degrees in %s" % [asset, worst.bend, where.bend])
+	_check(float(worst.turn_step) <= TURN_STEP_LIMIT, "%s library: %.0f degrees of the hand's turn fall on one joint in %s" % [asset, worst.turn_step, where.turn_step])
+	_check(float(worst.finger) <= FINGER_BEND_LIMIT, "%s library: finger joint bends %.0f degrees in %s" % [asset, worst.finger, where.finger])
+	return {"clips": sampled, "worst": worst, "where": where, "untended_worst": raw_worst, "untended_clips_over_limit": raw_over}
 
 
 ## Triangles of the skinned surface whose three corners mostly follow the hand

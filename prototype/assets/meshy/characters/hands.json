@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "note": "Hands whose four fingers are one piece of surface (40 or more edges join two fingers, measured by tools/characters/build_story_parent.py). At run time their fingers follow the middle finger (scripts/visuals/hand_care.gd), as in the figure's own clips.",
+  "moved_as_a_whole": {
+    "story_julia": ["Left", "Right"],
+    "story_silvanus": ["Left", "Right"],
+    "story_cassia": ["Left", "Right"],
+    "story_aurelia": ["Left", "Right"],
+    "story_severus": ["Left", "Right"],
+    "story_decimus": ["Left", "Right"],
+    "story_gaius": ["Left", "Right"],
+    "story_octavia": ["Left", "Right"],
+    "story_marcus": [],
+    "story_titus": [],
+    "story_felix": []
+  }
+}

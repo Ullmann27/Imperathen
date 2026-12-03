@@ -44,6 +44,7 @@ const GearVisuals := preload("res://scripts/visuals/gear_visuals.gd")
 const MeshyCharacters := preload("res://scripts/visuals/meshy_character_registry.gd")
 const MeshyMotions = preload("res://scripts/visuals/meshy_motion_library.gd")
 const ForearmTwist = preload("res://scripts/visuals/forearm_twist.gd")
+const HandCare = preload("res://scripts/visuals/hand_care.gd")
 const MeshyEquipment := preload("res://scripts/visuals/meshy_equipment.gd")
 const RaiderStrike := preload("res://scripts/domain/raider_strike.gd")
 const HERO_PATH := "res://assets/characters/hero_quality_%d.glb"
@@ -488,6 +489,8 @@ func _reload(level: int) -> void:
 	if animator and not meshy_asset_id.is_empty():
 		# Meshy's own clips do not stand on the floor as delivered.
 		MeshyMotions.ground_own(animator, body.find_child("Skeleton3D", true, false) as Skeleton3D, meshy_asset_id)
+	# Wrists and fingers stay within what a hand can do, in the motion library and in blends too.
+	HandCare.attach(body.find_child("Skeleton3D", true, false) as Skeleton3D, meshy_asset_id)
 	# The forearm turns along its length with the hand (figures built with the joints for it).
 	ForearmTwist.attach(body.find_child("Skeleton3D", true, false) as Skeleton3D)
 	if animator:

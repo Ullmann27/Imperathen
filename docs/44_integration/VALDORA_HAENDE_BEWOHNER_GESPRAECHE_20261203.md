@@ -77,9 +77,7 @@ Hand.
   9,5 cm), damit Umhänge und weite Ärmel hängen bleiben. Bei Severus ist der Bereich enger (4,5–6 cm), weil Meshy
   Kettenärmel und Umhang an sein Unterarmgelenk gehängt hat. **Sein Umhang reißt beim Reden weiterhin in Splitter**
   (schon vor dieser Arbeit, Meshys Gewichtung); nicht behoben.
-- **Bewegungsbibliothek** (417 Clips je Figur): Die Unterarmdrehung wirkt dort über das Spiel, weil sie aus der Pose
-  der Hand gerechnet wird. Die Finger- und Beugegrenzen stehen dagegen in den eigenen Clips der Figur; in den
-  Bibliotheksclips sind sie nicht begrenzt und nicht gemessen.
+- **Bewegungsbibliothek** (470 Clips): seit dem Nachtrag unten zur Laufzeit begrenzt und gemessen.
 - **Bild-Urteil, verbleibende Mängel** (Nahaufnahmen im echten Renderer, privat): Julias Handfläche ist heller als ihr
   Unterarm (Meshys Bemalung); Severus hat kurze, dicke Finger unter dem Kettenärmel; bei Cassia spreizen sich die
   Finger beim Reden unregelmäßig; Gaius hat einen dunklen Fleck an der linken Kleinfingerkuppe (Bemalung). Nicht
@@ -151,11 +149,35 @@ Meshy-Guthaben am Ende dieses Abschnitts: **302** (34 monatlich, 268 dauerhaft).
 Arbeit: Um 12:43 UTC lief auf demselben Konto eine fremde Text-zu-3D-Aufgabe (`01a23bee-9646-741d-ab79-d9b11ec5706f`,
 kein Imperathen-Auftrag). Keine Käufe und keine Abos durch den Agenten.
 
+## Nachtrag: Handpflege zur Laufzeit für Bibliothek, Übergänge und Greifposen
+
+Die Grenzen für Handgelenk und Finger standen bisher nur in den eigenen Clips jeder Figur (beim Bau eingerechnet). Die
+Bewegungsbibliothek, Überblendungen zwischen zwei Clips und gegriffene Posen liefen daran vorbei. Messung vor der
+Änderung, je Figur ein Elftel der 470 Bibliotheksclips (398 Clips über elf Figuren, jeder Clip an einer Figur):
+
+| Wert | ohne Handpflege | mit Handpflege |
+|---|---|---|
+| Hand gegen Unterarm gebeugt | bis 131° (Silvanus), 22 Clips über 85° | höchstens 80° |
+| ein Fingergelenk gegen seine Ruhelage | bis 170° (Felix), 24 Clips über 120° | höchstens 110° |
+| Handdrehung um den Unterarm | bis 149° (Julia, Ausweichrolle) = 74° auf einem Gelenk | höchstens 118° = 59° je Gelenk |
+
+Abhilfe: `scripts/visuals/hand_care.gd`, ein Skelett-Modifikator, der bei jeder Meshy-Figur mit Fingergelenken nach
+dem Clip und vor der Unterarmdrehung läuft (angehängt in `village_person.gd`). Er trennt die Pose der Hand in Drehung
+um die Unterarmlinie und Beugung davon weg, begrenzt die Beugung auf 80° und die Drehung auf 118°, begrenzt jedes
+Fingergelenk (95°/110°/80°, Daumen 70°) und führt bei Händen, deren Finger eine zusammenhängende Fläche sind, die vier
+Finger mit dem Mittelfinger – dieselbe Regel wie beim Bau. Welche Hände das sind, steht gemessen in
+`assets/meshy/characters/hands.json` (acht Figuren beidseitig; Marcus, Titus, Felix mit getrennten Fingern).
+
+`hand_posture_test` prüft das jetzt mit (`--library=spread|all|none`, Standard `spread`): 727 Prüfungen, 8 Fehler – die
+acht bekannten bei Sextus und Vibius. Grenzen des Belegs: gemessen an Skelettposen, nicht am Bild; `--library=all`
+(jeder Clip an jeder Figur, 5 170 Kombinationen) ist nicht gelaufen; die Begrenzung schneidet eine überzogene Pose ab,
+sie macht aus einer schlechten Bibliotheksbewegung keine gute; kein Bild auf dem Gerät.
+
 ## Prüfstand
 
 | Prüfung | Ergebnis |
 |---|---|
-| `hand_posture_test` | 683 Prüfungen, 8 Fehler – alle acht bei Sextus und Vibius; die elf Meshy-Figuren und die Figur im Spiel bestehen |
+| `hand_posture_test` | 727 Prüfungen (mit Bibliothek), 8 Fehler – alle acht bei Sextus und Vibius; die elf Meshy-Figuren und die Figur im Spiel bestehen |
 | `village_talks_test` | 52 / 0 |
 | `meshy_sole_contact_test --own-only` | 147 / 0 (135 Clips gemessen); Sohlenhöhen aller elf Figuren neu gemessen und gespeichert (4 722 Clips, `ground.json`) |
 | `meshy_motion_library_test` | 135 / 0 |
