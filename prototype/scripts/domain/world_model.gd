@@ -21,6 +21,7 @@ const Childhood = preload("res://scripts/story/village_childhood.gd")
 const NpcBehavior = preload("res://scripts/domain/npc_behavior.gd")
 const Abilities = preload("res://scripts/story/chapter_abilities.gd")
 const CitySession = preload("res://scripts/world/city_life_session.gd")
+const Ports := preload("res://scripts/domain/port_journeys.gd")
 const CityWatch = preload("res://scripts/domain/city_watch.gd")
 const CityCheckpoint = preload("res://scripts/domain/city_checkpoint.gd")
 const CityCatalog = preload("res://scripts/city_trade_catalog.gd")
@@ -176,6 +177,12 @@ func execute(command: String, args: Dictionary = {}, command_id: String = "") ->
 	return _run_command(command, args, command_id, null, {}, Vector3.ZERO, "")
 
 
+func execute_port(command: String, args: Dictionary, path: String) -> Dictionary:
+	if not Ports.COMMANDS.has(command) or path.is_empty():
+		return _fail("Diese Reisebuchung ist ungültig.")
+	return _run_command(command,args,"",null,{},Vector3.ZERO,path)
+
+
 func execute_city_at(command: String, args: Dictionary, command_id: String, session: CitySession, sites: Dictionary, position: Vector3, path: String) -> Dictionary:
 	if session == null or not session.owns(data) or path.is_empty() or not position.is_finite() or not CityTrade.COMMAND_FIELDS.has(command):
 		return _fail("Der Stadthandel gehört zu keinem aktuellen Kampagnenstand.")
@@ -194,6 +201,7 @@ func _run_command(command: String, args: Dictionary, command_id: String, session
 	command_fields.merge(Party.COMMAND_FIELDS)
 	command_fields.merge(Allegiance.COMMAND_FIELDS)
 	command_fields.merge(CityWatch.COMMAND_FIELDS)
+	command_fields.merge(Ports.COMMANDS)
 	if not command_fields.has(command):
 		return _fail("Unbekannter Spielbefehl: %s" % command)
 	if not _exact_keys(args, command_fields[command]):
@@ -267,6 +275,9 @@ func _run_command(command: String, args: Dictionary, command_id: String, session
 	state_error = _validate_state(candidate)
 	if not state_error.is_empty():
 		return _fail("Der Vorgang wurde vollständig verworfen: " + state_error)
+	if Ports.COMMANDS.has(command) and not path.is_empty():
+		var saved := _save_candidate(path,candidate)
+		if not saved.ok: return _fail(str(saved.message))
 	if session != null:
 		var written := _save_candidate(path, candidate)
 		if not written.ok:
@@ -977,6 +988,11 @@ func _apply_command(state: Dictionary, command: String, args: Dictionary, sites:
 		return Allegiance.apply(state,command,args)
 	if command in ["recruit","start_skirmish","city_issue_service"] and not Allegiance.roman_command(state):
 		return _fail("Dieses militärische Kommando erfordert eine römische Ernennung.")
+	if Ports.COMMANDS.has(command):
+		var event := Ports.apply(state,command,args)
+		if event.ok and command=="port_answer":
+			_record(state,str(event.message))
+		return event
 	if CityWatch.COMMAND_FIELDS.has(command):
 		var observation: Dictionary = city_watch_observation.call() if city_watch_observation.is_valid() else {}
 		return CityWatch.apply(state, command, args, observation)

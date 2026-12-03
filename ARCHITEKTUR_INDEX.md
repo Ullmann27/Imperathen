@@ -928,6 +928,16 @@
 - `static func for_world(person_id: String, world: Dictionary) -> Dictionary`
 - `static func at_day(person_id: String, jdn: int) -> Dictionary`
 
+## prototype/scripts/domain/port_journeys.gd
+
+- `extends RefCounted`
+- `static func state(world: Dictionary) -> Dictionary`
+- `static func first_words(world: Dictionary, city: String) -> String`
+- `static func reports(world: Dictionary) -> Array[String]`
+- `static func valid(record: Variant) -> bool`
+- `static func travel_reason(world: Dictionary) -> String`
+- `static func apply(world: Dictionary, command: String, args: Dictionary) -> Dictionary`
+
 ## prototype/scripts/domain/raid_route.gd
 
 - `extends RefCounted`
@@ -1240,6 +1250,7 @@
 - `signal confirmed_combat_contact(event: Dictionary)`
 - `func new_game(origin_id := "italia", extended_village := false, childhood_enabled := false, action_combat := false, regular_start := false) -> void`
 - `func execute(command: String, args: Dictionary = {}, command_id: String = "") -> Dictionary`
+- `func execute_port(command: String, args: Dictionary, path: String) -> Dictionary`
 - `func execute_city_at(command: String, args: Dictionary, command_id: String, session: CitySession, sites: Dictionary, position: Vector3, path: String) -> Dictionary`
 - `func capture_npc_observations() -> void`
 - `func set_player_position(position: Vector3) -> void`

@@ -328,6 +328,10 @@ static func validate(world: Dictionary) -> String:
 	if has_city and not CityCheckpoint.valid_header(state.city):
 		return "Der Stadtstand ist beschädigt."
 	var keys := KEYS.duplicate()
+	if state is Dictionary and state.has("port_journeys"):
+		if not preload("res://scripts/domain/port_journeys.gd").valid(state.port_journeys):
+			return "Die gespeicherten Hafenreisen sind beschädigt."
+		keys.append("port_journeys")
 	if state is Dictionary and state.has("survival"):
 		if not Survival.valid(state.survival):
 			return "Die Versorgung des Spielers ist beschädigt."
