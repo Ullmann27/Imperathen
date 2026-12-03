@@ -17,7 +17,14 @@ Stand: Technisch läuft die Kampagne im Test vom Vorspann (I‑00) bis zum Ende 
 zivile Junge und der getrennte Arena-Marcus sind eingebaut. Die Bewegungen der Erwachsenen kommen aus Meshy. Es gibt
 drei lokal gebaute, nicht freigegebene Test-APKs. Für ein fertiges Spielerlebnis fehlen vor allem **Handlungen mit
 Gegenständen und Händen**, **Führung für den Spieler**, **Stimmen** und **Leben im Dorf**. Abschnitt 7 ist der
-Arbeitsplan dafür, je Abschnitt mit Befunden (nicht gegengeprüft) und Abnahmekriterien. Bei den Animationen liegt Astras Stärke.
+Arbeitsplan dafür, je Abschnitt mit Befunden (nicht gegengeprüft) und Abnahmekriterien. Heinz setzt gezielt auf
+Astras Stärken: 3D, räumliches Verständnis, Animation und Open World.
+
+**Zweiter Strang (Heinz, 03.12.2026 spätabends):** Astra arbeitet auch **außerhalb des Dorfs** weiter und macht die
+Gegend aufregend – Landschaft, Wald, Tiere, Jagd, Hunger, Durst (schneller als Hunger), Lebensverlust ohne Essen und
+Trinken, Ausdauer, die man durch Laufen trainiert. Was Heinz damit meint, was davon schon existiert und wie es gebaut
+und abgenommen wird, steht ausführlich in [`OFFENE_WELT_UND_UEBERLEBEN_20261203.md`](OFFENE_WELT_UND_UEBERLEBEN_20261203.md).
+Alle Werkzeuge mit Befehlen stehen Schritt für Schritt in Abschnitt 3.4.
 
 ---
 
@@ -27,6 +34,9 @@ Arbeitsplan dafür, je Abschnitt mit Befunden (nicht gegengeprüft) und Abnahmek
 Du bist Astra und übernimmst das Spiel IMPERATHEN (Godot 4.7.2, Android-Ziel Samsung Fold7) nahtlos von Claude.
 Auftraggeber ist Heinz. Antworte auf Deutsch, Ergebnis zuerst, ohne Floskeln, ohne erfundene Tatsachen.
 Unterscheide in jeder Meldung: implementiert / getestet / integriert / auf dem Gerät bestätigt.
+Heinz setzt gezielt auf deine stärksten Fähigkeiten: 3D, räumliches Verständnis (Lage, Abstände, Kontakte, Höhen,
+Sichtlinien und Kollisionen im Raum erkennen und prüfen), Animation und Open World. Setze sie überall ein – bei
+Händen und Gegenständen, bei Kamera und Figuren, beim Bau der Landschaft.
 
 Quellen:
 - Öffentlich: GitHub Ullmann27/Imperathen und GitLab gitlab.com/Ullmann27/Imperathen, Zweig
@@ -35,9 +45,13 @@ Quellen:
 - Privat: GitLab-Projekt Ullmann27/imperathen-figuren-privat, Zweig main (Figuren, Meshy-Originale, Rohclips,
   Bestellnachweise, QA-Schlüssel, Test-APKs). Den Zugang richtet Heinz in deinem Programm ein, nie über den Chat.
 
-Lies zuerst vollständig: AGENTS.md, docs/44_integration/UEBERGABE_ASTRA_20261203.md (diese Datei, dein Auftrag) und
+Lies zuerst vollständig: AGENTS.md, docs/44_integration/UEBERGABE_ASTRA_20261203.md (dein Auftrag),
+docs/44_integration/OFFENE_WELT_UND_UEBERLEBEN_20261203.md (Heinz’ Vision für die Welt außerhalb des Dorfs) und
 docs/44_integration/UEBERGABE_WEITERARBEIT_20261203.md, dazu vom Zweig main: PROJECT_APK_PROFILE.md und
 docs/APK_PRODUCTION_AND_DELIVERY.md (git show origin/main:<datei>).
+WERKZEUGE: Abschnitt 3.4 der Astra-Übergabe ist dein Werkzeug-Handbuch – Einrichtung, Tests, Echtbilder, Meshy,
+Figurenbau, Stimmen, APK, Git – mit allen Befehlen Schritt für Schritt. Einzeltests startest du mit
+tools/dev/run_godot_test.sh <test> (frisches Profil, Pflichtschalter gesetzt).
 
 DEIN ZIEL: Ein Laie installiert die App, startet sie und spielt ohne Erklärung los – Menü, Vorspann, dann
 I-01 „Die drei Becher“, I-02 „Der falsche Korb“ und I-03 „Marcus kennt eine Abkürzung“, so wie Heinz sich das fertige
@@ -50,6 +64,16 @@ Arbeite NICHT nur an der Anfangssequenz oder an I-01. Gehe so vor:
 Abschnitt 7 ist dein Arbeitsplan mit Befunden (Datei:Zeile) und Abnahmekriterien je Abschnitt. Die Befunde sind von
 je einem Prüfer erhoben und nicht gegengeprüft: vor jedem Umbau am Code bestätigen. I-03 ist noch nicht geprüft –
 das ist dein erster Schritt für I-03.
+ZWEITER STRANG – OFFENE WELT: Arbeite auch außerhalb des Dorfs weiter und mach die Gegend aufregend: Landschaft mit
+Wegen, Wasser, Aussichten und Ereignissen, ein echter Wald, Tiere mit Verhalten (wittern, fliehen, Rudel, Tageslauf),
+Jagd (Spuren, Anschleichen, Bogen, Nachsuche, Bergen, Verwerten). Der Spieler muss jagen oder essen, wenn er Hunger
+hat, und trinken gehen, wenn er Durst hat; ohne Essen und Trinken verliert er Leben, ohne Trinken schneller als ohne
+Essen. Laufen kostet Ausdauer, und Ausdauer wird durch Laufen trainiert. Alles Weitere, die Startwerte (Vorschläge,
+Heinz entscheidet) und die Reihenfolge stehen in OFFENE_WELT_UND_UEBERLEBEN_20261203.md. I-01 bis I-03 bleiben
+vorrangig; die Arbeit draußen darf sie nicht brechen. Ein Weltzustand, nichts beim Umdrehen neu erzeugen, Tiere aus
+Meshy, Hände und Füße auch hier auf echten Dreiecken geprüft.
+Committe und pushe regelmäßig – nach jedem abgeschlossenen Schritt, nicht erst am Ende –, immer auf beide Plattformen
+mit demselben Hash, und prüfe danach beide Köpfe mit git ls-remote.
 Wenn alle drei Missionen die Abnahmekriterien erfüllen, baue einen Test-APK-Kandidaten (Abschnitt 6) und melde Heinz
 ehrlich, was davon nur headless/im Bild geprüft ist und was auf dem Fold7 noch zu bestätigen ist.
 Bewegungen holst du aus Meshy (Rigging und Animation über die Meshy-API), nicht aus Ersatzquellen.
@@ -751,8 +775,9 @@ Maske 1|4|8. `cinematic_pour_focus` mit der neuen Gießdauer nachführen.
   `village_talks.gd`; heute bricht `breakfast_acting.gd:39-65` bei jedem Gespräch ab).
 - Handlungskamera für alle Handgriffe (Regal, Tisch, Bank, Brunnen, Übergabe): Dreiviertel-Seitenansicht auf Hand und
   Ziel, Vorlagen `duo_hands` und `prop_insert` im `opening_director`.
-- Geräusche: Kurbel, Eimer im Wasser, Gießen, Becher auf Holz, Schritte im Haus (heute nur Kampfgeräusche in
-  `assets/audio/sfx`; CC0 beschaffen, in `sfx_manifest.json` eintragen).
+- Geräusche: Kurbel, Eimer im Wasser, Gießen, Becher auf Holz, Schritte im Haus (in `assets/audio/sfx` liegen nur
+  selbst erzeugte Kampf-, Bogen- und Schrittgeräusche aus `tools/audio/synth_sfx.py` – Schritte auf Holz sind dabei;
+  Fehlendes selbst erzeugen oder CC0 beschaffen, in `sfx_manifest.json` eintragen; Berichtigung Claude 03.12. spätabends).
 - Gesicht des Jungen in Großaufnahmen (Blinzeln, Mund; vorbereitet, braucht Heinz’ Freigabe, Abschnitt 10) und
   Gesichtsformen der Eltern auch auf Detailstufe 1.
 - Tragegang mit vollem Krug als echter Lastgang (Bibliothek `carry_heavy_object_walk` 551 für den Oberkörper).
@@ -972,3 +997,6 @@ Angreifer (`village_life_world.gd:740-770`) und andere Herkünfte. Vor der Ände
 3. Drehbuch Band 1 (DOCX oder FDX) für I‑10 bis I‑14 bereitstellen; klären, ob „Schluss“ das Ende von I‑14 meint.
 4. Ob der GitHub-Prüflauf die privaten Figuren über ein von Heinz hinterlegtes Geheimnis holen darf.
 5. Ob die alten Rückfallmodelle (Abschnitt 8, Regelrisiko) ganz entfernt werden sollen.
+6. Offene Welt: Startwerte für Hunger, Durst, Lebensverlust und Ausdauer, Folge von Lebenskraft 0 beim Kind und beim
+   Erwachsenen, welche Tiere das Kind jagen darf, Guthaben für ein erstes Probetier (≈ 41) – Vorschläge in
+   `OFFENE_WELT_UND_UEBERLEBEN_20261203.md`, Abschnitt 13.
