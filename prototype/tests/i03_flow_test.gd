@@ -376,7 +376,11 @@ func _test_stall() -> void:
 	var stall: Vector2 = I03.marcus_stall(ctx)
 	# Getrennte Route / später treffen: Marcus walks to the stall himself.
 	var start := _marcus().distance_to(stall)
-	var walked := _let_marcus_walk(12.0, func() -> bool: return false)
+	# Observe the refusal while Marcus is actually outside the stall's
+	# interaction range. A fixed twelve seconds can already put him inside.
+	var midway := start * 0.5
+	var walked := _let_marcus_walk(12.0, func() -> bool: return _marcus().distance_to(stall) <= midway)
+	check(_marcus().distance_to(stall) > I03.STALL_RANGE, "Marcus is still outside the conversation range for the early attempt")
 	check(_marcus().distance_to(stall) < start - 3.0 and str(game.world._companion.get_meta("companion_mode", "")) == "errand", "Marcus walks his own way to the stall (%.1f m in %.1f s)" % [start - _marcus().distance_to(stall), walked])
 	_place((ctx.cassia as Vector2) + Vector2(0.4, 2.2))
 	if not bool(Childhood.relationship(game.model.data, "cassia").get("met", false)):
