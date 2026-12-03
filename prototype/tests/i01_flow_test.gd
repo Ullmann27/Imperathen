@@ -28,6 +28,8 @@ var original_render_loop := true
 var captures: Array = []
 var timing := {}
 var runtime_observations: Array[Dictionary] = []
+## New Life did not reach the opening film; nothing after it is run.
+var start_refused := false
 var size := Vector2i(1280, 720)
 
 
@@ -129,14 +131,22 @@ func _vid_a_authored_shots() -> Array[String]:
 	return shots
 
 
-func _start() -> void:
+## False when New Life did not open I-00. The run stops there and says what
+## was on screen and why the cast gate refused, instead of reading film beats
+## that do not exist.
+func _start() -> bool:
 	game._start_new_game()
 	await frames()
-	check(game.screen == "opening" and game.opening_sequence.id == "i00_aquileia", "New Life begins with I-00")
+	var sequence_id := str(game.opening_sequence.get("id", "")) if game.opening_sequence is Dictionary else ""
+	if not check(game.screen == "opening" and sequence_id == "i00_aquileia", "New Life begins with I-00"):
+		start_refused = true
+		var reason := str(game._start_cast_problem())
+		printerr("I01_FLOW_START_REFUSED screen=%s sequence=%s cast_gate=%s" % [game.screen, sequence_id if not sequence_id.is_empty() else "none", reason if not reason.is_empty() else "none"])
+		return false
 	game._opening_skip()
 	game._opening_next()
 	await frames(6)
-	check(game.screen == "opening" and game.opening_sequence.id == I01Film.VID_A and game.opening_index == 0, "I-00 chains into VID-A")
+	return check(game.screen == "opening" and game.opening_sequence.id == I01Film.VID_A and game.opening_index == 0, "I-00 chains into VID-A")
 
 
 func _run() -> void:
@@ -156,8 +166,11 @@ func _run() -> void:
 	_check_i01_voice_catalog()
 	print("I01_PHASE vid_a_normal")
 	await _test_vid_a_normal()
-	print("I01_PHASE hud_and_props")
-	if await _test_hud_and_props():
+	if start_refused:
+		print("I01_FLOW_STOPPED New Life did not open I-00; the later phases need the opening film and are not run.")
+	else:
+		print("I01_PHASE hud_and_props")
+	if not start_refused and await _test_hud_and_props():
 		print("I01_PHASE vid_b_interrupted")
 		await _test_vid_b_interrupted()
 		print("I01_PHASE marcus_and_vid_c")
@@ -170,7 +183,7 @@ func _run() -> void:
 	print("I01_FLOW_RUNTIME " + JSON.stringify(runtime_observations))
 	if not capture_dir.is_empty():
 		var file := FileAccess.open(capture_dir.path_join("i01-flow-report.json"), FileAccess.WRITE)
-		file.store_string(JSON.stringify({"checks":checks, "failures":failures, "captures":captures, "timing_film_seconds":timing, "runtime":runtime_observations,
+		file.store_string(JSON.stringify({"checks":checks, "failures":failures, "captures":captures, "timing_film_seconds":timing, "runtime":runtime_observations, "start_refused":start_refused,
 			"size":[size.x, size.y], "renderer":RenderingServer.get_current_rendering_method(),
 			"capture_mode":"on_demand" if capture_on_demand else "continuous",
 			"note":"Engine frames from the production Main; travel between authored points is fixture placement, not a timed walk."}, "\t"))
@@ -244,7 +257,8 @@ func _check_exact_voice(text: String, speaker: String, id: String) -> void:
 
 func _test_vid_a_normal() -> void:
 	# T19: normal film start, AwaitChoice, commit, exact handoff to play.
-	await _start()
+	if not await _start():
+		return
 	var opening_beat := _beat()
 	check(bool(opening_beat.get("silent", false)) and str(opening_beat.shot_id) == "i01_table_wide" and str(opening_beat.line_id).is_empty() and float(opening_beat.duration) >= 4.0 and float(opening_beat.duration) <= 7.0 and not game.opening_voice.is_active(), "VID-A SHOT 01: silent wide room shot of 4–7 s before the first line")
 	var choice_index := _vid_a_index("i01_a_choice")
@@ -687,7 +701,8 @@ func _test_marcus_and_vid_c() -> void:
 
 func _test_vid_a_skip_and_resume() -> void:
 	# T20/T21 on VID-A in a fresh life; also absent Marcus and contact choice.
-	await _start()
+	if not await _start():
+		return
 	var before := JSON.stringify(game.model.data)
 	game.opening_overlay._request_skip()
 	await frames(3)
@@ -784,7 +799,8 @@ func _test_film_aborted_equivalence() -> void:
 	# "Film abgebrochen": watching VID-B fully or skipping it leads to the same state.
 	var results: Array[String] = []
 	for watch in [true, false]:
-		await _start()
+		if not await _start():
+			return
 		game._opening_skip()
 		await frames(2)
 		await _press_choice("i01_talk")
