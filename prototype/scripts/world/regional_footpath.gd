@@ -3,6 +3,7 @@ extends RefCounted
 ## village floor; the surveyed extension follows the streamed terrain to the
 ## old quarry and the spur to Weidenhof.
 
+const WestTrail := preload("res://scripts/world/valdora_west_trail.gd")
 const WAYPOINTS: Array[Vector2] = [
 	Vector2(46, -13), Vector2(90, -13), Vector2(250, 100),
 	Vector2(430, -149), Vector2(620, -238), Vector2(860, -370),
@@ -81,9 +82,13 @@ const HAMLET := Vector2(241,119)
 const FREIGHT_DESK := Vector2(235.5,115)
 const GATE_DEPOT := Vector2(51,-9.6)
 const HAMLET_ID := "willow_station"
-const DESTINATIONS := {"mission":"Missionsziel","willow_station":"Weidenhof","stone_quarry":"Alter Steinbruch","home_village":"Valdora","freight_desk":"Ladetisch am Weidenhof","gate_depot":"Empfang am Osttor"}
+const DESTINATIONS := {"mission":"Missionsziel","willow_station":"Weidenhof","stone_quarry":"Alter Steinbruch","home_village":"Valdora","freight_desk":"Ladetisch am Weidenhof","gate_depot":"Empfang am Osttor",
+	"west_wood_edge":"Eichenweg","west_wood_glade":"Westliche Lichtung","west_ridge_outlook":"Felsblick über Valdora"}
 
 static func destination(id: String) -> Vector2:
+	for place: Dictionary in WestTrail.PLACES:
+		if place.id == id:
+			return Vector2(place.position[0], place.position[2])
 	if id == "freight_desk":
 		return FREIGHT_DESK+Vector2(0,-1.35)
 	if id == "gate_depot":

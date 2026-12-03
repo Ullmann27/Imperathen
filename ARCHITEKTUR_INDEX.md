@@ -2049,6 +2049,15 @@
 - `extends SubViewportContainer`
 - `func build(source: Node3D) -> void`
 
+## prototype/scripts/ui/regional_cartography.gd
+
+- `extends RefCounted`
+- `static func places() -> Array[Dictionary]`
+- `static func position(place: Dictionary) -> Vector2`
+- `static func visible_at(place: Dictionary, level: int) -> bool`
+- `static func relief(bounds: Rect2) -> Texture2D`
+- `static func symbol(c: Control, at: Vector2, kind: String, planned: bool, selected: bool) -> void`
+
 ## prototype/scripts/ui/regional_map.gd
 
 - `extends Control`

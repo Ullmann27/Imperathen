@@ -39,6 +39,23 @@ func _run() -> void:
 	map._select("willow_station")
 	check(not map.route_button.disabled,"Actual waystation is navigable")
 	check(map.view.player==Vector2(241,119),"Panning or selecting cannot move player")
+	map._locate("gate_depot")
+	check(canvas.level == 0 and not map.route_button.disabled and map.details.text.contains("Depot"),"Touch index locates and explains the working supply depot")
+	map._locate("willow_station")
+	canvas.level = 0
+	canvas._pick(canvas.project(Map.Footpath.FREIGHT_DESK))
+	check(map.selected == "freight_desk" and not map.route_button.disabled,"Second supply station can be selected independently of the adjacent hamlet")
+	map._locate("market_town")
+	check(canvas.level == 3 and map.details.text.contains("geplant") and map.route_button.disabled,"City is visible in the index with its real construction status")
+	map._locate("willow_spring")
+	check(map.route_button.disabled and map.details.text.contains("Wasserstelle"),"Spring is visible without inventing a delivery route")
+	var router = preload("res://scripts/world/village/mission_route.gd").new()
+	var path: PackedVector2Array = router.route(Map.Footpath.HAMLET,Map.West.OUTLOOK)
+	check(path.size() > 5 and path.has(Map.West.BRIDGE_EXIT) and path.has(Map.West.GLADE),"East to west crosses village, bridge and clearing")
+	path = router.route(Map.West.OUTLOOK,Map.Footpath.HAMLET)
+	check(path.has(Map.West.BRIDGE_EXIT) and path[-1].distance_to(Map.Footpath.HAMLET)<.01,"Return route reaches the correct east station")
+	map._locate("west_ridge_outlook")
+	check(not map.route_button.disabled and map.details.text.contains("Luftlinie"),"West trail lookup sets a reachable destination")
 	await _check_touch_layout(map, Vector2i(390, 844), 1.0)
 	await _check_touch_layout(map, Vector2i(480, 854), 1.5)
 	await _check_touch_layout(map, Vector2i(1280, 720), 1.0)
@@ -77,7 +94,7 @@ func _check_touch_layout(map: Map, viewport_size: Vector2i, units_per_dp: float)
 	var buttons := map.find_children("*", "Button", true, false)
 	var placed: Array[Rect2] = []
 	var minimum := HudStyle.TOUCH_MIN * units_per_dp
-	check(buttons.size() == 6, "All six map actions remain available")
+	check(buttons.size() == 7, "All seven map actions remain available")
 	for node in buttons:
 		var button := node as Button
 		var bounds := button.get_global_rect()
