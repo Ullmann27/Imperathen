@@ -48,6 +48,14 @@ PEOPLE = {
     # fingerless hands of the earlier boy. Not the arena Marcus.
     "marcus": {"asset": "story_marcus", "height": 1.48, "stand_tall": 0.75, "hair_spike_m": 0.010,
                "sha256": "9ec2322ba23f2a5ae39deb6d1a674b1ee6469fc67423a7d32f26a6e9db48f66e"},
+    # Generated on 03.12.2026 as the village's drill master, a discharged
+    # veteran in a short sleeveless tunic, so that a trainer moves freely in
+    # every fighting move. Not yet seen by the owner. His bare legs show
+    # the bent knees of Meshy's standing clips, so they are taken out; his
+    # quiet stand is Meshy's upright idle (action 244), not the ready stance
+    # of action 0.
+    "titus": {"asset": "story_titus", "height": 1.76, "stand_tall": 0.75,
+              "sha256": "ed04e600805d185136fd8b634e2ae059cad31cce7ee8ea6fe936d01962bdf2fb"},
 }
 TIERS = ((0, 32000, 2048), (1, 12000, 1024), (2, 4000, 512), (3, 1400, 256))
 # Clips that travel are kept on the spot: the game moves the figure itself.

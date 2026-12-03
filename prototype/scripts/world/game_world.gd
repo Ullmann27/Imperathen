@@ -21,6 +21,8 @@ const RegionalTerrain = preload("res://scripts/world/regional_terrain.gd")
 const FarRelief = preload("res://scripts/world/land/far_relief.gd")
 const ValdoraLand = preload("res://scripts/world/village/valdora_land.gd")
 const CombatActions = preload("res://scripts/domain/combat_actions.gd")
+const MoveUnlocks = preload("res://scripts/domain/move_unlocks.gd")
+const RolePerformer = preload("res://scripts/visuals/role_performer.gd")
 const ImpactCamera := preload("res://scripts/rendering/confirmed_impact_camera.gd")
 var _impact_remaining := 0.0
 var _impact_target := Vector2.ZERO
@@ -78,11 +80,21 @@ const PERSON_CAMERA_MIN_CLEARANCE := 1.05
 const PERSON_ZOOM_MAX := 12.0
 const INTERACTION_RADIUS := 3.0
 const TRAINING_LOCATION := Vector3(0, 0, -7)
+## The training yard: where the trainer stands, where the butts and the rack are.
+## The place the archer stands at is MoveUnlocks.PLACES.archery_butt.
+const TRAINER_SPOT := Vector3(3.2, 0, -8.4)
+const ARCHERY_BUTT := Vector3(13.0, 0, -4.5)
+const WEAPON_RACK := Vector3(1.6, 0, -10.2)
 const COMPANION_LOCATION := Vector3(-3, 0, 4)
 const PLOT_MIN := Vector2(5, -4)
 const PLOT_MAX := Vector2(24, 13)
 
 var _state: Dictionary = {}
+var _trainer_figure: Node3D
+var _trainer_role: Node
+var _trainer_next := ""
+var _trainer_wait := 0.0
+var _archery_label: Label3D
 var _materials: Dictionary = {}
 var _active := false
 ## The Roman HUD names the context action itself (touch medallion caption or
@@ -231,6 +243,11 @@ func sync_state(state: Dictionary) -> void:
 	var mentor := get_node_or_null("TrainingGround/Mentor")
 	if mentor != null:
 		mentor.visible = not bool(state.get("village", {}).get("enabled", false))
+	var yard := get_node_or_null("TrainingGround/Yard")
+	if yard != null:
+		yard.visible = bool(state.get("village", {}).get("enabled", false))
+		for body in yard.find_children("*", "StaticBody3D", true, false):
+			body.collision_layer = 1 if yard.visible else 0
 	var legacy_boundary := get_node_or_null("Landscape/LegacyBoundary")
 	if legacy_boundary != null:
 		for body: StaticBody3D in legacy_boundary.get_children():
@@ -1071,6 +1088,112 @@ func _create_companion_and_training() -> void:
 	training.add_child(mentor)
 	Art.person(mentor,"mentor")
 	Art.label(mentor, "Ausbilder", Vector3(0, 1.05, 0), Color(0.90, 0.83, 0.66), 29)
+	_build_training_yard(training)
+
+
+## The village's training yard: Titus the trainer, the butts and the rack. The
+## trainer is a named adult with his own figure; without it nobody stands there.
+func _build_training_yard(training: Node3D) -> void:
+	var yard := Node3D.new()
+	yard.name = "Yard"
+	training.add_child(yard)
+	for entry: Array in [["world_archery_butt", ARCHERY_BUTT, -90.0], ["world_weapon_rack", WEAPON_RACK, 0.0]]:
+		var prop := MeshyWorldProps.instantiate(str(entry[0]), 0)
+		if prop == null:
+			continue
+		prop.name = str(entry[0])
+		prop.position = (entry[1] as Vector3) - TRAINING_LOCATION
+		prop.rotation_degrees.y = float(entry[2])
+		yard.add_child(prop)
+		Art.box_collider(prop, Vector3(0.9, 1.6, 0.9), Vector3(0, 0.8, 0))
+	var stand := archery_stand()
+	_archery_label = Art.label(yard, "Bogenstand · E", stand - TRAINING_LOCATION + Vector3(0, 2.3, 0), Color(0.97, 0.84, 0.58), 39)
+	_archery_label.font_size = 26
+	_archery_label.pixel_size = 0.0024
+	_archery_label.visibility_range_end = 8.0
+	var trainer := Node3D.new()
+	trainer.name = "Trainer"
+	trainer.position = TRAINER_SPOT - TRAINING_LOCATION + Vector3(0, 0.9, 0)
+	yard.add_child(trainer)
+	_trainer_figure = Art.person(trainer, "resident", "italia", 45)
+	if not _trainer_figure.configure_named_adult("titus", 45):
+		_trainer_figure.queue_free()
+		_trainer_figure = null
+		return
+	_trainer_role = RolePerformer.attach(_trainer_figure, "trainer")
+	Art.label(trainer, "Titus · Ausbilder", Vector3(0, 1.15, 0), Color(0.90, 0.83, 0.66), 29).visibility_range_end = 9.0
+	var body := StaticBody3D.new()
+	body.name = "TrainerBody"
+	var shape := CollisionShape3D.new()
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.3
+	capsule.height = 1.8
+	shape.shape = capsule
+	body.add_child(shape)
+	trainer.add_child(body)
+
+
+## Where the pupil stands to shoot.
+static func archery_stand() -> Vector3:
+	var place: Array = MoveUnlocks.PLACES.archery_butt
+	return Vector3(float(place[0]), 0, float(place[1]))
+
+
+func _at_archery_stand() -> bool:
+	return bool(_state.get("village", {}).get("enabled", false)) and _horizontal_distance(_player.position, archery_stand()) <= MoveUnlocks.PLACE_RADIUS
+
+
+## What a lesson command led to, shown on the figures: the trainer shows the
+## move, the pupil tries it. Display only; the result was decided by the model.
+func show_lesson(result: Dictionary) -> void:
+	if not result.get("ok", false):
+		return
+	if result.get("begun", false):
+		_trainer_show(str(result.get("move", "")), 0.0)
+		return
+	if not result.has("points"):
+		return
+	var move := str(result.get("move", ""))
+	var target := ARCHERY_BUTT if str(MoveUnlocks.sets().get(str(result.get("set_id", "")), {}).get("place", "")) == "archery_butt" else TRAINING_LOCATION
+	var direction := target - _player.position
+	if Vector2(direction.x, direction.z).length() > 0.2:
+		_figure.rotation.y = atan2(-direction.x, -direction.z)
+	if _figure.can_play(move):
+		_figure.cue(move)
+	if result.get("finished", false):
+		_trainer_show("agree_gesture" if not str(result.get("grade", "")).is_empty() else "finger_wag_no", 1.4)
+	else:
+		_trainer_show(str(result.get("next_move", "")), 1.6)
+
+
+func _trainer_show(move: String, wait: float) -> void:
+	_trainer_next = move
+	_trainer_wait = wait
+	if wait <= 0.0:
+		_update_training_yard(0.0)
+
+
+func _update_training_yard(delta: float) -> void:
+	if not is_instance_valid(_trainer_figure) or _trainer_role == null or not _trainer_figure.is_visible_in_tree():
+		return
+	_trainer_figure.refresh_lod(_camera)
+	var teaching := not MoveUnlocks.active(_state).is_empty()
+	_trainer_role.held = teaching or not _trainer_next.is_empty()
+	var trainer: Node3D = _trainer_figure.get_parent()
+	var toward := _player.position - TRAINER_SPOT
+	if teaching or Vector2(toward.x, toward.z).length() < 6.0:
+		# He turns to his pupil while he teaches or is approached.
+		trainer.rotation.y = lerp_angle(trainer.rotation.y, atan2(-toward.x, -toward.z), minf(1.0, delta * 4.0) if delta > 0.0 else 1.0)
+	if _trainer_next.is_empty():
+		return
+	_trainer_wait -= delta
+	if _trainer_wait <= 0.0:
+		_trainer_role.show(_trainer_next)
+		_trainer_next = ""
+
+
+func trainer_figure() -> Node3D:
+	return _trainer_figure
 
 
 func _create_map_markers() -> void:
@@ -1354,6 +1477,7 @@ func _physics_process(delta: float) -> void:
 	_update_camera(delta)
 	far_relief.follow(get_player_position(), _quality_profile)
 	if _state.get("village", {}).get("enabled", false):
+		_update_training_yard(delta)
 		# The last completed physics step provides real movement, not an input
 		# vector or a simulated riding speed. Inactive scenes do not prefetch.
 		var stream_velocity := _player.get_real_velocity() if _active and _mode == "person" and is_instance_valid(_player) else Vector3.ZERO
@@ -1960,6 +2084,9 @@ func _interact() -> void:
 	if not _seat.state.is_empty():
 		_seat.stand()
 		return
+	if not MoveUnlocks.active(_state).is_empty():
+		action_requested.emit("training_attempt", {})
+		return
 	if _near_freight(Freight.DESK):
 		action_requested.emit("village_dispatch_grain",{})
 		return
@@ -2026,6 +2153,8 @@ func _interact() -> void:
 	if not closest_id.is_empty():
 		_figure.cue("gather")
 		action_requested.emit("gather", {"node_id": closest_id})
+	elif _at_archery_stand():
+		action_requested.emit("training_palette", {})
 	elif _horizontal_distance(_player.position, TRAINING_LOCATION) <= INTERACTION_RADIUS:
 		action_requested.emit("combat_palette" if Childhood.enabled(_state) else "train", {})
 	elif _horizontal_distance(_player.position, _companion.position) <= INTERACTION_RADIUS:
@@ -2192,6 +2321,12 @@ func _update_context_hint() -> void:
 		return
 	if not _seat.state.is_empty():
 		_hint.text = "E · Aufstehen"
+		return
+	if not MoveUnlocks.active(_state).is_empty():
+		_hint.text = "E · Loslassen, wenn die Marke in der Mitte steht"
+		return
+	if _at_archery_stand():
+		_hint.text = "E · Lehrstunde am Bogenstand"
 		return
 	if _near_freight(Freight.DESK):
 		var receipt: Dictionary = _state.village.economy.get("freight",{})

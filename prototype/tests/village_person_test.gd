@@ -89,6 +89,13 @@ func run() -> void:
 				check_original_youth(person,home)
 				youth_seen = true
 				continue
+			if not person.meshy_asset_id.is_empty():
+				# A Meshy figure (the village friend since 03.12.2026) has its own
+				# body, skin and skeleton; the parts of the older bodies do not apply.
+				var meshy_skinned := person.body.find_children("*","MeshInstance3D",true,false).filter(func(shape: MeshInstance3D) -> bool: return shape.skin != null)
+				var meshy_skeleton: Skeleton3D = person.body.find_children("*","Skeleton3D",true,false)[0]
+				check(not meshy_skinned.is_empty() and meshy_skeleton.find_bone("Pelvis") >= 0 and meshy_skeleton.find_bone("Hand_R") >= 0,home+" Meshy figure "+person.meshy_asset_id+" uses its imported skin")
+				continue
 			var hero_asset := person.active_model_path.begins_with("res://assets/characters/hero_quality_") or Person.MarcusModel.owns(person.active_model_path)
 			var civilian: MeshInstance3D = person.body.find_child("HeroBody" if hero_asset else "Civilian",true,false)
 			var skeleton: Skeleton3D = person.body.find_children("*","Skeleton3D",true,false)[0]
@@ -162,8 +169,13 @@ func run() -> void:
 		check(not blade_visible(hero),"child uses bare hands")
 	world._player.position = World.TRAINING_LOCATION
 	hero.cue("train")
-	mentor.cue("block")
-	check(hero.clip == "train" and mentor.animator.current_animation == "block","legacy training and mentor presentation retain independent clips")
+	# An adult without an approved figure shows nobody (AdultCast): the old
+	# drill master then has no body and no clips.
+	var mentor_shown := mentor.animator != null
+	check(mentor_shown or not is_instance_valid(mentor.body) or mentor.body.find_children("*","MeshInstance3D",true,false).is_empty(),"a drill master without an approved figure shows no body")
+	if mentor_shown:
+		mentor.cue("block")
+	check(hero.clip == "train" and (not mentor_shown or mentor.animator.current_animation == "block"),"legacy training and mentor presentation retain independent clips")
 	var state := model.data.duplicate(true)
 	state.buildings = [{"id":"hut_1","x":8.0,"z":4.0,"progress":0.0,"completed":false}]
 	state.player.age = 18
@@ -214,12 +226,13 @@ func run() -> void:
 			check(count > 0 and count < previous and soldier.animator.current_animation == "block", "%s skinned LOD%d (%d triangles)" % [node_path,level,count])
 			previous = count
 	var camera: Camera3D = world.get_node("WorldCamera")
-	mentor.sample_pose("block",.38)
-	for distance: float in [100.0,1.25]:
-		camera.global_position = mentor.global_position + Vector3.BACK * distance
-		mentor.refresh_lod(camera)
-		check(mentor.detail == (3 if distance > 50 else 0),"frozen camera distance immediately selects real NPC LOD")
-		check(is_equal_approx(mentor.animator.current_animation_position / mentor.animator.current_animation_length,.38),"fixed photographic pose survives camera LOD")
+	if mentor_shown:
+		mentor.sample_pose("block",.38)
+		for distance: float in [100.0,1.25]:
+			camera.global_position = mentor.global_position + Vector3.BACK * distance
+			mentor.refresh_lod(camera)
+			check(mentor.detail == (3 if distance > 50 else 0),"frozen camera distance immediately selects real NPC LOD")
+			check(is_equal_approx(mentor.animator.current_animation_position / mentor.animator.current_animation_length,.38),"fixed photographic pose survives camera LOD")
 	state.player.health = 70
 	state.encounter.enemies[0].health = 30
 	world.sync_state(state)

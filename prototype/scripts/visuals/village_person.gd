@@ -260,6 +260,19 @@ func configure_meshy(stable_id: String) -> bool:
 	return not selected.is_empty()
 
 
+## A named adult who is no village resident (a trainer, an officer): shown only
+## as his own approved figure. Without that figure nobody stands in for him.
+func configure_named_adult(named_id: String, years: int) -> bool:
+	configure("resident", "italia", years)
+	if years < 18 or not AdultCast.complete(named_id):
+		return false
+	resident_id = named_id
+	meshy_asset_id = str(MeshyCharacters.OWNER_STORY[named_id])
+	identity = "resident_" + named_id
+	_reload(maxi(0, detail))
+	return is_instance_valid(body)
+
+
 func configure_meshy_youth(enabled: bool = true, outfit: String = "") -> bool:
 	# Exact adolescent identity; this is not an adult or companion morph.
 	# An empty outfit keeps the current request (the armoured original by default).
@@ -471,6 +484,9 @@ func _reload(level: int) -> void:
 		body.position.y -= AuthoredGround.sole_lift(active_model_path, body) * body.scale.y
 	animator = body.find_child("AnimationPlayer",true,false) as AnimationPlayer
 	_animation_sources.clear()
+	if animator and not meshy_asset_id.is_empty():
+		# Meshy's own clips do not stand on the floor as delivered.
+		MeshyMotions.ground_own(animator, body.find_child("Skeleton3D", true, false) as Skeleton3D, meshy_asset_id)
 	if animator:
 		animator.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 		for animation_name: StringName in animator.get_animation_list():

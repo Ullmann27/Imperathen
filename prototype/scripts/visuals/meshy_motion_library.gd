@@ -22,12 +22,20 @@ const CALIBRATION := ["pick_up", "male_bend_over_pick_up", 0.1]
 const BRIDGE_PATH := "res://assets/meshy/motions/bridges.json"
 ## Hand shape of a bridged figure per clip category; every other clip: relaxed.
 const HAND_SHAPE := {"Punching": "fist", "AttackingwithWeapon": "grip", "Blocking": "fist"}
+## How often a library clip is read when it is carried over to a figure.
+const SAMPLES_PER_SECOND := 30.0
 const LEGS := [["Thigh_L", "Shin_L", "Foot_L"], ["Thigh_R", "Shin_R", "Foot_R"]]
 
+## Measuring tools set this to see the clips as Meshy delivered them.
+static var raw_ground := false
+const OWN_GROUND_PATH := "res://assets/meshy/characters/ground.json"
+static var _own_ground: Dictionary = {}
+static var _own_ground_read := false
 static var _catalog: Dictionary = {}
 static var _packs: Dictionary = {}
 static var _donor: Dictionary = {}
 static var _calibrations: Dictionary = {}
+static var _stands := {}
 static var _made: Dictionary = {}
 static var _bridges: Dictionary = {}
 static var _bridges_read := false
@@ -71,6 +79,7 @@ static func bridge(asset_id: String) -> Dictionary:
 static func set_bridge(asset_id: String, value: Dictionary) -> void:
 	_bridges[asset_id] = value
 	_calibrations.erase(asset_id)
+	_stands.erase(asset_id)
 	for cache: String in _made.keys():
 		if cache.begins_with(asset_id + "/"):
 			_made.erase(cache)
@@ -112,6 +121,10 @@ static func _pack(name: String) -> Dictionary:
 			var player := players[0] as AnimationPlayer
 			for clip: String in player.get_animation_list():
 				result[clip.get_file()] = player.get_animation(clip)
+			# The importer takes a closing "_loop" off a clip's name; the catalog keeps it.
+			for key: String in catalog():
+				if str(catalog()[key].pack) == name and not result.has(key) and result.has(key.trim_suffix("_loop")):
+					result[key] = result[key.trim_suffix("_loop")]
 			if _donor.is_empty():
 				_donor = _frame(skeletons[0] as Skeleton3D)
 		scene.free()
@@ -172,6 +185,97 @@ static func _calibration(asset_id: String, own: Animation, frame: Dictionary) ->
 					result[name] = from.inverse() * (own_pose[bone] as Transform3D).basis.get_rotation_quaternion()
 	_calibrations[asset_id] = result
 	return result
+
+
+## Where Meshy stands this figure against the donor, read from the same motion
+## on both rigs: the hips over the origin, and each ankle under the hips (a
+## body with longer feet or a wider stance keeps them). The ankles' share
+## turns with the hips.
+static func _stand_place(asset_id: String, own: Animation, frame: Dictionary, size: float) -> Dictionary:
+	if _stands.has(asset_id):
+		return _stands[asset_id]
+	var result := {"hips": Vector3.ZERO, "feet": {}}
+	var key := str(CALIBRATION[1])
+	var source: Animation = _pack(str(catalog()[key].pack)).get(key) if has_clip(key) else null
+	if source != null and own != null and (frame.index as Dictionary).has("Pelvis"):
+		var mine: Array = _pose(frame, own, _tracks(own), 0.0)
+		var donors: Array = _pose(_donor, source, _tracks(source), 0.0)
+		var hips: Vector3 = (mine[int(frame.index.Pelvis)] as Transform3D).origin
+		var donor_hips: Transform3D = donors[int(_donor.index.Pelvis)]
+		result.hips = Vector3(hips.x - donor_hips.origin.x * size, 0.0, hips.z - donor_hips.origin.z * size)
+		for leg: Array in LEGS:
+			var foot := str(leg[2])
+			if not ((frame.index as Dictionary).has(foot) and (_donor.index as Dictionary).has(foot)):
+				continue
+			var ankle: Vector3 = (mine[int(frame.index[foot])] as Transform3D).origin
+			var donor_ankle: Vector3 = (donors[int(_donor.index[foot])] as Transform3D).origin
+			var apart := Vector3(ankle.x - donor_ankle.x * size - result.hips.x, 0.0, ankle.z - donor_ankle.z * size - result.hips.z)
+			result.feet[foot] = apart.rotated(Vector3.UP, -_heading(donor_hips.basis))
+	_stands[asset_id] = result
+	return result
+
+
+## The way the hips face, as a turn about the upright axis.
+static func _heading(basis: Basis) -> float:
+	return atan2(basis.z.x, basis.z.z)
+
+
+## Metres each clip is lifted on this figure to stand on the floor, measured
+## on the real triangles of its feet (tests/meshy_sole_contact_test.gd --bake):
+## {"own": its own Meshy clips, "library": library clips as it takes them}.
+static func figure_ground(asset_id: String) -> Dictionary:
+	if not _own_ground_read:
+		_own_ground_read = true
+		if FileAccess.file_exists(OWN_GROUND_PATH):
+			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(OWN_GROUND_PATH))
+			if parsed is Dictionary:
+				_own_ground = (parsed as Dictionary).get("figures", {})
+	return _own_ground.get(asset_id, {})
+
+
+static func own_ground(asset_id: String) -> Dictionary:
+	return figure_ground(asset_id).get("own", {})
+
+
+## Sets the figure's own clips on the floor: Meshy delivers its standing clips
+## with the soles some three centimetres below it and its walk a little above.
+## The hips' path is moved by the measured amount, once per shared clip.
+static func ground_own(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String) -> int:
+	var lifts := own_ground(asset_id)
+	if raw_ground or animator == null or skeleton == null or lifts.is_empty():
+		return 0
+	var pelvis := skeleton.find_bone("Pelvis")
+	if pelvis < 0:
+		return 0
+	# Upright in the model, expressed where the hips' path is keyed.
+	var to_model := Basis.IDENTITY
+	var node: Node = skeleton
+	while node != null and node != animator.get_node_or_null(animator.root_node):
+		if node is Node3D:
+			to_model = (node as Node3D).transform.basis * to_model
+		node = node.get_parent()
+	var parent := skeleton.get_bone_parent(pelvis)
+	if parent >= 0:
+		to_model = to_model * skeleton.get_bone_global_rest(parent).basis
+	var done := 0
+	for clip: String in lifts:
+		if not animator.has_animation(clip):
+			continue
+		var animation := animator.get_animation(clip)
+		if animation.has_meta("meshy_grounded"):
+			continue
+		animation.set_meta("meshy_grounded", true)
+		var move: Vector3 = to_model.inverse() * Vector3(0.0, float(lifts[clip]), 0.0)
+		var track := int((_tracks(animation).get("Pelvis", [-1, -1]) as Array)[1])
+		if track < 0:
+			track = animation.add_track(Animation.TYPE_POSITION_3D)
+			var prefix := str(animation.track_get_path(0).get_concatenated_names())
+			animation.track_set_path(track, NodePath(prefix + ":Pelvis"))
+			animation.position_track_insert_key(track, 0.0, skeleton.get_bone_rest(pelvis).origin)
+		for key in animation.track_get_key_count(track):
+			animation.track_set_key_value(track, key, (animation.track_get_key_value(track, key) as Vector3) + move)
+		done += 1
+	return done
 
 
 static func _leg_length(frame: Dictionary, leg: Array) -> float:
@@ -241,6 +345,14 @@ static func _carry_over(animator: AnimationPlayer, skeleton: Skeleton3D, asset_i
 	var donor_leg := _leg_length(_donor, LEGS[0])
 	if donor_leg > 0.01 and _leg_length(frame, LEGS[0]) > 0.01:
 		size = _leg_length(frame, LEGS[0]) / donor_leg
+	# Meshy's clips do not all stand on the ground: the catalog holds the lift
+	# each one needs on the donor (tools/characters/scan_meshy_soles.py).
+	# A figure measured on its own triangles uses its own lift: the same motion
+	# does not stand every body at the same height.
+	var ground := 0.0
+	if not raw_ground:
+		var measured: Dictionary = figure_ground(asset_id).get("library", {})
+		ground = float(measured[key]) / size if measured.has(key) else float(entry.get("ground_m", 0.0))
 	var result := Animation.new()
 	result.length = source.length
 	result.loop_mode = Animation.LOOP_LINEAR if bool(entry.get("loop", false)) else Animation.LOOP_NONE
@@ -251,8 +363,7 @@ static func _carry_over(animator: AnimationPlayer, skeleton: Skeleton3D, asset_i
 		if turns.has(names[bone]):
 			track = result.add_track(Animation.TYPE_ROTATION_3D)
 			result.track_set_path(track, NodePath(prefix + ":" + str(names[bone])))
-			# The packs keep every second frame; a curve through them follows quick hands.
-			result.track_set_interpolation_type(track, Animation.INTERPOLATION_CUBIC)
+			result.track_set_interpolation_type(track, Animation.INTERPOLATION_LINEAR)
 		elif not bridged.is_empty():
 			# A joint the library does not move keeps one fixed turn for the whole
 			# clip, so nothing of the clip before stays in it.
@@ -268,12 +379,24 @@ static func _carry_over(animator: AnimationPlayer, skeleton: Skeleton3D, asset_i
 	var donor_pelvis: int = int(_donor.index.Pelvis)
 	var donor_pelvis_rest: Vector3 = (_donor.rests[donor_pelvis] as Transform3D).origin
 	var pelvis_rest: Vector3 = (frame.rests[pelvis] as Transform3D).origin
+	# Where Meshy stands this figure's hips over its origin, against the donor's
+	# (read from the same motion on both): a body rigged a few centimetres
+	# further back keeps that place in every carried clip.
+	var stand := {"hips": Vector3.ZERO, "feet": {}}
+	if bridged.is_empty():
+		stand = _stand_place(asset_id, own, frame, size)
+	var hips_stand: Vector3 = stand.hips
 	var timing: Array = source_tracks.get("Pelvis", [-1, -1])
 	var clock: int = int(timing[1]) if int(timing[1]) >= 0 else int(timing[0])
 	if clock < 0:
 		return null
-	for step in source.track_get_key_count(clock):
-		var time := source.track_get_key_time(clock, step)
+	# The source is read at an even rate, not at the keys of one joint: the
+	# importer thins every track by itself, and a curve through thinned keys
+	# overshoots where a limb stops (measured: feet 18 cm through the floor
+	# in "sit_lie_bed").
+	var steps := maxi(1, ceili(source.length * SAMPLES_PER_SECOND))
+	for step in steps + 1:
+		var time := minf(source.length, float(step) / SAMPLES_PER_SECOND)
 		var donor_pose := _pose(_donor, source, source_tracks, time)
 		# Skeleton-space turn of every joint, then the place of the pelvis.
 		var world: Array = []
@@ -286,13 +409,13 @@ static func _carry_over(animator: AnimationPlayer, skeleton: Skeleton3D, asset_i
 				var parent_turn: Quaternion = world[int(frame.parents[bone])] if int(frame.parents[bone]) >= 0 else Quaternion.IDENTITY
 				world[bone] = parent_turn * (frame.rests[bone] as Transform3D).basis.get_rotation_quaternion()
 		var donor_place: Vector3 = (donor_pose[donor_pelvis] as Transform3D).origin
-		var place := Vector3(donor_place.x * size, pelvis_rest.y + (donor_place.y - donor_pelvis_rest.y) * size, donor_place.z * size)
+		var place := Vector3(donor_place.x * size + hips_stand.x, pelvis_rest.y + (donor_place.y - donor_pelvis_rest.y + ground) * size, donor_place.z * size + hips_stand.z)
 		var parent_of_pelvis: int = int(frame.parents[pelvis])
 		var pelvis_local := place
 		if parent_of_pelvis >= 0:
 			pelvis_local = (world[parent_of_pelvis] as Quaternion).inverse() * (place - _origin_of(frame, world, parent_of_pelvis))
 		for leg: Array in LEGS:
-			_set_leg(frame, world, pelvis, place, leg, donor_pose, size)
+			_set_leg(frame, world, pelvis, place, leg, donor_pose, size, ground, stand)
 		for bone in names.size():
 			if int(rotation_tracks[bone]) < 0:
 				continue
@@ -312,7 +435,7 @@ static func _origin_of(frame: Dictionary, world: Array, bone: int) -> Vector3:
 
 ## Turns thigh and shin so the ankle stands where the donor's stands, at this
 ## figure's size. The knee keeps the side it bends to; the foot keeps its turn.
-static func _set_leg(frame: Dictionary, world: Array, pelvis: int, pelvis_place: Vector3, leg: Array, donor_pose: Array, size: float) -> void:
+static func _set_leg(frame: Dictionary, world: Array, pelvis: int, pelvis_place: Vector3, leg: Array, donor_pose: Array, size: float, ground: float = 0.0, stand: Dictionary = {}) -> void:
 	var index: Dictionary = frame.index
 	if not (index.has(leg[0]) and index.has(leg[1]) and index.has(leg[2]) and (_donor.index as Dictionary).has(leg[2])):
 		return
@@ -329,7 +452,10 @@ static func _set_leg(frame: Dictionary, world: Array, pelvis: int, pelvis_place:
 	var donor_foot: int = int(_donor.index[leg[2]])
 	var donor_ankle: Vector3 = (donor_pose[donor_foot] as Transform3D).origin
 	var donor_rest_height := _rest_height(_donor, str(leg[2]))
-	var goal := Vector3(donor_ankle.x * size, _rest_height(frame, str(leg[2])) + (donor_ankle.y - donor_rest_height) * size, donor_ankle.z * size)
+	var aside_m: Vector3 = stand.get("hips", Vector3.ZERO)
+	if (stand.get("feet", {}) as Dictionary).has(leg[2]):
+		aside_m += (stand.feet[leg[2]] as Vector3).rotated(Vector3.UP, _heading((donor_pose[int(_donor.index.Pelvis)] as Transform3D).basis))
+	var goal := Vector3(donor_ankle.x * size + aside_m.x, _rest_height(frame, str(leg[2])) + (donor_ankle.y - donor_rest_height + ground) * size, donor_ankle.z * size + aside_m.z)
 	var reach := goal - hip
 	var first := upper.length()
 	var second := lower.length()

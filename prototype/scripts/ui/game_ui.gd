@@ -19,6 +19,7 @@ const TouchPadScript := preload("res://scripts/ui/touch_pad.gd")
 const TouchActionScript := preload("res://scripts/ui/touch_action.gd")
 const TouchLookScript := preload("res://scripts/ui/touch_look.gd")
 const TouchModalScript := preload("res://scripts/ui/touch_modal.gd")
+const LessonTarget := preload("res://scripts/ui/lesson_target.gd")
 const CombatActions := preload("res://scripts/domain/combat_actions.gd")
 ## Interior of the family home (baker_home at (-13, 11), walls inset).
 const FAMILY_HOME := Rect2(-15.6, 8.9, 5.2, 4.2)
@@ -138,6 +139,7 @@ var _touch_actions: Array[Button] = []
 var _touch_look: Control
 var _touch_menu_layer: Control
 var _technique_menu_layer: Control
+var _lesson_panel: PanelContainer
 var _touch_attack_button: Button
 var _touch_technique_button: Button
 var _pace_button: Button
@@ -719,6 +721,7 @@ func update_state(state: Dictionary) -> void:
 	_sync_pace_from_state(state)
 	_state = state.duplicate(true)
 	_state["running"] = _running
+	_sync_lesson_panel()
 	if _view_state != "game":
 		return
 	_update_pace_caption()
@@ -1241,6 +1244,13 @@ func show_combat_palette(state: Dictionary) -> void:
 		return
 	_state = state.duplicate(true)
 	_show_technique_menu()
+
+
+func show_training_palette(state: Dictionary) -> void:
+	if _view_state != "game":
+		return
+	_state = state.duplicate(true)
+	_show_lesson_menu()
 
 
 func clear_notification() -> void:
@@ -2438,6 +2448,10 @@ func _show_technique_menu() -> void:
 	var help := HudStyle.label("Ausdauer %d/100 · %d kontrollierte Übungstreffer\nEine Technik wählen, dann im Spiel mit der Schlagtaste ausführen." % [int(combat.stamina), int(combat.practice_hits)], HudStyle.TYPE_CAPTION + 1, HudStyle.CHARTA_MUTED)
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(help)
+	var lessons := _list_button("Lehrstunden bei Titus\nBewegungen lernen, Ringe sammeln, stärkere Waffen verdienen", _show_lesson_menu, true)
+	lessons.name = "OpenLessons"
+	lessons.custom_minimum_size.y = 64
+	column.add_child(lessons)
 	if combat.get("service_gear",false):
 		var equipment := HudStyle.label("Dienstausrüstung: Gladius und Scutum · ausgebildeter Soldat. Wähle Faust- oder Waffentechnik.", HudStyle.TYPE_CAPTION + 1, HudStyle.CHARTA_MUTED)
 		equipment.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -2455,6 +2469,116 @@ func _show_technique_menu() -> void:
 		button.disabled = not available
 		column.add_child(button)
 	_update_touch_visibility()
+
+
+## The lessons the trainer gives: what each asks, what was reached, why one is closed.
+func _show_lesson_menu() -> void:
+	_reset_touch()
+	if is_instance_valid(_touch_menu_layer):
+		_touch_menu_layer.hide()
+	if is_instance_valid(_technique_menu_layer):
+		_technique_menu_layer.queue_free()
+	_technique_menu_layer = _new_touch_overlay("LessonMenu", "Lehrstunden bei Titus")
+	var column: VBoxContainer = _technique_menu_layer.get_meta("content")
+	var view: Dictionary = _state.get("training_view", {})
+	var experience: Dictionary = view.get("skill", {})
+	var owned: Array[String] = []
+	for discipline: String in view.get("weapons", {}):
+		for weapon: Dictionary in view.weapons[discipline]:
+			if bool(weapon.owned):
+				owned.append("%s (Stärke %d)" % [str(weapon.name), int(weapon.power)])
+	var help := HudStyle.label("Titus zeigt jede Bewegung vor. Du hast eine feste Zahl von Versuchen: Lass los, wenn die Marke in der Mitte der Scheibe steht – je näher, desto mehr Ringe. Ein gutes Ergebnis bringt die nächste Waffe: stärker, aber schwerer ruhig zu halten.\nErfahrung · Faust %d · Schwert %d · Bogen %d · Körper %d\nWaffen · %s" % [
+		int(experience.get("fist", 0)), int(experience.get("sword", 0)), int(experience.get("bow", 0)), int(experience.get("body", 0)), ", ".join(owned)], HudStyle.TYPE_CAPTION + 1, HudStyle.CHARTA_MUTED)
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(help)
+	var busy := not (view.get("active", {}) as Dictionary).is_empty()
+	for row: Dictionary in view.get("sets", []):
+		var caption := "%s\n%s · %d Versuche · bestanden ab %d von %d Ringen" % [str(row.title), str(row.place), int(row.attempts), int(row.pass), int(row.max)]
+		if int(row.best) >= 0:
+			caption += "\nBestes Ergebnis: %d – %s" % [int(row.best), str(row.grade_name)]
+		var reason := ""
+		if str(row.state) == "locked":
+			reason = "Erst lernen: %s" % ", ".join(row.missing)
+		elif not bool(row.place_built):
+			reason = "Diesen Übungsort gibt es im Dorf noch nicht"
+		elif not bool(row.gear_ready):
+			reason = "Verlangt: %s – verdiene es mit einem guten Ergebnis davor" % str(row.needs_gear_name)
+		elif not bool(row.here):
+			reason = "Geh dafür zum %s" % str(row.place)
+		elif busy:
+			reason = "Du bist schon in einer Lehrstunde"
+		if not reason.is_empty():
+			caption += "\n" + reason
+		elif not str(row.gear_name).is_empty():
+			caption += "\nMit: %s" % str(row.gear_name)
+		var button := _list_button(caption, _begin_lesson.bind(str(row.id), int(row.gear)), str(row.state) == "learned")
+		button.name = "Lesson_" + str(row.id)
+		button.icon = HudIcons.texture("gladius" if str(row.discipline) in ["sword", "bow"] else "attack", roundi(22 * _screen_scale), 1.6)
+		button.custom_minimum_size.y = 92 if int(row.best) >= 0 or not reason.is_empty() else 72
+		button.disabled = not reason.is_empty()
+		column.add_child(button)
+	_update_touch_visibility()
+
+
+func _begin_lesson(id: String, tier: int) -> void:
+	_close_touch_overlays()
+	_emit("training_begin", {"set_id": id, "gear": tier})
+
+
+## The running lesson: the target with its wandering mark, the count of
+## attempts and the two buttons. Gone when no lesson runs.
+func _sync_lesson_panel() -> void:
+	var lesson: Dictionary = (_state.get("training_view", {}) as Dictionary).get("active", {})
+	if lesson.is_empty() or _view_state != "game":
+		if is_instance_valid(_lesson_panel):
+			_lesson_panel.queue_free()
+			_lesson_panel = null
+		return
+	if not is_instance_valid(_lesson_panel):
+		_lesson_panel = PanelContainer.new()
+		_lesson_panel.name = "LessonPanel"
+		_lesson_panel.add_theme_stylebox_override("panel", HudStyle.plaque(true, Vector4(14, 10, 14, 12), 0.9))
+		_screen.add_child(_lesson_panel)
+		var column := VBoxContainer.new()
+		column.add_theme_constant_override("separation", 6)
+		_lesson_panel.add_child(column)
+		var title := HudStyle.label("", HudStyle.TYPE_BODY, HudStyle.AURUM_LIGHT, true, 2)
+		title.name = "Title"
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		column.add_child(title)
+		var target: Control = LessonTarget.new()
+		target.name = "Target"
+		target.custom_minimum_size = Vector2(230, 230)
+		target.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_child(target)
+		var count := HudStyle.label("", HudStyle.TYPE_CAPTION + 1, HudStyle.CHARTA_MUTED)
+		count.name = "Count"
+		count.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		column.add_child(count)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		column.add_child(row)
+		var release := Button.new()
+		release.name = "Release"
+		release.text = "Loslassen · E"
+		HudStyle.style_plaque_button(release, true, HudStyle.TYPE_CAPTION + 1)
+		release.custom_minimum_size = Vector2(120, HudStyle.TOUCH_MIN)
+		release.pressed.connect(func(): _emit("training_attempt", {}))
+		row.add_child(release)
+		var stop := Button.new()
+		stop.name = "Stop"
+		stop.text = "Abbrechen"
+		HudStyle.style_plaque_button(stop, false, HudStyle.TYPE_CAPTION + 1)
+		stop.custom_minimum_size = Vector2(100, HudStyle.TOUCH_MIN)
+		stop.pressed.connect(func(): _emit("training_stop", {}))
+		row.add_child(stop)
+	var extent := _area()
+	_lesson_panel.size = Vector2(262, 0)
+	_lesson_panel.position = Vector2(extent.x - 262.0 - 24.0, maxf(96.0, extent.y * 0.5 - 200.0))
+	(_lesson_panel.find_child("Title", true, false) as Label).text = "Lehrstunde · %s" % str(lesson.title)
+	var weapon := "" if str(lesson.gear_name).is_empty() else " · %s" % str(lesson.gear_name)
+	(_lesson_panel.find_child("Count", true, false) as Label).text = "Versuch %d von %d · bisher %d Ringe%s" % [int(lesson.attempt) + 1, int(lesson.attempts), int(lesson.points), weapon]
+	(_lesson_panel.find_child("Target", true, false) as Control).call("set_lesson", lesson, float(_state.get("world_seconds", 0.0)))
 
 
 func _choose_technique(id: String) -> void:

@@ -22,6 +22,7 @@ const OpeningCheckpoint = preload("res://scripts/cinematic/opening_checkpoint.gd
 const VillageLife = preload("res://scripts/story/village_life.gd")
 const VillageEconomy = preload("res://scripts/domain/village_economy.gd")
 const CombatActions = preload("res://scripts/domain/combat_actions.gd")
+const MoveUnlocks = preload("res://scripts/domain/move_unlocks.gd")
 const Childhood = preload("res://scripts/story/village_childhood.gd")
 const NpcBehavior = preload("res://scripts/domain/npc_behavior.gd")
 const CityExploration = preload("res://scripts/world/city_exploration.gd")
@@ -355,8 +356,19 @@ func _ui_state() -> Dictionary:
 		state["village_economy_view"] = VillageEconomy.view(model.data)
 		state["childhood_view"] = Childhood.view(model.data)
 		state["combat_view"] = CombatActions.view(model.data)
+		state["training_view"] = MoveUnlocks.view(model.data)
 		state["running"] = world.is_running()
 	return state
+
+
+## A lesson command: the model decides, the world shows trainer and pupil.
+func _training_command(command: String, payload: Dictionary) -> void:
+	var result: Dictionary = model.execute(command, payload)
+	ui.notify(str(result.get("message", "")))
+	world.show_lesson(result)
+	_refresh()
+	if result.get("ok", false) and result.get("finished", false):
+		_save(false)
 
 
 func _show_menu() -> void:
@@ -702,6 +714,12 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 		"combat_palette":
 			if screen == "playing":
 				ui.show_combat_palette(_ui_state())
+		"training_palette":
+			if screen == "playing":
+				ui.show_training_palette(_ui_state())
+		"training_begin", "training_attempt", "training_stop":
+			if screen == "playing":
+				_training_command(action, payload)
 
 		"gear_panel": _show_gear_panel(str(payload.get("shop_id", "market")))
 		"gear_command": _gear_command(str(payload.get("command", "")), payload.get("args", {}))
@@ -834,7 +852,7 @@ func _on_world_action(action: String, payload: Dictionary) -> void:
 			else:
 				ui.notify("Die Reise zum Stadtmarkt ist während dieser Aufgabe unterbrochen.")
 		"politics_records": _show_council_records()
-		"combat_palette": _on_ui_action(action,payload)
+		"combat_palette", "training_palette", "training_attempt": _on_ui_action(action,payload)
 		"village_block", "village_dodge": _on_ui_action(action, payload)
 		"frontier_talk": _show_frontier(str(payload.get("npc_id", "")))
 		"mode_person", "mode_city", "mode_map": _on_ui_action(action, payload)

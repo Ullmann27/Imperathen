@@ -3,6 +3,7 @@
   "360_power_spin_jump": {
    "action_id": 397,
    "category": "BodyMovements",
+   "ground_m": 0.004,
    "loop": false,
    "name": "360 Power Spin Jump",
    "pack": "acting",
@@ -16,6 +17,7 @@
   "agree_gesture": {
    "action_id": 25,
    "category": "DailyActions",
+   "ground_m": 0.025,
    "loop": false,
    "name": "Agree Gesture",
    "pack": "interacting",
@@ -29,6 +31,7 @@
   "air_squat": {
    "action_id": 319,
    "category": "DailyActions",
+   "ground_m": 0.0273,
    "loop": false,
    "name": "Air Squat",
    "pack": "workingout",
@@ -42,6 +45,7 @@
   "alert": {
    "action_id": 2,
    "category": "DailyActions",
+   "ground_m": 0.0232,
    "loop": false,
    "name": "Alert",
    "pack": "lookingaround",
@@ -55,6 +59,7 @@
   "alert_quick_turn_right": {
    "action_id": 589,
    "category": "WalkAndRun",
+   "ground_m": 0.0214,
    "loop": false,
    "name": "Alert Quick Turn Right",
    "pack": "turningaround",
@@ -68,6 +73,7 @@
   "angry_ground_stomp": {
    "action_id": 255,
    "category": "DailyActions",
+   "ground_m": 0.0239,
    "loop": false,
    "name": "Angry Ground Stomp",
    "pack": "idle",
@@ -81,6 +87,7 @@
   "angry_ground_stomp_1": {
    "action_id": 256,
    "category": "DailyActions",
+   "ground_m": 0.0239,
    "loop": false,
    "name": "Angry Ground Stomp 1",
    "pack": "idle",
@@ -94,6 +101,7 @@
   "angry_ground_stomp_2": {
    "action_id": 257,
    "category": "DailyActions",
+   "ground_m": 0.0106,
    "loop": false,
    "name": "Angry Ground Stomp 2",
    "pack": "idle",
@@ -107,6 +115,7 @@
   "angry_stomp": {
    "action_id": 26,
    "category": "DailyActions",
+   "ground_m": 0.0307,
    "loop": false,
    "name": "Angry Stomp",
    "pack": "interacting",
@@ -120,6 +129,7 @@
   "angry_to_tantrum_sit": {
    "action_id": 368,
    "category": "DailyActions",
+   "ground_m": 0.0039,
    "loop": false,
    "name": "Angry to Tantrum Sit",
    "pack": "transitioning",
@@ -133,6 +143,7 @@
   "archery_aim_with_lateral_scan": {
    "action_id": 231,
    "category": "Fighting",
+   "ground_m": 0.0313,
    "loop": false,
    "name": "Archery Aim with Lateral Scan",
    "pack": "attackingwithweapon",
@@ -146,6 +157,7 @@
   "archery_shot": {
    "action_id": 224,
    "category": "Fighting",
+   "ground_m": 0.0265,
    "loop": false,
    "name": "Archery Shot",
    "pack": "attackingwithweapon",
@@ -159,6 +171,7 @@
   "archery_shot_1": {
    "action_id": 225,
    "category": "Fighting",
+   "ground_m": 0.0302,
    "loop": false,
    "name": "Archery Shot 1",
    "pack": "attackingwithweapon",
@@ -172,6 +185,7 @@
   "archery_shot_2": {
    "action_id": 226,
    "category": "Fighting",
+   "ground_m": 0.03,
    "loop": false,
    "name": "Archery Shot 2",
    "pack": "attackingwithweapon",
@@ -185,6 +199,7 @@
   "archery_shot_3": {
    "action_id": 227,
    "category": "Fighting",
+   "ground_m": 0.0309,
    "loop": false,
    "name": "Archery Shot 3",
    "pack": "attackingwithweapon",
@@ -198,6 +213,7 @@
   "arise": {
    "action_id": 3,
    "category": "DailyActions",
+   "ground_m": 0.0246,
    "loop": false,
    "name": "Arise",
    "pack": "lookingaround",
@@ -211,6 +227,7 @@
   "attack": {
    "action_id": 4,
    "category": "Fighting",
+   "ground_m": -0.0068,
    "loop": false,
    "name": "Attack",
    "pack": "attackingwithweapon",
@@ -224,6 +241,7 @@
   "axe_breathe_and_look_around": {
    "action_id": 335,
    "category": "DailyActions",
+   "ground_m": 0.0312,
    "loop": false,
    "name": "Axe Breathe and Look Around",
    "pack": "lookingaround",
@@ -237,6 +255,7 @@
   "axe_spin_attack": {
    "action_id": 238,
    "category": "Fighting",
+   "ground_m": 0.0196,
    "loop": false,
    "name": "Axe Spin Attack",
    "pack": "attackingwithweapon",
@@ -250,6 +269,7 @@
   "axe_stance": {
    "action_id": 85,
    "category": "Fighting",
+   "ground_m": -0.0177,
    "loop": true,
    "name": "Axe Stance",
    "pack": "transitioning",
@@ -263,6 +283,7 @@
   "back_jump": {
    "action_id": 468,
    "category": "BodyMovements",
+   "ground_m": 0.003,
    "loop": false,
    "name": "Back Jump",
    "pack": "jumping",
@@ -276,6 +297,7 @@
   "backflip": {
    "action_id": 452,
    "category": "BodyMovements",
+   "ground_m": 0.026,
    "loop": false,
    "name": "Backflip",
    "pack": "performingstunt",
@@ -289,6 +311,7 @@
   "backflip_and_hooks": {
    "action_id": 394,
    "category": "BodyMovements",
+   "ground_m": -0.0078,
    "loop": false,
    "name": "Backflip and Hooks",
    "pack": "acting",
@@ -302,6 +325,7 @@
   "backflip_and_rise": {
    "action_id": 413,
    "category": "BodyMovements",
+   "ground_m": -0.0322,
    "loop": false,
    "name": "Backflip and Rise",
    "pack": "acting",
@@ -315,6 +339,7 @@
   "backflip_jump": {
    "action_id": 462,
    "category": "BodyMovements",
+   "ground_m": 0.0234,
    "loop": false,
    "name": "Backflip Jump",
    "pack": "jumping",
@@ -328,6 +353,7 @@
   "backflip_sweep_kick": {
    "action_id": 453,
    "category": "BodyMovements",
+   "ground_m": -0.0235,
    "loop": false,
    "name": "Backflip Sweep Kick",
    "pack": "performingstunt",
@@ -354,6 +380,7 @@
   "backright_run": {
    "action_id": 6,
    "category": "WalkAndRun",
+   "ground_m": -0.0043,
    "loop": true,
    "name": "BackRight Run",
    "pack": "running",
@@ -380,6 +407,7 @@
   "behit_flyup": {
    "action_id": 7,
    "category": "Fighting",
+   "ground_m": 0.0542,
    "loop": false,
    "name": "BeHit FlyUp",
    "pack": "gettinghit",
@@ -393,6 +421,7 @@
   "big_wave_hello": {
    "action_id": 28,
    "category": "DailyActions",
+   "ground_m": 0.0256,
    "loop": false,
    "name": "Big Wave Hello",
    "pack": "interacting",
@@ -406,6 +435,7 @@
   "block1": {
    "action_id": 138,
    "category": "Fighting",
+   "ground_m": 0.0316,
    "loop": false,
    "name": "Block1",
    "pack": "blocking",
@@ -419,6 +449,7 @@
   "block10": {
    "action_id": 146,
    "category": "Fighting",
+   "ground_m": 0.027,
    "loop": false,
    "name": "Block10",
    "pack": "blocking",
@@ -432,6 +463,7 @@
   "block2": {
    "action_id": 139,
    "category": "Fighting",
+   "ground_m": 0.0319,
    "loop": false,
    "name": "Block2",
    "pack": "blocking",
@@ -445,6 +477,7 @@
   "block3": {
    "action_id": 140,
    "category": "Fighting",
+   "ground_m": 0.0334,
    "loop": false,
    "name": "Block3",
    "pack": "blocking",
@@ -458,6 +491,7 @@
   "block4": {
    "action_id": 141,
    "category": "Fighting",
+   "ground_m": 0.0316,
    "loop": false,
    "name": "Block4",
    "pack": "blocking",
@@ -471,6 +505,7 @@
   "block5": {
    "action_id": 142,
    "category": "Fighting",
+   "ground_m": 0.031,
    "loop": false,
    "name": "Block5",
    "pack": "blocking",
@@ -484,6 +519,7 @@
   "block6": {
    "action_id": 143,
    "category": "Fighting",
+   "ground_m": 0.035,
    "loop": false,
    "name": "Block6",
    "pack": "blocking",
@@ -497,6 +533,7 @@
   "block8": {
    "action_id": 144,
    "category": "Fighting",
+   "ground_m": 0.0265,
    "loop": false,
    "name": "Block8",
    "pack": "blocking",
@@ -510,6 +547,7 @@
   "block9": {
    "action_id": 145,
    "category": "Fighting",
+   "ground_m": 0.0366,
    "loop": false,
    "name": "Block9",
    "pack": "blocking",
@@ -523,6 +561,7 @@
   "boxing_guard_prep_straight_punch": {
    "action_id": 210,
    "category": "Fighting",
+   "ground_m": 0.0072,
    "loop": false,
    "name": "Boxing Guard, Prep Straight Punch",
    "pack": "punching",
@@ -536,6 +575,7 @@
   "boxing_guard_right_straight_kick": {
    "action_id": 209,
    "category": "Fighting",
+   "ground_m": 0.0207,
    "loop": false,
    "name": "Boxing Guard, Right Straight Kick",
    "pack": "punching",
@@ -549,6 +589,7 @@
   "boxing_guard_step_knee_strike": {
    "action_id": 211,
    "category": "Fighting",
+   "ground_m": -0.0079,
    "loop": false,
    "name": "Boxing Guard, Step Knee Strike",
    "pack": "punching",
@@ -562,6 +603,7 @@
   "boxing_practice": {
    "action_id": 87,
    "category": "Fighting",
+   "ground_m": 0.0071,
    "loop": false,
    "name": "Boxing Practice",
    "pack": "punching",
@@ -575,6 +617,7 @@
   "boxing_warm_up": {
    "action_id": 385,
    "category": "BodyMovements",
+   "ground_m": 0.0052,
    "loop": false,
    "name": "Boxing Warm-up",
    "pack": "acting",
@@ -588,6 +631,7 @@
   "call_gesture": {
    "action_id": 29,
    "category": "BodyMovements",
+   "ground_m": 0.0234,
    "loop": false,
    "name": "Call Gesture",
    "pack": "acting",
@@ -601,6 +645,7 @@
   "carry_heavy_object_walk": {
    "action_id": 551,
    "category": "WalkAndRun",
+   "ground_m": -0.0181,
    "loop": true,
    "name": "Carry Heavy Object Walk",
    "pack": "walking",
@@ -653,6 +698,7 @@
   "cautious_crouch_walk_backward": {
    "action_id": 523,
    "category": "WalkAndRun",
+   "ground_m": 0.0187,
    "loop": true,
    "name": "Cautious Crouch Walk Backward",
    "pack": "crouchwalking",
@@ -666,6 +712,7 @@
   "cautious_crouch_walk_forward": {
    "action_id": 524,
    "category": "WalkAndRun",
+   "ground_m": 0.0155,
    "loop": true,
    "name": "Cautious Crouch Walk Forward",
    "pack": "crouchwalking",
@@ -679,6 +726,7 @@
   "cautious_crouch_walk_left": {
    "action_id": 525,
    "category": "WalkAndRun",
+   "ground_m": 0.0225,
    "loop": true,
    "name": "Cautious Crouch Walk Left",
    "pack": "crouchwalking",
@@ -692,6 +740,7 @@
   "cautious_crouch_walk_right": {
    "action_id": 526,
    "category": "WalkAndRun",
+   "ground_m": 0.0093,
    "loop": true,
    "name": "Cautious Crouch Walk Right",
    "pack": "crouchwalking",
@@ -705,6 +754,7 @@
   "chair_sit_idle_female": {
    "action_id": 32,
    "category": "DailyActions",
+   "ground_m": 0.0079,
    "loop": true,
    "name": "Chair Sit Idle Female",
    "pack": "idle",
@@ -718,6 +768,7 @@
   "chair_sit_idle_male": {
    "action_id": 33,
    "category": "DailyActions",
+   "ground_m": 0.0296,
    "loop": true,
    "name": "Chair Sit Idle Male",
    "pack": "idle",
@@ -744,6 +795,7 @@
   "charged_slash": {
    "action_id": 242,
    "category": "Fighting",
+   "ground_m": 0.0318,
    "loop": true,
    "name": "Charged Slash",
    "pack": "attackingwithweapon",
@@ -757,6 +809,7 @@
   "charged_upward_slash": {
    "action_id": 221,
    "category": "Fighting",
+   "ground_m": 0.0067,
    "loop": true,
    "name": "Charged Upward Slash",
    "pack": "punching",
@@ -770,6 +823,7 @@
   "cheer_with_both_hands": {
    "action_id": 303,
    "category": "DailyActions",
+   "ground_m": 0.0287,
    "loop": false,
    "name": "Cheer with Both Hands",
    "pack": "interacting",
@@ -783,6 +837,7 @@
   "cheer_with_both_hands_1": {
    "action_id": 301,
    "category": "DailyActions",
+   "ground_m": 0.0268,
    "loop": false,
    "name": "Cheer with Both Hands 1",
    "pack": "interacting",
@@ -796,6 +851,7 @@
   "cheer_with_both_hands_up": {
    "action_id": 298,
    "category": "DailyActions",
+   "ground_m": 0.0258,
    "loop": false,
    "name": "Cheer with Both Hands Up",
    "pack": "interacting",
@@ -809,6 +865,7 @@
   "cheer_with_one_hand_up": {
    "action_id": 306,
    "category": "DailyActions",
+   "ground_m": 0.0129,
    "loop": false,
    "name": "Cheer with One Hand Up",
    "pack": "interacting",
@@ -822,6 +879,7 @@
   "chest_pound_taunt": {
    "action_id": 88,
    "category": "Fighting",
+   "ground_m": 0.0227,
    "loop": false,
    "name": "Chest Pound Taunt",
    "pack": "transitioning",
@@ -835,6 +893,7 @@
   "circle_crunch": {
    "action_id": 322,
    "category": "DailyActions",
+   "ground_m": 0.0259,
    "loop": false,
    "name": "Circle Crunch",
    "pack": "workingout",
@@ -848,6 +907,7 @@
   "clapping_run": {
    "action_id": 35,
    "category": "BodyMovements",
+   "ground_m": 0.0157,
    "loop": true,
    "name": "Clapping Run",
    "pack": "acting",
@@ -1017,6 +1077,7 @@
   "collect_object": {
    "action_id": 284,
    "category": "DailyActions",
+   "ground_m": 0.0585,
    "loop": false,
    "name": "Collect Object",
    "pack": "pickingupitem",
@@ -1030,6 +1091,7 @@
   "combat_idel": {
    "action_id": 89,
    "category": "Fighting",
+   "ground_m": 0.0292,
    "loop": true,
    "name": "Combat Idel",
    "pack": "attackingwithweapon",
@@ -1043,6 +1105,7 @@
   "combat_idle_turn_left": {
    "action_id": 575,
    "category": "WalkAndRun",
+   "ground_m": 0.0201,
    "loop": false,
    "name": "Combat Idle Turn Left",
    "pack": "turningaround",
@@ -1056,6 +1119,7 @@
   "confident_strut": {
    "action_id": 107,
    "category": "WalkAndRun",
+   "ground_m": -0.0084,
    "loop": true,
    "name": "Confident Strut",
    "pack": "walking",
@@ -1069,6 +1133,7 @@
   "confused_scratch": {
    "action_id": 36,
    "category": "DailyActions",
+   "ground_m": 0.0247,
    "loop": false,
    "name": "Confused Scratch",
    "pack": "idle",
@@ -1082,6 +1147,7 @@
   "cough_while_sleeping": {
    "action_id": 264,
    "category": "DailyActions",
+   "ground_m": 0.0442,
    "loop": true,
    "name": "Cough While Sleeping",
    "pack": "sleeping",
@@ -1095,6 +1161,7 @@
   "counterstrike": {
    "action_id": 90,
    "category": "Fighting",
+   "ground_m": 0.0183,
    "loop": false,
    "name": "Counterstrike",
    "pack": "punching",
@@ -1108,6 +1175,7 @@
   "crawl_and_look_back": {
    "action_id": 340,
    "category": "DailyActions",
+   "ground_m": -0.0626,
    "loop": false,
    "name": "Crawl and Look Back",
    "pack": "lookingaround",
@@ -1121,6 +1189,7 @@
   "crawl_backward": {
    "action_id": 549,
    "category": "WalkAndRun",
+   "ground_m": -0.0664,
    "loop": true,
    "name": "Crawl Backward",
    "pack": "walking",
@@ -1134,6 +1203,7 @@
   "crouch_and_push_forward": {
    "action_id": 262,
    "category": "DailyActions",
+   "ground_m": 0.0272,
    "loop": false,
    "name": "Crouch and Push Forward",
    "pack": "pushing",
@@ -1147,6 +1217,7 @@
   "crouch_and_step_back": {
    "action_id": 404,
    "category": "BodyMovements",
+   "ground_m": 0.0197,
    "loop": false,
    "name": "Crouch and Step Back",
    "pack": "acting",
@@ -1160,6 +1231,7 @@
   "crouch_charge_and_throw": {
    "action_id": 398,
    "category": "BodyMovements",
+   "ground_m": 0.0309,
    "loop": true,
    "name": "Crouch Charge and Throw",
    "pack": "acting",
@@ -1173,6 +1245,7 @@
   "crouch_pull_and_throw": {
    "action_id": 239,
    "category": "Fighting",
+   "ground_m": 0.039,
    "loop": false,
    "name": "Crouch Pull and Throw",
    "pack": "attackingwithweapon",
@@ -1186,6 +1259,7 @@
   "crouch_walk_left_with_torch": {
    "action_id": 521,
    "category": "WalkAndRun",
+   "ground_m": 0.015,
    "loop": true,
    "name": "Crouch Walk Left with Torch",
    "pack": "crouchwalking",
@@ -1199,6 +1273,7 @@
   "crouch_walk_right_with_torch": {
    "action_id": 522,
    "category": "WalkAndRun",
+   "ground_m": -0.0043,
    "loop": true,
    "name": "Crouch Walk Right with Torch",
    "pack": "crouchwalking",
@@ -1212,6 +1287,7 @@
   "crouch_walk_with_torch": {
    "action_id": 520,
    "category": "WalkAndRun",
+   "ground_m": -0.0122,
    "loop": true,
    "name": "Crouch Walk with Torch",
    "pack": "crouchwalking",
@@ -1225,6 +1301,7 @@
   "crouchlookaroundbow": {
    "action_id": 258,
    "category": "DailyActions",
+   "ground_m": 0.0366,
    "loop": false,
    "name": "Crouchlookaroundbow",
    "pack": "idle",
@@ -1238,6 +1315,7 @@
   "dead": {
    "action_id": 8,
    "category": "Fighting",
+   "ground_m": -0.0167,
    "loop": false,
    "name": "Dead",
    "pack": "dying",
@@ -1251,6 +1329,7 @@
   "depressed_full_turn_left": {
    "action_id": 579,
    "category": "WalkAndRun",
+   "ground_m": 0.0146,
    "loop": false,
    "name": "Depressed Full Turn Left",
    "pack": "turningaround",
@@ -1277,6 +1356,7 @@
   "discuss_while_moving": {
    "action_id": 37,
    "category": "DailyActions",
+   "ground_m": -0.01,
    "loop": false,
    "name": "Discuss While Moving",
    "pack": "interacting",
@@ -1316,6 +1396,7 @@
   "dodge_and_counter": {
    "action_id": 93,
    "category": "Fighting",
+   "ground_m": 0.0273,
    "loop": false,
    "name": "Dodge and Counter",
    "pack": "punching",
@@ -1329,6 +1410,7 @@
   "double_blade_spin": {
    "action_id": 91,
    "category": "Fighting",
+   "ground_m": 0.006,
    "loop": false,
    "name": "Double Blade Spin",
    "pack": "attackingwithweapon",
@@ -1342,6 +1424,7 @@
   "double_combo_attack": {
    "action_id": 92,
    "category": "Fighting",
+   "ground_m": -0.0101,
    "loop": false,
    "name": "Double Combo Attack",
    "pack": "attackingwithweapon",
@@ -1355,6 +1438,7 @@
   "double_kick_forward": {
    "action_id": 414,
    "category": "BodyMovements",
+   "ground_m": -0.0259,
    "loop": false,
    "name": "Double Kick Forward.",
    "pack": "acting",
@@ -1368,6 +1452,7 @@
   "dozing_elderly": {
    "action_id": 38,
    "category": "DailyActions",
+   "ground_m": 0.0392,
    "loop": true,
    "name": "Dozing Elderly",
    "pack": "idle",
@@ -1381,6 +1466,7 @@
   "dying_backwards": {
    "action_id": 189,
    "category": "Fighting",
+   "ground_m": 0.0357,
    "loop": false,
    "name": "Dying Backwards",
    "pack": "dying",
@@ -1394,6 +1480,7 @@
   "elbow_strike": {
    "action_id": 212,
    "category": "Fighting",
+   "ground_m": -0.0256,
    "loop": false,
    "name": "Elbow Strike",
    "pack": "punching",
@@ -1407,6 +1494,7 @@
   "elderly_shaky_walk": {
    "action_id": 553,
    "category": "WalkAndRun",
+   "ground_m": 0.006,
    "loop": true,
    "name": "Elderly Shaky Walk",
    "pack": "walking",
@@ -1433,6 +1521,7 @@
   "excited_walk_male": {
    "action_id": 40,
    "category": "BodyMovements",
+   "ground_m": -0.0031,
    "loop": true,
    "name": "Excited Walk Male",
    "pack": "acting",
@@ -1446,6 +1535,7 @@
   "face_punch_reaction": {
    "action_id": 174,
    "category": "Fighting",
+   "ground_m": 0.0237,
    "loop": false,
    "name": "Face Punch Reaction",
    "pack": "gettinghit",
@@ -1459,6 +1549,7 @@
   "face_punch_reaction_1": {
    "action_id": 175,
    "category": "Fighting",
+   "ground_m": 0.0117,
    "loop": false,
    "name": "Face Punch Reaction 1",
    "pack": "gettinghit",
@@ -1472,6 +1563,7 @@
   "face_punch_reaction_2": {
    "action_id": 176,
    "category": "Fighting",
+   "ground_m": -0.0232,
    "loop": false,
    "name": "Face Punch Reaction 2",
    "pack": "gettinghit",
@@ -1537,6 +1629,7 @@
   "fall_dead_from_abdominal_injury": {
    "action_id": 188,
    "category": "Fighting",
+   "ground_m": -0.0304,
    "loop": false,
    "name": "Fall Dead from Abdominal Injury",
    "pack": "dying",
@@ -1576,6 +1669,7 @@
   "falling_down": {
    "action_id": 366,
    "category": "DailyActions",
+   "ground_m": 0.0143,
    "loop": false,
    "name": "Falling Down",
    "pack": "transitioning",
@@ -1615,6 +1709,7 @@
   "female_bend_over_pick_up_inspect": {
    "action_id": 281,
    "category": "DailyActions",
+   "ground_m": 0.0083,
    "loop": false,
    "name": "Female Bend Over Pick Up Inspect",
    "pack": "pickingupitem",
@@ -1628,6 +1723,7 @@
   "female_bow_charge_left_hand": {
    "action_id": 514,
    "category": "WalkAndRun",
+   "ground_m": 0.0083,
    "loop": true,
    "name": "Female Bow Charge Left Hand",
    "pack": "running",
@@ -1641,6 +1737,7 @@
   "female_crouch_pick_fruit_basket_stand": {
    "action_id": 277,
    "category": "DailyActions",
+   "ground_m": 0.0143,
    "loop": false,
    "name": "Female Crouch Pick Fruit Basket Stand",
    "pack": "pickingupitem",
@@ -1654,6 +1751,7 @@
   "female_crouch_pick_throw_forward": {
    "action_id": 280,
    "category": "DailyActions",
+   "ground_m": 0.037,
    "loop": false,
    "name": "Female Crouch Pick Throw Forward",
    "pack": "pickingupitem",
@@ -1667,6 +1765,7 @@
   "female_crouch_pick_up_place_side": {
    "action_id": 274,
    "category": "DailyActions",
+   "ground_m": 0.0345,
    "loop": false,
    "name": "Female Crouch Pick Up Place Side",
    "pack": "pickingupitem",
@@ -1680,6 +1779,7 @@
   "female_head_down_charge": {
    "action_id": 513,
    "category": "WalkAndRun",
+   "ground_m": -0.0112,
    "loop": true,
    "name": "Female Head-down Charge",
    "pack": "running",
@@ -1693,6 +1793,7 @@
   "female_run_forward_pick_up_right": {
    "action_id": 275,
    "category": "DailyActions",
+   "ground_m": -0.006,
    "loop": false,
    "name": "Female Run Forward Pick Up Right",
    "pack": "pickingupitem",
@@ -1706,6 +1807,7 @@
   "female_stand_pick_fruit_basket": {
    "action_id": 278,
    "category": "DailyActions",
+   "ground_m": 0.0286,
    "loop": false,
    "name": "Female Stand Pick Fruit Basket",
    "pack": "pickingupitem",
@@ -1719,6 +1821,7 @@
   "female_throwing_stance_charge": {
    "action_id": 515,
    "category": "WalkAndRun",
+   "ground_m": 0.0189,
    "loop": true,
    "name": "Female Throwing Stance Charge",
    "pack": "running",
@@ -1732,6 +1835,7 @@
   "female_walk_pick_put_in_pocket": {
    "action_id": 282,
    "category": "DailyActions",
+   "ground_m": 0.0203,
    "loop": false,
    "name": "Female Walk Pick Put in Pocket",
    "pack": "pickingupitem",
@@ -1745,6 +1849,7 @@
   "finger_wag_no": {
    "action_id": 409,
    "category": "BodyMovements",
+   "ground_m": 0.0288,
    "loop": false,
    "name": "Finger Wag No",
    "pack": "acting",
@@ -1758,6 +1863,7 @@
   "flying_fist_kick": {
    "action_id": 94,
    "category": "Fighting",
+   "ground_m": 0.0057,
    "loop": false,
    "name": "Flying Fist Kick",
    "pack": "punching",
@@ -1771,6 +1877,7 @@
   "formal_bow": {
    "action_id": 41,
    "category": "DailyActions",
+   "ground_m": 0.0293,
    "loop": false,
    "name": "Formal Bow",
    "pack": "interacting",
@@ -1784,6 +1891,7 @@
   "forwardleft_run_fight": {
    "action_id": 9,
    "category": "Fighting",
+   "ground_m": 0.0219,
    "loop": true,
    "name": "ForwardLeft Run Fight",
    "pack": "transitioning",
@@ -1797,6 +1905,7 @@
   "forwardright_run_fight": {
    "action_id": 10,
    "category": "Fighting",
+   "ground_m": 0.0204,
    "loop": true,
    "name": "ForwardRight Run Fight",
    "pack": "transitioning",
@@ -1810,6 +1919,7 @@
   "frustrated_turn_right": {
    "action_id": 588,
    "category": "WalkAndRun",
+   "ground_m": 0.0172,
    "loop": false,
    "name": "Frustrated Turn Right",
    "pack": "turningaround",
@@ -1823,6 +1933,7 @@
   "gentlemans_bow": {
    "action_id": 42,
    "category": "DailyActions",
+   "ground_m": 0.005,
    "loop": false,
    "name": "Gentlemans Bow",
    "pack": "interacting",
@@ -1862,6 +1973,7 @@
   "grip_and_throw_down": {
    "action_id": 389,
    "category": "BodyMovements",
+   "ground_m": 0.0345,
    "loop": false,
    "name": "Grip and Throw Down",
    "pack": "acting",
@@ -1875,6 +1987,7 @@
   "groan_holding_stomach_in_sleep": {
    "action_id": 265,
    "category": "DailyActions",
+   "ground_m": 0.046,
    "loop": true,
    "name": "Groan Holding Stomach in Sleep",
    "pack": "sleeping",
@@ -1901,6 +2014,7 @@
   "half_squat_with_thumb_up": {
    "action_id": 387,
    "category": "BodyMovements",
+   "ground_m": 0.0228,
    "loop": false,
    "name": "Half Squat with Thumb Up",
    "pack": "acting",
@@ -1914,6 +2028,7 @@
   "hand_on_hip_gesture": {
    "action_id": 315,
    "category": "DailyActions",
+   "ground_m": 0.0325,
    "loop": false,
    "name": "Hand on Hip Gesture",
    "pack": "interacting",
@@ -1927,6 +2042,7 @@
   "handstand_flip": {
    "action_id": 375,
    "category": "BodyMovements",
+   "ground_m": 0.0046,
    "loop": false,
    "name": "Handstand Flip",
    "pack": "acting",
@@ -1979,6 +2095,7 @@
   "happy_jump_female": {
    "action_id": 44,
    "category": "BodyMovements",
+   "ground_m": 0.0136,
    "loop": false,
    "name": "Happy Jump Female",
    "pack": "acting",
@@ -1992,6 +2109,7 @@
   "happy_jump_male": {
    "action_id": 61,
    "category": "BodyMovements",
+   "ground_m": 0.0125,
    "loop": false,
    "name": "Happy Jump Male",
    "pack": "acting",
@@ -2005,6 +2123,7 @@
   "happy_sway_standing": {
    "action_id": 415,
    "category": "BodyMovements",
+   "ground_m": 0.0276,
    "loop": false,
    "name": "Happy Sway Standing",
    "pack": "acting",
@@ -2018,6 +2137,7 @@
   "head_hold_in_pain": {
    "action_id": 391,
    "category": "BodyMovements",
+   "ground_m": 0.0271,
    "loop": false,
    "name": "Head Hold in Pain",
    "pack": "acting",
@@ -2031,6 +2151,7 @@
   "headache_relief": {
    "action_id": 316,
    "category": "DailyActions",
+   "ground_m": 0.0337,
    "loop": false,
    "name": "Headache Relief",
    "pack": "interacting",
@@ -2057,6 +2178,7 @@
   "hello_run": {
    "action_id": 110,
    "category": "WalkAndRun",
+   "ground_m": 0.0077,
    "loop": true,
    "name": "Hello Run",
    "pack": "running",
@@ -2070,6 +2192,7 @@
   "high_kick": {
    "action_id": 215,
    "category": "Fighting",
+   "ground_m": 0.0183,
    "loop": false,
    "name": "High Kick",
    "pack": "punching",
@@ -2083,6 +2206,7 @@
   "hit_in_back_while_running": {
    "action_id": 416,
    "category": "BodyMovements",
+   "ground_m": -0.0236,
    "loop": false,
    "name": "Hit in Back While Running",
    "pack": "acting",
@@ -2096,6 +2220,7 @@
   "hit_reaction": {
    "action_id": 178,
    "category": "Fighting",
+   "ground_m": 0.0296,
    "loop": false,
    "name": "Hit Reaction",
    "pack": "gettinghit",
@@ -2109,6 +2234,7 @@
   "hit_reaction_1": {
    "action_id": 179,
    "category": "Fighting",
+   "ground_m": 0.0327,
    "loop": false,
    "name": "Hit Reaction 1",
    "pack": "gettinghit",
@@ -2122,6 +2248,7 @@
   "hit_reaction_to_waist": {
    "action_id": 171,
    "category": "Fighting",
+   "ground_m": 0.0294,
    "loop": false,
    "name": "Hit Reaction to Waist",
    "pack": "transitioning",
@@ -2135,6 +2262,7 @@
   "hit_reaction_with_bow": {
    "action_id": 150,
    "category": "Fighting",
+   "ground_m": 0.0267,
    "loop": false,
    "name": "Hit Reaction with Bow",
    "pack": "blocking",
@@ -2148,6 +2276,7 @@
   "hop_with_arms_raised": {
    "action_id": 417,
    "category": "BodyMovements",
+   "ground_m": 0.0164,
    "loop": false,
    "name": "Hop with Arms Raised",
    "pack": "acting",
@@ -2161,6 +2290,7 @@
   "idle": {
    "action_id": 0,
    "category": "DailyActions",
+   "ground_m": 0.0032,
    "loop": true,
    "name": "Idle",
    "pack": "idle",
@@ -2187,6 +2317,7 @@
   "idle_10": {
    "action_id": 250,
    "category": "DailyActions",
+   "ground_m": 0.0308,
    "loop": true,
    "name": "Idle 10",
    "pack": "idle",
@@ -2200,6 +2331,7 @@
   "idle_11": {
    "action_id": 251,
    "category": "DailyActions",
+   "ground_m": 0.0278,
    "loop": true,
    "name": "Idle 11",
    "pack": "idle",
@@ -2213,6 +2345,7 @@
   "idle_12": {
    "action_id": 252,
    "category": "DailyActions",
+   "ground_m": 0.0356,
    "loop": true,
    "name": "Idle 12",
    "pack": "idle",
@@ -2226,6 +2359,7 @@
   "idle_13": {
    "action_id": 253,
    "category": "DailyActions",
+   "ground_m": 0.0238,
    "loop": true,
    "name": "Idle 13",
    "pack": "idle",
@@ -2239,6 +2373,7 @@
   "idle_14": {
    "action_id": 254,
    "category": "DailyActions",
+   "ground_m": 0.0215,
    "loop": true,
    "name": "Idle 14",
    "pack": "idle",
@@ -2252,6 +2387,7 @@
   "idle_15": {
    "action_id": 599,
    "category": "DailyActions",
+   "ground_m": 0.0271,
    "loop": true,
    "name": "Idle 15",
    "pack": "idle",
@@ -2265,6 +2401,7 @@
   "idle_2": {
    "action_id": 12,
    "category": "DailyActions",
+   "ground_m": 0.0086,
    "loop": true,
    "name": "Idle 2",
    "pack": "idle",
@@ -2278,6 +2415,7 @@
   "idle_3": {
    "action_id": 243,
    "category": "DailyActions",
+   "ground_m": 0.0274,
    "loop": true,
    "name": "Idle 3",
    "pack": "idle",
@@ -2291,6 +2429,7 @@
   "idle_4": {
    "action_id": 244,
    "category": "DailyActions",
+   "ground_m": 0.0312,
    "loop": true,
    "name": "Idle 4",
    "pack": "idle",
@@ -2304,6 +2443,7 @@
   "idle_5": {
    "action_id": 245,
    "category": "DailyActions",
+   "ground_m": 0.0332,
    "loop": true,
    "name": "Idle 5",
    "pack": "idle",
@@ -2317,6 +2457,7 @@
   "idle_6": {
    "action_id": 246,
    "category": "DailyActions",
+   "ground_m": 0.029,
    "loop": true,
    "name": "Idle 6",
    "pack": "idle",
@@ -2330,6 +2471,7 @@
   "idle_7": {
    "action_id": 247,
    "category": "DailyActions",
+   "ground_m": 0.027,
    "loop": true,
    "name": "Idle 7",
    "pack": "idle",
@@ -2343,6 +2485,7 @@
   "idle_8": {
    "action_id": 248,
    "category": "DailyActions",
+   "ground_m": 0.0271,
    "loop": true,
    "name": "Idle 8",
    "pack": "idle",
@@ -2356,6 +2499,7 @@
   "idle_9": {
    "action_id": 249,
    "category": "DailyActions",
+   "ground_m": 0.0316,
    "loop": true,
    "name": "Idle 9",
    "pack": "idle",
@@ -2369,6 +2513,7 @@
   "idle_step_turn_left": {
    "action_id": 577,
    "category": "WalkAndRun",
+   "ground_m": 0.0091,
    "loop": false,
    "name": "Idle Step Turn Left",
    "pack": "turningaround",
@@ -2395,6 +2540,7 @@
   "idle_torch_turn_left": {
    "action_id": 578,
    "category": "WalkAndRun",
+   "ground_m": 0.0096,
    "loop": false,
    "name": "Idle Torch Turn Left",
    "pack": "turningaround",
@@ -2408,6 +2554,7 @@
   "idle_turn_left": {
    "action_id": 576,
    "category": "WalkAndRun",
+   "ground_m": 0.0096,
    "loop": false,
    "name": "Idle Turn Left",
    "pack": "turningaround",
@@ -2421,6 +2568,7 @@
   "idle_turn_right": {
    "action_id": 586,
    "category": "WalkAndRun",
+   "ground_m": 0.0224,
    "loop": false,
    "name": "Idle Turn Right",
    "pack": "turningaround",
@@ -2434,6 +2582,7 @@
   "indoor_play": {
    "action_id": 45,
    "category": "BodyMovements",
+   "ground_m": 0.0095,
    "loop": false,
    "name": "Indoor Play",
    "pack": "acting",
@@ -2447,6 +2596,7 @@
   "injured_walk": {
    "action_id": 111,
    "category": "WalkAndRun",
+   "ground_m": 0.0108,
    "loop": true,
    "name": "Injured Walk",
    "pack": "walking",
@@ -2460,6 +2610,7 @@
   "injured_walk_backward": {
    "action_id": 540,
    "category": "WalkAndRun",
+   "ground_m": 0.0238,
    "loop": true,
    "name": "Injured Walk Backward",
    "pack": "walking",
@@ -2486,6 +2637,7 @@
   "joyful_dance_with_hand_sway": {
    "action_id": 405,
    "category": "BodyMovements",
+   "ground_m": 0.0254,
    "loop": false,
    "name": "Joyful Dance with Hand Sway",
    "pack": "acting",
@@ -2525,6 +2677,7 @@
   "jump_and_slam_back_down": {
    "action_id": 382,
    "category": "BodyMovements",
+   "ground_m": -0.0055,
    "loop": false,
    "name": "Jump and Slam Back Down",
    "pack": "acting",
@@ -2538,6 +2691,7 @@
   "jump_attack": {
    "action_id": 86,
    "category": "Fighting",
+   "ground_m": 0.0234,
    "loop": false,
    "name": "Jump Attack",
    "pack": "attackingwithweapon",
@@ -2564,6 +2718,7 @@
   "jump_over_obstacle": {
    "action_id": 471,
    "category": "BodyMovements",
+   "ground_m": -0.0091,
    "loop": false,
    "name": "Jump Over Obstacle",
    "pack": "jumping",
@@ -2577,6 +2732,7 @@
   "jump_over_obstacle_1": {
    "action_id": 472,
    "category": "BodyMovements",
+   "ground_m": 0.0126,
    "loop": false,
    "name": "Jump Over Obstacle 1",
    "pack": "jumping",
@@ -2590,6 +2746,7 @@
   "jump_over_obstacle_2": {
    "action_id": 467,
    "category": "BodyMovements",
+   "ground_m": 0.0234,
    "loop": false,
    "name": "Jump Over Obstacle 2",
    "pack": "jumping",
@@ -2603,6 +2760,7 @@
   "jump_push_up": {
    "action_id": 325,
    "category": "DailyActions",
+   "ground_m": -0.0053,
    "loop": false,
    "name": "Jump Push Up",
    "pack": "workingout",
@@ -2616,6 +2774,7 @@
   "jump_run": {
    "action_id": 13,
    "category": "WalkAndRun",
+   "ground_m": -0.0075,
    "loop": false,
    "name": "Jump Run",
    "pack": "running",
@@ -2629,6 +2788,7 @@
   "jump_to_catch_and_fall": {
    "action_id": 419,
    "category": "BodyMovements",
+   "ground_m": 0.0228,
    "loop": false,
    "name": "Jump to Catch and Fall",
    "pack": "acting",
@@ -2642,6 +2802,7 @@
   "jump_with_arms_and_legs_open": {
    "action_id": 461,
    "category": "BodyMovements",
+   "ground_m": 0.0266,
    "loop": false,
    "name": "Jump with Arms and Legs Open",
    "pack": "jumping",
@@ -2655,6 +2816,7 @@
   "jump_with_arms_open": {
    "action_id": 460,
    "category": "BodyMovements",
+   "ground_m": 0.0195,
    "loop": false,
    "name": "Jump with Arms Open",
    "pack": "jumping",
@@ -2668,6 +2830,7 @@
   "jumping_down": {
    "action_id": 470,
    "category": "BodyMovements",
+   "ground_m": 0.0292,
    "loop": false,
    "name": "Jumping Down",
    "pack": "jumping",
@@ -2694,6 +2857,7 @@
   "jumping_jacks": {
    "action_id": 326,
    "category": "DailyActions",
+   "ground_m": 0.0223,
    "loop": false,
    "name": "Jumping Jacks",
    "pack": "workingout",
@@ -2707,6 +2871,7 @@
   "jumping_punch": {
    "action_id": 457,
    "category": "BodyMovements",
+   "ground_m": -0.0197,
    "loop": false,
    "name": "Jumping Punch",
    "pack": "performingstunt",
@@ -2720,6 +2885,7 @@
   "kick_a_soccer_ball": {
    "action_id": 410,
    "category": "BodyMovements",
+   "ground_m": 0.0222,
    "loop": false,
    "name": "Kick a Soccer Ball",
    "pack": "acting",
@@ -2733,6 +2899,7 @@
   "kneel_on_one_knee_and_stand": {
    "action_id": 365,
    "category": "DailyActions",
+   "ground_m": -0.0117,
    "loop": false,
    "name": "Kneel on One Knee and Stand",
    "pack": "transitioning",
@@ -2746,6 +2913,7 @@
   "knock_down": {
    "action_id": 187,
    "category": "Fighting",
+   "ground_m": 0.0064,
    "loop": false,
    "name": "Knock Down",
    "pack": "dying",
@@ -2759,6 +2927,7 @@
   "knock_down_1": {
    "action_id": 190,
    "category": "Fighting",
+   "ground_m": 0.0127,
    "loop": false,
    "name": "Knock Down 1",
    "pack": "dying",
@@ -2772,6 +2941,7 @@
   "kung_fu_punch": {
    "action_id": 96,
    "category": "Fighting",
+   "ground_m": -0.0035,
    "loop": false,
    "name": "Kung Fu Punch",
    "pack": "punching",
@@ -2824,6 +2994,7 @@
   "large_step_then_high_kick": {
    "action_id": 378,
    "category": "BodyMovements",
+   "ground_m": -0.0208,
    "loop": false,
    "name": "Large Step, Then High Kick",
    "pack": "acting",
@@ -2863,6 +3034,7 @@
   "leap_right_and_catch": {
    "action_id": 465,
    "category": "BodyMovements",
+   "ground_m": 0.0038,
    "loop": false,
    "name": "Leap Right and Catch",
    "pack": "jumping",
@@ -2876,6 +3048,7 @@
   "left_hand_bitten_step_back": {
    "action_id": 420,
    "category": "BodyMovements",
+   "ground_m": 0.0295,
    "loop": false,
    "name": "Left Hand Bitten, Step Back",
    "pack": "acting",
@@ -2889,6 +3062,7 @@
   "left_hook_from_guard": {
    "action_id": 193,
    "category": "Fighting",
+   "ground_m": 0.0337,
    "loop": false,
    "name": "Left Hook from Guard",
    "pack": "punching",
@@ -2902,6 +3076,7 @@
   "left_jab_from_guard": {
    "action_id": 191,
    "category": "Fighting",
+   "ground_m": 0.0197,
    "loop": false,
    "name": "Left Jab from Guard",
    "pack": "punching",
@@ -2915,6 +3090,7 @@
   "left_short_hook_from_guard": {
    "action_id": 197,
    "category": "Fighting",
+   "ground_m": 0.0202,
    "loop": false,
    "name": "Left Short Hook from Guard",
    "pack": "punching",
@@ -2928,6 +3104,7 @@
   "left_slash": {
    "action_id": 97,
    "category": "Fighting",
+   "ground_m": 0.026,
    "loop": false,
    "name": "Left Slash",
    "pack": "attackingwithweapon",
@@ -2941,6 +3118,7 @@
   "left_uppercut_from_guard": {
    "action_id": 196,
    "category": "Fighting",
+   "ground_m": 0.0167,
    "loop": false,
    "name": "Left Uppercut from Guard",
    "pack": "punching",
@@ -2954,6 +3132,7 @@
   "leg_sweep": {
    "action_id": 213,
    "category": "Fighting",
+   "ground_m": -0.006,
    "loop": false,
    "name": "Leg Sweep",
    "pack": "punching",
@@ -2967,6 +3146,7 @@
   "lie_back_leg_swing": {
    "action_id": 369,
    "category": "DailyActions",
+   "ground_m": -0.0814,
    "loop": false,
    "name": "Lie Back Leg Swing",
    "pack": "transitioning",
@@ -2980,6 +3160,7 @@
   "lie_down_hands_spread": {
    "action_id": 266,
    "category": "DailyActions",
+   "ground_m": 0.0468,
    "loop": false,
    "name": "Lie Down, Hands Spread",
    "pack": "sleeping",
@@ -2993,6 +3174,7 @@
   "limping_walk": {
    "action_id": 558,
    "category": "WalkAndRun",
+   "ground_m": -0.0075,
    "loop": true,
    "name": "Limping Walk",
    "pack": "walking",
@@ -3019,6 +3201,7 @@
   "limping_walk_2": {
    "action_id": 556,
    "category": "WalkAndRun",
+   "ground_m": -0.0071,
    "loop": true,
    "name": "Limping Walk 2",
    "pack": "walking",
@@ -3032,6 +3215,7 @@
   "limping_walk_3": {
    "action_id": 557,
    "category": "WalkAndRun",
+   "ground_m": -0.016,
    "loop": true,
    "name": "Limping Walk 3",
    "pack": "walking",
@@ -3045,6 +3229,7 @@
   "listening_gesture": {
    "action_id": 47,
    "category": "DailyActions",
+   "ground_m": 0.0216,
    "loop": false,
    "name": "Listening Gesture",
    "pack": "interacting",
@@ -3058,6 +3243,7 @@
   "long_breathe_and_look_around": {
    "action_id": 336,
    "category": "DailyActions",
+   "ground_m": 0.0292,
    "loop": false,
    "name": "Long Breathe and Look Around",
    "pack": "lookingaround",
@@ -3071,6 +3257,7 @@
   "look_around_dumbfounded": {
    "action_id": 333,
    "category": "DailyActions",
+   "ground_m": 0.0317,
    "loop": false,
    "name": "Look Around Dumbfounded",
    "pack": "lookingaround",
@@ -3084,6 +3271,7 @@
   "look_back_and_sit": {
    "action_id": 359,
    "category": "DailyActions",
+   "ground_m": 0.024,
    "loop": false,
    "name": "Look Back and Sit",
    "pack": "transitioning",
@@ -3097,6 +3285,7 @@
   "lower_weapon_look_raise": {
    "action_id": 334,
    "category": "DailyActions",
+   "ground_m": 0.0333,
    "loop": false,
    "name": "Lower Weapon, Look, Raise",
    "pack": "lookingaround",
@@ -3110,6 +3299,7 @@
   "lunge_roundhouse_kick": {
    "action_id": 208,
    "category": "Fighting",
+   "ground_m": -0.0182,
    "loop": false,
    "name": "Lunge Roundhouse Kick",
    "pack": "punching",
@@ -3123,6 +3313,7 @@
   "lunge_spin_kick": {
    "action_id": 216,
    "category": "Fighting",
+   "ground_m": -0.003,
    "loop": false,
    "name": "Lunge Spin Kick",
    "pack": "punching",
@@ -3136,6 +3327,7 @@
   "male_bend_over_pick_up": {
    "action_id": 276,
    "category": "DailyActions",
+   "ground_m": 0.0328,
    "loop": false,
    "name": "Male Bend Over Pick Up",
    "pack": "pickingupitem",
@@ -3149,6 +3341,7 @@
   "male_head_down_charge": {
    "action_id": 512,
    "category": "WalkAndRun",
+   "ground_m": -0.0041,
    "loop": true,
    "name": "Male Head-down Charge",
    "pack": "running",
@@ -3162,6 +3355,7 @@
   "male_run_forward_pick_up_left": {
    "action_id": 273,
    "category": "DailyActions",
+   "ground_m": -0.0049,
    "loop": false,
    "name": "Male Run Forward Pick Up Left",
    "pack": "pickingupitem",
@@ -3175,6 +3369,7 @@
   "motivational_cheer": {
    "action_id": 49,
    "category": "DailyActions",
+   "ground_m": 0.0188,
    "loop": false,
    "name": "Motivational Cheer",
    "pack": "interacting",
@@ -3188,6 +3383,7 @@
   "neck_slashing_gesture": {
    "action_id": 411,
    "category": "BodyMovements",
+   "ground_m": 0.0318,
    "loop": false,
    "name": "Neck Slashing Gesture",
    "pack": "acting",
@@ -3201,6 +3397,7 @@
   "one_arm_handstand": {
    "action_id": 451,
    "category": "BodyMovements",
+   "ground_m": -0.0122,
    "loop": false,
    "name": "One-arm Handstand",
    "pack": "performingstunt",
@@ -3214,6 +3411,7 @@
   "open_door": {
    "action_id": 285,
    "category": "DailyActions",
+   "ground_m": 0.0319,
    "loop": false,
    "name": "Open Door",
    "pack": "interacting",
@@ -3227,6 +3425,7 @@
   "open_door_1": {
    "action_id": 286,
    "category": "DailyActions",
+   "ground_m": 0.0319,
    "loop": false,
    "name": "Open Door 1",
    "pack": "interacting",
@@ -3240,6 +3439,7 @@
   "open_door_2": {
    "action_id": 287,
    "category": "DailyActions",
+   "ground_m": 0.004,
    "loop": false,
    "name": "Open Door 2",
    "pack": "interacting",
@@ -3266,6 +3466,7 @@
   "open_door_4": {
    "action_id": 289,
    "category": "DailyActions",
+   "ground_m": -0.0061,
    "loop": false,
    "name": "Open Door 4",
    "pack": "interacting",
@@ -3279,6 +3480,7 @@
   "over_shoulder_throw": {
    "action_id": 421,
    "category": "BodyMovements",
+   "ground_m": 0.0472,
    "loop": false,
    "name": "Over Shoulder Throw",
    "pack": "acting",
@@ -3292,6 +3494,7 @@
   "parkour_vault": {
    "action_id": 429,
    "category": "BodyMovements",
+   "ground_m": 0.0292,
    "loop": false,
    "name": "Parkour Vault",
    "pack": "vaultingoverobstacle",
@@ -3305,6 +3508,7 @@
   "parkour_vault_1": {
    "action_id": 431,
    "category": "BodyMovements",
+   "ground_m": -0.0139,
    "loop": false,
    "name": "Parkour Vault 1",
    "pack": "vaultingoverobstacle",
@@ -3318,6 +3522,7 @@
   "parkour_vault_2": {
    "action_id": 432,
    "category": "BodyMovements",
+   "ground_m": 0.0126,
    "loop": false,
    "name": "Parkour Vault 2",
    "pack": "vaultingoverobstacle",
@@ -3331,6 +3536,7 @@
   "parkour_vault_3": {
    "action_id": 433,
    "category": "BodyMovements",
+   "ground_m": 0.0104,
    "loop": false,
    "name": "Parkour Vault 3",
    "pack": "vaultingoverobstacle",
@@ -3357,6 +3563,7 @@
   "personalized_gesture": {
    "action_id": 297,
    "category": "DailyActions",
+   "ground_m": 0.0227,
    "loop": false,
    "name": "Personalized Gesture",
    "pack": "interacting",
@@ -3370,6 +3577,7 @@
   "prone_reach_help": {
    "action_id": 372,
    "category": "DailyActions",
+   "ground_m": -0.0099,
    "loop": false,
    "name": "Prone Reach Help",
    "pack": "transitioning",
@@ -3396,6 +3604,7 @@
   "pull_radish": {
    "action_id": 283,
    "category": "DailyActions",
+   "ground_m": -0.0799,
    "loop": false,
    "name": "Pull Radish",
    "pack": "pickingupitem",
@@ -3409,6 +3618,7 @@
   "punch_combo": {
    "action_id": 198,
    "category": "Fighting",
+   "ground_m": 0.026,
    "loop": false,
    "name": "Punch Combo",
    "pack": "punching",
@@ -3422,6 +3632,7 @@
   "punch_combo_1": {
    "action_id": 200,
    "category": "Fighting",
+   "ground_m": 0.0306,
    "loop": false,
    "name": "Punch Combo 1",
    "pack": "punching",
@@ -3435,6 +3646,7 @@
   "punch_combo_2": {
    "action_id": 201,
    "category": "Fighting",
+   "ground_m": 0.0038,
    "loop": false,
    "name": "Punch Combo 2",
    "pack": "punching",
@@ -3448,6 +3660,7 @@
   "punch_combo_3": {
    "action_id": 203,
    "category": "Fighting",
+   "ground_m": 0.0182,
    "loop": false,
    "name": "Punch Combo 3",
    "pack": "punching",
@@ -3474,6 +3687,7 @@
   "punch_combo_5": {
    "action_id": 205,
    "category": "Fighting",
+   "ground_m": 0.0161,
    "loop": false,
    "name": "Punch Combo 5",
    "pack": "punching",
@@ -3487,6 +3701,7 @@
   "punch_forward_with_both_fists": {
    "action_id": 214,
    "category": "Fighting",
+   "ground_m": 0.0128,
    "loop": false,
    "name": "Punch Forward with Both Fists",
    "pack": "punching",
@@ -3500,6 +3715,7 @@
   "punch_pose": {
    "action_id": 376,
    "category": "BodyMovements",
+   "ground_m": 0.0186,
    "loop": false,
    "name": "Punch Pose",
    "pack": "acting",
@@ -3539,6 +3755,7 @@
   "push_up": {
    "action_id": 329,
    "category": "DailyActions",
+   "ground_m": -0.005,
    "loop": false,
    "name": "Push Up",
    "pack": "workingout",
@@ -3604,6 +3821,7 @@
   "quick_step_and_spin_dodge": {
    "action_id": 384,
    "category": "BodyMovements",
+   "ground_m": -0.0104,
    "loop": false,
    "name": "Quick Step and Spin Dodge",
    "pack": "acting",
@@ -3617,6 +3835,7 @@
   "quick_walk": {
    "action_id": 115,
    "category": "WalkAndRun",
+   "ground_m": -0.028,
    "loop": true,
    "name": "Quick Walk",
    "pack": "walking",
@@ -3630,6 +3849,7 @@
   "reaping_swing": {
    "action_id": 99,
    "category": "Fighting",
+   "ground_m": -0.0223,
    "loop": false,
    "name": "Reaping Swing",
    "pack": "transitioning",
@@ -3643,6 +3863,7 @@
   "regular_jump": {
    "action_id": 466,
    "category": "BodyMovements",
+   "ground_m": 0.0325,
    "loop": false,
    "name": "Regular Jump",
    "pack": "jumping",
@@ -3656,6 +3877,7 @@
   "relax_arms_then_strike_battle_pose": {
    "action_id": 377,
    "category": "BodyMovements",
+   "ground_m": 0.0176,
    "loop": false,
    "name": "Relax Arms, Then Strike Battle Pose",
    "pack": "acting",
@@ -3669,6 +3891,7 @@
   "right_hand_sword_slash": {
    "action_id": 219,
    "category": "Fighting",
+   "ground_m": 0.0126,
    "loop": false,
    "name": "Right-hand Sword Slash",
    "pack": "punching",
@@ -3682,6 +3905,7 @@
   "right_jab_from_guard": {
    "action_id": 192,
    "category": "Fighting",
+   "ground_m": 0.0371,
    "loop": false,
    "name": "Right Jab from Guard",
    "pack": "punching",
@@ -3708,6 +3932,7 @@
   "right_uppercut_from_guard": {
    "action_id": 194,
    "category": "Fighting",
+   "ground_m": 0.0274,
    "loop": false,
    "name": "Right Uppercut from Guard",
    "pack": "punching",
@@ -3721,6 +3946,7 @@
   "rising_flying_kick": {
    "action_id": 422,
    "category": "BodyMovements",
+   "ground_m": 0.0555,
    "loop": false,
    "name": "Rising Flying Kick",
    "pack": "acting",
@@ -3734,6 +3960,7 @@
   "roll_behind_cover": {
    "action_id": 426,
    "category": "BodyMovements",
+   "ground_m": 0.02,
    "loop": false,
    "name": "Roll Behind Cover",
    "pack": "vaultingoverobstacle",
@@ -3747,6 +3974,7 @@
   "roll_dodge": {
    "action_id": 158,
    "category": "Fighting",
+   "ground_m": 0.025,
    "loop": false,
    "name": "Roll Dodge",
    "pack": "transitioning",
@@ -3760,6 +3988,7 @@
   "roll_dodge_1": {
    "action_id": 159,
    "category": "Fighting",
+   "ground_m": -0.0081,
    "loop": false,
    "name": "Roll Dodge 1",
    "pack": "transitioning",
@@ -3773,6 +4002,7 @@
   "roll_dodge_2": {
    "action_id": 160,
    "category": "Fighting",
+   "ground_m": 0.0203,
    "loop": false,
    "name": "Roll Dodge 2",
    "pack": "transitioning",
@@ -3799,6 +4029,7 @@
   "roll_dodge_4": {
    "action_id": 163,
    "category": "Fighting",
+   "ground_m": 0.0056,
    "loop": false,
    "name": "Roll Dodge 4",
    "pack": "transitioning",
@@ -3838,6 +4069,7 @@
   "roundhouse_kick": {
    "action_id": 207,
    "category": "Fighting",
+   "ground_m": 0.0127,
    "loop": false,
    "name": "Roundhouse Kick",
    "pack": "punching",
@@ -3851,6 +4083,7 @@
   "run_2": {
    "action_id": 14,
    "category": "WalkAndRun",
+   "ground_m": -0.0094,
    "loop": true,
    "name": "Run 2",
    "pack": "running",
@@ -3864,6 +4097,7 @@
   "run_3": {
    "action_id": 15,
    "category": "WalkAndRun",
+   "ground_m": 0.0098,
    "loop": true,
    "name": "Run 3",
    "pack": "running",
@@ -3877,6 +4111,7 @@
   "run_and_jump": {
    "action_id": 463,
    "category": "BodyMovements",
+   "ground_m": 0.0172,
    "loop": false,
    "name": "Run and Jump",
    "pack": "jumping",
@@ -3890,6 +4125,7 @@
   "run_and_leap": {
    "action_id": 402,
    "category": "BodyMovements",
+   "ground_m": -0.0089,
    "loop": true,
    "name": "Run and Leap",
    "pack": "acting",
@@ -3903,6 +4139,7 @@
   "run_fast": {
    "action_id": 16,
    "category": "WalkAndRun",
+   "ground_m": -0.0236,
    "loop": true,
    "name": "Run Fast",
    "pack": "running",
@@ -3916,6 +4153,7 @@
   "run_fast_10": {
    "action_id": 538,
    "category": "WalkAndRun",
+   "ground_m": 0.0131,
    "loop": true,
    "name": "Run Fast 10",
    "pack": "running",
@@ -3929,6 +4167,7 @@
   "run_fast_2": {
    "action_id": 539,
    "category": "WalkAndRun",
+   "ground_m": 0.0102,
    "loop": true,
    "name": "Run Fast 2",
    "pack": "running",
@@ -3942,6 +4181,7 @@
   "run_fast_3": {
    "action_id": 530,
    "category": "WalkAndRun",
+   "ground_m": 0.0047,
    "loop": true,
    "name": "Run Fast 3",
    "pack": "running",
@@ -3955,6 +4195,7 @@
   "run_fast_4": {
    "action_id": 532,
    "category": "WalkAndRun",
+   "ground_m": 0.0209,
    "loop": true,
    "name": "Run Fast 4",
    "pack": "running",
@@ -3981,6 +4222,7 @@
   "run_fast_6": {
    "action_id": 534,
    "category": "WalkAndRun",
+   "ground_m": 0.0059,
    "loop": true,
    "name": "Run Fast 6",
    "pack": "running",
@@ -3994,6 +4236,7 @@
   "run_fast_7": {
    "action_id": 535,
    "category": "WalkAndRun",
+   "ground_m": 0.0214,
    "loop": true,
    "name": "Run Fast 7",
    "pack": "running",
@@ -4007,6 +4250,7 @@
   "run_fast_8": {
    "action_id": 536,
    "category": "WalkAndRun",
+   "ground_m": 0.0134,
    "loop": true,
    "name": "Run Fast 8",
    "pack": "running",
@@ -4020,6 +4264,7 @@
   "run_fast_9": {
    "action_id": 537,
    "category": "WalkAndRun",
+   "ground_m": -0.0046,
    "loop": true,
    "name": "Run Fast 9",
    "pack": "running",
@@ -4033,6 +4278,7 @@
   "run_jump_and_roll": {
    "action_id": 459,
    "category": "BodyMovements",
+   "ground_m": 0.0151,
    "loop": false,
    "name": "Run, Jump, and Roll",
    "pack": "performingstunt",
@@ -4046,6 +4292,7 @@
   "run_sharp_turn_right": {
    "action_id": 581,
    "category": "WalkAndRun",
+   "ground_m": 0.0062,
    "loop": false,
    "name": "Run Sharp Turn Right",
    "pack": "turningaround",
@@ -4059,6 +4306,7 @@
   "run_to_walk_transition": {
    "action_id": 116,
    "category": "WalkAndRun",
+   "ground_m": -0.0103,
    "loop": false,
    "name": "Run to Walk Transition",
    "pack": "walking",
@@ -4085,6 +4333,7 @@
   "run_turn_right": {
    "action_id": 582,
    "category": "WalkAndRun",
+   "ground_m": 0.0062,
    "loop": false,
    "name": "Run Turn Right",
    "pack": "turningaround",
@@ -4098,6 +4347,7 @@
   "scheming_hand_rub": {
    "action_id": 318,
    "category": "DailyActions",
+   "ground_m": 0.0262,
    "loop": false,
    "name": "Scheming Hand Rub",
    "pack": "interacting",
@@ -4111,6 +4361,7 @@
   "seated_fist_pump": {
    "action_id": 304,
    "category": "DailyActions",
+   "ground_m": 0.028,
    "loop": false,
    "name": "Seated Fist Pump",
    "pack": "interacting",
@@ -4124,6 +4375,7 @@
   "shield_push_left": {
    "action_id": 220,
    "category": "Fighting",
+   "ground_m": 0.0066,
    "loop": false,
    "name": "Shield Push Left",
    "pack": "punching",
@@ -4137,6 +4389,7 @@
   "short_breathe_and_look_around": {
    "action_id": 338,
    "category": "DailyActions",
+   "ground_m": 0.0295,
    "loop": false,
    "name": "Short Breathe and Look Around",
    "pack": "lookingaround",
@@ -4150,6 +4403,7 @@
   "shouting_angrily": {
    "action_id": 51,
    "category": "BodyMovements",
+   "ground_m": 0.0282,
    "loop": false,
    "name": "Shouting Angrily",
    "pack": "acting",
@@ -4163,6 +4417,7 @@
   "show_both_arm_muscles": {
    "action_id": 388,
    "category": "BodyMovements",
+   "ground_m": 0.0259,
    "loop": false,
    "name": "Show Both Arm Muscles",
    "pack": "acting",
@@ -4176,6 +4431,7 @@
   "shrug": {
    "action_id": 317,
    "category": "DailyActions",
+   "ground_m": 0.0289,
    "loop": false,
    "name": "Shrug",
    "pack": "interacting",
@@ -4189,6 +4445,7 @@
   "side_jumps_in_horse_stance": {
    "action_id": 379,
    "category": "BodyMovements",
+   "ground_m": 0.0247,
    "loop": true,
    "name": "Side Jumps in Horse Stance.",
    "pack": "acting",
@@ -4202,6 +4459,7 @@
   "sidelying_reach_help": {
    "action_id": 367,
    "category": "DailyActions",
+   "ground_m": 0.0103,
    "loop": true,
    "name": "Sidelying Reach Help",
    "pack": "transitioning",
@@ -4215,6 +4473,7 @@
   "simple_kick": {
    "action_id": 103,
    "category": "Fighting",
+   "ground_m": 0.0155,
    "loop": false,
    "name": "Simple Kick",
    "pack": "attackingwithweapon",
@@ -4228,6 +4487,7 @@
   "sit_and_doze_off": {
    "action_id": 268,
    "category": "DailyActions",
+   "ground_m": 0.0342,
    "loop": true,
    "name": "Sit and Doze Off",
    "pack": "sleeping",
@@ -4241,6 +4501,7 @@
   "sit_and_drink": {
    "action_id": 343,
    "category": "DailyActions",
+   "ground_m": 0.0385,
    "loop": false,
    "name": "Sit and Drink",
    "pack": "drinking",
@@ -4254,6 +4515,7 @@
   "sit_cheer_with_left_hand": {
    "action_id": 300,
    "category": "DailyActions",
+   "ground_m": 0.031,
    "loop": false,
    "name": "Sit Cheer with Left Hand",
    "pack": "interacting",
@@ -4267,6 +4529,7 @@
   "sit_cross_legged": {
    "action_id": 362,
    "category": "DailyActions",
+   "ground_m": 0.0439,
    "loop": false,
    "name": "Sit Cross-legged",
    "pack": "transitioning",
@@ -4280,6 +4543,7 @@
   "sit_cross_legged_on_floor": {
    "action_id": 363,
    "category": "DailyActions",
+   "ground_m": 0.0389,
    "loop": false,
    "name": "Sit Cross-legged on Floor",
    "pack": "transitioning",
@@ -4293,6 +4557,7 @@
   "sit_dodge": {
    "action_id": 361,
    "category": "DailyActions",
+   "ground_m": 0.0216,
    "loop": false,
    "name": "Sit Dodge",
    "pack": "transitioning",
@@ -4306,6 +4571,7 @@
   "sit_finger_wag_no": {
    "action_id": 355,
    "category": "DailyActions",
+   "ground_m": 0.0399,
    "loop": false,
    "name": "Sit Finger Wag No",
    "pack": "transitioning",
@@ -4319,6 +4585,7 @@
   "sit_hands_on_head_lean_back": {
    "action_id": 356,
    "category": "DailyActions",
+   "ground_m": 0.0322,
    "loop": false,
    "name": "Sit Hands on Head Lean Back",
    "pack": "transitioning",
@@ -4332,6 +4599,7 @@
   "sit_lie_bed": {
    "action_id": 371,
    "category": "DailyActions",
+   "ground_m": 0.0342,
    "loop": false,
    "name": "Sit Lie Bed",
    "pack": "transitioning",
@@ -4345,6 +4613,7 @@
   "sit_on_chair_arms_crossed": {
    "action_id": 364,
    "category": "DailyActions",
+   "ground_m": 0.0281,
    "loop": false,
    "name": "Sit on Chair Arms Crossed",
    "pack": "transitioning",
@@ -4358,6 +4627,7 @@
   "sit_shout_hands_on_mouth": {
    "action_id": 358,
    "category": "DailyActions",
+   "ground_m": 0.024,
    "loop": false,
    "name": "Sit Shout Hands on Mouth",
    "pack": "transitioning",
@@ -4371,6 +4641,7 @@
   "sit_thumbs_up_right": {
    "action_id": 357,
    "category": "DailyActions",
+   "ground_m": 0.0357,
    "loop": false,
    "name": "Sit Thumbs Up Right",
    "pack": "transitioning",
@@ -4384,6 +4655,7 @@
   "sit_to_stand_transition_female": {
    "action_id": 52,
    "category": "DailyActions",
+   "ground_m": 0.0287,
    "loop": false,
    "name": "Sit to Stand Transition Female",
    "pack": "transitioning",
@@ -4397,6 +4669,7 @@
   "sit_to_stand_transition_male": {
    "action_id": 53,
    "category": "DailyActions",
+   "ground_m": 0.0151,
    "loop": false,
    "name": "Sit to Stand Transition Male",
    "pack": "transitioning",
@@ -4410,6 +4683,7 @@
   "sit_to_standtransition_female_2": {
    "action_id": 360,
    "category": "DailyActions",
+   "ground_m": 0.038,
    "loop": false,
    "name": "Sit to Standtransition Female 2",
    "pack": "transitioning",
@@ -4423,6 +4697,7 @@
   "sitting_answering_questions": {
    "action_id": 307,
    "category": "DailyActions",
+   "ground_m": 0.0263,
    "loop": false,
    "name": "Sitting Answering Questions",
    "pack": "interacting",
@@ -4436,6 +4711,7 @@
   "sitting_clap": {
    "action_id": 354,
    "category": "DailyActions",
+   "ground_m": 0.0288,
    "loop": false,
    "name": "Sitting Clap",
    "pack": "transitioning",
@@ -4449,6 +4725,7 @@
   "situps": {
    "action_id": 330,
    "category": "DailyActions",
+   "ground_m": 0.0274,
    "loop": false,
    "name": "Situps",
    "pack": "workingout",
@@ -4462,6 +4739,7 @@
   "skip_forward": {
    "action_id": 118,
    "category": "WalkAndRun",
+   "ground_m": -0.0033,
    "loop": false,
    "name": "Skip Forward",
    "pack": "walking",
@@ -4475,6 +4753,7 @@
   "slap_reaction": {
    "action_id": 173,
    "category": "Fighting",
+   "ground_m": 0.0208,
    "loop": false,
    "name": "Slap Reaction",
    "pack": "gettinghit",
@@ -4501,6 +4780,7 @@
   "sleep_normally": {
    "action_id": 267,
    "category": "DailyActions",
+   "ground_m": 0.0512,
    "loop": true,
    "name": "Sleep Normally",
    "pack": "sleeping",
@@ -4514,6 +4794,7 @@
   "slide_light": {
    "action_id": 516,
    "category": "WalkAndRun",
+   "ground_m": 0.0107,
    "loop": false,
    "name": "Slide Light",
    "pack": "running",
@@ -4527,6 +4808,7 @@
   "slide_right": {
    "action_id": 517,
    "category": "WalkAndRun",
+   "ground_m": -0.0079,
    "loop": false,
    "name": "Slide Right",
    "pack": "running",
@@ -4540,6 +4822,7 @@
   "sliding_rool": {
    "action_id": 518,
    "category": "WalkAndRun",
+   "ground_m": -0.0071,
    "loop": false,
    "name": "Sliding Rool",
    "pack": "running",
@@ -4553,6 +4836,7 @@
   "sliding_stumble": {
    "action_id": 519,
    "category": "WalkAndRun",
+   "ground_m": -0.0416,
    "loop": false,
    "name": "Sliding Stumble",
    "pack": "running",
@@ -4605,6 +4889,7 @@
   "slow_orc_walk": {
    "action_id": 119,
    "category": "WalkAndRun",
+   "ground_m": 0.0433,
    "loop": true,
    "name": "Slow Orc Walk",
    "pack": "walking",
@@ -4618,6 +4903,7 @@
   "sneaky_walk": {
    "action_id": 559,
    "category": "WalkAndRun",
+   "ground_m": -0.0051,
    "loop": true,
    "name": "Sneaky Walk",
    "pack": "walking",
@@ -4631,6 +4917,7 @@
   "spartan_kick": {
    "action_id": 206,
    "category": "Fighting",
+   "ground_m": 0.024,
    "loop": false,
    "name": "Spartan Kick",
    "pack": "punching",
@@ -4657,6 +4944,7 @@
   "spin_down_and_stand_up": {
    "action_id": 100,
    "category": "Fighting",
+   "ground_m": 0.0119,
    "loop": false,
    "name": "Spin Down and Stand Up",
    "pack": "transitioning",
@@ -4670,6 +4958,7 @@
   "sprint_and_sudden_stop": {
    "action_id": 531,
    "category": "WalkAndRun",
+   "ground_m": 0.0131,
    "loop": false,
    "name": "Sprint and Sudden Stop",
    "pack": "running",
@@ -4683,6 +4972,7 @@
   "sprint_roll_and_flip": {
    "action_id": 401,
    "category": "BodyMovements",
+   "ground_m": 0.0096,
    "loop": true,
    "name": "Sprint, Roll, and Flip",
    "pack": "acting",
@@ -4696,6 +4986,7 @@
   "stand_and_chat": {
    "action_id": 56,
    "category": "DailyActions",
+   "ground_m": 0.0301,
    "loop": false,
    "name": "Stand and Chat",
    "pack": "interacting",
@@ -4709,6 +5000,7 @@
   "stand_and_drink": {
    "action_id": 342,
    "category": "DailyActions",
+   "ground_m": 0.0266,
    "loop": false,
    "name": "Stand and Drink",
    "pack": "drinking",
@@ -4722,6 +5014,7 @@
   "stand_cheer_and_sit_down": {
    "action_id": 305,
    "category": "DailyActions",
+   "ground_m": 0.0291,
    "loop": false,
    "name": "Stand Cheer and Sit Down",
    "pack": "interacting",
@@ -4735,6 +5028,7 @@
   "stand_clap_and_sit_down": {
    "action_id": 299,
    "category": "DailyActions",
+   "ground_m": 0.0271,
    "loop": false,
    "name": "Stand Clap and Sit Down",
    "pack": "interacting",
@@ -4748,6 +5042,7 @@
   "stand_dodge": {
    "action_id": 156,
    "category": "Fighting",
+   "ground_m": 0.0267,
    "loop": false,
    "name": "Stand Dodge",
    "pack": "transitioning",
@@ -4761,6 +5056,7 @@
   "stand_dodge_1": {
    "action_id": 157,
    "category": "Fighting",
+   "ground_m": 0.0304,
    "loop": false,
    "name": "Stand Dodge 1",
    "pack": "transitioning",
@@ -4774,6 +5070,7 @@
   "stand_dodge_2": {
    "action_id": 162,
    "category": "Fighting",
+   "ground_m": 0.0292,
    "loop": false,
    "name": "Stand Dodge 2",
    "pack": "transitioning",
@@ -4787,6 +5084,7 @@
   "stand_dodge_3": {
    "action_id": 164,
    "category": "Fighting",
+   "ground_m": 0.0031,
    "loop": false,
    "name": "Stand Dodge 3",
    "pack": "transitioning",
@@ -4800,6 +5098,7 @@
   "stand_on_pole_and_balance": {
    "action_id": 390,
    "category": "BodyMovements",
+   "ground_m": -0.0116,
    "loop": false,
    "name": "Stand on Pole and Balance",
    "pack": "acting",
@@ -4813,6 +5112,7 @@
   "stand_talking_angry": {
    "action_id": 311,
    "category": "DailyActions",
+   "ground_m": 0.0263,
    "loop": false,
    "name": "Stand Talking Angry",
    "pack": "interacting",
@@ -4826,6 +5126,7 @@
   "stand_to_side_lying": {
    "action_id": 370,
    "category": "DailyActions",
+   "ground_m": 0.0313,
    "loop": false,
    "name": "Stand to Side Lying",
    "pack": "transitioning",
@@ -4839,6 +5140,7 @@
   "stand_to_sit_transition_male": {
    "action_id": 57,
    "category": "DailyActions",
+   "ground_m": 0.0154,
    "loop": false,
    "name": "Stand to Sit Transition Male",
    "pack": "transitioning",
@@ -4852,6 +5154,7 @@
   "stand_up_1": {
    "action_id": 344,
    "category": "DailyActions",
+   "ground_m": 0.0262,
    "loop": false,
    "name": "Stand Up 1",
    "pack": "transitioning",
@@ -4878,6 +5181,7 @@
   "stand_up_2": {
    "action_id": 345,
    "category": "DailyActions",
+   "ground_m": 0.0493,
    "loop": false,
    "name": "Stand Up 2",
    "pack": "transitioning",
@@ -4891,6 +5195,7 @@
   "stand_up_3": {
    "action_id": 346,
    "category": "DailyActions",
+   "ground_m": 0.0134,
    "loop": false,
    "name": "Stand Up 3",
    "pack": "transitioning",
@@ -4904,6 +5209,7 @@
   "stand_up_4": {
    "action_id": 347,
    "category": "DailyActions",
+   "ground_m": 0.036,
    "loop": false,
    "name": "Stand Up 4",
    "pack": "transitioning",
@@ -4917,6 +5223,7 @@
   "stand_up_5": {
    "action_id": 348,
    "category": "DailyActions",
+   "ground_m": -0.0787,
    "loop": false,
    "name": "Stand Up 5",
    "pack": "transitioning",
@@ -4930,6 +5237,7 @@
   "stand_up_6": {
    "action_id": 349,
    "category": "DailyActions",
+   "ground_m": -0.0248,
    "loop": false,
    "name": "Stand Up 6",
    "pack": "transitioning",
@@ -4943,6 +5251,7 @@
   "stand_up_7": {
    "action_id": 350,
    "category": "DailyActions",
+   "ground_m": 0.026,
    "loop": false,
    "name": "Stand Up 7",
    "pack": "transitioning",
@@ -4956,6 +5265,7 @@
   "stand_up_8": {
    "action_id": 351,
    "category": "DailyActions",
+   "ground_m": -0.0439,
    "loop": false,
    "name": "Stand Up 8",
    "pack": "transitioning",
@@ -4969,6 +5279,7 @@
   "stand_up_9": {
    "action_id": 352,
    "category": "DailyActions",
+   "ground_m": 0.0319,
    "loop": false,
    "name": "Stand Up 9",
    "pack": "transitioning",
@@ -4982,6 +5293,7 @@
   "stand_wave_and_sit_down": {
    "action_id": 302,
    "category": "DailyActions",
+   "ground_m": 0.0297,
    "loop": false,
    "name": "Stand Wave and Sit Down",
    "pack": "interacting",
@@ -4995,6 +5307,7 @@
   "standard_forward_charge": {
    "action_id": 510,
    "category": "WalkAndRun",
+   "ground_m": 0.0032,
    "loop": true,
    "name": "Standard Forward Charge",
    "pack": "running",
@@ -5008,6 +5321,7 @@
   "step_back": {
    "action_id": 543,
    "category": "WalkAndRun",
+   "ground_m": 0.0258,
    "loop": false,
    "name": "Step Back",
    "pack": "walking",
@@ -5021,6 +5335,7 @@
   "step_forward_and_push": {
    "action_id": 259,
    "category": "DailyActions",
+   "ground_m": 0.0254,
    "loop": false,
    "name": "Step Forward and Push",
    "pack": "pushing",
@@ -5034,6 +5349,7 @@
   "step_in_high_kick": {
    "action_id": 218,
    "category": "Fighting",
+   "ground_m": -0.0115,
    "loop": false,
    "name": "Step-in High Kick",
    "pack": "punching",
@@ -5047,6 +5363,7 @@
   "step_right_for_exercise": {
    "action_id": 381,
    "category": "BodyMovements",
+   "ground_m": 0.017,
    "loop": false,
    "name": "Step Right for Exercise",
    "pack": "acting",
@@ -5060,6 +5377,7 @@
   "step_step_turn_kick": {
    "action_id": 399,
    "category": "BodyMovements",
+   "ground_m": 0.0051,
    "loop": false,
    "name": "Step Step Turn Kick",
    "pack": "acting",
@@ -5073,6 +5391,7 @@
   "step_to_sit_transition": {
    "action_id": 58,
    "category": "DailyActions",
+   "ground_m": 0.0073,
    "loop": false,
    "name": "Step to Sit Transition",
    "pack": "transitioning",
@@ -5086,6 +5405,7 @@
   "strangled_and_fall_forward": {
    "action_id": 186,
    "category": "Fighting",
+   "ground_m": -0.0453,
    "loop": false,
    "name": "Strangled and Fall Forward",
    "pack": "dying",
@@ -5099,6 +5419,7 @@
   "stumble_walk": {
    "action_id": 562,
    "category": "WalkAndRun",
+   "ground_m": -0.0094,
    "loop": true,
    "name": "Stumble Walk",
    "pack": "walking",
@@ -5112,6 +5433,7 @@
   "stylish_walk": {
    "action_id": 563,
    "category": "WalkAndRun",
+   "ground_m": -0.0058,
    "loop": true,
    "name": "Stylish Walk",
    "pack": "walking",
@@ -5125,6 +5447,7 @@
   "sumo_high_pull": {
    "action_id": 331,
    "category": "DailyActions",
+   "ground_m": 0.015,
    "loop": false,
    "name": "Sumo High Pull",
    "pack": "workingout",
@@ -5138,6 +5461,7 @@
   "sweep_kick": {
    "action_id": 455,
    "category": "BodyMovements",
+   "ground_m": -0.0255,
    "loop": false,
    "name": "Sweep Kick",
    "pack": "performingstunt",
@@ -5151,6 +5475,7 @@
   "sweeping_kick": {
    "action_id": 217,
    "category": "Fighting",
+   "ground_m": 0.0249,
    "loop": false,
    "name": "Sweeping Kick",
    "pack": "punching",
@@ -5216,6 +5541,7 @@
   "sword_and_shield_alert_turn_left": {
    "action_id": 580,
    "category": "WalkAndRun",
+   "ground_m": 0.0311,
    "loop": false,
    "name": "Sword and Shield Alert Turn Left",
    "pack": "turningaround",
@@ -5229,6 +5555,7 @@
   "sword_and_shield_alert_turn_right": {
    "action_id": 590,
    "category": "WalkAndRun",
+   "ground_m": 0.0155,
    "loop": false,
    "name": "Sword and Shield Alert Turn Right",
    "pack": "turningaround",
@@ -5242,6 +5569,7 @@
   "sword_judgment": {
    "action_id": 102,
    "category": "Fighting",
+   "ground_m": 0.0265,
    "loop": false,
    "name": "Sword Judgment",
    "pack": "attackingwithweapon",
@@ -5255,6 +5583,7 @@
   "sword_parry": {
    "action_id": 147,
    "category": "Fighting",
+   "ground_m": 0.0276,
    "loop": false,
    "name": "Sword Parry",
    "pack": "blocking",
@@ -5268,6 +5597,7 @@
   "sword_parry_backward": {
    "action_id": 148,
    "category": "Fighting",
+   "ground_m": 0.0293,
    "loop": false,
    "name": "Sword Parry Backward",
    "pack": "blocking",
@@ -5281,6 +5611,7 @@
   "sword_parry_backward_1": {
    "action_id": 151,
    "category": "Fighting",
+   "ground_m": 0.0305,
    "loop": false,
    "name": "Sword Parry Backward 1",
    "pack": "blocking",
@@ -5294,6 +5625,7 @@
   "sword_parry_backward_2": {
    "action_id": 152,
    "category": "Fighting",
+   "ground_m": 0.0349,
    "loop": false,
    "name": "Sword Parry Backward 2",
    "pack": "blocking",
@@ -5307,6 +5639,7 @@
   "sword_parry_backward_3": {
    "action_id": 153,
    "category": "Fighting",
+   "ground_m": 0.0361,
    "loop": false,
    "name": "Sword Parry Backward 3",
    "pack": "blocking",
@@ -5320,6 +5653,7 @@
   "sword_parry_backward_4": {
    "action_id": 154,
    "category": "Fighting",
+   "ground_m": 0.0331,
    "loop": false,
    "name": "Sword Parry Backward 4",
    "pack": "blocking",
@@ -5333,6 +5667,7 @@
   "sword_parry_backward_5": {
    "action_id": 155,
    "category": "Fighting",
+   "ground_m": 0.0214,
    "loop": false,
    "name": "Sword Parry Backward 5",
    "pack": "blocking",
@@ -5346,6 +5681,7 @@
   "sword_shout": {
    "action_id": 101,
    "category": "BodyMovements",
+   "ground_m": 0.021,
    "loop": false,
    "name": "Sword Shout",
    "pack": "acting",
@@ -5359,6 +5695,7 @@
   "talk_passionately": {
    "action_id": 308,
    "category": "DailyActions",
+   "ground_m": 0.034,
    "loop": false,
    "name": "Talk Passionately",
    "pack": "interacting",
@@ -5372,6 +5709,7 @@
   "talk_with_hands_open": {
    "action_id": 313,
    "category": "DailyActions",
+   "ground_m": 0.0285,
    "loop": false,
    "name": "Talk with Hands Open",
    "pack": "interacting",
@@ -5385,6 +5723,7 @@
   "talk_with_left_hand_on_hip": {
    "action_id": 309,
    "category": "DailyActions",
+   "ground_m": 0.0384,
    "loop": false,
    "name": "Talk with Left Hand on Hip",
    "pack": "interacting",
@@ -5398,6 +5737,7 @@
   "talk_with_left_hand_raised": {
    "action_id": 310,
    "category": "DailyActions",
+   "ground_m": 0.0282,
    "loop": false,
    "name": "Talk with Left Hand Raised",
    "pack": "interacting",
@@ -5411,6 +5751,7 @@
   "talk_with_right_hand_open": {
    "action_id": 314,
    "category": "DailyActions",
+   "ground_m": 0.0286,
    "loop": false,
    "name": "Talk with Right Hand Open",
    "pack": "interacting",
@@ -5424,6 +5765,7 @@
   "thomas_flair_to_jump_up": {
    "action_id": 406,
    "category": "BodyMovements",
+   "ground_m": 0.004,
    "loop": false,
    "name": "Thomas Flair to Jump Up",
    "pack": "acting",
@@ -5437,6 +5779,7 @@
   "thoughtful_walk": {
    "action_id": 121,
    "category": "WalkAndRun",
+   "ground_m": 0.0061,
    "loop": true,
    "name": "Thoughtful Walk",
    "pack": "walking",
@@ -5450,6 +5793,7 @@
   "thrust_slash": {
    "action_id": 240,
    "category": "Fighting",
+   "ground_m": 0.0055,
    "loop": false,
    "name": "Thrust Slash",
    "pack": "attackingwithweapon",
@@ -5463,6 +5807,7 @@
   "tightrope_walk": {
    "action_id": 564,
    "category": "WalkAndRun",
+   "ground_m": 0.0235,
    "loop": true,
    "name": "Tightrope Walk",
    "pack": "walking",
@@ -5476,6 +5821,7 @@
   "torch_look_around": {
    "action_id": 337,
    "category": "DailyActions",
+   "ground_m": 0.0369,
    "loop": false,
    "name": "Torch Look Around",
    "pack": "lookingaround",
@@ -5489,6 +5835,7 @@
   "toss_and_turn": {
    "action_id": 270,
    "category": "DailyActions",
+   "ground_m": -0.0349,
    "loop": false,
    "name": "Toss and Turn",
    "pack": "sleeping",
@@ -5502,6 +5849,7 @@
   "touch_and_run": {
    "action_id": 120,
    "category": "WalkAndRun",
+   "ground_m": 0.0045,
    "loop": true,
    "name": "Touch and Run",
    "pack": "running",
@@ -5528,6 +5876,7 @@
   "two_handed_parry": {
    "action_id": 149,
    "category": "Fighting",
+   "ground_m": 0.0362,
    "loop": false,
    "name": "Two-handed Parry",
    "pack": "blocking",
@@ -5541,6 +5890,7 @@
   "unarmed_vault": {
    "action_id": 428,
    "category": "BodyMovements",
+   "ground_m": -0.0111,
    "loop": false,
    "name": "Unarmed Vault",
    "pack": "vaultingoverobstacle",
@@ -5554,6 +5904,7 @@
   "unsteady_walk": {
    "action_id": 123,
    "category": "WalkAndRun",
+   "ground_m": 0.0093,
    "loop": true,
    "name": "Unsteady Walk",
    "pack": "walking",
@@ -5606,6 +5957,7 @@
   "vault_and_land": {
    "action_id": 427,
    "category": "BodyMovements",
+   "ground_m": 0.0081,
    "loop": false,
    "name": "Vault and Land",
    "pack": "vaultingoverobstacle",
@@ -5619,6 +5971,7 @@
   "victory": {
    "action_id": 412,
    "category": "BodyMovements",
+   "ground_m": 0.0271,
    "loop": false,
    "name": "Victory",
    "pack": "acting",
@@ -5632,6 +5985,7 @@
   "victory_cheer": {
    "action_id": 59,
    "category": "BodyMovements",
+   "ground_m": 0.0214,
    "loop": false,
    "name": "Victory Cheer",
    "pack": "acting",
@@ -5645,6 +5999,7 @@
   "victory_fist_pump": {
    "action_id": 403,
    "category": "BodyMovements",
+   "ground_m": 0.0256,
    "loop": false,
    "name": "Victory Fist Pump",
    "pack": "acting",
@@ -5658,6 +6013,7 @@
   "wake_up_and_look_up": {
    "action_id": 271,
    "category": "DailyActions",
+   "ground_m": 0.006,
    "loop": false,
    "name": "Wake Up and Look Up",
    "pack": "sleeping",
@@ -5671,6 +6027,7 @@
   "walk_backward": {
    "action_id": 544,
    "category": "WalkAndRun",
+   "ground_m": 0.0211,
    "loop": true,
    "name": "Walk Backward",
    "pack": "walking",
@@ -5684,6 +6041,7 @@
   "walk_backward_with_bow": {
    "action_id": 545,
    "category": "WalkAndRun",
+   "ground_m": 0.0186,
    "loop": true,
    "name": "Walk Backward with Bow",
    "pack": "walking",
@@ -5697,6 +6055,7 @@
   "walk_backward_with_bow_1": {
    "action_id": 547,
    "category": "WalkAndRun",
+   "ground_m": 0.0335,
    "loop": true,
    "name": "Walk Backward with Bow 1",
    "pack": "walking",
@@ -5710,6 +6069,7 @@
   "walk_backward_with_bow_aimed": {
    "action_id": 230,
    "category": "Fighting",
+   "ground_m": 0.0202,
    "loop": true,
    "name": "Walk Backward with Bow Aimed",
    "pack": "attackingwithweapon",
@@ -5723,6 +6083,7 @@
   "walk_backward_with_sword": {
    "action_id": 546,
    "category": "WalkAndRun",
+   "ground_m": 0.0262,
    "loop": true,
    "name": "Walk Backward with Sword",
    "pack": "walking",
@@ -5736,6 +6097,7 @@
   "walk_backward_with_sword_shield": {
    "action_id": 548,
    "category": "WalkAndRun",
+   "ground_m": 0.0144,
    "loop": true,
    "name": "Walk Backward with Sword & Shield",
    "pack": "walking",
@@ -5749,6 +6111,7 @@
   "walk_fight_back": {
    "action_id": 20,
    "category": "WalkAndRun",
+   "ground_m": -0.0062,
    "loop": true,
    "name": "Walk Fight Back",
    "pack": "walking",
@@ -5762,6 +6125,7 @@
   "walk_fight_forward": {
    "action_id": 21,
    "category": "WalkAndRun",
+   "ground_m": -0.0304,
    "loop": true,
    "name": "Walk Fight Forward",
    "pack": "walking",
@@ -5775,6 +6139,7 @@
   "walk_forward_with_bow_aimed": {
    "action_id": 228,
    "category": "Fighting",
+   "ground_m": 0.0198,
    "loop": true,
    "name": "Walk Forward with Bow Aimed",
    "pack": "attackingwithweapon",
@@ -5801,6 +6166,7 @@
   "walk_to_sit": {
    "action_id": 60,
    "category": "DailyActions",
+   "ground_m": -0.0034,
    "loop": false,
    "name": "Walk to Sit",
    "pack": "transitioning",
@@ -5814,6 +6180,7 @@
   "walk_turn_left": {
    "action_id": 572,
    "category": "WalkAndRun",
+   "ground_m": -0.0158,
    "loop": false,
    "name": "Walk Turn Left",
    "pack": "turningaround",
@@ -5827,6 +6194,7 @@
   "walk_turn_left_with_weapon": {
    "action_id": 574,
    "category": "WalkAndRun",
+   "ground_m": -0.0145,
    "loop": false,
    "name": "Walk Turn Left with Weapon",
    "pack": "turningaround",
@@ -5840,6 +6208,7 @@
   "walk_turn_right": {
    "action_id": 583,
    "category": "WalkAndRun",
+   "ground_m": 0.007,
    "loop": false,
    "name": "Walk Turn Right",
    "pack": "turningaround",
@@ -5879,6 +6248,7 @@
   "walk_with_umbrella": {
    "action_id": 565,
    "category": "WalkAndRun",
+   "ground_m": -0.0139,
    "loop": true,
    "name": "Walk with Umbrella",
    "pack": "walking",
@@ -5892,6 +6262,7 @@
   "walk_with_walker_support": {
    "action_id": 567,
    "category": "WalkAndRun",
+   "ground_m": 0.0094,
    "loop": true,
    "name": "Walk with Walker Support",
    "pack": "walking",
@@ -5905,6 +6276,7 @@
   "walking_2": {
    "action_id": 566,
    "category": "WalkAndRun",
+   "ground_m": 0.0035,
    "loop": true,
    "name": "Walking 2",
    "pack": "walking",
@@ -5918,6 +6290,7 @@
   "walking_scan_with_sudden_look_back": {
    "action_id": 339,
    "category": "DailyActions",
+   "ground_m": 0.0273,
    "loop": false,
    "name": "Walking Scan with Sudden Look Back",
    "pack": "lookingaround",
@@ -5944,6 +6317,7 @@
   "wall_flip": {
    "action_id": 450,
    "category": "BodyMovements",
+   "ground_m": -0.0031,
    "loop": false,
    "name": "Wall Flip",
    "pack": "performingstunt",
@@ -5996,6 +6370,7 @@
   "wave_for_help": {
    "action_id": 291,
    "category": "DailyActions",
+   "ground_m": 0.041,
    "loop": false,
    "name": "Wave for Help",
    "pack": "interacting",
@@ -6009,6 +6384,7 @@
   "wave_for_help_1": {
    "action_id": 293,
    "category": "DailyActions",
+   "ground_m": 0.0297,
    "loop": false,
    "name": "Wave for Help 1",
    "pack": "interacting",
@@ -6022,6 +6398,7 @@
   "wave_for_help_2": {
    "action_id": 294,
    "category": "DailyActions",
+   "ground_m": 0.0291,
    "loop": false,
    "name": "Wave for Help 2",
    "pack": "interacting",
@@ -6035,6 +6412,7 @@
   "wave_for_help_3": {
    "action_id": 295,
    "category": "DailyActions",
+   "ground_m": 0.0305,
    "loop": false,
    "name": "Wave for Help 3",
    "pack": "interacting",
@@ -6048,6 +6426,7 @@
   "wave_for_help_4": {
    "action_id": 296,
    "category": "DailyActions",
+   "ground_m": 0.0269,
    "loop": false,
    "name": "Wave for Help 4",
    "pack": "interacting",
@@ -6061,6 +6440,7 @@
   "wave_one_hand": {
    "action_id": 290,
    "category": "DailyActions",
+   "ground_m": 0.03,
    "loop": false,
    "name": "Wave One Hand",
    "pack": "interacting",
@@ -6074,6 +6454,7 @@
   "weapon_combo": {
    "action_id": 199,
    "category": "Fighting",
+   "ground_m": 0.0179,
    "loop": false,
    "name": "Weapon Combo",
    "pack": "punching",
@@ -6100,6 +6481,7 @@
   "weapon_combo_2": {
    "action_id": 241,
    "category": "Fighting",
+   "ground_m": -0.0055,
    "loop": false,
    "name": "Weapon Combo 2",
    "pack": "attackingwithweapon",

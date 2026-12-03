@@ -13,6 +13,7 @@ const Origins = preload("res://scripts/strategy/origins.gd")
 const Frontier = preload("res://scripts/story/frontier_chapter.gd")
 const VillageEconomy = preload("res://scripts/domain/village_economy.gd")
 const VillageLife = preload("res://scripts/story/village_life.gd")
+const MoveUnlocks = preload("res://scripts/domain/move_unlocks.gd")
 const CombatActions = preload("res://scripts/domain/combat_actions.gd")
 const Childhood = preload("res://scripts/story/village_childhood.gd")
 const NpcBehavior = preload("res://scripts/domain/npc_behavior.gd")
@@ -183,6 +184,7 @@ func _run_command(command: String, args: Dictionary, command_id: String, session
 	command_fields.merge(VillageEconomy.COMMAND_FIELDS)
 	command_fields.merge(VillageLife.COMMAND_FIELDS)
 	command_fields.merge(CombatActions.COMMAND_FIELDS)
+	command_fields.merge(MoveUnlocks.COMMAND_FIELDS)
 	command_fields.merge(CityTrade.COMMAND_FIELDS)
 	command_fields.merge(GearMarket.COMMAND_FIELDS)
 	command_fields.merge(Politics.COMMAND_FIELDS)
@@ -959,6 +961,15 @@ func _apply_command(state: Dictionary, command: String, args: Dictionary, sites:
 		if not state.village.enabled:
 			return _fail("Diese Partie verwendet den bisherigen regionalen Dorfabschnitt.")
 		return CombatActions.execute(state, command, args)
+	if MoveUnlocks.COMMAND_FIELDS.has(command):
+		if not state.village.enabled:
+			return _fail("Diese Partie verwendet den bisherigen regionalen Dorfabschnitt.")
+		if CombatActions.enabled(state) and CombatActions.busy(state):
+			return _fail("Lass die aktuelle Bewegung ausklingen.")
+		var training_result := MoveUnlocks.execute(state, command, args, float(state.world_seconds))
+		if training_result.ok and training_result.get("finished", false):
+			_record(state, str(training_result.message))
+		return training_result
 	if CombatActions.enabled(state) and command in ["village_strike", "village_block", "village_dodge", "strike_enemy", "training_hit"]:
 		return _fail("Verwende die gewählte Technik. Treffer zählen erst während der tatsächlichen Bewegung.")
 	if command.begins_with("village_"):
@@ -1237,6 +1248,8 @@ func _validate_arguments(command: String, args: Dictionary) -> String:
 		return GearMarket.validate_arguments(command, args)
 	if CombatActions.COMMAND_FIELDS.has(command):
 		return CombatActions.validate_arguments(command, args)
+	if MoveUnlocks.COMMAND_FIELDS.has(command):
+		return MoveUnlocks.validate_arguments(command, args)
 	if command.begins_with("village_"):
 		# Reject NaN and foreign types before JSON fingerprinting, not only in
 		# the subordinate command handler after the replay record was prepared.
@@ -1303,6 +1316,9 @@ func _validate_state(state: Variant, allow_old_resident_roster := false) -> Stri
 	var combat_error := CombatActions.validate(state)
 	if not combat_error.is_empty():
 		return combat_error
+	var training_error := MoveUnlocks.validate(state)
+	if not training_error.is_empty():
+		return training_error
 	var economy_error := VillageEconomy.validate(state)
 	if not economy_error.is_empty():
 		return economy_error
@@ -1760,6 +1776,7 @@ func _restore_integer_fields(state: Dictionary) -> void:
 	if CombatActions.enabled(state):
 		for key in ["version", "practice_hits", "resolved_hits"]:
 			state.village.unarmed[key] = int(state.village.unarmed[key])
+	MoveUnlocks.restore_integers(state)
 	var economy: Dictionary = state.village.economy
 	for key in ["version", "day", "meal_offset", "meals_served", "grain_shortfall", "patrols_completed", "repair_count"]:
 		economy[key] = int(economy[key])

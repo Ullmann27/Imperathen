@@ -3,8 +3,10 @@ extends SceneTree
 ## script: reachable by cue, shown as the library holds them (hands, feet and
 ## head where the carried clip puts them), and over when the clip is over.
 ##
-## Needs the private civil youth and the motion packs; without them the test
-## says so and measures nothing. Headless measurement, no device evidence.
+## Needs the private civil youth and the motion packs; a run without them
+## fails, because nothing would be measured. Accepted only as
+## `checks=20 failures=0 measured=6`. It compares the shown pose with the
+## carried clip; it is no proof of ground contact and no device evidence.
 const Person = preload("res://scripts/visuals/village_person.gd")
 const Library = preload("res://scripts/visuals/meshy_motion_library.gd")
 const CLIPS := ["left_jab_from_guard", "right_uppercut_from_guard", "simple_kick", "right_hand_sword_slash", "archery_shot", "wave_one_hand"]
@@ -35,7 +37,7 @@ func _run() -> void:
 	actor.configure("player", "italia", 12)
 	actor.configure_meshy_youth(true, "civil")
 	if not actor.active_model_path.begins_with(Person.CIVIL_YOUTH_FILES) or not Library.has_clip(CLIPS[0]):
-		print("CIVIL_YOUTH_LIBRARY_SKIPPED the civil youth (private) or the motion packs are not installed")
+		_check(false, "The civil youth (private) and the motion packs are installed (without them nothing is measured, so this run is no pass)")
 	else:
 		_check(not Library.bridge(Person.CIVIL_YOUTH_LIBRARY).is_empty(), "The civil youth has a bridge to the motion library")
 		var rig: Skeleton3D = actor._motion.skeleton
