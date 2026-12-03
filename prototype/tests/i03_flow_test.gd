@@ -107,10 +107,27 @@ func _press_choice(action_id: String) -> bool:
 	return true
 
 
+func _check_early_playback(beat: Dictionary) -> void:
+	if OS.get_environment("IMPERATHEN_REQUIRE_EARLY_VOICES") != "1" or game.opening_sequence.id not in [I03Film.VID_A, I03Film.VID_B, I03Film.VID_C]:
+		return
+	var line_id := str(beat.get("line_id", ""))
+	if line_id.is_empty():
+		check(not game.opening_voice.is_active(), "The player's choice or a silent shot stops the previous speaker")
+		return
+	var voice: Dictionary = game.opening_voice.current
+	check(game.opening_voice.is_active() and voice.get("line_id") == line_id and voice.get("speaker_id") == game.VoiceLines.speaker_id(str(beat.speaker_id)), "Staged German voice reaches the actual film for " + line_id)
+	check(voice.get("lip_sync_valid", false) and voice.get("text") == game.opening_overlay._text.text, "Subtitle and timed track belong to the same heard line " + line_id)
+	print("I03_NATIVE_VOICE " + line_id + " " + str(voice.get("speaker_id", "")))
+
+
 func _play_film(limit := 400.0) -> float:
 	var played := 0.0
+	var sampled_index := -1
 	while game.screen == "opening" and played < limit:
 		var beat := _beat()
+		if game.opening_index != sampled_index:
+			sampled_index = game.opening_index
+			_check_early_playback(beat)
 		if game._film_choice_open(beat) or bool(beat.get("final", false)):
 			break
 		game._opening_process(0.1)
@@ -328,12 +345,14 @@ func _test_vid_a() -> void:
 	check(float(close.fov) < float(wide.fov) and (close.position as Vector3).distance_to(marcus) < (wide.position as Vector3).distance_to(marcus), "The close shot is tighter and nearer than the wide one")
 	director.sample(str(_beat().shot_id), 0.0)
 	await capture("vid-a-coins")
+	_check_early_playback(_beat())
 	# T20: skip lands on the open choice and decides nothing.
 	game.opening_overlay._request_skip()
 	await frames(3)
 	check(str(_beat().get("id", "")) == "i03_a_choice" and game._film_choice_open(_beat()) and _norm(game.model.data.village.childhood) == before, "T20: skip stops at the route choice and chooses nothing")
 	var choice_index: int = game.opening_index
 	await capture("vid-a-choice")
+	_check_early_playback(_beat())
 	# T21: Back pauses, suspend checkpoints, Continue returns to the same beat.
 	root.go_back_requested.emit()
 	check(game.opening_paused, "T21: Back pauses the film")
