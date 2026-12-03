@@ -602,6 +602,11 @@ func _apply_sample(normalized_time: float) -> void:
 					continue
 				camera.global_position = candidate
 				break
+	# Keep the speaking mouth and the listening eyes above the touch subtitle panel.
+	# Offset the aim after obstruction selection so the ray to the face stays intact.
+	if shot_id in ["i01_close_speaker", "i01_react_julia", "i01_react_boy"]:
+		var half_height := tan(deg_to_rad(lerpf(fov_start, fov_end, eased)) * 0.5) * camera.global_position.distance_to(target)
+		target.y -= half_height * 0.35
 	if camera.global_position.distance_squared_to(target) > 0.001:
 		camera.look_at(target, Vector3.UP)
 	camera.fov = lerpf(fov_start, fov_end, eased)

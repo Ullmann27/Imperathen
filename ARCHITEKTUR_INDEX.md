@@ -305,6 +305,13 @@
 
 - `extends Node3D`
 
+## prototype/scripts/cinematic/character_camera_return.gd
+
+- `extends RefCounted`
+- `func start(target: Camera3D, player: CharacterBody3D, pose: Transform3D, angle: float) -> void`
+- `func restore_target() -> void`
+- `func sample(delta: float) -> bool`
+
 ## prototype/scripts/cinematic/i00_camp_scenery.gd
 
 - `extends RefCounted`
@@ -2071,6 +2078,13 @@
 - `extends SubViewportContainer`
 - `func build(source: Node3D) -> void`
 
+## prototype/scripts/ui/prologue_footage.gd
+
+- `extends Control`
+- `func reset() -> void`
+- `func pause_cut(value: bool) -> void`
+- `func cue(beat: Dictionary, fraction: float, reduce_motion: bool) -> void`
+
 ## prototype/scripts/ui/regional_cartography.gd
 
 - `extends RefCounted`
@@ -3124,6 +3138,7 @@
 - `func trainer_figure() -> Node3D`
 - `func npc_observations() -> Dictionary`
 - `func show_confirmed_impact(event: Dictionary, age: int, enabled: bool) -> void`
+- `func begin_story_camera_return(pose: Transform3D, angle: float) -> void`
 - `func set_political_context(view: Dictionary) -> void`
 - `func set_withhold_unseen(value: bool) -> void`
 - `func village_figures() -> Dictionary`

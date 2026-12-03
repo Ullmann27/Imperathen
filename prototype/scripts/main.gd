@@ -68,6 +68,7 @@ var last_story_id := ""
 var command_serial := 0
 var run_id := ""
 var opening_director
+var _last_character_view: Dictionary = {}
 var opening_voice := DialoguePlayer.new()
 var opening_voice_duration := 0.0
 # Films and ordinary conversations share the one existing DialoguePlayer.
@@ -1665,6 +1666,11 @@ func _opening_present() -> void:
 	shown["choice_open"] = _film_choice_open(beat)
 	opening_overlay.present(shown, opening_index, opening_sequence.beats.size())
 	opening_overlay.set_paused(opening_paused)
+	_last_character_view.clear()
+	if bool(beat.get("final",false)) and opening_sequence.id != "i00_aquileia" and opening_director.active and not ui.opening_preferences().reduce_motion:
+		var lens: Camera3D = opening_director.camera
+		if is_instance_valid(lens) and lens.global_position.distance_to(world.get_player_position()) < 6.0:
+			_last_character_view = {"pose":lens.global_transform,"fov":lens.fov}
 	var cut := _beat_cut(beat, 0.0)
 	# Materialize the actual close rig before the speech driver takes references.
 	opening_director.prepare_cinematic_cast(str(cut.shot_id), str(cut.actor_id))
@@ -1680,6 +1686,10 @@ func _opening_present() -> void:
 	opening_director.set_paused(opening_paused)
 	if bool(beat.get("final", false)):
 		opening_director.sample(str(cut.shot_id), 1.0, opening_elapsed)
+		if not _last_character_view.is_empty():
+			opening_director.camera.global_transform = _last_character_view.pose
+			opening_director.camera.fov = _last_character_view.fov
+			world.begin_story_camera_return(_last_character_view.pose,_last_character_view.fov)
 		opening_overlay.set_progress(1.0)
 	else:
 		opening_overlay.set_progress(0.0)
@@ -2163,6 +2173,7 @@ func _opening_finish() -> void:
 				return
 	_write_opening_checkpoint(true)
 	var checkpoint_failed := opening_checkpoint_failed
+	var return_view := _last_character_view.duplicate()
 	_release_opening()
 	if chain_to == "childhood_home" and Childhood.enabled(model.data):
 		_begin_opening(OpeningStory.childhood(model.data))
@@ -2172,12 +2183,15 @@ func _opening_finish() -> void:
 		return
 	screen = "playing"
 	_resume()
+	if screen == "playing" and mode == "person" and not return_view.is_empty():
+		world.begin_story_camera_return(return_view.pose,return_view.fov)
 	if checkpoint_failed:
 		ui.notify("Der Vorspann-Fortschritt konnte nicht gespeichert werden. Beim Fortsetzen kann die Szene erneut erscheinen.")
 	print("IMPERATHEN_OPENING_COMPLETE")
 
 
 func _release_opening() -> void:
+	_last_character_view.clear()
 	if not opening_sequence.is_empty() and is_instance_valid(world.i01_props):
 		world.i01_props.settle_film_pour()
 	_stop_opening_voice()

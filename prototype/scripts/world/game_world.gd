@@ -452,6 +452,9 @@ func get_player_position() -> Vector3:
 
 
 func prepare_cinematic_camera() -> void:
+	if _story_return != null:
+		_story_return.restore_target()
+		_story_return = null
 	# Settle the ordinary camera first so the closing shot has an exact target.
 	set_menu_flight(false)
 	_camera_initialized = false
@@ -1776,7 +1779,25 @@ func show_confirmed_impact(event: Dictionary, age: int, enabled: bool) -> void:
 	_impact_remaining = ImpactCamera.DURATION
 
 
+const CharacterCameraReturn := preload("res://scripts/cinematic/character_camera_return.gd")
+var _story_return: CharacterCameraReturn
+
+func begin_story_camera_return(pose: Transform3D, angle: float) -> void:
+	if _story_return != null:
+		_story_return.restore_target()
+	_story_return = CharacterCameraReturn.new()
+	_story_return.start(_camera,_player,pose,angle)
+
 func _update_camera(delta: float) -> void:
+	if _story_return != null and not _camera.current:
+		return
+	if _story_return != null:
+		_story_return.restore_target()
+	_update_camera_rig(delta)
+	if _story_return != null and _story_return.sample(delta):
+		_story_return = null
+
+func _update_camera_rig(delta: float) -> void:
 	_impact_remaining = maxf(0.0,_impact_remaining-maxf(delta,0.0))
 	var target: Vector3
 	var desired: Vector3

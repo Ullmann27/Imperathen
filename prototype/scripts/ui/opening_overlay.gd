@@ -52,6 +52,7 @@ class StoryLine extends Control:
 				rect.size.x *= fill
 				draw_rect(rect, Color(0.76, 0.63, 0.42, 0.8))
 
+var _footage := preload("res://scripts/ui/prologue_footage.gd").new()
 var _root: Control
 var _safe: Control
 var _metadata: VBoxContainer
@@ -101,6 +102,7 @@ func _ready() -> void:
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_root)
+	_root.add_child(_footage)
 	var shade := FilmShade.new()
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(shade)
@@ -204,6 +206,7 @@ func configure(options: Dictionary = {}) -> void:
 
 
 func present(beat: Dictionary, index: int, total: int) -> void:
+	_footage.reset()
 	_beat = beat.duplicate(true)
 	_active = true
 	_final = bool(beat.get("final", false)) or bool(beat.get("objective", false))
@@ -276,6 +279,7 @@ func _request_choice(action_id: String) -> void:
 
 func set_paused(paused: bool) -> void:
 	_paused = paused
+	_footage.pause_cut(paused)
 	if is_instance_valid(_root):
 		_advance_button.disabled = paused
 		_update_status()
@@ -292,12 +296,14 @@ func set_manual_reading(enabled: bool) -> void:
 func set_progress(fraction: float) -> void:
 	if not is_instance_valid(_story_line):
 		return
+	_footage.cue(_beat,fraction,_reduce_motion)
 	_story_line.progress = 1.0 if _final else clampf(fraction, 0.0, 1.0)
 	_story_line.queue_redraw()
 
 
 func finish() -> void:
 	_active = false
+	_footage.reset()
 	_reset_touch()
 	if _fade != null and _fade.is_valid():
 		_fade.kill()
