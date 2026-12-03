@@ -12,7 +12,8 @@ extends SceneTree
 ## failure, not a pass. Headless measurement; no device evidence.
 const Library = preload("res://scripts/visuals/meshy_motion_library.gd")
 const MODEL := "res://assets/meshy/characters/%s_%d.glb"
-const FIGURES := ["story_julia", "story_silvanus", "story_aurelia", "story_decimus", "story_cassia", "story_severus", "story_marcus", "story_titus"]
+const FIGURES := ["story_julia", "story_silvanus", "story_aurelia", "story_decimus", "story_cassia", "story_severus", "story_marcus", "story_titus",
+	"story_gaius", "story_felix", "story_octavia"]
 const FEET := ["Foot_L", "Foot_R", "Toe_L", "Toe_R"]
 const OFF_GROUND := ["Climbing", "FallingFreely", "HangingfromLedge", "Swimming"]
 ## Moves the game teaches or shows, always measured; every EVERY-th other clip

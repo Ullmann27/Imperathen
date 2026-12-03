@@ -9,6 +9,9 @@ const Grove = preload("res://scripts/visuals/grove.gd")
 const Origins = preload("res://scripts/strategy/origins.gd")
 const VillageLifeWorld = preload("res://scripts/world/village_life_world.gd")
 const VillageLife = preload("res://scripts/story/village_life.gd")
+const VillageTalks = preload("res://scripts/world/village/village_talks.gd")
+const VillageBarks = preload("res://scripts/world/village/village_barks.gd")
+const NpcBehavior = preload("res://scripts/domain/npc_behavior.gd")
 const WorldCalendar = preload("res://scripts/domain/world_calendar.gd")
 const LocalWeather := preload("res://scripts/domain/local_weather.gd")
 var _weather_view: Dictionary = {}
@@ -45,6 +48,9 @@ var _dodge_direction := Vector3.ZERO
 const PatrolPeople = preload("res://scripts/domain/person_registry.gd")
 const VillageLayout = preload("res://scripts/world/village/village_layout.gd")
 var population = preload("res://scripts/world/village/village_population.gd").new()
+## Conversations of residents among themselves and the one the player may join.
+var village_talks: Node3D
+var _talk_offer: Dictionary = {}
 var regional = preload("res://scripts/world/regional_village.gd").new()
 var grove = Grove.new()
 var scenery = preload("res://scripts/world/village/village_scenery.gd").new()
@@ -1116,7 +1122,7 @@ func _build_training_yard(training: Node3D) -> void:
 	trainer.position = TRAINER_SPOT - TRAINING_LOCATION + Vector3(0, 0.9, 0)
 	yard.add_child(trainer)
 	_trainer_figure = Art.person(trainer, "resident", "italia", 45)
-	if not _trainer_figure.configure_named_adult("titus", 45):
+	if not _trainer_figure.configure_named_adult("magister_titus", 45):
 		_trainer_figure.queue_free()
 		_trainer_figure = null
 		return
@@ -1487,6 +1493,7 @@ func _physics_process(delta: float) -> void:
 			_vegetation_wind_time if _vegetation_wind_time >= 0.0 else _animation_time,
 			float(_weather_view.get("wind",1.0)),delta)
 	population.update_nearby(get_player_position(),_active and _mode == "person")
+	_update_village_talks()
 	if is_instance_valid(vegetation):
 		vegetation.set_player_position(get_player_position())
 	if not _active:
@@ -2078,6 +2085,41 @@ func _can_sit() -> bool:
 		and (not is_instance_valid(i03_props) or (not i03_props.jug_in_hand() and not i03_props.handoff.active()))
 
 
+## Everyone who stands in the village as a figure, by id.
+func village_figures() -> Dictionary:
+	var result := {}
+	for source: Variant in [population.get("actors"), village_life_world.get("actors") if is_instance_valid(village_life_world) else null]:
+		if source is Dictionary:
+			for id: String in source:
+				var actor: Variant = source[id]
+				if actor is Node3D and is_instance_valid(actor) and (actor as Node3D).is_visible_in_tree():
+					result[id] = actor
+	return result
+
+
+func talk_offer() -> Dictionary:
+	return _talk_offer.duplicate()
+
+
+func _update_village_talks() -> void:
+	var enabled := _active and _mode == "person" and NpcBehavior.enabled(_state)
+	if not enabled and not is_instance_valid(village_talks):
+		_talk_offer = {}
+		return
+	if not is_instance_valid(village_talks):
+		village_talks = VillageTalks.new()
+		village_talks.name = "VillageTalks"
+		add_child(village_talks)
+	var actors := village_figures() if enabled else {}
+	var here := get_player_position()
+	var intents := {}
+	for id: String in actors:
+		var at: Vector3 = (actors[id] as Node3D).global_position
+		if Vector2(at.x - here.x, at.z - here.z).length() <= VillageTalks.HEAR_RANGE + VillageTalks.PAIR_RANGE:
+			intents[id] = NpcBehavior.view(_state, id)
+	_talk_offer = village_talks.update(actors, intents, here, _animation_time, VillageBarks.hour_of(_state), enabled)
+
+
 func _interact() -> void:
 	if _mode != "person":
 		return
@@ -2128,6 +2170,10 @@ func _interact() -> void:
 				action_requested.emit("politics_records", {})
 				return
 			villager = village_life_world.nearest(_player.position)
+			# Two residents in conversation: stepping up to them joins it.
+			if not _talk_offer.is_empty() and (villager == str(_talk_offer.a) or villager == str(_talk_offer.b) or villager.is_empty()):
+				action_requested.emit("village_talk_join", {"a":str(_talk_offer.a), "b":str(_talk_offer.b), "topic":str(_talk_offer.topic)})
+				return
 		if not villager.is_empty():
 			action_requested.emit("village_npc", {"npc_id":villager})
 			return

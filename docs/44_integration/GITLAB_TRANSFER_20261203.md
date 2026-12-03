@@ -5,6 +5,14 @@ bauen. Dieses Dokument hält fest, was übertragen wurde, wie es geprüft wurde 
 
 **Keine Freigabe, keine APK.** Übertragen wurden Git-Stände. Es lief keine Pipeline und kein Bau.
 
+**Nachtrag vom selben Tag.** Heinz hat die Anweisung berichtigt: Es soll keinen Unterschied zwischen GitHub und GitLab
+geben, beide erhalten jeden Commit; die nächste APK wird dort gebaut, wo der Bau gerade funktioniert. Die Regel steht in
+`AGENTS.md`. Die Figuren sind inzwischen im privaten GitLab-Projekt `Ullmann27/imperathen-figuren-privat` gesichert
+(ohne Anmeldung nicht lesbar, geprüft): Laufzeitdateien, Meshy-Originale, Bestellnachweise, seit 03.12.2026 auch die
+neuen Dorfbewohner. Der erste Merge Request auf GitLab (!205) startete zwölf Jobs, die alle sofort mit
+`ci_quota_exceeded` endeten: die Rechenminuten des GitLab-Kontos sind erschöpft. GitHub Actions laufen seit 03.12.2026
+wieder.
+
 ## Ergebnis
 
 Quelle `github.com/Ullmann27/Imperathen`, Ziel `gitlab.com/Ullmann27/Imperathen` (Projekt 89577832, öffentlich).
@@ -60,8 +68,10 @@ Merge Requests lassen sich über Push-Optionen anlegen; Pipelines und Pakete sin
 
 ## Offen
 
-1. Private Ablage für Figuren bestimmen (siehe oben).
-2. Entscheidung zu den vier auseinandergelaufenen Zweigen, vor allem `main`.
-3. Erste Pipeline auf GitLab für den Arbeitszweig (läuft nur über einen Merge Request).
-4. APK-Bauweg auf GitLab: die bestehenden Bau-Jobs sind an ältere Zweigmuster gebunden und nicht für den
-   Valdora-Stand eingerichtet; nicht geprüft.
+1. Die vier auseinandergelaufenen Zweige, vor allem `main`: Solange sie verschieden sind, sind GitHub und GitLab nicht
+   vollständig gleich. Angleichen geht nur mit einer Zusammenführung oder einem Überschreiben; beides ist ohne
+   ausdrückliche Entscheidung von Heinz nicht erlaubt (kein Push auf `main`, kein Force-Push).
+2. 43 Zweige gibt es nur auf GitLab. Sie wurden nicht nach GitHub getragen.
+3. GitLab-Pipelines: erst wieder möglich, wenn Rechenminuten verfügbar sind. Kein Nachkauf ohne Heinz.
+4. APK-Bau mit Besetzung: Ein Bau in der Cloud kann die privaten Figuren derzeit nicht beziehen; dafür braucht die
+   Pipeline einen Lesezugang auf das private Figurenprojekt. Nicht eingerichtet.

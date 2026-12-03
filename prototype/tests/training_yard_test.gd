@@ -61,19 +61,19 @@ func _run() -> void:
 	_check(not stranger.configure_named_adult("nobody", 40) and not is_instance_valid(stranger.body), "An unknown named adult shows no figure")
 	_check(Roles.attach(stranger, "no_such_role") == null, "An unknown role is not attached")
 	stranger.queue_free()
-	_check(str(Registry.OWNER_STORY.get("titus", "")) == "story_titus", "Titus the trainer has his own figure in the cast")
+	_check(str(Registry.OWNER_STORY.get("magister_titus", "")) == "story_titus" and not Registry.OWNER_STORY.has("titus"), "Titus the trainer has his own figure in the cast, apart from the carter Titus of the village")
 	var target := Target.new()
 	target.set_lesson({"set_id": "archery_basics", "lesson": 3, "attempt": 2, "gear": 1, "skill": 40, "since": 10.0}, 12.5)
 	_check(target.mark().is_equal_approx(Unlocks.aim("archery_basics", 3, 2, 1, 40, 2.5)), "The target draws the mark where the rules put it")
 	target.free()
-	if not Cast.complete("titus") or not Library.has_clip("archery_shot") or not ResourceLoader.exists(Library.PACK_PATH % str(catalog.archery_shot.pack)):
+	if not Cast.complete("magister_titus") or not Library.has_clip("archery_shot") or not ResourceLoader.exists(Library.PACK_PATH % str(catalog.archery_shot.pack)):
 		_check(false, "The private trainer figure and the motion packs are installed (without them no figure is measured, so this run is no pass)")
 		_finish()
 		return
 	var titus := Person.new()
 	root.add_child(titus)
-	_check(titus.configure_named_adult("titus", 45) and titus.active_model_path.begins_with("res://assets/meshy/characters/story_titus_"), "Titus is shown as his own figure (%s)" % titus.active_model_path)
-	_check(Cast.accepts("titus", titus.active_model_path) and not Cast.accepts("severus", titus.active_model_path), "The cast accepts the figure for Titus alone")
+	_check(titus.configure_named_adult("magister_titus", 45) and titus.active_model_path.begins_with("res://assets/meshy/characters/story_titus_"), "Titus is shown as his own figure (%s)" % titus.active_model_path)
+	_check(Cast.accepts("magister_titus", titus.active_model_path) and not Cast.accepts("severus", titus.active_model_path), "The cast accepts the figure for Titus alone")
 	var shown := 0
 	for move: String in taught:
 		var can: bool = titus.can_play(move)

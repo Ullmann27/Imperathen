@@ -98,7 +98,7 @@ func _run() -> void:
 	_check((table.beats as Array).size() == 6 and table.unknown == ["eat"], "A table scene keeps what the library can show and names what it cannot (%s)" % str(table.unknown))
 	_check(str(table.beats[1].move) == "sit_and_drink" and str(table.beats[5].face) == "hearth" and str(table.beats[5].voice) == "low", "Drinking at table; talking half turned to the fire")
 	# A figure plays it.
-	if not Cast.complete("titus") or not ResourceLoader.exists(Library.PACK_PATH % str(catalog.shouting_angrily.pack)):
+	if not Cast.complete("magister_titus") or not ResourceLoader.exists(Library.PACK_PATH % str(catalog.shouting_angrily.pack)):
 		_check(false, "The private trainer figure and the motion packs are installed (without them no figure is measured, so this run is no pass)")
 		_finish()
 		return
@@ -106,7 +106,7 @@ func _run() -> void:
 	root.add_child(holder)
 	var titus := Person.new()
 	holder.add_child(titus)
-	_check(titus.configure_named_adult("titus", 45), "Titus stands in as the one who is told")
+	_check(titus.configure_named_adult("magister_titus", 45), "Titus stands in as the one who is told")
 	var speaker := Node3D.new()
 	root.add_child(speaker)
 	speaker.global_position = Vector3(0.0, 0.0, 3.0)

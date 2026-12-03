@@ -3,20 +3,26 @@ extends RefCounted
 ## Four imported tiers are required together so distance cannot swap identity.
 
 const PATH := "res://assets/meshy/characters/%s_%d.glb"
-const SUPPORTED := ["unit_roman_signifer", "unit_germanic_axe_fighter", "unit_legacy_blacksmith", "unit_legacy_tunic_villager", "story_julia", "story_silvanus", "story_aurelia", "story_decimus", "story_cassia", "story_severus", "story_marcus", "story_titus"]
+const SUPPORTED := ["unit_roman_signifer", "unit_germanic_axe_fighter", "unit_legacy_blacksmith", "unit_legacy_tunic_villager", "story_julia", "story_silvanus", "story_aurelia", "story_decimus", "story_cassia", "story_severus", "story_marcus", "story_titus",
+	"story_gaius", "story_felix", "story_octavia"]
 ## A recovered story face belongs to that person, not to a random crowd slot.
 ## The story_* figures are the owner's individual Meshy originals with Meshy's
 ## own skeleton and clips (tools/characters/build_story_parent.py).
 const OWNER_STORY := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy_tunic_villager", "julia": "story_julia", "silvanus": "story_silvanus",
 	"aurelia": "story_aurelia", "decimus": "story_decimus", "cassia": "story_cassia", "severus": "story_severus",
-	# Titus, the veteran who trains the village boys: no resident slot, he stands at the training yard.
-	"titus": "story_titus"}
+	# The veteran who trains the village boys: no resident slot, he stands at the
+	# training yard. He is not the carter Titus of the village.
+	"magister_titus": "story_titus",
+	# Residents of Valdora with a figure of their own (03.12.2026), each a person
+	# with their own face. The carter Titus has none yet and is not shown.
+	"gaius": "story_gaius", "felix": "story_felix", "octavia": "story_octavia"}
 ## The village boy Marcus as a child: his own figure with his own skeleton and
 ## clips. He is the player's friend, never a resident slot, and he is not the
 ## separate arena Marcus (marcus_model.gd), who keeps his own files.
 const YOUTH_FRIEND := "story_marcus"
 ## The one appearance each named original may be shown as.
-const OWNER_APPEARANCE := {"julia": "civilian_woman", "aurelia": "civilian_woman", "cassia": "civilian_woman", "decimus": "elder", "severus": "legionary"}
+const OWNER_APPEARANCE := {"julia": "civilian_woman", "aurelia": "civilian_woman", "cassia": "civilian_woman", "decimus": "elder", "severus": "legionary",
+	"octavia": "civilian_woman"}
 
 ## Metres one cycle of the figure's own walking and running clip covers,
 ## measured on the feet by tools/characters/build_story_parent.py.
@@ -29,6 +35,9 @@ const OWNER_STRIDES := {
 	"story_severus": {"march": 1.351, "run": 2.812},
 	"story_marcus": {"march": 1.174, "run": 2.465},
 	"story_titus": {"march": 1.390, "run": 2.868},
+	"story_gaius": {"march": 1.337, "run": 2.852},
+	"story_octavia": {"march": 1.280, "run": 2.639},
+	"story_felix": {"march": 1.356, "run": 2.812},
 }
 
 

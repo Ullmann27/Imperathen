@@ -41,7 +41,9 @@ PEOPLE = {
     "cassia": {"asset": "story_cassia", "height": 1.70,
                "sha256": "fa0f501063466ad98d9310c2c4ad4f7397fd03fdd11e422d861056f38f170068"},
     # Generated on 03.12.2026 for the gate watchman; not yet seen by the owner.
-    "severus": {"asset": "story_severus", "height": 1.74,
+    # A wide mail sleeve and a cloak hang on his forearm joint: only the arm
+    # itself turns with the hand, not what is worn over it.
+    "severus": {"asset": "story_severus", "height": 1.74, "forearm_reach": (0.045, 0.06),
                 "sha256": "97f0fecbab450b5e1cd839ff289e6cecd52140101227d3757ba738ccc258df35"},
     # The village boy Marcus, generated on 03.12.2026 from a photorealistic
     # reference picture after the owner rejected the doll-like face and the
@@ -56,8 +58,21 @@ PEOPLE = {
     # of action 0.
     "titus": {"asset": "story_titus", "height": 1.76, "stand_tall": 0.75,
               "sha256": "ed04e600805d185136fd8b634e2ae059cad31cce7ee8ea6fe936d01962bdf2fb"},
+    # Residents of Valdora, generated on 03.12.2026 from text, each one person
+    # with a face of their own. Meshy did not keep to sex and age in every
+    # order, so a figure plays the resident it fits, and a figure that fits
+    # nobody, or whose hands came without finger joints, is not built. Not yet
+    # seen by the owner.
+    "gaius": {"asset": "story_gaius", "height": 1.70, "stand_tall": 0.75,
+              "sha256": "73b1f47bc2174ac058e17aad07afe072abac33c61c508f4a201736c805c152f7"},
+    "felix": {"asset": "story_felix", "height": 1.72, "stand_tall": 0.75,
+              "sha256": "fe87e5bfc302d204807645f36b2be1a33248e14c9f52b3f4b4b188fcc1a725ae"},
+    "octavia": {"asset": "story_octavia", "height": 1.58,
+                "sha256": "d8dee4a1aa64d248a530852d9bdc53c62499c5c4910bbdb2d0cd93f1981f7c96"},
 }
 TIERS = ((0, 32000, 2048), (1, 12000, 1024), (2, 4000, 512), (3, 1400, 256))
+# The nearest tier keeps the hands as delivered; the others are never seen close.
+HANDS_WHOLE = (0,)
 # Clips that travel are kept on the spot: the game moves the figure itself.
 IN_PLACE = ("march", "run")
 # Clips in which the figure stands. Meshy's standing clips keep the knees bent
@@ -120,6 +135,281 @@ def weld(obj) -> dict:
         polygon.use_smooth = True
     mesh.update()
     return {"open_edges_as_delivered": before, "open_edges_welded": open_edges(mesh), "vertices": len(mesh.vertices)}
+
+
+def hand_group_vertices(obj) -> set:
+    """Vertices that mostly follow a hand or finger joint."""
+    names = {group.index: group.name for group in obj.vertex_groups}
+    return {vertex.index for vertex in obj.data.vertices
+            if sum(entry.weight for entry in vertex.groups if "Hand" in names.get(entry.group, "")) > 0.5}
+
+
+def hand_triangles(mesh, vertices: set) -> int:
+    return sum(1 for polygon in mesh.polygons if all(index in vertices for index in polygon.vertices))
+
+
+def spare_hands(obj):
+    """A vertex group that lets the reduction take everything but the hands."""
+    hands = hand_group_vertices(obj)
+    group = obj.vertex_groups.new(name="ReduceElsewhere")
+    group.add([vertex.index for vertex in obj.data.vertices if vertex.index not in hands], 1.0, "REPLACE")
+    return group, hands
+
+
+def painted_images(material) -> dict:
+    """The images behind the colour, the roughness and the normal of a material."""
+    found = {}
+    shader = next((node for node in material.node_tree.nodes if node.type == "BSDF_PRINCIPLED"), None)
+    if shader is None:
+        return found
+    for socket in ("Base Color", "Roughness", "Normal"):
+        pending = [link.from_node for link in shader.inputs[socket].links]
+        while pending:
+            node = pending.pop()
+            if node.type == "TEX_IMAGE" and node.image is not None:
+                found[socket] = node
+                break
+            pending += [link.from_node for entry in node.inputs for link in entry.links]
+    return found
+
+
+def repaint(bodies, texture: Path) -> None:
+    """Meshy repainted the same model on the same texture layout: the rigged
+    body takes the new images and keeps its surface, skin and joints."""
+    loaded = load(texture)
+    source = next(obj for obj in loaded if obj.type == "MESH")
+    fresh = painted_images(source.data.materials[0])
+    if "Base Color" not in fresh:
+        raise SystemExit("The repainted model carries no colour image")
+    for body in bodies:
+        if len(body.data.vertices) and abs(len(source.data.polygons) - len(body.data.polygons)) > len(body.data.polygons) * .005:
+            raise SystemExit("The repainted model is not the rigged surface")
+        for material in body.data.materials:
+            for socket, node in painted_images(material).items():
+                if socket in fresh:
+                    node.image = fresh[socket].image
+    for image in [node.image for node in fresh.values()]:
+        image.use_fake_user = True
+    discard(loaded)
+
+
+FINGERS = ("Index", "Middle", "Ring", "Pinky")
+# How far a finger joint turns from its rest: knuckle, middle joint, tip; thumb.
+FINGER_LIMITS = {1: 95.0, 2: 110.0, 3: 80.0}
+THUMB_LIMIT = 70.0
+
+
+def fused_fingers(obj) -> dict:
+    """Sides on which neighbouring fingers are one piece of surface.
+
+    Meshy often models a hand with the fingers closed and no gap between
+    them. Its skeleton still gives each finger joints; bent one by one, the
+    shared skin between them stretches into lumps. Counted here: edges that
+    join the outer joints of two different fingers."""
+    names = {group.index: group.name for group in obj.vertex_groups}
+    owner = {}
+    for vertex in obj.data.vertices:
+        best = max(vertex.groups, key=lambda entry: entry.weight, default=None)
+        if best is None:
+            continue
+        name = names.get(best.group, "")
+        for side in ("Left", "Right"):
+            for finger in FINGERS:
+                if name in (side + "Hand" + finger + "2", side + "Hand" + finger + "3"):
+                    owner[vertex.index] = (side, finger)
+    bridges = {"Left": 0, "Right": 0}
+    for edge in obj.data.edges:
+        first, second = owner.get(edge.vertices[0]), owner.get(edge.vertices[1])
+        if first and second and first[0] == second[0] and first[1] != second[1]:
+            bridges[first[0]] += 1
+    return bridges
+
+
+def finger_curves(action, bone: str) -> list:
+    path = 'pose.bones["%s"].rotation_quaternion' % bone
+    found = [action.fcurves.find(path, index=index) for index in range(4)]
+    return found if all(found) else []
+
+
+def tend_fingers(action, arm, together: set) -> dict:
+    """Finger joints within what a finger can do; on a hand whose fingers are
+    one piece of surface the four fingers follow the middle finger, so the
+    hand opens and closes as a whole instead of pulling its skin apart."""
+    start, end = (int(round(value)) for value in action.frame_range)
+    frames = range(start, end + 1)
+    limited = 0
+    followed = 0
+
+    def read(curves, frame):
+        return Quaternion([curve.evaluate(frame) for curve in curves]).normalized()
+
+    def write(bone, values):
+        path = 'pose.bones["%s"].rotation_quaternion' % bone
+        for index in range(4):
+            old = action.fcurves.find(path, index=index)
+            if old is not None:
+                action.fcurves.remove(old)
+            curve = action.fcurves.new(path, index=index, action_group=bone)
+            curve.keyframe_points.add(len(values))
+            for point, (frame, value) in zip(curve.keyframe_points, values):
+                point.co = (frame, value[index])
+                point.interpolation = "LINEAR"
+            curve.update()
+
+    for side in ("Left", "Right"):
+        for joint in (1, 2, 3):
+            lead = side + "HandMiddle%d" % joint
+            lead_curves = finger_curves(action, lead) if lead in arm.data.bones else []
+            lead_rest = arm.data.bones[lead].matrix_local.to_quaternion() if lead_curves else None
+            lead_values = [read(lead_curves, frame) for frame in frames] if lead_curves else []
+            for finger in FINGERS + ("Thumb",):
+                bone = side + "Hand%s%d" % (finger, joint)
+                if bone not in arm.data.bones:
+                    continue
+                curves = finger_curves(action, bone)
+                if side in together and finger not in ("Middle", "Thumb") and lead_curves:
+                    # The middle finger's turn, carried over in the space of the hand at rest.
+                    rest = arm.data.bones[bone].matrix_local.to_quaternion()
+                    values = [(rest.inverted() @ lead_rest @ value @ lead_rest.inverted() @ rest).normalized() for value in lead_values]
+                    followed += 1
+                elif curves:
+                    values = [read(curves, frame) for frame in frames]
+                else:
+                    continue
+                limit = math.radians(THUMB_LIMIT if finger == "Thumb" else FINGER_LIMITS[joint])
+                kept = []
+                for frame, value in zip(frames, values):
+                    if value.w < 0.0:
+                        value = -value
+                    angle = 2.0 * math.acos(max(-1.0, min(1.0, value.w)))
+                    if angle > limit:
+                        value = Quaternion().slerp(value, limit / angle)
+                        limited += 1
+                    kept.append((frame, value))
+                write(bone, kept)
+    return {"keys_limited": limited, "joints_following_the_middle_finger": followed}
+
+
+# Meshy's skeleton has one forearm joint and turns the hand about the forearm's
+# axis at the wrist alone (up to 120 degrees in its own clips): the skin is
+# wrung in one ring. A forearm turns along its whole length. Two more joints on
+# the forearm's axis take half and all of the hand's turn; the forearm's skin
+# is handed to them gradually from elbow to wrist. The game turns them from
+# the hand's pose in every frame (prototype/scripts/visuals/forearm_twist.gd),
+# so this holds for the figure's own clips and for the motion library alike.
+FOREARM_TWIST = (("ForearmTwist1", 0.5), ("ForearmTwist2", 1.0))
+# Metres from the forearm's line: within the first everything turns with the
+# arm, beyond the second nothing does (a forearm is 4 to 5 cm thick from its line).
+FOREARM_REACH = (0.065, 0.095)
+# What a wrist can bend away from the forearm's line.
+WRIST_BEND_LIMIT = 80.0
+
+
+def forearm_twist(arm, body, reach=None) -> dict:
+    reach = reach or FOREARM_REACH
+    report = {}
+    span = {}
+    bpy.ops.object.select_all(action="DESELECT")
+    arm.select_set(True)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    for side in ("L", "R"):
+        forearm = arm.data.edit_bones["Forearm_" + side]
+        hand = arm.data.edit_bones["Hand_" + side]
+        start, end = forearm.head.copy(), hand.head.copy()
+        span[side] = (start, end)
+        for name, at in FOREARM_TWIST:
+            bone = arm.data.edit_bones.new("%s_%s" % (name, side))
+            # The forearm's own frame, moved along its axis: turned about that
+            # axis the joint turns the skin about the forearm's line.
+            bone.head = forearm.head
+            bone.tail = forearm.tail
+            bone.roll = forearm.roll
+            bone.matrix = forearm.matrix.copy()
+            bone.length = max(0.02, (end - start).length * 0.2)
+            bone.translate(start.lerp(end, min(at, 0.9)) - bone.head)
+            bone.parent = forearm
+            bone.use_connect = False
+            bone.use_deform = True
+    bpy.ops.object.mode_set(mode="OBJECT")
+    to_arm = arm.matrix_world.inverted() @ body.matrix_world
+    for side in ("L", "R"):
+        start, end = span[side]
+        line = end - start
+        length = line.length
+        source = body.vertex_groups.get("Forearm_" + side)
+        if source is None or length < 0.05:
+            raise SystemExit("No forearm to hand the turn of the hand to on side " + side)
+        groups = [body.vertex_groups.new(name="%s_%s" % (name, side)) for name, _ in FOREARM_TWIST]
+        moved = 0
+        for vertex in body.data.vertices:
+            weight = next((entry.weight for entry in vertex.groups if entry.group == source.index), 0.0)
+            if weight <= 0.0:
+                continue
+            offset = (to_arm @ vertex.co) - start
+            along = max(0.0, min(1.0, offset.dot(line) / (length * length)))
+            # Only what lies on the arm turns with it: a cloak or a wide sleeve
+            # that Meshy hung on the forearm joint stays where it hangs.
+            away = (offset - line * (offset.dot(line) / (length * length))).length
+            along *= max(0.0, min(1.0, (reach[1] - away) / (reach[1] - reach[0])))
+            if along <= 0.5:
+                shares = (1.0 - 2.0 * along, 2.0 * along, 0.0)
+            else:
+                shares = (0.0, 2.0 - 2.0 * along, 2.0 * along - 1.0)
+            source.add([vertex.index], weight * shares[0], "REPLACE")
+            for group, share in zip(groups, shares[1:]):
+                if share > 0.0:
+                    group.add([vertex.index], weight * share, "REPLACE")
+            moved += 1
+        report[side] = {"forearm_m": round(length, 3), "vertices_shared_along_the_forearm": moved}
+    return report
+
+
+def tend_wrists(action, arm) -> dict:
+    """The hand's bend away from the forearm's line within what a wrist can
+    do; its turn about that line is left as Meshy animated it (the forearm
+    joints take it up)."""
+    start, end = (int(round(value)) for value in action.frame_range)
+    frames = range(start, end + 1)
+    limit = math.radians(WRIST_BEND_LIMIT)
+    limited = 0
+    widest = 0.0
+    for side in ("L", "R"):
+        bone = "Hand_" + side
+        curves = finger_curves(action, bone)
+        if not curves:
+            continue
+        hand = arm.data.bones[bone]
+        forearm = arm.data.bones["Forearm_" + side]
+        # The forearm's line as the resting hand sees it.
+        axis = (hand.matrix_local.to_3x3().inverted() @ (hand.head_local - forearm.head_local)).normalized()
+        kept = []
+        for frame in frames:
+            value = Quaternion([curve.evaluate(frame) for curve in curves]).normalized()
+            if value.w < 0.0:
+                value = -value
+            along = Vector((value.x, value.y, value.z)).dot(axis)
+            twist = Quaternion((value.w, along * axis.x, along * axis.y, along * axis.z))
+            twist = twist.normalized() if twist.magnitude > 1e-6 else Quaternion()
+            swing = value @ twist.inverted()
+            if swing.w < 0.0:
+                swing = -swing
+            angle = 2.0 * math.acos(max(-1.0, min(1.0, swing.w)))
+            widest = max(widest, math.degrees(angle))
+            if angle > limit:
+                value = (Quaternion().slerp(swing, limit / angle) @ twist).normalized()
+                limited += 1
+            kept.append((frame, value))
+        path = 'pose.bones["%s"].rotation_quaternion' % bone
+        for index in range(4):
+            action.fcurves.remove(action.fcurves.find(path, index=index))
+            curve = action.fcurves.new(path, index=index, action_group=bone)
+            curve.keyframe_points.add(len(kept))
+            for point, (frame, value) in zip(curve.keyframe_points, kept):
+                point.co = (frame, value[index])
+                point.interpolation = "LINEAR"
+            curve.update()
+    return {"keys_limited": limited, "widest_bend_delivered_degrees": round(widest, 1)}
 
 
 def load(path: Path):
@@ -313,6 +603,7 @@ def main() -> None:
     parser.add_argument("--person", choices=sorted(PEOPLE), required=True)
     parser.add_argument("--original", type=Path, required=True)
     parser.add_argument("--rigged", type=Path, required=True)
+    parser.add_argument("--texture", type=Path, help="GLB of the same model with the approved repainted texture (same texture layout)")
     parser.add_argument("--clip", action="append", default=[], help="NAME=FILE.glb")
     parser.add_argument("--out", type=Path, default=OUT)
     parser.add_argument("--report", type=Path, required=True)
@@ -330,6 +621,12 @@ def main() -> None:
     arm = next(obj for obj in rigged if obj.type == "ARMATURE")
     # The importer adds a helper shape for the joints; only skinned meshes are the body.
     bodies = [obj for obj in rigged if obj.type == "MESH" and obj.find_armature() == arm]
+    if person.get("texture_sha256"):
+        if args.texture is None or digest(args.texture) != person["texture_sha256"]:
+            raise SystemExit("The approved repainted texture of " + args.person + " is missing or differs")
+        repaint(bodies, args.texture)
+    elif args.texture is not None:
+        raise SystemExit(args.person + " has no approved repainted texture")
     built = surface(bodies)
     # Meshy's rigging may split or weld a few seam vertices; it may not reshape the body.
     if abs(built["triangles"] - approved["triangles"]) > approved["triangles"] * .005 or abs(built["width_per_height"] - approved["width_per_height"]) > .01 \
@@ -409,7 +706,15 @@ def main() -> None:
         material.name = "Meshy_" + person["asset"]
     welded = weld(body)
     laid = lay_hair_spikes(body, arm, float(person["hair_spike_m"])) if person.get("hair_spike_m") else 0
+    bridges = fused_fingers(body)
+    # A handful of shared edges is a web at the knuckles; a closed hand has hundreds.
+    together = {side for side, count in bridges.items() if count >= 40}
+    fingers = {name: tend_fingers(action, arm, together) for name, action in clips.items()}
+    wrists = {name: tend_wrists(action, arm) for name, action in clips.items()}
+    forearms = forearm_twist(arm, body, person.get("forearm_reach"))
     full = len(body.data.polygons)
+    spare, hand_vertices = spare_hands(body)
+    hands_full = hand_triangles(body.data, hand_vertices)
     images = [image for image in bpy.data.images if image.size[0] > 0]
     sizes = {image.name: tuple(image.size) for image in images}
     args.out.mkdir(parents=True, exist_ok=True)
@@ -422,6 +727,10 @@ def main() -> None:
         tier = bpy.context.object
         modifier = tier.modifiers.new("Reduce", "DECIMATE")
         modifier.ratio = min(1.0, triangles / full)
+        if level in HANDS_WHOLE:
+            # Seen from near, fingers need every triangle Meshy gave them.
+            modifier.vertex_group = spare.name
+            modifier.vertex_group_factor = 1000.0
         # Reduce before the skin so every remaining vertex keeps its weights.
         bpy.ops.object.modifier_move_to_index(modifier=modifier.name, index=0)
         bpy.ops.object.modifier_apply(modifier=modifier.name)
@@ -441,11 +750,17 @@ def main() -> None:
                                   export_animations=True, export_animation_mode="NLA_TRACKS", export_skins=True,
                                   export_image_format="JPEG", export_jpeg_quality=90, export_yup=True,
                                   export_force_sampling=True, export_optimize_animation_size=True)
+        kept = hand_triangles(tier.data, hand_group_vertices(tier))
+        if level in HANDS_WHOLE and kept < hands_full * 0.9:
+            raise SystemExit("Tier %d lost its fingers: %d of %d hand triangles left" % (level, kept, hands_full))
         files.append({"name": path.name, "bytes": path.stat().st_size, "sha256": digest(path),
-                      "triangles": len(tier.data.polygons), "open_edges": torn, "texture": texture})
+                      "triangles": len(tier.data.polygons), "hand_triangles": kept, "open_edges": torn, "texture": texture})
         body.hide_set(False)
         bpy.data.objects.remove(tier, do_unlink=True)
     report = {"schema": "imperathen.story-parent-build/v1", "person": args.person, "asset": person["asset"],
+              "hand_triangles_as_delivered": hands_full,
+              "edges_joining_two_fingers": bridges, "hands_moved_as_a_whole": sorted(together), "finger_care": fingers,
+              "wrist_care": wrists, "forearm_turn_joints": forearms,
               "original_sha256": person["sha256"], "rigged_sha256": digest(args.rigged),
               "approved_surface": approved, "rigged_surface": built, "source_textures": sizes, "weld": welded,
               "joints": len(arm.data.bones), "clips": lengths, "strides_m": strides, "root_travel_m": travel, "stance_degrees_taken": stance,

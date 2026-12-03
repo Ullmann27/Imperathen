@@ -94,7 +94,7 @@ func _run() -> void:
 	var yard: Node = game.world.get_node_or_null("TrainingGround/Yard")
 	_check(yard != null and yard.visible and yard.get_node_or_null("Trainer") != null, "The yard with butt, rack and trainer stands in the village")
 	var trainer: Node3D = game.world.trainer_figure()
-	var cast_ready: bool = Cast.complete("titus")
+	var cast_ready: bool = Cast.complete("magister_titus")
 	_check(cast_ready, "The private trainer figure is installed (without it no figure is measured, so this run is no pass)")
 	if cast_ready:
 		_check(is_instance_valid(trainer) and str(trainer.active_model_path).contains("story_titus_"), "Titus stands there as his own figure")

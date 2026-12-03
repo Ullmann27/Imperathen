@@ -36,6 +36,7 @@ const MarcusModel := preload("res://scripts/visuals/marcus_model.gd")
 const MarcusArenaScene := preload("res://scripts/world/marcus_arena.gd")
 const AdultCast := preload("res://scripts/visuals/adult_cast.gd")
 const VillageLayout := preload("res://scripts/world/village/village_layout.gd")
+const VillageTalks := preload("res://scripts/world/village/village_talks.gd")
 const CAST_NOTICE := "Die individuellen Erwachsenenmodelle für diesen Bereich sind noch in Arbeit."
 const SAVE_PATH = "user://imperathen_campaign.json"
 
@@ -83,6 +84,7 @@ var opening_checkpoint_failed := false
 var pending_opening: Dictionary = {}
 var frontier_npc := ""
 var village_npc := ""
+var _village_talk: Dictionary = {}
 var village_tab := "overview"
 var gear_shop := "market"
 var simulation_elapsed := 0.0
@@ -757,6 +759,7 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 		"continue": _continue_game()
 		"pause": _pause()
 		"resume": _resume()
+		"village_talk_reply": _answer_village_talk(str(payload.get("reply", "")))
 		"save": _save()
 		"menu": _request_menu()
 		"confirm_menu":
@@ -844,6 +847,7 @@ func _on_world_action(action: String, payload: Dictionary) -> void:
 			_command(action, payload)
 		"companion_interact": _show_companion()
 		"village_npc": _show_village_npc(str(payload.get("npc_id", "")))
+		"village_talk_join": _show_village_talk(payload)
 		"village_panel": _show_village_panel("overview")
 		"freight_receipt": ui.notify(preload("res://scripts/domain/regional_freight.gd").status(model.data.village.economy))
 		"waystation_market":
@@ -1136,6 +1140,51 @@ func _show_village_npc(npc_id: String) -> void:
 	ui.show_village_dialog(dialog)
 	_play_live_dialogue(str(dialog.get("text", "")), npc_id, world.get_cinematic_figure(npc_id))
 	print("IMPERATHEN_VILLAGE_DIALOG: " + npc_id)
+
+
+## The player steps up to two residents who are talking and joins in. Nothing
+## is credited: it is a conversation, not a task.
+func _show_village_talk(offer: Dictionary) -> void:
+	if screen != "playing":
+		return
+	var first := str(offer.get("a", ""))
+	var second := str(offer.get("b", ""))
+	var names: Array = [_village_talk_name(first), _village_talk_name(second)]
+	var dialog: Dictionary = VillageTalks.join_offer(str(offer.get("topic", "")), names[0], names[1])
+	if dialog.is_empty():
+		return
+	_village_talk = {"a": first, "b": second, "topic": str(offer.get("topic", "")), "names": names}
+	screen = "dialog"
+	world.set_active(false)
+	var choices: Array = []
+	for reply: Dictionary in dialog.replies:
+		choices.append({"label": str(reply.label), "action": "village_talk_reply", "payload": {"reply": str(reply.id)}, "enabled": true, "reason": ""})
+	choices.append({"label": "Zuhören und weitergehen", "action": "resume", "enabled": true, "reason": ""})
+	ui.show_dialog(str(dialog.title), str(dialog.text), choices)
+	print("IMPERATHEN_VILLAGE_TALK_JOINED: %s %s %s" % [first, second, _village_talk.topic])
+
+
+func _answer_village_talk(reply: String) -> void:
+	if screen != "dialog" or _village_talk.is_empty():
+		return
+	var names: Array = _village_talk.names
+	var said: Dictionary = VillageTalks.answer(str(_village_talk.topic), reply, names[0], names[1])
+	if said.is_empty():
+		return
+	var speaker := str(_village_talk.a) if int(said.who) == 0 else str(_village_talk.b)
+	_village_talk = {}
+	ui.show_dialog(str(said.speaker), str(said.text), [{"label": "Weitergehen", "action": "resume", "enabled": true, "reason": ""}])
+	_play_live_dialogue(str(said.text), speaker, world.get_cinematic_figure(speaker))
+	print("IMPERATHEN_VILLAGE_TALK_ANSWERED: %s %s" % [speaker, reply])
+
+
+func _village_talk_name(id: String) -> String:
+	for resident: Dictionary in VillageLayout.RESIDENTS:
+		if str(resident.id) == id:
+			return str(resident.name)
+	if VillageLife.NPCS.has(id):
+		return str(VillageLife.NPCS[id].name)
+	return id.capitalize()
 
 
 func _village_command(command: String, args: Dictionary) -> void:
