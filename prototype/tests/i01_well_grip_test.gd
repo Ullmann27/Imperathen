@@ -85,6 +85,11 @@ var stills: Array = []
 var calibrate := false
 var wrap_calibration := false
 var markers := {}
+## Review aid: --dump-solid=<mesh> stores, for the deepest frame of every skin
+## group in that mesh, each skin point inside it and the mesh's own corners,
+## both in the space of the hand joint that carries the deepest point.
+var dump_solid := ""
+var dumps := {}
 
 
 func _initialize() -> void:
@@ -100,6 +105,8 @@ func _initialize() -> void:
 		elif arg.begins_with("--stills="):
 			for value: String in arg.trim_prefix("--stills=").split(","):
 				stills.append(float(value))
+		elif arg.begins_with("--dump-solid="):
+			dump_solid = arg.trim_prefix("--dump-solid=")
 		elif arg == "--calibrate":
 			calibrate = true
 		elif arg == "--calibrate-wrap":
@@ -416,6 +423,7 @@ func _in_solids(points: PackedVector3Array, solids: Array) -> Array:
 		var deepest := 0.0
 		var deepest_index := -1
 		var inside_points := 0
+		var inside := PackedInt32Array()
 		for point_index in points.size():
 			var world_point := points[point_index]
 			var local := to_local * world_point
@@ -435,12 +443,40 @@ func _in_solids(points: PackedVector3Array, solids: Array) -> Array:
 			if votes < 4:
 				continue
 			inside_points += 1
+			inside.append(point_index)
 			if nearest > deepest:
 				deepest = nearest
 				deepest_index = point_index
 		if deepest_index >= 0:
-			met.append({"what": str(solid.name), "depth_m": deepest, "points": inside_points, "index": deepest_index})
+			met.append({"what": str(solid.name), "depth_m": deepest, "points": inside_points, "index": deepest_index, "inside": inside, "solid": solid})
 	return met
+
+
+func _dump(skeleton: Skeleton3D, skin: Array, world_points: PackedVector3Array, met: Dictionary, joint: int, at: String) -> Dictionary:
+	var side := skeleton.get_bone_name(joint).right(1)
+	var hand := skeleton.find_bone("Hand_" + (side if side in ["L", "R"] else "R"))
+	var to_hand := (skeleton.global_transform * skeleton.get_bone_global_pose(hand)).affine_inverse()
+	var inside: Array = []
+	for index: int in met.inside:
+		var mix: Array = skin[index]
+		var most: Array = mix[0]
+		for part_of: Array in mix:
+			if float(part_of[2]) > float(most[2]):
+				most = part_of
+		var local := to_hand * world_points[index]
+		inside.append([skeleton.get_bone_name(int(most[0])), snappedf(local.x, 0.0001), snappedf(local.y, 0.0001), snappedf(local.z, 0.0001)])
+	var corners := {}
+	var instance: MeshInstance3D = (met.solid as Dictionary).instance
+	for vertex: Vector3 in (met.solid as Dictionary).faces:
+		var local := to_hand * (instance.global_transform * vertex)
+		corners[Vector3i(local * 10000.0)] = [snappedf(local.x, 0.0001), snappedf(local.y, 0.0001), snappedf(local.z, 0.0001)]
+	var joints := {}
+	for name: String in ["Forearm_", "Palm_", "FingerCurl_", "Thumb_"]:
+		var bone := skeleton.find_bone(name + skeleton.get_bone_name(hand).right(1))
+		if bone >= 0:
+			var local := to_hand * (skeleton.global_transform * skeleton.get_bone_global_pose(bone).origin)
+			joints[name] = [snappedf(local.x, 0.0001), snappedf(local.y, 0.0001), snappedf(local.z, 0.0001)]
+	return {"at": at, "hand": skeleton.get_bone_name(hand), "inside": inside, "solid": corners.values(), "joints": joints}
 
 
 ## Review aid for HandPose.WRAP: where a round bar finds room in the crook of
@@ -796,6 +832,8 @@ func _run() -> void:
 						if float(part_of[2]) > 0.5:
 							joint = int(part_of[0])
 					var at: Vector3 = (world.regional.water_well as Node3D).to_local(world_points[int(met.index)])
+					if str(met.what) == dump_solid:
+						dumps[key] = _dump(skeleton, groups[group], world_points, met, joint, "%s %.2f s" % [phase, props._jug_clock])
 					known.merge({"group": group, "what": met.what, "depth_m": met.depth_m, "phase": phase, "second": props._jug_clock, "points": met.points, "joint": skeleton.get_bone_name(joint), "in_well": [snappedf(at.x, 0.001), snappedf(at.y, 0.001), snappedf(at.z, 0.001)]}, true)
 				in_solid[key] = known
 		if frame % 4 == 0:
@@ -974,7 +1012,7 @@ func _run() -> void:
 		var where := "nothing met" if float(deepest.depth_m) <= 0.0 else "deepest %.1f mm in %s at %s %.2f s, %s, %d samples over %.0f mm" % [float(deepest.depth_m) * 1000.0, str(deepest.what), str(deepest.phase), float(deepest.second), str(deepest.joint), over, MAX_SKIN_IN_SOLID_M * 1000.0]
 		_check(float(deepest.depth_m) <= MAX_SKIN_IN_SOLID_M, "The skin of %s never lies inside a solid of well or jug (%s)" % [group, where])
 	_finish({"phases": phases, "worst": worst, "enclosure": enclosed.values(), "body_in_bucket": through_by_phase, "gaze": gaze, "body_skin_points": body_skin.size(), "bucket_samples": bucket_frames, "jug_points": jug_points.size(),
-		"skin_in_solids": {"limit_m": MAX_SKIN_IN_SOLID_M, "samples": solid_samples, "meshes": solids.map(func(solid: Dictionary) -> String: return str(solid.name)), "met": in_solid.values()}, "timeline": rows, "frames": shot})
+		"skin_in_solids": {"limit_m": MAX_SKIN_IN_SOLID_M, "samples": solid_samples, "meshes": solids.map(func(solid: Dictionary) -> String: return str(solid.name)), "met": in_solid.values()}, "dump": dumps, "timeline": rows, "frames": shot})
 
 
 func _finish(extra: Dictionary) -> void:
