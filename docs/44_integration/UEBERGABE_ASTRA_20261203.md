@@ -17,7 +17,7 @@ Stand: Technisch läuft die Kampagne im Test vom Vorspann (I‑00) bis zum Ende 
 zivile Junge und der getrennte Arena-Marcus sind eingebaut. Die Bewegungen der Erwachsenen kommen aus Meshy. Es gibt
 drei lokal gebaute, nicht freigegebene Test-APKs. Für ein fertiges Spielerlebnis fehlen vor allem **Handlungen mit
 Gegenständen und Händen**, **Führung für den Spieler**, **Stimmen** und **Leben im Dorf**. Abschnitt 7 ist der
-Arbeitsplan dafür, je Abschnitt mit geprüften Befunden und Abnahmekriterien. Bei den Animationen liegt Astras Stärke.
+Arbeitsplan dafür, je Abschnitt mit Befunden (nicht gegengeprüft) und Abnahmekriterien. Bei den Animationen liegt Astras Stärke.
 
 ---
 
@@ -47,7 +47,9 @@ Arbeite NICHT nur an der Anfangssequenz oder an I-01. Gehe so vor:
 1. Zuerst alle drei Missionen ohne Blocker durchgehend spielbar machen (Start → Ende I-03, im echten Main).
 2. Dann je Mission die Handlungen und Animationen auf Heinz’ Niveau bringen – deine Stärke.
 3. Dann Feinschliff: Stimmen, Kamera, Leben im Dorf, Übergänge.
-Abschnitt 7 ist dein Arbeitsplan mit geprüften Befunden (Datei:Zeile) und Abnahmekriterien je Abschnitt.
+Abschnitt 7 ist dein Arbeitsplan mit Befunden (Datei:Zeile) und Abnahmekriterien je Abschnitt. Die Befunde sind von
+je einem Prüfer erhoben und nicht gegengeprüft: vor jedem Umbau am Code bestätigen. I-03 ist noch nicht geprüft –
+das ist dein erster Schritt für I-03.
 Wenn alle drei Missionen die Abnahmekriterien erfüllen, baue einen Test-APK-Kandidaten (Abschnitt 6) und melde Heinz
 ehrlich, was davon nur headless/im Bild geprüft ist und was auf dem Fold7 noch zu bestätigen ist.
 Bewegungen holst du aus Meshy (Rigging und Animation über die Meshy-API), nicht aus Ersatzquellen.
