@@ -40,8 +40,15 @@ static func _word(side: String) -> String:
 
 
 static func fits(skeleton: Skeleton3D, side: String = "L") -> bool:
-	return is_instance_valid(skeleton) and skeleton.find_bone("Hand_" + side) >= 0 \
-		and skeleton.find_bone(_word(side) + "HandMiddle3") >= 0 and skeleton.find_bone(_word(side) + "HandThumb1") >= 0
+	if not is_instance_valid(skeleton) or skeleton.find_bone("Hand_" + side) < 0:
+		return false
+	var word := _word(side)
+	# Some named Meshy residents lack an intermediate or outside finger
+	# joint. The exact skin-to-handle solver addresses every one of these.
+	for joint: String in ["Middle1", "Middle2", "Middle3", "Thumb1", "Index1", "Pinky1"]:
+		if skeleton.find_bone(word + "Hand" + joint) < 0:
+			return false
+	return true
 
 
 ## The resting hand in the skeleton's space: x along the fingers, y the way

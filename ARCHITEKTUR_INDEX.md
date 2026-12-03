@@ -2713,6 +2713,11 @@
 - `static func apply(body: Node3D, look: Dictionary, level: int) -> void`
 - `static func parent_skin(look: Dictionary, source: StandardMaterial3D) -> ShaderMaterial`
 
+## prototype/scripts/visuals/resident_walk_style.gd
+
+- `extends RefCounted`
+- `func apply(animator: AnimationPlayer, rig: Skeleton3D, asset: String, phase: float, speed: float) -> void`
+
 ## prototype/scripts/visuals/role_performer.gd
 
 - `extends Node`

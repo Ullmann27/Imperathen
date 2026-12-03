@@ -55,7 +55,6 @@ const BASKET_HANDLE_HALF_M := 0.067
 const BASKET_HAND_HALF_M := 0.03
 const MeshyEquipment := preload("res://scripts/visuals/meshy_equipment.gd")
 const RaiderStrike := preload("res://scripts/domain/raider_strike.gd")
-const HERO_PATH := "res://assets/characters/hero_quality_%d.glb"
 const MarcusModel := preload("res://scripts/visuals/marcus_model.gd")
 const MESHY_YOUTH_PATH := "res://assets/characters/hero_meshy_italia_%d.glb"
 const YouthOutfit := preload("res://scripts/visuals/youth_outfit.gd")
@@ -172,6 +171,7 @@ var _city_role := ""
 var _city_wealth := -1
 var look: Dictionary = {}
 var _resident_tempo := 1.0
+var _resident_walk_style := preload("res://scripts/visuals/resident_walk_style.gd").new()
 var _loaned_gear := false
 var _gear_nodes: Array[Node3D] = []
 var meshy_asset_id := ""
@@ -294,7 +294,7 @@ func configure_meshy_youth(enabled: bool = true, outfit: String = "") -> bool:
 	if selected!=_meshy_youth or (selected and shown!=youth_outfit):
 		_meshy_youth = selected
 		youth_outfit = shown
-		if body:
+		if selected or is_instance_valid(body):
 			_reload(maxi(0,detail))
 	return selected
 
@@ -396,16 +396,12 @@ func _path(level: int) -> String:
 		var meshy_path := MeshyCharacters.path_for(meshy_asset_id, age, level)
 		if not meshy_path.is_empty():
 			return meshy_path
-	# Other origins retain their own appearances.
-	if role == "player" and home == "italia":
-		if _meshy_youth and age>=12 and age<18 and youth_outfit_installed(youth_outfit):
+	if home == "italia":
+		# A missing or unassigned youth does not stand for a named character.
+		# The original player outfit and the original companion bind separately.
+		if role == "player" and _meshy_youth and age >= 12 and youth_outfit_installed(youth_outfit):
 			return youth_path(level)
-		var complete_set := true
-		for candidate in 4:
-			if not ResourceLoader.exists(HERO_PATH % candidate, "PackedScene"):
-				complete_set = false
-		if complete_set:
-			return HERO_PATH % level
+		return ""
 	return _legacy_path(level)
 
 
@@ -445,11 +441,11 @@ func _reload(level: int) -> void:
 		if previous_path.ends_with(old_suffix) and path.ends_with(new_suffix) and previous_path.trim_suffix(old_suffix) == path.trim_suffix(new_suffix):
 			push_warning("Character LOD unavailable; retaining working model: " + path)
 			return
-	if not replacement and age < 18 and path != _legacy_path(level):
+	if not replacement and age < 18 and home != "italia" and path != _legacy_path(level):
 		path = _legacy_path(level)
 		replacement = _instantiate(path)
 	if not replacement:
-		if age >= 18:
+		if age >= 18 or home == "italia":
 			_withhold_body(level)
 		push_warning("Character model unavailable: " + path)
 		return
@@ -1726,6 +1722,7 @@ func _advance_motion18(delta: float) -> void:
 
 
 func _apply_motion(review: bool = false) -> void:
+	_resident_walk_style.sampled_clip = ""
 	if _gait_comparison != null and clip in ["march", "run"]:
 		_gait_comparison.apply(_motion.skeleton, clip, phase)
 		_motion.blend_transition()
@@ -1734,6 +1731,9 @@ func _apply_motion(review: bool = false) -> void:
 	if _uses_owner_civilian():
 		# These are the actual fitted and tested imported body clips. Never
 		# replace them with the procedural base-rig pose at the same time.
+		if not review and not _posed and role == "resident" and clip == "march" and detail <= 1 \
+				and not _conversation_focused and _resident_prop_kind.is_empty() and not _has_sword and not _has_shield:
+			_resident_walk_style.apply(animator, _motion.skeleton, meshy_asset_id, phase, speed)
 		_motion.blend_transition()
 		_apply_presenting_hands()
 		return
