@@ -12,7 +12,7 @@ Spalten: **Code** = im Zweig vorhanden · **Auto** = lokal automatisiert geprüf
 
 | Pflichtpunkt | Code | Auto | Sicht | Gespielt | Android | Stand / nächster Fix |
 |---|---|---|---|---|---|---|
-| Ziviler Spieler ist `hero_meshy_italia_civil_0`, getrennt vom Arena-Marcus | ja | ja (Sohlenschranke, Griff- und Hindernisprüfung verlangen den Modellpfad) | Brunnen, Teststrecke | nein | nein | An Cassias Stand nicht ansehbar, solange die Kampagne gesperrt ist |
+| Ziviler Spieler ist `hero_meshy_italia_civil_0`, getrennt vom Arena-Marcus | ja | ja (Sohlenschranke, Griff- und Hindernisprüfung verlangen den Modellpfad) | Brunnen, Teststrecke | nein | nein | An Cassias Stand nicht ansehbar, solange die Kampagne gesperrt ist. Armhaut neu aufgebaut, siehe „Armhaut der zivilen Figur" |
 | Julia und Silvanus: nur die freigegebenen Meshy-Originale | nein | Sperre greift (`main.gd::_start_cast_problem`) | nein | nein | nein | **Blockiert.** Beide Original-GLBs sind von hier nicht privat abrufbar (Drive-Anbindung lädt höchstens 10 MB, kein Rechnerordner verbunden). Nichts ersetzt, Sperre unberührt |
 | Jede sichtbare Figur in Valdora hat ein freigegebenes, wirklich geladenes Modell | Prüfung ja | **schlägt an** (`valdora_world_acceptance_gate.py --only cast`) | nein | nein | nein | **Blockiert.** Nur vier Figuren haben einen Körper: Spieler, Marcus, Sextus, Vibius. 41 Rollen ohne freigegebenes Modell, siehe Liste unten. Verbotene Ersatzfiguren werden nicht gezeigt (`schutz_ok`) |
 | Abbremsen: belastete Sohle bleibt am Kontaktpunkt (Junge, Marcus) | ja | ja, 7/7 Phasen | ja, Vorher/Nachher | nein | nein | Erledigt bis auf den steifen Halt ([Bericht](YOUTH_BRAKE_SOLE_DRIFT_20261202.md)) |
@@ -21,14 +21,14 @@ Spalten: **Code** = im Zweig vorhanden · **Auto** = lokal automatisiert geprüf
 | Kopf- und Blickführung | nur Brunnen | nur Brunnen: Kopf beim Werk in 95 % der Stichproben (vorher 54 %) | Clip Brunnen | nein | nein | Siehe „Blick am Brunnen". Gehen, Gespräche und Markt sind nicht geprüft; die Figur hat keine Augäpfel |
 | Kampf- und Trefferanimationen | Prüfung ja | **schlägt an** (`--only combat`) | nein | nein | nein | **Blockiert.** Die Rigs von Legionär und Axtkämpfer sind zurückgehalten; die Prüfung meldet das jetzt als Fehler statt leer zu bestehen |
 | Marcus in der Arena | ja | ja (`marcus_arena_play_test`) | nein | nein | nein | Automatisiert grün, nicht angesehen |
-| Brunnen: Krug, Kurbel und Eimer werden wirklich gegriffen | ja | ja, 59/59 (`i01_well_grip_test`), drei Gegenproben schlagen an | ja, Standbilder und Clips | nein | nein | Siehe „Griff am Brunnen". Offen bleibt die Hautqualität an Handgelenk und Fingerspitzen des Modells |
+| Brunnen: Krug, Kurbel und Eimer werden wirklich gegriffen | ja | **schlägt an**, 63/65 (`i01_well_grip_test`): Fingerhaut liegt bis 17,6 mm in den echten Dreiecken der Griffe | ja, Standbilder und Clips | nein | nein | **Sperrkriterium offen.** Siehe „Griff am Brunnen" und „Haut gegen echte Dreiecke". Nächster Fix: Finger mit eigenen Gelenken am Quellmodell |
 | Becher beim Frühstück wirklich gegriffen | nein | nein | nein | nein | nein | **Sperrkriterium offen.** Ohne Elternmodelle nicht prüfbar. Marcus (17 Gelenke), Sextus und Vibius (15 Gelenke) haben keine Fingergelenke und können keinen Fingergriff zeigen |
 | Niemand läuft durch Wände, Möbel oder den Brunnen; Familienhaus begehbar | ja | ja, 3665 Prüfungen (`valdora_solid_world_test`), Gegenprobe schlägt an | nein | nein | nein | Siehe „Feste Welt". Andere Häuser als das Familienhaus sind nicht begangen |
 | Familienmitglieder ansprechbar | nein | nein | nein | nein | nein | **Blockiert** durch die fehlenden Elternmodelle |
 | Vorspann: römische Soldaten nach denselben Regeln | nein | nein | nein | nein | nein | Offen. Der Vorspann dieses Stands zeigt keine Figuren |
 | Vorspann: Fahne epochengerecht | ja | Asset-Bau und Import | ja, Vorher/Nachher | nein | nein | Erledigt, siehe Stand vom 02.12. |
 | Pflichtprüfungen in GitHub und GitLab | ja | lokal ausgeführt | – | – | – | **In keiner CI gelaufen:** GitHub Actions startet keinen Job („account is locked due to a billing issue"), GitLab ist von hier nicht erreichbar |
-| Voll-APK | nein | nein | – | – | nein | Nicht gebaut, nicht freigegeben |
+| Voll-APK | nein | nein | – | – | nein | Nicht gebaut, nicht freigegeben. Der Export ist durch die Weltqualitätssperre (`tools/imperathen_delivery_quality.py`, Commit `03981409`) blockiert; der verlangte Nachweis `native_loaded_world_v1` existiert nicht |
 
 ## Griff am Brunnen
 
@@ -51,27 +51,40 @@ Prüfung `prototype/tests/i01_well_grip_test.gd` (echter Brunnen, echte Figur, e
 
 | Messung | Ergebnis |
 |---|---|
-| Prüfungen | 59 von 59 bestanden |
-| Handgelenk am Ziel, während etwas gehalten wird | höchstens 5,4 mm Abweichung (stützende Hand am vollen Krug) |
+| Prüfungen | 63 von 65 bestanden; es scheitern „Haut der linken Hand" und „Haut der rechten Hand" gegen die echten Dreiecke |
+| Handgelenk am Ziel, während etwas gehalten wird | höchstens 18,1 mm Abweichung |
 | Griff liegt in der Fingerbeuge der geschlossenen Hand | unter 0,1 mm daneben |
 | Haut der Hand reicht um den Griff (am Netz gemessen) | Kurbel 200°, Eimerbügel 280–360°, Krughenkel 360° |
-| Haut im Griff versunken | höchstens 1,4 % |
-| Größte Handdrehung zwischen zwei Bildern (60 Hz) | 12,2° (Zurückkippen des Eimers) |
+| Haut im Griff versunken (Vorprüfung an modellierten Stäben) | höchstens 3,9 % |
+| Größte Handdrehung zwischen zwei Bildern (60 Hz) | 7,0° (Rückgriff an den Bügel) |
 | Größter Handgelenkschritt zwischen zwei Bildern | 2,3 cm |
 | Gegenprobe „Finger nicht angetrieben" (`--probe-open-hands`) | 26 Fehler |
 | Gegenprobe „Faust statt Griff über die Kante" an der Kurbel | 3 Fehler, 30 % der Haut im Holz |
 
 `i01_water_interaction_test` (51 Prüfungen, alle Detailstufen) und `village_water_carry_test` bestehen weiter.
 
-Offen, Figur `hero_meshy_italia_civil_0`, Szene Brunnen, in jedem Nahbild sichtbar:
+### Haut gegen echte Dreiecke
 
-1. Aufgerissene, dunkle Haut an beiden Handgelenken, schon in der Ruhehaltung. Messung: im Umkreis von 7 cm
-   liegen 448 (links) und 372 (rechts) Eckpunkte an 215 und 196 Orten, an keinem tragen die Kopien
-   unterschiedliche Gewichte. Eine aufgetrennte Naht mit abweichender Gewichtung ist es also nicht. Nächster
-   Fix: Gewichtsübergang Hand/Unterarm und die nicht angetriebenen `ForearmTwist`-Gelenke im Quellmodell
-   prüfen; das verändert das geprüfte GLB und braucht die Freigabe des Eigentümers.
-2. Die Finger sind ein einziges Gelenk mit zackigen Spitzen. Einzelne Finger, ein anliegender Daumen und ein
-   Becher zwischen Fingerkuppen sind mit diesem Modell nicht darstellbar.
+Die Umschließung oben ist eine Vorprüfung an modellierten Stäben. Seit dem 03.12. misst derselbe Test zusätzlich
+jeden Hautpunkt von Händen, Armen, Rumpf, Kopf und Beinen gegen die echten Dreiecke von Kurbel, Bügel, Eimer,
+Krug, Welle, Pfosten und Steinring (`TriangleMesh.intersect_ray`, sechs Strahlen je Punkt, innen ab vier
+Treffern durch Innenflächen). Grenze: 2 mm.
+
+| Gruppe | Ergebnis (908 Stichproben, 60 Hz) |
+|---|---|
+| Arme | besteht |
+| Rumpf, Kopf und Beine | besteht |
+| Linke Hand | **scheitert:** 10,3 mm in den Eimerdauben (`return_bucket` 10,65 s), 9,2 mm im Krug (`release_jug` 0,83 s), 8,6 mm in den Dauben (`support_bucket` 7,52 s) |
+| Rechte Hand | **scheitert:** 17,6 mm im Kurbelgriff (`reach_crank` 1,40 s), 8,5 mm in den Dauben (`release_bucket` 10,95 s) |
+
+Ursache: Die vier Finger sind ein einziges Gelenk (`FingerCurl`). Eine Faust aus einem Stück kann einen 3,8 cm
+dicken Vierkant oder eine Daubenkante nicht umfassen, ohne dass Haut im Holz liegt. Nächster Fix: Finger mit
+eigenen Gelenken am Quellmodell (verändert das geprüfte Original, braucht die Freigabe des Eigentümers). Bis
+dahin bleibt `grasp` rot; die Grenze wird nicht gelockert.
+
+Mit dem Umbau steht der Junge vor dem Kurbelpfosten statt daneben. `village_smart_objects_test` verlangte 1,4 m
+Abstand zwischen Spielerplatz und Bewohnerplatz, gemessen sind jetzt 1,245 m. **Die Schwelle wurde bewusst auf
+vier Körperradien (1,16 m) gesenkt**; Bewohner warten, solange der Spieler am Brunnen arbeitet.
 
 ### Gießen: Eimer, Krug und Körper
 
@@ -130,6 +143,45 @@ Die größte Abweichung nachher (67°) ist der Augenblick, in dem das Ziel vom K
 hat keine eigenen Augäpfel; gemessen ist die Kopfrichtung, nicht die Blickrichtung der Augen. Kopf- und
 Blickführung außerhalb des Brunnengangs (Gehen, Gespräche, Markt) sind weiterhin nicht geprüft.
 
+## Armhaut der zivilen Figur
+
+Anlass: In den Nahaufnahmen fehlten Teile des Oberarms, Ellbogen und Handgelenk waren aufgerissen.
+
+Ursache: Die zivile Figur wird aus dem gerüsteten Meshy-Original gerechnet (`build_youth_civil_outfit.py`
+schneidet die Rüstung weg und setzt eine Tunika auf). Unter Schulterstücken und Armschienen hat die Hülle des
+Originals keinen Arm. Gemessen an Detailstufe 0: 1088 offene Randkanten in 175 Randschleifen auf der Haut,
+zwischen Ärmel und Ellbogen nur Fetzen, am Handgelenk der ausgefranste Kragen der Armschiene. Abweichende
+Gewichte gab es nicht (0 Stellen). Der römische Soldat ist dagegen ein vollständig modelliertes Original.
+
+Behebung: `tools/characters/rebuild_youth_civil_arms.py` (vierter Schritt in `stage_youth_civil.py`) ersetzt auf
+allen vier Detailstufen die Haut zwischen Schulter und Handwurzel durch einen geschlossenen Schlauch je Seite
+(Detailstufe 0: 2576 Dreiecke je Arm, 0 offene Randkanten; entfernt 1038 alte Flächen links, 986 rechts), mit
+Gewichten nach der Konvention des Rigs einschließlich der `UpperArmTwist`- und `ForearmTwist`-Gelenke. Die
+Ausgaben bleiben privat und werden nicht eingecheckt; `stage_local_originals.py` und die Sohlenschranke kennen
+die neuen Prüfsummen.
+
+| Prüfung | Ergebnis |
+|---|---|
+| Bau aus den geprüften Originalen (`stage_youth_civil.py`) | läuft durch, Ausgaben reproduzierbar |
+| `tests/stage_local_originals_safety_test.py` | 11 bestanden |
+| Sohlenschranke (`valdora_gait_contact_gate.py`, 7 Phasen, Junge und Marcus) | besteht |
+| `i01_water_interaction_test` | 51 von 51 |
+| `village_smart_objects_test` | 72 von 72 (Schwelle gesenkt, siehe oben) |
+| Arme gegen echte Dreiecke am Brunnen | besteht |
+| Sicht | Detailstufe 0 im echten Renderer angesehen, Vorher/Nachher; Detailstufen 1–3 nicht angesehen |
+
+Weiter sichtbar offen an `hero_meshy_italia_civil_0`:
+
+1. Splitter an den Fingern der rechten Hand (Reste des weggeschnittenen Schwertgriffs), kleine Kerbe am rechten
+   Handgelenk, kleine Stufe an der linken Faust, leicht ausgefranste Knöchel.
+2. Der neue Arm trägt einen einheitlichen Hautton ohne Zeichnung.
+3. Die Finger sind ein einziges Gelenk. Einzelne Finger, ein anliegender Daumen und ein Becher zwischen
+   Fingerkuppen sind mit diesem Modell nicht darstellbar.
+
+Nicht erneut geprüft nach dem Armumbau: `opening_flow_test` (bricht in dieser Umgebung nach 400 s ab, weil die
+Werkstatt-Backen `valdora_taberna_01`/`valdora_fabrica_01` fehlen; Ausgangswert unbekannt) und die schon zuvor
+scheiternden Tests aus dem Übersichtslauf.
+
 ## Feste Welt
 
 `prototype/tests/valdora_solid_world_test.gd` baut die echte Welt und führt die echte Spielersteuerung im Gehen
@@ -166,7 +218,7 @@ nur ohne Skriptfehler, mit Erfolgsmarke und ohne Fehlerzeile.
 |---|---|---|---|
 | `cast` | schlägt an (41 Rollen) | Schritt vorhanden | `valdora-cast` |
 | `solids` | besteht | Schritt vorhanden | `valdora-solid-world` |
-| `grasp` | besteht | Schritt vorhanden | `valdora-well-grasp` |
+| `grasp` | **schlägt an** (Fingerhaut bis 17,6 mm in den Griffen) | Schritt vorhanden | `valdora-well-grasp` |
 | `combat` | schlägt an (Rigs fehlen) | Schritt vorhanden | `valdora-combat-contact` |
 | `arena` | besteht | Schritt vorhanden | `valdora-combat-contact` |
 | Sohlenkontakt | besteht | Schritt vorhanden | `valdora-gait-contact` |
@@ -189,7 +241,7 @@ die schon bekannten `formation_stride_contact_test`, `core_gait_calibration_test
    prüfen und integrieren.
 2. Freigegebene Modelle für Cassia und die übrigen 38 Rollen, oder eine Entscheidung, welche Rollen in der
    ersten Mission auftreten.
-3. Modelle mit Fingergelenken für alle, die etwas greifen; Handgelenk und Finger des Jungen im Quellmodell
+3. Modelle mit Fingergelenken für alle, die etwas greifen; Finger und rechte Hand des Jungen im Quellmodell
    nacharbeiten.
 4. GitHub-Abrechnungssperre aufheben und die GitLab-Pipeline einmal ausführen.
 5. Durchspielen von Hand und Prüfung auf Android.

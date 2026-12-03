@@ -31,6 +31,9 @@ const BUCKET_RADIUS_M := 0.17
 const BUCKET_FLOOR_M := 0.0075
 const BUCKET_RIM_M := 0.3075
 const MAX_BODY_IN_BUCKET_M := 0.01
+## Skin pressed on a surface it holds gives this much; deeper, it has passed
+## through the real triangles of crank, bail, bucket, jug, axle, post or stone.
+const MAX_SKIN_IN_SOLID_M := 0.002
 ## What the held bucket must stay clear of at the well, in the well's own
 ## space as measured on village_well.glb in its working size: the winding axle
 ## along X and the two posts that carry it.
@@ -50,6 +53,8 @@ const GAZE_ON_WORK_DEG := 30.0
 const MIN_GAZE_SHARE := 0.75
 const MAX_HEAD_STEP_DEG := 6.0
 ## Who holds what: the hand that must be closed while the object moves.
+## Six ways out of a solid, none along an edge of a box.
+const RAYS: Array[Vector3] = [Vector3(0.36, 0.48, 0.8), Vector3(-0.8, 0.36, 0.48), Vector3(0.48, -0.8, 0.36), Vector3(-0.36, -0.48, -0.8), Vector3(0.8, -0.36, -0.48), Vector3(-0.48, 0.8, -0.36)]
 const REACH := {"reach_crank": "R", "reach_bucket": "R", "grasp_full_jug": "L"}
 const RELEASE := {"release_jug": "L", "release_crank": "R", "release_bucket": "R"}
 const CRANK := ["lower_bucket", "raise_bucket", "secure_bucket"]
@@ -76,6 +81,7 @@ var camera: Camera3D
 var shot := 0
 var stills: Array = []
 var calibrate := false
+var wrap_calibration := false
 var markers := {}
 
 
@@ -94,6 +100,8 @@ func _initialize() -> void:
 				stills.append(float(value))
 		elif arg == "--calibrate":
 			calibrate = true
+		elif arg == "--calibrate-wrap":
+			wrap_calibration = true
 		elif arg == "--probe-no-work-gaze":
 			# Negative probe: the head as it was before, never turned to the work.
 			no_work_gaze = true
@@ -344,6 +352,168 @@ func _enclosure(skeleton: Skeleton3D, skin: Array, at: Vector3, axis: Vector3, s
 	return {"around_deg": sectors.size() * 20.0, "sunk_share": float(sunk) / float(maxi(near, 1)), "skin_points": near}
 
 
+## Every mesh of the well, its bucket and the jug as its real triangles.
+## `outer` turns a face's own normal into the one that points out of the solid:
+## a ray that leaves a closed solid from one of its faces and meets nothing
+## went outward.
+func _solids(nodes: Array) -> Array:
+	var solids: Array = []
+	for node: Node in nodes:
+		for instance: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false) + ([node] if node is MeshInstance3D else []):
+			if instance.mesh == null:
+				continue
+			var triangles := instance.mesh.generate_triangle_mesh()
+			var faces := triangles.get_faces()
+			var count := faces.size() / 3
+			var votes := 0
+			for face in range(0, count, maxi(count / 48, 1)):
+				var normal := _face_normal(faces, face).normalized()
+				var middle := (faces[face * 3] + faces[face * 3 + 1] + faces[face * 3 + 2]) / 3.0
+				if triangles.intersect_ray(middle + normal * 0.0002, normal).is_empty():
+					votes += 1
+				if triangles.intersect_ray(middle - normal * 0.0002, -normal).is_empty():
+					votes -= 1
+			solids.append({"name": String(instance.name), "instance": instance, "triangles": triangles, "faces": faces, "box": instance.mesh.get_aabb(), "outer": signf(votes), "count": count, "votes": votes})
+	return solids
+
+
+func _face_normal(faces: PackedVector3Array, face: int) -> Vector3:
+	return (faces[face * 3 + 1] - faces[face * 3]).cross(faces[face * 3 + 2] - faces[face * 3])
+
+
+## Skin as world points in this frame.
+func _skin_world(skeleton: Skeleton3D, skin: Array, poses: Array) -> PackedVector3Array:
+	var points := PackedVector3Array()
+	points.resize(skin.size())
+	var index := 0
+	for mix: Array in skin:
+		var point := Vector3.ZERO
+		for part: Array in mix:
+			point += ((poses[part[0]] as Transform3D) * (part[1] as Vector3)) * float(part[2])
+		points[index] = skeleton.global_transform * point
+		index += 1
+	return points
+
+
+## For every visible solid that skin has entered: the deepest point, in metres.
+## A point is inside when rays in most directions leave through the inner side
+## of a face; its depth is the nearest of those faces' planes, so never less
+## than the true way out.
+func _in_solids(points: PackedVector3Array, solids: Array) -> Array:
+	var met: Array = []
+	for solid: Dictionary in solids:
+		var instance: MeshInstance3D = solid.instance
+		if not instance.is_visible_in_tree():
+			continue
+		var to_world := instance.global_transform
+		var to_local := to_world.affine_inverse()
+		var box: AABB = solid.box
+		var triangles: TriangleMesh = solid.triangles
+		var faces: PackedVector3Array = solid.faces
+		var outer: float = solid.outer
+		var deepest := 0.0
+		var deepest_index := -1
+		var inside_points := 0
+		for point_index in points.size():
+			var world_point := points[point_index]
+			var local := to_local * world_point
+			if not box.has_point(local):
+				continue
+			var votes := 0
+			var nearest := INF
+			for index in RAYS.size():
+				var hit := triangles.intersect_ray(local, RAYS[index])
+				if hit.is_empty() or _face_normal(faces, int(hit.face_index)).dot(RAYS[index]) * outer <= 0.0:
+					if index == 1 and votes == 0:
+						break
+					continue
+				votes += 1
+				var face := int(hit.face_index) * 3
+				nearest = minf(nearest, absf(Plane(to_world * faces[face], to_world * faces[face + 1], to_world * faces[face + 2]).distance_to(world_point)))
+			if votes < 4:
+				continue
+			inside_points += 1
+			if nearest > deepest:
+				deepest = nearest
+				deepest_index = point_index
+		if deepest_index >= 0:
+			met.append({"what": str(solid.name), "depth_m": deepest, "points": inside_points, "index": deepest_index})
+	return met
+
+
+## Review aid for HandPose.WRAP: where a round bar finds room in the crook of
+## the closing hand without entering its skin. The hand takes a level bar in
+## front of the shoulder through the production solver; its skin is read in the
+## solver's own hand frame (x along the bar, y along the fingers, z toward the
+## palm side), relative to the place the solver holds a thin handle.
+func _calibrate_wrap(world: Node, skeleton: Skeleton3D) -> void:
+	var figure: Node3D = world._figure
+	var size := skeleton.global_basis.get_scale().y
+	for side: String in ["L", "R"]:
+		var bones := {}
+		for joint: String in HAND_JOINTS:
+			bones[skeleton.find_bone(joint + side)] = true
+		var skin := _skin(figure, skeleton, bones, 0.5, 2.0, 1)
+		figure.sample_pose("idle", 0.0)
+		var shoulder: Vector3 = skeleton.to_global(skeleton.get_bone_global_pose(skeleton.find_bone("Arm_" + side)).origin)
+		var across: Vector3 = figure.hand_medial(side)
+		var best_forward := Vector3.ZERO
+		var least := INF
+		for forward: Vector3 in [across.cross(Vector3.UP).normalized(), -across.cross(Vector3.UP).normalized()]:
+			figure.sample_pose("idle", 0.0)
+			var grasp := {"at": shoulder + Vector3.DOWN * 0.2 + forward * 0.25, "axis": across, "palm": Vector3.DOWN, "along": forward, "hold": 1.0, "weight": 1.0}
+			figure.apply_hand_grasps(grasp if side == "L" else {}, grasp if side == "R" else {}, 0.0)
+			var residual: Vector2 = figure.get_meta("water_wrist_residual_m", Vector2.ZERO)
+			if (residual.x if side == "L" else residual.y) < least:
+				least = residual.x if side == "L" else residual.y
+				best_forward = forward
+		var at := shoulder + Vector3.DOWN * 0.2 + best_forward * 0.25
+		for closure: float in [1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2]:
+			figure.sample_pose("idle", 0.0)
+			var grasp := {"at": at, "axis": across, "palm": Vector3.DOWN, "along": best_forward, "hold": closure, "weight": 1.0}
+			figure.apply_hand_grasps(grasp if side == "L" else {}, grasp if side == "R" else {}, 0.0)
+			var frame: Basis = figure.hand_frame(side, at, across, Vector3.DOWN, best_forward)
+			var poses: Array = []
+			for bone in skeleton.get_bone_count():
+				poses.append(skeleton.get_bone_global_pose(bone))
+			var cloud := PackedVector2Array()
+			var dump: Array = []
+			for point: Vector3 in _skin_world(skeleton, skin, poses):
+				var local := frame.inverse() * (point - at) / size
+				cloud.append(Vector2(local.y, local.z))
+				dump.append([snappedf(local.x, 0.0001), snappedf(local.y, 0.0001), snappedf(local.z, 0.0001)])
+			if not output.is_empty():
+				var file := FileAccess.open("%s-%s-%d.json" % [output, side, roundi(closure * 10.0)], FileAccess.WRITE)
+				file.store_string(JSON.stringify(dump))
+			var line := "WRAP %s closure %.1f residual %.1f mm:" % [side, closure, least * 1000.0]
+			for radius: float in [0.010, 0.013, 0.017, 0.0205]:
+				var chosen := Vector2.INF
+				var chosen_cover := -1
+				var chosen_slack := INF
+				for row in range(-30, 51):
+					for column in range(-30, 51):
+						var centre := Vector2(row, column) * 0.001
+						var clearance := INF
+						var sectors := {}
+						for point: Vector2 in cloud:
+							var distance := point.distance_to(centre)
+							if distance < clearance:
+								clearance = distance
+								if clearance < radius:
+									break
+							if distance < radius + 0.008:
+								sectors[int(floor(rad_to_deg((point - centre).angle() + PI) / 20.0)) % 18] = true
+						if clearance < radius:
+							continue
+						if sectors.size() > chosen_cover or (sectors.size() == chosen_cover and clearance - radius < chosen_slack):
+							chosen = centre
+							chosen_cover = sectors.size()
+							chosen_slack = clearance - radius
+				line += " r%.1f -> y %+.0f z %+.0f mm, %d deg, slack %.1f mm;" % [radius * 1000.0, chosen.x * 1000.0, chosen.y * 1000.0, chosen_cover * 20, chosen_slack * 1000.0]
+			print(line)
+	quit(0)
+
+
 func _wrist(skeleton: Skeleton3D, side: String) -> Vector3:
 	return skeleton.to_global(skeleton.get_bone_global_pose(skeleton.find_bone("Hand_" + side)).origin)
 
@@ -497,6 +667,9 @@ func _run() -> void:
 	props.set_process(false)
 	if not frames_dir.is_empty():
 		_stage(world)
+	if wrap_calibration:
+		_calibrate_wrap(world, skeleton)
+		return
 	if calibrate:
 		# Review aid: the right hand at fixed finger angles, palm and back.
 		world._figure.sample_pose("idle", 0.0)
@@ -533,6 +706,20 @@ func _run() -> void:
 	world._figure.work_gaze_enabled = not no_work_gaze
 	var jug_points := _mesh_points(props.jug_node(), 900)
 	var through_by_phase := {}
+	var arm_bones := {}
+	for joint: String in ["Arm_", "UpperArmTwist_", "Forearm_", "ForearmTwist_"]:
+		for side: String in ["L", "R"]:
+			arm_bones[skeleton.find_bone(joint + side)] = true
+	var arm_skin := _skin(world._figure, skeleton, arm_bones, 0.2001, 2.0, 1)
+	var solids := _solids([world.regional.water_well, props.jug_node()])
+	var whole_hands := {}
+	for side: String in ["L", "R"]:
+		var hand_bones := {}
+		for joint: String in HAND_JOINTS:
+			hand_bones[skeleton.find_bone(joint + side)] = true
+		whole_hands[side] = _skin(world._figure, skeleton, hand_bones, 0.5, 2.0, 1)
+	var in_solid := {}
+	var solid_samples := 0
 	var last_hands := {}
 	var last_wrists := {}
 	var last_engaged := {}
@@ -583,6 +770,31 @@ func _run() -> void:
 					gaze.fastest_at = "%s %.2f s" % [phase, props._jug_clock]
 			last_look = looks
 			last_look_frame = frame
+		var poses: Array = []
+		for bone in skeleton.get_bone_count():
+			poses.append(skeleton.get_bone_global_pose(bone))
+		var groups := {"hand L": whole_hands.L, "hand R": whole_hands.R}
+		if frame % 2 == 0:
+			groups["arms"] = arm_skin
+			groups["trunk, head and legs"] = body_skin
+		solid_samples += 1
+		for group: String in groups:
+			var world_points := _skin_world(skeleton, groups[group], poses)
+			for met: Dictionary in _in_solids(world_points, solids):
+				var key := "%s in %s" % [group, str(met.what)]
+				var known: Dictionary = in_solid.get(key, {"depth_m": 0.0, "samples": 0, "over": 0})
+				known.samples = int(known.samples) + 1
+				if float(met.depth_m) > MAX_SKIN_IN_SOLID_M:
+					known.over = int(known.over) + 1
+				if float(met.depth_m) > float(known.depth_m):
+					var mix: Array = groups[group][int(met.index)]
+					var joint := int((mix[0] as Array)[0])
+					for part_of: Array in mix:
+						if float(part_of[2]) > 0.5:
+							joint = int(part_of[0])
+					var at: Vector3 = (world.regional.water_well as Node3D).to_local(world_points[int(met.index)])
+					known.merge({"group": group, "what": met.what, "depth_m": met.depth_m, "phase": phase, "second": props._jug_clock, "points": met.points, "joint": skeleton.get_bone_name(joint), "in_well": [snappedf(at.x, 0.001), snappedf(at.y, 0.001), snappedf(at.z, 0.001)]}, true)
+				in_solid[key] = known
 		if frame % 4 == 0:
 			var frame_hit := _body_in_well(skeleton, body_skin, props._water_motion.well)
 			if float(frame_hit.depth_m) > float(worst.body_in_well_m):
@@ -744,7 +956,22 @@ func _run() -> void:
 	_check(float(gaze.fastest_step_deg) <= MAX_HEAD_STEP_DEG, "The head never snaps between two samples (fastest %.1f degrees: %s)" % [float(gaze.fastest_step_deg), str(gaze.fastest_at)])
 	_check(props.full_jug_carried(), "The full jug returns to carry")
 	_check(_flexion(skeleton, "L") >= CLOSED, "The carrying left hand stays closed on the jug afterwards (closure %.2f)" % _flexion(skeleton, "L"))
-	_finish({"phases": phases, "worst": worst, "enclosure": enclosed.values(), "body_in_bucket": through_by_phase, "gaze": gaze, "body_skin_points": body_skin.size(), "bucket_samples": bucket_frames, "jug_points": jug_points.size(), "timeline": rows, "frames": shot})
+	# Real skin against the real triangles of well and jug: the handles' own
+	# meshes, not the bars the enclosure pre-check models.
+	_check(solids.size() >= 8 and solid_samples >= 600, "The skin was measured against %d closed meshes of well and jug in %d samples" % [solids.size(), solid_samples])
+	for group: String in ["hand L", "hand R", "arms", "trunk, head and legs"]:
+		var deepest := {"depth_m": 0.0}
+		var over := 0
+		for key: String in in_solid:
+			if str(in_solid[key].get("group", "")) != group:
+				continue
+			over += int(in_solid[key].over)
+			if float(in_solid[key].depth_m) > float(deepest.depth_m):
+				deepest = in_solid[key]
+		var where := "nothing met" if float(deepest.depth_m) <= 0.0 else "deepest %.1f mm in %s at %s %.2f s, %s, %d samples over %.0f mm" % [float(deepest.depth_m) * 1000.0, str(deepest.what), str(deepest.phase), float(deepest.second), str(deepest.joint), over, MAX_SKIN_IN_SOLID_M * 1000.0]
+		_check(float(deepest.depth_m) <= MAX_SKIN_IN_SOLID_M, "The skin of %s never lies inside a solid of well or jug (%s)" % [group, where])
+	_finish({"phases": phases, "worst": worst, "enclosure": enclosed.values(), "body_in_bucket": through_by_phase, "gaze": gaze, "body_skin_points": body_skin.size(), "bucket_samples": bucket_frames, "jug_points": jug_points.size(),
+		"skin_in_solids": {"limit_m": MAX_SKIN_IN_SOLID_M, "samples": solid_samples, "meshes": solids.map(func(solid: Dictionary) -> String: return str(solid.name)), "met": in_solid.values()}, "timeline": rows, "frames": shot})
 
 
 func _finish(extra: Dictionary) -> void:

@@ -19,14 +19,15 @@ ROOT = Path(__file__).resolve().parents[2]
 ACTORS = ("boy", "marcus")
 KEYS = ("below_floor_025m_samples", "max_penetration_m", "max_floor_gap_m", "sole_drift_max_m")
 ## The civil player figure is the owner's original and never the arena Marcus.
-## Its LOD0 has two documented builds of the same pinned source archive:
-## tools/integration/stage_local_originals.py (PINNED_OUTPUTS) and the
-## Debian/Ubuntu producers in
-## docs/44_integration/evidence/youth_reproducibility_20261201/comparison.json.
+## Its LOD0 is the build of the pinned source archive recorded in
+## tools/integration/stage_local_originals.py (PINNED_OUTPUTS), since
+## 03.12.2026 with the closed arm skin of rebuild_youth_civil_arms.py. The
+## Debian/Ubuntu producers of
+## docs/44_integration/evidence/youth_reproducibility_20261201/comparison.json
+## have not built that pipeline yet: their checksum is added when they have.
 IDENTITY = {
     "boy": {"model": "res://assets/characters/hero_meshy_italia_civil_0.glb", "joints": 35, "sha256": (
-        "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
-        "07d132ffbdc9129b74aaa64c0ce4c09c1be1cf06149a67e993da7ea08c823e6b")},
+        "bded46c724baf4b717bae23fe1ae7a8dd76cca0ad34d93cdab466029a9574ac3",)},
     "marcus": {"model": "res://assets/characters/marcus_quality_0.glb", "joints": 17, "sha256": ()},
 }
 ## Every segment, not only braking: a loaded sole may not slide further than

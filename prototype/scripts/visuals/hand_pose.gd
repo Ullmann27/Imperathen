@@ -61,7 +61,7 @@ func bind(model: Node3D, asset_path: String) -> void:
 			var along := fingers * Vector3.UP
 			var inward := fingers * Vector3(0, 0, float(BEND[side]))
 			_grip_centre[side] = knuckles.origin + along * 0.030 + inward * 0.028
-			_palm_centre[side] = knuckles.origin - along * 0.013 + inward * 0.018
+			_palm_centre[side] = knuckles.origin - along * 0.013 + inward * 0.044
 			_knuckles[side] = {"origin": knuckles.origin, "along": along, "inward": inward}
 		break
 	if is_instance_valid(_skeleton):

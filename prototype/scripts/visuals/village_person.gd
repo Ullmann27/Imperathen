@@ -1297,6 +1297,10 @@ func _grasp_frame(side: String, grasp: Dictionary) -> Basis:
 		prefer = memory.normal
 	var axis: Vector3 = grasp.get("axis", Vector3.ZERO)
 	var along: Vector3 = _hooked_fingers(side, grasp.at, axis) if grasp.get("hooked", false) else grasp.get("along", Vector3.ZERO)
+	# A handle tipped by the wrist: the hand keeps the hold it took and turns with it.
+	if grasp.has("turned"):
+		var turned: Basis = grasp.turned
+		along = turned * _hooked_fingers(side, grasp.taken_at, turned.inverse() * axis)
 	var frame := hand_frame(side, grasp.at, axis, grasp.palm, along, prefer)
 	var kept := frame if axis.length_squared() > 0.000001 else Basis()
 	var barred := axis.length_squared() > 0.000001
