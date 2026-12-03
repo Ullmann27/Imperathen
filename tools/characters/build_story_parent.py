@@ -29,6 +29,15 @@ from mathutils import Quaternion, Vector
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "prototype/assets/meshy/characters"
 PEOPLE = {
+    # Individual port and school originals commissioned for these named roles.
+    "terentia": {"asset": "story_terentia_r2", "texture_sha256": "681c9f63ac8150e6141cff9cfbe364a23352d0754b3c6033e477b8b5559fcee6", "height": 1.63,
+                "sha256": "da3453c8011dbd38599f82712b7e66fb76e15678bc08069c154fe28aaab06bde"},
+    "philon": {"asset": "story_philon", "height": 1.74,
+                "sha256": "9ed80bfe18c864c729ceda481eaff08a5b1e261a65cb22e318952d990ef15914"},
+    "rutilus": {"asset": "story_rutilus", "height": 1.81,
+                "sha256": "16ec3c87ad50ca4a1b45e2b46ac6f82bfb8d4a64e2e88e051121b3e8e401b175"},
+    "malchio": {"asset": "story_malchio", "height": 1.77,
+                "sha256": "24c7e5f89f8b4461f0e6efb263c2929d9860c4e8cc4004f8e5275249885ceea9"},
     "julia": {"asset": "story_julia", "height": 1.63,
               "sha256": "c9b8706dfab6ece30eca8b0df4f12a25ae9b68c62a28859eb54dbe49c6c7d1b8"},
     "silvanus": {"asset": "story_silvanus", "height": 1.76,
@@ -646,30 +655,37 @@ def main() -> None:
         clips[name] = action
         discard(loaded)
 
+    # Meshy's Mixamo export names its lumbar-to-thoracic chain consecutively.
+    # The other supported Meshy rig has a different hierarchy and spellings.
+    joints = JOINTS
+    if "mixamorig:Hips" in arm.data.bones:
+        basic = dict(JOINTS, Spine="Spine", Spine1="Chest", Spine2="UpperChest", Neck="Neck")
+        joints = {bone.name: basic.get(bone.name.split(":", 1)[1], bone.name.split(":", 1)[1])
+                  for bone in arm.data.bones if bone.name.startswith("mixamorig:")}
     # "Spine" is both an old and a new name: rename by way of unused names, and
     # translate every curve path in one pass.
-    for old in JOINTS:
+    for old in joints:
         arm.data.bones[old].name = "renaming_" + old
-    for old, new in JOINTS.items():
+    for old, new in joints.items():
         arm.data.bones["renaming_" + old].name = new
     for obj in bodies:
-        for old in JOINTS:
+        for old in joints:
             group = obj.vertex_groups.get("renaming_" + old) or obj.vertex_groups.get(old)
             if group is not None:
                 group.name = "renaming_" + old
-        for old, new in JOINTS.items():
+        for old, new in joints.items():
             group = obj.vertex_groups.get("renaming_" + old)
             if group is not None:
                 group.name = new
     path = re.compile(r'pose\.bones\["([^"]+)"\]')
     for action in clips.values():
         for curve in action.fcurves:
-            curve.data_path = path.sub(lambda found: 'pose.bones["%s"]' % JOINTS.get(found.group(1), found.group(1)), curve.data_path)
+            curve.data_path = path.sub(lambda found: 'pose.bones["%s"]' % joints.get(found.group(1), found.group(1)), curve.data_path)
         names = [group.name for group in action.groups]
         for group, name in zip(action.groups, names):
             group.name = "renaming_" + name
         for group, name in zip(action.groups, names):
-            group.name = JOINTS.get(name, name)
+            group.name = joints.get(name, name)
     missing = [name for name in REQUIRED if name not in arm.data.bones]
     if missing:
         raise SystemExit("Joints the game addresses are missing: " + ", ".join(missing))

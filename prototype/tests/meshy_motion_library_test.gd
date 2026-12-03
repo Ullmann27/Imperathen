@@ -12,6 +12,10 @@ const Library = preload("res://scripts/visuals/meshy_motion_library.gd")
 const MODEL := "res://assets/meshy/characters/%s_0.glb"
 ## Figure, and its own clips a later build step has not altered.
 const FIGURES := {
+	# Each of these limited hand rigs shares Meshy's same Idle 4 with the
+	# donor. Compare independent frame samples across all 13.967 seconds.
+	"story_terentia_r2": ["idle"], "story_philon": ["idle"],
+	"story_rutilus": ["idle"], "story_malchio": ["idle"],
 	"story_marcus": ["sit_down", "sit_idle", "stand_up"],
 	"story_cassia": ["sit_down", "sit_idle", "stand_up", "wave", "talk2", "talk3", "agree", "listen", "idle2"],
 	"story_decimus": ["sit_down", "sit_idle", "stand_up", "wave", "talk2", "talk3", "agree", "listen", "idle2"],
@@ -19,7 +23,7 @@ const FIGURES := {
 	## Fighting moves Meshy animated on the drill master's own rig.
 	"story_titus": ["own_sword_slash", "own_jab", "own_archery_shot"],
 }
-const SAME := {"sit_down": "stand_to_sit_transition_male", "sit_idle": "chair_sit_idle_male", "stand_up": "sit_to_stand_transition_male",
+const SAME := {"idle": "idle_4", "sit_down": "stand_to_sit_transition_male", "sit_idle": "chair_sit_idle_male", "stand_up": "sit_to_stand_transition_male",
 	"wave": "wave_one_hand", "talk2": "talk_passionately", "talk3": "talk_with_left_hand_on_hip", "agree": "agree_gesture",
 	"listen": "listening_gesture", "idle2": "idle_4",
 	"own_sword_slash": "right_hand_sword_slash", "own_jab": "left_jab_from_guard", "own_archery_shot": "archery_shot"}

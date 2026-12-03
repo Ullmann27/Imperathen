@@ -3,6 +3,7 @@ extends SceneTree
 const Person := preload("res://scripts/visuals/village_person.gd")
 const VIEWS := [-32.0, 0.0, 32.0]
 var out := ""
+var port_cast := false
 var stage := Node3D.new()
 var lens := Camera3D.new()
 
@@ -12,6 +13,7 @@ func _initialize() -> void:
 		quit(2)
 		return
 	out = args[0]
+	port_cast = "--port-cast" in args
 	DirAccess.make_dir_recursive_absolute(out)
 	_run.call_deferred()
 
@@ -34,11 +36,12 @@ func _run() -> void:
 	stage.add_child(lens)
 	lens.current = true
 	lens.fov = 28
-	for person in ["julia","player","marcus"]:
+	var people := ["terentia","philon","rutilus","malchio"] if port_cast else ["julia","player","marcus"]
+	for person: String in people:
 		var actor := Person.new()
 		stage.add_child(actor)
-		if person == "julia":
-			if not actor.configure_named_adult("julia",38):
+		if person == "julia" or port_cast:
+			if not actor.configure_named_adult(person,38):
 				quit(1)
 				return
 		else:
@@ -62,6 +65,6 @@ func _run() -> void:
 				quit(1)
 				return
 		actor.free()
-	print("FACE_REVIEW images=9 actual_character_rigs=3")
+	print("FACE_REVIEW images=%d actual_character_rigs=%d" % [VIEWS.size()*people.size(),people.size()])
 	stage.free()
 	quit()

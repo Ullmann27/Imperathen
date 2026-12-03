@@ -4,7 +4,8 @@ extends RefCounted
 
 const PATH := "res://assets/meshy/characters/%s_%d.glb"
 const SUPPORTED := ["unit_roman_signifer", "unit_germanic_axe_fighter", "unit_legacy_blacksmith", "unit_legacy_tunic_villager", "story_julia", "story_silvanus", "story_aurelia", "story_decimus", "story_cassia", "story_severus", "story_marcus", "story_titus",
-	"story_gaius", "story_felix", "story_octavia"]
+	"story_gaius", "story_felix", "story_octavia",
+	"story_terentia_r2", "story_philon", "story_rutilus", "story_malchio"]
 ## A recovered story face belongs to that person, not to a random crowd slot.
 ## The story_* figures are the owner's individual Meshy originals with Meshy's
 ## own skeleton and clips (tools/characters/build_story_parent.py).
@@ -15,14 +16,15 @@ const OWNER_STORY := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy
 	"magister_titus": "story_titus",
 	# Residents of Valdora with a figure of their own (03.12.2026), each a person
 	# with their own face. The carter Titus has none yet and is not shown.
-	"gaius": "story_gaius", "felix": "story_felix", "octavia": "story_octavia"}
+	"gaius": "story_gaius", "felix": "story_felix", "octavia": "story_octavia",
+	"terentia": "story_terentia_r2", "philon": "story_philon", "rutilus": "story_rutilus", "malchio": "story_malchio"}
 ## The village boy Marcus as a child: his own figure with his own skeleton and
 ## clips. He is the player's friend, never a resident slot, and he is not the
 ## separate arena Marcus (marcus_model.gd), who keeps his own files.
 const YOUTH_FRIEND := "story_marcus"
 ## The one appearance each named original may be shown as.
 const OWNER_APPEARANCE := {"julia": "civilian_woman", "aurelia": "civilian_woman", "cassia": "civilian_woman", "decimus": "elder", "severus": "legionary",
-	"octavia": "civilian_woman"}
+	"octavia": "civilian_woman", "terentia": "civilian_woman"}
 
 ## Metres one cycle of the figure's own walking and running clip covers,
 ## measured on the feet by tools/characters/build_story_parent.py.
@@ -38,6 +40,10 @@ const OWNER_STRIDES := {
 	"story_gaius": {"march": 1.337, "run": 2.852},
 	"story_octavia": {"march": 1.280, "run": 2.639},
 	"story_felix": {"march": 1.356, "run": 2.812},
+	"story_terentia_r2": {"march": 1.385, "run": 2.812},
+	"story_philon": {"march": 1.414, "run": 2.922},
+	"story_rutilus": {"march": 1.503, "run": 3.109},
+	"story_malchio": {"march": 1.457, "run": 3.011},
 }
 
 

@@ -165,7 +165,7 @@ func _run() -> void:
 		carried = keys.filter(func(key: String) -> bool: return not (str(catalog[key].sub_category) in OFF_GROUND))
 	var baked := {}
 	var measured := 0
-	for asset: String in FIGURES:
+	for asset: String in FIGURES + Library.IDLE_4_FIGURES:
 		if not only.is_empty() and not only.has(asset):
 			continue
 		if not ResourceLoader.exists(MODEL % [asset, tier], "PackedScene"):
@@ -201,7 +201,8 @@ func _run() -> void:
 			rows.append({"figure": asset, "clip": clip, "own": true, "p15_cm": snappedf(float(result.p15_m) * 100.0, 0.01), "lowest_cm": snappedf(float(result.lowest_m) * 100.0, 0.01)})
 			if not raw:
 				_check(absf(float(result.p15_m)) <= OWN_LIMIT_M, "%s %s (own clip): soles within %.0f mm of the floor (%.1f mm)" % [asset, clip, OWN_LIMIT_M * 1000.0, float(result.p15_m) * 1000.0])
-		for key: String in ([] if own_only else carried):
+		var shown_clips: Array = Library.PORT_GESTURES if asset in Library.IDLE_4_FIGURES else carried
+		for key: String in ([] if own_only else shown_clips):
 			if not Library.ensure(animator, skeleton, asset, key):
 				_check(false, "%s takes the library clip %s" % [asset, key])
 				continue
@@ -214,7 +215,7 @@ func _run() -> void:
 			rows.append({"figure": asset, "clip": key, "own": false, "p15_cm": snappedf(float(result.p15_m) * 100.0, 0.01), "lowest_cm": snappedf(float(result.lowest_m) * 100.0, 0.01)})
 			if not raw:
 				_check(absf(float(result.p15_m)) <= CARRIED_LIMIT_M, "%s %s (library clip): soles within %.0f mm of the floor (%.1f mm)" % [asset, key, CARRIED_LIMIT_M * 1000.0, float(result.p15_m) * 1000.0])
-		print("MESHY_SOLE_CONTACT_FIGURE %s own=%d worst_own=%.1f mm carried=%d worst_carried=%.1f mm" % [asset, own.size(), worst_own * 1000.0, carried.size(), worst_carried * 1000.0])
+		print("MESHY_SOLE_CONTACT_FIGURE %s own=%d worst_own=%.1f mm carried=%d worst_carried=%.1f mm" % [asset, own.size(), worst_own * 1000.0, (0 if own_only else shown_clips.size()), worst_carried * 1000.0])
 		scene.queue_free()
 	if not bake.is_empty():
 		var bake_file := FileAccess.open(bake, FileAccess.WRITE)

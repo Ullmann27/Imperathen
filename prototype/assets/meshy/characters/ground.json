@@ -2605,6 +2605,20 @@
     "wave": 0.0342
    }
   },
+  "story_malchio": {
+   "library": {
+    "agree_gesture": 0.0395,
+    "idle_4": 0.0461,
+    "listening_gesture": 0.0373,
+    "talk_with_hands_open": 0.0402,
+    "talk_with_left_hand_raised": 0.0464,
+    "talk_with_right_hand_open": 0.0401
+   },
+   "own": {
+    "idle": 0.0354,
+    "march": -0.0204
+   }
+  },
   "story_marcus": {
    "library": {
     "360_power_spin_jump": 0.0045,
@@ -3467,6 +3481,36 @@
     "pick_up": 0.0372,
     "run": -0.0115,
     "talk": 0.0254
+   }
+  },
+  "story_philon": {
+   "library": {
+    "agree_gesture": 0.0412,
+    "idle_4": 0.0456,
+    "listening_gesture": 0.0399,
+    "talk_with_hands_open": 0.0427,
+    "talk_with_left_hand_raised": 0.0491,
+    "talk_with_right_hand_open": 0.0426
+   },
+   "own": {
+    "idle": 0.0323,
+    "march": -0.0111,
+    "run": 0.0073
+   }
+  },
+  "story_rutilus": {
+   "library": {
+    "agree_gesture": 0.0353,
+    "idle_4": 0.041,
+    "listening_gesture": 0.0318,
+    "talk_with_hands_open": 0.0371,
+    "talk_with_left_hand_raised": 0.0416,
+    "talk_with_right_hand_open": 0.037
+   },
+   "own": {
+    "idle": 0.0336,
+    "march": -0.0234,
+    "run": -0.0039
    }
   },
   "story_severus": {
@@ -4342,6 +4386,21 @@
     "talk2": 0.0353,
     "talk3": 0.0402,
     "wave": 0.0318
+   }
+  },
+  "story_terentia_r2": {
+   "library": {
+    "agree_gesture": 0.0324,
+    "idle_4": 0.0381,
+    "listening_gesture": 0.0262,
+    "talk_with_hands_open": 0.034,
+    "talk_with_left_hand_raised": 0.036,
+    "talk_with_right_hand_open": 0.0339
+   },
+   "own": {
+    "idle": 0.0322,
+    "march": -0.0234,
+    "run": -0.0094
    }
   },
   "story_titus": {

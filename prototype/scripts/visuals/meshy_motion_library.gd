@@ -19,6 +19,12 @@ const PACK_PATH := "res://assets/meshy/motions/%s.glb"
 ## [clip in the figure's own file, the same motion in the library, seconds].
 ## A clip no later step of the figure's build has altered.
 const CALIBRATION := ["pick_up", "male_bend_over_pick_up", 0.1]
+## These four builds retain the complete, unmodified Meshy Idle 4 (action 244).
+const IDLE_4_FIGURES := ["story_terentia_r2", "story_philon", "story_rutilus", "story_malchio"]
+## Only the dialogue layer and its direct reference have been validated for
+## these rigs with non-articulated fingers.
+const PORT_GESTURES := ["idle_4", "listening_gesture", "agree_gesture", "talk_with_right_hand_open", "talk_with_hands_open", "talk_with_left_hand_raised"]
+const IDLE_4_CALIBRATION := ["idle", "idle_4", 0.1]
 const BRIDGE_PATH := "res://assets/meshy/motions/bridges.json"
 ## Hand shape of a bridged figure per clip category; every other clip: relaxed.
 const HAND_SHAPE := {"Punching": "fist", "AttackingwithWeapon": "grip", "Blocking": "fist"}
@@ -87,7 +93,17 @@ static func set_bridge(asset_id: String, value: Dictionary) -> void:
 
 ## Whether library clips can be carried over to this figure at all.
 static func can_carry(animator: AnimationPlayer, asset_id: String) -> bool:
-	return animator != null and (animator.has_animation(str(CALIBRATION[0])) or not bridge(asset_id).is_empty())
+	if animator == null:
+		return false
+	if asset_id in IDLE_4_FIGURES:
+		var own := animator.get_animation("idle") if animator.has_animation("idle") else null
+		var entry: Dictionary = catalog().get("idle_4", {})
+		return own != null and int(entry.get("action_id", -1)) == 244 and absf(own.length - float(entry.get("seconds", 0.0))) < .045 and has_clip("idle_4")
+	return animator.has_animation(str(CALIBRATION[0])) or not bridge(asset_id).is_empty()
+
+
+static func _calibration_pair(asset_id: String) -> Array:
+	return IDLE_4_CALIBRATION if asset_id in IDLE_4_FIGURES else CALIBRATION
 
 
 static func _quaternion(value: Variant) -> Quaternion:
@@ -171,11 +187,11 @@ static func _calibration(asset_id: String, own: Animation, frame: Dictionary) ->
 	if _calibrations.has(asset_id):
 		return _calibrations[asset_id]
 	var result := {}
-	var key := str(CALIBRATION[1])
+	var key := str(_calibration_pair(asset_id)[1])
 	if has_clip(key):
 		var source: Animation = _pack(str(catalog()[key].pack)).get(key)
 		if source != null and not _donor.is_empty():
-			var time := float(CALIBRATION[2])
+			var time := float(_calibration_pair(asset_id)[2])
 			var donor_pose := _pose(_donor, source, _tracks(source), time)
 			var own_pose := _pose(frame, own, _tracks(own), time)
 			for bone in (frame.names as Array).size():
@@ -195,7 +211,7 @@ static func _stand_place(asset_id: String, own: Animation, frame: Dictionary, si
 	if _stands.has(asset_id):
 		return _stands[asset_id]
 	var result := {"hips": Vector3.ZERO, "feet": {}}
-	var key := str(CALIBRATION[1])
+	var key := str(_calibration_pair(asset_id)[1])
 	var source: Animation = _pack(str(catalog()[key].pack)).get(key) if has_clip(key) else null
 	if source != null and own != null and (frame.index as Dictionary).has("Pelvis"):
 		var mine: Array = _pose(frame, own, _tracks(own), 0.0)
@@ -301,6 +317,8 @@ static func ensure(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: St
 		return false
 	if animator.has_animation(key):
 		return true
+	if asset_id in IDLE_4_FIGURES and key not in PORT_GESTURES:
+		return false
 	if not has_clip(key) or not can_carry(animator, asset_id):
 		return false
 	var cache := asset_id + "/" + key
@@ -330,7 +348,7 @@ static func _carry_over(animator: AnimationPlayer, skeleton: Skeleton3D, asset_i
 	var follows: Dictionary = bridged.get("follows", {})
 	var own: Animation = null
 	if bridged.is_empty():
-		own = animator.get_animation(str(CALIBRATION[0]))
+		own = animator.get_animation(str(_calibration_pair(asset_id)[0]))
 		turns = _calibration(asset_id, own, frame)
 	else:
 		own = animator.get_animation(animator.get_animation_list()[0])
