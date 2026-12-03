@@ -7,7 +7,11 @@ extends RefCounted
 ## (a loosely curled hand): flat open, hanging loose, closed fist.
 ## BEND is the sense that closes each hand: its modelled fingers already curl
 ## toward that side of the joint (hand space Z), measured on the mesh of the
-## original youth and guarded by i01_well_grip_test.
+## armoured original youth, whose right hand holds a sword. The civil youth's
+## right hand is the mirrored left hand (rebuild_youth_civil_arms.py): a
+## mirror at the body's middle keeps a bend about X, so both of his hands
+## close in the same sense. `bend()` therefore measures the bound model once;
+## BEND is only the fallback for a hand without finger skin.
 const BEND := {"L": -1.0, "R": 1.0}
 const FLAT_DEGREES := -60.0
 const LOOSE_DEGREES := -12.0
@@ -21,6 +25,8 @@ const THICK_CLOSURE := 0.5
 const FINGER_FLEXION := {"Palm": 0.2, "FingerCurl": 1.0, "Thumb": 0.5}
 
 static var _cache := {}
+static var _bend_cache := {}
+var _bend := {}
 var _targets: Array[Dictionary] = []
 var _skeleton: Skeleton3D
 var _joints := {}
@@ -47,6 +53,10 @@ func bind(model: Node3D, asset_path: String) -> void:
 			continue
 		_skeleton = skeleton
 		for side: String in ["L", "R"]:
+			var bend_key := asset_path + ":" + side
+			if not _bend_cache.has(bend_key):
+				_bend_cache[bend_key] = _measure_bend(model, skeleton, side)
+			_bend[side] = _bend_cache[bend_key]
 			var joints := {}
 			for joint: String in FINGER_FLEXION:
 				var bone := skeleton.find_bone("%s_%s" % [joint, side])
@@ -59,7 +69,7 @@ func bind(model: Node3D, asset_path: String) -> void:
 			var knuckles := skeleton.get_bone_rest(skeleton.find_bone("FingerCurl_" + side))
 			var fingers := knuckles.basis.orthonormalized()
 			var along := fingers * Vector3.UP
-			var inward := fingers * Vector3(0, 0, float(BEND[side]))
+			var inward := fingers * Vector3(0, 0, bend(side))
 			_grip_centre[side] = knuckles.origin + along * 0.030 + inward * 0.028
 			_palm_centre[side] = knuckles.origin - along * 0.013 + inward * 0.044
 			_knuckles[side] = {"origin": knuckles.origin, "along": along, "inward": inward}
@@ -130,11 +140,50 @@ func set_sides(left: float, right: float) -> void:
 		var closure := _sides.x if side == "L" else _sides.y
 		if closure > 0.0:
 			closure *= wrap_closure(spans.x if side == "L" else spans.y)
-		var degrees := closure_degrees(closure) * float(BEND[side])
+		var degrees := closure_degrees(closure) * bend(side)
 		for joint: String in _joints[side]:
 			var entry: Dictionary = _joints[side][joint]
 			var bend := Quaternion(Vector3.RIGHT, deg_to_rad(degrees * float(FINGER_FLEXION[joint])))
 			_skeleton.set_bone_pose_rotation(entry.bone, entry.rest * bend)
+
+
+## The sense that closes this hand of the bound model.
+func bend(side: String) -> float:
+	return float(_bend.get(side, BEND[side]))
+
+
+## Side of the hand joint (hand space Z) the modelled fingers lie on.
+static func _measure_bend(model: Node3D, skeleton: Skeleton3D, side: String) -> float:
+	var to_hand := skeleton.get_bone_global_rest(skeleton.find_bone("Hand_" + side)).affine_inverse()
+	var sum := 0.0
+	var count := 0
+	for found: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var instance := found as MeshInstance3D
+		var mesh := instance.mesh as ArrayMesh
+		if mesh == null or instance.skin == null:
+			continue
+		var bound := -1
+		for index in instance.skin.get_bind_count():
+			if instance.skin.get_bind_name(index) == "FingerCurl_" + side:
+				bound = index
+		if bound < 0:
+			continue
+		for surface in mesh.get_surface_count():
+			var arrays := mesh.surface_get_arrays(surface)
+			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			if arrays[Mesh.ARRAY_BONES] == null or arrays[Mesh.ARRAY_WEIGHTS] == null or vertices.is_empty():
+				continue
+			var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+			var per: int = bones.size() / vertices.size()
+			for vertex in vertices.size():
+				for slot in per:
+					if bones[vertex * per + slot] == bound and weights[vertex * per + slot] > 0.6:
+						sum += (to_hand * vertices[vertex]).z
+						count += 1
+	if count == 0 or absf(sum / count) < 0.004:
+		return float(BEND[side])
+	return signf(sum)
 
 
 func sides() -> Vector2:

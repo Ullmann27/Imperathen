@@ -49,12 +49,12 @@ PINNED_OUTPUTS = {
     "prototype/assets/characters/hero_meshy_italia_1.glb": "00b1541d15f37bb767e1b7b5ca5c8f3ebe87eadd8eb1d3a367a6727da06e89ca",
     "prototype/assets/characters/hero_meshy_italia_2.glb": "4c803f55431792582aa7026f3a3c9bbb04b05cecd6efcb7775debe305dee7794",
     "prototype/assets/characters/hero_meshy_italia_3.glb": "efd8fd99ebcc9270a8e322409bbdd26d7b07ffd6be0d9ce7aeb1b79da9ef9297",
-    "prototype/assets/characters/hero_meshy_italia_civil_0.glb": "bded46c724baf4b717bae23fe1ae7a8dd76cca0ad34d93cdab466029a9574ac3",
-    "prototype/assets/characters/hero_meshy_italia_civil_1.glb": "e5f072561230c6fe8056e947ed3d96f84336d345a9a5bc3eb37648f554ea6bb1",
-    "prototype/assets/characters/hero_meshy_italia_civil_2.glb": "721b4a7f1cbbf27b86a3a1c84bcd3d341f7274c49de913893a192d72183211c1",
-    "prototype/assets/characters/hero_meshy_italia_civil_3.glb": "7ae4bcd8ab2655de437055e48adf37939d21bee2bf03145d3afc61640e022cb1",
+    "prototype/assets/characters/hero_meshy_italia_civil_0.glb": "83182a006350287ac9235d452721e090b68f5bb5615fe4bc3d326c029dc27b4a",
+    "prototype/assets/characters/hero_meshy_italia_civil_1.glb": "fa40fff84e4f3f4367cff90b2e27fbee01870b8a187c2cb18161aa7364b4d5ed",
+    "prototype/assets/characters/hero_meshy_italia_civil_2.glb": "e427b6a846621d0d5a08cfdac7e20928f2e7c7960624b639410844ed6b1019f6",
+    "prototype/assets/characters/hero_meshy_italia_civil_3.glb": "ef5b3b2da678a8eeeeb4bfaef7bc450be2e4d5d5b3d5c5e03268afa562db70d9",
     "prototype/assets/animations/accad_youth_motion.json": "19cf84b398d0bf8529fb6306cdd3cd19816a2ae74063eca8e07b81ef8a955dfd",
-    "prototype/assets/animations/accad_youth_civil_motion.json": "afe4c14bd2005afd28bba0dee6f74953fed17bb2f2739d86d7a9c90f380dfea5"
+    "prototype/assets/animations/accad_youth_civil_motion.json": "0f9e66cc25c488be48d84af30e0407c5e298d113af76a9f71fbf830391b50ead"
 }
 
 

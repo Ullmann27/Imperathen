@@ -76,6 +76,8 @@ var frames_dir := ""
 var camera_mode := "close"
 var every := 2
 var open_hands := false
+## Closing sense of each hand, as the figure's own hand pose measured it.
+var _bend := {}
 var no_work_gaze := false
 var camera: Camera3D
 var shot := 0
@@ -129,7 +131,7 @@ func _flexion(skeleton: Skeleton3D, side: String) -> float:
 	if bone < 0:
 		return 0.0
 	var bend := (skeleton.get_bone_rest(bone).basis.get_rotation_quaternion().inverse() * skeleton.get_bone_pose_rotation(bone)).normalized()
-	var degrees := rad_to_deg(bend.get_angle()) * signf(bend.get_axis().dot(Vector3.RIGHT)) * float(HandPose.BEND[side])
+	var degrees := rad_to_deg(bend.get_angle()) * signf(bend.get_axis().dot(Vector3.RIGHT)) * float(_bend.get(side, HandPose.BEND[side]))
 	return HandPose.degrees_closure(degrees)
 
 
@@ -641,7 +643,8 @@ func _run() -> void:
 	_check(jointed, "The figure owns finger and thumb joints on both hands and the grip drives them")
 	for side: String in ["L", "R"]:
 		var lies := _finger_side(world._figure.body, skeleton, side)
-		_check(absf(lies) > 0.008 and signf(lies) == float(HandPose.BEND[side]), "%s hand closes toward the side its modelled fingers lie on (%.1f mm)" % [side, lies * 1000.0])
+		_bend[side] = world._figure._hands.bend(side)
+		_check(absf(lies) > 0.008 and signf(lies) == float(_bend[side]), "%s hand closes toward the side its modelled fingers lie on (%.1f mm)" % [side, lies * 1000.0])
 	if not jointed or not failures.is_empty():
 		_finish({})
 		return

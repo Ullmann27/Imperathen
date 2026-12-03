@@ -74,7 +74,11 @@ def main() -> int:
         for level in range(4):
             target = characters / f"hero_meshy_italia_civil_{level}.glb"
             source = mocap / f"hero_meshy_italia_{level}.glb"
-            final_motion["lods"][level]["death_grounding"] = ground_final_youth(source)
+            grounding = ground_final_youth(source)
+            if isinstance(grounding, dict) and "path" in grounding:
+                # The scratch directory is not part of the result: the report is pinned by digest.
+                grounding["path"] = Path(grounding["path"]).name
+            final_motion["lods"][level]["death_grounding"] = grounding
             shutil.copyfile(source, target)
             final_motion["lods"][level]["installed_sha256"] = digest(target)
             installed.append({"path": str(target.relative_to(ROOT)) if target.is_relative_to(ROOT) else str(target),

@@ -27,7 +27,7 @@ KEYS = ("below_floor_025m_samples", "max_penetration_m", "max_floor_gap_m", "sol
 ## have not built that pipeline yet: their checksum is added when they have.
 IDENTITY = {
     "boy": {"model": "res://assets/characters/hero_meshy_italia_civil_0.glb", "joints": 35, "sha256": (
-        "bded46c724baf4b717bae23fe1ae7a8dd76cca0ad34d93cdab466029a9574ac3",)},
+        "83182a006350287ac9235d452721e090b68f5bb5615fe4bc3d326c029dc27b4a",)},
     "marcus": {"model": "res://assets/characters/marcus_quality_0.glb", "joints": 17, "sha256": ()},
 }
 ## Every segment, not only braking: a loaded sole may not slide further than

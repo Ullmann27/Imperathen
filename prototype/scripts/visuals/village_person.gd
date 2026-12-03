@@ -1284,7 +1284,7 @@ func hand_frame(side: String, at: Vector3, axis: Vector3, palm: Vector3, along: 
 	if fingers.length_squared() < 0.0001:
 		fingers = normal.cross(Vector3.UP) if absf(normal.y) < 0.9 else normal.cross(Vector3.RIGHT)
 	fingers = fingers.normalized()
-	var inward := normal * float(HandPose.BEND[side])
+	var inward := normal * _hands.bend(side)
 	return Basis(fingers.cross(inward), fingers, inward).orthonormalized()
 
 
@@ -1315,7 +1315,7 @@ func _grasp_frame(side: String, grasp: Dictionary) -> Basis:
 		if blend > 0.0:
 			frame = Basis(frame.get_rotation_quaternion().slerp(next.get_rotation_quaternion(), clampf(blend, 0.0, 1.0)))
 	if barred:
-		_grasp_memory[side] = {"tick": _grasp_tick, "at": grasp.at, "normal": kept.z * float(HandPose.BEND[side])}
+		_grasp_memory[side] = {"tick": _grasp_tick, "at": grasp.at, "normal": kept.z * _hands.bend(side)}
 	return frame
 
 

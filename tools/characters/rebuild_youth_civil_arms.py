@@ -10,14 +10,18 @@ torn elbow and torn wrist in every close shot.
 This step runs on the final civilian LODs (after clear_youth_civil_arms.py)
 and replaces, per side, all skin between shoulder and wrist by one closed
 surface:
-  * a swept tube on the arm bones from inside the sleeve dome to 3.5 cm inside
+  * a swept tube on the arm bones from inside the sleeve dome to 3 cm inside
     the hand, with a muscle profile (deltoid, biceps, elbow, forearm belly) and
     the measured wrist cross-section of the original hand;
   * skinned with the rig's own convention (extend_youth_rig.py): clavicle
     share at the shoulder, twist bones along the middle of each segment,
     smooth elbow and wrist;
   * its own small skin texture in the tone of the original hands.
-Hands, head, legs, garment, rig, bind matrices and clips are not changed.
+The armoured original holds a sword: with the hilt cut away its right hand is
+half a hand (LOD 0: 155 cm2 of skin against 269 cm2 on the left). The right
+hand is therefore replaced by the mirrored left hand, set rigidly on the right
+hand's own joints. The open rim of each hand is drawn in onto the new arm.
+Head, legs, garment, rig, bind matrices and clips are not changed.
 
 Never commit the outputs: they are derivatives of a private user-owned Meshy
 asset. Only this tool is tracked.
@@ -62,7 +66,12 @@ HAND_FROM_T = 1.10
 # The fist is not centred on the rig's hand joints: the arm runs into the
 # middle of the original hand surface in this span past the wrist.
 FIST_T = (1.12, 1.28)
-INTO_HAND_M = 0.045
+# The arm ends this far past the wrist, short of the crook of the closed hand
+# where a held handle lies.
+INTO_HAND_M = 0.032
+# The rim of the hand is drawn in onto the arm over this length past its cut.
+RIM_TAPER_M = 0.018
+RIM_PROUD_M = 0.0006
 ARM = ("Arm_", "UpperArmTwist_", "Forearm_", "ForearmTwist_")
 HAND = ("Hand_", "Palm_", "FingerCurl_", "Thumb_")
 # Radius along the upper arm (share of its length from the shoulder joint):
@@ -147,6 +156,63 @@ def skin_arrays(g: Glb, primitive: dict, names: list):
     return v, share
 
 
+def right_from_left(joint: dict) -> tuple[np.ndarray, np.ndarray, float]:
+    """Mirror at the body's middle, then the rigid fit of the left hand joints on the right ones."""
+    mirror = np.diag([-1.0, 1.0, 1.0])
+    a = np.array([joint[n + "L"] for n in HAND]) @ mirror
+    b = np.array([joint[n + "R"] for n in HAND])
+    ca, cb = a.mean(0), b.mean(0)
+    u, _, vt = np.linalg.svd((a - ca).T @ (b - cb))
+    rotation = vt.T @ np.diag([1.0, 1.0, np.sign(np.linalg.det(vt.T @ u.T))]) @ u.T
+    residual = float(np.linalg.norm((a - ca) @ rotation.T + cb - b, axis=1).max())
+    return rotation @ mirror, cb - rotation @ ca, residual
+
+
+def draw_in(points: np.ndarray, arm: "Arm") -> np.ndarray:
+    """Hand points near the cut, moved in to the surface of the arm they stand out from."""
+    elbow, wrist = arm.wrist_axis
+    length = np.linalg.norm(wrist - elbow)
+    past = ((points - elbow) @ unit(wrist - elbow) / length - HAND_FROM_T) * length
+    weight = 1 - sm(0.0, RIM_TAPER_M, past)
+    centre, tangent, e1, e2, ra, rb = arm.frame
+    ring = np.argmin(np.linalg.norm(points[:, None] - centre[None], axis=2), axis=1)
+    rel = points - centre[ring]
+    along = (rel * tangent[ring]).sum(1, keepdims=True) * tangent[ring]
+    flat = rel - along
+    rho = np.hypot((flat * e1[ring]).sum(1) / ra[ring], (flat * e2[ring]).sum(1) / rb[ring])
+    reach = np.linalg.norm(flat, axis=1)
+    target = np.minimum(1.0, (1 + RIM_PROUD_M / np.maximum(reach, 1e-6)) / np.maximum(rho, 1e-6))
+    return centre[ring] + along + flat * (1 + weight * (target - 1))[:, None]
+
+
+def mirrored_hand(g: Glb, primitive: dict, faces: np.ndarray, names: list, linear: np.ndarray, offset: np.ndarray, arm: "Arm") -> dict:
+    """The left hand faces of one primitive as a right hand: its own primitive, same material."""
+    used = np.unique(faces)
+    remap = np.full(g.d["accessors"][primitive["attributes"]["POSITION"]]["count"], -1, np.int64)
+    remap[used] = np.arange(len(used))
+    swap = np.array([names.index(n[:-1] + "R") if n.endswith("_L") else k for k, n in enumerate(names)])
+    attributes = {}
+    for name, accessor in primitive["attributes"].items():
+        data = raw(g, accessor)[used]
+        if name in ("POSITION", "NORMAL", "TANGENT") and g.d["accessors"][accessor]["componentType"] != 5126:
+            raise ValueError(name + " is not stored as float")
+        if name == "POSITION":
+            data = draw_in(data.astype(float) @ linear.T + offset, arm)
+        elif name == "NORMAL":
+            data = data.astype(float) @ linear.T
+        elif name == "TANGENT":
+            data = np.concatenate([data[:, :3].astype(float) @ linear.T, -data[:, 3:]], 1)
+        elif name.startswith("JOINTS_"):
+            data = swap[data.astype(int)]
+        attributes[name] = put(g, data, accessor, name == "POSITION")
+    new = {"attributes": attributes, "indices": g.append(remap[faces][:, ::-1], "SCALAR", 5125, 34963),
+           "material": primitive["material"], "mode": primitive.get("mode", 4)}
+    if primitive.get("targets"):
+        new["targets"] = [{name: put(g, np.zeros((len(used), TYPE_N[g.d["accessors"][accessor]["type"]])), accessor, name == "POSITION")
+                           for name, accessor in target.items()} for target in primitive["targets"]]
+    return new
+
+
 def design(g: Glb) -> dict:
     """Arm path, wrist cross-section and skin tone, measured on LOD 0."""
     joint, names = rest_joints(g.d)
@@ -179,8 +245,10 @@ def design(g: Glb) -> dict:
         result[side] = {"shoulder": joint["Arm_" + side], "elbow": elbow, "wrist": wrist,
                         "into_hand": into_hand, "e1": unit(across - axis * (axis @ across)),
                         "semi": WRIST_SEMI_M}
+    linear, _, _ = right_from_left(joint)
+    result["R"]["into_hand"] = unit(linear @ result["L"]["into_hand"])
     for side in "LR":
-        result[side]["tone"] = 0.5 * (tones[0] + tones[1])
+        result[side]["tone"] = tones[0]
     return result
 
 
@@ -205,11 +273,11 @@ class Arm:
         s_shoulder, s_elbow, s_wrist = cum[1], cum[2], cum[3]
         wa, wb = spec["semi"]
         stations = ([s_shoulder + lu * k for k, _ in UPPER] + [s_elbow + lf * k for k, _ in FORE]
-                    + [s_elbow + lf * 0.8, s_wrist, s_wrist + 0.012, s_wrist + 0.028, s_wrist + INTO_HAND_M])
+                    + [s_elbow + lf * 0.8, s_wrist, s_wrist + 0.012, s_wrist + 0.024, s_wrist + INTO_HAND_M])
         # Past the wrist the arm widens into the heel of the hand and closes
         # the open rim of the original hand from inside.
-        a = [r for _, r in UPPER] + [max(r, 1.08 * wa) for _, r in FORE] + [1.04 * wa, wa, 1.12 * wa, HAND_BASE_M[0], 0.9 * wa]
-        b = [r for _, r in UPPER] + [max(r, 1.12 * wb) for _, r in FORE] + [1.12 * wb, wb, 1.12 * wb, HAND_BASE_M[1], 0.9 * wb]
+        a = [r for _, r in UPPER] + [max(r, 1.08 * wa) for _, r in FORE] + [1.04 * wa, wa, 1.12 * wa, HAND_BASE_M[0], 0.92 * HAND_BASE_M[0]]
+        b = [r for _, r in UPPER] + [max(r, 1.12 * wb) for _, r in FORE] + [1.12 * wb, wb, 1.12 * wb, HAND_BASE_M[1], 0.92 * HAND_BASE_M[1]]
         dense_a, dense_b = smooth(np.interp(dense_s, stations, a)), smooth(np.interp(dense_s, stations, b))
         self.s = np.linspace(s_shoulder - CAP_M * 0.93, s_wrist + INTO_HAND_M, along)
         s = self.s
@@ -254,6 +322,7 @@ class Arm:
         self.weights = {"Clavicle_" + side: clavicle, "Arm_" + side: arm - upper_twist, "UpperArmTwist_" + side: upper_twist,
                         "Forearm_" + side: forearm - fore_twist, "ForearmTwist_" + side: fore_twist, "Hand_" + side: hand}
         self.wrist_axis = (elbow, wrist)
+        self.frame = (centre, tangent, e1, e2, ra, rb)
 
 
 def texture(spec: dict, size: tuple) -> bytes:
@@ -288,7 +357,10 @@ def rebuild(raw_bytes: bytes, level: int, specs: dict) -> tuple[bytes, dict]:
     joint, names = rest_joints(g.d)
     report = {"level": level, "sides": {}}
     arms = {side: Arm(specs[side], side, *GRID[level]) for side in "LR"}
+    linear, offset, residual = right_from_left(joint)
+    report["right_hand"] = {"source": "mirrored left hand", "joint_fit_residual_m": round(residual, 5), "faces": 0, "old_faces_removed": 0}
     template = None
+    hands = []
     for primitive in list(mesh["primitives"]):
         if material_name(g, primitive) not in SKIN_MATERIALS:
             continue
@@ -307,6 +379,15 @@ def rebuild(raw_bytes: bytes, level: int, specs: dict) -> tuple[bytes, dict]:
             radial = np.linalg.norm(rel - np.outer(rel @ axis, axis), axis=1)
             arm_face = share["arm" + side][faces].mean(1) > 0.5
             limb = (share["arm" + side] + share["hand" + side])[faces].mean(1) > 0.5
+            if side == "R":
+                # Everything of the right arm and hand goes; the hand comes back mirrored.
+                entry = report["sides"].setdefault(side, {"old_faces_removed": 0, "old_border_edges": 0})
+                entry["old_faces_removed"] += int(arm_face.sum())
+                if arm_face.any():
+                    entry["old_border_edges"] += border_edges(v, faces[arm_face])
+                report["right_hand"]["old_faces_removed"] += int((limb & ~arm_face).sum())
+                delete |= limb | arm_face
+                continue
             band = limb & (radial < 0.09) & ((along < HAND_FROM_T) | ((along < CUFF_T) & (radial > CUFF_RADIUS_M)))
             gone = arm_face | band
             flat = rel - np.outer(rel @ axis, axis)
@@ -327,12 +408,20 @@ def rebuild(raw_bytes: bytes, level: int, specs: dict) -> tuple[bytes, dict]:
             if (arm_face | band).any():
                 entry["old_border_edges"] += border_edges(v, faces[arm_face | band])
             delete |= arm_face | band
+            stays = limb & ~delete
+            if stays.any():
+                moved = np.unique(faces[stays])
+                v[moved] = draw_in(v[moved], arms[side])
+                primitive["attributes"]["POSITION"] = put(g, v, primitive["attributes"]["POSITION"], True)
+                hands.append(mirrored_hand(g, primitive, faces[stays], names, linear, offset, arms["R"]))
+                report["right_hand"]["faces"] += int(stays.sum())
         if delete.all():
             mesh["primitives"].remove(primitive)
         elif delete.any():
             keep_faces(g, primitive, ~delete)
-    if template is None:
-        raise ValueError("skin primitive missing")
+    if template is None or not hands:
+        raise ValueError("skin primitive or left hand missing")
+    mesh["primitives"].extend(hands)
     image = g.append_view(texture(specs["L"], TEXTURE[level]))
     g.d["images"].append({"name": MATERIAL + "_base", "mimeType": "image/jpeg", "bufferView": image})
     source = dict(g.d["textures"][0])
@@ -368,7 +457,7 @@ def rebuild(raw_bytes: bytes, level: int, specs: dict) -> tuple[bytes, dict]:
         arm = arms[side]
         report["sides"][side].update({"new_triangles": int(len(arm.faces)), "new_border_edges": border_edges(arm.points, arm.faces),
                                       "wrist_semi_axes_m": [round(float(x), 4) for x in specs[side]["semi"]]})
-    mesh.setdefault("extras", {})[MARKER] = {"schema": 1, "tool": "tools/characters/rebuild_youth_civil_arms.py"}
+    mesh.setdefault("extras", {})[MARKER] = {"schema": 2, "tool": "tools/characters/rebuild_youth_civil_arms.py"}
     g.repack()
     out = g.encode()
     report["sha256"] = hashlib.sha256(out).hexdigest()

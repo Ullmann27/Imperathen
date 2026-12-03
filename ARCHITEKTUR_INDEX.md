@@ -2397,6 +2397,7 @@
 - `static func wrap_closure(span: float) -> float`
 - `static func degrees_closure(degrees: float) -> float`
 - `func set_sides(left: float, right: float) -> void`
+- `func bend(side: String) -> float`
 - `func sides() -> Vector2`
 - `func contact_centre(side: String, bearing: float = 0.0, span: float = 0.0) -> Vector3`
 

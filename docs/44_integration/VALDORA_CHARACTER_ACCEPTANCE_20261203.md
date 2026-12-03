@@ -21,7 +21,7 @@ Spalten: **Code** = im Zweig vorhanden · **Auto** = lokal automatisiert geprüf
 | Kopf- und Blickführung | nur Brunnen | nur Brunnen: Kopf beim Werk in 95 % der Stichproben (vorher 54 %) | Clip Brunnen | nein | nein | Siehe „Blick am Brunnen". Gehen, Gespräche und Markt sind nicht geprüft; die Figur hat keine Augäpfel |
 | Kampf- und Trefferanimationen | Prüfung ja | **schlägt an** (`--only combat`) | nein | nein | nein | **Blockiert.** Die Rigs von Legionär und Axtkämpfer sind zurückgehalten; die Prüfung meldet das jetzt als Fehler statt leer zu bestehen |
 | Marcus in der Arena | ja | ja (`marcus_arena_play_test`) | nein | nein | nein | Automatisiert grün, nicht angesehen |
-| Brunnen: Krug, Kurbel und Eimer werden wirklich gegriffen | ja | **schlägt an**, 63/65 (`i01_well_grip_test`): Fingerhaut liegt bis 17,6 mm in den echten Dreiecken der Griffe | ja, Standbilder und Clips | nein | nein | **Sperrkriterium offen.** Siehe „Griff am Brunnen" und „Haut gegen echte Dreiecke". Nächster Fix: Finger mit eigenen Gelenken am Quellmodell |
+| Brunnen: Krug, Kurbel und Eimer werden wirklich gegriffen | ja | **schlägt an**, 62/65 (`i01_well_grip_test`): Haut von Fingern und Handwurzel liegt bis 19,0 mm in den echten Dreiecken der Griffe | ja, Standbilder und Clips | nein | nein | **Sperrkriterium offen.** Siehe „Griff am Brunnen" und „Haut gegen echte Dreiecke". Nächster Fix: Finger mit eigenen Gelenken am Quellmodell |
 | Becher beim Frühstück wirklich gegriffen | nein | nein | nein | nein | nein | **Sperrkriterium offen.** Ohne Elternmodelle nicht prüfbar. Marcus (17 Gelenke), Sextus und Vibius (15 Gelenke) haben keine Fingergelenke und können keinen Fingergriff zeigen |
 | Niemand läuft durch Wände, Möbel oder den Brunnen; Familienhaus begehbar | ja | ja, 3665 Prüfungen (`valdora_solid_world_test`), Gegenprobe schlägt an | nein | nein | nein | Siehe „Feste Welt". Andere Häuser als das Familienhaus sind nicht begangen |
 | Familienmitglieder ansprechbar | nein | nein | nein | nein | nein | **Blockiert** durch die fehlenden Elternmodelle |
@@ -51,7 +51,7 @@ Prüfung `prototype/tests/i01_well_grip_test.gd` (echter Brunnen, echte Figur, e
 
 | Messung | Ergebnis |
 |---|---|
-| Prüfungen | 63 von 65 bestanden; es scheitern „Haut der linken Hand" und „Haut der rechten Hand" gegen die echten Dreiecke |
+| Prüfungen | 62 von 65 bestanden; es scheitern „Haut der linken Hand", „Haut der rechten Hand" und „Haut der Arme" gegen die echten Dreiecke |
 | Handgelenk am Ziel, während etwas gehalten wird | höchstens 18,1 mm Abweichung |
 | Griff liegt in der Fingerbeuge der geschlossenen Hand | unter 0,1 mm daneben |
 | Haut der Hand reicht um den Griff (am Netz gemessen) | Kurbel 200°, Eimerbügel 280–360°, Krughenkel 360° |
@@ -72,13 +72,14 @@ Treffern durch Innenflächen). Grenze: 2 mm.
 
 | Gruppe | Ergebnis (908 Stichproben, 60 Hz) |
 |---|---|
-| Arme | besteht |
+| Arme | **scheitert** seit der vollständigen rechten Hand: Handwurzel 16,1 mm im Kurbelgriff (`raise_bucket` 3,65 s). Mit der halben Hand des Vorstands (`085420a5`) bestand diese Gruppe |
 | Rumpf, Kopf und Beine | besteht |
 | Linke Hand | **scheitert:** 10,3 mm in den Eimerdauben (`return_bucket` 10,65 s), 9,2 mm im Krug (`release_jug` 0,83 s), 8,6 mm in den Dauben (`support_bucket` 7,52 s) |
-| Rechte Hand | **scheitert:** 17,6 mm im Kurbelgriff (`reach_crank` 1,40 s), 8,5 mm in den Dauben (`release_bucket` 10,95 s) |
+| Rechte Hand | **scheitert:** 19,0 mm im Kurbelgriff (`raise_bucket` 3,63 s; Vorstand mit halber Hand: 17,6 mm) |
 
 Ursache: Die vier Finger sind ein einziges Gelenk (`FingerCurl`). Eine Faust aus einem Stück kann einen 3,8 cm
-dicken Vierkant oder eine Daubenkante nicht umfassen, ohne dass Haut im Holz liegt. Nächster Fix: Finger mit
+dicken Vierkant oder eine Daubenkante nicht umfassen, ohne dass Haut im Holz liegt; an der Kurbel liegt der
+Griff zudem zu nah an der Handwurzel. Nächster Fix: Finger mit
 eigenen Gelenken am Quellmodell (verändert das geprüfte Original, braucht die Freigabe des Eigentümers). Bis
 dahin bleibt `grasp` rot; die Grenze wird nicht gelockert.
 
@@ -160,6 +161,15 @@ Gewichten nach der Konvention des Rigs einschließlich der `UpperArmTwist`- und 
 Ausgaben bleiben privat und werden nicht eingecheckt; `stage_local_originals.py` und die Sohlenschranke kennen
 die neuen Prüfsummen.
 
+Rechte Hand: Das gerüstete Original hält ein Schwert. Nach dem Wegschneiden des Griffs blieb rechts eine halbe
+Hand (Detailstufe 0: 186 Flächen, 155 cm² Haut; links 428 Flächen, 269 cm²). Dasselbe Werkzeug setzt jetzt die
+gespiegelte linke Hand starr auf die Gelenke der rechten Hand (größte Abweichung der vier Handgelenke 0,7 mm)
+und zieht den offenen Rand beider Hände an den Arm. Weil die neue rechte Hand ein Spiegelbild der linken ist,
+schließt sie im selben Drehsinn; `hand_pose.gd` misst den Drehsinn deshalb einmal je Modell am Netz
+(`bend()`), statt ihn je Seite fest anzunehmen – die gerüstete Figur mit Schwerthand bleibt unverändert.
+`stage_youth_civil.py` schreibt den Arbeitsordner nicht mehr in den Bewegungsbericht; zwei Läufe in
+verschiedenen Ordnern liefern jetzt dieselben fünf Prüfsummen (zuvor hing die des Berichts vom Ordner ab).
+
 | Prüfung | Ergebnis |
 |---|---|
 | Bau aus den geprüften Originalen (`stage_youth_civil.py`) | läuft durch, Ausgaben reproduzierbar |
@@ -167,13 +177,13 @@ die neuen Prüfsummen.
 | Sohlenschranke (`valdora_gait_contact_gate.py`, 7 Phasen, Junge und Marcus) | besteht |
 | `i01_water_interaction_test` | 51 von 51 |
 | `village_smart_objects_test` | 72 von 72 (Schwelle gesenkt, siehe oben) |
-| Arme gegen echte Dreiecke am Brunnen | besteht |
+| Arme gegen echte Dreiecke am Brunnen | scheitert an der Kurbel (Handwurzel, siehe oben) |
+| `youth_authored_support_test`, `youth_mocap_test`, `village_foot_lock_test`, `meshy_owner_story_test`, `village_water_carry_test` | bestehen |
 | Sicht | Detailstufe 0 im echten Renderer angesehen, Vorher/Nachher; Detailstufen 1–3 nicht angesehen |
 
 Weiter sichtbar offen an `hero_meshy_italia_civil_0`:
 
-1. Splitter an den Fingern der rechten Hand (Reste des weggeschnittenen Schwertgriffs), kleine Kerbe am rechten
-   Handgelenk, kleine Stufe an der linken Faust, leicht ausgefranste Knöchel.
+1. Kleine Falte am Übergang von der Handwurzel zum Arm (beide Hände), leicht ausgefranste Knöchel.
 2. Der neue Arm trägt einen einheitlichen Hautton ohne Zeichnung.
 3. Die Finger sind ein einziges Gelenk. Einzelne Finger, ein anliegender Daumen und ein Becher zwischen
    Fingerkuppen sind mit diesem Modell nicht darstellbar.
@@ -218,7 +228,7 @@ nur ohne Skriptfehler, mit Erfolgsmarke und ohne Fehlerzeile.
 |---|---|---|---|
 | `cast` | schlägt an (41 Rollen) | Schritt vorhanden | `valdora-cast` |
 | `solids` | besteht | Schritt vorhanden | `valdora-solid-world` |
-| `grasp` | **schlägt an** (Fingerhaut bis 17,6 mm in den Griffen) | Schritt vorhanden | `valdora-well-grasp` |
+| `grasp` | **schlägt an** (Finger und Handwurzel bis 19,0 mm in den Griffen) | Schritt vorhanden | `valdora-well-grasp` |
 | `combat` | schlägt an (Rigs fehlen) | Schritt vorhanden | `valdora-combat-contact` |
 | `arena` | besteht | Schritt vorhanden | `valdora-combat-contact` |
 | Sohlenkontakt | besteht | Schritt vorhanden | `valdora-gait-contact` |
