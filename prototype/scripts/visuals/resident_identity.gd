@@ -257,8 +257,8 @@ const PEOPLE := {
 		"skin": {"tone": "olive", "sun": 0.4, "stubble": 0.35, "scalp": 0.5}, "hair": {"style": "short", "color": "dark_brown", "grey": 0.4, "keys": {"HAIR_Recede": 1.0, "HAIR_Short": 0.5}},
 		"wear": {"tunic": "ochre", "belt": "oxblood", "IdentityMantle": "madder_brown", "IdentityBrooch": "bronze", "IdentityPouch": "oxblood"}},
 }
-## Imported Meshy units keep their own authored look (not handled here).
-const EXTERNAL := {"severus": "unit_roman_signifer (Meshy derivative)"}
+## Figures with their own imported model keep its authored look (not handled here).
+const EXTERNAL := {"severus": "story_severus (own Meshy model)"}
 
 
 static func has_person(id: String) -> bool:

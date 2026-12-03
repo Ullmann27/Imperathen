@@ -1,5 +1,5 @@
 extends SceneTree
-## A standing figure with nothing to do scratches, rubs and looks about; the
+## A standing figure with nothing to do scratches and rubs; the
 ## first step ends the gesture and gives the arms back to the walking clip.
 ## Headless measurement on the installed civil youth; no device evidence.
 const Person := preload("res://scripts/visuals/village_person.gd")
@@ -68,7 +68,7 @@ func _run() -> void:
 		fidgets._index = index
 		fidgets._wait = 0.0
 		var kind: String = fidgets.ORDER[index]
-		var rest_hand := _bone(person, "Hand_R")
+		var rest_hands := {"Hand_L": _bone(person, "Hand_L"), "Hand_R": _bone(person, "Hand_R")}
 		var peak := 0.0
 		var nearest := INF
 		for frame in int((fidgets.RISE + float(fidgets.HOLD[kind]) * 0.5) / STEP) + 2:
@@ -87,13 +87,9 @@ func _run() -> void:
 					nearest = minf(nearest, _bone(person, "Hand_R").distance_to(_bone(person, "Shin_R")))
 		seen[kind] = true
 		_check(fidgets.kind() == kind and peak > 0.99, "%s: the gesture runs at full weight while standing (peak %.2f)" % [kind, peak])
-		if kind.begins_with("look"):
-			var turned := absf(person._gaze._head_angles.x)
-			_check(turned > deg_to_rad(35.0), "%s: the head turns well to the side (%.0f deg)" % [kind, rad_to_deg(turned)])
-		else:
-			_check(nearest < 0.22, "%s: the wrist comes within 22 cm of the place it scratches (%.1f cm)" % [kind, nearest * 100.0])
-			var busy := "Hand_L" if kind == "neck" else "Hand_R"
-			_check(_bone(person, busy).distance_to(rest_hand if busy == "Hand_R" else rest_hand) > 0.05, "%s: the hand leaves its hanging place" % kind)
+		_check(nearest < 0.22, "%s: the wrist comes within 22 cm of the place it scratches (%.1f cm)" % [kind, nearest * 100.0])
+		var busy := "Hand_L" if kind == "neck" else "Hand_R"
+		_check(_bone(person, busy).distance_to(rest_hands[busy]) > 0.05, "%s: the hand leaves its hanging place" % kind)
 		# The first step: the gesture is gone within a quarter second.
 		person.drive(1.4)
 		plain.drive(1.4)

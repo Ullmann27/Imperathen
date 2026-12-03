@@ -436,6 +436,22 @@ func _supported_village_chapter() -> bool:
 			if id in ["i04_stack_take","i04_stack_put","i04_topic","smith_trial"]:
 				return AdultCast.complete("sextus")
 			return AdultCast.complete("silvanus") and AdultCast.complete("sextus")
+		"I-07":
+			# The round with Decimus and the watchman, Aurelia's parcel for him,
+			# the day at the gate and Cassia's message: every one of them speaks.
+			for needed: String in ["julia", "silvanus", "aurelia", "decimus", "cassia", "severus"]:
+				if not AdultCast.complete(needed):
+					return false
+			return true
+		"I-08":
+			# The tracks on the north path are looked at alone; Decimus takes the report.
+			return AdultCast.complete("decimus")
+		"I-09":
+			# The last ordinary evening at home.
+			return AdultCast.complete("julia") and AdultCast.complete("silvanus")
+		"":
+			# A night at home between two missions belongs to the family house.
+			return bool(step.get("rest", false)) and AdultCast.complete("julia") and AdultCast.complete("silvanus")
 		"I-05":
 			if id == "rest_first":
 				# The first day ends at home with both parents.

@@ -3,14 +3,29 @@ extends RefCounted
 ## Four imported tiers are required together so distance cannot swap identity.
 
 const PATH := "res://assets/meshy/characters/%s_%d.glb"
-const SUPPORTED := ["unit_roman_signifer", "unit_germanic_axe_fighter", "unit_legacy_blacksmith", "unit_legacy_tunic_villager", "story_julia", "story_silvanus", "story_aurelia", "story_decimus", "story_cassia"]
+const SUPPORTED := ["unit_roman_signifer", "unit_germanic_axe_fighter", "unit_legacy_blacksmith", "unit_legacy_tunic_villager", "story_julia", "story_silvanus", "story_aurelia", "story_decimus", "story_cassia", "story_severus"]
 ## A recovered story face belongs to that person, not to a random crowd slot.
 ## The story_* figures are the owner's individual Meshy originals with Meshy's
 ## own skeleton and clips (tools/characters/build_story_parent.py).
 const OWNER_STORY := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy_tunic_villager", "julia": "story_julia", "silvanus": "story_silvanus",
-	"aurelia": "story_aurelia", "decimus": "story_decimus", "cassia": "story_cassia"}
+	"aurelia": "story_aurelia", "decimus": "story_decimus", "cassia": "story_cassia", "severus": "story_severus"}
 ## The one appearance each named original may be shown as.
-const OWNER_APPEARANCE := {"julia": "civilian_woman", "aurelia": "civilian_woman", "cassia": "civilian_woman"}
+const OWNER_APPEARANCE := {"julia": "civilian_woman", "aurelia": "civilian_woman", "cassia": "civilian_woman", "decimus": "elder", "severus": "legionary"}
+
+## Metres one cycle of the figure's own walking and running clip covers,
+## measured on the feet by tools/characters/build_story_parent.py.
+const OWNER_STRIDES := {
+	"story_julia": {"march": 1.418, "run": 2.981},
+	"story_silvanus": {"march": 1.356, "run": 2.843},
+	"story_aurelia": {"march": 1.348, "run": 2.831},
+	"story_decimus": {"march": 1.530, "run": 3.245},
+	"story_cassia": {"march": 1.474, "run": 3.080},
+	"story_severus": {"march": 1.351, "run": 2.812},
+}
+
+
+static func owner_stride(asset_id: String, action: String) -> float:
+	return float((OWNER_STRIDES.get(asset_id, {}) as Dictionary).get(action, 0.0))
 
 static func story_asset(id: String, origin: String, years: int, appearance: String) -> String:
 	if origin != "italia" or years < 18 or appearance != str(OWNER_APPEARANCE.get(id, "civilian_man")):

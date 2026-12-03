@@ -11,7 +11,7 @@ const SoleObserver := preload("res://tests/valdora_gait_sole_observer.gd")
 const WALKERS := ["flavia", "marcellus", "nerva", "lucius"]
 const REPRESENTATIVES := ["flavia", "marcellus", "nerva", "lucius", "aulus",
 	"julia", "silvanus", "severus", "sextus", "vibius"]
-const OWNERS := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy_tunic_villager", "severus": "unit_roman_signifer"}
+const OWNERS := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy_tunic_villager", "severus": "story_severus"}
 const DT := 1.0 / 60.0
 
 # NPCs swept with move_and_collide need not set CharacterBody.is_on_floor().

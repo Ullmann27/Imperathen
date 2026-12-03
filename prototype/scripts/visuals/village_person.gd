@@ -274,7 +274,9 @@ func configure_resident(origin: String, years: int, new_appearance: String, vari
 	var selected_variation := posmod(variation, 18)
 	var seed_value := variation if actor_uid.is_empty() else actor_uid.hash()
 	var named_id := actor_uid.trim_prefix("vil:")
-	if origin != "italia" or years < 18 or not ResidentIdentity.has_person(named_id):
+	# A named figure is either drawn from the resident identities or brings
+	# its own approved model with its own look.
+	if origin != "italia" or years < 18 or not (ResidentIdentity.has_person(named_id) or MeshyCharacters.OWNER_STORY.has(named_id)):
 		named_id = ""
 	var assigned_asset := MeshyCharacters.story_asset(named_id, origin, years, selected)
 	# Existing military call sites may still select their own vetted model.
@@ -1111,6 +1113,8 @@ func locomotion_stride(action: String) -> float:
 		return float(_gait_comparison.strides[action]) * model_scale
 	if _uses_youth_mocap() and YOUTH_MOCAP_STRIDES.has(action):
 		return float(YOUTH_MOCAP_STRIDES[action])*model_scale
+	if _uses_owner_civilian() and MeshyCharacters.owner_stride(meshy_asset_id, action) > 0.0:
+		return MeshyCharacters.owner_stride(meshy_asset_id, action) * model_scale
 	if _motion.available and _motion.civilian:
 		return maxf(0.01, _motion.gait_stride(action, speed / model_scale, _stride_turn_rate) * model_scale)
 	var soldier_gait := active_model_path.begins_with("res://assets/soldiers/") or active_model_path.begins_with("res://assets/meshy/characters/") or active_model_path.begins_with("res://assets/characters/hero_meshy_italia_")
@@ -1893,10 +1897,6 @@ func _apply_gaze(delta: float) -> void:
 		_work_gaze = _work_gaze.lerp(_work_gaze_goal, 1.0 - exp(-4.0 * clampf(delta, 0.0, 0.1)))
 		point = _work_gaze_point()
 		natural_scan = false
-	if _fidgets.gaze.is_finite() and not is_instance_valid(_social_focus.target()):
-		point = _fidgets.gaze
-		natural_scan = false
-		relevant = true
 	_gaze.apply(delta, global_basis, point, clip, relevant and _gaze_allowed(), natural_scan, upper_body)
 
 

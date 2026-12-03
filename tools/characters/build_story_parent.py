@@ -21,6 +21,7 @@ import re
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
 from mathutils import Vector
 
@@ -38,6 +39,9 @@ PEOPLE = {
     # Regenerated on 03.12.2026: the first Cassia was rejected for facial hair.
     "cassia": {"asset": "story_cassia", "height": 1.70,
                "sha256": "fa0f501063466ad98d9310c2c4ad4f7397fd03fdd11e422d861056f38f170068"},
+    # Generated on 03.12.2026 for the gate watchman; not yet seen by the owner.
+    "severus": {"asset": "story_severus", "height": 1.74,
+                "sha256": "97f0fecbab450b5e1cd839ff289e6cecd52140101227d3757ba738ccc258df35"},
 }
 TIERS = ((0, 32000, 2048), (1, 12000, 1024), (2, 4000, 512), (3, 1400, 256))
 # Clips that travel are kept on the spot: the game moves the figure itself.
@@ -74,6 +78,31 @@ def surface(objects) -> dict:
             "width_per_height": span.x / span.z, "depth_per_height": span.y / span.z, "height": span.z, "floor": lower.z}
 
 
+def open_edges(mesh) -> int:
+    """Edges with a face on one side only: the rims of holes and of real openings."""
+    probe = bmesh.new()
+    probe.from_mesh(mesh)
+    count = sum(1 for edge in probe.edges if len(edge.link_faces) == 1)
+    probe.free()
+    return count
+
+
+def weld(obj) -> dict:
+    """Meshy stores the rim of every texture island twice. Reduced as it is,
+    the surface tears open along those rims; the doubled points are one point."""
+    mesh = obj.data
+    before = open_edges(mesh)
+    work = bmesh.new()
+    work.from_mesh(mesh)
+    bmesh.ops.remove_doubles(work, verts=work.verts, dist=0.00002)
+    work.to_mesh(mesh)
+    work.free()
+    for polygon in mesh.polygons:
+        polygon.use_smooth = True
+    mesh.update()
+    return {"open_edges_as_delivered": before, "open_edges_welded": open_edges(mesh), "vertices": len(mesh.vertices)}
+
+
 def load(path: Path):
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(path))
@@ -89,25 +118,57 @@ def discard(objects) -> None:
                 block.remove(item)
 
 
-def keep_in_place(action, arm) -> None:
-    """Remove the root joint's horizontal travel and drift; keep its rise and fall."""
-    root = arm.data.bones["Pelvis"]
-    axes = root.matrix_local.to_3x3()
-    curves = [action.fcurves.find('pose.bones["Pelvis"].location', index=i) for i in range(3)]
+def ground_stride(action, arm, feet=("Foot_L", "Foot_R")) -> float:
+    """Metres one cycle of a walking or running clip covers, read from the feet:
+    a sole on the ground moves backwards under the body as fast as the body
+    travels. The game moves the figure that far per cycle, or the feet slide."""
+    arm.animation_data_create()
+    held = arm.animation_data.action
+    arm.animation_data.action = action
+    scene = bpy.context.scene
+    start, end = int(action.frame_range[0]), int(action.frame_range[1])
+    tracks = {foot: [] for foot in feet}
+    for frame in range(start, end + 1):
+        scene.frame_set(frame)
+        for foot in feet:
+            tracks[foot].append(arm.matrix_world @ arm.pose.bones[foot].head)
+    arm.animation_data.action = held
+    speeds = []
+    for points in tracks.values():
+        floor = min(point.z for point in points)
+        for index in range(1, len(points)):
+            if max(points[index].z, points[index - 1].z) <= floor + 0.025:
+                step = points[index] - points[index - 1]
+                speeds.append(Vector((step.x, step.y)).length)
+    if not speeds:
+        return 0.0
+    speeds.sort()
+    return speeds[len(speeds) // 2] * (end - start)
+
+
+def keep_in_place(action, arm, joint: str = "Pelvis") -> float:
+    """Remove the root joint's horizontal travel and drift; keep its rise and fall.
+    Returns the metres the clip's root travelled before that."""
+    root = arm.data.bones[joint]
+    axes = arm.matrix_world.to_3x3() @ root.matrix_local.to_3x3()
+    curves = [action.fcurves.find('pose.bones["%s"].location' % joint, index=i) for i in range(3)]
     if any(curve is None for curve in curves):
-        return
+        return 0.0
     frames = sorted({point.co.x for curve in curves for point in curve.keyframe_points})
     first = None
+    travelled = 0.0
     for frame in frames:
         local = Vector([curve.evaluate(frame) for curve in curves])
         world = axes @ local
         if first is None:
             first = world.copy()
+        travelled = max(travelled, (Vector((world.x, world.y, 0.0)) - Vector((first.x, first.y, 0.0))).length)
         world.x = first.x
         world.y = first.y
         local = axes.inverted() @ world
         for index, curve in enumerate(curves):
             curve.keyframe_points.insert(frame, local[index], options={"REPLACE"})
+    return travelled
 
 
 def main() -> None:
@@ -182,9 +243,11 @@ def main() -> None:
     arm.animation_data_create()
     arm.animation_data.action = None
     lengths = {}
+    strides = {}
     for name, action in clips.items():
         if name in IN_PLACE:
             keep_in_place(action, arm)
+            strides[name] = round(ground_stride(action, arm), 3)
         track = arm.animation_data.nla_tracks.new()
         track.name = name
         strip = track.strips.new(name, int(action.frame_range[0]), action)
@@ -201,6 +264,7 @@ def main() -> None:
     body.name = "Body"
     for material in body.data.materials:
         material.name = "Meshy_" + person["asset"]
+    welded = weld(body)
     full = len(body.data.polygons)
     images = [image for image in bpy.data.images if image.size[0] > 0]
     sizes = {image.name: tuple(image.size) for image in images}
@@ -217,6 +281,10 @@ def main() -> None:
         # Reduce before the skin so every remaining vertex keeps its weights.
         bpy.ops.object.modifier_move_to_index(modifier=modifier.name, index=0)
         bpy.ops.object.modifier_apply(modifier=modifier.name)
+        torn = open_edges(tier.data)
+        # A reduced tier may not open rims the welded body does not have.
+        if torn > welded["open_edges_welded"] + max(24, len(tier.data.polygons) // 400):
+            raise SystemExit("Tier %d is torn: %d open edges against %d on the welded body" % (level, torn, welded["open_edges_welded"]))
         for image in images:
             if max(image.size) > texture:
                 image.scale(texture, texture)
@@ -230,13 +298,13 @@ def main() -> None:
                                   export_image_format="JPEG", export_jpeg_quality=90, export_yup=True,
                                   export_force_sampling=True, export_optimize_animation_size=True)
         files.append({"name": path.name, "bytes": path.stat().st_size, "sha256": digest(path),
-                      "triangles": len(tier.data.polygons), "texture": texture})
+                      "triangles": len(tier.data.polygons), "open_edges": torn, "texture": texture})
         body.hide_set(False)
         bpy.data.objects.remove(tier, do_unlink=True)
     report = {"schema": "imperathen.story-parent-build/v1", "person": args.person, "asset": person["asset"],
               "original_sha256": person["sha256"], "rigged_sha256": digest(args.rigged),
-              "approved_surface": approved, "rigged_surface": built, "source_textures": sizes,
-              "joints": len(arm.data.bones), "clips": lengths, "files": files,
+              "approved_surface": approved, "rigged_surface": built, "source_textures": sizes, "weld": welded,
+              "joints": len(arm.data.bones), "clips": lengths, "strides_m": strides, "files": files,
               "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."}
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=1) + "\n")
