@@ -86,6 +86,28 @@ GitHub-Prüfungen auf `d67a9805` (vor diesem Durchgang): fünf rot – `headless
 behoben), `render` (I-01 ohne private Figuren: dort beginnt kein Spiel, weil Julia und Silvanus fehlen). Der neue
 Lauf nach dem Hochladen ist noch nicht ausgewertet.
 
+### GitHub-Lauf auf `904d635a` ausgewertet (03.12.2026)
+
+- **`headless-regressions`**: die Korb-Prüfung läuft durch; `resident_activity_test` misst jetzt zusätzlich den Abstand
+  zwischen linker Hand und Korb (24,6 cm, auf 1 cm), vor und nach dem Wechsel der Detailstufe. Der Lauf bricht danach an
+  `LOCOMOTION_FAIL … fehlen Julias und Silvanus' individuelle Figuren` ab: die privaten Figuren liegen im öffentlichen
+  Lauf nicht vor.
+- **`physics-contacts`**: scheiterte an den fehlenden Werkstatt-Szenen (`IMPERATHEN_WORKPLACE_BAKE_MISSING`). Beide
+  NPC-Abläufe holen und backen Taberna und Fabrica jetzt mit dem vorhandenen Werkzeug
+  `tools/integration/prepare_local_workplaces.py` (festgeschriebene Prüfsumme, Leserecht auf Actions). Lokal mit den
+  echten Werkstätten: 13 Dorf- und Kampagnenprüfungen ohne Fehlerzeile. Das Ergebnis im GitHub-Lauf steht aus.
+- **`signed-independent-arm64-city`**: die 367 Python-Prüfungen laufen durch. Danach bricht der Tritt-Abgleich
+  (`tools/rebake_melee_kicks.py`) am ersten Import ab: 73 Importdateien für eingebettete Texturen sind seit `995e2411`
+  (01.12.) ohne das zugehörige Bild eingecheckt; der erste Import meldet deshalb 146 Fehlerzeilen, der zweite keine
+  (Protokolle `import-before.log` / `import-after.log` des APK-Ablaufs).
+- **`real-city-arm64-qa-apk`** und **`actual-city-visual-review`** (Bauweg der APK): Import sauber, dann
+  `MELEE_TRACKS_INPUT_BLOCKED count=4` – für `adult_scale_reference`, `legionary` und `raider` wird keine zugelassene
+  Figur aufgebaut, `axe_fighter` weist die Besetzungsprüfung ab. Lokal identisch. Das ist die gewollte Sperre gegen alte
+  Figuren; der Tritt-Abgleich und damit der APK-Bau brauchen zugelassene Kampffiguren (Guthaben).
+- Befund ohne Änderung: in den APK-Abläufen prüft `! grep -Eq '…ERROR:' import-before.log` nichts, weil eine verneinte
+  Zeile unter `set -e` den Schritt nicht abbricht; dort stehen 146 Fehlerzeilen in einem grünen Schritt.
+- **`valdora_solid_world_test`** lokal: nach 400 s ohne Ergebnis abgebrochen (Zeitgrenze), nicht weiter verfolgt.
+
 ## Reihenfolge bis zur APK
 
 1. Figuren für Dorf, Händler, Wache und I-10 (größter Block; Guthaben siehe
