@@ -3429,6 +3429,17 @@
 - `extends Node3D`
 - `func sync_state(state: Dictionary) -> void`
 
+## prototype/scripts/world/village/resident_rounds.gd
+
+- `extends RefCounted`
+- `func away(id: String) -> bool`
+- `func walking(id: String) -> bool`
+- `func phase(id: String) -> String`
+- `func host(id: String) -> String`
+- `func forget(id: String) -> void`
+- `func keeps_post(id: String, post: Vector3) -> bool`
+- `func advance(id: String, actor: CharacterBody3D, post: Vector3, activity: String, may_leave: bool, neighbours: Dictionary, now: float, delta: float) -> float`
+
 ## prototype/scripts/world/village/seat_action.gd
 
 - `extends "res://scripts/world/mounted_rider_pose.gd"`

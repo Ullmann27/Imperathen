@@ -13,6 +13,7 @@ const WorkplaceStock := preload("res://scripts/visuals/workplace_stock.gd")
 const Childhood = preload("res://scripts/story/village_childhood.gd")
 const Strike = preload("res://scripts/domain/raider_strike.gd")
 const BreakfastActingScript := preload("res://scripts/world/village/breakfast_acting.gd")
+const ResidentRounds := preload("res://scripts/world/village/resident_rounds.gd")
 const COUNCIL := "res://assets/politics/council/valdora_council.glb"
 const COUNCIL_COLLISION := "res://assets/politics/council/valdora_council_collision.glb"
 const COUNCIL_ENTRANCE := Vector3(16.0, 0.012, 9.5)
@@ -31,6 +32,11 @@ var focused := ""
 var withhold_unseen := false
 var _focus_yaw := 0.0
 var _breakfast_acting: BreakfastActingScript = BreakfastActingScript.new()
+## Visits next door and the guard's beat of the named residents.
+var rounds: ResidentRounds = ResidentRounds.new()
+var _round_seconds := 0.0
+var _round_decided := -1.0
+var _round_plans: Dictionary = {}
 var _ready_scene := false
 var _wood: StandardMaterial3D
 var _stone: StandardMaterial3D
@@ -66,6 +72,7 @@ var _collision_bodies_dirty := true
 func _physics_process(delta: float) -> void:
 	_advance_raiders(delta)
 	_update_attention(delta)
+	_advance_rounds(delta)
 	_breakfast_acting.advance(get_parent() as Node3D, self, delta, state)
 
 
@@ -198,6 +205,66 @@ func sync_raid_state(data: Dictionary) -> void:
 		return
 	state = data
 	_sync_raiders()
+
+
+## The named residents walk the rounds they decided on. Who the story needs at
+## the post stays there; so does everyone indoors, at work or behind a stall.
+func _advance_rounds(delta: float) -> void:
+	if not active or not visible or delta <= 0.0 or not Behavior.enabled(state):
+		return
+	_round_seconds += delta
+	if _round_seconds - _round_decided >= 0.25 or _round_decided < 0.0:
+		_round_decided = _round_seconds
+		_round_plans = _plan_rounds()
+	var at_post := {}
+	for id: String in _round_plans:
+		if not rounds.away(id) and actors.has(id):
+			at_post[id] = (actors[id] as Node3D).position
+	for id: String in _round_plans:
+		var plan: Dictionary = _round_plans[id]
+		if not actors.has(id):
+			continue
+		var actor: CharacterBody3D = actors[id]
+		var was_away := rounds.away(id)
+		var speed := rounds.advance(id, actor, plan.post, str(plan.activity), bool(plan.may_leave) and focused != id, at_post, _round_seconds, delta)
+		if was_away or rounds.away(id):
+			at_post.erase(id)
+			(actor.get_node("Figure") as Node3D).drive(speed)
+			actor.set_meta("actual_speed", speed)
+
+
+func _plan_rounds() -> Dictionary:
+	var plans := {}
+	var raid: Dictionary = state.get("village", {}).get("raid", {})
+	var calm: bool = not bool(raid.get("active", false)) and str(raid.get("status", "quiet")) == "quiet"
+	var needed := _story_cast(Childhood.current_step(state)) if Childhood.enabled(state) else {}
+	for id: String in actors:
+		var actor: Node3D = actors[id]
+		if not actor.has_meta("post"):
+			continue
+		var post: Vector3 = actor.get_meta("post")
+		var intent := Behavior.view(state, id)
+		var may_leave: bool = calm and actor.visible and not actor.get_meta("companion_controlled", false) \
+			and str(actor.get_meta("assignment", "idle")) == "idle" and not _indoors(Vector2(post.x, post.z)) \
+			and not needed.has(id) and str(Behavior.profile(id).get("interest", "")) != "trade"
+		plans[id] = {"post":post, "activity":str(intent.get("activity", "")), "may_leave":may_leave and actor.visible}
+		if not actor.visible:
+			plans.erase(id)
+	return plans
+
+
+## Everyone the current task of the story names, in any of its fields.
+func _story_cast(value: Variant, found: Dictionary = {}) -> Dictionary:
+	if value is String:
+		if actors.has(value):
+			found[value] = true
+	elif value is Array:
+		for item: Variant in value:
+			_story_cast(item, found)
+	elif value is Dictionary:
+		for key: Variant in value:
+			_story_cast(value[key], found)
+	return found
 
 
 func behavior_observations() -> Dictionary:
@@ -630,7 +697,16 @@ func _sync_actor(id: String, caption: String, profession: String, person: Dictio
 			var family := (Vector2(Childhood.I01.POINTS.home_bed) + Vector2(Childhood.I01.POINTS.silvanus_table)) * 0.5 - at
 			actor.rotation.y = atan2(-family.x, -family.y)
 		# Inside a house the figure stands on the raised floor, not in it.
-		actor.position = Vector3(at.x, Layout.HOUSE_FLOOR if _indoors(at) else 0.0, at.y)
+		var post := Vector3(at.x, Layout.HOUSE_FLOOR if _indoors(at) else 0.0, at.y)
+		# The story moved the post: the round ends where the story says.
+		if not rounds.keeps_post(id, post) or focused == id:
+			rounds.forget(id)
+		actor.set_meta("post", post)
+		if not rounds.away(id):
+			actor.position = post
+	else:
+		rounds.forget(id)
+		actor.remove_meta("post")
 	var figure: Node3D = actor.get_node("Figure")
 	figure.profile = quality
 	figure.refresh_lod(get_viewport().get_camera_3d())
@@ -642,7 +718,8 @@ func _sync_actor(id: String, caption: String, profession: String, person: Dictio
 	if focused != id and active and not controlled:
 		var intent := Behavior.view(state,id)
 		var activity := str(intent.get("activity","work"))
-		figure.drive(0.0)
+		if not rounds.walking(id):
+			figure.drive(0.0)
 		if person.get("assignment", "idle") not in ["idle", "watchpost", "defense"] and activity == "work":
 			figure.keep_working()
 		elif actor.get_meta("intent","") != activity:
@@ -758,7 +835,7 @@ func nearest(position: Vector3, radius := 3.2) -> String:
 		if not actors.has(npc.id):
 			continue
 		var actor: Node3D = actors[npc.id]
-		if not actor.visible or not Life.is_available(state, str(npc.id)):
+		if not actor.visible or not Life.is_available(state, str(npc.id)) or rounds.away(str(npc.id)):
 			continue
 		var value := Vector2(position.x, position.z).distance_to(Vector2(actor.position.x, actor.position.z))
 		if value < distance:

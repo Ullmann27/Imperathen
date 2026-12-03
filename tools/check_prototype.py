@@ -138,6 +138,7 @@ def main():
             ("melee_weapons", ["--script", "res://tests/melee_weapons_test.gd"], "MELEE_WEAPONS_PASS"),
             ("village_economy", ["--script", "res://tests/village_economy_test.gd"], "VILLAGE_ECONOMY_PASS"),
             ("village_provisions", ["--script", "res://tests/village_provisions_test.gd"], "VILLAGE_PROVISIONS_PASS"),
+            ("resident_rounds", ["--fixed-fps", "60", "--script", "res://tests/resident_rounds_test.gd"], "RESIDENT_ROUNDS_PASS"),
             ("commerce_transaction", ["--script", "res://tests/commerce_transaction_test.gd"], "COMMERCE_TRANSACTION_PASS"),
             ("city_trade", ["--script", "res://tests/city_trade_test.gd"], "CITY_TRADE_PASS"),
             ("horse_commerce", ["--script", "res://tests/horse_commerce_test.gd"], "HORSE_COMMERCE_PASS"),
