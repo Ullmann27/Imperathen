@@ -8,6 +8,8 @@ const Cast := preload("res://scripts/visuals/adult_cast.gd")
 const JUG := preload("res://assets/legio/water_pitcher.glb")
 const TABLET := preload("res://assets/legio/sextus_tablet.glb")
 const BASKET := preload("res://assets/legio/neighbour_basket.glb")
+const MONUMENT_SURFACES := "res://assets/monuments/textures/"
+const CITY_BUILDINGS := "res://assets/world_expansion/architecture/"
 const ACTORS := {"rutilus":29,"malchio":36}
 const ROUNDS := {"rutilus":Vector2(2.07,-1.08),"malchio":Vector2(-3.00,-4.42)}
 const WALK := {"rutilus":0.94,"malchio":0.82}
@@ -52,10 +54,14 @@ func build(city: String) -> void:
 		return
 	_built = true
 	_materials = {
-		"sand": Art.material(Color("b39b74")), "dust":Art.material(Color("a5906d")),
-		"stone":Art.material(Color("8a8275")), "stone_shade":Art.material(Color("6c655b")),
-		"lime":Art.material(Color("c7b492")), "tile":Art.material(Color("985743")),
-		"beam":Art.material(Color("584636")), "wood":Art.material(Color("846849")),
+		"sand": _surface("sand", Color("d6c9b1"), .70),
+		"dust": _surface("sand", Color("e5d4b9"), 1.05),
+		"stone": _surface("travertine", Color("d3c9b7"), .68),
+		"stone_shade": _surface("travertine_paving", Color("b7b5a7"), .76),
+		"lime": _surface("plaster", Color("faf6e9"), .59),
+		"tile": _surface("roof_tile", Color("e3c8b1"), .57),
+		"beam": _surface("wood_dark", Color("ead4ba"), .92),
+		"wood": _surface("wood", Color("e1c4a2"), .97),
 		"cloth":Art.material(Color("89847b")), "cloth_red":Art.material(Color("874b3d")),
 		"red":Art.material(Color("8c5847")), "blue":Art.material(Color("667c79")),
 	}
@@ -86,11 +92,28 @@ func build(city: String) -> void:
 	# Flat marks, not tools or targets. They don't have colliders.
 	for point: Vector2 in PRACTICE_START.values():
 		Art.box(yard,Vector3(.32,.004,.075),Vector3(point.x,.004,point.y),_materials.lime)
+	_neighbouring_street()
 	_quarters()
 	_accounts()
 	for id: String in ACTORS:
 		_actor(id,int(ACTORS[id]))
 	Art.batch_static(yard)
+
+func _surface(finish: String, tint: Color, repeats_per_metre: float) -> StandardMaterial3D:
+	return Art.textured_surface(
+		load(MONUMENT_SURFACES + finish + "_albedo.jpg"), tint, repeats_per_metre,
+		load(MONUMENT_SURFACES + finish + "_normal.jpg")
+	)
+
+func _neighbouring_street() -> void:
+	# Roofs outside the closed courtyard give the gate and the two desks a city context.
+	var street := Node3D.new()
+	street.name = "StreetBeyondTheLudus"
+	add_child(street)
+	Art.place_model(street, CITY_BUILDINGS + "insula_lod2.glb", Vector3(-7.8,0,-19.4), .11, 9.8)
+	Art.place_model(street, CITY_BUILDINGS + "taberna_lod2.glb", Vector3(3.4,0,-18.8), -.09, 7.0)
+	Art.place_model(street, CITY_BUILDINGS + "insula_lod2.glb", Vector3(14.2,0,-13.0), -1.41, 7.6)
+
 
 func _quarters() -> void:
 	var house := Node3D.new()

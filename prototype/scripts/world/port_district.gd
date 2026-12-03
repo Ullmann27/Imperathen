@@ -24,8 +24,8 @@ func build(city_id: String) -> void:
 	_figure = null
 	if city_id not in ["aquileia", "ostia"]:
 		return
-	_stone = _finish(PAVING, Color("c0b6a4"), .74)
-	_wood = _finish(TIMBER, Color("aa9270"), 1.3)
+	_stone = Art.textured_surface(PAVING, Color("c0b6a4"), .74)
+	_wood = Art.textured_surface(TIMBER, Color("aa9270"), 1.3)
 	_bank = Art.material(Color("756b54"))
 	var aquileia := city_id == "aquileia"
 	var quay := Art.box(self, Vector3(24, 1.4, 32), Vector3(0, -.70, 8), _stone, true)
@@ -59,17 +59,6 @@ func speaker() -> Node3D:
 	return _figure
 
 
-func _finish(texture: Texture2D, tint: Color, repeat: float) -> StandardMaterial3D:
-	var material := StandardMaterial3D.new()
-	material.albedo_texture = texture
-	material.albedo_color = tint
-	material.uv1_triplanar = true
-	material.uv1_world_triplanar = true
-	material.uv1_scale = Vector3.ONE * repeat
-	material.roughness = .88
-	return material
-
-
 func _river(aquileia: bool) -> void:
 	var water := ShaderMaterial.new()
 	water.shader = preload("res://scripts/world/village/water.gdshader")
@@ -94,25 +83,25 @@ func _river(aquileia: bool) -> void:
 			tree.scale *= (6.8 + (i % 3) * 1.2) / float(asset.height)
 		else:
 			var asset := "insula_lod2" if i % 2 == 0 else "taberna_lod2"
-			_place(QUARTER + asset + ".glb", Vector3(sites[i], 0, -50 - i % 3), .18 * i, 7.3)
+			Art.place_model(self, QUARTER + asset + ".glb", Vector3(sites[i], 0, -50 - i % 3), .18 * i, 7.3)
 	for x: int in [-9, -3, 4, 10]:
 		Art.cylinder(self, .16, 2.0, Vector3(x, -.42, -8.45), _wood, .13)
 
 
 func _warehouses() -> void:
 	for z in [-2.5, 7.0, 16.0]:
-		_place(WAY + "storehouse.glb", Vector3(-7.3, 0, z), PI / 2, 7.3, true)
-	_place(QUARTER + "taberna_lod1.glb", Vector3(8, 0, 8), -PI / 2, 7, true)
-	_place(WAY + "freight_table.glb", Vector3(2.65, 0, -1.25), PI / 2, 1.85, true)
-	_place(TABLET, Vector3(2.76, .87, -.63), .18, .35)
+		Art.place_model(self, WAY + "storehouse.glb", Vector3(-7.3, 0, z), PI / 2, 7.3, true)
+	Art.place_model(self, QUARTER + "taberna_lod1.glb", Vector3(8, 0, 8), -PI / 2, 7, true)
+	Art.place_model(self, WAY + "freight_table.glb", Vector3(2.65, 0, -1.25), PI / 2, 1.85, true)
+	Art.place_model(self, TABLET, Vector3(2.76, .87, -.63), .18, .35)
 	_writing_awning()
-	_place(WAY + "grain_load.glb", Vector3(-3.1, 0, -3.4), .12, 1.9, true)
-	_place(WAY + "cart.glb", Vector3(-5, 0, 3.7), .25, 2.4, true)
+	Art.place_model(self, WAY + "grain_load.glb", Vector3(-3.1, 0, -3.4), .12, 1.9, true)
+	Art.place_model(self, WAY + "cart.glb", Vector3(-5, 0, 3.7), .25, 2.4, true)
 	_barge(-4.8, false)
 
 
 func _writing_awning() -> void:
-	var linen := _finish(
+	var linen := Art.textured_surface(
 		preload("res://assets/interiors/textures/linen_albedo.png"), Color("a59a7e"), 1.7
 	)
 	var shade := Art.box(self, Vector3(3.8, .055, 2.6), Vector3(2.35, 2.68, -1.9), linen)
@@ -128,15 +117,15 @@ func _writing_awning() -> void:
 
 
 func _salt_yard() -> void:
-	_place(QUARTER + "insula_lod1.glb", Vector3(7.6, 0, 8), -PI / 2, 8.1, true)
-	_place(WAY + "road_inn.glb", Vector3(-7, 0, 13), PI / 2, 7.2, true)
-	_place(WAY + "stall.glb", Vector3(-6, 0, 1.2), PI / 2, 3.3, true)
+	Art.place_model(self, QUARTER + "insula_lod1.glb", Vector3(7.6, 0, 8), -PI / 2, 8.1, true)
+	Art.place_model(self, WAY + "road_inn.glb", Vector3(-7, 0, 13), PI / 2, 7.2, true)
+	Art.place_model(self, WAY + "stall.glb", Vector3(-6, 0, 1.2), PI / 2, 3.3, true)
 	for i in 3:
 		var x := 3.0 + i * 2.4
 		var salt := Art.material(Color("d8d0b6"))
 		Art.box(self, Vector3(2.1, .14, 2.5), Vector3(x, .07, -4.8), _wood, true)
 		Art.cylinder(self, .9, .53, Vector3(x, .36, -4.85), salt, .16)
-	_place(
+	Art.place_model(self,
 		"res://assets/meshy/props/world_crates_barrels_1.glb",
 		Vector3(-6.4, 0, -4.5),
 		.28,
@@ -144,10 +133,10 @@ func _salt_yard() -> void:
 		true
 	)
 	for i in 6:
-		_place(
+		Art.place_model(self,
 			AMPHORA, Vector3(-4.4 + (i % 3) * .46, 0, -3.0 - floorf(i / 3.0) * .50), i * .53, .40
 		)
-	_place(WAY + "freight_table.glb", Vector3(3, 0, .65), -PI / 2, 1.7, true)
+	Art.place_model(self, WAY + "freight_table.glb", Vector3(3, 0, .65), -PI / 2, 1.7, true)
 	_barge(4.6, true)
 
 
@@ -167,29 +156,8 @@ func _barge(x: float, amphorae: bool) -> void:
 		Art.box(vessel, Vector3(.08, .12, 1.77), Vector3(-3.15 + rib * .90, .095, 0), _wood)
 	for i in 4:
 		if amphorae:
-			_place(AMPHORA, vessel.position + Vector3(-1.8 + i * .65, .14, 0), .1 * i, .46)
+			Art.place_model(self, AMPHORA, vessel.position + Vector3(-1.8 + i * .65, .14, 0), .1 * i, .46)
 		else:
-			_place(
+			Art.place_model(self,
 				WAY + "grain_load.glb", vessel.position + Vector3(-2.3 + i * 1.5, .14, 0), 0, .96
 			)
-
-
-func _place(path: String, at: Vector3, yaw: float, width: float, solid: bool = false) -> Node3D:
-	var original := (load(path) as PackedScene).instantiate() as Node3D
-	add_child(original)
-	var bounds := AABB()
-	for item in original.find_children("*", "MeshInstance3D", true, false):
-		var mesh := item as MeshInstance3D
-		var local := original.global_transform.affine_inverse() * mesh.global_transform
-		var region := local * mesh.get_aabb()
-		bounds = bounds.merge(region) if bounds.has_volume() else region
-	if bounds.size.x < .001:
-		return original
-	var factor := width / bounds.size.x
-	original.transform = Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * factor), at)
-	original.position -= (
-		original.basis * Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z)
-	)
-	if solid:
-		Art.box_collider(original, bounds.size, bounds.get_center())
-	return original

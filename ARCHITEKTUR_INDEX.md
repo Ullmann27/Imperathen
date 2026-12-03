@@ -3769,6 +3769,8 @@
 - `static func hut(parent: Node3D, stone: Material, timber: Material, tiles: Material, solid: bool = true) -> Node3D`
 - `static func person(parent: Node3D, role: String, home := "italia", age := 18) -> Node3D`
 - `static func tree(parent: Node3D, at: Vector3, height: float, bark: Material, foliage: Material, solid: bool = true) -> Node3D`
+- `static func textured_surface(texture: Texture2D, tint: Color, repeat: float, normal: Texture2D = null) -> StandardMaterial3D`
+- `static func place_model(parent: Node3D, path: String, at: Vector3, yaw: float, width: float, solid: bool = false) -> Node3D`
 
 ## prototype/scripts/world/village_life_world.gd
 

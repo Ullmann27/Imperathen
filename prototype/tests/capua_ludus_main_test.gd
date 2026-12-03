@@ -70,6 +70,18 @@ func _run() -> void:
 		var height := float(feet.get("lowest_sole_m", INF)) - buildings.global_position.y
 		_check(measure.errors.is_empty() and absf(height) <= .045, person.name + " original skinned stance on the district floor: %.3f m" % height)
 	_check(buildings.has_node("TrainingCourtyard") and buildings.has_node("SleepingQuartersAndHearth") and buildings.has_node("TwoHouseRecords"),"Visible courtyard and two reachable lived-in buildings")
+	var finishes: Dictionary = buildings.get("_materials")
+	for family: String in ["sand", "dust", "lime", "wood", "tile", "stone"]:
+		var surface := finishes[family] as StandardMaterial3D
+		_check(surface.albedo_texture != null and surface.normal_texture != null and surface.uv1_world_triplanar, "Meter-scaled courtyard surfaces carry their real textures: " + family)
+	var street := buildings.get_node("StreetBeyondTheLudus")
+	_check(street.get_child_count() == 3, "The courtyard opens onto the surrounding roofs of Capua")
+	for neighbour: Node3D in street.get_children():
+		var facade := AABB()
+		for part: MeshInstance3D in neighbour.find_children("*", "MeshInstance3D", true, false):
+			var area: AABB = (buildings.global_transform.affine_inverse() * part.global_transform) * part.get_aabb()
+			facade = facade.merge(area) if facade.has_volume() else area
+		_check(facade.has_volume() and (facade.end.z < -9.25 or facade.position.x > 7.65), "Neighbouring building stays beyond the walkable court")
 	await _walk("rutilus")
 	_act("rutilus","Auch Malchio anhören")
 	await _walk("malchio")
