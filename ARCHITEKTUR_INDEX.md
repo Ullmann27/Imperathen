@@ -2458,6 +2458,19 @@
 - `func sides() -> Vector2`
 - `func contact_centre(side: String, bearing: float = 0.0, span: float = 0.0) -> Vector3`
 
+## prototype/scripts/visuals/handle_hook.gd
+
+- `extends RefCounted`
+- `static func fits(skeleton: Skeleton3D, side: String = "L") -> bool`
+- `static func rest_frame(skeleton: Skeleton3D, side: String) -> Basis`
+- `static func turn(skeleton: Skeleton3D, side: String) -> Basis`
+- `static func close(skeleton: Skeleton3D, side: String) -> void`
+- `static func handle(prop: Node3D, key: String, from_height: float, half_width: float) -> Dictionary`
+- `static func hand_triangles(body: Node, skeleton: Skeleton3D, side: String) -> PackedVector3Array`
+- `static func nearest_on_triangle(point: Vector3, a: Vector3, b: Vector3, c: Vector3) -> Vector3`
+- `static func clearance(points: PackedVector3Array, triangles: PackedVector3Array) -> float`
+- `static func crook(skeleton: Skeleton3D, body: Node, side: String, key: String, line: PackedVector3Array, radius: float) -> Vector3`
+
 ## prototype/scripts/visuals/head_gaze.gd
 
 - `extends RefCounted`
