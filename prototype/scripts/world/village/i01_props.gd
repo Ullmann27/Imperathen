@@ -702,7 +702,7 @@ func _sample_well(seconds: float) -> void:
 	var toward := (jar_pose.origin-ready_at).slide(basis.y).normalized()
 	var ready_pose := Transform3D(Basis(basis.y.cross(toward),basis.y,toward),ready_at)
 	var ready_lean := 37.0
-	var pour_lean := 27.0
+	var pour_lean := 25.0
 	# The active pour branch updates the stream itself. Stopping every frame
 	# restarted the ripple and emitter continuously instead of advancing them.
 	if seconds < 7.9 or seconds >= 9.7:
@@ -873,6 +873,12 @@ func _sample_well(seconds: float) -> void:
 		grip_basis = basis
 		on[1] = _on_crank(basis,crank)
 	_wrists(left,right,grip_basis,weights,lean,hold,on)
+	# He watches what his hands do: the jug while he handles or fills it, the
+	# bucket while he lowers, raises and fetches it.
+	if is_instance_valid(_carrier) and _carrier.has_method("set_work_gaze"):
+		var jug_work := phase in ["place_jug","release_jug","pour_into_jug","grasp_full_jug","lift_full_jug"]
+		_carrier.set_work_gaze(_jug.global_transform*JUG_MOUTH if jug_work else bucket*WaterMotion.BUCKET_HANDLE)
+		set_meta("well_work_point",_jug.global_transform*JUG_MOUTH if jug_work else bucket*WaterMotion.BUCKET_HANDLE)
 	_water_motion.bucket_at(bucket,amount,tilt)
 	set_meta("well_phase",phase)
 	var wrists: Dictionary = get_meta("well_wrist_targets",{"left":left,"right":right})

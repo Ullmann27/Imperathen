@@ -44,6 +44,11 @@ const POST_TOP_M := 1.80
 const BAIL_HALF_M := 0.19
 ## Bail and rope count as struck when skin comes this near their middle line.
 const BAR_REACH_M := 0.02
+## The head is turned to the work when it points within this angle of it, and
+## it never swings faster than this between two samples.
+const GAZE_ON_WORK_DEG := 30.0
+const MIN_GAZE_SHARE := 0.75
+const MAX_HEAD_STEP_DEG := 6.0
 ## Who holds what: the hand that must be closed while the object moves.
 const REACH := {"reach_crank": "R", "reach_bucket": "R", "grasp_full_jug": "L"}
 const RELEASE := {"release_jug": "L", "release_crank": "R", "release_bucket": "R"}
@@ -66,6 +71,7 @@ var frames_dir := ""
 var camera_mode := "close"
 var every := 2
 var open_hands := false
+var no_work_gaze := false
 var camera: Camera3D
 var shot := 0
 var stills: Array = []
@@ -88,6 +94,9 @@ func _initialize() -> void:
 				stills.append(float(value))
 		elif arg == "--calibrate":
 			calibrate = true
+		elif arg == "--probe-no-work-gaze":
+			# Negative probe: the head as it was before, never turned to the work.
+			no_work_gaze = true
 		elif arg == "--probe-open-hands":
 			# Negative probe: the errand as it was before, wrists placed and fingers never closing.
 			open_hands = true
@@ -518,6 +527,10 @@ func _run() -> void:
 	var skins := {"L": _hand_skin(world._figure, skeleton, "L"), "R": _hand_skin(world._figure, skeleton, "R")}
 	var body_skin := _body_skin(world._figure, skeleton)
 	var bucket_frames := 0
+	var gaze := {"samples": 0, "on_work": 0, "sum_deg": 0.0, "worst_deg": 0.0, "worst_at": "", "fastest_step_deg": 0.0, "fastest_at": ""}
+	var last_look := Vector3.ZERO
+	var last_look_frame := -9
+	world._figure.work_gaze_enabled = not no_work_gaze
 	var jug_points := _mesh_points(props.jug_node(), 900)
 	var through_by_phase := {}
 	var last_hands := {}
@@ -551,6 +564,25 @@ func _run() -> void:
 		var part: Dictionary = props._water_motion.parts[0]
 		var bucket: Transform3D = (part.node as Node3D).global_transform
 		var contacts: Dictionary = props.get_meta("well_contact_targets", {})
+		if props.has_meta("well_work_point"):
+			var head_bone := skeleton.find_bone("Head")
+			var looks: Vector3 = world._figure._gaze.direction_world(head_bone)
+			var head_at: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(head_bone).origin
+			var off := rad_to_deg(looks.angle_to(Vector3(props.get_meta("well_work_point")) - head_at))
+			gaze.samples += 1
+			gaze.on_work += 1 if off <= GAZE_ON_WORK_DEG else 0
+			gaze.sum_deg += off
+			if off > float(gaze.worst_deg):
+				gaze.worst_deg = off
+				gaze.worst_at = "%s %.2f s" % [phase, props._jug_clock]
+			# Only neighbouring samples: the walk between the two stations is not sampled.
+			if last_look_frame == frame - 1:
+				var swing := rad_to_deg(looks.angle_to(last_look))
+				if swing > float(gaze.fastest_step_deg):
+					gaze.fastest_step_deg = swing
+					gaze.fastest_at = "%s %.2f s" % [phase, props._jug_clock]
+			last_look = looks
+			last_look_frame = frame
 		if frame % 4 == 0:
 			var frame_hit := _body_in_well(skeleton, body_skin, props._water_motion.well)
 			if float(frame_hit.depth_m) > float(worst.body_in_well_m):
@@ -706,14 +738,18 @@ func _run() -> void:
 	_check(jug_points.size() >= 200, "The jug was measured against the held bucket (%d points)" % jug_points.size())
 	_check(float(worst.bucket_in_world_m) <= MAX_BODY_IN_BUCKET_M, "The held bucket never passes through the jug, the winding axle or a post (deepest %.1f cm: %s)" % [float(worst.bucket_in_world_m) * 100.0, str(worst.bucket_in_world_at)])
 	_check(float(worst.body_in_well_m) <= MAX_BODY_IN_BUCKET_M, "Trunk, head and legs never pass through the winding axle or its posts (deepest %.1f cm: %s)" % [float(worst.body_in_well_m) * 100.0, str(worst.body_in_well_at)])
+	var on_work := float(gaze.on_work) / float(maxi(int(gaze.samples), 1))
+	gaze.mean_deg = float(gaze.sum_deg) / float(maxi(int(gaze.samples), 1))
+	_check(int(gaze.samples) >= 600 and on_work >= MIN_GAZE_SHARE, "The head is turned to the work in %.0f %% of %d samples (on average %.0f degrees off, at worst %.0f degrees: %s)" % [on_work * 100.0, int(gaze.samples), float(gaze.mean_deg), float(gaze.worst_deg), str(gaze.worst_at)])
+	_check(float(gaze.fastest_step_deg) <= MAX_HEAD_STEP_DEG, "The head never snaps between two samples (fastest %.1f degrees: %s)" % [float(gaze.fastest_step_deg), str(gaze.fastest_at)])
 	_check(props.full_jug_carried(), "The full jug returns to carry")
 	_check(_flexion(skeleton, "L") >= CLOSED, "The carrying left hand stays closed on the jug afterwards (closure %.2f)" % _flexion(skeleton, "L"))
-	_finish({"phases": phases, "worst": worst, "enclosure": enclosed.values(), "body_in_bucket": through_by_phase, "body_skin_points": body_skin.size(), "bucket_samples": bucket_frames, "jug_points": jug_points.size(), "timeline": rows, "frames": shot})
+	_finish({"phases": phases, "worst": worst, "enclosure": enclosed.values(), "body_in_bucket": through_by_phase, "gaze": gaze, "body_skin_points": body_skin.size(), "bucket_samples": bucket_frames, "jug_points": jug_points.size(), "timeline": rows, "frames": shot})
 
 
 func _finish(extra: Dictionary) -> void:
 	var report := {"schema": "imperathen.i01-well-grip/v1", "android_device_test": false, "graphical": not frames_dir.is_empty(),
-		"probe_open_hands": open_hands, "figure": "hero_meshy_italia_civil_0.glb", "checks": checks, "failures": failures}
+		"probe_open_hands": open_hands, "probe_no_work_gaze": no_work_gaze, "figure": "hero_meshy_italia_civil_0.glb", "checks": checks, "failures": failures}
 	report.merge(extra)
 	if not output.is_empty():
 		var file := FileAccess.open(output, FileAccess.WRITE)

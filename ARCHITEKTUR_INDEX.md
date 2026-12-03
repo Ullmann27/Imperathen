@@ -2696,6 +2696,7 @@
 - `func set_gaze_speaker(target: Node3D) -> void`
 - `func clear_gaze_target() -> void`
 - `func set_ambient_gaze(enabled: bool) -> void`
+- `func set_work_gaze(point: Vector3) -> void`
 - `func terrain_probe_report() -> Dictionary`
 - `static func far_foot_contacts(profile_id: String) -> bool`
 - `func world_foot_supported(side: String) -> bool`

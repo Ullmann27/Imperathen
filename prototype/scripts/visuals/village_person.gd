@@ -109,6 +109,15 @@ var _resident_prop: Node3D
 var _hands := HandPose.new()
 var _grasp_memory := {}
 var _grasp_tick := 0
+## What the hands work on. The head turns to it for as long as the owner of
+## the action repeats the call every frame; no call, no gaze.
+var _work_gaze := Vector3.INF
+var _work_gaze_goal := Vector3.INF
+var _work_gaze_age := 99
+var _work_anchor := Vector3.INF
+var _work_lean := 0.0
+## Measurement switch (before/after); production keeps it on.
+var work_gaze_enabled := true
 var _turn_rate := 0.0
 var _automatic_turn_rate := true
 var _previous_motion_yaw := INF
@@ -1362,6 +1371,8 @@ func apply_hand_grasps(left: Dictionary, right: Dictionary, lean_degrees: float 
 	_hands.set_sides(float(left.get("hold", 0.1)), float(right.get("hold", 0.1)))
 	set_meta("water_wrist_residual_m", errors)
 	set_meta("hand_wrist_targets", wrists)
+	_work_lean = lean_degrees
+	_work_anchor = _gaze.anchor_world()
 
 
 ## Where the crook of a hand's closed fingers is right now, in world space.
@@ -1813,6 +1824,26 @@ func _physics_process(delta: float) -> void:
 			global_rotation = heading
 
 
+func set_work_gaze(point: Vector3) -> void:
+	# A new action starts at its own point; within one the gaze travels.
+	if _work_gaze_age > 2 or not _work_gaze.is_finite():
+		_work_gaze = point
+	_work_gaze_goal = point
+	_work_gaze_age = 0
+
+
+## The work point as the head layer must see it. The head is aimed before the
+## upper body leans over the work, so the lean is taken out of the direction
+## and the direction is read from where the head really was.
+func _work_gaze_point() -> Vector3:
+	var anchor := _gaze.anchor_world()
+	var toward := _work_gaze - (_work_anchor if _work_anchor.is_finite() else anchor)
+	if absf(_work_lean) > 0.01 and is_instance_valid(_gaze.skeleton):
+		var frame := _gaze.skeleton.global_basis.orthonormalized()
+		toward = frame * (Basis(Vector3.RIGHT, -deg_to_rad(_work_lean)) * (frame.inverse() * toward))
+	return anchor + toward
+
+
 func _apply_gaze(delta: float) -> void:
 	var relevant := role in ["player", "companion"] or is_instance_valid(_social_focus.target())
 	# The original youth has a chest/neck but no independent eyeball rig.
@@ -1823,6 +1854,12 @@ func _apply_gaze(delta: float) -> void:
 	# registered. The same reversible head layer returns to neutral smoothly;
 	# suspending it used to expose whichever sideways pose was in the clip.
 	var point := Vector3.INF if clip == "run" else _social_focus.point()
+	_work_gaze_age += 1
+	if work_gaze_enabled and _work_gaze_age <= 2 and _work_gaze.is_finite() and not is_instance_valid(_social_focus.target()):
+		# The eyes leave one thing for the next; they do not jump with the phase.
+		_work_gaze = _work_gaze.lerp(_work_gaze_goal, 1.0 - exp(-4.0 * clampf(delta, 0.0, 0.1)))
+		point = _work_gaze_point()
+		natural_scan = false
 	_gaze.apply(delta, global_basis, point, clip, relevant and _gaze_allowed(), natural_scan, upper_body)
 
 

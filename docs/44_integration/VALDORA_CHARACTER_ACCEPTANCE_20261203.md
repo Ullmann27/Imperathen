@@ -18,10 +18,10 @@ Spalten: **Code** = im Zweig vorhanden · **Auto** = lokal automatisiert geprüf
 | Abbremsen: belastete Sohle bleibt am Kontaktpunkt (Junge, Marcus) | ja | ja, 7/7 Phasen | ja, Vorher/Nachher | nein | nein | Erledigt bis auf den steifen Halt ([Bericht](YOUTH_BRAKE_SOLE_DRIFT_20261202.md)) |
 | Stand, Anlaufen, Gehen, Joggen, 90°-Wende, Kehrtwende, Hang | ja | ja (Drift ≤ 6 cm je Abschnitt, Rückfallsperre 1 cm) | nur Abbremsen | nein | nein | Kehrtwende: 5,1 cm Restdrift, über dem 3,5-cm-Ziel. Offen |
 | Treppen, Sprint | – | – | – | – | – | In Valdora gibt es weder Treppen noch eine Sprintstufe. Die Hausrampe (etwa 23°) wird im Hausgang begangen, ihr Sohlenkontakt ist nicht eigens vermessen |
-| Kopf- und Blickführung | – | nein | nein | nein | nein | Offen. Nicht geprüft |
+| Kopf- und Blickführung | nur Brunnen | nur Brunnen: Kopf beim Werk in 95 % der Stichproben (vorher 54 %) | Clip Brunnen | nein | nein | Siehe „Blick am Brunnen". Gehen, Gespräche und Markt sind nicht geprüft; die Figur hat keine Augäpfel |
 | Kampf- und Trefferanimationen | Prüfung ja | **schlägt an** (`--only combat`) | nein | nein | nein | **Blockiert.** Die Rigs von Legionär und Axtkämpfer sind zurückgehalten; die Prüfung meldet das jetzt als Fehler statt leer zu bestehen |
 | Marcus in der Arena | ja | ja (`marcus_arena_play_test`) | nein | nein | nein | Automatisiert grün, nicht angesehen |
-| Brunnen: Krug, Kurbel und Eimer werden wirklich gegriffen | ja | ja, 57/57 (`i01_well_grip_test`), zwei Gegenproben schlagen an | ja, Standbilder und Clips | nein | nein | Siehe „Griff am Brunnen". Offen bleibt die Hautqualität an Handgelenk und Fingerspitzen des Modells |
+| Brunnen: Krug, Kurbel und Eimer werden wirklich gegriffen | ja | ja, 59/59 (`i01_well_grip_test`), drei Gegenproben schlagen an | ja, Standbilder und Clips | nein | nein | Siehe „Griff am Brunnen". Offen bleibt die Hautqualität an Handgelenk und Fingerspitzen des Modells |
 | Becher beim Frühstück wirklich gegriffen | nein | nein | nein | nein | nein | **Sperrkriterium offen.** Ohne Elternmodelle nicht prüfbar. Marcus (17 Gelenke), Sextus und Vibius (15 Gelenke) haben keine Fingergelenke und können keinen Fingergriff zeigen |
 | Niemand läuft durch Wände, Möbel oder den Brunnen; Familienhaus begehbar | ja | ja, 3665 Prüfungen (`valdora_solid_world_test`), Gegenprobe schlägt an | nein | nein | nein | Siehe „Feste Welt". Andere Häuser als das Familienhaus sind nicht begangen |
 | Familienmitglieder ansprechbar | nein | nein | nein | nein | nein | **Blockiert** durch die fehlenden Elternmodelle |
@@ -51,14 +51,14 @@ Prüfung `prototype/tests/i01_well_grip_test.gd` (echter Brunnen, echte Figur, e
 
 | Messung | Ergebnis |
 |---|---|
-| Prüfungen | 57 von 57 bestanden |
+| Prüfungen | 59 von 59 bestanden |
 | Handgelenk am Ziel, während etwas gehalten wird | höchstens 5,4 mm Abweichung (stützende Hand am vollen Krug) |
 | Griff liegt in der Fingerbeuge der geschlossenen Hand | unter 0,1 mm daneben |
 | Haut der Hand reicht um den Griff (am Netz gemessen) | Kurbel 200°, Eimerbügel 280–360°, Krughenkel 360° |
 | Haut im Griff versunken | höchstens 1,4 % |
-| Größte Handdrehung zwischen zwei Bildern (60 Hz) | 10,4° (Anheben des Eimers) |
+| Größte Handdrehung zwischen zwei Bildern (60 Hz) | 12,2° (Zurückkippen des Eimers) |
 | Größter Handgelenkschritt zwischen zwei Bildern | 2,3 cm |
-| Gegenprobe „Finger nicht angetrieben" (`--probe-open-hands`) | 24 Fehler |
+| Gegenprobe „Finger nicht angetrieben" (`--probe-open-hands`) | 26 Fehler |
 | Gegenprobe „Faust statt Griff über die Kante" an der Kurbel | 3 Fehler, 30 % der Haut im Holz |
 
 `i01_water_interaction_test` (51 Prüfungen, alle Detailstufen) und `village_water_carry_test` bestehen weiter.
@@ -103,10 +103,32 @@ und Beinen, 693 Punkte des Krugs):
 Die Schranke liegt bei 1 cm; Bügel und Seil gelten als berührt, wenn Haut näher als 1 cm an ihre Mittellinie
 kommt. Sie hat während der Umstellung viermal angeschlagen (Brust 8,3 cm, Krugrand 2,1 cm, Kopf am Bügelende
 1,6 cm, Schlüsselbein 2,9 cm); jeder dieser Stände wurde verworfen. Der Spielraum ist begrenzt: Die Haltung besteht
-bei 24° bis 30° Oberkörperneigung beim Gießen, gewählt sind 27°.
+bei 24° bis 30° Oberkörperneigung beim Gießen (ohne Blickführung gemessen); gewählt sind 25°, weil der Junge
+den Kopf jetzt zum Krug dreht.
 
 Nicht gemessen: Arme und Hände gegen Pfosten, Welle und Krug; der Körper gegen den Steinring; die Kurbelphase
 gegen die Kurbel selbst.
+
+### Blick am Brunnen
+
+Vorher: Der Kopf folgte nur dem Oberkörper. Beim Kurbeln sah der Junge waagrecht geradeaus, etwa 45° am Eimer
+vorbei; beim Griff nach dem Eimer bis 59° daneben.
+
+Nachher (`village_person.gd::set_work_gaze`, `i01_props.gd`): Solange der Brunnengang läuft, nennt er der Figur
+jedes Bild den Punkt, an dem die Hände arbeiten (Krugöffnung beim Abstellen, Füllen und Aufnehmen, Eimerbügel
+beim Ablassen, Heben und Holen). Die vorhandene Kopfschicht (`head_gaze.gd`, Grenzen ±60° seitlich, ±25° in der
+Höhe) dreht den Kopf dorthin; der Blick wandert von einem Punkt zum nächsten, er springt nicht mit der Phase.
+Ohne Aufruf kein Blick: außerhalb des Brunnengangs ändert sich nichts. Ein Gesprächspartner hat Vorrang.
+
+| Messung (908 Stichproben, 60 Hz) | Vorher (`--probe-no-work-gaze`) | Nachher |
+|---|---|---|
+| Kopf höchstens 30° neben dem Werk | 54 % der Stichproben | 95 % |
+| Mittlere Abweichung | 30° | 15° |
+| Schnellste Kopfdrehung zwischen zwei Bildern | 3,3° | 2,3° |
+
+Die größte Abweichung nachher (67°) ist der Augenblick, in dem das Ziel vom Krug zum Eimer wechselt. Die Figur
+hat keine eigenen Augäpfel; gemessen ist die Kopfrichtung, nicht die Blickrichtung der Augen. Kopf- und
+Blickführung außerhalb des Brunnengangs (Gehen, Gespräche, Markt) sind weiterhin nicht geprüft.
 
 ## Feste Welt
 

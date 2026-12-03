@@ -15,7 +15,8 @@ closed. Headless measurement only: no device, emulator or visual acceptance.
           each handle, close on it before it moves, stay closed while it
           moves and open before the hand leaves; the handle lies in the crook
           of the closed hand; bucket, bail and rope never pass through his
-          trunk, head or legs, nor the bucket through jug, axle or post
+          trunk, head or legs, nor the bucket through jug, axle or post;
+          his head is turned to what his hands work on
   combat  rendered strikes are measured on both fighters; a missing rig is a
           failure, not an empty pass
   arena   Marcus' isolated arena visit plays without campaign writes
