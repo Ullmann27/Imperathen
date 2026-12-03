@@ -35,6 +35,7 @@ const KEYS := POLITICAL_KEYS + ["party"]
 const Wildlife := preload("res://scripts/domain/western_wildlife.gd")
 const Survival := preload("res://scripts/domain/player_survival.gd")
 const Farm := preload("res://scripts/domain/valdora_farm.gd")
+const CapuaLudus := preload("res://scripts/domain/capua_ludus.gd")
 const RAID_STATUS := ["committed", "booked", "no_band"]
 ## Balance value (central): a promoted soldier serves a season in grade first.
 const MIN_DAYS_IN_GRADE := 90
@@ -345,6 +346,10 @@ static func validate(world: Dictionary) -> String:
 	var has_farm: bool = state is Dictionary and state.has("farm")
 	if has_farm:
 		keys.append("farm")
+	if state is Dictionary and state.has("capua_ludus"):
+		if not CapuaLudus.valid(world,state.capua_ludus):
+			return "Das Reisebuch der Gladiatorenschule ist beschädigt."
+		keys.append("capua_ludus")
 	if has_city:
 		keys.append("city")
 	if state is Dictionary and state.has("allegiance"):

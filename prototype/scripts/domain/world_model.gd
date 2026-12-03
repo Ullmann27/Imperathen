@@ -22,6 +22,7 @@ const NpcBehavior = preload("res://scripts/domain/npc_behavior.gd")
 const Abilities = preload("res://scripts/story/chapter_abilities.gd")
 const CitySession = preload("res://scripts/world/city_life_session.gd")
 const Ports := preload("res://scripts/domain/port_journeys.gd")
+const CapuaLudus := preload("res://scripts/domain/capua_ludus.gd")
 const CityWatch = preload("res://scripts/domain/city_watch.gd")
 const CityCheckpoint = preload("res://scripts/domain/city_checkpoint.gd")
 const CityCatalog = preload("res://scripts/city_trade_catalog.gd")
@@ -184,6 +185,12 @@ func execute_port(command: String, args: Dictionary, path: String) -> Dictionary
 	return _run_command(command,args,"",null,{},Vector3.ZERO,path)
 
 
+func execute_ludus(action: String, path: String) -> Dictionary:
+	if path.is_empty() or not CapuaLudus.ACTION_SITE.has(action):
+		return _fail("Diese Handlung gehört nicht zur Capua-Reise.")
+	return _run_command("ludus_act",{"choice":action},"",null,{},Vector3.ZERO,path)
+
+
 func execute_city_at(command: String, args: Dictionary, command_id: String, session: CitySession, sites: Dictionary, position: Vector3, path: String) -> Dictionary:
 	if session == null or not session.owns(data) or path.is_empty() or not position.is_finite() or not CityTrade.COMMAND_FIELDS.has(command):
 		return _fail("Der Stadthandel gehört zu keinem aktuellen Kampagnenstand.")
@@ -204,12 +211,15 @@ func _run_command(command: String, args: Dictionary, command_id: String, session
 	command_fields.merge(Allegiance.COMMAND_FIELDS)
 	command_fields.merge(CityWatch.COMMAND_FIELDS)
 	command_fields.merge(Ports.COMMANDS)
+	command_fields["ludus_act"] = ["choice"]
 	if not command_fields.has(command):
 		return _fail("Unbekannter Spielbefehl: %s" % command)
 	if not _exact_keys(args, command_fields[command]):
 		return _fail("Der Befehl enthält fehlende oder unerlaubte Angaben.")
 	if command_id.length() > 96:
 		return _fail("Die Befehlskennung ist zu lang.")
+	if command == "ludus_act" and (path.is_empty() or not args.choice is String or not CapuaLudus.ACTION_SITE.has(args.choice)):
+		return _fail("Eine gültige Buchung der Szene in Capua fehlt.")
 	var argument_error := _validate_arguments(command, args)
 	if not argument_error.is_empty():
 		return _fail(argument_error)
@@ -277,7 +287,7 @@ func _run_command(command: String, args: Dictionary, command_id: String, session
 	state_error = _validate_state(candidate)
 	if not state_error.is_empty():
 		return _fail("Der Vorgang wurde vollständig verworfen: " + state_error)
-	if Ports.COMMANDS.has(command) and not path.is_empty():
+	if (Ports.COMMANDS.has(command) or command == "ludus_act") and not path.is_empty():
 		var saved := _save_candidate(path,candidate)
 		if not saved.ok: return _fail(str(saved.message))
 	if session != null:
@@ -993,9 +1003,17 @@ func _apply_command(state: Dictionary, command: String, args: Dictionary, sites:
 	if command in ["recruit","start_skirmish","city_issue_service"] and not Allegiance.roman_command(state):
 		return _fail("Dieses militärische Kommando erfordert eine römische Ernennung.")
 	if Ports.COMMANDS.has(command):
+		var leaving_capua: bool = command == "port_return" and Ports.state(state).city == "capua"
 		var event := Ports.apply(state,command,args)
+		if event.ok and leaving_capua:
+			CapuaLudus.note_departure(state)
 		if event.ok and command=="port_answer":
 			_record(state,str(event.message))
+		return event
+	if command == "ludus_act":
+		var event := CapuaLudus.apply(state,args.choice)
+		if event.ok:
+			_record(state,"Capua · " + str(event.message))
 		return event
 	if CityWatch.COMMAND_FIELDS.has(command):
 		var observation: Dictionary = city_watch_observation.call() if city_watch_observation.is_valid() else {}

@@ -472,6 +472,15 @@
 - `static func validate(source: Dictionary) -> Dictionary`
 - `static func finding_keys(report: Dictionary) -> Array`
 
+## prototype/scripts/domain/capua_ludus.gd
+
+- `extends RefCounted`
+- `static func view(world: Dictionary) -> Dictionary`
+- `static func site_action(world: Dictionary, id: String) -> Dictionary`
+- `static func apply(world: Dictionary, action: String) -> Dictionary`
+- `static func note_departure(world: Dictionary) -> void`
+- `static func valid(world: Dictionary, value: Variant) -> bool`
+
 ## prototype/scripts/domain/city_anchors.gd
 
 - `extends RefCounted`
@@ -1278,6 +1287,7 @@
 - `func new_game(origin_id := "italia", extended_village := false, childhood_enabled := false, action_combat := false, regular_start := false) -> void`
 - `func execute(command: String, args: Dictionary = {}, command_id: String = "") -> Dictionary`
 - `func execute_port(command: String, args: Dictionary, path: String) -> Dictionary`
+- `func execute_ludus(action: String, path: String) -> Dictionary`
 - `func execute_city_at(command: String, args: Dictionary, command_id: String, session: CitySession, sites: Dictionary, position: Vector3, path: String) -> Dictionary`
 - `func capture_npc_observations() -> void`
 - `func set_player_position(position: Vector3) -> void`
@@ -2986,6 +2996,15 @@
 - `func reset() -> void`
 - `static func shoulder_target(anchor: Vector3, wanted: Vector3, placed: Vector3, authored_target: Vector3) -> Vector3`
 - `func place(space: PhysicsDirectSpaceState3D, anchor: Vector3, wanted: Vector3, previous: Vector3, smoothing: float, excluded: Array[RID] = [], minimum_planar_distance: float = 0.0) -> Vector3`
+
+## prototype/scripts/world/capua_ludus_scene.gd
+
+- `extends Node3D`
+- `static func installed() -> bool`
+- `func build(city: String) -> void`
+- `func speaker() -> Person`
+- `func speaker_by_id(id: String) -> Person`
+- `func sync_state(world: Dictionary) -> void`
 
 ## prototype/scripts/world/city_ambient_people.gd
 
