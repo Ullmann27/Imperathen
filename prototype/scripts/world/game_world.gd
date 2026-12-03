@@ -299,7 +299,8 @@ func sync_state(state: Dictionary) -> void:
 	if is_instance_valid(i03_props):
 		var cassia: Node3D = village_life_world.actors.get("cassia")
 		i03_props.sync_state(state, _figure, cassia.get_node_or_null("Figure") if is_instance_valid(cassia) else null)
-	_figure.set_jug_carry((is_instance_valid(i01_props) and i01_props.jug_in_hand()) or (is_instance_valid(i03_props) and i03_props.jug_in_hand()))
+	_figure.set_handle_carry((is_instance_valid(i01_props) and i01_props.jug_in_hand()) or (is_instance_valid(i03_props) and i03_props.jug_in_hand()),
+		is_instance_valid(i02_props) and i02_props.basket_in_hand())
 	if is_instance_valid(i04_props):
 		var visit: Dictionary = Childhood.i04_ctx(state) if Childhood.enabled(state) else {"index":-1, "trial_index":-1}
 		i04_props.sync_state(state, _figure, int(visit.index), int(visit.trial_index))

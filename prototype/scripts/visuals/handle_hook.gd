@@ -131,7 +131,7 @@ static func hand_triangles(body: Node, skeleton: Skeleton3D, side: String) -> Pa
 			var name := instance.skin.get_bind_name(index)
 			var bone := skeleton.find_bone(name) if not name.is_empty() else instance.skin.get_bind_bone(index)
 			var bone_name := skeleton.get_bone_name(bone) if bone >= 0 else ""
-			bind[index] = [skeleton.get_bone_global_pose(bone) * instance.skin.get_bind_pose(index) if bone >= 0 else Transform3D(), bone_name.begins_with(word + "Hand") or bone_name == "Hand_" + side]
+			bind[index] = [skeleton.get_bone_global_pose(bone) * instance.skin.get_bind_pose(index) if bone >= 0 else Transform3D(), bone_name.begins_with(word + "Hand") or bone_name in ["Hand_" + side, "Palm_" + side, "Thumb_" + side, "FingerCurl_" + side]]
 		for surface in mesh.get_surface_count():
 			var arrays := mesh.surface_get_arrays(surface)
 			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]

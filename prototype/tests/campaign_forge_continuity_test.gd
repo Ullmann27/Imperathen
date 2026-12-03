@@ -31,11 +31,8 @@ func _test_farewell() -> void:
 		return
 	var memories: Array = _sp().i03_events.duplicate(true)
 	var world_id: String = str(game.model.data.world_id)
-	if not check(_stage() == "deliver_food" and game.model.data.village.childhood.carried.has("family_parcel"), "Marcus' story leaves the actual family order to deliver"):
+	if not check(_stage() == "woodcutter_request" and not game.model.data.village.childhood.carried.has("family_parcel"), "Julias erhaltene Bestellung führt unmittelbar in die Schmiedemission"):
 		return
-	if not await _play_expected("deliver_food"):
-		return
-	check(not game.model.data.village.childhood.carried.has("family_parcel"), "Julia receives the actual order")
 	if not await _play_expected("woodcutter_request"):
 		return
 	if not await _play_expected("collect_kindling"):

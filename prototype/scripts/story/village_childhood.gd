@@ -716,6 +716,8 @@ static func dialogue(data: Dictionary, npc_id: String) -> Dictionary:
 			text = companion_line.text
 		if _investigation_reason(data,npc_id).is_empty():
 			choices.append_array(RaidInvestigation.choices(data,npc_id,int(relation.get("trust",0))))
+		if step.get("npc", "") == npc_id and step.get("id", "") in ["i02_basket", "i02_correct"]:
+			return {"title":"%s · %s" % [spec.name,spec.role],"text":text,"choices":choices}
 		text += "\n\nVertrauen: %d · Erzählter Dorftag %d. Du bist weiterhin Teil deiner Familie und des Dorfes." % [int(relation.get("trust",0)),int(data.village.childhood.day)]
 	return {"title":"%s · %s" % [spec.name,spec.role],"text":text,"choices":choices}
 

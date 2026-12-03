@@ -25,6 +25,7 @@ var phases: Array[Dictionary] = []
 var walked := 0.0
 var capture_dir := ""
 var continue_to_marcus := false
+var hurry_with_basket := false
 var observations: Array[Dictionary] = []
 var asset_hashes := {}
 var water_ticks := 0
@@ -40,6 +41,9 @@ func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg == "--bis-marcus":
 			continue_to_marcus = true
+		elif arg == "--hastiger-korb":
+			continue_to_marcus = true
+			hurry_with_basket = true
 		elif arg.begins_with("--capture-dir=") and DisplayServer.get_name() != "headless":
 			capture_dir = arg.trim_prefix("--capture-dir=")
 			DirAccess.make_dir_recursive_absolute(capture_dir)
@@ -123,7 +127,7 @@ func _observe_runtime(label: String, require_family := false, require_marcus := 
 	var observed := _state_observation()
 	observed["label"] = label
 	observed["actors"] = {}
-	for id: String in ["player", "julia", "silvanus", "marcus"]:
+	for id: String in ["player", "julia", "silvanus", "marcus", "aurelia"]:
 		observed.actors[id] = _actor_observation(id)
 	observations.append(observed)
 	if require_family:
@@ -450,7 +454,7 @@ func _finish() -> void:
 	quit(0 if failures.is_empty() else 1)
 
 
-func _reload_at_basket() -> void:
+func _reload_at_basket(expected := "i02_basket") -> void:
 	var before: Dictionary = game.model.data.duplicate(true)
 	var before_position: Vector3 = game.world.get_player_position()
 	game.ui.action_requested.emit("save", {})
@@ -471,7 +475,7 @@ func _reload_at_basket() -> void:
 	for i in 6:
 		await process_frame
 	var after: Dictionary = game.model.data
-	check(Childhood.view(after).stage == "i02_basket" and game.screen == "playing", "Fortsetzen erreicht denselben Auftrag")
+	check(Childhood.view(after).stage == expected and game.screen == "playing", "Fortsetzen erreicht denselben Auftrag")
 	check(after.world_id == before.world_id, "Fortsetzen behält die Welt-ID")
 	check(after.village.childhood.screenplay.i01_events == before.village.childhood.screenplay.i01_events, "I‑01-Erinnerungen überstehen Laden ohne Duplikate")
 	check(game.world.get_player_position().distance_to(before_position) < 0.25, "Fortsetzen setzt die Figur am gespeicherten Ort ab")
@@ -485,7 +489,32 @@ func _walk_to_marcus() -> void:
 	await _walk("Familienhaus → Aurelia", [Vector2(-16, 20.2), Vector2(6.7, 20.2), Vector2(7.8, 19.6)], 34.0)
 	await _interact("Aurelia ansprechen")
 	check(game.screen == "village_dialog" and game.village_npc == "aurelia", "Aurelia persönlich erreicht")
-	await _dialogue_choice("Korb gemeinsam prüfen")
+	var aurelia := _actor_observation("aurelia")
+	check(aurelia.get("visible", false) and str(aurelia.get("model_path", "")).begins_with("res://assets/meshy/characters/story_aurelia_") and int(aurelia.get("visible_skinned_meshes", 0)) > 0, "Aurelia steht als eigene sichtbare, skinnierte Figur vor dem Jungen")
+	var dialog: Dictionary = game._npc_dialog("aurelia")
+	var choices: Array = dialog.choices.map(func(choice: Dictionary): return str(choice.payload.get("action_id", "")))
+	check(choices == ["basket_check", "basket_rush"] and not str(dialog.text).contains("Vertrauen:"), "Aurelia spricht über Julias Korb und bietet die beiden Entscheidungen an")
+	await _capture("06b-aurelia-und-korb")
+	if hurry_with_basket:
+		await _dialogue_choice("Ohne Prüfung abgeben")
+		if game.screen == "village_dialog":
+			await _dialogue_choice("Gespräch beenden")
+		if game.screen == "opening":
+			await _watch("Aurelias Antwort auf den falschen Korb")
+			await _confirm_handoff()
+		if not check(Childhood.view(game.model.data).stage == "i02_correct" and game.world.i02_props.basket_in_hand(), "Aurelia schickt den Jungen mit seinem Korb zu Julia"):
+			return
+		await _reload_at_basket("i02_correct")
+		check(game.world.i02_props.basket_in_hand(), "Der falsche Korb bleibt nach erneutem Start in der Hand")
+		game.set_process(true)
+		var mother: Vector3 = game.world.village_life_world.actor_position("julia")
+		var yard := Vector2(mother.x, mother.z)
+		await _walk("Aurelia → Julia im Hof", [Vector2(6.7,20.2),Vector2(-13.0,20.2),Vector2(-13.0,17.4),yard + Vector2(0.9,0.65)], 40.0)
+		await _interact("Julia wegen des falschen Korbs ansprechen")
+		check(game.screen == "village_dialog" and game.village_npc == "julia", "Julia persönlich zum Korb erreicht")
+		await _dialogue_choice("Fehler korrigieren")
+	else:
+		await _dialogue_choice("Korb gemeinsam prüfen")
 	if game.screen == "village_dialog":
 		await _dialogue_choice("Weiter")
 	if game.screen == "opening":
@@ -493,7 +522,9 @@ func _walk_to_marcus() -> void:
 		await _confirm_handoff()
 	if not check(Childhood.view(game.model.data).stage == "i03_marcus" and game.screen == "playing", "Geprüfter Korb eröffnet den Marktweg"):
 		return
-	await _walk("Aurelia → Marcus", [Vector2(3, 10), Vector2(2, 4), Vector2(-2.0, 4)], 27.0)
+	if hurry_with_basket:
+		await _walk("Hof → Marktweg", [Vector2(-13.0,17.4),Vector2(-8.1,17.4),Vector2(3.0,17.4)], 36.0)
+	await _walk("Marktweg → Marcus", [Vector2(3, 10), Vector2(2, 4), Vector2(-2.0, 4)], 27.0)
 	await _interact("Marcus begrüßen")
 	check(game.screen == "opening" and game.opening_sequence.id == "i03_vid_a", "Persönlich bei Marcus, Film öffnet sich")
 	check(float(game.model.data.world_seconds) > before_time + 10.0, "Weltzeit schreitet während der Erkundung voran")

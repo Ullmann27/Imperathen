@@ -1329,6 +1329,11 @@ func _village_command(command: String, args: Dictionary) -> void:
 
 func _npc_dialog(npc_id: String) -> Dictionary:
 	var dialog := VillageLife.dialogue(model.data, npc_id)
+	# The neighbour errand has its own dialogue and choices. Opening it
+	# should not prepend a daily greeting or offer the child a paid hire.
+	var step := Childhood.current_step(model.data) if Childhood.enabled(model.data) else {}
+	if str(step.get("npc", "")) == npc_id and step.get("id", "") in ["i02_basket", "i02_correct"]:
+		return dialog
 	if not Childhood.companion_specs(model.data).has(npc_id):
 		dialog = _dialog_with_behavior(dialog, npc_id)
 	if npc_id == "decimus" and VillageLife.relationship(model.data, npc_id).get("met", false):

@@ -122,6 +122,7 @@ var _motion18_bones := 0
 
 var _gait_comparison: RefCounted
 var _carrying_jug := false
+var _carrying_basket := false
 ## Arm hold weight for the jug; eases pickup/set-down over CARRY_BLEND_TIME.
 var _carry_weight := 0.0
 const CARRY_BLEND_TIME := 0.22
@@ -1325,10 +1326,16 @@ func _playback_animation(name_in_file: String, looping: bool) -> Animation:
 
 
 func set_jug_carry(enabled: bool) -> void:
+	set_handle_carry(enabled, false)
+
+
+func set_handle_carry(jug: bool, basket: bool) -> void:
+	var enabled := jug or basket
 	_gaze.restore()
-	if _carrying_jug == enabled:
+	if _carrying_jug == enabled and _carrying_basket == basket:
 		return
 	_carrying_jug = enabled
+	_carrying_basket = basket
 	if not _combat_id.is_empty() or _service_external:
 		return
 	# Resample once so release also removes the last held arm pose.
@@ -1644,6 +1651,9 @@ func _apply_jug_carry() -> void:
 			var wrist := skeleton.to_global(skeleton.get_bone_global_pose(hand).origin)
 			var inside := -skeleton.global_basis.x.normalized() * signf(skeleton.get_bone_global_rest(hand).origin.x)
 			var frame := hand_frame("L", hand_crook("L"), skeleton.global_basis.y, inside)
+			if _carrying_basket:
+				var axis := global_basis.z.slide(Vector3.UP).normalized()
+				frame = hand_frame("L", hand_crook("L"), axis, inside, Vector3.DOWN)
 			_motion.reach_world_wrist("L", wrist, frame * skeleton.get_bone_global_rest(hand).basis.orthonormalized().inverse(), smoothstep(0.0, 1.0, _carry_weight))
 
 

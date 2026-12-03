@@ -142,7 +142,14 @@ func _let_marcus_walk(seconds: float, until: Callable) -> float:
 ## New life up to the lane: I-00/VID-A through the films, the rest of I-01
 ## and I-02 through the real commands with fixture placement.
 func _to_lane() -> bool:
-	game._start_new_game()
+	var new_life: Button
+	for control in game.ui.find_children("*", "Button", true, false):
+		if control.is_visible_in_tree() and control.text.strip_edges().begins_with("Neues Leben"):
+			new_life = control as Button
+			break
+	if not check(new_life != null and not new_life.disabled, "Neues Leben ist im echten Hauptmenü als bedienbare Schaltfläche vorhanden"):
+		return false
+	new_life.pressed.emit()
 	await frames()
 	if not check(game.screen == "opening" and is_instance_valid(game.opening_overlay),
 			"I-03 prerequisite: campaign entry must open the native prologue; " + game._start_cast_problem()):
@@ -491,9 +498,24 @@ func _test_farewell() -> void:
 		if str(view.stage) not in ["market_meeting", "market_purchase"]:
 			break
 		_place((_ctx().cassia as Vector2) + Vector2(0.4, 2.2))
-		var step: Dictionary = game._command("village_childhood_action", {"action_id":str(view.actions[0].payload.action_id)})
-		check(bool(step.get("ok", false)), "Julia's order: " + str(view.stage) + " " + str(step.get("message", "")))
-		await frames(4)
+		if view.stage == "market_purchase":
+			var offer = game.world.i03_props.order
+			check(offer.place == "stall" and offer.parcel.is_visible_in_tree() and offer.parcel.scene_file_path == "res://assets/legio/kitchen_parcel.glb", "Cassias verschnürte Originalbestellung ist vor dem Bezahlen auf dem Ladentisch zu sehen")
+			await capture("cassia-familienbestellung")
+		var actor: Node3D = game.world.get_cinematic_figure("cassia")
+		if not check(is_instance_valid(actor) and actor.active_model_path.begins_with("res://assets/meshy/characters/story_cassia_") and actor.is_visible_in_tree(), "Cassias eigene Dorfbesetzung steht am Markt"):
+			return
+		var ledger: Array = game.model.data.village.childhood.carried
+		if view.stage == "market_purchase":
+			check(ledger.count("household_coin") == 1 and not ledger.has("family_parcel"), "Vor dem Kauf ist Julias reservierter Haushaltsdenar beim Jungen")
+		if not await _press_npc_story("cassia", str(view.actions[0].payload.action_id)):
+			return
+		if view.stage == "market_purchase":
+			ledger = game.model.data.village.childhood.carried
+			check(not ledger.has("household_coin") and ledger.count("family_parcel") == 1, "Ein Denar wird genau einmal gegen eine Familienbestellung getauscht")
+		if game.screen == "village_dialog":
+			game._on_ui_action("village_close", {})
+			await frames(3)
 	if not check(game.screen == "opening" and game.opening_sequence.id == I03Film.VID_C, "With the order bought VID-C opens at the stall"):
 		return
 	check(not game.model.data.companion.met, "Nothing is summarised about Marcus before they part")
@@ -519,6 +541,54 @@ func _test_farewell() -> void:
 	check(_stage() == "deliver_food" and _sp().i03s == "complete" and game.model.data.companion.met, "Continue keeps the finished errand")
 	var market: Node3D = game.world.i03_props
 	check(not market.jug_in_hand() and market._jug.is_visible_in_tree() and market._jug.position.is_equal_approx(I03.STALL_TABLE + Vector3(0.80, 0.0, 0.38)) and not market.is_processing(), "Reload places the received pitcher on Cassia's existing table without replaying or rescheduling the handoff")
+
+	await _deliver_family_order()
+
+
+func _press_npc_story(npc: String, action: String) -> bool:
+	game._show_village_npc(npc)
+	await frames(4)
+	for control: Button in game.ui.find_children("*", "Button", true, false):
+		if control.is_visible_in_tree() and not control.disabled and control.get_meta("village_args", {}).get("action_id", "") == action:
+			if not check(game.screen == "village_dialog" and game.village_npc == npc, "Echter Dialog der aktuellen Zielperson: " + npc):
+				return false
+			control.pressed.emit()
+			await frames(6)
+			return true
+	return check(false, "Sichtbare, aktive Dialogwahl %s bei %s" % [action, npc])
+
+
+func _deliver_family_order() -> void:
+	var order = game.world.i03_props.order
+	var figure: Node3D = game.world.get_cinematic_figure("player")
+	if not check(order.place == "hands" and order.parcel.is_visible_in_tree() and figure.hand_joints(), "Der Junge trägt die aus dem Spielstand wiederhergestellte Familienbestellung"):
+		return
+	var before_id: int = order.parcel.get_instance_id()
+	var rig: Skeleton3D = figure._motion.skeleton
+	for side: String in ["L", "R"]:
+		var joint := rig.find_bone("Hand_" + side)
+		var palm: Vector3 = rig.global_transform * (rig.get_bone_global_pose(joint) * figure._hands.contact_centre(side, 1.0))
+		var support: Vector3 = order.parcel.to_global(order.LEFT_SUPPORT if side == "L" else order.RIGHT_SUPPORT)
+		check(palm.distance_to(support) < 0.005, "Originalhand %s am Tuch der Bestellung (%.1f mm)" % [side, palm.distance_to(support)*1000.0])
+	await capture("junge-traegt-bestellung")
+	var target: Vector2 = Childhood.view(game.model.data).point
+	_place(target + Vector2(0.5, 0.4))
+	if not await _press_npc_story("julia", "deliver_food"):
+		return
+	if game.screen == "opening":
+		await _finish_film()
+	elif game.screen == "village_dialog":
+		game._on_ui_action("village_close", {})
+		await frames()
+	check(_stage() == "woodcutter_request" and not game.model.data.village.childhood.carried.has("family_parcel") and game.model.data.village.childhood.completed.count("deliver_food") == 1, "I-03 endet bei Julia genau einmal und eröffnet I-04")
+	check(order.parcel.get_instance_id() == before_id and order.place == "table" and order.parcel.is_visible_in_tree(), "Dasselbe Päckchen liegt anschließend auf dem Familientisch")
+	await capture("familienbestellung-bei-julia")
+	game._show_menu()
+	game._continue_game()
+	await frames(6)
+	var restored = game.world.i03_props.order
+	check(_stage() == "woodcutter_request" and restored.place == "table" and restored.parcel.is_visible_in_tree() and game.model.data.village.childhood.completed.count("deliver_food") == 1, "Fortsetzen nach I-03 erhält das einzige gelieferte Päckchen am Tisch und das nächste Ziel")
+
 
 
 func capture(id: String) -> void:

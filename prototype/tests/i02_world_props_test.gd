@@ -55,7 +55,7 @@ func _check_anchor(world, props, key: String, label: String) -> void:
 	if not _check(bone >= 0, label + ": real Hand_L exists"):
 		return
 	var wrist := rig.global_transform * rig.get_bone_global_pose(bone).origin
-	_check(wrist.is_finite() and grip.is_finite() and wrist.distance_to(grip) < LIMIT, label + ": real wrist-to-handle contact within 1 mm")
+	_check(wrist.is_finite() and grip.is_finite() and wrist.distance_to(grip) > 0.035 and (actor.hand_crook("L") + (rig.global_transform * rig.get_bone_global_pose(rig.find_bone("Hand_L"))).basis * props.CROOK_OFFSET_M).distance_to(grip) < LIMIT, label + ": measured grip at the fingers within 1 mm and clear of the wrist")
 
 func _move_to(world, model, npc: String) -> void:
 	var point: Vector2 = Life.actor_position(model.data,npc)

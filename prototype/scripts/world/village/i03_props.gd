@@ -18,6 +18,7 @@ const TALLY := Vector3(-0.24, 0.011, 0.47)
 const JUG_GRIP := Vector3(0.168, 0.28, 0.0)
 const PALM_OFFSET := Vector3(0.0, 0.0, 0.035)
 
+var order := preload("res://scripts/world/village/i03_family_order.gd").new()
 var _built := false
 var _coins: Node3D
 var _pot: MeshInstance3D
@@ -43,6 +44,7 @@ var _lane_pot: MeshInstance3D
 
 func _init() -> void:
 	name = "I03MarketProps"
+	add_child(order)
 	process_priority = 10
 	# The carrier root also moves in the physics phase, before idle animation.
 	# Reconcile the world-space prop after the default-priority player motion.
@@ -170,6 +172,7 @@ func _make_jug() -> Node3D:
 
 ## Called from GameWorld.sync_state with the authoritative state.
 func sync_state(state: Dictionary, figure: Node3D, cassia: Node3D = null) -> void:
+	order.sync_state(state, figure)
 	var session := str(state.get("world_id", ""))
 	if session != _world_id:
 		handoff.clear()
