@@ -397,7 +397,7 @@ func _advance_behavior(elapsed: float) -> void:
 			elif not actor.get_meta("social_arrived",false):
 				figure.cue("talk")
 		elif greeting_connected and not previous_greeting:
-			figure.cue("talk")
+			figure.greet()
 		actor.set_meta("greeting_connected", greeting_connected)
 		actor.set_meta("social_arrived",social_arrived)
 		actor.set_meta("intent",activity)

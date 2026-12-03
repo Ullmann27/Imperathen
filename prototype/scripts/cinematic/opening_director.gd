@@ -742,16 +742,23 @@ func _duo_framing(id: String) -> Array:
 			return [middle + side * back - axis * 0.5 + Vector3.UP * 0.50, middle + side * (back - 0.35) - axis * 0.4 + Vector3.UP * 0.46,
 				middle, middle, 52.0, 49.0]
 		"duo_close":
-			return [speaker_face - axis * 1.40 + side * 0.36 + Vector3.UP * 0.03, speaker_face - axis * 1.20 + side * 0.30 + Vector3.UP * 0.02,
+			# The lens stays in front of the listener: at an arm's length
+			# apart, 1.4 m back would put his shoulder into the picture.
+			var close_back := clampf(gap - 0.55, 0.85, 1.40)
+			return [speaker_face - axis * close_back + side * 0.36 + Vector3.UP * 0.03, speaker_face - axis * (close_back - 0.20) + side * 0.30 + Vector3.UP * 0.02,
 				speaker_face, speaker_face + Vector3.UP * 0.015, 35.0, 32.0]
 		"duo_react":
 			# Shot/reverse-shot: stay on the same side of the dialogue axis
 			# as duo_close, duo_wide and duo_ots to preserve screen direction.
-			return [boy_face + axis * 1.12 + side * 0.30 + Vector3.UP * 0.06, boy_face + axis * 1.02 + side * 0.27 + Vector3.UP * 0.05,
+			var react_back := clampf(gap - 0.55, 0.80, 1.12)
+			return [boy_face + axis * react_back + side * 0.30 + Vector3.UP * 0.06, boy_face + axis * (react_back - 0.10) + side * 0.27 + Vector3.UP * 0.05,
 				boy_face, boy_face + Vector3.UP * 0.01, 36.0, 34.0]
 		"duo_ots":
 			var shoulder := boy_at + Vector3.UP * 0.32
-			return [shoulder - axis * 0.95 + side * 0.42 + Vector3.UP * 0.10, shoulder - axis * 0.80 + side * 0.36 + Vector3.UP * 0.10,
+			# Over the shoulder: the boy's shoulder stands at the edge of the
+			# picture and the speaker is free. Closer to his back axis, his
+			# own back covered the person he was talking to.
+			return [shoulder - axis * 0.78 + side * 0.76 + Vector3.UP * 0.10, shoulder - axis * 0.70 + side * 0.70 + Vector3.UP * 0.10,
 				speaker_face, speaker_face + Vector3.UP * 0.03, 46.0, 42.0]
 		"duo_hands":
 			var hands := _hand_anchor(speaker, speaker_at - axis * 0.22 - Vector3.UP * 0.10)

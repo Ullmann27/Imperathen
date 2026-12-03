@@ -293,7 +293,7 @@ func _test_vid_a() -> void:
 		check(not props.coins_visible() and props.pot_fill() == "absent", "No duplicate visible money or pot on the stall")
 		var figure: Node3D = game.world.get_cinematic_figure("marcus")
 		if OS.get_environment("IMPERATHEN_REQUIRE_MARCUS") == "1":
-			check(str(figure.get("active_model_path")) == "res://assets/characters/marcus_quality_0.glb", "The lane film uses the distinct authored Marcus close rig")
+			check(bool(figure.call("is_marcus_figure")) and str(figure.get("active_model_path")).ends_with("_0.glb"), "The lane film uses Marcus' own figure on its close detail level")
 		var rig: Skeleton3D = figure.get_node("Model").find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 		var right: int = rig.find_bone("Hand_R")
 		var left: int = rig.find_bone("Hand_L")

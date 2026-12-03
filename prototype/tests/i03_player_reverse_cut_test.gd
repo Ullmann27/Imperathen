@@ -50,7 +50,7 @@ func _run() -> void:
 	director.begin_beat("",String(beat.get("id","")))
 	_check(director.play("duo_react",2.2,false,0.0), "camera plays the real station reaction")
 	_check(String(player.get("active_model_path")) == "res://assets/characters/hero_meshy_italia_civil_0.glb", "close-up uses exact original civilian LOD0")
-	_check(String(marcus.get("active_model_path")) == "res://assets/characters/marcus_quality_0.glb", "Marcus keeps his separate mesh")
+	_check(bool(marcus.call("is_marcus_figure")) and String(marcus.get("active_model_path")).ends_with("_0.glb"), "Marcus keeps his separate mesh")
 	var player_face := director._face_anchor(player, player.global_position + Vector3.UP*.36)
 	var marcus_face := director._face_anchor(marcus, marcus.global_position + Vector3.UP*.42)
 	var rev: Array = director._duo_framing("duo_react")

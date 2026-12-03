@@ -17,13 +17,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import sys
 from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "prototype/assets/meshy/characters"
@@ -42,10 +43,20 @@ PEOPLE = {
     # Generated on 03.12.2026 for the gate watchman; not yet seen by the owner.
     "severus": {"asset": "story_severus", "height": 1.74,
                 "sha256": "97f0fecbab450b5e1cd839ff289e6cecd52140101227d3757ba738ccc258df35"},
+    # The village boy Marcus, generated on 03.12.2026 from a photorealistic
+    # reference picture after the owner rejected the doll-like face and the
+    # fingerless hands of the earlier boy. Not the arena Marcus.
+    "marcus": {"asset": "story_marcus", "height": 1.48, "stand_tall": 0.75, "hair_spike_m": 0.010,
+               "sha256": "9ec2322ba23f2a5ae39deb6d1a674b1ee6469fc67423a7d32f26a6e9db48f66e"},
 }
 TIERS = ((0, 32000, 2048), (1, 12000, 1024), (2, 4000, 512), (3, 1400, 256))
 # Clips that travel are kept on the spot: the game moves the figure itself.
 IN_PLACE = ("march", "run")
+# Clips in which the figure stands. Meshy's standing clips keep the knees bent
+# by some twenty degrees; under a long tunic that is hidden, on bare legs it
+# reads as a crouch.
+STANDING = ("idle", "talk", "look", "idle2", "talk2", "talk3", "listen", "agree", "wave")
+STANCE_JOINTS = ("Pelvis", "Spine", "Chest", "UpperChest", "Thigh_L", "Shin_L", "Foot_L", "Thigh_R", "Shin_R", "Foot_R")
 # The game bends "Spine" at the waist (leaning in, turning to look): that is
 # Meshy's lowest spine joint, not its middle one.
 JOINTS = {"Hips": "Pelvis", "Spine02": "Spine", "Spine01": "Chest", "Spine": "UpperChest", "neck": "Neck"}
@@ -171,6 +182,124 @@ def keep_in_place(action, arm, joint: str = "Pelvis") -> float:
     return travelled
 
 
+def root_travel(action, arm, joint: str = "Pelvis") -> list:
+    """How far the clip carries the root over the ground: [furthest from its
+    first frame, where it ends], in metres. The game places a figure itself, so
+    a clip that ends away from where it began would slide the figure back."""
+    root = arm.data.bones[joint]
+    axes = arm.matrix_world.to_3x3() @ root.matrix_local.to_3x3()
+    curves = [action.fcurves.find('pose.bones["%s"].location' % joint, index=i) for i in range(3)]
+    if any(curve is None for curve in curves):
+        return [0.0, 0.0]
+    frames = sorted({point.co.x for curve in curves for point in curve.keyframe_points})
+    flat = []
+    for frame in frames:
+        world = axes @ Vector([curve.evaluate(frame) for curve in curves])
+        flat.append(Vector((world.x, world.y, 0.0)))
+    return [round(max((point - flat[0]).length for point in flat), 3), round((flat[-1] - flat[0]).length, 3)]
+
+
+def stand_tall(action, arm, amount: float) -> dict:
+    """Take the standing clip's constant bend out of legs, pelvis and trunk.
+    Only each joint's average turn is reduced (by `amount`); the clip's own
+    movement around it stays. The pelvis is then carried so that the ankles
+    stand where they stood. Returns the degrees taken out per joint."""
+    arm.animation_data_create()
+    held = arm.animation_data.action
+    arm.animation_data.action = action
+    scene = bpy.context.scene
+    start, end = int(action.frame_range[0]), int(action.frame_range[1])
+
+    def ankles() -> Vector:
+        return arm.matrix_world @ ((arm.pose.bones["Foot_L"].head + arm.pose.bones["Foot_R"].head) * 0.5)
+
+    before = {}
+    for frame in range(start, end + 1):
+        scene.frame_set(frame)
+        before[frame] = ankles().copy()
+    taken = {}
+    for joint in STANCE_JOINTS:
+        curves = [action.fcurves.find('pose.bones["%s"].rotation_quaternion' % joint, index=i) for i in range(4)]
+        if any(curve is None for curve in curves):
+            continue
+        frames = sorted({point.co.x for curve in curves for point in curve.keyframe_points})
+        keys = [Quaternion([curve.evaluate(frame) for curve in curves]).normalized() for frame in frames]
+        total = [0.0, 0.0, 0.0, 0.0]
+        for key in keys:
+            sign = -1.0 if key.dot(keys[0]) < 0.0 else 1.0
+            for index in range(4):
+                total[index] += key[index] * sign
+        mean = Quaternion(total).normalized()
+        if mean.w < 0.0:
+            mean.negate()
+        offset = Quaternion().slerp(mean, amount)
+        undo = offset.inverted()
+        for frame, key in zip(frames, keys):
+            fixed = undo @ key
+            for index, curve in enumerate(curves):
+                curve.keyframe_points.insert(frame, fixed[index], options={"REPLACE"})
+        taken[joint] = round(math.degrees(offset.angle), 1)
+    root = arm.data.bones["Pelvis"]
+    axes = arm.matrix_world.to_3x3() @ root.matrix_local.to_3x3()
+    place = [action.fcurves.find('pose.bones["Pelvis"].location', index=i) for i in range(3)]
+    if all(curve is not None for curve in place):
+        # Meshy's standing clips carry the ankles a little below where the
+        # rigged body stands: the soles then sink into the floor. The lower
+        # ankle's usual height is brought back to its standing height.
+        stand = min((arm.matrix_world @ arm.data.bones[foot].head_local).z for foot in ("Foot_L", "Foot_R"))
+        lows = []
+        for frame in range(start, end + 1):
+            scene.frame_set(frame)
+            lows.append(min((arm.matrix_world @ arm.pose.bones[foot].head).z for foot in ("Foot_L", "Foot_R")) + (before[frame] - ankles()).z)
+        lift = Vector((0.0, 0.0, stand - sorted(lows)[len(lows) // 2]))
+        taken["floor_lift_m"] = round(lift.z, 4)
+        moved = {}
+        for frame in range(start, end + 1):
+            scene.frame_set(frame)
+            moved[frame] = Vector([curve.evaluate(frame) for curve in place]) + axes.inverted() @ (before[frame] - ankles() + lift)
+        for frame, local in moved.items():
+            for index, curve in enumerate(place):
+                curve.keyframe_points.insert(frame, local[index], options={"REPLACE"})
+    arm.animation_data.action = held
+    return taken
+
+
+def lay_hair_spikes(body, arm, limit: float) -> int:
+    """Generated hair may carry a few needle-thin spikes standing off the head.
+    Above the brow each vertex is compared with the hair around it (same
+    direction from the middle of the head); what stands off by more than
+    `limit` metres is laid back onto the hair. Returns the vertices moved."""
+    world = body.matrix_world
+    neck = (arm.matrix_world @ arm.data.bones["Head"].head_local).z
+    mesh = body.data
+    head = [vertex for vertex in mesh.vertices if (world @ vertex.co).z > neck + 0.03]
+    if len(head) < 100:
+        return 0
+    middle = Vector((0.0, 0.0, 0.0))
+    for vertex in head:
+        middle += world @ vertex.co
+    middle /= len(head)
+    bins = {}
+    polar = {}
+    for vertex in head:
+        ray = world @ vertex.co - middle
+        radius = ray.length
+        if radius < 0.01 or ray.z / radius < 0.10:
+            continue
+        key = (int(math.degrees(math.asin(ray.z / radius)) // 12), int(math.degrees(math.atan2(ray.y, ray.x)) // 15))
+        bins.setdefault(key, []).append(radius)
+        polar[vertex.index] = (key, ray, radius)
+    medians = {key: sorted(values)[len(values) // 2] for key, values in bins.items()}
+    moved = 0
+    inverse = world.inverted()
+    for index, (key, ray, radius) in polar.items():
+        if radius > medians[key] + limit:
+            mesh.vertices[index].co = inverse @ (middle + ray * (medians[key] / radius))
+            moved += 1
+    mesh.update()
+    return moved
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--person", choices=sorted(PEOPLE), required=True)
@@ -244,10 +373,16 @@ def main() -> None:
     arm.animation_data.action = None
     lengths = {}
     strides = {}
+    stance = {}
+    travel = {}
     for name, action in clips.items():
+        if name not in IN_PLACE:
+            travel[name] = root_travel(action, arm)
         if name in IN_PLACE:
             keep_in_place(action, arm)
             strides[name] = round(ground_stride(action, arm), 3)
+        if name in STANDING and person.get("stand_tall"):
+            stance[name] = stand_tall(action, arm, float(person["stand_tall"]))
         track = arm.animation_data.nla_tracks.new()
         track.name = name
         strip = track.strips.new(name, int(action.frame_range[0]), action)
@@ -265,6 +400,7 @@ def main() -> None:
     for material in body.data.materials:
         material.name = "Meshy_" + person["asset"]
     welded = weld(body)
+    laid = lay_hair_spikes(body, arm, float(person["hair_spike_m"])) if person.get("hair_spike_m") else 0
     full = len(body.data.polygons)
     images = [image for image in bpy.data.images if image.size[0] > 0]
     sizes = {image.name: tuple(image.size) for image in images}
@@ -304,7 +440,8 @@ def main() -> None:
     report = {"schema": "imperathen.story-parent-build/v1", "person": args.person, "asset": person["asset"],
               "original_sha256": person["sha256"], "rigged_sha256": digest(args.rigged),
               "approved_surface": approved, "rigged_surface": built, "source_textures": sizes, "weld": welded,
-              "joints": len(arm.data.bones), "clips": lengths, "strides_m": strides, "files": files,
+              "joints": len(arm.data.bones), "clips": lengths, "strides_m": strides, "root_travel_m": travel, "stance_degrees_taken": stance,
+              "hair_spike_vertices_laid": laid, "files": files,
               "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."}
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=1) + "\n")

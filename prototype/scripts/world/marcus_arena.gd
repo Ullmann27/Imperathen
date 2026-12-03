@@ -94,6 +94,7 @@ func _ready() -> void:
 	figure.profile = profile
 	figure.detail = 0
 	player.add_child(figure)
+	figure.arena_marcus = true
 	figure.configure("companion", "italia", 12)
 	if not Marcus.owns(figure.active_model_path) or figure.animator == null or not figure.animator.has_animation("train") or not figure.animator.has_animation("block"):
 		figure.hide()

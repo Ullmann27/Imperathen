@@ -64,6 +64,12 @@ func anchor(key: String) -> Vector3:
 	return Vector3.INF
 
 
+## Middle of a child's palm from the wrist joint: along the fingers, and off
+## the joint line to the skin of the palm (metres).
+const FINGER_PALM := Vector2(0.050, 0.014)
+var _lane_holder: Node3D
+
+
 func _box(parent: Node3D, label: String, size: Vector3, at: Vector3, material: Material, turn := Vector3.ZERO) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.name = label
@@ -285,6 +291,9 @@ func _sync_held_jug() -> void:
 
 
 func _hide_lane_props() -> void:
+	if is_instance_valid(_lane_holder) and "presenting_hands" in _lane_holder:
+		_lane_holder.set("presenting_hands", 0.0)
+	_lane_holder = null
 	if is_instance_valid(_lane_coins):
 		_lane_coins.hide()
 	if is_instance_valid(_lane_pot):
@@ -318,6 +327,26 @@ func _sync_lane_props() -> void:
 	var left: int = rig.find_bone("Hand_L")
 	if right < 0 or left < 0:
 		_hide_lane_props()
+		return
+	# A friend with real fingers shows the coins on his open right hand and
+	# bears the pot on his left; both lie on the measured palm of the live pose.
+	var right_hand: Dictionary = marcus.call("finger_hand", "R") if marcus.has_method("finger_hand") else {}
+	var left_hand: Dictionary = marcus.call("finger_hand", "L") if marcus.has_method("finger_hand") else {}
+	if not right_hand.is_empty() and not left_hand.is_empty():
+		_lane_holder = marcus
+		marcus.set("presenting_hands", 1.0)
+		var to_world: Transform3D = rig.global_transform
+		var up_r: Vector3 = (to_world.basis * (right_hand.palm as Vector3)).normalized()
+		var along_r: Vector3 = (to_world.basis * (right_hand.fingers as Vector3)).normalized()
+		var across_r: Vector3 = up_r.cross(along_r).normalized()
+		var palm_r: Vector3 = to_world * (right_hand.wrist as Vector3) + along_r * FINGER_PALM.x + up_r * FINGER_PALM.y
+		_lane_coins.global_transform = Transform3D(Basis(across_r, up_r, along_r), palm_r)
+		var up_l: Vector3 = (to_world.basis * (left_hand.palm as Vector3)).normalized()
+		var along_l: Vector3 = (to_world.basis * (left_hand.fingers as Vector3)).normalized()
+		var palm_l: Vector3 = to_world * (left_hand.wrist as Vector3) + along_l * FINGER_PALM.x + up_l * FINGER_PALM.y
+		_lane_pot.global_transform = Transform3D(Basis.IDENTITY, palm_l)
+		_lane_coins.show()
+		_lane_pot.show()
 		return
 	# The existing authored bones point from wrist towards the fingers.
 	# Map the authored rest-space palm direction into the sampled hand pose;
