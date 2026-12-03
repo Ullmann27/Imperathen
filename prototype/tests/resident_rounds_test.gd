@@ -88,6 +88,32 @@ func _run() -> void:
 	rounds.forget("other")
 	_check(not rounds.away("other"), "and ends the round where the story says")
 
+	# The guard at the square's edge (Severus stands 7 m from it) walks his beat
+	# along the ring and comes back; he used to stand still for good.
+	var guard_post := Vector3(0.0, 0.0, -7.0)
+	var guard := _body(guard_post)
+	var beats := Rounds.beat_goals(Vector2(guard_post.x, guard_post.z), 0.0)
+	var other_side := Rounds.beat_goals(Vector2(guard_post.x, guard_post.z), Rounds.REST_SECONDS + Rounds.BEAT_PAUSE)
+	_check(beats.size() == 2 and beats[0].distance_to(other_side[1]) < 0.01, "the beat changes sides from one round to the next")
+	for beat: Vector2 in beats:
+		_check(beat.length() > 6.5, "the beat never leads into the square: %.2f m from it" % beat.length())
+	rounds.advance("guard", guard, guard_post, "patrol", true, {}, now, step)
+	_check(rounds.phase("guard") == "going", "the guard near the square sets out on his beat")
+	var furthest := 0.0
+	for frame in 1800:
+		now += step
+		rounds.advance("guard", guard, guard_post, "patrol", true, {}, now, step)
+		furthest = maxf(furthest, guard.position.distance_to(guard_post))
+		if rounds.phase("guard") == "there":
+			break
+	_check(rounds.phase("guard") == "there" and furthest >= 4.0, "and really walks it: %.2f m" % furthest)
+	for frame in 1800:
+		now += step
+		rounds.advance("guard", guard, guard_post, "patrol", true, {}, now, step)
+		if not rounds.away("guard"):
+			break
+	_check(not rounds.away("guard") and guard.position.is_equal_approx(guard_post), "then stands on his exact post again: %s" % guard.position)
+
 	print("RESIDENT_ROUNDS_RESULT checks=%d failures=%d" % [checks, failures.size()])
 	if failures.is_empty():
 		print("RESIDENT_ROUNDS_PASS")

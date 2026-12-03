@@ -68,19 +68,23 @@ func advance(id: String, actor: CharacterBody3D, post: Vector3, activity: String
 				return 0.0
 			var goal := Vector2.INF
 			var host_id := ""
+			var path := PackedVector2Array()
 			if activity == "socialize":
 				host_id = _next_door(id, here, neighbours)
 				if not host_id.is_empty():
 					var there: Vector3 = neighbours[host_id]
 					var from_host := here - Vector2(there.x, there.z)
 					goal = Vector2(there.x, there.z) + from_host.normalized() * VISIT_GAP
+					path = _path(here, goal)
 			elif activity == "patrol":
-				var inward := -here
-				if inward.length() > BEAT_METRES + 1.0:
-					goal = here + inward.normalized() * BEAT_METRES
+				var beats := beat_goals(here, now)
+				for beat: Vector2 in beats:
+					path = _path(here, beat)
+					if not path.is_empty():
+						break
+				goal = beats[0]
 			if goal == Vector2.INF:
 				return 0.0
-			var path := _path(here, goal)
 			if path.is_empty():
 				_rounds[id] = {"phase":"home", "rest_until":now + REST_SECONDS}
 				return 0.0
@@ -123,6 +127,19 @@ func advance(id: String, actor: CharacterBody3D, post: Vector3, activity: String
 				_arrive_home(id, actor, now)
 			return speed
 	return 0.0
+
+
+## Where a guard's beat may lead, best first. From an outlying post it goes a
+## short way in toward the square. A post close to the square (Severus stands
+## exactly 7 m from it) walks along the ring instead, to one side and on the
+## next round to the other; it never leads into the square itself.
+static func beat_goals(here: Vector2, now: float) -> Array[Vector2]:
+	var inward := -here
+	if inward.length() > BEAT_METRES + 1.0:
+		return [here + inward.normalized() * BEAT_METRES]
+	var along := Vector2(-inward.y, inward.x).normalized() if inward.length() > 0.01 else Vector2.RIGHT
+	var side := 1.0 if int(floor(now / (REST_SECONDS + BEAT_PAUSE))) % 2 == 0 else -1.0
+	return [here + along * side * BEAT_METRES, here - along * side * BEAT_METRES]
 
 
 ## The nearest person standing at their own post, within reach.

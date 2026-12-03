@@ -96,3 +96,11 @@ prototype/assets/meshy/characters/story_*.jpg
 prototype/assets/meshy/characters/story_*.jpg.import
 prototype/assets/meshy/characters/story_*.png
 prototype/assets/meshy/characters/story_*.png.import
+
+# Further private figures and the Meshy motion packs; they live only in the
+# private backup (imperathen-figuren-privat) and must never reach these
+# public projects, not even through "git add -A".
+prototype/assets/characters/marcus_quality_*
+prototype/assets/meshy/characters/unit_legacy_*
+prototype/assets/meshy/motions/*.glb
+prototype/assets/meshy/motions/*.glb.import

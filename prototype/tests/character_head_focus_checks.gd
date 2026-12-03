@@ -5,6 +5,9 @@ const Gaze := preload("res://scripts/visuals/head_gaze.gd")
 static func _figure(parent: Node3D, role: String, at: Vector3) -> Person:
 	var person := Person.new()
 	parent.add_child(person)
+	# The eye checks need the arena Marcus, the only Marcus with two weighted
+	# eyeballs. Outside the arena the village friend is his own figure.
+	person.arena_marcus = role == "companion"
 	person.configure(role, "italia", 12)
 	person.position = at
 	person.set_process(false)

@@ -377,6 +377,10 @@ func _path(level: int) -> String:
 	# Marcus is a separate authored identity, never the private player model.
 	if role == "companion" and meshy_asset_id == MeshyCharacters.YOUTH_FRIEND:
 		return MeshyCharacters.PATH % [meshy_asset_id, level]
+	# The arena Marcus never stands in for the village boy: without the boy's
+	# own figure he is absent, not replaced.
+	if role == "companion" and home == "italia" and age < 18 and not arena_marcus:
+		return ""
 	if role == "companion" and home == "italia" and MarcusModel.installed():
 		return MarcusModel.PATH % level
 	if age >= 18:

@@ -430,7 +430,9 @@ func _supported_village_chapter() -> bool:
 	if model.data.encounter.active or model.data.village.raid.active or not model.data.story.choices.is_empty():
 		return false
 	var outfit := preload("res://scripts/visuals/youth_outfit.gd")
-	if not outfit.installed(outfit.for_state(model.data)) or not preload("res://scripts/visuals/marcus_model.gd").installed():
+	# The village friend Marcus is his own figure (story_marcus), never the
+	# separate arena Marcus; without him the chapter waits instead of swapping.
+	if not outfit.installed(outfit.for_state(model.data)) or not preload("res://scripts/visuals/meshy_character_registry.gd").youth_friend_installed():
 		return false
 	var step := Childhood.current_step(model.data)
 	var target := str(step.get("npc", ""))
