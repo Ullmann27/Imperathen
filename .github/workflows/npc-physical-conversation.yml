@@ -13,6 +13,8 @@ on:
 
 permissions:
   contents: read
+  # The pinned Taberna original is an Actions artifact of this repository.
+  actions: read
 
 concurrency:
   group: npc-contact-${{ github.ref }}
@@ -57,6 +59,15 @@ jobs:
           PY
           chmod +x "Godot_v${GODOT_VERSION}-stable_linux.x86_64"
           echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Stage and bake the exact reviewed Taberna and Fabrica workplaces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p npc-physical-evidence
+          python3 -B tools/integration/prepare_local_workplaces.py --godot "$GODOT_BIN" \
+            --cache "$RUNNER_TEMP/workplace-cache" --report npc-physical-evidence/workplaces.json
       - name: Real walls, real NPCs and existing domain regressions
         shell: bash
         run: |

@@ -6,6 +6,18 @@ const Model := preload("res://scripts/domain/world_model.gd")
 const Stock := preload("res://scripts/visuals/workplace_stock.gd")
 const AdultCast := preload("res://scripts/visuals/adult_cast.gd")
 var failed := 0
+
+## The basket's origin hangs this far from the left hand joint (village_person.gd).
+const BASKET_HANGS_M := 0.246
+
+
+func _grip_gap(actor: Node3D) -> float:
+	var skeleton: Skeleton3D = actor._motion.skeleton
+	if not is_instance_valid(skeleton) or not is_instance_valid(actor._resident_prop):
+		return -1.0
+	var hand: Vector3 = (skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("Hand_L"))).origin
+	return hand.distance_to(actor._resident_prop.global_position)
+
 func _initialize() -> void:
 	_run.call_deferred()
 func check(ok: bool, label: String) -> void:
@@ -67,10 +79,12 @@ func _run() -> void:
 	actor._process(0.1)
 	var borne: bool = is_instance_valid(actor.body) and not actor.body.find_children("*","MeshInstance3D",true,false).is_empty()
 	check(is_instance_valid(actor._resident_prop) and actor._resident_prop.visible == borne,"Real prop follows a shown resident in idle; without its bearer nothing hangs in the air (bearer shown: %s)" % borne)
+	check(not borne or absf(_grip_gap(actor) - BASKET_HANGS_M) < 0.01,"The basket hangs from his left hand in idle (%.3f m from the hand joint)" % _grip_gap(actor))
 	var first := actor._resident_prop
 	actor._reload(1)
 	actor._process(0.1)
 	check(actor._resident_prop==first and first.visible == borne,"LOD replacement preserves actual activity prop")
+	check(not borne or absf(_grip_gap(actor) - BASKET_HANGS_M) < 0.01,"The same basket hangs from his left hand after the detail change (%.3f m)" % _grip_gap(actor))
 	actor.set_resident_prop("")
 	check(not is_instance_valid(actor._resident_prop),"Ending task removes visible prop")
 	actor.free()

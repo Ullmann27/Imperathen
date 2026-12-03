@@ -56,6 +56,8 @@ on:
 
 permissions:
   contents: read
+  # The pinned Taberna original is an Actions artifact of this repository.
+  actions: read
 
 concurrency:
   group: npc-regressions-${{ github.event.pull_request.number || github.ref }}
@@ -98,6 +100,14 @@ jobs:
           echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
           python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "$RUNNER_TEMP/vibius-stage.json"
           echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
+      - name: Stage and bake the exact reviewed Taberna and Fabrica workplaces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/integration/prepare_local_workplaces.py --godot "$GODOT_BIN" \
+            --cache "$RUNNER_TEMP/workplace-cache" --report "$RUNNER_TEMP/workplaces.json"
       - name: Import actual project assets
         shell: bash
         run: |
