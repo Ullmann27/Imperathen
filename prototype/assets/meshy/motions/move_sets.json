@@ -1,0 +1,36 @@
+{
+ "schema": "imperathen.meshy-move-sets/v1",
+ "note": "Which library clips the game uses for what. Fighting moves are learned: a set opens when its training is completed (scripts/domain/move_unlocks.gd). Keys are those of catalog.json.",
+ "ambient": {
+  "greet": ["wave_one_hand", "big_wave_hello", "formal_bow"],
+  "listen": ["listening_gesture", "agree_gesture"],
+  "rest": ["chair_sit_idle_male", "chair_sit_idle_female", "sit_cross_legged_on_floor", "sleep_normally"],
+  "work": ["male_bend_over_pick_up", "carry_heavy_object_walk", "carry_water_bucket_walk", "push_and_walk_forward"]
+ },
+ "training": {
+  "fist_basics": {"title": "Faustkampf: Deckung und gerade Schläge", "place": "palus", "needs": [],
+   "moves": ["left_jab_from_guard", "right_jab_from_guard", "block1", "stand_dodge"]},
+  "fist_hooks": {"title": "Faustkampf: Haken und Aufwärtshaken", "place": "palus", "needs": ["fist_basics"],
+   "moves": ["left_hook_from_guard", "left_short_hook_from_guard", "right_uppercut_from_guard", "left_uppercut_from_guard", "right_upper_hook_from_guard"]},
+  "fist_combos": {"title": "Faustkampf: Schlagfolgen", "place": "palus", "needs": ["fist_hooks"],
+   "moves": ["punch_combo", "punch_combo_1", "punch_combo_2", "counterstrike", "dodge_and_counter", "elbow_strike"]},
+  "kicks": {"title": "Tritte und Fußfeger", "place": "palus", "needs": ["fist_basics"],
+   "moves": ["simple_kick", "spartan_kick", "leg_sweep", "roundhouse_kick"]},
+  "sword_basics": {"title": "Holzschwert: Hieb, Stoß und Parade", "place": "palus", "needs": ["fist_basics"],
+   "moves": ["right_hand_sword_slash", "left_slash", "thrust_slash", "sword_parry", "sword_parry_backward"]},
+  "sword_advanced": {"title": "Schwert: Folgen und schwere Hiebe", "place": "palus", "needs": ["sword_basics"],
+   "moves": ["double_combo_attack", "triple_combo_attack", "charged_slash", "charged_upward_slash", "two_handed_parry", "jump_attack"]},
+  "shield": {"title": "Schild: Decken und Stoßen", "place": "palus", "needs": ["sword_basics"],
+   "moves": ["block2", "block3", "shield_push_left"]},
+  "archery_basics": {"title": "Bogen: Spannen und Schießen", "place": "archery_butt", "needs": [],
+   "moves": ["archery_shot", "archery_shot_1", "archery_aim_with_lateral_scan"]},
+  "archery_moving": {"title": "Bogen: Schießen in der Bewegung", "place": "archery_butt", "needs": ["archery_basics"],
+   "moves": ["walk_forward_with_bow_aimed", "walk_backward_with_bow_aimed", "archery_shot_2", "archery_shot_3"]},
+  "agility": {"title": "Gewandtheit: Ausweichen und Abrollen", "place": "field", "needs": [],
+   "moves": ["roll_dodge", "stand_dodge_1", "regular_jump", "jump_over_obstacle"]},
+  "climbing": {"title": "Klettern: Leiter, Mauer, Seil", "place": "field", "needs": ["agility"],
+   "moves": ["ladder_climb_loop", "climbing_up_wall", "climb_up_rope", "jump_and_grab_wall"]},
+  "swimming": {"title": "Schwimmen im Fluss", "place": "river", "needs": [],
+   "moves": ["swim_idle", "swim_forward", "swimming_to_edge"]}
+ }
+}

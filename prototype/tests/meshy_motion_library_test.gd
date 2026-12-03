@@ -1,0 +1,110 @@
+extends SceneTree
+## Library clips carried over to a figure, against Meshy's own result for the
+## same motion on that figure. Both come from Meshy's animation service: the
+## library clip was ordered on the donor rig, the figure's own clip on its own
+## rig. Hands, feet and head are compared in the figure's skeleton space.
+##
+## Needs the private story figures; without them the test reports that and
+## passes nothing as measured. Headless measurement, no device evidence.
+const Library = preload("res://scripts/visuals/meshy_motion_library.gd")
+const MODEL := "res://assets/meshy/characters/%s_0.glb"
+## Figure, and its own clips a later build step has not altered.
+const FIGURES := {
+	"story_marcus": ["sit_down", "sit_idle", "stand_up"],
+	"story_cassia": ["sit_down", "sit_idle", "stand_up", "wave", "talk2", "talk3", "agree", "listen", "idle2"],
+	"story_decimus": ["sit_down", "sit_idle", "stand_up", "wave", "talk2", "talk3", "agree", "listen", "idle2"],
+	"story_aurelia": ["sit_down", "wave", "talk3", "agree"],
+}
+const SAME := {"sit_down": "stand_to_sit_transition_male", "sit_idle": "chair_sit_idle_male", "stand_up": "sit_to_stand_transition_male",
+	"wave": "wave_one_hand", "talk2": "talk_passionately", "talk3": "talk_with_left_hand_on_hip", "agree": "agree_gesture",
+	"listen": "listening_gesture", "idle2": "idle_4"}
+const POINTS := ["Hand_L", "Hand_R", "Foot_L", "Foot_R", "Head"]
+## Most a hand, foot or head may stand away from Meshy's own result. Measured
+## on 03.12.2026: 33 to 53 mm at worst, 17 to 30 mm on average per clip.
+const LIMIT_M := 0.065
+const MEAN_LIMIT_M := 0.035
+## Gestures in which Meshy's own results differ between bodies (it leans one
+## figure further forward than another): the carried clip keeps the donor's
+## posture. Measured up to 178 mm at a hand; the limit only guards against a
+## broken pose.
+const BODY_SPECIFIC := {"agree": 0.22, "talk3": 0.13}
+
+var checks := 0
+var failures: Array[String] = []
+var rows: Array = []
+var output := ""
+
+
+func _initialize() -> void:
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--output="):
+			output = arg.trim_prefix("--output=")
+	_run.call_deferred()
+
+
+func _check(passed: bool, text: String) -> void:
+	checks += 1
+	if not passed:
+		failures.append(text)
+		print("FAIL: " + text)
+
+
+func _run() -> void:
+	_check(not Library.catalog().is_empty(), "The motion catalog is installed")
+	var measured := 0
+	for asset: String in FIGURES:
+		if not ResourceLoader.exists(MODEL % asset, "PackedScene"):
+			print("MESHY_MOTION_LIBRARY_SKIPPED %s is not installed (private model)" % asset)
+			continue
+		var scene: Node3D = (load(MODEL % asset) as PackedScene).instantiate()
+		root.add_child(scene)
+		var animator: AnimationPlayer = scene.find_children("*", "AnimationPlayer", true, false)[0]
+		var skeleton: Skeleton3D = scene.find_children("*", "Skeleton3D", true, false)[0]
+		var frame: Dictionary = Library._frame(skeleton)
+		for own_name: String in FIGURES[asset]:
+			var key: String = SAME[own_name]
+			if not animator.has_animation(own_name) or not Library.has_clip(key):
+				print("MESHY_MOTION_LIBRARY_SKIPPED %s %s: clip or library entry missing" % [asset, own_name])
+				continue
+			_check(Library.ensure(animator, skeleton, asset, key), "%s takes the library clip %s" % [asset, key])
+			if not animator.has_animation(key):
+				continue
+			var own := animator.get_animation(own_name)
+			var carried := animator.get_animation(key)
+			_check(absf(own.length - carried.length) < 0.12, "%s %s: same length as Meshy's own clip (%.2f s, %.2f s)" % [asset, own_name, carried.length, own.length])
+			var own_tracks: Dictionary = Library._tracks(own)
+			var carried_tracks: Dictionary = Library._tracks(carried)
+			var worst := {}
+			var sum := 0.0
+			var count := 0
+			var time := 0.0
+			while time < minf(own.length, carried.length):
+				var a: Array = Library._pose(frame, own, own_tracks, time)
+				var b: Array = Library._pose(frame, carried, carried_tracks, time)
+				for point: String in POINTS:
+					var bone: int = int(frame.index[point])
+					var apart := (a[bone] as Transform3D).origin.distance_to((b[bone] as Transform3D).origin)
+					worst[point] = maxf(float(worst.get(point, 0.0)), apart)
+					sum += apart
+					count += 1
+				time += 0.25
+			var top := 0.0
+			for point: String in worst:
+				top = maxf(top, float(worst[point]))
+			var mean := sum / maxf(float(count), 1.0)
+			measured += 1
+			rows.append({"figure": asset, "clip": own_name, "library": key, "worst_mm": snappedf(top * 1000.0, 0.1), "mean_mm": snappedf(mean * 1000.0, 0.1), "per_point_mm": worst.keys().map(func(point: String) -> String: return "%s %.0f" % [point, float(worst[point]) * 1000.0])})
+			print("MESHY_MOTION_LIBRARY_ROW %s %s worst=%.1f mm mean=%.1f mm %s" % [asset, own_name, top * 1000.0, mean * 1000.0, str(rows[-1].per_point_mm)])
+			var limit: float = float(BODY_SPECIFIC.get(own_name, LIMIT_M))
+			_check(top <= limit, "%s %s: hands, feet and head within %.0f mm of Meshy's own result (worst %.1f mm)" % [asset, own_name, limit * 1000.0, top * 1000.0])
+			_check(maxf(float(worst.Foot_L), float(worst.Foot_R)) <= 0.05, "%s %s: both feet within 50 mm (%.1f, %.1f mm)" % [asset, own_name, float(worst.Foot_L) * 1000.0, float(worst.Foot_R) * 1000.0])
+			if not BODY_SPECIFIC.has(own_name):
+				_check(mean <= MEAN_LIMIT_M, "%s %s: on average within %.0f mm (%.1f mm)" % [asset, own_name, MEAN_LIMIT_M * 1000.0, mean * 1000.0])
+		scene.queue_free()
+	if not output.is_empty():
+		var file := FileAccess.open(output, FileAccess.WRITE)
+		file.store_string(JSON.stringify({"schema": "imperathen.meshy-motion-library/v1", "android_device_test": false, "measured_clips": measured, "checks": checks, "failures": failures, "rows": rows}, " ") + "\n")
+		file.close()
+	print("MESHY_MOTION_LIBRARY_RESULT checks=%d failures=%d measured=%d" % [checks, failures.size(), measured])
+	print("MESHY_MOTION_LIBRARY_PASS" if failures.is_empty() else "MESHY_MOTION_LIBRARY_FAIL")
+	quit(0 if failures.is_empty() else 1)
