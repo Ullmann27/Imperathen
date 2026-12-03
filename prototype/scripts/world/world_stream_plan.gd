@@ -2,6 +2,7 @@ extends RefCounted
 ## Deterministic regional coordinates and bounded streaming demand.
 ## This planner never creates meshes, advances the simulation or teleports anyone.
 
+const WestTrail := preload("res://scripts/world/valdora_west_trail.gd")
 const WORLD_SIZE_M := 32000.0
 const WORLD_HALF_M := WORLD_SIZE_M / 2.0
 const SECTOR_SIZE_M := 250.0
@@ -131,7 +132,7 @@ static func terrain_height(position: Vector2) -> float:
 	var rolling := 60.0*sin(position.x*0.0006)*cos(position.y*0.00045)
 	rolling += 24.0*sin((position.x+position.y)*0.0011)
 	var ridge := maxf(0.0,sin(position.x*0.00016)*cos(position.y*0.00018))
-	var elevation := blend * clampf(rolling+260.0*ridge*ridge,-35.0,320.0)
+	var elevation := blend * clampf(rolling+260.0*ridge*ridge,-35.0,320.0) + WestTrail.ridge_raise(position)
 	var d := ((position - SPRING) / SPRING_RADII).length()
 	if d >= 1.8:
 		return elevation

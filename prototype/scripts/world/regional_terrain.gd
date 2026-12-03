@@ -6,6 +6,7 @@ const Plan = preload("res://scripts/world/world_stream_plan.gd")
 const Footpath = preload("res://scripts/world/regional_footpath.gd")
 const Waystation = preload("res://scripts/world/regional_waystation.gd")
 const Quarry = preload("res://scripts/world/regional_quarry.gd")
+const WestWoods := preload("res://scripts/world/valdora_west_woods.gd")
 const GRID := 12
 const MESH_BUILD_BUDGET := 2
 const COLLIDER_BUILD_BUDGET := 2
@@ -218,6 +219,7 @@ func _make_sector(entry: Dictionary) -> Node3D:
 	var normals := PackedVector3Array()
 	var colors := PackedColorArray()
 	var uvs := PackedVector2Array()
+	var west_wood := WestWoods.WOOD.intersects(Rect2(Vector2(node.position.x,node.position.z),Vector2.ONE*Plan.SECTOR_SIZE_M))
 	for z in GRID:
 		for x in GRID:
 			if AuthoredGround.replaces_terrain(Vector2(node.position.x + (x + .5) * step, node.position.z + (z + .5) * step)):
@@ -226,8 +228,9 @@ func _make_sector(entry: Dictionary) -> Node3D:
 				var index := (corner.y + 1) * side + corner.x + 1
 				vertices.append(Vector3(corner.x * step, heights[index] - 0.06, corner.y * step))
 				normals.append(Vector3(heights[index - 1] - heights[index + 1], 2.0 * step, heights[index - side] - heights[index + side]).normalized())
-				colors.append(OPEN_GROUND)
-				uvs.append(Vector2(node.position.x + corner.x * step, node.position.z + corner.y * step) * 0.04)
+				var metres := Vector2(node.position.x + corner.x * step, node.position.z + corner.y * step)
+				colors.append(WestWoods.ground_tint(metres) if west_wood else OPEN_GROUND)
+				uvs.append(metres * 0.04)
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
@@ -245,6 +248,7 @@ func _make_sector(entry: Dictionary) -> Node3D:
 	Footpath.add_entrance(node, Plan.SECTOR_SIZE_M)
 	Footpath.add_tracks(node,Plan.SECTOR_SIZE_M,surface_height)
 	Quarry.add_site(node, Plan.SECTOR_SIZE_M, surface_height)
+	WestWoods.add_cell(node, Plan.SECTOR_SIZE_M, surface_height)
 	return node
 
 
@@ -297,10 +301,12 @@ func _set_collision(node: Node3D, enabled: bool) -> void:
 		body.add_child(shape)
 		node.add_child(body)
 		Quarry.add_collision(node)
+		WestWoods.add_collision(node)
 	elif not enabled and collision != null:
 		node.remove_child(collision)
 		collision.free()
 		Quarry.remove_collision(node)
+		WestWoods.remove_collision(node)
 
 
 func report() -> Dictionary:

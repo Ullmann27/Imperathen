@@ -3212,6 +3212,23 @@
 - `static func create_visual(parent: Node3D, slug: String, profile: String, distance_m: float) -> Node3D`
 - `static func clear_cache() -> void`
 
+## prototype/scripts/world/valdora_west_trail.gd
+
+- `extends RefCounted`
+- `static func landscape_places() -> Array[Dictionary]`
+- `static func route_points() -> PackedVector2Array`
+- `static func extension_points() -> PackedVector2Array`
+- `static func is_near_route(position: Vector2, width: float = 6.0) -> bool`
+- `static func ridge_raise(position: Vector2) -> float`
+
+## prototype/scripts/world/valdora_west_woods.gd
+
+- `extends RefCounted`
+- `static func ground_tint(point: Vector2) -> Color`
+- `static func add_cell(sector: Node3D, size: float, surface_height: Callable) -> void`
+- `static func add_collision(sector: Node3D) -> void`
+- `static func remove_collision(sector: Node3D) -> void`
+
 ## prototype/scripts/world/village/architecture/valdora_house_family.gd
 
 - `extends RefCounted`
