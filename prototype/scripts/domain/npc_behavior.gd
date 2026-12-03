@@ -45,6 +45,17 @@ const EXPLANATIONS := {
 	"help_injured":"Beim Überfall werden Verletzte versorgt.", "unavailable":"Tod oder Truppendienst nimmt diese Person aus dem zivilen Alltag."
 }
 const GUARDS := ["aulus", "lucius", "sergius", "severus", "valeria"]
+## What a person at work says first, by what they are busy with.
+const WORK_GREETINGS := {
+	"family":"»Im Haus ist immer etwas zu tun. Für dich habe ich Zeit.«",
+	"craft":"»Die Hände sind gerade frei. Was gibt es?«",
+	"trade":"»Am Stand ist es gerade ruhig. Was gibt es?«",
+	"care":"»Ich sehe gerade meine Kräuter durch. Für ein paar Worte reicht die Zeit.«",
+	"community":"»Die Tafeln warten einen Augenblick. Was gibt es?«",
+	"security":"»Ich habe den Weg im Blick. Sprich ruhig.«",
+	"nature":"»Ich richte gerade mein Zeug für den Wald. Was gibt es?«",
+	"learning":"»Ich bin gerade fertig geworden. Was machst du?«"
+}
 const CARERS := ["aurelia", "priscilla"]
 const SPECIAL_INTERESTS := {"julia":"family", "silvanus":"craft", "sextus":"craft", "marcus":"learning", "decimus":"community", "aelia":"craft", "varro":"nature", "aurelia":"care", "priscilla":"care", "cassia":"trade", "livia":"trade", "severus":"security", "valeria":"security"}
 static var _roster_cache: Dictionary = {}
@@ -475,10 +486,13 @@ static func _greeting(data: Dictionary, id: String, person: Dictionary) -> Strin
 		"socialize": return "»Für ein Gespräch nehme ich mir gern einen Moment.«" if not person.partner.is_empty() else "»Ich sehe mich nach den Nachbarn um. Vielleicht gibt es Neuigkeiten.«"
 		"explore": return "»Ich sehe nach, was sich an unserem Weg verändert hat.«"
 		"patrol": return "»Ich halte den Weg frei und schaue nach Reisenden und Nachbarn.«"
+		"meal": return "»Ich esse gerade einen Bissen. Sag ruhig, was du brauchst.«"
+		"errand": return "»Ich bin mit dem Korb unterwegs. Für ein paar Worte bleibe ich stehen.«"
 		"absent": return ""
 	if _trust(data,id) < 0:
 		return "»Ich habe deine letzte Entscheidung nicht vergessen. Was möchtest du besprechen?«"
-	return "»Ich bin gerade bei meiner Arbeit. Für ein paar Worte reicht die Zeit.«"
+	# At work a person speaks from what they are busy with.
+	return str(WORK_GREETINGS.get(SPECIAL_INTERESTS.get(id, ""), "»Ich bin gerade bei meiner Arbeit. Für ein paar Worte reicht die Zeit.«"))
 
 
 static func validate(data: Dictionary, allow_old_roster := false) -> String:

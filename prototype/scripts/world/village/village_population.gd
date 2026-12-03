@@ -27,6 +27,7 @@ var profile := "balanced"
 var focused_id := ""
 var _focus_yaw := 0.0
 var recruited := 0
+var withhold_unseen := false
 var _player_position := Vector3.ZERO
 var _route_clocks: Dictionary = {}
 var _initialized := false
@@ -129,11 +130,21 @@ func _add_resident(item: Dictionary, index: int) -> void:
 	nameplate.hide()
 	actors[item.id] = actor
 
+## In the played village a resident without a figure of their own is not
+## there: no unseen body in the way, no name over empty ground, nobody to talk
+## to. Their household and work go on in the village's books.
+func set_withhold_unseen(value: bool) -> void:
+	if withhold_unseen == value:
+		return
+	withhold_unseen = value
+	set_recruited(recruited)
+
+
 func set_recruited(count: int) -> void:
 	recruited = clampi(count,0,Layout.VOLUNTEERS.size())
 	for id: String in actors:
 		var index := Layout.VOLUNTEERS.find(id)
-		actors[id].visible = index < 0 or index >= recruited
+		actors[id].visible = (index < 0 or index >= recruited) and (not withhold_unseen or actors[id].get_node("Figure").shown())
 		actors[id].collision_layer = Layout.CITIZEN_LAYER if actors[id].visible else 0
 
 func set_quality(next_profile: String) -> void:
@@ -370,7 +381,7 @@ func _advance_behavior(elapsed: float) -> void:
 			var peer_id := str(intent.get("partner",""))
 			var peer_actor: Node3D = actors.get(peer_id)
 			var other: Dictionary = _behavior_state.village.behavior.people.get(peer_id,{})
-			if is_instance_valid(peer_actor) and other.get("activity","") == "socialize" and other.get("partner","") == id:
+			if is_instance_valid(peer_actor) and peer_actor.visible and other.get("activity","") == "socialize" and other.get("partner","") == id:
 				social_peer = peer_actor.get_node_or_null("Figure") as Node3D
 		figure.set_gaze_target(social_peer)
 		if previous_greeting and not greeting_connected and activity != "socialize" and figure.clip == "talk":
@@ -392,7 +403,11 @@ func _advance_behavior(elapsed: float) -> void:
 		elif activity == "socialize" and social_arrived and actual_speed < .05:
 			var peer: String = intent.partner
 			var other: Dictionary = _behavior_state.village.behavior.people.get(peer,{})
-			if other.get("activity","") == "socialize" and other.get("partner","") == id:
+			# A neighbour who is not there to be seen is not talked to.
+			var peer_here: bool = not actors.has(peer) or (actors[peer] as Node3D).visible
+			if not peer_here:
+				pass
+			elif other.get("activity","") == "socialize" and other.get("partner","") == id:
 				figure.keep_talking()
 			elif not actor.get_meta("social_arrived",false):
 				figure.cue("talk")

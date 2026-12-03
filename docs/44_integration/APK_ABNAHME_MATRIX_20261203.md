@@ -112,6 +112,24 @@ Lauf nach dem Hochladen ist noch nicht ausgewertet.
   an der Henkelgeometrie – 13 von 17 Punkten, das 2-mm-Maß ist an der verwachsenen Hand offen (Einzelheiten in
   [VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md](VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md)).
 
+## Offene Welt ab Spielbeginn: Bestandsaufnahme und Reparaturen ohne Guthaben (03.12.2026)
+
+Aufgenommen am echten Startweg (Neues Leben → Vorspann → Dorf) mit einer Sonde durch `main.tscn`, ohne Bildabnahme.
+
+| Punkt | Befund | Stand |
+|---|---|---|
+| Gehen | 1,97 m in 1,5 s über den Berührungsstick, Tafeln (Übersicht, Arbeit, Menschen, Karte) öffnen | funktioniert, gemessen |
+| Sichtbare Bewohner | 11 von 43 haben eine eigene Figur (Julia, Silvanus, Cassia, Aurelia, Severus, Decimus, Gaius, Octavia, Felix, Sextus, Vibius) | 32 warten auf Figuren (Guthaben) |
+| Unsichtbare Bewohner | 32 Bewohner ohne Figur standen unsichtbar im Dorf: Kollisionskörper im Weg, Namensschild über leerem Boden, Hinweis „Mit Aelia sprechen“, danach nur die Meldung „Figuren in Arbeit“ | behoben: im gespielten Dorf sind sie abwesend (kein Körper, kein Schild, kein Gespräch, kein Gesprächspartner für andere); Haushalt und Arbeit laufen in den Büchern weiter. Entwicklungs- und Testwelten behalten alle |
+| Begrüßung | Fast jeder begann mit „Ich bin gerade bei meiner Arbeit“, auch beim Essen, bei Besorgungen und die Eltern am Frühstückstisch | behoben: Satz richtet sich nach Tätigkeit (Essen, Besorgung) und nach dem, womit die Person beschäftigt ist (Haus, Handwerk, Stand, Kräuter, Amt, Wache) |
+| Anwerben | Aurelia bot dem Zwölfjährigen ohne Geld „Als Heilerin anwerben“ als freie Schaltfläche an, die dann scheiterte | behoben: das Angebot zeigt vorher, ob der Vertrag möglich ist, und nennt den Grund (Lohn, Vater muss vor Ort zustimmen) |
+| Verdienen | Aufträge der Kindheit zahlen zusammen bis zu 5 Denare | vorhanden |
+| Kaufen | Der Junge konnte sein Geld nirgends ausgeben: Stadtmarkt wartet auf Händlerfiguren, Ausrüstungsläden verkaufen erst ab 18 | behoben für das Dorf: Cassia verkauft an ihrem Stand 2 Rationen für 1 Denar (`village_buy_provisions`), gebucht über die Dorfbücher; `village_provisions_test` 24/0 inklusive Speichern und Laden |
+| Stadtmarkt | Brot, Oliven, Käse, Tonwaren, Kleidung sind als Daten und Stände vorhanden | gesperrt, bis Händler und Stadtbewohner eigene Figuren haben (Guthaben) |
+| Gespräche unter Bewohnern | Regelwerk und Mitreden sind vorhanden (`village_talks_test`) | mit 11 Figuren selten; nicht über einen ganzen Spieltag gemessen |
+
+Nicht geprüft: ein ganzer Spieltag (3600 s) der elf Figuren, der Einkauf im echten Bild und auf dem Gerät.
+
 ## Reihenfolge bis zur APK
 
 1. Figuren für Dorf, Händler, Wache und I-10 (größter Block; Guthaben siehe

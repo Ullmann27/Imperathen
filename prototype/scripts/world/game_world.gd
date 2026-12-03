@@ -48,6 +48,7 @@ var _dodge_direction := Vector3.ZERO
 const PatrolPeople = preload("res://scripts/domain/person_registry.gd")
 const VillageLayout = preload("res://scripts/world/village/village_layout.gd")
 var population = preload("res://scripts/world/village/village_population.gd").new()
+var _withhold_unseen := false
 ## Conversations of residents among themselves and the one the player may join.
 var village_talks: Node3D
 var _talk_offer: Dictionary = {}
@@ -245,6 +246,7 @@ func sync_state(state: Dictionary) -> void:
 		for body in inner.find_children("*","StaticBody3D",true,false):
 			body.collision_layer=1 if inner.visible else 0
 	opening_props.sync_state(state)
+	village_life_world.withhold_unseen = _withhold_unseen
 	village_life_world.sync_state(state, _quality_profile)
 	var mentor := get_node_or_null("TrainingGround/Mentor")
 	if mentor != null:
@@ -2086,6 +2088,19 @@ func _can_sit() -> bool:
 
 
 ## Everyone who stands in the village as a figure, by id.
+## The played village shows only people who have a figure of their own. The
+## others are absent rather than unseen: they block no way, carry no name plate
+## and offer no conversation. Development and test worlds keep everyone.
+func set_withhold_unseen(value: bool) -> void:
+	_withhold_unseen = value
+	population.set_withhold_unseen(value)
+	if not is_instance_valid(village_life_world) or village_life_world.withhold_unseen == value:
+		return
+	village_life_world.withhold_unseen = value
+	if not _state.is_empty():
+		village_life_world.sync_state(_state, _quality_profile)
+
+
 func village_figures() -> Dictionary:
 	var result := {}
 	for source: Variant in [population.get("actors"), village_life_world.get("actors") if is_instance_valid(village_life_world) else null]:

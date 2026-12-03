@@ -27,6 +27,8 @@ var state: Dictionary = {}
 var quality := "balanced"
 var active := false
 var focused := ""
+## Set by the played village: a person without a figure of their own is absent.
+var withhold_unseen := false
 var _focus_yaw := 0.0
 var _breakfast_acting: BreakfastActingScript = BreakfastActingScript.new()
 var _ready_scene := false
@@ -321,16 +323,19 @@ func _physical_social_contact(id: String, actor: Node3D, intent: Dictionary, pla
 
 
 func _physical_partner(partner_id: String) -> Node3D:
+	var partner: Node3D
 	if actors.has(partner_id):
-		return actors[partner_id] as Node3D
-	var parent := get_parent()
-	if parent != null:
-		var population: Variant = parent.get("population")
-		if population is Node:
-			var bodies: Variant = (population as Node).get("actors")
-			if bodies is Dictionary and bodies.has(partner_id):
-				return bodies[partner_id] as Node3D
-	return null
+		partner = actors[partner_id] as Node3D
+	else:
+		var parent := get_parent()
+		if parent != null:
+			var population: Variant = parent.get("population")
+			if population is Node:
+				var bodies: Variant = (population as Node).get("actors")
+				if bodies is Dictionary and bodies.has(partner_id):
+					partner = bodies[partner_id] as Node3D
+	# Nobody turns to a neighbour who is not there to be seen.
+	return partner if partner != null and partner.visible else null
 
 
 func _social_line_clear(first: Vector3, second: Vector3) -> bool:
@@ -626,12 +631,14 @@ func _sync_actor(id: String, caption: String, profession: String, person: Dictio
 			actor.rotation.y = atan2(-family.x, -family.y)
 		# Inside a house the figure stands on the raised floor, not in it.
 		actor.position = Vector3(at.x, Layout.HOUSE_FLOOR if _indoors(at) else 0.0, at.y)
-	actor.visible = bool(person.get("alive", true)) and not state.village.get("militia", []).has(id)
-	actor.collision_layer = Layout.CITIZEN_LAYER if actor.visible and visible else 0
-	actor.set_meta("assignment", person.get("assignment", "idle"))
 	var figure: Node3D = actor.get_node("Figure")
 	figure.profile = quality
 	figure.refresh_lod(get_viewport().get_camera_3d())
+	# Without a figure of their own a person is not there: nothing unseen
+	# stands in the way and no name hangs over empty ground.
+	actor.visible = bool(person.get("alive", true)) and not state.village.get("militia", []).has(id) and (not withhold_unseen or figure.shown())
+	actor.collision_layer = Layout.CITIZEN_LAYER if actor.visible and visible else 0
+	actor.set_meta("assignment", person.get("assignment", "idle"))
 	if focused != id and active and not controlled:
 		var intent := Behavior.view(state,id)
 		var activity := str(intent.get("activity","work"))

@@ -1803,6 +1803,7 @@
 - `static func actor_position(data: Dictionary, npc_id: String) -> Vector2`
 - `static func training_ready(data: Dictionary) -> bool`
 - `static func view(data: Dictionary) -> Dictionary`
+- `static func provisions_reason(data: Dictionary) -> String`
 - `static func dialogue(data: Dictionary, npc_id: String) -> Dictionary`
 - `static func validate(data: Dictionary) -> String`
 - `static func is_available(data: Dictionary, npc_id: String) -> bool`
@@ -2817,6 +2818,7 @@
 - `func stop_motion18() -> void`
 - `func motion18_receipt() -> Dictionary`
 - `func set_cinematic_detail(enabled: bool) -> void`
+- `func shown() -> bool`
 - `func refresh_lod(camera: Camera3D) -> void`
 - `func reset_locomotion_phase() -> void`
 - `func gaze_anchor() -> Vector3`
@@ -3082,6 +3084,7 @@
 - `func npc_observations() -> Dictionary`
 - `func show_confirmed_impact(event: Dictionary, age: int, enabled: bool) -> void`
 - `func set_political_context(view: Dictionary) -> void`
+- `func set_withhold_unseen(value: bool) -> void`
 - `func village_figures() -> Dictionary`
 - `func talk_offer() -> Dictionary`
 
@@ -3497,6 +3500,7 @@
 - `func sync_behavior(data: Dictionary) -> void`
 - `func behavior_observations() -> Dictionary`
 - `func show_origin(id: String, time: float, recruited_count: int) -> void`
+- `func set_withhold_unseen(value: bool) -> void`
 - `func set_recruited(count: int) -> void`
 - `func set_quality(next_profile: String) -> void`
 - `func set_active(enabled: bool) -> void`

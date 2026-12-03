@@ -1839,6 +1839,12 @@ func set_cinematic_detail(enabled: bool) -> void:
 		_lod_profile = ""
 
 
+## Whether there is anybody to see. Someone whose own figure is not installed
+## has no body, and nobody stands in for them.
+func shown() -> bool:
+	return is_instance_valid(body)
+
+
 func refresh_lod(camera: Camera3D) -> void:
 	if not is_instance_valid(camera) or not body: return
 	if _cinematic_detail:

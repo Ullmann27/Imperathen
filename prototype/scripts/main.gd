@@ -50,7 +50,12 @@ var atlas_return := ""
 var valley
 var valley_demo := false
 var session_started := false
-var _partial_village := false
+var _partial_village := false:
+	set(value):
+		_partial_village = value
+		# Residents without a figure of their own are absent, not unseen.
+		if is_instance_valid(world):
+			world.set_withhold_unseen(value)
 var _prologue_preview := false
 var refresh_pending := true
 var refresh_elapsed := 0.0
@@ -1227,8 +1232,12 @@ func _npc_dialog(npc_id: String) -> Dictionary:
 				dialog.choices.append(invite)
 			if npc_id in ["aurelia","varro"] and bond.get("met", false):
 				var role := "Heilerin" if npc_id == "aurelia" else "Ortskundigen"
+				# The offer says beforehand whether the contract can be made:
+				# the wage, and for a child the father who has to agree to it.
+				var contract := TravelParty.apply(model.data.duplicate(true), "party_hire", {"actor_uid":uid})
 				dialog.choices.append({"id":"hire_specialist", "command":"party_hire",
-					"label":"Als %s anwerben · 2 Denare pro Tag" % role, "payload":{"actor_uid":uid}})
+					"label":"Als %s anwerben · 2 Denare pro Tag" % role, "payload":{"actor_uid":uid},
+					"enabled":bool(contract.get("ok", false)), "reason":"" if contract.get("ok", false) else str(contract.get("message", ""))})
 	return dialog
 
 

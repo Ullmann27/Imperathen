@@ -74,6 +74,7 @@ jobs:
           set -euo pipefail
           python3 tools/check_prototype.py --godot "$GODOT_BIN" --keep-going \
             --only import npc_social_memory npc_behavior npc_physical_conversation npc_behavior_world \
+            village_absent_cast village_provisions \
             --report npc-physical-evidence
       - name: Upload evidence
         if: always()
