@@ -11,6 +11,7 @@ const LOOPS := ["idle","march","run","talk","work","retreat"]
 const COMPANY_STRIDES := {"march":1.30,"run":1.75,"retreat":1.48}
 const FacialMotion := preload("res://scripts/visuals/facial_motion.gd")
 const HeadGaze := preload("res://scripts/visuals/head_gaze.gd")
+const IdleFidgets := preload("res://scripts/visuals/idle_fidgets.gd")
 const PoseDress := preload("res://scripts/visuals/pose_dress.gd")
 const SocialFocus := preload("res://scripts/visuals/social_focus.gd")
 const ResidentIdentity := preload("res://scripts/visuals/resident_identity.gd")
@@ -86,6 +87,7 @@ var _posed := false
 var _blade: MeshInstance3D
 var _face := FacialMotion.new()
 var _gaze := HeadGaze.new()
+var _fidgets := IdleFidgets.new()
 var _social_focus := SocialFocus.new()
 var _cloth_targets: Array[Dictionary] = []
 var _cloth_weight := Vector2.ZERO
@@ -477,6 +479,9 @@ func _reload(level: int) -> void:
 	var keep_gaze := _motion_identity == identity and not previous_path.is_empty()
 	var eye_offsets := MarcusModel.eye_offsets(age >= 18) if MarcusModel.owns(path) else {}
 	_gaze.bind(_motion.skeleton if is_instance_valid(_motion.skeleton) else null, keep_gaze, eye_offsets)
+	if not keep_gaze:
+		_fidgets.reset()
+		_fidgets.seed_with(identity)
 	var youth_motion := String(MESHY_YOUTH_OUTFITS[youth_outfit].motion) if imported_youth and MESHY_YOUTH_OUTFITS.has(youth_outfit) else ""
 	_youth_soles.bind(body if imported_youth else null, detail, youth_motion)
 	_motion_identity = identity
@@ -1634,6 +1639,7 @@ func _process(delta: float) -> void:
 	_terrain_floor_offset = 0.0
 	_carry_weight = move_toward(_carry_weight, 1.0 if _carrying_jug else 0.0, maxf(0.0, delta) / CARRY_BLEND_TIME)
 	_gaze.restore()
+	_fidgets.restore()
 	_motion18.restore()
 	if not _motion18_id.is_empty() and (_posed or _service_external or not _combat_id.is_empty() or not _combat_preparing.is_empty()):
 		_clear_motion18()
@@ -1718,8 +1724,31 @@ func _process(delta: float) -> void:
 	_plant_contacts(delta)
 	_ground_youth()
 	_face.advance(delta,clip,detail)
+	_apply_fidgets(delta)
 	_apply_gaze(delta)
 	_update_cloth_sway(delta)
+
+
+## Standing with nothing to do: the player's figure and the named story
+## figures scratch, rub and look about. Any step, word, load or pose ends it.
+func _fidgets_free() -> bool:
+	if role != "player" and not _uses_owner_civilian():
+		return false
+	return clip == "idle" and speed < 0.05 and absf(_turn_rate) < 0.2 and detail <= 1 and not _posed and not _service_external \
+		and _combat_id.is_empty() and _combat_preparing.is_empty() and not _carrying_jug and not _has_sword and not _loaned_gear \
+		and not _conversation_focused and _motion18_id.is_empty() and _resident_prop_kind.is_empty() \
+		and not is_instance_valid(_social_focus.partner) and not is_instance_valid(_social_focus.speaker)
+
+
+func _apply_fidgets(delta: float) -> void:
+	_fidgets.advance(delta, _fidgets_free())
+	if _fidgets.kind().is_empty():
+		return
+	_fidgets.apply(_motion, _gaze.direction_world(), _gaze.anchor_world())
+	var busy := _fidgets.side()
+	if not busy.is_empty() and _hands.jointed():
+		var curl := 0.1 + 0.35 * _fidgets.weight()
+		_hands.set_sides(curl if busy == "L" else 0.1, curl if busy == "R" else 0.1)
 
 
 ## Measurement switch (before/after); production player keeps it on.
@@ -1864,6 +1893,10 @@ func _apply_gaze(delta: float) -> void:
 		_work_gaze = _work_gaze.lerp(_work_gaze_goal, 1.0 - exp(-4.0 * clampf(delta, 0.0, 0.1)))
 		point = _work_gaze_point()
 		natural_scan = false
+	if _fidgets.gaze.is_finite() and not is_instance_valid(_social_focus.target()):
+		point = _fidgets.gaze
+		natural_scan = false
+		relevant = true
 	_gaze.apply(delta, global_basis, point, clip, relevant and _gaze_allowed(), natural_scan, upper_body)
 
 
