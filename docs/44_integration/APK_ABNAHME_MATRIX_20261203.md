@@ -106,7 +106,11 @@ Lauf nach dem Hochladen ist noch nicht ausgewertet.
   Figuren; der Tritt-Abgleich und damit der APK-Bau brauchen zugelassene Kampffiguren (Guthaben).
 - Befund ohne Änderung: in den APK-Abläufen prüft `! grep -Eq '…ERROR:' import-before.log` nichts, weil eine verneinte
   Zeile unter `set -e` den Schritt nicht abbricht; dort stehen 146 Fehlerzeilen in einem grünen Schritt.
-- **`valdora_solid_world_test`** lokal: nach 400 s ohne Ergebnis abgebrochen (Zeitgrenze), nicht weiter verfolgt.
+- **`valdora_solid_world_test`** lokal: mit 1500 s Zeitgrenze bestanden (3729 Prüfungen, 0 Fehler, 682 s); die
+  400-s-Grenze des Sammellaufs war zu kurz.
+- **Korb am Henkel** (Abnahmehinweis zu `66c15e54`): echter Hakengriff eingebaut, `resident_basket_grip_test` misst
+  an der Henkelgeometrie – 13 von 17 Punkten, das 2-mm-Maß ist an der verwachsenen Hand offen (Einzelheiten in
+  [VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md](VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md)).
 
 ## Reihenfolge bis zur APK
 

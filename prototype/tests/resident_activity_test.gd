@@ -7,8 +7,18 @@ const Stock := preload("res://scripts/visuals/workplace_stock.gd")
 const AdultCast := preload("res://scripts/visuals/adult_cast.gd")
 var failed := 0
 
-## The basket's origin hangs this far from the left hand joint (village_person.gd).
+## The basket's origin hangs this far from the left hand joint (village_person.gd):
+## at a fixed place under a hand without finger joints, by its handle in the
+## hooked fingers of a hand that has them (resident_basket_grip_test measures that grip).
 const BASKET_HANGS_M := 0.246
+const BASKET_HANGS_HOOKED_M := Vector2(0.28, 0.36)
+const HandleHook := preload("res://scripts/visuals/handle_hook.gd")
+
+
+func _hangs(actor: Node3D, gap: float) -> bool:
+	if HandleHook.fits(actor._motion.skeleton):
+		return gap >= BASKET_HANGS_HOOKED_M.x and gap <= BASKET_HANGS_HOOKED_M.y
+	return absf(gap - BASKET_HANGS_M) < 0.01
 
 
 func _grip_gap(actor: Node3D) -> float:
@@ -79,12 +89,13 @@ func _run() -> void:
 	actor._process(0.1)
 	var borne: bool = is_instance_valid(actor.body) and not actor.body.find_children("*","MeshInstance3D",true,false).is_empty()
 	check(is_instance_valid(actor._resident_prop) and actor._resident_prop.visible == borne,"Real prop follows a shown resident in idle; without its bearer nothing hangs in the air (bearer shown: %s)" % borne)
-	check(not borne or absf(_grip_gap(actor) - BASKET_HANGS_M) < 0.01,"The basket hangs from his left hand in idle (%.3f m from the hand joint)" % _grip_gap(actor))
+	var hung := _grip_gap(actor)
+	check(not borne or _hangs(actor, hung),"The basket hangs from his left hand in idle (%.3f m from the hand joint)" % hung)
 	var first := actor._resident_prop
 	actor._reload(1)
 	actor._process(0.1)
 	check(actor._resident_prop==first and first.visible == borne,"LOD replacement preserves actual activity prop")
-	check(not borne or absf(_grip_gap(actor) - BASKET_HANGS_M) < 0.01,"The same basket hangs from his left hand after the detail change (%.3f m)" % _grip_gap(actor))
+	check(not borne or (_hangs(actor, _grip_gap(actor)) and absf(_grip_gap(actor) - hung) < 0.01),"The same basket hangs from his left hand after the detail change (%.3f m, before %.3f m)" % [_grip_gap(actor), hung])
 	actor.set_resident_prop("")
 	check(not is_instance_valid(actor._resident_prop),"Ending task removes visible prop")
 	actor.free()

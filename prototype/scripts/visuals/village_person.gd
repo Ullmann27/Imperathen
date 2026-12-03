@@ -45,6 +45,14 @@ const MeshyCharacters := preload("res://scripts/visuals/meshy_character_registry
 const MeshyMotions = preload("res://scripts/visuals/meshy_motion_library.gd")
 const ForearmTwist = preload("res://scripts/visuals/forearm_twist.gd")
 const HandCare = preload("res://scripts/visuals/hand_care.gd")
+const HandleHook = preload("res://scripts/visuals/handle_hook.gd")
+## The neighbour's basket as it is carried: its size, and where its handle
+## stands above the rim, in the basket's own metres.
+const BASKET_SIZE := 0.75
+const BASKET_HANDLE_FROM_M := 0.19
+const BASKET_HANDLE_HALF_M := 0.067
+## Half the width of a hand on the handle, in world metres.
+const BASKET_HAND_HALF_M := 0.03
 const MeshyEquipment := preload("res://scripts/visuals/meshy_equipment.gd")
 const RaiderStrike := preload("res://scripts/domain/raider_strike.gd")
 const HERO_PATH := "res://assets/characters/hero_quality_%d.glb"
@@ -1369,6 +1377,9 @@ func _sync_resident_prop() -> void:
 		return
 	_motion.carry_left()
 	_hands.set_grip(.65)
+	if _resident_prop_kind == "basket" and HandleHook.fits(skeleton):
+		_hang_basket_from_hook(skeleton)
+		return
 	var correction := skeleton.get_bone_global_rest(hand).basis.orthonormalized().inverse()
 	var pose := skeleton.global_transform * skeleton.get_bone_global_pose(hand)
 	var offset := Vector3(0,-.24,.055)
@@ -1384,6 +1395,28 @@ func _sync_resident_prop() -> void:
 			offset = Vector3(0,-.07,.055)
 			size = .82
 	_resident_prop.global_transform = Transform3D((pose.basis*correction).orthonormalized().scaled(Vector3.ONE*size),pose*(correction*offset))
+	_resident_prop.show()
+
+
+## A hand with finger joints carries the basket by its handle: the fingers
+## close to a hook and the handle lies in it where their skin bears it
+## (handle_hook.gd). The basket hangs plumb under the hand.
+func _hang_basket_from_hook(skeleton: Skeleton3D) -> void:
+	var hand := skeleton.find_bone("Hand_L")
+	var upright := skeleton.global_basis.orthonormalized()
+	var scale := skeleton.global_basis.get_scale().y
+	_motion.reach_world_wrist("L", skeleton.to_global(skeleton.get_bone_global_pose(hand).origin), upright * HandleHook.turn(skeleton, "L"))
+	HandleHook.close(skeleton, "L")
+	skeleton.force_update_all_bone_transforms()
+	var handle: Dictionary = HandleHook.handle(_resident_prop, "basket", BASKET_HANDLE_FROM_M, BASKET_HANDLE_HALF_M)
+	# The handle's line under the hand, in the skeleton's metres.
+	var line := PackedVector3Array()
+	for point: Vector3 in handle.line:
+		if absf(point.x - Vector3(handle.middle).x) * BASKET_SIZE <= BASKET_HAND_HALF_M:
+			line.append((point - Vector3(handle.middle)) * BASKET_SIZE / scale)
+	var crook := HandleHook.crook(skeleton, body, "L", active_model_path, line, float(handle.radius) * BASKET_SIZE / scale)
+	var basis := upright.scaled(Vector3.ONE * BASKET_SIZE)
+	_resident_prop.global_transform = Transform3D(basis, skeleton.to_global(crook) - basis * Vector3(handle.middle))
 	_resident_prop.show()
 
 

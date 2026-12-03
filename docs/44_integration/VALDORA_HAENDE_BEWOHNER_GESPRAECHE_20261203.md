@@ -231,3 +231,38 @@ Nicht bestanden und offen:
 Lokal, headless, Godot 4.7.2. Die privaten Figuren und Bewegungspakete müssen dafür installiert sein; ohne sie sind
 diese Läufe kein Bestehen. Vorher/Nachher-Nahaufnahmen aller Hände liegen privat beim Auftraggeber, nicht im Repo.
 
+## Nachtrag: Korb am Henkel getragen (03.12.2026)
+
+Anlass: Abnahmehinweis auf PR #260 – der Abstand Handgelenk ↔ Korbursprung belegt die Anbindung, keinen Griff.
+
+**Befund vorher (Gaius, echter Korb `neighbour_basket.glb`):** der Henkel schwebte 1 cm unter und 5,5 cm vor dem
+Handgelenk, die Finger hingen 10 cm darunter; nächster Fingerpunkt 25,8 mm vom Henkel, keine Haut um den Henkel.
+
+**Jetzt** (`scripts/visuals/handle_hook.gd`, eingebunden in `village_person.gd`, nur für Hände mit Fingergelenken):
+die Hand dreht sich in die Tragehaltung (Finger nach unten-vorn, Handfläche zum Körper, Handgelenk 45° gebeugt), die
+vier Finger schließen zum Haken (25°/70°/35°, innerhalb der Grenzen von `hand_care.gd`), der Henkel wird an den echten
+Dreiecken der Hand in die Fingerbeuge gelegt, der Korb hängt lotrecht. Der Platz wird einmal je Modell gemessen
+(lokal rund 60 ms beim ersten Zeigen) und im Raum des Handgelenks behalten.
+
+**Messung an der Henkelgeometrie** (`tests/resident_basket_grip_test.gd`, 17 Prüfpunkte, 4 Fehler):
+
+| Prüfpunkt | Nächste Detailstufe | Folgestufe |
+| --- | --- | --- |
+| Fingerbeugung über die Gelenke des Mittelfingers | 130° | 130° |
+| Henkel in der Beuge, Fingerhaut darunter | ja | ja |
+| Hand um den Henkel | 340° | 360° |
+| Berührung Henkelfläche ↔ Haut | 0,2 mm | 0,3 mm |
+| Henkel in der Haut (erlaubt 2 mm) | **5,2 mm** | **3,9 mm** |
+| Luft unter den vier Fingern (erlaubt 2 mm) | **9,2 mm** | **9,8 mm** |
+| Lage in der Hand über den Stufenwechsel | – | ≤ 3 mm verschoben |
+
+**Offen:** das 2-mm-Maß. Ursache: bei dieser Figur sind die vier Finger eine zusammenhängende Fläche
+(`hands.json`, „moved_as_a_whole“) und schließen als Ganzes; der Henkel ist gebogen. Er liegt deshalb an den äußeren
+Fingern auf und ragt dort in die Haut, unter den mittleren bleibt Luft. Abhilfe ohne Umgehung der Schwelle: Figuren
+mit getrennten Fingern (neues Skelett, Guthaben) oder je Finger eigene Beugung. Die Schwelle bleibt bei 2 mm, die
+Prüfung bleibt rot. Nahaufnahmen (vorn, außen, innen, hinten, beide Stufen) liegen privat vor, nicht im Repository.
+
+Nicht geprüft: Wassergefäß, Amphore und Becher (weiter an festem Abstand unter der Hand), der Korb im Gehen,
+Abstand Korb ↔ Schurz. `resident_activity_test` prüft weiter die Anbindung (Korb 28–36 cm unter dem Handgelenk
+bei Hakenhand, gleich vor und nach dem Stufenwechsel).
+
