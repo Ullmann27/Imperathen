@@ -3257,6 +3257,12 @@
 - `func safe_actor_motion(from: Vector2, to: Vector2) -> Vector2`
 - `func sync_personal_space() -> void`
 
+## prototype/scripts/world/port_district.gd
+
+- `extends Node3D`
+- `func build(city_id: String) -> void`
+- `func speaker() -> Node3D`
+
 ## prototype/scripts/world/port_visit.gd
 
 - `extends Node3D`
