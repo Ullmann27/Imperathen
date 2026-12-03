@@ -126,9 +126,11 @@ Aufgenommen am echten Startweg (Neues Leben → Vorspann → Dorf) mit einer Son
 | Verdienen | Aufträge der Kindheit zahlen zusammen bis zu 5 Denare | vorhanden |
 | Kaufen | Der Junge konnte sein Geld nirgends ausgeben: Stadtmarkt wartet auf Händlerfiguren, Ausrüstungsläden verkaufen erst ab 18 | behoben für das Dorf: Cassia verkauft an ihrem Stand 2 Rationen für 1 Denar (`village_buy_provisions`), gebucht über die Dorfbücher; `village_provisions_test` 24/0 inklusive Speichern und Laden |
 | Stadtmarkt | Brot, Oliven, Käse, Tonwaren, Kleidung sind als Daten und Stände vorhanden | gesperrt, bis Händler und Stadtbewohner eigene Figuren haben (Guthaben) |
-| Gespräche unter Bewohnern | Regelwerk und Mitreden sind vorhanden (`village_talks_test`) | mit 11 Figuren selten; nicht über einen ganzen Spieltag gemessen |
+| Eigenes Leben der Bewohner | Gemessen über 5 Spielminuten ab 9 Uhr im echten Startweg: Gaius geht mit dem Korb auf Besorgung (18 m), Felix verlässt den Platz und kehrt zurück (13,6 m). Die neun namentlichen Figuren (Julia, Silvanus, Cassia, Aurelia, Severus, Decimus, Sextus, Octavia, Vibius) bewegen sich 0,0 m | offen: Die namentlichen Figuren haben feste Posten aus dem Auftragsstand, keinen Tageslauf. Ein Tageslauf für sie berührt die Auftragsorte I-01 bis I-14 und ist ein eigener Arbeitsblock ohne Guthaben |
+| Gespräche unter Bewohnern | Regelwerk und Mitreden sind vorhanden (`village_talks_test` 52/0) | in derselben Messung kein einziges Gespräch und kein Mitrede-Angebot: Die elf Figuren stehen zu weit auseinander, die Bewohner mit Tageslauf sind überwiegend abwesend (Figuren fehlen) |
+| Schaltflächen des Jungen | Städtebau öffnet die Ansicht, Bauen wird mit Begründung abgelehnt („Deine Familie hat ein Zuhause …“); Landkarte, Gefolge, Atlas, Pause öffnen | funktioniert, gemessen |
 
-Nicht geprüft: ein ganzer Spieltag (3600 s) der elf Figuren, der Einkauf im echten Bild und auf dem Gerät.
+Im echten Bild geprüft (Software-Renderer, nicht auf dem Gerät): Cassia an ihrem Stand, das Kaufangebot erscheint ohne Geld gesperrt mit Begründung. Nicht geprüft: ein ganzer Spieltag (3600 s), der abgeschlossene Kauf im Bild, das Gerät.
 
 ## Reihenfolge bis zur APK
 
