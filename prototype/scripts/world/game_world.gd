@@ -194,6 +194,7 @@ func setup(state: Dictionary) -> void:
 	_cancel_pending_attack()
 	if state.get("world_id","") != _state.get("world_id",""):
 		_route_destination = "mission"
+		_route_label = ""
 	clear_frontier_focus()
 	_weather_stamp = ""
 	_route_light_tick = 0.0
@@ -630,14 +631,22 @@ func cue_unarmed(technique: String) -> void:
 
 var _mission_route := preload("res://scripts/world/village/mission_route.gd").new()
 var _route_destination := "mission"
+var _route_label := ""
 const TravelPath = preload("res://scripts/world/regional_footpath.gd")
 const Freight = preload("res://scripts/domain/regional_freight.gd")
 const TravelEconomy = preload("res://scripts/domain/village_economy.gd")
 const Waystation = preload("res://scripts/world/regional_waystation.gd")
 
-func select_route(id: String) -> void:
-	if TravelPath.DESTINATIONS.has(id):
-		_route_destination = id
+func select_route(id: String, label := "") -> bool:
+	if not TravelPath.DESTINATIONS.has(id):
+		return false
+	if id in ["wheat_farm","wheat_mill"] and not Farm.available(_state):
+		return false
+	if id == "family_home" and not Childhood.enabled(_state):
+		return false
+	_route_destination = id
+	_route_label = label if id == "travel_counter" else ""
+	return true
 
 func _near_freight(point: Vector2) -> bool:
 	var here := get_player_position()
@@ -651,6 +660,8 @@ func navigation_view() -> Dictionary:
 		"camera_yaw":snappedf(_camera_yaw,.01),"context":_hint.text if _hint != null and _active and _mode == "person" else ""}
 	if not _state.get("village",{}).get("enabled",false):
 		return result
+	result["map_farm"] = Farm.available(_state)
+	result["map_home"] = Childhood.enabled(_state)
 	var target: Variant = null
 	if Childhood.enabled(_state):
 		var chapter := Childhood.view(_state)
@@ -660,9 +671,20 @@ func navigation_view() -> Dictionary:
 			target = VillageLife.actor_position(_state,npc)
 	if _route_destination != "mission":
 		target = TravelPath.destination(_route_destination)
-		result["destination_name"] = TravelPath.DESTINATIONS[_route_destination]
+		result["destination_name"] = _route_label if not _route_label.is_empty() else TravelPath.DESTINATIONS[_route_destination]
 	if typeof(target)==TYPE_VECTOR2:
-		result["route"] = _mission_route.route(result.player,target)
+		var exact := _route_destination in TravelPath.NEW_EXACT_GOALS
+		var approaches := TravelPath.approaches(_route_destination) if exact else PackedVector2Array()
+		var via: Vector2 = target if approaches.is_empty() else approaches[0]
+		var route := _mission_route.route(result.player,via)
+		if exact and not route.is_empty():
+			route = route.duplicate()
+			for point: Vector2 in approaches:
+				if route[-1].distance_to(point) > .01:
+					route.append(point)
+			if route[-1].distance_to(target) > .001:
+				route.append(target)
+		result["route"] = route
 		result["target"]=target
 		result.has_target=true
 	return result

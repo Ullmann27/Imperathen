@@ -20,6 +20,7 @@ var details: Label
 var route_button: Button
 var selected := ""
 var view := {}
+var _index_key := ""
 var _actions: Array[Button] = []
 
 func _ready() -> void:
@@ -53,17 +54,6 @@ func _ready() -> void:
 	header.add_child(index)
 	_actions.append(index)
 	var menu := index.get_popup()
-	for section in ["Siedlungen & Wege","Versorgung & Wasser","Geplante Orte"]:
-		menu.add_separator(section)
-		for place in Chart.places():
-			var group := "Siedlungen & Wege"
-			if place.content_status == "planned":
-				group = "Geplante Orte"
-			elif place.kind in ["water","supply"]:
-				group = "Versorgung & Wasser"
-			if group == section:
-				menu.add_item(place.name)
-				menu.set_item_metadata(menu.item_count-1,place.id)
 	menu.index_pressed.connect(func(item: int): _locate(str(menu.get_item_metadata(item))))
 	if allow_atlas:
 		_button(header,"Atlas",func(): atlas_requested.emit())
@@ -109,22 +99,69 @@ func update_view(next: Dictionary) -> void:
 	view = next
 	if is_instance_valid(canvas):
 		canvas.update_view(view)
+	if is_instance_valid(index):
+		var key := str([view.get("map_home",false),view.get("map_farm",false),view.get("map_trips",{})])
+		if _index_key != key:
+			_index_key = key
+			_rebuild_index()
+			if not selected.is_empty():
+				_select(selected)
+
+func _rebuild_index() -> void:
+	var menu := index.get_popup()
+	menu.clear()
+	for section in ["Siedlungen & Wege","Versorgung & Wasser","Geplante Orte"]:
+		menu.add_separator(section)
+		for place in Chart.places():
+			if not Chart.listed(place,view):
+				continue
+			var group := "Siedlungen & Wege"
+			if place.content_status == "planned":
+				group = "Geplante Orte"
+			elif place.kind in ["water","supply","agriculture","mill"]:
+				group = "Versorgung & Wasser"
+			if group == section:
+				menu.add_item(place.name)
+				menu.set_item_metadata(menu.item_count-1,place.id)
+	var trips: Dictionary = view.get("map_trips",{})
+	if not trips.is_empty():
+		menu.add_separator("Reisen ab Weidenhof")
+		for id: String in trips:
+			var card: Dictionary = trips[id]
+			menu.add_item(str(card.name) if card.enabled else "%s · noch nicht verfügbar" % card.name)
+			menu.set_item_metadata(menu.item_count-1,id)
 
 func _locate(id: String) -> void:
+	if view.get("map_trips",{}).has(id):
+		canvas.center = Footpath.HAMLET
+		canvas.level = 1
+		_select(id)
+		return
 	for place in Chart.places():
-		if place.id == id:
+		if place.id == id and Chart.listed(place,view):
 			canvas.center = Chart.position(place)
-			canvas.level = 3 if place.content_status == "planned" else (0 if place.kind in ["supply","water"] else 1)
+			canvas.level = 3 if place.content_status == "planned" else (0 if place.kind in ["supply","water","home","agriculture","mill"] else 1)
 			_select(id)
 			return
 
 func _select(id: String) -> void:
 	selected = id
+	var trips: Dictionary = view.get("map_trips",{})
+	if trips.has(id):
+		var card: Dictionary = trips[id]
+		canvas.selected = "willow_station"
+		canvas.queue_redraw()
+		route_button.text = "Zum Tross"
+		route_button.disabled = not bool(card.enabled)
+		details.text = "%s · Reise ab Weidenhof\n%s" % [card.name,"Der Fußweg endet am Tross. Dort die Fahrt wählen." if card.enabled else card.reason]
+		return
 	canvas.selected = id
 	canvas.queue_redraw()
-	route_button.disabled = not Footpath.DESTINATIONS.has(id)
+	route_button.text = "Route setzen"
+	route_button.disabled = true
 	for place in Chart.places():
-		if place.id == id:
+		if place.id == id and Chart.listed(place,view):
+			route_button.disabled = not Footpath.DESTINATIONS.has(id)
 			var player: Vector2 = view.get("player",Vector2.ZERO)
 			var metres := player.distance_to(Chart.position(place))
 			var distance := "%d m" % roundi(metres) if metres < 1000 else ("%.1f km" % (metres/1000)).replace(".",",")
@@ -134,10 +171,17 @@ func _select(id: String) -> void:
 			elif place.kind == "water":
 				status = "Wasserstelle"
 			details.text = "%s  ·  %s Luftlinie  ·  %s" % [place.name,distance,status]
+			if id == "willow_station" and not trips.is_empty():
+				var names := PackedStringArray()
+				for card: Dictionary in trips.values():
+					if card.enabled:
+						names.append(card.name)
+				details.text += "\nTross nach %s. Wähle die Fahrt unter „Orte“." % ", ".join(names) if not names.is_empty() else "\nDerzeit keine Fahrt verfügbar. Reiseziele stehen unter „Orte“."
 			return
+	details.text = "Dieser Ort ist derzeit nicht als Ziel verfügbar."
 
 func _route() -> void:
-	if Footpath.DESTINATIONS.has(selected):
+	if not route_button.disabled:
 		destination_selected.emit(selected)
 
 class MapCanvas extends Control:
@@ -230,7 +274,7 @@ class MapCanvas extends Control:
 		var best := 23.0
 		var found := ""
 		for point in Chart.places():
-			if not Chart.visible_at(point,level):
+			if not Chart.listed(point,view) or not Chart.visible_at(point,level):
 				continue
 			var pos := project(Vector2(point.position[0],point.position[2]))
 			var distance := pos.distance_to(pixel)
@@ -359,7 +403,7 @@ class MapCanvas extends Control:
 		var visible_places: Array[Dictionary] = []
 		for place in Chart.places():
 			var at := project(Chart.position(place))
-			if not Chart.visible_at(place,level) or not marker_area.has_point(at):
+			if not Chart.listed(place,view) or not Chart.visible_at(place,level) or not marker_area.has_point(at):
 				continue
 			if place.id == selected:
 				visible_places.push_front(place)

@@ -34,6 +34,12 @@ static func places() -> Array[Dictionary]:
 			var pos: Vector2 = entry[3]
 			_places.append({"id":entry[0],"name":entry[1],"kind":entry[2],
 				"position":[pos.x,0.0,pos.y],"content_status":"built_landscape"})
+		for entry: Array in [["family_home","Familienhaus","home","map_home"],
+				["wheat_farm","Weizenhof","agriculture","map_farm"],
+				["wheat_mill","Handdrehmühle","mill","map_farm"]]:
+			var pos := Footpath.destination(entry[0])
+			_places.append({"id":entry[0],"name":entry[1],"kind":entry[2],"view_flag":entry[3],
+				"position":[pos.x,0.0,pos.y],"content_status":"built_landscape"})
 	return _places
 
 static func position(place: Dictionary) -> Vector2:
@@ -44,7 +50,12 @@ static func visible_at(place: Dictionary, level: int) -> bool:
 		return level >= 2
 	if place.kind in ["supply", "water", "glade", "wood_edge"]:
 		return level <= 2
+	if place.kind in ["home","agriculture","mill"]:
+		return level == 0
 	return level <= 3 or place.kind in ["village","town","port","fort"]
+
+static func listed(place: Dictionary, view: Dictionary) -> bool:
+	return not place.has("view_flag") or bool(view.get(place.view_flag,false))
 
 static func _biome_ink(at: Vector2) -> Color:
 	var x := 0 if at.x < 0 else 1
@@ -102,7 +113,7 @@ static func symbol(c: Control, at: Vector2, kind: String, planned: bool, selecte
 	var color := INK
 	if kind == "water":
 		color = WATER
-	elif kind == "supply":
+	elif kind in ["supply","agriculture","mill"]:
 		color = SUPPLY
 	elif kind in ["wood_edge","glade","lookout"]:
 		color = FOREST
@@ -114,7 +125,7 @@ static func symbol(c: Control, at: Vector2, kind: String, planned: bool, selecte
 	c.draw_circle(at,9,color,true,-1,true)
 	var line := CREAM
 	match kind:
-		"town","village","hamlet","port","fort":
+		"town","village","hamlet","port","fort","home":
 			c.draw_polyline(PackedVector2Array([at+Vector2(-6,0),at+Vector2(0,-5),at+Vector2(6,0)]),line,1.7,true)
 			c.draw_rect(Rect2(at+Vector2(-4,0),Vector2(8,5)),line)
 			c.draw_rect(Rect2(at+Vector2(-1,2),Vector2(2,3)),color)
@@ -122,6 +133,13 @@ static func symbol(c: Control, at: Vector2, kind: String, planned: bool, selecte
 			c.draw_rect(Rect2(at-Vector2(5,4),Vector2(10,8)),line,false,1.5)
 			c.draw_line(at-Vector2(4,3),at+Vector2(4,3),line,1.5,true)
 			c.draw_line(at+Vector2(-4,3),at+Vector2(4,-3),line,1.5,true)
+		"agriculture":
+			for x: float in [-3.0,0.0,3.0]:
+				c.draw_line(at+Vector2(x-2,4),at+Vector2(x+2,-4),line,1.45,true)
+		"mill":
+			c.draw_arc(at,4.2,0,TAU,16,line,1.5,true)
+			c.draw_circle(at,1.3,line,true,-1,true)
+			c.draw_line(at+Vector2(3.2,-2.5),at+Vector2(6,-5),line,1.5,true)
 		"water":
 			c.draw_colored_polygon(PackedVector2Array([at+Vector2(0,-6),at+Vector2(4,1),at+Vector2(-4,1)]),line)
 			c.draw_circle(at+Vector2(0,1),4,line,true,-1,true)

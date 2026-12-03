@@ -102,6 +102,8 @@ var simulation_elapsed := 0.0
 var city_exploration
 const HarborVisit := preload("res://scripts/world/port_visit.gd")
 const HarborStory := preload("res://scripts/domain/port_journeys.gd")
+var _map_journey_intent := ""
+var _map_trips: Dictionary = {}
 var harbor: HarborVisit
 var _marcus_arena: MarcusArenaScene
 var _world_workshop: Node3D
@@ -187,6 +189,8 @@ func _process(delta: float) -> void:
 		world.set_frontier_time(float(model.data.world_seconds))
 		# Compass, local map and the context action follow the live world.
 		var navigation: Dictionary = world.navigation_view()
+		if mode == "map":
+			navigation["map_trips"] = _map_trips
 		var player: Vector3 = world.get_player_position()
 		navigation["coach_position"] = Vector2(player.x,player.z)
 		navigation["coach_walking"] = world._movement_axis().length_squared() >= .01
@@ -860,7 +864,47 @@ func _set_mode(next_mode: String) -> void:
 		return
 	mode = next_mode
 	world.set_mode(mode)
+	if mode == "map":
+		_map_trips = _map_trip_catalog()
+		var navigation: Dictionary = world.navigation_view()
+		navigation["map_trips"] = _map_trips
+		ui.update_navigation(navigation)
 	ui.set_mode(mode)
+
+
+func _map_trip_catalog() -> Dictionary:
+	var data: Dictionary = model.data
+	if data.get("origin_id", "") != "italia" or not data.get("village", {}).get("enabled",false):
+		return {}
+	var reason := "Die Reisen öffnen nach den ersten Dorfaufgaben."
+	if Childhood.enabled(data) and _can_visit_market():
+		# Ask the very same journey authority about departure conditions.
+		# Only the preview sits at the counter. Never move or save the hero.
+		var preview := data.duplicate(false)
+		preview.player = data.player.duplicate(false)
+		preview.player.position = [HarborStory.COUNTER.x,data.player.position[1],HarborStory.COUNTER.y]
+		reason = HarborStory.travel_reason(preview)
+	var result := {}
+	for city: String in HarborStory.CITIES:
+		var label: String = HarborStory.CITIES[city].name
+		var why := reason
+		if why.is_empty() and not HarborVisit.installed(city):
+			why = "Die Originalbesetzung für diese Fahrt fehlt."
+		result["trip_"+city] = {"name":label,"enabled":why.is_empty(),"reason":why}
+	return result
+
+
+func _select_map_route(id: String) -> void:
+	if id.begins_with("trip_"):
+		var current: Dictionary = _map_trip_catalog().get(id,{})
+		if not current.get("enabled",false):
+			return
+		if world.select_route("travel_counter", "Weidenhof · weiter nach %s" % current.name):
+			_map_journey_intent = id.trim_prefix("trip_")
+			_set_mode("person")
+	elif world.select_route(id):
+		_map_journey_intent = ""
+		_set_mode("person")
 
 
 func _on_ui_action(action: String, payload: Dictionary) -> void:
@@ -934,8 +978,9 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 		"campaign_market": _open_city_exploration(true)
 		"regional_goal":
 			if screen == "village_panel":
-				world.select_route(str(payload.get("id","mission")))
-				_resume()
+				if world.select_route(str(payload.get("id","mission"))):
+					_map_journey_intent = ""
+					_resume()
 		"saved_chronicle":
 			if screen == "saved_life":
 				_open_saved_chronicle()
@@ -971,8 +1016,7 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 		"mode_map": _set_mode("map")
 		"map_route":
 			if screen=="playing" and mode=="map":
-				world.select_route(str(payload.get("id","mission")))
-				_set_mode("person")
+				_select_map_route(str(payload.get("id","mission")))
 		"quality_changed":
 			var selected_profile: String = str(payload.get("profile", "balanced"))
 			world.set_quality(selected_profile)
@@ -2612,13 +2656,19 @@ func _show_harbor_routes() -> void:
 	screen = "port_routes"
 	world.set_active(false)
 	var choices := []
-	for city: String in HarborStory.CITIES:
+	var cities: Array = HarborStory.CITIES.keys()
+	var preference := ""
+	if cities.has(_map_journey_intent):
+		cities.erase(_map_journey_intent)
+		cities.push_front(_map_journey_intent)
+		preference = " Kartenwunsch: %s." % HarborStory.CITIES[_map_journey_intent].name
+	for city: String in cities:
 		var ready := HarborVisit.installed(city)
 		choices.append({"label":HarborStory.CITIES[city].route,"action":"port_choose",
 			"payload":{"city":city},"enabled":ready,"reason":"" if ready else "Die Originalbesetzung fehlt."})
 	choices.append({"label":"Zum bisherigen Stadtmarkt","action":"port_market","enabled":CityExploration.has_admitted_public_cast(),"reason":"Die Marktbesetzung ist noch offen."})
 	choices.append({"label":"Am Weidenhof bleiben","action":"resume","enabled":true,"reason":""})
-	ui.show_dialog("Reisen vom Weidenhof","Die Fuhrleute nehmen dich auf ihrer Handelsfahrt mit.",choices)
+	ui.show_dialog("Reisen vom Weidenhof","Die Fuhrleute nehmen dich auf ihrer Handelsfahrt mit."+preference,choices)
 
 
 func _depart_harbor(city: String) -> void:
@@ -2629,6 +2679,9 @@ func _depart_harbor(city: String) -> void:
 	if not ticket.ok:
 		ui.notify(str(ticket.message))
 		return
+	if not _map_journey_intent.is_empty():
+		world.select_route("mission")
+	_map_journey_intent = ""
 	_start_harbor(city)
 
 

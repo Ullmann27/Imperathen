@@ -4,6 +4,8 @@ extends RefCounted
 ## old quarry and the spur to Weidenhof.
 
 const WestTrail := preload("res://scripts/world/valdora_west_trail.gd")
+const Childhood := preload("res://scripts/story/village_childhood.gd")
+const Farm := preload("res://scripts/domain/valdora_farm.gd")
 const WAYPOINTS: Array[Vector2] = [
 	Vector2(46, -13), Vector2(90, -13), Vector2(250, 100),
 	Vector2(430, -149), Vector2(620, -238), Vector2(860, -370),
@@ -79,11 +81,15 @@ void fragment() {
 
 ## Fictional wayside settlement on a spur at the third surveyed waypoint.
 const HAMLET := Vector2(241,119)
+## The walkable side of the stall, inside the actual journey pickup radius.
+const BOARDING := Vector2(241,117.25)
 const FREIGHT_DESK := Vector2(235.5,115)
 const GATE_DEPOT := Vector2(51,-9.6)
 const HAMLET_ID := "willow_station"
 const DESTINATIONS := {"mission":"Missionsziel","willow_station":"Weidenhof","stone_quarry":"Alter Steinbruch","home_village":"Valdora","freight_desk":"Ladetisch am Weidenhof","gate_depot":"Empfang am Osttor",
-	"west_wood_edge":"Eichenweg","west_wood_glade":"Westliche Lichtung","west_ridge_outlook":"Felsblick über Valdora"}
+	"west_wood_edge":"Eichenweg","west_wood_glade":"Westliche Lichtung","west_ridge_outlook":"Felsblick über Valdora",
+	"family_home":"Heimat · Familienhaus","wheat_farm":"Weizenhof","wheat_mill":"Handdrehmühle","travel_counter":"Abfahrt · Weidenhof"}
+const NEW_EXACT_GOALS := ["home_village","family_home","wheat_farm","wheat_mill","travel_counter"]
 
 static func destination(id: String) -> Vector2:
 	for place: Dictionary in WestTrail.PLACES:
@@ -97,7 +103,27 @@ static func destination(id: String) -> Vector2:
 		return HAMLET
 	if id == "stone_quarry":
 		return WAYPOINTS[-1]
+	if id == "home_village":
+		return Vector2.ZERO
+	if id == "family_home":
+		return Childhood.POINTS.family_entrance
+	if id == "wheat_farm":
+		return Farm.STATIONS.plot_east.at
+	if id == "wheat_mill":
+		return Farm.STATIONS.mill.at
+	if id == "travel_counter":
+		return BOARDING
 	return WAYPOINTS[0]
+
+
+## The old grid doesn't know the new farm furniture and is coarser than
+## the entrance cheeks. Finish along the physically swept approaches.
+static func approaches(id: String) -> PackedVector2Array:
+	match id:
+		"family_home": return PackedVector2Array([Vector2(-8.5,18.0),Vector2(-13,18.0),Vector2(-13,15.65)])
+		"wheat_farm": return PackedVector2Array([Vector2(10.3,-7.2),Vector2(10.3,-12.7),Vector2(12.5,-13.65)])
+		"wheat_mill": return PackedVector2Array([Vector2(15.6,-9.6)])
+	return PackedVector2Array()
 
 static func _road_offset(point: Vector2) -> float:
 	var best_distance := INF

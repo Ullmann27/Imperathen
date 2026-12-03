@@ -2139,6 +2139,7 @@
 - `static func places() -> Array[Dictionary]`
 - `static func position(place: Dictionary) -> Vector2`
 - `static func visible_at(place: Dictionary, level: int) -> bool`
+- `static func listed(place: Dictionary, view: Dictionary) -> bool`
 - `static func relief(bounds: Rect2) -> Texture2D`
 - `static func symbol(c: Control, at: Vector2, kind: String, planned: bool, selected: bool) -> void`
 
@@ -3176,7 +3177,7 @@
 - `func combat_line_clear(from: Vector2, to: Vector2) -> bool`
 - `func perform_unarmed(technique: String) -> void`
 - `func cue_unarmed(technique: String) -> void`
-- `func select_route(id: String) -> void`
+- `func select_route(id: String, label := "") -> bool`
 - `func at_waystation() -> bool`
 - `func navigation_view() -> Dictionary`
 - `func perform_interaction() -> void`
@@ -3299,6 +3300,7 @@
 - `static func map_points() -> Array`
 - `static func add_entrance(sector: Node3D, sector_size: float) -> void`
 - `static func destination(id: String) -> Vector2`
+- `static func approaches(id: String) -> PackedVector2Array`
 - `static func route_between(start: Vector2, goal: Vector2) -> PackedVector2Array`
 - `static func add_tracks(sector: Node3D, size_m: float, height: Callable) -> void`
 
