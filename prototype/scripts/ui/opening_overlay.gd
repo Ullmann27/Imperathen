@@ -414,6 +414,21 @@ func _fit_layout() -> void:
 	_toolbar.position = Vector2(extent.x - margin - toolbar_width, margin) if wide else Vector2(margin, _metadata.position.y + _metadata.size.y + 12)
 	_toolbar.size.y = _toolbar.get_combined_minimum_size().y
 	var header_end := maxf(_metadata.position.y + _metadata.size.y, _toolbar.position.y + _toolbar.size.y)
+	# On a landscape phone keep the speaker, reading hint and touch control
+	# on one row; the subtitle then leaves the actors' hands in view.
+	var compact := wide and not _final and not _choice_open and _speaker.visible
+	if compact and _speaker.get_parent() != _footer:
+		_speaker.autowrap_mode = TextServer.AUTOWRAP_OFF
+		_speaker.reparent(_footer, false)
+		_footer.move_child(_speaker, 0)
+		_stack.move_child(_footer, 0)
+	elif not compact and _speaker.get_parent() == _footer:
+		_speaker.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_speaker.reparent(_stack, false)
+		_stack.move_child(_speaker, 0)
+		_stack.move_child(_footer, -1)
+	if _stack.get_theme_constant("separation") != (6 if compact else 12):
+		_stack.add_theme_constant_override("separation", 6 if compact else 12)
 	var panel_width := minf(960.0, width)
 	_panel.size.x = panel_width
 	_content.custom_minimum_size.x = maxf(120.0, panel_width - 60)

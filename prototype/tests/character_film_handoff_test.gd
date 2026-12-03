@@ -77,18 +77,50 @@ func _run() -> void:
 	var first_face: Node3D = game.world.get_cinematic_figure("julia")
 	var eyes: Vector2 = game.opening_director.camera.unproject_position(first_face.gaze_anchor())
 	check(eyes.y<root.size.y*.48,"Julia’s mouth and eyes clear the subtitle panel")
+	# Offline screenshots may take longer than their film time. Sample the
+	# production recording's bound viseme track at this exact exported frame.
+	var voice = game.opening_voice
+	var face = voice.face
+	var max_jaw := 0.0
+	check(is_instance_valid(face) and voice.current.get("mouth_output_bound",false), "Actual recording binds the speaking mouth")
+	if not out.is_empty():
+		voice.set_paused(true)
+	var visible_hands := 0
+	var wrist_range := Vector2(INF,-INF)
 	var speaker_take := false
 	var listener_take := false
 	var reaction: Node3D = game.world.get_cinematic_figure("player")
 	var frames_in_line := ceili(span*15)
 	for frame in frames_in_line:
 		game._opening_process(1.0/15)
+		if not out.is_empty() and is_instance_valid(face):
+			face.sample(game.opening_elapsed)
+			face._apply()
+			max_jaw = maxf(max_jaw, float(face.params.get("jaw_open", 0)))
+		if first_face._dialog_performance.last_weight > .6 and game.opening_director.shot_id=="i01_close_speaker":
+			var rig: Skeleton3D = first_face._motion.skeleton
+			var clear_of_text: float = game.opening_overlay._panel.get_global_rect().position.y - 6
+			var camera: Camera3D = game.opening_director.camera
+			var visible := false
+			for label: String in ["Hand_L","Hand_R"]:
+				var bone := rig.find_bone(label)
+				if bone >= 0:
+					var point := rig.to_global(rig.get_bone_global_pose(bone).origin)
+					var pixel := camera.unproject_position(point)
+					wrist_range = Vector2(minf(wrist_range.x,pixel.y), maxf(wrist_range.y,pixel.y))
+					visible = visible or (camera.is_position_in_frustum(point) and pixel.y > 0 and pixel.y < clear_of_text)
+			if visible: visible_hands += 1
 		speaker_take = speaker_take or (first_face._dialog_performance.last_source == "talk_with_hands_open" and first_face._dialog_performance.last_weight > .8)
 		listener_take = listener_take or (reaction._dialog_performance.last_source == "agree_gesture" and reaction._dialog_performance.last_weight > .8 and game.opening_director.shot_id == "i01_react_boy")
 		if not out.is_empty(): await _image("Line-%04d"%frame)
+	print("GESTURE_FRAMING visible_hand_frames=",visible_hands, " wrist_y=", wrist_range, " panel_y=", game.opening_overlay._panel.position.y)
+	check(visible_hands >= 14, "At least one full second of the hand phrase clears the actual subtitle panel")
 	check(speaker_take, "Julia uses a retargeted two-handed phrase while speaking")
 	check(listener_take, "The child answers physically during his own reaction close-up")
-	print("VOICE_PROOF ",game.opening_voice.current," seconds=",span)
+	if not out.is_empty():
+		check(max_jaw > .15 and voice.current.get("line_id","") == "I01_A_REACT_HELP", "The recorded voice drives mouth shapes throughout capture")
+		voice.set_paused(false)
+	print("VOICE_PROOF ",voice.current," seconds=",span, " jaw_max=",max_jaw)
 	var actor: Node3D = game.world.get_cinematic_figure("player")
 	var skin: Skeleton3D = actor.find_children("*","Skeleton3D",true,false)[0]
 	var meshes := actor.find_children("*","MeshInstance3D",true,false)

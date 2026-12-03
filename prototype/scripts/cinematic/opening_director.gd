@@ -695,6 +695,12 @@ func _i01_framing(id: String) -> Array:
 			toward.y = 0.0
 			toward = toward.normalized() if toward.length() > 0.1 else Vector3.BACK
 			var side := Vector3.UP.cross(toward).normalized() * (0.34 if subject_id == "silvanus" else -0.34)
+			# Hold a medium shot through Julia's two-handed phrase. The camera
+			# moves closer only once her hands settle and the child answers.
+			if id == "i01_close_speaker" and _line_beat_id == "i01_a_react":
+				var chest := face - Vector3.UP * .20
+				return [face + toward * 1.90 + side, face + toward * 1.62 + side * .92,
+					chest, chest + Vector3.UP * .10, 46.0, 38.0]
 			return [face + toward * 1.42 + side + Vector3.UP * 0.03, face + toward * 1.20 + side * 0.85 + Vector3.UP * 0.02,
 				face, face + Vector3.UP * 0.015, 35.0 if id == "i01_close_speaker" else 33.0, 31.5 if id == "i01_close_speaker" else 31.0]
 		"i01_react_boy":
