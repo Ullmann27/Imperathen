@@ -1,5 +1,23 @@
 # Arbeitsauftrag für Agenten – IMPERATHEN
 
+## Führende Plattform ab 03.12.2026: GitLab – Anweisung von Heinz
+
+Heinz hat am 03.12.2026 angewiesen: alles bisher Entwickelte von GitHub nach GitLab übertragen und **künftig in GitLab
+codieren und APKs dort bauen**. Diese Anweisung geht den älteren Sätzen „GitHub führt" und „GitLab prüft unabhängig" in
+diesem Dokument und in den dort verlinkten Standards vor.
+
+- Entwicklung, Merge Requests, Pipelines und APK-Bau laufen im GitLab-Projekt `Ullmann27/Imperathen`.
+- GitHub erhält weiterhin denselben Commit, solange Heinz nichts anderes anordnet; es wird nichts gelöscht.
+- Unverändert gelten: kein Force-Push, kein Push auf `main`, kein Überschreiben auseinandergelaufener Zweige, keine
+  gesenkte Prüfschranke, keine Freigabe ohne Geräteabnahme, keine Käufe.
+- **Das GitLab-Projekt ist öffentlich**, ebenso seine Paketablage. Private Figuren, Rohmodelle und Renderbilder privater
+  Modelle gehören deshalb weder in das Repository noch in die Paketablage dieses Projekts, solange Heinz keine private
+  Ablage bestimmt hat.
+- Pipelines starten nach `.gitlab-ci.yml` nur für Merge Requests und wenige benannte Zweigmuster. Reine Übertragungen
+  mit `git push -o ci.skip` ausführen, damit keine Laufzeit verbraucht wird.
+
+Stand und Nachweis der Übertragung: [GITLAB_TRANSFER_20261203.md](docs/44_integration/GITLAB_TRANSFER_20261203.md).
+
 ## Werkzeugvorgabe für Figuren, Animation und Film – Heinz, 02.12.2026
 
 Bei beauftragter Figuren-, Bewegungs-, Sprach- und Filmszenenproduktion die vorhandenen
