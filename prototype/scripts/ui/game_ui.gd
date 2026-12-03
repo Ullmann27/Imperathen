@@ -2510,7 +2510,8 @@ func _update_pace_caption() -> void:
 	if is_instance_valid(_pace_button):
 		_pace_button.text = "Sprint" if _sprinting else ("Laufen" if _running else "Gehen")
 		_pace_button.set_action_icon("run" if _running else "pace")
-		_pace_button.tooltip_text = "Antippen: zum Gehen wechseln." if _running else "Antippen: zum Laufen wechseln."
+		var next_pace := "Gehen" if _sprinting else ("Sprint" if _running else "Laufen")
+		_pace_button.tooltip_text = "Nächstes Tempo: " + next_pace
 		if "primary" in _pace_button:
 			_pace_button.primary = _running
 			_pace_button.queue_redraw()
