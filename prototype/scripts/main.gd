@@ -100,6 +100,9 @@ var village_tab := "overview"
 var gear_shop := "market"
 var simulation_elapsed := 0.0
 var city_exploration
+const HarborVisit := preload("res://scripts/world/port_visit.gd")
+const HarborStory := preload("res://scripts/domain/port_journeys.gd")
+var harbor: HarborVisit
 var _marcus_arena: MarcusArenaScene
 var _world_workshop: Node3D
 var _workshop_paused_for_focus := false
@@ -166,7 +169,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_advance_live_dialogue()
 	_advance_mission_notice()
-	if screen in ["city_exploration", "world_workshop", "marcus_arena", "saved_life", "saved_chronicle"]:
+	if screen in ["city_exploration", "port_visit", "world_workshop", "marcus_arena", "saved_life", "saved_chronicle"]:
 		return
 	if screen == "opening":
 		_opening_process(delta)
@@ -232,7 +235,7 @@ func _flush_simulation() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if screen in ["city_exploration", "marcus_arena"]:
+	if screen in ["port_visit","city_exploration", "marcus_arena"]:
 		return
 	if screen == "opening":
 		return
@@ -264,6 +267,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_go_back_requested() -> void:
+	if screen=="port_visit" and is_instance_valid(harbor):
+		harbor.pause_visit()
+		return
 	if screen == "provisions":
 		_pause()
 		return
@@ -323,6 +329,13 @@ func _notification(what: int) -> void:
 			# Do not create or alter a campaign save when closing it.
 			get_tree().quit()
 		return
+	if screen == "port_visit" and is_instance_valid(harbor):
+		if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
+			harbor.pause_visit()
+		elif what==NOTIFICATION_WM_CLOSE_REQUEST:
+			harbor.remember()
+			if model.save_game(SAVE_PATH).ok: get_tree().quit()
+		return
 	if screen == "city_exploration" and is_instance_valid(city_exploration):
 		if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]:
 			city_exploration.set_paused(true)
@@ -370,11 +383,19 @@ func _on_player_rescued() -> void:
 	# Return the live capsule before the next autosave samples its position.
 	if not session_started:
 		return
+	if screen=="port_visit" and is_instance_valid(harbor):
+		model.data.world_state.port_journeys.city = ""
+		model.data.world_state.port_journeys.spot = [HarborStory.SPAWN.x, HarborStory.SPAWN.y]
+		_close_harbor()
 	world.return_home_after_collapse()
+	model.set_player_position(world.get_player_position())
+	model.save_game(SAVE_PATH)
 	if screen == "city_exploration":
 		_leave_city_exploration.call_deferred()
 	ui.notify("Du bist ohnmächtig geworden. Nach zwei Stunden Versorgung wachst du zu Hause auf.")
 
+
+const ValdoraFarm := preload("res://scripts/domain/valdora_farm.gd")
 
 func _show_provisions(feedback := "") -> void:
 	if not session_started or not Survival.available(model.data):
@@ -389,11 +410,13 @@ func _show_provisions(feedback := "") -> void:
 		choices.append({"label":water+" · trinken","action":"drink_at_water","enabled":s.water<99.999})
 	if Survival.at_hearth(d):
 		choices.append({"label":"Getreidebrei essen · 1 Getreide","action":"eat_porridge","enabled":s.food<99.999 and d.resources.grain>0})
+	if ValdoraFarm.available(d):
+		text += "\nWeizenhof nordöstlich des Dorfplatzes. " + ValdoraFarm.describe(d)
+		if ValdoraFarm.bread(d) > 0:
+			choices.append({"label":"Eigenes Weizenbrot essen · %d im Vorrat" % ValdoraFarm.bread(d),"action":"farm_eat","enabled":s.food<99.999})
 	var bag: Dictionary = d.village.get("city_trade",{}).get("inventory",{})
 	for id: String in Survival.ITEMS:
 		if int(bag.get(id,0)) > 0:
-const ValdoraFarm := preload("res://scripts/domain/valdora_farm.gd")
-
 			choices.append({"label":"%s · %d im Beutel" % [Provisions.ITEMS[id].name,bag[id]],"action":"city_consume","payload":{"item_id":id}})
 	if choices.is_empty():
 		text += "\nAm Dorfbrunnen kannst du trinken. Am Familientisch kannst du aus dem Dorfvorrat Brei essen."
@@ -407,10 +430,6 @@ func _begin_drink() -> void:
 	if not session_started or screen not in ["playing","provisions"] or _drink_remaining > 0.0:
 		return
 	model.set_player_position(world.get_player_position())
-	if ValdoraFarm.available(d):
-		text += "\nWeizenhof nordöstlich des Dorfplatzes. " + ValdoraFarm.describe(d)
-		if ValdoraFarm.bread(d) > 0:
-			choices.append({"label":"Eigenes Weizenbrot essen · %d im Vorrat" % ValdoraFarm.bread(d),"action":"farm_eat","enabled":s.food<99.999})
 	if not Survival.available(model.data) or Survival.source(model.data).is_empty() or Survival.state(model.data).water >= 99.999:
 		return
 	if screen == "provisions":
@@ -742,6 +761,13 @@ func _continue_game() -> void:
 	pending_opening = {}
 	session_started = true
 	last_story_id = ""
+	var port_id: String = HarborStory.state(model.data).city
+	if not port_id.is_empty():
+		if HarborVisit.installed(port_id):
+			_start_harbor(port_id)
+		else:
+			_hold_loaded_scene()
+		return
 	if not _restore_opening():
 		_resume()
 		ui.notify(str(result.get("message", "Spielstand geladen.")))
@@ -796,6 +822,9 @@ func _pause() -> void:
 
 
 func _save(show_feedback: bool = true) -> Dictionary:
+	if screen == "port_visit" and is_instance_valid(harbor):
+		harbor.remember()
+		return model.save_game(SAVE_PATH)
 	if not session_started:
 		return {"ok": false, "message": "Es läuft noch keine Partie."}
 	_flush_simulation()
@@ -835,6 +864,13 @@ func _set_mode(next_mode: String) -> void:
 
 
 func _on_ui_action(action: String, payload: Dictionary) -> void:
+	if screen=="port_routes":
+		if action=="port_choose": _depart_harbor(str(payload.get("city","")))
+		elif action=="port_market":
+			screen = "playing"
+			_open_city_exploration(true,true)
+		elif action=="resume": _resume()
+		return
 	if action == "provisions" and screen == "paused":
 		_show_provisions()
 		return
@@ -1007,6 +1043,14 @@ func _on_world_action(action: String, payload: Dictionary) -> void:
 	match action:
 		"village_unarmed_attack":
 			_command(action, payload)
+		"farm_hint":
+			var station := ValdoraFarm.nearest(model.data,world.get_player_position())
+			if not station.is_empty() and station == str(payload.get("station","")):
+				ui.notify(str(ValdoraFarm.offer(model.data,station).hint))
+		"farm_work":
+			var work := _command(action,payload)
+			if work.ok:
+				world.farm_scene.cue(str(payload.get("verb","")))
 		"companion_interact": _show_companion()
 		"village_npc": _show_village_npc(str(payload.get("npc_id", "")))
 		"village_talk_join": _show_village_talk(payload)
@@ -1014,7 +1058,10 @@ func _on_world_action(action: String, payload: Dictionary) -> void:
 		"freight_receipt": ui.notify(preload("res://scripts/domain/regional_freight.gd").status(model.data.village.economy))
 		"waystation_market":
 			if world.at_waystation() and _can_visit_market():
-				_open_city_exploration(true,true)
+				if HarborStory.travel_reason(model.data).is_empty():
+					_show_harbor_routes()
+				else:
+					_open_city_exploration(true,true)
 			else:
 				ui.notify("Die Reise zum Stadtmarkt ist während dieser Aufgabe unterbrochen.")
 		"politics_records": _show_council_records()
@@ -1037,14 +1084,6 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 			ui.notify(CAST_NOTICE)
 			return {"ok":false, "message":CAST_NOTICE}
 	var chapter_choice := screen == "frontier_dialog" and command == "frontier_choice"
-		"farm_hint":
-			var station := ValdoraFarm.nearest(model.data,world.get_player_position())
-			if not station.is_empty() and station == str(payload.get("station","")):
-				ui.notify(str(ValdoraFarm.offer(model.data,station).hint))
-		"farm_work":
-			var work := _command(action,payload)
-			if work.ok:
-				world.farm_scene.cue(str(payload.get("verb","")))
 	var political_choice := screen == "village_dialog" and village_npc == "decimus" and command in ["politics_help", "politics_audience"]
 	var party_choice := screen in ["party_wheel","party_folio","village_dialog","dialog"] and (command == "choose_adult_path" or TravelParty.COMMAND_FIELDS.has(command) or Allegiance.COMMAND_FIELDS.has(command))
 	var village_choice := screen in ["village_panel", "village_dialog"] and command.begins_with("village_")
@@ -1118,6 +1157,8 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 				save_feedback = "Die Ausrüstungsbuchung konnte nicht gespeichert werden. Sie wurde zurückgenommen."
 			if command == "village_dispatch_grain":
 				save_feedback = "Der Ladeschein konnte nicht gespeichert werden. Getreide und Denare bleiben am Ausgangsort."
+			if farm_work:
+				save_feedback = "Die Feldarbeit konnte nicht gespeichert werden. Vorräte und Bearbeitung bleiben unverändert."
 			ui.notify(save_feedback)
 			return {"ok": false, "message": save_feedback}
 	if _partial_village and result.get("ok",false) and not _supported_village_chapter():
@@ -1151,8 +1192,6 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 				_pause()
 		elif persisted and screen == "playing":
 			_play_mission_notice(str(result.get("message","")),previous_childhood_step,following)
-			if farm_work:
-				save_feedback = "Die Feldarbeit konnte nicht gespeichert werden. Vorräte und Bearbeitung bleiben unverändert."
 	return result
 
 
@@ -1444,6 +1483,9 @@ func _show_council_records() -> void:
 		text = "%s\n\nSüdweg · %s\nPersönliche Empfehlung von Decimus vermerkt." % [recommendation.date, note]
 		if not str(politics.get("learning", "")).is_empty():
 			text += "\nAus der Dorfhilfe gelernt · " + str(politics.learning)
+	var reports := HarborStory.reports(model.data)
+	if not reports.is_empty():
+		text += "\n\nNachrichten für Valdora\n" + "\n".join(reports)
 	village_npc = ""
 	screen = "village_dialog"
 	world.set_active(false)
@@ -2564,6 +2606,48 @@ func _leave_world_workshop() -> void:
 	ui.show()
 	(world.get_node("WorldCamera") as Camera3D).current = true
 	_show_menu()
+
+
+func _show_harbor_routes() -> void:
+	screen = "port_routes"
+	world.set_active(false)
+	var choices := []
+	for city: String in HarborStory.CITIES:
+		var ready := HarborVisit.installed(city)
+		choices.append({"label":HarborStory.CITIES[city].route,"action":"port_choose",
+			"payload":{"city":city},"enabled":ready,"reason":"" if ready else "Die Originalbesetzung fehlt."})
+	choices.append({"label":"Zum bisherigen Stadtmarkt","action":"port_market","enabled":CityExploration.has_admitted_public_cast(),"reason":"Die Marktbesetzung ist noch offen."})
+	choices.append({"label":"Am Weidenhof bleiben","action":"resume","enabled":true,"reason":""})
+	ui.show_dialog("Reisen vom Weidenhof","Die Fuhrleute nehmen dich auf ihrer Handelsfahrt mit.",choices)
+
+
+func _depart_harbor(city: String) -> void:
+	if screen!="port_routes" or not world.at_waystation() or not HarborVisit.installed(city): return
+	_flush_simulation()
+	model.set_player_position(world.get_player_position())
+	var ticket: Dictionary = model.execute_port("port_depart",{"city":city},SAVE_PATH)
+	if not ticket.ok:
+		ui.notify(str(ticket.message))
+		return
+	_start_harbor(city)
+
+
+func _start_harbor(city: String) -> void:
+	harbor = HarborVisit.new()
+	add_child(harbor)
+	screen = "port_visit"
+	ui.hide()
+	harbor.returned.connect(_close_harbor)
+	harbor.open(self,city)
+
+
+func _close_harbor() -> void:
+	harbor.restore()
+	harbor.queue_free()
+	harbor = null
+	ui.show()
+	screen = "playing"
+	_resume()
 
 
 func _open_city_exploration(campaign_visit := false, from_road := false, imperial_visit := false, monument_entry := false) -> void:

@@ -400,6 +400,17 @@ static func people_view(ui, state: Dictionary) -> Array[Dictionary]:
 
 
 static func _people(ui, column: VBoxContainer, state: Dictionary) -> void:
+	var harbor_stories := preload("res://scripts/domain/port_journeys.gd")
+	var records: Dictionary = harbor_stories.state(state).answers
+	if not records.is_empty():
+		column.add_child(Kit.heading("Handelspartner"))
+		for port: String in harbor_stories.CITIES:
+			if records.has(port):
+				var local: Dictionary = harbor_stories.CITIES[port]
+				var note := _card(column, false)
+				_text(note, "%s · %s" % [local.speaker,local.name],Style.TYPE_LEAD)
+				_text(note, str(local.role),Style.TYPE_CAPTION,Style.CHARTA_MUTED)
+				_text(note, str(local.choices[records[port]].record),Style.TYPE_BODY)
 	var people := people_view(ui, state)
 	if people.is_empty():
 		_text(column, "Du hast noch niemanden näher kennengelernt.", Style.TYPE_BODY, Style.CHARTA_MUTED)

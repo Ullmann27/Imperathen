@@ -3257,6 +3257,16 @@
 - `func safe_actor_motion(from: Vector2, to: Vector2) -> Vector2`
 - `func sync_personal_space() -> void`
 
+## prototype/scripts/world/port_visit.gd
+
+- `extends Node3D`
+- `signal returned`
+- `static func installed(id: String) -> bool`
+- `func open(main, id: String) -> void`
+- `func remember() -> void`
+- `func pause_visit() -> void`
+- `func restore() -> void`
+
 ## prototype/scripts/world/regional_footpath.gd
 
 - `extends RefCounted`
