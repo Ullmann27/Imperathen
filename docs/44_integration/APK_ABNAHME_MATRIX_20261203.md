@@ -141,3 +141,18 @@ Im echten Bild geprüft (Software-Renderer, nicht auf dem Gerät): Cassia an ihr
 4. Rote Abläufe (I-03-Kamera, Wachkontinuität, Marktbesuch, Vorspann-Test) und durchgehender Lauf.
 5. Bauweg mit Zugriff auf die privaten Figuren, GitHub-Prüfungen grün.
 6. Bildrate und Abnahme auf dem Fold7. Erst danach die APK.
+
+## Nachtrag 03.12.2026 abends: Besuche, Weltbilder, I-01-Vorprüfung, lokaler Testkandidat
+
+| Punkt | Stand | Beleg |
+|---|---|---|
+| Eigenleben der namentlichen Bewohner | implementiert und getestet: wer Gesellschaft sucht, geht zum nächsten Nachbarn und kehrt zum Posten zurück (`resident_rounds.gd`) | `resident_rounds_test` 14/0; Messung über 5 Spielminuten: Aurelia 54,9 m, Sextus 28,4 m, Decimus 20,0 m, Gesprächspaar Aurelia–Decimus |
+| Rundgang des Wächters Severus | offen: 0,0 m, der Weg des Rundgangs wird nicht gefunden | geparkt |
+| Rote `import`-Zeile der Prüfläufe | Ursache behoben: 73 Weltbilder zu ihren Importdateien nachgetragen | erster Import 146 → 0 Fehlerzeilen |
+| I-01-Renderlauf | bricht früh und benannt an der Besetzungs-Vorprüfung ab, wenn Julia oder Silvanus fehlen | `i01_cast_preflight_test` lokal 28/0; im öffentlichen Lauf gesperrt, weil die privaten Figuren fehlen |
+| Lokaler Testkandidat | gebaut und statisch geprüft: `at.heinz.imperathen.qa`, `0.8.2-valdora-20261203.1` (`2026120301`), 1 229 282 876 Bytes, SHA-256 `a3e9f3c23f823a9fc66998fddc09e87a1038de3825e7adbe3c43de715ed49d5b` | Validator 60/60, `apksigner verify` gültig, `zipalign` in Ordnung; private Ablage zurückgelesen |
+
+Der Testkandidat ist auf ausdrückliche Anordnung vom 03.12.2026 entstanden. Er ersetzt keinen Punkt der „Reihenfolge
+bis zur APK“: die Schranken des regulären Bauwegs (Schnappschuss-Nachweis, Weltqualität, `melee_tracks`) sind nicht
+durchlaufen, auf einem Gerät ist nichts bestätigt. Einzelheiten, Neubau und Übergabe an die nächste Bearbeitung:
+[UEBERGABE_WEITERARBEIT_20261203.md](UEBERGABE_WEITERARBEIT_20261203.md).
