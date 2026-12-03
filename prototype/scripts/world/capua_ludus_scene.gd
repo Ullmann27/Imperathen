@@ -323,6 +323,10 @@ func _tick_practice(step: float) -> bool:
 		if _watch_seconds < .72:
 			return false
 		_set_practice("line_up")
+		# Keep the real clips on the same clock as the swept movement.
+		# Software rendering can deliver several physics ticks per draw.
+		for person: Person in _figures.values():
+			person.set_process(false)
 	_practice_seconds += step
 	match _practice_phase:
 		"line_up", "step_in", "step_out":
@@ -346,6 +350,9 @@ func _tick_practice(step: float) -> bool:
 				_set_practice("step_out")
 			elif _practice_phase == "finish" and _practice_seconds >= .48:
 				_finish_practice()
+	if not _practice_phase.is_empty():
+		for person: Person in _figures.values():
+			person._process(step)
 	return true
 
 
@@ -364,8 +371,10 @@ func _finish_practice() -> void:
 	_next_practice = 5.0
 	for id: String in _figures:
 		var person: Person = _figures[id]
-		if is_instance_valid(person) and not person._posed and not person._conversation_focused:
-			_drive_round(person,0.0,0.0)
+		if is_instance_valid(person):
+			person.set_process(true)
+			if not person._posed and not person._conversation_focused:
+				_drive_round(person,0.0,0.0)
 
 
 ## A positive receipt means this actor has reached the mark, a negative

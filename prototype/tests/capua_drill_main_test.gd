@@ -145,6 +145,7 @@ func _run() -> void:
 		for i in 28:
 			await physics_frame
 		_check(visit.modal and str(court.call("practice_phase")).is_empty() and r_place.position.distance_to(stop)<.015 and m_place.position.distance_to(stop_m)<.015,"The actual conversation stops both men without a snap or resumed step")
+		_check(rutilus.is_processing() and malchio.is_processing(),"Both original actors return to the ordinary presentation clock on interruption")
 		print("CAPUA_DRILL_INTERRUPTION metres=",[r_place.position.distance_to(stop),m_place.position.distance_to(stop_m)])
 		visit._walk()
 	# Test both presentations supplied by the existing house story; explicitly
