@@ -42,7 +42,9 @@ PEOPLE = {
 TIERS = ((0, 32000, 2048), (1, 12000, 1024), (2, 4000, 512), (3, 1400, 256))
 # Clips that travel are kept on the spot: the game moves the figure itself.
 IN_PLACE = ("march", "run")
-JOINTS = {"Hips": "Pelvis", "Spine02": "Lumbar", "Spine01": "Spine", "Spine": "Chest", "neck": "Neck"}
+# The game bends "Spine" at the waist (leaning in, turning to look): that is
+# Meshy's lowest spine joint, not its middle one.
+JOINTS = {"Hips": "Pelvis", "Spine02": "Spine", "Spine01": "Chest", "Spine": "UpperChest", "neck": "Neck"}
 for _side, _letter in (("Left", "L"), ("Right", "R")):
     JOINTS.update({_side + "Shoulder": "Clavicle_" + _letter, _side + "Arm": "Arm_" + _letter,
                    _side + "ForeArm": "Forearm_" + _letter, _side + "Hand": "Hand_" + _letter,
