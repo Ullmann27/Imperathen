@@ -1188,6 +1188,22 @@ func locomotion_stride(action: String) -> float:
 	return stride * model_scale
 
 
+var _dialog_performance := preload("res://scripts/visuals/conversation_performance.gd").new()
+
+
+func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: float, span: float) -> bool:
+	if not _resident_prop_kind.is_empty() or _carrying_jug or _carrying_basket or _service_external or _has_sword or _has_shield or not _combat_id.is_empty():
+		return false
+	if _library_asset().is_empty() or speed > .12:
+		return false
+	sample_pose("talk" if is_speaker else "idle",fposmod(seconds / (1.7 if is_speaker else 3.6),1.0))
+	_dialog_performance.sample(animator,_motion.skeleton,_library_asset(),is_speaker,cue_id,seconds,span)
+	_face.sample_dialogue_expression(seconds, is_speaker, "joke" in cue_id or "react_help" in cue_id, _dialog_performance.last_weight)
+	_apply_gaze(1.0/60)
+	_update_pose_dress()
+	return true
+
+
 func sample_pose(action: String, normalized: float) -> void:
 	_set_cloth_sway(Vector2.ZERO)
 	if action in CharacterMotion.TECHNIQUES:

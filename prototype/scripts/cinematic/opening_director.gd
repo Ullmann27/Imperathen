@@ -81,6 +81,9 @@ var focus_key := ""
 ## False during silent pause and reaction beats (set by the film owner).
 var speaking := true
 var _speaker_posed := false
+var _acting_listener: Node3D
+var _performance_cue := ""
+var _line_duration := 0.0
 # Main owns the absolute beat clock and the identity of the spoken line.
 # Standalone playback/review retains its original shot-clock contract.
 var _beat_owned := false
@@ -134,7 +137,10 @@ func play(next_shot: String, seconds: float, reduce_motion := false, beat_second
 
 ## Establish the line identity separately from the actor framed by the camera.
 ## The following cuts can change framing without resetting the same speaker.
-func begin_beat(actor_id: String, beat_id := "") -> void:
+func begin_beat(actor_id: String, beat_id := "", line_duration := 0.0, line_id := "") -> void:
+	_stop_listening()
+	_line_duration = line_duration
+	_performance_cue = beat_id if line_id.is_empty() else line_id.to_lower()
 	_i00_beat_origin = float(_i00_stage.get("_legion_clock")) if active and is_instance_valid(_i00_stage) else 0.0
 	_beat_owned = true
 	_line_actor_id = actor_id
@@ -627,7 +633,16 @@ func _sample_speaker_pose() -> void:
 		return
 	if is_instance_valid(_speaker):
 		if speaking:
-			_speaker.sample_pose("talk", fposmod(_acting_seconds / 1.7, 1.0))
+			var gestures := _beat_owned and _line_duration>0 and _speaker.has_method("sample_dialogue_performance") and shot_id in ["i01_close_speaker","i01_react_boy","i01_bed","duo_close","duo_react","duo_ots","mission_dialogue","mission_reaction"] and _line_beat_id!="i01_b_table"
+			if gestures:
+				_speaker.sample_dialogue_performance(true, _performance_cue, _acting_seconds, _line_duration)
+				var listener := _mission_figure("player")
+				if listener != _speaker and is_instance_valid(listener) and listener.has_method("sample_dialogue_performance"):
+					if listener.sample_dialogue_performance(false, _performance_cue, _acting_seconds, _line_duration):
+						_acting_listener = listener
+			else:
+				_stop_listening()
+				_speaker.sample_pose("talk", fposmod(_acting_seconds / 1.7, 1.0))
 			_speaker_posed = true
 		elif _speaker_posed:
 			# A silent pause or reaction: nobody mouths a line.
@@ -998,7 +1013,14 @@ func _change_speaker(next_shot: String) -> void:
 			_speaker = figure
 
 
+func _stop_listening() -> void:
+	if is_instance_valid(_acting_listener):
+		_acting_listener.reset_motion()
+	_acting_listener=null
+
+
 func _release_speaker() -> void:
+	_stop_listening()
 	if is_instance_valid(_speaker):
 		_speaker.reset_motion()
 	_speaker = null

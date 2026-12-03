@@ -77,6 +77,7 @@ var _live_dialogue_key: String = ""
 var _live_dialogue_speaker: String = ""
 var _live_dialogue_queue: Array[String] = []
 var _live_dialogue_figure: Node3D
+var _live_performers: Array[Node3D] = []
 var _live_dialogue_body: Node3D
 var _live_dialogue_paused: bool = false
 var _speech_face_figure: Node3D
@@ -1678,7 +1679,7 @@ func _opening_present() -> void:
 	_update_opening_voice(beat)
 	opening_director.mission_actor_id = str(cut.actor_id)
 	opening_director.focus_key = str(beat.get("anchor", ""))
-	opening_director.begin_beat(_film_line_actor(beat), str(beat.get("id", "")))
+	opening_director.begin_beat(_film_line_actor(beat), str(beat.get("id", "")), maxf(float(beat.duration), opening_voice_duration), str(beat.get("line_id", "")))
 	opening_director.play(str(cut.shot_id), maxf(0.1, maxf(float(beat.duration), opening_voice_duration) * float(cut.span)), bool(ui.opening_preferences().reduce_motion), 0.0)
 	# One clock drives subtitle timing and camera travel. Reading mode can hold
 	# the finished composition without skipping a sentence or simulating time.
@@ -1837,8 +1838,16 @@ func _advance_live_dialogue() -> void:
 	if opening_voice.is_active():
 		if _live_dialogue_body != _live_dialogue_figure.get("body"):
 			_bind_live_voice_face()
+		var seconds: float = maxf(opening_voice.clock(),0.0)
+		var length: float = opening_voice._duration
+		var cue_id: String = str(opening_voice.current.get("line_id","")).to_lower()
+		for actor: Node3D in [_live_dialogue_figure,world.get_cinematic_figure("player")]:
+			if is_instance_valid(actor) and actor.has_method("sample_dialogue_performance"):
+				if actor.sample_dialogue_performance(actor==_live_dialogue_figure,cue_id,seconds,length) and not _live_performers.has(actor):
+					_live_performers.append(actor)
 		return
 	if _live_dialogue_queue.is_empty():
+		_rest_live_performers()
 		if is_instance_valid(opening_voice.face):
 			opening_voice.face.clear()
 			opening_voice.face.set_process(false)
@@ -1882,7 +1891,15 @@ func _advance_mission_notice() -> void:
 		_stop_opening_voice()
 
 
+func _rest_live_performers() -> void:
+	for actor in _live_performers:
+		if is_instance_valid(actor):
+			actor.reset_motion()
+	_live_performers.clear()
+
+
 func _stop_opening_voice() -> void:
+	_rest_live_performers()
 	opening_voice.stop()
 	_mission_notice_text = ""
 	if is_instance_valid(opening_voice.face):

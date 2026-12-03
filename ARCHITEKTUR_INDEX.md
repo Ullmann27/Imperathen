@@ -352,7 +352,7 @@
 - `signal shot_finished(shot_id: String)`
 - `func setup(world: Node3D) -> bool`
 - `func play(next_shot: String, seconds: float, reduce_motion := false, beat_seconds: float = -1.0, shot_fraction: float = 0.0) -> bool`
-- `func begin_beat(actor_id: String, beat_id := "") -> void`
+- `func begin_beat(actor_id: String, beat_id := "", line_duration := 0.0, line_id := "") -> void`
 - `func begin_intro_bridge(reduce_motion: bool, _quality := "balanced") -> bool`
 - `static func intro_bridge_mix(seconds: float, reduce_motion: bool) -> float`
 - `func sample_intro_bridge(seconds: float) -> float`
@@ -2438,12 +2438,18 @@
 - `static func formation_cue(shape: String) -> String`
 - `static func player_phase(combat: Dictionary, measured: Dictionary, selected_cost: float) -> String`
 
+## prototype/scripts/visuals/conversation_performance.gd
+
+- `extends RefCounted`
+- `func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float) -> void`
+
 ## prototype/scripts/visuals/facial_motion.gd
 
 - `extends RefCounted`
 - `func bind(model: Node3D, actor_identity: String) -> void`
 - `func advance(delta: float, action: String, detail: int) -> void`
 - `func pose(action: String, normalized: float, detail: int) -> void`
+- `func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float) -> void`
 
 ## prototype/scripts/visuals/far_ranks.gd
 
@@ -2861,6 +2867,7 @@
 - `func set_gait_comparison(profile_path: String) -> bool`
 - `func get_gait_comparison_receipt() -> Dictionary`
 - `func locomotion_stride(action: String) -> float`
+- `func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: float, span: float) -> bool`
 - `func sample_pose(action: String, normalized: float) -> void`
 - `func can_play(action: String) -> bool`
 - `func greet() -> void`

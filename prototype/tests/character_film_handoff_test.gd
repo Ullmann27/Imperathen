@@ -77,10 +77,17 @@ func _run() -> void:
 	var first_face: Node3D = game.world.get_cinematic_figure("julia")
 	var eyes: Vector2 = game.opening_director.camera.unproject_position(first_face.gaze_anchor())
 	check(eyes.y<root.size.y*.48,"Julia’s mouth and eyes clear the subtitle panel")
+	var speaker_take := false
+	var listener_take := false
+	var reaction: Node3D = game.world.get_cinematic_figure("player")
 	var frames_in_line := ceili(span*15)
 	for frame in frames_in_line:
 		game._opening_process(1.0/15)
+		speaker_take = speaker_take or (first_face._dialog_performance.last_source == "talk_with_hands_open" and first_face._dialog_performance.last_weight > .8)
+		listener_take = listener_take or (reaction._dialog_performance.last_source == "agree_gesture" and reaction._dialog_performance.last_weight > .8 and game.opening_director.shot_id == "i01_react_boy")
 		if not out.is_empty(): await _image("Line-%04d"%frame)
+	check(speaker_take, "Julia uses a retargeted two-handed phrase while speaking")
+	check(listener_take, "The child answers physically during his own reaction close-up")
 	print("VOICE_PROOF ",game.opening_voice.current," seconds=",span)
 	var actor: Node3D = game.world.get_cinematic_figure("player")
 	var skin: Skeleton3D = actor.find_children("*","Skeleton3D",true,false)[0]
