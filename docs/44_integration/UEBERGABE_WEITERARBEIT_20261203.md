@@ -14,8 +14,9 @@ privaten Dateien.
 ```text
 Du arbeitest ausschließlich am Spiel IMPERATHEN (Repository Ullmann27/Imperathen, nicht LUMO, nicht device-ai).
 Auftraggeber ist Heinz. Antworte auf Deutsch, Ergebnis zuerst, ohne Floskeln, ohne erfundene Tatsachen.
-Lies zuerst vollständig: AGENTS.md, PROJECT_APK_PROFILE.md, docs/APK_PRODUCTION_AND_DELIVERY.md und
-docs/44_integration/UEBERGABE_WEITERARBEIT_20261203.md (auf dem Zweig qa/imperathen-valdora-playable-kuwojo).
+Lies zuerst vollständig: AGENTS.md und docs/44_integration/UEBERGABE_WEITERARBEIT_20261203.md auf dem Zweig
+qa/imperathen-valdora-playable-kuwojo, dazu vom Zweig main (dort liegt der APK-Standard):
+git show origin/main:PROJECT_APK_PROFILE.md und git show origin/main:docs/APK_PRODUCTION_AND_DELIVERY.md.
 Arbeite auf dem Zweig qa/imperathen-valdora-playable-kuwojo weiter (PR #260 auf GitHub, MR !205 auf GitLab).
 Jeder Commit geht mit demselben Hash auf GitHub und GitLab. Kein Push auf main, kein Merge, kein Force-Push,
 keine Käufe, kein Store-Upload, keine Zugangsdaten im Chat oder im Repository.
@@ -36,8 +37,9 @@ Die Figuren des Spiels liegen nicht im öffentlichen Repository, sondern im priv
 Ullmann27/imperathen-figuren-privat. Den Zugang dazu richtet Heinz selbst in deinem Programm ein (Anmeldung oder
 Zugriffsschlüssel in den Einstellungen bzw. im Git-Anmeldespeicher). Bitte ihn nie, einen Schlüssel in den Chat
 zu schreiben, und schreibe nie einen Schlüssel, eine private Datei oder eine private Adresse in das Repository.
-Lies zuerst vollständig: AGENTS.md, PROJECT_APK_PROFILE.md, docs/APK_PRODUCTION_AND_DELIVERY.md und
-docs/44_integration/UEBERGABE_WEITERARBEIT_20261203.md. Diese Übergabedatei ist dein Arbeitsauftrag: Regeln in
+Lies zuerst vollständig: AGENTS.md und docs/44_integration/UEBERGABE_WEITERARBEIT_20261203.md auf diesem Zweig,
+dazu vom Zweig main (dort liegt der APK-Standard): git show origin/main:PROJECT_APK_PROFILE.md und
+git show origin/main:docs/APK_PRODUCTION_AND_DELIVERY.md. Diese Übergabedatei ist dein Arbeitsauftrag: Regeln in
 Abschnitt 1, Einrichtung in Abschnitt 2, Prüfen in Abschnitt 5, APK in Abschnitt 6, nächste Schritte in Abschnitt 9.
 Kein Push auf main, kein Merge, kein Force-Push, keine Käufe, kein Store-Upload, keine neuen Konten oder Abos.
 Unterscheide in jeder Meldung: implementiert / getestet / integriert / auf dem Gerät bestätigt.
@@ -130,6 +132,13 @@ Wörtlich bzw. sinngemäß aus den Aufträgen; sie gelten weiter, bis Heinz sie 
 | Blender | 4.3.2 | Bau der Detailstufen, Hände, Gesichter |
 | Android | JDK Temurin 17, SDK API 35, Build-Tools 35.0.1, Godot-Templates 4.7.2 | per `tools/ci/bootstrap_local_android.py` installiert (gepinnte Prüfsummen) |
 | Nicht verwendet | Rokoko, KinemIQ, Runway, Higgsfield, Figma, articy, ElevenLabs, Miro, SketchUp, DocuSign, Gmail, Kalender | kein Export vorhanden bzw. kein Bedarf; keine privaten Daten dorthin geladen |
+
+**Zweige:** Gearbeitet wird auf `qa/imperathen-valdora-playable-kuwojo` (Basis des PR:
+`integration/valdora-zero-20261202`). `main` enthält nur Dokumentation und den APK-Standard (`AGENTS.md`,
+`PROJECT_APK_PROFILE.md`, `docs/APK_PRODUCTION_AND_DELIVERY.md`) und ist kein Spielstand; das Projektprofil dort
+(Stand 30.11.2026) nennt noch den älteren Produktzweig `integration/github-gitlab-quality-local-apk-20261130`.
+Der Zweig `claude/imperathen-valdora-playable-kuwojo` ist deckungsgleich mit `main` und enthält keine Arbeit.
+Auf `main` wurde nichts gepusht.
 
 **Zugänge in der bisherigen Arbeitsumgebung (Claude Code im Web, Cloud-Container):** GitHub über die verbundene
 Claude-GitHub-App (nur `gh api`, REST); GitLab über ein in der Umgebung hinterlegtes Netzwerk-Geheimnis für
@@ -309,7 +318,7 @@ Importdateien → Schritt 4), dritter Versuch 60/60 (Import 407 s, Export 48 s).
 sie vorher deinstalliert werden (ihre Spielstände gehen dabei verloren). Das Produktionspaket ist nicht berührt.
 
 **Regulärer Weg zur freigegebenen APK** (unverändert, siehe `docs/APK_PRODUCTION_AND_DELIVERY.md` und
-`PROJECT_APK_PROFILE.md`): gepinntes Rezept über `tools/ci/cloud_workflow.py`, alle Schranken grün, Bytes und
+`PROJECT_APK_PROFILE.md` auf `main`): gepinntes Rezept über `tools/ci/cloud_workflow.py`, alle Schranken grün, Bytes und
 SHA-256 vor jedem Downloadlink zurücklesen, Abnahme auf dem Fold7.
 
 ---
@@ -335,7 +344,8 @@ SHA-256 vor jedem Downloadlink zurücklesen, Abnahme auf dem Fold7.
 - `VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md` – Hände, neue Bewohner, Dorfgespräche, Gesichter, Korb.
 - `VALDORA_BEWEGUNG_AUSBILDUNG_20261203.md` – Bewegungsquelle Meshy, Bodenkontakt, Ausbildung, Titus.
 - `GITLAB_TRANSFER_20261203.md` – Gleichstand GitHub/GitLab, private Sicherung.
-- `docs/engineering/CLOUD_ANDROID_PRODUCTION.md`, `docs/APK_PRODUCTION_AND_DELIVERY.md`, `PROJECT_APK_PROFILE.md`.
+- `docs/engineering/CLOUD_ANDROID_PRODUCTION.md` (dieser Zweig); `docs/APK_PRODUCTION_AND_DELIVERY.md` und
+  `PROJECT_APK_PROFILE.md` (Zweig `main`).
 
 ---
 
