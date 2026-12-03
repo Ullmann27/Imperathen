@@ -107,6 +107,8 @@ const ResidentActivity := preload("res://scripts/visuals/resident_activity.gd")
 var _resident_prop_kind := ""
 var _resident_prop: Node3D
 var _hands := HandPose.new()
+var _grasp_memory := {}
+var _grasp_tick := 0
 var _turn_rate := 0.0
 var _automatic_turn_rate := true
 var _previous_motion_yaw := INF
@@ -1245,9 +1247,134 @@ func _sync_resident_prop() -> void:
 	_resident_prop.show()
 
 
+## Whether this figure closes its hands on real finger joints.
+func hand_joints() -> bool:
+	return _hands.jointed() and _motion.available and is_instance_valid(_motion.skeleton)
+
+
+## World frame of a hand that lays its fingers across a bar through `at`
+## (axis: the bar's direction) or its open palm on a surface (axis zero).
+## palm: the way the palm faces. The hand continues the arm from the shoulder.
+func hand_frame(side: String, at: Vector3, axis: Vector3, palm: Vector3, along: Vector3 = Vector3.ZERO, prefer: Vector3 = Vector3.ZERO) -> Basis:
+	var skeleton := _motion.skeleton
+	# `along` fixes where the fingers point for a handle that moves in the
+	# hand; without it they continue the arm from the shoulder.
+	var reach := along if along.length_squared() > 0.000001 else at - skeleton.to_global(skeleton.get_bone_global_pose(skeleton.find_bone("Arm_" + side)).origin)
+	var normal := palm.normalized()
+	var fingers := reach - normal * reach.dot(normal)
+	if axis.length_squared() > 0.000001:
+		var bar := axis.normalized()
+		fingers = reach - bar * reach.dot(bar)
+		if fingers.length_squared() < 0.0001:
+			fingers = bar.cross(palm)
+		fingers = fingers.normalized()
+		normal = bar.cross(fingers).normalized()
+		# `prefer`: the side of the bar the palm already lies on.
+		if normal.dot(prefer if prefer.length_squared() > 0.000001 else palm) < 0.0:
+			normal = -normal
+	if fingers.length_squared() < 0.0001:
+		fingers = normal.cross(Vector3.UP) if absf(normal.y) < 0.9 else normal.cross(Vector3.RIGHT)
+	fingers = fingers.normalized()
+	var inward := normal * float(HandPose.BEND[side])
+	return Basis(fingers.cross(inward), fingers, inward).orthonormalized()
+
+
+func _grasp_frame(side: String, grasp: Dictionary) -> Basis:
+	# The palm keeps the side of a bar it has taken: the hint decides only
+	# where the hand first meets the handle, never while it holds it.
+	var memory: Dictionary = _grasp_memory.get(side, {})
+	var prefer := Vector3.ZERO
+	if not memory.is_empty() and int(memory.tick) == _grasp_tick - 1 and Vector3(memory.at).distance_to(grasp.at) < 0.15:
+		prefer = memory.normal
+	var axis: Vector3 = grasp.get("axis", Vector3.ZERO)
+	var along: Vector3 = _hooked_fingers(side, grasp.at, axis) if grasp.get("hooked", false) else grasp.get("along", Vector3.ZERO)
+	var frame := hand_frame(side, grasp.at, axis, grasp.palm, along, prefer)
+	var kept := frame if axis.length_squared() > 0.000001 else Basis()
+	var barred := axis.length_squared() > 0.000001
+	var blend := float(grasp.get("blend", 0.0))
+	if grasp.has("to_palm"):
+		var to_axis: Vector3 = grasp.get("to_axis", Vector3.ZERO)
+		var to_along: Vector3 = _hooked_fingers(side, grasp.at, to_axis) if grasp.get("to_hooked", false) else grasp.get("to_along", Vector3.ZERO)
+		var next := hand_frame(side, grasp.at, to_axis, grasp.to_palm, to_along, prefer)
+		if to_axis.length_squared() > 0.000001:
+			kept = next
+			barred = true
+		if blend > 0.0:
+			frame = Basis(frame.get_rotation_quaternion().slerp(next.get_rotation_quaternion(), clampf(blend, 0.0, 1.0)))
+	if barred:
+		_grasp_memory[side] = {"tick": _grasp_tick, "at": grasp.at, "normal": kept.z * float(HandPose.BEND[side])}
+	return frame
+
+
+## Fingers of a hand hooked on a bar: hanging from a wrist above it while the
+## bar is below the shoulder, continuing the raised arm once the bar is lifted
+## to shoulder height, where a wrist above it would be out of reach.
+func _hooked_fingers(side: String, at: Vector3, axis: Vector3) -> Vector3:
+	var skeleton := _motion.skeleton
+	var reach := at - skeleton.to_global(skeleton.get_bone_global_pose(skeleton.find_bone("Arm_" + side)).origin)
+	var bar := axis.normalized()
+	var across := reach - bar * reach.dot(bar)
+	# Only a bar that also lies across the arm gives the raised hand a direction.
+	var raised := smoothstep(-0.05, 0.15, reach.y) * smoothstep(0.03, 0.2, across.length())
+	if raised <= 0.0:
+		return Vector3.DOWN
+	return Vector3.DOWN.lerp(across.normalized(), raised).normalized()
+
+
+## World direction from this hand's shoulder to the other one: toward the
+## middle of the body.
+func hand_medial(side: String) -> Vector3:
+	var skeleton := _motion.skeleton
+	var here := skeleton.get_bone_global_pose(skeleton.find_bone("Arm_" + side)).origin
+	var there := skeleton.get_bone_global_pose(skeleton.find_bone("Arm_" + ("R" if side == "L" else "L"))).origin
+	return (skeleton.global_basis * (there - here)).normalized()
+
+
+## Each hand: {hold} and, when it is on something, {at, axis, palm, weight,
+## bearing}: the handle lies in the crook of the closed fingers (bearing 0)
+## or the load on the open palm (bearing 1). A hand holds only what its
+## fingers have closed on; being near a handle is not a grip.
+func apply_hand_grasps(left: Dictionary, right: Dictionary, lean_degrees: float = 0.0) -> void:
+	if role != "player" or not hand_joints() or not _combat_id.is_empty() or _service_external:
+		return
+	if lean_degrees > 0.0:
+		_motion.water_upper_body(lean_degrees)
+	var skeleton := _motion.skeleton
+	var size := skeleton.global_basis.get_scale().y
+	_grasp_tick += 1
+	var errors := Vector2.ZERO
+	var wrists := {"left": Vector3.INF, "right": Vector3.INF}
+	for side: String in ["L", "R"]:
+		var grasp := left if side == "L" else right
+		if not grasp.has("at") or not Vector3(grasp.at).is_finite():
+			continue
+		var frame := _grasp_frame(side, grasp)
+		var wrist: Vector3 = grasp.at - frame * (_hands.contact_centre(side, float(grasp.get("bearing", 0.0)), float(grasp.get("span", 0.0))) * size)
+		var rest := skeleton.get_bone_global_rest(skeleton.find_bone("Hand_" + side)).basis.orthonormalized()
+		var error := _motion.reach_world_wrist(side, wrist, frame * rest.inverse(), float(grasp.get("weight", 1.0)))
+		wrists["left" if side == "L" else "right"] = wrist
+		if side == "L":
+			errors.x = error
+		else:
+			errors.y = error
+	_hands.spans = Vector2(float(left.get("span", 0.0)), float(right.get("span", 0.0)))
+	_hands.set_grip(.72)
+	_hands.set_sides(float(left.get("hold", 0.1)), float(right.get("hold", 0.1)))
+	set_meta("water_wrist_residual_m", errors)
+	set_meta("hand_wrist_targets", wrists)
+
+
+## Where the crook of a hand's closed fingers is right now, in world space.
+func hand_crook(side: String, span: float = 0.0) -> Vector3:
+	var skeleton := _motion.skeleton
+	return skeleton.global_transform * (skeleton.get_bone_global_pose(skeleton.find_bone("Hand_" + side)) * _hands.contact_centre(side, 0.0, span))
+
+
 ## Late water-interaction layer, after the authored locomotion pose. This uses
 ## the fitted live rig rather than replacing the character or scaling its arms.
-func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0) -> void:
+## hold: closure of the left and right hand, 0 open to 1 closed around what
+## it carries. A hand only holds what its fingers have closed on.
+func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0, hold: Vector2 = Vector2(.72, .72)) -> void:
 	if role != "player" or not _motion.available or not _combat_id.is_empty() or _service_external:
 		return
 	if lean_degrees > 0.0:
@@ -1255,6 +1382,7 @@ func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weigh
 	var left_error := _motion.reach_world_wrist("L",left,orientation,weights.x) if left.is_finite() else 0.0
 	var right_error := _motion.reach_world_wrist("R",right,orientation,weights.y) if right.is_finite() else 0.0
 	_hands.set_grip(.72)
+	_hands.set_sides(hold.x, hold.y)
 	set_meta("water_wrist_residual_m",Vector2(left_error,right_error))
 
 
@@ -1262,6 +1390,16 @@ func _apply_jug_carry() -> void:
 	if _carry_weight > 0.0 and role == "player" and clip in ["idle","march","run","talk"] and _combat_id.is_empty() and not _service_external:
 		_motion.carry_left(smoothstep(0.0, 1.0, _carry_weight))
 		_hands.set_grip(lerpf(0.18, .65, _carry_weight))
+		# The jug hangs from the left hand; the right one stays loose.
+		_hands.set_sides(lerpf(0.1, 1.0, _carry_weight), 0.3 if clip == "run" else 0.1)
+		if hand_joints():
+			# Fingers lie across the upright handle, the palm toward the jug.
+			var skeleton := _motion.skeleton
+			var hand := skeleton.find_bone("Hand_L")
+			var wrist := skeleton.to_global(skeleton.get_bone_global_pose(hand).origin)
+			var inside := -skeleton.global_basis.x.normalized() * signf(skeleton.get_bone_global_rest(hand).origin.x)
+			var frame := hand_frame("L", hand_crook("L"), skeleton.global_basis.y, inside)
+			_motion.reach_world_wrist("L", wrist, frame * skeleton.get_bone_global_rest(hand).basis.orthonormalized().inverse(), smoothstep(0.0, 1.0, _carry_weight))
 
 
 func _uses_owner_civilian() -> bool:
@@ -1340,6 +1478,10 @@ func _apply_motion(review: bool = false) -> void:
 	if active_model_path.begins_with("res://assets/characters/hero_meshy_italia_"):
 		# Preserve the fitted adolescent rig's authored limb and sword clips.
 		_motion.blend_transition()
+		# Loose fingers at rest, a closed hand around the hilt it carries.
+		_hands.held.y = 0.92 if _has_sword else -1.0
+		_hands.spans = Vector2.ZERO
+		_hands.set_sides(0.3 if clip == "run" else 0.1, 0.3 if clip == "run" else 0.1)
 		_apply_jug_carry()
 		return
 	if clip in ["attack","train","block"] and _can_armed_style(_armed_style):

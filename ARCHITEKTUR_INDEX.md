@@ -2392,6 +2392,13 @@
 - `extends RefCounted`
 - `func bind(model: Node3D, asset_path: String) -> void`
 - `func set_grip(amount: float) -> void`
+- `func jointed() -> bool`
+- `static func closure_degrees(closure: float) -> float`
+- `static func wrap_closure(span: float) -> float`
+- `static func degrees_closure(degrees: float) -> float`
+- `func set_sides(left: float, right: float) -> void`
+- `func sides() -> Vector2`
+- `func contact_centre(side: String, bearing: float = 0.0, span: float = 0.0) -> Vector3`
 
 ## prototype/scripts/visuals/head_gaze.gd
 
@@ -2672,7 +2679,12 @@
 - `func sample_pose(action: String, normalized: float) -> void`
 - `func set_jug_carry(enabled: bool) -> void`
 - `func set_resident_prop(kind: String) -> void`
-- `func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0) -> void`
+- `func hand_joints() -> bool`
+- `func hand_frame(side: String, at: Vector3, axis: Vector3, palm: Vector3, along: Vector3 = Vector3.ZERO, prefer: Vector3 = Vector3.ZERO) -> Basis`
+- `func hand_medial(side: String) -> Vector3`
+- `func apply_hand_grasps(left: Dictionary, right: Dictionary, lean_degrees: float = 0.0) -> void`
+- `func hand_crook(side: String, span: float = 0.0) -> Vector3`
+- `func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0, hold: Vector2 = Vector2(.72, .72)) -> void`
 - `func play_motion18(id: String) -> bool`
 - `func stop_motion18() -> void`
 - `func motion18_receipt() -> Dictionary`

@@ -1,5 +1,7 @@
 # Valdora, Vorspann, Arena: Stand der Charakter- und Animationsabnahme – 02.12.2026
 
+**Fortgeschrieben in [VALDORA_CHARACTER_ACCEPTANCE_20261203.md](VALDORA_CHARACTER_ACCEPTANCE_20261203.md).**
+
 Prüfbasis PR #260 (`qa/imperathen-valdora-playable-kuwojo` → `integration/valdora-zero-20261202`).
 **Keine Freigabe.** Die Kampagne ist gesperrt, es gibt keine APK, und nichts wurde auf Android oder im Emulator
 geprüft.

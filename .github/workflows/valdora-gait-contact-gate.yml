@@ -1,11 +1,19 @@
-name: IMPERATHEN Valdora sole-contact gate (headless, no device proof)
+name: IMPERATHEN Valdora figure, contact and solid-world gate (headless, no device proof)
 on:
   pull_request:
     branches: ['integration/valdora-zero-20261202']
     paths:
-      - 'prototype/scripts/visuals/**'
+      - 'prototype/scripts/**'
+      - 'prototype/scenes/**'
+      - 'prototype/assets/meshy/**'
       - 'prototype/tests/valdora_gait_*.gd'
+      - 'prototype/tests/valdora_solid_world_test.gd'
+      - 'prototype/tests/i01_well_grip_test.gd'
+      - 'prototype/tests/adult_cast_inventory_test.gd'
+      - 'prototype/tests/melee_visual_contact_test.gd'
+      - 'prototype/tests/marcus_arena_play_test.gd'
       - 'tools/ci/valdora_gait_contact_*'
+      - 'tools/ci/valdora_world_acceptance_gate.py'
       - '.github/workflows/valdora-gait-contact-gate.yml'
   workflow_dispatch:
 permissions:
@@ -16,7 +24,7 @@ concurrency:
 jobs:
   sole-contact:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
       GODOT_VERSION: '4.7.2'
       GODOT_SILENCE_ROOT_WARNING: '1'
@@ -46,6 +54,30 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/ci/valdora_gait_contact_gate.py --out artifacts/valdora-gait-contact --reuse --strict-actors marcus
+      - name: Every Valdora resident has an approved, really loaded model and no forbidden fallback is shown
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/ci/valdora_world_acceptance_gate.py --godot "$GODOT_BIN" --out artifacts/valdora-world-acceptance --only cast
+      - name: Nobody walks through walls, furniture or the well, and the family home is entered through its door
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/ci/valdora_world_acceptance_gate.py --godot "$GODOT_BIN" --out artifacts/valdora-world-acceptance --only solids
+      - name: At the well every handle is really gripped (fingers close before it moves and open before the hand leaves)
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/ci/valdora_world_acceptance_gate.py --godot "$GODOT_BIN" --out artifacts/valdora-world-acceptance --only grasp
+      - name: Combat contact is measured on real rigs and Marcus plays his arena visit
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/ci/valdora_world_acceptance_gate.py --godot "$GODOT_BIN" --out artifacts/valdora-world-acceptance --only combat --only arena
       - name: Retain measurements (no models, no archives)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -54,4 +86,6 @@ jobs:
           path: |
             artifacts/valdora-gait-contact/summary.json
             artifacts/valdora-gait-contact/*.log
+            artifacts/valdora-world-acceptance/*.json
+            artifacts/valdora-world-acceptance/*.log
           if-no-files-found: error

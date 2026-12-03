@@ -26,6 +26,17 @@ func _process(_delta: float) -> bool:
 	_actors.legionary = _legionary()
 	_actors.axe_fighter = _axe_fighter()
 	_actors.youth_unarmed = _youth()
+	# A withheld or uninstalled rig measured nothing; that is no pass.
+	for kit: String in _actors:
+		if (_actors[kit] as Dictionary).is_empty():
+			failures.append("Rendered rig is missing, nothing was measured: " + kit)
+	if not failures.is_empty():
+		for failure in failures:
+			printerr("FAIL: " + failure)
+		print("MELEE_VISUAL_CONTACT_RESULT checks=%d failures=%d" % [checks, failures.size()])
+		print("MELEE_VISUAL_CONTACT_FAIL")
+		quit(1)
+		return true
 	_scenario("legionary thrust -> axe fighter (no shield)", "legionary", "thrust", "axe_fighter", false, "", 0.0, "hit")
 	_scenario("axe overhead -> legionary (no shield)", "axe_fighter", "axe_overhead", "legionary", false, "", 0.0, "hit")
 	_scenario("legionary cut_inward -> axe fighter (no shield)", "legionary", "cut_inward", "axe_fighter", false, "", 0.0, "hit")
@@ -220,6 +231,8 @@ func _legionary() -> Dictionary:
 	var p := Person.new()
 	get_root().add_child(p)
 	p.configure("player", "italia", 18)
+	if not is_instance_valid(p.body):
+		return {}
 	p.set_service_gear(true)
 	p.sample_service_combat("thrust", 0.0)
 	var sword := _attachment(p.body, "ServiceGladius")
@@ -235,6 +248,8 @@ func _axe_fighter() -> Dictionary:
 	get_root().add_child(p)
 	p.configure("enemy", "germania", 30)
 	p.configure_meshy("unit_germanic_axe_fighter")
+	if not is_instance_valid(p.body):
+		return {}
 	p.sample_armed_pose("cut_inward", 0.0)
 	var axe := _attachment(p.body, "MeshyEquipment_weap")
 	var shield := _attachment(p.body, "MeshyEquipment_gear")
@@ -249,6 +264,8 @@ func _youth() -> Dictionary:
 	var p := Person.new()
 	get_root().add_child(p)
 	p.configure("player", "italia", 12)
+	if not is_instance_valid(p.body):
+		return {}
 	return {"node":p, "strike":Probe.skin_strike(p.body, "Hand_R", Vector3.ZERO, "HandGrip"), "bone":"Hand_R"}
 
 
