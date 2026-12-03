@@ -422,6 +422,14 @@ func _supported_village_chapter() -> bool:
 	match mission:
 		"I-01":
 			return AdultCast.complete("julia") and AdultCast.complete("silvanus")
+		"I-02":
+			# The neighbourhood basket goes from Julia to Aurelia and back.
+			return AdultCast.complete("julia") and AdultCast.complete("aurelia")
+		"I-03":
+			# Cassia's stall and the way home to Julia; Marcus is checked above.
+			return AdultCast.complete("julia") and AdultCast.complete("cassia")
+		"I-06":
+			return AdultCast.complete("cassia") and AdultCast.complete("sextus")
 		"I-04":
 			# The delivered bundle can open the two-adult introduction. The
 			# independent work and later anvil conversation feature only Sextus.
@@ -429,6 +437,9 @@ func _supported_village_chapter() -> bool:
 				return AdultCast.complete("sextus")
 			return AdultCast.complete("silvanus") and AdultCast.complete("sextus")
 		"I-05":
+			if id == "rest_first":
+				# The first day ends at home with both parents.
+				return AdultCast.complete("julia") and AdultCast.complete("silvanus")
 			return AdultCast.complete("sextus") and id in ["forge_bellows","forge_anvil","forge_quench"]
 	return false
 

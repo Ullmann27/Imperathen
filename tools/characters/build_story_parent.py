@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Build the four runtime tiers of a named story figure from its recorded Meshy original.
+
+The static original is checked against its recorded SHA-256. The skeleton,
+skin and motion clips come from Meshy's own rigging and animation of that same
+original; this tool only checks that the rigged body is the same surface,
+renames the joints to the names the game addresses, collects the clips on one
+skeleton and writes reduced tiers. Nothing here invents a body or a face.
+
+Private inputs and the built GLBs stay out of the public repository.
+Run with Blender 4.3+:
+  blender -b -P tools/characters/build_story_parent.py -- --person julia \
+      --original ORIGINAL.glb --rigged RIGGED.glb --clip idle=IDLE.glb --clip march=WALK.glb ...
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "prototype/assets/meshy/characters"
+PEOPLE = {
+    "julia": {"asset": "story_julia", "height": 1.63,
+              "sha256": "c9b8706dfab6ece30eca8b0df4f12a25ae9b68c62a28859eb54dbe49c6c7d1b8"},
+    "silvanus": {"asset": "story_silvanus", "height": 1.76,
+                 "sha256": "d5210b5ca478593d06b6539e4d390d433f3266a4a2202dbce1e6290983885657"},
+    "aurelia": {"asset": "story_aurelia", "height": 1.58,
+                "sha256": "1ddc262a20169d636b77645ca67eabee1f95fd84c34db4197f2911d9dd61530d"},
+    "decimus": {"asset": "story_decimus", "height": 1.80,
+                "sha256": "ffbe3ee057cfaf618846c64d4ba80fac2feeea969f01acb6367ba850c4c49d89"},
+    # Regenerated on 03.12.2026: the first Cassia was rejected for facial hair.
+    "cassia": {"asset": "story_cassia", "height": 1.70,
+               "sha256": "fa0f501063466ad98d9310c2c4ad4f7397fd03fdd11e422d861056f38f170068"},
+}
+TIERS = ((0, 32000, 2048), (1, 12000, 1024), (2, 4000, 512), (3, 1400, 256))
+# Clips that travel are kept on the spot: the game moves the figure itself.
+IN_PLACE = ("march", "run")
+JOINTS = {"Hips": "Pelvis", "Spine02": "Lumbar", "Spine01": "Spine", "Spine": "Chest", "neck": "Neck"}
+for _side, _letter in (("Left", "L"), ("Right", "R")):
+    JOINTS.update({_side + "Shoulder": "Clavicle_" + _letter, _side + "Arm": "Arm_" + _letter,
+                   _side + "ForeArm": "Forearm_" + _letter, _side + "Hand": "Hand_" + _letter,
+                   _side + "UpLeg": "Thigh_" + _letter, _side + "Leg": "Shin_" + _letter,
+                   _side + "Foot": "Foot_" + _letter, _side + "ToeBase": "Toe_" + _letter})
+REQUIRED = ["Pelvis", "Spine", "Head", "Arm_L", "Forearm_L", "Hand_L", "Arm_R", "Forearm_R", "Hand_R",
+            "Thigh_L", "Shin_L", "Foot_L", "Thigh_R", "Shin_R", "Foot_R"]
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def surface(objects) -> dict:
+    """Measured on the body as it stands in its rest pose, skin applied."""
+    graph = bpy.context.evaluated_depsgraph_get()
+    points = []
+    for obj in objects:
+        shown = obj.evaluated_get(graph)
+        mesh = shown.to_mesh()
+        points += [shown.matrix_world @ vertex.co for vertex in mesh.vertices]
+        shown.to_mesh_clear()
+    lower = Vector(tuple(min(p[i] for p in points) for i in range(3)))
+    upper = Vector(tuple(max(p[i] for p in points) for i in range(3)))
+    span = upper - lower
+    return {"triangles": sum(len(obj.data.loop_triangles) or sum(len(p.vertices) - 2 for p in obj.data.polygons) for obj in objects),
+            "width_per_height": span.x / span.z, "depth_per_height": span.y / span.z, "height": span.z, "floor": lower.z}
+
+
+def load(path: Path):
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(path))
+    return [obj for obj in bpy.data.objects if obj not in before]
+
+
+def discard(objects) -> None:
+    for obj in objects:
+        bpy.data.objects.remove(obj, do_unlink=True)
+    for block in (bpy.data.meshes, bpy.data.armatures, bpy.data.materials, bpy.data.images):
+        for item in list(block):
+            if item.users == 0:
+                block.remove(item)
+
+
+def keep_in_place(action, arm) -> None:
+    """Remove the root joint's horizontal travel and drift; keep its rise and fall."""
+    root = arm.data.bones["Pelvis"]
+    axes = root.matrix_local.to_3x3()
+    curves = [action.fcurves.find('pose.bones["Pelvis"].location', index=i) for i in range(3)]
+    if any(curve is None for curve in curves):
+        return
+    frames = sorted({point.co.x for curve in curves for point in curve.keyframe_points})
+    first = None
+    for frame in frames:
+        local = Vector([curve.evaluate(frame) for curve in curves])
+        world = axes @ local
+        if first is None:
+            first = world.copy()
+        world.x = first.x
+        world.y = first.y
+        local = axes.inverted() @ world
+        for index, curve in enumerate(curves):
+            curve.keyframe_points.insert(frame, local[index], options={"REPLACE"})
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--person", choices=sorted(PEOPLE), required=True)
+    parser.add_argument("--original", type=Path, required=True)
+    parser.add_argument("--rigged", type=Path, required=True)
+    parser.add_argument("--clip", action="append", default=[], help="NAME=FILE.glb")
+    parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--report", type=Path, required=True)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    person = PEOPLE[args.person]
+    if digest(args.original) != person["sha256"]:
+        raise SystemExit("Original differs from the approved model of " + args.person)
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    original = load(args.original)
+    approved = surface([obj for obj in original if obj.type == "MESH"])
+    discard(original)
+
+    rigged = load(args.rigged)
+    arm = next(obj for obj in rigged if obj.type == "ARMATURE")
+    # The importer adds a helper shape for the joints; only skinned meshes are the body.
+    bodies = [obj for obj in rigged if obj.type == "MESH" and obj.find_armature() == arm]
+    built = surface(bodies)
+    # Meshy's rigging may split or weld a few seam vertices; it may not reshape the body.
+    if abs(built["triangles"] - approved["triangles"]) > approved["triangles"] * .005 or abs(built["width_per_height"] - approved["width_per_height"]) > .01 \
+            or abs(built["depth_per_height"] - approved["depth_per_height"]) > .01:
+        raise SystemExit("Rigged body is not the approved surface: %s against %s" % (built, approved))
+    if abs(built["height"] - person["height"]) > .03 or abs(built["floor"]) > .02:
+        raise SystemExit("Rigged body does not stand %.2f m tall on the floor: %s" % (person["height"], built))
+
+    clips = {}
+    for entry in args.clip:
+        name, _, file = entry.partition("=")
+        loaded = load(Path(file))
+        source = next(obj for obj in loaded if obj.type == "ARMATURE")
+        action = source.animation_data.action
+        action.name = name
+        action.use_fake_user = True
+        clips[name] = action
+        discard(loaded)
+
+    # "Spine" is both an old and a new name: rename by way of unused names, and
+    # translate every curve path in one pass.
+    for old in JOINTS:
+        arm.data.bones[old].name = "renaming_" + old
+    for old, new in JOINTS.items():
+        arm.data.bones["renaming_" + old].name = new
+    for obj in bodies:
+        for old in JOINTS:
+            group = obj.vertex_groups.get("renaming_" + old) or obj.vertex_groups.get(old)
+            if group is not None:
+                group.name = "renaming_" + old
+        for old, new in JOINTS.items():
+            group = obj.vertex_groups.get("renaming_" + old)
+            if group is not None:
+                group.name = new
+    path = re.compile(r'pose\.bones\["([^"]+)"\]')
+    for action in clips.values():
+        for curve in action.fcurves:
+            curve.data_path = path.sub(lambda found: 'pose.bones["%s"]' % JOINTS.get(found.group(1), found.group(1)), curve.data_path)
+        names = [group.name for group in action.groups]
+        for group, name in zip(action.groups, names):
+            group.name = "renaming_" + name
+        for group, name in zip(action.groups, names):
+            group.name = JOINTS.get(name, name)
+    missing = [name for name in REQUIRED if name not in arm.data.bones]
+    if missing:
+        raise SystemExit("Joints the game addresses are missing: " + ", ".join(missing))
+
+    arm.animation_data_create()
+    arm.animation_data.action = None
+    lengths = {}
+    for name, action in clips.items():
+        if name in IN_PLACE:
+            keep_in_place(action, arm)
+        track = arm.animation_data.nla_tracks.new()
+        track.name = name
+        strip = track.strips.new(name, int(action.frame_range[0]), action)
+        strip.name = name
+        lengths[name] = round((action.frame_range[1] - action.frame_range[0]) / bpy.context.scene.render.fps, 3)
+
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in bodies:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = bodies[0]
+    if len(bodies) > 1:
+        bpy.ops.object.join()
+    body = bpy.context.object
+    body.name = "Body"
+    for material in body.data.materials:
+        material.name = "Meshy_" + person["asset"]
+    full = len(body.data.polygons)
+    images = [image for image in bpy.data.images if image.size[0] > 0]
+    sizes = {image.name: tuple(image.size) for image in images}
+    args.out.mkdir(parents=True, exist_ok=True)
+    files = []
+    for level, triangles, texture in TIERS:
+        bpy.ops.object.select_all(action="DESELECT")
+        body.select_set(True)
+        bpy.context.view_layer.objects.active = body
+        bpy.ops.object.duplicate()
+        tier = bpy.context.object
+        modifier = tier.modifiers.new("Reduce", "DECIMATE")
+        modifier.ratio = min(1.0, triangles / full)
+        # Reduce before the skin so every remaining vertex keeps its weights.
+        bpy.ops.object.modifier_move_to_index(modifier=modifier.name, index=0)
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
+        for image in images:
+            if max(image.size) > texture:
+                image.scale(texture, texture)
+        body.hide_set(True)
+        bpy.ops.object.select_all(action="DESELECT")
+        tier.select_set(True)
+        arm.select_set(True)
+        path = args.out / ("%s_%d.glb" % (person["asset"], level))
+        bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", use_selection=True, export_apply=False,
+                                  export_animations=True, export_animation_mode="NLA_TRACKS", export_skins=True,
+                                  export_image_format="JPEG", export_jpeg_quality=90, export_yup=True,
+                                  export_force_sampling=True, export_optimize_animation_size=True)
+        files.append({"name": path.name, "bytes": path.stat().st_size, "sha256": digest(path),
+                      "triangles": len(tier.data.polygons), "texture": texture})
+        body.hide_set(False)
+        bpy.data.objects.remove(tier, do_unlink=True)
+    report = {"schema": "imperathen.story-parent-build/v1", "person": args.person, "asset": person["asset"],
+              "original_sha256": person["sha256"], "rigged_sha256": digest(args.rigged),
+              "approved_surface": approved, "rigged_surface": built, "source_textures": sizes,
+              "joints": len(arm.data.bones), "clips": lengths, "files": files,
+              "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."}
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(report, indent=1) + "\n")
+    print("STORY_PARENT_BUILD", json.dumps({"person": args.person, "clips": lengths, "files": [f["name"] for f in files]}))
+
+
+if __name__ == "__main__":
+    main()

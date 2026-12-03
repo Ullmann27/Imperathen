@@ -129,15 +129,11 @@ func _observe_runtime(label: String, require_family := false, require_marcus := 
 	if require_family:
 		for id: String in ["player", "julia", "silvanus"]:
 			var actor: Dictionary = observed.actors[id]
-			var prefix := "res://assets/characters/hero_meshy_italia_civil_" if id == "player" else "res://assets/characters/frontier_parent_" + id + "_"
+			# Only the owner's approved Meshy originals may play the parents;
+			# the former frontier bodies are not accepted in their place.
+			var prefix := "res://assets/characters/hero_meshy_italia_civil_" if id == "player" else "res://assets/meshy/characters/story_" + id + "_"
 			var path := str(actor.get("model_path", ""))
 			var original_family := path.begins_with(prefix)
-			if id in ["julia", "silvanus"]:
-				# Dedicated parent anatomies are an optional source candidate.
-				# The versioned civilian family is the existing production body;
-				# report which actual original is loaded, without renaming it.
-				var civilian := "woman" if id == "julia" else "man"
-				original_family = original_family or path.begins_with("res://assets/characters/frontier_civilian_" + civilian + "_")
 			check(actor.get("present",false) and original_family and str(actor.get("body_scene_path", "")) == path
 				and str(actor.get("raw_sha256","")).length() == 64 and int(actor.get("bones",0)) > 0
 				and int(actor.get("visible_skinned_meshes",0)) > 0,

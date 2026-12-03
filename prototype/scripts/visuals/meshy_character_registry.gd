@@ -3,12 +3,17 @@ extends RefCounted
 ## Four imported tiers are required together so distance cannot swap identity.
 
 const PATH := "res://assets/meshy/characters/%s_%d.glb"
-const SUPPORTED := ["unit_roman_signifer", "unit_germanic_axe_fighter", "unit_legacy_blacksmith", "unit_legacy_tunic_villager"]
+const SUPPORTED := ["unit_roman_signifer", "unit_germanic_axe_fighter", "unit_legacy_blacksmith", "unit_legacy_tunic_villager", "story_julia", "story_silvanus", "story_aurelia", "story_decimus", "story_cassia"]
 ## A recovered story face belongs to that person, not to a random crowd slot.
-const OWNER_STORY := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy_tunic_villager"}
+## The story_* figures are the owner's individual Meshy originals with Meshy's
+## own skeleton and clips (tools/characters/build_story_parent.py).
+const OWNER_STORY := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy_tunic_villager", "julia": "story_julia", "silvanus": "story_silvanus",
+	"aurelia": "story_aurelia", "decimus": "story_decimus", "cassia": "story_cassia"}
+## The one appearance each named original may be shown as.
+const OWNER_APPEARANCE := {"julia": "civilian_woman", "aurelia": "civilian_woman", "cassia": "civilian_woman"}
 
 static func story_asset(id: String, origin: String, years: int, appearance: String) -> String:
-	if origin != "italia" or years < 18 or appearance != "civilian_man":
+	if origin != "italia" or years < 18 or appearance != str(OWNER_APPEARANCE.get(id, "civilian_man")):
 		return ""
 	var asset := str(OWNER_STORY.get(id, ""))
 	return asset if has_complete_set(asset) else ""

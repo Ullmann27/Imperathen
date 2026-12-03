@@ -88,3 +88,11 @@ prototype/assets/architecture/workplaces/fabrica_r4/
 prototype/assets/architecture/workplaces/*.tscn
 prototype/assets/architecture/workplaces/*_collision.tres
 prototype/assets/architecture/workplaces/build_manifest.json
+
+# Private built tiers of the owner's story figures; never public.
+prototype/assets/meshy/characters/story_*.glb
+prototype/assets/meshy/characters/story_*.glb.import
+prototype/assets/meshy/characters/story_*.jpg
+prototype/assets/meshy/characters/story_*.jpg.import
+prototype/assets/meshy/characters/story_*.png
+prototype/assets/meshy/characters/story_*.png.import
