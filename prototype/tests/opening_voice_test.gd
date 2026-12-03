@@ -3,6 +3,7 @@ extends SceneTree
 ## menu, film pause and continuing from a checkpoint own its lifetime.
 
 const Entry = preload("res://main.tscn")
+const VoiceLines = preload("res://scripts/audio/voice_lines.gd")
 const MixerTeardown := preload("res://tests/audio_mixer_teardown.gd")
 var failures: Array[String] = []
 
@@ -36,8 +37,20 @@ func _run() -> void:
 	check(is_instance_valid(voice._player) and voice._player.stream_paused and not voice.is_processing(), "Pause stops the stream and phoneme clock")
 	game._opening_set_paused(false)
 	check(is_instance_valid(voice._player) and not voice._player.stream_paused and voice.is_processing(), "Resume restarts the same stream")
-	game._opening_next()
-	check(voice.current.get("line_id") == "I-00.i00_legions", "Advancing replaces the previous line")
+	for index in range(game.opening_sequence.beats.size()):
+		var beat: Dictionary = game.opening_sequence.beats[index]
+		if bool(beat.get("final", false)):
+			break
+		if index > 0:
+			game._opening_next()
+		var recording: Dictionary = voice.current
+		check(voice.is_active() and recording.get("line_id", "") == "I-00." + str(beat.id), "Exact prologue recording for " + str(beat.id))
+		check(recording.get("text", "") == game.opening_overlay._text.text and recording.get("lip_sync_valid", false), "Subtitle and timed visemes for " + str(beat.id))
+		if is_instance_valid(voice._player) and voice._player.stream != null:
+			check(absf(voice._player.stream.get_length() - float(VoiceLines.find_line_id("I-00." + str(beat.id)).get("duration_s", 0.0))) < 0.08, "Decoded stream length matches final recording for " + str(beat.id))
+		var visible_copy: String = game.opening_overlay._chapter.text + " " + game.opening_overlay._speaker.text + " " + game.opening_overlay._text.text
+		for editorial: String in ["I-00", "Produktion", "erst das Detail", "Männer ordnen"]:
+			check(not visible_copy.contains(editorial), "Player-facing prologue exposes " + editorial)
 	game._opening_skip()
 	check(not voice.is_active() and voice._player == null, "Skipping to handoff removes the previous line")
 	game._show_menu()

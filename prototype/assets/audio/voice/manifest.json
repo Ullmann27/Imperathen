@@ -435,33 +435,46 @@
   {
    "line_id": "I-00.i00_detail",
    "speaker_id": "narrator",
-   "text": "Regen läuft über Leder, Holz und Metall. Bei Aquileia werden Caesars Legionen zum Marsch bereitgemacht; erst das Detail, dann öffnet sich der Blick auf Lager und Straße.",
-   "text_key": "73fcbdbc00dd3c7e",
+   "text": "Regen läuft über Leder, Holz und Metall.",
+   "text_key": "74c772bca23d8eea",
    "file": "lines/I-00.i00_detail.ogg",
-   "sha256": "4199467826c54a6c0c8bea8427ffb9aeae795ca4c850940b43b09fe1d42d9f72",
+   "sha256": "0f2151caa517f15d2424f884049297a72910cc80c43fa52e5d2cce080dd9cfad",
    "visemes": "visemes/I-00.i00_detail.json",
-   "visemes_sha256": "c8e1a47572f39fc50431043754f6f57e55c58817e418cabf60c191c9fc1c56cd",
-   "duration_s": 11.027,
+   "visemes_sha256": "29d60a6589430c61ec327cc91cfb45a63d11d4fc45c4ce580c10de5047464f40",
+   "duration_s": 3.12,
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base@fd4b25438912",
    "voice_design_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign@5ecdb67327fd",
    "reference_seed": 5511,
    "seed": 5433260,
-   "asr_wer": 0.074,
-   "asr_text": "Regen läuft über Leder, Holz und Metall. Bei Aquileia werden Caesars Legionen zum Marsch bereit gemacht. Erst das Detail, dann öffnet sich der Blick auf Lager und Straße.",
-   "lufs_integrated": -20.0,
+   "asr_wer": 0.0,
+   "asr_text": "Regen läuft über Leder, Holz und Metall.",
+   "lufs_integrated": -20.22,
    "alignment": {
-    "phonemes": 127,
-    "tokens": 119,
+    "phonemes": 30,
     "audio_onset_s": 0.065,
     "first_phoneme_s": 0.065,
     "onset_delta_ms": 0.0
    },
-   "f0_median_hz": 140.8,
+   "f0_median_hz": 141.7,
    "formants_hz": [
-    556.2,
-    1726.4,
-    2951.1
-   ]
+    488.2,
+    1743.3,
+    2953.2
+   ],
+   "post": {
+    "operation": "sentence_excerpt",
+    "source_git_commit": "e20a340f8336b8a2b0ee4e8ae110d392635ff75f",
+    "source_audio_sha256": "4199467826c54a6c0c8bea8427ffb9aeae795ca4c850940b43b09fe1d42d9f72",
+    "source_visemes_sha256": "c8e1a47572f39fc50431043754f6f57e55c58817e418cabf60c191c9fc1c56cd",
+    "source_ranges_s": [
+     [
+      0,
+      3.12
+     ]
+    ],
+    "encoder": "ffmpeg libvorbis -q:a 5",
+    "asr": "whisper.cpp base (de), ggml-base SHA256 60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe"
+   }
   },
   {
    "line_id": "I-00.i00_labienus",
@@ -497,33 +510,50 @@
   {
    "line_id": "I-00.i00_legions",
    "speaker_id": "narrator",
-   "text": "Drei Legionen stehen bei Aquileia bereit. Männer ordnen Gepäck und Waffen, Befehle gehen durch die Reihen. Der Aufbruch hängt ebenso an Versorgung und Wegen wie am Mut.",
-   "text_key": "de93f61777686dcf",
+   "text": "Drei Legionen stehen bei Aquileia bereit. Der Aufbruch hängt ebenso an Versorgung und Wegen wie am Mut.",
+   "text_key": "7a93d4f2b5432f25",
    "file": "lines/I-00.i00_legions.ogg",
-   "sha256": "8dd64f33bc6ac933203f1aafd0247b188265fef772046a6bc68891b363ba1bdc",
+   "sha256": "25ae7ecfa1c5fc8c156c13fb5425c656edb952f9987f52810a6868fcdc2ac89a",
    "visemes": "visemes/I-00.i00_legions.json",
-   "visemes_sha256": "36c8d13815f49577893e353fa883d17e16a804fa6af22f2adf031f2094456ddb",
-   "duration_s": 11.369,
+   "visemes_sha256": "5d64f1179debd145ac4920815eaec5c958d5e102273d17bd3efa2ec7550a4de3",
+   "duration_s": 6.679,
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base@fd4b25438912",
    "voice_design_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign@5ecdb67327fd",
    "reference_seed": 5511,
    "seed": 9952915,
-   "asr_wer": 0.037,
-   "asr_text": "Drei Legionen stehen bei Aquilea bereit. Männer ordnen Gepäck und Waffen. Befehle gehen durch die Reihen. Der Aufbruch hängt ebenso an Versorgung und Wegen wie am Mut.",
-   "lufs_integrated": -20.39,
+   "asr_wer": 0.059,
+   "asr_text": "Drei Legionen stehen bei Aquilea bereit. Der Aufbruch hängt ebenso an Versorgung und wegen wie am Mut.",
+   "lufs_integrated": -20.01,
    "alignment": {
-    "phonemes": 121,
-    "tokens": 116,
+    "phonemes": 80,
     "audio_onset_s": 0.065,
     "first_phoneme_s": 0.065,
     "onset_delta_ms": 0.0
    },
-   "f0_median_hz": 134.3,
+   "f0_median_hz": 135.8,
    "formants_hz": [
-    425.1,
-    1682.9,
-    2912.1
-   ]
+    414.5,
+    1634.7,
+    2935.7
+   ],
+   "post": {
+    "operation": "sentence_excerpt",
+    "source_git_commit": "e20a340f8336b8a2b0ee4e8ae110d392635ff75f",
+    "source_audio_sha256": "8dd64f33bc6ac933203f1aafd0247b188265fef772046a6bc68891b363ba1bdc",
+    "source_visemes_sha256": "36c8d13815f49577893e353fa883d17e16a804fa6af22f2adf031f2094456ddb",
+    "source_ranges_s": [
+     [
+      0,
+      2.95
+     ],
+     [
+      7.64,
+      null
+     ]
+    ],
+    "encoder": "ffmpeg libvorbis -q:a 5",
+    "asr": "whisper.cpp base (de), ggml-base SHA256 60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe"
+   }
   },
   {
    "line_id": "I-01.family_voice",

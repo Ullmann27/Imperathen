@@ -74,19 +74,19 @@ static func campaign_year_label() -> String:
 
 
 static func historical_prologue() -> Dictionary:
-	var chapter := "Prolog · I-00 · Drei Legionen im Regen"
+	var chapter := "Prolog · Drei Legionen im Regen"
 	var location := "Aquileia und Umland · " + campaign_year_label()
-	var caesar := _beat("i00_caesar","caesar_orders","Caesar","Dramatisierter Produktionsdialog",
+	var caesar := _beat("i00_caesar","caesar_orders","Caesar","Prokonsul",
 		"»Berichte, was du gesehen hast. Nicht, was du glaubst, dass ich hören will.«",
 		7.5,chapter,location)
 	# Caesar speaks offscreen. Stay with the listening ranks, then show
 	# the three blocks. Timing, recording and subtitle stay with the line.
 	caesar["cuts"] = [{"at":0.0,"shot_id":"caesar_orders"},{"at":0.70,"shot_id":"legions_rain"}]
-	var labienus := _beat("i00_labienus","labienus_orders","Labienus","Dramatisierter Produktionsdialog",
+	var labienus := _beat("i00_labienus","labienus_orders","Labienus","Legat",
 		"»Wenn du Zweifel hast, melde sie. Wenn du Befehle hast, führe sie aus.«",
 		7.5,chapter,location)
 	labienus["cuts"] = [{"at":0.0,"shot_id":"labienus_orders"},{"at":0.74,"shot_id":"caesar_orders"}]
-	var departure := _beat("i00_departure","legions_depart","Caesar","Dramatisierter Produktionsdialog",
+	var departure := _beat("i00_departure","legions_depart","Caesar","Prokonsul",
 		"»Eine Armee bewegt sich nicht durch Mut allein. Sie bewegt sich, weil Brot, Wege und Befehle zur gleichen Zeit ankommen.«",
 		8.0,chapter,location)
 	# The offscreen order carries from the listening ranks into the wide shot.
@@ -99,10 +99,10 @@ static func historical_prologue() -> Dictionary:
 		"chain_to":"childhood_home",
 		"beats":[
 			_beat("i00_detail","aquileia_detail","Chronik","Aquileia · " + campaign_year_label(),
-				"Regen läuft über Leder, Holz und Metall. Bei Aquileia werden Caesars Legionen zum Marsch bereitgemacht; erst das Detail, dann öffnet sich der Blick auf Lager und Straße.",
+				"Regen läuft über Leder, Holz und Metall.",
 				7.0,chapter,location),
 			_beat("i00_legions","legions_rain","Chronik","Drei Legionen",
-				"Drei Legionen stehen bei Aquileia bereit. Männer ordnen Gepäck und Waffen, Befehle gehen durch die Reihen. Der Aufbruch hängt ebenso an Versorgung und Wegen wie am Mut.",
+				"Drei Legionen stehen bei Aquileia bereit. Der Aufbruch hängt ebenso an Versorgung und Wegen wie am Mut.",
 				8.0,chapter,location),
 			caesar,
 			labienus,
