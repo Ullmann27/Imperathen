@@ -425,15 +425,18 @@ func _test_hud_and_props() -> bool:
 	var first_focus: Vector3 = props.cinematic_pour_focus()
 	check(first_focus.is_finite(), "First pour has a live world-space camera focus")
 	_check_live_pour_focus(props, "julia")
+	_check_pour_grip(props, "julia")
 	await capture("film-first-cup-pour")
 	game._opening_process(1.75)
 	check(props._water.julia.visible and props._water.silvanus.visible and not props._water.player.visible,"Second cup starts after first, not before")
 	_check_live_pour_focus(props, "silvanus")
+	_check_pour_grip(props, "silvanus")
 	check(props.cinematic_pour_focus().distance_to(first_focus) > 0.2, "Insert follows the physical receiver instead of a fixed tabletop point")
 	await capture("film-second-cup-pour")
 	game._opening_process(1.75)
 	check(props._water.player.visible,"Third cup is now filling")
 	_check_live_pour_focus(props, "player")
+	_check_pour_grip(props, "player")
 	await capture("film-third-cup-pour")
 	game._opening_process(1.60)
 	check(not props.jug_animating() and carried_jug.global_position.distance_to(props.world_point(props.JUG_TABLE)) < .025,"The same jug settles at the real table")
@@ -504,6 +507,24 @@ func _wait_water_phase(props: Node3D, phase: String) -> bool:
 			return true
 		await frames(1)
 	return false
+
+
+## During the film's pour the jug must hang in the closed left hand of the
+## pourer exactly as in the carry: the same measured handle point, 2 mm.
+## A jug that tilts on its own with the hand somewhere else is no pour.
+func _check_pour_grip(props, owner: String) -> void:
+	var jug: Node3D = props.jug_node()
+	var figure = game.world._figure
+	var rig: Skeleton3D = figure._motion.skeleton
+	if not check(is_instance_valid(jug) and is_instance_valid(rig), "Pour into %s: pitcher and pourer's rig exist" % owner):
+		return
+	var hand := rig.find_bone("Hand_L")
+	var wrist := rig.to_global(rig.get_bone_global_pose(hand).origin)
+	var palm: Vector3 = figure.hand_crook("L") if figure._hands.jointed() else wrist
+	var handle := jug.to_global(Vector3(0.168, 0.28, 0))
+	var error_m := handle.distance_to(palm)
+	print("I01_POUR_GRIP owner=%s error_m=%.4f pourer=%s handle=%s palm=%s" % [owner, error_m, figure.global_position, handle, palm])
+	check(error_m < 0.002, "Pour into %s: the handle lies in the pourer's closed hand (%.4f m)" % [owner, error_m])
 
 
 func _check_live_pour_focus(props, owner: String) -> void:
