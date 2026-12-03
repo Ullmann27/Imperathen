@@ -659,7 +659,9 @@ func _i01_framing(id: String) -> Array:
 			if not reduced_motion and is_instance_valid(props) and props.has_method("cinematic_pour_focus"):
 				var focus: Vector3 = props.call("cinematic_pour_focus")
 				if focus.is_finite():
-					return [focus + Vector3(-0.82, 0.39, 1.15), focus + Vector3(-0.74, 0.34, 1.05),
+					# The child serves from the south edge. The tabletop side
+					# sees the pitcher and both hands in front of his chest.
+					return [focus + Vector3(-0.58, 0.44, -0.82), focus + Vector3(-0.53, 0.40, -0.75),
 						focus, focus, 33.0, 30.5]
 			return [table + Vector3(-0.62, 0.30, 0.86), table + Vector3(-0.50, 0.26, 0.74),
 				table + Vector3(0.32, 0.07, 0.30), table + Vector3(0.30, 0.07, 0.34), 33.0, 30.5]

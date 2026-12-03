@@ -175,7 +175,7 @@ func _run() -> void:
 				cup_flow_samples[owner] += 1
 				max_cup_ripple_m[owner] = maxf(max_cup_ripple_m[owner],s.ring.scale.x)
 				_check(s.ring.scale.x <= float(vessel_clearances[owner])-.003,"Cup ripple stays inside the measured mouth: "+owner)
-				_stream_check(props,props.jug_node().to_global(Props.JUG_MOUTH),props._cup_mouth(owner))
+				_stream_check(props,props.jug_node().to_global(Props.JUG_POUR_LIP),props._cup_mouth(owner))
 		_check(cup_flow_samples[owner]>=10,"Sustained original cup pour: "+owner)
 		_check(props._water[owner].visible and is_equal_approx(props._water[owner].position.y,.118),"Cup fills to calibrated surface: "+owner)
 	props.settle_film_pour()

@@ -419,7 +419,7 @@ func _test_hud_and_props() -> bool:
 	await _interact()
 	check(_childhood().screenplay.i01_water == "poured" and game.screen == "opening" and game.opening_sequence.id == I01Film.VID_B, "Return with water directly opens the continuation film")
 	check(not props.jug_in_hand() and props.jug_animating(),"Film owns the actual sequential pour")
-	game._opening_process(1.55)
+	_sample_pour_ticks(props, 1.55)
 	check(props._water.julia.visible and not props._water.silvanus.visible and not props._water.player.visible,"Only first cup is filling")
 	check(props._water_motion.stream.any(func(item: MeshInstance3D)->bool: return item.visible),"The water stream is actual visible geometry")
 	var first_focus: Vector3 = props.cinematic_pour_focus()
@@ -427,18 +427,18 @@ func _test_hud_and_props() -> bool:
 	_check_live_pour_focus(props, "julia")
 	_check_pour_grip(props, "julia")
 	await capture("film-first-cup-pour")
-	game._opening_process(1.75)
+	_sample_pour_ticks(props, 1.75)
 	check(props._water.julia.visible and props._water.silvanus.visible and not props._water.player.visible,"Second cup starts after first, not before")
 	_check_live_pour_focus(props, "silvanus")
 	_check_pour_grip(props, "silvanus")
 	check(props.cinematic_pour_focus().distance_to(first_focus) > 0.2, "Insert follows the physical receiver instead of a fixed tabletop point")
 	await capture("film-second-cup-pour")
-	game._opening_process(1.75)
+	_sample_pour_ticks(props, 1.75)
 	check(props._water.player.visible,"Third cup is now filling")
 	_check_live_pour_focus(props, "player")
 	_check_pour_grip(props, "player")
 	await capture("film-third-cup-pour")
-	game._opening_process(1.60)
+	_sample_pour_ticks(props, 1.60)
 	check(not props.jug_animating() and carried_jug.global_position.distance_to(props.world_point(props.JUG_TABLE)) < .025,"The same jug settles at the real table")
 	check(not props.cinematic_pour_focus().is_finite(), "Finished pour releases the dynamic camera focus")
 	for owner: String in I01.CUPS:
@@ -509,6 +509,43 @@ func _wait_water_phase(props: Node3D, phase: String) -> bool:
 	return false
 
 
+func _sample_pour_ticks(props, seconds: float) -> void:
+	var figure: Node3D = game.world.get_cinematic_figure("player")
+	var rig: Skeleton3D = figure._motion.skeleton
+	var right := rig.find_bone("Hand_R")
+	var jug: Node3D = props.jug_node()
+	var last := figure.global_position
+	var furthest_step := 0.0
+	var grip_errors := Vector2.ZERO
+	var flowing := 0
+	var transit := Vector2.ZERO
+	var withdrawal := 0.0
+	var remaining := seconds
+	while remaining > .00001:
+		var step := minf(1.0/60.0,remaining)
+		game._opening_process(step)
+		furthest_step = maxf(furthest_step,last.distance_to(figure.global_position))
+		last = figure.global_position
+		var bearing := rig.to_global(rig.get_bone_global_pose(right)*figure._hands.contact_centre("R",1.0))
+		var hand := Vector2(figure.hand_crook("L").distance_to(jug.to_global(props.JUG_GRIP)),
+			bearing.distance_to(jug.to_global(props.JUG_SUPPORT)))
+		if game.opening_elapsed < props.POUR_DURATION-.36:
+			transit = transit.max(hand)
+		elif game.opening_elapsed >= props.POUR_DURATION-.035 and game.opening_elapsed < props.POUR_DURATION:
+			withdrawal = minf(hand.x,hand.y)
+		if props._water_motion.stream.any(func(item: MeshInstance3D)->bool: return item.visible):
+			grip_errors = grip_errors.max(hand)
+			flowing += 1
+		remaining -= step
+	print("I01_POUR_TICKS root_step_mm=%.2f flowing_ticks=%d flow_hand_mm=%s transit_hand_mm=%s withdrawal_mm=%.1f" % [
+		furthest_step*1000.0,flowing,grip_errors*1000.0,transit*1000.0,withdrawal*1000.0])
+	check(transit.x < .002 and transit.y < .002,"Both hands keep the full jug through the approach, between cups and during setdown")
+	if not props.jug_animating():
+		check(withdrawal > .07,"Both open hands visibly leave the resting jug after setdown")
+	check(furthest_step < .026,"The original player capsule advances by less than 2.6 cm per 60 Hz frame")
+	check(grip_errors.x < .002 and grip_errors.y < .002,"Both real hand anchors stay on the original pitcher throughout the stream")
+
+
 ## During the film's pour the jug must hang in the closed left hand of the
 ## pourer exactly as in the carry: the same measured handle point, 2 mm.
 ## A jug that tilts on its own with the hand somewhere else is no pour.
@@ -525,12 +562,16 @@ func _check_pour_grip(props, owner: String) -> void:
 	var error_m := handle.distance_to(palm)
 	print("I01_POUR_GRIP owner=%s error_m=%.4f pourer=%s handle=%s palm=%s" % [owner, error_m, figure.global_position, handle, palm])
 	check(error_m < 0.002, "Pour into %s: the handle lies in the pourer's closed hand (%.4f m)" % [owner, error_m])
+	var clearance := jug.to_global(props.JUG_POUR_LIP)-props._cup_mouth(owner) as Vector3
+	print("I01_POUR_LIP owner=%s clearance_mm=%.2f lateral_mm=%.2f" % [owner,clearance.y*1000.0,clearance.slide(Vector3.UP).length()*1000.0])
+	check(clearance.y > .012 and clearance.y <= .03 and clearance.slide(Vector3.UP).length() < .003,
+		"The real tipped rim clears the actual cup by at most 3 cm: "+owner)
 
 
 func _check_live_pour_focus(props, owner: String) -> void:
 	var cup: Node3D = props.cup_node(owner)
 	var expected := cup.to_global(Vector3(.033 if owner == "player" else 0.0, .147, 0)).lerp(
-		props.jug_node().to_global(props.JUG_MOUTH), 0.5)
+		props.jug_node().to_global(props.JUG_POUR_LIP), 0.5)
 	var focus: Vector3 = props.cinematic_pour_focus()
 	check(focus.is_equal_approx(expected), "Camera focus matches real water endpoints: " + owner)
 	var camera: Camera3D = game.opening_director.camera

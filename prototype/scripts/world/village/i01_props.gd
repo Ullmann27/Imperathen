@@ -20,9 +20,10 @@ const FLOOR := 0.3925
 const ROOM := Vector3(-13.0, FLOOR, 11.0)
 const SHELF_SLOTS := {"julia":Vector3(-2.32, 1.08, -0.27), "silvanus":Vector3(-2.32, 1.08, 0.03), "player":Vector3(-2.32, 1.08, 0.33)}
 const SHELF_ORIGIN := Vector3(0.0, 0.0, 1.05)
-## Silvanus stands at the table's east end so his way to the door stays open.
-const TABLE_SLOTS := {"julia":Vector3(-1.35, 0.865, -0.98), "silvanus":Vector3(-0.50, 0.865, -0.50), "player":Vector3(-0.85, 0.865, -0.15)}
-const JUG_TABLE := Vector3(-0.55, 0.865, -0.85)
+## Set the three individual cups along the serving edge of the real table.
+## The bed and both parents block access to its north and east sides.
+const TABLE_SLOTS := {"julia":Vector3(-1.42, 0.865, -0.17), "silvanus":Vector3(-0.62, 0.865, -0.17), "player":Vector3(-1.0, 0.865, -0.17)}
+const JUG_TABLE := Vector3(-1.69, 0.865, -0.23)
 const JUG_BENCH := Vector3(1.93, 0.515, 0.18)
 const JUG_HAND := Vector3(0.0, -0.34, 0.06)
 # Measured from water_pitcher.glb: handle is on +X; rim is 0.389 m high.
@@ -35,6 +36,7 @@ const HAND_LOOSE := .1
 const HAND_BEARING := -.9
 const HAND_CLOSED := 1.0
 const JUG_MOUTH := Vector3(0,.389,0)
+const JUG_POUR_LIP := Vector3(0,.389,.046)
 # Actual imported mouth vertices (min radii: jug .04596 m; cups >= .07819 m).
 # Keep the presentation ring within the receiver opening, not on the table.
 const JUG_RIPPLE_RADIUS := .040
@@ -79,6 +81,8 @@ var _family_carry := false
 var _water_motion := WaterMotion.new()
 var _solving_grip := false
 var _film_pour := false
+var _serving_clock := 0.0
+var _serving_distance := 0.0
 var _jug_mode := ""
 var _jug_pending := ""
 var _jug_action := ""
@@ -208,6 +212,8 @@ func water_interaction_active() -> bool:
 
 func begin_film_pour() -> void:
 	_film_pour = _jug_action == "i01_pour"
+	_serving_clock = 0.0
+	_serving_distance = 0.0
 	_sync_water_fx_clock()
 
 func sample_film_pour(seconds: float) -> void:
@@ -231,7 +237,7 @@ func cinematic_pour_focus() -> Vector3:
 	if index > 0:
 		var local := clampf((_jug_clock - POUR_START - float(index) * POUR_CUP_SPAN) / POUR_CUP_SPAN, 0.0, 1.0)
 		mouth = _cup_mouth(I01.CUPS[index - 1]).lerp(mouth, smoothstep(0.0, 0.25, local))
-	var lip := _jug.to_global(JUG_MOUTH)
+	var lip := _jug.to_global(JUG_POUR_LIP)
 	return mouth.lerp(lip, 0.5) if mouth.is_finite() and lip.is_finite() else Vector3.INF
 
 
@@ -384,7 +390,8 @@ func sync_state(state: Dictionary, figure: Node3D, father: Node3D = null) -> voi
 		_jug_goal = global_transform*Transform3D(Basis.IDENTITY,Vector3(1.0,.04,-46.0))
 	else:
 		var destination := JUG_TABLE if next_mode == "table" else JUG_BENCH
-		_jug_goal = global_transform*Transform3D(Basis.IDENTITY,world_point(destination))
+		var orientation := Basis(Vector3.UP,PI) if next_mode == "table" else Basis.IDENTITY
+		_jug_goal = global_transform*Transform3D(orientation,world_point(destination))
 	if not _jug_pending.is_empty():
 		_jug_action = _jug_pending
 		_jug_pending = ""
@@ -939,13 +946,18 @@ func _pour_pose(owner: String, tilt: float) -> Transform3D:
 	direction.y = 0.0
 	direction = direction.normalized() if direction.length()>.01 else Vector3.FORWARD
 	var basis := Basis(Vector3.UP,atan2(direction.x,direction.z))*Basis(Vector3.RIGHT,tilt*1.08)
-	var lip := mouth+Vector3.UP*.21-direction*.055
-	return Transform3D(basis,lip-basis*JUG_MOUTH)
+	# Lead from the downhill ceramic rim, 25 mm clear of the receiver while
+	# flowing. Lift the upright vessel clear of the cups on its way across.
+	var lip := mouth+Vector3.UP*lerpf(.295,.025,tilt)-direction*.04*(1.0-tilt)
+	return Transform3D(basis,lip-basis*JUG_POUR_LIP)
 
 
 func _sample_pour(seconds: float) -> void:
 	var start := POUR_START
 	var span := POUR_CUP_SPAN
+	var receiving := ""
+	var flow := 0.0
+	_approach_pour_station(seconds)
 	if seconds < start or seconds >= start+span*I01.CUPS.size():
 		_water_motion.clear_stream()
 	for i in I01.CUPS.size():
@@ -962,12 +974,78 @@ func _sample_pour(seconds: float) -> void:
 		var previous := _pour_pose(I01.CUPS[maxi(index-1,0)],0)
 		var pose := previous.interpolate_with(_pour_pose(owner,tilt),smoothstep(0,.25,phase))
 		_jug.global_transform = pose
-		var flow := smoothstep(.48,.53,phase)*(1.0-smoothstep(.74,.79,phase))
-		_water_motion.water_between(pose*JUG_MOUTH,_cup_mouth(owner),flow,CUP_RIPPLE_RADIUS)
+		receiving = owner
+		flow = smoothstep(.48,.53,phase)*(1.0-smoothstep(.74,.79,phase))
 	else:
 		var end_pose := _pour_pose(I01.CUPS[-1],0)
-		_jug.global_transform = end_pose.interpolate_with(_jug_goal,smoothstep(start+span*I01.CUPS.size(),POUR_DURATION,seconds))
-	_grip(_jug.global_transform,true)
+		_jug.global_transform = end_pose.interpolate_with(_jug_goal,smoothstep(start+span*I01.CUPS.size(),POUR_DURATION-.36,seconds))
+	if seconds < POUR_DURATION-.36:
+		_grip(_jug.global_transform,true)
+		if _film_pour and is_instance_valid(_carrier) and _carrier.hand_joints():
+			_fit_carried_pour()
+	else:
+		# The vessel rests on its base before the fingers open and withdraw.
+		var pose := _jug.global_transform
+		var withdrawal := _leaving(POUR_DURATION-.36,POUR_DURATION,seconds)
+		var retreat := (_carrier.global_position-pose.origin).slide(Vector3.UP).normalized()*.12+Vector3.UP*.05 if is_instance_valid(_carrier) else Vector3.UP*.12
+		var opening := _opening(POUR_DURATION-.36,POUR_DURATION,seconds)
+		_wrists(pose*JUG_GRIP+retreat*withdrawal,pose*JUG_SUPPORT+retreat*withdrawal,pose.basis,
+			Vector2.ONE,0.0,Vector2(opening,HAND_OPEN),[_on_jug(pose,false),_on_jug(pose,true)])
+	if not receiving.is_empty():
+		_water_motion.water_between(_jug.to_global(JUG_POUR_LIP),_cup_mouth(receiving),flow,CUP_RIPPLE_RADIUS)
+
+
+## While stepping, keep the full jug in both hands even when the predicted
+## tabletop path briefly exceeds either arm's reach. In a reachable pose
+## the existing solve already meets both targets and the jug stays put.
+func _fit_carried_pour() -> void:
+	var skeleton := _skeleton
+	if not is_instance_valid(skeleton):
+		return
+	for attempt in 3:
+		var residual: Vector2 = _carrier.get_meta("water_wrist_residual_m",Vector2.ZERO)
+		if maxf(residual.x,residual.y) < .0005:
+			return
+		var targets: Dictionary = _carrier.get_meta("hand_wrist_targets",{})
+		if targets.is_empty():
+			return
+		var is_left := residual.x > residual.y
+		var bone := _left_bone if is_left else _right_bone
+		var desired: Vector3 = targets.left if is_left else targets.right
+		var offset := skeleton.to_global(skeleton.get_bone_global_pose(bone).origin)-desired
+		_jug.global_position += offset
+		_grip(_jug.global_transform,true)
+
+
+## The film temporarily owns a collision-checked step along the table. The
+## normal world mover is paused; both hands and the camera sample this root.
+func _approach_pour_station(seconds: float) -> void:
+	if not _film_pour or not is_instance_valid(_carrier):
+		return
+	var body := _carrier.get_parent() as CharacterBody3D
+	if not is_instance_valid(body):
+		return
+	var dt := maxf(0.0,seconds-_serving_clock)
+	_serving_clock = seconds
+	var index := clampi(floori((seconds-POUR_START)/POUR_CUP_SPAN),0,I01.CUPS.size()-1)
+	var receiver := _cup_mouth(I01.CUPS[index])
+	var setting_down := seconds >= POUR_START+POUR_CUP_SPAN*I01.CUPS.size()
+	if setting_down:
+		receiver = _jug_goal.origin
+	var station := Vector3(receiver.x,body.global_position.y,to_global(world_point(Vector3(0,0,.25))).z)
+	var previous := body.global_position
+	var step := (station-previous).limit_length(1.45*dt)
+	if step.length_squared() > .0000001:
+		body.move_and_collide(step)
+	var walked := body.global_position.distance_to(previous)
+	_serving_distance += walked
+	if walked > .0001:
+		_carrier.sample_pose("march",fposmod(_serving_distance/_carrier.locomotion_stride("march"),1.0))
+	elif dt > 0.0:
+		_carrier.sample_pose("idle",seconds*.14)
+	var heading := (receiver-body.global_position).slide(Vector3.UP)
+	if heading.length_squared() > .0001:
+		_carrier.rotation.y = rotate_toward(_carrier.rotation.y,atan2(-heading.x,-heading.z),dt*6.0)
 
 
 func _sync_hands() -> void:
