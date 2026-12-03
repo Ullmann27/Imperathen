@@ -598,7 +598,7 @@
 - `static func available(data: Dictionary, id: String) -> bool`
 - `static func validate_arguments(command: String, args: Dictionary) -> String`
 - `static func execute(data: Dictionary, command: String, args: Dictionary) -> Dictionary`
-- `static func advance(data: Dictionary, delta: float, sight_check: Callable = Callable(), apply_hit: Callable = Callable()) -> Dictionary`
+- `static func advance(data: Dictionary, delta: float, sight_check: Callable = Callable(), apply_hit: Callable = Callable(), recovery_rate: float = STAMINA_RECOVERY) -> Dictionary`
 - `static func interrupt(data: Dictionary) -> bool`
 - `static func busy(data: Dictionary) -> bool`
 - `static func phase(id: String, elapsed: float, data: Dictionary = {}) -> String`
@@ -884,6 +884,26 @@
 - `static func relation_actor(world: Dictionary, actor: String) -> String`
 - `static func resolve(world: Dictionary, global: String) -> String`
 - `static func validate(world: Dictionary) -> String`
+
+## prototype/scripts/domain/player_survival.gd
+
+- `extends RefCounted`
+- `static func available(world: Dictionary) -> bool`
+- `static func fresh() -> Dictionary`
+- `static func state(world: Dictionary) -> Dictionary`
+- `static func valid(value: Variant) -> bool`
+- `static func level(s: Dictionary, age: int) -> int`
+- `static func limit(s: Dictionary) -> float`
+- `static func can_run(world: Dictionary) -> bool`
+- `static func needs(world: Dictionary, hours: float, food_factor: float, water_factor: float) -> void`
+- `static func measured(before: Vector3, after: Vector3, delta: float, running: bool, grounded: bool, speed_limit: float) -> Vector4`
+- `static func climate_factors(world: Dictionary) -> Vector2`
+- `static func exert(world: Dictionary, seconds: float, travel: Vector4, sprint_m := 0.0) -> float`
+- `static func settle(world: Dictionary) -> void`
+- `static func source(world: Dictionary) -> String`
+- `static func at_hearth(world: Dictionary) -> bool`
+- `static func use(world: Dictionary, command: String) -> Dictionary`
+- `static func nourish(world: Dictionary, id: String) -> bool`
 
 ## prototype/scripts/domain/political_offices.gd
 
@@ -1186,7 +1206,7 @@
 - `static func total_seconds(world: Dictionary) -> int`
 - `static func expected_clock(world: Dictionary) -> Dictionary`
 - `static func sync(world: Dictionary) -> void`
-- `static func book(world: Dictionary, cause: String, seconds: int, reason: String) -> int`
+- `static func book(world: Dictionary, cause: String, seconds: int, reason: String, recovery := false) -> int`
 - `static func seconds_to_morning(world: Dictionary) -> int`
 - `static func sleep(world: Dictionary, reason := "Schlaf bis zum Morgen") -> int`
 - `static func night(world: Dictionary, reason := "Nachtruhe") -> int`
@@ -1209,6 +1229,7 @@
 
 - `extends RefCounted`
 - `signal changed`
+- `signal player_rescued`
 - `signal confirmed_combat_contact(event: Dictionary)`
 - `func new_game(origin_id := "italia", extended_village := false, childhood_enabled := false, action_combat := false, regular_start := false) -> void`
 - `func execute(command: String, args: Dictionary = {}, command_id: String = "") -> Dictionary`
@@ -1216,13 +1237,13 @@
 - `func capture_npc_observations() -> void`
 - `func set_player_position(position: Vector3) -> void`
 - `func interrupt_combat() -> void`
-- `func advance(delta: float) -> void`
+- `func advance(delta: float, travel := Vector4.ZERO, sprint_m := 0.0) -> void`
 - `func calendar_day(state: Dictionary) -> int`
 - `func world_time() -> Dictionary`
 - `func tribes_pending_weeks() -> int`
 - `func pump_tribes(budget: int = TRIBE_UNITS_PER_FRAME) -> Dictionary`
 - `func finish_tribes(max_frames: int = 100000) -> int`
-- `func advance_city_visit(seconds: int) -> Dictionary`
+- `func advance_city_visit(seconds: int, active_seconds := false) -> Dictionary`
 - `func checkpoint_city(session: CitySession, path: String) -> Dictionary`
 - `func pass_calendar_days(days: int, reason: String = "", cause: String = "travel") -> Dictionary`
 - `func soldiers() -> Array`
@@ -2813,6 +2834,7 @@
 - `func can_play(action: String) -> bool`
 - `func greet() -> void`
 - `func set_jug_carry(enabled: bool) -> void`
+- `func set_handle_carry(jug: bool, basket: bool) -> void`
 - `func set_resident_prop(kind: String) -> void`
 - `func hand_joints() -> bool`
 - `func hand_frame(side: String, at: Vector3, axis: Vector3, palm: Vector3, along: Vector3 = Vector3.ZERO, prefer: Vector3 = Vector3.ZERO) -> Basis`
@@ -3047,6 +3069,9 @@
 - `func set_mode(mode: String) -> void`
 - `func set_menu_flight(enabled: bool) -> void`
 - `func is_menu_flight() -> bool`
+- `func take_survival_sprint() -> float`
+- `func take_survival_travel() -> Vector4`
+- `func return_home_after_collapse() -> void`
 - `func set_active(active: bool) -> void`
 - `func get_player_position() -> Vector3`
 - `func prepare_cinematic_camera() -> void`
@@ -3072,7 +3097,8 @@
 - `func navigation_view() -> Dictionary`
 - `func perform_interaction() -> void`
 - `func perform_attack(technique := "") -> void`
-- `func set_running(value: bool) -> void`
+- `func set_running(value: bool, sprint := false) -> void`
+- `func is_sprinting() -> bool`
 - `func set_selected_technique(technique: String) -> void`
 - `func set_touch_camera_managed(value: bool) -> void`
 - `func apply_camera_look(relative: Vector2) -> void`
@@ -3396,6 +3422,11 @@
 - `func hand_world() -> Vector3`
 - `func attachment_error_m() -> float`
 - `func anchor(key: String) -> Vector3`
+
+## prototype/scripts/world/village/i03_family_order.gd
+
+- `extends Node3D`
+- `func sync_state(state: Dictionary, figure: Node3D) -> void`
 
 ## prototype/scripts/world/village/i03_props.gd
 
