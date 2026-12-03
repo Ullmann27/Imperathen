@@ -203,8 +203,12 @@ Nicht bestanden und offen:
   seine Datei ist in `tools/ci/valdora_gait_contact_gate.py` und `tools/integration/stage_local_originals.py` per
   SHA-256 festgeschrieben. Eine geänderte Datei hieße, diese Prüfsummen zu ändern; das ist nicht ohne Freigabe des
   Auftraggebers geschehen. Sextus und Vibius: nicht versucht.
-- `live_npc_voice_test` bleibt rot (startet im angehaltenen alten Spielstand, Welt ausgeblendet); der Weg von
-  aufgenommener Stimme zum Mund der neuen Julia ist damit nicht belegt.
+- `live_npc_voice_test` war aus zwei Gründen rot und ist jetzt 19/0: Er startete den alten Sechs-Jahre-Spielstand,
+  den die Besetzungssperre anhält (Welt ausgeblendet, niemand spricht), und suchte Julias Fläche unter dem Namen des
+  alten Baukasten-Körpers („HeroBody“). Er startet jetzt über das echte neue Leben und findet die Fläche an ihrer
+  Form. Alle 18 bisherigen Prüfpunkte sind unverändert geblieben, einer kam dazu (Dorf sichtbar erreicht). Belegt ist
+  damit: Julias zwei aufgenommene Zeilen aus I-01 öffnen ihren Mund am neuen Modell. Für die neuen Texte gibt es keine
+  Aufnahmen.
 - Kein Bild auf dem Gerät, keine Abnahme durch den Auftraggeber.
 
 ## Prüfstand
@@ -213,6 +217,7 @@ Nicht bestanden und offen:
 |---|---|
 | `hand_posture_test` | 727 Prüfungen (mit Bibliothek), 8 Fehler – alle acht bei Sextus und Vibius; die elf Meshy-Figuren und die Figur im Spiel bestehen |
 | `face_shapes_test` | 297 / 0 (elf Figuren) |
+| `live_npc_voice_test` | 19 / 0 |
 | `village_talks_test` | 52 / 0 |
 | `meshy_sole_contact_test --own-only` | 147 / 0 (135 Clips gemessen); Sohlenhöhen aller elf Figuren neu gemessen und gespeichert (4 722 Clips, `ground.json`) |
 | `meshy_motion_library_test` | 135 / 0 |
