@@ -143,10 +143,18 @@ func _run() -> void:
 	var position_before: Vector3 = game.world.get_player_position()
 	game.world.set_touch_move(Vector2(0,-1))
 	var furthest_step := 0.0
+	var nearest_parent := INF
+	var father: Node3D = game.world.get_cinematic_figure("silvanus")
 	for tick in 90:
 		var old := lens.global_position
 		game.world._physics_process(1.0/60)
 		furthest_step = maxf(furthest_step,lens.global_position.distance_to(old))
+		if tick < 51:
+			for parent: Node3D in [first_face, father]:
+				if is_instance_valid(parent):
+					var top: Vector3 = parent.gaze_anchor()
+					var closest := Geometry3D.get_closest_point_to_segment(lens.global_position, top, top-Vector3.UP*.56)
+					nearest_parent = minf(nearest_parent, lens.global_position.distance_to(closest))
 		if tick%4==0: await _image("Film-%03d"%tick)
 	game.world.set_touch_move(Vector2.ZERO)
 	await _image("03-Spiel")
@@ -158,6 +166,9 @@ func _run() -> void:
 	check(geometry==now,"Original visible character meshes survive the handoff")
 	var distance: float = position_before.distance_to(game.world.get_player_position())
 	check(distance>.08,"Stick moves the real player during the return")
+	check(nearest_parent >= .46, "The returning lens clears both original parents by at least 46 cm")
+	check(furthest_step < .21, "The cast-aware return does not skip a visible camera step at 60 Hz")
+	print("HANDOFF_PARENT_CLEARANCE m=", nearest_parent)
 	print("CHARACTER_FILM_HANDOFF checks=%d failures=%d movement=%.3fm max_lens_step=%.3fm" % [checks,failures,distance,furthest_step])
 	game.free()
 	RenderingServer.render_loop_enabled=true
