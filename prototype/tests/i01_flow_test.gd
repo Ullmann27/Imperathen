@@ -208,8 +208,13 @@ func _check_jug_grip(jug: Node3D, label: String) -> void:
 	if rig.get_bone_global_rest(hand).origin.x < 0.0:
 		expected_basis *= Basis(Vector3.UP, PI)
 	var palm := wrist + expected_basis * Vector3(0, 0, 0.035)
+	# A hand with finger joints holds the handle in the crook of its closed
+	# fingers; only a jointless hand keeps the former point before the wrist.
+	var figure = game.world._figure
+	if figure._hands.jointed():
+		palm = figure.hand_crook("L")
 	var error_m := jug.to_global(Vector3(0.168, 0.28, 0)).distance_to(palm)
-	check(error_m < 0.002, label + ": measured GLB handle within 2 mm of palm target (" + str(error_m) + ")")
+	check(error_m < 0.002, label + ": measured GLB handle within 2 mm of the hand's grip point (" + str(error_m) + ")")
 	check(jug.global_basis.y.normalized().dot(Vector3.UP) > 0.98, label + ": pitcher stays upright during carry")
 
 
