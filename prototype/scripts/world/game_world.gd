@@ -11,6 +11,9 @@ const VillageLifeWorld = preload("res://scripts/world/village_life_world.gd")
 const VillageLife = preload("res://scripts/story/village_life.gd")
 const VillageTalks = preload("res://scripts/world/village/village_talks.gd")
 const VillageBarks = preload("res://scripts/world/village/village_barks.gd")
+const Farm := preload("res://scripts/domain/valdora_farm.gd")
+const FarmScene := preload("res://scripts/world/village/valdora_farm_scene.gd")
+var farm_scene: FarmScene
 const NpcBehavior = preload("res://scripts/domain/npc_behavior.gd")
 const WorldCalendar = preload("res://scripts/domain/world_calendar.gd")
 const LocalWeather := preload("res://scripts/domain/local_weather.gd")
@@ -245,6 +248,8 @@ func setup(state: Dictionary) -> void:
 func sync_state(state: Dictionary) -> void:
 	_build_scene()
 	_state = state
+	farm_scene.sync(state)
+	crops.get_node("GrainHeads").visible = not farm_scene.visible
 	# Keep nearby interaction text compact; large 3D labels can cover the map.
 	_hint.font_size = 28
 	_hint.pixel_size = 0.0019
@@ -1004,6 +1009,10 @@ func _create_village() -> void:
 	_create_outer_palisade(village)
 	village.add_child(crops)
 	scenery.sow_field(crops)
+	farm_scene = FarmScene.new()
+	farm_scene.name = "ValdoraFarm"
+	village.add_child(farm_scene)
+	farm_scene.build((crops.get_node("GrainHeads") as MultiMeshInstance3D).multimesh.mesh, scenery._plant_mesh("meadow", .5))
 	for x: float in [-3, 3]:
 		Art.box(village, Vector3(0.22, 4.6, 0.22), Vector3(x, 2.3, 18), _materials["timber"], true)
 		Art.box(village, Vector3(1.2, 1.8, 0.04), Vector3(x + 0.56, 3.6, 18), _materials["red"])
@@ -2245,6 +2254,14 @@ func _interact() -> void:
 	if _needs_water_here():
 		action_requested.emit("drink_at_water",{})
 		return
+	var farm_station := Farm.nearest(_state,_player.position)
+	if not farm_station.is_empty():
+		var work := Farm.offer(_state,farm_station)
+		if not str(work.verb).is_empty():
+			action_requested.emit("farm_work",{"station":farm_station,"verb":work.verb})
+		else:
+			action_requested.emit("farm_hint",{"station":farm_station})
+		return
 	if _can_sit() and _figure.speed < 0.12:
 		var seat := _seat.nearest(_player)
 		if seat != null and _seat.begin(_player, _figure, seat):
@@ -2495,6 +2512,10 @@ func _update_context_hint() -> void:
 			return
 	if _needs_water_here():
 		_hint.text = "E · An der Wasserstelle trinken"
+		return
+	var farm_station := Farm.nearest(_state,_player.position)
+	if not farm_station.is_empty():
+		_hint.text = str(Farm.offer(_state,farm_station).hint)
 		return
 	if _can_sit() and _figure.speed < 0.12 and _seat.nearest(_player) != null:
 		_hint.text = "E · Hinsetzen"

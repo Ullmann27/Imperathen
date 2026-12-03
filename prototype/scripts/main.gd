@@ -392,6 +392,8 @@ func _show_provisions(feedback := "") -> void:
 	var bag: Dictionary = d.village.get("city_trade",{}).get("inventory",{})
 	for id: String in Survival.ITEMS:
 		if int(bag.get(id,0)) > 0:
+const ValdoraFarm := preload("res://scripts/domain/valdora_farm.gd")
+
 			choices.append({"label":"%s · %d im Beutel" % [Provisions.ITEMS[id].name,bag[id]],"action":"city_consume","payload":{"item_id":id}})
 	if choices.is_empty():
 		text += "\nAm Dorfbrunnen kannst du trinken. Am Familientisch kannst du aus dem Dorfvorrat Brei essen."
@@ -405,6 +407,10 @@ func _begin_drink() -> void:
 	if not session_started or screen not in ["playing","provisions"] or _drink_remaining > 0.0:
 		return
 	model.set_player_position(world.get_player_position())
+	if ValdoraFarm.available(d):
+		text += "\nWeizenhof nordöstlich des Dorfplatzes. " + ValdoraFarm.describe(d)
+		if ValdoraFarm.bread(d) > 0:
+			choices.append({"label":"Eigenes Weizenbrot essen · %d im Vorrat" % ValdoraFarm.bread(d),"action":"farm_eat","enabled":s.food<99.999})
 	if not Survival.available(model.data) or Survival.source(model.data).is_empty() or Survival.state(model.data).water >= 99.999:
 		return
 	if screen == "provisions":
@@ -837,7 +843,7 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 			_pause()
 		elif action == "drink_at_water":
 			_begin_drink()
-		elif action in ["eat_porridge","city_consume"]:
+		elif action in ["eat_porridge","city_consume","farm_eat"]:
 			_use_provision(action,payload)
 		return
 	if screen == "saved_life" and action not in ["saved_chronicle", "atlas", "cancel_new_game", "new_game"]:
@@ -1031,6 +1037,14 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 			ui.notify(CAST_NOTICE)
 			return {"ok":false, "message":CAST_NOTICE}
 	var chapter_choice := screen == "frontier_dialog" and command == "frontier_choice"
+		"farm_hint":
+			var station := ValdoraFarm.nearest(model.data,world.get_player_position())
+			if not station.is_empty() and station == str(payload.get("station","")):
+				ui.notify(str(ValdoraFarm.offer(model.data,station).hint))
+		"farm_work":
+			var work := _command(action,payload)
+			if work.ok:
+				world.farm_scene.cue(str(payload.get("verb","")))
 	var political_choice := screen == "village_dialog" and village_npc == "decimus" and command in ["politics_help", "politics_audience"]
 	var party_choice := screen in ["party_wheel","party_folio","village_dialog","dialog"] and (command == "choose_adult_path" or TravelParty.COMMAND_FIELDS.has(command) or Allegiance.COMMAND_FIELDS.has(command))
 	var village_choice := screen in ["village_panel", "village_dialog"] and command.begins_with("village_")
@@ -1048,7 +1062,8 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 	var command_id := "" if realtime_combat else "%s_%d" % [run_id, command_serial]
 	var political_command := command.begins_with("politics_")
 	var investigation_command := command.begins_with("village_investigation_")
-	var durable_change := command in ["choose_adult_path","village_dispatch_grain"] or investigation_command or political_command or TravelParty.COMMAND_FIELDS.has(command) or Allegiance.COMMAND_FIELDS.has(command) or gear_choice
+	var farm_work := command == "farm_work"
+	var durable_change := farm_work or command in ["choose_adult_path","village_dispatch_grain"] or investigation_command or political_command or TravelParty.COMMAND_FIELDS.has(command) or Allegiance.COMMAND_FIELDS.has(command) or gear_choice
 	var previous_data: Dictionary = model.data.duplicate(true) if durable_change else {}
 	if command == "village_childhood_action" or party_choice or investigation_command:
 		# Presence checks (Marcus at the lane or the stall) use the bodies as
@@ -1136,6 +1151,8 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 				_pause()
 		elif persisted and screen == "playing":
 			_play_mission_notice(str(result.get("message","")),previous_childhood_step,following)
+			if farm_work:
+				save_feedback = "Die Feldarbeit konnte nicht gespeichert werden. Vorräte und Bearbeitung bleiben unverändert."
 	return result
 
 

@@ -34,6 +34,7 @@ const POLITICAL_KEYS := LEGACY_KEYS + ["politics"]
 const KEYS := POLITICAL_KEYS + ["party"]
 const Wildlife := preload("res://scripts/domain/western_wildlife.gd")
 const Survival := preload("res://scripts/domain/player_survival.gd")
+const Farm := preload("res://scripts/domain/valdora_farm.gd")
 const RAID_STATUS := ["committed", "booked", "no_band"]
 ## Balance value (central): a promoted soldier serves a season in grade first.
 const MIN_DAYS_IN_GRADE := 90
@@ -341,6 +342,9 @@ static func validate(world: Dictionary) -> String:
 		if not Survival.valid(state.survival):
 			return "Die Versorgung des Spielers ist beschädigt."
 		keys.append("survival")
+	var has_farm: bool = state is Dictionary and state.has("farm")
+	if has_farm:
+		keys.append("farm")
 	if has_city:
 		keys.append("city")
 	if state is Dictionary and state.has("allegiance"):
@@ -350,6 +354,8 @@ static func validate(world: Dictionary) -> String:
 	var clock_error := Clock.validate(world)
 	if not clock_error.is_empty():
 		return clock_error
+	if has_farm and not Farm.valid(world,state.farm):
+		return "Das gespeicherte Weizenbeet oder sein Vorrat ist beschädigt."
 	var allegiance_error := Allegiance.validate(world)
 	if not allegiance_error.is_empty():
 		return allegiance_error
@@ -408,6 +414,8 @@ static func normalize(world: Dictionary) -> void:
 	var state: Dictionary = world.world_state
 	state.version = int(state.version)
 	Clock.normalize(world)
+	if state.has("farm"):
+		Farm.normalize(state.farm)
 	Politics.normalize(world)
 	for record: Dictionary in state.raids.values():
 		record.jdn = int(record.jdn)

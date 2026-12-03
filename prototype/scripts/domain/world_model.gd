@@ -26,6 +26,7 @@ const CityWatch = preload("res://scripts/domain/city_watch.gd")
 const CityCheckpoint = preload("res://scripts/domain/city_checkpoint.gd")
 const CityCatalog = preload("res://scripts/city_trade_catalog.gd")
 const CityTrade = preload("res://scripts/city_trade.gd")
+const Farm := preload("res://scripts/domain/valdora_farm.gd")
 const GearMarket = preload("res://scripts/domain/gear_market.gd")
 const TribalWorld = preload("res://scripts/domain/tribal_world.gd")
 const WorldClock = preload("res://scripts/domain/world_clock.gd")
@@ -196,6 +197,7 @@ func _run_command(command: String, args: Dictionary, command_id: String, session
 	command_fields.merge(CombatActions.COMMAND_FIELDS)
 	command_fields.merge(MoveUnlocks.COMMAND_FIELDS)
 	command_fields.merge(CityTrade.COMMAND_FIELDS)
+	command_fields.merge(Farm.COMMAND_FIELDS)
 	command_fields.merge(GearMarket.COMMAND_FIELDS)
 	command_fields.merge(Politics.COMMAND_FIELDS)
 	command_fields.merge(Party.COMMAND_FIELDS)
@@ -982,6 +984,8 @@ func politics_view() -> Dictionary:
 
 
 func _apply_command(state: Dictionary, command: String, args: Dictionary, sites: Dictionary, quote: Dictionary) -> Dictionary:
+	if Farm.COMMAND_FIELDS.has(command):
+		return Farm.apply(state,command,args)
 	if command in ["drink_at_water", "eat_porridge"]:
 		return Survival.use(state,command)
 	if Allegiance.COMMAND_FIELDS.has(command):
@@ -1292,6 +1296,8 @@ func _resolve_skirmish(state: Dictionary) -> Dictionary:
 
 
 func _validate_arguments(command: String, args: Dictionary) -> String:
+	if Farm.COMMAND_FIELDS.has(command):
+		return Farm.validate_arguments(command,args)
 	if Allegiance.COMMAND_FIELDS.has(command):
 		return Allegiance.validate_arguments(command,args)
 	if CityWatch.COMMAND_FIELDS.has(command):

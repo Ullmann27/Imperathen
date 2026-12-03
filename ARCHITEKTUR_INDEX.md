@@ -1125,6 +1125,21 @@
 - `static func view(data: Dictionary) -> Dictionary`
 - `static func validate(data: Dictionary) -> String`
 
+## prototype/scripts/domain/valdora_farm.gd
+
+- `extends RefCounted`
+- `static func available(world: Dictionary) -> bool`
+- `static func view(world: Dictionary) -> Dictionary`
+- `static func bread(world: Dictionary) -> int`
+- `static func describe(world: Dictionary) -> String`
+- `static func nearest(world: Dictionary, position: Vector3) -> String`
+- `static func stage(world: Dictionary, id: String) -> String`
+- `static func offer(world: Dictionary, id: String) -> Dictionary`
+- `static func valid(world: Dictionary, value: Variant) -> bool`
+- `static func normalize(value: Dictionary) -> void`
+- `static func validate_arguments(command: String, args: Dictionary) -> String`
+- `static func apply(world: Dictionary, command: String, args: Dictionary) -> Dictionary`
+
 ## prototype/scripts/domain/valdora_politics.gd
 
 - `extends RefCounted`
@@ -3574,6 +3589,13 @@
 - `func set_quality(profile: String) -> void`
 - `func release_household(id: String) -> void`
 - `func release_site(title: String) -> Node3D`
+
+## prototype/scripts/world/village/valdora_farm_scene.gd
+
+- `extends Node3D`
+- `func build(wheat: Mesh, sprouts: Mesh) -> void`
+- `func sync(world: Dictionary) -> void`
+- `func cue(verb: String) -> void`
 
 ## prototype/scripts/world/village/valdora_land.gd
 
