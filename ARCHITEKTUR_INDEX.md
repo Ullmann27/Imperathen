@@ -1949,12 +1949,13 @@
 - `class Atmosphere extends Control`
 - `func show_intro() -> void`
 - `func intro_is_full() -> bool`
-- `func show_menu(can_continue: bool) -> void`
+- `func show_menu(can_continue: bool, playable_save: bool = true, extras: bool = false) -> void`
 - `func show_game(state: Dictionary) -> void`
 - `func show_cinematic() -> void`
 - `func opening_preferences() -> Dictionary`
 - `func set_opening_reading(enabled: bool) -> void`
 - `func update_state(state: Dictionary) -> void`
+- `static func guidance_chapter(state: Dictionary) -> bool`
 - `func show_pause() -> void`
 - `func show_dialog(title: String, text: String, choices: Array) -> void`
 - `func show_frontier_dialog(dialog: Dictionary) -> void`

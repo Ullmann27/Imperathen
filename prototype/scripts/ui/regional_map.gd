@@ -15,6 +15,7 @@ const Land := preload("res://scripts/world/village/valdora_land.gd")
 const SPANS := [90.0,360.0,1800.0,8000.0,32000.0]
 var canvas: MapCanvas
 var index: MenuButton
+var allow_atlas := true
 var details: Label
 var route_button: Button
 var selected := ""
@@ -64,7 +65,8 @@ func _ready() -> void:
 				menu.add_item(place.name)
 				menu.set_item_metadata(menu.item_count-1,place.id)
 	menu.index_pressed.connect(func(item: int): _locate(str(menu.get_item_metadata(item))))
-	_button(header,"Atlas",func(): atlas_requested.emit())
+	if allow_atlas:
+		_button(header,"Atlas",func(): atlas_requested.emit())
 	_button(header,"Zurück",func(): close_requested.emit())
 	canvas = MapCanvas.new()
 	canvas.size_flags_vertical = Control.SIZE_EXPAND_FILL

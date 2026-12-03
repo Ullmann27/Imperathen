@@ -52,6 +52,8 @@ func _run() -> void:
 	game.ui.handle_back() # Intro to real, connected main menu.
 	await _frames()
 	var menu_state: Dictionary = game.model.data.duplicate(true)
+	_click("Extras")
+	await _frames()
 	_click("Figuren")
 	await _frames()
 	var gallery = game.ui._screen.find_child("FigureGallery",true,false)
@@ -95,11 +97,12 @@ func _run() -> void:
 	await _frames()
 	_click("Zurück")
 	await _frames()
-	_check(game.ui._view_state == "menu" and game.model.data == menu_state,"Return to menu without mutating campaign")
-	var picker: OptionButton = game.ui._screen.find_child("OriginPicker",true,false)
-	var wa: int = game.ui.ORIGIN_IDS.find("wa")
-	picker.select(wa)
-	picker.item_selected.emit(wa)
+	_check(game.ui._view_state == "menu_extras" and game.model.data == menu_state,"Return to Extras without mutating campaign")
+	_click("Zum Hauptmenü")
+	await _frames()
+	_check(game.ui._screen.find_child("OriginPicker",true,false) == null,"Uncast origins cannot be picked in the primary title flow")
+	# Rejected even if an old caller directly assigns the policy input.
+	game.ui.origin_id = "wa"
 	_click("Neues Leben")
 	if not game._village_cast_ready():
 		await _frames()

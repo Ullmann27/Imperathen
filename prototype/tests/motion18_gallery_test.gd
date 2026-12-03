@@ -37,6 +37,11 @@ func _run() -> void:
 	game.ui.handle_back()
 	await _frames()
 	var before: Dictionary = game.model.data.duplicate(true)
+	for button: Button in game.ui._screen.find_children("*", "Button", true, false):
+		if button.text == "Extras":
+			button.pressed.emit()
+			break
+	await _frames()
 	var entry: Button
 	for button: Button in game.ui._screen.find_children("*", "Button", true, false):
 		if button.text == "Figuren":

@@ -47,6 +47,10 @@ func _run() -> void:
 	ui.call("handle_back")
 	await _frames()
 	var before: Dictionary = game.get("model").data.duplicate(true)
+	if not _press(ui,"Extras"):
+		_finish()
+		return
+	await _frames()
 	if not _press(ui,"Figuren"):
 		_finish()
 		return
@@ -91,6 +95,8 @@ func _run() -> void:
 			await _frames()
 			_check(ui.get("_view_state") == "gallery" and gallery.find_child("ParentModelWorkbench",true,false) == null and gallery.get("current_id") == existing,"workbench back releases model and preserves gallery selection")
 	_press(gallery,"Zurück")
+	await _frames()
+	_press(ui,"Zum Hauptmenü")
 	await _frames()
 	_check(ui.get("_view_state") == "menu" and game.get("model").data == before and not game.get("session_started"),"normal return to menu does not start or touch campaign")
 	_finish()

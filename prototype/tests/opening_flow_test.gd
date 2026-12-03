@@ -142,6 +142,14 @@ func _run() -> void:
 	_check(saved.get("ok", false) and not Childhood.enabled(legacy.data), "An explicit extended-village legacy fixture is saved without creating childhood completion flags")
 	game._show_menu()
 	game.ui.action_requested.emit("continue", {})
+	if not game._village_cast_ready():
+		_check(game.screen == "saved_life" and game.model.data.world_id == legacy.data.world_id and game.model.data.world_id != world_id and not game.session_started,"Its actual legacy save is preserved in the read-only view when cast is incomplete")
+		var choices: Array = game.ui.get("_dialog_data").choices
+		_check(choices.any(func(choice: Dictionary) -> bool: return choice.get("action") == "new_game"),"The read-only view offers a protected new life instead of trying an unsupported film")
+		game._on_go_back_requested()
+		_check(game.screen == "menu","No stranded legacy view")
+		_report()
+		return # The playable legacy law below remains tested when it is admitted.
 	_check(game.screen == "playing" and game.model.data.world_id == legacy.data.world_id and game.model.data.world_id != world_id and not Childhood.enabled(game.model.data), "Continue loads the distinct legacy campaign without attaching the fresh child's checkpoint")
 	game._begin_opening(OpeningStory.sequence("italia"))
 	_check(game.screen == "opening" and game.opening_sequence.id == "first_day", "The saved legacy campaign still supports its original first-day presentation")

@@ -109,6 +109,7 @@ var _film_committing := false
 var _pending_well_action: Dictionary = {}
 var _jug_handoff_committing := ""
 var _well_committing := false
+var _new_life_from_archive := false
 
 
 func _init() -> void:
@@ -180,7 +181,11 @@ func _process(delta: float) -> void:
 	if screen == "playing":
 		world.set_frontier_time(float(model.data.world_seconds))
 		# Compass, local map and the context action follow the live world.
-		ui.update_navigation(world.navigation_view())
+		var navigation: Dictionary = world.navigation_view()
+		var player: Vector3 = world.get_player_position()
+		navigation["coach_position"] = Vector2(player.x,player.z)
+		navigation["coach_walking"] = world._movement_axis().length_squared() >= .01
+		ui.update_navigation(navigation)
 		autosave_elapsed += delta
 		if autosave_elapsed >= 45.0:
 			autosave_elapsed = 0.0
@@ -234,7 +239,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_pause()
 			get_viewport().set_input_as_handled()
 			return
-		if screen in ["saved_life", "saved_chronicle", "cast_notice", "save_notice"]:
+		if screen in ["saved_life", "saved_chronicle", "cast_notice", "save_notice", "new_life_confirm", "menu"]:
 			_on_go_back_requested()
 			get_viewport().set_input_as_handled()
 			return
@@ -247,7 +252,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		if screen == "playing":
-			_pause()
+			if mode == "map" and UIScript.guidance_chapter(model.data):
+				_set_mode("person")
+			else:
+				_pause()
 		elif screen == "paused":
 			_resume()
 		get_viewport().set_input_as_handled()
@@ -256,6 +264,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_go_back_requested() -> void:
 	if screen == "provisions":
 		_pause()
+		return
+	if screen == "new_life_confirm":
+		_cancel_life_replace()
 		return
 	if screen in ["cast_notice","save_notice","saved_life"]:
 		_show_menu()
@@ -485,7 +496,15 @@ func _show_menu() -> void:
 	world.set_mode("city")
 	world.set_menu_flight(not bool(ui.opening_preferences().get("reduce_motion", false)))
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	ui.show_menu(FileAccess.file_exists(SAVE_PATH) or FileAccess.file_exists(SAVE_PATH + ".bak"))
+	ui.origin_id = "italia"
+	var has_save := FileAccess.file_exists(SAVE_PATH) or FileAccess.file_exists(SAVE_PATH + ".bak")
+	var can_resume := false
+	if has_save:
+		# The menu never swaps the live world or writes a save when presenting its choices.
+		var probe := ModelScript.new()
+		if probe.load_game(SAVE_PATH).get("ok",false):
+			can_resume = world.visible or _supported_village_chapter(probe.data)
+	ui.show_menu(has_save,can_resume)
 	_log_menu_geometry.call_deferred()
 
 
@@ -518,17 +537,18 @@ func _start_cast_problem() -> String:
 	return ""
 
 
-func _supported_village_chapter() -> bool:
-	if not Childhood.active(model.data) or model.data.origin_id != "italia" or model.data.player.age != 12:
+func _supported_village_chapter(candidate: Dictionary = {}) -> bool:
+	var state: Dictionary = model.data if candidate.is_empty() else candidate
+	if not Childhood.active(state) or state.origin_id != "italia" or state.player.age != 12:
 		return false
-	if model.data.encounter.active or model.data.village.raid.active or not model.data.story.choices.is_empty():
+	if state.encounter.active or state.village.raid.active or not state.story.choices.is_empty():
 		return false
 	var outfit := preload("res://scripts/visuals/youth_outfit.gd")
 	# The village friend Marcus is his own figure (story_marcus), never the
 	# separate arena Marcus; without him the chapter waits instead of swapping.
-	if not outfit.installed(outfit.for_state(model.data)) or not preload("res://scripts/visuals/meshy_character_registry.gd").youth_friend_installed():
+	if not outfit.installed(outfit.for_state(state)) or not preload("res://scripts/visuals/meshy_character_registry.gd").youth_friend_installed():
 		return false
-	var step := Childhood.current_step(model.data)
+	var step := Childhood.current_step(state)
 	var target := str(step.get("npc", ""))
 	if target not in ["", "player", "marcus"] and not AdultCast.complete(target):
 		return false
@@ -609,10 +629,11 @@ func _show_saved_life() -> void:
 	var message := "Alter: %d Jahre." % int(model.data.player.age)
 	if not objective.is_empty():
 		message += " Aktuelle Aufgabe: " + objective
-	message += "\nFür die begehbare Kampagnenwelt fehlen individuelle Figuren. Chronik und Weltatlas öffnen deinen gespeicherten Stand."
+	message += "\nDiesen Abschnitt kannst du in dieser Installation noch nicht weiterspielen. Dein bisheriger Stand bleibt erhalten. Du kannst ihn in der Chronik oder im Atlas ansehen oder nach Bestätigung ein neues Leben beginnen."
 	ui.show_dialog("Dein Spielstand", message, [
 		{"label":"Chronik lesen", "action":"saved_chronicle"},
 		{"label":"Weltatlas öffnen", "action":"atlas"},
+		{"label":"Neues Leben beginnen", "action":"new_game"},
 		{"label":"Zum Hauptmenü", "action":"cancel_new_game"}])
 
 
@@ -635,19 +656,34 @@ func _preview_historical_prologue() -> void:
 
 
 func _request_new_game() -> void:
+	if screen not in ["menu", "saved_life"]:
+		return
+	_new_life_from_archive = screen == "saved_life"
 	var problem := _start_cast_problem()
 	if not problem.is_empty():
-		_show_cast_notice(problem)
+		if _new_life_from_archive:
+			ui.notify(problem)
+		else:
+			_show_cast_notice(problem)
 		return
 	if FileAccess.file_exists(SAVE_PATH) or FileAccess.file_exists(SAVE_PATH + ".bak"):
-		screen = "dialog"
+		screen = "new_life_confirm"
 		world.set_active(false)
-		ui.show_dialog("Ein neues Leben", "Eine neue Partie ersetzt den aktiven Spielstand. Die automatische Sicherung ist kein Archiv für frühere Partien. Wirklich neu beginnen?", [
+		ui.show_dialog("Ein neues Leben", "Wenn du neu beginnst, wird dein bisheriger Spielstand ersetzt. Die automatische Sicherung ist kein Archiv für frühere Partien. Möchtest du neu beginnen?", [
 			{"label": "Neues Leben beginnen", "action": "confirm_new_game"},
-			{"label": "Zurück zum Hauptmenü", "action": "cancel_new_game"}
+			{"label": "Abbrechen", "action": "cancel_life_replace"}
 		])
 	else:
 		_start_new_game()
+
+
+func _cancel_life_replace() -> void:
+	if screen != "new_life_confirm":
+		return
+	if _new_life_from_archive:
+		_show_saved_life()
+	else:
+		_show_menu()
 
 
 func _start_new_game() -> void:
@@ -783,7 +819,7 @@ func _request_menu() -> void:
 
 
 func _set_mode(next_mode: String) -> void:
-	if screen != "playing":
+	if screen != "playing" or (next_mode == "city" and UIScript.guidance_chapter(model.data)):
 		return
 	mode = next_mode
 	world.set_mode(mode)
@@ -802,7 +838,7 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 		elif action in ["eat_porridge","city_consume"]:
 			_use_provision(action,payload)
 		return
-	if screen == "saved_life" and action not in ["saved_chronicle", "atlas", "cancel_new_game"]:
+	if screen == "saved_life" and action not in ["saved_chronicle", "atlas", "cancel_new_game", "new_game"]:
 		return
 	if screen == "saved_chronicle":
 		if action == "resume":
@@ -866,7 +902,10 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 		"intro_finished": _show_menu()
 		"preview_prologue": _preview_historical_prologue()
 		"new_game": _request_new_game()
-		"confirm_new_game": _start_new_game()
+		"confirm_new_game":
+			if screen == "new_life_confirm":
+				_start_new_game()
+		"cancel_life_replace": _cancel_life_replace()
 		"cancel_new_game": _show_menu()
 		"continue": _continue_game()
 		"pause": _pause()
@@ -1568,7 +1607,7 @@ func _begin_opening(sequence: Dictionary, start_index: int = 0) -> void:
 		"objective": true, "final": true,
 		"objective_title": str(sequence.get("objective_title", "Dein nächster Schritt")),
 		"objective_text": str(sequence.get("objective_text", "")),
-		"advance_label": str(sequence.get("handoff_label","Zur Ausbildung" if int(model.data.player.age) >= 18 else "Ins Dorf"))})
+		"advance_label": str(sequence.get("handoff_label","Weiter nach Valdora" if str(sequence.get("id","")) == "i00_aquileia" else ("Zur Ausbildung" if int(model.data.player.age) >= 18 else "Selbst spielen")))})
 	screen = "opening"
 	mode = "person"
 	world.set_mode(mode)
