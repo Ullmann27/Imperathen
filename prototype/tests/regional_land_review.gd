@@ -45,21 +45,27 @@ func _run() -> void:
 		"western_pass": Vector2(-9500,-10000)}
 	var settlements := Places.new()
 	stage.add_child(settlements)
+	settlements.ground_changed.connect(ground.set_earthworks)
 	var hours := [12]
 	var angles := [0]
 	if args.size() == 2:
 		targets.clear()
-		if args[1] == "rhine":
+		if args[1] in ["rhine","earth"]:
 			settlements.sync_tribes(preload("res://scripts/domain/tribal_world.gd").new_state(58))
 		elif args[1] != "roman":
-			printerr("Select roman or rhine.")
+			printerr("Select roman, rhine or earth.")
 			quit(2)
 			return
-		for id: String in settlements.places:
-			if (args[1] == "rhine") == id.begins_with("tribe_"):
-				targets[id] = settlements.places[id].center
-		hours = [12,22]
-		angles = [0,120,240]
+		if args[1] == "earth":
+			var site: Dictionary = settlements.places.tribe_ubii_rhine_s1
+			targets["work_pit"] = site.center+Vector2(10,8)
+			targets["ditch"] = site.center+Terrain.Earth.rim(site.center,0,Terrain.Earth.radius(site.counts.longhouse)+24.5)
+		else:
+			for id: String in settlements.places:
+				if (args[1] == "rhine") == id.begins_with("tribe_"):
+					targets[id] = settlements.places[id].center
+			hours = [12,22]
+			angles = [0,120,240]
 	var frames := 0
 	for id: String in targets:
 		var point: Vector2 = targets[id]
@@ -75,6 +81,9 @@ func _run() -> void:
 				var eye := Vector3(68,42,76) if id != "oakwood" else Vector3(18,9,24)
 				if args.size() == 2 and angle == 120:
 					eye = Vector3(9,3,14) if not id.begins_with("tribe_") else Vector3(-2,3,15)
+				if id in ["work_pit","ditch"]:
+					eye = Vector3(6,1.3,-.4) if id=="work_pit" else Vector3(5,2,6)
+					target.y = Terrain.cut_surface(point,settlements.cuts)+.16
 				camera.position = target + eye.rotated(Vector3.UP,deg_to_rad(angle))
 				camera.look_at(target)
 				await process_frame

@@ -26,19 +26,21 @@ const OUTLINES := {"villa":Vector3(11,4,10), "inn":Vector3(7,4,5), "store":Vecto
 var center: Vector2
 var lod: int
 var buildings := {}
+var cuts := {}
 var _batches := {}
 var _surfaces := {}
 var _body := StaticBody3D.new()
 
-func setup(at: Vector2, level: int) -> void:
+func setup(at: Vector2, level: int, ground_cuts: Dictionary = {}) -> void:
 	center = at
 	lod = level
+	cuts = ground_cuts
 	position = Vector3(at.x, Terrain.surface_height(at), at.y)
 	add_child(_body)
 	_body.collision_mask = 0
 
 func height(p: Vector2) -> float:
-	return Terrain.surface_height(center + p) - position.y
+	return Terrain.cut_surface(center+p,cuts)-position.y
 
 static func _parts(kind: String, level: int) -> Array:
 	var asset: String = MODELS[kind]

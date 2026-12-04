@@ -48,7 +48,7 @@ func _layer(label: String) -> MeshInstance3D:
 	return node
 
 
-## Height of the range above the regional ground: 0 inside the 32 km region
+## Height of the range above the regional ground: 0 inside the playable region
 ## and to its south, foothills from the northern, western and eastern edge.
 static func massif_height(p: Vector2) -> float:
 	var beyond := maxf(absf(p.x), absf(p.y)) - Plan.WORLD_HALF_M

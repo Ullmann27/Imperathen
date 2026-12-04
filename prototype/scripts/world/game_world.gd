@@ -252,6 +252,8 @@ func sync_state(state: Dictionary) -> void:
 	_build_scene()
 	_state = state
 	regional_settlements.sync_tribes(state.get("tribes",{}),true)
+	if not state.get("village",{}).get("enabled",false):
+		regional_settlements.unload()
 	farm_scene.sync(state)
 	crops.get_node("GrainHeads").visible = not farm_scene.visible
 	# Keep nearby interaction text compact; large 3D labels can cover the map.
@@ -920,6 +922,7 @@ func _build_scene() -> void:
 	add_child(regional_terrain)
 	regional_settlements.name = "RegionalSettlements"
 	add_child(regional_settlements)
+	regional_settlements.ground_changed.connect(regional_terrain.set_earthworks)
 	western_doe = WesternDoe.new()
 	western_doe.name = "WestWildlife"
 	add_child(western_doe)

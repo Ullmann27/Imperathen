@@ -30,16 +30,26 @@ static func sites(state: Dictionary) -> Dictionary:
 	return result
 
 static func _rim(y: Yard,angle: float,radius: float) -> Vector2:
-	var bank := Relief.shore(y.center).x < 350
-	var axes := Vector2(.76,1.26) if bank else Vector2(1.13,.91)
-	var phase := fmod(y.center.x*.01,TAU)
-	return Vector2.from_angle(angle)*axes*radius*(1+.07*sin(3*angle+phase)+.04*cos(5*angle-phase))
+	return Yard.Terrain.Earth.rim(y.center,angle,radius)
 
-static func build(y: Yard, site: Dictionary, day: bool) -> void:
+static func activity(y: Yard,site: Dictionary,period: String) -> void:
+	if period == "night": return
+	var smithies := int(site.counts.smithy)
+	for i in smithies:
+		if site.fuel and fposmod(i*71.0+45,100.0)>=float(site.damage):
+			_smoke(y,Vector2(11+i*9,12))
+	if y.lod == 0 and int(site.counts.hall)+smithies>0:
+		if period == "market":
+			y.model("table",-5,1.5)
+			y.model("basket",-5,1.5,0,Vector3.ONE,.88)
+		elif int(site.counts.granary)>0:
+			y.model("basket",-11,5)
+
+static func build(y: Yard, site: Dictionary) -> void:
 	var counts: Dictionary = site.counts
 	var n := int(counts.longhouse)
 	var clusters := maxi(1,ceili(n/3.0))
-	var radius := maxf(24,clusters*33.0/TAU)
+	var radius := Yard.Terrain.Earth.radius(n)
 	var phase := fmod(absf(y.center.x)*.017,TAU)
 	for i in n:
 		var angle := phase + TAU*floori(i/3.0)/clusters
@@ -75,7 +85,6 @@ static func build(y: Yard, site: Dictionary, day: bool) -> void:
 						for dz: int in [-2,2]:
 							var h := y.height(p+Vector2(0,dz))
 							y.beam(Vector3(p.x-3,h,p.y+dz),Vector3(p.x+2.7,h,p.y+dz),.85,.78,"soil")
-					if day and site.fuel and not burned: _smoke(y,kiln)
 				"granary": _granary(y,Vector2(-13-i%3*7,4+floori(i/3.0)*9),burned)
 				"watchpost": _tower(y,_rim(y,PI*.5,radius+18)+Vector2(6,0),burned)
 				"palisade": _perimeter(y,radius+21+i*4)
@@ -83,9 +92,6 @@ static func build(y: Yard, site: Dictionary, day: bool) -> void:
 	if y.lod != 0: return
 	y.path(_rim(y,PI*.5,radius+33),Vector2(0,0),3.7)
 	y.path(Vector2(-17,0),Vector2(16,0),2.8)
-	if day and int(counts.hall)+int(counts.smithy)>0:
-		y.model("table",-5,1.5)
-		y.model("basket",-5,1.5,0,Vector3.ONE,.88)
 	var fields := int(site.fields)
 	for i in ceili(fields/30.0):
 		var angle := phase+(i+0.5)*TAU/maxi(3,ceili(fields/30.0))

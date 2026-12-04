@@ -1,5 +1,6 @@
 extends Node3D
 ## Architecture only. No NPC, voice, vendor, animal or actor proxy is created here.
+signal ground_changed(cuts: Dictionary)
 const Roman := preload("res://scripts/world/land/roman_yards.gd")
 const Yard := preload("res://scripts/world/land/settlement_yard.gd")
 const Plan := preload("res://scripts/world/world_stream_plan.gd")
@@ -8,11 +9,20 @@ var places := {}
 var residents := {}
 var pins: Array[Dictionary] = []
 var _tribes := {}
+var cuts := {}
+var _ground_key := []
 
 func sync_tribes(committed: Dictionary, force := false) -> void:
 	if not force and is_same(committed,_tribes): return
 	_tribes = committed
 	var new_sites := Rhine.sites(committed)
+	var key := []
+	for site: Dictionary in new_sites.values():
+		key.append([site.center,site.counts.longhouse,site.counts.smithy,site.counts.palisade])
+	if key != _ground_key:
+		_ground_key = key
+		cuts = Yard.Terrain.Earth.sectors(new_sites)
+		ground_changed.emit(cuts)
 	var next_pins: Array[Dictionary] = []
 	for id: String in places.keys():
 		if places[id].has("pin") and not new_sites.has(id):
@@ -36,26 +46,48 @@ func _ready() -> void:
 
 func follow(player: Vector3, hour: float) -> void:
 	var p := Vector2(player.x,player.z)
-	var day := hour >= 7 and hour < 18
+	var period := "market" if hour>=7 and hour<18 else ("stores" if hour>=5 and hour<20 else "night")
 	for id: String in places:
 		var site: Dictionary = places[id]
 		var distance := p.distance_to(site.center)
 		var level := 0 if distance <= 150 else (1 if distance <= 600 else 2)
-		var key := [level,day if level == 0 or site.get("fuel",false) and int(site.counts.smithy)>0 else false]
 		if residents.has(id):
 			var current: Yard = residents[id]
-			if distance <= 3000 and current.get_meta("key") == key: continue
+			if distance <= 3000 and current.lod == level:
+				_update_activity(current,id,site,period)
+				continue
 			current.free()
 			residents.erase(id)
 		if distance > 3000: continue
 		var yard := Yard.new()
 		yard.name = id
-		yard.setup(site.center,level)
+		yard.setup(site.center,level,cuts if site.has("pin") and level==0 else {})
 		if site.has("pin"):
-			Rhine.build(yard,site,day)
+			Rhine.build(yard,site)
 		else:
-			Roman.build(yard,id,day)
+			Roman.build(yard,id)
 		yard.finish()
-		yard.set_meta("key",key)
 		add_child(yard)
 		residents[id] = yard
+		_update_activity(yard,id,site,period)
+
+func _update_activity(yard: Yard,id: String,site: Dictionary,period: String) -> void:
+	if yard.lod>0 and not site.get("fuel",false): return
+	if yard.get_meta("period","")==period: return
+	yard.set_meta("period",period)
+	var old := yard.get_node_or_null("Workday")
+	if old: old.free()
+	if period=="night": return
+	var tools := Yard.new()
+	tools.name = "Workday"
+	tools.setup(yard.center,yard.lod,yard.cuts)
+	if site.has("pin"): Rhine.activity(tools,site,period)
+	else: Roman.activity(tools,id,period)
+	tools.finish()
+	tools.position = Vector3.ZERO
+	if tools.get_child_count(): yard.add_child(tools)
+	else: tools.free()
+
+func unload() -> void:
+	for yard: Yard in residents.values(): yard.free()
+	residents.clear()

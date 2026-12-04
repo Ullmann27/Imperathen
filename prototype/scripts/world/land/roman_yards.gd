@@ -3,13 +3,30 @@ extends RefCounted
 const Yard := preload("res://scripts/world/land/settlement_yard.gd")
 const IDS := ["western_farm","eastern_quarries","river_town"]
 
-static func build(y: Yard, id: String, daytime: bool) -> void:
+static func build(y: Yard, id: String) -> void:
 	match id:
-		"western_farm": _farm(y,daytime)
-		"eastern_quarries": _quarry(y,daytime)
-		"river_town": _port(y,daytime)
+		"western_farm": _farm(y)
+		"eastern_quarries": _quarry(y)
+		"river_town": _port(y)
 
-static func _farm(y: Yard, day: bool) -> void:
+static func activity(y: Yard,id: String,period: String) -> void:
+	if y.lod != 0 or period == "night": return
+	match id:
+		"western_farm":
+			if period == "market": y.model("sacks",-17,0)
+			else: y.model("basket",-22,5)
+		"eastern_quarries":
+			if period == "market": y.model("table",-9,-1,-10)
+			else: y.model("basket",-22,-1)
+		"river_town":
+			for z: int in [-17,17]:
+				if period == "market":
+					y.model("table",_bank(y,z)+27,z,65)
+					y.model("basket",_bank(y,z)+27,z,65,Vector3.ONE,.88)
+				else:
+					y.model("amphora",_bank(y,z)+15,z+3.1)
+
+static func _farm(y: Yard) -> void:
 	y.model("villa",-5,-14)
 	for z: int in [-8,6,20]:
 		y.model("store",-24,z,90)
@@ -23,13 +40,12 @@ static func _farm(y: Yard, day: bool) -> void:
 	y.model("well",4,4)
 	y.model("trough",-17,7,90)
 	y.model("table",-17,0)
-	if day: y.model("sacks",-17,0)
 	y.field(Vector2(-49,-21),27,18)
 	y.field(Vector2(24,7),20,22)
 	for i in 10:
 		y.model("olive",-35+(i%5)*7.4,-32-floori(i/5.0)*9+sin(i)*1.5,i*53)
 
-static func _quarry(y: Yard, day: bool) -> void:
+static func _quarry(y: Yard) -> void:
 	y.model("quarry",0,-24)
 	for i in 4:
 		y.model("inn",-24+i*13,14+i*2,-10)
@@ -41,15 +57,14 @@ static func _quarry(y: Yard, day: bool) -> void:
 	y.path(Vector2(-44,2),Vector2(38,14),4)
 	y.path(Vector2(5,9),Vector2(10,-16),3.2)
 	y.model("trough",-12,5,-10)
-	y.model("cart",21,8,90)
+	_cart(y,Vector2(21,8),90)
 	for i in 6:
 		var x := 16.0 + i % 3 * 2.2
 		var z := -13.0 + floori(i/3.0)*2
 		var h := y.height(Vector2(x,z))+.36
 		y.beam(Vector3(x-1,h,z),Vector3(x+1,h,z),1.2,.72,"stone")
-	if day: y.model("table",-9,-1,-10)
 
-static func _port(y: Yard, day: bool) -> void:
+static func _port(y: Yard) -> void:
 	# The storage street follows the bend; inland lanes fan out from the basilica.
 	for i in 7:
 		var z := -39.0 + 13*i
@@ -73,12 +88,17 @@ static func _port(y: Yard, day: bool) -> void:
 	y.model("well",47,10)
 	for z: int in [-17,17]:
 		y.model("stall",_bank(y,z)+30,z,65)
-		if day: y.model("table",_bank(y,z)+27,z,65)
 	for i in 12:
 		var z := -31.0 + (i%4)*19.0
 		y.model("amphora",_bank(y,z)+11+i/4,z+i%3*1.1,i*17)
 	for i in 3:
-		y.model("cart",_bank(y,i*22-19)+23,i*22-19,25)
+		_cart(y,Vector2(_bank(y,i*22-19)+23,i*22-19),25)
+
+static func _cart(y: Yard,p: Vector2,yaw: float) -> void:
+	y.model("cart",p.x,p.y,yaw)
+	for side: int in [-1,1]:
+		var wheel := p+Vector2(side*.77,-.16).rotated(-deg_to_rad(yaw))
+		y.model("wheel",wheel.x,wheel.y,yaw,Vector3.ONE,.53+y.height(p)-y.height(wheel))
 
 static func _bank(y: Yard,z: float) -> float:
 	return Yard.Terrain.Plan.Relief.river_x(y.center.y+z)+62-y.center.x

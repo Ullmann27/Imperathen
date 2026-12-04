@@ -64,13 +64,15 @@ Farbraum: Im eingestellten Compatibility-Renderer (Desktop und Android) zeigen r
 
 Prüfung: `prototype/tests/village_backdrop_test.gd` (Gruppe `village_backdrop`) misst an den echten Netzen und am Physikserver: 0 von 36 263 Hügelpunkten unter dem Gelände, Rand ≤ 0,2 mm am Gelände, Abwärtsstrahlen ≤ 0,2 mm zur sichtbaren Fläche, waagerechte Strahlen aus Norden und von beiden Enden werden am Hang gestoppt, die Produktionsfigur steigt in 10 s Laufen auf den Hang und überquert ihn vollständig (Bodenkontakt ≤ 2 mm zur sichtbaren Fläche), kein Wasser unter dem Hang. Hangneigung: 70 % der Fläche unter 30°, 26 % 30–45°, 3 % über 45° (steilste Fläche 55°; die Figur steigt bis 45°). Eine Messung auf dem Fold7 steht aus.
 
-## Geprüfte Assetkandidaten
-
-### Neue Regionalorte (öffentlicher Bau, ohne Besetzung)
+## Neue Regionalorte (öffentlicher Bau, ohne Besetzung)
 
 Die **Westlichen Höfe** gruppieren Speicher, Unterkünfte, Brunnen, Olivenhain und Feldstreifen um einen Gutshof. Im **Dorf an den Ostbrüchen** folgt die Häuserzeile dem Transportweg zwischen Abbau, Steinlager und offenen Werkstätten. **Ripa Frumentaria** ist eine fiktive Flusshandelsstadt: drei hölzerne Landestege, eine dem tatsächlichen Ufer folgende Speicherstraße und dahinter Läden, mehrgeschossige Insulae und eine Basilika. Keine Kopie eines Stadtplans; die Fernverbindungen sind nach wie vor geplant.
 
-Die Orte verwenden öffentliche Bau- und Warenmodelle. Sie haben Nahkollision, keine Händler-, Gesprächs- oder Tierattrappen. Markt- und Arbeitsausstattung wechselt um 7 und 18 Uhr **Spielzeit**, nicht nach der Geräteuhr. `regional_settlements_test.gd` prüft die Entfernungswechsel und das Entfernen der Kollision. `regional_land_review.gd -- /absoluter/privater/ordner roman` erzeugt pro Ort sechs lokale Bilder (drei Seiten, 12 und 22 Uhr). Darauf sind Grundrisse und Uferstege unterscheidbar; der Fernboden zeigt Wiederholungen, die Orte sind sichtbar unbesetzt. Keine Freigabe für Bewohner, Kampf, historische Rekonstruktion oder Fold7-Leistung.
+Die Orte verwenden öffentliche Bau- und Warenmodelle. Von 5–7 und 18–20 Uhr Spielzeit steht die Ausstattung am Lager; von 7–18 Uhr sind die Waren am Arbeitsplatz, nachts sind sie weg. Nur diese Ausstattung und ihre Kollision wechseln, nicht das Gebäude oder die Wirtschaft im Spielstand. Es gibt keine unsichtbaren Verkäufer, Gespräche oder Tierattrappen. Siehe [Meshy-Bedarf je Rolle](../44_integration/MESHY_BEDARF_REGIONALORTE.md).
+
+`regional_settlements_test.gd` prüft Entfernungswechsel und Physik. `regional_land_review.gd -- /absoluter/privater/ordner roman` erzeugt pro Ort sechs lokale Bilder (drei Seiten, 12 und 22 Uhr). Darauf sind Grundrisse und Uferstege unterscheidbar; der Fernboden zeigt Wiederholungen, die Orte sind sichtbar unbesetzt. Keine Freigabe für Bewohner, Kampf, historische Rekonstruktion oder Fold7-Leistung.
+
+## Geprüfte Assetkandidaten
 
 Die technischen Angaben in dieser Tabelle sind **Angaben der jeweiligen Anbieter**, keine bereits an heruntergeladenen Bytes verifizierten Befunde. Download, tatsächliche Skelettstruktur, Animationsexport und Godot-Import sind bei diesen Fremdmodellen noch nicht nachgewiesen.
 

@@ -3248,8 +3248,10 @@
 ## prototype/scripts/world/land/regional_settlements.gd
 
 - `extends Node3D`
+- `signal ground_changed(cuts: Dictionary)`
 - `func sync_tribes(committed: Dictionary, force := false) -> void`
 - `func follow(player: Vector3, hour: float) -> void`
+- `func unload() -> void`
 
 ## prototype/scripts/world/land/regional_waters.gd
 
@@ -3262,22 +3264,34 @@
 - `static func add_cell(cell: Node3D, size_m: float, surface: Callable) -> void`
 - `static func collision(cell: Node3D, enabled: bool) -> void`
 
+## prototype/scripts/world/land/rhine_earthworks.gd
+
+- `extends RefCounted`
+- `static func radius(houses: int) -> float`
+- `static func rim(center: Vector2,angle: float,r: float) -> Vector2`
+- `static func sectors(sites: Dictionary) -> Dictionary`
+- `static func depth(p: Vector2,cuts: Array) -> float`
+- `static func triangle(a: float,b: float,c: float,d: float,f: Vector2) -> float`
+- `static func append_tile(mesh: SurfaceTool,tile_id: int,p: Vector2,cell_origin: Vector2,size_m: float,h: Vector4,cuts: Array) -> void`
+
 ## prototype/scripts/world/land/rhine_yards.gd
 
 - `extends RefCounted`
 - `static func project(site: Dictionary) -> Vector2`
 - `static func sites(state: Dictionary) -> Dictionary`
-- `static func build(y: Yard, site: Dictionary, day: bool) -> void`
+- `static func activity(y: Yard,site: Dictionary,period: String) -> void`
+- `static func build(y: Yard, site: Dictionary) -> void`
 
 ## prototype/scripts/world/land/roman_yards.gd
 
 - `extends RefCounted`
-- `static func build(y: Yard, id: String, daytime: bool) -> void`
+- `static func build(y: Yard, id: String) -> void`
+- `static func activity(y: Yard,id: String,period: String) -> void`
 
 ## prototype/scripts/world/land/settlement_yard.gd
 
 - `extends Node3D`
-- `func setup(at: Vector2, level: int) -> void`
+- `func setup(at: Vector2, level: int, ground_cuts: Dictionary = {}) -> void`
 - `func height(p: Vector2) -> float`
 - `func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, lift := 0.0, charred := false) -> void`
 - `static func paint(kind: String) -> StandardMaterial3D`
@@ -3373,6 +3387,8 @@
 
 - `extends Node3D`
 - `func follow(position: Vector3, quality: String, velocity: Vector3 = Vector3.ZERO) -> void`
+- `func set_earthworks(next: Dictionary) -> void`
+- `static func cut_surface(p: Vector2,cuts_by_sector: Dictionary) -> float`
 - `static func ground_color(global_point: Vector3) -> Color`
 - `static func surface_height(position: Vector2) -> float`
 - `func report() -> Dictionary`

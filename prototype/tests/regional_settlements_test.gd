@@ -2,11 +2,13 @@ extends SceneTree
 const Places := preload("res://scripts/world/land/regional_settlements.gd")
 const Sim := preload("res://scripts/domain/tribal_world.gd")
 var failures := 0
+var checks := 0
 
 func _initialize() -> void:
 	_run.call_deferred()
 
 func check(ok: bool, message: String) -> void:
+	checks += 1
 	if not ok:
 		failures += 1
 		printerr("FAIL ",message)
@@ -24,7 +26,10 @@ func _run() -> void:
 		world.follow(at,17.5)
 		check(world.residents[id] == near,id+" no rebuild within working hours")
 		world.follow(at,22)
+		check(world.residents[id] == near and not near.has_node("Workday"),id+" closing the yard removes wares without rebuilding its solid walls")
 		check(world.residents[id].find_children("*","CollisionShape3D",true,false).size() < shapes,id+" no invisible daytime equipment overnight")
+		world.follow(at,5)
+		check(near.has_node("Workday") and near.get_meta("period")=="stores",id+" early deliveries use the store yard rather than the sales display")
 		world.follow(at+Vector3.RIGHT*151,12)
 		check(world.residents[id].lod == 1 and world.residents[id].find_children("*","CollisionShape3D",true,false).is_empty(),id+" no remote collision")
 		world.follow(at+Vector3.RIGHT*601,12)
@@ -33,7 +38,7 @@ func _run() -> void:
 		check(not world.residents.has(id),id+" distant site unloaded")
 	await _rhine(world)
 	world.free()
-	print("REGIONAL_SETTLEMENTS_RESULT failures=",failures)
+	print("REGIONAL_SETTLEMENTS_RESULT checks=%d failures=%d" % [checks,failures])
 	quit(1 if failures else 0)
 
 func _ray(a: Vector3,b: Vector3) -> Dictionary:
@@ -42,6 +47,9 @@ func _ray(a: Vector3,b: Vector3) -> Dictionary:
 func _rhine(world: Places) -> void:
 	var tribes := Sim.new_state(58)
 	var before := tribes.duplicate(true)
+	var terrain := Places.Yard.Terrain.new()
+	root.add_child(terrain)
+	world.ground_changed.connect(terrain.set_earthworks)
 	world.sync_tribes(tribes)
 	check(world.pins.size()==6,"Only the six active tribes produce initial pins; no hidden band or unbuilt sites")
 	for gid: String in ["ubii_rhine","eichenhang","ravensteg"]:
@@ -60,6 +68,19 @@ func _rhine(world: Places) -> void:
 			var hall := Vector3(at.x,Places.Yard.Terrain.surface_height(at+Vector2(0,-7)),at.y-7)
 			check(_ray(hall+Vector3(10,1.3,0),hall+Vector3(4,1.3,0)).is_empty(),"Open hall doorway has player-height clearance")
 			check(not _ray(hall+Vector3(0,1.3,-5),hall+Vector3(0,1.3,-2)).is_empty(),"Actual hall side wall stops a physics ray")
+			for i in 12: terrain.follow(pos,"balanced")
+			await physics_frame
+			await physics_frame
+			var ring := Places.Yard.Terrain.Earth.radius(int(s.buildings.longhouse))+24.5
+			var trench := at+Places.Yard.Terrain.Earth.rim(at,0,ring)
+			var gate := at+Places.Yard.Terrain.Earth.rim(at,PI*.5,ring)
+			for p: Vector2 in [at+Vector2(10,8),trench,gate]:
+				var raw := Places.Yard.Terrain.surface_height(p)
+				var expected := Places.Yard.Terrain.cut_surface(p,world.cuts)
+				var origin := Vector3(p.x,raw+.10,p.y)
+				var floor_hit := _ray(origin,origin-Vector3.UP*2)
+				check(not floor_hit.is_empty() and absf(floor_hit.position.y-expected)<.025,"Physical ground agrees with the actual fine triangles at "+str(p))
+				check((raw-expected>.44) if p!=gate else is_equal_approx(raw,expected),"Recessed workshop and trench, level gateway")
 			world.follow(pos+Vector3.RIGHT*600,12)
 			check(world.residents[id].lod==1 and world.residents[id].find_children("*","CollisionShape3D",true,false).is_empty(),"Middle zone has no stale walls")
 			world.follow(pos+Vector3.RIGHT*3000,12)
@@ -80,3 +101,4 @@ func _rhine(world: Places) -> void:
 	check(not world.residents.tribe_eichenhang_s1.buildings.has("smithy"),"Updated building count removes workshop")
 	world.sync_tribes(Sim.new_state(58,Sim.NO_SCENARIO))
 	check(world.pins.is_empty() and world.places.size()==3 and not world.residents.has("tribe_eichenhang_s1"),"Changing era removes tribal architecture and all its pins")
+	terrain.free()
