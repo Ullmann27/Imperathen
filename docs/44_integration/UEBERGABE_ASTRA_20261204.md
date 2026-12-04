@@ -97,6 +97,20 @@ awk '{print $1"  "$2}' <gruppe>_TEILE.sha256 | sha256sum -c    # Spalten: SHA-25
 cat <gruppe>.tar.xz.* | xz -d | tar x
 ```
 
+**Ziviler Junge: Das Archiv enthält die Vorstufe.** Die Dateien `hero_meshy_italia_civil_0..3.glb` und
+`accad_youth_civil_motion.json` in `runtime/` entsprechen `PREVIOUS_CIVIL` in `tools/integration/stage_local_originals.py`.
+Die festgeschriebene Fassung (`PINNED_OUTPUTS`, Hals und Brauen nachgearbeitet) erzeugt das Werkzeug selbst. Es ist
+kein Ersatz und keine Neuanschaffung nötig. Nachgeprüft am 04.12.2026: Alle vier Stufen und die Bewegungsdatei treffen
+die Pins; `--check` meldet `IMPERATHEN_LOCAL_ORIGINALS_PRESENT 10`.
+
+```bash
+mkdir -p ../civil && for i in 0 1 2 3; do cp ../imperathen-archiv/runtime/prototype/assets/characters/hero_meshy_italia_civil_$i.glb ../civil/; done
+cp ../imperathen-archiv/runtime/prototype/assets/animations/accad_youth_civil_motion.json ../civil/
+(cd ../civil && sha256sum * > SHA256SUMS)
+python3 tools/integration/stage_local_originals.py --prebuilt ../civil   # erwartet: IMPERATHEN_LOCAL_ORIGINALS_STAGED prebuilt 10
+python3 tools/integration/stage_local_originals.py --check               # erwartet: IMPERATHEN_LOCAL_ORIGINALS_PRESENT 10
+```
+
 Das private GitLab-Projekt bleibt unverändert als Ursprung bestehen. Nur dort liegen der QA-Signierschlüssel und die
 drei QA-APKs.
 
