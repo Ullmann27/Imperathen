@@ -1,0 +1,5 @@
+task	typ	schluessel	datei	bytes	sha256	fehler
+a108185e-ba6f-44f5-8e2e-25b580f54b0c	text-to-image	output.image_urls[0]	modelle_text_to_image_20261125/text-to-image_a108185e-ba6f-44f5-8e2e-25b580f54b0c/output_image_urls_0__image_a108185e-ba6f-44f5-8e2e-25b580f54b0c_0.png			Download fehlgeschlagen
+4b383a63-4bf1-4d49-8560-d8ed5c4d7bba	text-to-image	output.image_urls[0]	modelle_text_to_image_20261125/text-to-image_4b383a63-4bf1-4d49-8560-d8ed5c4d7bba/output_image_urls_0__image_4b383a63-4bf1-4d49-8560-d8ed5c4d7bba_0.png			Download fehlgeschlagen
+62842ccf-73de-44ac-ab5a-203f4320c39a	text-to-image	output.image_urls[0]	modelle_text_to_image_20261125/text-to-image_62842ccf-73de-44ac-ab5a-203f4320c39a/output_image_urls_0__image_62842ccf-73de-44ac-ab5a-203f4320c39a_0.png			Download fehlgeschlagen
+fa9b2806-114a-4535-b88b-038d0b92f455	text-to-image	output.image_urls[0]	modelle_text_to_image_20261125/text-to-image_fa9b2806-114a-4535-b88b-038d0b92f455/output_image_urls_0__image_fa9b2806-114a-4535-b88b-038d0b92f455_0.png			Download fehlgeschlagen
