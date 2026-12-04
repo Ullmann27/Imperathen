@@ -4,7 +4,7 @@ const Plan := preload("res://scripts/world/world_stream_plan.gd")
 const Trail := preload("res://scripts/world/valdora_west_trail.gd")
 const Footpath := preload("res://scripts/world/regional_footpath.gd")
 const Woods := preload("res://scripts/world/valdora_west_woods.gd")
-const REGION := Rect2(-16000, -16000, 32000, 32000)
+const REGION := Rect2(-Plan.WORLD_HALF_M, -Plan.WORLD_HALF_M, Plan.WORLD_SIZE_M, Plan.WORLD_SIZE_M)
 const DISTRICT := Rect2(-1260, -1170, 3200, 2000)
 const INK := Color("#253a33")
 const CREAM := Color("#fff1cc")
@@ -30,6 +30,9 @@ static func places() -> Array[Dictionary]:
 		_places.append_array(Trail.landscape_places())
 		for entry: Array in [["freight_desk","Ladetisch","supply",Footpath.FREIGHT_DESK],
 				["gate_depot","Depot am Osttor","supply",Footpath.GATE_DEPOT],
+				["western_lake","Westlicher Bergsee","water",Plan.Relief.WEST_LAKE],
+				["western_ford","Furt am Seeabfluss","ford",Vector2(Plan.Relief.tributary_x(Plan.Relief.WEST_FORD_Z),Plan.Relief.WEST_FORD_Z)],
+				["river_lake","See am Flussursprung","water",Plan.Relief.HEADWATER],
 				["willow_spring","Weidenquelle","water",Plan.SPRING]]:
 			var pos: Vector2 = entry[3]
 			_places.append({"id":entry[0],"name":entry[1],"kind":entry[2],
@@ -90,6 +93,7 @@ static func relief(bounds: Rect2) -> Texture2D:
 			var south := heights[i+dims.x+1]-h
 			var at := bounds.position+(Vector2(x,y)+Vector2(.5,.5))*step
 			var base := _biome_ink(at)
+			base = base.lerp(FOREST, Plan.Relief.woodland(at) * .65)
 			if local and Woods.WOOD.has_point(at):
 				base = base.lerp(Color("#778e66"),Woods.ground_tint(at).r)
 			var slope := clampf((east/step.x + south/step.y)*1.6,-.24,.24)
@@ -101,6 +105,9 @@ static func relief(bounds: Rect2) -> Texture2D:
 			if spread > .12:
 				var distance := absf(fposmod(h+.5*contour,contour)-.5*contour)
 				base = base.lerp(INK, .26 * (1.0-smoothstep(0.0,spread*.85,distance)))
+			var water := Plan.Relief.shore(at)
+			if water.x < 0 and h <= water.y:
+				base = Color("#84aaa5").lerp(WATER, smoothstep(0, 4, water.y - h))
 			if local:
 				var margin := mini(mini(x,dims.x-1-x),mini(y,dims.y-1-y))
 				base.a = smoothstep(0.0,18.0,margin)

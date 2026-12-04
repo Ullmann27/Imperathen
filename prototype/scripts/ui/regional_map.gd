@@ -12,7 +12,7 @@ const HudStyle := preload("res://scripts/ui/roman_hud/hud_style.gd")
 const Chart := preload("res://scripts/ui/regional_cartography.gd")
 const West := preload("res://scripts/world/valdora_west_trail.gd")
 const Land := preload("res://scripts/world/village/valdora_land.gd")
-const SPANS := [90.0,360.0,1800.0,8000.0,32000.0]
+const SPANS := [90.0,360.0,1800.0,8000.0,Plan.WORLD_SIZE_M]
 var canvas: MapCanvas
 var index: MenuButton
 var allow_atlas := true
@@ -165,7 +165,7 @@ func _select(id: String) -> void:
 			var player: Vector2 = view.get("player",Vector2.ZERO)
 			var metres := player.distance_to(Chart.position(place))
 			var distance := "%d m" % roundi(metres) if metres < 1000 else ("%.1f km" % (metres/1000)).replace(".",",")
-			var status := "Route verfügbar"
+			var status := "Ohne markierten Weg" if route_button.disabled else "Route verfügbar"
 			if place.content_status == "planned":
 				status = "geplant"
 			elif place.kind == "water":

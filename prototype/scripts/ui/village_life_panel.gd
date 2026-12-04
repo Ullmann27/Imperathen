@@ -32,11 +32,11 @@ class RegionalMap extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		resized.connect(queue_redraw)
 	func point(world: Array) -> Vector2:
-		return Vector2(18, 14) + Vector2((float(world[0]) + 16000) / 32000.0, (float(world[2]) + 16000) / 32000.0) * (size - Vector2(36, 28))
+		return Vector2(18, 14) + (Vector2(world[0], world[2]) + Vector2.ONE * Plan.WORLD_HALF_M) / Plan.WORLD_SIZE_M * (size - Vector2(36, 28))
 	func _draw() -> void:
 		var frame := Rect2(Vector2.ZERO, size)
 		draw_rect(frame, Color(0.085, 0.07, 0.052))
-		# Survey grid: eight by eight fields of four kilometres.
+		# Survey grid: eight by eight fields.
 		var field := Rect2(Vector2(18, 14), size - Vector2(36, 28))
 		draw_rect(field, Color(0.13, 0.115, 0.085))
 		for index in range(0, 9):
@@ -494,7 +494,7 @@ static func _map(ui, column: VBoxContainer, data: Dictionary) -> void:
 			goals.add_child(button)
 	if data.village.economy.has("freight"):
 		_text(ui,column,preload("res://scripts/domain/regional_freight.gd").status(data.village.economy),15)
-	_text(ui, column, "32 × 32 km · neun Regionen · Gelände wird in Sektoren geladen", 18)
+	_text(ui, column, Plan.EXTENT_LABEL + " · neun Regionen · Gelände wird in Sektoren geladen", 18)
 	_text(ui, column, "Aktueller Ort: %s · %.0f / %.0f m" % [Plan.region_label(map.position_world), position[0], position[2]], 14)
 	var distance := String.num(Footpath.length_m() / 1000.0, 2).replace(".", ",")
 	_text(ui, column, "Osttor – Alter Steinbruch · %s km. Der Erdweg beginnt am Osttor. Der Steinbruch ist als sichtbarer Arbeitsplatz erreichbar." % distance, 14)

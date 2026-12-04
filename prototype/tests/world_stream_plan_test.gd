@@ -24,16 +24,16 @@ func _check(condition: bool, label: String) -> void:
 
 func _test_coordinates() -> void:
 	var bounds: Dictionary = World.bounds()
-	_check(bounds.area_km2 == 1024 and bounds.sector_count == 16384,"Explicit own world area and sector count")
-	_check(World.sector_for_position(Vector3.ZERO) == Vector2i(64,64),"Origin sector")
-	_check(World.sector_for_position(Vector3(-0.1,0,-0.1)) == Vector2i(63,63),"Negative coordinates do not truncate toward zero")
-	_check(World.sector_for_position(Vector3(-16000,0,-16000)) == Vector2i.ZERO,"Minimum world boundary")
-	_check(World.sector_for_position(Vector3(16000,0,16000)) == Vector2i(127,127),"Maximum world boundary safely clamps")
-	_check(World.sector_for_position(Vector3(30000,0,-30000)) == Vector2i(127,0),"Outside demand stays within the modeled world")
+	_check(bounds.area_km2 == 1600 and bounds.sector_count == 25600,"Explicit own world area and sector count")
+	_check(World.sector_for_position(Vector3.ZERO) == Vector2i(80,80),"Origin sector")
+	_check(World.sector_for_position(Vector3(-0.1,0,-0.1)) == Vector2i(79,79),"Negative coordinates do not truncate toward zero")
+	_check(World.sector_for_position(Vector3(-20000,0,-20000)) == Vector2i.ZERO,"Minimum world boundary")
+	_check(World.sector_for_position(Vector3(20000,0,20000)) == Vector2i(159,159),"Maximum world boundary safely clamps")
+	_check(World.sector_for_position(Vector3(30000,0,-30000)) == Vector2i(159,0),"Outside demand stays within the modeled world")
 	_check(not World.plan(Vector3(NAN,0,0)).ok and not World.plan(Vector3(INF,0,0)).ok,"Nonfinite demands rejected")
 	_check(World.sector_id(Vector2i(-1,0)).is_empty(),"Invalid sector has no identity")
-	_check(not World.sector_origin(Vector2i(128,0)).is_finite(),"Invalid sector cannot masquerade as origin")
-	for point in [Vector3(-15999.0,12.0,-100.5),Vector3(12.0,1.0,8.0),Vector3(15999.0,-4.0,15999.0)]:
+	_check(not World.sector_origin(Vector2i(160,0)).is_finite(),"Invalid sector cannot masquerade as origin")
+	for point in [Vector3(-19999.0,12.0,-100.5),Vector3(12.0,1.0,8.0),Vector3(19999.0,-4.0,19999.0)]:
 		var local: Dictionary = World.local_coordinates(point)
 		var reconstructed := Vector3(local.origin[0]+local.local[0],local.origin[1]+local.local[1],local.origin[2]+local.local[2])
 		_check(reconstructed.is_equal_approx(point) and local.local[0] >= 0 and local.local[0] < 250 and local.local[2] >= 0 and local.local[2] < 250,"Local origin roundtrip")
@@ -46,8 +46,8 @@ func _test_terrain() -> void:
 		_check(World.terrain_height(position) == 0.0,"Existing village footprint stays flat")
 	_check(not is_finite(World.terrain_height(Vector2(NAN,0))),"Invalid terrain input is not a valid flat sample")
 	var varied := false
-	for x in range(-16000,16001,1000):
-		for z in range(-16000,16001,1000):
+	for x in range(-20000,20001,1000):
+		for z in range(-20000,20001,1000):
 			var position := Vector2(x,z)
 			var height: float = World.terrain_height(position)
 			_check(is_finite(height) and height >= -35 and height <= 320,"Terrain height remains bounded")
@@ -56,11 +56,20 @@ func _test_terrain() -> void:
 			_check(absf(height-border_next) < 0.02,"Sector-coordinate sample stays continuous")
 			varied = varied or absf(height) > 10
 	_check(varied,"Regional terrain contains actual height variation")
+	for pass_at: Vector2 in [Vector2(-9500,-10000), Vector2(10500,-8500)]:
+		for side: int in [-1, 1]:
+			_check(World.terrain_height(pass_at + Vector2(2000 * side, 0)) > World.terrain_height(pass_at) + 60, "Traversable saddle below both flanks")
+	for lake: Vector2 in [World.Relief.HEADWATER, World.Relief.WEST_LAKE]:
+		_check(World.terrain_height(lake) < World.Relief.shore(lake).y - 2, "Lake bed below surface")
+	var ford := World.Relief.FORD
+	_check(is_equal_approx(World.Relief.shore(ford).y - World.terrain_height(ford), .25), "Ford has a shallow bed")
+	var downstream := Vector2(World.Relief.river_x(ford.y + 250), ford.y + 250)
+	_check(World.Relief.shore(downstream).y < World.Relief.shore(ford).y and World.terrain_height(downstream) < World.terrain_height(ford) - 2, "Beyond the ford the river descends and deepens again")
 
 
 func _test_budgets() -> void:
 	for quality in World.PROFILES:
-		for point in [Vector3.ZERO,Vector3(-16000,0,-16000),Vector3(15999,0,15999),Vector3(3999,0,-4001)]:
+		for point in [Vector3.ZERO,Vector3(-20000,0,-20000),Vector3(19999,0,19999),Vector3(3999,0,-4001)]:
 			var plan: Dictionary = World.plan(point,quality)
 			var seen := {}
 			var counts := [0,0,0]
@@ -77,7 +86,7 @@ func _test_budgets() -> void:
 	var overview: Dictionary = World.overview()
 	_check(overview.playable_place_ids == ["home_village","willow_station"] and overview.status.contains("Fernorte") and overview.status.contains("geplant"),"Regional plan does not claim complete playable world")
 	var serialized: Dictionary = JSON.parse_string(JSON.stringify(overview))
-	_check(serialized.places.size() == overview.places.size() and serialized.area_km2 == 1024,"Overview persists as plain JSON")
+	_check(serialized.places.size() == overview.places.size() and serialized.area_km2 == 1600,"Overview persists as plain JSON")
 
 
 func _test_transitions() -> void:
@@ -110,8 +119,8 @@ func _test_routes() -> void:
 		planned += int(place.content_status == "planned")
 		if place.content_status == "visible_workplace":
 			workplaces.append(place.id)
-		_check(absf(place.position[0]) < 16000 and absf(place.position[2]) < 16000,"Place lies inside world " + place.id)
-	_check(workplaces == ["stone_quarry"] and planned == places.size()-3 and ids.has("willow_station"),"The inhabited village and waystation and the visible quarry are distinct from planned locations")
+		_check(absf(place.position[0]) < World.WORLD_HALF_M and absf(place.position[2]) < World.WORLD_HALF_M,"Place lies inside world " + place.id)
+	_check(workplaces == ["stone_quarry"] and planned == places.size()-7 and ids.has("willow_station"),"Four physical landmarks do not imply four new inhabited settlements")
 	var reachable := {"home_village":true}
 	var links: Array = World.roads()
 	for road in links:

@@ -125,7 +125,7 @@ Der vorhandene Nahkampf prüft Ziel, Entfernung, Ausdauer und zeitliche Fenster.
 
 ## 5. Große Welt mit nutzbaren Orten
 
-Der bestehende technische Rahmen umfasst eine eigene **32 × 32 km große Koordinatenwelt** mit **250-m-Sektoren**. Das entspricht **1.024 km²**. Diese Zahl ist eine Projektentscheidung; sie wird nicht als verifizierte Flächengröße von GTA VI ausgegeben. Der Stand und die Quellen zur Vergleichsrecherche stehen in [ASSETS_AND_WORLD.md](ASSETS_AND_WORLD.md).
+Der technische Rahmen umfasst eine eigene **40 × 40 km große Koordinatenwelt** mit **250-m-Sektoren** (1.600 km²). Diese Zahl ist eine Projektentscheidung, keine verifizierte Flächengröße von GTA VI. Stand und Quellen: [ASSETS_AND_WORLD.md](ASSETS_AND_WORLD.md).
 
 Der Planer enthält neun Landschaftszonen, vierzehn benannte Orte und sechzehn Straßenverbindungen. Das vorhandene Grenzdorf ist als bestehender Inhalt markiert, die dreizehn Fernorte als geplant. Ein Geländeadapter erzeugt tatsächlich begehbare Sektorgeometrie und Nahbereichskollision. Daraus entsteht noch keine ausgestaltete Marktstadt, kein belebter Hafen und keine große historische Mission.
 

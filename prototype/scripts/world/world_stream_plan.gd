@@ -3,10 +3,13 @@ extends RefCounted
 ## This planner never creates meshes, advances the simulation or teleports anyone.
 
 const WestTrail := preload("res://scripts/world/valdora_west_trail.gd")
-const WORLD_SIZE_M := 32000.0
+const Relief := preload("res://scripts/world/land/regional_relief.gd")
+const WORLD_SIZE_M := 40000.0
 const WORLD_HALF_M := WORLD_SIZE_M / 2.0
 const SECTOR_SIZE_M := 250.0
-const SECTORS_PER_AXIS := 128
+const SECTORS_PER_AXIS := int(WORLD_SIZE_M / SECTOR_SIZE_M)
+const AREA_KM2 := WORLD_SIZE_M * WORLD_SIZE_M / 1000000.0
+const EXTENT_LABEL := "40 × 40 km"
 const WORLD_SECTOR_COUNT := SECTORS_PER_AXIS * SECTORS_PER_AXIS
 const SCHEMA_VERSION := 1
 const PROFILES := {
@@ -42,14 +45,14 @@ const POIS := [
 	{"id":"western_farm", "name":"Westliche Höfe", "kind":"farm", "position":[-1250.0,0.0,250.0], "content_status":"planned"},
 	{"id":"forest_camp", "name":"Waldarbeiterlager", "kind":"woodcamp", "position":[-750.0,0.0,-1500.0], "content_status":"planned"},
 	{"id":"stone_quarry", "name":"Alter Steinbruch", "kind":"quarry", "position":[1500.0,0.0,-750.0], "content_status":"visible_workplace"},
-	{"id":"river_bridge", "name":"Flussbrücke", "kind":"bridge", "position":[750.0,0.0,1750.0], "content_status":"planned"},
+	{"id":"river_bridge", "name":"Pfahlbrücke", "kind":"bridge", "position":[750.0,0.0,1750.0], "content_status":"built_landscape"},
 	{"id":"watch_fort", "name":"Grenzwache", "kind":"fort", "position":[3000.0,0.0,-2500.0], "content_status":"planned"},
 	{"id":"market_town", "name":"Marktstadt", "kind":"town", "position":[-6000.0,0.0,1500.0], "content_status":"planned"},
 	{"id":"forest_settlement", "name":"Siedlung am Wald", "kind":"village", "position":[-1500.0,0.0,-8500.0], "content_status":"planned"},
-	{"id":"western_pass", "name":"Westlicher Pass", "kind":"pass", "position":[-9500.0,0.0,-10000.0], "content_status":"planned"},
-	{"id":"eastern_pass", "name":"Östlicher Pass", "kind":"pass", "position":[10500.0,0.0,-8500.0], "content_status":"planned"},
+	{"id":"western_pass", "name":"Westlicher Pass", "kind":"pass", "position":[-9500.0,0.0,-10000.0], "content_status":"built_landscape"},
+	{"id":"eastern_pass", "name":"Östlicher Pass", "kind":"pass", "position":[10500.0,0.0,-8500.0], "content_status":"built_landscape"},
 	{"id":"eastern_quarries", "name":"Östliche Brüche", "kind":"quarry", "position":[10000.0,0.0,500.0], "content_status":"planned"},
-	{"id":"southern_ford", "name":"Südliche Furt", "kind":"ford", "position":[-8500.0,0.0,9500.0], "content_status":"planned"},
+	{"id":"southern_ford", "name":"Südliche Furt", "kind":"ford", "position":[-8500.0,0.0,9500.0], "content_status":"built_landscape"},
 	{"id":"river_town", "name":"Flussstadt", "kind":"town", "position":[1500.0,0.0,10500.0], "content_status":"planned"},
 	{"id":"coastal_port", "name":"Küstenhafen", "kind":"port", "position":[11000.0,0.0,11000.0], "content_status":"planned"}
 ]
@@ -67,7 +70,7 @@ const ROAD_LINKS := [
 
 static func bounds() -> Dictionary:
 	return {"schema_version":SCHEMA_VERSION, "width_m":WORLD_SIZE_M,
-		"height_m":WORLD_SIZE_M, "area_km2":1024.0, "sector_size_m":SECTOR_SIZE_M,
+		"height_m":WORLD_SIZE_M, "area_km2":AREA_KM2, "sector_size_m":SECTOR_SIZE_M,
 		"sectors_per_axis":SECTORS_PER_AXIS, "sector_count":WORLD_SECTOR_COUNT,
 		"minimum":[-WORLD_HALF_M,-WORLD_HALF_M], "maximum":[WORLD_HALF_M,WORLD_HALF_M],
 		"content_status":"regional_plan", "historical_geography":false}
@@ -133,6 +136,7 @@ static func terrain_height(position: Vector2) -> float:
 	rolling += 24.0*sin((position.x+position.y)*0.0011)
 	var ridge := maxf(0.0,sin(position.x*0.00016)*cos(position.y*0.00018))
 	var elevation := blend * clampf(rolling+260.0*ridge*ridge,-35.0,320.0) + WestTrail.ridge_raise(position)
+	elevation = Relief.sculpt(position, elevation)
 	var d := ((position - SPRING) / SPRING_RADII).length()
 	if d >= 1.8:
 		return elevation
@@ -235,8 +239,8 @@ static func overview(position: Vector3 = Vector3.ZERO, quality: String = "balanc
 	var result := plan(position,quality)
 	if not result.ok:
 		return result
-	return {"ok":true,"title":"Regionale Welt – 32 × 32 km",
-		"area_km2":1024,"region":result.region.name,"sector_count":WORLD_SECTOR_COUNT,
+	return {"ok":true,"title":"Regionale Welt – " + EXTENT_LABEL,
+		"area_km2":AREA_KM2,"region":result.region.name,"sector_count":WORLD_SECTOR_COUNT,
 		"requested_sectors":result.sectors.size(),"active_limit":result.active_limit,
 		"detailed_people_limit":result.detailed_people_limit,"places":points_of_interest(),
 		"roads":roads(),"playable_place_ids":["home_village","willow_station"],

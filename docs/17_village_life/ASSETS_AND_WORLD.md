@@ -10,9 +10,9 @@ Der Nutzer beschreibt GTA VI als Vorbild für eine große frei begehbare, bevöl
 - [Rockstar: People & Places / Only in Leonida](https://www.rockstargames.com/VI/only-in-leonida)
 - [Rockstar: Media, einschließlich Leonida Map & Cover Art Poster](https://www.rockstargames.com/VI/media)
 
-`prototype/scripts/world/world_stream_plan.gd` definiert eine **32 × 32 km große regionale Koordinatenwelt**, insgesamt **1.024 km²**, mit **128 × 128 Sektoren zu 250 m**. Das ergibt **16.384 adressierbare Sektoren**. Diese Größe ist ein technischer Weltrahmen. Sie behauptet keine vollständig ausgestaltete Welt und keine erreichte Bildrate auf einem Telefon.
+`prototype/scripts/world/world_stream_plan.gd` definiert eine **40 × 40 km große regionale Koordinatenwelt** (1.600 km², 160 × 160 Sektoren zu 250 m). Die aktiven Streamingbudgets wachsen nicht mit der Kartenfläche. Das ist keine Aussage über die Bildrate auf einem Telefon.
 
-Die regionale Karte enthält neun benannte Landschaftszonen, vierzehn Orte und sechzehn Straßenverbindungen. Jede geplante Ortschaft ist vom Ausgangsdorf über den Straßengraphen erreichbar. Die Namen bezeichnen eine fiktive Spielregion, keine archäologisch vermessene römische Provinz. Das bestehende Grenzdorf trägt den Inhaltsstatus `existing_village`; die dreizehn Fernorte tragen `planned`. Ihre Kartenposition allein erzeugt weder Gebäude noch Einwohner, Händler oder Quests.
+Die neun Landschaftszonen bilden eine fiktive Spielregion, keine archäologisch vermessene Provinz. Der nördliche Kamm senkt sich an zwei Pässen. Zwei Seen speisen Fluss und Nebenfluss; Furten, Pfahlbrücke, bewaldete Hänge und Küste erscheinen im Gelände. Karte, Wasserspiegel und Boden nutzen dieselben Weltkoordinaten. Ein Ortsmarker ist kein Einwohner oder Händler; gestrichelte Verbindungen sind keine gebauten Straßen.
 
 Die Planerdaten umfassen Höfe, Waldarbeiterlager, Steinbruch, Brücke, Grenzwache, Marktstadt, Waldsiedlung, zwei Pässe, östliche Brüche, eine Furt, eine Flussstadt und einen Hafen. Dadurch sind Wirtschaftswege und spätere Überfall-/Bündnisrouten räumlich vorbereitet. Ein Handelsweg muss später aus dem wirklichen Handelszustand gespeist werden; die Kartenlinie selbst produziert keine Waren.
 

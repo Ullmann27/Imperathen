@@ -163,8 +163,8 @@ func _check_residency(terrain: Node3D, position: Vector3, quality: String) -> vo
 
 
 func _test_shared_edge(terrain: Node3D) -> void:
-	var left: Node3D = terrain.sectors[Plan.sector_id(Vector2i(64,64))]
-	var right: Node3D = terrain.sectors[Plan.sector_id(Vector2i(65,64))]
+	var left: Node3D = terrain.sectors[Plan.sector_id(Plan.sector_for_position(Vector3.ZERO))]
+	var right: Node3D = terrain.sectors[Plan.sector_id(Plan.sector_for_position(Vector3(250,0,0)))]
 	var edge := {}
 	var compared := 0
 	var equal := true
@@ -314,11 +314,12 @@ func _test_predictive_support(stage: Node3D, terrain: Node3D) -> void:
 	_check(terrain.report().prefetch_sectors == 0 and terrain.report().collision_sectors == 1, "Stationary low profile returns to its normal physics residency")
 	_check_residency(terrain, corner, "low")
 	# Saturated world edges must not produce out-of-world or duplicate cells.
-	_follow(terrain, Vector3(15999,0,15999), "low", Vector3(1000,0,1000))
+	var edge := Vector3(Plan.WORLD_HALF_M - 1, 0, Plan.WORLD_HALF_M - 1)
+	_follow(terrain, edge, "low", Vector3(1000,0,1000))
 	_check(terrain.report().prefetch_sectors == 0, "Outward motion at the modeled world corner creates no fictitious cells")
-	_follow(terrain, Vector3(15999,0,15999), "low")
-	_drain(terrain, Vector3(15999,0,15999), "low")
-	_check_residency(terrain, Vector3(15999,0,15999), "low")
+	_follow(terrain, edge, "low")
+	_drain(terrain, edge, "low")
+	_check_residency(terrain, edge, "low")
 
 
 func _run() -> void:
@@ -377,13 +378,21 @@ func _run() -> void:
 	var before_invalid: Dictionary = terrain.report()
 	_follow(terrain,Vector3(NAN,0,0),"very_high")
 	_check(terrain.report() == before_invalid,"Invalid follow leaves the live terrain intact")
-	_follow(terrain,Vector3(15999,0,15999),"balanced")
-	_drain(terrain,Vector3(15999,0,15999),"balanced")
-	_check_residency(terrain,Vector3(15999,0,15999),"balanced")
+	var edge := Vector3(Plan.WORLD_HALF_M - 1, 0, Plan.WORLD_HALF_M - 1)
+	_follow(terrain,edge,"balanced")
+	_drain(terrain,edge,"balanced")
+	_check_residency(terrain,edge,"balanced")
 	await physics_frame
 	await physics_frame
-	hit = _ray(stage,Vector3(15999,0,15999))
+	hit = _ray(stage,edge)
 	_check(not hit.is_empty(),"Physics reaches the modeled world corner")
+	var bridge := Vector3(Plan.Relief.BRIDGE.x, 0, Plan.Relief.BRIDGE.y)
+	_follow(terrain,bridge,"low")
+	_drain(terrain,bridge,"low")
+	await physics_frame
+	await physics_frame
+	hit = _ray(stage,bridge)
+	_check(not hit.is_empty() and absf(hit.position.y - Plan.Relief.shore(Plan.Relief.BRIDGE).y - 3.0) < .02, "Deck supports the walker above the water")
 	await _test_stream_lifecycle(stage,terrain)
 	await _test_predictive_support(stage,terrain)
 	for quality: String in ["low", "balanced", "high", "very_high"]:

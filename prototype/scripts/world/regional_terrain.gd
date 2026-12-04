@@ -7,6 +7,8 @@ const Footpath = preload("res://scripts/world/regional_footpath.gd")
 const Waystation = preload("res://scripts/world/regional_waystation.gd")
 const Quarry = preload("res://scripts/world/regional_quarry.gd")
 const WestWoods := preload("res://scripts/world/valdora_west_woods.gd")
+const Waters := preload("res://scripts/world/land/regional_waters.gd")
+const Woods := preload("res://scripts/world/land/regional_woods.gd")
 const GRID := 12
 const MESH_BUILD_BUDGET := 2
 const COLLIDER_BUILD_BUDGET := 2
@@ -249,6 +251,8 @@ func _make_sector(entry: Dictionary) -> Node3D:
 	Footpath.add_tracks(node,Plan.SECTOR_SIZE_M,surface_height)
 	Quarry.add_site(node, Plan.SECTOR_SIZE_M, surface_height)
 	WestWoods.add_cell(node, Plan.SECTOR_SIZE_M, surface_height)
+	Waters.add_cell(node, Plan.SECTOR_SIZE_M, GRID, heights)
+	Woods.add_cell(node, Plan.SECTOR_SIZE_M, surface_height)
 	return node
 
 
@@ -302,11 +306,13 @@ func _set_collision(node: Node3D, enabled: bool) -> void:
 		node.add_child(body)
 		Quarry.add_collision(node)
 		WestWoods.add_collision(node)
+		Woods.collision(node, true)
 	elif not enabled and collision != null:
 		node.remove_child(collision)
 		collision.free()
 		Quarry.remove_collision(node)
 		WestWoods.remove_collision(node)
+		Woods.collision(node, false)
 
 
 func report() -> Dictionary:

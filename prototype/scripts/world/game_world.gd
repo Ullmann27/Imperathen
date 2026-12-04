@@ -1736,8 +1736,9 @@ func _move_player(delta: float) -> void:
 	var previous_position := _player.position
 	var measured_motion := not in_action and not water_active and _dodge_remaining <= 0.0 and direction.length_squared() > .0001
 	_player.move_and_slide()
-	_player.position.x = clampf(_player.position.x, -15999.0, 15999.0)
-	_player.position.z = clampf(_player.position.z, -15999.0, 15999.0)
+	var limit: float = RegionalTerrain.Plan.WORLD_HALF_M - 1.0
+	_player.position.x = clampf(_player.position.x, -limit, limit)
+	_player.position.z = clampf(_player.position.z, -limit, limit)
 	if measured_motion and Survival.available(_state):
 		var measured := Survival.measured(previous_position,_player.position,delta,running,_player.is_on_floor(),maxf(PLAYER_SPEED,CHILD_RUN_SPEED)*1.25)
 		_survival_travel += measured

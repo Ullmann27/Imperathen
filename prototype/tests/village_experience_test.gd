@@ -208,7 +208,7 @@ func _run() -> void:
 	game.ui.action_requested.emit("interact",{})
 	_check(game.model.data.village.raid.alarm and game.model.data.village.attributes.tactics==2,"The visible alarm interaction changes the real defense preparation")
 	await _open_panel("map")
-	_check(_has_label("32 × 32 km") and _has_label("geplante Siedlungen"),"The actual regional panel shows the planned extent and honest content boundary")
+	_check(_has_label("40 × 40 km") and _has_label("geplante Siedlungen"),"The actual regional panel shows the planned extent and honest content boundary")
 	await _capture("05-regional-map")
 	root.size = Vector2i(540,960)
 	await _frames(6)

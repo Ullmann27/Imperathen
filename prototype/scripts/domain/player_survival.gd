@@ -170,6 +170,9 @@ static func source(world: Dictionary) -> String:
 	var d := (pos-Region.SPRING)/Region.SPRING_RADII
 	if d.length() <= 1.03 and absf(p[1]-Region.WATER_LEVEL) <= 2.0:
 		return "Weidenquelle"
+	var bank := Region.Relief.shore(pos)
+	if bank.y > 0 and absf(bank.x) <= 3.0 and absf(p[1] - bank.y) <= 2.0:
+		return "Süßwasserufer"
 	return ""
 
 

@@ -1,0 +1,67 @@
+extends RefCounted
+## Fictional regional drainage. X/Z metres; negative shore distance is water.
+const HEADWATER := Vector2(5000, -5800)
+const WEST_LAKE := Vector2(-17200, -6400)
+const BRIDGE := Vector2(750, 1750)
+const FORD := Vector2(-8500, 9500)
+const WEST_FORD_Z := -1500.0
+
+static func _reach(z: float, start: Vector2, end: Vector2, bend: float) -> float:
+	var t := clampf((z - start.y) / (end.y - start.y), 0.0, 1.0)
+	return lerpf(start.x, end.x, smoothstep(0.0, 1.0, t)) + bend * sin(TAU * t) * sin(PI * t)
+
+static func river_x(z: float) -> float:
+	if z < BRIDGE.y:
+		return _reach(z, HEADWATER, BRIDGE, 640.0)
+	if z < FORD.y:
+		return _reach(z, BRIDGE, FORD, -730.0)
+	return _reach(z, FORD, Vector2(-6500, 17800), 950.0)
+
+static func tributary_x(z: float) -> float:
+	return _reach(z, WEST_LAKE, FORD, -820.0)
+
+static func woodland(p: Vector2) -> float:
+	var d := minf(((p - Vector2(-4300,-5900)) / Vector2(2600,1250)).length(),
+		((p - Vector2(9300,-4600)) / Vector2(3300,2050)).length())
+	return 1.0 - smoothstep(.62, 1.0, d + .09 * sin(p.x * .003) * cos(p.y * .004))
+
+static func _lake(p: Vector2, center: Vector2, radii: Vector2, level: float) -> Vector2:
+	var d := (p - center) / radii
+	return Vector2((d.length() - 1.0 + .045 * sin(d.x * 5.0) * cos(d.y * 4.0)) * radii.y, level)
+
+static func shore(p: Vector2) -> Vector2:
+	var coast := 14200.0 - .18 * p.x + 450.0 * sin(p.x * .00048)
+	var water := Vector2(coast - p.y, 0)
+	if p.y >= HEADWATER.y:
+		var width := lerpf(19, 62, smoothstep(0, 190, absf(p.y - BRIDGE.y)))
+		var river := Vector2(absf(p.x - river_x(p.y)) - width, maxf(0.0, (15500 - p.y) * .0014))
+		if river.x < water.x:
+			water = river
+	if p.y >= WEST_LAKE.y and p.y <= FORD.y:
+		var t := inverse_lerp(WEST_LAKE.y, FORD.y, p.y)
+		var branch := Vector2(absf(p.x - tributary_x(p.y)) - 34.0, lerpf(46.0, (15500 - FORD.y) * .0014, t))
+		if branch.x < water.x:
+			water = branch
+	var lake := _lake(p, HEADWATER, Vector2(1320, 880), (15500 - HEADWATER.y) * .0014)
+	if lake.x < water.x:
+		water = lake
+	lake = _lake(p, WEST_LAKE, Vector2(940, 510), 46.0)
+	return lake if lake.x < water.x else water
+
+static func sculpt(p: Vector2, original: float) -> float:
+	# Do not disturb the authored village, spring, east road and quarry.
+	var axis := -9350.0 + .075 * p.x + 650.0 * sin((p.x + 9500.0) * TAU / 20000.0)
+	var flank := 1.0 - smoothstep(0, 4200, absf(p.y - axis))
+	var saddle := smoothstep(0, 1750, minf(absf(p.x + 9500), absf(p.x - 10500)))
+	var spur := .82 + .18 * sin(.0016 * p.x + sin(.0014 * p.y))
+	var h := lerpf(original, 75.0 + 240.0 * saddle * spur, flank * flank)
+	var water := shore(p)
+	if water.x >= 410.0:
+		return h
+	var ford := 1.0 - smoothstep(8.0, 95.0, absf(p.y - FORD.y))
+	ford *= 1.0 - smoothstep(200, 400, absf(p.x - FORD.x))
+	var west_ford := (1.0 - smoothstep(12, 100, absf(p.y - WEST_FORD_Z))) * (1.0 - smoothstep(120, 300, absf(p.x - tributary_x(WEST_FORD_Z))))
+	var depth := lerpf(3.8, .25, maxf(ford, west_ford))
+	var bed := water.y - depth * smoothstep(0.0, 26.0, -water.x)
+	var bank := minf(12.0, maxf(0, water.x) * .095)
+	return lerpf(bed + bank, h, smoothstep(125, 410, water.x))

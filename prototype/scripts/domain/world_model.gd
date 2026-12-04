@@ -6,6 +6,7 @@ extends RefCounted
 signal changed
 ## Presentation-only event emitted after the complete candidate validates.
 const Survival := preload("res://scripts/domain/player_survival.gd")
+const Region := preload("res://scripts/world/world_stream_plan.gd")
 signal player_rescued
 signal confirmed_combat_contact(event: Dictionary)
 
@@ -1956,7 +1957,7 @@ func _text(value: Variant, low: int, high: int) -> bool:
 
 
 func _valid_position(value: Variant) -> bool:
-	return typeof(value) == TYPE_ARRAY and value.size() == 3 and _number(value[0], -16000.0, 16000.0) and _number(value[1], -100.0, 500.0) and _number(value[2], -16000.0, 16000.0)
+	return typeof(value) == TYPE_ARRAY and value.size() == 3 and _number(value[0], -Region.WORLD_HALF_M, Region.WORLD_HALF_M) and _number(value[1], -100.0, 500.0) and _number(value[2], -Region.WORLD_HALF_M, Region.WORLD_HALF_M)
 
 
 func _inside_plot(x: float, z: float) -> bool:

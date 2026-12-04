@@ -2424,6 +2424,9 @@
 - `extends RefCounted`
 - `static func accepts(actor_id: String, path: String) -> bool`
 - `static func complete(actor_id: String) -> bool`
+- `static func combat_asset(role_id: String) -> String`
+- `static func accepts_combat(role_id: String, path: String) -> bool`
+- `static func combat_complete(role_id: String) -> bool`
 
 ## prototype/scripts/visuals/authored_ground.gd
 
@@ -2879,6 +2882,7 @@
 - `static func youth_outfit_installed(outfit: String) -> bool`
 - `func youth_path(level: int) -> String`
 - `func configure_resident(origin: String, years: int, new_appearance: String, variation: int = 0, camera: Camera3D = null, actor_uid: String = "", city_role: String = "", city_wealth: int = -1) -> void`
+- `func combat_roles() -> Array[String]`
 - `func drive(metres_per_second: float, turn_radians_per_second: float = INF) -> void`
 - `func set_equipment(sword: bool, shield: bool = false) -> void`
 - `func set_service_gear(enabled: bool) -> void`
@@ -3231,6 +3235,26 @@
 - `static func follow_village_ground(ground: ShaderMaterial, others: Array) -> void`
 - `static func apply_season(materials: Array, season: int, tint: Color) -> void`
 - `static func sync_haze(materials: Array, environment: Environment, horizon: Color) -> void`
+
+## prototype/scripts/world/land/regional_relief.gd
+
+- `extends RefCounted`
+- `static func river_x(z: float) -> float`
+- `static func tributary_x(z: float) -> float`
+- `static func woodland(p: Vector2) -> float`
+- `static func shore(p: Vector2) -> Vector2`
+- `static func sculpt(p: Vector2, original: float) -> float`
+
+## prototype/scripts/world/land/regional_waters.gd
+
+- `extends RefCounted`
+- `static func add_cell(cell: Node3D, size_m: float, grid: int, heights: PackedFloat32Array) -> void`
+
+## prototype/scripts/world/land/regional_woods.gd
+
+- `extends RefCounted`
+- `static func add_cell(cell: Node3D, size_m: float, surface: Callable) -> void`
+- `static func collision(cell: Node3D, enabled: bool) -> void`
 
 ## prototype/scripts/world/marcus_arena.gd
 
