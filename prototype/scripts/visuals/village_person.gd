@@ -12,12 +12,24 @@ const LOOPS := ["idle","march","run","talk","work","retreat"]
 const CIVIL_YOUTH_FILES := "res://assets/characters/hero_meshy_italia_civil_"
 const CIVIL_YOUTH_LIBRARY := "hero_meshy_italia_civil"
 const CLIP_VARIANTS := {"idle": ["idle", "idle", "idle2"], "talk": ["talk", "talk2", "talk3"]}
+## Standing with nothing to do: bought Meshy actions take turns with the plain
+## stance, each played once through: a scratch at the head (Confused Scratch),
+## a stretch of both arms (Idle 2), breathing and looking about, calm stances.
+## Chosen on the rendered image; fighting stances and raised hands left out.
+const IDLE_BREAKS := ["idle", "idle_3", "confused_scratch", "idle2", "short_breathe_and_look_around", "idle", "idle_4", "idle_2", "idle2", "long_breathe_and_look_around", "idle_6", "idle", "idle_12"]
+## Breaks a figure leaves out: a mantle or shawl bound to the arms opens like
+## a wing when both arms go up in the stretch (seen on the render, 04.12.2026).
+const IDLE_BREAK_SKIP := {"story_severus": ["idle_2"], "story_decimus": ["idle_2"], "story_julia": ["idle_2"]}
+## The player's youth: his file's own stance is motion capture (ACCAD). He
+## takes these Meshy stances and breaks only where his own file carries them,
+## ordered on his own Meshy rig: carried over from the library through his
+## bridge they turn his feet sideways (seen on the render, 04.12.2026).
+const YOUTH_IDLE_BREAKS := ["idle_3", "idle_6", "confused_scratch", "idle_12", "short_breathe_and_look_around", "idle_4", "idle_2", "idle_6", "long_breathe_and_look_around"]
 # Company-authored locomotion cycles: one full cycle advances this many metres
 # (art/soldiers/build.py STRIDES, shared by the battle soldiers).
 const COMPANY_STRIDES := {"march":1.30,"run":1.75,"retreat":1.48}
 const FacialMotion := preload("res://scripts/visuals/facial_motion.gd")
 const HeadGaze := preload("res://scripts/visuals/head_gaze.gd")
-const IdleFidgets := preload("res://scripts/visuals/idle_fidgets.gd")
 const PoseDress := preload("res://scripts/visuals/pose_dress.gd")
 const SocialFocus := preload("res://scripts/visuals/social_focus.gd")
 const ResidentIdentity := preload("res://scripts/visuals/resident_identity.gd")
@@ -110,7 +122,6 @@ var _posed := false
 var _blade: MeshInstance3D
 var _face := FacialMotion.new()
 var _gaze := HeadGaze.new()
-var _fidgets := IdleFidgets.new()
 var _social_focus := SocialFocus.new()
 var _cloth_targets: Array[Dictionary] = []
 var _cloth_weight := Vector2.ZERO
@@ -581,9 +592,6 @@ func _reload(level: int) -> void:
 	var keep_gaze := _motion_identity == identity and not previous_path.is_empty()
 	var eye_offsets := MarcusModel.eye_offsets(age >= 18) if MarcusModel.owns(path) else {}
 	_gaze.bind(_motion.skeleton if is_instance_valid(_motion.skeleton) else null, keep_gaze, eye_offsets)
-	if not keep_gaze:
-		_fidgets.reset()
-		_fidgets.seed_with(identity)
 	var youth_motion := String(MESHY_YOUTH_OUTFITS[youth_outfit].motion) if imported_youth and MESHY_YOUTH_OUTFITS.has(youth_outfit) else ""
 	_youth_soles.bind(body if imported_youth else null, detail, youth_motion)
 	_motion_identity = identity
@@ -1263,6 +1271,9 @@ func sample_pose(action: String, normalized: float) -> void:
 
 
 func _play(action: String, normalized: float, blend: float) -> void:
+	if action == "idle" and clip != "idle":
+		# Coming to a stand starts with the plain stance; breaks come later.
+		_variant_turn = 0
 	_gaze.restore()
 	_motion18.restore()
 	if action != "attack":
@@ -1283,7 +1294,13 @@ func _play(action: String, normalized: float, blend: float) -> void:
 	if not animator.has_animation(name_in_file):
 		name_in_file = "attack" if action == "train" else "idle"
 	if not animator.has_animation(name_in_file): return
-	var animation := _playback_animation(name_in_file, action in LOOPS or (name_in_file == action and _library_loops(action)))
+	var looping := action in LOOPS or (name_in_file == action and _library_loops(action))
+	if name_in_file != action and _animation_sources.has(name_in_file):
+		# A library clip standing in for the game's clip keeps Meshy's own loop
+		# flag: a single break (a scratch, a stretch) holds its last frame
+		# until the next stance takes over instead of jumping back to its start.
+		looping = bool((MeshyMotions.catalog().get(name_in_file, {}) as Dictionary).get("loop", false))
+	var animation := _playback_animation(name_in_file, looping)
 	if _clip_variant_count(action) > 1:
 		_variant_left = animation.length * (1.0 - phase)
 	# Every bound CharacterMotion rig already owns the skeletal crossfade.
@@ -1301,23 +1318,45 @@ func _play(action: String, normalized: float, blend: float) -> void:
 ## figure with several standing or talking clips from the animation library
 ## takes them in turn; the game's own clip name stays what it was.
 func _clip_variant(action: String) -> String:
-	if not animator or not CLIP_VARIANTS.has(action) or not _uses_owner_civilian():
+	if not animator:
 		return action
+	var listed := _variant_list(action)
+	if action == "idle" and _takes_idle_breaks() and not _idle_breaks_free():
+		# Busy (a load, a word, a sword, a pose): the stance without breaks.
+		listed = CLIP_VARIANTS.idle if _uses_owner_civilian() else []
 	var options: Array = []
-	for name: String in CLIP_VARIANTS[action]:
-		if can_play(name):
+	for name: String in listed:
+		if _can_stand_in(name):
 			options.append(name)
 	return action if options.is_empty() else str(options[_variant_turn % options.size()])
 
 
 func _clip_variant_count(action: String) -> int:
-	if not animator or not CLIP_VARIANTS.has(action) or not _uses_owner_civilian():
+	if not animator:
 		return 1
 	var seen := {}
-	for name: String in CLIP_VARIANTS[action]:
-		if can_play(name):
+	for name: String in _variant_list(action):
+		if _can_stand_in(name):
 			seen[name] = true
-	return seen.size()
+	return maxi(1, seen.size())
+
+
+## Whether a listed stance can stand in for the game's clip on this figure.
+## The youth only with clips of his own file, never through the bridge.
+func _can_stand_in(name: String) -> bool:
+	if name in (IDLE_BREAK_SKIP.get(meshy_asset_id, []) as Array):
+		return false
+	if _library_asset() == CIVIL_YOUTH_LIBRARY:
+		return animator.has_animation(name) and not _animation_sources.has(name)
+	return can_play(name)
+
+
+func _variant_list(action: String) -> Array:
+	if action == "idle" and _takes_idle_breaks():
+		return YOUTH_IDLE_BREAKS if _library_asset() == CIVIL_YOUTH_LIBRARY else IDLE_BREAKS
+	if CLIP_VARIANTS.has(action) and _uses_owner_civilian():
+		return CLIP_VARIANTS[action]
+	return []
 
 
 ## A clip of Meshy's animation library the figure's own file does not carry:
@@ -1952,7 +1991,6 @@ func _process(delta: float) -> void:
 	_terrain_floor_offset = 0.0
 	_carry_weight = move_toward(_carry_weight, 1.0 if _carrying_jug else 0.0, maxf(0.0, delta) / CARRY_BLEND_TIME)
 	_gaze.restore()
-	_fidgets.restore()
 	_motion18.restore()
 	if not _motion18_id.is_empty() and (_posed or _service_external or not _combat_id.is_empty() or not _combat_preparing.is_empty()):
 		_clear_motion18()
@@ -2029,7 +2067,7 @@ func _process(delta: float) -> void:
 			advance = _strike_clip_time(_strike_elapsed+delta)-_strike_clip_time(_strike_elapsed)
 			_strike_elapsed += delta
 		animator.advance(advance)
-		if _variant_left > 0.0 and CLIP_VARIANTS.has(clip) and not _posed:
+		if _variant_left > 0.0 and _clip_variant_count(clip) > 1 and not _posed:
 			_variant_left -= advance
 			if _variant_left <= 0.0:
 				# The clip has run once through: the next one of its kind takes over.
@@ -2042,12 +2080,19 @@ func _process(delta: float) -> void:
 					_variant_left = animator.current_animation_length
 		if animator.current_animation != "":
 			phase = animator.current_animation_position / animator.current_animation_length
+	elif animator and _variant_left > 0.0 and _clip_variant_count(clip) > 1 and not _posed:
+		# A single Meshy break (a scratch, a stretch) has ended on its last
+		# frame: the next stance takes over from that pose.
+		_variant_left = 0.0
+		_variant_turn += 1
+		var held := _remaining
+		_play(clip, 0.0, 0.35)
+		_remaining = held
 	_apply_motion()
 	_advance_motion18(delta)
 	_plant_contacts(delta)
 	_ground_youth()
 	_face.advance(delta,clip,detail)
-	_apply_fidgets(delta)
 	_apply_gaze(delta)
 	_update_cloth_sway(delta)
 	# Setting a carried prop earlier leaves it above the planted hand.
@@ -2055,25 +2100,18 @@ func _process(delta: float) -> void:
 
 
 ## Standing with nothing to do: the player's figure and the named story
-## figures scratch, rub and look about. Any step, word, load or pose ends it.
-func _fidgets_free() -> bool:
-	if role != "player" and not _uses_owner_civilian():
+## figures take Meshy's idle breaks. Any step, word, load or pose ends them.
+func _takes_idle_breaks() -> bool:
+	return (role == "player" or _uses_owner_civilian()) and not _library_asset().is_empty()
+
+
+func _idle_breaks_free() -> bool:
+	if not _takes_idle_breaks():
 		return false
-	return clip == "idle" and speed < 0.05 and absf(_turn_rate) < 0.2 and detail <= 1 and not _posed and not _service_external \
+	return speed < 0.05 and absf(_turn_rate) < 0.2 and detail <= 1 and not _posed and not _service_external \
 		and _combat_id.is_empty() and _combat_preparing.is_empty() and not _carrying_jug and not _has_sword and not _loaned_gear \
 		and not _conversation_focused and _motion18_id.is_empty() and _resident_prop_kind.is_empty() \
 		and not is_instance_valid(_social_focus.partner) and not is_instance_valid(_social_focus.speaker)
-
-
-func _apply_fidgets(delta: float) -> void:
-	_fidgets.advance(delta, _fidgets_free())
-	if _fidgets.kind().is_empty():
-		return
-	_fidgets.apply(_motion, _gaze.direction_world(), _gaze.anchor_world())
-	var busy := _fidgets.side()
-	if not busy.is_empty() and _hands.jointed():
-		var curl := 0.1 + 0.35 * _fidgets.weight()
-		_hands.set_sides(curl if busy == "L" else 0.1, curl if busy == "R" else 0.1)
 
 
 ## Measurement switch (before/after); production player keeps it on.

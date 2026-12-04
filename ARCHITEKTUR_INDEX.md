@@ -2592,18 +2592,6 @@
 - `static func damp(current: Vector2, goal: Vector2, rate: float, delta: float) -> Vector2`
 - `func apply(delta: float, actor_basis: Basis, point: Vector3, action: String, enabled: bool, natural_scan: bool = false, upper_body: bool = false) -> void`
 
-## prototype/scripts/visuals/idle_fidgets.gd
-
-- `extends RefCounted`
-- `func seed_with(identity: String) -> void`
-- `func kind() -> String`
-- `func weight() -> float`
-- `func side() -> String`
-- `func restore() -> void`
-- `func reset() -> void`
-- `func advance(delta: float, free: bool) -> void`
-- `func apply(motion: RefCounted, head_forward: Vector3, eyes: Vector3) -> void`
-
 ## prototype/scripts/visuals/marcus_arena_figure.gd
 
 - `extends "res://scripts/visuals/village_person.gd"`

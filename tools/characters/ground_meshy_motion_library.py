@@ -77,6 +77,13 @@ def main() -> None:
                        if catalog[key]["sub_category"] not in OFF_GROUND and key not in UNSURE}
             stored["figures"][figure] = {"own": own, "library": library}
             print(f"{figure}: {len(own)} own and {sum(1 for v in library.values() if v)} of {len(library)} library clips lifted or lowered")
+        # A figure whose private model is not installed where the bake ran was
+        # not measured: it keeps what an earlier bake measured on it, and its
+        # clips without a value take the catalog's (the donor's) lift.
+        earlier = json.loads(OWN.read_text()).get("figures", {}) if OWN.exists() else {}
+        for figure in sorted(set(earlier) - set(stored["figures"])):
+            stored["figures"][figure] = earlier[figure]
+            print(f"{figure}: not measured here, earlier values kept")
         OWN.write_text(json.dumps(stored, indent=1, sort_keys=True) + "\n")
     else:
         raise SystemExit("--library or --bake")
