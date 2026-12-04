@@ -426,6 +426,23 @@ func _run() -> void:
 		await _walk_boundary(stage,terrain,quality,Vector3(248,0,14),Vector3.RIGHT)
 	await _walk_boundary(stage,terrain,"low",Vector3(-248,0,-14),Vector3.LEFT)
 	await _walk_boundary(stage,terrain,"low",Vector3(248,0,248),Vector3(1,0,1).normalized())
+	var crossing := PackedVector2Array([Plan.Relief.WEST_BANK, Plan.Relief.EAST_FORD_START,
+		Plan.Relief.EAST_FORD_END, Plan.Relief.EAST_BANK])
+	for i in range(61):
+		var leg := mini(floori(i / 20.0),2)
+		var point := crossing[leg].lerp(crossing[leg+1], i / 20.0 - leg)
+		var at := Vector3(point.x, 0, point.y)
+		terrain.follow(at,"balanced")
+		await physics_frame
+		var ford_hit := _ray(stage, at)
+		var water := Plan.Relief.shore(point)
+		_check(not ford_hit.is_empty(), "Ostfurt: tragender Boden, Probe %d" % i)
+		if not ford_hit.is_empty():
+			var floor_point: Vector3 = ford_hit.position
+			_check(absf(floor_point.y - Terrain.surface_height(point)) < .02 and water.y - floor_point.y <= .25,
+				"Ostfurt: Kollisionsboden entspricht dem Mesh, höchstens knöcheltief")
+			if i == 0 or i == 60:
+				_check(floor_point.y > water.y, "Ostfurt: trockener Uferanschluss")
 	stage.free()
 	await physics_frame
 	await process_frame

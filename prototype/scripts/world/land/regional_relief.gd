@@ -5,6 +5,10 @@ const WEST_LAKE := Vector2(-17200, -6400)
 const BRIDGE := Vector2(750, 1750)
 const FORD := Vector2(-8500, 9500)
 const WEST_FORD_Z := -1500.0
+const EAST_FORD_START := Vector2(1090,-464)
+const EAST_FORD_END := Vector2(1280,-571)
+const WEST_BANK := EAST_FORD_START + (Vector2(860,-370) - EAST_FORD_START) * .32
+const EAST_BANK := EAST_FORD_END + (Vector2(1500,-750) - EAST_FORD_END) * .18
 const WOOD_GLADE := Vector2(-4330,-5925)
 
 static func _reach(z: float, start: Vector2, end: Vector2, bend: float) -> float:
@@ -64,6 +68,11 @@ static func sculpt(p: Vector2, original: float) -> float:
 	ford *= 1.0 - smoothstep(200, 400, absf(p.x - FORD.x))
 	var west_ford := (1.0 - smoothstep(12, 100, absf(p.y - WEST_FORD_Z))) * (1.0 - smoothstep(120, 300, absf(p.x - tributary_x(WEST_FORD_Z))))
 	var depth := lerpf(3.8, .25, maxf(ford, west_ford))
+	# Cover a full collision triangle on either side of the surveyed road.
+	# Otherwise the 20.83 m terrain lattice interpolates the deep channel
+	# back across the route even if its analytic centre line is shallow.
+	var offset := p.distance_to(Geometry2D.get_closest_point_to_segment(p, WEST_BANK, EAST_BANK))
+	depth = lerpf(.18, depth, smoothstep(32, 75, offset))
 	var bed := water.y - depth * smoothstep(0.0, 26.0, -water.x)
 	var bank := minf(12.0, maxf(0, water.x) * .095)
 	return lerpf(bed + bank, h, smoothstep(125, 410, water.x))
