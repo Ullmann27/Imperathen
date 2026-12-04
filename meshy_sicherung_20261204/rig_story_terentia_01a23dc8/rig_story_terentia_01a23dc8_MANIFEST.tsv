@@ -1,0 +1,3 @@
+task	typ	schluessel	datei	bytes	sha256	fehler
+01a23dc3-48be-77e9-8736-b6f45513292d	text-to-3d-preview	output.thumbnail_url	rig_story_terentia_01a23dc8/text-to-3d-preview_01a23dc3-48be-77e9-8736-b6f45513292d/output_thumbnail_url__preview.png	130501	a9ed27520633552bbd84788f9c2d6e521df1663cf3b1bc5b1ef6a01e88e4a335	
+01a23dc5-612f-771e-b91d-40b3fe75b5ba	text-to-3d-refine	output.thumbnail_url	rig_story_terentia_01a23dc8/text-to-3d-refine_01a23dc5-612f-771e-b91d-40b3fe75b5ba/output_thumbnail_url__preview.png	140752	07365245e27ba253aae5ca6f3a2fdc52da94ec4fba04681e822c688dd8efc398	
