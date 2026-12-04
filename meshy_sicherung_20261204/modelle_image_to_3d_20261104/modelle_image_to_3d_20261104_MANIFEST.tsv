@@ -1,0 +1,9 @@
+task	typ	schluessel	datei	bytes	sha256	fehler
+8f1778e3-4147-40cf-a264-6bd65f57a566	image-to-3d	output.model_urls.glb	modelle_image_to_3d_20261104/image-to-3d_8f1778e3-4147-40cf-a264-6bd65f57a566/output_model_urls_glb__model.glb			Download fehlgeschlagen
+8f1778e3-4147-40cf-a264-6bd65f57a566	image-to-3d	output.texture_urls[0].base_color	modelle_image_to_3d_20261104/image-to-3d_8f1778e3-4147-40cf-a264-6bd65f57a566/output_texture_urls_0_base_color__texture_0.png			Download fehlgeschlagen
+8f1778e3-4147-40cf-a264-6bd65f57a566	image-to-3d	output.texture_urls[0].metallic	modelle_image_to_3d_20261104/image-to-3d_8f1778e3-4147-40cf-a264-6bd65f57a566/output_texture_urls_0_metallic__texture_0_metallic.png			Download fehlgeschlagen
+8f1778e3-4147-40cf-a264-6bd65f57a566	image-to-3d	output.texture_urls[0].normal	modelle_image_to_3d_20261104/image-to-3d_8f1778e3-4147-40cf-a264-6bd65f57a566/output_texture_urls_0_normal__texture_0_normal.png			Download fehlgeschlagen
+8f1778e3-4147-40cf-a264-6bd65f57a566	image-to-3d	output.texture_urls[0].roughness	modelle_image_to_3d_20261104/image-to-3d_8f1778e3-4147-40cf-a264-6bd65f57a566/output_texture_urls_0_roughness__texture_0_roughness.png			Download fehlgeschlagen
+8f1778e3-4147-40cf-a264-6bd65f57a566	image-to-3d	output.thumbnail_url	modelle_image_to_3d_20261104/image-to-3d_8f1778e3-4147-40cf-a264-6bd65f57a566/output_thumbnail_url__preview.png			Download fehlgeschlagen
+aa8cb5ca-a1c5-53b0-b02d-e1c101a02d87	image-to-3d	output.model_urls.glb	modelle_image_to_3d_20261104/image-to-3d_aa8cb5ca-a1c5-53b0-b02d-e1c101a02d87/output_model_urls_glb__model.glb			Download fehlgeschlagen
+aa8cb5ca-a1c5-53b0-b02d-e1c101a02d87	image-to-3d	output.thumbnail_url	modelle_image_to_3d_20261104/image-to-3d_aa8cb5ca-a1c5-53b0-b02d-e1c101a02d87/output_thumbnail_url__preview.png			Download fehlgeschlagen
