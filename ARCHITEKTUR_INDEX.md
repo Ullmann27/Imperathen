@@ -3245,6 +3245,11 @@
 - `static func shore(p: Vector2) -> Vector2`
 - `static func sculpt(p: Vector2, original: float) -> float`
 
+## prototype/scripts/world/land/regional_settlements.gd
+
+- `extends Node3D`
+- `func follow(player: Vector3, hour: float) -> void`
+
 ## prototype/scripts/world/land/regional_waters.gd
 
 - `extends RefCounted`
@@ -3255,6 +3260,23 @@
 - `extends RefCounted`
 - `static func add_cell(cell: Node3D, size_m: float, surface: Callable) -> void`
 - `static func collision(cell: Node3D, enabled: bool) -> void`
+
+## prototype/scripts/world/land/roman_yards.gd
+
+- `extends RefCounted`
+- `static func build(y: Yard, id: String, daytime: bool) -> void`
+
+## prototype/scripts/world/land/settlement_yard.gd
+
+- `extends Node3D`
+- `func setup(at: Vector2, level: int) -> void`
+- `func height(p: Vector2) -> float`
+- `func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, lift := 0.0, charred := false) -> void`
+- `static func paint(kind: String) -> StandardMaterial3D`
+- `func beam(a: Vector3, b: Vector3, width: float, depth: float, material: String, solid := true) -> void`
+- `func path(a: Vector2, b: Vector2, width: float, material := "road") -> void`
+- `func field(p: Vector2, length: float, rows: int) -> void`
+- `func finish() -> void`
 
 ## prototype/scripts/world/marcus_arena.gd
 

@@ -65,7 +65,7 @@ class RegionalMap extends Control:
 		for place: Dictionary in places:
 			var at := point(place.position)
 			var inhabited: bool = place.id == "home_village" or place.kind == "hamlet"
-			var workplace: bool = place.get("content_status", "") == "visible_workplace"
+			var workplace: bool = place.get("content_status", "") in ["visible_workplace","built_settlement"]
 			if inhabited:
 				draw_circle(at, 10.0, Color(Style.AURUM, 0.18))
 				Style.draw_diamond(self, at, 7.5, Color(0.05, 0.03, 0.02, 0.9))

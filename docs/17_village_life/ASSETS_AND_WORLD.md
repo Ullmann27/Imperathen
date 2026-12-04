@@ -66,6 +66,12 @@ Prüfung: `prototype/tests/village_backdrop_test.gd` (Gruppe `village_backdrop`)
 
 ## Geprüfte Assetkandidaten
 
+### Neue Regionalorte (öffentlicher Bau, ohne Besetzung)
+
+Die **Westlichen Höfe** gruppieren Speicher, Unterkünfte, Brunnen, Olivenhain und Feldstreifen um einen Gutshof. Im **Dorf an den Ostbrüchen** folgt die Häuserzeile dem Transportweg zwischen Abbau, Steinlager und offenen Werkstätten. **Ripa Frumentaria** ist eine fiktive Flusshandelsstadt: drei hölzerne Landestege, eine dem tatsächlichen Ufer folgende Speicherstraße und dahinter Läden, mehrgeschossige Insulae und eine Basilika. Keine Kopie eines Stadtplans; die Fernverbindungen sind nach wie vor geplant.
+
+Die Orte verwenden öffentliche Bau- und Warenmodelle. Sie haben Nahkollision, keine Händler-, Gesprächs- oder Tierattrappen. Markt- und Arbeitsausstattung wechselt um 7 und 18 Uhr **Spielzeit**, nicht nach der Geräteuhr. `regional_settlements_test.gd` prüft die Entfernungswechsel und das Entfernen der Kollision. `regional_land_review.gd -- /absoluter/privater/ordner roman` erzeugt pro Ort sechs lokale Bilder (drei Seiten, 12 und 22 Uhr). Darauf sind Grundrisse und Uferstege unterscheidbar; der Fernboden zeigt Wiederholungen, die Orte sind sichtbar unbesetzt. Keine Freigabe für Bewohner, Kampf, historische Rekonstruktion oder Fold7-Leistung.
+
 Die technischen Angaben in dieser Tabelle sind **Angaben der jeweiligen Anbieter**, keine bereits an heruntergeladenen Bytes verifizierten Befunde. Download, tatsächliche Skelettstruktur, Animationsexport und Godot-Import sind bei diesen Fremdmodellen noch nicht nachgewiesen.
 
 | Kandidat | Nachvollziehbare Angaben | Bewertung für IMPERATHEN |

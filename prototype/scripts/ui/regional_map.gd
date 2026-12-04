@@ -168,6 +168,8 @@ func _select(id: String) -> void:
 			var status := "Ohne markierten Weg" if route_button.disabled else "Route verfügbar"
 			if place.content_status == "planned":
 				status = "geplant"
+			elif place.content_status == "built_settlement":
+				status = "Begehbar · Rollen unbesetzt"
 			elif place.kind == "water":
 				status = "Wasserstelle"
 			details.text = "%s  ·  %s Luftlinie  ·  %s" % [place.name,distance,status]

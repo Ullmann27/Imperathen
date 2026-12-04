@@ -24,6 +24,7 @@ const Childhood = preload("res://scripts/story/village_childhood.gd")
 const YouthOutfit = preload("res://scripts/visuals/youth_outfit.gd")
 const CompanionWorld = preload("res://scripts/world/companion_world.gd")
 const RegionalTerrain = preload("res://scripts/world/regional_terrain.gd")
+const RegionalSettlements := preload("res://scripts/world/land/regional_settlements.gd")
 const FarRelief = preload("res://scripts/world/land/far_relief.gd")
 const ValdoraLand = preload("res://scripts/world/village/valdora_land.gd")
 const CombatActions = preload("res://scripts/domain/combat_actions.gd")
@@ -41,6 +42,7 @@ var village_life_world: Node3D
 const WesternDoe := preload("res://scripts/world/western_doe.gd")
 var western_doe: WesternDoe
 var regional_terrain: Node3D
+var regional_settlements := RegionalSettlements.new()
 var far_relief: Node3D
 var _political_survey_pending := false
 var _political_survey_at := Vector2.ZERO
@@ -914,6 +916,8 @@ func _build_scene() -> void:
 	regional_terrain = RegionalTerrain.new()
 	regional_terrain.name = "RegionalTerrain"
 	add_child(regional_terrain)
+	regional_settlements.name = "RegionalSettlements"
+	add_child(regional_settlements)
 	western_doe = WesternDoe.new()
 	western_doe.name = "WestWildlife"
 	add_child(western_doe)
@@ -1568,6 +1572,7 @@ func _physics_process(delta: float) -> void:
 		# vector or a simulated riding speed. Inactive scenes do not prefetch.
 		var stream_velocity := _player.get_real_velocity() if _active and _mode == "person" and is_instance_valid(_player) else Vector3.ZERO
 		regional_terrain.follow(get_player_position(), _quality_profile, stream_velocity)
+		regional_settlements.follow(get_player_position(),VillageBarks.hour_of(_state))
 		regional_terrain.waystation.update_nearby(get_player_position(),_state.village.economy.get("freight",{}),delta)
 		regional_terrain.waystation._update_workshop_grove(get_player_position(),_quality_profile,
 			_vegetation_wind_time if _vegetation_wind_time >= 0.0 else _animation_time,

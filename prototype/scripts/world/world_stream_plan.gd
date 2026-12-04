@@ -42,7 +42,7 @@ const WATER_LEVEL := 4.1
 const POIS := [
 	{"id":"home_village", "name":"Unser Grenzdorf", "kind":"village", "position":[0.0,0.0,0.0], "content_status":"existing_village"},
 	{"id":"willow_station", "name":"Weidenhof", "kind":"hamlet", "position":[241.0,0.0,119.0], "content_status":"inhabited_waystation"},
-	{"id":"western_farm", "name":"Westliche Höfe", "kind":"farm", "position":[-1250.0,0.0,250.0], "content_status":"planned"},
+	{"id":"western_farm", "name":"Westliche Höfe", "kind":"farm", "position":[-1250.0,0.0,250.0], "content_status":"built_settlement"},
 	{"id":"forest_camp", "name":"Waldarbeiterlager", "kind":"woodcamp", "position":[-750.0,0.0,-1500.0], "content_status":"planned"},
 	{"id":"stone_quarry", "name":"Alter Steinbruch", "kind":"quarry", "position":[1500.0,0.0,-750.0], "content_status":"visible_workplace"},
 	{"id":"river_bridge", "name":"Pfahlbrücke", "kind":"bridge", "position":[750.0,0.0,1750.0], "content_status":"built_landscape"},
@@ -51,9 +51,9 @@ const POIS := [
 	{"id":"forest_settlement", "name":"Siedlung am Wald", "kind":"village", "position":[-1500.0,0.0,-8500.0], "content_status":"planned"},
 	{"id":"western_pass", "name":"Westlicher Pass", "kind":"pass", "position":[-9500.0,0.0,-10000.0], "content_status":"built_landscape"},
 	{"id":"eastern_pass", "name":"Östlicher Pass", "kind":"pass", "position":[10500.0,0.0,-8500.0], "content_status":"built_landscape"},
-	{"id":"eastern_quarries", "name":"Östliche Brüche", "kind":"quarry", "position":[10000.0,0.0,500.0], "content_status":"planned"},
+	{"id":"eastern_quarries", "name":"Dorf an den Ostbrüchen", "kind":"quarry", "position":[10000.0,0.0,500.0], "content_status":"built_settlement"},
 	{"id":"southern_ford", "name":"Südliche Furt", "kind":"ford", "position":[-8500.0,0.0,9500.0], "content_status":"built_landscape"},
-	{"id":"river_town", "name":"Flussstadt", "kind":"town", "position":[1500.0,0.0,10500.0], "content_status":"planned"},
+	{"id":"river_town", "name":"Ripa Frumentaria", "kind":"town", "position":[-8052.0,0.0,10500.0], "content_status":"built_settlement"},
 	{"id":"coastal_port", "name":"Küstenhafen", "kind":"port", "position":[11000.0,0.0,11000.0], "content_status":"planned"}
 ]
 const ROAD_LINKS := [
@@ -243,5 +243,5 @@ static func overview(position: Vector3 = Vector3.ZERO, quality: String = "balanc
 		"area_km2":AREA_KM2,"region":result.region.name,"sector_count":WORLD_SECTOR_COUNT,
 		"requested_sectors":result.sectors.size(),"active_limit":result.active_limit,
 		"detailed_people_limit":result.detailed_people_limit,"places":points_of_interest(),
-		"roads":roads(),"playable_place_ids":["home_village","willow_station"],
-		"status":"Gestreamtes Gelände mit Grenzdorf, bewohntem Weidenhof und sichtbarem Steinbruch; übrige Fernorte und deren Bevölkerung sind geplant."}
+		"roads":roads(),"playable_place_ids":["home_village","willow_station","western_farm","eastern_quarries","river_town"],
+		"status":"Westhöfe, Dorf an den Ostbrüchen und Ripa Frumentaria sind begehbar, ihre Rollen unbesetzt. Weitere Fernorte sind geplant."}

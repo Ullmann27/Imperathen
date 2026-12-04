@@ -1,0 +1,189 @@
+extends Node3D
+## Compact static architecture batches. Only near yards publish physics shapes.
+const Terrain := preload("res://scripts/world/regional_terrain.gd")
+const MODELS := {
+	"villa":"architecture/atrium_house", "inn":"world/waystation/road_inn",
+	"store":"world/waystation/storehouse", "barn":"village/storehouse",
+	"workshop":"village/workshop", "stall":"world/waystation/stall", "well":"architecture/village_well",
+	"table":"world/waystation/freight_table", "sacks":"world/waystation/grain_load",
+	"cart":"world/waystation/cart", "wheel":"world/waystation/cart_wheel",
+	"trough":"world/waystation/trough", "quarry":"world/road_landmarks/old_quarry",
+	"longhouse":"landscape/wood_longhouse", "pales":"village/palisade_bay",
+	"olive":"landscape/olive_mid","amphora":"legio/transport_amphora","basket":"legio/neighbour_basket",
+	"insula":"world_expansion/architecture/insula_lod%d",
+	"taberna":"world_expansion/architecture/taberna_lod%d",
+	"basilica":"world_expansion/architecture/basilica_lod%d"}
+const ROAD := preload("res://assets/village/track_color.png")
+const STONE := preload("res://assets/world_expansion/architecture/basalt_road_lod1_limestone_basecolor.png")
+const WOOD := preload("res://assets/roman_material_lab/oak_worked_basecolor.png")
+static var _models := {}
+static var _shapes := {}
+static var _materials := {}
+static var _roof := PrismMesh.new()
+const OUTLINES := {"villa":Vector3(11,4,10), "inn":Vector3(7,4,5), "store":Vector3(5,4,5),
+	"barn":Vector3(4.5,3.4,3.4), "workshop":Vector3(5.5,3.8,4), "longhouse":Vector3(12,4.4,5.8),
+	"insula":Vector3(10,10.5,9), "taberna":Vector3(7.5,5,8), "basilica":Vector3(13,10,17)}
+var center: Vector2
+var lod: int
+var _batches := {}
+var _surfaces := {}
+var _body := StaticBody3D.new()
+
+func setup(at: Vector2, level: int) -> void:
+	center = at
+	lod = level
+	position = Vector3(at.x, Terrain.surface_height(at), at.y)
+	add_child(_body)
+	_body.collision_mask = 0
+
+func height(p: Vector2) -> float:
+	return Terrain.surface_height(center + p) - position.y
+
+static func _parts(kind: String, level: int) -> Array:
+	var asset: String = MODELS[kind]
+	if asset.contains("%d"):
+		asset = asset % level
+	if not _models.has(asset):
+		var scene := load("res://assets/%s.glb" % asset) as PackedScene
+		assert(scene != null, asset)
+		var model := scene.instantiate() as Node3D
+		var parts := []
+		var meshes := model.find_children("*","MeshInstance3D",true,false)
+		if model is MeshInstance3D:
+			meshes.append(model)
+		for mesh: MeshInstance3D in meshes:
+			var pose := mesh.transform
+			var ancestor := mesh.get_parent() as Node3D
+			while ancestor != null:
+				pose = ancestor.transform * pose
+				ancestor = ancestor.get_parent() as Node3D
+			parts.append([mesh.mesh, pose])
+		model.free()
+		_models[asset] = parts
+	return _models[asset]
+
+func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, lift := 0.0, charred := false) -> void:
+	var p := Vector2(x,z)
+	var pose := Transform3D(Basis(Vector3.UP,deg_to_rad(yaw)).scaled_local(size),Vector3(x,height(p)+lift,z))
+	if lod == 2:
+		if OUTLINES.has(kind):
+			var dims: Vector3 = OUTLINES[kind]
+			var walls := dims * Vector3(1,.70,1)
+			var wall_pose := pose.translated_local(Vector3.UP * walls.y*.5)
+			_batch(_block,wall_pose.scaled_local(walls),paint("charred" if charred else "daub"))
+			var roof_pose := pose.translated_local(Vector3.UP * dims.y*.85)
+			_batch(_roof,roof_pose.scaled_local(Vector3(dims.x,dims.y*.30,dims.z)),paint("thatch" if kind == "longhouse" else "clay"))
+		return
+	if OUTLINES.has(kind) and kind not in ["inn","store"]:
+		var bounds: Vector3 = OUTLINES[kind]
+		var half := Vector2(bounds.x*size.x,bounds.z*size.z)*.44
+		var bottom := pose.origin.y
+		for corner: Vector2 in [half,-half,Vector2(half.x,-half.y),Vector2(-half.x,half.y)]:
+			bottom = minf(bottom,height(p+corner.rotated(-deg_to_rad(yaw))))
+		if pose.origin.y-bottom > .07:
+			var axis := Vector2.RIGHT.rotated(-deg_to_rad(yaw))*half.x
+			var middle := Vector3(x,(bottom+pose.origin.y)*.5-.06,z)
+			var edge := Vector3(axis.x,0,axis.y)
+			beam(middle-edge,middle+edge,half.y*2,pose.origin.y-bottom+.12,"stone")
+	for part: Array in _parts(kind,lod):
+		var mesh: Mesh = part[0]
+		var transform: Transform3D = pose * part[1]
+		_batch(mesh, transform, paint("charred") if charred else null)
+		if lod == 0:
+			var scale3 := transform.basis.get_scale()
+			var key := [mesh,scale3]
+			if not _shapes.has(key):
+				var shape := ConcavePolygonShape3D.new()
+				shape.backface_collision = true
+				shape.set_faces(Transform3D(Basis.from_scale(scale3),Vector3.ZERO) * mesh.get_faces())
+				_shapes[key] = shape
+			_collision(_shapes[key],Transform3D(transform.basis.orthonormalized(),transform.origin))
+
+func _collision(shape: Shape3D, pose: Transform3D) -> void:
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	collider.transform = pose
+	_body.add_child(collider)
+
+static func paint(kind: String) -> StandardMaterial3D:
+	if not _materials.has(kind):
+		var mat := StandardMaterial3D.new()
+		mat.albedo_texture = STONE if kind == "stone" else (WOOD if kind in ["wood","charred"] else ROAD)
+		mat.albedo_color = {"soil":Color("745335"),"road":Color("aa9471"),"stone":Color("958b79"),
+			"wood":Color("ac8965"),"charred":Color("4c4039"),"thatch":Color("aa9366"),
+			"daub":Color("c8b188"),"clay":Color("ad7554")}[kind]
+		mat.roughness = .96
+		_materials[kind] = mat
+	return _materials[kind]
+
+static var _block := BoxMesh.new()
+
+func beam(a: Vector3, b: Vector3, width: float, depth: float, material: String, solid := true) -> void:
+	var along := a.direction_to(b)
+	var cross_axis := Vector3.UP.cross(along).normalized() if absf(along.y) < .99 else Vector3.RIGHT
+	var frame := Basis(cross_axis,along.cross(cross_axis),along).scaled_local(Vector3(width,depth,a.distance_to(b)))
+	var pose := Transform3D(frame,(a+b)*.5)
+	_batch(_block,pose,paint(material))
+	if solid and lod == 0:
+		var shape := BoxShape3D.new()
+		shape.size = frame.get_scale()
+		_collision(shape,Transform3D(frame.orthonormalized(),pose.origin))
+
+func _batch(mesh: Mesh, pose: Transform3D, material: Material) -> void:
+	# Material overrides must not leak from one damaged house to all its peers.
+	var key := [mesh,material]
+	if not _batches.has(key):
+		_batches[key] = [mesh,material,[]]
+	_batches[key][2].append(pose)
+
+func path(a: Vector2, b: Vector2, width: float, material := "road") -> void:
+	var side := a.direction_to(b).orthogonal() * width * .5
+	var steps := maxi(1,ceili(a.distance_to(b)/2.0))
+	if not _surfaces.has(material):
+		var surface := SurfaceTool.new()
+		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+		_surfaces[material] = surface
+	var surface: SurfaceTool = _surfaces[material]
+	for i in steps:
+		var start := a.lerp(b,float(i)/steps)
+		var end := a.lerp(b,float(i+1)/steps)
+		for strip in 3:
+			var offsets := [-1.0,-.8,.8,1.0]
+			var left: float = offsets[strip]
+			var right: float = offsets[strip+1]
+			for uv: Vector2 in [Vector2(0,left),Vector2(0,right),Vector2(1,left),Vector2(1,left),Vector2(0,right),Vector2(1,right)]:
+				var p := start.lerp(end,uv.x)+side*uv.y
+				surface.set_normal(Vector3.UP)
+				surface.set_color(Color(1,1,1,.0 if absf(uv.y)==1.0 else .92))
+				surface.set_uv(p*.45)
+				surface.add_vertex(Vector3(p.x,height(p)+.045,p.y))
+
+func field(p: Vector2, length: float, rows: int) -> void:
+	for i in rows:
+		var a := p + Vector2(i*.87,0)
+		path(a,a+Vector2(1.4,length),.68,"soil")
+
+func finish() -> void:
+	for item: Array in _batches.values():
+		var batch := MultiMesh.new()
+		batch.transform_format = MultiMesh.TRANSFORM_3D
+		batch.mesh = item[0]
+		batch.instance_count = item[2].size()
+		for i in batch.instance_count:
+			batch.set_instance_transform(i,item[2][i])
+		var visual := MultiMeshInstance3D.new()
+		visual.multimesh = batch
+		visual.material_override = item[1]
+		add_child(visual)
+	for id: String in _surfaces:
+		var visual := MeshInstance3D.new()
+		visual.mesh = _surfaces[id].commit()
+		var mat := paint(id).duplicate() as StandardMaterial3D
+		mat.vertex_color_use_as_albedo = true
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		visual.material_override = mat
+		add_child(visual)
+	_batches.clear()
+	_surfaces.clear()
+	if not _body.get_child_count():
+		_body.free()

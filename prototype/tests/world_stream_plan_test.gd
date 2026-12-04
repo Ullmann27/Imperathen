@@ -84,7 +84,7 @@ func _test_budgets() -> void:
 			_check(plan == World.plan(point,quality),"Deterministic demand " + quality)
 	_check(World.plan(Vector3.ZERO,"invalid").quality == "balanced","Unknown quality falls back consistently")
 	var overview: Dictionary = World.overview()
-	_check(overview.playable_place_ids == ["home_village","willow_station"] and overview.status.contains("Fernorte") and overview.status.contains("geplant"),"Regional plan does not claim complete playable world")
+	_check(overview.playable_place_ids == ["home_village","willow_station","western_farm","eastern_quarries","river_town"] and overview.status.contains("unbesetzt") and overview.status.contains("geplant"),"Built architecture is not a cast or a completed world")
 	var serialized: Dictionary = JSON.parse_string(JSON.stringify(overview))
 	_check(serialized.places.size() == overview.places.size() and serialized.area_km2 == 1600,"Overview persists as plain JSON")
 
@@ -120,7 +120,7 @@ func _test_routes() -> void:
 		if place.content_status == "visible_workplace":
 			workplaces.append(place.id)
 		_check(absf(place.position[0]) < World.WORLD_HALF_M and absf(place.position[2]) < World.WORLD_HALF_M,"Place lies inside world " + place.id)
-	_check(workplaces == ["stone_quarry"] and planned == places.size()-7 and ids.has("willow_station"),"Four physical landmarks do not imply four new inhabited settlements")
+	_check(workplaces == ["stone_quarry"] and places.filter(func(p): return p.content_status=="built_settlement").size()==3 and planned == places.size()-10 and ids.has("willow_station"),"Three built settlements and four crossings or passes do not imply a new population")
 	var reachable := {"home_village":true}
 	var links: Array = World.roads()
 	for road in links:
