@@ -45,9 +45,6 @@ func _run() -> void:
 		"western_pass": Vector2(-9500,-10000)}
 	var settlements := Places.new()
 	stage.add_child(settlements)
-	var station := preload("res://scripts/world/regional_waystation.gd").new()
-	stage.add_child(station)
-	station.setup(Terrain.surface_height)
 	settlements.ground_changed.connect(ground.set_earthworks)
 	var hours := [12]
 	var angles := [0]
@@ -80,7 +77,7 @@ func _run() -> void:
 	for id: String in targets:
 		var point: Vector2 = targets[id]
 		var target := Vector3(point.x, Terrain.surface_height(point) + 2.0, point.y)
-		station.follow_architecture(point)
+		ground.waystation.follow_architecture(point)
 		far.follow(target, "balanced")
 		for i in 45:
 			ground.follow(target, "balanced")

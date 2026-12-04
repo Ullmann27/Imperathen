@@ -210,6 +210,7 @@ func _check_trailer_and_profiles() -> void:
 func _check_menu_buttons() -> void:
 	var primary := {"Fortsetzen":"continue","Neues Leben":"new_game","Extras":"@menu_extras","Einstellungen":"@settings","Spiel beenden":"@confirm"}
 	var secondary := {"Zum Hauptmenü":"@menu","Arena · Marcus spielen":"marcus_arena","Stadt frei erkunden":"city_exploration","Rom 100 n. Chr. · Kolosseum":"imperial_city_exploration","Formationsübersicht":"valley_demo","Weltkugel erkunden":"atlas_demo","Weltwerkstatt":"world_workshop","Historischen Prolog anhören":"preview_prologue","Figuren":"@gallery"}
+	secondary["Land und Städte überblicken"] = "regional_survey"
 	for extra: bool in [false,true]:
 		var expected := secondary if extra else primary
 		_ui.show_menu(true,true,extra)

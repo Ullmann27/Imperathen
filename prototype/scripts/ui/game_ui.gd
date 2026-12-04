@@ -431,6 +431,7 @@ func _build_menu_extras(life: VBoxContainer, more: VBoxContainer, scroll: Scroll
 	for page: Array in [
 		["Arena · Marcus spielen","marcus_arena","MarcusArena"],
 		["Stadt frei erkunden","city_exploration","FreeCityExploration"],
+		["Land und Städte überblicken","regional_survey","RegionalSurveyEntry"],
 		["Weltwerkstatt","world_workshop","WorldWorkshopEntry"],
 		["Rom 100 n. Chr. · Kolosseum","imperial_city_exploration","ImperialCityExploration"],
 	]:

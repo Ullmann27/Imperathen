@@ -3032,17 +3032,22 @@
 - `extends Node3D`
 - `signal leave_requested`
 - `signal story_requested`
+- `signal landscape_requested`
 - `static func has_admitted_public_cast() -> bool`
 - `static func can_tour_architecture() -> bool`
+- `static func dated_city(jdn: int, flavian: bool, excluded: Dictionary) -> Node3D`
+- `static func add_monument(parent: Node3D, quality: String, jdn: int) -> FlavianAmphitheatre`
 - `static func tune_forum_mortar(city: Node) -> int`
 - `static func prune_future_city_nodes(root: Node, jdn: int, excluded: Dictionary) -> void`
 - `static func surface_tile_extra_reach(mesh: MeshInstance3D) -> float`
+- `static func install_static_colliders(parent: Node3D,source: Node3D,prefix: String) -> void`
 - `static func advance_planar_motion(body: CharacterBody3D, visual: Node3D, direction: Vector3, running: bool, holding_action: bool, delta: float) -> void`
 - `func set_living_city_clock(clock: Dictionary) -> bool`
 - `func set_solar_hour(hours: float, season: int = 0, weather_sample: Dictionary = {}) -> void`
 - `func perform_action(action: String) -> void`
 - `func set_paused(value: bool) -> void`
 - `func go_to_colosseum() -> bool`
+- `func go_to_outskirts(west: bool) -> bool`
 - `func teleport(point: Vector3) -> void`
 - `func snapshot() -> Dictionary`
 - `func save_state() -> Error`
@@ -3248,6 +3253,12 @@
 - `_Grid`: `func add(rect: Rect2, wanted_cell: float, offset: float, hole: Rect2, sample: Callable) -> void`
 - `_Grid`: `func commit() -> ArrayMesh`
 
+## prototype/scripts/world/land/imperial_outskirts.gd
+
+- `extends Node3D`
+- `static func floor_height(p: Vector2) -> float`
+- `func follow(point: Vector2) -> void`
+
 ## prototype/scripts/world/land/land_surface.gd
 
 - `extends RefCounted`
@@ -3282,6 +3293,12 @@
 - `func follow(player: Vector3, hour: float) -> void`
 - `func unload() -> void`
 
+## prototype/scripts/world/land/regional_survey.gd
+
+- `extends CanvasLayer`
+- `signal leave_requested`
+- `func select_place(id: String) -> void`
+
 ## prototype/scripts/world/land/regional_waters.gd
 
 - `extends RefCounted`
@@ -3291,6 +3308,7 @@
 
 - `extends RefCounted`
 - `static func add_cell(cell: Node3D, size_m: float, surface: Callable) -> void`
+- `static func install_grove(cell: Node3D, batch: Dictionary, stems: Array[Transform3D]) -> void`
 - `static func collision(cell: Node3D, enabled: bool) -> void`
 
 ## prototype/scripts/world/land/rhine_earthworks.gd

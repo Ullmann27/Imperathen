@@ -82,6 +82,14 @@ Die Orte verwenden öffentliche Bau- und Warenmodelle. Von 5–7 und 18–20 Uhr
 
 `regional_yard_walk_test.gd` läuft auf den Produktionskollisionen **jeweils vom Ortsrand hinein und denselben Weg zurück**, ohne Versetzen unterwegs. Mit Grafikdisplay und `-- /absoluter/privater/ordner` entstehen Bilder direkt von der mitgehenden Kamera, auch in der Stadtgasse. Der Test beginnt bei jedem Ort neu: kein Beleg für die Fernreise oder eine zugelassene Kampagne. Zum echten Ostweg, dem vierten römischen Ort und der öffentlichen Einlasssperre siehe [Kalkhof](../44_integration/KALKHOF_OSTWEG.md).
 
+### Rom und sein Umland schnell besichtigen
+
+**Extras → Land und Städte überblicken** öffnet eine eigene Kamera. Einen Ort aus der Liste wählen statt minutenlang hinzufliegen. **Stadt ↔ Land** wechselt zwischen Rom (100 n. Chr.) und Ripa (58 v. Chr.); das ist keine Straße zwischen den Epochen. **Nähe / Überblick**, Wischen bzw. rechte Maustaste, Touchstick bzw. WASD und Zoom steuern die Ansicht. Spielstand, Kalender und Besitz bleiben unverändert.
+
+**Extras → Rom 100 n. Chr. · Kolosseum → Pause → Ortswechsel mit Figur** bringt den Originaljungen zum Gutshof, ins Ostbruchdorf oder in die Stadtmitte. Der Rundgang verlangt das originale Modell; die Kamera nicht. Wer lieber läuft, folgt dem Decumanus: Beide Straßenenden gehen über eine kurze Schwelle aus dem Originalpflaster in dasselbe hügelige Umland über. Baumgruppen säumen nur einzelne Bögen; die Zufahrten und Höfe bleiben frei. Die beiden Dörfer verwenden die vorhandenen Grundrisse; das Umland ist erfunden, nicht das historische Umland Roms oder eine Verlegung Valdoras.
+
+`regional_yard_walk_test.gd -- --stadtland` prüft die vollständigen Wege von der Hauptstraße bis in beide Orte und wieder zurück (1.068 und 1.287 m). `regional_survey_test.gd -- --mit-figur` verlangt zusätzlich den tatsächlich geladenen Originaljungen und benutzt die Menüs und den Bewegungsstick: vom jeweiligen Dorfeingang auf das Stadtpflaster und auf demselben Weg zurück (rund 455 und 358 m). Die Wege innerhalb jeder Runde sind nicht teleportiert. Das sind Gehproben, keine Pferde-, Kampf- oder Geräteabnahmen. Die separaten Reitvoraussetzungen stehen in der [Bedarfsliste](../44_integration/MESHY_BEDARF_REGIONALORTE.md).
+
 ## Geprüfte Assetkandidaten
 
 Die technischen Angaben in dieser Tabelle sind **Angaben der jeweiligen Anbieter**, keine bereits an heruntergeladenen Bytes verifizierten Befunde. Download, tatsächliche Skelettstruktur, Animationsexport und Godot-Import sind bei diesen Fremdmodellen noch nicht nachgewiesen.

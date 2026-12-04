@@ -14,6 +14,9 @@ static func add_cell(cell: Node3D, size_m: float, surface: Callable) -> void:
 	var batch := {}
 	_road_verges(cell,area,surface,batch,stems)
 	_backwoods(cell,area,surface,batch,stems)
+	install_grove(cell,batch,stems)
+
+static func install_grove(cell: Node3D, batch: Dictionary, stems: Array[Transform3D]) -> void:
 	if batch.is_empty(): return
 	var grove := Node3D.new()
 	grove.name = "RegionalGrove"

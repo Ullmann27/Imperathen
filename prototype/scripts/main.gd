@@ -29,6 +29,7 @@ const Childhood = preload("res://scripts/story/village_childhood.gd")
 const NpcBehavior = preload("res://scripts/domain/npc_behavior.gd")
 const CityExploration = preload("res://scripts/world/city_exploration.gd")
 const WorldWorkshopScene = preload("res://scenes/world_expansion/preview.tscn")
+const RegionalSurvey := preload("res://scripts/world/land/regional_survey.gd")
 const I01 = preload("res://scripts/story/i01_three_cups.gd")
 const I01Film = preload("res://scripts/story/i01_film.gd")
 const I03 = preload("res://scripts/story/i03_shortcut.gd")
@@ -107,6 +108,8 @@ var _map_trips: Dictionary = {}
 var harbor: HarborVisit
 var _marcus_arena: MarcusArenaScene
 var _world_workshop: Node3D
+var _survey: RegionalSurvey
+var _survey_return := ""
 var _workshop_paused_for_focus := false
 var _campaign_market_visit := false
 ## True only while a film choice beat commits its childhood action.
@@ -171,7 +174,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_advance_live_dialogue()
 	_advance_mission_notice()
-	if screen in ["city_exploration", "port_visit", "world_workshop", "marcus_arena", "saved_life", "saved_chronicle"]:
+	if screen in ["city_exploration", "port_visit", "world_workshop", "regional_survey", "marcus_arena", "saved_life", "saved_chronicle"]:
 		return
 	if screen == "opening":
 		_opening_process(delta)
@@ -244,6 +247,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if screen == "opening":
 		return
 	if event.is_action_pressed("ui_cancel"):
+		if screen=="regional_survey":
+			_leave_survey()
+			get_viewport().set_input_as_handled()
+			return
 		if screen == "provisions":
 			_pause()
 			get_viewport().set_input_as_handled()
@@ -271,6 +278,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_go_back_requested() -> void:
+	if screen=="regional_survey":
+		_leave_survey()
+		return
 	if screen=="port_visit" and is_instance_valid(harbor):
 		harbor.pause_visit()
 		return
@@ -306,6 +316,16 @@ func _on_go_back_requested() -> void:
 
 
 func _notification(what: int) -> void:
+	if screen=="regional_survey" and is_instance_valid(_survey):
+		if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
+			_survey.set_process(false)
+			_survey.pad.reset()
+			_survey.look.reset()
+		elif what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN]:
+			_survey.set_process(true)
+		elif what==NOTIFICATION_WM_CLOSE_REQUEST:
+			get_tree().quit()
+		return
 	if screen == "marcus_arena" and is_instance_valid(_marcus_arena):
 		if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]:
 			_marcus_arena.set_paused(true)
@@ -974,6 +994,7 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 					world.cue_village_defense(action)
 		"atlas_demo": _open_atlas(true)
 		"world_workshop": _open_world_workshop()
+		"regional_survey": _open_survey()
 		"city_exploration": _open_city_exploration(false, false, true)
 		"imperial_city_exploration": _open_city_exploration(false, false, true, true)
 		"campaign_market": _open_city_exploration(true)
@@ -2607,6 +2628,47 @@ func _can_visit_market() -> bool:
 	return not Childhood.enabled(data) or str(data.village.childhood.screenplay.get("i01", "")) in ["complete", "legacy"]
 
 
+func _open_survey() -> void:
+	if _survey!=null or screen not in ["menu","city_exploration"]: return
+	if screen=="city_exploration":
+		if _campaign_market_visit or not city_exploration.paused: return
+		city_exploration.process_mode = Node.PROCESS_MODE_DISABLED
+		city_exploration.hide()
+		city_exploration._hud.hide()
+	else:
+		world.set_menu_flight(false)
+		world.hide()
+		ui.hide()
+		ui.process_mode = Node.PROCESS_MODE_DISABLED
+	_survey_return = screen
+	screen = "regional_survey"
+	_survey = RegionalSurvey.new()
+	if _survey_return=="city_exploration" and city_exploration.outskirts!=null:
+		var p := Vector2(city_exploration.player.position.x,city_exploration.player.position.z)
+		_survey.first_place = "rome_farm" if p.distance_to(CityExploration.Outskirts.FARM)<150 else ("rome_quarry" if p.distance_to(CityExploration.Outskirts.QUARRY)<150 else "rome_forum")
+	# This is a fixed museum date, never the default title-screen world's year.
+	_survey.tribes = preload("res://scripts/domain/tribal_world.gd").new_state(58,"bc58_rhine")
+	_survey.profile = world.get_quality_profile()
+	_survey.leave_requested.connect(_leave_survey)
+	add_child(_survey)
+
+func _leave_survey() -> void:
+	if not is_instance_valid(_survey): return
+	remove_child(_survey)
+	_survey.queue_free()
+	_survey = null
+	screen = _survey_return
+	_survey_return = ""
+	if screen=="city_exploration":
+		city_exploration.show()
+		city_exploration._hud.show()
+		city_exploration.process_mode = Node.PROCESS_MODE_INHERIT
+		city_exploration.set_paused(false)
+	else:
+		ui.process_mode = Node.PROCESS_MODE_INHERIT
+		ui.show()
+		_show_menu()
+
 ## Open the existing real asset workshop without replacing the main scene or
 ## starting a second campaign. Keep the parked world's lifecycle under Main.
 func _open_world_workshop() -> void:
@@ -2750,6 +2812,7 @@ func _open_city_exploration(campaign_visit := false, from_road := false, imperia
 		city_exploration.use_flavian_kit = true
 	elif imperial_visit:
 		city_exploration.world_jdn = preload("res://scripts/domain/world_calendar.gd").to_jdn(100, 6, 1)
+		city_exploration.with_outskirts = true
 		city_exploration.use_flavian_kit = true
 		# The normal free tour keeps its own dated position. The direct monument
 		# visit is disposable and never replaces either the old or campaign save.
@@ -2760,6 +2823,7 @@ func _open_city_exploration(campaign_visit := false, from_road := false, imperia
 		city_exploration.enable_riding_trial = true
 		city_exploration.persist = false
 	city_exploration.leave_requested.connect(_leave_city_exploration)
+	city_exploration.landscape_requested.connect(_open_survey)
 	city_exploration.story_requested.connect(_start_story_from_city)
 	screen = "city_exploration"
 	add_child(city_exploration)

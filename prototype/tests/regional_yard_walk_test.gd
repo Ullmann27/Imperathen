@@ -4,9 +4,10 @@ const Sites := preload("res://scripts/world/land/regional_settlements.gd")
 const Terrain := preload("res://scripts/world/regional_terrain.gd")
 const Sim := preload("res://scripts/domain/tribal_world.gd")
 const Look := preload("res://scripts/rendering/village_look.gd")
+const City := preload("res://scripts/world/city_exploration.gd")
 const DT := 1.0/60
-var ground := Terrain.new()
-var sites := Sites.new()
+var ground: Terrain
+var sites: Sites
 var walker := CharacterBody3D.new()
 var eye := Camera3D.new()
 var images := ""
@@ -14,12 +15,16 @@ var failures: Array[String] = []
 var metres := 0.0
 var lost := 0
 var speed := 2.9
+var country: City.Outskirts
 
 func _initialize() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
+	if args.has("--stadtland"):
+		args.remove_at(args.find("--stadtland"))
+		country = City.Outskirts.new()
 	var long_roads := args.has("--fernwege")
 	if long_roads:
 		args.remove_at(args.find("--fernwege"))
@@ -32,10 +37,26 @@ func _run() -> void:
 		RenderingServer.render_loop_enabled = false
 	var stage := Node3D.new()
 	root.add_child(stage)
-	stage.add_child(ground)
-	stage.add_child(sites)
-	sites.ground_changed.connect(ground.set_earthworks)
-	sites.sync_tribes(Sim.new_state(58))
+	if country==null:
+		ground = Terrain.new()
+		sites = Sites.new()
+		stage.add_child(ground)
+		stage.add_child(sites)
+		sites.ground_changed.connect(ground.set_earthworks)
+		sites.sync_tribes(Sim.new_state(58))
+	else:
+		stage.add_child(country)
+		var date := City.Calendar.to_jdn(100,6,1)
+		var excluded := {}
+		var original := City.dated_city(date,true,excluded)
+		stage.add_child(original)
+		City.add_monument(stage,"low",date)
+		var source := (load(City.CITY_COLLISION) as PackedScene).instantiate() as Node3D
+		City.prune_future_city_nodes(source,date,excluded)
+		City._remove_legacy_amphitheatre(source)
+		stage.add_child(source)
+		City.install_static_colliders(stage,source,"CityCollision_")
+		source.free()
 	stage.add_child(walker)
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = .30
@@ -58,7 +79,15 @@ func _run() -> void:
 		stage.add_child(sun)
 		sun.shadow_enabled = true
 		Look.apply_solar_time(12,1,sun,eye.environment,null)
-	if long_roads:
+	if country!=null:
+		for west: bool in [true,false]:
+			var route := PackedVector2Array([Vector2(-110 if west else 20,65)])
+			route.append_array(PackedVector2Array(City.Outskirts.WEST if west else City.Outskirts.EAST))
+			if west: route.append(City.Outskirts.FARM+Vector2(-1,13))
+			else:
+				for p: Vector2 in Sites.Roman.QUARRY_APPROACH: route.append(City.Outskirts.QUARRY+p)
+			await _traverse("rom-west" if west else "rom-ost",route)
+	elif long_roads:
 		var roads := Terrain.Plan.Highroads.paths(Terrain.Plan.POIS)
 		for id: String in roads:
 			await _traverse(id,roads[id])
@@ -87,7 +116,8 @@ func _site(id: String, site: Dictionary) -> void:
 
 func _traverse(id: String, route: PackedVector2Array) -> void:
 	var start := route[0]
-	walker.position = Vector3(start.x,Terrain.cut_surface(start,sites.cuts)+1.2,start.y)
+	var floor_m := City.Outskirts.floor_height(start) if country!=null else Terrain.cut_surface(start,sites.cuts)
+	walker.position = Vector3(start.x,floor_m+1.2,start.y)
 	if start==Terrain.Plan.Relief.BRIDGE:
 		# The deck, not the riverbed, is the departure surface for both eastern legs.
 		walker.position.y = Terrain.Plan.Relief.shore(start).y+3.0+1.2
@@ -96,8 +126,7 @@ func _traverse(id: String, route: PackedVector2Array) -> void:
 	lost = 0
 	for i in 45:
 		await physics_frame
-		ground.follow(walker.position,"low")
-		sites.follow(walker.position,12)
+		_stream()
 		_step(Vector2.ZERO)
 	if not walker.is_on_floor():
 		failures.append(id+": no floor on approach")
@@ -117,6 +146,13 @@ func _traverse(id: String, route: PackedVector2Array) -> void:
 func _here() -> Vector2:
 	return Vector2(walker.position.x,walker.position.z)
 
+func _stream() -> void:
+	if country!=null:
+		country.follow(_here())
+	else:
+		ground.follow(walker.position,"low",walker.velocity)
+		sites.follow(walker.position,12)
+
 func _step(axis: Vector2) -> void:
 	walker.velocity = Vector3(axis.x*speed,-.3 if walker.is_on_floor() else walker.velocity.y-19.6*DT,axis.y*speed)
 	walker.move_and_slide()
@@ -127,8 +163,7 @@ func _walk(id: String, target: Vector2) -> bool:
 		if _here().distance_to(target)<.09: return true
 		await physics_frame
 		var prev := _here()
-		ground.follow(walker.position,"low",walker.velocity)
-		sites.follow(walker.position,12)
+		_stream()
 		_step((target-prev).limit_length(speed*DT)/(speed*DT))
 		metres += prev.distance_to(_here())
 		lost += int(not walker.is_on_floor())
