@@ -10,6 +10,7 @@ const MODELS := {
 	"trough":"world/waystation/trough", "quarry":"world/road_landmarks/old_quarry",
 	"longhouse":"landscape/wood_longhouse", "pales":"village/palisade_bay",
 	"olive":"landscape/olive_mid","amphora":"legio/transport_amphora","basket":"legio/neighbour_basket",
+	"domus":"roman_quarter/workshop/roman_narrow_domus", "fabrica":"roman_quarter/workshop/roman_workshop",
 	"insula":"world_expansion/architecture/insula_lod%d",
 	"taberna":"world_expansion/architecture/taberna_lod%d",
 	"basilica":"world_expansion/architecture/basilica_lod%d"}
@@ -42,8 +43,9 @@ func setup(at: Vector2, level: int, ground_cuts: Dictionary = {}) -> void:
 func height(p: Vector2) -> float:
 	return Terrain.cut_surface(center+p,cuts)-position.y
 
-static func _parts(kind: String, level: int) -> Array:
+static func _parts(kind: String, level: int, collision := false) -> Array:
 	var asset: String = MODELS[kind]
+	if collision: asset += "_collision"
 	if asset.contains("%d"):
 		asset = asset % level
 	if not _models.has(asset):
@@ -68,6 +70,14 @@ static func _parts(kind: String, level: int) -> Array:
 func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, lift := 0.0, charred := false) -> void:
 	var p := Vector2(x,z)
 	var pose := Transform3D(Basis(Vector3.UP,deg_to_rad(yaw)).scaled_local(size),Vector3(x,height(p)+lift,z))
+	var frontage := kind in ["domus","fabrica"]
+	# Quarter GLBs are authored around their front door, not their centre.
+	if frontage and lod > 0:
+		var dims := Vector3(5,6.7,9) if kind=="domus" else Vector3(6.4,4.7,9.6)
+		var middle := pose.translated_local(Vector3(dims.x*.5,0,0))
+		_batch(_block,middle.translated_local(Vector3.UP*dims.y*.35).scaled_local(dims*Vector3(1,.70,1)),paint("daub"))
+		_batch(_roof,middle.translated_local(Vector3.UP*dims.y*.85).scaled_local(dims*Vector3(1,.30,1)),paint("clay"))
+		return
 	if lod == 2:
 		if OUTLINES.has(kind):
 			var dims: Vector3 = OUTLINES[kind]
@@ -77,22 +87,26 @@ func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, li
 			var roof_pose := pose.translated_local(Vector3.UP * dims.y*.85)
 			_batch(_roof,roof_pose.scaled_local(Vector3(dims.x,dims.y*.30,dims.z)),paint("thatch" if kind == "longhouse" else "clay"))
 		return
-	if OUTLINES.has(kind) and kind not in ["inn","store"]:
-		var bounds: Vector3 = OUTLINES[kind]
-		var half := Vector2(bounds.x*size.x,bounds.z*size.z)*.44
+	if (OUTLINES.has(kind) or frontage) and kind not in ["inn","store"]:
+		var bounds: Vector3 = OUTLINES.get(kind,Vector3(5,6.7,9) if kind=="domus" else Vector3(6.4,4.7,9.6))
+		var half := Vector2(bounds.x*size.x,bounds.z*size.z)*(.495 if frontage else .44)
+		var base := p+Vector2(half.x,0).rotated(-deg_to_rad(yaw)) if frontage else p
 		var bottom := pose.origin.y
 		for corner: Vector2 in [half,-half,Vector2(half.x,-half.y),Vector2(-half.x,half.y)]:
-			bottom = minf(bottom,height(p+corner.rotated(-deg_to_rad(yaw))))
+			bottom = minf(bottom,height(base+corner.rotated(-deg_to_rad(yaw))))
 		if pose.origin.y-bottom > .07:
 			var axis := Vector2.RIGHT.rotated(-deg_to_rad(yaw))*half.x
-			var middle := Vector3(x,(bottom+pose.origin.y)*.5-.06,z)
+			var middle := Vector3(base.x,(bottom+pose.origin.y)*.5-.06,base.y)
 			var edge := Vector3(axis.x,0,axis.y)
 			beam(middle-edge,middle+edge,half.y*2,pose.origin.y-bottom+.12,"stone")
 	for part: Array in _parts(kind,lod):
 		var mesh: Mesh = part[0]
 		var transform: Transform3D = pose * part[1]
 		_batch(mesh, transform, paint("charred") if charred else null)
-		if lod == 0:
+	if lod == 0:
+		for part: Array in _parts(kind,lod,frontage):
+			var mesh: Mesh = part[0]
+			var transform: Transform3D = pose * part[1]
 			var scale3 := transform.basis.get_scale()
 			var key := [mesh,scale3]
 			if not _shapes.has(key):

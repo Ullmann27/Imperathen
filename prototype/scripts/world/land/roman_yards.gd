@@ -2,6 +2,9 @@ extends RefCounted
 ## Fictional late-Republican sites. Market equipment is not a staffed shop.
 const Yard := preload("res://scripts/world/land/settlement_yard.gd")
 const IDS := ["western_farm","eastern_quarries","river_town"]
+const LANE_WEST := 51.0
+const LANE_EAST := 54.2
+const QUARRY_APPROACH: Array[Vector2] = [Vector2(5,9),Vector2(2,-12),Vector2(-4,-15),Vector2(-4,-24),Vector2(7,-24)]
 
 static func build(y: Yard, id: String) -> void:
 	match id:
@@ -50,12 +53,13 @@ static func _quarry(y: Yard) -> void:
 	for i in 4:
 		y.model("inn",-24+i*13,14+i*2,-10)
 	for i in 3:
-		y.model("workshop",-20+i*14,-4+i*2,170)
+		y.model("workshop",15 if i==2 else -20+i*14,-4+i*2,170)
 	y.model("store",-34,0,90)
 	y.model("barn",30,3,155)
 	if y.lod > 0: return
 	y.path(Vector2(-44,2),Vector2(38,14),4)
-	y.path(Vector2(5,9),Vector2(10,-16),3.2)
+	for i in range(1,QUARRY_APPROACH.size()):
+		y.path(QUARRY_APPROACH[i-1],QUARRY_APPROACH[i],3.2)
 	y.model("trough",-12,5,-10)
 	_cart(y,Vector2(21,8),90)
 	for i in 6:
@@ -80,8 +84,15 @@ static func _port(y: Yard) -> void:
 		y.model("taberna",39+i*1.1,-26+i*19,-90)
 	y.model("basilica",27,-54,5)
 	y.model("villa",54,-42,90)
-	y.model("villa",59,18,85)
+	y.model("villa",68,18,85)
+	for z: int in [-29,-18,-7,14,25,36]:
+		y.model("fabrica" if z in [-18,25] else "domus",LANE_WEST,z,180)
+		y.model("fabrica" if z==14 else "domus",LANE_EAST,z)
 	if y.lod > 0: return
+	var lane := (LANE_WEST+LANE_EAST)*.5
+	y.path(Vector2(lane,-36),Vector2(lane,45),LANE_EAST-LANE_WEST,"stone")
+	y.path(Vector2(28,-36),Vector2(lane,-36),3.2,"stone")
+	y.path(Vector2(32,45),Vector2(lane,45),3.2,"stone")
 	y.path(Vector2(27,-45),Vector2(33,46),6,"stone")
 	y.path(Vector2(_bank(y,6)+23,6),Vector2(57,6),4,"stone")
 	y.path(Vector2(_bank(y,-42)+23,-42),Vector2(47,-43),3.5,"stone")

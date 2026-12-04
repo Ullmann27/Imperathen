@@ -32,6 +32,12 @@ static func sites(state: Dictionary) -> Dictionary:
 static func _rim(y: Yard,angle: float,radius: float) -> Vector2:
 	return Yard.Terrain.Earth.rim(y.center,angle,radius)
 
+## Keep the path from the south opening clear, including roof overhangs.
+static func _beside_lane(p: Vector2) -> Vector2:
+	if p.y>0:
+		p.x += (1.0 if p.x>=0 else -1.0)*9.0*(1.0-smoothstep(9.0,28.0,absf(p.x)))
+	return p
+
 static func activity(y: Yard,site: Dictionary,period: String) -> void:
 	if period == "night": return
 	var smithies := int(site.counts.smithy)
@@ -57,7 +63,7 @@ static func build(y: Yard, site: Dictionary) -> void:
 		var side := Vector2(-out.y,out.x)
 		var offset: float = [-10.0,10.0,1.0][i%3]
 		var farm := _rim(y,angle,radius)
-		var p := farm + out*(13.0 if i%3==2 else 0.0) + side*offset
+		var p := _beside_lane(farm + out*(13.0 if i%3==2 else 0.0) + side*offset)
 		var yaw := -rad_to_deg(angle)+(-8.0 if i%2 else 9.0)
 		var burned := fposmod(i*61.0+3,100.0) < float(site.damage)
 		if i == 0 or y.lod == 1:
@@ -66,9 +72,11 @@ static func build(y: Yard, site: Dictionary) -> void:
 			y.model("longhouse",p.x,p.y,yaw,Vector3.ONE,0,burned)
 		if i%3 == 0 and y.lod == 0:
 			var turn := farm*.40+side*(4 if i%2 else -3)
-			y.path(turn,farm+out*6,2.4)
+			y.path(turn,_beside_lane(farm+out*6),2.4)
 			y.path(Vector2(signf(turn.x)*5,turn.y*.45),turn,2.2)
-			_fence(y,farm+out*11+side*4,farm+out*11+side*11)
+			var fence := farm+out*11+side*7.5
+			var shift := _beside_lane(fence)-fence
+			_fence(y,fence+shift-side*3.5,fence+shift+side*3.5)
 		y.buildings.longhouse = i+1
 	for kind: String in ["hall","smithy","granary","watchpost","palisade"]:
 		for i in int(counts[kind]):

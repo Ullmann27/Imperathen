@@ -68,9 +68,13 @@ Prüfung: `prototype/tests/village_backdrop_test.gd` (Gruppe `village_backdrop`)
 
 Die **Westlichen Höfe** gruppieren Speicher, Unterkünfte, Brunnen, Olivenhain und Feldstreifen um einen Gutshof. Im **Dorf an den Ostbrüchen** folgt die Häuserzeile dem Transportweg zwischen Abbau, Steinlager und offenen Werkstätten. **Ripa Frumentaria** ist eine fiktive Flusshandelsstadt: drei hölzerne Landestege, eine dem tatsächlichen Ufer folgende Speicherstraße und dahinter Läden, mehrgeschossige Insulae und eine Basilika. Keine Kopie eines Stadtplans; die Fernverbindungen sind nach wie vor geplant.
 
+Hinter Ripas Insulae führt eine zweite, **3,20 m breite Fassadengasse** aus neun engen Stadthäusern und drei Werkstatt-/Tabernamodulen zum Platz vor der Basilika. Die Fassaden und ihre Türöffnungen stammen aus `roman_quarter/workshop`, die Nahkollision aus den zugehörigen vereinfachten Originalen. Querwege verbinden beide Enden mit der Hauptstraße. An den Ostbrüchen führt die Abzweigung in die offene Westseite des bestehenden Abbaumodells, nicht durch die Felswand.
+
 Die Orte verwenden öffentliche Bau- und Warenmodelle. Von 5–7 und 18–20 Uhr Spielzeit steht die Ausstattung am Lager; von 7–18 Uhr sind die Waren am Arbeitsplatz, nachts sind sie weg. Nur diese Ausstattung und ihre Kollision wechseln, nicht das Gebäude oder die Wirtschaft im Spielstand. Es gibt keine unsichtbaren Verkäufer, Gespräche oder Tierattrappen. Siehe [Meshy-Bedarf je Rolle](../44_integration/MESHY_BEDARF_REGIONALORTE.md).
 
 `regional_settlements_test.gd` prüft Entfernungswechsel und Physik. `regional_land_review.gd -- /absoluter/privater/ordner roman` erzeugt pro Ort sechs lokale Bilder (drei Seiten, 12 und 22 Uhr). Darauf sind Grundrisse und Uferstege unterscheidbar; der Fernboden zeigt Wiederholungen, die Orte sind sichtbar unbesetzt. Keine Freigabe für Bewohner, Kampf, historische Rekonstruktion oder Fold7-Leistung.
+
+`regional_yard_walk_test.gd` läuft auf den Produktionskollisionen **jeweils vom Ortsrand hinein und denselben Weg zurück**, ohne Versetzen unterwegs. Mit Grafikdisplay und `-- /absoluter/privater/ordner` entstehen Bilder direkt von der mitgehenden Kamera, auch in der Stadtgasse. Der Test beginnt bei jedem Ort neu: kein Beleg für die Fernreise oder eine zugelassene Kampagne. Zum echten Ostweg, dem vierten römischen Ort und der öffentlichen Einlasssperre siehe [Kalkhof](../44_integration/KALKHOF_OSTWEG.md).
 
 ## Geprüfte Assetkandidaten
 

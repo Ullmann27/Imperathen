@@ -184,6 +184,8 @@ Gebäudezähler bestimmen Wohnstallhäuser, Pfostenspeicher, Halle, Schmiedehof 
 
 **Erdarbeiten:** Nur die Geländekacheln mit einem vorhandenen Schmiedegrubenhaus oder Palisadengraben werden feiner unterteilt. Vertiefung, Kollisionsdreiecke und Untergrund für die Ausstattung verwenden dieselbe Geometrie. Die Zugänge der Palisade bleiben eben; der Boden steigt an der Werkstatttür wieder an. Eine Neugründung oder ein Abgang ändert nur die betroffenen Sektoren im bestehenden Streamingbudget.
 
+Der südliche Hofweg bleibt auch unter Dachüberständen und neben Weidezäunen frei. Im ersten physischen Hin- und Rückgang versperrten Hofgruppen fünf der sechs Zugänge. Nach dem Versetzen der Häuser und Zäune schaffte die Kapsel alle sechs Wege vom Ortsrand zur Mitte und zurück ohne Bodenverlust, am Rheinbogen rund 216 m. `regional_yard_walk_test.gd` nimmt dabei Bilder auf Augenhöhe auf. Weder der mitgeführte Blick noch die Gebäudekollision ist ein Nachweis einer Kampagnenreise aus Valdora.
+
 **Nachweis und Grenzen:** `regional_settlements_test.gd` prüft unter anderem die reale Öffnung der Hallentür, die massive Seitenwand, Physikstrahlen auf Grube, Graben und Tor, Gebäudeänderung, Gründung, Gruppenabgang und Epochenwechsel. `regional_land_review.gd -- /absoluter/privater/ordner rhine` rendert die sechs Anfangsorte aus je drei Richtungen bei Tag und Nacht. Im Bild unterscheiden sich das befestigte Zentrum mit Warte, Eichenhang ohne Warte und Ravensteg ohne Halle oder Schmiede. Keine historische oder Fold7-Abnahme. Die unbesetzten Rollen sind auch nicht hörbar, anklickbar oder durch Körperkollision vorgetäuscht. Siehe [Meshy-Bedarf je Rolle](../44_integration/MESHY_BEDARF_REGIONALORTE.md).
 
 ## 12. Drei Zeithorizonte (Beispiele)
