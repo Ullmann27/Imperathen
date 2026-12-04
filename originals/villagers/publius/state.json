@@ -1,0 +1,54 @@
+{
+ "preview": "01a23bbf-d14c-7403-8acc-332ae550f7de",
+ "files": {
+  "preview.png": {
+   "bytes": 122445,
+   "sha256": "2765e8db9cff4cb7a5e4ae351fa960b7298a48d7847dceb9c3289b4fdcf77fc4"
+  },
+  "original.glb": {
+   "bytes": 12935880,
+   "sha256": "61ec6d385e98d6af188249bf2deb8903cbb6d04364b4ec40f173b341acf0b4d2"
+  },
+  "refined.png": {
+   "bytes": 130691,
+   "sha256": "f05e715ba8003f18a5cdd794cfc8a40c85668ee2e08aa5f7a67f9dfd6e864521"
+  },
+  "rigged.glb": {
+   "bytes": 14303796,
+   "sha256": "57047299db4492ca2a1bb5c10d96de315fb668ff8218001cec6e839020a8aeaa"
+  },
+  "walking.glb": {
+   "bytes": 14406856,
+   "sha256": "2cdd758575e9bcd05aa28289dfeb8250c74ffe86b77645ba1a7ea51d38f35041"
+  },
+  "running.glb": {
+   "bytes": 14384284,
+   "sha256": "e63bda3be2a93657591d553b62c4365bcf2de9459ed830b552b7ad6dc16cb025"
+  },
+  "idle.glb": {
+   "bytes": 15135716,
+   "sha256": "d3069ddb5b4a60c1888476d55c2fbcf507a6ca29b6feef58fc83b19d2fe84a1b"
+  },
+  "talk.glb": {
+   "bytes": 14572400,
+   "sha256": "b0f6192ea31a2e3857b1cf3bb98798b916475cbabd5f5dcbf6384675ee59ee54"
+  },
+  "look.glb": {
+   "bytes": 14790208,
+   "sha256": "aad73ff8ac70a35ae4d403b3beb7e548750eaf14b1dc46aafa86400d952e32f7"
+  },
+  "pick_up.glb": {
+   "bytes": 14752648,
+   "sha256": "2000297b052cb2a9571cd48f8876876bbabe58941f64559bdf6d06c24c1f9293"
+  }
+ },
+ "refine": "01a23bc1-4cba-70a4-9fea-1f59419e6d20",
+ "rig": "01a23bc2-81cb-7004-9566-5e340c2936a9",
+ "anim_idle": "01a23bc3-a4b5-73b0-bfcf-edcef01f9892",
+ "anim_talk": "01a23bc3-a67b-7206-a64a-1603d06c226c",
+ "anim_look": "01a23bc3-a7c3-7650-8c53-13f936ed837d",
+ "anim_pick_up": "01a23bc3-a95a-7233-b318-623fb043255c",
+ "complete": true,
+ "retexture": "01a23bd2-1681-73eb-8f36-bc13bb6393d6",
+ "retexture_prompt": "Roman carter of the first century BC, a man of about forty, short dark hair turning grey, trimmed beard, weathered tanned skin. Bare legs with natural tanned skin on every side, front and back, down to the ankles. Short undyed grey-brown wool tunic ending above the knee, narrow leather belt, leather satchel on a strap across the chest, laced leather sandals. Realistic, photographic, natural daylight colours, no painted shadows."
+}

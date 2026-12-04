@@ -1,0 +1,108 @@
+{
+ "schema": "imperathen.story-parent-build/v1",
+ "person": "gaia",
+ "asset": "story_gaia",
+ "original_sha256": "d8dee4a1aa64d248a530852d9bdc53c62499c5c4910bbdb2d0cd93f1981f7c96",
+ "rigged_sha256": "12be46842b1de948c24a98efa28827e6f07a7aa3847f12200bc4fef5d5423ac0",
+ "approved_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.6533662006846446,
+  "depth_per_height": 0.2416302161151119,
+  "height": 1.903149962425232,
+  "floor": -0.9520890712738037
+ },
+ "rigged_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.6533663045118455,
+  "depth_per_height": 0.24163028142447562,
+  "height": 1.5799999237060547,
+  "floor": -1.2423497253166715e-07
+ },
+ "source_textures": {
+  "Image_0": [
+   2048,
+   2048
+  ],
+  "Image_1": [
+   2048,
+   2048
+  ],
+  "Image_2": [
+   2048,
+   2048
+  ]
+ },
+ "weld": {
+  "open_edges_as_delivered": 32276,
+  "open_edges_welded": 0,
+  "vertices": 49990
+ },
+ "joints": 66,
+ "clips": {
+  "idle": 13.967,
+  "march": 1.033,
+  "run": 0.633,
+  "talk": 3.967,
+  "look": 7.833,
+  "pick_up": 7.167
+ },
+ "strides_m": {
+  "march": 1.28,
+  "run": 2.639
+ },
+ "root_travel_m": {
+  "idle": [
+   0.101,
+   0.0
+  ],
+  "talk": [
+   0.069,
+   0.0
+  ],
+  "look": [
+   0.023,
+   0.0
+  ],
+  "pick_up": [
+   0.17,
+   0.0
+  ]
+ },
+ "stance_degrees_taken": {},
+ "hair_spike_vertices_laid": 0,
+ "files": [
+  {
+   "name": "story_gaia_0.glb",
+   "bytes": 5982036,
+   "sha256": "82145a42ceac7015d79911eabb5cdfb431d40e56d02b92d903f984bbd105b60d",
+   "triangles": 32000,
+   "open_edges": 0,
+   "texture": 2048
+  },
+  {
+   "name": "story_gaia_1.glb",
+   "bytes": 1804364,
+   "sha256": "658a7c238a7c8ad72b439c91043a733249553bcfca3a7b161e9f87fa33ac1203",
+   "triangles": 12000,
+   "open_edges": 0,
+   "texture": 1024
+  },
+  {
+   "name": "story_gaia_2.glb",
+   "bytes": 1292032,
+   "sha256": "ce60ddcab0e7a59f4549b426a73837b1a4f2cb8e76decc64c423bb9ee5658c3d",
+   "triangles": 4000,
+   "open_edges": 0,
+   "texture": 512
+  },
+  {
+   "name": "story_gaia_3.glb",
+   "bytes": 1108156,
+   "sha256": "e1f6a3ff97f7bbcc2067dbe8fe980c2018a52852bdfba7482cc5afda2c189066",
+   "triangles": 1400,
+   "open_edges": 0,
+   "texture": 256
+  }
+ ],
+ "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."
+}

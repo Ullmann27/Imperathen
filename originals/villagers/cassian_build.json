@@ -1,0 +1,108 @@
+{
+ "schema": "imperathen.story-parent-build/v1",
+ "person": "cassian",
+ "asset": "story_cassian",
+ "original_sha256": "1a4aee163130e8e12cb35f9243d8be418be91282c9cddb7ba3a29d00bc21dd3b",
+ "rigged_sha256": "82f2342b452abaf2419de7685090733f43b49dd42d9226e5fd6e52b346560c2f",
+ "approved_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.5778238053900162,
+  "depth_per_height": 0.21832551374074974,
+  "height": 1.9031540155410767,
+  "floor": -0.9521530866622925
+ },
+ "rigged_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.5778238662305197,
+  "depth_per_height": 0.21832550327169817,
+  "height": 1.6000003814697266,
+  "floor": -4.9140286506599296e-08
+ },
+ "source_textures": {
+  "Image_0": [
+   2048,
+   2048
+  ],
+  "Image_1": [
+   2048,
+   2048
+  ],
+  "Image_2": [
+   2048,
+   2048
+  ]
+ },
+ "weld": {
+  "open_edges_as_delivered": 49124,
+  "open_edges_welded": 0,
+  "vertices": 49868
+ },
+ "joints": 66,
+ "clips": {
+  "idle": 13.967,
+  "march": 1.033,
+  "run": 0.633,
+  "talk": 3.967,
+  "look": 7.833,
+  "pick_up": 7.167
+ },
+ "strides_m": {
+  "march": 1.275,
+  "run": 2.712
+ },
+ "root_travel_m": {
+  "idle": [
+   0.1,
+   0.0
+  ],
+  "talk": [
+   0.068,
+   0.0
+  ],
+  "look": [
+   0.023,
+   0.0
+  ],
+  "pick_up": [
+   0.17,
+   0.0
+  ]
+ },
+ "stance_degrees_taken": {},
+ "hair_spike_vertices_laid": 0,
+ "files": [
+  {
+   "name": "story_cassian_0.glb",
+   "bytes": 5750220,
+   "sha256": "93c3837a4d9923228ced6d4e626290d25e774e8994f250009e6fc3476eebd22d",
+   "triangles": 32000,
+   "open_edges": 0,
+   "texture": 2048
+  },
+  {
+   "name": "story_cassian_1.glb",
+   "bytes": 1926784,
+   "sha256": "94326f7541f6b4eb0bee3ab4c151bada3c12c592d430184f60ef2c104b75c504",
+   "triangles": 12000,
+   "open_edges": 0,
+   "texture": 1024
+  },
+  {
+   "name": "story_cassian_2.glb",
+   "bytes": 1354932,
+   "sha256": "d8b68aa5329d19cbea79a2dbab811bf96153b48d098ce75502f75165137abd73",
+   "triangles": 4000,
+   "open_edges": 0,
+   "texture": 512
+  },
+  {
+   "name": "story_cassian_3.glb",
+   "bytes": 1123520,
+   "sha256": "da71e0775d78b49e4c9e7d798fef42b1e0cde6622aa75b33149141767654b316",
+   "triangles": 1400,
+   "open_edges": 0,
+   "texture": 256
+  }
+ ],
+ "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."
+}

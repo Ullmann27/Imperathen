@@ -1,0 +1,54 @@
+{
+ "preview": "01a23bbf-d97d-72a9-a65e-e3e3b8d16a35",
+ "files": {
+  "preview.png": {
+   "bytes": 130750,
+   "sha256": "d70381090a1321edd24ec2688601602428b02a5dc2aef6fd8133a8b572bc2f16"
+  },
+  "original.glb": {
+   "bytes": 13846712,
+   "sha256": "fa4222f3e8c3c9c6d614345b8943ddfd5341b204c6a76c0feac56bb9ab741c65"
+  },
+  "refined.png": {
+   "bytes": 156068,
+   "sha256": "522422acbb58174f00f6627531c9a3b9cd07cf135e9d1894598767073746fa1c"
+  },
+  "rigged.glb": {
+   "bytes": 15250220,
+   "sha256": "7fa8b916ddf8c3b6190dd9373a4aa5b993a3e7f44b40367c91f44804db8ff1b3"
+  },
+  "walking.glb": {
+   "bytes": 15505340,
+   "sha256": "ee54ddbce383ad8dbf80df902df94d5f52b401f88180f4e096aef1677714c25c"
+  },
+  "running.glb": {
+   "bytes": 15449552,
+   "sha256": "e73e8f2dffb695017d60f963af260b4469e8a3ad522501edf5693dbad30eb88c"
+  },
+  "idle.glb": {
+   "bytes": 17311564,
+   "sha256": "d0c6d43ac67936fa32b02ca782c7493cbde4ac793f3fe5c1cb18a02da1733d37"
+  },
+  "talk.glb": {
+   "bytes": 15915500,
+   "sha256": "ac064463b16ec7c98d8f1b3ed067e1592d13a4454a6e9a9f56d70c0fb67763da"
+  },
+  "look.glb": {
+   "bytes": 16455320,
+   "sha256": "cf5a061059ae7cc16f5ee72f08611c29561493c0584b1210a7e0ab8de8f9e663"
+  },
+  "pick_up.glb": {
+   "bytes": 16362220,
+   "sha256": "d7a96b18ea504f12768404e949d49b4202e61f522e7d476081d633fe8367bc85"
+  }
+ },
+ "refine": "01a23bc1-5218-77c0-ba9c-7e0f91d071a2",
+ "rig": "01a23bc2-974d-750a-ad91-beae9b085104",
+ "anim_idle": "01a23bc3-b2bd-772c-8ff3-6eca3f5df6a0",
+ "anim_talk": "01a23bc3-b4b7-71b8-968e-01c408518048",
+ "anim_look": "01a23bc3-b651-7348-a523-e4f955ae1227",
+ "anim_pick_up": "01a23bc3-b7b1-72fe-94b4-7644905f92f4",
+ "complete": true,
+ "retexture": "01a23bd2-1ef6-73e9-8c2d-2643d9457c3c",
+ "retexture_prompt": "Roman countrywoman of the first century BC, about forty years old, clearly a woman: smooth feminine face without any beard, stubble or moustache, soft cheeks, natural lips, brown eyes, brown headscarf over dark hair. Knee-length wool dress with blue and cream stripes and a thin red check, brown woven border, leather belt, leather sandals, natural skin on arms and legs. Realistic, photographic, natural daylight colours."
+}

@@ -1,0 +1,220 @@
+{
+ "schema": "imperathen.story-parent-build/v1",
+ "person": "felix",
+ "asset": "story_felix",
+ "hand_triangles_as_delivered": 4661,
+ "edges_joining_two_fingers": {
+  "Left": 7,
+  "Right": 18
+ },
+ "hands_moved_as_a_whole": [],
+ "finger_care": {
+  "idle": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 0
+  },
+  "march": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 0
+  },
+  "run": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 0
+  },
+  "talk": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 0
+  },
+  "look": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 0
+  },
+  "pick_up": {
+   "keys_limited": 31,
+   "joints_following_the_middle_finger": 0
+  }
+ },
+ "wrist_care": {
+  "idle": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 34.2
+  },
+  "march": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 34.1
+  },
+  "run": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 39.6
+  },
+  "talk": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 38.0
+  },
+  "look": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 29.9
+  },
+  "pick_up": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 32.0
+  }
+ },
+ "forearm_turn_joints": {
+  "L": {
+   "forearm_m": 0.244,
+   "vertices_shared_along_the_forearm": 1098
+  },
+  "R": {
+   "forearm_m": 0.235,
+   "vertices_shared_along_the_forearm": 1332
+  }
+ },
+ "original_sha256": "fe87e5bfc302d204807645f36b2be1a33248e14c9f52b3f4b4b188fcc1a725ae",
+ "rigged_sha256": "54c8f5e7178c1ae919d905246b1a6819a44900ee99638481e55c00c9fecff3f2",
+ "approved_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.6623222395735252,
+  "depth_per_height": 0.23520817765575103,
+  "height": 1.9041519165039062,
+  "floor": -0.9525516629219055
+ },
+ "rigged_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.66232213560914,
+  "depth_per_height": 0.23520817404110003,
+  "height": 1.7200002670288086,
+  "floor": -1.1502510943728339e-07
+ },
+ "source_textures": {
+  "Image_0": [
+   2048,
+   2048
+  ],
+  "Image_1": [
+   2048,
+   2048
+  ],
+  "Image_2": [
+   2048,
+   2048
+  ]
+ },
+ "weld": {
+  "open_edges_as_delivered": 35884,
+  "open_edges_welded": 0,
+  "vertices": 49968
+ },
+ "joints": 62,
+ "clips": {
+  "idle": 13.967,
+  "march": 1.033,
+  "run": 0.633,
+  "talk": 3.967,
+  "look": 7.833,
+  "pick_up": 7.167
+ },
+ "strides_m": {
+  "march": 1.356,
+  "run": 2.812
+ },
+ "root_travel_m": {
+  "idle": [
+   0.107,
+   0.0
+  ],
+  "talk": [
+   0.072,
+   0.0
+  ],
+  "look": [
+   0.024,
+   0.0
+  ],
+  "pick_up": [
+   0.188,
+   0.0
+  ]
+ },
+ "stance_degrees_taken": {
+  "idle": {
+   "Pelvis": 5.2,
+   "Spine": 13.4,
+   "Chest": 3.1,
+   "UpperChest": 0.0,
+   "Thigh_L": 11.5,
+   "Shin_L": 9.6,
+   "Foot_L": 8.0,
+   "Thigh_R": 18.7,
+   "Shin_R": 10.7,
+   "Foot_R": 6.2,
+   "floor_lift_m": 0.0269
+  },
+  "talk": {
+   "Pelvis": 14.6,
+   "Spine": 13.3,
+   "Chest": 8.0,
+   "UpperChest": 0.0,
+   "Thigh_L": 16.6,
+   "Shin_L": 8.7,
+   "Foot_L": 6.7,
+   "Thigh_R": 8.9,
+   "Shin_R": 11.4,
+   "Foot_R": 3.5,
+   "floor_lift_m": 0.0244
+  },
+  "look": {
+   "Pelvis": 9.1,
+   "Spine": 16.6,
+   "Chest": 3.8,
+   "UpperChest": 0.0,
+   "Thigh_L": 17.7,
+   "Shin_L": 20.1,
+   "Foot_L": 7.0,
+   "Thigh_R": 13.5,
+   "Shin_R": 21.1,
+   "Foot_R": 7.9,
+   "floor_lift_m": 0.023
+  }
+ },
+ "hair_spike_vertices_laid": 0,
+ "files": [
+  {
+   "name": "story_felix_0.glb",
+   "bytes": 6160512,
+   "sha256": "64514bc4bc38802246ebbf0a8c58253caa9415ec76d824f8e3b463f322e6745f",
+   "triangles": 32000,
+   "hand_triangles": 4661,
+   "open_edges": 0,
+   "texture": 2048
+  },
+  {
+   "name": "story_felix_1.glb",
+   "bytes": 1737792,
+   "sha256": "906995a447385c2f0974fa801f53786880c4f0c8b18318e8aec8c652aca23216",
+   "triangles": 12000,
+   "hand_triangles": 769,
+   "open_edges": 0,
+   "texture": 1024
+  },
+  {
+   "name": "story_felix_2.glb",
+   "bytes": 1202676,
+   "sha256": "76cf910344dc7444e0f04ccd9919b5b98684f84061ffc7b976e4738b9757951b",
+   "triangles": 4000,
+   "hand_triangles": 234,
+   "open_edges": 0,
+   "texture": 512
+  },
+  {
+   "name": "story_felix_3.glb",
+   "bytes": 1011940,
+   "sha256": "ed47f3abfb6b5ee9b798211c32d2c5d1c0322fc41503f37ab1a0505ce8244be5",
+   "triangles": 1400,
+   "hand_triangles": 68,
+   "open_edges": 0,
+   "texture": 256
+  }
+ ],
+ "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."
+}

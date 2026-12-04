@@ -1,0 +1,183 @@
+{
+ "schema": "imperathen.story-parent-build/v1",
+ "person": "octavia",
+ "asset": "story_octavia",
+ "hand_triangles_as_delivered": 5392,
+ "edges_joining_two_fingers": {
+  "Left": 48,
+  "Right": 44
+ },
+ "hands_moved_as_a_whole": [
+  "Left",
+  "Right"
+ ],
+ "finger_care": {
+  "idle": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "march": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "run": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "talk": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "look": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "pick_up": {
+   "keys_limited": 81,
+   "joints_following_the_middle_finger": 18
+  }
+ },
+ "wrist_care": {
+  "idle": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 30.4
+  },
+  "march": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 28.0
+  },
+  "run": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 38.9
+  },
+  "talk": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 36.9
+  },
+  "look": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 26.8
+  },
+  "pick_up": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 31.1
+  }
+ },
+ "forearm_turn_joints": {
+  "L": {
+   "forearm_m": 0.22,
+   "vertices_shared_along_the_forearm": 2976
+  },
+  "R": {
+   "forearm_m": 0.219,
+   "vertices_shared_along_the_forearm": 2934
+  }
+ },
+ "original_sha256": "d8dee4a1aa64d248a530852d9bdc53c62499c5c4910bbdb2d0cd93f1981f7c96",
+ "rigged_sha256": "12be46842b1de948c24a98efa28827e6f07a7aa3847f12200bc4fef5d5423ac0",
+ "approved_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.6533662006846446,
+  "depth_per_height": 0.2416302161151119,
+  "height": 1.903149962425232,
+  "floor": -0.9520890712738037
+ },
+ "rigged_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.6533663045118455,
+  "depth_per_height": 0.24163028142447562,
+  "height": 1.5799999237060547,
+  "floor": -1.2423497253166715e-07
+ },
+ "source_textures": {
+  "Image_0": [
+   2048,
+   2048
+  ],
+  "Image_1": [
+   2048,
+   2048
+  ],
+  "Image_2": [
+   2048,
+   2048
+  ]
+ },
+ "weld": {
+  "open_edges_as_delivered": 32276,
+  "open_edges_welded": 0,
+  "vertices": 49990
+ },
+ "joints": 70,
+ "clips": {
+  "idle": 13.967,
+  "march": 1.033,
+  "run": 0.633,
+  "talk": 3.967,
+  "look": 7.833,
+  "pick_up": 7.167
+ },
+ "strides_m": {
+  "march": 1.28,
+  "run": 2.639
+ },
+ "root_travel_m": {
+  "idle": [
+   0.101,
+   0.0
+  ],
+  "talk": [
+   0.069,
+   0.0
+  ],
+  "look": [
+   0.023,
+   0.0
+  ],
+  "pick_up": [
+   0.17,
+   0.0
+  ]
+ },
+ "stance_degrees_taken": {},
+ "hair_spike_vertices_laid": 0,
+ "files": [
+  {
+   "name": "story_octavia_0.glb",
+   "bytes": 5997272,
+   "sha256": "49a1f80083167f488c908d5e054aa2355b1439ccb613f52f074b578b09f758eb",
+   "triangles": 32000,
+   "hand_triangles": 5392,
+   "open_edges": 0,
+   "texture": 2048
+  },
+  {
+   "name": "story_octavia_1.glb",
+   "bytes": 1823392,
+   "sha256": "813d02987cdd709c8b4f2071ae33e2ab38d28f7c7dd54d8235e1b3d248ab2292",
+   "triangles": 12000,
+   "hand_triangles": 933,
+   "open_edges": 0,
+   "texture": 1024
+  },
+  {
+   "name": "story_octavia_2.glb",
+   "bytes": 1310996,
+   "sha256": "39e883978da5b3a9666f6ea6fc71a4556ba7904de607c8a7d707af179602abae",
+   "triangles": 4000,
+   "hand_triangles": 288,
+   "open_edges": 0,
+   "texture": 512
+  },
+  {
+   "name": "story_octavia_3.glb",
+   "bytes": 1127112,
+   "sha256": "dd1dcf822927f8bb0422809b0887bfa8272ff85b98ce099c25da832b6a4f4451",
+   "triangles": 1400,
+   "hand_triangles": 90,
+   "open_edges": 0,
+   "texture": 256
+  }
+ ],
+ "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."
+}

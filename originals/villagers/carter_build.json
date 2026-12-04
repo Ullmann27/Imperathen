@@ -1,0 +1,153 @@
+{
+ "schema": "imperathen.story-parent-build/v1",
+ "person": "carter",
+ "asset": "story_carter",
+ "hand_triangles_as_delivered": 1470,
+ "original_sha256": "61ec6d385e98d6af188249bf2deb8903cbb6d04364b4ec40f173b341acf0b4d2",
+ "rigged_sha256": "57047299db4492ca2a1bb5c10d96de315fb668ff8218001cec6e839020a8aeaa",
+ "approved_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.6158860303855158,
+  "depth_per_height": 0.17849460870210182,
+  "height": 1.9029536247253418,
+  "floor": -0.9517831802368164
+ },
+ "rigged_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.6158859318376685,
+  "depth_per_height": 0.1784945860853367,
+  "height": 1.74000084400177,
+  "floor": -1.3786028318918397e-07
+ },
+ "source_textures": {
+  "Image_0.001": [
+   2048,
+   2048
+  ],
+  "Image_1.001": [
+   2048,
+   2048
+  ],
+  "Image_2.001": [
+   2048,
+   2048
+  ]
+ },
+ "weld": {
+  "open_edges_as_delivered": 34430,
+  "open_edges_welded": 0,
+  "vertices": 49962
+ },
+ "joints": 32,
+ "clips": {
+  "idle": 13.967,
+  "march": 1.033,
+  "run": 0.633,
+  "talk": 3.967,
+  "look": 7.833,
+  "pick_up": 7.167
+ },
+ "strides_m": {
+  "march": 1.455,
+  "run": 3.049
+ },
+ "root_travel_m": {
+  "idle": [
+   0.112,
+   0.0
+  ],
+  "talk": [
+   0.076,
+   0.0
+  ],
+  "look": [
+   0.026,
+   0.0
+  ],
+  "pick_up": [
+   0.194,
+   0.0
+  ]
+ },
+ "stance_degrees_taken": {
+  "idle": {
+   "Pelvis": 4.3,
+   "Spine": 7.4,
+   "Chest": 3.1,
+   "UpperChest": 0.0,
+   "Thigh_L": 12.4,
+   "Shin_L": 12.1,
+   "Foot_L": 7.8,
+   "Thigh_R": 21.6,
+   "Shin_R": 23.9,
+   "Foot_R": 10.1,
+   "floor_lift_m": 0.0239
+  },
+  "talk": {
+   "Pelvis": 14.1,
+   "Spine": 8.1,
+   "Chest": 8.0,
+   "UpperChest": 0.0,
+   "Thigh_L": 17.3,
+   "Shin_L": 10.3,
+   "Foot_L": 7.0,
+   "Thigh_R": 8.0,
+   "Shin_R": 24.1,
+   "Foot_R": 11.4,
+   "floor_lift_m": 0.0213
+  },
+  "look": {
+   "Pelvis": 10.1,
+   "Spine": 11.3,
+   "Chest": 3.8,
+   "UpperChest": 0.0,
+   "Thigh_L": 22.5,
+   "Shin_L": 24.9,
+   "Foot_L": 8.3,
+   "Thigh_R": 20.5,
+   "Shin_R": 33.4,
+   "Foot_R": 14.3,
+   "floor_lift_m": 0.0176
+  }
+ },
+ "hair_spike_vertices_laid": 0,
+ "files": [
+  {
+   "name": "story_carter_0.glb",
+   "bytes": 5740896,
+   "sha256": "c30b5f4ed6aa0777d016daf67843a242e3193284908bb5d890f60e3d4e16fef5",
+   "triangles": 32000,
+   "hand_triangles": 1470,
+   "open_edges": 0,
+   "texture": 2048
+  },
+  {
+   "name": "story_carter_1.glb",
+   "bytes": 1338108,
+   "sha256": "e967c4ed814ce5aee456f264fdc2ae064f972aebbf3378559e2b1972b446ce0f",
+   "triangles": 12000,
+   "hand_triangles": 202,
+   "open_edges": 0,
+   "texture": 1024
+  },
+  {
+   "name": "story_carter_2.glb",
+   "bytes": 797352,
+   "sha256": "7b1c7758ad172a5fbf4442cd4dc37da98205892199b9d62982beb662b9adffb8",
+   "triangles": 4000,
+   "hand_triangles": 48,
+   "open_edges": 0,
+   "texture": 512
+  },
+  {
+   "name": "story_carter_3.glb",
+   "bytes": 591488,
+   "sha256": "82fb47663cbbd5a2a6be41d43808606e8bda630d02171f41e449278c9ceb88d5",
+   "triangles": 1400,
+   "hand_triangles": 7,
+   "open_edges": 0,
+   "texture": 256
+  }
+ ],
+ "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."
+}

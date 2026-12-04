@@ -1,0 +1,108 @@
+{
+ "schema": "imperathen.story-parent-build/v1",
+ "person": "naso",
+ "asset": "story_naso",
+ "original_sha256": "eda05c9f3a0aea8183074ebb883d012c216ef1c270345f8c2ac71ac7723b9dd1",
+ "rigged_sha256": "dc625141acd7caff0751fb57a8dd56496e0e0304db54829a2fea293b9ff483dd",
+ "approved_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.544893021871503,
+  "depth_per_height": 0.26987647295387956,
+  "height": 1.9033313989639282,
+  "floor": -0.9522258043289185
+ },
+ "rigged_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.5448931546194633,
+  "depth_per_height": 0.2698765131486384,
+  "height": 1.619999885559082,
+  "floor": 2.3268874826953834e-08
+ },
+ "source_textures": {
+  "Image_0": [
+   2048,
+   2048
+  ],
+  "Image_1": [
+   2048,
+   2048
+  ],
+  "Image_2": [
+   2048,
+   2048
+  ]
+ },
+ "weld": {
+  "open_edges_as_delivered": 42658,
+  "open_edges_welded": 0,
+  "vertices": 49898
+ },
+ "joints": 50,
+ "clips": {
+  "idle": 13.967,
+  "march": 1.033,
+  "run": 0.633,
+  "talk": 3.967,
+  "look": 7.833,
+  "pick_up": 7.167
+ },
+ "strides_m": {
+  "march": 1.277,
+  "run": 2.798
+ },
+ "root_travel_m": {
+  "idle": [
+   0.102,
+   0.0
+  ],
+  "talk": [
+   0.069,
+   0.0
+  ],
+  "look": [
+   0.023,
+   0.0
+  ],
+  "pick_up": [
+   0.168,
+   0.0
+  ]
+ },
+ "stance_degrees_taken": {},
+ "hair_spike_vertices_laid": 0,
+ "files": [
+  {
+   "name": "story_naso_0.glb",
+   "bytes": 5344420,
+   "sha256": "f2a9ff02f7aa4ded2104e9c19cf6cab24f3457883f84ee1ab4c05d3baebd2420",
+   "triangles": 32000,
+   "open_edges": 0,
+   "texture": 2048
+  },
+  {
+   "name": "story_naso_1.glb",
+   "bytes": 1632524,
+   "sha256": "df59d9e359b9b25cbc8d0eeba77f8170e6a2cfa584390e525c5a625f010e0303",
+   "triangles": 12000,
+   "open_edges": 0,
+   "texture": 1024
+  },
+  {
+   "name": "story_naso_2.glb",
+   "bytes": 1098972,
+   "sha256": "8344ab8b8b7b900875f7034eeb6cd6330781c8d90e2d623c873701a0b302863d",
+   "triangles": 4000,
+   "open_edges": 0,
+   "texture": 512
+  },
+  {
+   "name": "story_naso_3.glb",
+   "bytes": 884292,
+   "sha256": "d2b38e0434c5e5637c323a0b76a9d95a025afd2b91fe60d1b1280146d57f92de",
+   "triangles": 1400,
+   "open_edges": 0,
+   "texture": 256
+  }
+ ],
+ "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."
+}
