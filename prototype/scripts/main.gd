@@ -684,6 +684,7 @@ func _preview_historical_prologue() -> void:
 	sequence["objective_text"] = "Aquileia, 58 v. Chr."
 	sequence["handoff_label"] = "Zurück zum Hauptmenü"
 	_begin_opening(sequence)
+	opening_director.prepare_preview_ground(world.regional_terrain,world.get_quality_profile())
 
 
 func _request_new_game() -> void:

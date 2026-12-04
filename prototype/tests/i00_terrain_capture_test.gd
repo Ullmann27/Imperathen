@@ -108,6 +108,10 @@ func _run() -> void:
 			break
 		await process_frame
 	_check(game.world.regional_terrain.get_node_or_null(path) is MeshInstance3D, "Actual terrain mesh below the stage is loaded")
+	if preview_entry and not game.world.is_visible_in_tree():
+		var source := game.world.regional_terrain.get_node_or_null(path) as MeshInstance3D
+		var displayed := stage.get_node_or_null("PreviewGround/Ground_"+sector.replace(":","_")) as MeshInstance3D
+		_check(source!=null and displayed!=null and displayed.is_visible_in_tree() and displayed.mesh==source.mesh and displayed.global_transform.is_equal_approx(source.global_transform),"Public preview shows the same ground at its true position without revealing the village cast")
 	_check(stage._standards.size() == 3 and not stage.has_node("LegionBlocks"), "Actual three field signs, no unapproved cast")
 	var wide_coverage := {}
 	for shot: String in SHOTS:

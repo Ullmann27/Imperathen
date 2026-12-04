@@ -362,6 +362,7 @@
 - `func sample(next_shot: String, normalized_time: float, beat_seconds: float = -1.0) -> Dictionary`
 - `func snapshot() -> Dictionary`
 - `func finish() -> void`
+- `func prepare_preview_ground(terrain: RegionalTerrain, quality: String) -> void`
 - `func prepare_cinematic_cast(next_shot: String, actor_id: String) -> void`
 
 ## prototype/scripts/city_support_district.gd

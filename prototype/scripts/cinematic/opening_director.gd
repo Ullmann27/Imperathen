@@ -7,6 +7,7 @@ signal shot_finished(shot_id: String)
 
 const SafeVegetation := preload("res://scripts/vegetation/vegetation_safe.gd")
 const HistoricalStage = preload("res://scripts/cinematic/i00_stage.gd")
+const RegionalTerrain := preload("res://scripts/world/regional_terrain.gd")
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
 const ImperialIntro = preload("res://scripts/ui/imperial_intro.gd")
 const I00_SHOTS := ["legions_halt", "aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart"]
@@ -306,6 +307,37 @@ func _ensure_i00_stage() -> Node3D:
 	_i00_stage.visible = true
 	_i00_stage.call("set_presentation_paused",paused)
 	return _i00_stage
+
+
+## The menu can hide the entire gameplay world when its cast is missing.
+## Share the streamer's ground meshes with the film, never its actors or props.
+func prepare_preview_ground(terrain: RegionalTerrain, quality: String) -> void:
+	var stage := _ensure_i00_stage()
+	var patch := Node3D.new()
+	patch.name = "PreviewGround"
+	stage.add_child(patch)
+	var focus := stage.global_position
+	var center := RegionalTerrain.Plan.sector_for_position(focus)
+	var waiting := []
+	for z in range(-1,2):
+		for x in range(-1,2):
+			waiting.append(RegionalTerrain.Plan.sector_id(center+Vector2i(x,z)))
+	for frame in range(120):
+		if not active or not stage.visible or waiting.is_empty(): return
+		terrain.follow(focus,quality)
+		for id: String in waiting.duplicate():
+			if not terrain.sectors.has(id): continue
+			var source := terrain.sectors[id].get_node("Ground") as MeshInstance3D
+			if not source.is_visible_in_tree():
+				var visible_ground := MeshInstance3D.new()
+				visible_ground.name = "Ground_"+id.replace(":","_")
+				visible_ground.mesh = source.mesh
+				visible_ground.material_override = source.material_override
+				patch.add_child(visible_ground)
+				visible_ground.global_transform = source.global_transform
+			waiting.erase(id)
+		if not waiting.is_empty(): await get_tree().process_frame
+	if not waiting.is_empty(): push_error("Nicht geladene Geländesektoren der Prologvorschau: "+str(waiting))
 
 
 func _anchor(key: String) -> Vector3:
