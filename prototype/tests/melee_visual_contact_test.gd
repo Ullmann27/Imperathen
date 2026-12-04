@@ -264,7 +264,9 @@ func _youth() -> Dictionary:
 	var p := Person.new()
 	get_root().add_child(p)
 	p.configure("player", "italia", 12)
-	if not is_instance_valid(p.body):
+	# The unarmed kit is measured on the owner's original civil youth
+	# (melee_strike_bake.gd); the rendered check uses that exact body too.
+	if not p.configure_meshy_youth(true, "civil") or p.youth_outfit != "civil" or not is_instance_valid(p.body):
 		return {}
 	return {"node":p, "strike":Probe.skin_strike(p.body, "Hand_R", Vector3.ZERO, "HandGrip"), "bone":"Hand_R"}
 

@@ -78,6 +78,28 @@ PEOPLE = {
               "sha256": "fe87e5bfc302d204807645f36b2be1a33248e14c9f52b3f4b4b188fcc1a725ae"},
     "octavia": {"asset": "story_octavia", "height": 1.58,
                 "sha256": "d8dee4a1aa64d248a530852d9bdc53c62499c5c4910bbdb2d0cd93f1981f7c96"},
+    # The combat cast commissioned on 04.12.2026 (MeshyCharacters.COMBAT_CAST):
+    # the adult player hero, a Roman legionary and a Suebian raider, each one
+    # person generated from text with bare or trousered legs, so the standing
+    # clips are straightened like the trainer's. Not yet seen by the owner.
+    # The hero is the second order (younger face); its grey hair and beard and
+    # the legionary's bare chest under the armour were repainted locally on
+    # Meshy's own texture layout (dark brown hair; ring mail), pinned below.
+    "combat_hero": {"asset": "combat_hero", "height": 1.74, "stand_tall": 0.75,
+                    "texture_sha256": "75f8a23cf2387ca757157afb06df9e059173a12e378e49e70c092b0f4bc6a82d",
+                    "sha256": "a3461f9eea9b630410810f8dd8f440b9de8bf6f589d48d948a86acf9d332999a"},
+    "combat_legionary": {"asset": "combat_legionary", "height": 1.72, "stand_tall": 0.75,
+                         "texture_sha256": "cc5df9d2aed51cb673e402bacdd4b2745c4eac4d56e4a4db67070513a35e4eb2",
+                         "sha256": "2673ecb270ff652b51fa51079428585086ae150e7ec51bda4832a4cba384f578"},
+    "combat_raider": {"asset": "combat_raider", "height": 1.80, "stand_tall": 0.75,
+                      "sha256": "7b3dac0ac9c907ceac43e3452931d6b6e3ab81d19c6a5ebc59d474c31e3a6331"},
+    # Roman soldier roles of the same commission (bow, spear, officer).
+    "combat_archer": {"asset": "combat_archer", "height": 1.70, "stand_tall": 0.75,
+                      "sha256": "31913ca35f938bf80cf4db8711515bee6d76cdc9ef169635f2b3b2e0983bd939"},
+    "combat_spearman": {"asset": "combat_spearman", "height": 1.73, "stand_tall": 0.75,
+                        "sha256": "5f07112c3c85dab06a727baa51caa4cbbdac26ded86109bc138372d585a482e9"},
+    "combat_officer": {"asset": "combat_officer", "height": 1.76, "stand_tall": 0.75,
+                       "sha256": "5f8234e12ce9775e792fcae2be4e4f13dcbd94f65e34975d057f0a72cb6b9977"},
 }
 TIERS = ((0, 32000, 2048), (1, 12000, 1024), (2, 4000, 512), (3, 1400, 256))
 # The nearest tier keeps the hands as delivered; the others are never seen close.
@@ -186,7 +208,7 @@ def repaint(bodies, texture: Path) -> None:
     """Meshy repainted the same model on the same texture layout: the rigged
     body takes the new images and keeps its surface, skin and joints."""
     loaded = load(texture)
-    source = next(obj for obj in loaded if obj.type == "MESH")
+    source = next(obj for obj in loaded if obj.type == "MESH" and len(obj.data.materials))
     fresh = painted_images(source.data.materials[0])
     if "Base Color" not in fresh:
         raise SystemExit("The repainted model carries no colour image")

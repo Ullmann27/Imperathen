@@ -512,8 +512,10 @@ func _reload(level: int) -> void:
 	if role in ["player","companion"]:
 		size_factor = 1.14 if age >= 18 else 1.0
 		if role == "companion": size_factor *= 0.97
-		# The friend's own figure is built at his height.
-		if meshy_asset_id == MeshyCharacters.YOUTH_FRIEND: size_factor = 1.0
+		# The friend's own figure is built at his height, and so is every
+		# Meshy figure (story and combat cast): the old adult enlargement of
+		# the youth body must not stretch a person built at their own size.
+		if meshy_asset_id == MeshyCharacters.YOUTH_FRIEND or path.begins_with("res://assets/meshy/characters/"): size_factor = 1.0
 	elif active_model_path.begins_with("res://assets/characters/frontier_") and _frontier_identity() in ["civilian_man", "civilian_woman", "elder"]:
 		size_factor = 1.14 * float(look.get("height", RESIDENT_HEIGHTS[appearance_variation % RESIDENT_HEIGHTS.size()]))
 	body.scale = Vector3.ONE * size_factor

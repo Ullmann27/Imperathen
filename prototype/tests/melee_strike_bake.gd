@@ -287,7 +287,7 @@ func _bake_legionary() -> void:
 	var scutum := Probe.prop_box(shield_prop)
 	# Scutum: width X, height Y, curved depth Z (boss outward on +Z).
 	var shield_spec := {"shape":"box", "half":[_r(scutum.half.x), _r(scutum.half.y), _r(scutum.half.z)], "material":"wood_leather_bronze_boss", "mass_kg":7.0}
-	_kits.legionary = _body(p, p.body, 0.9, 68.0, {"rig":"hero_quality (age 18, body scale 1.14) + service gladius/scutum", "armor":"mail", "weapon":"gladius",
+	_kits.legionary = _body(p, p.body, 0.9, 68.0, {"rig":p.active_model_path.get_file().get_basename() + " (age 18, body scale %s) + service gladius/scutum" % _r(p.body.scale.y), "armor":"mail", "weapon":"gladius",
 		"weapon_mass_kg":1.0, "blade_length":_r(blade.blade_length), "shield":shield_spec})
 	var shield_fn := func() -> Array:
 		var xf := Probe.prop_in(p, skeleton, shield, shield_prop)
@@ -399,7 +399,7 @@ func _bake_raider() -> void:
 	get_root().add_child(p)
 	p.configure("enemy", "germania", 28)
 	p.configure_appearance("spearman", 0)
-	_kits.raider = _body(p, p.body, 0.9, 70.0, {"rig":"frontier_spearman (village raid raider)", "armor":"wool_leather", "shield":"", "weapon":""})
+	_kits.raider = _body(p, p.body, 0.9, 70.0, {"rig":p.active_model_path.get_file().get_basename() + " (village raid raider, body scale %s)" % _r(p.body.scale.y), "armor":"wool_leather", "shield":"", "weapon":""})
 	p.queue_free()
 
 

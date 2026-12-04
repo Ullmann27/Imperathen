@@ -5,7 +5,8 @@ extends RefCounted
 const PATH := "res://assets/meshy/characters/%s_%d.glb"
 const SUPPORTED := ["unit_roman_signifer", "unit_germanic_axe_fighter", "unit_legacy_blacksmith", "unit_legacy_tunic_villager", "story_julia", "story_silvanus", "story_aurelia", "story_decimus", "story_cassia", "story_severus", "story_marcus", "story_titus",
 	"story_gaius", "story_felix", "story_octavia",
-	"story_terentia_r2", "story_philon", "story_rutilus", "story_malchio", "combat_hero", "combat_legionary", "combat_raider"]
+	"story_terentia_r2", "story_philon", "story_rutilus", "story_malchio", "combat_hero", "combat_legionary", "combat_raider",
+	"combat_archer", "combat_spearman", "combat_officer"]
 ## A recovered story face belongs to that person, not to a random crowd slot.
 ## The story_* figures are the owner's individual Meshy originals with Meshy's
 ## own skeleton and clips (tools/characters/build_story_parent.py).
@@ -22,7 +23,7 @@ const OWNER_STORY := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy
 ## one exact Meshy figure with its own skeleton and clips. A role never borrows
 ## a resident's face, and a resident never fills a combat role.
 const COMBAT_CAST := {"player": "combat_hero", "legionary": "combat_legionary", "raider": "combat_raider",
-	"axe_fighter": "unit_germanic_axe_fighter"}
+	"axe_fighter": "unit_germanic_axe_fighter", "archer": "combat_archer", "spearman": "combat_spearman", "officer": "combat_officer"}
 ## The village boy Marcus as a child: his own figure with his own skeleton and
 ## clips. He is the player's friend, never a resident slot, and he is not the
 ## separate arena Marcus (marcus_model.gd), who keeps his own files.
@@ -49,6 +50,12 @@ const OWNER_STRIDES := {
 	"story_philon": {"march": 1.414, "run": 2.922},
 	"story_rutilus": {"march": 1.503, "run": 3.109},
 	"story_malchio": {"march": 1.457, "run": 3.011},
+	"combat_hero": {"march": 1.414, "run": 2.934},
+	"combat_legionary": {"march": 1.362, "run": 2.774},
+	"combat_raider": {"march": 1.367, "run": 2.778},
+	"combat_archer": {"march": 1.385, "run": 2.859},
+	"combat_spearman": {"march": 1.254, "run": 2.61},
+	"combat_officer": {"march": 1.351, "run": 2.788},
 }
 
 
