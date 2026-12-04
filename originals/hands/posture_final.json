@@ -1,0 +1,1481 @@
+{
+	"failures": [
+		"unit_legacy_blacksmith: hand L is a paddle, finger joints: none",
+		"unit_legacy_blacksmith: hand L has 847 triangles in the nearest tier, the fingers are reduced away",
+		"unit_legacy_blacksmith: hand R is a paddle, finger joints: none",
+		"unit_legacy_blacksmith: hand R has 857 triangles in the nearest tier, the fingers are reduced away",
+		"unit_legacy_tunic_villager: hand L is a paddle, finger joints: none",
+		"unit_legacy_tunic_villager: hand L has 1034 triangles in the nearest tier, the fingers are reduced away",
+		"unit_legacy_tunic_villager: hand R is a paddle, finger joints: none",
+		"unit_legacy_tunic_villager: hand R has 1033 triangles in the nearest tier, the fingers are reduced away"
+	],
+	"rows": [
+		{
+			"asset": "story_aurelia",
+			"clips": {
+				"agree": {
+					"bend": 76.5374453194003,
+					"finger": 97.4832210454962,
+					"palm_out": 1.0,
+					"turn": 70.4243056498854,
+					"turn_step": 35.2121524913955
+				},
+				"idle": {
+					"bend": 8.79682889854279,
+					"finger": 39.4406594196558,
+					"palm_out": 0.0,
+					"turn": 10.0335121043123,
+					"turn_step": 5.01675680224019
+				},
+				"idle2": {
+					"bend": 27.0031359019238,
+					"finger": 45.9059469074657,
+					"palm_out": 0.0,
+					"turn": 19.6503533886023,
+					"turn_step": 9.82517736478639
+				},
+				"listen": {
+					"bend": 26.2749369140436,
+					"finger": 40.7165305617041,
+					"palm_out": 1.0,
+					"turn": 34.7718913370179,
+					"turn_step": 17.3859477013293
+				},
+				"look": {
+					"bend": 20.890688099522,
+					"finger": 34.7086391260197,
+					"palm_out": 0.0,
+					"turn": 11.5491424766027,
+					"turn_step": 5.77457136346965
+				},
+				"march": {
+					"bend": 26.6390782229976,
+					"finger": 32.7887192556876,
+					"palm_out": 0.0,
+					"turn": 10.2448294871669,
+					"turn_step": 5.12241486294718
+				},
+				"pick_up": {
+					"bend": 25.0224583994126,
+					"finger": 70.0000212425436,
+					"palm_out": 0.0,
+					"turn": 46.9755838468628,
+					"turn_step": 23.4877908784933
+				},
+				"run": {
+					"bend": 31.8119321460544,
+					"finger": 35.6189305278518,
+					"palm_out": 0.0,
+					"turn": 19.6087932627142,
+					"turn_step": 9.80439728822219
+				},
+				"sit_down": {
+					"bend": 36.7448424632061,
+					"finger": 50.1375925730499,
+					"palm_out": 1.0,
+					"turn": 60.5380967715564,
+					"turn_step": 30.2690500298017
+				},
+				"sit_idle": {
+					"bend": 32.1606280258424,
+					"finger": 63.4623088288461,
+					"palm_out": 0.0,
+					"turn": 77.4611302487078,
+					"turn_step": 38.7305635585355
+				},
+				"stand_up": {
+					"bend": 59.7613907519531,
+					"finger": 70.0000212425436,
+					"palm_out": 0.0,
+					"turn": 66.9266134845705,
+					"turn_step": 33.4633066337806
+				},
+				"talk": {
+					"bend": 31.210574900308,
+					"finger": 54.6438145761091,
+					"palm_out": 0.0,
+					"turn": 95.1459550065945,
+					"turn_step": 47.572977621071
+				},
+				"talk2": {
+					"bend": 30.8978130881674,
+					"finger": 91.2311797065297,
+					"palm_out": 1.0,
+					"turn": 89.387964855414,
+					"turn_step": 44.6939815375256
+				},
+				"talk3": {
+					"bend": 29.0919000987594,
+					"finger": 69.9999736102564,
+					"palm_out": 0.0,
+					"turn": 44.2804660847149,
+					"turn_step": 22.1402337897305
+				},
+				"wave": {
+					"bend": 66.2859480524552,
+					"finger": 59.0793951143076,
+					"palm_out": 0.0,
+					"turn": 52.7312365567225,
+					"turn_step": 26.3656202977949
+				}
+			},
+			"fingers": {
+				"L": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				},
+				"R": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				}
+			},
+			"notes": [
+				"a hanging arm's palm is turned to the front or outward in: agree, listen, sit_down, talk2"
+			],
+			"triangles": {
+				"L": 2048,
+				"R": 1948
+			}
+		},
+		{
+			"asset": "story_cassia",
+			"clips": {
+				"agree": {
+					"bend": 68.4283741162576,
+					"finger": 103.61754881683,
+					"palm_out": 0.0,
+					"turn": 71.5880589722489,
+					"turn_step": 35.7940303186775
+				},
+				"idle": {
+					"bend": 16.9407386252225,
+					"finger": 44.7293368802995,
+					"palm_out": 0.0,
+					"turn": 9.8078686089284,
+					"turn_step": 4.90393426494016
+				},
+				"idle2": {
+					"bend": 33.0261980492041,
+					"finger": 55.9230978268453,
+					"palm_out": 0.0,
+					"turn": 20.7461550907129,
+					"turn_step": 10.3730778573951
+				},
+				"listen": {
+					"bend": 34.0903957194371,
+					"finger": 45.0610455739857,
+					"palm_out": 0.0,
+					"turn": 35.4899266162986,
+					"turn_step": 17.744963563227
+				},
+				"look": {
+					"bend": 29.183921458507,
+					"finger": 29.4115453039365,
+					"palm_out": 0.0,
+					"turn": 10.9717597942242,
+					"turn_step": 5.48588001108958
+				},
+				"march": {
+					"bend": 36.8596714827212,
+					"finger": 41.8078732541086,
+					"palm_out": 0.0,
+					"turn": 10.9296622229919,
+					"turn_step": 5.46483102096775
+				},
+				"pick_up": {
+					"bend": 31.7577310080481,
+					"finger": 69.9999974264035,
+					"palm_out": 0.0,
+					"turn": 45.5779502184924,
+					"turn_step": 22.7889765124018
+				},
+				"run": {
+					"bend": 37.2061310363175,
+					"finger": 32.3193227305944,
+					"palm_out": 0.0,
+					"turn": 20.0632948652536,
+					"turn_step": 10.0316475422042
+				},
+				"sit_down": {
+					"bend": 35.1312586210833,
+					"finger": 54.2910521371603,
+					"palm_out": 1.0,
+					"turn": 60.4955154147848,
+					"turn_step": 30.2477604041229
+				},
+				"sit_idle": {
+					"bend": 43.2173063997388,
+					"finger": 75.0416308465047,
+					"palm_out": 0.0,
+					"turn": 76.5617797036517,
+					"turn_step": 38.2808925437207
+				},
+				"stand_up": {
+					"bend": 54.5674409973209,
+					"finger": 69.9882075691178,
+					"palm_out": 0.0,
+					"turn": 66.3095939507231,
+					"turn_step": 33.1547989964447
+				},
+				"talk": {
+					"bend": 37.4131298536936,
+					"finger": 70.0000212425436,
+					"palm_out": 0.0,
+					"turn": 44.8211796866469,
+					"turn_step": 22.410589928463
+				},
+				"talk2": {
+					"bend": 39.3296042408491,
+					"finger": 96.5067245795443,
+					"palm_out": 1.0,
+					"turn": 89.517926249823,
+					"turn_step": 44.7589649740206
+				},
+				"talk3": {
+					"bend": 37.4131298536936,
+					"finger": 70.0000212425436,
+					"palm_out": 0.0,
+					"turn": 44.8211796866469,
+					"turn_step": 22.410589928463
+				},
+				"wave": {
+					"bend": 74.8860153192274,
+					"finger": 50.9605489637564,
+					"palm_out": 0.0,
+					"turn": 52.0834809851394,
+					"turn_step": 26.0417410278357
+				}
+			},
+			"fingers": {
+				"L": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				},
+				"R": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				}
+			},
+			"notes": [
+				"a hanging arm's palm is turned to the front or outward in: sit_down, talk2"
+			],
+			"triangles": {
+				"L": 1908,
+				"R": 1921
+			}
+		},
+		{
+			"asset": "story_decimus",
+			"clips": {
+				"agree": {
+					"bend": 75.1827531803202,
+					"finger": 96.5984663395418,
+					"palm_out": 1.0,
+					"turn": 71.3348294962224,
+					"turn_step": 35.6674163854119
+				},
+				"idle": {
+					"bend": 13.2466534635957,
+					"finger": 38.0501584493256,
+					"palm_out": 0.0,
+					"turn": 10.045281746197,
+					"turn_step": 5.02264111354604
+				},
+				"idle2": {
+					"bend": 32.2583308550008,
+					"finger": 38.0415669254915,
+					"palm_out": 0.0,
+					"turn": 19.7262656058794,
+					"turn_step": 9.86313294270731
+				},
+				"listen": {
+					"bend": 30.7012812549571,
+					"finger": 37.9290970874522,
+					"palm_out": 0.0,
+					"turn": 34.5211345882641,
+					"turn_step": 17.2605670759749
+				},
+				"look": {
+					"bend": 25.5503281841221,
+					"finger": 33.7721977683012,
+					"palm_out": 0.0,
+					"turn": 12.0569670080586,
+					"turn_step": 6.02848329477074
+				},
+				"march": {
+					"bend": 29.601412404352,
+					"finger": 32.523418467371,
+					"palm_out": 0.0,
+					"turn": 10.9162435701876,
+					"turn_step": 5.45812206697941
+				},
+				"pick_up": {
+					"bend": 28.7179834706128,
+					"finger": 70.000033150611,
+					"palm_out": 0.0,
+					"turn": 46.5348811592508,
+					"turn_step": 23.2674419346826
+				},
+				"run": {
+					"bend": 34.7966447690429,
+					"finger": 22.0654922166883,
+					"palm_out": 0.0,
+					"turn": 19.6998003949794,
+					"turn_step": 9.84990122356827
+				},
+				"sit_down": {
+					"bend": 38.2367205760855,
+					"finger": 55.559978184334,
+					"palm_out": 1.0,
+					"turn": 60.7784495785519,
+					"turn_step": 30.389228657724
+				},
+				"sit_idle": {
+					"bend": 34.0476119554553,
+					"finger": 75.7581066669262,
+					"palm_out": 0.0,
+					"turn": 77.7597082088981,
+					"turn_step": 38.8798557838277
+				},
+				"stand_up": {
+					"bend": 58.0440777832295,
+					"finger": 70.0000093344745,
+					"palm_out": 0.0,
+					"turn": 66.9684031288447,
+					"turn_step": 33.4842009084274
+				},
+				"talk": {
+					"bend": 35.3858541515857,
+					"finger": 32.2651897474117,
+					"palm_out": 0.0,
+					"turn": 105.538551043913,
+					"turn_step": 52.7692770302105
+				},
+				"talk2": {
+					"bend": 33.1042063702641,
+					"finger": 87.3173694497457,
+					"palm_out": 1.0,
+					"turn": 89.2464562902672,
+					"turn_step": 44.6232293450818
+				},
+				"talk3": {
+					"bend": 29.1599999020789,
+					"finger": 69.9999974264035,
+					"palm_out": 0.0,
+					"turn": 44.4236504846791,
+					"turn_step": 22.2118244766526
+				},
+				"wave": {
+					"bend": 68.3344687672307,
+					"finger": 52.8157689154606,
+					"palm_out": 0.0,
+					"turn": 52.4379192275137,
+					"turn_step": 26.2189617605721
+				}
+			},
+			"fingers": {
+				"L": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				},
+				"R": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				}
+			},
+			"notes": [
+				"a hanging arm's palm is turned to the front or outward in: agree, sit_down, talk2"
+			],
+			"triangles": {
+				"L": 2759,
+				"R": 2720
+			}
+		},
+		{
+			"asset": "story_felix",
+			"clips": {
+				"idle": {
+					"bend": 34.1775041534214,
+					"finger": 50.2222208195038,
+					"palm_out": 0.0,
+					"turn": 20.6948490831468,
+					"turn_step": 10.3474254768733
+				},
+				"look": {
+					"bend": 29.6899431009661,
+					"finger": 40.6570198621929,
+					"palm_out": 0.0,
+					"turn": 11.274494941934,
+					"turn_step": 5.637247965719
+				},
+				"march": {
+					"bend": 32.1033692850449,
+					"finger": 41.2745000648845,
+					"palm_out": 0.0,
+					"turn": 11.2322100899288,
+					"turn_step": 5.61610511953427
+				},
+				"pick_up": {
+					"bend": 31.5024254050382,
+					"finger": 70.2138791609279,
+					"palm_out": 0.0,
+					"turn": 46.1905063095154,
+					"turn_step": 23.0952541748766
+				},
+				"run": {
+					"bend": 38.1594639649762,
+					"finger": 38.5423524470836,
+					"palm_out": 0.0,
+					"turn": 19.9962231439189,
+					"turn_step": 9.99811135885447
+				},
+				"talk": {
+					"bend": 37.6597033886513,
+					"finger": 67.5587709099758,
+					"palm_out": 0.0,
+					"turn": 96.3013060319781,
+					"turn_step": 48.1506536720228
+				}
+			},
+			"fingers": {
+				"L": {
+					"Index": 0,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				},
+				"R": {
+					"Index": 0,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				}
+			},
+			"notes": [
+				"hand L: Index follow a neighbouring finger",
+				"hand R: Index follow a neighbouring finger"
+			],
+			"triangles": {
+				"L": 2339,
+				"R": 2322
+			}
+		},
+		{
+			"asset": "story_gaius",
+			"clips": {
+				"idle": {
+					"bend": 19.6624676458807,
+					"finger": 41.9323922804605,
+					"palm_out": 0.0,
+					"turn": 19.813345792947,
+					"turn_step": 9.9066732439194
+				},
+				"look": {
+					"bend": 17.8749865832396,
+					"finger": 25.3030335379329,
+					"palm_out": 0.0,
+					"turn": 11.1235018926047,
+					"turn_step": 5.56175150129866
+				},
+				"march": {
+					"bend": 24.2976736624929,
+					"finger": 35.681718212399,
+					"palm_out": 0.0,
+					"turn": 8.95789834563022,
+					"turn_step": 4.47894921645218
+				},
+				"pick_up": {
+					"bend": 20.6659733470483,
+					"finger": 70.0000212425436,
+					"palm_out": 0.0,
+					"turn": 47.7974839701101,
+					"turn_step": 23.8987422927962
+				},
+				"run": {
+					"bend": 29.8746094021151,
+					"finger": 33.8744052163585,
+					"palm_out": 0.0,
+					"turn": 19.4874675263939,
+					"turn_step": 9.74373383010493
+				},
+				"talk": {
+					"bend": 25.4141867145227,
+					"finger": 64.1291367327777,
+					"palm_out": 0.0,
+					"turn": 94.385703231013,
+					"turn_step": 47.1928519542487
+				}
+			},
+			"fingers": {
+				"L": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				},
+				"R": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				}
+			},
+			"notes": [],
+			"triangles": {
+				"L": 2673,
+				"R": 2631
+			}
+		},
+		{
+			"asset": "story_julia",
+			"clips": {
+				"agree": {
+					"bend": 75.4386713577227,
+					"finger": 102.776914648966,
+					"palm_out": 1.0,
+					"turn": 70.4405320445852,
+					"turn_step": 35.2202658347773
+				},
+				"drink": {
+					"bend": 46.9479854026983,
+					"finger": 79.0198127680645,
+					"palm_out": 0.0,
+					"turn": 89.5405401346877,
+					"turn_step": 44.7702731167834
+				},
+				"idle": {
+					"bend": 11.4259125883379,
+					"finger": 43.9798627758242,
+					"palm_out": 0.0,
+					"turn": 9.97068842779153,
+					"turn_step": 4.98534480828938
+				},
+				"idle2": {
+					"bend": 26.1965698432982,
+					"finger": 41.0313817553173,
+					"palm_out": 0.0,
+					"turn": 19.9216530201182,
+					"turn_step": 9.96082800340683
+				},
+				"listen": {
+					"bend": 28.236349007715,
+					"finger": 44.1805155295621,
+					"palm_out": 1.0,
+					"turn": 35.0126827637251,
+					"turn_step": 17.5063414517097
+				},
+				"look": {
+					"bend": 22.5888058928006,
+					"finger": 31.3998074422779,
+					"palm_out": 0.0,
+					"turn": 11.1920096073599,
+					"turn_step": 5.59600532360957
+				},
+				"march": {
+					"bend": 29.3043497800754,
+					"finger": 31.9413961017097,
+					"palm_out": 0.0,
+					"turn": 10.1677735145684,
+					"turn_step": 5.08388700039879
+				},
+				"pick_up": {
+					"bend": 27.1957195921432,
+					"finger": 70.0000212425436,
+					"palm_out": 0.0,
+					"turn": 46.5181969197042,
+					"turn_step": 23.2590991287839
+				},
+				"run": {
+					"bend": 32.9579801422814,
+					"finger": 28.5975452556197,
+					"palm_out": 0.0,
+					"turn": 19.6503037662976,
+					"turn_step": 9.8251520751698
+				},
+				"sit": {
+					"bend": 72.8104284183029,
+					"finger": 55.5870684907258,
+					"palm_out": 0.0,
+					"turn": 77.1745177103791,
+					"turn_step": 38.587260236295
+				},
+				"sit_idle": {
+					"bend": 32.5857046946563,
+					"finger": 70.8659204128526,
+					"palm_out": 0.0,
+					"turn": 76.9042193644798,
+					"turn_step": 38.4521112640115
+				},
+				"stand_up": {
+					"bend": 31.901703491633,
+					"finger": 106.399499303689,
+					"palm_out": 1.0,
+					"turn": 55.882322517115,
+					"turn_step": 27.9411630149138
+				},
+				"talk": {
+					"bend": 33.7094285911514,
+					"finger": 59.3281312571934,
+					"palm_out": 0.0,
+					"turn": 95.1431653899071,
+					"turn_step": 47.5715802217823
+				},
+				"talk2": {
+					"bend": 32.9627473444538,
+					"finger": 95.79129321319,
+					"palm_out": 1.0,
+					"turn": 89.3784912911452,
+					"turn_step": 44.6892470185948
+				},
+				"talk3": {
+					"bend": 27.595062449381,
+					"finger": 70.0000093344745,
+					"palm_out": 0.0,
+					"turn": 44.5291022160384,
+					"turn_step": 22.2645525772319
+				},
+				"wave": {
+					"bend": 66.4185540652097,
+					"finger": 53.9948832510118,
+					"palm_out": 0.0,
+					"turn": 51.7903536439277,
+					"turn_step": 25.8951771170176
+				}
+			},
+			"fingers": {
+				"L": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				},
+				"R": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				}
+			},
+			"notes": [
+				"a hanging arm's palm is turned to the front or outward in: agree, listen, stand_up, talk2"
+			],
+			"triangles": {
+				"L": 1896,
+				"R": 1816
+			}
+		},
+		{
+			"asset": "story_marcus",
+			"clips": {
+				"agree": {
+					"bend": 70.9980933733401,
+					"finger": 110.000014718216,
+					"palm_out": 0.0,
+					"turn": 70.1353784059004,
+					"turn_step": 35.0676907755546
+				},
+				"idle": {
+					"bend": 8.72259595846852,
+					"finger": 65.0473810493489,
+					"palm_out": 0.0,
+					"turn": 9.96877051134178,
+					"turn_step": 4.98438551094674
+				},
+				"idle2": {
+					"bend": 24.8339403635854,
+					"finger": 49.509904959587,
+					"palm_out": 0.0,
+					"turn": 19.9111501003572,
+					"turn_step": 9.95557582774765
+				},
+				"listen": {
+					"bend": 25.5683606667347,
+					"finger": 76.8839647554672,
+					"palm_out": 0.0,
+					"turn": 35.1356986517087,
+					"turn_step": 17.5678492429719
+				},
+				"look": {
+					"bend": 20.4509384636017,
+					"finger": 58.7876059359766,
+					"palm_out": 0.0,
+					"turn": 11.0268028980135,
+					"turn_step": 5.51340140349196
+				},
+				"march": {
+					"bend": 29.7787215470834,
+					"finger": 44.0679190309928,
+					"palm_out": 0.0,
+					"turn": 9.9596298327728,
+					"turn_step": 4.97981523510133
+				},
+				"pick_up": {
+					"bend": 22.1315656614224,
+					"finger": 74.5340885691969,
+					"palm_out": 0.0,
+					"turn": 46.8046103650848,
+					"turn_step": 23.4023054581638
+				},
+				"run": {
+					"bend": 27.2364780087319,
+					"finger": 30.9152697121761,
+					"palm_out": 0.0,
+					"turn": 19.6114720306499,
+					"turn_step": 9.80573696994129
+				},
+				"sit_down": {
+					"bend": 33.9881176464634,
+					"finger": 72.3072743875694,
+					"palm_out": 1.0,
+					"turn": 60.430269415823,
+					"turn_step": 30.2151350036717
+				},
+				"sit_idle": {
+					"bend": 38.1250351672916,
+					"finger": 95.0000355800727,
+					"palm_out": 0.0,
+					"turn": 77.0343327411394,
+					"turn_step": 38.5171674283174
+				},
+				"stand_up": {
+					"bend": 54.8582623348094,
+					"finger": 77.3290154961423,
+					"palm_out": 0.0,
+					"turn": 66.7359417806648,
+					"turn_step": 33.367970914331
+				},
+				"talk": {
+					"bend": 28.7586340497022,
+					"finger": 72.6475069455214,
+					"palm_out": 0.0,
+					"turn": 95.0144305229213,
+					"turn_step": 47.5072174466076
+				},
+				"talk2": {
+					"bend": 32.7295968445842,
+					"finger": 107.486547245907,
+					"palm_out": 1.0,
+					"turn": 89.5395997730275,
+					"turn_step": 44.7698005348819
+				},
+				"talk3": {
+					"bend": 26.5171018837878,
+					"finger": 76.6018258365536,
+					"palm_out": 0.0,
+					"turn": 44.488555382216,
+					"turn_step": 22.2442803253216
+				},
+				"wave": {
+					"bend": 61.5568040332407,
+					"finger": 62.8233584921204,
+					"palm_out": 0.0,
+					"turn": 52.6956386276311,
+					"turn_step": 26.3478208416599
+				}
+			},
+			"fingers": {
+				"L": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				},
+				"R": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				}
+			},
+			"notes": [
+				"a hanging arm's palm is turned to the front or outward in: sit_down, talk2"
+			],
+			"triangles": {
+				"L": 2196,
+				"R": 1959
+			}
+		},
+		{
+			"asset": "story_octavia",
+			"clips": {
+				"idle": {
+					"bend": 30.2693469677177,
+					"finger": 34.027542744584,
+					"palm_out": 0.0,
+					"turn": 19.4112919795363,
+					"turn_step": 9.70564652919407
+				},
+				"look": {
+					"bend": 26.7979671564146,
+					"finger": 45.3767164023806,
+					"palm_out": 0.0,
+					"turn": 12.2090175775538,
+					"turn_step": 6.10450953025688
+				},
+				"march": {
+					"bend": 25.9717181682475,
+					"finger": 30.1071990869571,
+					"palm_out": 0.0,
+					"turn": 10.7173148311372,
+					"turn_step": 5.35865775429448
+				},
+				"pick_up": {
+					"bend": 30.852498884253,
+					"finger": 70.0000212425436,
+					"palm_out": 0.0,
+					"turn": 46.9412097523764,
+					"turn_step": 23.4706057890271
+				},
+				"run": {
+					"bend": 37.7354319227223,
+					"finger": 23.4174946812335,
+					"palm_out": 0.0,
+					"turn": 19.6668761789987,
+					"turn_step": 9.83343848658913
+				},
+				"talk": {
+					"bend": 36.6406408752386,
+					"finger": 58.3110536023484,
+					"palm_out": 0.0,
+					"turn": 95.2842875229171,
+					"turn_step": 47.6421460359377
+				}
+			},
+			"fingers": {
+				"L": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				},
+				"R": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				}
+			},
+			"notes": [],
+			"triangles": {
+				"L": 2707,
+				"R": 2685
+			}
+		},
+		{
+			"asset": "story_severus",
+			"clips": {
+				"agree": {
+					"bend": 64.9523454480619,
+					"finger": 102.325323427764,
+					"palm_out": 1.0,
+					"turn": 69.2407068984276,
+					"turn_step": 34.6203542975017
+				},
+				"idle": {
+					"bend": 12.3102802988133,
+					"finger": 43.829660525232,
+					"palm_out": 0.0,
+					"turn": 9.85655991872596,
+					"turn_step": 4.92828043799695
+				},
+				"idle2": {
+					"bend": 22.7139770548225,
+					"finger": 36.0138250891025,
+					"palm_out": 0.0,
+					"turn": 20.325678470078,
+					"turn_step": 10.1628392271207
+				},
+				"listen": {
+					"bend": 25.9205738454068,
+					"finger": 43.6762498730604,
+					"palm_out": 1.0,
+					"turn": 35.9242354245696,
+					"turn_step": 17.9621194799006
+				},
+				"look": {
+					"bend": 21.6168475873053,
+					"finger": 30.0167062212007,
+					"palm_out": 0.0,
+					"turn": 10.1125521498989,
+					"turn_step": 5.05627607536999
+				},
+				"march": {
+					"bend": 35.8913291886914,
+					"finger": 32.8447425614432,
+					"palm_out": 0.0,
+					"turn": 10.3247479384406,
+					"turn_step": 5.16237404550909
+				},
+				"pick_up": {
+					"bend": 22.5709082598708,
+					"finger": 70.0000093344745,
+					"palm_out": 0.0,
+					"turn": 46.0639531987285,
+					"turn_step": 23.0319775765755
+				},
+				"run": {
+					"bend": 24.6111116482445,
+					"finger": 25.9820202332974,
+					"palm_out": 0.0,
+					"turn": 19.6551574238246,
+					"turn_step": 9.8275785451796
+				},
+				"sit_down": {
+					"bend": 29.4671620349646,
+					"finger": 51.3689921714661,
+					"palm_out": 1.0,
+					"turn": 60.8354558005073,
+					"turn_step": 30.4177284267307
+				},
+				"sit_idle": {
+					"bend": 43.7451270530055,
+					"finger": 68.3194961569505,
+					"palm_out": 0.0,
+					"turn": 77.0377015961764,
+					"turn_step": 38.5188533242128
+				},
+				"stand_up": {
+					"bend": 48.7109633373659,
+					"finger": 69.9859089405677,
+					"palm_out": 0.0,
+					"turn": 66.7846433593252,
+					"turn_step": 33.3923205348109
+				},
+				"talk": {
+					"bend": 33.3151333022852,
+					"finger": 58.8622925731511,
+					"palm_out": 0.0,
+					"turn": 94.9308132467309,
+					"turn_step": 47.4654065270211
+				},
+				"talk2": {
+					"bend": 35.1061514260721,
+					"finger": 94.1139570934745,
+					"palm_out": 1.0,
+					"turn": 90.0999428142842,
+					"turn_step": 45.0499729671631
+				},
+				"talk3": {
+					"bend": 32.4426342981536,
+					"finger": 70.0000093344745,
+					"palm_out": 0.0,
+					"turn": 44.3225139568114,
+					"turn_step": 22.1612572537489
+				},
+				"wave": {
+					"bend": 65.2866724485271,
+					"finger": 49.8361529925523,
+					"palm_out": 0.0,
+					"turn": 52.1066598835596,
+					"turn_step": 26.0533288879447
+				}
+			},
+			"fingers": {
+				"L": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				},
+				"R": {
+					"Index": 3,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 3,
+					"Thumb": 3
+				}
+			},
+			"notes": [
+				"a hanging arm's palm is turned to the front or outward in: agree, listen, sit_down, talk2"
+			],
+			"triangles": {
+				"L": 1961,
+				"R": 1746
+			}
+		},
+		{
+			"asset": "story_silvanus",
+			"clips": {
+				"agree": {
+					"bend": 80.011731197805,
+					"finger": 92.7195775092742,
+					"palm_out": 0.0,
+					"turn": 73.0461029348631,
+					"turn_step": 36.5230514161556
+				},
+				"drink": {
+					"bend": 58.9684854750367,
+					"finger": 71.053333557976,
+					"palm_out": 1.0,
+					"turn": 90.0323009319869,
+					"turn_step": 45.0161508613248
+				},
+				"idle": {
+					"bend": 23.2092221944922,
+					"finger": 34.5479885965882,
+					"palm_out": 0.0,
+					"turn": 10.0653232801012,
+					"turn_step": 5.03266189519041
+				},
+				"idle2": {
+					"bend": 39.1016871192213,
+					"finger": 39.0393469405332,
+					"palm_out": 0.0,
+					"turn": 19.6435170292367,
+					"turn_step": 9.82175831824943
+				},
+				"listen": {
+					"bend": 36.4837996772042,
+					"finger": 45.7850344235436,
+					"palm_out": 0.0,
+					"turn": 33.633635969536,
+					"turn_step": 16.8168199669433
+				},
+				"look": {
+					"bend": 34.2527330423612,
+					"finger": 51.1203529768201,
+					"palm_out": 0.0,
+					"turn": 13.0625535506905,
+					"turn_step": 6.53127695587594
+				},
+				"march": {
+					"bend": 28.0150437839555,
+					"finger": 30.0601949746221,
+					"palm_out": 0.0,
+					"turn": 11.9869373121405,
+					"turn_step": 5.99346911485711
+				},
+				"pick_up": {
+					"bend": 37.71783420221,
+					"finger": 70.000033150611,
+					"palm_out": 1.0,
+					"turn": 47.332079243835,
+					"turn_step": 23.6660404360731
+				},
+				"run": {
+					"bend": 45.3612550849136,
+					"finger": 35.0380321840764,
+					"palm_out": 0.0,
+					"turn": 21.5833483057908,
+					"turn_step": 10.7916747972262
+				},
+				"sit": {
+					"bend": 40.0538062332227,
+					"finger": 86.4476340530659,
+					"palm_out": 0.0,
+					"turn": 76.3960224979103,
+					"turn_step": 38.1980104081045
+				},
+				"sit_idle": {
+					"bend": 40.0538062332227,
+					"finger": 86.4476340530659,
+					"palm_out": 0.0,
+					"turn": 76.3960224979103,
+					"turn_step": 38.1980104081045
+				},
+				"stand_up": {
+					"bend": 72.7044609753942,
+					"finger": 70.000033150611,
+					"palm_out": 1.0,
+					"turn": 66.0701078999753,
+					"turn_step": 33.0350552572292
+				},
+				"talk": {
+					"bend": 46.0026177344214,
+					"finger": 47.4723728431976,
+					"palm_out": 0.0,
+					"turn": 105.429849297926,
+					"turn_step": 52.7149278291665
+				},
+				"talk2": {
+					"bend": 36.2204566564311,
+					"finger": 90.2081650977101,
+					"palm_out": 0.0,
+					"turn": 87.9817200634619,
+					"turn_step": 43.9908602486388
+				},
+				"talk3": {
+					"bend": 42.9652395788476,
+					"finger": 69.9999974264035,
+					"palm_out": 0.0,
+					"turn": 44.5277563663743,
+					"turn_step": 22.2638781289901
+				},
+				"wave": {
+					"bend": 79.9999903071368,
+					"finger": 69.9999855183308,
+					"palm_out": 0.0,
+					"turn": 51.1909718590998,
+					"turn_step": 25.595487094357
+				}
+			},
+			"fingers": {
+				"L": {
+					"Index": 0,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 0,
+					"Thumb": 3
+				},
+				"R": {
+					"Index": 0,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 0,
+					"Thumb": 3
+				}
+			},
+			"notes": [
+				"hand L: Index, Ring follow a neighbouring finger",
+				"hand R: Index, Ring follow a neighbouring finger",
+				"a hanging arm's palm is turned to the front or outward in: drink, pick_up, stand_up"
+			],
+			"triangles": {
+				"L": 3378,
+				"R": 3017
+			}
+		},
+		{
+			"asset": "story_titus",
+			"clips": {
+				"idle": {
+					"bend": 38.8292558929343,
+					"finger": 44.7122448544558,
+					"palm_out": 0.0,
+					"turn": 20.938824185949,
+					"turn_step": 10.4694125006343
+				},
+				"look": {
+					"bend": 33.8337741554123,
+					"finger": 31.7522135554227,
+					"palm_out": 0.0,
+					"turn": 11.6247678391662,
+					"turn_step": 5.81238357536665
+				},
+				"march": {
+					"bend": 38.9559205369111,
+					"finger": 35.1138959859795,
+					"palm_out": 0.0,
+					"turn": 11.9432983147517,
+					"turn_step": 5.97164936281828
+				},
+				"own_archery_shot": {
+					"bend": 70.4917245298741,
+					"finger": 97.2953459625328,
+					"palm_out": 0.0,
+					"turn": 81.3678948011815,
+					"turn_step": 40.6839500527583
+				},
+				"own_jab": {
+					"bend": 21.4836816058515,
+					"finger": 90.615429967334,
+					"palm_out": 0.0,
+					"turn": 32.5886709534973,
+					"turn_step": 16.2943366234433
+				},
+				"own_sword_slash": {
+					"bend": 43.876321019685,
+					"finger": 89.4444966473997,
+					"palm_out": 0.0,
+					"turn": 119.297272046854,
+					"turn_step": 59.6486378323282
+				},
+				"pick_up": {
+					"bend": 36.9216052558417,
+					"finger": 70.0000212425436,
+					"palm_out": 0.0,
+					"turn": 44.9798048450556,
+					"turn_step": 22.4899029699739
+				},
+				"ready": {
+					"bend": 27.0137241228159,
+					"finger": 99.8125027886607,
+					"palm_out": 1.0,
+					"turn": 15.0859661061588,
+					"turn_step": 7.54298451209018
+				},
+				"run": {
+					"bend": 40.6746715447961,
+					"finger": 31.2844260125993,
+					"palm_out": 0.0,
+					"turn": 20.1452277999117,
+					"turn_step": 10.0726142685
+				},
+				"talk": {
+					"bend": 44.2005804037654,
+					"finger": 64.7178881472169,
+					"palm_out": 0.0,
+					"turn": 96.822730042583,
+					"turn_step": 48.4113712500171
+				}
+			},
+			"fingers": {
+				"L": {
+					"Index": 0,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 0,
+					"Thumb": 3
+				},
+				"R": {
+					"Index": 0,
+					"Middle": 3,
+					"Pinky": 3,
+					"Ring": 0,
+					"Thumb": 3
+				}
+			},
+			"notes": [
+				"hand L: Index, Ring follow a neighbouring finger",
+				"hand R: Index, Ring follow a neighbouring finger",
+				"a hanging arm's palm is turned to the front or outward in: ready"
+			],
+			"triangles": {
+				"L": 4166,
+				"R": 4018
+			}
+		},
+		{
+			"asset": "unit_legacy_blacksmith",
+			"clips": {
+				"attack": {
+					"bend": 53.976960591257,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 11.63736695181,
+					"turn_step": 11.63736695181
+				},
+				"block": {
+					"bend": 8.82643636824408,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 1.76063871280426,
+					"turn_step": 1.76063871280426
+				},
+				"death": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.000000800412793360869,
+					"turn_step": 0.000000800412793360869
+				},
+				"gather": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.000000800412793360869,
+					"turn_step": 0.000000800412793360869
+				},
+				"hit": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.000000800412793360869,
+					"turn_step": 0.000000800412793360869
+				},
+				"idle": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.000000800412793360869,
+					"turn_step": 0.000000800412793360869
+				},
+				"march": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.000000907134499142319,
+					"turn_step": 0.000000907134499142319
+				},
+				"run": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.0000013073405904895,
+					"turn_step": 0.0000013073405904895
+				},
+				"talk": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.000000800412793360869,
+					"turn_step": 0.000000800412793360869
+				},
+				"train": {
+					"bend": 55.7870495177769,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 12.0973500443624,
+					"turn_step": 12.0973500443624
+				},
+				"work": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.000000800412793360869,
+					"turn_step": 0.000000800412793360869
+				}
+			},
+			"fingers": {
+				"L": {
+					"Index": 0,
+					"Middle": 0,
+					"Pinky": 0,
+					"Ring": 0,
+					"Thumb": 0
+				},
+				"R": {
+					"Index": 0,
+					"Middle": 0,
+					"Pinky": 0,
+					"Ring": 0,
+					"Thumb": 0
+				}
+			},
+			"notes": [
+				"hand L: Thumb, Index, Middle, Ring, Pinky follow a neighbouring finger",
+				"hand R: Thumb, Index, Middle, Ring, Pinky follow a neighbouring finger"
+			],
+			"triangles": {
+				"L": 847,
+				"R": 857
+			}
+		},
+		{
+			"asset": "unit_legacy_tunic_villager",
+			"clips": {
+				"attack": {
+					"bend": 50.9449398738886,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 21.7985248146474,
+					"turn_step": 21.7985248146474
+				},
+				"block": {
+					"bend": 8.36386854531648,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 3.3261362887438,
+					"turn_step": 3.3261362887438
+				},
+				"death": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.00000352181588367682,
+					"turn_step": 0.00000352181588367682
+				},
+				"gather": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.00000352181588367682,
+					"turn_step": 0.00000352181588367682
+				},
+				"hit": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.00000352181588367682,
+					"turn_step": 0.00000352181588367682
+				},
+				"idle": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.00000352181588367682,
+					"turn_step": 0.00000352181588367682
+				},
+				"march": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.00000357517714367855,
+					"turn_step": 0.00000357517714367855
+				},
+				"run": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.00000352181588367682,
+					"turn_step": 0.00000352181588367682
+				},
+				"talk": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.00000352181588367682,
+					"turn_step": 0.00000352181588367682
+				},
+				"train": {
+					"bend": 52.6372546037821,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 22.6444238454756,
+					"turn_step": 22.6444238454756
+				},
+				"work": {
+					"bend": 0.0,
+					"finger": 0.0,
+					"palm_out": 0.0,
+					"turn": 0.00000352181588367682,
+					"turn_step": 0.00000352181588367682
+				}
+			},
+			"fingers": {
+				"L": {
+					"Index": 0,
+					"Middle": 0,
+					"Pinky": 0,
+					"Ring": 0,
+					"Thumb": 0
+				},
+				"R": {
+					"Index": 0,
+					"Middle": 0,
+					"Pinky": 0,
+					"Ring": 0,
+					"Thumb": 0
+				}
+			},
+			"notes": [
+				"hand L: Thumb, Index, Middle, Ring, Pinky follow a neighbouring finger",
+				"hand R: Thumb, Index, Middle, Ring, Pinky follow a neighbouring finger"
+			],
+			"triangles": {
+				"L": 1034,
+				"R": 1033
+			}
+		}
+	],
+	"schema": "imperathen.hand-posture/v2"
+}

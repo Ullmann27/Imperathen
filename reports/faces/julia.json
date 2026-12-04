@@ -1,0 +1,27 @@
+{
+  "glb": "story_julia_0.glb",
+  "eye_distance_m": 0.0573,
+  "shapes": {
+    "Blink_L": {
+      "vertices_moved": 332,
+      "furthest_mm": 6.6
+    },
+    "Blink_R": {
+      "vertices_moved": 396,
+      "furthest_mm": 5.66
+    },
+    "JawOpen": {
+      "vertices_moved": 487,
+      "furthest_mm": 10.03
+    },
+    "Smile": {
+      "vertices_moved": 716,
+      "furthest_mm": 4.02
+    },
+    "BrowDown": {
+      "vertices_moved": 267,
+      "furthest_mm": 2.58
+    }
+  },
+  "vertices_added": 2312
+}

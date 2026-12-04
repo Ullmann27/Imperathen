@@ -1,0 +1,29 @@
+{
+ "prompt": "Photorealistic twelve-year-old Roman village boy, 58 BC, slim child proportions, about 1.48 m tall, natural childlike face with soft round cheeks, short tousled dark brown hair, brown eyes, light olive skin, friendly alert expression, knee-length undyed coarse wool tunic with short sleeves, simple brown leather belt, worn leather sandals, bare arms and legs, realistic hands with five separate fingers, full body, neutral A-pose, arms away from the body, film-quality realistic game character, no stylization, no cartoon, no doll look",
+ "preview": {
+  "id": "01a23aea-13fe-73b2-8037-fc1ae781dda1",
+  "type": "text-to-3d-preview",
+  "name": null,
+  "status": "PENDING",
+  "progress": 0,
+  "created_at": 1796284751979,
+  "started_at": null,
+  "finished_at": null,
+  "expires_at": null,
+  "preceding_tasks": 1,
+  "consumed_credits": 20,
+  "task_error": null,
+  "input": {
+   "ai_model": "latest",
+   "mode": "preview",
+   "pose_mode": "a-pose",
+   "prompt": "Photorealistic twelve-year-old Roman village boy, 58 BC, slim child proportions, about 1.48 m tall, natural childlike face with soft round cheeks, short tousled dark brown hair, brown eyes, light olive skin, friendly alert expression, knee-length undyed coarse wool tunic with short sleeves, simple brown leather belt, worn leather sandals, bare arms and legs, realistic hands with five separate fingers, full body, neutral A-pose, arms away from the body, film-quality realistic game character, no stylization, no cartoon, no doll look",
+   "should_remesh": true,
+   "target_polycount": 100000,
+   "topology": "triangle"
+  },
+  "output": null,
+  "result": "01a23aea-13fe-73b2-8037-fc1ae781dda1"
+ },
+ "refine": "01a23aeb-0eed-7212-a16d-04afbe165999"
+}

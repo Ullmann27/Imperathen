@@ -1,0 +1,58 @@
+{
+ "rig": "01a23b69-5584-7692-b404-240624745f9b",
+ "files": {
+  "rigged.glb": {
+   "bytes": 15304240,
+   "sha256": "5a2ab3f72a861256b28cb8292bc60884920912e841294a8725b7e125fee6ab68"
+  },
+  "walking.glb": {
+   "bytes": 15497772,
+   "sha256": "19641ea96238d56eca4b9ef0df57a1f31e5fc98b17db2991059478ca50b8732e"
+  },
+  "running.glb": {
+   "bytes": 15455368,
+   "sha256": "9b2a375c8b3803fe72b683a5dfc16704d5f19c04a642bd22bab0dd1db5f45c9b"
+  },
+  "stand.glb": {
+   "bytes": 15813084,
+   "sha256": "b243221e21ff865b5cb91e3cae82ed8440b481803484a470a4db96633a4aed82"
+  },
+  "talk.glb": {
+   "bytes": 15809632,
+   "sha256": "fb9176e51bc22103ea97904a7a9908acf0f2cddbcb05259ded5597ce8d839933"
+  },
+  "look.glb": {
+   "bytes": 16219984,
+   "sha256": "806c623701e936d85a8025affe0c4491835e10b45f58ab2a85da62916ee9d115"
+  },
+  "pick_up.glb": {
+   "bytes": 16149232,
+   "sha256": "fc20dae417f54a384e8384678f20a429ab107c5c2cb2d0d2bd0c303968cd8a8a"
+  },
+  "right_hand_sword_slash.glb": {
+   "bytes": 15547144,
+   "sha256": "12776468e25620292d0e5d77ac6b4c3095acb4d5304b625c6c28b52b7ae60e21"
+  },
+  "left_jab_from_guard.glb": {
+   "bytes": 15571984,
+   "sha256": "804581021a0077687536111360cc02566ac82ae108298f10fd891c5544f0c65b"
+  },
+  "archery_shot.glb": {
+   "bytes": 15919164,
+   "sha256": "5714c1730555b33c9e5cf153192675ac24ad78d1309acbe5876a283f59591f3a"
+  },
+  "idle_4.glb": {
+   "bytes": 16870860,
+   "sha256": "845c16e81cf63b91efe62e2f5c22804f6e290ea7e457b45be0f1520f4a6e7756"
+  }
+ },
+ "anim_stand": "01a23b6a-5e10-747a-ae7a-18dc47d0236c",
+ "anim_talk": "01a23b6a-5f9f-77f8-8b8e-5ce6694d20ab",
+ "anim_look": "01a23b6a-6285-725d-aa3f-e80d327901c9",
+ "anim_pick_up": "01a23b6a-63d0-751c-bc58-42bb84147576",
+ "anim_right_hand_sword_slash": "01a23b6a-6512-751a-9083-b3f28faba197",
+ "anim_left_jab_from_guard": "01a23b6a-665a-74cc-accc-fb53ceade7a7",
+ "anim_archery_shot": "01a23b6a-67bf-75d2-b860-f7a3263d86d3",
+ "complete": true,
+ "anim_idle_4": "01a23b84-902b-76fa-882c-5ebc3dc73f32"
+}

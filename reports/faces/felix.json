@@ -1,0 +1,27 @@
+{
+  "glb": "story_felix_0.glb",
+  "eye_distance_m": 0.0617,
+  "shapes": {
+    "Blink_L": {
+      "vertices_moved": 448,
+      "furthest_mm": 6.61
+    },
+    "Blink_R": {
+      "vertices_moved": 453,
+      "furthest_mm": 6.66
+    },
+    "JawOpen": {
+      "vertices_moved": 361,
+      "furthest_mm": 12.91
+    },
+    "Smile": {
+      "vertices_moved": 433,
+      "furthest_mm": 4.32
+    },
+    "BrowDown": {
+      "vertices_moved": 572,
+      "furthest_mm": 2.82
+    }
+  },
+  "vertices_added": 2168
+}

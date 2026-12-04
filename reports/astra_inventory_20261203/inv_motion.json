@@ -1,0 +1,354 @@
+{
+ "area": "ANIMATION UND BEWEGUNG (Meshy als Bewegungsquelle) – IMPERATHEN, Zweig qa/imperathen-valdora-playable-kuwojo, Kopf bb3f416a (= origin und gitlab laut lokalen Refs; afa98b3f ist der vorletzte Commit)",
+ "summary": "Die Bewegungen der elf erwachsenen Meshy-Figuren kommen vollständig aus Meshy. Jede Figur hat eigene Clips von ihrem eigenen Meshy-Skelett (3 bis 16 je Figur). Dazu kommt eine Bibliothek aus 470 Meshy-Clips in 26 Paketen. Sie wurde einmal auf Severus bestellt und wird zur Laufzeit in meshy_motion_library.gd auf jede Figur übertragen; Gegenprobe an Titus: 10–28 mm Abweichung. Bodenkontakt (Sohlenhöhe je Figur und Clip an echten Dreiecken, ground.json), Schrittlängen (OWNER_STRIDES), Handgelenk- und Fingergrenzen zur Laufzeit (hand_care.gd), Gesichtsformen mit Blinzeln und Mund beim Reden (facial_motion.gd, face_shapes_test 297/0), Leerlaufgesten (idle_fidgets.gd) sowie Ausbildung und Rollen für Titus sind gebaut und lokal headless getestet. Nichts davon ist auf einem Gerät bestätigt. Nicht aus Meshy stammen: Gehen, Laufen und die 17 Schlagtechniken des zivilen Jungen (ACCAD-Retarget und prozedural) und alle Handlungen mit Gegenständen (Eingießen, Brunnen, Korb, Krugübergabe, Leerlaufgesten). Diese sind prozedural mit IK gelöst; Meshys Bibliothek (805 Einträge, privat gesichert) hat dafür keine Clips. Offen und rot: Beim Eingießen in I-01 bewegt sich nur der Krug, der Junge bleibt stehen (i01_flow 295/3). Bei der Krugübergabe steckt die Kamera im Kopf von Silvanus. Rot sind auch Korbgriff (17/4), Brunnengriff des Jungen (65/3, eine gemeinsame Fingerbeuge), hand_posture (727/8, Sextus und Vibius ohne Finger) und melee_tracks (count=4, keine zugelassenen Kampffiguren). Außerdem springen Clips mit Ortsbewegung in der Wurzel am Ende zurück, und das Sitzen am Frühstückstisch ist nicht angeschlossen. Größtes Übergaberisiko: Originale, Skelette und Clips von Aurelia, Decimus, Cassia und Severus, die 66 zusätzlich bestellten Figurenclips (clips2) und die 470 Rohclips der Bibliothek liegen nur im flüchtigen Scratchpad, nicht in der privaten Sicherung. Ohne sie lassen sich diese vier Figuren und die Bibliothekspakete nicht neu bauen, ohne neu zu bestellen. Meshy-Guthaben laut Übergabe 272. Aus Protokollen abgeleitet kostet ein Clip 3, ein Skelett 5 und Vorschau plus Verfeinerung zusammen 30 Guthaben.",
+ "items": [
+  {
+   "name": "Meshy-Bewegungsbibliothek (470 Clips, 26 Pakete)",
+   "status": "integriert",
+   "where": "prototype/assets/meshy/motions/catalog.json (öffentlich, 470 Einträge; donor story_severus; Felder action_id, pack, loop, ground_m, root_travel_m); Pakete prototype/assets/meshy/motions/<sub_category>.glb (26 Stück, privat, nur runtime/ der Sicherung); gebaut mit tools/characters/build_meshy_motion_library.py (Commit ad918555)",
+   "evidence": "catalog.json: 470 Clips; Pakete acting 51, transitioning 50, interacting 41, punching 36, walking 36, running 28, idle 24, attackingwithweapon 23, … drinking 2; loop 114 / einmalig 356. Private Sicherung originals/motionlib/library_state.json: 471 Aufträge, 470 done, 1 failed (Aktion 464 „Leap and Punch“, HTTP 400 „no longer available“). VALDORA_BEWEGUNG_AUSBILDUNG_20261203.md:14,24-31",
+   "notes": "Pakete ohne Netz, nur Skelett und Animation, halbe Bildrate (Kopf von build_meshy_motion_library.py). Kein Essen, kein Eingießen, kein Übergeben, kein Kurbeln, kein Schmieden in Meshys Bibliothek (originals/hero2/anim_library.json, 805 Einträge, davon 678 Zweibeiner und 127 Vierbeiner, darunter 26 Pferdeclips mit den Aktionen 1152–1179)."
+  },
+  {
+   "name": "Übertragung der Bibliothek auf jede Meshy-Figur (Retarget zur Laufzeit)",
+   "status": "getestet",
+   "where": "prototype/scripts/visuals/meshy_motion_library.gd:17-27 (CALIBRATION pick_up ↔ male_bend_over_pick_up bei 0,1 s, 30 Hz), _carry_over 322-426, Zwei-Knochen-Bein 438-478; Aufruf village_person.gd:1262-1273 (_take_library_clip), 1278-1284 (_library_asset)",
+   "evidence": "meshy_motion_library_test 135/0, measured=28; Hände und Füße 10–28 mm gegen Meshys direkt für Titus bestellte Fassung (Schranken 45 mm größter, 25 mm mittlerer Fehler, Füße 35 mm): VALDORA_BEWEGUNG_AUSBILDUNG_20261203.md:28-31,168. Zwei Fehler behoben (Standort bis 57 mm, Abtastung: 18 cm durch den Boden bei sit_lie_bed): ebd. 37-44",
+   "notes": "Eigene Kampftechniken (CharacterMotion.TECHNIQUES) werden bewusst nicht aus der Bibliothek genommen (village_person.gd:1268-1269)."
+  },
+  {
+   "name": "Brücke Bibliothek → ziviler Junge (eigenes 35-Gelenk-Skelett)",
+   "status": "getestet",
+   "where": "prototype/assets/meshy/motions/bridges.json (hero_meshy_italia_civil: follows, turns für 17 Gelenke, hand_shapes fist/grip/relaxed); erzeugt mit prototype/tests/meshy_motion_bridge_bake.gd; Handform je Kategorie meshy_motion_library.gd:24",
+   "evidence": "civil_youth_library_motion_test 20/0 measured=6 (Clips left_jab_from_guard, right_uppercut_from_guard, simple_kick, right_hand_sword_slash, archery_shot, wave_one_hand; Grenze 4 mm gegen den übertragenen Clip); belegt keinen Bodenkontakt (Testkopf Zeilen 1-8)",
+   "notes": "Die Datei des Jungen ändert sich dadurch nicht (Prüfsumme festgeschrieben)."
+  },
+  {
+   "name": "Eigene Meshy-Clips je Figur (vom eigenen Skelett)",
+   "status": "integriert",
+   "where": "tools/characters/build_story_parent.py (PEOPLE 31-71, TIERS 73, STANDING 81, stand_tall 500); Clipnamen je Figur in prototype/assets/meshy/characters/ground.json → figures.<id>.own",
+   "evidence": "ground.json own: Aurelia 15, Cassia 14, Decimus 13, Felix 3, Gaius 6, Julia 16 (mit sit, drink, stand_up), Marcus 12, Octavia 6, Severus 14, Silvanus 15 (mit sit, drink, stand_up), Titus 10 (mit own_sword_slash, own_jab, own_archery_shot, ready). Bestellnachweise: originals/motionlib/clips_state.json (10 Zusatzclips je Aurelia, Decimus, Cassia, Severus, Marcus; 8 je Julia, Silvanus; Aktionen idle2 244, talk2 308, talk3 309, listen 47, agree 25, wave 290, pick_up 276, sit_down 57, sit_idle 33, stand_up 53 laut originals/factory/clips.py), originals/hero2/anim_tasks.json (Julia und Silvanus: idle 0, look 338, talk 313, sit 32, drink 343, stand_up 52)",
+   "notes": "Ruhiger Stand: Aktion 244 statt 0, gebeugte Knie zu drei Vierteln herausgenommen (stand_tall 0.75 bei Marcus, Titus, Gaius, Felix). Gehen und Laufen liefert das Meshy-Skelett mit."
+  },
+  {
+   "name": "Meshy-Skelett-Aufgaben je Figur (für Nachbestellungen von Clips ohne neues Skelett)",
+   "status": "implementiert",
+   "where": "Private Sicherung: originals/factory/parents_rigs.json, originals/hero2/cast2_tasks.json, originals/hero2/severus_tasks2.json, originals/marcus2/i23d.json, originals/titus/state2.json, originals/villagers/<name>/state.json, originals/villagers/assign.json",
+   "evidence": "Skelett-Aufgaben: Julia 01a23a93-a31c-7671-ba56-b9ac68e84c1c, Silvanus 01a23a93-b7f5-761b-98ab-ac0958709493, Aurelia 01a23a9f-a26e-754b-996b-07c358f81826, Decimus 01a23a9f-ba62-7674-9bb5-4c188cd5cef1, Cassia 01a23aa3-19aa-76ec-8393-a825a4d074ae, Severus (Spender) 01a23ad6-457a-73a8-a12f-f828e7b54b0e, Marcus 01a23aef-da8c-75a1-b002-b5d2c18c4107, Titus mit Fingern 01a23b69-5584-7692-b404-240624745f9b (erstes Skelett 01a23b64-060c-75dd-a33d-b672c61d785b), Gaius 01a23bc2-3c75-712d-97d2-1cf6f97fcab4, Felix = Bestellung „nerva“ 01a23bc2-53a0-7365-b43c-0953c170b4d6, Octavia = Bestellung „flavia“ 01a23bc2-0e5f-72d7-a544-d452c86a727d",
+   "notes": "Achtung bei der Zuordnung: Die Spielfigur Octavia stammt aus der Bestellung „flavia“, Felix aus „nerva“. Die Bestellung „octavia“ ist zurückgestellt (assign.json). Ob Meshy alte Skelett-Aufgaben unbegrenzt für neue Clips annimmt: unbelegt."
+  },
+  {
+   "name": "Meshy-Pipeline (Bestellung, Skelett, Clips, Import)",
+   "status": "implementiert",
+   "where": "Bestellskripte privat: originals/titus/order.py, order2.py, originals/villagers/order.py, originals/factory/library_run.py, originals/factory/clips.py, originals/herorig/rig.py; Bau: tools/characters/build_story_parent.py (Blender 4.3.2); Detailstufen 32 000 / 12 000 / 4 000 / 1 400 Dreiecke (build_story_parent.py:73)",
+   "evidence": "API-Wege in den Skripten: POST v2/text-to-3d (mode preview mit pose_mode a-pose, dann mode refine), POST v1/rigging {input_task_id oder model_url, height_meters, include_fingers: true} (titus/order2.py:33), POST v1/animations {rig_task_id, action_id}, GET animations/<id> → result.animation_glb_url, GET balance. Zugang: Kopfzeile „Bearer dummy“, der Proxy setzt den Schlüssel ein (library_run.py:22). Bauaufruf je Figur: session-tools/rebuild_cast.sh, rebuild_cast2.sh, rebuild_parents2.sh, rebuild_rest.sh",
+   "notes": "Lehre aus HAENDE:113-115: erst die Vorschau auf Geschlecht, Alter und Hände ansehen (order.py hält nach der Vorschau an: hold_after_preview), nach dem Skelett die Gelenkliste auf Finger prüfen, erst dann Clips bestellen. Ohne include_fingers liefert Meshy keine Fingergelenke (Skelett des Jungen: 24 Gelenke, 0 Finger, gelesen aus dem GLB-Kopf von originals/herorig/rigged.glb)."
+  },
+  {
+   "name": "Kosten in Guthaben je Meshy-Aufgabe",
+   "status": "unbelegt",
+   "where": "VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md:113 (47 je Bewohnerbestellung, 10 je Neubemalung); VALDORA_BEWEGUNG_AUSBILDUNG_20261203.md:115 (Titus 76); originals/titus/loop.log (monatlich 486 → 474 nach 4 Clips), loop2.log (742 → 716 nach Skelett + 7 Clips)",
+   "evidence": "Abgeleitet, keine Preisliste: Clip 3, Skelett 5, Vorschau + Verfeinerung zusammen 30 (47 = 30 + 5 + 4×3; 76 = 30 + 2×5 + 12×3), Neubemalung 10. Bibliothekslauf: Kontostand vorher nicht protokolliert; scratchpad/factory/library_run.log zeigt danach 553. 470 Clips × 3 wären 1 410 (Ableitung).",
+   "notes": "Guthaben am 03.12.: 272 (268 dauerhaft, 4 monatlich), UEBERGABE_WEITERARBEIT_20261203.md:129. Ältere Stände 713/302 in den Fachdokumenten sind überholt. Monatliche Erneuerung laut monthly_resets_at in titus/loop.log am 13.01.2027, 13:42 UTC. Titus: Das Dokument sagt „elf Clips“, bestellt wurden laut titus/state*.json und actions2.json 12 (inklusive idle_4)."
+  },
+  {
+   "name": "Bodenkontakt (Sohlenhöhe an echten Fußdreiecken)",
+   "status": "getestet",
+   "where": "prototype/assets/meshy/characters/ground.json (11 Figuren × 417 Bibliotheksclips + eigene); Laufzeit meshy_motion_library.gd:226-278 (ground_own) und 349-355; Werkzeuge tools/characters/scan_meshy_soles.py, tools/characters/ground_meshy_motion_library.py, prototype/tests/meshy_sole_contact_test.gd --bake",
+   "evidence": "meshy_sole_contact_test 550/0 (541 Clips), eigene Clips höchstens 2,8 mm, übertragene höchstens 3,1 mm (BEWEGUNG:167); --own-only 147/0 (HAENDE:222). 53 Clips ohne Bodenbezug (Klettern, Hängen, Fallen, Schwimmen). Methode: negatives 15. Perzentil des tiefsten Fußpunkts (BEWEGUNG:54-58)",
+   "notes": "Gemessen auf Detailstufe 0/1. Stufen 2/3 weichen bis 5 cm ab und sind nicht geprüft (BEWEGUNG:61-64). Eine neue Figur braucht einen eigenen Messlauf (etwa 2,5 min). Die frühere gelenkbasierte Korrektur ist absichtlich entfernt."
+  },
+  {
+   "name": "Gang und Schrittlängen",
+   "status": "integriert",
+   "where": "prototype/scripts/visuals/meshy_character_registry.gd:27-45 (OWNER_STRIDES); village_person.gd:17 (COMPANY_STRIDES), :70 (YOUTH_MOCAP_STRIDES march 1.36795 / run 2.38253); Junge: tools/characters/retarget_accad_youth.py (ACCAD Male2, CC BY 3.0), privat originals/youth_keep/accad_youth_civil_motion.json",
+   "evidence": "Gehen/Laufen in m je Zyklus: Julia 1.418/2.981, Silvanus 1.356/2.843, Aurelia 1.348/2.831, Decimus 1.530/3.245, Cassia 1.474/3.080, Severus 1.351/2.812, Marcus 1.174/2.465, Titus 1.390/2.868, Gaius 1.337/2.852, Octavia 1.280/2.639, Felix 1.356/2.812. Sohlenschranke Junge und Marcus (tools/ci/valdora_gait_contact_gate.py, 7 Phasen) grün: VALDORA_GESAMTSPIEL_20261203.md:127-128",
+   "notes": "valdora_npc_gait_test rot (7 Befunde), weil die frei laufenden Bewohner keinen Körper haben (GESAMTSPIEL:126)."
+  },
+  {
+   "name": "Ausbildungsfreischaltung (12 Lektionen) und Ausbilder Titus",
+   "status": "getestet",
+   "where": "prototype/scripts/domain/move_unlocks.gd, prototype/assets/meshy/motions/move_sets.json (training, roles), prototype/scripts/ui/lesson_target.gd, prototype/scripts/visuals/role_performer.gd (angehängt in game_world.gd:1131), Titus-Bau build_story_parent.py:59-60",
+   "evidence": "move_unlocks_test 151/0, training_yard_test 276/0, training_lesson_play_test 33/0 (Bogen-Grundlagen durch das echte Main mit Speichern und Laden). Titus: Vorschau 01a23b61-ce6c-7390-a553-6c5d67ede53f, Verfeinerung 01a23b63-0d47-75aa-a615-e8060f399686, Skelett mit Fingern 01a23b69-5584-7692-b404-240624745f9b, SHA-256 ed04e600… (BEWEGUNG:105-116)",
+   "notes": "Gebaut sind nur Übungspfahl und Bogenstand. Übungsfeld und Fluss fehlen, ihre drei Lektionen sind nicht erreichbar. Titus zeigt die Bewegungen ohne Waffe in der Hand. Er ist vom Auftraggeber nicht angesehen (Bart und Hautton weichen ab). Besetzt ist nur die Rolle „trainer“. Kein Echtbild der Lektion."
+  },
+  {
+   "name": "Leerlaufgesten (Nase, Unterarm, Nacken, Knie)",
+   "status": "getestet",
+   "where": "prototype/scripts/visuals/idle_fidgets.gd (ORDER Zeile 8, Wartezeit 3,5 s, dann 4,5–8 s); Bedingungen village_person.gd:1978-1996 (nur Spieler und benannte Meshy-Figuren, Detailstufe ≤ 1)",
+   "evidence": "idle_fidgets_test 28/0; der erste Schritt beendet die Geste in höchstens 0,25 s (VALDORA_GESAMTSPIEL_20261203.md:85; Commit 2b56f516)",
+   "notes": "Prozedural mit IK über CharacterMotion, kein Meshy-Clip."
+  },
+  {
+   "name": "Blinzeln und Mund beim Reden (Gesichtsformen)",
+   "status": "getestet",
+   "where": "prototype/scripts/visuals/facial_motion.gd (SHAPES Zeile 5; Blinzeln alle 2,4–5,6 s, Zeilen 63-66; Reden mit JawOpen-Sinus 3,7 Hz, Zeilen 121-124; aufgenommene Sprache übernimmt den Kiefer, Zeilen 16-29 und scripts/audio/face_driver.gd); Formen von tools/characters/add_face_shapes.py, nur Stufe 0",
+   "evidence": "face_shapes_test 297/0 (elf Figuren), live_npc_voice_test 19/0 (Julias zwei aufgenommene I-01-Zeilen öffnen den Mund): VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md:176-211. Private Sicherung Commit 9d12a4a",
+   "notes": "Kein Mundraum hinter den Lippen. Das geschlossene Auge ist zusammengeschobene Bemalung. Der Junge blinzelt nicht (Datei per SHA-256 in tools/ci/valdora_gait_contact_gate.py und tools/integration/stage_local_originals.py festgeschrieben, Freigabe von Heinz nötig). Sextus und Vibius: nicht versucht. VALDORA_GESAMTSPIEL_20261203.md:89 („Blinzeln offen“) ist durch das HAENDE-Dokument überholt."
+  },
+  {
+   "name": "Laufzeit-Korrektur der Hände (hand_care.gd) und Unterarm-Drehgelenke",
+   "status": "getestet",
+   "where": "prototype/scripts/visuals/hand_care.gd:13-20 (Handgelenk 80° Beugung, 118° Drehung, Finger 95/110/80°, Daumen 70°), attach 51-62; prototype/assets/meshy/characters/hands.json (moved_as_a_whole); Bau: build_story_parent.py:196-199, 300-305 (ForearmTwist1/2)",
+   "evidence": "hand_posture_test 727 Prüfungen, 8 Fehler, alle bei Sextus und Vibius (HAENDE:171-174, 218); vorher bis 131° Beugung und 170° Fingergelenk in Bibliotheksclips (HAENDE:158-162)",
+   "notes": "Grenzen des Belegs: --library=all (5 170 Kombinationen) ist nicht gelaufen. Die Begrenzung schneidet überzogene Posen ab, verbessert aber keine schlechte Bewegung."
+  },
+  {
+   "name": "Korb am Henkel (Hakenhand)",
+   "status": "offen",
+   "where": "prototype/scripts/visuals/handle_hook.gd; prototype/tests/resident_basket_grip_test.gd",
+   "evidence": "17/4: Henkel 5,2/3,9 mm in der Haut, 9,2/9,8 mm Luft unter den Fingern (Grenze 2 mm), HAENDE:247-263",
+   "notes": "Ursache: zusammenmodellierte Finger schließen als Ganzes (hands.json). Abhilfe laut Doku: Beugung je Finger oder Figuren mit getrennten Fingern."
+  },
+  {
+   "name": "Griff beim Eingießen in I-01 (_check_pour_grip)",
+   "status": "offen",
+   "where": "prototype/tests/i01_flow_test.gd:515-527 (Aufrufe 428, 433, 438); Ursache prototype/scripts/world/village/i01_props.gd:936-970 (_pour_pose, _sample_pour bewegen nur den Krug)",
+   "evidence": "Commit afa98b3f: Abstand Henkel zur Hand 0,81 m (Julias Becher), 0,51 m (Silvanus), 0,054 m (eigener Becher), Grenze 2 mm; i01_flow jetzt 295/3 (Messwert aus dem Auftrag). Echtbild privat: evidence/i01-render-e6e76fde/1280x720-film-first-cup-pour.png zeigt den schwebenden Krug neben Julia",
+   "notes": "Der Gießende ist der Junge (game.world._figure). Er bleibt bei player_table (-14.0, 11.55) stehen (i01_three_cups.gd:18-23)."
+  },
+  {
+   "name": "Kamera bei der Krugübergabe (Aufnahme father-delivery-jug)",
+   "status": "offen",
+   "where": "prototype/tests/i01_flow_test.gd:676-684 (Spieler auf player_table gesetzt, dann Aufnahme); Übergabe prototype/scripts/world/village/market_jug_handoff.gd",
+   "evidence": "Privat: evidence/i01-render-e6e76fde/1280x720-father-delivery-jug.png. Das halbe Bild ist Silvanus' Gesicht und Ohr in Nahaufnahme; Echtbild-Lauf 331/0 mit 21 Bildern",
+   "notes": "Ursache unbelegt. Vermutung: Die Folgekamera weicht Figuren nicht aus, Silvanus steht bei (-12.95, 10.95) im Kamerarücken."
+  },
+  {
+   "name": "Sitzen und Trinken am Frühstückstisch",
+   "status": "offen",
+   "where": "prototype/scripts/world/village/breakfast_acting.gd (nur Blickwechsel, letzter Commit 47f9fc99); Clips sit, sit_idle, drink, stand_up bei Julia und Silvanus vorhanden (ground.json own)",
+   "evidence": "VALDORA_GESAMTSPIEL_20261203.md:91 („gebaut, im Spiel noch nicht angeschlossen“); im Code werden sit/drink nur in story_reactions.gd:41,48 genannt",
+   "notes": "Laut Doku gibt es keine Essbewegung (BEWEGUNG:35, anim_library.json)."
+  },
+  {
+   "name": "Reaktionen nach Vorgeschichte (story_reactions, story_actor) und Grundbewegungen (move_sets ambient)",
+   "status": "implementiert",
+   "where": "prototype/scripts/domain/story_reactions.gd, prototype/scripts/visuals/story_actor.gd; move_sets.json Schlüssel ambient (greet, listen, rest, work)",
+   "evidence": "story_reactions_test 62/0. grep: kein Spielskript außer den beiden Dateien selbst ruft sie auf. Der Schlüssel „ambient“ wird von keinem Skript gelesen",
+   "notes": "Noch in keiner Kampagnenszene verwendet (BEWEGUNG:145-147)."
+  },
+  {
+   "name": "Bewegungen des zivilen Jungen (Gehen, Laufen, 17 Techniken)",
+   "status": "offen",
+   "where": "prototype/scripts/visuals/character_motion.gd:5-6 (12 TECHNIQUES + 5 ARMED_ATTACKS), tools/characters/retarget_accad_youth.py:21-35 (ACCAD-Gang und 9 Kampfbewegungen), prototype/tests/melee_strike_bake.gd",
+   "evidence": "„Nicht aus Meshy … Der Umstieg braucht neu gemessene Trefferspuren“ (BEWEGUNG:33-35, 202). melee_strike_bake bricht mit MELEE_TRACKS_INPUT_BLOCKED count=4 ab (Zeilen 62-72, 116-133: adult_scale_reference, legionary, raider, axe_fighter)",
+   "notes": "Die Herkunft jeder einzelnen der 17 Techniken ist nicht vollständig geprüft."
+  },
+  {
+   "name": "CharacterCore-Bindung der Meshy-Story-Figuren",
+   "status": "unbelegt",
+   "where": "AGENTS.md (Arbeitskopie):138-140 (verbindlicher CharacterCore-Standard); prototype/scripts/character_core/meshy_core_adapter.gd:5-6 (nur fünf unit_legacy-Familien); Story-Figuren laufen über village_person.gd und character_motion.gd",
+   "evidence": "Code gelesen; ob der Weg über meshy_motion_library.gd dem Standard genügt („keine konkurrierende Bewegungsautorität“), steht in keinem Dokument",
+   "notes": "Vor größeren Umbauten klären."
+  }
+ ],
+ "defects": [
+  {
+   "what": "Krug schwebt beim Eingießen: Der Krug fährt allein zu den drei Bechern, die Hand des Jungen bleibt am Tischende",
+   "evidence": "i01_flow_test.gd:515-527, Messung 0,81 / 0,51 / 0,054 m gegen 2 mm (Commit afa98b3f); Echtbild film-first-cup-pour.png in der privaten Sicherung",
+   "where": "prototype/scripts/world/village/i01_props.gd:936-970 (_pour_pose, _sample_pour); Stehplatz player_table in prototype/scripts/story/i01_three_cups.gd:22",
+   "cause": "Die Choreografie bewegt nur den Krug (_jug.global_transform), nicht den Träger. _grip() kann die Hand bei 0,5–0,8 m Abstand nicht erreichen.",
+   "suggested_fix": "Eingießen von der Hand führen lassen: Den Jungen innerhalb von POUR_DURATION zu je einem Gießplatz pro Becher gehen lassen (Plätze aus der Raumkarte, außerhalb der Hindernisse, Armreichweite des Kindes). Die linke Hand per IK auf JUG_GRIP (0.168, 0.28, 0) legen, die rechte auf JUG_SUPPORT, und den Krug aus der Hand ableiten. Ziel: _check_pour_grip unter 2 mm, i01_flow 298/0. Die Schranke nicht lockern."
+  },
+  {
+   "what": "Kamera steckt bei der Krugübergabe im Kopf von Silvanus",
+   "evidence": "private Sicherung evidence/i01-render-e6e76fde/1280x720-father-delivery-jug.png; Aufnahme in i01_flow_test.gd:684",
+   "where": "Spielkamera im Hausinneren bei player_table; prototype/scripts/world/village/market_jug_handoff.gd",
+   "cause": "unbelegt (Vermutung: keine Kollision der Kamera mit Figuren, Silvanus' Posten liegt hinter dem Jungen)",
+   "suggested_fix": "Kameraabstand gegen Figurenkapseln prüfen oder Posten bzw. Blickrichtung für diese Etappe anpassen; danach das Echtbild erneut aufnehmen (xvfb-Befehl in UEBERGABE:233)."
+  },
+  {
+   "what": "Originale, Skelette und Clips von Aurelia, Decimus, Cassia und Severus, die 66 zusätzlich bestellten Figurenclips und die 470 Rohclips der Bibliothek fehlen in der privaten Sicherung",
+   "evidence": "git -C private-backup ls-files: _original.glb nur für Marcus, Julia, Silvanus, Titus und Bewohner; scratchpad/cast2 (721 MB), scratchpad/clips2 (1,6 GB, 7 Figuren × 8–10 Clips), scratchpad/motionlib/raw (6,0 GB, 470 Dateien) liegen nur im flüchtigen Scratchpad. Die Bauskripte session-tools/rebuild_cast2.sh und rebuild_parents2.sh lesen genau diese Ordner",
+   "where": "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/{cast2,clips2,motionlib/raw} gegen /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/private-backup/originals",
+   "cause": "Die Sicherung nahm runtime/ und einen Teil der originals/, nicht aber cast2/clips2/raw",
+   "suggested_fix": "Vor Ende der Sitzung (aktuelle Sitzung, nicht Astra) cast2/ und clips2/ (zusammen etwa 2,3 GB) per Git LFS in originals/ des privaten Projekts übernehmen. motionlib/raw (6 GB) nur, wenn Pakete neu abgetastet werden sollen. Danach MANIFEST.sha256 erneuern und das Pushen belegen: Der lokale Klon hat keinen Remote eingetragen, der Push-Stand ist von hier unbelegt."
+  },
+  {
+   "what": "Clips mit Ortsbewegung in der Wurzel springen am Ende zurück",
+   "evidence": "VALDORA_BEWEGUNG_AUSBILDUNG_20261203.md:70,206; training_yard_test filtert Rollenclips mit Endversatz über 0,35 m (tests/training_yard_test.gd:50-51)",
+   "where": "prototype/scripts/visuals/meshy_motion_library.gd:411-412 (Becken übernimmt x/z der Spenderfigur samt Ortsbewegung)",
+   "cause": "Keine Trennung der Wurzelbewegung beim Übertragen",
+   "suggested_fix": "Wurzelbewegung (catalog root_travel_m) beim Übertragen aus der Beckenspur herausrechnen und dem CharacterBody übergeben oder am Clipende überblenden; dabei meshy_motion_library_test und meshy_sole_contact_test grün halten."
+  },
+  {
+   "what": "Brunnengriff des Jungen taucht ein (Krughenkel 9,2 mm, Eimer 8,5–12,8 mm, Kurbel 19 mm)",
+   "evidence": "i01_well_grip_test 65/3; APK_ABNAHME_MATRIX_20261203.md:68-75",
+   "where": "Hand des Jungen: eine gemeinsame Beuge FingerCurl, Palm, Thumb (hero_meshy_italia_civil_*); Meshy-Skelett des Jungen originals/herorig/rigged.glb hat 24 Gelenke ohne Finger",
+   "cause": "Keine gegliederten Finger. Das Meshy-Skelett wurde ohne include_fingers bestellt (originals/herorig/rig.py).",
+   "suggested_fix": "Nach Freigabe durch Heinz (Datei festgeschrieben): gegliederte Finger am Original des Jungen, in Blender oder per Meshy-Skelett mit include_fingers, dann neue Prüfsummen und Brücke neu backen. Außerdem einen runden, dünneren Kurbelgriff."
+  },
+  {
+   "what": "Korbgriff 2-mm-Maß nicht erreicht",
+   "evidence": "resident_basket_grip_test 17/4 (HAENDE:247-263)",
+   "where": "prototype/scripts/visuals/handle_hook.gd",
+   "cause": "Zusammenmodellierte Finger schließen als Ganzes, der Henkel ist gebogen",
+   "suggested_fix": "Beugung je Finger an der Henkelkurve (bei Figuren mit getrennten Fingern: Marcus, Titus, Felix) oder Figuren mit getrennten Fingern einsetzen."
+  },
+  {
+   "what": "Sextus und Vibius ohne Fingergelenke",
+   "evidence": "hand_posture_test 727/8 (alle 8 bei ihnen), HAENDE:60-61,71-74",
+   "where": "unit_legacy_blacksmith, unit_legacy_tunic_villager (privat; Eingaben originals/inputs/sextus-runtime.zip, vibius-runtime.zip)",
+   "cause": "Altes 15-Gelenk-Skelett",
+   "suggested_fix": "Neues Skelett mit Fingern für dieselben Originale, nach Entscheidung von Heinz. Schmiede- und Gangbewegungen hängen am alten Skelett (sextus_forge_motion_test beachten)."
+  },
+  {
+   "what": "Kampfabgleich gesperrt (MELEE_TRACKS_INPUT_BLOCKED count=4)",
+   "evidence": "prototype/tests/melee_strike_bake.gd:62-72,116-133; APK_ABNAHME_MATRIX_20261203.md:102-106",
+   "where": "fehlende zugelassene Figuren adult_scale_reference, legionary, raider, axe_fighter",
+   "cause": "gewollte Besetzungssperre gegen alte Figuren",
+   "suggested_fix": "Zugelassene Kampffiguren bei Meshy bestellen (Guthaben und Freigabe), dann melee_strike_bake --write und Vergleich."
+  },
+  {
+   "what": "Severus: Umhang zerfällt beim Reden in Splitter und geht beim Bücken durch den Arm",
+   "evidence": "HAENDE:76-79; BEWEGUNG:205",
+   "where": "story_severus (Gewichtung von Meshy, forearm_reach 0.045–0.06 in build_story_parent.py:47)",
+   "cause": "Meshy hat Kettenärmel und Umhang an das Unterarmgelenk gehängt",
+   "suggested_fix": "Gewichte des Umhangs in Blender auf Rumpf und Schultern umlegen oder eine eigene Umhangkette anlegen. Severus ist Spenderfigur der Bibliothek: Pakete nicht verändern."
+  },
+  {
+   "what": "Ferne Detailstufen nicht auf Bodenkontakt geprüft (bis 5 cm Abweichung)",
+   "evidence": "VALDORA_BEWEGUNG_AUSBILDUNG_20261203.md:61-64",
+   "where": "ground.json (gemessen auf Stufe 1)",
+   "cause": "Messlauf nur auf Stufe 0/1",
+   "suggested_fix": "meshy_sole_contact_test auf Stufe 2/3 ausweiten oder je Stufe einen eigenen Hub speichern."
+  },
+  {
+   "what": "Widersprüche in den Dokumenten (Blinzeln, Guthaben, Titus-Clips, Inhalt der privaten Sicherung)",
+   "evidence": "GESAMTSPIEL:89 „Blinzeln offen“ gegen HAENDE:176-192 umgesetzt; Guthaben 713 (BEWEGUNG:157) / 302 (HAENDE:148) / 272 (UEBERGABE:129); Titus „elf Clips“ (BEWEGUNG:115) gegen 12 Bestellungen (titus/state.json, state2.json); UEBERGABE:128 nennt in originals/ „Meshy-Originale, Rigs, Clips“, vier Figuren fehlen",
+   "where": "docs/44_integration/*_20261203.md",
+   "cause": "Fortschreibungen ohne Rückkorrektur",
+   "suggested_fix": "Es gilt das jeweils neueste Dokument (UEBERGABE). Beim nächsten Dokument-Commit die Stellen richtigstellen."
+  }
+ ],
+ "already_done_do_not_redo": [
+  "Meshy-Bibliothek ist bestellt: 470 von 471 Clips auf Severus (Aktion 464 gibt es bei Meshy nicht mehr). Nicht neu bestellen; Pakete und catalog.json existieren.",
+  "Gegenprobe Bibliothek gegen direkt bestellte Clips an Titus (right_hand_sword_slash, left_jab_from_guard, archery_shot) ist gemacht: 10–28 mm.",
+  "Zwei Übertragungsfehler sind behoben (Hüftstandort je Figur; gleichmäßige Abtastung mit 30 Hz statt kubisch an Hüftschlüsseln). Nicht zurückbauen.",
+  "Die gelenkbasierte Bodenkorrektur ist absichtlich entfernt. Boden nur über Fußdreiecke (ground.json); nicht wieder einführen.",
+  "ground.json ist für alle elf Meshy-Figuren gemessen (eigene Clips und 417 Bibliotheksclips je Figur).",
+  "Schrittlängen aller elf Figuren sind gemessen und eingetragen (meshy_character_registry.gd:29-41).",
+  "Handgelenk- und Fingergrenzen gelten beim Bau und zur Laufzeit (hand_care.gd). Unterarm-Drehgelenke ForearmTwist1/2 sind in allen elf Figuren. hands.json ist gemessen.",
+  "Gesichtsformen (Blink_L/R, JawOpen, Smile, BrowDown) sind auf Stufe 0 aller elf Meshy-Figuren eingebaut; facial_motion.gd treibt Blinzeln und Reden.",
+  "Leerlaufgesten sind fertig (idle_fidgets.gd, 28/0).",
+  "Brücke Bibliothek → ziviler Junge ist gebacken (bridges.json).",
+  "Zwölf Lektionen samt Regeln, Bogenlektion durch das echte Main, Titus als eigene Figur mit Fingern und Rolle trainer sind fertig.",
+  "Krugübergabe: Eine kleinere Figur beugt sich aus der Hüfte entgegen (Commit 53bb3a99).",
+  "Prüfung _check_pour_grip ist gebaut und committet (afa98b3f). Nur die Choreografie fehlt.",
+  "Hakenhand am Korbhenkel (handle_hook.gd) ist eingebaut. Offen ist nur das 2-mm-Maß.",
+  "Acht Bewohner bestellt, drei gebaut (Gaius, Felix aus „nerva“, Octavia aus „flavia“). Livia, Priscilla, Marius und Publius sind verworfen, die Bestellung „octavia“ ist zurückgestellt. Nicht blind erneut bestellen.",
+  "Cassia wurde wegen Bartschatten neu erzeugt. Die zweite Fassung ist im Spiel und noch nicht freigegeben.",
+  "Meshys vollständige Bibliotheksliste (805 Einträge) liegt in originals/hero2/anim_library.json. Nicht neu abrufen, um sie nur zu durchsuchen.",
+  "Das Meshy-Skelett des Jungen (01a23b37…) ohne Finger und drei Kontrollclips (pick_up, uppercut, kick) gibt es bereits (originals/herorig/).",
+  "Echtbild-Lauf I-00 → Familienmorgen (331/0, 21 Bilder) liegt in evidence/i01-render-e6e76fde/ der privaten Sicherung."
+ ],
+ "next_steps": [
+  "0 (aktuelle Sitzung vor der Übergabe): scratchpad/cast2 und scratchpad/clips2 per Git LFS in originals/ des privaten Projekts sichern, Manifest erneuern, den Push belegen. Sonst kann Astra Aurelia, Decimus, Cassia und Severus nicht neu bauen.",
+  "1. I-01 Eingießen von der Hand führen: Gießplätze je Becher aus der Raumkarte (Tischplatte x -14.8..-13.4, z 9.9..10.9, Höhe 1.2575; Hindernisse beachten), Gehen dorthin mit eigener Schrittlänge, IK linke Hand auf JUG_GRIP, rechte auf JUG_SUPPORT. Ziel: _check_pour_grip unter 2 mm, i01_flow 298/0, danach das Echtbild neu aufnehmen.",
+  "2. Kamera bei der Krugübergabe (father-delivery-jug): Kamerakollision mit Figuren oder Aufstellung korrigieren, Echtbild neu aufnehmen.",
+  "3. Frühstück: Julia und Silvanus mit ihren eigenen Clips sit, sit_idle, drink, stand_up an den Tisch setzen (breakfast_acting.gd), Sitzhöhe und Fußkontakt messen. Für Essen gibt es keinen Meshy-Clip, also prozedural.",
+  "4. Wurzelbewegung der Bibliotheksclips trennen (meshy_motion_library.gd:411-412), damit Clips mit Ortsbewegung nicht zurückspringen.",
+  "5. Korbgriff: Beugung je Finger entlang des Henkels für Figuren mit getrennten Fingern; Ziel resident_basket_grip 17/0.",
+  "6. Story-Reaktionen (story_reactions.gd, story_actor.gd) und die Grundbewegungen aus move_sets.json (ambient) in Szenen und Bewohneralltag anschließen. Echtbilder machen.",
+  "7. Ziviler Junge: Gehen und Laufen über die Brücke aus Meshy-Clips prüfen (Sohlenschranke valdora_gait_contact_gate.py muss grün bleiben). Techniken erst umstellen, wenn melee_strike_bake laufen kann.",
+  "8. Titus: Übungswaffe in der Hand bei Schwert- und Bogenclips (Ausrüstungs-Sockel); Übungsfeld und Fluss bauen oder die drei Lektionen ausweisen.",
+  "9. Bodenkontakt auf Detailstufe 2/3 messen; für jede neue Meshy-Figur einen eigenen --bake-Lauf.",
+  "10. Klären, ob die Meshy-Story-Figuren an CharacterCore gebunden werden müssen (AGENTS.md:138-140), bevor die Bewegungsarchitektur weiter wächst.",
+  "11. Nach jeder Änderung: betroffene Tests mit frischem Profil (session-tools/gt.sh-Muster), Echtbild unter Xvfb. Gerätetest auf dem Fold7 steht für alles aus."
+ ],
+ "meshy_needs": [
+  {
+   "what": "Zugelassene Kampffiguren adult_scale_reference, legionary, raider, axe_fighter (Text → Vorschau → Verfeinerung → Skelett mit include_fingers → 4 Clips)",
+   "why": "melee_strike_bake ist blockiert (count=4). Ohne sie kein Tritt- und Schlagabgleich und kein regulärer APK-Bauweg.",
+   "estimate": "etwa 4 × 47 = 188 Guthaben (47 je Figur laut HAENDE:113, 47–52 mit Fingern laut BEWEGUNG:126). Fehlversuche wahrscheinlich (zuletzt 3 von 8 brauchbar)."
+  },
+  {
+   "what": "I-10: Reiter und Angreifer als Menschenfiguren; Pferde",
+   "why": "I-10 bis I-14 sind gesperrt, weil Modelle fehlen (GESAMTSPIEL:41-42,139)",
+   "estimate": "Menschen etwa 47 je Figur; Anzahl unbelegt. Pferde: Meshys Bibliothek hat 26 Pferdeclips (Aktionen 1152–1179, anim_library.json). Ob die Meshy-API Vierbeiner riggt, ist unbelegt. Im Repo gibt es mount_legacy_bay_horse mit eigenem Blender-Rig (tools/characters/rig_imperathen_horse.py)."
+  },
+  {
+   "what": "32 Bewohner ohne Figur, Händler und Stadtbewohner",
+   "why": "Dorf weitgehend leer, Stadtmarkt gesperrt (APK_ABNAHME_MATRIX_20261203.md:122,128)",
+   "estimate": "etwa 47 je Figur, also rund 1 500 für die 32 Bewohner; die Händler- und Stadtzahl ist unbelegt. Vorschau vor der Verfeinerung prüfen (Geschlecht, Alter, Hände). Übersteigt das Guthaben von 272 deutlich."
+  },
+  {
+   "what": "Skelett mit Fingern (include_fingers) für Sextus und Vibius",
+   "why": "hand_posture_test bleibt sonst bei 8 Fehlern; Hände als Sperrkriterium",
+   "estimate": "je 5 Guthaben (abgeleitet) plus Clips zu je 3. Ob Meshy die alten, bereits geriggten Originale annimmt, ist unbelegt. Entscheidung von Heinz nötig."
+  },
+  {
+   "what": "Skelett mit Fingern für das Original des zivilen Jungen",
+   "why": "Brunnengriff 65/3: Der Junge hat nur eine gemeinsame Fingerbeuge; das bisherige Meshy-Skelett (01a23b37…) wurde ohne include_fingers bestellt und hat 24 Gelenke ohne Finger",
+   "estimate": "5 Guthaben (abgeleitet). Nur mit ausdrücklicher Freigabe von Heinz, weil die Datei per Prüfsumme festgeschrieben ist. Alternative ohne Guthaben: Finger in Blender."
+  },
+  {
+   "what": "Zusätzliche eigene Clips auf bestehenden Skelett-Aufgaben (z. B. Sitzen und Trinken für weitere Figuren)",
+   "why": "Nur nötig, wenn die Übertragung aus der Bibliothek sichtbar nicht reicht. Die Gegenprobe zeigt 10–28 mm.",
+   "estimate": "3 Guthaben je Clip und Figur (abgeleitet). Skelett-Aufgaben-IDs stehen in der private Sicherung (siehe items). Für Eingießen, Essen, Übergeben, Kurbeln und Schmieden gibt es keinen Meshy-Clip."
+  },
+  {
+   "what": "Rahmen",
+   "why": "Kostenregel des Auftraggebers",
+   "estimate": "Guthaben am 03.12.2026: 272 (UEBERGABE:129). Ausgaben nur nach Freigabe von Heinz, keine Käufe; bei Zeitüberschreitung erst die bestehende Aufgaben-ID abfragen (UEBERGABE:91-92). Monatliche Erneuerung laut Protokoll am 13.01.2027."
+  }
+ ],
+ "tools_and_commands": [
+  {
+   "tool": "Meshy-API (Kontozugang über den Proxy, Kopfzeile Bearer dummy)",
+   "purpose": "Figuren, Skelette und Clips bestellen; Kontostand",
+   "where_or_command": "POST v2/text-to-3d (preview, refine) · POST v1/rigging {input_task_id|model_url, height_meters, include_fingers:true} · POST v1/animations {rig_task_id, action_id} · GET animations/<id> → result.animation_glb_url · GET balance; Vorlagen: private-backup/originals/titus/order.py, order2.py, villagers/order.py, factory/library_run.py, factory/clips.py"
+  },
+  {
+   "tool": "Blender 4.3.2",
+   "purpose": "Figur aus Meshy-Original, Skelett und Clips in 4 Detailstufen bauen (Fingerpflege, Handgelenk, Unterarmdrehung, stand_tall)",
+   "where_or_command": "blender -b -P tools/characters/build_story_parent.py -- --person <name> --original O.glb --rigged R.glb --clip idle=… --clip march=… --clip run=… --clip talk=… --clip look=… [weitere --clip] --report B.json (Beispiele: private-backup/session-tools/rebuild_*.sh). Bisheriger Ort scratchpad/marcus-blender/blender (flüchtig); Installation: tools/characters/install_marcus_blender.sh"
+  },
+  {
+   "tool": "Bibliothekspakete bauen",
+   "purpose": "Rohclips der Spenderfigur in netzlose Pakete und catalog.json packen",
+   "where_or_command": "blender -b -P tools/characters/build_meshy_motion_library.py -- --raw <motionlib/raw> --keep library_keep.json [--only SubCategory,…]"
+  },
+  {
+   "tool": "Sohlenmessung",
+   "purpose": "Hub je Figur und Clip messen und speichern",
+   "where_or_command": "blender -b -P tools/characters/scan_meshy_soles.py -- --figure F.glb [--pack P.glb …] --report R.json; godot --headless --path prototype -s res://tests/meshy_sole_contact_test.gd -- --bake=BAKE.json; python3 tools/characters/ground_meshy_motion_library.py --bake BAKE.json (bzw. --library REPORT.json)"
+  },
+  {
+   "tool": "Brücke backen",
+   "purpose": "Bibliothek auf eine Figur mit eigenem Skelett übertragen",
+   "where_or_command": "godot --headless --path prototype -s res://tests/meshy_motion_bridge_bake.gd -- --asset=hero_meshy_italia_civil --figure=res://assets/characters/hero_meshy_italia_civil_0.glb [--check=…] [--write]"
+  },
+  {
+   "tool": "Gesichtsformen",
+   "purpose": "Lider, Kiefer, Mundwinkel und Brauen als Formen auf Stufe 0",
+   "where_or_command": "tools/characters/add_face_shapes.py (Python mit numpy, Pillow, mediapipe 1.2.3, face_landmarker.task)"
+  },
+  {
+   "tool": "Godot 4.7.2 headless, Testläufer",
+   "purpose": "Einzeltest mit frischem Profil",
+   "where_or_command": "XDG_DATA_HOME/CONFIG/CACHE je Lauf neu, IMPERATHEN_ISOLATED_TEST=1 IMPERATHEN_REQUIRE_ORIGINAL_YOUTH=1 IMPERATHEN_REQUIRE_MARCUS=1 godot --headless --path prototype --fixed-fps 60 -s res://tests/<name>.gd (Muster: private-backup/session-tools/gt.sh; bisheriges Binary scratchpad/godot/Godot_v4.7.2-stable_linux.x86_64, flüchtig)"
+  },
+  {
+   "tool": "Echtbild",
+   "purpose": "Bilder im echten Renderer unter Linux",
+   "where_or_command": "xvfb-run -a -s '-screen 0 1280x720x24' godot --path prototype --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 -s res://tests/<skript>.gd (UEBERGABE:233)"
+  },
+  {
+   "tool": "Relevante Tests (Bewegung)",
+   "purpose": "Abnahme des Bereichs",
+   "where_or_command": "meshy_motion_library_test 135/0, meshy_sole_contact_test 550/0, civil_youth_library_motion_test 20/0 measured=6, training_yard_test 276/0, training_lesson_play_test 33/0, move_unlocks_test 151/0, story_reactions_test 62/0, idle_fidgets_test 28/0, face_shapes_test 297/0, hand_posture_test 727/8, resident_basket_grip_test 17/4, i01_well_grip_test 65/3, i01_flow_test 295/3, melee_strike_bake (blockiert, count=4), valdora_npc_gait_test rot"
+  },
+  {
+   "tool": "Private Sicherung (lesen)",
+   "purpose": "Bestellnachweise, Skelett-IDs, Originale, Belege",
+   "where_or_command": "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/private-backup (originals/motionlib, originals/hero2/anim_library.json, originals/titus, originals/villagers, originals/herorig, evidence/i01-render-e6e76fde); im privaten GitLab-Projekt Ullmann27/imperathen-figuren-privat"
+  },
+  {
+   "tool": "Nicht verwendet",
+   "purpose": "Abgrenzung",
+   "where_or_command": "Runway, Higgsfield, Rokoko, KinemIQ (für diesen Stand), Figma, ElevenLabs: laut UEBERGABE_WEITERARBEIT_20261203.md:134 nicht verwendet. Keine privaten Modelle dorthin hochladen ohne Freigabe (UEBERGABE:97-98)."
+  }
+ ]
+}

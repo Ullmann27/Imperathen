@@ -1,0 +1,27 @@
+{
+  "glb": "story_silvanus_0.glb",
+  "eye_distance_m": 0.0641,
+  "shapes": {
+    "Blink_L": {
+      "vertices_moved": 293,
+      "furthest_mm": 8.08
+    },
+    "Blink_R": {
+      "vertices_moved": 450,
+      "furthest_mm": 8.4
+    },
+    "JawOpen": {
+      "vertices_moved": 358,
+      "furthest_mm": 12.46
+    },
+    "Smile": {
+      "vertices_moved": 476,
+      "furthest_mm": 4.49
+    },
+    "BrowDown": {
+      "vertices_moved": 451,
+      "furthest_mm": 2.95
+    }
+  },
+  "vertices_added": 1896
+}

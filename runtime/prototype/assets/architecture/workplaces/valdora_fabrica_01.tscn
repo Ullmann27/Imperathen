@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/architecture/workplaces/valdora_fabrica_01.glb" id="1_d7ymn"]
+[ext_resource type="Shape3D" path="res://assets/architecture/workplaces/valdora_fabrica_01_collision.tres" id="2_nkqbo"]
+
+[node name="valdora_fabrica_01" type="Node3D" unique_id=1267930571]
+metadata/source_sha256 = "3f0693b5186000fc8c326d830f0150415cb83900d537e243ac27a12358188c31"
+metadata/source_triangles = 67267
+metadata/layout_transform_count = 0
+
+[node name="OriginalVisuals" parent="." unique_id=328929474 instance=ExtResource("1_d7ymn")]
+
+[node name="BuildingCollision" type="StaticBody3D" parent="." unique_id=1602163088]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BuildingCollision" unique_id=971400637]
+shape = ExtResource("2_nkqbo")
+
+[editable path="OriginalVisuals"]

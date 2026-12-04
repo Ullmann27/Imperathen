@@ -1,0 +1,10 @@
+{
+ "image_to_3d": "01a23aed-6fad-716b-bb6d-7541d1c913a6",
+ "reference_sha256": "635b1ed28c93ec6a4648d0843358652eac2c706b3a559efc34a1b4388c1de2e9",
+ "rig": "01a23aef-da8c-75a1-b002-b5d2c18c4107",
+ "anims": {
+  "stand": "01a23af0-b550-704e-8352-9c1dc38a5c57",
+  "talk": "01a23af0-b7d3-7518-a779-dfc0f2fff6a7",
+  "look": "01a23af0-b96f-75f0-ba0c-6023197f75d5"
+ }
+}

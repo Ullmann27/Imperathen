@@ -1,0 +1,168 @@
+{
+ "schema": "imperathen.story-parent-build/v1",
+ "person": "titus",
+ "asset": "story_titus",
+ "original_sha256": "ed04e600805d185136fd8b634e2ae059cad31cce7ee8ea6fe936d01962bdf2fb",
+ "rigged_sha256": "5a2ab3f72a861256b28cb8292bc60884920912e841294a8725b7e125fee6ab68",
+ "approved_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.6195014589245069,
+  "depth_per_height": 0.1858373556115952,
+  "height": 1.9022178649902344,
+  "floor": -0.9518991708755493
+ },
+ "rigged_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.6195015885319548,
+  "depth_per_height": 0.1858374109469108,
+  "height": 1.7599995136260986,
+  "floor": 1.6193840224332234e-07
+ },
+ "source_textures": {
+  "Image_0": [
+   2048,
+   2048
+  ],
+  "Image_1": [
+   2048,
+   2048
+  ],
+  "Image_2": [
+   2048,
+   2048
+  ]
+ },
+ "weld": {
+  "open_edges_as_delivered": 36586,
+  "open_edges_welded": 0,
+  "vertices": 49988
+ },
+ "joints": 57,
+ "clips": {
+  "idle": 13.967,
+  "ready": 4.0,
+  "march": 1.033,
+  "run": 0.633,
+  "talk": 3.967,
+  "look": 7.833,
+  "pick_up": 7.167,
+  "own_sword_slash": 1.5,
+  "own_jab": 1.733,
+  "own_archery_shot": 5.0
+ },
+ "strides_m": {
+  "march": 1.39,
+  "run": 2.868
+ },
+ "root_travel_m": {
+  "idle": [
+   0.111,
+   0.0
+  ],
+  "ready": [
+   0.032,
+   0.0
+  ],
+  "talk": [
+   0.075,
+   0.0
+  ],
+  "look": [
+   0.024,
+   0.0
+  ],
+  "pick_up": [
+   0.183,
+   0.0
+  ],
+  "own_sword_slash": [
+   0.205,
+   0.0
+  ],
+  "own_jab": [
+   0.506,
+   0.0
+  ],
+  "own_archery_shot": [
+   0.073,
+   0.0
+  ]
+ },
+ "stance_degrees_taken": {
+  "idle": {
+   "Pelvis": 8.2,
+   "Spine": 15.8,
+   "Chest": 3.1,
+   "UpperChest": 0.0,
+   "Thigh_L": 11.1,
+   "Shin_L": 13.2,
+   "Foot_L": 7.7,
+   "Thigh_R": 18.5,
+   "Shin_R": 15.8,
+   "Foot_R": 6.4,
+   "floor_lift_m": 0.0246
+  },
+  "talk": {
+   "Pelvis": 16.8,
+   "Spine": 15.7,
+   "Chest": 8.0,
+   "UpperChest": 0.0,
+   "Thigh_L": 15.6,
+   "Shin_L": 14.8,
+   "Foot_L": 8.2,
+   "Thigh_R": 8.4,
+   "Shin_R": 17.4,
+   "Foot_R": 5.7,
+   "floor_lift_m": 0.0191
+  },
+  "look": {
+   "Pelvis": 9.4,
+   "Spine": 19.0,
+   "Chest": 3.8,
+   "UpperChest": 0.0,
+   "Thigh_L": 17.0,
+   "Shin_L": 21.4,
+   "Foot_L": 7.0,
+   "Thigh_R": 13.7,
+   "Shin_R": 24.8,
+   "Foot_R": 8.0,
+   "floor_lift_m": 0.0227
+  }
+ },
+ "hair_spike_vertices_laid": 0,
+ "files": [
+  {
+   "name": "story_titus_0.glb",
+   "bytes": 7166432,
+   "sha256": "831d225d39c2bc056beaeafe87146ea2eec75f1a4ee9dd18d7d46b49e33be5c3",
+   "triangles": 32000,
+   "open_edges": 0,
+   "texture": 2048
+  },
+  {
+   "name": "story_titus_1.glb",
+   "bytes": 2023252,
+   "sha256": "2bdade3322a8e0d77f876fe9fcc675401491766b3b11003e0aa94abc3fb84305",
+   "triangles": 12000,
+   "open_edges": 0,
+   "texture": 1024
+  },
+  {
+   "name": "story_titus_2.glb",
+   "bytes": 1444536,
+   "sha256": "bc98be1b928a39b60ee6fa1b9ab79e45cfe8efde755903b14db506826d55b0b4",
+   "triangles": 4000,
+   "open_edges": 0,
+   "texture": 512
+  },
+  {
+   "name": "story_titus_3.glb",
+   "bytes": 1237380,
+   "sha256": "526b7bcbef12642ed6242964f0ce10f3b68e91c2897ca5ddb697e4dcdc73ddd7",
+   "triangles": 1400,
+   "open_edges": 0,
+   "texture": 256
+  }
+ ],
+ "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."
+}

@@ -1,0 +1,148 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+IMPERATHEN_VEGETATION_RENDER_PATH animated_world_space trees=2326 card_chunks=786
+IMPERATHEN_READY: Godot prototype, intro -> menu -> persistent frontier loop
+ROUTE_FIRE_SITES 31 ValdoraRouteFires
+I01_PHASE voice_catalog
+I01_PHASE vid_a_normal
+IMPERATHEN_OPENING_STARTED i00_aquileia
+IMPERATHEN_SESSION_STARTED: saved frontier world
+IMPERATHEN_OPENING_STARTED childhood_home
+IMPERATHEN_OPENING_CHAINED i00_aquileia -> childhood_home
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":0,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+I01_CAPTURE vid-a-0-i01_a_room 1280x720
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":1,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+I01_CAPTURE vid-a-1-i01_a_table 1280x720
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":2,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+I01_CAPTURE vid-a-2-i01_a_joke 1280x720
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":3,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+I01_CAPTURE vid-a-3-i01_a_bed 1280x720
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningPause":[1215.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":4,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+I01_CAPTURE vid-a-4-i01_a_choice 1280x720
+IMPERATHEN_OPENING_STARTED childhood_home
+IMPERATHEN_FILM_CHOICE i01_help
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":5,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1215.5,52.0]},"companion_choice":"","elapsed":0.0,"final":true,"index":6,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+I01_CAPTURE vid-a-handoff 1280x720
+IMPERATHEN_OPENING_COMPLETE
+I01_PHASE hud_and_props
+I01_CAPTURE hud-i01-start 1280x720
+IMPERATHEN_PAUSED
+I01_CAPTURE cups-in-hand 1280x720
+IMPERATHEN_CONTINUED
+I01_CAPTURE table-set 1280x720
+I01_CAPTURE empty-jug 1280x720
+IMPERATHEN_PAUSED
+IMPERATHEN_CONTINUED
+I01_CAPTURE well-rope-lift 1280x720
+I01_CAPTURE well-bucket-pour 1280x720
+IMPERATHEN_OPENING_STARTED i01_vid_b
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":0,"paused":false,"sequence":"i01_vid_b","world_seconds":0.0}
+I01_CAPTURE film-first-cup-pour 1280x720
+I01_CAPTURE film-second-cup-pour 1280x720
+I01_CAPTURE film-third-cup-pour 1280x720
+I01_PHASE vid_b_interrupted
+I01_CAPTURE vid-b-0-table 1280x720
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningPause":[1215.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":5,"paused":false,"sequence":"i01_vid_b","world_seconds":0.0}
+I01_CAPTURE vid-b-choice 1280x720
+IMPERATHEN_OPENING_STARTED i01_vid_b
+IMPERATHEN_CONTINUED
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningPause":[1215.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":5,"paused":false,"sequence":"i01_vid_b","world_seconds":0.0}
+IMPERATHEN_OPENING_STARTED i01_vid_b
+IMPERATHEN_FILM_CHOICE i01_topic_workshop
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":6,"paused":false,"sequence":"i01_vid_b","world_seconds":0.0}
+I01_CAPTURE vid-b-reply 1280x720
+IMPERATHEN_OPENING_COMPLETE
+I01_PHASE marcus_and_vid_c
+I01_CAPTURE father-delivery-jug 1280x720
+IMPERATHEN_OPENING_STARTED mission_transition_father_morning
+I01_FATHER_CONTACT res://assets/meshy/characters/story_silvanus_0.glb (0.000001, 0.000001) received
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":0,"paused":false,"sequence":"mission_transition_father_morning","world_seconds":0.0}
+I01_CAPTURE vid-c 1280x720
+IMPERATHEN_OPENING_COMPLETE
+I01_PHASE vid_a_skip_and_resume
+IMPERATHEN_OPENING_STARTED i00_aquileia
+IMPERATHEN_SESSION_STARTED: saved frontier world
+IMPERATHEN_OPENING_STARTED childhood_home
+IMPERATHEN_OPENING_CHAINED i00_aquileia -> childhood_home
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":0,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningPause":[1215.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":4,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_STARTED childhood_home
+IMPERATHEN_CONTINUED
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningPause":[36.5,24.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":4,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningPause":[1215.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":4,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_STARTED childhood_home
+IMPERATHEN_FILM_CHOICE i01_yard
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":5,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_COMPLETE
+I01_CAPTURE yard-marcus 1280x720
+IMPERATHEN_OPENING_STARTED i01_vid_b
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":0,"paused":false,"sequence":"i01_vid_b","world_seconds":0.0}
+IMPERATHEN_OPENING_STARTED i01_vid_b
+IMPERATHEN_FILM_CHOICE i01_topic_contact
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[74.0,24.0],"OpeningPause":[36.5,24.0],"OpeningSkip":[62.5,24.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":6,"paused":false,"sequence":"i01_vid_b","world_seconds":0.0}
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":6,"paused":false,"sequence":"i01_vid_b","world_seconds":0.0}
+IMPERATHEN_OPENING_COMPLETE
+IMPERATHEN_OPENING_STARTED mission_transition_father_morning
+IMPERATHEN_OPENING_COMPLETE
+IMPERATHEN_OPENING_STARTED mission_transition_i02_basket
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":0,"paused":false,"sequence":"mission_transition_i02_basket","world_seconds":0.0}
+IMPERATHEN_OPENING_COMPLETE
+IMPERATHEN_OPENING_STARTED i03_vid_a
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":0,"paused":false,"sequence":"i03_vid_a","world_seconds":0.0}
+IMPERATHEN_OPENING_STARTED i03_vid_a
+IMPERATHEN_FILM_CHOICE i03_together
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":6,"paused":false,"sequence":"i03_vid_a","world_seconds":0.0}
+IMPERATHEN_OPENING_COMPLETE
+I01_PHASE film_aborted_equivalence
+IMPERATHEN_OPENING_STARTED i00_aquileia
+IMPERATHEN_SESSION_STARTED: saved frontier world
+IMPERATHEN_OPENING_STARTED childhood_home
+IMPERATHEN_OPENING_CHAINED i00_aquileia -> childhood_home
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":0,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_STARTED childhood_home
+IMPERATHEN_FILM_CHOICE i01_talk
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[74.0,24.0],"OpeningPause":[36.5,24.0],"OpeningSkip":[62.5,24.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":5,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":5,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_COMPLETE
+IMPERATHEN_OPENING_STARTED i01_vid_b
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":0,"paused":false,"sequence":"i01_vid_b","world_seconds":0.0}
+IMPERATHEN_OPENING_STARTED i01_vid_b
+IMPERATHEN_FILM_CHOICE i01_topic_fields
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":6,"paused":false,"sequence":"i01_vid_b","world_seconds":0.0}
+IMPERATHEN_OPENING_COMPLETE
+IMPERATHEN_OPENING_STARTED i00_aquileia
+IMPERATHEN_SESSION_STARTED: saved frontier world
+IMPERATHEN_OPENING_STARTED childhood_home
+IMPERATHEN_OPENING_CHAINED i00_aquileia -> childhood_home
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":0,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_STARTED childhood_home
+IMPERATHEN_FILM_CHOICE i01_talk
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[74.0,24.0],"OpeningPause":[36.5,24.0],"OpeningSkip":[62.5,24.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":5,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":5,"paused":false,"sequence":"childhood_home","world_seconds":0.0}
+IMPERATHEN_OPENING_COMPLETE
+IMPERATHEN_OPENING_STARTED i01_vid_b
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":0,"paused":false,"sequence":"i01_vid_b","world_seconds":0.0}
+IMPERATHEN_OPENING_STARTED i01_vid_b
+IMPERATHEN_FILM_CHOICE i01_topic_fields
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[74.0,24.0],"OpeningPause":[36.5,24.0],"OpeningSkip":[62.5,24.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":6,"paused":false,"sequence":"i01_vid_b","world_seconds":0.0}
+IMPERATHEN_OPENING_READY {"buttons":{"OpeningAdvance":[1022.0,652.0],"OpeningPause":[1082.5,52.0],"OpeningSkip":[1189.5,52.0]},"companion_choice":"","elapsed":0.0,"final":false,"index":6,"paused":false,"sequence":"i01_vid_b","world_seconds":0.0}
+IMPERATHEN_OPENING_COMPLETE
+I01_FLOW_RUNTIME [{"action_clock":0.0,"animating":true,"approach_failure":"","events":["I-01.choice.help","I-01.cups.taken","I-01.cup.julia","I-01.cup.silvanus","I-01.cup.player","I-01.cups.table","I-01.jug.taken"],"label":"well_started_pending","screen":"playing","sequence_id":"","stage":"i01_well","water":"empty_jug"},{"action_clock":0.0,"animating":false,"approach_failure":"","events":["I-01.choice.help","I-01.cups.taken","I-01.cup.julia","I-01.cup.silvanus","I-01.cup.player","I-01.cups.table","I-01.jug.taken"],"label":"well_cancelled","screen":"playing","sequence_id":"","stage":"i01_well","water":"empty_jug"},{"action_clock":0.0,"animating":false,"approach_failure":"","events":["I-01.choice.help","I-01.cups.taken","I-01.cup.julia","I-01.cup.silvanus","I-01.cup.player","I-01.cups.table","I-01.jug.taken"],"label":"well_continue_pending_save","screen":"playing","sequence_id":"","stage":"i01_well","water":"empty_jug"},{"action_clock":15.2000000000001,"animating":false,"approach_failure":"","events":["I-01.choice.help","I-01.cups.taken","I-01.cup.julia","I-01.cup.silvanus","I-01.cup.player","I-01.cups.table","I-01.jug.taken","I-01.water.well"],"label":"well_completed","screen":"playing","sequence_id":"","stage":"i01_pour","water":"jug"}]
+I01_FLOW_PASS checks=331 failures=0
+ERROR: Texture with GL ID of 412: leaked 21844 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 436: leaked 21844 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 565: leaked 21844 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 566: leaked 21844 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 82: leaked 21844 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 83: leaked 21844 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+rc=0

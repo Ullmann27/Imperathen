@@ -1,0 +1,354 @@
+{
+ "area": "STORY, MISSIONEN, DIALOGE, STIMMEN (IMPERATHEN, Zweig qa/imperathen-valdora-playable-kuwojo, Arbeitskopie /home/user/Imperathen-wt, Kopf jetzt bb3f416a)",
+ "summary": "Die Kampagnenbibel (prototype/assets/story/campaign_arc.json: 4 Bände, 113 Haupt- und 96 Nebenmissionen, Band 1 „Das Feuer von Valdora“ mit 32+24) und die Zeitachse (mission_timeline.json) liegen als Daten vor. Die Quell-Drehbücher (4 DOCX) und das Masterhandbuch-PDF fehlen dagegen im Repository und in der privaten Sicherung. Mission I-00 bis I-09 läuft im echten Main durch (campaign_watch_continuity_test 235/0, Ende bei night_rest). I-10 bis I-14 sind als Logik schon gebaut und auf Modellebene getestet: Nachtwahl verteidigen/verstecken, Sextus stirbt, Silvanus stirbt, Julias Schicksal hängt an der Rettung, Morgen, Schwur, Ermittlung, danach die Wahl des Erwachsenenwegs. Belege: village_childhood.gd:527-589, village_childhood_test.gd:353-401 und 459-505. Im Spiel hält Main diese Etappen aber an (main.gd:427-479 kennt I-10 bis I-14 nicht). Es fehlen Reiter, Pferde und zugelassene Angreifer, Filme und Stimmen; die Angreifer nutzen noch Altfiguren (village_life_world.gd:755-758). Dialoge gibt es als Missionszeilen, Filme (VID-A/B/C für I-01, I-03 und I-04), Dorfgespräche mit „E · Mitreden“, Begrüßungen nach Tätigkeit, Annäherungsrufe, Gefolge- und Begleitgespräche; story_reactions ist getestet, aber in keiner Szene eingebaut. Die Stimmen sind offline mit Qwen3-TTS erzeugte OGG-Dateien mit Lippenspuren. Es gibt 45 Zeilen (I-00, I-01, I-02, Teile von I-03), 14 Sprecherprofile und keine Sprachausgabe zur Laufzeit; alles ab I-04, die Filme von I-03 und I-04, Marcus, die Spielfigur und der Bewohner-Pool sind unvertont. Hinweis aus dem Gedächtnis (Notizen feedback_apk_nur_vollstaendig, feedback_keine_dauerschleife, feedback_agents_sparsam, feedback_imperathen_repo_scope): APK erst, wenn alles fertig ist; keine Dauerschleifen; Unteragenten sparsam; Imperathen-Material nur ins Imperathen-Repo.",
+ "items": [
+  {
+   "name": "Kampagnenbibel / Hauptstory (4 Bände)",
+   "status": "implementiert",
+   "where": "prototype/assets/story/campaign_arc.json; prototype/scripts/story/campaign_bible.gd (nur lesend); tests/campaign_bible_test.gd",
+   "evidence": "campaign_arc.json: Band 1 „DAS FEUER VON VALDORA“ (58–52 v. Chr., 32 Haupt-, 24 Nebenmissionen), Band 2 „DER ADLER UND DER RUBIKON“ (25), Band 3 „DIE IDEN“ (25), Band 4 „DAS REICH DANACH“ (31, Ende IV-30 „Die Chronik deines Lebens“); canonical_childhood_cast: Julia (Mutter), Silvanus (Vater), Sextus (Schmied, ältester Freund des Vaters), Marcus (Freund), Cassia (Händlerin), Aurelia (Heilerin), Decimus (Verwalter); Start 58 v. Chr., Alter 12, Valdora bei Aquileia",
+   "notes": "Im Register stehen nur story_core, cast und location je Mission, keine Szenen- oder Dialogtexte. Ergebnis von campaign_bible_test am 03.12. unbelegt."
+  },
+  {
+   "name": "Zeitachse der 113 Hauptmissionen",
+   "status": "implementiert",
+   "where": "prototype/assets/story/mission_timeline.json; tools/story/extract_mission_timeline.py; scripts/domain/campaign_timeline.gd",
+   "evidence": "Quelle laut Datei: „IMPERATHEN – Operation Aeterna 3.0 | Masterhandbuch (311 Seiten)“; I-00 bis I-15 = 58 v. Chr., Alter ca. 12; protected_story_events: I-10 (Entscheidung D-020, docs/00_governance/DECISION_LOG.md:26)",
+   "notes": "Das Masterhandbuch-PDF liegt nicht im Repo."
+  },
+  {
+   "name": "Original-Drehbücher Band 1–4 (DOCX) und Masterhandbuch-PDF",
+   "status": "blockiert",
+   "where": "nicht im Repo, nicht in der privaten Sicherung (find ohne Treffer); Verweise in docs/GENESIS/START_HERE.md:14, docs/22_band1_alignment/STAND_20261124.md:38, docs/GENESIS/MISSION_DEPENDENCIES.md:81-88",
+   "evidence": "STAND_20261124.md:38: Drehbuch „nicht auf der Box, nicht in Google Drive und nicht in Gmail gefunden … Ohne die Szenen- und Dialogtexte wären neue Schritte erfunden“",
+   "notes": "Für ausführliche Szenen und Dialoge von I-10 bis I-14 nötig. Prüfwerkzeuge ohne Textausgabe sind vorhanden: tools/story/audit_screenplays.py, verify_combined_fdx.py. Der articy-Export wurde nicht geliefert (ARTICY_DRAFT_X_STORY_PIPELINE_20261201.md:3)."
+  },
+  {
+   "name": "I-00 Vorspann „Drei Legionen im Regen“ (Film)",
+   "status": "integriert",
+   "where": "scripts/story/opening_story.gd, scripts/cinematic/opening_director.gd, scripts/cinematic/i00_*.gd",
+   "evidence": "VALDORA_GESAMTSPIEL_20261203.md:31: opening_story_test 70, i00_stage_test 57; 5 vertonte Zeilen (I-00.i00_caesar/labienus/legions/detail/departure in assets/audio/voice/manifest.json); Echtbild-Lauf I-00→Familienmorgen 331/0 mit 21 Bildern laut Auftrag (Bilder privat: evidence/i01-render-e6e76fde)",
+   "notes": "Keine Figuren im Bild (GESAMTSPIEL:31). opening_flow_test meldet 5 Fehler im alten Sechs-Jahre-Spielstand (APK_ABNAHME_MATRIX:64)."
+  },
+  {
+   "name": "I-01 „Die drei Becher“ (spielbarer Morgen, VID-A/B/C)",
+   "status": "getestet",
+   "where": "assets/story/missions/band1/I-01.json (Schritte mother_morning, fill_water, father_morning + slice), scripts/story/i01_three_cups.gd, scripts/story/i01_film.gd",
+   "evidence": "i01_flow_test 289/0, jetzt 295/3 durch die neue Prüfung _check_pour_grip (laut Auftrag, von mir nicht nachgeprüft); i01_playthrough 45, i01_slice 107, i01_water_interaction 51, i01_cast_preflight 28/0 (UEBERGABE:236-242, GESAMTSPIEL:32); vertont: 5/5 Schritttexte, 22/25 Filmtexte (eigene Zählung der Felder text/line)",
+   "notes": "Sichtbare Mängel laut Echtbild: Der Krug schwebt beim Eingießen, und die Kamera steckt bei der Aufnahme father-delivery-jug im Kopf von Silvanus (Aufnahme in tests/i01_flow_test.gd:678-684 nach _place(player_table)). Die Ursache ist unbelegt."
+  },
+  {
+   "name": "I-02 „Der falsche Korb“",
+   "status": "getestet",
+   "where": "missions/band1/I-02.json (Brücken i02_basket, i02_correct); village_childhood.gd:484-503",
+   "evidence": "i02_props_test 96, i02_world_props_test 78, Gesamtdurchlauf (GESAMTSPIEL:33); 4/4 Texte vertont",
+   "notes": ""
+  },
+  {
+   "name": "I-03 „Marcus kennt eine Abkürzung“ (VID-A/B/C)",
+   "status": "getestet",
+   "where": "missions/band1/I-03.json, scripts/story/i03_shortcut.gd, scripts/story/i03_film.gd",
+   "evidence": "i03_flow_test 106/0, i03_slice_test 323 (APK_ABNAHME_MATRIX:58, GESAMTSPIEL:34); vertont 4/6 Schritttexte, 0/27 Filmtexte",
+   "notes": "Die Filme laufen ohne Stimme (nur Untertitel, stummer Mundrhythmus)."
+  },
+  {
+   "name": "I-04 „Der Freund meines Vaters“ (VID-A/B/C)",
+   "status": "getestet",
+   "where": "missions/band1/I-04.json, scripts/story/i04_workshop.gd, scripts/story/i04_film.gd",
+   "evidence": "i04_flow_test 44/0, i04_slice_test 271 (GESAMTSPIEL:35); 0/9 Schritttexte und 0/23 Filmtexte vertont",
+   "notes": "Sextus nutzt das Altmodell unit_legacy_blacksmith ohne Fingergelenke (hand_posture 727/8)."
+  },
+  {
+   "name": "I-05 bis I-09 (Schmiede, Markt, kranker Wachmann, Hufspuren, letzter Abend)",
+   "status": "integriert",
+   "where": "missions/band1/I-05…I-09.json (35 Stammschritte gesamt), Brücken i07_water_* und i08_* in village_childhood.gd:976-995",
+   "evidence": "campaign_forge_continuity_test 147 (I-05); campaign_watch_continuity_test 235/0, ein Lauf des echten Main vom Vorspann bis zur letzten gewöhnlichen Nacht, mit Speichern und Laden in I-07 (GESAMTSPIEL:36-46; Testende tests/campaign_watch_continuity_test.gd:101-112)",
+   "notes": "Texte nicht vertont (I-05 0/4, I-06 0/6, I-07 0/24, I-08 0/3, I-09 0/3). Severus als Name des Wachmanns ist eine Ergänzung, nicht aus Band 1 (ABGLEICH_I01_I09.md:47)."
+  },
+  {
+   "name": "I-10 bis I-14 (Nacht der Reiter, Schmiede im Feuer, letzter Weg des Vaters, Morgen ohne Stimmen, Schwur): Logik und Verzweigungen",
+   "status": "getestet",
+   "where": "missions/band1/I-10…I-14.json (je eine Brücke: i10_choice, i11_forge, i12_father, i13_morning, i14_oath); village_childhood.gd:527-589 (Wirkungen), 996-1006 (Reihenfolge), 1089-1099 (Wahlen), 100-113 (oath_earned, adult_paths); village_life.gd:132-146 (Überfall bei i10_defend, verdeckter Überfall bei i10_hide)",
+   "evidence": "village_childhood_test 632/0: Verteidigungsweg mit Julias Rettung, Kampf, Sextus und Silvanus tot, Schwur, Speichern und Laden (village_childhood_test.gd:353-401); Versteckweg mit Julia tot und Zeugenaussagen (459-505). mission_bridge_data 227/0, adult_path 228/0 (UEBERGABE:240-241)",
+   "notes": "Nur auf Modellebene (WorldModel), nicht im echten Main. Dialog je Brücke: I-10 Silvanus, I-12 Silvanus, I-13 Aurelia (eine Zeile); I-11 und I-14 haben text \"\". Der Schwurtext steht nur in der Ergebnismeldung (village_childhood.gd:589)."
+  },
+  {
+   "name": "I-10 bis I-14 im echten Spiel (Main)",
+   "status": "blockiert",
+   "where": "prototype/scripts/main.gd:427-479 (_supported_village_chapter ohne Fall für I-10 bis I-14 → saved_life)",
+   "evidence": "GESAMTSPIEL:41-48: „Durchlauf endet hier: stage=i10_choice screen=saved_life“; APK_ABNAHME_MATRIX:23: „Die Geschichte hat einen Schluss – rot“",
+   "notes": "Es fehlen Reiter, Pferde und zugelassene Angreifer. Filme fehlen; es gibt nur allgemeine Übergänge mit Chroniktext aus mission_cinematics.gd und campaign_direction.gd. Keine Stimmen, keine Brand- oder Zerstörungsbilder gefunden (grep), kein Abschlussfilm."
+  },
+  {
+   "name": "Ermittlung nach dem Überfall (Zeugen, Widersprüche, Schlüsse)",
+   "status": "getestet",
+   "where": "prototype/assets/story/investigation/valdora_raid.json; scripts/story/raid_investigation.gd",
+   "evidence": "Phasen night, morning, after_oath; Zeugen aurelia, fabius, severus, julia (raid_investigation.gd:5); 20 Hinweise, 16 Schlüsse, 9 Verdächtige; Ablauf in village_childhood_test.gd:465-505",
+   "notes": "Fabius und Varro haben kein Modell (GESAMTSPIEL:75) und wären im Main abwesend. Nach der Entscheidung D-040 haben die Reiter unbekannte Herkunft."
+  },
+  {
+   "name": "Nach dem Schwur: Wahl des Lebenswegs (zivil oder Ausbildung), Zeitsprung von 6 Jahren",
+   "status": "getestet",
+   "where": "scripts/domain/world_model.gd:880 (_choose_adult_path); village_childhood.gd:108-113; tests/adult_path_test.gd",
+   "evidence": "adult_path_test 228/0 (UEBERGABE:241): „Speaking the oath only unlocks the choice“, sechs Kalenderjahre",
+   "notes": "Laut CAMPAIGN_DIRECTION_WATER_AND_LIFE_20261127.md:21 verändert der Zeitsprung nur das Alter. Kein Abspann und keine Epilogszene gefunden."
+  },
+  {
+   "name": "Kindheitskampagne (village_childhood)",
+   "status": "getestet",
+   "where": "prototype/scripts/story/village_childhood.gd (1326 Zeilen), mission_data.gd, missions/band1/index.json",
+   "evidence": "35 Stammschritte (I-01: 3, I-03: 3, I-04: 5, I-05: 4, I-06: 3, I-07: 15, I-09: 2), dazu Brücken; SCREENPLAY_VERSION 7 (village_childhood.gd:55); village_childhood_test 632/0",
+   "notes": "Die Reihenfolge der Schritte bestimmt den Spielstand; nie umsortieren (Regel in I-05.json)."
+  },
+  {
+   "name": "Übergangsfilme der Missionen und Einleitungen",
+   "status": "integriert",
+   "where": "scripts/story/mission_cinematics.gd (VID-Zuordnung I-01, I-03, I-04), scripts/story/campaign_direction.gd (Einleitungen I-02 bis I-31)",
+   "evidence": "mission_cinematics.gd: vid_b/vid_c für I-01, vid_b/vid_c für I-03, vid_a/vid_b/vid_c für I-04; sonst Chronik-Beats",
+   "notes": "Für I-05 bis I-14 gibt es keine eigenen Filme."
+  },
+  {
+   "name": "Dialog: Missionszeilen der Dorffiguren",
+   "status": "integriert",
+   "where": "village_childhood.gd:686-720 (dialogue), village_life.gd:856-861 (_greeting), main.gd:1569-1605 (_play_live_dialogue)",
+   "evidence": "live_npc_voice_test 19/0: Julias aufgenommene I-01-Zeilen öffnen den Mund am Meshy-Modell (VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md:206-211)",
+   "notes": "Gesprochen wird nur exakt aufgenommener Text; alles andere bleibt Untertitel."
+  },
+  {
+   "name": "Dialog: Dorfgespräche „E · Mitreden“",
+   "status": "integriert",
+   "where": "scripts/world/village/village_talks.gd; assets/village/talks/village_talks.json (8 Themen); main.gd:1158-1186; game_world.gd:2119",
+   "evidence": "village_talks_test 52/0 (VALDORA_HAENDE:221)",
+   "notes": "Nur Text, keine Stimmen, Antworten ohne Folgen (VALDORA_HAENDE:136-137). In der 5-Minuten-Messung kam kein Gespräch zustande (APK_ABNAHME_MATRIX:130)."
+  },
+  {
+   "name": "Dialog: Begrüßung nach Tätigkeit",
+   "status": "integriert",
+   "where": "scripts/domain/npc_behavior.gd:49-60 (WORK_GREETINGS, SPECIAL_INTERESTS), 477ff (_greeting); Commit 1b90d2ae",
+   "evidence": "APK_ABNAHME_MATRIX:124; village_absent_cast_test 240/0",
+   "notes": "Nur Text."
+  },
+  {
+   "name": "Dialog: Annäherungsrufe (Barks) in Dorf und Stadt",
+   "status": "integriert",
+   "where": "scripts/world/village/village_barks.gd, assets/village/barks/village_barks.json, scripts/domain/city_barks.gd",
+   "evidence": "village_barks.gd:1-5 („text only, no recordings“); Commits a2244dd5, 8519baac",
+   "notes": "Pool-Stimmen sind vorgesehen (scripts/audio/npc_voices.gd), aber nicht erzeugt."
+  },
+  {
+   "name": "Dialog: Gefolge- und Begleitgespräche",
+   "status": "getestet",
+   "where": "scripts/domain/party_conversations.gd, scripts/story/companion_story.gd (I-04, I-06, I-07, I-08, I-09, I-13), scripts/domain/travel_party.gd",
+   "evidence": "party_conversations 92, party_ui 79/0, party_transactions 77/0 (UEBERGABE:240)",
+   "notes": "I-13: Marcus' Zeile zu Silvanus steht in party_conversations.gd:68-70."
+  },
+  {
+   "name": "Dialog: story_reactions (Reaktionen auf schlechte Nachrichten)",
+   "status": "getestet",
+   "where": "scripts/domain/story_reactions.gd, scripts/visuals/story_actor.gd",
+   "evidence": "story_reactions_test 62/0; grep: nur story_actor.gd und der Test verweisen darauf",
+   "notes": "In keiner Szene und keiner .tscn eingebunden, also nicht integriert."
+  },
+  {
+   "name": "Stimmen: Erzeugung (offline Qwen3-TTS)",
+   "status": "implementiert",
+   "where": "tools/audio/generate_voices.py, align_visemes.py, build_manifest.py, run_pipeline.sh, voice_cast.json, voice_pool.json; docs/41_audio/LICENSES.md",
+   "evidence": "generate_voices.py:1-16 und 28-30: Qwen3-TTS VoiceDesign (5ecdb673) und Base (fd4b2543), Whisper-small als Prüfung (Wortfehler ≤ 0,12), -20 LUFS, Ogg Vorbis; LICENSES.md: lokal auf CPU, Apache-2.0",
+   "notes": "Keine Sprachausgabe zur Laufzeit, kein ElevenLabs (UEBERGABE:134). Der Lauf braucht Modelle von Hugging Face und viel CPU."
+  },
+  {
+   "name": "Stimmen: vorhandene Aufnahmen und Sprecher-IDs",
+   "status": "integriert",
+   "where": "prototype/assets/audio/voice/manifest.json (45 Zeilen), voice_registry.json, lines/*.ogg (3,2 MB), visemes/*.json; scripts/audio/voice_lines.gd, dialogue_player.gd, face_driver.gd",
+   "evidence": "Zeilen je Sprecher: julia 16, narrator 14, silvanus 9, caesar 2, cassia 2, labienus 1, aurelia 1. Profile (14): marcus, julia, silvanus, sextus, cassia, aelia, varro, fabius, severus („Wachmann“), decimus, aurelia, narrator („Chronik“), caesar, labienus. Aliase in voice_lines.gd:6",
+   "notes": "Ohne Aufnahme: Marcus, Sextus, Decimus, Aelia, Varro, Fabius, Severus; die Spielfigur (Profile hero, hero_youth, hero_adult, hero_old nur in tools/audio/voice_pool.json); 24 Pool-Stimmen npc_<Kategorie>_0..3 (npc_voices.gd). Gaius, Felix, Octavia, Titus, Vibius haben kein Stimmprofil. Ergebnis von opening_voice_test und mission_result_voice_test am 03.12. unbelegt."
+  },
+  {
+   "name": "Fähigkeiten aus Kapitel I",
+   "status": "implementiert",
+   "where": "assets/story/chapter1_abilities.json, scripts/story/chapter_abilities.gd",
+   "evidence": "docs/22_band1_alignment/FAEHIGKEITEN_UND_SPIELZEIT.md:27 (ch1_look_before_force aus I-05)",
+   "notes": ""
+  }
+ ],
+ "defects": [
+  {
+   "what": "I-10 bis I-14 sind im echten Spiel nicht erreichbar: Main zeigt den gespeicherten Lebensstand statt der Szene.",
+   "evidence": "main.gd:441-479 hat Fälle nur für I-01 bis I-09 und Ruhenächte, sonst return false; GESAMTSPIEL:41 „stage=i10_choice screen=saved_life“",
+   "where": "prototype/scripts/main.gd:427-479",
+   "suggested_fix": "Fälle für I-10 bis I-14 mit Besetzungsprüfung ergänzen (I-10: Silvanus, Julia, Marcus, Decimus und Angreifer; I-11: Sextus, Marcus; I-12: Silvanus, Julia; I-13: Julia, Marcus, Aurelia, Decimus; I-14: Marcus, Julia). Erst freischalten, wenn zugelassene Angreiferfiguren vorhanden sind.",
+   "cause": "Gewollte Besetzungssperre; für I-10 fehlen Figuren."
+  },
+  {
+   "what": "Die Angreifer im Überfall nutzen Altfiguren und sind zu Fuß, ohne Pferde.",
+   "evidence": "village_life_world.gd:755-758: configure_appearance(\"spearman\"), configure_meshy(\"unit_germanic_axe_fighter\"); APK_ABNAHME_MATRIX:104-105: axe_fighter weist die Besetzungsprüfung ab, MELEE_TRACKS_INPUT_BLOCKED count=4",
+   "where": "prototype/scripts/world/village_life_world.gd:740-770",
+   "suggested_fix": "Eigene Meshy-Angreifer (Reiter) und Pferd mit Skelett erzeugen (nach Freigabe des Guthabens) und hier einsetzen; Herkunft nach D-040 unbestimmt lassen.",
+   "cause": "Keine zugelassenen Kampffiguren."
+  },
+  {
+   "what": "Das Drehbuch sieht etwa 30 Reiter vor, der Weltzustand lässt höchstens 6 Angreifer zu.",
+   "evidence": "village_childhood.gd:82 \"visible_raiders\":30; village_life.gd:808 raid.enemies.size()>6 ist ungültig",
+   "where": "prototype/scripts/story/village_childhood.gd:82; prototype/scripts/story/village_life.gd:808",
+   "suggested_fix": "Entscheiden, ob 6 kämpfende Angreifer und weitere Reiter als reine Darstellung (Film oder Hintergrund) gezeigt werden; die Validierung nicht still aufweichen.",
+   "cause": "unbelegt"
+  },
+  {
+   "what": "Die Dialoge von I-10 bis I-14 sind stark verdichtet: eine Brücke je Mission, I-11 und I-14 ohne Figurenzeile.",
+   "evidence": "I-11.json und I-14.json: \"text\": \"\"; Regel in den Dateien: „Verdichtete Spielaufgaben … Die Fundstelle belegt den Missionsrahmen, nicht jede Formulierung“",
+   "where": "prototype/assets/story/missions/band1/I-10.json … I-14.json",
+   "suggested_fix": "Szenen und Dialoge aus dem Band-1-Drehbuch (DOCX oder FDX von Heinz) übernehmen und nichts erfinden. Neue Schritte nur mit neuer Spielstand- oder Screenplay-Version einfügen, Schritt-IDs nie umnummerieren.",
+   "cause": "Drehbuch-DOCX nicht verfügbar (STAND_20261124.md:38)"
+  },
+  {
+   "what": "Ab I-04 gibt es keine Aufnahmen, ebenso keine für die Filme von I-03 und I-04, für Marcus, die Spielfigur und den Bewohner-Pool.",
+   "evidence": "Eigene Zählung gegen manifest.json: I-04 0/9, I-05 0/4, I-06 0/6, I-07 0/24, I-08 0/3, I-09 0/3, I-10 0/2, I-11 0/1, I-12 0/2, I-13 0/2, I-14 0/1, Filmtexte I-03 0/27 und I-04 0/23; RUNWAY3D_VERIFIED_HANDOFF_20261201.md:36: 7 benannte Sprecher ohne Zeilen, 48 Pool-Aufnahmen fehlen",
+   "where": "prototype/assets/audio/voice/manifest.json",
+   "suggested_fix": "Texte mit res://tests/tools/export_dialogue_lines.gd ausgeben, dann tools/audio/run_pipeline.sh mit den festgelegten Modellen ausführen; Abdeckung mit tools/story/voice_gap_report.py und tools/ci/first_pass_voice_audit.py --strict prüfen.",
+   "cause": "Pipeline seit 26.11. nicht erneut gelaufen (letzte Aufnahmen: Commits 82eb3b7e, 158fe66a)"
+  },
+  {
+   "what": "Zwei verwaiste Aufnahmen, deren Text im Quellstand nicht mehr vorkommt",
+   "evidence": "I-01.fill_water.result (narrator) und I-01.mother_morning (julia): Text in assets/story, scripts/story, scripts/cinematic und main.gd nicht gefunden; Nachfolger I-01.fill_water.result.78742b072f1202c1 und I-01.mother_morning.a771eeeb079f266c vorhanden",
+   "where": "prototype/assets/audio/voice/manifest.json, lines/",
+   "suggested_fix": "Nur dokumentieren oder bei einem Pipeline-Lauf bewusst entfernen. Sie schaden nicht, weil die Wiedergabe exakten Text verlangt.",
+   "cause": "Textänderung nach der Aufnahme"
+  },
+  {
+   "what": "Die Zeilenzähler in voice_registry.json sind veraltet.",
+   "evidence": "voice_registry.json speakers.julia.lines=3, silvanus=1, narrator=11; manifest.json enthält 16, 9 und 14 Zeilen",
+   "where": "prototype/assets/audio/voice/voice_registry.json",
+   "suggested_fix": "Beim nächsten build_manifest-Lauf neu schreiben.",
+   "cause": "unbelegt"
+  },
+  {
+   "what": "story_reactions und story_actor sind in keiner Szene eingebunden.",
+   "evidence": "grep: Verweise nur in story_actor.gd und tests/story_reactions_test.gd",
+   "where": "prototype/scripts/domain/story_reactions.gd, prototype/scripts/visuals/story_actor.gd",
+   "suggested_fix": "In den Filmen von I-11 bis I-13 (Nachricht vom Tod) einsetzen. Dafür ist es gedacht: verstummen, abwenden, Ausbruch.",
+   "cause": "Nicht verdrahtet"
+  },
+  {
+   "what": "Kein Abschluss der Kindheit: nach dem Schwur kein Film und kein Epilog, nur die Wahl des Lebenswegs mit Zeitsprung",
+   "evidence": "grep nach Abspann, credits oder Epilog in scripts ohne Treffer; adult_path_test prüft nur das Modell und die Folio-Wahl",
+   "where": "prototype/scripts/domain/world_model.gd:880; village_childhood.gd:100-113",
+   "suggested_fix": "Abschlussfilm „Der Schwur“ am oath_ridge (-16,-19) mit Erinnerungsstück memory_token, danach die Folio-Wahl im echten Main zeigen.",
+   "cause": "Noch nicht gebaut"
+  },
+  {
+   "what": "I-01 im Echtbild: Der Krug schwebt beim Eingießen; bei der Krugübergabe steckt die Spielkamera im Kopf von Silvanus.",
+   "evidence": "Laut Auftrag: _check_pour_grip misst 0,81 m, 0,51 m und 0,054 m Abstand zur Hand; i01_flow 295/3; Aufnahme 1280x720-father-delivery-jug.png (private Sicherung evidence/i01-render-e6e76fde); Aufnahme entsteht in tests/i01_flow_test.gd:678-684 nach _place(I01.POINTS.player_table=(-14.0,11.55))",
+   "where": "prototype/scripts/story/i01_three_cups.gd:18-23 (Punkte), tests/i01_flow_test.gd:684",
+   "suggested_fix": "Bereich Animation und Kamera: Krug am Griffpunkt der Hand führen und Kamera-Kollision gegen Figuren prüfen. Von mir nicht nachgeprüft.",
+   "cause": "unbelegt"
+  },
+  {
+   "what": "Die Abnahmematrix sagt „I-10 bis I-14 sind nicht gebaut“; die Logik ist aber gebaut und getestet.",
+   "evidence": "APK_ABNAHME_MATRIX_20261203.md:23 gegenüber village_childhood.gd:527-589 und village_childhood_test.gd:353-401",
+   "where": "docs/44_integration/APK_ABNAHME_MATRIX_20261203.md:23",
+   "suggested_fix": "Genauer formulieren: Modell-Logik vorhanden und getestet; im Main gesperrt; Figuren, Filme und Stimmen fehlen.",
+   "cause": "Ungenaue Formulierung"
+  },
+  {
+   "what": "Fabius ist Ermittlungszeuge, hat aber kein Modell; er wäre im Main abwesend.",
+   "evidence": "raid_investigation.gd:5 WITNESSES enthält fabius; GESAMTSPIEL:75 „Ohne Modell … Fabius, Varro“",
+   "where": "prototype/scripts/story/raid_investigation.gd:5",
+   "suggested_fix": "Figur für Fabius (und Varro, Zeuge in valdora_raid.json) erzeugen oder seine Aussage nur zugänglich machen, wenn er sichtbar ist.",
+   "cause": "Fehlende Figur"
+  }
+ ],
+ "already_done_do_not_redo": [
+  "Die Logik von I-10 bis I-14 ist gebaut und auf Modellebene getestet: Nachtwahl verteidigen/verstecken, Rettung Julias, Tod von Sextus und Silvanus, Julias Schicksal nach tatsächlicher Rettung, Morgen mit Aurelia, Schwur mit memory_token, Speichern und Laden, beide Wege (village_childhood.gd:527-589, village_childhood_test.gd:353-505). Nicht neu bauen, nur ins Main, in Bild, Film und Ton bringen.",
+  "Die Ermittlung nach dem Überfall (valdora_raid.json, raid_investigation.gd) mit Zeugen, Widersprüchen und Schlüssen ist gebaut und getestet.",
+  "Die Wahl des Lebenswegs nach dem Schwur (zivil/Ausbildung, 6 Jahre Zeitsprung) ist gebaut (adult_path_test 228/0).",
+  "Die Missionsdaten I-01 bis I-14 liegen datengetrieben unter assets/story/missions/band1/ (index.json, eine Datei je Mission). Ihre Reihenfolge bestimmt den Spielstand; nicht umnummerieren.",
+  "Kampagnenbibel (campaign_arc.json, 113+96 IDs) und Zeitachse (mission_timeline.json) sind vorhanden. Einleitungen für I-02 bis I-31 stehen in campaign_direction.gd.",
+  "Filme VID-A/B/C für I-01, I-03 und I-04 sowie der Vorspann I-00 sind gebaut (i01_film.gd, i03_film.gd, i04_film.gd, opening_story.gd, opening_director.gd).",
+  "Der Kampagnenlauf I-00 bis I-09 im echten Main ist grün (campaign_watch_continuity_test 235/0), mit Speichern und Laden in I-07.",
+  "Die Stimmpipeline (Qwen3-TTS, Whisper-Prüfung, Lippenspuren) ist fertig. 45 Aufnahmen mit Seeds und SHA-256 im Manifest; die vorhandenen Zeilen nicht neu erzeugen.",
+  "Mundformen und Blinzeln der elf Meshy-Figuren sind fertig (face_shapes 297/0); aufgenommene Zeilen öffnen den Mund (live_npc_voice 19/0, Test schon auf den echten Spielstart umgestellt).",
+  "Dorfgespräche mit „E · Mitreden“ (8 Themen), Begrüßung nach Tätigkeit, Proviantkauf bei Cassia, abwesende statt unsichtbare Bewohner und Besuche der namentlichen Bewohner (resident_rounds) sind gebaut (Commits d67a9805, 1b90d2ae, 123786b5).",
+  "Vorhandene Prüfwerkzeuge ohne Textausgabe: tools/story/audit_screenplays.py, verify_combined_fdx.py, voice_gap_report.py, build_mission_dependencies.py, validate_campaign_arc.py, stage_articy_generic_export.py, tools/ci/first_pass_voice_audit.py.",
+  "Der Zweigkopf ist bb3f416a (fehlende .uid-Dateien nachgetragen), neuer als afa98b3f und auf origin gepusht. Die 1118 lokal geänderten Dateien (überwiegend .import) laut Übergabe Abschnitt 1 nicht stagen."
+ ],
+ "next_steps": [
+  "1. Band-1-Drehbuch (DOCX oder FDX) bei Heinz anfordern, damit I-10 bis I-14 Szenen und Dialoge bekommen, ohne erfunden zu werden. Ohne Drehbuch nur mit den vorhandenen Brückenzeilen arbeiten.",
+  "2. Figuren nur mit Freigabe des Meshy-Guthabens (272) erzeugen: Reiter und Angreifer, Pferd mit Skelett, Fingerskelett für Sextus (stirbt in I-11), Fabius und Varro (Zeugen). Erst die Vorschau auf Geschlecht, Alter und Hände prüfen, dann Verfeinerung und Clips bezahlen (Lehre aus VALDORA_HAENDE:113-115).",
+  "3. main.gd _supported_village_chapter (427-479) um I-10 bis I-14 mit Besetzungsprüfung erweitern; die Angreifer in village_life_world.gd:755-758 auf die neuen Figuren umstellen.",
+  "4. Schauplätze ausstatten: brennende Schmiede (smith (32.8,-25)), Familiengasse und Palisade, zerstörtes Dorf am Morgen, Waldrand oath_ridge (-16,-19); Nacht, Feuer, Rauch. Brand-Effekte sind nach grep nicht vorhanden.",
+  "5. Filme für I-10 bis I-14 nach dem Muster von i01_film, i03_film und i04_film über opening_director und mission_cinematics bauen. Bewegungen für Tod, Sturz, Tragen, Schützen und Schwur aus Meshy-Clips (Stärke von Astra); story_reactions.gd für die Todesnachrichten einbinden.",
+  "6. Stimmen: export_dialogue_lines.gd, dann tools/audio/run_pipeline.sh für die Filme von I-03 und I-04 und alle Texte von I-04 bis I-14. Marcus, Sextus und Decimus brauchen erstmals Zeilen; die Spielfigur und der Pool sind optional. Danach voice_gap_report.py und first_pass_voice_audit.py --strict.",
+  "7. Neuen Durchlauftest im echten Main von i10_choice bis zum Schwur für beide Wege anlegen (Muster campaign_watch_continuity_test), danach einen Echtbild-Lauf.",
+  "8. Abschluss: Film nach dem Schwur, Folio-Wahl des Lebenswegs im Main zeigen. Mit Heinz klären, ob „Schluss“ das Ende von I-14 meint (Band 1 hat 32 Missionen, Übergabe 9.2 nennt „I-10 bis I-14 mit Schluss“).",
+  "9. Kleinigkeiten: Abnahmematrix Zeile 23 genauer fassen, Zeilenzähler in voice_registry erneuern, Folgen für die Antworten beim Mitreden in village_talks festlegen."
+ ],
+ "meshy_needs": [
+  {
+   "what": "Angreifer und Reiter für I-10 (eigene realistische Figuren, Herkunft unbestimmt nach D-040), mindestens 2 bis 4 verschiedene",
+   "why": "I-10 ist ohne sie gesperrt; die jetzigen Angreifer sind abgewiesene Altfiguren; melee_tracks und damit der reguläre APK-Bauweg sind blockiert (raider, axe_fighter, legionary, adult_scale_reference)",
+   "estimate": "je etwa 47 Guthaben pro Figur einschließlich Skelett und Clips (VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md:113: 376 für 8 Bestellungen), Neubemalung je 10; also etwa 94 bis 188 bei 272 verfügbar"
+  },
+  {
+   "what": "Pferd mit Skelett (Reittier der Angreifer)",
+   "why": "Die Nacht der Reiter verlangt Pferde; laut APK_ABNAHME_MATRIX:30 ist noch kein Tier mit Skelett im Spiel. Im Repo liegt mount_legacy_bay_horse_0..2.glb; ob dieses Modell freigegeben ist und ein Skelett hat, ist unbelegt",
+   "estimate": "unbelegt (Kosten für Tierskelett und Clips bei Meshy nicht dokumentiert)"
+  },
+  {
+   "what": "Neues Fingerskelett für Sextus (und Vibius)",
+   "why": "Sextus spricht und arbeitet in I-04 bis I-06 und stirbt in I-11; hand_posture 727/8, alle 8 Fehler bei Sextus und Vibius",
+   "estimate": "unbelegt (Übergabe 7.3 und 9.1 nennen nur „kostet Guthaben“)"
+  },
+  {
+   "what": "Fabius und Varro (Zeugen der Ermittlung)",
+   "why": "raid_investigation.gd:5 und valdora_raid.json führen sie als Zeugen; ohne Modell sind sie im Main abwesend",
+   "estimate": "je etwa 47 (gleiche Grundlage wie oben)"
+  },
+  {
+   "what": "Bewegungsclips für Tod, Sturz, Tragen eines Verletzten, Schützen, Knien und Schwur für Silvanus, Sextus, Julia und den Jungen",
+   "why": "Filme für I-11, I-12 und I-14",
+   "estimate": "unbelegt"
+  }
+ ],
+ "tools_and_commands": [
+  {
+   "tool": "Godot 4.7.2 (headless)",
+   "purpose": "Story-Prüfungen ausführen (nicht während des parallelen APK-Baus)",
+   "where_or_command": "IMPERATHEN_ISOLATED_TEST=1 IMPERATHEN_REQUIRE_ORIGINAL_YOUTH=1 IMPERATHEN_REQUIRE_MARCUS=1 godot --headless --path prototype --fixed-fps 60 -s res://tests/<name>.gd mit frischem XDG_DATA_HOME, XDG_CONFIG_HOME und XDG_CACHE_HOME (UEBERGABE:230-232); wichtige Tests: village_childhood_test, campaign_watch_continuity_test, i01_flow_test, i03_flow_test, i04_flow_test, mission_bridge_data_test, adult_path_test, live_npc_voice_test, village_talks_test, party_conversations_test, story_reactions_test, mission_cinematics_test"
+  },
+  {
+   "tool": "Godot unter Xvfb (Echtbild)",
+   "purpose": "Bildfolgen der Kampagne",
+   "where_or_command": "xvfb-run -a -s '-screen 0 1280x720x24' godot --path prototype --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 -s res://tests/<skript>.gd; campaign_watch_continuity_test -- --capture-dir=… (GESAMTSPIEL:132-133)"
+  },
+  {
+   "tool": "Qwen3-TTS (VoiceDesign + Base), Whisper-small, wav2vec2-xlsr-espeak, eSpeak NG, Praat/parselmouth, pyloudnorm, ffmpeg/libvorbis",
+   "purpose": "Deutsche Stimmen, Verständlichkeitsprüfung, Lippenspuren, Lautheit",
+   "where_or_command": "G=<godot> WORK=<ordner> tools/audio/run_pipeline.sh (braucht qwen-tts 0.1.1, torch auf CPU; Modelle mit festen Revisionen laut docs/41_audio/LICENSES.md; lädt von Hugging Face)"
+  },
+  {
+   "tool": "Dialogexport",
+   "purpose": "Alle sprechbaren Texte für die Pipeline sammeln",
+   "where_or_command": "godot --headless --path prototype --script res://tests/tools/export_dialogue_lines.gd -- <work>/lines.json"
+  },
+  {
+   "tool": "Prüfung der Stimmabdeckung",
+   "purpose": "Fehlende Aufnahmen je Mission und Sprecher",
+   "where_or_command": "python3 tools/story/voice_gap_report.py --markdown <out>; python3 tools/ci/first_pass_voice_audit.py --strict"
+  },
+  {
+   "tool": "Story-Werkzeuge",
+   "purpose": "Register prüfen, Abhängigkeitsliste, Drehbuch-Prüfung ohne Textausgabe, articy-Aufnahme",
+   "where_or_command": "python3 tools/story/validate_campaign_arc.py; python3 tools/story/build_mission_dependencies.py --check; tools/story/audit_screenplays.py; tools/story/verify_combined_fdx.py; tools/story/stage_articy_generic_export.py --source <zip> --destination <ordner>"
+  },
+  {
+   "tool": "Meshy-API (api.meshy.ai)",
+   "purpose": "Figuren, Skelette und Bewegungsclips (auch für Animationen)",
+   "where_or_command": "Zugang über einen in der Umgebung hinterlegten Schlüssel; Guthaben 272 am 03.12. (UEBERGABE:129); nur mit Freigabe von Heinz; Aufgaben-IDs in der privaten Sicherung unter originals/"
+  },
+  {
+   "tool": "Nicht verwendet bzw. ohne Lieferung",
+   "purpose": "Damit nichts doppelt gesucht wird",
+   "where_or_command": "Rokoko (Anmeldung scheiterte, VALDORA_HIGGSFIELD_ROKOKO_ARTICY_R02:42ff), articy (kein Export geliefert), ElevenLabs (nicht genutzt), Runway (9 Tripo-GLBs nur als Aufgaben-Metadaten, Dateien nicht in der Bauumgebung, RUNWAY3D_VERIFIED_HANDOFF_20261201.md:4-36), Higgsfield (2 Requisiten-GLBs: Handkarren, Blasebalg)"
+  }
+ ]
+}

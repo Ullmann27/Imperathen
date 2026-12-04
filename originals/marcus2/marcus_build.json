@@ -1,0 +1,271 @@
+{
+ "schema": "imperathen.story-parent-build/v1",
+ "person": "marcus",
+ "asset": "story_marcus",
+ "original_sha256": "9ec2322ba23f2a5ae39deb6d1a674b1ee6469fc67423a7d32f26a6e9db48f66e",
+ "rigged_sha256": "ad23752320460ca192bd7fe348dcf0eff0fe700810ad40a324c12ee937161b3a",
+ "approved_surface": {
+  "triangles": 102760,
+  "width_per_height": 0.5997939725851487,
+  "depth_per_height": 0.19026792906582324,
+  "height": 1.9011930227279663,
+  "floor": -0.9513049721717834
+ },
+ "rigged_surface": {
+  "triangles": 102760,
+  "width_per_height": 0.5997939934794135,
+  "depth_per_height": 0.19026793574072176,
+  "height": 1.4800001382827759,
+  "floor": 4.509094253535295e-08
+ },
+ "source_textures": {
+  "Image_0": [
+   2048,
+   2048
+  ],
+  "Image_1": [
+   2048,
+   2048
+  ],
+  "normal": [
+   2048,
+   2048
+  ]
+ },
+ "weld": {
+  "open_edges_as_delivered": 78354,
+  "open_edges_welded": 414,
+  "vertices": 51085
+ },
+ "joints": 66,
+ "clips": {
+  "idle": 9.967,
+  "march": 1.033,
+  "run": 0.633,
+  "talk": 3.967,
+  "look": 7.833,
+  "agree": 13.0,
+  "idle2": 13.967,
+  "listen": 9.333,
+  "pick_up": 7.167,
+  "sit_down": 4.733,
+  "sit_idle": 10.667,
+  "stand_up": 6.167,
+  "talk2": 10.267,
+  "talk3": 5.167,
+  "wave": 4.1
+ },
+ "strides_m": {
+  "march": 1.174,
+  "run": 2.465
+ },
+ "root_travel_m": {
+  "idle": [
+   0.046,
+   0.0
+  ],
+  "talk": [
+   0.063,
+   0.0
+  ],
+  "look": [
+   0.021,
+   0.0
+  ],
+  "agree": [
+   0.219,
+   0.194
+  ],
+  "idle2": [
+   0.093,
+   0.0
+  ],
+  "listen": [
+   0.138,
+   0.0
+  ],
+  "pick_up": [
+   0.17,
+   0.0
+  ],
+  "sit_down": [
+   0.351,
+   0.349
+  ],
+  "sit_idle": [
+   0.012,
+   0.0
+  ],
+  "stand_up": [
+   0.434,
+   0.406
+  ],
+  "talk2": [
+   0.053,
+   0.0
+  ],
+  "talk3": [
+   0.007,
+   0.0
+  ],
+  "wave": [
+   0.015,
+   0.0
+  ]
+ },
+ "stance_degrees_taken": {
+  "idle": {
+   "Pelvis": 2.6,
+   "Spine": 3.3,
+   "Chest": 6.1,
+   "UpperChest": 0.0,
+   "Thigh_L": 10.8,
+   "Shin_L": 23.8,
+   "Foot_L": 14.7,
+   "Thigh_R": 17.9,
+   "Shin_R": 23.4,
+   "Foot_R": 12.9,
+   "floor_lift_m": 0.0198
+  },
+  "talk": {
+   "Pelvis": 14.7,
+   "Spine": 7.2,
+   "Chest": 8.0,
+   "UpperChest": 0.0,
+   "Thigh_L": 17.4,
+   "Shin_L": 14.3,
+   "Foot_L": 10.4,
+   "Thigh_R": 10.6,
+   "Shin_R": 14.9,
+   "Foot_R": 8.4,
+   "floor_lift_m": 0.0195
+  },
+  "look": {
+   "Pelvis": 9.2,
+   "Spine": 10.6,
+   "Chest": 3.8,
+   "UpperChest": 0.0,
+   "Thigh_L": 21.3,
+   "Shin_L": 33.9,
+   "Foot_L": 14.0,
+   "Thigh_R": 15.2,
+   "Shin_R": 33.5,
+   "Foot_R": 17.9,
+   "floor_lift_m": 0.0177
+  },
+  "agree": {
+   "Pelvis": 6.8,
+   "Spine": 6.3,
+   "Chest": 7.6,
+   "UpperChest": 0.0,
+   "Thigh_L": 5.4,
+   "Shin_L": 21.4,
+   "Foot_L": 12.8,
+   "Thigh_R": 13.2,
+   "Shin_R": 21.3,
+   "Foot_R": 9.1,
+   "floor_lift_m": 0.0158
+  },
+  "idle2": {
+   "Pelvis": 5.2,
+   "Spine": 7.4,
+   "Chest": 3.1,
+   "UpperChest": 0.0,
+   "Thigh_L": 11.9,
+   "Shin_L": 20.7,
+   "Foot_L": 11.6,
+   "Thigh_R": 19.3,
+   "Shin_R": 20.8,
+   "Foot_R": 10.0,
+   "floor_lift_m": 0.0219
+  },
+  "listen": {
+   "Pelvis": 8.8,
+   "Spine": 11.1,
+   "Chest": 9.6,
+   "UpperChest": 0.0,
+   "Thigh_L": 27.4,
+   "Shin_L": 13.5,
+   "Foot_L": 8.4,
+   "Thigh_R": 18.0,
+   "Shin_R": 13.5,
+   "Foot_R": 11.1,
+   "floor_lift_m": 0.0143
+  },
+  "talk2": {
+   "Pelvis": 7.1,
+   "Spine": 11.7,
+   "Chest": 6.3,
+   "UpperChest": 0.0,
+   "Thigh_L": 24.5,
+   "Shin_L": 25.4,
+   "Foot_L": 12.2,
+   "Thigh_R": 8.9,
+   "Shin_R": 15.2,
+   "Foot_R": 19.9,
+   "floor_lift_m": 0.0152
+  },
+  "talk3": {
+   "Pelvis": 7.3,
+   "Spine": 8.1,
+   "Chest": 2.9,
+   "UpperChest": 0.0,
+   "Thigh_L": 11.2,
+   "Shin_L": 21.0,
+   "Foot_L": 20.7,
+   "Thigh_R": 18.3,
+   "Shin_R": 21.4,
+   "Foot_R": 2.6,
+   "floor_lift_m": 0.011
+  },
+  "wave": {
+   "Pelvis": 3.6,
+   "Spine": 2.9,
+   "Chest": 7.3,
+   "UpperChest": 0.0,
+   "Thigh_L": 8.4,
+   "Shin_L": 11.4,
+   "Foot_L": 9.5,
+   "Thigh_R": 7.4,
+   "Shin_R": 12.5,
+   "Foot_R": 14.2,
+   "floor_lift_m": 0.019
+  }
+ },
+ "hair_spike_vertices_laid": 1550,
+ "files": [
+  {
+   "name": "story_marcus_0.glb",
+   "bytes": 8308068,
+   "sha256": "50bf413b5d58ddffd9465e51e14b71e53d407e3d659e8c698fad6ea1dee30cd8",
+   "triangles": 31984,
+   "open_edges": 403,
+   "texture": 2048
+  },
+  {
+   "name": "story_marcus_1.glb",
+   "bytes": 4048312,
+   "sha256": "26bc2af3e0c448e53c091c7e635a1a8b3b7fc832a7b7813e4c8f5609b3678baa",
+   "triangles": 11983,
+   "open_edges": 389,
+   "texture": 1024
+  },
+  {
+   "name": "story_marcus_2.glb",
+   "bytes": 3358052,
+   "sha256": "d149101ec5ca5c778ec3ee26968ecf4e7806c809b1c5c1c4ad4ab0d8116bafe6",
+   "triangles": 3983,
+   "open_edges": 383,
+   "texture": 512
+  },
+  {
+   "name": "story_marcus_3.glb",
+   "bytes": 3257620,
+   "sha256": "60ca3e719c37add4be9d33e8ddb0b700688d4eba21234b64e0eb709c1f5965da",
+   "triangles": 3751,
+   "open_edges": 383,
+   "texture": 256
+  }
+ ],
+ "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."
+}

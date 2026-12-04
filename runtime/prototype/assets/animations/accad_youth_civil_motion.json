@@ -1,0 +1,2696 @@
+{
+  "schema": 1,
+  "source": "https://accad.ohio-state.edu/sites/accad.osu.edu/files/Male2_bvh.zip",
+  "source_sha256": "f30dc56f8557d4b9f1bd6b8b0c4218c076471de0a9c1a20f3bc4a8b776cc14b1",
+  "credit": "Open Motion Project by ACCAD/The Ohio State University, CC BY 3.0; adapted, trimmed, retargeted and grounded by IMPERATHEN. https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data ; https://creativecommons.org/licenses/by/3.0/",
+  "rig_joints": 35,
+  "method": "direction-based 60 Hz skeletal retarget, real skin sole grounding; in-place root with measured stride; no gameplay mutation",
+  "lods": [
+    {
+      "level": 0,
+      "sole_planes": {
+        "L": {
+          "rest_normal": [
+            0.8783813195845314,
+            0.14949689158925214,
+            -0.45397900481199427
+          ],
+          "plane_offset": -0.0066204084697118835,
+          "area_m2": 0.007886014168365933,
+          "dominance": 3.6683137045502106,
+          "residual_m": 0.0016070328365754224,
+          "samples": 8,
+          "mirror_deg": 6.183599858292564,
+          "primitive": 0,
+          "lod0_angle_deg": 8.537736462515939e-07
+        },
+        "R": {
+          "rest_normal": [
+            -0.9221807076902352,
+            0.1524547936413492,
+            -0.3554437765100277
+          ],
+          "plane_offset": -0.02112063030213088,
+          "area_m2": 0.005578583561739494,
+          "dominance": 3.6550076614709703,
+          "residual_m": 0.00365483514686088,
+          "samples": 7,
+          "mirror_deg": 6.183599858292564,
+          "primitive": 0,
+          "lod0_angle_deg": 8.537736462515939e-07
+        }
+      },
+      "sha256": "f3df3da03afb37ad0e1947fd01a4fd3b61fcae232de552e70dc7ab968907b004",
+      "original_sha256": "3a9edc78ef42fce473ecd49b3610841a3344a6d2cb135abc82080e623bca4eec",
+      "clips": {
+        "march": {
+          "file": "Male2_B3_Walk.bvh",
+          "source_sha256": "6cf2fcba98c7dc5c827896edccc16a8a9444350a8833a24e8ac7f6267c81cab3",
+          "source_frames": [
+            249,
+            369
+          ],
+          "source_hz": 120.0,
+          "seconds": 1.0,
+          "frames": 61,
+          "max_segment_error_m": 5.273559366969494e-16,
+          "min_sampled_sole_m": -1.9337994853433488e-09,
+          "max_sampled_sole_m": 5.359229983956034e-09,
+          "stride_m": 1.36795,
+          "stance_fraction": 0.56,
+          "sole_clearance_curve_m": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "run": {
+          "file": "Male2_C3_Run.bvh",
+          "source_sha256": "ef33bc8c0c3472f35cb01f494265bdf383dcff006efbe88d0762ab1572f0021c",
+          "source_frames": [
+            16,
+            39
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.766666,
+          "frames": 47,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -9.05386647435686e-10,
+          "max_sampled_sole_m": 0.14160265310702805,
+          "stride_m": 2.38253,
+          "stance_fraction": 0.35,
+          "sole_clearance_curve_m": [
+            0.06957,
+            0.05394,
+            0.03831,
+            0.02299,
+            0.00767,
+            0.00651,
+            0.00534,
+            0.00296,
+            0.00058,
+            0.00279,
+            0.005,
+            0.00281,
+            0.00061,
+            0.0,
+            0.0,
+            0.00361,
+            0.00854,
+            0.03068,
+            0.05282,
+            0.08248,
+            0.10227,
+            0.10711,
+            0.11196,
+            0.0923,
+            0.07265,
+            0.04749,
+            0.02234,
+            0.01432,
+            0.00629,
+            0.00321,
+            0.00013,
+            0.0,
+            0.0,
+            0.00213,
+            0.00533,
+            0.00616,
+            0.00699,
+            0.00979,
+            0.01259,
+            0.02998,
+            0.04738,
+            0.07665,
+            0.10593,
+            0.12999,
+            0.1416,
+            0.13499,
+            0.06957
+          ]
+        },
+        "jab_left": {
+          "file": "Male2_E1_JabLeft.bvh",
+          "source_sha256": "4decf021c38de4ba56120ffe4013964a12e34db1fbcd64c33a4cd5861370e91c",
+          "source_frames": [
+            23,
+            48
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.62,
+          "frames": 38,
+          "max_segment_error_m": 3.885780586188048e-16,
+          "min_sampled_sole_m": -2.23755001502277e-09,
+          "max_sampled_sole_m": 5.673395319608352e-09,
+          "source_impact_frame": 35,
+          "domain_impact_seconds": 0.25,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.05116798157954399,
+            0.0,
+            0.9986900608602627
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "jab_right": {
+          "file": "Male2_E2_JabRight.bvh",
+          "source_sha256": "8a56bfb4422138f061a0e36148354a43dd62a5b9645cbdf6cee8122e5c40fde8",
+          "source_frames": [
+            12,
+            37
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.68,
+          "frames": 42,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -2.2366029974255075e-09,
+          "max_sampled_sole_m": 6.2317836200889246e-09,
+          "source_impact_frame": 24,
+          "domain_impact_seconds": 0.28,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.026159822226821002,
+            0.0,
+            0.9996577732909704
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "hook_left": {
+          "file": "Male2_E5_HookLeft.bvh",
+          "source_sha256": "95e1e603bee388a0697db428947fdd03dd29885c77fabaf7411a810934b4af27",
+          "source_frames": [
+            17,
+            42
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.82,
+          "frames": 50,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -1.990873174461229e-09,
+          "max_sampled_sole_m": 5.08903485034039e-09,
+          "source_impact_frame": 29,
+          "domain_impact_seconds": 0.35,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            -0.2159396806738731,
+            0.0,
+            0.9764067053797131
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "hook_right": {
+          "file": "Male2_E6_HookRight.bvh",
+          "source_sha256": "f76659d78ceca948ca294b3772f40bdbdbe35006cb81b64b44197177a5d38681",
+          "source_frames": [
+            21,
+            46
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.82,
+          "frames": 50,
+          "max_segment_error_m": 5.828670879282072e-16,
+          "min_sampled_sole_m": -3.121860695924931e-09,
+          "max_sampled_sole_m": 7.735711034694464e-09,
+          "source_impact_frame": 33,
+          "domain_impact_seconds": 0.35,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.2991209599694151,
+            0.0,
+            0.9542152017794391
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "uppercut_left": {
+          "file": "Male2_E7_UppercutLeft.bvh",
+          "source_sha256": "5188f5943c750c08eab5ec6e18aa17e1082758ba409958513185358fb4657946",
+          "source_frames": [
+            14,
+            39
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.9,
+          "frames": 55,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -2.4355539621505242e-09,
+          "max_sampled_sole_m": 6.353400955054105e-09,
+          "source_impact_frame": 26,
+          "domain_impact_seconds": 0.385,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            -0.04404854216983981,
+            0.0,
+            0.9990293919263397
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "uppercut_right": {
+          "file": "Male2_E8_UppercutRight.bvh",
+          "source_sha256": "c705cb97efc2c41e0a8cc88a0cc73253b030e3ed082081e34f0f3425eee25240",
+          "source_frames": [
+            2,
+            27
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.9,
+          "frames": 55,
+          "max_segment_error_m": 4.718447854656915e-16,
+          "min_sampled_sole_m": -2.5802741115889694e-09,
+          "max_sampled_sole_m": 6.344575363065282e-09,
+          "source_impact_frame": 14,
+          "domain_impact_seconds": 0.385,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            -0.5617049764132873,
+            0.0,
+            0.8273376091249257
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "front_kick": {
+          "file": "Male2_G2_FrontKick.bvh",
+          "source_sha256": "2a811aed679dca3df98bf4dc1cdd39ae1353aa49dd64210ab7df32ec02dd8592",
+          "source_frames": [
+            11,
+            36
+          ],
+          "source_hz": 30.0,
+          "seconds": 1.05,
+          "frames": 64,
+          "max_segment_error_m": 4.996003610813204e-16,
+          "min_sampled_sole_m": -3.2980335087538174e-09,
+          "max_sampled_sole_m": 9.878414568006686e-09,
+          "source_impact_frame": 23,
+          "domain_impact_seconds": 0.44,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.7052366496996108,
+            0.0,
+            0.7089719796440961
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "side_kick": {
+          "file": "Male2_G3_SidekickLeadingRight.bvh",
+          "source_sha256": "0d21dd0f27a88b95b4b475eb33915113ad47f598945db7b0f5daa2c845269f33",
+          "source_frames": [
+            12,
+            37
+          ],
+          "source_hz": 30.0,
+          "seconds": 1.2,
+          "frames": 73,
+          "max_segment_error_m": 5.551115123125783e-16,
+          "min_sampled_sole_m": -2.2938173451327645e-09,
+          "max_sampled_sole_m": 5.697149616041278e-09,
+          "source_impact_frame": 24,
+          "domain_impact_seconds": 0.51,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.08660363464486844,
+            0.0,
+            0.9962428471343211
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "block": {
+          "file": "Male2_E13_BlockRightHigh.bvh",
+          "source_sha256": "96f498f3a35ac48f5ff39a5a0e8d710a53f30d33b08c96408768f3fa2cea6c4f",
+          "source_frames": [
+            12,
+            37
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.85,
+          "frames": 52,
+          "max_segment_error_m": 5.551115123125783e-16,
+          "min_sampled_sole_m": -2.240238838700911e-09,
+          "max_sampled_sole_m": 1.5410009523856086e-09,
+          "source_impact_frame": 24,
+          "domain_impact_seconds": 0.33,
+          "facing_reference": "recorded_hip_stance",
+          "source_forward": [
+            0.8411772837782682,
+            -0.0,
+            0.5407594449063418
+          ],
+          "recorded_foot_yaw_preserved": false
+        },
+        "idle": {
+          "source": "existing original idle torso; rest-forward head with bounded breath; mesh-calibrated standing legs",
+          "original_head_yaw_deg": {
+            "min": -2.4897905004658205,
+            "max": 2.4871698467860512
+          },
+          "corrected_head_yaw_deg": {
+            "min": -1.0,
+            "max": 1.0
+          },
+          "frames": 121,
+          "seconds": 2.0,
+          "max_two_sole_height_difference_m": 0.006950449620503833,
+          "sole_frames": {
+            "L": {
+              "samples": 8,
+              "rest_normal": [
+                0.8783813195845314,
+                0.14949689158925214,
+                -0.45397900481199427
+              ]
+            },
+            "R": {
+              "samples": 7,
+              "rest_normal": [
+                -0.9221807076902352,
+                0.1524547936413492,
+                -0.3554437765100277
+              ]
+            }
+          }
+        }
+      },
+      "original_mesh_skin_materials_and_binary_preserved": false,
+      "original_positions_materials_bind_matrices_preserved": true,
+      "original_binary_prefix_preserved": true,
+      "surface_review": {
+        "pose_samples": 140,
+        "surfaces": [
+          {
+            "vertices": 13484,
+            "edges": 24756,
+            "changed_vertices": 0,
+            "before_edges": 13,
+            "after_edges": 13,
+            "before_max_excess_m": 0.12407910973467828,
+            "after_max_excess_m": 0.12407910973467828,
+            "initial_candidate_vertices": 0,
+            "confident_garment_vertices": 127,
+            "remaining_arm_weight_on_confident_vertices": 1.0000000894069672,
+            "new_overstretched_edges": 0
+          },
+          {
+            "vertices": 185,
+            "edges": 39,
+            "changed_vertices": 0,
+            "before_edges": 0,
+            "after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "initial_candidate_vertices": 0,
+            "confident_garment_vertices": 0,
+            "remaining_arm_weight_on_confident_vertices": 0.0,
+            "new_overstretched_edges": 0
+          },
+          {
+            "vertices": 7935,
+            "edges": 22938,
+            "changed_vertices": 0,
+            "before_edges": 0,
+            "after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "initial_candidate_vertices": 0,
+            "confident_garment_vertices": 0,
+            "remaining_arm_weight_on_confident_vertices": 0.0,
+            "new_overstretched_edges": 0
+          }
+        ],
+        "changed_vertices": 0,
+        "remaining_overstretched_edges": 13,
+        "status": "unresolved_surface_deformation"
+      },
+      "weapon_review": {
+        "separate_weapon_geometry_removed": true,
+        "source_weapon_vertices": 1673,
+        "residual_faces_removed": 0,
+        "preserved_skin_faces": 222,
+        "surfaces": [
+          {
+            "faces_before": 12350,
+            "faces_after": 12350,
+            "removed": 0
+          },
+          {
+            "faces_before": 14,
+            "faces_after": 14,
+            "removed": 0
+          },
+          {
+            "faces_before": 15008,
+            "faces_after": 15008,
+            "removed": 0
+          }
+        ],
+        "remaining_fused_hilt_visual_review_required": true
+      },
+      "hand_island_review": {
+        "pose_samples": 140,
+        "radius_m": 0.06,
+        "surfaces": [
+          {
+            "vertices": 13484,
+            "islands": 1102,
+            "candidate_islands": 75,
+            "body_vertices": 0,
+            "hand_vertices": 738,
+            "seam_flipped_islands": 13,
+            "before_edges": 13,
+            "after_edges": 13,
+            "trial_after_edges": 13,
+            "before_max_excess_m": 0.12407909760262964,
+            "after_max_excess_m": 0.12407909760262964,
+            "seam_pairs_opening_over_20mm": 0,
+            "max_seam_opening_m": 0.0,
+            "accepted": false
+          },
+          {
+            "vertices": 185,
+            "islands": 160,
+            "candidate_islands": 20,
+            "body_vertices": 3,
+            "hand_vertices": 24,
+            "seam_flipped_islands": 0,
+            "before_edges": 0,
+            "after_edges": 0,
+            "trial_after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "seam_pairs_opening_over_20mm": 0,
+            "max_seam_opening_m": 0.0,
+            "accepted": false
+          },
+          {
+            "vertices": 7935,
+            "islands": 5,
+            "candidate_islands": 0,
+            "body_vertices": 0,
+            "hand_vertices": 0,
+            "seam_flipped_islands": 0,
+            "before_edges": 0,
+            "after_edges": 0,
+            "trial_after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "seam_pairs_opening_over_20mm": 0,
+            "max_seam_opening_m": 0.0,
+            "accepted": false
+          }
+        ],
+        "changed_vertices": 0,
+        "status": "unchanged"
+      },
+      "tunic_seam_review": {
+        "sample_hz": 60,
+        "additional_sample_hz": {
+          "uppercut_left": 240
+        },
+        "pose_samples": 1335,
+        "skin_edge_violations_before": 0,
+        "skin_edge_violations_after": 0,
+        "changed_vertices": 0,
+        "active_derivative_weights_changed": false,
+        "original_binary_prefix_preserved": true,
+        "geometry_joint_assignments_and_animations_preserved": true,
+        "surfaces": [
+          {
+            "vertices": 13484,
+            "edges": 24756,
+            "violations_before": 0,
+            "maximum_excess_before_m": 0.0,
+            "changed_vertices": 0,
+            "violations_after": 0
+          },
+          {
+            "vertices": 185,
+            "edges": 39,
+            "violations_before": 0,
+            "maximum_excess_before_m": 0.0,
+            "changed_vertices": 0,
+            "violations_after": 0
+          },
+          {
+            "vertices": 7935,
+            "edges": 22938,
+            "violations_before": 0,
+            "maximum_excess_before_m": 0.0,
+            "changed_vertices": 0,
+            "violations_after": 0
+          }
+        ]
+      },
+      "death_grounding": {
+        "path": "hero_meshy_italia_0.glb",
+        "clip": "death",
+        "sha256_before": "77e80503282c5e84b01b7ac8765fd6dd50aef3998a2803ad1a9063dfa3a7c40d",
+        "keys": 289,
+        "key_hz": 240,
+        "measured_hz": 60,
+        "duration_s": 1.2000000476837158,
+        "method": "CPU linear blend skinning of every exported skinned primitive; lowest posed surface on the floor of the standing first pose; smallest-circle rigid offset of all 2 cm band contacts",
+        "maximum_floor_correction_m": 0.1462259734897352,
+        "endpoint_translation_delta_m": 0.7769037421274996,
+        "before": {
+          "max_sole_penetration_m": 0.14041198593524173,
+          "max_sole_slip_m": 0.7653344672121266,
+          "max_hull_penetration_m": 0.1415934043515735,
+          "max_contact_slip_m": 0.7653344672121266
+        },
+        "after": {
+          "max_sole_penetration_m": 0.0,
+          "max_sole_slip_m": 0.008390290757439177,
+          "max_hull_penetration_m": 0.0,
+          "max_contact_slip_m": 0.008488627786446488
+        },
+        "sha256_after": "83182a006350287ac9235d452721e090b68f5bb5615fe4bc3d326c029dc27b4a",
+        "leg_contact_correction": {
+          "method": "mirrored quaternion midpoint of bilateral hip and knee collapse",
+          "key_hz": 240,
+          "keys": 289,
+          "duration_s": 1.2000000476837158,
+          "replaced_sampler_indices": {
+            "Thigh_L/rotation": 94,
+            "Thigh_R/rotation": 82,
+            "Shin_L/rotation": 97,
+            "Shin_R/rotation": 85
+          },
+          "original_geometry_and_weights_preserved": true
+        },
+        "floor_limit_m": 0.01,
+        "slip_release_limit_m": 0.015,
+        "slip_within_release_limit": true,
+        "original_derivative_prefix_preserved": true,
+        "other_animations_preserved": true
+      },
+      "installed_sha256": "83182a006350287ac9235d452721e090b68f5bb5615fe4bc3d326c029dc27b4a"
+    },
+    {
+      "level": 1,
+      "sole_planes": {
+        "L": {
+          "rest_normal": [
+            0.8834862228720497,
+            0.15043716664262896,
+            -0.4436448499507423
+          ],
+          "plane_offset": -0.00836009901622468,
+          "area_m2": 0.008251136449192582,
+          "dominance": 3.602849016537127,
+          "residual_m": 0.0017876480383145505,
+          "samples": 6,
+          "mirror_deg": 6.931323151226365,
+          "primitive": 0,
+          "lod0_angle_deg": 0.6626038340361139
+        },
+        "R": {
+          "rest_normal": [
+            -0.9332645832753789,
+            0.12699639100528218,
+            -0.33598978299267795
+          ],
+          "plane_offset": -0.023994630229908765,
+          "area_m2": 0.004258520417587095,
+          "dominance": 1.9327663865471205,
+          "residual_m": 0.0019573371577107004,
+          "samples": 3,
+          "mirror_deg": 6.931323151226365,
+          "primitive": 0,
+          "lod0_angle_deg": 1.9426146883072903
+        }
+      },
+      "sha256": "bbab2582e359c89396e84fc27fb70f931942010674d36afb456fde72c52b94ca",
+      "original_sha256": "3d3b84d3ec0e9ddeb8f576757e0310761e4ef211c2debc1787809dacc0932b00",
+      "clips": {
+        "march": {
+          "file": "Male2_B3_Walk.bvh",
+          "source_sha256": "6cf2fcba98c7dc5c827896edccc16a8a9444350a8833a24e8ac7f6267c81cab3",
+          "source_frames": [
+            249,
+            369
+          ],
+          "source_hz": 120.0,
+          "seconds": 1.0,
+          "frames": 61,
+          "max_segment_error_m": 5.273559366969494e-16,
+          "min_sampled_sole_m": -2.9050103498277522e-09,
+          "max_sampled_sole_m": 2.2485991029013314e-09,
+          "stride_m": 1.36795,
+          "stance_fraction": 0.56,
+          "sole_clearance_curve_m": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "run": {
+          "file": "Male2_C3_Run.bvh",
+          "source_sha256": "ef33bc8c0c3472f35cb01f494265bdf383dcff006efbe88d0762ab1572f0021c",
+          "source_frames": [
+            16,
+            39
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.766666,
+          "frames": 47,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -2.0789199187002186e-10,
+          "max_sampled_sole_m": 0.14160265314318005,
+          "stride_m": 2.38253,
+          "stance_fraction": 0.35,
+          "sole_clearance_curve_m": [
+            0.06957,
+            0.05394,
+            0.03831,
+            0.02299,
+            0.00767,
+            0.00651,
+            0.00534,
+            0.00296,
+            0.00058,
+            0.00279,
+            0.005,
+            0.00281,
+            0.00061,
+            0.0,
+            0.0,
+            0.00361,
+            0.00854,
+            0.03068,
+            0.05282,
+            0.08248,
+            0.10227,
+            0.10711,
+            0.11196,
+            0.0923,
+            0.07265,
+            0.04749,
+            0.02234,
+            0.01432,
+            0.00629,
+            0.00321,
+            0.00013,
+            0.0,
+            0.0,
+            0.00213,
+            0.00533,
+            0.00616,
+            0.00699,
+            0.00979,
+            0.01259,
+            0.02998,
+            0.04738,
+            0.07665,
+            0.10593,
+            0.12999,
+            0.1416,
+            0.13499,
+            0.06957
+          ]
+        },
+        "jab_left": {
+          "file": "Male2_E1_JabLeft.bvh",
+          "source_sha256": "4decf021c38de4ba56120ffe4013964a12e34db1fbcd64c33a4cd5861370e91c",
+          "source_frames": [
+            23,
+            48
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.62,
+          "frames": 38,
+          "max_segment_error_m": 3.885780586188048e-16,
+          "min_sampled_sole_m": -1.545906141487731e-09,
+          "max_sampled_sole_m": 1.6015990769399115e-09,
+          "source_impact_frame": 35,
+          "domain_impact_seconds": 0.25,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.05116798157954399,
+            0.0,
+            0.9986900608602627
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "jab_right": {
+          "file": "Male2_E2_JabRight.bvh",
+          "source_sha256": "8a56bfb4422138f061a0e36148354a43dd62a5b9645cbdf6cee8122e5c40fde8",
+          "source_frames": [
+            12,
+            37
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.68,
+          "frames": 42,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -1.6085031098950556e-09,
+          "max_sampled_sole_m": 1.778680727877735e-09,
+          "source_impact_frame": 24,
+          "domain_impact_seconds": 0.28,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.026159822226821002,
+            0.0,
+            0.9996577732909704
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "hook_left": {
+          "file": "Male2_E5_HookLeft.bvh",
+          "source_sha256": "95e1e603bee388a0697db428947fdd03dd29885c77fabaf7411a810934b4af27",
+          "source_frames": [
+            17,
+            42
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.82,
+          "frames": 50,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -1.4345436821945612e-09,
+          "max_sampled_sole_m": 2.0153178553056206e-09,
+          "source_impact_frame": 29,
+          "domain_impact_seconds": 0.35,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            -0.2159396806738731,
+            0.0,
+            0.9764067053797131
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "hook_right": {
+          "file": "Male2_E6_HookRight.bvh",
+          "source_sha256": "f76659d78ceca948ca294b3772f40bdbdbe35006cb81b64b44197177a5d38681",
+          "source_frames": [
+            21,
+            46
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.82,
+          "frames": 50,
+          "max_segment_error_m": 5.828670879282072e-16,
+          "min_sampled_sole_m": -2.1986712039770775e-09,
+          "max_sampled_sole_m": 4.01080073293897e-11,
+          "source_impact_frame": 33,
+          "domain_impact_seconds": 0.35,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.2991209599694151,
+            0.0,
+            0.9542152017794391
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "uppercut_left": {
+          "file": "Male2_E7_UppercutLeft.bvh",
+          "source_sha256": "5188f5943c750c08eab5ec6e18aa17e1082758ba409958513185358fb4657946",
+          "source_frames": [
+            14,
+            39
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.9,
+          "frames": 55,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -1.7235944864825263e-09,
+          "max_sampled_sole_m": 2.2760388441577656e-09,
+          "source_impact_frame": 26,
+          "domain_impact_seconds": 0.385,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            -0.04404854216983981,
+            0.0,
+            0.9990293919263397
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "uppercut_right": {
+          "file": "Male2_E8_UppercutRight.bvh",
+          "source_sha256": "c705cb97efc2c41e0a8cc88a0cc73253b030e3ed082081e34f0f3425eee25240",
+          "source_frames": [
+            2,
+            27
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.9,
+          "frames": 55,
+          "max_segment_error_m": 4.718447854656915e-16,
+          "min_sampled_sole_m": -1.8032796484344915e-09,
+          "max_sampled_sole_m": 1.941295853452943e-09,
+          "source_impact_frame": 14,
+          "domain_impact_seconds": 0.385,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            -0.5617049764132873,
+            0.0,
+            0.8273376091249257
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "front_kick": {
+          "file": "Male2_G2_FrontKick.bvh",
+          "source_sha256": "2a811aed679dca3df98bf4dc1cdd39ae1353aa49dd64210ab7df32ec02dd8592",
+          "source_frames": [
+            11,
+            36
+          ],
+          "source_hz": 30.0,
+          "seconds": 1.05,
+          "frames": 64,
+          "max_segment_error_m": 4.996003610813204e-16,
+          "min_sampled_sole_m": -2.3833428290285195e-09,
+          "max_sampled_sole_m": 2.4973342689594766e-09,
+          "source_impact_frame": 23,
+          "domain_impact_seconds": 0.44,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.7052366496996108,
+            0.0,
+            0.7089719796440961
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "side_kick": {
+          "file": "Male2_G3_SidekickLeadingRight.bvh",
+          "source_sha256": "0d21dd0f27a88b95b4b475eb33915113ad47f598945db7b0f5daa2c845269f33",
+          "source_frames": [
+            12,
+            37
+          ],
+          "source_hz": 30.0,
+          "seconds": 1.2,
+          "frames": 73,
+          "max_segment_error_m": 5.551115123125783e-16,
+          "min_sampled_sole_m": -3.980104176155874e-09,
+          "max_sampled_sole_m": 2.0245748133529418e-09,
+          "source_impact_frame": 24,
+          "domain_impact_seconds": 0.51,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.08660363464486844,
+            0.0,
+            0.9962428471343211
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "block": {
+          "file": "Male2_E13_BlockRightHigh.bvh",
+          "source_sha256": "96f498f3a35ac48f5ff39a5a0e8d710a53f30d33b08c96408768f3fa2cea6c4f",
+          "source_frames": [
+            12,
+            37
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.85,
+          "frames": 52,
+          "max_segment_error_m": 5.551115123125783e-16,
+          "min_sampled_sole_m": -7.803459877990418e-10,
+          "max_sampled_sole_m": 2.1370180600154345e-09,
+          "source_impact_frame": 24,
+          "domain_impact_seconds": 0.33,
+          "facing_reference": "recorded_hip_stance",
+          "source_forward": [
+            0.8411772837782682,
+            -0.0,
+            0.5407594449063418
+          ],
+          "recorded_foot_yaw_preserved": false
+        },
+        "idle": {
+          "source": "existing original idle torso; rest-forward head with bounded breath; mesh-calibrated standing legs",
+          "original_head_yaw_deg": {
+            "min": -2.4897905004658205,
+            "max": 2.4871698467860512
+          },
+          "corrected_head_yaw_deg": {
+            "min": -1.0,
+            "max": 1.0
+          },
+          "frames": 121,
+          "seconds": 2.0,
+          "max_two_sole_height_difference_m": 0.007219672207507882,
+          "sole_frames": {
+            "L": {
+              "samples": 6,
+              "rest_normal": [
+                0.8834862228720497,
+                0.15043716664262896,
+                -0.4436448499507423
+              ]
+            },
+            "R": {
+              "samples": 3,
+              "rest_normal": [
+                -0.9332645832753789,
+                0.12699639100528218,
+                -0.33598978299267795
+              ]
+            }
+          }
+        }
+      },
+      "original_mesh_skin_materials_and_binary_preserved": false,
+      "original_positions_materials_bind_matrices_preserved": true,
+      "original_binary_prefix_preserved": true,
+      "surface_review": {
+        "pose_samples": 140,
+        "surfaces": [
+          {
+            "vertices": 8326,
+            "edges": 13542,
+            "changed_vertices": 0,
+            "before_edges": 7,
+            "after_edges": 7,
+            "before_max_excess_m": 0.09599710175541487,
+            "after_max_excess_m": 0.09599710175541487,
+            "initial_candidate_vertices": 0,
+            "confident_garment_vertices": 72,
+            "remaining_arm_weight_on_confident_vertices": 1.0000000747386366,
+            "new_overstretched_edges": 0
+          },
+          {
+            "vertices": 149,
+            "edges": 35,
+            "changed_vertices": 0,
+            "before_edges": 0,
+            "after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "initial_candidate_vertices": 0,
+            "confident_garment_vertices": 0,
+            "remaining_arm_weight_on_confident_vertices": 0.0,
+            "new_overstretched_edges": 0
+          },
+          {
+            "vertices": 3860,
+            "edges": 10975,
+            "changed_vertices": 0,
+            "before_edges": 22,
+            "after_edges": 22,
+            "before_max_excess_m": 0.014669699187154245,
+            "after_max_excess_m": 0.014669699187154245,
+            "initial_candidate_vertices": 0,
+            "confident_garment_vertices": 0,
+            "remaining_arm_weight_on_confident_vertices": 0.0,
+            "new_overstretched_edges": 0
+          }
+        ],
+        "changed_vertices": 0,
+        "remaining_overstretched_edges": 29,
+        "status": "unresolved_surface_deformation"
+      },
+      "weapon_review": {
+        "separate_weapon_geometry_removed": true,
+        "source_weapon_vertices": 994,
+        "residual_faces_removed": 2,
+        "preserved_skin_faces": 153,
+        "surfaces": [
+          {
+            "faces_before": 6291,
+            "faces_after": 6289,
+            "removed": 2
+          },
+          {
+            "faces_before": 12,
+            "faces_after": 12,
+            "removed": 0
+          },
+          {
+            "faces_before": 7120,
+            "faces_after": 7120,
+            "removed": 0
+          }
+        ],
+        "remaining_fused_hilt_visual_review_required": true
+      },
+      "hand_island_review": {
+        "pose_samples": 140,
+        "radius_m": 0.06,
+        "surfaces": [
+          {
+            "vertices": 8326,
+            "islands": 1093,
+            "candidate_islands": 66,
+            "body_vertices": 24,
+            "hand_vertices": 402,
+            "seam_flipped_islands": 7,
+            "before_edges": 7,
+            "after_edges": 7,
+            "trial_after_edges": 7,
+            "before_max_excess_m": 0.09599709863352307,
+            "after_max_excess_m": 0.09599709863352307,
+            "seam_pairs_opening_over_20mm": 0,
+            "max_seam_opening_m": 0.0,
+            "accepted": false
+          },
+          {
+            "vertices": 149,
+            "islands": 126,
+            "candidate_islands": 7,
+            "body_vertices": 0,
+            "hand_vertices": 11,
+            "seam_flipped_islands": 0,
+            "before_edges": 0,
+            "after_edges": 0,
+            "trial_after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "seam_pairs_opening_over_20mm": 0,
+            "max_seam_opening_m": 0.0,
+            "accepted": false
+          },
+          {
+            "vertices": 3860,
+            "islands": 5,
+            "candidate_islands": 0,
+            "body_vertices": 0,
+            "hand_vertices": 0,
+            "seam_flipped_islands": 0,
+            "before_edges": 22,
+            "after_edges": 22,
+            "trial_after_edges": 22,
+            "before_max_excess_m": 0.014669698993715799,
+            "after_max_excess_m": 0.014669698993715799,
+            "seam_pairs_opening_over_20mm": 0,
+            "max_seam_opening_m": 0.0,
+            "accepted": false
+          }
+        ],
+        "changed_vertices": 0,
+        "status": "unchanged"
+      },
+      "tunic_seam_review": {
+        "sample_hz": 60,
+        "additional_sample_hz": {
+          "uppercut_left": 240
+        },
+        "pose_samples": 1335,
+        "skin_edge_violations_before": 0,
+        "skin_edge_violations_after": 0,
+        "changed_vertices": 0,
+        "active_derivative_weights_changed": false,
+        "original_binary_prefix_preserved": true,
+        "geometry_joint_assignments_and_animations_preserved": true,
+        "surfaces": [
+          {
+            "vertices": 8326,
+            "edges": 13537,
+            "violations_before": 0,
+            "maximum_excess_before_m": 0.0,
+            "changed_vertices": 0,
+            "violations_after": 0
+          },
+          {
+            "vertices": 149,
+            "edges": 35,
+            "violations_before": 0,
+            "maximum_excess_before_m": 0.0,
+            "changed_vertices": 0,
+            "violations_after": 0
+          },
+          {
+            "vertices": 3860,
+            "edges": 10975,
+            "violations_before": 0,
+            "maximum_excess_before_m": 0.0,
+            "changed_vertices": 0,
+            "violations_after": 0
+          }
+        ]
+      },
+      "death_grounding": {
+        "path": "hero_meshy_italia_1.glb",
+        "clip": "death",
+        "sha256_before": "0369eec6f68d2a031dc78e5c2300b3bc7ebefb211fec17e8fb3ff117341eb58f",
+        "keys": 289,
+        "key_hz": 240,
+        "measured_hz": 60,
+        "duration_s": 1.2000000476837158,
+        "method": "CPU linear blend skinning of every exported skinned primitive; lowest posed surface on the floor of the standing first pose; smallest-circle rigid offset of all 2 cm band contacts",
+        "maximum_floor_correction_m": 0.14617079402471866,
+        "endpoint_translation_delta_m": 0.7764659185208288,
+        "before": {
+          "max_sole_penetration_m": 0.13928664116076592,
+          "max_sole_slip_m": 0.7635368946330071,
+          "max_hull_penetration_m": 0.14153822487930426,
+          "max_contact_slip_m": 0.7635368946330071
+        },
+        "after": {
+          "max_sole_penetration_m": 0.0,
+          "max_sole_slip_m": 0.008699957223058613,
+          "max_hull_penetration_m": 0.0,
+          "max_contact_slip_m": 0.008888702921891908
+        },
+        "sha256_after": "fa40fff84e4f3f4367cff90b2e27fbee01870b8a187c2cb18161aa7364b4d5ed",
+        "leg_contact_correction": {
+          "method": "mirrored quaternion midpoint of bilateral hip and knee collapse",
+          "key_hz": 240,
+          "keys": 289,
+          "duration_s": 1.2000000476837158,
+          "replaced_sampler_indices": {
+            "Thigh_L/rotation": 94,
+            "Thigh_R/rotation": 82,
+            "Shin_L/rotation": 97,
+            "Shin_R/rotation": 85
+          },
+          "original_geometry_and_weights_preserved": true
+        },
+        "floor_limit_m": 0.01,
+        "slip_release_limit_m": 0.015,
+        "slip_within_release_limit": true,
+        "original_derivative_prefix_preserved": true,
+        "other_animations_preserved": true
+      },
+      "installed_sha256": "fa40fff84e4f3f4367cff90b2e27fbee01870b8a187c2cb18161aa7364b4d5ed"
+    },
+    {
+      "level": 2,
+      "sole_planes": {
+        "L": {
+          "rest_normal": [
+            0.8873196068116403,
+            0.16677580137156228,
+            -0.42994156282512297
+          ],
+          "plane_offset": -0.01044257519919196,
+          "area_m2": 0.007187254763824135,
+          "dominance": 3.3937312177310166,
+          "residual_m": 0.0014966485502855222,
+          "samples": 2,
+          "mirror_deg": 4.1408177315759485,
+          "primitive": 0,
+          "lod0_angle_deg": 1.7718468816836288
+        },
+        "R": {
+          "rest_normal": [
+            -0.8947933659413531,
+            0.2238733266622243,
+            -0.3862972506717242
+          ],
+          "plane_offset": -0.01835435330461092,
+          "area_m2": 0.006784869740886843,
+          "dominance": 3.843787432425628,
+          "residual_m": 0.002419058347235616,
+          "samples": 2,
+          "mirror_deg": 4.1408177315759485,
+          "primitive": 0,
+          "lod0_angle_deg": 4.726978206521432
+        }
+      },
+      "sha256": "5f6a60dc334e566f2b75fe11d5f44ef2aa3bc1226a4d265031c3f163398f58e9",
+      "original_sha256": "e0be59f23c3315fbcfef80291e79f4464a3f0073bb6b38ffeccf22109bbb3471",
+      "clips": {
+        "march": {
+          "file": "Male2_B3_Walk.bvh",
+          "source_sha256": "6cf2fcba98c7dc5c827896edccc16a8a9444350a8833a24e8ac7f6267c81cab3",
+          "source_frames": [
+            249,
+            369
+          ],
+          "source_hz": 120.0,
+          "seconds": 1.0,
+          "frames": 61,
+          "max_segment_error_m": 5.273559366969494e-16,
+          "min_sampled_sole_m": -5.5519118732546955e-09,
+          "max_sampled_sole_m": 4.4907698376850845e-09,
+          "stride_m": 1.36795,
+          "stance_fraction": 0.56,
+          "sole_clearance_curve_m": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "run": {
+          "file": "Male2_C3_Run.bvh",
+          "source_sha256": "ef33bc8c0c3472f35cb01f494265bdf383dcff006efbe88d0762ab1572f0021c",
+          "source_frames": [
+            16,
+            39
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.766666,
+          "frames": 47,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -1.2459038490296708e-09,
+          "max_sampled_sole_m": 0.1416026532457516,
+          "stride_m": 2.38253,
+          "stance_fraction": 0.35,
+          "sole_clearance_curve_m": [
+            0.06957,
+            0.05394,
+            0.03831,
+            0.02299,
+            0.00767,
+            0.00651,
+            0.00534,
+            0.00296,
+            0.00058,
+            0.00279,
+            0.005,
+            0.00281,
+            0.00061,
+            0.0,
+            0.0,
+            0.00361,
+            0.00854,
+            0.03068,
+            0.05282,
+            0.08248,
+            0.10227,
+            0.10711,
+            0.11196,
+            0.0923,
+            0.07265,
+            0.04749,
+            0.02234,
+            0.01432,
+            0.00629,
+            0.00321,
+            0.00013,
+            0.0,
+            0.0,
+            0.00213,
+            0.00533,
+            0.00616,
+            0.00699,
+            0.00979,
+            0.01259,
+            0.02998,
+            0.04738,
+            0.07665,
+            0.10593,
+            0.12999,
+            0.1416,
+            0.13499,
+            0.06957
+          ]
+        },
+        "jab_left": {
+          "file": "Male2_E1_JabLeft.bvh",
+          "source_sha256": "4decf021c38de4ba56120ffe4013964a12e34db1fbcd64c33a4cd5861370e91c",
+          "source_frames": [
+            23,
+            48
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.62,
+          "frames": 38,
+          "max_segment_error_m": 3.885780586188048e-16,
+          "min_sampled_sole_m": -1.4851795271039747e-09,
+          "max_sampled_sole_m": -1.3293880768612282e-09,
+          "source_impact_frame": 35,
+          "domain_impact_seconds": 0.25,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.05116798157954399,
+            0.0,
+            0.9986900608602627
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "jab_right": {
+          "file": "Male2_E2_JabRight.bvh",
+          "source_sha256": "8a56bfb4422138f061a0e36148354a43dd62a5b9645cbdf6cee8122e5c40fde8",
+          "source_frames": [
+            12,
+            37
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.68,
+          "frames": 42,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -5.2037657513584245e-09,
+          "max_sampled_sole_m": 4.95206446527231e-09,
+          "source_impact_frame": 24,
+          "domain_impact_seconds": 0.28,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.026159822226821002,
+            0.0,
+            0.9996577732909704
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "hook_left": {
+          "file": "Male2_E5_HookLeft.bvh",
+          "source_sha256": "95e1e603bee388a0697db428947fdd03dd29885c77fabaf7411a810934b4af27",
+          "source_frames": [
+            17,
+            42
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.82,
+          "frames": 50,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -6.014867066563514e-09,
+          "max_sampled_sole_m": 4.468422591554714e-09,
+          "source_impact_frame": 29,
+          "domain_impact_seconds": 0.35,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            -0.2159396806738731,
+            0.0,
+            0.9764067053797131
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "hook_right": {
+          "file": "Male2_E6_HookRight.bvh",
+          "source_sha256": "f76659d78ceca948ca294b3772f40bdbdbe35006cb81b64b44197177a5d38681",
+          "source_frames": [
+            21,
+            46
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.82,
+          "frames": 50,
+          "max_segment_error_m": 5.828670879282072e-16,
+          "min_sampled_sole_m": -4.395513981532927e-09,
+          "max_sampled_sole_m": 6.6474827150313275e-09,
+          "source_impact_frame": 33,
+          "domain_impact_seconds": 0.35,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.2991209599694151,
+            0.0,
+            0.9542152017794391
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "uppercut_left": {
+          "file": "Male2_E7_UppercutLeft.bvh",
+          "source_sha256": "5188f5943c750c08eab5ec6e18aa17e1082758ba409958513185358fb4657946",
+          "source_frames": [
+            14,
+            39
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.9,
+          "frames": 55,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -4.056737487682363e-09,
+          "max_sampled_sole_m": 5.552961267464749e-09,
+          "source_impact_frame": 26,
+          "domain_impact_seconds": 0.385,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            -0.04404854216983981,
+            0.0,
+            0.9990293919263397
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "uppercut_right": {
+          "file": "Male2_E8_UppercutRight.bvh",
+          "source_sha256": "c705cb97efc2c41e0a8cc88a0cc73253b030e3ed082081e34f0f3425eee25240",
+          "source_frames": [
+            2,
+            27
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.9,
+          "frames": 55,
+          "max_segment_error_m": 4.718447854656915e-16,
+          "min_sampled_sole_m": -6.62714698166637e-09,
+          "max_sampled_sole_m": 3.692164274245727e-09,
+          "source_impact_frame": 14,
+          "domain_impact_seconds": 0.385,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            -0.5617049764132873,
+            0.0,
+            0.8273376091249257
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "front_kick": {
+          "file": "Male2_G2_FrontKick.bvh",
+          "source_sha256": "2a811aed679dca3df98bf4dc1cdd39ae1353aa49dd64210ab7df32ec02dd8592",
+          "source_frames": [
+            11,
+            36
+          ],
+          "source_hz": 30.0,
+          "seconds": 1.05,
+          "frames": 64,
+          "max_segment_error_m": 4.996003610813204e-16,
+          "min_sampled_sole_m": -8.211983914280731e-09,
+          "max_sampled_sole_m": 8.573853861969874e-09,
+          "source_impact_frame": 23,
+          "domain_impact_seconds": 0.44,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.7052366496996108,
+            0.0,
+            0.7089719796440961
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "side_kick": {
+          "file": "Male2_G3_SidekickLeadingRight.bvh",
+          "source_sha256": "0d21dd0f27a88b95b4b475eb33915113ad47f598945db7b0f5daa2c845269f33",
+          "source_frames": [
+            12,
+            37
+          ],
+          "source_hz": 30.0,
+          "seconds": 1.2,
+          "frames": 73,
+          "max_segment_error_m": 5.551115123125783e-16,
+          "min_sampled_sole_m": -3.086525900153087e-09,
+          "max_sampled_sole_m": 5.008843240719142e-09,
+          "source_impact_frame": 24,
+          "domain_impact_seconds": 0.51,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.08660363464486844,
+            0.0,
+            0.9962428471343211
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "block": {
+          "file": "Male2_E13_BlockRightHigh.bvh",
+          "source_sha256": "96f498f3a35ac48f5ff39a5a0e8d710a53f30d33b08c96408768f3fa2cea6c4f",
+          "source_frames": [
+            12,
+            37
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.85,
+          "frames": 52,
+          "max_segment_error_m": 5.551115123125783e-16,
+          "min_sampled_sole_m": -1.4901668058790198e-09,
+          "max_sampled_sole_m": -1.3643182263187864e-09,
+          "source_impact_frame": 24,
+          "domain_impact_seconds": 0.33,
+          "facing_reference": "recorded_hip_stance",
+          "source_forward": [
+            0.8411772837782682,
+            -0.0,
+            0.5407594449063418
+          ],
+          "recorded_foot_yaw_preserved": false
+        },
+        "idle": {
+          "source": "existing original idle torso; rest-forward head with bounded breath; mesh-calibrated standing legs",
+          "original_head_yaw_deg": {
+            "min": -2.4897905004658205,
+            "max": 2.4871698467860512
+          },
+          "corrected_head_yaw_deg": {
+            "min": -1.0,
+            "max": 1.0
+          },
+          "frames": 121,
+          "seconds": 2.0,
+          "max_two_sole_height_difference_m": 0.000914359278742647,
+          "sole_frames": {
+            "L": {
+              "samples": 2,
+              "rest_normal": [
+                0.8873196068116403,
+                0.16677580137156228,
+                -0.42994156282512297
+              ]
+            },
+            "R": {
+              "samples": 2,
+              "rest_normal": [
+                -0.8947933659413531,
+                0.2238733266622243,
+                -0.3862972506717242
+              ]
+            }
+          }
+        }
+      },
+      "original_mesh_skin_materials_and_binary_preserved": false,
+      "original_positions_materials_bind_matrices_preserved": true,
+      "original_binary_prefix_preserved": true,
+      "surface_review": {
+        "pose_samples": 140,
+        "surfaces": [
+          {
+            "vertices": 3665,
+            "edges": 5148,
+            "changed_vertices": 0,
+            "before_edges": 4,
+            "after_edges": 4,
+            "before_max_excess_m": 0.03760707959561195,
+            "after_max_excess_m": 0.03760707959561195,
+            "initial_candidate_vertices": 0,
+            "confident_garment_vertices": 43,
+            "remaining_arm_weight_on_confident_vertices": 1.0000000472646207,
+            "new_overstretched_edges": 0
+          },
+          {
+            "vertices": 116,
+            "edges": 19,
+            "changed_vertices": 0,
+            "before_edges": 0,
+            "after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "initial_candidate_vertices": 0,
+            "confident_garment_vertices": 0,
+            "remaining_arm_weight_on_confident_vertices": 0.0,
+            "new_overstretched_edges": 0
+          },
+          {
+            "vertices": 1252,
+            "edges": 3419,
+            "changed_vertices": 0,
+            "before_edges": 3,
+            "after_edges": 3,
+            "before_max_excess_m": 0.009403250129541227,
+            "after_max_excess_m": 0.009403250129541227,
+            "initial_candidate_vertices": 0,
+            "confident_garment_vertices": 0,
+            "remaining_arm_weight_on_confident_vertices": 0.0,
+            "new_overstretched_edges": 0
+          }
+        ],
+        "changed_vertices": 0,
+        "remaining_overstretched_edges": 7,
+        "status": "unresolved_surface_deformation"
+      },
+      "weapon_review": {
+        "separate_weapon_geometry_removed": true,
+        "source_weapon_vertices": 443,
+        "residual_faces_removed": 1,
+        "preserved_skin_faces": 67,
+        "surfaces": [
+          {
+            "faces_before": 2185,
+            "faces_after": 2184,
+            "removed": 1
+          },
+          {
+            "faces_before": 7,
+            "faces_after": 7,
+            "removed": 0
+          },
+          {
+            "faces_before": 2172,
+            "faces_after": 2172,
+            "removed": 0
+          }
+        ],
+        "remaining_fused_hilt_visual_review_required": true
+      },
+      "hand_island_review": {
+        "pose_samples": 140,
+        "radius_m": 0.06,
+        "surfaces": [
+          {
+            "vertices": 3665,
+            "islands": 712,
+            "candidate_islands": 34,
+            "body_vertices": 0,
+            "hand_vertices": 152,
+            "seam_flipped_islands": 4,
+            "before_edges": 4,
+            "after_edges": 4,
+            "trial_after_edges": 4,
+            "before_max_excess_m": 0.03760707783294749,
+            "after_max_excess_m": 0.03760707783294749,
+            "seam_pairs_opening_over_20mm": 0,
+            "max_seam_opening_m": 0.0,
+            "accepted": false
+          },
+          {
+            "vertices": 116,
+            "islands": 104,
+            "candidate_islands": 4,
+            "body_vertices": 0,
+            "hand_vertices": 4,
+            "seam_flipped_islands": 0,
+            "before_edges": 0,
+            "after_edges": 0,
+            "trial_after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "seam_pairs_opening_over_20mm": 0,
+            "max_seam_opening_m": 0.0,
+            "accepted": false
+          },
+          {
+            "vertices": 1252,
+            "islands": 5,
+            "candidate_islands": 0,
+            "body_vertices": 0,
+            "hand_vertices": 0,
+            "seam_flipped_islands": 0,
+            "before_edges": 3,
+            "after_edges": 3,
+            "trial_after_edges": 3,
+            "before_max_excess_m": 0.009403250256326157,
+            "after_max_excess_m": 0.009403250256326157,
+            "seam_pairs_opening_over_20mm": 0,
+            "max_seam_opening_m": 0.0,
+            "accepted": false
+          }
+        ],
+        "changed_vertices": 0,
+        "status": "unchanged"
+      },
+      "tunic_seam_review": {
+        "sample_hz": 60,
+        "additional_sample_hz": {
+          "uppercut_left": 240
+        },
+        "pose_samples": 1335,
+        "skin_edge_violations_before": 0,
+        "skin_edge_violations_after": 0,
+        "changed_vertices": 0,
+        "active_derivative_weights_changed": false,
+        "original_binary_prefix_preserved": true,
+        "geometry_joint_assignments_and_animations_preserved": true,
+        "surfaces": [
+          {
+            "vertices": 3665,
+            "edges": 5147,
+            "violations_before": 0,
+            "maximum_excess_before_m": 0.0,
+            "changed_vertices": 0,
+            "violations_after": 0
+          },
+          {
+            "vertices": 116,
+            "edges": 19,
+            "violations_before": 0,
+            "maximum_excess_before_m": 0.0,
+            "changed_vertices": 0,
+            "violations_after": 0
+          },
+          {
+            "vertices": 1252,
+            "edges": 3419,
+            "violations_before": 0,
+            "maximum_excess_before_m": 0.0,
+            "changed_vertices": 0,
+            "violations_after": 0
+          }
+        ]
+      },
+      "death_grounding": {
+        "path": "hero_meshy_italia_2.glb",
+        "clip": "death",
+        "sha256_before": "20c27c73dc3dafaaa91a8ad16e49f38a35e4ccba244790135e42ffff8b03481f",
+        "keys": 289,
+        "key_hz": 240,
+        "measured_hz": 60,
+        "duration_s": 1.2000000476837158,
+        "method": "CPU linear blend skinning of every exported skinned primitive; lowest posed surface on the floor of the standing first pose; smallest-circle rigid offset of all 2 cm band contacts",
+        "maximum_floor_correction_m": 0.14809004370023982,
+        "endpoint_translation_delta_m": 0.7783344584762757,
+        "before": {
+          "max_sole_penetration_m": 0.14364161576269271,
+          "max_sole_slip_m": 0.7611852921097492,
+          "max_hull_penetration_m": 0.14364161576269271,
+          "max_contact_slip_m": 0.7611852921097492
+        },
+        "after": {
+          "max_sole_penetration_m": 6.6400988933093714e-09,
+          "max_sole_slip_m": 0.008654642234751996,
+          "max_hull_penetration_m": 6.6400988933093714e-09,
+          "max_contact_slip_m": 0.008654642234751996
+        },
+        "sha256_after": "e427b6a846621d0d5a08cfdac7e20928f2e7c7960624b639410844ed6b1019f6",
+        "leg_contact_correction": {
+          "method": "mirrored quaternion midpoint of bilateral hip and knee collapse",
+          "key_hz": 240,
+          "keys": 289,
+          "duration_s": 1.2000000476837158,
+          "replaced_sampler_indices": {
+            "Thigh_L/rotation": 94,
+            "Thigh_R/rotation": 82,
+            "Shin_L/rotation": 97,
+            "Shin_R/rotation": 85
+          },
+          "original_geometry_and_weights_preserved": true
+        },
+        "floor_limit_m": 0.01,
+        "slip_release_limit_m": 0.015,
+        "slip_within_release_limit": true,
+        "original_derivative_prefix_preserved": true,
+        "other_animations_preserved": true
+      },
+      "installed_sha256": "e427b6a846621d0d5a08cfdac7e20928f2e7c7960624b639410844ed6b1019f6"
+    },
+    {
+      "level": 3,
+      "sole_planes": {
+        "L": {
+          "rest_normal": [
+            0.9353132737263683,
+            0.20771672103297165,
+            -0.2864312200067831
+          ],
+          "plane_offset": -0.05439620163611571,
+          "area_m2": 0.007375552760525843,
+          "dominance": 2.3563319138113705,
+          "residual_m": 0.0019721749148905016,
+          "samples": 2,
+          "mirror_deg": 4.63011880666383,
+          "primitive": 0,
+          "lod0_angle_deg": 10.688985151892052
+        },
+        "R": {
+          "rest_normal": [
+            -0.9037040241001245,
+            0.25251585140792054,
+            -0.3457669469642443
+          ],
+          "plane_offset": -0.04415736378510427,
+          "area_m2": 0.006515588868725695,
+          "dominance": 3.0085220329049354,
+          "residual_m": 0.0009553194537199884,
+          "samples": 2,
+          "mirror_deg": 4.63011880666383,
+          "primitive": 0,
+          "lod0_angle_deg": 5.858854799167329
+        }
+      },
+      "sha256": "3a5dee1c4291f06ecfcfee13a88b0c6f652163194801722db42b3b27b8ce6430",
+      "original_sha256": "083754e89946df2906c351f1902af1e5cf06cbd6553afc046554911247fa67cc",
+      "clips": {
+        "march": {
+          "file": "Male2_B3_Walk.bvh",
+          "source_sha256": "6cf2fcba98c7dc5c827896edccc16a8a9444350a8833a24e8ac7f6267c81cab3",
+          "source_frames": [
+            249,
+            369
+          ],
+          "source_hz": 120.0,
+          "seconds": 1.0,
+          "frames": 61,
+          "max_segment_error_m": 5.273559366969494e-16,
+          "min_sampled_sole_m": -3.0833081114331473e-09,
+          "max_sampled_sole_m": 2.9360481353015583e-09,
+          "stride_m": 1.36795,
+          "stance_fraction": 0.56,
+          "sole_clearance_curve_m": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "run": {
+          "file": "Male2_C3_Run.bvh",
+          "source_sha256": "ef33bc8c0c3472f35cb01f494265bdf383dcff006efbe88d0762ab1572f0021c",
+          "source_frames": [
+            16,
+            39
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.766666,
+          "frames": 47,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": 9.975391843729622e-10,
+          "max_sampled_sole_m": 0.14160265266340744,
+          "stride_m": 2.38253,
+          "stance_fraction": 0.35,
+          "sole_clearance_curve_m": [
+            0.06957,
+            0.05394,
+            0.03831,
+            0.02299,
+            0.00767,
+            0.00651,
+            0.00534,
+            0.00296,
+            0.00058,
+            0.00279,
+            0.005,
+            0.00281,
+            0.00061,
+            0.0,
+            0.0,
+            0.00361,
+            0.00854,
+            0.03068,
+            0.05282,
+            0.08248,
+            0.10227,
+            0.10711,
+            0.11196,
+            0.0923,
+            0.07265,
+            0.04749,
+            0.02234,
+            0.01432,
+            0.00629,
+            0.00321,
+            0.00013,
+            0.0,
+            0.0,
+            0.00213,
+            0.00533,
+            0.00616,
+            0.00699,
+            0.00979,
+            0.01259,
+            0.02998,
+            0.04738,
+            0.07665,
+            0.10593,
+            0.12999,
+            0.1416,
+            0.13499,
+            0.06957
+          ]
+        },
+        "jab_left": {
+          "file": "Male2_E1_JabLeft.bvh",
+          "source_sha256": "4decf021c38de4ba56120ffe4013964a12e34db1fbcd64c33a4cd5861370e91c",
+          "source_frames": [
+            23,
+            48
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.62,
+          "frames": 38,
+          "max_segment_error_m": 3.885780586188048e-16,
+          "min_sampled_sole_m": -2.7264738466058203e-09,
+          "max_sampled_sole_m": 1.5398409933820305e-09,
+          "source_impact_frame": 35,
+          "domain_impact_seconds": 0.25,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.05116798157954399,
+            0.0,
+            0.9986900608602627
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "jab_right": {
+          "file": "Male2_E2_JabRight.bvh",
+          "source_sha256": "8a56bfb4422138f061a0e36148354a43dd62a5b9645cbdf6cee8122e5c40fde8",
+          "source_frames": [
+            12,
+            37
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.68,
+          "frames": 42,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -8.351172997080713e-09,
+          "max_sampled_sole_m": 1.8513335801111585e-09,
+          "source_impact_frame": 24,
+          "domain_impact_seconds": 0.28,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.026159822226821002,
+            0.0,
+            0.9996577732909704
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "hook_left": {
+          "file": "Male2_E5_HookLeft.bvh",
+          "source_sha256": "95e1e603bee388a0697db428947fdd03dd29885c77fabaf7411a810934b4af27",
+          "source_frames": [
+            17,
+            42
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.82,
+          "frames": 50,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -7.592564108265912e-09,
+          "max_sampled_sole_m": 1.888115151819767e-09,
+          "source_impact_frame": 29,
+          "domain_impact_seconds": 0.35,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            -0.2159396806738731,
+            0.0,
+            0.9764067053797131
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "hook_right": {
+          "file": "Male2_E6_HookRight.bvh",
+          "source_sha256": "f76659d78ceca948ca294b3772f40bdbdbe35006cb81b64b44197177a5d38681",
+          "source_frames": [
+            21,
+            46
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.82,
+          "frames": 50,
+          "max_segment_error_m": 5.828670879282072e-16,
+          "min_sampled_sole_m": -9.853782508643239e-09,
+          "max_sampled_sole_m": 2.2582012103321053e-09,
+          "source_impact_frame": 33,
+          "domain_impact_seconds": 0.35,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.2991209599694151,
+            0.0,
+            0.9542152017794391
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "uppercut_left": {
+          "file": "Male2_E7_UppercutLeft.bvh",
+          "source_sha256": "5188f5943c750c08eab5ec6e18aa17e1082758ba409958513185358fb4657946",
+          "source_frames": [
+            14,
+            39
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.9,
+          "frames": 55,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -8.651194653415832e-09,
+          "max_sampled_sole_m": 2.106323673509473e-09,
+          "source_impact_frame": 26,
+          "domain_impact_seconds": 0.385,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            -0.04404854216983981,
+            0.0,
+            0.9990293919263397
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "uppercut_right": {
+          "file": "Male2_E8_UppercutRight.bvh",
+          "source_sha256": "c705cb97efc2c41e0a8cc88a0cc73253b030e3ed082081e34f0f3425eee25240",
+          "source_frames": [
+            2,
+            27
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.9,
+          "frames": 55,
+          "max_segment_error_m": 4.440892098500626e-16,
+          "min_sampled_sole_m": -6.97373290650239e-09,
+          "max_sampled_sole_m": 1.765976118425327e-09,
+          "source_impact_frame": 14,
+          "domain_impact_seconds": 0.385,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            -0.5617049764132873,
+            0.0,
+            0.8273376091249257
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "front_kick": {
+          "file": "Male2_G2_FrontKick.bvh",
+          "source_sha256": "2a811aed679dca3df98bf4dc1cdd39ae1353aa49dd64210ab7df32ec02dd8592",
+          "source_frames": [
+            11,
+            36
+          ],
+          "source_hz": 30.0,
+          "seconds": 1.05,
+          "frames": 64,
+          "max_segment_error_m": 4.996003610813204e-16,
+          "min_sampled_sole_m": -1.1830511548622255e-08,
+          "max_sampled_sole_m": 2.5483901759292354e-09,
+          "source_impact_frame": 23,
+          "domain_impact_seconds": 0.44,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.7052366496996108,
+            0.0,
+            0.7089719796440961
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "side_kick": {
+          "file": "Male2_G3_SidekickLeadingRight.bvh",
+          "source_sha256": "0d21dd0f27a88b95b4b475eb33915113ad47f598945db7b0f5daa2c845269f33",
+          "source_frames": [
+            12,
+            37
+          ],
+          "source_hz": 30.0,
+          "seconds": 1.2,
+          "frames": 73,
+          "max_segment_error_m": 5.551115123125783e-16,
+          "min_sampled_sole_m": -7.421248709093761e-09,
+          "max_sampled_sole_m": 3.2652896490197383e-09,
+          "source_impact_frame": 24,
+          "domain_impact_seconds": 0.51,
+          "facing_reference": "recorded_strike_target",
+          "source_forward": [
+            0.08660363464486844,
+            0.0,
+            0.9962428471343211
+          ],
+          "recorded_foot_yaw_preserved": true
+        },
+        "block": {
+          "file": "Male2_E13_BlockRightHigh.bvh",
+          "source_sha256": "96f498f3a35ac48f5ff39a5a0e8d710a53f30d33b08c96408768f3fa2cea6c4f",
+          "source_frames": [
+            12,
+            37
+          ],
+          "source_hz": 30.0,
+          "seconds": 0.85,
+          "frames": 52,
+          "max_segment_error_m": 5.551115123125783e-16,
+          "min_sampled_sole_m": -2.7603029300205667e-09,
+          "max_sampled_sole_m": 1.5292040494592717e-09,
+          "source_impact_frame": 24,
+          "domain_impact_seconds": 0.33,
+          "facing_reference": "recorded_hip_stance",
+          "source_forward": [
+            0.8411772837782682,
+            -0.0,
+            0.5407594449063418
+          ],
+          "recorded_foot_yaw_preserved": false
+        },
+        "idle": {
+          "source": "existing original idle torso; rest-forward head with bounded breath; mesh-calibrated standing legs",
+          "original_head_yaw_deg": {
+            "min": -2.4897905004658205,
+            "max": 2.4871698467860512
+          },
+          "corrected_head_yaw_deg": {
+            "min": -1.0,
+            "max": 1.0
+          },
+          "frames": 121,
+          "seconds": 2.0,
+          "max_two_sole_height_difference_m": 0.009008078609632687,
+          "sole_frames": {
+            "L": {
+              "samples": 2,
+              "rest_normal": [
+                0.9353132737263683,
+                0.20771672103297165,
+                -0.2864312200067831
+              ]
+            },
+            "R": {
+              "samples": 2,
+              "rest_normal": [
+                -0.9037040241001245,
+                0.25251585140792054,
+                -0.3457669469642443
+              ]
+            }
+          }
+        }
+      },
+      "original_mesh_skin_materials_and_binary_preserved": false,
+      "original_positions_materials_bind_matrices_preserved": true,
+      "original_binary_prefix_preserved": true,
+      "surface_review": {
+        "pose_samples": 140,
+        "surfaces": [
+          {
+            "vertices": 1094,
+            "edges": 1372,
+            "changed_vertices": 0,
+            "before_edges": 0,
+            "after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "initial_candidate_vertices": 0,
+            "confident_garment_vertices": 5,
+            "remaining_arm_weight_on_confident_vertices": 0.01094775553792715,
+            "new_overstretched_edges": 0
+          },
+          {
+            "vertices": 81,
+            "edges": 13,
+            "changed_vertices": 0,
+            "before_edges": 0,
+            "after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "initial_candidate_vertices": 0,
+            "confident_garment_vertices": 0,
+            "remaining_arm_weight_on_confident_vertices": 0.0,
+            "new_overstretched_edges": 0
+          },
+          {
+            "vertices": 455,
+            "edges": 1162,
+            "changed_vertices": 0,
+            "before_edges": 0,
+            "after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "initial_candidate_vertices": 0,
+            "confident_garment_vertices": 0,
+            "remaining_arm_weight_on_confident_vertices": 0.0,
+            "new_overstretched_edges": 0
+          }
+        ],
+        "changed_vertices": 0,
+        "remaining_overstretched_edges": 0,
+        "status": "measured_no_large_edge_spikes"
+      },
+      "weapon_review": {
+        "separate_weapon_geometry_removed": true,
+        "source_weapon_vertices": 327,
+        "residual_faces_removed": 0,
+        "preserved_skin_faces": 17,
+        "surfaces": [
+          {
+            "faces_before": 541,
+            "faces_after": 541,
+            "removed": 0
+          },
+          {
+            "faces_before": 5,
+            "faces_after": 5,
+            "removed": 0
+          },
+          {
+            "faces_before": 712,
+            "faces_after": 712,
+            "removed": 0
+          }
+        ],
+        "remaining_fused_hilt_visual_review_required": true
+      },
+      "hand_island_review": {
+        "pose_samples": 140,
+        "radius_m": 0.06,
+        "surfaces": [
+          {
+            "vertices": 1094,
+            "islands": 272,
+            "candidate_islands": 7,
+            "body_vertices": 0,
+            "hand_vertices": 21,
+            "seam_flipped_islands": 3,
+            "before_edges": 0,
+            "after_edges": 0,
+            "trial_after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "seam_pairs_opening_over_20mm": 0,
+            "max_seam_opening_m": 0.0,
+            "accepted": false
+          },
+          {
+            "vertices": 81,
+            "islands": 73,
+            "candidate_islands": 4,
+            "body_vertices": 0,
+            "hand_vertices": 4,
+            "seam_flipped_islands": 0,
+            "before_edges": 0,
+            "after_edges": 0,
+            "trial_after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "seam_pairs_opening_over_20mm": 0,
+            "max_seam_opening_m": 0.0,
+            "accepted": false
+          },
+          {
+            "vertices": 455,
+            "islands": 5,
+            "candidate_islands": 0,
+            "body_vertices": 0,
+            "hand_vertices": 0,
+            "seam_flipped_islands": 0,
+            "before_edges": 0,
+            "after_edges": 0,
+            "trial_after_edges": 0,
+            "before_max_excess_m": 0.0,
+            "after_max_excess_m": 0.0,
+            "seam_pairs_opening_over_20mm": 0,
+            "max_seam_opening_m": 0.0,
+            "accepted": false
+          }
+        ],
+        "changed_vertices": 0,
+        "status": "unchanged"
+      },
+      "tunic_seam_review": {
+        "sample_hz": 60,
+        "additional_sample_hz": {
+          "uppercut_left": 240
+        },
+        "pose_samples": 1335,
+        "skin_edge_violations_before": 0,
+        "skin_edge_violations_after": 0,
+        "changed_vertices": 0,
+        "active_derivative_weights_changed": false,
+        "original_binary_prefix_preserved": true,
+        "geometry_joint_assignments_and_animations_preserved": true,
+        "surfaces": [
+          {
+            "vertices": 1094,
+            "edges": 1372,
+            "violations_before": 0,
+            "maximum_excess_before_m": 0.0,
+            "changed_vertices": 0,
+            "violations_after": 0
+          },
+          {
+            "vertices": 81,
+            "edges": 13,
+            "violations_before": 0,
+            "maximum_excess_before_m": 0.0,
+            "changed_vertices": 0,
+            "violations_after": 0
+          },
+          {
+            "vertices": 455,
+            "edges": 1162,
+            "violations_before": 0,
+            "maximum_excess_before_m": 0.0,
+            "changed_vertices": 0,
+            "violations_after": 0
+          }
+        ]
+      },
+      "death_grounding": {
+        "path": "hero_meshy_italia_3.glb",
+        "clip": "death",
+        "sha256_before": "2afbe5cb752c7425ecec545f155be045d3a470002e44851937354ac1d14cbfad",
+        "keys": 289,
+        "key_hz": 240,
+        "measured_hz": 60,
+        "duration_s": 1.2000000476837158,
+        "method": "CPU linear blend skinning of every exported skinned primitive; lowest posed surface on the floor of the standing first pose; smallest-circle rigid offset of all 2 cm band contacts",
+        "maximum_floor_correction_m": 0.15514393853832198,
+        "endpoint_translation_delta_m": 0.7782952839789051,
+        "before": {
+          "max_sole_penetration_m": 0.1517922359326962,
+          "max_sole_slip_m": 0.7549623677231784,
+          "max_hull_penetration_m": 0.1517922359326962,
+          "max_contact_slip_m": 0.7549623677231784
+        },
+        "after": {
+          "max_sole_penetration_m": 1.09069189097033e-09,
+          "max_sole_slip_m": 0.00428768254498287,
+          "max_hull_penetration_m": 1.09069189097033e-09,
+          "max_contact_slip_m": 0.00428768254498287
+        },
+        "sha256_after": "ef5b3b2da678a8eeeeb4bfaef7bc450be2e4d5d5b3d5c5e03268afa562db70d9",
+        "leg_contact_correction": {
+          "method": "mirrored quaternion midpoint of bilateral hip and knee collapse",
+          "key_hz": 240,
+          "keys": 289,
+          "duration_s": 1.2000000476837158,
+          "replaced_sampler_indices": {
+            "Thigh_L/rotation": 94,
+            "Thigh_R/rotation": 82,
+            "Shin_L/rotation": 97,
+            "Shin_R/rotation": 85
+          },
+          "original_geometry_and_weights_preserved": true
+        },
+        "floor_limit_m": 0.01,
+        "slip_release_limit_m": 0.015,
+        "slip_within_release_limit": true,
+        "original_derivative_prefix_preserved": true,
+        "other_animations_preserved": true
+      },
+      "installed_sha256": "ef5b3b2da678a8eeeeb4bfaef7bc450be2e4d5d5b3d5c5e03268afa562db70d9"
+    }
+  ],
+  "gaits": {
+    "march": {
+      "file": "Male2_B3_Walk.bvh",
+      "source_sha256": "6cf2fcba98c7dc5c827896edccc16a8a9444350a8833a24e8ac7f6267c81cab3",
+      "source_frames": [
+        249,
+        369
+      ],
+      "source_hz": 120.0,
+      "seconds": 1.0,
+      "frames": 61,
+      "max_segment_error_m": 5.273559366969494e-16,
+      "min_sampled_sole_m": -1.9337994853433488e-09,
+      "max_sampled_sole_m": 5.359229983956034e-09,
+      "stride_m": 1.36795,
+      "stance_fraction": 0.56,
+      "sole_clearance_curve_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "run": {
+      "file": "Male2_C3_Run.bvh",
+      "source_sha256": "ef33bc8c0c3472f35cb01f494265bdf383dcff006efbe88d0762ab1572f0021c",
+      "source_frames": [
+        16,
+        39
+      ],
+      "source_hz": 30.0,
+      "seconds": 0.766666,
+      "frames": 47,
+      "max_segment_error_m": 4.440892098500626e-16,
+      "min_sampled_sole_m": -9.05386647435686e-10,
+      "max_sampled_sole_m": 0.14160265310702805,
+      "stride_m": 2.38253,
+      "stance_fraction": 0.35,
+      "sole_clearance_curve_m": [
+        0.06957,
+        0.05394,
+        0.03831,
+        0.02299,
+        0.00767,
+        0.00651,
+        0.00534,
+        0.00296,
+        0.00058,
+        0.00279,
+        0.005,
+        0.00281,
+        0.00061,
+        0.0,
+        0.0,
+        0.00361,
+        0.00854,
+        0.03068,
+        0.05282,
+        0.08248,
+        0.10227,
+        0.10711,
+        0.11196,
+        0.0923,
+        0.07265,
+        0.04749,
+        0.02234,
+        0.01432,
+        0.00629,
+        0.00321,
+        0.00013,
+        0.0,
+        0.0,
+        0.00213,
+        0.00533,
+        0.00616,
+        0.00699,
+        0.00979,
+        0.01259,
+        0.02998,
+        0.04738,
+        0.07665,
+        0.10593,
+        0.12999,
+        0.1416,
+        0.13499,
+        0.06957
+      ]
+    }
+  }
+}

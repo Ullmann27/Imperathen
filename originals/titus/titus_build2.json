@@ -1,0 +1,123 @@
+{
+ "schema": "imperathen.story-parent-build/v1",
+ "person": "titus",
+ "asset": "story_titus",
+ "original_sha256": "ed04e600805d185136fd8b634e2ae059cad31cce7ee8ea6fe936d01962bdf2fb",
+ "rigged_sha256": "5a2ab3f72a861256b28cb8292bc60884920912e841294a8725b7e125fee6ab68",
+ "approved_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.6195014589245069,
+  "depth_per_height": 0.1858373556115952,
+  "height": 1.9022178649902344,
+  "floor": -0.9518991708755493
+ },
+ "rigged_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.6195015885319548,
+  "depth_per_height": 0.1858374109469108,
+  "height": 1.7599995136260986,
+  "floor": 1.6193840224332234e-07
+ },
+ "source_textures": {
+  "Image_0": [
+   2048,
+   2048
+  ],
+  "Image_1": [
+   2048,
+   2048
+  ],
+  "Image_2": [
+   2048,
+   2048
+  ]
+ },
+ "weld": {
+  "open_edges_as_delivered": 36586,
+  "open_edges_welded": 0,
+  "vertices": 49988
+ },
+ "joints": 57,
+ "clips": {
+  "idle": 4.0,
+  "march": 1.033,
+  "run": 0.633,
+  "talk": 3.967,
+  "look": 7.833,
+  "pick_up": 7.167,
+  "own_sword_slash": 1.5,
+  "own_jab": 1.733,
+  "own_archery_shot": 5.0
+ },
+ "strides_m": {
+  "march": 1.39,
+  "run": 2.868
+ },
+ "root_travel_m": {
+  "idle": [
+   0.032,
+   0.0
+  ],
+  "talk": [
+   0.075,
+   0.0
+  ],
+  "look": [
+   0.024,
+   0.0
+  ],
+  "pick_up": [
+   0.183,
+   0.0
+  ],
+  "own_sword_slash": [
+   0.205,
+   0.0
+  ],
+  "own_jab": [
+   0.506,
+   0.0
+  ],
+  "own_archery_shot": [
+   0.073,
+   0.0
+  ]
+ },
+ "stance_degrees_taken": {},
+ "hair_spike_vertices_laid": 0,
+ "files": [
+  {
+   "name": "story_titus_0.glb",
+   "bytes": 6936268,
+   "sha256": "cf16b33160c551cd3f9a9ccaca98d75033a77738c09aa16cdf11c253566fa66d",
+   "triangles": 32000,
+   "open_edges": 0,
+   "texture": 2048
+  },
+  {
+   "name": "story_titus_1.glb",
+   "bytes": 1792928,
+   "sha256": "57329b4093831ef617e3aa69bbd03b357b004ae48f546849b3c3d0593b8f820d",
+   "triangles": 12000,
+   "open_edges": 0,
+   "texture": 1024
+  },
+  {
+   "name": "story_titus_2.glb",
+   "bytes": 1214432,
+   "sha256": "f6d3a1761030d7660b9fc96c6e2c6913f094317b179524e6613d8cd8ebfc7bf7",
+   "triangles": 4000,
+   "open_edges": 0,
+   "texture": 512
+  },
+  {
+   "name": "story_titus_3.glb",
+   "bytes": 1007392,
+   "sha256": "1c83927d34ba7714e0cfd7fb0dc6d8c0ec4259a2be7b0bd70a47e4edf46fec9a",
+   "triangles": 1400,
+   "open_edges": 0,
+   "texture": 256
+  }
+ ],
+ "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."
+}

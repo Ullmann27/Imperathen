@@ -1,0 +1,201 @@
+{
+ "julia": {
+  "idle": {
+   "action_id": 0,
+   "resp": [
+    202,
+    {
+     "result": "01a23a95-2fac-76fe-92f6-89304155f8f1"
+    }
+   ]
+  },
+  "look": {
+   "action_id": 338,
+   "resp": [
+    202,
+    {
+     "result": "01a23a95-3234-7019-9a6a-a88e02673ac8"
+    }
+   ]
+  },
+  "talk": {
+   "action_id": 313,
+   "resp": [
+    202,
+    {
+     "result": "01a23a95-34f8-7292-983c-ca1f28e7b160"
+    }
+   ]
+  },
+  "sit": {
+   "action_id": 32,
+   "resp": [
+    202,
+    {
+     "result": "01a23a95-3767-7622-b068-2f3d6c35ecac"
+    }
+   ]
+  },
+  "drink": {
+   "action_id": 343,
+   "resp": [
+    202,
+    {
+     "result": "01a23a95-396f-73c3-8698-9450c8c15a18"
+    }
+   ]
+  },
+  "stand_up": {
+   "action_id": 52,
+   "resp": [
+    202,
+    {
+     "result": "01a23a95-3b8b-7139-ae84-a077e644f11c"
+    }
+   ]
+  }
+ },
+ "silvanus": {
+  "idle": {
+   "action_id": 0,
+   "resp": [
+    202,
+    {
+     "result": "01a23a95-3dc0-71ae-96ba-62ba7272e7ba"
+    }
+   ]
+  },
+  "look": {
+   "action_id": 338,
+   "resp": [
+    202,
+    {
+     "result": "01a23a95-41cf-760a-8506-e183bbec7716"
+    }
+   ]
+  },
+  "talk": {
+   "action_id": 314,
+   "resp": [
+    202,
+    {
+     "result": "01a23a95-43e2-75e4-8e37-8697eb3c2a17"
+    }
+   ]
+  },
+  "sit": {
+   "action_id": 33,
+   "resp": [
+    202,
+    {
+     "result": "01a23a97-680c-7527-8e50-682c4b5e0791"
+    }
+   ]
+  },
+  "drink": {
+   "action_id": 343,
+   "resp": [
+    202,
+    {
+     "result": "01a23a97-6b03-7063-aa74-b574e1d73b91"
+    }
+   ]
+  },
+  "stand_up": {
+   "action_id": 53,
+   "resp": [
+    202,
+    {
+     "result": "01a23a97-6cd3-706a-af8a-96f510d6a807"
+    }
+   ]
+  }
+ },
+ "aurelia": {
+  "idle": {
+   "action_id": 11,
+   "resp": [
+    202,
+    {
+     "result": "01a23aa1-0439-777c-9812-cbc0915e6755"
+    }
+   ]
+  },
+  "talk": {
+   "action_id": 313,
+   "resp": [
+    202,
+    {
+     "result": "01a23aa1-079b-7725-a4ff-bf7e3fe9b83b"
+    }
+   ]
+  },
+  "look": {
+   "action_id": 338,
+   "resp": [
+    202,
+    {
+     "result": "01a23aa1-098e-77fc-a0dc-4a6144e737ef"
+    }
+   ]
+  }
+ },
+ "decimus": {
+  "idle": {
+   "action_id": 11,
+   "resp": [
+    202,
+    {
+     "result": "01a23aa1-0c2c-72c7-bf97-b7a9958f2fd0"
+    }
+   ]
+  },
+  "talk": {
+   "action_id": 314,
+   "resp": [
+    202,
+    {
+     "result": "01a23aa1-0ed3-74e5-bea4-5fe5138b3e46"
+    }
+   ]
+  },
+  "look": {
+   "action_id": 338,
+   "resp": [
+    202,
+    {
+     "result": "01a23aa1-10e2-7581-8478-3f5547c29a9c"
+    }
+   ]
+  }
+ },
+ "cassia": {
+  "idle": {
+   "action_id": 11,
+   "resp": [
+    202,
+    {
+     "result": "01a23aa5-7949-73f7-843c-9b34d7a14dec"
+    }
+   ]
+  },
+  "talk": {
+   "action_id": 309,
+   "resp": [
+    202,
+    {
+     "result": "01a23aa5-7ae5-7797-b8b6-537bb1aa4ac1"
+    }
+   ]
+  },
+  "look": {
+   "action_id": 338,
+   "resp": [
+    202,
+    {
+     "result": "01a23aa5-7c5e-751b-b0e2-64dfebac98ee"
+    }
+   ]
+  }
+ }
+}

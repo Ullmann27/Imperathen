@@ -1,0 +1,29 @@
+wait preview IN_PROGRESS 6
+wait preview IN_PROGRESS 41
+saved preview.png 127786
+HOLD preview
+ordered refine 01a23b63-0d47-75aa-a615-e8060f399686
+wait refine IN_PROGRESS 0
+wait refine IN_PROGRESS 99
+saved original.glb 13906848
+saved refined.png 136134
+ordered rig 01a23b64-060c-75dd-a33d-b672c61d785b
+wait rig IN_PROGRESS 0
+saved rigged.glb 16466760
+saved walking.glb 16447296
+saved running.glb 16436660
+ordered anim_stand 01a23b64-9f50-7225-9f62-239733b4f235
+ordered anim_talk 01a23b64-a16a-7736-a789-34f26a231d7b
+ordered anim_look 01a23b64-a3f4-7652-a6ce-efb135127b1c
+ordered anim_pick_up 01a23b64-a625-734e-a3f1-5f7557a0e247
+wait anim_stand IN_PROGRESS 10
+wait anim_talk IN_PROGRESS 10
+wait anim_look IN_PROGRESS 10
+wait anim_pick_up IN_PROGRESS 10
+balance {'balance': 742, 'monthly_credits': 486, 'permanent_credits': 268, 'monthly_resets_at': 1799847779000}
+saved stand.glb 16526072
+saved talk.glb 16525220
+saved look.glb 16627796
+saved pick_up.glb 16610100
+balance {'balance': 742, 'monthly_credits': 474, 'permanent_credits': 268, 'monthly_resets_at': 1799847779000}
+TRAINER_COMPLETE

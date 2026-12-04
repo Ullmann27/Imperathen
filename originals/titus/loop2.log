@@ -1,0 +1,29 @@
+wait rig IN_PROGRESS 0
+wait rig IN_PROGRESS 90
+saved rigged.glb 15304240
+saved walking.glb 15497772
+saved running.glb 15455368
+ordered anim_stand 01a23b6a-5e10-747a-ae7a-18dc47d0236c
+ordered anim_talk 01a23b6a-5f9f-77f8-8b8e-5ce6694d20ab
+ordered anim_look 01a23b6a-6285-725d-aa3f-e80d327901c9
+ordered anim_pick_up 01a23b6a-63d0-751c-bc58-42bb84147576
+ordered anim_right_hand_sword_slash 01a23b6a-6512-751a-9083-b3f28faba197
+ordered anim_left_jab_from_guard 01a23b6a-665a-74cc-accc-fb53ceade7a7
+ordered anim_archery_shot 01a23b6a-67bf-75d2-b860-f7a3263d86d3
+wait anim_stand IN_PROGRESS 15
+wait anim_talk IN_PROGRESS 10
+wait anim_look IN_PROGRESS 10
+wait anim_pick_up IN_PROGRESS 10
+wait anim_right_hand_sword_slash IN_PROGRESS 10
+wait anim_left_jab_from_guard IN_PROGRESS 10
+wait anim_archery_shot IN_PROGRESS 10
+balance {'balance': 716, 'monthly_credits': 448, 'permanent_credits': 268, 'monthly_resets_at': 1799847779000}
+saved stand.glb 15813084
+saved talk.glb 15809632
+saved look.glb 16219984
+saved pick_up.glb 16149232
+saved right_hand_sword_slash.glb 15547144
+saved left_jab_from_guard.glb 15571984
+saved archery_shot.glb 15919164
+balance {'balance': 716, 'monthly_credits': 448, 'permanent_credits': 268, 'monthly_resets_at': 1799847779000}
+TRAINER_COMPLETE

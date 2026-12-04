@@ -1,0 +1,263 @@
+{
+ "area": "Hände, Griff, I-01-Choreografie (Eingießen, Brunnen, Krugübergabe) und Spielkamera",
+ "summary": "Stand des Bereichs (nur gelesen, keine Läufe): Arbeitskopie /home/user/Imperathen-wt, Kopf ist inzwischen bb3f416a (nur .uid-Nachträge) über afa98b3f. Es gibt zwei getrennte Handsysteme. Der Junge (hero_meshy_italia_civil) hat ein einziges Fingergelenk FingerCurl, dazu Palm und Thumb (hand_pose.gd). Die Meshy-Story-Figuren haben drei Gelenke je Finger; für sie arbeiten hand_care.gd (Grenzen) und handle_hook.gd (Korb-Hakengriff). Schwebender Krug beim Eingießen: _pour_pose (i01_props.gd:936-943) legt den Krug nur nach dem Bechermund fest. Während des Films VID-B ist die Welt inaktiv (main.gd:1460, game_world.gd:1501-1502), deshalb steht der Junge fest an seinem Startpunkt. Die IK kürzt den Arm auf seine Länge (character_motion.gd:1232), es gibt keine Rumpfneigung (i01_props.gd:554, lean 0.0), und er dreht und schaut nicht zum Becher. Aus der Raumkarte gerechnet liegen die Becher waagerecht 1,57 m, 1,16 m und 0,72 m vom Jungen entfernt; das passt zu den gemessenen 0,81 / 0,51 / 0,054 m bei einer wirksamen Reichweite von etwa 0,65 m. Kamera im Kopf von Silvanus: Der Kollisionslöser der Kamera prüft nur Ebene 1 (camera_obstruction.gd:19). Bewohner liegen auf CITIZEN_LAYER 8 (village_life_world.gd:655, village_layout.gd:7). Nahe Figuren werden nirgends ausgeblendet; das Echtbild 1280x720-father-delivery-jug.png zeigt es. Die rote Prüfung _check_pour_grip (295/3) und der Kamerafehler stehen in keinem Übergabedokument. Der Commit afa98b3f verweist auf „siehe Übergabe“, dort fehlt der Eintrag aber. Für beide Fehler stehen unten konkrete Lösungen mit Datei:Zeile. Für Julias Becher gibt es mit den heutigen Marken rechnerisch keinen kollisionsfreien Standpunkt in Reichweite. Das braucht eine Entscheidung: Julias Marke verschieben oder Julia im Film beiseitetreten lassen.",
+ "items": [
+  {
+   "name": "hand_care.gd – Handgelenk- und Fingergrenzen zur Laufzeit (Skelett-Modifikator)",
+   "status": "integriert",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/visuals/hand_care.gd:12-20 (WRIST_BEND 80°, WRIST_TURN 118°, FINGER_BEND 95/110/80°, THUMB_BEND 70°), :51-62 attach() nur bei Skelett mit LeftHandMiddle1; eingebunden in village_person.gd:501; Commit 904d635a",
+   "evidence": "docs/44_integration/VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md Nachtrag Handpflege (398 Clips: vorher bis 131° Beugung und 170° am Fingergelenk, nachher ≤80° / ≤110°)",
+   "notes": "Gilt NICHT für den Jungen: dessen Rig hat FingerCurl statt LeftHandMiddle1, attach() gibt dort null zurück. Für acht Figuren steht in assets/meshy/characters/hands.json „moved_as_a_whole“ (Julia, Silvanus, Cassia, Aurelia, Severus, Decimus, Gaius, Octavia); bei ihnen folgen die vier Finger dem Mittelfinger."
+  },
+  {
+   "name": "handle_hook.gd – Hakengriff am Korbhenkel (Bewohner mit Fingergelenken)",
+   "status": "integriert",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/visuals/handle_hook.gd:17-30 (HOOK_DEG 25/70/35, FINGERS_TO, PALM_TO, STEP_M, RAISE_M), crook() :214-288; Aufruf village_person.gd:1380-1420 (_hang_basket_from_hook); Commit 7044fce4",
+   "evidence": "resident_basket_grip_test 17/4; VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md „Nachtrag: Korb am Henkel“ (Henkel in der Haut 5,2/3,9 mm, Luft unter den Fingern 9,2/9,8 mm; erlaubt sind 2 mm)",
+   "notes": "Nur der Korb nutzt den Haken. Wasser, Amphore und Becher der Bewohner hängen weiter mit festem Versatz unter der Hand (village_person.gd:1383-1398)."
+  },
+  {
+   "name": "hand_pose.gd – Hand des Jungen (Palm/FingerCurl/Thumb), contact_centre/Fingerbeuge",
+   "status": "integriert",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/visuals/hand_pose.gd:15-24 (FLAT -60°, LOOSE -12°, FIST 46°, THICK_SPAN 0,028), :114 jointed(), :151 bend(), :197-205 contact_centre()",
+   "evidence": "VALDORA_CHARACTER_ACCEPTANCE_20261203.md „Griff am Brunnen“",
+   "notes": "Die Fingerbeuge (crook) ist der Bezugspunkt aller 2-mm-Griffprüfungen am Jungen."
+  },
+  {
+   "name": "Greif-API der Figur: apply_hand_grasps / hand_crook / hand_frame / _grasp_frame / hand_medial",
+   "status": "integriert",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/visuals/village_person.gd:1424-1549; apply_hand_grasps wirkt nur bei role==\"player\" (:1515); Restfehler steht in der Meta water_wrist_residual_m (:1540)",
+   "evidence": "Code; _check_jug_grip besteht beim Tragen (i01_flow_test.gd:212-231)",
+   "notes": "Bewohner (Julia, Silvanus) können über diese API nicht greifen. Die Krugübergabe nutzt für Silvanus eigene IK-Aufrufe (market_jug_handoff.gd:144-153)."
+  },
+  {
+   "name": "Zwei-Knochen-IK und Rumpfneigung",
+   "status": "integriert",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/visuals/character_motion.gd:1214-1243 reach_world_wrist (kürzt auf upper+lower-0.001, :1232, gibt den Rest zurück), :1248-1259 water_upper_body (Neigung bis 72°), :1174-1209 carry_left",
+   "evidence": "Code",
+   "notes": "Ein unerreichbares Ziel wird nicht gemeldet und nicht ausgeglichen; der Restfehler steht nur in einer Meta."
+  },
+  {
+   "name": "Vorhandene Neige-Hilfe „_lean_toward“ (Rumpf neigt um das, was dem gestreckten Arm fehlt)",
+   "status": "integriert",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/world/village/market_jug_handoff.gd:156-173 (bis 38°, drei Korrekturen)",
+   "evidence": "Code; genutzt bei der Krugübergabe an Silvanus (I01_FATHER_CONTACT, i01_flow_test.gd:702-703)",
+   "notes": "Lässt sich für das Eingießen wiederverwenden und bringt geschätzt +0,10 bis 0,15 m Reichweite (Schätzung, nicht gemessen)."
+  },
+  {
+   "name": "i01_props.gd Griff-Logik (_grip, _on_jug, _wrists, _carry_transform)",
+   "status": "integriert",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/world/village/i01_props.gd:536-548 _carry_transform (Krug hängt in hand_crook(\"L\")), :551-556 _grip (Neigung fest 0.0), :561-565 _on_jug, :649-675 _wrists; Konstanten :29-36 (JUG_GRIP .168/.28/0, JUG_SUPPORT, HAND_*)",
+   "evidence": "_check_jug_grip besteht: „Empty family pitcher“, „Full family pitcher after model replacement“, „Later delivery to Silvanus“ (i01_flow_test.gd:388, 417, 683)",
+   "notes": "Beim Tragen folgt der Krug der Hand (besteht). Beim Eingießen folgt die Hand dem Krug (scheitert)."
+  },
+  {
+   "name": "Brunnen-Choreografie _sample_well (Krug abstellen, Kurbel, Eimer, Gießen in den Krug, Krug heben)",
+   "status": "getestet",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/world/village/i01_props.gd:693-928; Stationen :49-58 und :96-97; Anlauf über die Bewegungshoheit von GameWorld :144-191 (game_world.gd:1585-1590); Uhr wartet an Stationswechseln :486-493",
+   "evidence": "i01_well_grip_test 65/3 (Sperrkriterium rot); VALDORA_CHARACTER_ACCEPTANCE_20261203.md (Körper nicht im Eimer: 0 cm in 168 Stichproben)",
+   "notes": "Muster für das Eingießen: Stationen und Anlauf mit Kollision, _closing/_opening/_leaving (:678-690), set_work_gaze (:921-924)."
+  },
+  {
+   "name": "Eingießen _pour_pose / _sample_pour (Film VID-B, Beat 0)",
+   "status": "offen",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/world/village/i01_props.gd:59-61 (POUR_DURATION 6.6, POUR_START 0.45, POUR_CUP_SPAN 1.75), :220-235 cinematic_pour_focus, :936-943 _pour_pose, :946-970 _sample_pour; Abtastung main.gd:1754-1755; Beat-Länge i01_film.gd:118-123 (mindestens 7,2 s, Schnitte .10/.87)",
+   "evidence": "i01_flow 295/3: _check_pour_grip (i01_flow_test.gd:515-527) Julia 0,81 m, Silvanus 0,51 m, eigener Becher 0,054 m (Commit afa98b3f); Bild /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/i01-render-e6e76fde/1280x720-film-second-cup-pour.png",
+   "notes": "Ursache und Lösung siehe defects. Reihenfolge der Becher: I01.CUPS = julia, silvanus, player (i01_three_cups.gd:9)."
+  },
+  {
+   "name": "Prüfung _check_pour_grip (Henkel in der geschlossenen Hand beim Eingießen, 2 mm)",
+   "status": "implementiert",
+   "where": "/home/user/Imperathen-wt/prototype/tests/i01_flow_test.gd:512-527; Aufrufe :428, :433, :439; Commit afa98b3f",
+   "evidence": "Laut Kontext 295/3 (289 + 6 neue Prüfungen, 3 rot); Ausgabezeile I01_POUR_GRIP",
+   "notes": "Absichtlich rot, bis die Choreografie stimmt. Nicht abschwächen und nicht noch einmal anlegen."
+  },
+  {
+   "name": "Test resident_basket_grip (Gaius, Korb)",
+   "status": "offen",
+   "where": "/home/user/Imperathen-wt/prototype/tests/resident_basket_grip_test.gd:20-29 (Grenzen 2 mm), :46-103",
+   "evidence": "17/4: Henkel in der Haut 5,2/3,9 mm und Luft unter den Fingern 9,2/9,8 mm, jeweils nächste Stufe und Folgestufe (VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md, Tabelle im Korb-Nachtrag)",
+   "notes": "Ursache: Die Finger sind eine zusammenhängende Fläche (hands.json) und der Henkel ist gebogen."
+  },
+  {
+   "name": "Test hand_posture (alle Figuren plus Bibliotheksclips)",
+   "status": "offen",
+   "where": "/home/user/Imperathen-wt/prototype/tests/hand_posture_test.gd:35-43 (WRIST_BEND_LIMIT 85, TURN_STEP_LIMIT 60, HAND_TURN_LIMIT 150, FINGER_BEND_LIMIT 120), Schalter --library=spread|all|none",
+   "evidence": "727/8; alle 8 Fehler bei Sextus und Vibius, die keine Fingergelenke haben (VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md Prüfstand; APK_ABNAHME_MATRIX_20261203.md Zeile 13)",
+   "notes": "--library=all (5 170 Kombinationen) ist nie gelaufen (laut Dokument)."
+  },
+  {
+   "name": "Test i01_well_grip (Haut gegen echte Dreiecke am Brunnen)",
+   "status": "blockiert",
+   "where": "/home/user/Imperathen-wt/prototype/tests/i01_well_grip_test.gd (Konstanten :11-63, MAX_SKIN_IN_SOLID_M 0,002)",
+   "evidence": "65/3: linke Hand, rechte Hand und Arme liegen bis 19,0 mm in Kurbel, Eimer und Krug (VALDORA_CHARACTER_ACCEPTANCE_20261203.md „Haut gegen echte Dreiecke“)",
+   "notes": "Blockiert durch das Original des Jungen: Seine Datei ist per SHA-256 festgeschrieben (tools/ci/valdora_gait_contact_gate.py:29, tools/integration/stage_local_originals.py:55-58). Eine Änderung braucht die Freigabe von Heinz (UEBERGABE §7 Punkt 3)."
+  },
+  {
+   "name": "Spielkamera: Hindernislöser und Schulterkamera",
+   "status": "integriert",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/world/camera_obstruction.gd:5-21 (Kugel r 0,24, collision_mask = 1), :54-78 place(), :85-105 _spaced_shoulder (±45/75/105°); game_world.gd:1724-1843 _update_camera (Platzierung :1786-1805), :86 PERSON_CAMERA_MIN_CLEARANCE 1,05, :831 near 0,12",
+   "evidence": "tests/camera_collision_test.gd prüft nur Wände auf Ebene 1, keine Personen",
+   "notes": "Personen werden weder berücksichtigt noch ausgeblendet. Ursache des Kopf-Fehlers siehe defects."
+  },
+  {
+   "name": "Meshy-Tragegang-Clips für den Jungen nutzbar",
+   "status": "implementiert",
+   "where": "/home/user/Imperathen-wt/prototype/assets/meshy/motions/catalog.json:645-665 (carry_heavy_object_walk action_id 551, carry_water_bucket_walk action_id 552, Paket walking); move_sets.json:21-23; der Junge holt Bibliotheksclips über seine Brücke (village_person.gd:1277-1282, can_play :1290-1294)",
+   "evidence": "grep im Katalog; zu „pour“ gibt es 0 Treffer",
+   "notes": "Für den Weg zwischen den Bechern ist kein Kauf nötig. Einen Gieß-Clip hat der Katalog nicht; das Gießen bleibt prozedural."
+  },
+  {
+   "name": "Echtbilder I-00 bis Familienmorgen (21 Bilder, 331/0, Stand e6e76fde)",
+   "status": "getestet",
+   "where": "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/i01-render-e6e76fde/ (flow.log, i01-flow-report.json, 1280x720-*.png) und private-backup/evidence/i01-render-e6e76fde",
+   "evidence": "flow.log:135 „I01_FLOW_PASS checks=331 failures=0“; commit.txt e6e76fde",
+   "notes": "Lief vor afa98b3f, die Griffprüfung beim Eingießen war damals noch nicht drin. Beide Fehler sind auf den Bildern sichtbar."
+  }
+ ],
+ "defects": [
+  {
+   "what": "Krug schwebt beim Eingießen; die Hand des Jungen erreicht den Henkel nicht (Julia 0,81 m, Silvanus 0,51 m, eigener Becher 0,054 m daneben)",
+   "cause": "(1) _pour_pose (i01_props.gd:936-943) setzt den Krug allein nach dem Bechermund: Krugmund 0,21 m über dem Becher und 0,055 m zum Jungen hin. Wo der Junge steht, spielt keine Rolle. (2) Der Junge steht fest dort, wo er i01_pour ausgelöst hat; erlaubt ist das irgendwo innerhalb von 1,6 m um home_table (i01_three_cups.gd:14, :366). Der Film schaltet die Welt aus (main.gd:1460 world.set_active(false); game_world.gd:1501-1502 kehrt in _physics_process sofort zurück). Weder Film noch Director bewegen Figuren (opening_director.gd setzt nur Kamera und Licht). (3) reach_world_wrist kürzt den Arm auf seine Länge (character_motion.gd:1232); der Rest landet nur in der Meta water_wrist_residual_m. (4) _grip übergibt Neigung 0.0 (i01_props.gd:554), anders als am Brunnen (:742-743). (5) Keine Drehung und kein Blick zum Becher: set_work_gaze gibt es nur am Brunnen (:921-924).",
+   "evidence": "Messung I01_POUR_GRIP (Commit afa98b3f, i01_flow_test.gd:526). Rechnung mit der Raumkarte, Junge bei (-14,0; 11,55): Becher Julia (-14,35; 10,02) liegt waagerecht 1,57 m entfernt, Silvanus (-13,5; 10,5) 1,16 m, Junge (-13,85; 10,85) 0,72 m. Abstand minus Messfehler ergibt eine gleichbleibende wirksame Reichweite von etwa 0,65 m (0,66 / 0,65 / 0,76). Bild 1280x720-film-second-cup-pour.png: Der Krug steht über dem Tisch, die Hände liegen darunter.",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/world/village/i01_props.gd:936-970, :59-61, :554; /home/user/Imperathen-wt/prototype/scripts/main.gd:964-969, :1754-1755; /home/user/Imperathen-wt/prototype/scripts/story/i01_film.gd:118-123",
+   "suggested_fix": "Empfohlen in dieser Reihenfolge. (A) Standpunkte je Becher: Neue Konstante POUR_STATIONS neben TABLE_SLOTS (i01_props.gd:24) oder besser zur Laufzeit gesucht. Kandidaten auf Ringen 0,42 bis 0,60 m um den Bechermund, je 24 Winkel. Mit der Spielerkapsel (r 0,28, h 1,8, Maske 1|4|8 wie game_world.gd:1040-1046; Maske 8 enthält Julia und Silvanus) per intersect_shape prüfen und den kürzesten Weg wählen. Startwerte aus der Raumkarte: eigener Becher etwa (-13,60; 11,30), Abstand 0,515 m. Silvanus' Becher etwa (-13,05; 10,30), Abstand 0,49 m; ACHTUNG: household_designs.gd:326 stellt einen stool_three bei Raum (-0,05; -0,90) = Welt (-13,05; 10,10) auf, der in der Raumkarte fehlt. Julias Becher: Mit Julia bei (-14,15; 9,28), mindestens 0,57 m Kapselabstand und der Bank bei x<-14,8 gibt es rechnerisch keinen Standpunkt in ≤0,6 m. Entweder Julias Marke I01.POINTS.julia_table (i01_three_cups.gd:21) etwa 0,25 m nach Osten setzen, z. B. (-13,90; 9,20), dann geht der Standpunkt (-14,45; 9,58) mit Abstand 0,45 m. Oder Julia tritt im Film beiseite; das wäre neu, Bewohner werden im Film heute nicht bewegt. Den Weg um den Tisch zusätzlich prüfen: Die Lücke zwischen der Tisch-Ostkante (x -13,4) und dem Hindernis (-13,15..-12,9; 10,7..11,2) ist 0,25 m breit, schmaler als die Kapsel mit 0,56 m. Gießreihenfolge daher getrennt von I01.CUPS als eigene Liste führen. (B) Gehen im Film mit Kollision statt Versetzen (Regel i01_props.gd:42-44 und :142-143): game_world.gd:1501-1502 für eine aktive Film-Gießbewegung öffnen und water_approach_motion (i01_props.gd:144-191) für _jug_action==\"i01_pour\" um Stationsziele erweitern; die Uhr hält bis zur Ankunft wie WELL_STATION_CHANGES (:55, :486-493). Unterwegs den Krug mit _carry_transform() an der Hand führen (:536-548); das ist dieselbe Formel, mit der _check_jug_grip auf 2 mm besteht. Gangclip carry_water_bucket_walk (catalog.json, action_id 552). (C) Am Becher: Drehen (facing wie :190-191), set_work_gaze auf den Bechermund, Neigung über die Regel aus market_jug_handoff.gd:156-173 (_lean_toward bis 38°) statt fester 0.0 in _grip, dann Anheben, Kippen und Gießen mit der heutigen Spanne POUR_CUP_SPAN 1,75 s. (D) Zeiten: POUR_DURATION (i01_props.gd:59) = 0,45 + Summe(Weg/1,1 m/s + 0,3 s Drehen + 1,75 s) + Abstellen, ungefähr 10 bis 12 s. 1,1 m/s ergibt sich aus WALK_SPEED 1,45 (game_world.gd:76) mal 0,76 Vollkrug (:1614-1615). arrival.duration in i01_film.gd:120 von 7,2 auf mindestens POUR_DURATION+0,6 s anheben oder main.gd:1751 die Restdauer des Gießens berücksichtigen lassen. cinematic_pour_focus (:223, :232) und die Wasserstände (:951-954) auf die Fenster je Becher umstellen. (E) Sicherheitsnetz: Nach _grip, wenn water_wrist_residual_m.x > 0,002, den Krug aus hand_crook(\"L\") setzen (wie :547), damit er nie schwebt. Dazu eine neue ehrliche Prüfung „Krugmund ≤ 3 cm waagerecht über dem Bechermund“, damit ein unerreichbarer Becher rot bleibt und nicht als Fernguss durchgeht."
+  },
+  {
+   "what": "Auch beim Abstellen am Ende des Eingießens jagt die Hand dem Krug zum Tisch nach",
+   "cause": "_sample_pour schiebt den Krug nach dem dritten Becher von end_pose nach _jug_goal = JUG_TABLE und ruft dabei weiter _grip(…, true) auf (i01_props.gd:967-970). Es gibt keine Phase, in der die Hand loslässt. JUG_TABLE liegt in Welt (-13,55; 10,15), 1,47 m vom Startpunkt (-14,0; 11,55).",
+   "evidence": "Code i01_props.gd:25, :967-970, :524; Abstand aus world_point(JUG_TABLE) gerechnet",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/world/village/i01_props.gd:967-970",
+   "suggested_fix": "Den Krug von einem Standpunkt aus abstellen, der JUG_TABLE erreicht (die Station bei Silvanus' Becher liegt etwa 0,5 m davon). Danach wie am Brunnen die Hand öffnen und zurückziehen mit _opening/_leaving (:678-690) und die Gewichte auf 0 führen; erst dann jug_action_finished."
+  },
+  {
+   "what": "Spielkamera steckt bei der Aufnahme father-delivery-jug im Kopf von Silvanus",
+   "cause": "(1) Der Kamera-Kollisionslöser fragt nur Ebene 1 ab (camera_obstruction.gd:19 _query.collision_mask = 1). Bewohner sind CharacterBody3D auf CITIZEN_LAYER = 8 (village_life_world.gd:652-665, village_layout.gd:7, Kapsel r 0,29 h 1,72 bei y .90). Der Begleiter Marcus liegt in der Kindheit ebenfalls auf 8 (game_world.gd:1371). Der Spieler auf Ebene 2 wird zusätzlich über seine RID ausgeschlossen (game_world.gd:1793). Für die Kamera existieren Personen also nicht. (2) Nahe Figuren blendet nichts aus: refresh_lod wechselt nur Detailstufen (village_person.gd:1848-1867), und es gibt weder distance_fade noch transparency an Figuren (grep in scripts ohne Treffer). (3) Wahrscheinlicher Ablauf: Im Haus kürzen Wände den Kameraarm, dann dreht _spaced_shoulder (camera_obstruction.gd:96-102) ihn um ±45/75/105° auf 1,05 bis 1,7 m (PERSON_CAMERA_MIN_CLEARANCE game_world.gd:86) und kann dabei in eine Person zeigen. Welcher Zweig hier griff, ist unbelegt; die Kamerapose dieser Aufnahme wurde nicht gemessen.",
+   "evidence": "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/i01-render-e6e76fde/1280x720-father-delivery-jug.png: Das Gesicht eines bärtigen Mannes wird von der Nahebene geschnitten, dahinter steht der Junge mit Krug. Aufnahme in i01_flow_test.gd:678-684 (Junge mit _place auf player_table, dann fill_water). camera_collision_test.gd prüft keine Personen.",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/world/camera_obstruction.gd:16-21, :85-105; /home/user/Imperathen-wt/prototype/scripts/world/game_world.gd:1786-1805; /home/user/Imperathen-wt/prototype/scripts/world/village_life_world.gd:652-665, :716",
+   "suggested_fix": "(C1, empfohlen, kleinster Eingriff) Nahe Figuren ausblenden: in game_world.gd direkt nach :1802 (_camera.global_position = placement) eine Kugelabfrage mit r ≈ 0,45 m am Kameraort und Maske VillageLayout.CITIZEN_LAYER. Bei jedem Treffer das Kind \"Figure\" und das \"Nameplate\" verstecken, mit Rückweg und Hysterese: wieder zeigen ab 0,55 m. Gilt auch für _companion. Feinere Variante: Ausblenden über BaseMaterial3D.distance_fade_mode = PIXEL_DITHER (min 0,25 / max 0,7) in village_person._style (:653). Ob das im Compatibility-Renderer auf dem Fold7 gut aussieht, ist unbelegt. (C2, ergänzend) Maske in camera_obstruction.gd einstellbar machen (heute fest in _init :19) und für die Schulterkamera 1|8 im Sweep nutzen, damit der Arm vor Personen endet. Nachteil: Die Kamera pumpt, wenn Leute hinter dem Spieler vorbeigehen; daher nur zusammen mit C1 oder nur für stehende Personen. Prüfungen: in camera_collision_test.gd eine Bewohnerkapsel auf Ebene 8 auf den Kameraarm stellen; in i01_flow_test.gd vor :684 prüfen, dass jede sichtbare Bewohnerfigur mit dem Kopf (gaze_anchor(), village_person.gd:2056) mindestens 0,35 m von WorldCamera entfernt ist oder versteckt ist."
+  },
+  {
+   "what": "Übergabedokument kennt weder die neue rote Griffprüfung beim Eingießen noch den Kamerafehler; i01_flow wird dort noch als 289/0 grün geführt",
+   "cause": "Commit afa98b3f (Commit-Text: „siehe Übergabe“) hat nur export_presets.cfg und i01_flow_test.gd geändert, keine Dokumente.",
+   "evidence": "git show --stat afa98b3f; UEBERGABE_WEITERARBEIT_20261203.md:236 „i01_flow 289/0“; grep nach pour_grip, 295/3 und father-delivery in docs/ ohne Treffer",
+   "where": "/home/user/Imperathen-wt/docs/44_integration/UEBERGABE_WEITERARBEIT_20261203.md:236-247 (§5), §9 Punkt 4; APK_ABNAHME_MATRIX_20261203.md:22",
+   "suggested_fix": "In §5 i01_flow 295/3 unter „Rot oder geparkt“ führen (Sperrkriterium Eingießen) und den Kamerafehler mit Bildpfad eintragen; in §9 die beiden Fehler als eigene Punkte. In der APK-Matrix Zeile 5 den Stand nachziehen."
+  },
+  {
+   "what": "resident_basket_grip 17/4: Henkel 5,2/3,9 mm in der Haut, 9,2/9,8 mm Luft unter den Fingern",
+   "cause": "Bei Gaius sind die vier Finger eine zusammenhängende Fläche (hands.json „moved_as_a_whole“) und schließen als Ganzes; der Henkel ist gebogen und trägt nur an den äußeren Fingern.",
+   "evidence": "VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md, Korb-Nachtrag (Tabelle und „Offen“); handle_hook.gd:12-15",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/visuals/handle_hook.gd:20 (HOOK_DEG), :66-84 close(); /home/user/Imperathen-wt/prototype/scripts/visuals/hand_care.gd:88-92 (Finger folgen dem Mittelfinger)",
+   "suggested_fix": "Ohne Guthaben: Beugung je Finger für Haken-Hände. Dazu in hand_care._plan die „following“-Regel für Hakenposen aussetzen und in HandleHook.close je Finger den Winkel aus dem Henkelbogen rechnen. Mit Guthaben: Figuren mit getrennten Fingern. Die 2-mm-Schwelle bleibt."
+  },
+  {
+   "what": "hand_posture 727/8: Sextus und Vibius scheitern",
+   "cause": "Beide sind alte 15-Gelenk-Figuren ohne Fingergelenke (Paddelhand).",
+   "evidence": "VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md Prüfstand; APK_ABNAHME_MATRIX_20261203.md Zeile 13",
+   "where": "/home/user/Imperathen-wt/prototype/tests/hand_posture_test.gd:161 (Prüfung „hand is a paddle“)",
+   "suggested_fix": "Neue Rigs mit Fingern (Meshy, Guthaben; UEBERGABE §9 Punkt 1). Bis dahin bleibt der Test rot; nicht abschwächen."
+  },
+  {
+   "what": "i01_well_grip 65/3: Haut des Jungen bis 19,0 mm in Kurbel, Eimerdauben und Krughenkel",
+   "cause": "Die Hand des Jungen hat für alle vier Finger nur das Gelenk FingerCurl; eine Faust aus einem Stück kann den 3,8 cm dicken Vierkant der Kurbel und die Daubenkante nicht umfassen. Der Kurbelgriff liegt außerdem zu nah an der Handwurzel.",
+   "evidence": "VALDORA_CHARACTER_ACCEPTANCE_20261203.md „Haut gegen echte Dreiecke“; APK_ABNAHME_MATRIX_20261203.md „Geparkt und benannt“ (die Eichhilfe --calibrate-wrap findet für keinen Stabradius von 10 bis 20,5 mm Platz)",
+   "where": "/home/user/Imperathen-wt/prototype/scripts/visuals/hand_pose.gd:19-24; Kurbel-Griff in i01_props.gd:621-630; Modell hero_meshy_italia_civil_0..3.glb (SHA gesperrt)",
+   "suggested_fix": "Gegliederte Finger am Original des Jungen (mindestens Grund-, Mittel- und Endglied, Daumen mit zwei Gliedern) und ein runder, dünnerer Kurbelgriff. Braucht die Freigabe von Heinz, weil sich die festgeschriebenen SHA-256 ändern (tools/ci/valdora_gait_contact_gate.py:29, tools/integration/stage_local_originals.py:55-58). Grenze bleibt 2 mm."
+  },
+  {
+   "what": "Testzeiten für das Eingießen sind fest eingetragen und brechen, sobald sich die Choreografie ändert",
+   "cause": "i01_flow_test springt mit _opening_process(1.55 / 1.75 / 1.75 / 1.60) passend zu POUR_START und POUR_CUP_SPAN.",
+   "evidence": "/home/user/Imperathen-wt/prototype/tests/i01_flow_test.gd:422-441",
+   "where": "/home/user/Imperathen-wt/prototype/tests/i01_flow_test.gd:422-441",
+   "suggested_fix": "Die Zeitpunkte aus den Konstanten bzw. Fenstern in i01_props ableiten (Mitte jedes Gießfensters) statt Zahlen zu verwenden; Prüfinhalte unverändert lassen."
+  }
+ ],
+ "already_done_do_not_redo": [
+  "Handpflege zur Laufzeit (hand_care.gd) für alle Meshy-Figuren mit Fingergelenken ist gebaut, eingebunden und gemessen (Commit 904d635a). Nicht neu bauen.",
+  "Hakengriff am Korbhenkel (handle_hook.gd, village_person._hang_basket_from_hook) ist gebaut und gemessen (Commit 7044fce4). Offen ist nur das 2-mm-Maß wegen verwachsener Finger.",
+  "Fingergriff des Jungen am Brunnen ist gebaut: Hand nähert sich offen, schließt beim Ankommen, öffnet vor dem Loslassen; Blick auf die Arbeit; neue Stationen vor dem Windenpfosten; Eimer wird seitlich gekippt (Commits c646e3f9, 48d4c579, 085420a5, c3146a6e). Nicht neu choreografieren; nur das Fingerproblem ist offen.",
+  "Krug beim Tragen wird an der Fingerbeuge der gelenkigen Hand gemessen und besteht (_check_jug_grip, Commit 1a767f77).",
+  "Übergabe des Krugs an Silvanus mit beidhändigem Kontakt und Rumpfneigung ist gebaut (Commit db75ebd5, market_jug_handoff.gd).",
+  "Die Prüfung _check_pour_grip ist angelegt (Commit afa98b3f) und absichtlich rot. Nicht nochmals hinzufügen und nicht lockern.",
+  "Kamera-Hindernislöser gegen Wände mit Ausweich-Schulterposen ist gebaut und getestet (camera_obstruction.gd, camera_collision_test.gd). Nur um Personen erweitern, nicht neu schreiben.",
+  "Fehlende .uid-Dateien von 34 Skripten sind nachgetragen (Commit bb3f416a).",
+  "Echtbild-Lauf I-00 bis Familienmorgen mit 21 Bildern liegt vor (Stand e6e76fde, 331/0): /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/i01-render-e6e76fde und private-backup/evidence/i01-render-e6e76fde. Für die Diagnose nicht erneut rendern.",
+  "Ursachenanalyse für schwebenden Krug und Kamera im Kopf samt Reichweitenrechnung aus der Raumkarte: in diesem Bericht erledigt.",
+  "Meshy-Katalog geprüft: Tragegang-Clips (carry_water_bucket_walk 552, carry_heavy_object_walk 551) sind vorhanden, ein Gieß-Clip nicht. Kein Kauf für den Gang nötig."
+ ],
+ "next_steps": [
+  "1. Übergabedokument nachziehen: in UEBERGABE_WEITERARBEIT_20261203.md §5 und §9 sowie APK_ABNAHME_MATRIX_20261203.md Zeile 5 i01_flow 295/3 (Eingießen) und den Kamerafehler mit Bildpfaden eintragen.",
+  "2. Kamera (C1): Nahe Bewohnerfiguren ausblenden, mit Kugelabfrage auf CITIZEN_LAYER nach game_world.gd:1802. Prüfung in camera_collision_test.gd (Bewohnerkapsel auf Ebene 8) und in i01_flow_test.gd vor :684 (Kopfabstand ≥ 0,35 m oder versteckt). Danach entscheiden, ob C2 (Personen im Sweep) zusätzlich nötig ist.",
+  "3. Eingießen: zuerst über die Gießstandpunkte entscheiden (Julias Marke verschieben oder Julia im Film beiseitetreten lassen; Gießreihenfolge). Dann die Standpunkte mit der Spielerkapsel im echten Haus per Formabfrage bestimmen, nicht aus der Raumkarte abschreiben. Der stool_three bei Welt (-13,05; 10,10) fehlt in der Raumkarte.",
+  "4. Eingießen umbauen: Film-Gang mit Kollision über water_approach_motion für i01_pour, Krug unterwegs an der Hand (_carry_transform), Drehen, Blick, Neigung nach market_jug_handoff._lean_toward, Abstellen mit _opening/_leaving. POUR_DURATION, i01_film.gd:120-123 und cinematic_pour_focus anpassen.",
+  "5. Sicherheitsnetz: Krug folgt der Fingerbeuge, wenn der IK-Rest über 2 mm liegt. Neue Prüfung „Krugmund über Bechermund ≤ 3 cm“. Testzeiten in i01_flow_test.gd:422-441 aus Konstanten ableiten.",
+  "6. i01_flow_test bis 295/0 laufen lassen, danach das Echtbild erneuern (film-*-cup-pour, father-delivery-jug) und die Bilder ansehen. Erst nach dem parallelen APK-Bau, weil der Lauf die CPU braucht.",
+  "7. Geparkte Sperrkriterien nur mit Entscheidung von Heinz: gegliederte Finger am Jungen (i01_well_grip 65/3), Fingerrigs für Sextus und Vibius (hand_posture 727/8), Korb 2 mm (17/4) per Beugung je Finger ohne Guthaben oder neue Figuren mit Guthaben.",
+  "Hinweis zur Arbeitskopie: git status zeigt viele ungesicherte Änderungen an *.png.import-Dateien (vermutlich vom Import oder APK-Bau). Vor einem Commit prüfen und nicht versehentlich mitnehmen. Kopf ist bb3f416a, nicht afa98b3f."
+ ],
+ "meshy_needs": [
+  {
+   "what": "Neu geriggte Hand des zivilen Jungen mit gegliederten Fingern (Grund-, Mittel- und Endglied, Daumen mit zwei Gliedern), alternativ Handarbeit ohne Meshy",
+   "why": "i01_well_grip 65/3 (Sperrkriterium): Ein einziges FingerCurl-Gelenk kann Kurbel, Bügel und Henkel nicht ohne Haut im Holz umfassen. Betrifft auch alle späteren Griffe des Jungen, also auch den Krughenkel beim Eingießen.",
+   "estimate": "Guthaben laut UEBERGABE §7 Punkt 3 „kostet Guthaben“; die Höhe ist unbelegt. Zusätzlich müssen die festgeschriebenen SHA-256 in zwei Schranken geändert werden, nur mit Freigabe von Heinz."
+  },
+  {
+   "what": "Sextus und Vibius als Figuren mit Fingergelenken (neues Skelett)",
+   "why": "hand_posture 727/8: alle acht Fehler entstehen bei diesen beiden Figuren ohne Finger.",
+   "estimate": "Guthaben laut UEBERGABE §9 Punkt 1; die Höhe ist unbelegt (Gesamtguthaben laut UEBERGABE §7 Punkt 5: 272)."
+  },
+  {
+   "what": "Figuren mit getrennten Fingern statt „moved_as_a_whole“ (acht Story-Figuren laut hands.json, für den Korb zuerst Gaius)",
+   "why": "resident_basket_grip 17/4 (2-mm-Maß am gebogenen Henkel)",
+   "estimate": "Guthaben, Höhe unbelegt. Alternative ohne Guthaben: Beugung je Finger im Code (siehe defects)."
+  },
+  {
+   "what": "Gieß-Animation",
+   "why": "Der Meshy-Katalog hat keinen Gieß-Clip (0 Treffer für „pour“ in assets/meshy/motions/catalog.json). Das Gießen wird prozedural mit IK und Neigung gelöst; für den Gang zwischen den Bechern reichen die vorhandenen Clips carry_water_bucket_walk (552) und carry_heavy_object_walk (551).",
+   "estimate": "Für den Gang kein Kauf nötig. Ob Meshy einen Gieß-Clip anbietet, ist unbelegt."
+  }
+ ],
+ "tools_and_commands": [
+  {
+   "tool": "Godot 4.7.2 headless (einzelner Test)",
+   "purpose": "Griff- und Ablaufprüfungen mit frischem Profil",
+   "where_or_command": "XDG_DATA_HOME/XDG_CONFIG_HOME/XDG_CACHE_HOME je Lauf neu; IMPERATHEN_ISOLATED_TEST=1 IMPERATHEN_REQUIRE_ORIGINAL_YOUTH=1 IMPERATHEN_REQUIRE_MARCUS=1 godot --headless --path prototype --fixed-fps 60 -s res://tests/<name>.gd (UEBERGABE_WEITERARBEIT_20261203.md:230-232). Betrifft i01_flow_test, i01_well_grip_test, resident_basket_grip_test, hand_posture_test, camera_collision_test. Private Figuren müssen installiert sein."
+  },
+  {
+   "tool": "Echtbild-Lauf (xvfb, gl_compatibility)",
+   "purpose": "Sichtprüfung von Eingießen und Kamera",
+   "where_or_command": "xvfb-run -a -s '-screen 0 1280x720x24' godot --path prototype --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 -s res://tests/i01_flow_test.gd -- --capture-dir=<dir> [--capture-on-demand] [--size=WxH] (UEBERGABE:233; i01_flow_test.gd:9-12, :41-50). Bildnamen 1280x720-<id>.png, z. B. film-first/second/third-cup-pour und father-delivery-jug."
+  },
+  {
+   "tool": "Ausgabemarken in den Logs",
+   "purpose": "Messwerte ohne Bild auslesen",
+   "where_or_command": "I01_POUR_GRIP (owner, error_m, pourer, handle, palm), I01_FLOW_PASS/I01_FLOW_FAIL, I01_FATHER_CONTACT, I01_CAPTURE, BASKET_GRIP und RESIDENT_BASKET_GRIP_RESULT, Meta water_wrist_residual_m an der Figur (village_person.gd:1540)"
+  },
+  {
+   "tool": "hand_posture_test Schalter",
+   "purpose": "Bibliotheksclips mitprüfen",
+   "where_or_command": "-- --library=spread|all|none (Standard spread); --output=<datei> (hand_posture_test.gd:57-60)"
+  },
+  {
+   "tool": "i01_well_grip_test Schalter",
+   "purpose": "Eichung und Gegenproben am Brunnen",
+   "where_or_command": "--calibrate-wrap, --probe-open-hands, --frames-dir=<dir> (APK_ABNAHME_MATRIX_20261203.md, VALDORA_CHARACTER_ACCEPTANCE_20261203.md, Kopf von i01_well_grip_test.gd)"
+  },
+  {
+   "tool": "Private Belege",
+   "purpose": "Vorhandene Echtbilder und Bericht des I-01-Laufs",
+   "where_or_command": "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/i01-render-e6e76fde/ (flow.log, i01-flow-report.json, 21 PNG) und .../scratchpad/private-backup/evidence/i01-render-e6e76fde"
+  },
+  {
+   "tool": "Meshy-Bewegungskatalog",
+   "purpose": "Clips für den Gang mit Krug finden",
+   "where_or_command": "/home/user/Imperathen-wt/prototype/assets/meshy/motions/catalog.json (carry_water_bucket_walk, carry_heavy_object_walk), move_sets.json „work“; der Junge spielt sie über village_person._library_asset (:1277-1282)"
+  },
+  {
+   "tool": "Raumkarte Frühstückstisch (aus dem Auftrag) und Hauslayout",
+   "purpose": "Standpunkte für das Eingießen planen",
+   "where_or_command": "Tischplatte x -14,8..-13,4, z 9,9..10,9, Höhe 1,2575; Möbel in household_designs.gd:318-328 (baker_home); Haus bei (-13,0,11), Gierwinkel 0 (village_layout.gd:11; i01_props.gd:19-20). Spielerkapsel r 0,28, h 1,8 (game_world.gd:1043-1046), Bewohnerkapsel r 0,29 (village_layout.gd:8)"
+  }
+ ]
+}

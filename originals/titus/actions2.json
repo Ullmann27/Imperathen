@@ -1,0 +1,10 @@
+{
+ "stand": 0,
+ "talk": 313,
+ "look": 338,
+ "pick_up": 276,
+ "right_hand_sword_slash": 219,
+ "left_jab_from_guard": 191,
+ "archery_shot": 224,
+ "idle_4": 244
+}

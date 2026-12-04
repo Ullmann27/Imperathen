@@ -1,0 +1,325 @@
+{
+ "area": "FIGUREN/BESETZUNG (Arbeitskopie /home/user/Imperathen-wt, Zweig qa/imperathen-valdora-playable-kuwojo; geprüft auf afa98b3f, während der Prüfung kam bb3f416a hinzu: nur 34 .uid-Dateien, nichts aus diesem Bereich)",
+ "summary": "Elf eigene Meshy-Figuren sind in vier Detailstufen gebaut, registriert und durch die Besetzungssperre abgesichert: story_julia, story_silvanus, story_aurelia, story_decimus, story_cassia, story_severus, story_marcus (Dorffreund), story_titus (Ausbilder, Rollen-ID magister_titus), story_gaius, story_felix, story_octavia. Alle 44 GLBs liegen lokal und sind bytegleich mit runtime/ der privaten Sicherung (60/60 Figurendateien per SHA-256 verglichen). Sextus und Vibius laufen auf den älteren Originalen unit_legacy_blacksmith und unit_legacy_tunic_villager: 15 Gelenke, keine Finger. Deshalb fallen sie bei hand_posture durch (727/8 = je 4 Fehler). Verboten sind sie nicht. Der zivile Junge hero_meshy_italia_civil_0..3 ist an zwei Stellen per Prüfsumme festgeschrieben, die lokalen Dateien stimmen damit überein. Der Arena-Marcus marcus_quality_0..3 ist eine eigene Figur, gebaut aus CC0-MakeHuman mit build_marcus.py. Formal ist keine Figur freigegeben: In cast_release_approvals.json ist accepted_assets leer. Cassia, Severus, Titus, Gaius, Felix und Octavia hat Heinz laut Dokumenten nicht gesehen; für story_marcus ist eine Freigabe unbelegt. 32 von 43 Dorfpersonen haben keine Figur, dazu fehlen Stadt-, I-10- und Kampffiguren. Neu gefundene Mängel: (1) Die Rohdateien von Aurelia, Cassia, Decimus und Severus (Ordner cast2), die zusätzlichen Meshy-Clips von sieben Figuren (clips2) und Titus' Gehclip auf dem Fingerskelett fehlen in der privaten Sicherung; sie liegen nur im flüchtigen Arbeitsordner. (2) Die Schrittlängen in der Registrierung passen bei fünf Figuren nicht mehr zu den eingebauten Dateien. (3) Die Kapitelprüfung verlangt die Arena-Marcus-Dateien statt story_marcus, und der Dorffreund fällt auf die Arena-Figur zurück, wenn story_marcus fehlt. (4) Drei private Dateifamilien sind nicht von .gitignore erfasst. Angaben aus dem Gedächtnis habe ich nicht verwendet. Ich habe nichts gebaut, nichts getestet und nichts verändert; nur gelesen und gehasht (eine Hilfsdatei im Arbeitsordner: denied.txt).",
+ "items": [
+  {
+   "name": "Registrierung der Figuren (meshy_character_registry.gd)",
+   "status": "integriert",
+   "where": "prototype/scripts/visuals/meshy_character_registry.gd:5-84; Commits beb70307, 9bb75cfa, 2ef19cdd, 6624d006, d67a9805",
+   "evidence": "SUPPORTED Z.6-7 (15 IDs), OWNER_STORY Z.11-18 (sextus→unit_legacy_blacksmith, vibius→unit_legacy_tunic_villager, julia, silvanus, aurelia, decimus, cassia, severus, magister_titus→story_titus, gaius, felix, octavia), YOUTH_FRIEND='story_marcus' Z.22, OWNER_APPEARANCE Z.24-25, OWNER_STRIDES Z.29-41, has_complete_set verlangt alle vier Stufen Z.68-74, story_asset nur für Herkunft italia und Alter ab 18 Z.47-51, owner_asset_allowed Z.54-57",
+   "notes": "Der Wagenführer Titus (village_layout.gd:41) ist bewusst nicht eingetragen; story_titus spielt nur den Ausbilder (game_world.gd:1127)."
+  },
+  {
+   "name": "Besetzungssperre (adult_cast.gd, main.gd)",
+   "status": "getestet",
+   "where": "prototype/scripts/visuals/adult_cast.gd:1-17; prototype/scripts/main.gd:398-405 (_village_cast_ready), 416-424 (_start_cast_problem), 427-479 (_supported_village_chapter), 482-491 (_available_speaker); prototype/scripts/visuals/village_person.gd:382-386",
+   "evidence": "accepts() nimmt nur die vier eigenen Pfade an. _start_cast_problem: Für Italia sind Julia und Silvanus Pflicht, jede andere Herkunft ist immer gesperrt (main.gd:418-423). Kapitel I-01..I-09 sind einzeln freigeschaltet; I-10 steht nicht im match und liefert damit false. Ein Erwachsener ohne eigene Figur bekommt den Pfad \"\" (village_person.gd:382-386), es gibt keinen Ersatz. Laut UEBERGABE_WEITERARBEIT_20261203.md:236-242 grün: i01_cast_preflight 28/0, village_absent_cast 240/0, adult_path 228/0",
+   "notes": "adult_cast_inventory_test ist absichtlich rot (fehlende Rollen). Ein Test-Ersatz für fehlende Figuren ist nach den Regeln verboten („AdultCast nicht aushebeln“, UEBERGABE:70)."
+  },
+  {
+   "name": "Julia (story_julia_0..3)",
+   "status": "integriert",
+   "where": "tools/characters/build_story_parent.py:32-33; prototype/assets/meshy/parent_figure_workbench.json; docs/20_meshy_assets/STORY_DETAIL_SOURCES_20261202.json; privat: originals/parents_rig/, originals/hero2/anim_tasks.json, originals/hero2/rig_tasks.json, originals/hero2/stand_tasks.json, originals/factory/clips_state.json",
+   "evidence": "Original-SHA c9b8706d…; Meshy-Aufgaben: Vorschau 01a236ca-cede-7632-8c8c-2ef3460920ba, Verfeinerung 01a236cc-f303-76b9-a7b7-efd1c0c456fb, Rig 01a23a93-a31c-7671-ba56-b9ac68e84c1c, Clips idle 01a23a95-2fac-76fe-92f6-89304155f8f1 / look …-3234-… / talk …-34f8-… / sit …-3767-… / drink …-396f-… / stand_up …-3b8b-…, Stand 01a23ac7-6ebb-74d2-8fc9-b0e6906ff129, 8 weitere Clips 01a23b12-… (clips_state.json). GLB-Kopf gelesen: 70 Gelenke, 16 Clips (idle, march, run, talk, look, sit, drink, stand_up, agree, idle2, listen, pick_up, sit_idle, talk2, talk3, wave), Dreiecke 36413/11998/3998/1398, Gesichtsformen nur auf Stufe 0",
+   "notes": "Das Original gilt als freigegeben (VALDORA_BEWEGUNG_AUSBILDUNG_20261203.md:204). Ob die eigenen Sitz-, Trink- und Aufsteh-Clips am Frühstückstisch angeschlossen sind, ist unbelegt (VALDORA_GESAMTSPIEL_20261203.md:91 sagt noch „nicht angeschlossen“)."
+  },
+  {
+   "name": "Silvanus (story_silvanus_0..3)",
+   "status": "integriert",
+   "where": "build_story_parent.py:34-35; parent_figure_workbench.json; STORY_DETAIL_SOURCES_20261202.json; privat originals/parents_rig/",
+   "evidence": "Original-SHA d5210b5c…; Vorschau 01a236ca-d986-76a5-9c3f-d0afcaab0cb5, Verfeinerung 01a236cc-fe6a-71f2-9c0b-8acf4a0f3d6e, Rig 01a23a93-b7f5-761b-98ab-ac0958709493, Clips idle 01a23a95-3dc0-…, look …-41cf-…, talk …-43e2-…, sit 01a23a97-680c-…, drink …-6b03-…, stand_up …-6cd3-…, Stand 01a23ac7-7280-75d2-8f77-3add99091025; 54 Gelenke, 16 Clips",
+   "notes": "Das Original gilt als freigegeben (VALDORA_CHARACTER_ACCEPTANCE_20261203.md:16). Laut Aufgabe steckt bei der Krugübergabe (father-delivery-jug) die Kamera in seinem Kopf; das ist ein I-01-Inszenierungsfehler, nicht dieser Bereich."
+  },
+  {
+   "name": "Aurelia (story_aurelia_0..3)",
+   "status": "integriert",
+   "where": "build_story_parent.py:36-37; STORY_DETAIL_SOURCES_20261202.json; privat originals/hero2/cast2_tasks.json, anim_tasks.json",
+   "evidence": "SHA 1ddc262a…; Vorschau 01a236d5-4d81-7369-a5eb-c8e7f76e4e82, Verfeinerung 01a236d8-3685-7487-b8f6-9d94b32fd7ba, Umwandlung 01a23a9f-a1cb-70cd-b837-d4561977cf89, Rig 01a23a9f-a26e-754b-996b-07c358f81826, Clips 01a23aa1-0439/-079b/-098e, Stand 01a23ac7-7575-75e0-8de0-0ad47b5d3062, 10 Zusatzclips 01a23b12-…; 70 Gelenke, 15 Clips",
+   "notes": "Commit beb70307 nennt sie „approved“; eine ausdrückliche Sichtfreigabe durch Heinz ist in den Dokumenten unbelegt. Ihre Rohdateien fehlen in der privaten Sicherung (siehe defects)."
+  },
+  {
+   "name": "Decimus (story_decimus_0..3)",
+   "status": "integriert",
+   "where": "build_story_parent.py:38-39; STORY_DETAIL_SOURCES_20261202.json; privat cast2_tasks.json",
+   "evidence": "SHA ffbe3ee0…; Vorschau 01a236d5-5775-722a-a50a-c7781c69b354, Verfeinerung 01a236d8-3f1a-7146-8fe1-f258edf95a36, Umwandlung 01a23a9f-b9d8-7117-8d92-59345f124f5e, Rig 01a23a9f-ba62-7674-9bb5-4c188cd5cef1, Clips 01a23aa1-0c2c/-0ed3/-10e2, Stand 01a23ac7-7828-74a8-91e0-da604f0d3514; 70 Gelenke, 15 Clips",
+   "notes": "Freigabe wie bei Aurelia unbelegt. Dunkle Textur am Unterschenkel (VALDORA_BEWEGUNG:204). Rohdateien fehlen in der Sicherung."
+  },
+  {
+   "name": "Cassia neu (story_cassia_0..3)",
+   "status": "blockiert",
+   "where": "build_story_parent.py:40-42; privat originals/hero2/cast2_tasks.json, anim_tasks.json",
+   "evidence": "SHA fa0f5010…; Vorschau 01a23a9f-cf77-7057-9ff1-cb1c1a0dd46a, Verfeinerung 01a23aa0-fce2-77ec-b959-46f4bcc99fb8, Rig 01a23aa3-19aa-76ec-8393-a825a4d074ae, Clips 01a23aa5-7949/-7ae5/-7c5e, Stand 01a23ac7-7b4a-7154-8f2f-ceb197b432dc; 73 Gelenke, 15 Clips. Die erste Cassia wurde wegen Bartschatten verworfen: 01a236d5-40c5-…, 01a236d8-2b31-…, SHA 1e4be1b8…",
+   "notes": "Eingebaut, aber Heinz hat sie nicht gesehen (VALDORA_GESAMTSPIEL_20261203.md:63,67; UEBERGABE:328). Lehnt er sie ab, sperren sich I-03, I-06 und I-07 wieder von selbst, sobald die vier Dateien entfernt sind; face_shapes_test und hand_posture_test werden dann rot. Finger spreizen sich beim Reden unregelmäßig (VALDORA_HAENDE:85ff)."
+  },
+  {
+   "name": "Severus (story_severus_0..3)",
+   "status": "blockiert",
+   "where": "build_story_parent.py:43-47; privat originals/hero2/severus_tasks.json, severus_tasks2.json, severus_rig.json",
+   "evidence": "SHA 97f0fecb…; Vorschau 01a23ace-bc3c-7699-869c-ca6be03df811, Verfeinerung 01a23ad1-b01b-770c-91e2-413b97030d7b, Rig 01a23ad6-457a-73a8-a12f-f828e7b54b0e, Clips stand 01a23ad7-1496/talk -15f8/look -1786; 70 Gelenke, 15 Clips, Stufe 3 mit 2064 statt etwa 1400 Dreiecken",
+   "notes": "Heinz hat ihn nicht gesehen. Er ist Spenderfigur der Bewegungsbibliothek (catalog.json donor='story_severus'); die Bibliothekspakete tragen das Skelett aber selbst (meshy_motion_library.gd:128-129). Sein Umhang reißt beim Reden in Splitter (VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md:75-77), nicht behoben."
+  },
+  {
+   "name": "Dorffreund Marcus (story_marcus_0..3)",
+   "status": "integriert",
+   "where": "build_story_parent.py:48-52; meshy_character_registry.gd:19-22; village_person.gd:236-237; privat originals/marcus2/ (ref_task.json, i23d.json)",
+   "evidence": "SHA 9ec2322b…; Text-zu-Bild-Referenz 01a23aec-f38e-778e-967a-6fb7ae4913b1, Bild-zu-3D 01a23aed-6fad-716b-bb6d-7541d1c913a6, Rig 01a23aef-da8c-75a1-b002-b5d2c18c4107, Clips 01a23af0-b550/-b7d3/-b96f; 70 Gelenke, 15 Clips; Stufe 3 mit 3751 Dreiecken (Ziel 1400)",
+   "notes": "Freigabe durch Heinz unbelegt. Er ersetzt den früheren, von Heinz abgelehnten Jungen. Die Kapitelprüfung verlangt aber noch die Arena-Dateien (siehe defects). VALDORA_GESAMTSPIEL:58 nennt veraltet noch marcus_quality."
+  },
+  {
+   "name": "Ausbilder Titus (story_titus_0..3, Rolle magister_titus)",
+   "status": "blockiert",
+   "where": "build_story_parent.py:53-60; VALDORA_BEWEGUNG_AUSBILDUNG_20261203.md:108-124; privat originals/titus/",
+   "evidence": "SHA ed04e600…; Vorschau 01a23b61-ce6c-7390-a553-6c5d67ede53f, Verfeinerung 01a23b63-0d47-75aa-a615-e8060f399686, Rig 1 01a23b64-060c-…, Fingerrig 01a23b69-5584-7692-b404-240624745f9b, Clips aus state2.json (01a23b6a-…, Ruhe-Idle 01a23b84-902b-…); 61 Gelenke, 10 Clips inklusive own_sword_slash, own_jab, own_archery_shot; 76 Guthaben",
+   "notes": "„Vom Auftraggeber noch nicht angesehen, nicht freigegeben“ (VALDORA_BEWEGUNG:119). Bart und Hautton weichen vom Auftrag ab, er hält keine Waffe. Der Schwerthieb liegt mit 60° pro Gelenk genau auf der Grenze."
+  },
+  {
+   "name": "Bewohner Gaius, Felix, Octavia (story_gaius/felix/octavia_0..3)",
+   "status": "blockiert",
+   "where": "build_story_parent.py:61-72; VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md:96-117; privat originals/villagers/assign.json, persons.json, <bestellung>/state.json",
+   "evidence": "Gaius aus Bestellung gaius (Vorschau 01a23bbf-b296-73d0-b6fd-ac08a8835110, Verfeinerung 01a23bc1-3d5a-…, Rig 01a23bc2-3c75-…, SHA 73b1f47b…). Felix aus Bestellung nerva (01a23bbf-ba9c-76ba-86fe-c24b2893d3dd, 01a23bc1-429d-…, 01a23bc2-53a0-…, SHA fe87e5bf…). Octavia aus Bestellung flavia (01a23bbf-9fe6-7391-91b8-25ff1377478b, 01a23bc1-32cb-…, 01a23bc2-0e5f-…, SHA d8dee4a1…). Je 6 Clips (idle, march, run, talk, look, pick_up); 70/62/70 Gelenke. Prüfsummen der Originale in den Bestellordnern nachgerechnet: passen",
+   "notes": "„Not yet seen by the owner“ (build_story_parent.py:61-65). Gaius hat einen dunklen Fleck an der linken Kleinfingerkuppe."
+  },
+  {
+   "name": "Verworfene oder zurückgestellte Bewohner-Bestellungen",
+   "status": "offen",
+   "where": "privat originals/villagers/assign.json; originals/villagers/{carter,cassian,gaia,marius,naso}_build.json; VALDORA_HAENDE:102-117",
+   "evidence": "Marius 01a23bbf-a8f0-… (eine Fingerkette pro Hand). Publius 01a23bbf-d14c-… (32 Gelenke ohne Finger; als story_carter probegebaut). Octavia-Bestellung 01a23bbf-d97d-… (männliches Gesicht, zurückgestellt; Neubemalung 01a23bd2-1ef6-…). Livia 01a23bbf-9815-… und Priscilla 01a23bbf-c79b-… (Bart auf Frauenfigur, Gewand reißt beim Gehen; probegebaut als naso bzw. cassian, nicht übernommen). gaia_build ist ein früherer Name des heutigen Octavia-Baus (gleiche SHA d8dee4a1…)",
+   "notes": "Nicht erneut bestellen. Die Aufgaben-IDs liegen vor; Wiederverwendung nur nach Lösung der genannten Mängel."
+  },
+  {
+   "name": "Sextus und Vibius (unit_legacy_blacksmith / unit_legacy_tunic_villager _0..3)",
+   "status": "integriert",
+   "where": "meshy_character_registry.gd:11; docs/20_meshy_assets/SEXTUS_RUNTIME_CANDIDATE.json, VIBIUS_RUNTIME_CANDIDATE.json, OWNER_CHARACTER_ASSIGNMENTS_20261127.json; prototype/tests/adult_cast_inventory_test.gd:17-21; tools/characters/stage_owner_runtime.py",
+   "evidence": "Meshy-Aufgaben 01a208fe-236f-731b-97da-2cd94a6e2e09 (Sextus) und 01a208fe-0855-74e0-b2ad-2f5c2791c0d0 (Vibius). Die SHA-256 aller acht lokalen Stufen stimmen mit adult_cast_inventory_test.gd:19-20 überein (nachgerechnet). 15 Gelenke ohne Finger, 11 Clips (idle, march, run, talk, work, gather, train, attack, block, hit, death), keine Gesichtsformen",
+   "notes": "Nicht verboten: Die gesperrten Prüfsummen (DENIED_CAST_DIGESTS, tools/imperathen_delivery_quality.py:14-22) gehören nur zu frontier_legionary_0..3 und unit_roman_signifer_0..3 (nachgerechnet). Sie fallen beim Handkriterium durch (hand_posture 727/8 = 4+4; VALDORA_HAENDE:60-61,71-74). Vier Python-Tests scheitern lokal an Importeinstellungen und Kennzahlen (APK_ABNAHME_MATRIX:77-82)."
+  },
+  {
+   "name": "Ziviler Junge hero_meshy_italia_civil_0..3 (Original von Heinz)",
+   "status": "integriert",
+   "where": "Prüfsummen festgeschrieben in tools/integration/stage_local_originals.py:55-58 (PINNED_OUTPUTS, alle vier Stufen) und tools/ci/valdora_gait_contact_gate.py:28-30 (IDENTITY boy, Stufe 0, 35 Gelenke); Pflicht in der APK: tools/validate_android_apk.py:487; Herkunft tools/characters/build_meshy_player.py:13",
+   "evidence": "Lokal nachgerechnet: ed71106e… / feba7672… / 730fe208… / 7982bbbe… stimmen mit beiden Festschreibungen überein. Meshy Bild-zu-3D-Aufgabe b6856033-bc9f-44fe-af12-e9843f161aed (privat originals/meshy_tasks_parents/b6856033.json, dl/b6856033_model.glb). GLB-Kopf: 35 Gelenke (Jaw, Brow_L/R, Palm, FingerCurl, Thumb, Unterarmdrehgelenke), 19 Clips, keine Gesichtsformen. Kopf gerade seit 7749731a, Armhaut geschlossen 085420a5, rechte Hand c3146a6e",
+   "notes": "Ohne ausdrückliche Entscheidung von Heinz nicht verändern (UEBERGABE:71-74). Ältere Stände in der Sicherung: originals/youth_keep (c2937c04…, vor der Kopfdrehung) und originals/youth_backup (83182a00…). Ein Gesichtsformen-Kandidat liegt nur im flüchtigen Arbeitsordner: /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/face/youth/out_0.glb (nur Stufe 0, Basis ed71106e…)."
+  },
+  {
+   "name": "Arena-Marcus marcus_quality_0..3",
+   "status": "integriert",
+   "where": "prototype/scripts/visuals/marcus_model.gd:3-12; prototype/scripts/world/marcus_arena.gd:8; main.gd:2127; tools/characters/build_marcus.py",
+   "evidence": "Aus der CC0-MakeHuman-Quelle gebaut, nicht aus Meshy (build_marcus.py:2). 17 Gelenke mit Eye_L/R, 11 Clips, Gesichtsformen auf allen vier Stufen (GLB-Kopf gelesen); marcus_arena_play_test grün laut VALDORA_CHARACTER_ACCEPTANCE_20261203.md:23",
+   "notes": "Getrennt vom zivilen Jungen und vom Dorffreund halten. Die Dateien sind privat, liegen aber nicht in .gitignore (siehe defects)."
+  },
+  {
+   "name": "Gesichtsformen (Blink_L/R, JawOpen, Smile, BrowDown) der elf Meshy-Figuren",
+   "status": "getestet",
+   "where": "tools/characters/add_face_shapes.py; prototype/scripts/visuals/facial_motion.gd:5,59-91; prototype/tests/face_shapes_test.gd:15-16,46-47; Commit 30c7ae5d; privat reports/faces/*.json",
+   "evidence": "face_shapes_test 297/0 (UEBERGABE:242). Im GLB-Kopf nur auf Stufe _0 vorhanden; _1.._3 haben keine Formen",
+   "notes": "Kein Mundraum hinter den Lippen (APK_ABNAHME:24). facial_motion bewegt Stufe 1 mit 15 Hz, dort fehlen die Formen (siehe defects)."
+  },
+  {
+   "name": "Bewegungsbibliothek aus Meshy (470 Clips, 26 Pakete)",
+   "status": "integriert",
+   "where": "prototype/assets/meshy/motions/catalog.json (versioniert), move_sets.json, bridges.json; Pakete prototype/assets/meshy/motions/*.glb (privat); prototype/scripts/visuals/meshy_motion_library.gd; tools/characters/build_meshy_motion_library.py",
+   "evidence": "catalog.json: 470 Clips, Spenderfigur story_severus, Pakete z. B. acting 51, transitioning 50, interacting 41, walking 36, punching 36 (gezählt). Brücke nur für hero_meshy_italia_civil. Bodenhub pro Figur und Clip in prototype/assets/meshy/characters/ground.json",
+   "notes": "Gehen, Laufen und die Schlagtechniken des zivilen Jungen stammen noch nicht aus Meshy (VALDORA_BEWEGUNG:33-35)."
+  },
+  {
+   "name": "Fehlende Dorfpersonen (32 von 43)",
+   "status": "blockiert",
+   "where": "prototype/scripts/world/village/village_layout.gd:37-68 (RESIDENTS, 28); prototype/scripts/domain/village_economy.gd:26-41 (PEOPLE, 14); main.gd:398-405 (zusätzlich decimus)",
+   "evidence": "Aus dem Code gezählt. Ohne Figur aus RESIDENTS (25): livia, cassian, aulus, titus (Wagenführer), flavia, marius, sabina, nerva, priscilla, publius, lucius, sergius, rufina, marcellus, tullia, domitius, bassa, gaia, hilarus, irena, leontius, mina, naso, terentia, licinia. Ohne Figur aus PEOPLE (7): aelia, varro, fabius, quintus, drusa, valeria, antonia. Mit Figur: gaius, felix, octavia, vibius, aurelia, cassia, julia, silvanus, severus, sextus, decimus = 11",
+   "notes": "Sie sind abwesend statt unsichtbar (Commit 1b90d2ae, village_absent_cast_test). Dokumente nennen abweichend „23 von 26“ (siehe defects)."
+  },
+  {
+   "name": "Fehlende Stadt-, Wach-, I-10- und Kampffiguren",
+   "status": "blockiert",
+   "where": "docs/44_integration/APK_ABNAHME_MATRIX_20261203.md:18; prototype/scripts/world/city_exploration.gd:135-138; prototype/tests/melee_strike_bake.gd:116-160; main.gd:441-479",
+   "evidence": "Laut Matrix fehlen Stadthändler 18, Marktwache 6, Wegstation 1, Stadtbild 12, Stadtbevölkerung 1396; adult_cast_inventory_test: 1476 verlangt, 1474 offen. has_admitted_public_cast() gibt fest false zurück (city_exploration.gd:137-138). I-10 (Reiter, Pferde, Angreifer) hat keinen Zweig in _supported_village_chapter. melee_strike_bake prüft adult_scale_reference (Z.130), legionary (Z.133), axe_fighter (Z.139-146), raider (Z.156-160); laut Aufgabe MELEE_TRACKS_INPUT_BLOCKED count=4",
+   "notes": "Die genauen Sperrtexte der vier Kampffiguren sind von hier unbelegt (nicht ausgeführt). Vorhandenes, aber nicht zugelassenes Material: mount_legacy_bay_horse_0..2 (GLB versioniert, Texturen privat), Reiter-Quellen unit_roman_*_cavalry_rider und unit_germanic_mounted_retainer in prototype/assets/meshy/lock.json, statisches Brutus-Modell (STORY_DETAIL_SOURCES_20261202.json, ohne Rig)."
+  },
+  {
+   "name": "Formale Freigabe (cast_release_approvals.json)",
+   "status": "offen",
+   "where": "prototype/assets/meshy/cast_release_approvals.json; tools/imperathen_delivery_quality.py:11,115-143",
+   "evidence": "\"accepted_assets\": {} – kein Eintrag für eine Szene oder Detailstufe; die Auslieferungssperre verlangt pro Figur asset_sha256 und actual_scene_review_sha256",
+   "notes": "Hier darf nur eintragen, was Heinz tatsächlich in Szene und Stufe abgenommen hat (IMPERATHEN_FIGURE_AND_RELEASE_STANDARD.md:72-75)."
+  },
+  {
+   "name": "Gemessene Größen und Kanten pro Figur",
+   "status": "getestet",
+   "where": "docs/44_integration/VALDORA_GESAMTSPIEL_20261203.md:55-73; build_story_parent.py:73 (TIERS 32000/12000/4000/1400)",
+   "evidence": "Laut Dokument offene Kanten Julia 176/174/172/172, Silvanus 121/118/117/117, Aurelia 174/171/169/169, Decimus 120/120/119/119, Cassia und Severus jeweils 0. Gelesene Dreiecke: siehe Einzelpunkte",
+   "notes": "story_marcus_3 (3751) und story_severus_3 (2064) liegen über dem Ziel für Stufe 3; der Grund ist unbelegt."
+  }
+ ],
+ "defects": [
+  {
+   "what": "Die private Sicherung ist unvollständig: Die Rohdaten von Aurelia, Cassia, Decimus und Severus (Original, Rig, Clips), die zusätzlichen Meshy-Clips von sieben Figuren und Titus' Gehclip auf dem Fingerskelett fehlen. Ein Neubau dieser Figuren aus der Sicherung ist nicht möglich.",
+   "evidence": "Im Git der Sicherung (Kopf 7ea33c4) gibt es unter originals/ zu cast2/clips2 nur hero2/cast2_tasks.json. Nur im flüchtigen Arbeitsordner liegen scratchpad/cast2 (721 MB, u. a. aurelia_original.glb, cassia_rigged.glb, severus_walking.glb), scratchpad/clips2/{aurelia,cassia,decimus,julia,marcus,severus,silvanus} (1,6 GB, z. B. agree, idle2, listen, sit_idle, talk2, talk3, wave) und scratchpad/trainer/files2/walking.glb (15 MB, fehlt in originals/titus/files2). Die Neubau-Skripte session-tools/rebuild_all.sh und rebuild_cast2.sh lesen genau diese Ordner. Außerdem nur flüchtig: scratchpad/face/youth/out_0.glb und scratchpad/face/model/face_landmarker.task.",
+   "where": "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/private-backup/originals; /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/cast2; /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/clips2; /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/trainer/files2/walking.glb",
+   "cause": "Gesichert wurden nur Bestellnachweise und Bauberichte, nicht die heruntergeladenen Dateien. Der Arbeitsordner ist flüchtig.",
+   "suggested_fix": "Vor Ende der Sitzung cast2/, clips2/, trainer/files2/walking.glb und face/youth/out_0.glb nach originals/ der Sicherung kopieren, MANIFEST.sha256 fortschreiben, privat committen und pushen. Notfalls die Dateien über die vorhandenen Aufgaben-IDs bei Meshy erneut abrufen; das ist kein Neukauf, aber vorher prüfen."
+  },
+  {
+   "what": "Die Schrittlängen in OWNER_STRIDES passen bei Julia, Silvanus, Aurelia, Decimus und Cassia nicht zu den eingebauten Dateien (Registrierung 3–9 % zu lang). Das kann Fußgleiten verursachen.",
+   "evidence": "Die Stufe-1-SHA in jedem neuesten Baubericht stimmt mit der Laufzeitdatei überein. Bericht gegen Registrierung (Gehen/Laufen): Julia 1.372/2.819 gegen 1.418/2.981; Silvanus 1.295/2.692 gegen 1.356/2.843; Aurelia 1.299/2.765 gegen 1.348/2.831; Decimus 1.48/2.974 gegen 1.530/3.245; Cassia 1.41/2.905 gegen 1.474/3.080. Severus, Marcus, Titus, Gaius, Felix und Octavia stimmen überein. locomotion_stride nutzt diese Werte als Weg pro Zyklus (village_person.gd:1164-1175).",
+   "where": "prototype/scripts/visuals/meshy_character_registry.gd:29-41; Berichte scratchpad/parents_rig/*_build.json, scratchpad/cast2/*_build.json, private-backup/originals/build_reports/",
+   "cause": "Beim Neubau in d67a9805 (ganze Hände, Unterarmgelenke) wurden die Werte nur für die neuen Figuren nachgetragen; ein Werkzeug, das die Registrierung schreibt, gibt es nicht (grep findet keinen Schreiber).",
+   "suggested_fix": "Die fünf Einträge aus strides_m der Berichte übernehmen, dann Gleiten und Sohlen prüfen (meshy_sole_contact_test, Gangvergleich). VALDORA_GESAMTSPIEL:59-64 anpassen."
+  },
+  {
+   "what": "Die Kapitelprüfung verlangt die Arena-Marcus-Dateien statt des Dorffreunds, und der Dorffreund fällt auf die Arena-Figur zurück, wenn story_marcus fehlt.",
+   "evidence": "main.gd:433 verlangt preload(\"res://scripts/visuals/marcus_model.gd\").installed(), also marcus_quality_0..3. village_person.gd:378-381: fehlt YOUTH_FRIEND, wird der Begleiter (Italia) mit MarcusModel.PATH geladen. Die Registrierung trennt die beiden ausdrücklich (meshy_character_registry.gd:19-21).",
+   "where": "prototype/scripts/main.gd:433; prototype/scripts/visuals/village_person.gd:378-381",
+   "cause": "Der Umbau auf story_marcus (2ef19cdd) hat die Kapitelprüfung und den Rückfallweg nicht umgestellt (Aufgabe #21 ist noch offen).",
+   "suggested_fix": "In _supported_village_chapter MeshyCharacters.youth_friend_installed() prüfen. Den Rückfall auf marcus_quality für Begleiter unter 18 außerhalb der Arena entfernen; fehlt die Figur, ist das ein Sperrgrund. Danach i03_flow, companion_* und village_person_test laufen lassen."
+  },
+  {
+   "what": "Private Figuren und Bewegungspakete sind von .gitignore nicht erfasst. Ein „git add -A“ würde sie in die öffentlichen Repositories stellen.",
+   "evidence": "git check-ignore ergibt NOT_IGNORED für prototype/assets/characters/marcus_quality_0.glb, prototype/assets/meshy/characters/unit_legacy_blacksmith_0.glb und prototype/assets/meshy/motions/walking.glb. git status zeigt 96 unversionierte marcus_quality- und unit_legacy-Dateien und 52 Dateien unter meshy/motions. Erfasst sind nur story_* (.gitignore:92-98) und hero_meshy_italia_* (.gitignore:56). Bisher steht keine dieser Dateien in der Historie (git log --all: 0 Commits).",
+   "where": ".gitignore",
+   "cause": "Die Ausschlüsse wurden nur für neuere Familien ergänzt; die Übergabe verlangt nur Disziplin beim Stagen (UEBERGABE:107-112).",
+   "suggested_fix": "Ergänzen: prototype/assets/characters/marcus_quality_*, prototype/assets/meshy/characters/unit_legacy_*, prototype/assets/meshy/motions/*.glb und *.glb.import. Vorher prüfen, dass kein Werkzeug „muss ignoriert sein“ verlangt und dabei andere Pfade bricht."
+  },
+  {
+   "what": "Gesichtsformen gibt es nur auf Stufe 0; die Gesichtsbewegung läuft aber auch auf Stufe 1. Auf mittlere Entfernung blinzeln die Figuren deshalb nicht und bewegen den Mund nicht.",
+   "evidence": "Gelesen: story_*_0.glb haben 5 Formen, _1.._3 keine. facial_motion.gd:69-78 bricht erst ab Detailstufe 2 ab und taktet Stufe 1 mit 15 Hz. face_shapes_test prüft nur _0 (face_shapes_test.gd:46).",
+   "where": "tools/characters/add_face_shapes.py; prototype/scripts/visuals/facial_motion.gd:59-91",
+   "cause": "add_face_shapes.py wurde nur auf die nächste Stufe angewendet.",
+   "suggested_fix": "Entscheiden, ob Stufe 1 Formen bekommt (add_face_shapes auf _1 anwenden, Test erweitern) oder das Gesicht ab Stufe 1 bewusst ruht. Unbelegt ist, wie weit Stufe 1 im Bild reicht."
+  },
+  {
+   "what": "Dokumente widersprechen einander oder dem Code; die nächste KI könnte falschen Angaben folgen.",
+   "evidence": "VALDORA_GESAMTSPIEL_20261203.md:58 nennt für den Dorffreund marcus_quality (heute story_marcus) und :89 „Blinzeln offen“ (erledigt in 30c7ae5d). APK_ABNAHME_MATRIX_20261203.md:18 und VALDORA_HAENDE:121 sagen „23 von 26 Dorfbewohnern“; der Code hat 28 RESIDENTS, 25 davon ohne Figur, insgesamt 32 (UEBERGABE:191 stimmt). APK_ABNAHME:19 sagt „Keine der Figuren ist … freigegeben“, VALDORA_BEWEGUNG:204 nennt Julia ein „freigegebenes Original“. Die Gesamtspiel-Tabelle nennt alte Schrittlängen.",
+   "where": "docs/44_integration/VALDORA_GESAMTSPIEL_20261203.md; docs/44_integration/APK_ABNAHME_MATRIX_20261203.md; docs/44_integration/VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md",
+   "cause": "Fortschreibungen im Lauf des 03.12. ohne Rückabgleich der älteren Abschnitte.",
+   "suggested_fix": "Eine Besetzungstabelle als einzige Quelle in UEBERGABE oder einem eigenen BESETZUNG-Dokument führen. Freigabe klar trennen: Original freigegeben (Julia, Silvanus) gegenüber gebauter Figur in Szene und Stufe (keine, cast_release_approvals.json leer)."
+  },
+  {
+   "what": "Die private Sicherung hat unversionierte Teile, und der Push-Stand des Kopfs 7ea33c4 ist von hier unbelegt.",
+   "evidence": "git status der Sicherung: evidence/, local-state/, runtime/prototype/assets/architecture/ und einzelne frontier-Importdateien sind unversioniert. Kein Remote konfiguriert. Aus einem frischen Klon belegt ist nur 1f9ed4b (UEBERGABE:273).",
+   "where": "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/private-backup",
+   "cause": "unbelegt",
+   "suggested_fix": "Im privaten GitLab-Projekt prüfen, ob 7ea33c4 dort ist (rev-parse gegen Remote). Danach die Ordner aus dem ersten Mangel ergänzen und pushen."
+  }
+ ],
+ "already_done_do_not_redo": [
+  "Elf Meshy-Figuren in vier Detailstufen gebaut, verschweißt, mit Fingerpflege, Handgelenkgrenze 80°, Unterarmdrehgelenken und Gesichtsformen auf Stufe 0. Nicht neu bestellen, nicht neu bauen ohne Grund (build_story_parent.py PEOPLE; private Sicherung runtime/ ist bytegleich mit lokal).",
+  "Erste Cassia (01a236d5-40c5…/01a236d8-2b31…) wegen Bartschatten verworfen; die neue Cassia ist gebaut.",
+  "Bewohner-Reihe vom 03.12. mit acht Bestellungen zu je 47 Guthaben ist abgeschlossen: Gaius, Felix (aus Nerva) und Octavia (aus Flavia) gebaut. Marius, Publius, Livia, Priscilla und die Octavia-Bestellung sind verworfen bzw. zurückgestellt; Probebauten carter, cassian, naso, marius und gaia existieren. Nicht erneut bestellen.",
+  "Ausbilder Titus mit Fingerrig und eigenen Kampfclips (Schwert, Gerade, Bogen) bestellt und gebaut.",
+  "Dorffreund story_marcus aus fotorealistischer Referenz (Bild-zu-3D) bestellt und gebaut; der puppenhafte frühere Junge ist abgelehnt.",
+  "Bewegungsbibliothek mit 470 Meshy-Clips auf Spender story_severus bestellt, gepackt und katalogisiert; Bodenhub pro Figur und Clip in ground.json gemessen (meshy_sole_contact_test 550/0 laut 6624d006).",
+  "Hand-Laufzeitpflege (hand_care.gd, forearm_twist.gd, handle_hook.gd) und hands.json (Hände aus einem Stück) erledigt; hand_posture besteht für alle elf Meshy-Figuren.",
+  "Ziviler Junge: Kopf gerade (7749731a), Armhaut geschlossen (085420a5), rechte Hand gespiegelt (c3146a6e); Prüfsummen in stage_local_originals.py und valdora_gait_contact_gate.py festgeschrieben und lokal bestätigt.",
+  "Besetzungssperre mit Kapitelweise-Freigabe I-01..I-09 und abwesenden statt unsichtbaren Bewohnern (1b90d2ae) eingebaut.",
+  "Herkunft aller Figuren ist belegt: Aufgaben-IDs in originals/hero2/*.json, originals/titus/state*.json, originals/marcus2/i23d.json, originals/villagers/*/state.json, originals/factory/clips_state.json; Original-SHA in build_story_parent.py PEOPLE.",
+  "Gesperrte Prüfsummen (frontier_legionary_*, unit_roman_signifer_*) sind in tools/imperathen_delivery_quality.py festgelegt; keine weitere Sperrliste nötig.",
+  "Julia und Silvanus als Originale (SHA c9b8706d…, d5210b5c…) per parent_figure_workbench.json und STORY_DETAIL_SOURCES festgeschrieben; die Eltern-Werkstatt der Galerie existiert (install_parent_workbench.py)."
+ ],
+ "next_steps": [
+  "1. Private Sicherung vervollständigen (cast2, clips2, trainer/files2/walking.glb, face/youth/out_0.glb, face_landmarker.task) und privat pushen, bevor die Sitzung endet. Sonst sind vier Figuren und rund 70 Zusatzclips nicht reproduzierbar.",
+  "2. .gitignore um marcus_quality_*, unit_legacy_* und meshy/motions/*.glb ergänzen (öffentliches Repo schützen).",
+  "3. OWNER_STRIDES für julia, silvanus, aurelia, decimus und cassia aus den Bauberichten übernehmen; Gleiten messen.",
+  "4. Marcus-Prüfung umstellen: main.gd:433 auf youth_friend_installed(), Rückfall in village_person.gd:380-381 für Kinder entfernen; i03_flow, village_person_test und companion-Tests laufen lassen.",
+  "5. Heinz zur Sichtfreigabe vorlegen: Cassia, Severus, Titus, Gaius, Felix, Octavia, story_marcus; Aurelia und Decimus bestätigen lassen. Freigaben erst nach echter Szenen- und Stufenabnahme in cast_release_approvals.json eintragen.",
+  "6. Entscheidung von Heinz zum Gesicht des zivilen Jungen einholen. Bei Ja: add_face_shapes auf hero_meshy_italia_civil_0 (Kandidat out_0.glb) anwenden und beide Prüfsummen-Festschreibungen gleichzeitig ändern.",
+  "7. Fehlende Figuren nach Freigabe des Guthabens: zuerst Bewohner mit Auftritten in Kapiteln oder Gesprächen, dann Sextus/Vibius neu mit Fingern riggen (Aufgaben 01a208fe-236f…/01a208fe-0855…), dann I-10 (Reiter, Pferd mit Hufgelenken, Angreifer) und die vier Kampffiguren. Lehre aus der Bewohner-Reihe: Vorschau auf Geschlecht, Alter und Hände prüfen, nach dem Rig die Gelenkliste auf Finger prüfen und erst dann Clips bestellen.",
+  "8. Nach jedem Neubau einer Figur in dieser Reihenfolge: build_story_parent.py → add_face_shapes.py auf _0 (verweigert bereits geformte Dateien) → Godot-Import → meshy_sole_contact_test --bake + ground_meshy_motion_library.py --bake → strides_m und hands_moved_as_a_whole von Hand in Registrierung und hands.json übertragen → face_shapes_test, hand_posture_test, meshy_owner_story_test, i01_cast_preflight_test.",
+  "9. Bekannte Bildmängel: Severus' Umhang reißt; Titus ohne Waffe in der Hand; kein Mundraum; Decimus' Unterschenkel und Julias Kleid (Bemalung); Detailstufe 3 von Marcus und Severus über dem Ziel.",
+  "10. Dokumente angleichen (Besetzungstabelle als einzige Quelle; 32 statt „23 von 26“; Marcus = story_marcus; Gesichter erledigt).",
+  "Hinweis für den Hauptstrang, nicht dieser Bereich: Krug schwebt beim Eingießen (_check_pour_grip 0,81/0,51/0,054 m) und Kamera im Kopf von Silvanus (father-delivery-jug) gehören zur I-01-Inszenierung."
+ ],
+ "meshy_needs": [
+  {
+   "what": "25 Dorfbewohner aus RESIDENTS ohne Figur (livia, cassian, aulus, titus/Wagenführer, flavia, marius, sabina, nerva, priscilla, publius, lucius, sergius, rufina, marcellus, tullia, domitius, bassa, gaia, hilarus, irena, leontius, mina, naso, terentia, licinia)",
+   "why": "Dorf bis auf die Kampagnenfiguren menschenleer; Abnahmekriterien 1, 2 und 11 (APK_ABNAHME_MATRIX:18-19); Beschreibungen vorhanden in originals/villagers/persons.json und village_layout.gd",
+   "estimate": "Belegt sind 47 Guthaben pro Bestellung (Vorschau, Verfeinerung, Fingerrig, 4 Clips; VALDORA_HAENDE:111-113) bei 3 brauchbaren aus 8. Rechnung: 25 × 47 = 1175 bei 100 % Ausbeute, mit Ausschuss deutlich mehr. Mit Abbruch nach schlechter Vorschau sinkt der Verlust (Vorschau 20 Guthaben laut cast2_tasks.json, consumed_credits). Vorhanden am 03.12.: 272 (UEBERGABE:129), reicht für etwa 5 Bestellungen"
+  },
+  {
+   "what": "7 Personen der Dorfwirtschaft ohne Figur (aelia, varro, fabius, quintus, drusa, valeria, antonia)",
+   "why": "PEOPLE in village_economy.gd:26-41; _village_cast_ready verlangt alle (main.gd:402-404)",
+   "estimate": "7 × 47 = 329 bei 100 % Ausbeute (gleiche Rechnung)"
+  },
+  {
+   "what": "Fingerrig neu für Sextus und Vibius (gleiche Originale) plus eigene Arbeitsclips",
+   "why": "15 Gelenke ohne Finger, hand_posture 727/8; ein Ersatz durch eine andere Person ist verboten (VALDORA_HAENDE:71-74)",
+   "estimate": "unbelegt; zum Vergleich Titus mit zwei Rigs und elf Clips: 76 (VALDORA_BEWEGUNG:117)"
+  },
+  {
+   "what": "I-10: Reiter, Pferde mit Huf-/Pfotengelenken, Angreifer",
+   "why": "I-10 bis I-14 nicht erreichbar, Geschichte ohne Schluss (VALDORA_GESAMTSPIEL:41-42,139)",
+   "estimate": "unbelegt; zuerst prüfen, ob mount_legacy_bay_horse und die Reiterquellen aus lock.json riggbar sind (build_meshy_people.py:4-5 sperrt Reiterverbünde)"
+  },
+  {
+   "what": "Vier zugelassene Kampffiguren: adult_scale_reference, legionary, raider, axe_fighter",
+   "why": "melee_strike_bake.gd:129-160 → MELEE_TRACKS_INPUT_BLOCKED count=4 sperrt den regulären APK-Bauweg (UEBERGABE:285-287,354-357)",
+   "estimate": "unbelegt; frontier_legionary und unit_roman_signifer sind gesperrt und kommen als Ersatz nicht in Frage"
+  },
+  {
+   "what": "Stadtrollen: 18 Händler, 6 Marktwachen, 1 Wegstation, 12 Stadtbild (Stadtbevölkerung 1396 über Varianten)",
+   "why": "has_admitted_public_cast() = false hält den Stadtmarkt; campaign_market_visit_test rot (APK_ABNAHME:18,21)",
+   "estimate": "37 × 47 = 1739 bei 100 % Ausbeute; für die 1396 braucht es ein Variantenkonzept (unbelegt)"
+  },
+  {
+   "what": "Optional: Gesichtsformen auf Stufe 1 und Mundraum",
+   "why": "siehe defects (Stufe 1 ohne Formen, kein Mundraum)",
+   "estimate": "0 Guthaben (lokale Werkzeuge add_face_shapes.py und Blender)"
+  },
+  {
+   "what": "Neuabruf der Rohdateien aus cast2 und clips2 über vorhandene Aufgaben-IDs, falls der Arbeitsordner verloren geht",
+   "why": "fehlen in der privaten Sicherung",
+   "estimate": "vermutlich kein Neukauf, da nur vorhandene Aufgaben abgerufen werden; Kosten und Ablauf der Download-Adressen sind unbelegt"
+  }
+ ],
+ "tools_and_commands": [
+  {
+   "tool": "Blender 4.3.2",
+   "purpose": "Figurenbau, Sohlenmessung, Bibliothekspakete",
+   "where_or_command": "bash tools/characters/install_marcus_blender.sh <zielordner> (lädt von blender.org mit SHA-256-Prüfung); bisher lag es unter scratchpad/marcus-blender/blender"
+  },
+  {
+   "tool": "build_story_parent.py",
+   "purpose": "Vier Detailstufen einer Meshy-Figur aus Original + Meshy-Rig + Clips; prüft Original-SHA aus PEOPLE, schreibt prototype/assets/meshy/characters/story_<name>_0..3.glb und einen Bericht",
+   "where_or_command": "blender -b -P tools/characters/build_story_parent.py -- --person <julia|silvanus|aurelia|decimus|cassia|severus|marcus|titus|gaius|felix|octavia> --original O.glb --rigged R.glb --clip idle=… --clip march=… --clip run=… --clip talk=… --clip look=… [--clip sit=… --clip drink=… --clip stand_up=… --clip agree=… …] [--texture T.glb] --report B.json (Vorlagen: private-backup/session-tools/rebuild_all.sh, rebuild_cast2.sh, rebuild_parents2.sh; Pfade dort zeigen auf den flüchtigen Arbeitsordner)"
+  },
+  {
+   "tool": "add_face_shapes.py",
+   "purpose": "Fünf Gesichtsformen auf der eigenen Geometrie (braucht numpy, Pillow, mediapipe und das öffentliche face_landmarker.task)",
+   "where_or_command": "python3 tools/characters/add_face_shapes.py --model face_landmarker.task --glb story_X_0.glb --out story_X_0.glb [--sheet bild.jpg] [--report r.json]"
+  },
+  {
+   "tool": "build_meshy_motion_library.py / scan_meshy_soles.py / ground_meshy_motion_library.py",
+   "purpose": "Bibliothekspakete packen, Sohlenhöhen messen, Bodenhub in catalog.json und ground.json schreiben",
+   "where_or_command": "blender -b -P tools/characters/build_meshy_motion_library.py -- --raw DIR --keep library_keep.json; blender -b -P tools/characters/scan_meshy_soles.py -- --figure F.glb [--pack P.glb] --report R.json; godot … -s res://tests/meshy_sole_contact_test.gd -- --bake=BAKE.json; python3 tools/characters/ground_meshy_motion_library.py --bake BAKE.json"
+  },
+  {
+   "tool": "Meshy-API (api.meshy.ai)",
+   "purpose": "Text-zu-3D (Vorschau→Verfeinerung), Bild-zu-3D (Marcus), Rig mit Fingern, Animation per action_id (z. B. idle 0, Stand 244, look 338, talk 313/314, sit 32, drink 343, stand_up 52), Neubemalung",
+   "where_or_command": "Schlüssel wird vom Proxy der Umgebung eingesetzt (UEBERGABE:143-147); Aufgaben-IDs in private-backup/originals/**/state*.json, hero2/*.json, factory/clips_state.json; Guthaben nur nach Freigabe von Heinz"
+  },
+  {
+   "tool": "straighten_youth_head.py, stage_youth_civil.py, stage_local_originals.py",
+   "purpose": "Ziviler Junge: Kopfdrehung, Bereitstellung, Prüfsummen-Prüfung (--check, Exitcode 3 bei fehlenden Dateien)",
+   "where_or_command": "python3 tools/characters/straighten_youth_head.py IN.glb OUT.glb (bereits angewendet); python3 tools/integration/stage_local_originals.py --check"
+  },
+  {
+   "tool": "stage_owner_runtime.py / check_adult_cast_missing_lod.py",
+   "purpose": "Sextus und Vibius aus geprüftem Archiv bereitstellen; Sperre bei fehlender Stufe prüfen",
+   "where_or_command": "python3 tools/characters/stage_owner_runtime.py --family sextus|vibius --archive A.zip --report R.json"
+  },
+  {
+   "tool": "Godot 4.7.2 Prüfungen (Besetzung)",
+   "purpose": "face_shapes_test, meshy_owner_story_test, i01_cast_preflight_test, village_absent_cast_test, hand_posture_test, meshy_motion_library_test, meshy_sole_contact_test, adult_cast_inventory_test (gewollt rot)",
+   "where_or_command": "IMPERATHEN_ISOLATED_TEST=1 IMPERATHEN_REQUIRE_ORIGINAL_YOUTH=1 IMPERATHEN_REQUIRE_MARCUS=1 godot --headless --path prototype --fixed-fps 60 -s res://tests/<name>.gd mit frischem XDG_DATA_HOME, XDG_CONFIG_HOME und XDG_CACHE_HOME (UEBERGABE:230-233)"
+  },
+  {
+   "tool": "Auslieferungs- und Besetzungsschranken",
+   "purpose": "Freigabe pro Figur und Szene, gesperrte Prüfsummen, Besetzungsprüfung der Welt",
+   "where_or_command": "python3 tools/imperathen_delivery_quality.py; python3 tools/ci/valdora_world_acceptance_gate.py --only cast; Freigaben in prototype/assets/meshy/cast_release_approvals.json"
+  },
+  {
+   "tool": "Private Sicherung (Git, privates GitLab-Projekt imperathen-figuren-privat)",
+   "purpose": "runtime/ über den Checkout legen, MANIFEST.sha256 prüfen; originals/ für Neubauten",
+   "where_or_command": "/tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/private-backup (lokaler Kopf 7ea33c4, kein Remote konfiguriert)"
+  }
+ ]
+}

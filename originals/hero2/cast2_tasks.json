@@ -1,0 +1,89 @@
+{
+ "aurelia": {
+  "convert": [
+   202,
+   {
+    "result": "01a23a9f-a1cb-70cd-b837-d4561977cf89"
+   }
+  ],
+  "rig": [
+   202,
+   {
+    "result": "01a23a9f-a26e-754b-996b-07c358f81826"
+   }
+  ]
+ },
+ "decimus": {
+  "convert": [
+   202,
+   {
+    "result": "01a23a9f-b9d8-7117-8d92-59345f124f5e"
+   }
+  ],
+  "rig": [
+   202,
+   {
+    "result": "01a23a9f-ba62-7674-9bb5-4c188cd5cef1"
+   }
+  ]
+ },
+ "cassia_preview": [
+  202,
+  {
+   "id": "01a23a9f-cf77-7057-9ff1-cb1c1a0dd46a",
+   "type": "text-to-3d-preview",
+   "name": null,
+   "status": "PENDING",
+   "progress": 0,
+   "created_at": 1796279883374,
+   "started_at": null,
+   "finished_at": null,
+   "expires_at": null,
+   "preceding_tasks": 1,
+   "consumed_credits": 20,
+   "task_error": null,
+   "input": {
+    "ai_model": "latest",
+    "mode": "preview",
+    "pose_mode": "a-pose",
+    "prompt": "IMPERATHEN Cassia, an experienced market trader in rural Aquileia, 58 BCE. One full-body realistic individual woman around forty-five with a clearly feminine, smooth, hairless face: no moustache, no beard, no stubble shadow. Slender tall frame, straight back, soft angular jaw, deep-set hazel eyes, long narrow nose, arched uneven brows, composed lips, fine sun-lines. Dark auburn hair in a tight back coil. Simple muted russet linen ankle tunic, olive green wool shoulder wrap folded neatly above elbows, woven cream belt, practical leather shoes. Alert intelligent neutral expression. Balanced A-pose for rigging, empty separated hands, arms away from flanks, both feet separate. Natural human skin and woven fabrics, clear face and hands, no coins, stall or base.",
+    "should_remesh": true,
+    "target_polycount": 100000,
+    "topology": "triangle"
+   },
+   "output": null,
+   "result": "01a23a9f-cf77-7057-9ff1-cb1c1a0dd46a"
+  }
+ ],
+ "cassia_refine": [
+  202,
+  {
+   "id": "01a23aa0-fce2-77ec-b959-46f4bcc99fb8",
+   "type": "text-to-3d-refine",
+   "name": null,
+   "status": "PENDING",
+   "progress": 0,
+   "created_at": 1796279960524,
+   "started_at": null,
+   "finished_at": null,
+   "expires_at": null,
+   "preceding_tasks": 1,
+   "consumed_credits": 10,
+   "task_error": null,
+   "input": {
+    "enable_pbr": true,
+    "mode": "refine",
+    "preview_task_id": "01a23a9f-cf77-7057-9ff1-cb1c1a0dd46a",
+    "texture_prompt": "Realistic woman of forty-five with smooth feminine facial skin, no moustache, no beard, no dark shadow around the mouth; dark auburn hair; muted russet linen tunic, olive green wool wrap, cream woven belt, brown leather shoes; natural weathered skin with fine sun-lines"
+   },
+   "output": null,
+   "result": "01a23aa0-fce2-77ec-b959-46f4bcc99fb8"
+  }
+ ],
+ "cassia_rig": [
+  202,
+  {
+   "result": "01a23aa3-19aa-76ec-8393-a825a4d074ae"
+  }
+ ]
+}

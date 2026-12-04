@@ -1,0 +1,246 @@
+{
+	"capture_mode": "on_demand",
+	"captures": [
+		{
+			"file": "1280x720-vid-a-0-i01_a_room.png",
+			"height": 720,
+			"id": "vid-a-0-i01_a_room",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-vid-a-1-i01_a_table.png",
+			"height": 720,
+			"id": "vid-a-1-i01_a_table",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-vid-a-2-i01_a_joke.png",
+			"height": 720,
+			"id": "vid-a-2-i01_a_joke",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-vid-a-3-i01_a_bed.png",
+			"height": 720,
+			"id": "vid-a-3-i01_a_bed",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-vid-a-4-i01_a_choice.png",
+			"height": 720,
+			"id": "vid-a-4-i01_a_choice",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-vid-a-handoff.png",
+			"height": 720,
+			"id": "vid-a-handoff",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-hud-i01-start.png",
+			"height": 720,
+			"id": "hud-i01-start",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-cups-in-hand.png",
+			"height": 720,
+			"id": "cups-in-hand",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-table-set.png",
+			"height": 720,
+			"id": "table-set",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-empty-jug.png",
+			"height": 720,
+			"id": "empty-jug",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-well-rope-lift.png",
+			"height": 720,
+			"id": "well-rope-lift",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-well-bucket-pour.png",
+			"height": 720,
+			"id": "well-bucket-pour",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-film-first-cup-pour.png",
+			"height": 720,
+			"id": "film-first-cup-pour",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-film-second-cup-pour.png",
+			"height": 720,
+			"id": "film-second-cup-pour",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-film-third-cup-pour.png",
+			"height": 720,
+			"id": "film-third-cup-pour",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-vid-b-0-table.png",
+			"height": 720,
+			"id": "vid-b-0-table",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-vid-b-choice.png",
+			"height": 720,
+			"id": "vid-b-choice",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-vid-b-reply.png",
+			"height": 720,
+			"id": "vid-b-reply",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-father-delivery-jug.png",
+			"height": 720,
+			"id": "father-delivery-jug",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-vid-c.png",
+			"height": 720,
+			"id": "vid-c",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		},
+		{
+			"file": "1280x720-yard-marcus.png",
+			"height": 720,
+			"id": "yard-marcus",
+			"label": "engine render (gl_compatibility, software rasterizer)",
+			"width": 1280
+		}
+	],
+	"checks": 331,
+	"failures": [],
+	"note": "Engine frames from the production Main; travel between authored points is fixture placement, not a timed walk.",
+	"renderer": "gl_compatibility",
+	"runtime": [
+		{
+			"action_clock": 0.0,
+			"animating": true,
+			"approach_failure": "",
+			"events": [
+				"I-01.choice.help",
+				"I-01.cups.taken",
+				"I-01.cup.julia",
+				"I-01.cup.silvanus",
+				"I-01.cup.player",
+				"I-01.cups.table",
+				"I-01.jug.taken"
+			],
+			"label": "well_started_pending",
+			"screen": "playing",
+			"sequence_id": "",
+			"stage": "i01_well",
+			"water": "empty_jug"
+		},
+		{
+			"action_clock": 0.0,
+			"animating": false,
+			"approach_failure": "",
+			"events": [
+				"I-01.choice.help",
+				"I-01.cups.taken",
+				"I-01.cup.julia",
+				"I-01.cup.silvanus",
+				"I-01.cup.player",
+				"I-01.cups.table",
+				"I-01.jug.taken"
+			],
+			"label": "well_cancelled",
+			"screen": "playing",
+			"sequence_id": "",
+			"stage": "i01_well",
+			"water": "empty_jug"
+		},
+		{
+			"action_clock": 0.0,
+			"animating": false,
+			"approach_failure": "",
+			"events": [
+				"I-01.choice.help",
+				"I-01.cups.taken",
+				"I-01.cup.julia",
+				"I-01.cup.silvanus",
+				"I-01.cup.player",
+				"I-01.cups.table",
+				"I-01.jug.taken"
+			],
+			"label": "well_continue_pending_save",
+			"screen": "playing",
+			"sequence_id": "",
+			"stage": "i01_well",
+			"water": "empty_jug"
+		},
+		{
+			"action_clock": 15.2000000000001,
+			"animating": false,
+			"approach_failure": "",
+			"events": [
+				"I-01.choice.help",
+				"I-01.cups.taken",
+				"I-01.cup.julia",
+				"I-01.cup.silvanus",
+				"I-01.cup.player",
+				"I-01.cups.table",
+				"I-01.jug.taken",
+				"I-01.water.well"
+			],
+			"label": "well_completed",
+			"screen": "playing",
+			"sequence_id": "",
+			"stage": "i01_pour",
+			"water": "jug"
+		}
+	],
+	"size": [
+		1280,
+		720
+	],
+	"start_refused": false,
+	"timing_film_seconds": {
+		"vid_a_after_choice": 9.2,
+		"vid_a_to_choice": 35.1,
+		"vid_b_after_choice": 13.8,
+		"vid_b_to_choice": 40.2
+	}
+}

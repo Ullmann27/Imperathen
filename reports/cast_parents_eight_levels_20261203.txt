@@ -1,0 +1,9 @@
+story_julia_0.glb: bytes=8508340 sha256=be1e8df75a4556743fd00d532988861e5be5400d095380246355070954b0e731 glb=True meshes=1 skins=1 joints=70 animations=16 imported=True
+story_julia_1.glb: bytes=4520948 sha256=5df40414dab0dfa37a982427240f6cfbd57c0672eed17737e2a2bcc757884d2b glb=True meshes=1 skins=1 joints=70 animations=16 imported=True
+story_julia_2.glb: bytes=3804396 sha256=d0f17def5027c38093aac84955fa7926e0798f3c7afcbe7f05475379229a8ae9 glb=True meshes=1 skins=1 joints=70 animations=16 imported=True
+story_julia_3.glb: bytes=3499676 sha256=b1e6239412b30de1b2db2926d1613145e026d323d77d6b9acbc5f356667a0eaa glb=True meshes=1 skins=1 joints=70 animations=16 imported=True
+story_silvanus_0.glb: bytes=6647156 sha256=c8d7c139ee7f1e2ab2474eb83920cd81fc57c2e70f01f2ceb6bc636b3a652da7 glb=True meshes=1 skins=1 joints=54 animations=16 imported=True
+story_silvanus_1.glb: bytes=3432676 sha256=72e11bd3c650b8795a384bc37b2e1c37ed2a9299f6bd4344f047daa81305a291 glb=True meshes=1 skins=1 joints=54 animations=16 imported=True
+story_silvanus_2.glb: bytes=2912792 sha256=91bc689da211265a6f4b4951d483af9ed7adb9f8c383d116131a18d8fb2822d6 glb=True meshes=1 skins=1 joints=54 animations=16 imported=True
+story_silvanus_3.glb: bytes=2710268 sha256=ff4abd021070db049286d9f0395eb72e74434a42bab6455ad230fef6cf0f363a glb=True meshes=1 skins=1 joints=54 animations=16 imported=True
+RESULT real_glb_with_skin=8/8

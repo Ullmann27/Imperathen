@@ -1,0 +1,1936 @@
+extends Node3D
+## Presentation of a domain person. The enclosing body owns collision and movement.
+
+const COLORS := {"italia":"a45c47","germania":"809081","han":"ad9865","wa":"e0d1b7","vistula":"797b78"}
+const COMPANION_COLORS := {"italia":"ddd0ab","germania":"91907a","han":"8197a4","wa":"d4c7ac","vistula":"ac6853"}
+const HAIR := {"italia":["",""],"germania":["","braid"],"han":["knot","knot"],"wa":["tie","tie"],"vistula":["braid","braid"]}
+const COMPANIONS := {"italia":"marcus","germania":"albrun","han":"lin","wa":"aki","vistula":"mira"}
+const LOOPS := ["idle","march","run","talk","work","retreat"]
+# Company-authored locomotion cycles: one full cycle advances this many metres
+# (art/soldiers/build.py STRIDES, shared by the battle soldiers).
+const COMPANY_STRIDES := {"march":1.30,"run":1.75,"retreat":1.48}
+const FacialMotion := preload("res://scripts/visuals/facial_motion.gd")
+const HeadGaze := preload("res://scripts/visuals/head_gaze.gd")
+const PoseDress := preload("res://scripts/visuals/pose_dress.gd")
+const SocialFocus := preload("res://scripts/visuals/social_focus.gd")
+const ResidentIdentity := preload("res://scripts/visuals/resident_identity.gd")
+const CharacterMotion := preload("res://scripts/visuals/character_motion.gd")
+const Motion18Profile := preload("res://scripts/visuals/motion18_profile.gd")
+## Start/stop/brake/turn-in-place phases come from the one shared pure
+## transition in LocomotionGraph; this presentation only maps them onto the
+## existing clips. The enclosing body keeps its own movement authority.
+const LocomotionPhases := preload("res://scripts/character_core/locomotion_graph.gd")
+signal locomotion_phase_changed(previous: int, current: int)
+## Raw rad/s, same split as CharacterCore's TURN state.
+const PHASE_TURN_THRESHOLD := 0.22
+const START_BLEND := 0.14
+const BRAKE_SETTLE_BLEND := 0.30
+const TURN_RELEASE_BLEND := 0.18
+const YouthSoleContact := preload("res://scripts/visuals/youth_sole_contact.gd")
+const AuthoredGround := preload("res://scripts/visuals/authored_ground.gd")
+const HandPose := preload("res://scripts/visuals/hand_pose.gd")
+const PartyGear := preload("res://scripts/visuals/party_gear.gd")
+const PracticeGear := preload("res://scripts/visuals/practice_gear.gd")
+const ResidentFootwear := preload("res://scripts/visuals/resident_footwear.gd")
+const ServiceGear := preload("res://scripts/visuals/service_gear.gd")
+const GearVisuals := preload("res://scripts/visuals/gear_visuals.gd")
+const MeshyCharacters := preload("res://scripts/visuals/meshy_character_registry.gd")
+const MeshyEquipment := preload("res://scripts/visuals/meshy_equipment.gd")
+const RaiderStrike := preload("res://scripts/domain/raider_strike.gd")
+const HERO_PATH := "res://assets/characters/hero_quality_%d.glb"
+const MarcusModel := preload("res://scripts/visuals/marcus_model.gd")
+const MESHY_YOUTH_PATH := "res://assets/characters/hero_meshy_italia_%d.glb"
+const YouthOutfit := preload("res://scripts/visuals/youth_outfit.gd")
+## Outfits of the same original youth: identical 35-joint rig, MoCap clips and
+## sole calibration, each with its own LOD meshes and retarget report. The
+## original Meshy look ("armoured") stays the default; "civil" is the D-032 wool
+## tunic for the campaign start (tools/characters/build_youth_civil_outfit.py).
+## A later outfit adds an entry here and a rule in youth_outfit.gd.
+const MESHY_YOUTH_OUTFITS := YouthOutfit.RESOURCES
+# ACCAD measured cycle distance, retargeted to the original 1.50 m youth.
+# The retarget report and the source-specific test verify these values.
+const YOUTH_MOCAP_STRIDES := {"march":1.36795,"run":2.38253}
+const AdultCast := preload("res://scripts/visuals/adult_cast.gd")
+const FRONTIER_PATH := "res://assets/characters/frontier_%s_%d.glb"
+const PARENT_PATH := "res://assets/characters/frontier_parent_%s_%d.glb"
+const APPEARANCES := ["civilian_man", "civilian_woman", "elder", "legionary", "officer", "spearman", "archer"]
+const CLOTH_TINTS := [Color(1.0, 1.0, 1.0), Color(0.72, 0.90, 1.10), Color(1.10, 0.75, 0.60), Color(0.75, 1.05, 0.79), Color(1.15, 1.06, 0.76), Color(0.76, 0.73, 0.84)]
+const RESIDENT_HEIGHTS := [0.97, 1.03, 1.0, 0.95, 1.04, 0.99]
+const LOD_DISTANCES := [11.0,23.0,44.0]
+const ENEMY_CUE_BLENDS := {"block":0.32,"hit":0.18,"attack":0.12}
+const ENEMY_RECOVER_BLEND := 0.16
+const ENEMY_STEP_OFF_PHASE := 0.32
+const OVERLAY_FADE_FROM := deg_to_rad(120.0)
+const OVERLAY_FADE_TO := deg_to_rad(170.0)
+const OVERLAY_RATE := deg_to_rad(240.0)
+const CROWD_LOD_DISTANCES := [6.0,15.0,30.0]
+static var scenes := {}
+static var materials := {}
+static var _far_foot_contacts := {}
+var role := "player"
+var home := "italia"
+var age := 12
+var identity := "player"
+var profile := "balanced"
+var detail := -1
+var body: Node3D
+var animator: AnimationPlayer
+var _animation_sources: Dictionary = {}
+var active_model_path := ""
+var clip := "idle"
+var phase := 0.0
+var speed := 0.0
+var _remaining := 0.0
+var _check_lod := 0.0
+var _posed := false
+var _blade: MeshInstance3D
+var _face := FacialMotion.new()
+var _gaze := HeadGaze.new()
+var _social_focus := SocialFocus.new()
+var _cloth_targets: Array[Dictionary] = []
+var _cloth_weight := Vector2.ZERO
+var _pose_dress := PoseDress.new()
+var _motion := CharacterMotion.new()
+var _motion18 := Motion18Profile.new()
+var _motion18_id := ""
+var _motion18_elapsed := 0.0
+var _motion18_weight := 0.0
+var _motion18_stopping := false
+var _motion18_bones := 0
+
+var _gait_comparison: RefCounted
+var _carrying_jug := false
+## Arm hold weight for the jug; eases pickup/set-down over CARRY_BLEND_TIME.
+var _carry_weight := 0.0
+const CARRY_BLEND_TIME := 0.22
+const ResidentActivity := preload("res://scripts/visuals/resident_activity.gd")
+var _resident_prop_kind := ""
+var _resident_prop: Node3D
+var _hands := HandPose.new()
+var _turn_rate := 0.0
+var _automatic_turn_rate := true
+var _previous_motion_yaw := INF
+var _stride_turn_rate := 0.0
+var locomotion_phase: int = LocomotionPhases.Phase.IDLE
+var _phase_acceleration := 0.0
+var _phase_previous_speed := 0.0
+var _phase_has_previous := false
+var _turn_contacts_active := false
+var _terrain_floor_offset := 0.0
+var _combat_id := ""
+var _combat_progress := 0.0
+var _combat_duration := 0.0
+var _combat_external := false
+var _authored_combat_anchors: Dictionary = {}
+## Transient presentation before the existing domain attack starts. Neither
+## this pose nor its crossfade books stamina, time, contact or damage.
+var _combat_preparing := ""
+const COMBAT_ENTRY_SECONDS := 0.12
+var _has_sword := false
+var _has_shield := false
+var _lod_profile := ""
+var face_seed := 0
+var appearance_id := ""
+var appearance_variation := 0
+## Catalog identity only for named Italian adult residents; no new save fields.
+var resident_id := ""
+var _city_role := ""
+var _city_wealth := -1
+var look: Dictionary = {}
+var _resident_tempo := 1.0
+var _loaned_gear := false
+var _gear_nodes: Array[Node3D] = []
+var meshy_asset_id := ""
+var _meshy_youth := false
+## Outfit actually shown, and the one the game asked for (they differ only
+## when the requested variant is not installed in this build).
+var youth_outfit := "armoured"
+var requested_youth_outfit := "armoured"
+var _conversation_focused := false
+## Film actors retain the original near rig until the director releases them.
+var _cinematic_detail := false
+var _armed_style := ""
+## Retimed raider blow: the clip's measured contact frame is reached after
+## _strike_windup seconds, then the follow-through plays at its own speed.
+var _strike_windup := 0.0
+var _strike_contact := 0.0
+var _strike_elapsed := 0.0
+var _armed_sequence := 0
+var _service_gear := false
+var _service_nodes: Array[Node3D] = []
+var _market_gear: Array = []
+var _market_nodes: Array[Node3D] = []
+var _service_external := false
+var _motion_identity := ""
+var _npc_floor_frame := -1
+var _npc_floor_at := Transform3D.IDENTITY
+var _npc_floor_drop := INF
+var _npc_floor_contact := KinematicCollision3D.new()
+## The controlled arena Marcus also plants his original boots through a standing practice cue.
+var fit_marcus_arena_floor := false
+var youth_ground_floor_y := INF
+var _youth_soles := YouthSoleContact.new()
+var _overlay_offsets: Array[Quaternion] = []
+var _overlay_rig := 0
+var _overlay_style := ""
+var _overlay_phase := 0.0
+
+
+func _ready() -> void:
+	add_to_group("village_people")
+	_sync_gaze_physics()
+
+
+func configure(kind: String, origin: String, years: int) -> void:
+	if role == kind and home == origin and age == years and body:
+		return
+	if role != kind or home != origin:
+		set_resident_prop("")
+		clear_gaze_target()
+	role = kind
+	_sync_gaze_physics()
+	resident_id = ""
+	meshy_asset_id = ""
+	look = {}
+	_resident_tempo = 1.0
+	home = origin
+	age = years
+	identity = COMPANIONS.get(home,"marcus") if role == "companion" else ("hero_"+home if role == "player" else role)
+	_reload(maxi(0,detail))
+
+
+func configure_appearance(new_appearance: String, variation: int = 0) -> void:
+	var selected := new_appearance if new_appearance in APPEARANCES else ""
+	var selected_variation := posmod(variation, 18)
+	if selected == appearance_id and selected_variation == appearance_variation and face_seed == variation and body:
+		return
+	resident_id = ""
+	look = {}
+	_resident_tempo = 1.0
+	appearance_id = selected
+	face_seed = variation
+	appearance_variation = selected_variation
+	if not appearance_id.is_empty():
+		identity = "resident_%s_%d" % [appearance_id, appearance_variation]
+	_reload(maxi(0, detail))
+
+
+func configure_meshy(stable_id: String) -> bool:
+	# Keep authored child/player identity and retain the current live fallback
+	# until a complete imported derivative set exists.
+	var selected := stable_id if age >= 18 and role not in ["player", "companion"] and MeshyCharacters.owner_asset_allowed(stable_id, resident_id) and MeshyCharacters.has_complete_set(stable_id) and MeshyEquipment.has_complete_set(stable_id) else ""
+	if age >= 18 and not selected.is_empty() and not AdultCast.accepts(resident_id, MeshyCharacters.PATH % [selected, 0]):
+		selected = ""
+	# A rejected override must not remove the already loaded named original.
+	# Explicit clearing and the other Meshy actor routes retain their contract.
+	if selected.is_empty() and not stable_id.is_empty() and _uses_owner_civilian():
+		return false
+	if selected != meshy_asset_id:
+		meshy_asset_id = selected
+		_reload(maxi(0, detail))
+	return not selected.is_empty()
+
+
+func configure_meshy_youth(enabled: bool = true, outfit: String = "") -> bool:
+	# Exact adolescent identity; this is not an adult or companion morph.
+	# An empty outfit keeps the current request (the armoured original by default).
+	if not outfit.is_empty():
+		requested_youth_outfit = outfit if MESHY_YOUTH_OUTFITS.has(outfit) else "armoured"
+	var shown := YouthOutfit.runtime_outfit(home, age, requested_youth_outfit)
+	var selected := enabled and role=="player" and not shown.is_empty()
+	if selected!=_meshy_youth or (selected and shown!=youth_outfit):
+		_meshy_youth = selected
+		youth_outfit = shown
+		if body:
+			_reload(maxi(0,detail))
+	return selected
+
+
+static func youth_outfit_installed(outfit: String) -> bool:
+	return YouthOutfit.installed(outfit)
+
+
+func youth_path(level: int) -> String:
+	return String(MESHY_YOUTH_OUTFITS[youth_outfit].path) % level
+
+
+func configure_resident(origin: String, years: int, new_appearance: String, variation: int = 0, camera: Camera3D = null, actor_uid: String = "", city_role: String = "", city_wealth: int = -1) -> void:
+	# Resident population builders already know the complete identity. Configure
+	# it atomically so they never load an unused generic body or a near LOD first.
+	var selected := new_appearance if new_appearance in APPEARANCES else ""
+	var selected_variation := posmod(variation, 18)
+	var seed_value := variation if actor_uid.is_empty() else actor_uid.hash()
+	var named_id := actor_uid.trim_prefix("vil:")
+	if origin != "italia" or years < 18 or not ResidentIdentity.has_person(named_id):
+		named_id = ""
+	var assigned_asset := MeshyCharacters.story_asset(named_id, origin, years, selected)
+	# Existing military call sites may still select their own vetted model.
+	# Do not carry the old person's Meshy body into a new resident identity.
+	if assigned_asset.is_empty() and named_id == resident_id and face_seed == seed_value and not MeshyCharacters.is_owner_civilian(meshy_asset_id):
+		assigned_asset = meshy_asset_id
+	var changed := face_seed != seed_value or role != "resident" or home != origin or age != years or appearance_id != selected or appearance_variation != selected_variation or resident_id != named_id or meshy_asset_id != assigned_asset or _city_role != city_role or _city_wealth != city_wealth
+	if role != "resident":
+		clear_gaze_target()
+	role = "resident"
+	_sync_gaze_physics()
+	face_seed = seed_value
+	home = origin
+	age = years
+	appearance_id = selected
+	appearance_variation = selected_variation
+	identity = "resident_%s_%d" % [appearance_id, appearance_variation] if not appearance_id.is_empty() else "resident"
+	resident_id = named_id
+	meshy_asset_id = assigned_asset
+	look = {} if resident_id.is_empty() else ResidentIdentity.look(resident_id, appearance_id, appearance_variation, age)
+	_city_role = city_role
+	_city_wealth = city_wealth
+	if resident_id.is_empty() and not city_role.is_empty() and actor_uid.begins_with("c") and actor_uid.substr(1).is_valid_int():
+		look = ResidentIdentity.city_look(actor_uid,appearance_id,variation,age,city_role,city_wealth)
+	# A catalog entry may not replace the live roster anatomy or equipment.
+	if str(look.get("kind", "")) != appearance_id:
+		look = {}
+	_resident_tempo = 1.0
+	if not look.is_empty():
+		var stable_id := str(look.get("id",resident_id))
+		identity = "resident_" + stable_id
+		var stable := float(absi(stable_id.hash()) % 100003) / 100003.0
+		_resident_tempo = 0.92 + 0.16 * fposmod(stable * 7.31, 1.0)
+		if not body and clip == "idle" and not _posed:
+			phase = stable
+	if not changed and body:
+		refresh_lod(camera)
+		return
+	var level := detail if detail >= 0 else 2
+	if is_instance_valid(camera) and is_inside_tree() and camera.is_inside_tree():
+		level = _distance_lod(global_position.distance_to(camera.global_position))
+		_lod_profile = profile
+	_reload(level)
+
+
+func _frontier_identity() -> String:
+	# The new civilian anatomy is adult. Existing youth characters keep their
+	# original age route and cannot accidentally receive an adult resident mesh.
+	if age < 18:
+		return ""
+	if not appearance_id.is_empty():
+		return appearance_id
+	if home == "italia":
+		return {"mentor": "officer", "recruit": "spearman", "enemy": "legionary"}.get(role, "")
+	return ""
+
+
+func _path(level: int) -> String:
+	# Marcus is a separate authored identity, never the private player model.
+	if role == "companion" and home == "italia" and MarcusModel.installed():
+		return MarcusModel.PATH % level
+	if age >= 18:
+		if AdultCast.complete(resident_id):
+			var adult_path := MeshyCharacters.PATH % [MeshyCharacters.OWNER_STORY[resident_id], level]
+			return adult_path if AdultCast.accepts(resident_id, adult_path) else ""
+		return ""
+	if role == "regional_worker":
+		var worker_name := home + "_farmer" if home in ["han", "wa"] else "farmer"
+		return "res://assets/landscape/" + worker_name + ".glb"
+	if role not in ["player", "companion"] and not meshy_asset_id.is_empty():
+		var meshy_path := MeshyCharacters.path_for(meshy_asset_id, age, level)
+		if not meshy_path.is_empty():
+			return meshy_path
+	# Other origins retain their own appearances.
+	if role == "player" and home == "italia":
+		if _meshy_youth and age>=12 and age<18 and youth_outfit_installed(youth_outfit):
+			return youth_path(level)
+		var complete_set := true
+		for candidate in 4:
+			if not ResourceLoader.exists(HERO_PATH % candidate, "PackedScene"):
+				complete_set = false
+		if complete_set:
+			return HERO_PATH % level
+	return _legacy_path(level)
+
+
+func _legacy_path(level: int) -> String:
+	if role in ["mentor","recruit","enemy"]:
+		var equipment := "officer" if role == "mentor" else ("spear" if role == "recruit" else "heavy")
+		if level >= 2:
+			return "res://assets/village_characters/%s_%d.glb" % [equipment,level]
+		var lod: String = ["near","mid"][level]
+		return "res://assets/soldiers/%s_%s.glb" % [equipment,lod]
+	return "res://assets/village_characters/villager_%d.glb" % level
+
+
+func _reload(level: int) -> void:
+	_gaze.restore()
+	_motion18.restore()
+	# Every caller (including resident reconfiguration) must respect the
+	# director's near-rig pin, not just the periodic distance update.
+	level = 0 if _cinematic_detail else clampi(level, 0, 3)
+	var saved_phase := phase
+	var previous_path := active_model_path
+	var contacts := _motion.capture_world_contacts() if body and _motion_identity==identity else {}
+	var transition := _motion.capture_lod_transition() if body and _motion_identity==identity and level!=detail else {}
+	var previous_scale := body.scale if body else Vector3.ONE
+	var previous_detail := detail
+	var path := _path(level)
+	if path.is_empty():
+		_withhold_body(level)
+		return
+	var replacement := _instantiate(path)
+	if not replacement and is_instance_valid(body) and _motion_identity == identity and previous_detail >= 0:
+		# A broken import of another tier is not a request to change the
+		# person. Keep a working instance of the same family and retry via
+		# the normal distance policy; never replace it with a legacy head.
+		var old_suffix := "_%d.glb" % previous_detail
+		var new_suffix := "_%d.glb" % level
+		if previous_path.ends_with(old_suffix) and path.ends_with(new_suffix) and previous_path.trim_suffix(old_suffix) == path.trim_suffix(new_suffix):
+			push_warning("Character LOD unavailable; retaining working model: " + path)
+			return
+	if not replacement and age < 18 and path != _legacy_path(level):
+		path = _legacy_path(level)
+		replacement = _instantiate(path)
+	if not replacement:
+		if age >= 18:
+			_withhold_body(level)
+		push_warning("Character model unavailable: " + path)
+		return
+	var previous_suffix := "_%d.glb" % previous_detail
+	var next_suffix := "_%d.glb" % level
+	var same_family := previous_path.ends_with(previous_suffix) and path.ends_with(next_suffix) and previous_path.trim_suffix(previous_suffix) == path.trim_suffix(next_suffix)
+	var keep_motion18 := not _motion18_id.is_empty() and _motion_identity == identity and same_family and role == "resident" and age >= 18
+	if not keep_motion18:
+		_clear_motion18()
+	# Load and validate before removing the current model. A failed optional
+	# asset must not make a visible actor disappear during a quality transition.
+	_blade = null
+	if body:
+		remove_child(body)
+		body.free()
+	_gear_nodes.clear()
+	_service_nodes.clear()
+	_market_nodes.clear()
+	detail = level
+	body = replacement
+	active_model_path = path
+	body.name = "Model"
+	body.rotation.y = PI
+	var size_factor := 1.0
+	if role in ["player","companion"]:
+		size_factor = 1.14 if age >= 18 else 1.0
+		if role == "companion": size_factor *= 0.97
+	elif active_model_path.begins_with("res://assets/characters/frontier_") and _frontier_identity() in ["civilian_man", "civilian_woman", "elder"]:
+		size_factor = 1.14 * float(look.get("height", RESIDENT_HEIGHTS[appearance_variation % RESIDENT_HEIGHTS.size()]))
+	body.scale = Vector3.ONE * size_factor
+	add_child(body)
+	body.position.y = -0.9
+	# Military frontier exports stand on soles above their origin (see
+	# authored_ground.gd). Procedural civilians use the world-foot solver and
+	# the original youth its own sole contact; neither is shifted here.
+	if active_model_path.begins_with("res://assets/characters/frontier_") and _frontier_identity() in ["legionary", "officer", "spearman", "archer"]:
+		body.position.y -= AuthoredGround.sole_lift(active_model_path, body) * body.scale.y
+	animator = body.find_child("AnimationPlayer",true,false) as AnimationPlayer
+	_animation_sources.clear()
+	if animator:
+		animator.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+		for animation_name: StringName in animator.get_animation_list():
+			_animation_sources[str(animation_name)] = animator.get_animation(animation_name)
+		# Imported scenes share libraries and animations. Own the small name
+		# maps; copy an animation only if this actor needs another loop mode.
+		for library_name: StringName in animator.get_animation_library_list():
+			var library := animator.get_animation_library(library_name).duplicate() as AnimationLibrary
+			animator.remove_animation_library(library_name)
+			animator.add_animation_library(library_name, library)
+	for shape: MeshInstance3D in body.find_children("*","MeshInstance3D",true,false):
+		_style(shape)
+	if role == "resident" and active_model_path.begins_with("res://assets/characters/frontier_"):
+		ResidentFootwear.apply(body, active_model_path)
+	_hands.bind(body, active_model_path)
+	if active_model_path.begins_with("res://assets/characters/frontier_") and (level < 2 or not look.is_empty()):
+		preload("res://scripts/visuals/roman_faces.gd").apply(body, face_seed, look)
+	_face.bind(body, identity)
+	_bind_cloth_sway()
+	var imported_youth := active_model_path.begins_with("res://assets/characters/hero_meshy_italia_")
+	var civilian_motion := role in ["player", "companion", "regional_worker"] or (role == "resident" and _frontier_identity() in ["", "civilian_man", "civilian_woman", "elder"])
+	_gait_comparison = null
+	var stride_scale := 1.0
+	if role in ["resident", "regional_worker"]:
+		# Stable across reloads and LODs. Both the foot trajectory and the
+		# playback clock receive this scale through CharacterMotion.gait_stride.
+		var seed_value := face_seed if role == "resident" else home.hash()
+		stride_scale = lerpf(0.97, 1.03, float(posmod(seed_value, 101)) / 100.0)
+		if _frontier_identity() == "elder":
+			stride_scale *= 0.96
+	_motion.bind(body, civilian_motion and not imported_youth and not _uses_owner_civilian(), identity, stride_scale)
+	_motion.settle_npc_landing = role in ["resident", "regional_worker"]
+	_pose_dress.clear()
+	if resident_id == "julia":
+		_pose_dress.bind(body)
+	var keep_gaze := _motion_identity == identity and not previous_path.is_empty()
+	var eye_offsets := MarcusModel.eye_offsets(age >= 18) if MarcusModel.owns(path) else {}
+	_gaze.bind(_motion.skeleton if is_instance_valid(_motion.skeleton) else null, keep_gaze, eye_offsets)
+	var youth_motion := String(MESHY_YOUTH_OUTFITS[youth_outfit].motion) if imported_youth and MESHY_YOUTH_OUTFITS.has(youth_outfit) else ""
+	_youth_soles.bind(body if imported_youth else null, detail, youth_motion)
+	_motion_identity = identity
+	_motion.restore_world_contacts(contacts)
+	# The external tracks target this authored hero family. Never reuse them
+	# on a differently weighted Meshy or frontier character by bone name alone.
+	_motion.external_gestures = active_model_path.begins_with("res://assets/characters/hero_quality_")
+	# Reattach loaned gear before evaluating an existing shield pose on the
+	# new skeleton. LOD changes must not silently erase a valid guard.
+	_sync_loaned_gear()
+	_sync_service_gear()
+	_sync_market_gear()
+	PartyGear.sync(self, get_meta("party_equipment", {}))
+	_play(clip,saved_phase,0)
+	_face.pose("attack" if not _combat_id.is_empty() else clip,saved_phase,detail)
+	if not _combat_id.is_empty():
+		_sample_combat_pose(_combat_id, _combat_progress)
+		_hands.set_grip(0.18 + 0.82 * smoothstep(0.0, 0.15, _combat_progress) * (1.0 - smoothstep(0.82, 1.0, _combat_progress)))
+	if active_model_path.begins_with("res://assets/meshy/characters/"):
+		MeshyEquipment.attach(body, meshy_asset_id, detail)
+	if not contacts.is_empty():
+		_plant_contacts(0.0)
+		# A replacement pose is not another simulation tick. The root may
+		# already have moved while phase still names the previous stance.
+		# Keep the rendered contact, but preserve its real release history.
+		_motion.restore_world_contacts(contacts)
+	# Restore the exact displayed crossfade pose only between tiers of the
+	# same character family, after sampling and contact reconstruction.
+	# Keep the original transition clock; never restart it on each LOD swap.
+	if same_family and previous_scale.is_equal_approx(body.scale):
+		_motion.restore_lod_transition(transition)
+	if keep_motion18:
+		if _motion18.bind(_motion.skeleton, _motion18_id, "npc:adult"):
+			_motion18_bones = _motion18.apply(_motion18_elapsed, _motion18_weight)
+		else:
+			_clear_motion18()
+	if keep_gaze and not _posed:
+		_apply_gaze(0.0)
+	_update_pose_dress()
+	# Retaining every hero PackedScene would also retain every embedded texture
+	# tier. Live instances keep their own references; inactive tiers may unload.
+	if path.begins_with("res://assets/characters/hero_quality_") or previous_path.begins_with("res://assets/characters/hero_quality_"):
+		for cached_path: String in scenes.keys():
+			if cached_path.begins_with("res://assets/characters/hero_quality_") and cached_path != path:
+				scenes.erase(cached_path)
+	if MarcusModel.owns(path) or MarcusModel.owns(previous_path):
+		for cached_path: String in scenes.keys():
+			if MarcusModel.owns(cached_path) and cached_path != path:
+				scenes.erase(cached_path)
+	if path.begins_with("res://assets/characters/hero_meshy_italia_") or previous_path.begins_with("res://assets/characters/hero_meshy_italia_"):
+		for cached_path: String in scenes.keys():
+			if cached_path.begins_with("res://assets/characters/hero_meshy_italia_") and cached_path!=path:
+				scenes.erase(cached_path)
+	elif path.begins_with("res://assets/characters/frontier_"):
+		var family := "res://assets/characters/frontier_" + _frontier_identity() + "_"
+		for cached_path: String in scenes.keys():
+			if cached_path.begins_with(family) and cached_path != path:
+				scenes.erase(cached_path)
+	elif path.begins_with("res://assets/meshy/characters/"):
+		var family := MeshyCharacters.family_prefix(meshy_asset_id)
+		for cached_path: String in scenes.keys():
+			if cached_path.begins_with(family) and cached_path != path:
+				scenes.erase(cached_path)
+
+
+## A role change can reuse a live node. Release the previous person's rig and
+## attachments before that node represents someone whose model is still missing.
+func _withhold_body(level: int) -> void:
+	detail = level
+	active_model_path = ""
+	if not is_instance_valid(body):
+		return
+	_clear_motion18()
+	set_resident_prop("")
+	_gaze.bind(null)
+	_motion = CharacterMotion.new()
+	_face = FacialMotion.new()
+	_hands = HandPose.new()
+	_pose_dress = PoseDress.new()
+	_cloth_targets.clear()
+	_animation_sources.clear()
+	_gear_nodes.clear()
+	_market_nodes.clear()
+	_service_nodes.clear()
+	_blade = null
+	animator = null
+	_motion_identity = ""
+	remove_child(body)
+	body.free()
+	body = null
+
+
+func _instantiate(path: String) -> Node3D:
+	if not scenes.has(path):
+		if not ResourceLoader.exists(path, "PackedScene"):
+			return null
+		var scene := load(path) as PackedScene
+		if not scene:
+			return null
+		scenes[path] = scene
+	var instance: Node = (scenes[path] as PackedScene).instantiate()
+	if instance is Node3D:
+		return instance as Node3D
+	instance.free()
+	scenes.erase(path)
+	return null
+
+
+func _style(shape: MeshInstance3D) -> void:
+	if not shape.mesh: return
+	var part := String(shape.name)
+	if part.begins_with("Garment_"):
+		shape.visible = part == "Garment_"+home
+	if part.begins_with("Hair_"):
+		var style: String = HAIR.get(home,["",""])[int(role=="companion")]
+		shape.visible = part == "Hair_"+style
+	if part == "PracticeBlade":
+		_blade = shape
+		shape.visible = false
+	for key in ["Mature","Companion"]:
+		var slot := shape.find_blend_shape_by_name(key)
+		if slot >= 0:
+			shape.set_blend_shape_value(slot,float(age >= 18 if key == "Mature" else role == "companion"))
+	for i in range(shape.mesh.get_surface_count()):
+		var source := shape.mesh.surface_get_material(i) as StandardMaterial3D
+		if not source: continue
+		if "CharacterPalette" in source.resource_name:
+			source.vertex_color_use_as_albedo = true
+		elif source.resource_name == "PortraitSkin":
+			var face_id := identity
+			if role == "resident": face_id = "hero_" + home
+			if age >= 18 and home == "italia": face_id = "adult_marcus" if role == "companion" else "adult_italia"
+			if not materials.has(face_id):
+				var face := source.duplicate() as StandardMaterial3D
+				face.vertex_color_use_as_albedo = false
+				face.albedo_texture = load("res://assets/village_characters/faces/%s.webp" % face_id)
+				face.roughness = 0.77
+				materials[face_id] = face
+			shape.set_surface_override_material(i,materials[face_id])
+		elif active_model_path.begins_with("res://assets/characters/frontier_") and source.resource_name in ["FrontierCloth", "HeroHair", "FrontierGreyHair"]:
+			var key := "%d/frontier/%d" % [source.get_instance_id(), appearance_variation]
+			if not look.is_empty():
+				key += "/" + str(look.get("id",resident_id))
+			var mat: StandardMaterial3D
+			if materials.has(key):
+				mat = (materials[key] as WeakRef).get_ref() as StandardMaterial3D
+			if not mat:
+				mat = source.duplicate() as StandardMaterial3D
+				if not look.is_empty() and source.resource_name == "FrontierCloth" and not look.get("soldier", false):
+					var dye: Color = look.wear.tunic
+					mat.albedo_color *= dye
+				elif not look.is_empty() and source.resource_name in ["HeroHair", "FrontierGreyHair"]:
+					# Existing hair textures already contain strand shading. Use a
+					# bounded tint rather than multiplying by a near-black dye.
+					var hair: Color = look.hair.color
+					var grey := clampf(float(look.hair.grey), 0.0, 1.0)
+					mat.albedo_color *= hair.lerp(Color.WHITE, 0.55).lerp(Color(0.90, 0.88, 0.85), grey)
+				elif source.resource_name == "FrontierCloth":
+					mat.albedo_color *= CLOTH_TINTS[appearance_variation % CLOTH_TINTS.size()]
+				elif source.resource_name == "HeroHair":
+					var hair_variant := floori(float(appearance_variation) / 6.0) % 3
+					mat.albedo_color *= [Color(0.60, 0.52, 0.44), Color(1.0, 0.88, 0.68), Color(0.72, 0.76, 0.76)][hair_variant]
+				else:
+					mat.albedo_color *= Color(0.84, 0.86, 0.84) if appearance_variation % 2 else Color(1.15, 1.13, 1.09)
+				# Inactive LOD textures may unload; live actor overrides own the
+				# material. A cache must not retain all four texture tiers forever.
+				materials[key] = weakref(mat)
+			shape.set_surface_override_material(i, mat)
+		elif source.resource_name in ["Civilian_Linen","Overgarment"] or (role == "enemy" and not active_model_path.begins_with("res://assets/characters/frontier_") and not active_model_path.begins_with("res://assets/meshy/characters/")):
+			var key := "%d/%s/%s" % [source.get_instance_id(),home,role]
+			if not materials.has(key):
+				var mat := source.duplicate() as StandardMaterial3D
+				var color := Color(COLORS.get(home,"b88753"))
+				if role == "companion": color = Color(COMPANION_COLORS.get(home,"ddd0ab"))
+				if role == "enemy": color = Color("#a78f79")
+				mat.albedo_color = color
+				materials[key] = mat
+			shape.set_surface_override_material(i,materials[key])
+
+
+func drive(metres_per_second: float, turn_radians_per_second: float = INF) -> void:
+	speed = maxf(0.0, metres_per_second) if is_finite(metres_per_second) else 0.0
+	_automatic_turn_rate = not is_finite(turn_radians_per_second)
+	_turn_rate = clampf(turn_radians_per_second, -3.0, 3.0) if is_finite(turn_radians_per_second) else 0.0
+	if _combat_id.is_empty() and _combat_preparing.is_empty() and not _service_external:
+		_posed = false
+		# Work and speech are stationary activities. An actual moving body
+		# must not glide while its previous gesture is still playing.
+		if clip in ["work", "talk"] and speed >= 0.10:
+			_conversation_focused = false
+			_remaining = 0.0
+			var next := _locomotion_clip()
+			_play(next, _step_off_phase(next), 0.13)
+
+
+func set_equipment(sword: bool, shield: bool = false) -> void:
+	_has_sword = sword
+	_has_shield = shield
+	_update_weapon_visibility()
+
+
+func set_service_gear(enabled: bool) -> void:
+	var allowed := enabled and role == "player" and age >= 18
+	if allowed == _service_gear:
+		return
+	_service_gear = allowed
+	_has_sword = allowed
+	_has_shield = allowed
+	if not allowed:
+		_service_external = false
+	_sync_service_gear()
+	_update_weapon_visibility()
+
+
+func set_market_gear(pieces: Array) -> void:
+	var allowed: Array = pieces.duplicate(true) if role == "player" and age >= 18 else []
+	if allowed == _market_gear:
+		return
+	_market_gear = allowed
+	_sync_market_gear()
+
+
+func _sync_market_gear() -> void:
+	if not body or (_market_gear.is_empty() and _market_nodes.is_empty()):
+		return
+	_market_nodes = GearVisuals.attach(body, _market_gear if role == "player" and age >= 18 else [], detail)
+
+
+func _sync_service_gear() -> void:
+	if not body:
+		return
+	if _service_gear and role == "player" and age >= 18 and _service_nodes.is_empty():
+		_service_nodes = ServiceGear.attach(body)
+	_update_weapon_visibility()
+
+
+func _update_weapon_visibility() -> void:
+	var authorized := role == "player" and age >= 18
+	var armed_action := clip in ["attack","train","block"]
+	if is_instance_valid(_blade):
+		_blade.visible = _has_sword and authorized and armed_action and (_service_nodes.is_empty() or not _service_gear)
+	for node: Node3D in _service_nodes:
+		if is_instance_valid(node):
+			node.visible = _service_gear and authorized and armed_action
+
+
+func sample_service_combat(style: String, normalized: float) -> bool:
+	if not _service_gear or not _can_armed_style(style):
+		return false
+	# This sampled pose is owned by the domain clock. Rendering cannot advance
+	# the attack independently, even if physics or draw rates differ.
+	var accepted := sample_armed_pose(style,normalized)
+	_service_external = accepted
+	return accepted
+
+
+func needs_combat_preparation(technique: String) -> bool:
+	return technique in CharacterMotion.TECHNIQUES and _uses_youth_mocap()
+
+
+## The collision owner first stops the body, then asks this existing pose
+## owner to settle into the measured first frame. The attack command follows
+## only after combat_preparation_ready; active frames never contain a blend.
+func prepare_combat(technique: String) -> bool:
+	if not needs_combat_preparation(technique) or not _combat_id.is_empty():
+		return false
+	if _combat_preparing == technique:
+		return true
+	_gaze.suspend()
+	_align_collision_feet()
+	_motion.capture_transition(COMBAT_ENTRY_SECONDS)
+	_authored_combat_anchors = _canonical_combat_support()
+	_motion.reset_world_contacts()
+	_combat_preparing = technique
+	_service_external = false
+	_conversation_focused = false
+	_posed = true
+	_sample_combat_pose(technique, 0.0, true)
+	_ground_youth()
+	return true
+
+
+func combat_preparation_ready(technique: String) -> bool:
+	return _combat_preparing == technique and _motion._transition_remaining <= 0.0
+
+
+func cancel_combat_preparation() -> void:
+	if not _combat_preparing.is_empty():
+		cancel_action()
+
+
+func _canonical_combat_support() -> Dictionary:
+	# A frame-zero source reference makes replay, save/resume, LOD and live
+	# entry use the same measured support. Capturing the last running frame
+	# instead moved both the rendered hand and its pelvis away from the table.
+	animator.play("idle", 0.0)
+	animator.seek(0.0, true)
+	animator.advance(0.0)
+	return _motion.capture_authored_support()
+
+
+func sample_combat(technique: String, normalized: float) -> void:
+	_set_cloth_sway(Vector2.ZERO)
+	_gaze.suspend()
+	_align_collision_feet()
+	if not technique in CharacterMotion.TECHNIQUES or not is_finite(normalized):
+		return
+	_service_external = false
+	_armed_style = ""
+	_conversation_focused = false
+	if _combat_id != technique or normalized + 0.00001 < _combat_progress:
+		if needs_combat_preparation(technique):
+			if _combat_preparing != technique or _authored_combat_anchors.is_empty():
+				_authored_combat_anchors = _canonical_combat_support()
+			_motion.capture_transition(0.0)
+			_motion.reset_world_contacts()
+		else:
+			_authored_combat_anchors = {}
+	if _combat_id.is_empty():
+		if not needs_combat_preparation(technique):
+			_play("idle", 0.0, 0.0)
+	_combat_preparing = ""
+	_combat_id = technique
+	_combat_progress = clampf(normalized, 0.0, 1.0)
+	_combat_external = true
+	_posed = true
+	clip = technique
+	phase = _combat_progress
+	if _blade:
+		_blade.visible = false
+	_sample_combat_pose(technique, _combat_progress)
+	_hands.set_grip(0.18 + 0.82 * smoothstep(0.0, 0.15, _combat_progress) * (1.0 - smoothstep(0.82, 1.0, _combat_progress)))
+	_face.pose("attack", _combat_progress, detail)
+	_ground_youth()
+
+
+func cue_combat(technique: String, duration: float) -> void:
+	if not technique in CharacterMotion.TECHNIQUES or not is_finite(duration) or duration <= 0.0:
+		return
+	sample_combat(technique, 0.0)
+	_combat_duration = duration
+	_combat_external = false
+	_posed = false
+
+
+func cancel_action() -> void:
+	_strike_windup = 0.0
+	_combat_preparing = ""
+	_authored_combat_anchors.clear()
+	_service_external = false
+	_conversation_focused = false
+	_combat_id = ""
+	_combat_duration = 0.0
+	_combat_progress = 0.0
+	_combat_external = false
+	_remaining = 0.0
+	_posed = false
+	_play("idle", 0.0, 0.12)
+
+
+func strike_contact_seconds() -> float:
+	var length := animator.get_animation("attack").length if animator and animator.has_animation("attack") else 0.8
+	return RaiderStrike.clip_contact_seconds(active_model_path, length)
+
+
+func cue_strike(seconds_to_contact: float) -> float:
+	# Presentation of a domain-timed raider blow. The wind-up is stretched or
+	# compressed so the weapon's contact frame coincides with the rule tick
+	# that resolves the blow; the follow-through keeps the clip's own speed.
+	cue("attack")
+	if clip != "attack" or not animator or animator.current_animation == "" or not is_finite(seconds_to_contact) or seconds_to_contact <= 0.0:
+		return 0.0
+	var length := animator.current_animation_length
+	_strike_contact = clampf(strike_contact_seconds(), 0.05, length)
+	_strike_windup = seconds_to_contact
+	_strike_elapsed = 0.0
+	_remaining = _strike_windup+length-_strike_contact
+	return _strike_windup
+
+
+func strike_progress() -> Dictionary:
+	return {"active":_strike_windup > 0.0 and clip == "attack", "elapsed":_strike_elapsed, "windup":_strike_windup,
+		"contact":_strike_contact, "clip_time":animator.current_animation_position if animator and animator.current_animation != "" else 0.0}
+
+
+func _strike_clip_time(elapsed: float) -> float:
+	return RaiderStrike.clip_time(elapsed, _strike_windup, _strike_contact)
+
+
+func cue(action: String, preferred_style: String = "") -> void:
+	if action == "death" and clip == "death": return
+	_combat_preparing = ""
+	_authored_combat_anchors.clear()
+	_strike_windup = 0.0
+	_service_external = false
+	if action != "talk":
+		_conversation_focused = false
+	_combat_id = ""
+	_combat_external = false
+	_posed = false
+	_armed_style = ""
+	if action in ["attack", "train"] and _can_armed_style("cut_inward"):
+		var variants := CharacterMotion.ARMED_ATTACKS if not _has_meshy_axe() else ["cut_inward","cut_outward","overhead","turn_cut"]
+		_armed_style = preferred_style if preferred_style in variants and _can_armed_style(preferred_style) else str(variants[_armed_sequence % variants.size()])
+		_armed_sequence = (_armed_sequence + 1) % variants.size()
+	elif action == "block" and _can_armed_style("guard_front"):
+		_armed_style = preferred_style if preferred_style in CharacterMotion.SHIELD_GUARDS else "guard_front"
+	_play(action,0,_cue_blend(action))
+	_remaining = animator.current_animation_length if animator and animator.current_animation != "" else 0.8
+
+
+func _has_meshy_axe() -> bool:
+	return meshy_asset_id == "unit_germanic_axe_fighter" and active_model_path.begins_with("res://assets/meshy/characters/unit_germanic_axe_fighter_")
+
+
+func _can_armed_style(style: String) -> bool:
+	if not _motion.available:
+		return false
+	if style in CharacterMotion.SHIELD_GUARDS:
+		# Only a real attached shield qualifies; a flag alone is not a prop.
+		return (_loaned_gear and not _gear_nodes.is_empty()) or (_service_gear and _service_nodes.size() == 2 and age >= 18) or _has_meshy_axe()
+	if style in CharacterMotion.ARMED_ATTACKS:
+		return age >= 18 and ((_has_sword and role == "player" and (is_instance_valid(_blade) or (_service_gear and _service_nodes.size() == 2))) or (_has_meshy_axe() and style != "thrust"))
+	return false
+
+
+func sample_armed_pose(style: String, normalized: float) -> bool:
+	if not _can_armed_style(style) or not is_finite(normalized):
+		return false
+	_conversation_focused = false
+	_combat_id = ""
+	_combat_external = false
+	_posed = true
+	_armed_style = style
+	_play("block" if style in CharacterMotion.SHIELD_GUARDS else "attack",normalized,0.0)
+	_face.pose(clip,phase,detail)
+	return true
+
+
+func cue_unarmed(action: String) -> bool:
+	# Compatibility for authored presentation cues. Actual hits and the live
+	# action clock remain in the model and reach us through sample_combat.
+	if not CharacterMotion.TIMING.has(action) or not animator or not _motion.available:
+		return false
+	cue_combat(action, float(CharacterMotion.TIMING[action].z))
+	return true
+
+
+func set_loaned_gear(enabled: bool) -> void:
+	_loaned_gear = enabled
+	_sync_loaned_gear()
+
+
+func _sync_loaned_gear() -> void:
+	if not body: return
+	if _loaned_gear and _gear_nodes.is_empty():
+		_gear_nodes = PracticeGear.attach(body)
+	for node: Node3D in _gear_nodes:
+		if is_instance_valid(node): node.visible = _loaned_gear
+
+
+func _cue_blend(action: String) -> float:
+	# The player's own guard answers at once. An attacker's guard and flinch
+	# cross the same distance in a time the eye can follow: measured at the
+	# 0.12 s default, his shield hand travelled 0.10 m and his forearm turned
+	# 20.6 degrees within single 60-Hz frames.
+	return float(ENEMY_CUE_BLENDS.get(action,0.12)) if role == "enemy" else 0.12
+
+
+func reset_motion() -> void:
+	# A teleport, load or film cut has no visible pickup to ease.
+	_carry_weight = 1.0 if _carrying_jug else 0.0
+	_strike_windup = 0.0
+	_combat_preparing = ""
+	_authored_combat_anchors.clear()
+	_previous_motion_yaw = INF
+	_stride_turn_rate = 0.0
+	_motion.reset_world_contacts()
+	reset_locomotion_phase()
+	_service_external = false
+	_conversation_focused = false
+	_combat_id = ""
+	_combat_external = false
+	_combat_progress = 0.0
+	_remaining = 0
+	speed = 0
+	_posed = false
+	_play("idle",0,0)
+	_face.pose("idle",0,detail)
+
+
+func set_conversation_focus(enabled: bool) -> void:
+	if enabled == _conversation_focused:
+		return
+	if enabled:
+		if clip == "death":
+			return
+		drive(0.0)
+		_conversation_focused = true
+		cue("talk")
+	else:
+		_conversation_focused = false
+		if clip == "talk":
+			cancel_action()
+
+
+func keep_talking() -> void:
+	if speed >= 0.06 or not _combat_id.is_empty() or _posed or clip == "death":
+		return
+	if _remaining > 0.0 and clip not in ["idle", "march", "run", "talk"]:
+		return
+	if clip != "talk":
+		cue("talk")
+	_remaining = maxf(_remaining, 0.30)
+
+
+func keep_working() -> void:
+	# Work hints can arrive from state refreshes as well as the physics clock.
+	# They must never overwrite locomotion, a sampled combat pose, or a reaction.
+	if speed >= 0.10 or not _combat_id.is_empty() or _posed or clip == "death":
+		return
+	if _remaining > 0.0 and clip not in ["idle", "march", "run", "work"]:
+		return
+	if clip != "work":
+		cue("work")
+	_remaining = 0.3
+
+
+func _locomotion_clip() -> String:
+	var stop_threshold := 0.06 if clip in ["march", "run", "retreat"] else 0.10
+	# The company retreat is an authored travelling cycle, not a one-shot pose.
+	# Once played it continues while the body actually moves, then stops.
+	if clip == "retreat" and animator and animator.has_animation("retreat"):
+		return "retreat" if speed >= stop_threshold else "idle"
+	var run_threshold := 2.25 if clip == "run" else 2.55
+	return "idle" if speed < stop_threshold else ("march" if speed < run_threshold else "run")
+
+
+func _step_off_phase(action: String) -> float:
+	if action not in ["march", "run"]:
+		return 0.0
+	if _gait_comparison != null:
+		return float(_gait_comparison.stance[action]) * 0.5
+	if role == "enemy":
+		return ENEMY_STEP_OFF_PHASE
+	# Standing soles are beneath the hips, not at a forward heel strike.
+	# Enter at mid-stance so the first planted foot supports only half a
+	# stride. Starting at phase zero locked that same under-hip foot for an
+	# entire stance, putting it beyond reach during acceleration and turns.
+	if _uses_youth_mocap():
+		return 0.175 if action == "run" else 0.28
+	return 0.16 if action == "run" else 0.265
+
+
+func _uses_youth_mocap() -> bool:
+	# Never attach these source-specific tracks to another skin or adult rig.
+	return active_model_path.begins_with("res://assets/characters/hero_meshy_italia_") and is_instance_valid(animator) and animator.has_animation("jab_right")
+
+
+func _sample_combat_pose(technique: String, progress: float, preparing: bool = false) -> void:
+	if _uses_youth_mocap() and animator.has_animation(technique):
+		# The domain owns elapsed time and contact windows. Use that exact
+		# phase, not an independently advancing cosmetic attack timer.
+		var animation := _playback_animation(technique,false)
+		if animator.current_animation != technique:
+			animator.play(technique,0.0)
+		animator.seek(clampf(progress,0.0,1.0)*animation.length,true)
+		animator.advance(0.0)
+		_motion.stabilize_authored_support(_authored_combat_anchors, "R" if technique.ends_with("kick") else "")
+	else:
+		_motion.combat(technique,progress)
+	if preparing:
+		_motion.blend_transition()
+
+
+func set_gait_comparison(profile_path: String) -> bool:
+	_gait_comparison = null
+	if OS.get_environment("IMPERATHEN_ISOLATED_TEST") != "1":
+		return false
+	if active_model_path != MarcusModel.PATH % 0 and active_model_path != "res://assets/characters/hero_meshy_italia_civil_0.glb":
+		return false
+	var candidate := preload("res://scripts/visuals/gait_comparison.gd").new()
+	if not candidate.bind(profile_path, active_model_path, _motion.skeleton):
+		return false
+	_gait_comparison = candidate
+	return true
+
+
+func get_gait_comparison_receipt() -> Dictionary:
+	return _gait_comparison.sampled.duplicate() if _gait_comparison != null else {}
+
+
+func locomotion_stride(action: String) -> float:
+	# One complete cycle advances this distance in world metres. It must match
+	# the actual imported family, including attached Meshy and legacy soldiers;
+	# using the old villager stride for these rigs made their planted feet slide.
+	var model_scale := maxf(body.scale.y, 0.01) if body else 1.0
+	if _gait_comparison != null and _gait_comparison.strides.has(action):
+		return float(_gait_comparison.strides[action]) * model_scale
+	if _uses_youth_mocap() and YOUTH_MOCAP_STRIDES.has(action):
+		return float(YOUTH_MOCAP_STRIDES[action])*model_scale
+	if _motion.available and _motion.civilian:
+		return maxf(0.01, _motion.gait_stride(action, speed / model_scale, _stride_turn_rate) * model_scale)
+	var soldier_gait := active_model_path.begins_with("res://assets/soldiers/") or active_model_path.begins_with("res://assets/meshy/characters/") or active_model_path.begins_with("res://assets/characters/hero_meshy_italia_")
+	soldier_gait = soldier_gait or (active_model_path.begins_with("res://assets/characters/frontier_") and _frontier_identity() in ["legionary", "officer", "spearman", "archer"])
+	for family: String in ["heavy", "officer", "spear"]:
+		soldier_gait = soldier_gait or active_model_path.begins_with("res://assets/village_characters/" + family + "_")
+	var stride := float(COMPANY_STRIDES.get(action, 1.75)) if soldier_gait else (1.10 if action == "march" else 1.49)
+	return stride * model_scale
+
+
+func sample_pose(action: String, normalized: float) -> void:
+	_set_cloth_sway(Vector2.ZERO)
+	if action in CharacterMotion.TECHNIQUES:
+		sample_combat(action, normalized)
+		return
+	_combat_preparing = ""
+	_authored_combat_anchors.clear()
+	_armed_style = ""
+	_conversation_focused = false
+	_combat_id = ""
+	_combat_external = false
+	_posed = true
+	_play(action,normalized,0)
+	_face.pose(action,normalized,detail)
+	_apply_motion(true)
+	_update_pose_dress()
+
+
+func _play(action: String, normalized: float, blend: float) -> void:
+	_gaze.restore()
+	_motion18.restore()
+	if action != "attack":
+		_strike_windup = 0.0
+	var continuous_gait := action in ["march", "run"] and clip in ["idle", "march", "run"]
+	_motion.capture_transition(blend if action != clip else 0.0, continuous_gait)
+	clip = action
+	if action not in ["attack","train","block"]:
+		_armed_style = ""
+	_update_weapon_visibility()
+	phase = clampf(normalized,0,1)
+	if not animator: return
+	var name_in_file := action
+	if not animator.has_animation(name_in_file):
+		name_in_file = "attack" if action == "train" else "idle"
+	if not animator.has_animation(name_in_file): return
+	var animation := _playback_animation(name_in_file, action in LOOPS)
+	# Every bound CharacterMotion rig already owns the skeletal crossfade.
+	# Let the imported clip produce its unblended destination pose; otherwise
+	# the native mixer and the saved skeletal transition blend it twice.
+	# Rigs without the shared bone adapter retain their native fallback.
+	animator.play(name_in_file,0.0 if _motion.available else blend)
+	animator.seek(phase*animation.length,true)
+	animator.advance(0)
+	_apply_motion()
+	_update_pose_dress()
+
+
+func _playback_animation(name_in_file: String, looping: bool) -> Animation:
+	var mode := Animation.LOOP_LINEAR if looping else Animation.LOOP_NONE
+	var animation := animator.get_animation(name_in_file)
+	if animation.loop_mode == mode:
+		return animation
+	# Always resolve from the imported source, even after this clip has used
+	# another variant. Returning to idle must recover the shared idle resource.
+	animation = CharacterMotion.playback_animation(_animation_sources[name_in_file], mode)
+	if animator.get_animation(name_in_file) != animation:
+		var slash := name_in_file.find("/")
+		var library_name := name_in_file.substr(0, slash) if slash >= 0 else ""
+		var animation_name := name_in_file.substr(slash + 1)
+		var library := animator.get_animation_library(library_name)
+		library.remove_animation(animation_name)
+		library.add_animation(animation_name, animation)
+	return animation
+
+
+func set_jug_carry(enabled: bool) -> void:
+	_gaze.restore()
+	if _carrying_jug == enabled:
+		return
+	_carrying_jug = enabled
+	if not _combat_id.is_empty() or _service_external:
+		return
+	# Resample once so release also removes the last held arm pose.
+	if animator and animator.has_animation(clip):
+		animator.seek(clampf(phase,0.0,1.0)*animator.current_animation_length,true)
+		animator.advance(0.0)
+	_apply_motion()
+
+
+## Existing authored objects follow the actual left wrist. The prop stays
+## outside the replaceable Model node, so an LOD swap never loses its owner.
+func set_resident_prop(kind: String) -> void:
+	var next := kind if role == "resident" and ResidentActivity.PROPS.has(kind) else ""
+	if next == _resident_prop_kind:
+		return
+	_resident_prop_kind = next
+	if is_instance_valid(_resident_prop):
+		_resident_prop.free()
+	_resident_prop = null
+	if next.is_empty():
+		return
+	var path := str(ResidentActivity.PROPS[next])
+	if not ResourceLoader.exists(path,"PackedScene"):
+		return
+	var packed := load(path) as PackedScene
+	if packed == null:
+		return
+	var instance := packed.instantiate()
+	if not instance is Node3D:
+		instance.free()
+		return
+	_resident_prop = instance as Node3D
+	_resident_prop.name = "DailyActivityProp"
+	_resident_prop.set_meta("activity_prop", next)
+	add_child(_resident_prop)
+	_resident_prop.hide()
+
+
+func _sync_resident_prop() -> void:
+	if not is_instance_valid(_resident_prop):
+		return
+	_resident_prop.hide()
+	if role != "resident" or (not _motion.civilian and not _uses_owner_civilian()) or not _motion.available or not _combat_id.is_empty() or _service_external or _posed or clip not in ["idle","march","talk"]:
+		return
+	var skeleton := _motion.skeleton
+	if not is_instance_valid(skeleton):
+		return
+	var hand := skeleton.find_bone("Hand_L")
+	if hand < 0:
+		return
+	_motion.carry_left()
+	_hands.set_grip(.65)
+	var correction := skeleton.get_bone_global_rest(hand).basis.orthonormalized().inverse()
+	var pose := skeleton.global_transform * skeleton.get_bone_global_pose(hand)
+	var offset := Vector3(0,-.24,.055)
+	var size := .75
+	match _resident_prop_kind:
+		"water":
+			offset = Vector3(0,-.34,.06)
+			size = .9
+		"amphora":
+			offset = Vector3(0,-.32,.075)
+			size = .55
+		"cup":
+			offset = Vector3(0,-.07,.055)
+			size = .82
+	_resident_prop.global_transform = Transform3D((pose.basis*correction).orthonormalized().scaled(Vector3.ONE*size),pose*(correction*offset))
+	_resident_prop.show()
+
+
+## Late water-interaction layer, after the authored locomotion pose. This uses
+## the fitted live rig rather than replacing the character or scaling its arms.
+func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0) -> void:
+	if role != "player" or not _motion.available or not _combat_id.is_empty() or _service_external:
+		return
+	if lean_degrees > 0.0:
+		_motion.water_upper_body(lean_degrees)
+	var left_error := _motion.reach_world_wrist("L",left,orientation,weights.x) if left.is_finite() else 0.0
+	var right_error := _motion.reach_world_wrist("R",right,orientation,weights.y) if right.is_finite() else 0.0
+	_hands.set_grip(.72)
+	set_meta("water_wrist_residual_m",Vector2(left_error,right_error))
+
+
+func _apply_jug_carry() -> void:
+	if _carry_weight > 0.0 and role == "player" and clip in ["idle","march","run","talk"] and _combat_id.is_empty() and not _service_external:
+		_motion.carry_left(smoothstep(0.0, 1.0, _carry_weight))
+		_hands.set_grip(lerpf(0.18, .65, _carry_weight))
+
+
+func _uses_owner_civilian() -> bool:
+	return MeshyCharacters.is_owner_civilian(meshy_asset_id) and active_model_path.begins_with(MeshyCharacters.family_prefix(meshy_asset_id))
+
+
+## Adult, explicit contextual gesture. Historical clips cannot enter this NPC path.
+func play_motion18(id: String) -> bool:
+	if Motion18Profile.IDENTITIES.get(id) != "npc:adult":
+		return false
+	if role != "resident" or age < 18 or _posed or _service_external or not _combat_id.is_empty() or not _combat_preparing.is_empty() or not _motion.available or speed > 0.12:
+		return false
+	if id == _motion18_id and not _motion18_stopping:
+		return true
+	_gaze.restore()
+	if not _motion18.bind(_motion.skeleton, id, "npc:adult"):
+		_clear_motion18()
+		return false
+	_motion18_id = id
+	_motion18_elapsed = 0.0
+	_motion18_weight = 0.0
+	_motion18_bones = 0
+	_motion18_stopping = false
+	return true
+
+
+func stop_motion18() -> void:
+	_motion18_stopping = true
+
+
+func motion18_receipt() -> Dictionary:
+	if _motion18_id.is_empty():
+		return {}
+	return {"id": _motion18_id, "elapsed": _motion18_elapsed, "weight": _motion18_weight, "bones": _motion18_bones}
+
+
+func _clear_motion18() -> void:
+	_motion18.restore()
+	_motion18_id = ""
+	_motion18_weight = 0.0
+	_motion18_elapsed = 0.0
+	_motion18_bones = 0
+	_motion18_stopping = false
+
+
+func _advance_motion18(delta: float) -> void:
+	if _motion18_id.is_empty() or delta <= 0.0:
+		return
+	if role != "resident" or age < 18 or speed > 0.12 or clip not in ["idle", "talk", "work", "gather"]:
+		stop_motion18()
+	const BLEND := 0.20
+	if _motion18_stopping:
+		_motion18_weight = move_toward(_motion18_weight, 0.0, delta / BLEND)
+	else:
+		var end := _motion18.duration()
+		_motion18_elapsed = minf(_motion18_elapsed + delta, end)
+		var ease := smoothstep(0.0, BLEND, _motion18_elapsed) * smoothstep(0.0, BLEND, end - _motion18_elapsed)
+		_motion18_weight = ease * 0.70
+	if _motion18_weight <= 0.0:
+		_clear_motion18()
+	else:
+		_motion18_bones = _motion18.apply(_motion18_elapsed, _motion18_weight)
+
+
+func _apply_motion(review: bool = false) -> void:
+	if _gait_comparison != null and clip in ["march", "run"]:
+		_gait_comparison.apply(_motion.skeleton, clip, phase)
+		_motion.blend_transition()
+		_apply_jug_carry()
+		return
+	if _uses_owner_civilian():
+		# These are the actual fitted and tested imported body clips. Never
+		# replace them with the procedural base-rig pose at the same time.
+		_motion.blend_transition()
+		return
+	if active_model_path.begins_with("res://assets/characters/hero_meshy_italia_"):
+		# Preserve the fitted adolescent rig's authored limb and sword clips.
+		_motion.blend_transition()
+		_apply_jug_carry()
+		return
+	if clip in ["attack","train","block"] and _can_armed_style(_armed_style):
+		if _has_meshy_axe() and _armed_style in CharacterMotion.ARMED_ATTACKS:
+			_apply_imported_axe_pose()
+		else:
+			_motion.armed_pose(_armed_style,phase,_can_armed_style("guard_front"))
+		_hands.set_grip(0.95)
+	elif clip in ["idle", "march", "run", "talk"]:
+		_hands.set_grip(0.18 if clip != "run" else 0.34)
+		if _motion.civilian:
+			_motion.locomotion(clip, phase, -1.0 if review and clip in ["march", "run"] else speed / maxf(body.scale.y, 0.01), _turn_rate, _stride_turn_rate)
+		else:
+			_motion.imported_ambient(clip, phase)
+	elif clip in ["attack", "train"] and role in ["player", "companion"] and not _has_sword:
+		_hands.set_grip(0.18 + 0.82 * sin(phase * PI))
+		_motion.combat("jab_right", phase)
+	elif clip in ["work", "gather"] and animator and not animator.has_animation(clip):
+		_hands.set_grip(0.34)
+		_motion.imported_work(phase)
+	else:
+		_hands.set_grip(0.18)
+	_motion.blend_transition()
+	_apply_jug_carry()
+
+
+func _apply_imported_axe_pose() -> void:
+	# Preserve the imported actor's own skin-compatible attack as the base.
+	# Its coat/arm seam has different weights than the authored hero. Apply
+	# a conservative local-space overlay instead of replacing every joint.
+	# Resample the base on each call so the overlay cannot accumulate.
+	var rig := _motion.skeleton
+	if not is_instance_valid(rig) or not animator or not animator.has_animation("attack"):
+		return
+	var animation := animator.get_animation("attack")
+	animator.seek(clampf(phase, 0.0, 1.0) * animation.length, true)
+	animator.advance(0)
+	var base_positions: Array[Vector3] = []
+	var base_rotations: Array[Quaternion] = []
+	var base_scales: Array[Vector3] = []
+	for bone in rig.get_bone_count():
+		base_positions.append(rig.get_bone_pose_position(bone))
+		base_rotations.append(rig.get_bone_pose_rotation(bone))
+		base_scales.append(rig.get_bone_pose_scale(bone))
+	if not _motion.armed_pose(_armed_style, phase, true):
+		return
+	const OVERLAY_WEIGHT := 0.15
+	# Blow in progress on this rig: the overlay may only move as far as the
+	# clip time that has passed allows. A stateless sample (review, gallery,
+	# first frame of a blow, replacement rig) takes the overlay exactly.
+	var count := rig.get_bone_count()
+	var clip_seconds := (phase-_overlay_phase)*animation.length
+	var following := _overlay_rig == rig.get_instance_id() and _overlay_style == _armed_style and _overlay_offsets.size() == count and clip_seconds >= 0.0 and clip_seconds <= 0.1
+	var allowance := OVERLAY_RATE*clip_seconds
+	if not following:
+		_overlay_offsets.resize(count)
+	for bone in count:
+		rig.set_bone_pose_position(bone, base_positions[bone].lerp(rig.get_bone_pose_position(bone), OVERLAY_WEIGHT))
+		# A slerp takes the shorter arc. Where the imported and the overlay
+		# rotation pass 180 degrees apart, that arc flips sides between two
+		# frames and a fixed share of it throws the joint by up to 54 degrees
+		# (measured on the overhead blow). Fade the share out before the
+		# flip, so the overlay stays continuous through it.
+		var imported := base_rotations[bone]
+		var overlay := rig.get_bone_pose_rotation(bone)
+		var share := OVERLAY_WEIGHT*(1.0-smoothstep(OVERLAY_FADE_FROM,OVERLAY_FADE_TO,imported.angle_to(overlay)))
+		var offset := imported.inverse()*imported.slerp(overlay, share)
+		if following:
+			# The procedural target itself can turn a forearm over within one
+			# frame on this rig (shortest-arc aim past the rest axis). The
+			# share of it shown here follows at a bounded rate instead.
+			var shown: Quaternion = _overlay_offsets[bone]
+			var change := shown.angle_to(offset)
+			offset = shown.slerp(offset, minf(1.0, allowance/change)) if change > 0.00001 else shown
+		_overlay_offsets[bone] = offset
+		rig.set_bone_pose_rotation(bone, (imported*offset).normalized())
+		rig.set_bone_pose_scale(bone, base_scales[bone])
+	_overlay_rig = rig.get_instance_id()
+	_overlay_style = _armed_style
+	_overlay_phase = phase
+	rig.force_update_all_bone_transforms()
+
+
+func _distance_lod(distance: float) -> int:
+	var factor := float({"low":0.55,"balanced":0.86,"high":1.15,"very_high":1.5}.get(profile,1.0))
+	var distances: Array = CROWD_LOD_DISTANCES if role == "resident" else LOD_DISTANCES
+	var level := 0
+	for threshold: float in distances:
+		if distance >= threshold * factor: level += 1
+	return level
+
+
+# Private ownership transfer from Main's single dialogue player. Preserve
+# facial expressions, body locomotion and the existing imported model.
+func _set_speech_mouth_authority(enabled: bool) -> void:
+	_face._set_audio_jaw_owner(enabled)
+
+
+func set_cinematic_detail(enabled: bool) -> void:
+	if _cinematic_detail == enabled:
+		return
+	_cinematic_detail = enabled
+	if enabled and body and detail != 0:
+		_reload(0)
+	elif not enabled:
+		# The normal distance policy may resume on the next process tick.
+		_lod_profile = ""
+
+
+func refresh_lod(camera: Camera3D) -> void:
+	if not is_instance_valid(camera) or not body: return
+	if _cinematic_detail:
+		if detail != 0:
+			_reload(0)
+		return
+	var distance := global_position.distance_to(camera.global_position)
+	var factor := float({"low":0.55,"balanced":0.86,"high":1.15,"very_high":1.5}.get(profile,1.0))
+	var distances: Array = CROWD_LOD_DISTANCES if role == "resident" else LOD_DISTANCES
+	var level := _distance_lod(distance)
+	var same_profile := profile == _lod_profile
+	_lod_profile = profile
+	# A narrow dead band prevents repeated asset loads when walking along a LOD
+	# boundary. An explicit graphics-profile change is applied without delay.
+	if same_profile and detail >= 0:
+		if level > detail and distance < float(distances[detail]) * factor * 1.10:
+			return
+		if level < detail and distance > float(distances[detail - 1]) * factor * 0.90:
+			return
+	if level != detail: _reload(level)
+
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(body):
+		return
+	_terrain_floor_offset = 0.0
+	_carry_weight = move_toward(_carry_weight, 1.0 if _carrying_jug else 0.0, maxf(0.0, delta) / CARRY_BLEND_TIME)
+	_gaze.restore()
+	_motion18.restore()
+	if not _motion18_id.is_empty() and (_posed or _service_external or not _combat_id.is_empty() or not _combat_preparing.is_empty()):
+		_clear_motion18()
+	_align_collision_feet()
+	# NPC controllers report the measured travel speed but do not all supply
+	# angular speed. Observe their completed body rotation; never rotate or
+	# move the collision body from this presentation layer.
+	var current_yaw := global_rotation.y
+	if _automatic_turn_rate and is_finite(_previous_motion_yaw) and delta > 0.0:
+		_turn_rate = clampf(angle_difference(_previous_motion_yaw, current_yaw) / delta, -3.0, 3.0)
+	_previous_motion_yaw = current_yaw
+	# Shorten immediately for a sharp curve, recover the full stride gradually
+	# when the body aligns. An instantaneous .68 -> 1.0 stride expansion would
+	# throw an airborne foot forward on the frame the controller stops turning.
+	_stride_turn_rate = maxf(absf(_turn_rate), _stride_turn_rate * exp(-8.0 * maxf(0.0, delta)))
+	_motion.advance(delta)
+	_check_lod -= delta
+	if _check_lod <= 0:
+		_check_lod = 0.32
+		var previous_detail := detail
+		refresh_lod(get_viewport().get_camera_3d())
+		if detail != previous_detail and not _motion18_id.is_empty():
+			_gaze.restore()
+			_motion18.restore()
+	if not _combat_preparing.is_empty():
+		_sample_combat_pose(_combat_preparing, 0.0, true)
+		_ground_youth()
+		return
+	if not _combat_id.is_empty():
+		_set_cloth_sway(Vector2.ZERO)
+		if is_instance_valid(_resident_prop):
+			_resident_prop.hide()
+		if not _combat_external and _combat_duration > 0.0:
+			_combat_progress = minf(1.0, _combat_progress + delta / _combat_duration)
+			phase = _combat_progress
+			_sample_combat_pose(_combat_id, _combat_progress)
+			_hands.set_grip(0.18 + 0.82 * smoothstep(0.0, 0.15, _combat_progress) * (1.0 - smoothstep(0.82, 1.0, _combat_progress)))
+			_face.advance(delta, "attack", detail)
+			if _combat_progress >= 1.0:
+				cancel_action()
+		_ground_youth()
+		return
+	if _posed or _service_external:
+		_set_cloth_sway(Vector2.ZERO)
+		if is_instance_valid(_resident_prop):
+			_resident_prop.hide()
+		_ground_youth()
+		# Cinematic talk poses remain manually sampled; explicit social gaze
+		# is applied only after the authored pose. Combat samples stay pure.
+		if not _service_external and is_instance_valid(_social_focus.target()):
+			_apply_gaze(delta)
+		_update_pose_dress()
+		return
+	_update_locomotion_phase(delta)
+	if clip != "death":
+		_remaining = maxf(0,_remaining - delta)
+		if _remaining <= 0 and not (_conversation_focused and clip == "talk"):
+			var next := _locomotion_clip()
+			if next != clip:
+				var carry_phase := phase if clip in ["march", "run"] and next in ["march", "run"] else 0.0
+				if next in ["march", "run"] and clip not in ["march", "run"]:
+					carry_phase = _step_off_phase(next)
+				_play(next, carry_phase, _locomotion_blend(next, 0.20 if _uses_youth_mocap() else (ENEMY_RECOVER_BLEND if role == "enemy" and clip in ENEMY_CUE_BLENDS else 0.13)))
+	if animator and animator.is_playing():
+		var advance := delta
+		if clip in ["march","run","retreat"]:
+			var stride := locomotion_stride(clip)
+			advance *= speed * animator.current_animation_length / stride
+		elif role == "resident" and clip == "idle":
+			advance *= _resident_tempo
+		elif clip == "attack" and _strike_windup > 0.0:
+			advance = _strike_clip_time(_strike_elapsed+delta)-_strike_clip_time(_strike_elapsed)
+			_strike_elapsed += delta
+		animator.advance(advance)
+		if animator.current_animation != "":
+			phase = animator.current_animation_position / animator.current_animation_length
+	_apply_motion()
+	_advance_motion18(delta)
+	_sync_resident_prop()
+	_plant_contacts(delta)
+	_ground_youth()
+	_face.advance(delta,clip,detail)
+	_apply_gaze(delta)
+	_update_cloth_sway(delta)
+
+
+## Measurement switch (before/after); production player keeps it on.
+var locomotion_phases_enabled := true
+
+
+func _uses_locomotion_phases() -> bool:
+	return role == "player" and locomotion_phases_enabled
+
+
+func _update_locomotion_phase(delta: float) -> void:
+	if not _uses_locomotion_phases() or delta <= 0.0:
+		return
+	var collision_owner := get_parent() as CharacterBody3D
+	var grounded := collision_owner == null or collision_owner.is_on_floor()
+	_phase_acceleration = LocomotionPhases.smooth_acceleration(_phase_acceleration, _phase_previous_speed, speed, delta, grounded, _phase_has_previous)
+	_phase_previous_speed = speed
+	_phase_has_previous = true
+	var next := LocomotionPhases.next_phase(locomotion_phase, speed, _phase_acceleration, _turn_rate, grounded, PHASE_TURN_THRESHOLD)
+	if next != locomotion_phase:
+		var previous := locomotion_phase
+		locomotion_phase = next
+		locomotion_phase_changed.emit(previous, next)
+
+
+func reset_locomotion_phase() -> void:
+	locomotion_phase = LocomotionPhases.Phase.IDLE
+	_phase_acceleration = 0.0
+	_phase_previous_speed = 0.0
+	_phase_has_previous = false
+	_turn_contacts_active = false
+
+
+## Crossfade for an automatic locomotion clip change. Only the existing
+## clips are used: Anlauf enters the authored stride a little faster,
+## Bremsen/Auslauf settles into idle more slowly. Other actors unchanged.
+func _locomotion_blend(next: String, fallback: float) -> float:
+	if not _uses_locomotion_phases():
+		return fallback
+	if next in ["march", "run"] and clip == "idle" and locomotion_phase == LocomotionPhases.Phase.START:
+		return START_BLEND
+	if next == "idle" and clip in ["march", "run"]:
+		return BRAKE_SETTLE_BLEND
+	return fallback
+
+
+## Turning on the spot keeps the planted soles with the existing
+## CharacterMotion alternating turn steps instead of rotating both feet
+## with the body. Held until the last step lands, then crossfaded out.
+func _turn_contacts_wanted() -> bool:
+	if not _uses_locomotion_phases() or clip != "idle":
+		return false
+	return locomotion_phase == LocomotionPhases.Phase.TURN_IN_PLACE or (_turn_contacts_active and not _motion._turn_step_side.is_empty())
+
+
+func gaze_anchor() -> Vector3:
+	var anchor := _gaze.anchor_world()
+	return anchor if anchor.is_finite() else global_position + Vector3.UP * 0.42
+
+
+func set_gaze_target(target: Node3D, turn_body: bool = false) -> void:
+	_social_focus.set_dialog(target, turn_body)
+	_sync_gaze_physics()
+
+
+func set_gaze_speaker(target: Node3D) -> void:
+	_social_focus.set_speaker(target)
+	_sync_gaze_physics()
+
+
+func clear_gaze_target() -> void:
+	_social_focus.clear()
+	_sync_gaze_physics()
+
+
+func set_ambient_gaze(enabled: bool) -> void:
+	_social_focus.ambient_enabled = enabled
+	if not enabled and not is_instance_valid(_social_focus.partner) and not is_instance_valid(_social_focus.speaker):
+		_social_focus.clear()
+	_sync_gaze_physics()
+
+
+func _sync_gaze_physics() -> void:
+	# Unfocused residents never incur a new per-physics-frame callback.
+	set_physics_process((role == "player" and _social_focus.ambient_enabled) or is_instance_valid(_social_focus.partner) or is_instance_valid(_social_focus.speaker))
+
+
+func _gaze_allowed() -> bool:
+	return detail >= 0 and detail <= 1 and clip in ["idle", "march", "run", "talk"] and _combat_id.is_empty() and not _service_external
+
+
+func _physics_process(delta: float) -> void:
+	if role != "player" and not is_instance_valid(_social_focus.partner) and not is_instance_valid(_social_focus.speaker):
+		_social_focus.clear()
+		_sync_gaze_physics()
+		return
+	# A passer-by may briefly attract a standing player. During travel the
+	# route owns neutral gaze; explicit dialog/speaker targets still take
+	# precedence. This also releases old ambient targets on the first step.
+	_social_focus.update(self, delta, role == "player" and _gaze_allowed() and clip in ["idle", "talk"] and not _posed)
+	if _social_focus.face_body and role == "player" and speed < 0.10 and not _posed and _gaze_allowed() and _social_focus.point().is_finite():
+		var offset := _social_focus.point() - global_position
+		if Vector2(offset.x, offset.z).length() > 0.20:
+			var heading := global_rotation
+			heading.y = rotate_toward(heading.y, atan2(-offset.x, -offset.z), minf(delta, 0.1) * 2.8)
+			global_rotation = heading
+
+
+func _apply_gaze(delta: float) -> void:
+	var relevant := role in ["player", "companion"] or is_instance_valid(_social_focus.target())
+	# The original youth has a chest/neck but no independent eyeball rig.
+	# Only add subtle torso motion when it cannot disturb held props or combat.
+	var natural_scan := role == "player" and _social_focus.ambient_enabled and clip in ["idle", "talk"] and not _posed
+	var upper_body := role == "player" and _uses_youth_mocap() and clip in ["idle", "talk"] and not _carrying_jug and not _posed and not _loaned_gear
+	# Running needs a stable look ahead even if a conversation target remains
+	# registered. The same reversible head layer returns to neutral smoothly;
+	# suspending it used to expose whichever sideways pose was in the clip.
+	var point := Vector3.INF if clip == "run" else _social_focus.point()
+	_gaze.apply(delta, global_basis, point, clip, relevant and _gaze_allowed(), natural_scan, upper_body)
+
+
+func _bind_cloth_sway() -> void:
+	_cloth_targets.clear()
+	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		var left := mesh.find_blend_shape_by_name("ClothHemLeft")
+		var right := mesh.find_blend_shape_by_name("ClothHemRight")
+		if left >= 0 and right >= 0:
+			_cloth_targets.append({"mesh":mesh,"left":left,"right":right})
+	_set_cloth_sway(_cloth_weight if clip in ["march","run"] and detail < 2 else Vector2.ZERO)
+
+
+func _set_cloth_sway(weights: Vector2) -> void:
+	_cloth_weight = weights
+	for entry: Dictionary in _cloth_targets:
+		var mesh: MeshInstance3D = entry.mesh
+		if is_instance_valid(mesh):
+			mesh.set_blend_shape_value(int(entry.left), weights.x)
+			mesh.set_blend_shape_value(int(entry.right), weights.y)
+
+
+func _update_pose_dress() -> void:
+	if _pose_dress.bound() and is_instance_valid(body):
+		_pose_dress.apply(body.global_position.y)
+
+
+func _update_cloth_sway(delta: float) -> void:
+	_update_pose_dress()
+	if _cloth_targets.is_empty():
+		return
+	var swing := 0.0
+	if clip in ["march","run"] and detail < 2:
+		# Phase-lagged lower hem only. Sleeves, body and hands have zero
+		# morph delta. This is bounded secondary animation, not cloth physics.
+		var intensity := clampf(speed / 3.5, 0.0, 1.0)
+		swing = intensity * sin(phase * TAU - 0.55)
+	var target := Vector2(maxf(-swing,0.0), maxf(swing,0.0))
+	_set_cloth_sway(_cloth_weight.lerp(target,1.0-exp(-12.0*clampf(delta,0.0,0.1))))
+
+
+func _ground_youth() -> void:
+	if _uses_youth_mocap() and is_finite(youth_ground_floor_y):
+		# With per-foot terrain contacts the lowest sole belongs on its own
+		# (lower) ground, not on the capsule's centre support.
+		var uneven := _motion._terrain_active and _motion.terrain_uneven()
+		_youth_soles.apply_to_floor(youth_ground_floor_y + _terrain_floor_offset,clip,phase,0.0 if uneven else .16)
+		if uneven:
+			_clear_youth_soles()
+
+
+## The recorded stride reaches below the body's support plane before each
+## landing. Level ground absorbs that in the pelvis pass above; on a grade
+## that pass may only remove floating, so the landing sole sank into the
+## rising ground (20° jog: 35 samples deeper than 2.5 cm, 9.1 cm at most).
+## Each foot now clears its own sampled ground: only a penetrating foot is
+## lifted, with unchanged leg lengths. Never the body, capsule or a planted
+## sole that already rests on its ground.
+const YOUTH_SOLE_CLEAR_MAX_M := .16
+func _clear_youth_soles() -> void:
+	var collision_owner := get_parent() as CharacterBody3D
+	if collision_owner == null or not _terrain_contacts_enabled(collision_owner):
+		return
+	var rig := _motion.skeleton
+	var space := collision_owner.get_world_3d().direct_space_state
+	for side in 2:
+		var label := "L" if side == 0 else "R"
+		var bone := rig.find_bone("Foot_" + label)
+		if bone < 0:
+			continue
+		var ankle := rig.global_transform * rig.get_bone_global_pose(bone).origin
+		var query := PhysicsRayQueryParameters3D.create(ankle + Vector3.UP * .22, ankle + Vector3.DOWN * .50, 1, [collision_owner.get_rid()])
+		var hit := space.intersect_ray(query)
+		if hit.is_empty():
+			continue
+		var normal: Vector3 = hit.normal
+		if not normal.is_finite() or normal.dot(Vector3.UP) < cos(collision_owner.floor_max_angle):
+			continue
+		var gap := _youth_soles.side_gap(side, hit.position, normal)
+		if is_finite(gap) and gap < 0.0:
+			_motion.raise_foot(label, minf(-gap / normal.y, YOUTH_SOLE_CLEAR_MAX_M), clip in ["march", "run"])
+
+
+## Read-only copy of the per-foot ground probe for measurements.
+func terrain_probe_report() -> Dictionary:
+	return _motion.terrain_report.duplicate() if _motion._terrain_active else {}
+
+
+func _terrain_contacts_enabled(collision_owner: CharacterBody3D) -> bool:
+	return role == "player" and collision_owner != null and detail <= 1 and is_finite(youth_ground_floor_y) and _uses_youth_mocap() and clip in ["idle", "march", "run"]
+
+
+func _align_collision_feet() -> void:
+	# Civilian and original-youth skins are authored with soles at model y=0.
+	# Their collision owners do not all use the player's 1.8 m centred capsule:
+	# Marcus has a 1.72 m capsule at y=.9. Using the same -0.9 visual anchor
+	# put his soles 4 cm below its bottom after gravity settled the body.
+	# Derive this attachment from the real shape, after callers position Figure.
+	# Military exports retain their separate AuthoredGround calibration.
+	if not is_instance_valid(body) or not (_motion.civilian or _uses_youth_mocap()):
+		return
+	var collision_owner := get_parent() as CharacterBody3D
+	if collision_owner == null:
+		return
+	for child: Node in collision_owner.get_children():
+		if not child is CollisionShape3D or child.disabled or not child.shape is CapsuleShape3D:
+			continue
+		var shape := child as CollisionShape3D
+		var capsule := shape.shape as CapsuleShape3D
+		var foot := shape.transform * Vector3(0.0, -capsule.height * 0.5, 0.0)
+		var anchor := (transform.affine_inverse() * foot).y
+		if _motion.civilian and role in ["resident", "regional_worker"] and not collision_owner.is_on_floor() and _swept_npc_support(collision_owner):
+			# Horizontally swept residents keep capsule clearance even on a level
+			# street. Attach the sole to the real floor beneath that clearance.
+			anchor -= (global_transform.basis.inverse() * collision_owner.up_direction * _npc_floor_drop).y
+		if absf(body.position.y - anchor) > 0.00001:
+			body.position.y = anchor
+			_motion.reset_world_contacts()
+		return
+
+
+static func far_foot_contacts(profile_id: String) -> bool:
+	if _far_foot_contacts.is_empty():
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/quality_profiles.json"))
+		var profiles: Dictionary = parsed.get("profiles",{}) if parsed is Dictionary else {}
+		for id: String in profiles:
+			_far_foot_contacts[id] = bool(profiles[id].get("far_actor_foot_contacts",true))
+		_far_foot_contacts["__loaded"] = true
+	return bool(_far_foot_contacts.get(profile_id,true))
+
+
+func _plant_contacts(delta: float) -> void:
+	# A world contact is valid only while the collision owner has support.
+	# Capturing idle feet during spawn settling (or after leaving a ledge)
+	# leaves the soles hanging at their old world height as the capsule falls.
+	var collision_owner := get_parent() as CharacterBody3D
+	if collision_owner != null and not collision_owner.is_on_floor() and ((clip == "work" and resident_id != "sextus") or not _swept_npc_support(collision_owner)):
+		_motion.reset_world_contacts()
+		_motion.reset_terrain()
+		return
+	# Paket 14: ground rays per foot only for the near player (Fold7 budget).
+	var terrain := _terrain_contacts_enabled(collision_owner)
+	_motion.terrain_enabled = terrain
+	if terrain:
+		_motion.terrain_exclude = [collision_owner.get_rid()]
+		_terrain_floor_offset = _motion.probe_terrain(youth_ground_floor_y, delta)
+	else:
+		_motion.reset_terrain()
+	# Recovered profile-gated far-foot optimisation. Never remove near,
+	# story, player, companion or combat contacts; authored gait remains.
+	if detail == 3 and role == "resident" and resident_id.is_empty() and clip in ["idle","march","run"] and not far_foot_contacts(profile):
+		_motion.reset_world_contacts()
+		return
+	# The recorded defensive step already includes its own foot placement.
+	# Do not lock both ankles through a captured guard or flatten toe roll.
+	if _uses_youth_mocap() and clip in ["idle","block"]:
+		if _turn_contacts_wanted() or (clip == "idle" and terrain and _motion.terrain_uneven()):
+			_turn_contacts_active = true
+			_motion.plant_world_feet(clip, phase, delta, 0.56)
+			return
+		if _turn_contacts_active:
+			# Fade from the last planted pose; never snap the soles back.
+			# Solve the held contacts once more so the captured pose is the
+			# planted one the viewer saw, then crossfade to the authored idle.
+			_turn_contacts_active = false
+			_motion.plant_world_feet(clip, phase, delta, 0.56)
+			_motion.capture_transition(TURN_RELEASE_BLEND)
+		_motion.reset_world_contacts()
+		return
+	var stance := 0.40 if clip == "run" else (0.51 if clip == "retreat" else 0.58)
+	if _motion.civilian:
+		stance = 0.32 if clip == "run" else 0.53
+	elif active_model_path.contains("meshy/") or active_model_path.begins_with("res://assets/characters/hero_meshy_italia_"):
+		stance = 0.40 if clip == "run" else 0.56
+	var preserve_roll := _uses_youth_mocap() and clip in ["march","run"]
+	if preserve_roll:
+		stance = 0.35 if clip == "run" else 0.56
+	if _gait_comparison != null and _gait_comparison.stance.has(clip):
+		stance = float(_gait_comparison.stance[clip])
+	var surface_target := Callable()
+	var arena_contact := fit_marcus_arena_floor and role == "companion" and MarcusModel.owns(active_model_path) and clip in ["idle", "march", "run", "block", "train"]
+	if arena_contact and collision_owner != null and collision_owner.is_on_floor():
+		surface_target = _authored_surface_target.bind(collision_owner)
+	elif collision_owner != null and detail <= 1 and clip in ["idle", "march", "run"]:
+		var floor_normal := collision_owner.get_floor_normal() if collision_owner.is_on_floor() else Vector3.UP
+		var tilt_limit := cos(deg_to_rad(3.0))
+		if role == "companion" and MarcusModel.owns(active_model_path) and floor_normal.dot(Vector3.UP) < tilt_limit:
+			surface_target = _authored_surface_target.bind(collision_owner)
+		elif role == "resident" and age >= 18 and _motion.civilian \
+				and active_model_path in ["res://assets/characters/frontier_civilian_man_0.glb", "res://assets/characters/frontier_civilian_man_1.glb",
+				"res://assets/characters/frontier_civilian_woman_0.glb", "res://assets/characters/frontier_civilian_woman_1.glb"]:
+			if not collision_owner.is_on_floor() and _swept_npc_support(collision_owner):
+				floor_normal = _npc_floor_contact.get_normal()
+			if floor_normal.dot(Vector3.UP) < tilt_limit:
+				var soles := AuthoredGround.civilian_sandal_patches(active_model_path, body, _motion.skeleton)
+				if not soles.is_empty():
+					surface_target = _authored_surface_target.bind(collision_owner, soles)
+	_motion.plant_world_feet(clip, phase, delta, stance, preserve_roll, surface_target)
+
+
+func _authored_surface_target(side: String, target: Transform3D, supported: bool, owner: CharacterBody3D, soles: Dictionary = {}) -> Transform3D:
+	# Solve at the final world-space support target, which can trail the capsule on a slope.
+	var ankle := target.origin
+	var space := owner.get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.create(ankle + Vector3.UP * 0.35, ankle + Vector3.DOWN * 0.60, 1, [owner.get_rid()])
+	var hit := space.intersect_ray(query)
+	if hit.is_empty():
+		return target
+	var normal: Vector3 = hit.normal
+	var surface: Vector3 = hit.position
+	if normal.dot(Vector3.UP) < cos(owner.floor_max_angle):
+		return target
+	var rig := _motion.skeleton
+	var foot := rig.find_bone("Foot_" + side)
+	var shin := rig.find_bone("Shin_" + side)
+	var rest_inverse := rig.get_bone_global_rest(foot).basis.orthonormalized().inverse()
+	if supported:
+		var up := (target.basis * rest_inverse * Vector3.UP).normalized()
+		target.basis = Basis(Quaternion(up, normal)) * target.basis
+	var footprint := target.basis * rest_inverse
+	# Footprint data are in the model's rest frame (metres from its ankle).
+	# The fallback covers only the original Marcus boot.
+	var sole: Dictionary = soles.get(side, {})
+	var toe: Vector3 = sole.get("toe", Vector3(0, -0.051, 0.167))
+	var depth: float = sole.get("depth", 0.061)
+	if supported:
+		var forward := (footprint * Vector3.BACK).normalized()
+		var hip := rig.global_transform * _motion._point("Thigh_" + side)
+		var rig_scale := rig.global_transform.basis.get_scale().y
+		var reach := (rig.get_bone_rest(shin).origin.length() + rig.get_bone_rest(foot).origin.length()) * rig_scale
+		var lowest_hip := hip - Vector3.UP * 0.16 * rig_scale
+		var grounded_ankle := Vector3(ankle.x, surface.y + depth * rig_scale / maxf(normal.y, 0.1), ankle.z)
+		if lowest_hip.distance_to(grounded_ankle) > reach and (hip - ankle).dot(forward) > 0.0:
+			# Roll the heel up around the planted toe only when the trailing leg needs it.
+			var toe_offset := footprint * toe
+			var planted_toe := ankle + toe_offset
+			planted_toe.y -= (planted_toe - surface).dot(normal) / normal.y
+			var axis := normal.cross(forward).normalized()
+			var low := 0.0
+			var high := deg_to_rad(68.0)
+			for iteration in 6:
+				var angle := (low + high) * 0.5
+				var trial_ankle := planted_toe - Basis(axis, angle) * toe_offset
+				if trial_ankle.distance_to(lowest_hip) > reach:
+					low = angle
+				else:
+					high = angle
+			target.basis = Basis(axis, high) * target.basis
+			footprint = target.basis * rest_inverse
+			ankle = planted_toe - footprint * toe
+			target.origin = ankle
+	var minimum := INF
+	var across := -1.0 if side == "L" else 1.0
+	var corners: PackedVector3Array = sole["points"] if not sole.is_empty() else PackedVector3Array([Vector3(0, -0.054, -0.057), toe, Vector3(-0.055, -0.053, 0.055),
+			Vector3(0.055, -0.053, 0.055), Vector3(across * 0.012, -0.061, 0.106)])
+	for corner: Vector3 in corners:
+		minimum = minf(minimum, (ankle + footprint * corner - surface).dot(normal))
+	var correction := -minimum / normal.y
+	target.origin.y += correction if supported else maxf(0.0, correction)
+	return target
+
+
+func _swept_npc_support(owner: CharacterBody3D) -> bool:
+	# Horizontal sweeps and story placements never populate is_on_floor().
+	# Check actual support under the capsule without translating the actor.
+	var smith_at_work := resident_id == "sextus" and _uses_owner_civilian() and speed < 0.06 and clip in ["idle", "talk", "work"]
+	if not smith_at_work and (detail > 1 or role not in ["resident", "regional_worker", "enemy", "mentor", "recruit"] or clip not in ["idle", "march", "run", "talk", "work"]):
+		return false
+	if not _motion.available or not is_visible_in_tree():
+		return false
+	var tick := Engine.get_physics_frames()
+	var at := owner.global_transform
+	if tick != _npc_floor_frame or not at.is_equal_approx(_npc_floor_at):
+		_npc_floor_frame = tick
+		_npc_floor_at = at
+		_npc_floor_drop = INF
+		if owner.test_move(at, -owner.up_direction * 0.10, _npc_floor_contact, owner.safe_margin, true) and _npc_floor_contact.get_normal().dot(owner.up_direction) >= cos(owner.floor_max_angle):
+			_npc_floor_drop = maxf(0.0, -_npc_floor_contact.get_travel().dot(owner.up_direction))
+	return is_finite(_npc_floor_drop)
+
+
+func world_foot_supported(side: String) -> bool:
+	return _motion.world_foot_supported(side)

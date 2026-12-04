@@ -1,0 +1,27 @@
+{
+  "glb": "story_gaius_0.glb",
+  "eye_distance_m": 0.0699,
+  "shapes": {
+    "Blink_L": {
+      "vertices_moved": 480,
+      "furthest_mm": 7.36
+    },
+    "Blink_R": {
+      "vertices_moved": 571,
+      "furthest_mm": 7.62
+    },
+    "JawOpen": {
+      "vertices_moved": 526,
+      "furthest_mm": 13.86
+    },
+    "Smile": {
+      "vertices_moved": 667,
+      "furthest_mm": 4.9
+    },
+    "BrowDown": {
+      "vertices_moved": 388,
+      "furthest_mm": 3.13
+    }
+  },
+  "vertices_added": 2739
+}

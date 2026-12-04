@@ -1,0 +1,65 @@
+{
+ "prompt": "IMPERATHEN Severus, village watchman of a rural settlement near Aquileia, 58 BCE. One full-body realistic individual man around fifty, a former auxiliary turned gate guard: broad tired shoulders, weathered square face, grey-flecked short dark hair, short grey stubble beard, heavy brows, once-broken nose, kind tired eyes. Thick undyed grey-brown wool tunic to the knee, wide worn leather belt with bronze buckle, dull red wool cloak pinned at the right shoulder with a plain bronze brooch, wool leg wraps, sturdy closed leather boots. No armour, no helmet, no weapon. Calm watchful neutral expression. Balanced A-pose for rigging, empty separated hands, arms away from flanks, both feet separate. Natural human skin and woven fabrics, clear face and hands, no base.",
+ "preview": {
+  "id": "01a23ace-bc3c-7699-869c-ca6be03df811",
+  "type": "text-to-3d-preview",
+  "name": null,
+  "status": "PENDING",
+  "progress": 0,
+  "created_at": 1796282958776,
+  "started_at": null,
+  "finished_at": null,
+  "expires_at": null,
+  "preceding_tasks": 17,
+  "consumed_credits": 20,
+  "task_error": null,
+  "input": {
+   "ai_model": "latest",
+   "mode": "preview",
+   "pose_mode": "a-pose",
+   "prompt": "IMPERATHEN Severus, village watchman of a rural settlement near Aquileia, 58 BCE. One full-body realistic individual man around fifty, a former auxiliary turned gate guard: broad tired shoulders, weathered square face, grey-flecked short dark hair, short grey stubble beard, heavy brows, once-broken nose, kind tired eyes. Thick undyed grey-brown wool tunic to the knee, wide worn leather belt with bronze buckle, dull red wool cloak pinned at the right shoulder with a plain bronze brooch, wool leg wraps, sturdy closed leather boots. No armour, no helmet, no weapon. Calm watchful neutral expression. Balanced A-pose for rigging, empty separated hands, arms away from flanks, both feet separate. Natural human skin and woven fabrics, clear face and hands, no base.",
+   "should_remesh": true,
+   "target_polycount": 100000,
+   "topology": "triangle"
+  },
+  "output": null,
+  "result": "01a23ace-bc3c-7699-869c-ca6be03df811"
+ },
+ "body": {
+  "ai_model": "latest",
+  "mode": "preview",
+  "pose_mode": "a-pose",
+  "should_remesh": true,
+  "target_polycount": 100000,
+  "topology": "triangle",
+  "prompt": "IMPERATHEN Severus, village watchman of a rural settlement near Aquileia, 58 BCE. One full-body realistic individual man around fifty, a former auxiliary turned gate guard: broad tired shoulders, weathered square face, grey-flecked short dark hair, short grey stubble beard, heavy brows, once-broken nose, kind tired eyes. Thick undyed grey-brown wool tunic to the knee, wide worn leather belt with bronze buckle, dull red wool cloak pinned at the right shoulder with a plain bronze brooch, wool leg wraps, sturdy closed leather boots. No armour, no helmet, no weapon. Calm watchful neutral expression. Balanced A-pose for rigging, empty separated hands, arms away from flanks, both feet separate. Natural human skin and woven fabrics, clear face and hands, no base."
+ },
+ "refine": {
+  "id": "01a23ad1-b01b-770c-91e2-413b97030d7b",
+  "type": "text-to-3d-refine",
+  "name": null,
+  "status": "PENDING",
+  "progress": 0,
+  "created_at": 1796283152213,
+  "started_at": null,
+  "finished_at": null,
+  "expires_at": null,
+  "preceding_tasks": 6,
+  "consumed_credits": 10,
+  "task_error": null,
+  "input": {
+   "enable_pbr": true,
+   "mode": "refine",
+   "preview_task_id": "01a23ace-bc3c-7699-869c-ca6be03df811",
+   "texture_prompt": "Weathered man of fifty with tanned skin, grey-flecked short dark hair and short grey stubble; undyed grey-brown wool tunic, dull madder-red wool cloak with a plain bronze brooch, worn brown leather belt with bronze buckle, grey wool leg wraps, dark brown leather boots; natural woven cloth, no armour"
+  },
+  "output": null,
+  "result": "01a23ad1-b01b-770c-91e2-413b97030d7b"
+ },
+ "refine_body": {
+  "mode": "refine",
+  "preview_task_id": "01a23ace-bc3c-7699-869c-ca6be03df811",
+  "enable_pbr": true,
+  "texture_prompt": "Weathered man of fifty with tanned skin, grey-flecked short dark hair and short grey stubble; undyed grey-brown wool tunic, dull madder-red wool cloak with a plain bronze brooch, worn brown leather belt with bronze buckle, grey wool leg wraps, dark brown leather boots; natural woven cloth, no armour"
+ }
+}

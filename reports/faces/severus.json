@@ -1,0 +1,27 @@
+{
+  "glb": "story_severus_0.glb",
+  "eye_distance_m": 0.0598,
+  "shapes": {
+    "Blink_L": {
+      "vertices_moved": 272,
+      "furthest_mm": 7.51
+    },
+    "Blink_R": {
+      "vertices_moved": 275,
+      "furthest_mm": 7.29
+    },
+    "JawOpen": {
+      "vertices_moved": 320,
+      "furthest_mm": 11.71
+    },
+    "Smile": {
+      "vertices_moved": 388,
+      "furthest_mm": 4.19
+    },
+    "BrowDown": {
+      "vertices_moved": 275,
+      "furthest_mm": 2.69
+    }
+  },
+  "vertices_added": 1544
+}

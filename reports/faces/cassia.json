@@ -1,0 +1,27 @@
+{
+  "glb": "story_cassia_0.glb",
+  "eye_distance_m": 0.057,
+  "shapes": {
+    "Blink_L": {
+      "vertices_moved": 529,
+      "furthest_mm": 7.16
+    },
+    "Blink_R": {
+      "vertices_moved": 423,
+      "furthest_mm": 7.25
+    },
+    "JawOpen": {
+      "vertices_moved": 374,
+      "furthest_mm": 10.63
+    },
+    "Smile": {
+      "vertices_moved": 518,
+      "furthest_mm": 3.99
+    },
+    "BrowDown": {
+      "vertices_moved": 301,
+      "furthest_mm": 2.57
+    }
+  },
+  "vertices_added": 2319
+}

@@ -1,0 +1,300 @@
+{
+ "schema": "imperathen.story-parent-build/v1",
+ "person": "decimus",
+ "asset": "story_decimus",
+ "hand_triangles_as_delivered": 5479,
+ "edges_joining_two_fingers": {
+  "Left": 54,
+  "Right": 68
+ },
+ "hands_moved_as_a_whole": [
+  "Left",
+  "Right"
+ ],
+ "finger_care": {
+  "idle": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "march": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "run": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "talk": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "look": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "agree": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "idle2": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "listen": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "pick_up": {
+   "keys_limited": 70,
+   "joints_following_the_middle_finger": 18
+  },
+  "sit_down": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "sit_idle": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "stand_up": {
+   "keys_limited": 34,
+   "joints_following_the_middle_finger": 18
+  },
+  "talk2": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "talk3": {
+   "keys_limited": 125,
+   "joints_following_the_middle_finger": 18
+  },
+  "wave": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  }
+ },
+ "wrist_care": {
+  "idle": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 13.3
+  },
+  "march": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 31.5
+  },
+  "run": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 36.2
+  },
+  "talk": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 35.4
+  },
+  "look": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 25.6
+  },
+  "agree": {
+   "keys_limited": 1,
+   "widest_bend_delivered_degrees": 81.6
+  },
+  "idle2": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 32.3
+  },
+  "listen": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 31.0
+  },
+  "pick_up": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 28.8
+  },
+  "sit_down": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 39.0
+  },
+  "sit_idle": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 34.3
+  },
+  "stand_up": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 58.1
+  },
+  "talk2": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 33.1
+  },
+  "talk3": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 30.0
+  },
+  "wave": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 69.3
+  }
+ },
+ "forearm_turn_joints": {
+  "L": {
+   "forearm_m": 0.247,
+   "vertices_shared_along_the_forearm": 2752
+  },
+  "R": {
+   "forearm_m": 0.249,
+   "vertices_shared_along_the_forearm": 2737
+  }
+ },
+ "original_sha256": "ffbe3ee057cfaf618846c64d4ba80fac2feeea969f01acb6367ba850c4c49d89",
+ "rigged_sha256": "c7fbc284f46f2cd5657f70f4f4343467da8ef9a87eed6fa26e723c8ae522c0b2",
+ "approved_surface": {
+  "triangles": 92511,
+  "width_per_height": 0.44224968219888916,
+  "depth_per_height": 0.22670927994283027,
+  "height": 1.902353048324585,
+  "floor": -0.9518660306930542
+ },
+ "rigged_surface": {
+  "triangles": 92511,
+  "width_per_height": 0.4422496987813568,
+  "depth_per_height": 0.2267092738254791,
+  "height": 1.8000003099441528,
+  "floor": 8.709351106972463e-08
+ },
+ "source_textures": {
+  "Image_0": [
+   4096,
+   4096
+  ],
+  "Image_1": [
+   2048,
+   2048
+  ],
+  "Image_2": [
+   4096,
+   4096
+  ]
+ },
+ "weld": {
+  "open_edges_as_delivered": 62329,
+  "open_edges_welded": 120,
+  "vertices": 46272
+ },
+ "joints": 70,
+ "clips": {
+  "idle": 9.967,
+  "march": 1.033,
+  "run": 0.633,
+  "talk": 3.733,
+  "look": 7.833,
+  "agree": 13.0,
+  "idle2": 13.967,
+  "listen": 9.333,
+  "pick_up": 7.167,
+  "sit_down": 4.733,
+  "sit_idle": 10.667,
+  "stand_up": 6.167,
+  "talk2": 10.267,
+  "talk3": 5.167,
+  "wave": 4.1
+ },
+ "strides_m": {
+  "march": 1.48,
+  "run": 2.974
+ },
+ "root_travel_m": {
+  "idle": [
+   0.058,
+   0.0
+  ],
+  "talk": [
+   0.021,
+   0.0
+  ],
+  "look": [
+   0.026,
+   0.0
+  ],
+  "agree": [
+   0.282,
+   0.242
+  ],
+  "idle2": [
+   0.12,
+   0.0
+  ],
+  "listen": [
+   0.172,
+   0.0
+  ],
+  "pick_up": [
+   0.178,
+   0.0
+  ],
+  "sit_down": [
+   0.438,
+   0.436
+  ],
+  "sit_idle": [
+   0.018,
+   0.0
+  ],
+  "stand_up": [
+   0.541,
+   0.507
+  ],
+  "talk2": [
+   0.066,
+   0.0
+  ],
+  "talk3": [
+   0.009,
+   0.0
+  ],
+  "wave": [
+   0.019,
+   0.0
+  ]
+ },
+ "stance_degrees_taken": {},
+ "hair_spike_vertices_laid": 0,
+ "files": [
+  {
+   "name": "story_decimus_0.glb",
+   "bytes": 5396608,
+   "sha256": "c3ad97cf47d15a19c272bf362eb41a1be2f74893963e20d8da022604499daa35",
+   "triangles": 31998,
+   "hand_triangles": 5479,
+   "open_edges": 120,
+   "texture": 2048
+  },
+  {
+   "name": "story_decimus_1.glb",
+   "bytes": 3921956,
+   "sha256": "26c02129b68b25fefd94b7f935fe08ad55103680cb580ff8d4ac672f969fb07d",
+   "triangles": 11998,
+   "hand_triangles": 811,
+   "open_edges": 120,
+   "texture": 1024
+  },
+  {
+   "name": "story_decimus_2.glb",
+   "bytes": 3336144,
+   "sha256": "1ea023fecec9e9f855b3f84bb2319c925cf6486773c6384e4ecdcffe00710174",
+   "triangles": 3997,
+   "hand_triangles": 241,
+   "open_edges": 119,
+   "texture": 512
+  },
+  {
+   "name": "story_decimus_3.glb",
+   "bytes": 3095708,
+   "sha256": "6cf65d1d73fc8e38392ecdfc161a1e705343baae03e4238a68c5f970d1f2ad89",
+   "triangles": 1399,
+   "hand_triangles": 63,
+   "open_edges": 119,
+   "texture": 256
+  }
+ ],
+ "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."
+}

@@ -1,0 +1,300 @@
+{
+ "schema": "imperathen.story-parent-build/v1",
+ "person": "aurelia",
+ "asset": "story_aurelia",
+ "hand_triangles_as_delivered": 3996,
+ "edges_joining_two_fingers": {
+  "Left": 75,
+  "Right": 84
+ },
+ "hands_moved_as_a_whole": [
+  "Left",
+  "Right"
+ ],
+ "finger_care": {
+  "idle": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "march": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "run": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "talk": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "look": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "agree": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "idle2": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "listen": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "pick_up": {
+   "keys_limited": 88,
+   "joints_following_the_middle_finger": 18
+  },
+  "sit_down": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "sit_idle": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "stand_up": {
+   "keys_limited": 33,
+   "joints_following_the_middle_finger": 18
+  },
+  "talk2": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  },
+  "talk3": {
+   "keys_limited": 125,
+   "joints_following_the_middle_finger": 18
+  },
+  "wave": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 18
+  }
+ },
+ "wrist_care": {
+  "idle": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 8.8
+  },
+  "march": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 28.5
+  },
+  "run": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 34.6
+  },
+  "talk": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 31.5
+  },
+  "look": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 21.1
+  },
+  "agree": {
+   "keys_limited": 1,
+   "widest_bend_delivered_degrees": 82.4
+  },
+  "idle2": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 27.1
+  },
+  "listen": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 26.6
+  },
+  "pick_up": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 25.4
+  },
+  "sit_down": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 37.6
+  },
+  "sit_idle": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 32.2
+  },
+  "stand_up": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 59.8
+  },
+  "talk2": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 30.9
+  },
+  "talk3": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 29.1
+  },
+  "wave": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 67.8
+  }
+ },
+ "forearm_turn_joints": {
+  "L": {
+   "forearm_m": 0.208,
+   "vertices_shared_along_the_forearm": 2798
+  },
+  "R": {
+   "forearm_m": 0.209,
+   "vertices_shared_along_the_forearm": 2667
+  }
+ },
+ "original_sha256": "1ddc262a20169d636b77645ca67eabee1f95fd84c34db4197f2911d9dd61530d",
+ "rigged_sha256": "c5115722e57c9644f37d1c40ecf1cec88a24694087fc5e9957ea629b87e3e7ca",
+ "approved_surface": {
+  "triangles": 92024,
+  "width_per_height": 0.4513343756279953,
+  "depth_per_height": 0.2629720331937315,
+  "height": 1.9029970169067383,
+  "floor": -0.9520769715309143
+ },
+ "rigged_surface": {
+  "triangles": 92024,
+  "width_per_height": 0.45133432151285324,
+  "depth_per_height": 0.2629720442172862,
+  "height": 1.5800001621246338,
+  "floor": -5.8202488162351074e-08
+ },
+ "source_textures": {
+  "Image_0": [
+   4096,
+   4096
+  ],
+  "Image_1": [
+   2048,
+   2048
+  ],
+  "Image_2": [
+   4096,
+   4096
+  ]
+ },
+ "weld": {
+  "open_edges_as_delivered": 65326,
+  "open_edges_welded": 174,
+  "vertices": 46033
+ },
+ "joints": 70,
+ "clips": {
+  "idle": 9.967,
+  "march": 1.033,
+  "run": 0.633,
+  "talk": 3.967,
+  "look": 7.833,
+  "agree": 13.0,
+  "idle2": 13.967,
+  "listen": 9.333,
+  "pick_up": 7.167,
+  "sit_down": 4.733,
+  "sit_idle": 10.667,
+  "stand_up": 6.167,
+  "talk2": 10.267,
+  "talk3": 5.167,
+  "wave": 4.1
+ },
+ "strides_m": {
+  "march": 1.299,
+  "run": 2.765
+ },
+ "root_travel_m": {
+  "idle": [
+   0.051,
+   0.0
+  ],
+  "talk": [
+   0.07,
+   0.0
+  ],
+  "look": [
+   0.023,
+   0.0
+  ],
+  "agree": [
+   0.244,
+   0.214
+  ],
+  "idle2": [
+   0.102,
+   0.0
+  ],
+  "listen": [
+   0.151,
+   0.0
+  ],
+  "pick_up": [
+   0.165,
+   0.0
+  ],
+  "sit_down": [
+   0.395,
+   0.393
+  ],
+  "sit_idle": [
+   0.018,
+   0.0
+  ],
+  "stand_up": [
+   0.483,
+   0.451
+  ],
+  "talk2": [
+   0.058,
+   0.0
+  ],
+  "talk3": [
+   0.008,
+   0.0
+  ],
+  "wave": [
+   0.017,
+   0.0
+  ]
+ },
+ "stance_degrees_taken": {},
+ "hair_spike_vertices_laid": 0,
+ "files": [
+  {
+   "name": "story_aurelia_0.glb",
+   "bytes": 5466280,
+   "sha256": "219e6307eb813e6b25995740a141bd8f030e91a13375b14bcee77ff443e92db2",
+   "triangles": 31999,
+   "hand_triangles": 3996,
+   "open_edges": 174,
+   "texture": 2048
+  },
+  {
+   "name": "story_aurelia_1.glb",
+   "bytes": 3932412,
+   "sha256": "c808e0923f1806f5ac0023a945629b31e5d9f6e3e43858ffef6a0c17e0b07da1",
+   "triangles": 11998,
+   "hand_triangles": 593,
+   "open_edges": 171,
+   "texture": 1024
+  },
+  {
+   "name": "story_aurelia_2.glb",
+   "bytes": 3340620,
+   "sha256": "55c6c1cfb38c78fd0c40a09b92bbc5cbc7a083274725d1bb5483c58bf7256d3d",
+   "triangles": 3998,
+   "hand_triangles": 170,
+   "open_edges": 169,
+   "texture": 512
+  },
+  {
+   "name": "story_aurelia_3.glb",
+   "bytes": 3105156,
+   "sha256": "5267fd88b21212b088f55b83cc53090b542387498291358326c4c574b2b80b7d",
+   "triangles": 1398,
+   "hand_triangles": 45,
+   "open_edges": 169,
+   "texture": 256
+  }
+ ],
+ "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."
+}

@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/architecture/workplaces/valdora_taberna_01.glb" id="1_a28dt"]
+[ext_resource type="Shape3D" path="res://assets/architecture/workplaces/valdora_taberna_01_collision.tres" id="2_ubdoc"]
+
+[node name="valdora_taberna_01" type="Node3D" unique_id=1104126946]
+metadata/source_sha256 = "7eeaf093535b5b2bd783a4f50f849af3fab1328ec9b2e755aaad451d8b360376"
+metadata/source_triangles = 75818
+metadata/layout_transform_count = 23
+
+[node name="OriginalVisuals" parent="." unique_id=457572334 instance=ExtResource("1_a28dt")]
+
+[node name="TAB_Table_01" parent="OriginalVisuals" index="44" unique_id=2135933297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.42, 0.0685, 1.85)
+
+[node name="TAB_Table_01_carving" parent="OriginalVisuals" index="45" unique_id=1679942010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.42, 0.6715, 1.85)
+
+[node name="TAB_Bench_01_-1" parent="OriginalVisuals" index="46" unique_id=998979306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.42, 0.0685, 2.67)
+
+[node name="TAB_Bench_01_1" parent="OriginalVisuals" index="47" unique_id=1402021047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.42, 0.0685, 1.0299999)
+
+[node name="TAB_Table_01_dishes" parent="OriginalVisuals" index="48" unique_id=1852436389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4464998, 0.8525, 1.8460001)
+
+[node name="TAB_Table_01_jug" parent="OriginalVisuals" index="49" unique_id=1039492551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6419115, 0.8525, 1.67)
+
+[node name="TAB_Table_01_jug_painted_band" parent="OriginalVisuals" index="50" unique_id=1700579627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.63, 1.03657, 1.67)
+
+[node name="TAB_Table_01_food" parent="OriginalVisuals" index="51" unique_id=389799006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.08, 0.8525, 1.9999999)
+
+[node name="TAB_Table_01_olives" parent="OriginalVisuals" index="52" unique_id=1106724932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0903654, 0.8705, 1.7646011)
+
+[node name="TAB_Table_02" parent="OriginalVisuals" index="53" unique_id=913457071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.0685, 0.56)
+
+[node name="TAB_Table_02_carving" parent="OriginalVisuals" index="54" unique_id=2134595029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.6715, 0.56)
+
+[node name="TAB_Bench_02_-1" parent="OriginalVisuals" index="55" unique_id=1876186196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.0685, 1.38)
+
+[node name="TAB_Bench_02_1" parent="OriginalVisuals" index="56" unique_id=681485355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.0685, -0.26)
+
+[node name="TAB_Table_02_dishes" parent="OriginalVisuals" index="57" unique_id=66007199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9965, 0.8525, 0.556)
+
+[node name="TAB_Table_02_jug" parent="OriginalVisuals" index="58" unique_id=5881436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1919115, 0.8525, 0.38)
+
+[node name="TAB_Table_02_jug_painted_band" parent="OriginalVisuals" index="59" unique_id=374166899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.18, 1.03657, 0.38)
+
+[node name="TAB_Table_02_food" parent="OriginalVisuals" index="60" unique_id=1831421274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6300001, 0.8525, 0.71)
+
+[node name="TAB_Table_02_olives" parent="OriginalVisuals" index="61" unique_id=186692887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6403656, 0.8705, 0.4746012)
+
+[node name="TAB_Preparation_table" parent="OriginalVisuals" index="79" unique_id=110197862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.38, 0.0685, -2.52)
+
+[node name="TAB_Preparation_table_carving" parent="OriginalVisuals" index="80" unique_id=1680038538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.38, 0.6715, -2.52)
+
+[node name="TAB_Kitchen_pottery" parent="OriginalVisuals" index="81" unique_id=1661908746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3866725, 0.8525, -2.57717)
+
+[node name="TAB_Kitchen_pottery_painted_band" parent="OriginalVisuals" index="82" unique_id=500704918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.14, 1.02492, -2.65)
+
+[node name="TAB_Bread_dough" parent="OriginalVisuals" index="83" unique_id=1133433952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.8525, -2.29)
+
+[node name="BuildingCollision" type="StaticBody3D" parent="." unique_id=822072853]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BuildingCollision" unique_id=362004884]
+shape = ExtResource("2_ubdoc")
+
+[editable path="OriginalVisuals"]

@@ -1,0 +1,27 @@
+{
+  "glb": "story_decimus_0.glb",
+  "eye_distance_m": 0.0616,
+  "shapes": {
+    "Blink_L": {
+      "vertices_moved": 389,
+      "furthest_mm": 6.97
+    },
+    "Blink_R": {
+      "vertices_moved": 507,
+      "furthest_mm": 7.31
+    },
+    "JawOpen": {
+      "vertices_moved": 382,
+      "furthest_mm": 11.49
+    },
+    "Smile": {
+      "vertices_moved": 585,
+      "furthest_mm": 4.31
+    },
+    "BrowDown": {
+      "vertices_moved": 578,
+      "furthest_mm": 2.82
+    }
+  },
+  "vertices_added": 2367
+}

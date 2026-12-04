@@ -1,0 +1,272 @@
+{
+ "schema": "imperathen.story-parent-build/v1",
+ "person": "titus",
+ "asset": "story_titus",
+ "hand_triangles_as_delivered": 8184,
+ "edges_joining_two_fingers": {
+  "Left": 7,
+  "Right": 19
+ },
+ "hands_moved_as_a_whole": [],
+ "finger_care": {
+  "idle": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 0
+  },
+  "ready": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 0
+  },
+  "march": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 0
+  },
+  "run": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 0
+  },
+  "talk": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 0
+  },
+  "look": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 0
+  },
+  "pick_up": {
+   "keys_limited": 86,
+   "joints_following_the_middle_finger": 0
+  },
+  "own_sword_slash": {
+   "keys_limited": 37,
+   "joints_following_the_middle_finger": 0
+  },
+  "own_jab": {
+   "keys_limited": 86,
+   "joints_following_the_middle_finger": 0
+  },
+  "own_archery_shot": {
+   "keys_limited": 0,
+   "joints_following_the_middle_finger": 0
+  }
+ },
+ "wrist_care": {
+  "idle": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 38.9
+  },
+  "ready": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 27.3
+  },
+  "march": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 41.0
+  },
+  "run": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 42.5
+  },
+  "talk": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 44.7
+  },
+  "look": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 34.0
+  },
+  "pick_up": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 37.5
+  },
+  "own_sword_slash": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 53.2
+  },
+  "own_jab": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 21.5
+  },
+  "own_archery_shot": {
+   "keys_limited": 0,
+   "widest_bend_delivered_degrees": 70.5
+  }
+ },
+ "forearm_turn_joints": {
+  "L": {
+   "forearm_m": 0.248,
+   "vertices_shared_along_the_forearm": 2786
+  },
+  "R": {
+   "forearm_m": 0.248,
+   "vertices_shared_along_the_forearm": 2834
+  }
+ },
+ "original_sha256": "ed04e600805d185136fd8b634e2ae059cad31cce7ee8ea6fe936d01962bdf2fb",
+ "rigged_sha256": "5a2ab3f72a861256b28cb8292bc60884920912e841294a8725b7e125fee6ab68",
+ "approved_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.6195014589245069,
+  "depth_per_height": 0.1858373556115952,
+  "height": 1.9022178649902344,
+  "floor": -0.9518991708755493
+ },
+ "rigged_surface": {
+  "triangles": 100000,
+  "width_per_height": 0.6195015885319548,
+  "depth_per_height": 0.1858374109469108,
+  "height": 1.7599995136260986,
+  "floor": 1.6193840224332234e-07
+ },
+ "source_textures": {
+  "Image_0": [
+   2048,
+   2048
+  ],
+  "Image_1": [
+   2048,
+   2048
+  ],
+  "Image_2": [
+   2048,
+   2048
+  ]
+ },
+ "weld": {
+  "open_edges_as_delivered": 36586,
+  "open_edges_welded": 0,
+  "vertices": 49988
+ },
+ "joints": 61,
+ "clips": {
+  "idle": 13.967,
+  "ready": 4.0,
+  "march": 1.033,
+  "run": 0.633,
+  "talk": 3.967,
+  "look": 7.833,
+  "pick_up": 7.167,
+  "own_sword_slash": 1.5,
+  "own_jab": 1.733,
+  "own_archery_shot": 5.0
+ },
+ "strides_m": {
+  "march": 1.39,
+  "run": 2.868
+ },
+ "root_travel_m": {
+  "idle": [
+   0.111,
+   0.0
+  ],
+  "ready": [
+   0.032,
+   0.0
+  ],
+  "talk": [
+   0.075,
+   0.0
+  ],
+  "look": [
+   0.024,
+   0.0
+  ],
+  "pick_up": [
+   0.183,
+   0.0
+  ],
+  "own_sword_slash": [
+   0.205,
+   0.0
+  ],
+  "own_jab": [
+   0.506,
+   0.0
+  ],
+  "own_archery_shot": [
+   0.073,
+   0.0
+  ]
+ },
+ "stance_degrees_taken": {
+  "idle": {
+   "Pelvis": 8.2,
+   "Spine": 15.8,
+   "Chest": 3.1,
+   "UpperChest": 0.0,
+   "Thigh_L": 11.1,
+   "Shin_L": 13.2,
+   "Foot_L": 7.7,
+   "Thigh_R": 18.5,
+   "Shin_R": 15.8,
+   "Foot_R": 6.4,
+   "floor_lift_m": 0.0246
+  },
+  "talk": {
+   "Pelvis": 16.8,
+   "Spine": 15.7,
+   "Chest": 8.0,
+   "UpperChest": 0.0,
+   "Thigh_L": 15.6,
+   "Shin_L": 14.8,
+   "Foot_L": 8.2,
+   "Thigh_R": 8.4,
+   "Shin_R": 17.4,
+   "Foot_R": 5.7,
+   "floor_lift_m": 0.0191
+  },
+  "look": {
+   "Pelvis": 9.4,
+   "Spine": 19.0,
+   "Chest": 3.8,
+   "UpperChest": 0.0,
+   "Thigh_L": 17.0,
+   "Shin_L": 21.4,
+   "Foot_L": 7.0,
+   "Thigh_R": 13.7,
+   "Shin_R": 24.8,
+   "Foot_R": 8.0,
+   "floor_lift_m": 0.0227
+  }
+ },
+ "hair_spike_vertices_laid": 0,
+ "files": [
+  {
+   "name": "story_titus_0.glb",
+   "bytes": 7183396,
+   "sha256": "23a625f99216306b27c4758cd3e7f4cddaa04c19a5bbde69caa3255d087e2110",
+   "triangles": 32000,
+   "hand_triangles": 8184,
+   "open_edges": 0,
+   "texture": 2048
+  },
+  {
+   "name": "story_titus_1.glb",
+   "bytes": 2054260,
+   "sha256": "5b3e260ed2a5dd1e28d70b373428fa346b4e589f34fde8aa98b3cb6e1207fdde",
+   "triangles": 12000,
+   "hand_triangles": 1231,
+   "open_edges": 0,
+   "texture": 1024
+  },
+  {
+   "name": "story_titus_2.glb",
+   "bytes": 1475440,
+   "sha256": "1778d9ec849321548e9c5f84e3583afda3adbc2607dee854577f5cd6651bfd6f",
+   "triangles": 4000,
+   "hand_triangles": 399,
+   "open_edges": 0,
+   "texture": 512
+  },
+  {
+   "name": "story_titus_3.glb",
+   "bytes": 1268268,
+   "sha256": "9b96138d987bf0baa7299b1eb3b886845c0ccb041a5f30d7872655bdb7808373",
+   "triangles": 1400,
+   "hand_triangles": 148,
+   "open_edges": 0,
+   "texture": 256
+  }
+ ],
+ "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."
+}
