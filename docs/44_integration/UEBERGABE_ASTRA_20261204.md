@@ -5,8 +5,9 @@ Diese Datei schließt Claudes Arbeit vom 03./04.12.2026 ab und übergibt an Astr
 [`UEBERGABE_WEITERARBEIT_20261203.md`](UEBERGABE_WEITERARBEIT_20261203.md) auf. Was dort steht, gilt weiter, soweit
 diese Datei nichts anderes sagt. Bei Widerspruch gilt diese Datei, weil sie jünger ist.
 
-Die Datei liegt im öffentlichen Repository. Sie enthält deshalb keine Zugangsdaten, keine privaten Download-Adressen,
-keine Drive-Kennungen und keine privaten Figuren.
+Die Datei liegt im öffentlichen Repository. Sie enthält deshalb keine Zugangsdaten, keine privaten Download-Adressen
+und keine Drive-Kennungen. Die Figurendateien liegen seit dem 04.12.2026 nachmittags in eigenen Archivzweigen dieses
+Repositorys (Abschnitt 0.2).
 
 **Astras Auftrag (Heinz, 04.12.2026):** sich ganz auf **Figuren, Tiere und die offene Welt** konzentrieren und sichtbar
 vorankommen.
@@ -54,33 +55,71 @@ Heinz' Worte, zusammengefasst; Einzelheiten in `OFFENE_WELT_UND_UEBERLEBEN_20261
 | Innenräume, Läden, Stadtleben (Pläne und Befunde) | `docs/35_interiors/`, `docs/43_shops_base/`, `docs/29_living_city/` |
 | Ältere Gebäudezweige, **nur als Referenz**, nicht blind mergen (PR #260, Kommentar 7410664448) | `art/roman-life-shops-interiors-20261125`, `feat/architecture-families-20261126`, `feat/colosseum-plaza-20261126` |
 
-**Privat auf GitLab:** `https://gitlab.com/Ullmann27/imperathen-figuren-privat`
+**Auf GitHub in eigenen Archivzweigen (seit 04.12.2026 nachmittags).** Heinz hat entschieden, den Inhalt des bisher
+privaten GitLab-Projekts `imperathen-figuren-privat` in dieses öffentliche Repository zu übernehmen. Die Dateien liegen
+nicht im Spielzweig, sondern in diesen Zweigen:
+
+- Figuren-Archiv: `https://github.com/Ullmann27/Imperathen/tree/figuren-archiv-20261204/`. Lies zuerst die
+  `README.md` dort, sie nennt Inhalt und Abrufbefehle.
+- Meshy-Gesamtsicherung, eine Gruppe je Zweig:
+  `https://github.com/Ullmann27/Imperathen/tree/meshy-sicherung-20261204/<gruppe>`
 
 | Was | Ort |
 |---|---|
-| Story-Figuren (Meshy, alle Detailstufen) | Zweig `main`, `runtime/prototype/assets/meshy/characters/` |
-| Spielerjunge (`hero_meshy_italia_civil`, `hero_meshy_italia`) und Arena-Marcus (`marcus_quality`, nur Arena) | Zweig `main`, `runtime/prototype/assets/characters/`. Die `frontier_*`-Texturen dort gehören zu verbotenen Altfiguren und werden nicht verwendet. |
-| Bewegungspakete des Spiels (470 Clips) | `main`, `runtime/prototype/assets/meshy/motions/` |
-| Werkstätten (Taberna, Fabrica) | `main`, `runtime/prototype/assets/architecture/workplaces/` |
-| Meshy-Originale, Bestellnachweise | `main`, `originals/` |
+| Story-Figuren (Meshy, alle Detailstufen) | `figuren-archiv-20261204`, `runtime/prototype/assets/meshy/characters/` |
+| Spielerjunge (`hero_meshy_italia_civil`, `hero_meshy_italia`) und Arena-Marcus (`marcus_quality`, nur Arena) | `figuren-archiv-20261204`, `runtime/prototype/assets/characters/`. Die `frontier_*`-Texturen dort gehören zu verbotenen Altfiguren und werden nicht verwendet. |
+| Bewegungspakete des Spiels (470 Clips) | `figuren-archiv-20261204`, `runtime/prototype/assets/meshy/motions/` |
+| Werkstätten (Taberna, Fabrica) | `figuren-archiv-20261204`, `runtime/prototype/assets/architecture/workplaces/` |
+| Meshy-Originale, Bestellnachweise | `figuren-archiv-20261204`, `originals/` |
 | Kampffiguren `combat_*` (6 Figuren × 4 Stufen) | Zweig `meshy-sicherung-20261204/arbeitsstand_kampffiguren_20261204` |
 | Projektneutrale Bewegungsbibliothek (587 Menschen, 127 Tiere) | Zweig `meshy-sicherung-20261204/bewegungsbibliothek_projektneutral_20261204` |
 | Meshy-Gesamtsicherung, eine Gruppe je Zweig | `meshy-sicherung-20261204/<gruppe>` (Abschnitt 2.2) |
 
-`runtime/` wird über den Checkout gelegt; die Pfade dahinter sind dieselben wie im Spiel.
+`runtime/` wird über den Checkout gelegt; die Pfade dahinter sind dieselben wie im Spiel. So holt Astra nur
+`runtime/` (etwa 0,4 GB) statt des ganzen Archivs (etwa 4,5 GB):
+
+```bash
+git clone --filter=blob:none --no-checkout --depth 1 --branch figuren-archiv-20261204 \
+  https://github.com/Ullmann27/Imperathen.git ../imperathen-archiv
+git -C ../imperathen-archiv sparse-checkout set runtime
+git -C ../imperathen-archiv checkout
+cp -a ../imperathen-archiv/runtime/. .          # im Wurzelverzeichnis des Spiel-Checkouts
+godot --headless --path prototype --import       # zweimal ausführen
+```
+
+Eine Meshy-Gruppe wiederherstellen:
+
+```bash
+git fetch --depth 1 origin meshy-sicherung-20261204/<gruppe>
+git archive FETCH_HEAD | tar -x -C ../meshy
+cd ../meshy/meshy_sicherung_20261204/<gruppe>
+awk '{print $1"  "$2}' <gruppe>_TEILE.sha256 | sha256sum -c    # Spalten: SHA-256, Teil, Bytes
+cat <gruppe>.tar.xz.* | xz -d | tar x
+```
+
+Das private GitLab-Projekt bleibt unverändert als Ursprung bestehen. Nur dort liegen der QA-Signierschlüssel und die
+drei QA-APKs.
 
 #### 0.3 Zugang und Schutz
 
-- **Der Zugang zum privaten GitLab entsteht nicht durch den Link.** Den Zugang richtet Heinz ein: einen nur-lesenden
-  Zugangsschlüssel für das private Projekt in GitHub unter *Settings → Security → Secrets and variables → Agents* und
-  die Freigabe von `gitlab.com` unter *Settings → Copilot → Internet access → Custom allowlist*.
-- Solange Astra den Zugang nicht hat, gilt: keine private Datei als vorhanden annehmen. Mit öffentlichen Gebäuden,
-  Code und Daten arbeiten. Code, der private Dateien braucht, als „ungetestet, braucht private Dateien“ markieren.
-- **Private Dateien nur lokal verwenden, nie committen.** Das Repository ist öffentlich. `.gitignore` sperrt die
-  privaten Figuren-, Bewegungs- und Werkstattpfade. Vor jedem Commit `git status` prüfen; nur benannte Dateien
-  hinzufügen, nie `git add -A`.
-- **Astra pusht auf GitHub** in `qa/imperathen-valdora-playable-kuwojo`. Den GitLab-Spiegel des öffentlichen
-  Repositorys zieht Claude nach.
+- **Kein besonderer Zugang mehr nötig.** Figuren, Bewegungen und Originale liegen auf GitHub (Abschnitt 0.2). Ein
+  GitLab-Zugang ist für Astra nicht mehr erforderlich.
+- **Nicht übernommen:**
+  - `signing/` mit dem QA-Signierschlüssel. Signierschlüssel und Zugangsdaten kommen nie in dieses Repository.
+  - Die drei QA-Test-APKs (je 1,23 GB, Git LFS) warten auf Heinz' Entscheidung (Abschnitt 12).
+  - In 11 Meshy-Auftragsdateien wurden die signierten Download-Parameter entfernt
+    (`UEBERNAHME_20261204.tsv` im Archivzweig).
+- **Archivdateien nicht in den Spielzweig committen.** `.gitignore` sperrt die Figuren-, Bewegungs- und
+  Werkstattpfade im Spielzweig weiter, weil sie groß sind und schon im Archiv liegen. Vor jedem Commit `git status`
+  prüfen. Nur benannte Dateien hinzufügen, nie `git add -A`. Neue Meshy-Ergebnisse sichert Claude zuerst auf GitLab
+  und Drive und legt sie dann in einen Archivzweig.
+- **Astra pusht auf GitHub** in `qa/imperathen-valdora-playable-kuwojo`. Den GitLab-Spiegel dieses Zweigs zieht
+  Claude nach.
+- **Die Archivzweige liegen nicht im GitLab-Spiegel von Imperathen.** GitLab erlaubt im kostenlosen Tarif 10 GiB je
+  Projekt (Repository + LFS). Darüber wird das Projekt schreibgeschützt. Die Archivzweige zusammen sind etwa 7 GB
+  groß. Auf GitLab liegt derselbe Inhalt im privaten Projekt `imperathen-figuren-privat`:
+  - `main` entspricht `figuren-archiv-20261204`;
+  - die Zweige `meshy-sicherung-20261204/<gruppe>` heißen dort gleich.
 - Rollen ohne Figur bleiben abwesend; keine Platzhalterfiguren und keine verbotenen Altfiguren (Abschnitt 5). Fehlende
   Figuren und Tiere kommen in eine Bedarfsliste für Meshy mit Beschreibung und geschätzten Credits.
 
@@ -110,21 +149,24 @@ Heinz' Worte, zusammengefasst; Einzelheiten in `OFFENE_WELT_UND_UEBERLEBEN_20261
 | Werkzeuge | `tools/` (Figuren: `tools/characters/`, Audio: `tools/audio/`, Story: `tools/story/`, APK: `tools/build_android_prototype.py`) |
 | Übergaben, Befunde, Pläne | `docs/44_integration/` (diese Datei zuerst, dann die beiden Übergaben vom 03.12.) |
 | APK-Regeln | `docs/APK_PRODUCTION_AND_DELIVERY.md`, `PROJECT_APK_PROFILE.md` (im Zweig `claude/imperathen-valdora-playable-kuwojo` bzw. `main`) |
-| Bewegungskatalog im Spiel | `prototype/assets/meshy/motions/catalog.json`, `move_sets.json`, `bridges.json` (die Bewegungspakete `*.glb` selbst sind privat) |
+| Bewegungskatalog im Spiel | `prototype/assets/meshy/motions/catalog.json`, `move_sets.json`, `bridges.json` (die Bewegungspakete `*.glb` selbst liegen im Archivzweig `figuren-archiv-20261204`) |
 | Figurenliste im Spiel | `prototype/scripts/visuals/meshy_character_registry.gd` (`SUPPORTED`, `COMBAT_CAST`, `OWNER_STRIDES`) |
 
-**Nicht öffentlich:** alle Meshy-Figuren (`story_*`, `combat_*`), alle Bewegungspakete und alle Meshy-Originale. Ein frischer
-Klon dieses Repositorys hat sie nicht. Tests, die Figuren brauchen, bleiben dort rot. Das ist kein Codefehler.
+**Nicht im Spielzweig:** alle Meshy-Figuren (`story_*`, `combat_*`), alle Bewegungspakete und alle Meshy-Originale.
+Ein frischer Klon des Spielzweigs hat sie nicht. Tests, die Figuren brauchen, bleiben dort rot, bis `runtime/` aus dem
+Archivzweig darübergelegt ist (Abschnitt 0.2). Das ist kein Codefehler.
 
-### 2.2 Privat: GitLab-Projekt `Ullmann27/imperathen-figuren-privat`
+### 2.2 Archiv: GitHub-Zweige und GitLab-Projekt `Ullmann27/imperathen-figuren-privat`
 
-Den Zugang gibt nur Heinz. Nie Inhalte daraus in das öffentliche Repository, in öffentliche CI-Artefakte oder in
-Paketregister kopieren.
+Seit dem 04.12.2026 nachmittags liegt derselbe Inhalt auf GitHub in den Zweigen `figuren-archiv-20261204` und
+`meshy-sicherung-20261204/<gruppe>` (Abschnitt 0.2). Nur im privaten GitLab-Projekt liegen der Signierschlüssel
+(`signing/`) und die drei QA-APKs. Signierschlüssel und Zugangsdaten nie in dieses Repository, in öffentliche
+CI-Artefakte oder in Paketregister.
 
 | Zweig | Inhalt |
 |---|---|
-| `main` | `runtime/` mit den Laufzeitdateien unter den Pfaden `prototype/assets/…` (alle 52 `story_*`-Figurendateien, Bewegungspakete, Werkstatt-Originale). Daneben `originals/` (Meshy-Originale, Bestellnachweise, `motionlib/raw/` mit den ersten 470 Menschenbewegungen), `apk/`, `signing/`, `evidence/` und `MANIFEST.sha256`. Einzelheiten: Übergabe 03.12., Abschnitt 5. |
-| `meshy-sicherung-20261204/<gruppe>` | Gesamtsicherung aller Meshy-Ergebnisse, eine Gruppe je Zweig. Format: tar → xz → Teile zu 7 MB, `<gruppe>_MANIFEST.tsv` (Datei, Bytes, SHA-256) und `<gruppe>_TEILE.sha256`. Wiederherstellen: `cat <gruppe>.tar.xz.* \| xz -d \| tar x`. |
+| `main` (auf GitHub: `figuren-archiv-20261204`) | `runtime/` mit den Laufzeitdateien unter den Pfaden `prototype/assets/…`: alle 52 `story_*`-Figurendateien, Bewegungspakete, Werkstatt-Originale. Daneben `originals/` (Meshy-Originale, Bestellnachweise, `motionlib/raw/` mit den ersten 470 Menschenbewegungen), `evidence/` und `MANIFEST.sha256`. Nur auf GitLab: `apk/*.apk` und `signing/`. Einzelheiten: Übergabe 03.12., Abschnitt 5. |
+| `meshy-sicherung-20261204/<gruppe>` (auf GitHub gleich benannt) | Gesamtsicherung aller Meshy-Ergebnisse, eine Gruppe je Zweig. Format: tar → xz → Teile zu 7 MB, `<gruppe>_MANIFEST.tsv` (Datei, Bytes, SHA-256) und `<gruppe>_TEILE.sha256`. Wiederherstellen: `cat <gruppe>.tar.xz.* \| xz -d \| tar x`. Auf GitHub fehlen nur die internen Drive-Verweise `DRIVE_FOLDER` und `DRIVE_WORKER`. |
 
 Wichtige Gruppen:
 
@@ -194,7 +236,8 @@ https://www.meshy.ai/terms-of-use
 
 ### 4.1 Was schon im Spiel ist
 
-- **470 Menschenbewegungen** sind zu Paketen gepackt (`prototype/assets/meshy/motions/<unterkategorie>.glb`, privat) und
+- **470 Menschenbewegungen** sind zu Paketen gepackt (`prototype/assets/meshy/motions/<unterkategorie>.glb`, im
+  Archivzweig) und
   im Katalog eingetragen.
 - `prototype/scripts/visuals/meshy_motion_library.gd` überträgt sie zur Laufzeit auf jede Figur auf dem
   Meshy-Zweibeiner-Skelett. Dazu gleicht es je Gelenk den Drehunterschied zwischen Spender und Figur ab.
@@ -202,16 +245,16 @@ https://www.meshy.ai/terms-of-use
 
 ### 4.2 Was noch zu tun ist
 
-Diese Schritte brauchen private Dateien. Ohne GitLab-Zugang (Abschnitt 0.3) bereitet Astra nur den Code vor,
-besonders den Träger für Vierbeiner in Punkt 3, und markiert ihn als ungetestet. Den Einbau mit den privaten Dateien
-macht dann Claude.
+Diese Schritte brauchen die Archivdateien. Seit dem 04.12.2026 nachmittags liegen sie auf GitHub (Abschnitt 0.2).
+Astra kann den Einbau damit selbst machen und im Bild prüfen. Die Archivdateien werden nicht in den Spielzweig
+committet.
 
 1. **Die 117 neuen Menschenbewegungen in die Pakete aufnehmen.**
    - Werkzeug: `tools/characters/build_meshy_motion_library.py`. Aufruf: `blender -b -P … -- --raw DIR --keep library_keep.json [--only Unterkategorie,…]`.
    - Das Werkzeug liest `DIR/<action_id>.glb` für jeden Eintrag der Liste. Ein Paket wird je Unterkategorie **ganz**
      ersetzt. Deshalb braucht ein Lauf alle Einträge dieser Unterkategorie, alte und neue.
    - Rohdateien:
-     - die ersten 470 in `originals/motionlib/raw/` (privates `main`);
+     - die ersten 470 in `originals/motionlib/raw/` (Zweig `figuren-archiv-20261204`);
      - die neuen 117 in der Gruppe `bibliothek_menschen_neu_20261204` unter `lib2/biped/files/<action_id>.glb`. Die
        Dateien `*_fbx.fbx` dort nicht verwenden.
      - Beide in **einen** Rohordner legen. Die Liste `library_keep.json` liegt in `originals/motionlib/`.
@@ -305,7 +348,7 @@ ausdrücklich keine historische Karte (`historical_geography: false`).
 ## 7. Fehlerchronik – was Heinz beanstandet hat, vom ersten Videoclip an
 
 Jeder Punkt ist eine Regel für die Zukunft. Einzelbelege stehen unter `docs/44_integration/` und `docs/` (Ordner nach
-Thema). Die Prüfbilder liegen in der privaten Sicherung.
+Thema). Die Prüfbilder liegen im Zweig `meshy-sicherung-20261204/pruefbilder_nahkampf_20261204`.
 
 | Beanstandung | Ursache | Regel daraus |
 |---|---|---|
@@ -369,7 +412,7 @@ Hafengespräche werden im Takt ihrer Aufführung aufgezeichnet.
 Export aus Rokoko Studio (Skelettbewegung) oder aus articy (Generic Engine) liegt **nicht** vor. Das Dokument sagt das
 selbst. Bewegungen kommen heute ausschließlich aus Meshy.
 
-**Drehbuch.** Die Quell-Drehbücher (4 DOCX) und das Masterhandbuch liegen weder hier noch in der privaten Sicherung.
+**Drehbuch.** Die Quell-Drehbücher (4 DOCX) und das Masterhandbuch liegen weder hier noch in den Archivzweigen oder der privaten Sicherung.
 Szenen und Dialoge nicht erfinden; das Drehbuch bei Heinz anfordern.
 
 ---
@@ -381,13 +424,13 @@ möglich), nur benannte Dateien committen und auf GitHub pushen. Sichern und Spi
 (Abschnitt 0.3).
 
 1. **Umgebung klären (zuerst, ohne Änderungen).**
-   - Heinz in einer kurzen Liste melden: Kann Astra Godot 4.7.2 headless ausführen? Blender? Erreicht Astra das private
-     GitLab-Projekt? Wie viel Plattenplatz ist frei?
+   - Heinz in einer kurzen Liste melden: Kann Astra Godot 4.7.2 headless ausführen? Blender? Lässt sich `runtime/` aus
+     dem Archivzweig holen (Abschnitt 0.2)? Wie viel Plattenplatz ist frei?
    - Was ohne Godot nicht geprüft werden kann, ausdrücklich als ungeprüft melden.
    - Die vorhandenen Gebäude aus Abschnitt 0.2 sichten und für jeden neuen Ort zuerst wiederverwenden: Basilika als
      Gerichts- und Markthalle, Insulae und enge Stadthäuser für dichte Gassen, Tabernen als Läden.
-2. **Bewegungen vorbereiten** (Abschnitt 4.2): Astra schreibt nur den Code, besonders den Träger für
-   Vierbeiner-Bewegungen, und markiert ihn als ungetestet. Den Einbau mit den privaten Dateien macht Claude.
+2. **Bewegungen einbauen** (Abschnitt 4.2): `runtime/` und die Rohdateien aus den Archivzweigen holen, den Träger für
+   Vierbeiner-Bewegungen schreiben, die 117 neuen Menschenbewegungen aufnehmen und alles im Bild prüfen.
 3. **Weltkarte vergrößern und formen.**
    - Den Weltplan von 32 × 32 km mit echter Geländeform füllen: Gebirgszüge mit Pässen, Täler, Seen, Flüsse mit Furten
      und Brücken, Wälder, Küste.
@@ -429,11 +472,12 @@ möglich), nur benannte Dateien committen und auf GitHub pushen. Sichern und Spi
 
 - **Meshy ist Pflicht.** Figuren und Bewegungen nur aus Meshy. Nicht selbst animieren und keine eigenen Skelette oder
   Clips. Eigene Arbeit ist Einbinden, Zeitabgleich und Prüfung am Bild.
-- **Erst sichern, dann einbauen.** Jedes neue Meshy-Ergebnis sofort herunterladen und privat sichern (GitLab und Drive,
-  Prüfsumme zurücklesen). Meshy löscht API-Dateien nach 3 Tagen. Das macht, wer privaten Zugang hat; nach Abschnitt 0
-  ist das Claude, nicht Astra.
-- **Privat bleibt privat.** Figuren, Rohmodelle, Prüfbilder, Signierschlüssel, Zugangsdaten und APKs mit diesen Assets
-  nie in dieses öffentliche Repository, in öffentliche CI-Artefakte oder in Paketregister.
+- **Erst sichern, dann einbauen.** Jedes neue Meshy-Ergebnis sofort herunterladen und sichern (GitLab und Drive,
+  Prüfsumme zurücklesen). Meshy löscht API-Dateien nach 3 Tagen. Das macht Claude, weil nur Claude Zugang zu Meshy hat,
+  nicht Astra.
+- **Was öffentlich sein darf (Heinz, 04.12.2026).** Figuren, Rohmodelle und Prüfbilder liegen in den Archivzweigen
+  (Abschnitt 0.2), nicht im Spielzweig. **Nie öffentlich:** Signierschlüssel, Zugangsdaten und signierte oder private
+  Download-Adressen. APKs nur nach Heinz' Entscheidung.
 - **Kein Store-Release.** Kein Merge oder Push auf `main`. Keine parallele Arbeit überschreiben. Keine Käufe und keine
   neuen Abos ohne Heinz.
 - **Schranken nicht senken.** Die Besetzungssperre bleibt an. Fehlende Originale werden nicht mit abgeschalteten
@@ -444,8 +488,9 @@ möglich), nur benannte Dateien committen und auf GitHub pushen. Sichern und Spi
 - **Moderation.** Abgelehnte Meshy-Aufträge nicht umformulieren, um die Prüfung zu umgehen.
 - **Trennung.** LUMO, andere Projekte und verworfene Varianten getrennt halten. Der zivile Junge bleibt getrennt vom
   Arena-Marcus.
-- Nur benannte Dateien committen, nie `.import`. Astra pusht auf GitHub (Abschnitt 0.3). Claude spiegelt danach auf
-  GitLab mit gleichem Hash (`-o ci.skip`).
+- Nur benannte Dateien committen, nie `.import`. Astra pusht auf GitHub (Abschnitt 0.3). Claude spiegelt den
+  Arbeitszweig danach auf GitLab mit gleichem Hash (`-o ci.skip`). Die Archivzweige liegen auf GitLab im privaten
+  Projekt (Abschnitt 0.3).
 
 ---
 
@@ -464,6 +509,14 @@ möglich), nur benannte Dateien committen und auf GitHub pushen. Sichern und Spi
 7. **Drehbuch** für I‑10 bis I‑14.
 8. **Gesamtcheck:** 78 lokale Fehlschläge sind noch nicht nach Ursache abgearbeitet. `adult_cast_entry_test` hat 11
    Fehlschläge, vor und nach dem letzten Commit dieselben; Ursache ist die fehlende Besetzung.
-9. **Erzeugte Kataloge nicht committet:** `city_catalog.json` (verweist auf private Figuren),
-   `vegetation/manifest.json` (Impostor-Werte, Texturen privat) und `valdora_walk_grid.json`. Sie liegen als Patch in
-   `arbeitsstand_kampffiguren_20261204`. Vor dem Übernehmen prüfen, ob ein frischer Klon damit lädt.
+9. **Erzeugte Kataloge nicht committet:** `city_catalog.json` (verweist auf Figuren außerhalb des Spielzweigs),
+   `vegetation/manifest.json` (Impostor-Werte, Texturen nur im Archiv) und `valdora_walk_grid.json`. Sie liegen als
+   Patch in `arbeitsstand_kampffiguren_20261204`. Vor dem Übernehmen prüfen, ob ein frischer Klon damit lädt.
+10. **Die drei QA-Test-APKs auf GitHub:**
+    - Sie liegen nur im privaten GitLab-Projekt. Jede ist 1,23 GB groß und bräuchte auf GitHub Git LFS.
+    - Das kostenlose LFS-Kontingent sind 10 GiB Speicher und 10 GiB Download im Monat. Bei einem öffentlichen
+      Repository kann jeder Download das Kontingent verbrauchen.
+    - Ob das Konto über dem Kontingent etwas kostet, ist von hier aus nicht prüfbar.
+    - Heinz entscheidet: LFS, GitHub-Release-Anhänge (kein LFS-Kontingent) oder privat lassen.
+11. **Archivzweige im GitLab-Spiegel von Imperathen:** nur möglich, wenn das GitLab-Projekt mehr als 10 GiB haben darf
+    (Kauf von Speicher). Bis dahin liegt der Inhalt auf GitLab im privaten Projekt.
