@@ -2704,6 +2704,14 @@
 - `static func ground_own(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String) -> int`
 - `static func ensure(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String, key: String) -> bool`
 
+## prototype/scripts/visuals/meshy_world_buildings.gd
+
+- `extends RefCounted`
+- `static func installed(stable_id: String) -> bool`
+- `static func instantiate(stable_id: String, solid: bool = true, far: float = FAR) -> Node3D`
+- `static func parts(level: Node3D) -> Array`
+- `static func footprint(stable_id: String, level_parts: Array) -> AABB`
+
 ## prototype/scripts/visuals/meshy_world_props.gd
 
 - `extends RefCounted`
@@ -3330,6 +3338,7 @@
 - `extends Node3D`
 - `func setup(at: Vector2, level: int, ground_cuts: Dictionary = {}, local_ground := Callable()) -> void`
 - `func height(p: Vector2) -> float`
+- `func building(kind: String, x: float, z: float, yaw: float, fallback := "", before := Vector3.INF) -> void`
 - `func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, lift := 0.0, charred := false) -> void`
 - `static func paint(kind: String) -> StandardMaterial3D`
 - `func beam(a: Vector3, b: Vector3, width: float, depth: float, material: String, solid := true) -> void`
