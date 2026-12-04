@@ -1964,7 +1964,7 @@ func _text(value: Variant, low: int, high: int) -> bool:
 
 
 func _valid_position(value: Variant) -> bool:
-	return typeof(value) == TYPE_ARRAY and value.size() == 3 and _number(value[0], -Region.WORLD_HALF_M, Region.WORLD_HALF_M) and _number(value[1], -100.0, 500.0) and _number(value[2], -Region.WORLD_HALF_M, Region.WORLD_HALF_M)
+	return typeof(value) == TYPE_ARRAY and value.size() == 3 and _number(value[0], -Region.WORLD_HALF_M, Region.WORLD_HALF_M) and _number(value[1], Region.MIN_SAVE_HEIGHT_M, Region.MAX_SAVE_HEIGHT_M) and _number(value[2], -Region.WORLD_HALF_M, Region.WORLD_HALF_M)
 
 
 func _inside_plot(x: float, z: float) -> bool:

@@ -317,6 +317,12 @@ func _test_time_causes() -> void:
 	file.store_string(source)
 	file.close()
 	_check(child.load_game(_path("i02")).ok, "Recorded day-1 childhood save loads")
+	var original_position: Array = child.data.player.position.duplicate()
+	child.set_player_position(Vector3(-9500,731,-10000))
+	var on_pass := WorldModel.new()
+	_check(child.save_game(_path("pass")).ok and on_pass.load_game(_path("pass")).ok and on_pass.data.player.position == [-9500,731,-10000],
+		"Migrated save retains its position above the former 500 m ceiling")
+	child.set_player_position(Vector3(original_position[0],original_position[1],original_position[2]))
 	_check(child.world_time().date_label == "1. Mai 58 v. Chr." and int(child.data.village.childhood.day) == 1, "Narrated day 1 is 1 May 58 BC")
 	var guard := 0
 	while int(child.data.village.childhood.day) < 2 and guard < 60:
