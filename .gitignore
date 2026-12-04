@@ -118,3 +118,13 @@ prototype/assets/meshy/characters/combat_*.jpg
 prototype/assets/meshy/characters/combat_*.jpg.import
 prototype/assets/meshy/characters/combat_*.png
 prototype/assets/meshy/characters/combat_*.png.import
+
+# Meshy buildings (image-to-3d of 03.12.2026): private runtime derivatives, like
+# the named cast. Profiles with source SHA-256 are tracked; the levels live only
+# in the private backup and in authorized QA builds.
+prototype/assets/meshy/buildings/*.glb
+prototype/assets/meshy/buildings/*.glb.import
+prototype/assets/meshy/buildings/*.jpg
+prototype/assets/meshy/buildings/*.jpg.import
+prototype/assets/meshy/buildings/*.png
+prototype/assets/meshy/buildings/*.png.import

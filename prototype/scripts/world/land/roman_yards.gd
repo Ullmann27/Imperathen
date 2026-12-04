@@ -1,5 +1,8 @@
 extends RefCounted
 ## Fictional late-Republican sites. Market equipment is not a staffed shop.
+## Meshy buildings (Yard.building) are closed shells that stand where the yard
+## had a building before, or are added off the paths; without their private
+## files the yard is exactly as before.
 const Yard := preload("res://scripts/world/land/settlement_yard.gd")
 const IDS := ["western_farm","eastern_quarries","river_town"]
 const LANE_WEST := 51.0
@@ -33,9 +36,10 @@ static func _farm(y: Yard) -> void:
 	y.model("villa",-5,-14)
 	for z: int in [-8,6,20]:
 		y.model("store",-24,z,90)
-		y.model("inn",16,z,-90)
+		y.building("m_farmhouse" if z == 6 else "m_house",16,z,-90,"inn")
 	y.model("workshop",-7,19,180)
-	y.model("barn",-35,14,90)
+	y.building("m_barn",-35,14,90,"barn")
+	y.building("m_granary",-35,26,0)
 	if y.lod > 0: return
 	y.path(Vector2(-1,43),Vector2(-1,-10),4)
 	y.path(Vector2(-22,13),Vector2(14,13),3)
@@ -56,11 +60,13 @@ static func _farm(y: Yard) -> void:
 static func _quarry(y: Yard) -> void:
 	y.model("quarry",0,-24)
 	for i in 4:
-		y.model("inn",-24+i*13,14+i*2,-10)
+		y.building("m_hut" if i % 2 else "m_house",-24+i*13,14+i*2,-10,"inn")
 	for i in 3:
 		y.model("workshop",15 if i==2 else -20+i*14,-4+i*2,170)
 	y.model("store",-34,0,90)
-	y.model("barn",30,3,155)
+	y.building("m_barn",30,3,155,"barn")
+	# Roadside tavern where the highroad reaches the village (added, front to the road).
+	y.building("m_caupona",-52,-5,0)
 	if y.lod > 0: return
 	y.path(Vector2(-44,2),Vector2(38,14),4)
 	for i in 3:
@@ -88,11 +94,19 @@ static func _port(y: Yard) -> void:
 			y.path(Vector2(bank+24,z),Vector2(_bank(y,end)+24,end),5,"stone")
 			if i in [1,4,6]: _pier(y,bank,z)
 	for i in 4:
-		y.model("insula",17+i*1.1,-28+i*19,84)
+		var at := Vector3(17+i*1.1,-28+i*19,84)
+		# The cross path at z 6 ran through the third insula; its shell stands 2 m south.
+		y.building("m_insula",at.x,at.y+(2.0 if i == 2 else 0.0),at.z,"insula",at)
 		y.model("taberna",39+i*1.1,-26+i*19,-90)
 	y.model("basilica",27,-54,5)
-	y.model("villa",54,-42,90)
-	y.model("villa",68,18,85)
+	# The domus is a little deeper than the villa: 0.6 m north (-z) keeps the lane
+	# corner at z -36 open for a walker.
+	y.building("m_domus",54,-42.6,90,"villa",Vector3(54,-42,90))
+	y.building("m_domus",68,18,85,"villa")
+	# Added between the river street and the insulae, fronts to the cross paths.
+	y.building("m_temple",0,-56,0)
+	y.building("m_bakery",-10,-5,0)
+	y.building("m_caupona",-10,16,180)
 	for z: int in [-29,-18,-7,14,25,36]:
 		y.model("fabrica" if z in [-18,25] else "domus",LANE_WEST,z,180)
 		y.model("fabrica" if z==14 else "domus",LANE_EAST,z)

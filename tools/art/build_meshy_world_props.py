@@ -8,10 +8,15 @@ profile. Each prop gets its real size, its origin under the middle of its base
 and the levels `<id>_0.glb`, `<id>_1.glb`, `<id>_2.glb`.
 
     blender -b -P tools/art/build_meshy_world_props.py -- --source-dir DIR [--only id,id]
+    blender -b -P tools/art/build_meshy_world_props.py -- --source-dir DIR --kind buildings
 
 `DIR/<source>/model.glb` is read for every profile entry.
 Profiles: prototype/assets/meshy/world_prop_profiles.json
 Report:   docs/20_meshy_assets/world-prop-build.json (merged per prop)
+
+`--kind buildings` reads prototype/assets/meshy/world_building_profiles.json,
+writes the levels to prototype/assets/meshy/buildings/ (private, not in the
+public repository) and merges into docs/20_meshy_assets/world-building-build.json.
 """
 from __future__ import annotations
 
@@ -32,6 +37,13 @@ REPORT = ROOT / "docs/20_meshy_assets/world-prop-build.json"
 # Share of the source triangles and edge of the square texture per level.
 LEVELS = ((1.0, 1024), (0.45, 512), (0.16, 256))
 AXIS = {"length": 0, "depth": 1, "height": 2}
+# kind -> profiles, output folder, report, profile key, report schema
+KINDS = {
+    "props": (PROFILES, OUT, REPORT, "props", "imperathen.meshy-world-props/v1"),
+    "buildings": (MESHY / "world_building_profiles.json", MESHY / "buildings",
+                  ROOT / "docs/20_meshy_assets/world-building-build.json", "buildings",
+                  "imperathen.meshy-world-buildings/v1"),
+}
 
 
 def digest(path: Path) -> str:
@@ -124,8 +136,12 @@ def main() -> None:
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     source_dir = Path(args[args.index("--source-dir") + 1])
     only = set(args[args.index("--only") + 1].split(",")) if "--only" in args else None
-    profiles = json.loads(PROFILES.read_text())["props"]
-    report = json.loads(REPORT.read_text()) if REPORT.exists() else {"schema": "imperathen.meshy-world-props/v1", "props": {}}
+    kind = args[args.index("--kind") + 1] if "--kind" in args else "props"
+    if kind not in KINDS:
+        raise SystemExit(f"--kind must be one of {sorted(KINDS)}")
+    profiles_path, out_dir, report_path, key, schema = KINDS[kind]
+    profiles = json.loads(profiles_path.read_text())[key]
+    report = json.loads(report_path.read_text()) if report_path.exists() else {"schema": schema, key: {}}
     for name, profile in profiles.items():
         if only is not None and name not in only:
             continue
@@ -144,10 +160,10 @@ def main() -> None:
             fit(body, profile)
             low, high = bounds(body)
             size = [round(value, 3) for value in (high.x - low.x, high.z - low.z, high.y - low.y)]
-            levels.append(export(body, name, ratio, edge, OUT / f"{name}_{level}.glb"))
-        report["props"][name] = {"source_sha256": found, "size_m_xyz_godot": size, "levels": levels}
+            levels.append(export(body, name, ratio, edge, out_dir / f"{name}_{level}.glb"))
+        report[key][name] = {"source_sha256": found, "size_m_xyz_godot": size, "levels": levels}
         print(f"WORLD_PROP_BUILT {name} size={size} triangles={[level['triangles'] for level in levels]}")
-    REPORT.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
+    report_path.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
 
 
 main()

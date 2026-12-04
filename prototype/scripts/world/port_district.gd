@@ -1,7 +1,11 @@
 extends Node3D
 ## Original working riverfronts for the Aquileia and Ostia campaign visits.
 ## Everything is local to this district, including its collisions and the waterline.
+## Where the private Meshy building levels are installed, the warehouses, the
+## Aquileia shop and the Ostia inn are those closed shells; without them the
+## quay keeps its original models on the same spots.
 const Art := preload("res://scripts/world/village_art.gd")
+const MeshyBuildings := preload("res://scripts/visuals/meshy_world_buildings.gd")
 const Vegetation := preload("res://scripts/vegetation/vegetation_library.gd")
 const Figure := preload("res://scripts/visuals/village_person.gd")
 const Ports := preload("res://scripts/domain/port_journeys.gd")
@@ -88,15 +92,29 @@ func _river(aquileia: bool) -> void:
 		Art.cylinder(self, .16, 2.0, Vector3(x, -.42, -8.45), _wood, .13)
 
 
+## The Meshy shell (front at its local +z, metric, own wall box) where it is
+## installed, else the original model at the same spot and turn.
+func _building(stable_id: String, original: String, at: Vector3, yaw: float, width: float) -> void:
+	var shell := MeshyBuildings.instantiate(stable_id)
+	if shell == null:
+		Art.place_model(self, original, at, yaw, width, true)
+		return
+	add_child(shell)
+	shell.position = at
+	shell.rotation.y = yaw
+
+
 func _warehouses() -> void:
 	for z in [-2.5, 7.0, 16.0]:
-		Art.place_model(self, WAY + "storehouse.glb", Vector3(-7.3, 0, z), PI / 2, 7.3, true)
-	Art.place_model(self, QUARTER + "taberna_lod1.glb", Vector3(8, 0, 8), -PI / 2, 7, true)
+		_building("bld_stone_barn", WAY + "storehouse.glb", Vector3(-7.3, 0, z), PI / 2, 7.3)
+	_building("bld_taberna", QUARTER + "taberna_lod1.glb", Vector3(8, 0, 8), -PI / 2, 7)
 	Art.place_model(self, WAY + "freight_table.glb", Vector3(2.65, 0, -1.25), PI / 2, 1.85, true)
 	Art.place_model(self, TABLET, Vector3(2.76, .87, -.63), .18, .35)
 	_writing_awning()
 	Art.place_model(self, WAY + "grain_load.glb", Vector3(-3.1, 0, -3.4), .12, 1.9, true)
-	Art.place_model(self, WAY + "cart.glb", Vector3(-5, 0, 3.7), .25, 2.4, true)
+	# The cart (6 m with its shafts) stands on the open quay in front of the
+	# middle warehouse; at x -5 it ran into the warehouse fronts.
+	Art.place_model(self, WAY + "cart.glb", Vector3(-2.3, 0, 4.6), .05, 2.4, true)
 	_barge(-4.8, false)
 
 
@@ -118,7 +136,7 @@ func _writing_awning() -> void:
 
 func _salt_yard() -> void:
 	Art.place_model(self, QUARTER + "insula_lod1.glb", Vector3(7.6, 0, 8), -PI / 2, 8.1, true)
-	Art.place_model(self, WAY + "road_inn.glb", Vector3(-7, 0, 13), PI / 2, 7.2, true)
+	_building("bld_caupona", WAY + "road_inn.glb", Vector3(-7, 0, 13), PI / 2, 7.2)
 	Art.place_model(self, WAY + "stall.glb", Vector3(-6, 0, 1.2), PI / 2, 3.3, true)
 	for i in 3:
 		var x := 3.0 + i * 2.4

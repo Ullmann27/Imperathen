@@ -1,6 +1,11 @@
 extends Node3D
 ## Compact static architecture batches. Only near yards publish physics shapes.
 const Terrain := preload("res://scripts/world/regional_terrain.gd")
+const MeshyBuildings := preload("res://scripts/visuals/meshy_world_buildings.gd")
+## Meshy buildings (closed shells, private derivatives; see building()).
+const MESHY := {"m_house":"bld_village_house", "m_farmhouse":"bld_farmhouse", "m_hut":"bld_wattle_hut",
+	"m_barn":"bld_stone_barn", "m_granary":"bld_granary", "m_insula":"bld_insula", "m_domus":"bld_domus",
+	"m_bakery":"bld_bakery", "m_caupona":"bld_caupona", "m_temple":"bld_temple_tetrastyle"}
 const MODELS := {
 	"villa":"architecture/atrium_house", "inn":"world/waystation/road_inn",
 	"store":"world/waystation/storehouse", "barn":"village/storehouse",
@@ -16,7 +21,12 @@ const MODELS := {
 	"domus":"roman_quarter/workshop/roman_narrow_domus", "fabrica":"roman_quarter/workshop/roman_workshop",
 	"insula":"world_expansion/architecture/insula_lod%d",
 	"taberna":"world_expansion/architecture/taberna_lod%d",
-	"basilica":"world_expansion/architecture/basilica_lod%d"}
+	"basilica":"world_expansion/architecture/basilica_lod%d",
+	"m_house":"meshy/buildings/bld_village_house_%d", "m_farmhouse":"meshy/buildings/bld_farmhouse_%d",
+	"m_hut":"meshy/buildings/bld_wattle_hut_%d", "m_barn":"meshy/buildings/bld_stone_barn_%d",
+	"m_granary":"meshy/buildings/bld_granary_%d", "m_insula":"meshy/buildings/bld_insula_%d",
+	"m_domus":"meshy/buildings/bld_domus_%d", "m_bakery":"meshy/buildings/bld_bakery_%d",
+	"m_caupona":"meshy/buildings/bld_caupona_%d", "m_temple":"meshy/buildings/bld_temple_tetrastyle_%d"}
 const ROAD := preload("res://assets/village/track_color.png")
 const STONE := preload("res://assets/world_expansion/architecture/basalt_road_lod1_limestone_basecolor.png")
 const WOOD := preload("res://assets/roman_material_lab/oak_worked_basecolor.png")
@@ -26,11 +36,20 @@ static var _materials := {}
 static var _roof := PrismMesh.new()
 const OUTLINES := {"villa":Vector3(11,4,10), "inn":Vector3(7,4,5), "store":Vector3(5,4,5),
 	"barn":Vector3(4.5,3.4,3.4), "workshop":Vector3(5.5,3.8,4), "longhouse":Vector3(12,4.4,5.8),
-	"insula":Vector3(10,10.5,9), "taberna":Vector3(7.5,5,8), "basilica":Vector3(13,10,17)}
+	"insula":Vector3(10,10.5,9), "taberna":Vector3(7.5,5,8), "basilica":Vector3(13,10,17),
+	# Meshy derivatives, metric (docs/20_meshy_assets/world-building-build.json).
+	"m_house":Vector3(6.2,5,5.7), "m_farmhouse":Vector3(9.1,4.8,8.2), "m_hut":Vector3(4.8,4.3,4.8),
+	"m_barn":Vector3(7.5,6.2,6.5), "m_granary":Vector3(3.2,3.5,6.5), "m_insula":Vector3(11.1,13.5,8.7),
+	"m_domus":Vector3(13,7.1,12.5), "m_bakery":Vector3(7,4.6,6.4), "m_caupona":Vector3(6.7,4.6,6.8),
+	"m_temple":Vector3(9.8,14,13.1)}
 var center: Vector2
 var lod: int
 var buildings := {}
 var cuts := {}
+## What this yard placed, in yard space, for placement checks:
+## [kind, pose] per model and [a, b, width, material] per path strip.
+var placed: Array = []
+var lanes: Array = []
 var _local_ground: Callable
 var _batches := {}
 var _surfaces := {}
@@ -73,9 +92,23 @@ static func _parts(kind: String, level: int, collision := false) -> Array:
 		_models[asset] = parts
 	return _models[asset]
 
+## A Meshy building where its private levels are installed. Otherwise the
+## yard keeps what stood there before: `fallback` at the same place, or at
+## `before` (x, z, yaw) where the shell had to move; nothing when `fallback`
+## is empty. Nothing else stands in for it.
+func building(kind: String, x: float, z: float, yaw: float, fallback := "", before := Vector3.INF) -> void:
+	if MeshyBuildings.installed(MESHY[kind]):
+		model(kind,x,z,yaw)
+	elif not fallback.is_empty():
+		var at := Vector3(x,z,yaw) if before == Vector3.INF else before
+		model(fallback,at.x,at.y,at.z)
+
 func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, lift := 0.0, charred := false) -> void:
+	if MESHY.has(kind) and not MeshyBuildings.installed(MESHY[kind]):
+		return
 	var p := Vector2(x,z)
 	var pose := Transform3D(Basis(Vector3.UP,deg_to_rad(yaw)).scaled_local(size),Vector3(x,height(p)+lift,z))
+	placed.append([kind,pose])
 	var frontage := kind in ["domus","fabrica"]
 	# Quarter GLBs are authored around their front door, not their centre.
 	if frontage and lod > 0:
@@ -109,7 +142,9 @@ func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, li
 		var mesh: Mesh = part[0]
 		var transform: Transform3D = pose * part[1]
 		_batch(mesh, transform, paint("charred") if charred else null)
-	if lod == 0:
+	if lod == 0 and MESHY.has(kind):
+		_walls(kind,pose)
+	elif lod == 0:
 		for part: Array in _parts(kind,lod,frontage):
 			var mesh: Mesh = part[0]
 			var transform: Transform3D = pose * part[1]
@@ -121,6 +156,20 @@ func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, li
 				shape.set_faces(Transform3D(Basis.from_scale(scale3),Vector3.ZERO) * mesh.get_faces())
 				_shapes[key] = shape
 			_collision(_shapes[key],Transform3D(transform.basis.orthonormalized(),transform.origin))
+
+## A closed Meshy shell gets one box over its walls at body height instead of
+## a trimesh of its 11-14k visual triangles.
+func _walls(kind: String, pose: Transform3D) -> void:
+	var foot := MeshyBuildings.footprint(MESHY[kind],_parts(kind,0))
+	if foot.size.x < .2 or foot.size.z < .2:
+		return
+	var scale3 := pose.basis.get_scale()
+	var key := [kind,scale3]
+	if not _shapes.has(key):
+		var shape := BoxShape3D.new()
+		shape.size = foot.size*scale3
+		_shapes[key] = shape
+	_collision(_shapes[key],Transform3D(pose.basis.orthonormalized(),pose*foot.get_center()))
 
 func _collision(shape: Shape3D, pose: Transform3D) -> void:
 	var collider := CollisionShape3D.new()
@@ -174,6 +223,7 @@ func piece(mesh: Mesh, pose: Transform3D, material: String, solid: bool) -> void
 		_collision(shape,pose)
 
 func path(a: Vector2, b: Vector2, width: float, material := "road") -> void:
+	lanes.append([a,b,width,material])
 	var side := a.direction_to(b).orthogonal() * width * .5
 	var steps := maxi(1,ceili(a.distance_to(b)/2.0))
 	if not _surfaces.has(material):
