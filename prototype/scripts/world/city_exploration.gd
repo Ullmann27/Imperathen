@@ -1381,6 +1381,19 @@ func go_to_colosseum() -> bool:
 	_place_camera(0.0)
 	return true
 
+func go_to_survey_place(id: String) -> bool:
+	if outskirts==null or campaign!=null or not youth_available or _horse_mounted(): return false
+	match id:
+		"rome_farm","rome_quarry": return go_to_outskirts(id=="rome_farm")
+		"rome_arena": return go_to_colosseum()
+		"rome_forum":
+			# Inside Forum_Piazza, looking north at the original civic basilica.
+			teleport(Vector3(-41,SOLE_OFFSET+.15,-54))
+			_yaw = 0
+			figure.rotation.y = 0
+			return true
+	return false
+
 func go_to_outskirts(west: bool) -> bool:
 	if outskirts==null or campaign!=null or _horse_mounted(): return false
 	var p: Vector2 = Outskirts.WEST[-1] if west else Outskirts.EAST[-1]

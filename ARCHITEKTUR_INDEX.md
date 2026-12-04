@@ -3047,6 +3047,7 @@
 - `func perform_action(action: String) -> void`
 - `func set_paused(value: bool) -> void`
 - `func go_to_colosseum() -> bool`
+- `func go_to_survey_place(id: String) -> bool`
 - `func go_to_outskirts(west: bool) -> bool`
 - `func teleport(point: Vector3) -> void`
 - `func snapshot() -> Dictionary`
@@ -3297,6 +3298,7 @@
 
 - `extends CanvasLayer`
 - `signal leave_requested`
+- `signal walk_requested(place: String)`
 - `func select_place(id: String) -> void`
 
 ## prototype/scripts/world/land/regional_waters.gd

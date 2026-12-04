@@ -996,7 +996,7 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 		"world_workshop": _open_world_workshop()
 		"regional_survey": _open_survey()
 		"city_exploration": _open_city_exploration(false, false, true)
-		"imperial_city_exploration": _open_city_exploration(false, false, true, true)
+		"imperial_city_exploration": _open_city_exploration(false, false, true, "rome_arena")
 		"campaign_market": _open_city_exploration(true)
 		"regional_goal":
 			if screen == "village_panel":
@@ -2643,6 +2643,7 @@ func _open_survey() -> void:
 	_survey_return = screen
 	screen = "regional_survey"
 	_survey = RegionalSurvey.new()
+	_survey.allow_city_walk = _survey_return=="menu" or city_exploration.outskirts!=null
 	if _survey_return=="city_exploration" and city_exploration.outskirts!=null:
 		var p := Vector2(city_exploration.player.position.x,city_exploration.player.position.z)
 		_survey.first_place = "rome_farm" if p.distance_to(CityExploration.Outskirts.FARM)<150 else ("rome_quarry" if p.distance_to(CityExploration.Outskirts.QUARRY)<150 else "rome_forum")
@@ -2650,7 +2651,20 @@ func _open_survey() -> void:
 	_survey.tribes = preload("res://scripts/domain/tribal_world.gd").new_state(58,"bc58_rhine")
 	_survey.profile = world.get_quality_profile()
 	_survey.leave_requested.connect(_leave_survey)
+	_survey.walk_requested.connect(_walk_from_survey)
 	add_child(_survey)
+
+func _walk_from_survey(id: String) -> void:
+	if not is_instance_valid(_survey) or not _survey.allow_city_walk or _survey.selected!=id or not id.begins_with("rome_"):
+		return
+	if not CityExploration.can_tour_architecture():
+		_survey.caption.text = "Zum Gehen in Rom fehlt die Originalfigur oder die Stadtgeometrie."
+		return
+	_leave_survey()
+	if screen=="menu":
+		_open_city_exploration(false,false,true,id)
+	elif not city_exploration.go_to_survey_place(id):
+		city_exploration._market_message("Dieser Ortswechsel ist zurzeit nicht möglich.")
 
 func _leave_survey() -> void:
 	if not is_instance_valid(_survey): return
@@ -2773,7 +2787,7 @@ func _close_harbor() -> void:
 	_resume()
 
 
-func _open_city_exploration(campaign_visit := false, from_road := false, imperial_visit := false, monument_entry := false) -> void:
+func _open_city_exploration(campaign_visit := false, from_road := false, imperial_visit := false, start_place := "") -> void:
 	if campaign_visit and not CityExploration.has_admitted_public_cast():
 		_show_cast_notice("Für den Kampagnenmarkt fehlen die individuellen Händler und Stadtbewohner.")
 		return
@@ -2814,11 +2828,10 @@ func _open_city_exploration(campaign_visit := false, from_road := false, imperia
 		city_exploration.world_jdn = preload("res://scripts/domain/world_calendar.gd").to_jdn(100, 6, 1)
 		city_exploration.with_outskirts = true
 		city_exploration.use_flavian_kit = true
-		# The normal free tour keeps its own dated position. The direct monument
-		# visit is disposable and never replaces either the old or campaign save.
-		city_exploration.persist = not monument_entry
+		# Starting at a chosen sight must not overwrite any saved walk.
+		city_exploration.persist = start_place.is_empty()
 		city_exploration.save_path = "user://imperathen_imperial_city_exploration.json"
-		city_exploration.start_at_colosseum = monument_entry
+		city_exploration.start_at_colosseum = start_place=="rome_arena"
 	elif "--horse-test" in OS.get_cmdline_user_args():
 		city_exploration.enable_riding_trial = true
 		city_exploration.persist = false
@@ -2827,6 +2840,8 @@ func _open_city_exploration(campaign_visit := false, from_road := false, imperia
 	city_exploration.story_requested.connect(_start_story_from_city)
 	screen = "city_exploration"
 	add_child(city_exploration)
+	if not start_place.is_empty() and not city_exploration.start_at_colosseum and not city_exploration.go_to_survey_place(start_place):
+		city_exploration._market_message("Dieser Ortswechsel ist zurzeit nicht möglich.")
 
 func _start_story_from_city() -> void:
 	if _campaign_market_visit:

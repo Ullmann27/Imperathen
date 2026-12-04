@@ -1,6 +1,7 @@
 extends CanvasLayer
 ## An independent camera in its own World3D. No player, clock, horse, purchase or save.
 signal leave_requested
+signal walk_requested(place: String)
 const Terrain := preload("res://scripts/world/regional_terrain.gd")
 const Far := preload("res://scripts/world/land/far_relief.gd")
 const Settlements := preload("res://scripts/world/land/regional_settlements.gd")
@@ -11,6 +12,7 @@ const TouchLook := preload("res://scripts/ui/touch_look.gd")
 var profile := "low"
 var tribes := {}
 var first_place := "kalkhof"
+var allow_city_walk := true
 var camera := Camera3D.new()
 var region := Node3D.new()
 var land := Terrain.new()
@@ -27,6 +29,7 @@ var yaw := .58
 var tilt := .44
 var index := OptionButton.new()
 var caption := Label.new()
+var walk := Button.new()
 var pad := Pad.new()
 var look := TouchLook.new()
 var hud := Control.new()
@@ -97,6 +100,12 @@ func _controls() -> void:
 	index.item_selected.connect(func(i: int): select_place(index.get_item_metadata(i)))
 	_button(bar,"SurveyRange","Nähe / Überblick",func(): distance = 115 if distance<45 else 15; _pose())
 	_button(bar,"SurveyEpoch","Stadt ↔ Land",func(): select_place("river_town" if selected.begins_with("rome_") else "rome_forum"))
+	walk.name = "SurveyWalk"
+	walk.text = "Hier mit Figur gehen"
+	walk.custom_minimum_size.y = 48
+	walk.disabled = not City.can_tour_architecture()
+	walk.pressed.connect(func(): walk_requested.emit(selected))
+	bar.add_child(walk)
 	_button(bar,"SurveyBack","Zurück",func(): leave_requested.emit())
 	column.add_child(caption)
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -171,6 +180,9 @@ func select_place(id: String) -> void:
 	for i in index.item_count:
 		if index.get_item_metadata(i)==id: index.select(i)
 	caption.text = ("Rom · 100 n. Chr." if imperial else "Regionalwelt · 58 v. Chr.")+"   |   Nur Kamera · Ziehen: drehen · Stick/WASD: fliegen"
+	walk.visible = imperial and allow_city_walk
+	if walk.visible and walk.disabled:
+		caption.text += " · Zum Gehen fehlt das Original des Jungen."
 	_pose()
 
 func _process(delta: float) -> void:

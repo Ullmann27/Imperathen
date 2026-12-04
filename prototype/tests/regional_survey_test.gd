@@ -62,6 +62,7 @@ func _run() -> void:
 			if view.index.get_item_metadata(i)==id: view.index.item_selected.emit(i)
 		for frame in 36: await process_frame
 		_check(view.selected==id and view.camera.current,"Failed jump to "+id)
+		_check(view.walk.visible==id.begins_with("rome_"),"A Rome walk cannot move the character into the republican period")
 		if id.begins_with("rome_"):
 			_check(view.rome.has_node("FlavianAmphitheatre") and view.rome.find_child("Forum_Piazza",true,false)!=null,"Original dated Rome not loaded")
 		elif id=="river_town":
@@ -89,13 +90,18 @@ func _picture(id: String) -> void:
 
 func _walk_original(game) -> void:
 	game.ui.find_child("MenuExtras",true,false).pressed.emit()
-	game.ui.find_child("ImperialCityExploration",true,false).pressed.emit()
+	game.ui.find_child("RegionalSurveyEntry",true,false).pressed.emit()
+	game._survey.find_child("SurveyEpoch",true,false).pressed.emit()
+	var walk: Button = game._survey.find_child("SurveyWalk",true,false)
+	_check(walk.is_visible_in_tree() and not walk.disabled,"Dated forum must admit the original city player")
+	walk.pressed.emit()
 	await process_frame
 	var city: City = game.city_exploration
 	if city==null or not city.youth_available or city.figure.active_model_path!=city.figure.youth_path(city.figure.detail):
 		_check(false,"Original city player required; no substitute takes this walk")
 		return
 	var saved := _saves()
+	_check(Vector2(city.player.position.x,city.player.position.z).distance_to(Vector2(-41,-54))<1,"Direct entry lands on the original forum")
 	var destinations := city.find_child("OutskirtsDestinations",true,false) as OptionButton
 	if destinations==null:
 		_check(false,"Missing character travel control")
@@ -149,6 +155,11 @@ func _walk_original(game) -> void:
 	city.set_paused(true)
 	destinations.item_selected.emit(3)
 	_check(city.player.position==City.State.SPAWN and not city.paused,"Return to the city centre uses the original body")
+	city.set_paused(true)
+	city.find_child("LandscapeSurvey",true,false).pressed.emit()
+	game._survey.select_place("rome_arena")
+	game._survey.find_child("SurveyWalk",true,false).pressed.emit()
+	_check(city.player.get_instance_id()==body_id and city.player.position.distance_to(City.State.SPAWN)>80 and not city.paused,"From a running free tour, reuse the body at the selected sight")
 	city._request_leave()
 	await process_frame
 	_check(game.screen=="menu" and not is_instance_valid(game.city_exploration),"Exit must release the city and reconnect the menu world")
