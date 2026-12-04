@@ -1184,7 +1184,7 @@
 ## prototype/scripts/domain/western_wildlife.gd
 
 - `extends RefCounted`
-- `static func trail() -> Curve2D`
+- `static func trail(habitat := false) -> Curve2D`
 - `static func fresh() -> Dictionary`
 - `static func valid(value: Variant) -> bool`
 - `static func position(record: Dictionary) -> Vector2`
@@ -3432,6 +3432,7 @@
 ## prototype/scripts/world/roe_foot_placement.gd
 
 - `extends RefCounted`
+- `func ground_height(p: Vector2) -> float`
 - `func bind(actor: Node3D) -> bool`
 - `func restore() -> void`
 - `func plant(actor: Node3D, clip: String, soles: Array, desired: PackedFloat32Array) -> void`
@@ -3742,6 +3743,7 @@
 - `static func brook_x(z: float) -> float`
 - `static func channel_x(z: float) -> float`
 - `static func brook_half_width(z: float) -> float`
+- `static func woodland_watering_bank() -> Vector2`
 - `static func water_half_width(z: float, source_z: float) -> float`
 - `static func water_distance(p: Vector2, source_z: float) -> float`
 - `static func bed_offset(p: Vector2, source_z: float) -> float`
@@ -3884,7 +3886,7 @@
 ## prototype/scripts/world/western_doe.gd
 
 - `extends Node3D`
-- `func follow( world: Dictionary, observer: Vector3, velocity: Vector3, active: bool, delta: float ) -> void`
+- `func follow( world: Dictionary, observer: Vector3, velocity: Vector3, active: bool, delta: float, brook_source_z := -95.0 ) -> void`
 
 ## prototype/scripts/world/world_smoke.gd
 

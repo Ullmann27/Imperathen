@@ -15,6 +15,12 @@ var roots := PackedInt32Array()
 var original := PackedVector4Array()
 var last_clip := ""
 var last_position := Vector3.ZERO
+var brook_source_z := -95.0
+
+func ground_height(p: Vector2) -> float:
+	if Ground.AuthoredGround.PLANE.has_point(p):
+		return Ground.AuthoredGround.walk_height(p,brook_source_z,false)
+	return Ground.surface_height(p)
 
 
 func bind(actor: Node3D) -> bool:
@@ -124,7 +130,7 @@ func _floor_gap(leg: Dictionary, up: Vector3) -> float:
 		transforms[joint] = rig.global_transform * rig.get_bone_global_pose(joint)
 	var middle := rig.to_global(_center(leg))
 	var floor_point := Vector3(
-		middle.x, Ground.surface_height(Vector2(middle.x, middle.z)), middle.z
+		middle.x, ground_height(Vector2(middle.x, middle.z)), middle.z
 	)
 	var gap := INF
 	for influences: Array in leg.surface:
@@ -151,7 +157,7 @@ func plant(actor: Node3D, clip: String, soles: Array, desired: PackedFloat32Arra
 		var leg: Dictionary = legs[h]
 		var at := rig.to_global(_center(leg))
 		var sole := actor.to_global(Vector3(soles[h]))
-		var gap := sole.y - Ground.surface_height(Vector2(sole.x, sole.z))
+		var gap := sole.y - ground_height(Vector2(sole.x, sole.z))
 		var clearance := desired[h]
 		if clearance > .1 and gap > .075:
 			leg.anchor = null

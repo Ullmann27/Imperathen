@@ -5,6 +5,7 @@ const Morning := preload("res://scripts/story/i01_three_cups.gd")
 const Calendar := preload("res://scripts/domain/world_calendar.gd")
 const Weather := preload("res://scripts/domain/local_weather.gd")
 const Region := preload("res://scripts/world/world_stream_plan.gd")
+const Land := preload("res://scripts/world/village/valdora_land.gd")
 const ITEMS := {"bread":Vector2(25,0), "cheese":Vector2(20,0), "olives":Vector2(10,0),
 	"dried_figs":Vector2(10,0), "stew":Vector2(25,8), "water":Vector2(0,35)}
 const REAL_SECONDS_PER_GAME_HOUR := 150.0
@@ -167,6 +168,8 @@ static func source(world: Dictionary) -> String:
 	var pos := Vector2(p[0],p[2])
 	if pos.distance_to(Morning.POINTS.well) <= Morning.WELL_RANGE and absf(p[1]-HOME.y) <= 2.0:
 		return "Dorfbrunnen"
+	if pos.distance_to(Land.woodland_watering_bank()) <= 1.4 and absf(p[1]-Land.WATER_SURFACE_Y)<=2.0:
+		return "Westliches Bachufer"
 	var d := (pos-Region.SPRING)/Region.SPRING_RADII
 	if d.length() <= 1.03 and absf(p[1]-Region.WATER_LEVEL) <= 2.0:
 		return "Weidenquelle"

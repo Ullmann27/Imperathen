@@ -70,6 +70,11 @@ func _run() -> void:
 	_check(model.execute("drink_at_water",{},"well1").ok and is_equal_approx(S.state(model.data).water,63.0),"Actual village well")
 	_check(model.execute("drink_at_water",{},"well1").ok and is_equal_approx(S.state(model.data).water,63.0),"Replayed drink is idempotent")
 	_check(not model.execute("drink_at_water",{"water":99}).ok,"Forged hydration refused")
+	var bank := S.Land.woodland_watering_bank()
+	model.set_player_position(Vector3(bank.x,1.1,bank.y))
+	_check(S.source(model.data)=="Westliches Bachufer" and model.execute("drink_at_water",{},"brook").ok,"Existing survival command drinks from the real brook bank")
+	model.set_player_position(Vector3(bank.x-5,1.1,bank.y))
+	_check(S.source(model.data).is_empty(),"No water source in the adjacent dry field")
 	model.set_player_position(Vector3(-14.1,1.35,10.39))
 	S.state(model.data).food=34.0
 	var stock := int(model.data.resources.grain)

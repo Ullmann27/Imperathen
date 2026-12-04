@@ -1,7 +1,6 @@
 extends Node3D
 ## Streams the original Meshy skin; the animal's behaviour and location belong to the save.
 const Life := preload("res://scripts/domain/western_wildlife.gd")
-const Ground := preload("res://scripts/world/regional_terrain.gd")
 const MODEL := "res://assets/meshy/wildlife/roe_doe.glb"
 const CONTACTS := "res://assets/meshy/wildlife/roe_contacts.json"
 const FootPlacement := preload("res://scripts/world/roe_foot_placement.gd")
@@ -12,6 +11,7 @@ var contact_data: Dictionary
 var _load_failed := false
 var _last_world: Dictionary
 var _feet: FootPlacement
+var _habitat_admitted := false
 
 
 func _stream() -> bool:
@@ -49,6 +49,15 @@ func _stream() -> bool:
 	add_child(actor)
 	animator.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	contact_data = parsed
+	# Bachufer-Darstellung ungetestet, braucht private Dateien und Bildfreigabe.
+	_habitat_admitted = parsed.get("habitat_release","")=="west_brook_v1"
+	if _habitat_admitted:
+		for action: String in ["Drink","Graze"]:
+			if not animator.has_animation(action) or animator.get_animation(action).length>36 or not _valid_profile(parsed.get(action),action,animator.get_animation(action).length):
+				push_error("Westliches Bachufer: Freigabe ohne kalibrierten Originalclip "+action)
+				_unload()
+				return false
+			animator.get_animation(action).loop_mode = Animation.LOOP_LINEAR
 	_load_failed = false
 	return true
 
@@ -99,10 +108,11 @@ func _unload() -> void:
 
 
 func follow(
-	world: Dictionary, observer: Vector3, velocity: Vector3, active: bool, delta: float
+	world: Dictionary, observer: Vector3, velocity: Vector3, active: bool, delta: float, brook_source_z := -95.0
 ) -> void:
 	if not is_same(_last_world, world):
 		_unload()
+		_load_failed = false
 		_last_world = world
 	if not world.get("village", {}).get("enabled", false) or not world.has("world_state"):
 		_unload()
@@ -116,9 +126,18 @@ func follow(
 		return
 	if not _stream():
 		return
+	_feet.brook_source_z = brook_source_z
 	if record.is_empty():
 		record = Life.fresh()
 		storage.west_roe = record
+	if _habitat_admitted:
+		record.habitat = true
+	elif record.has("habitat"):
+		# A saved drinking or grazing animal cannot be shown with a substitute clip.
+		_unload()
+		_load_failed = true
+		push_warning("Die freigegebenen Bachufer-Bewegungen dieses Rehs fehlen.")
+		return
 	var dt := clampf(delta, 0, .1) if active else 0.0
 	if dt > 0:
 		var second := float(world.get("calendar", {}).get("clock", {}).get("second", 12 * 3600))
@@ -148,9 +167,9 @@ func follow(
 	var at := Life.position(record)
 	var dir := Life.facing(record)
 	var right := Vector2(dir.y, -dir.x)
-	var origin_y := Ground.surface_height(at)
-	var fwd := Vector3(dir.x, Ground.surface_height(at + dir) - origin_y, dir.y).normalized()
-	var side := Vector3(right.x, Ground.surface_height(at + right) - origin_y, right.y).normalized()
+	var origin_y := _feet.ground_height(at)
+	var fwd := Vector3(dir.x, _feet.ground_height(at + dir) - origin_y, dir.y).normalized()
+	var side := Vector3(right.x, _feet.ground_height(at + right) - origin_y, right.y).normalized()
 	var up := fwd.cross(side).normalized()
 	var basis_at := Basis(up.cross(fwd).normalized(), up, fwd)
 	var soles: Array = profile.soles
@@ -164,7 +183,7 @@ func follow(
 		var foot := Vector3(a[0], a[1], a[2]).lerp(Vector3(b[0], b[1], b[2]), sample - frame)
 		local_soles.append(foot)
 		var relative := basis_at * foot
-		var below := Ground.surface_height(at + Vector2(relative.x, relative.z))
+		var below := _feet.ground_height(at + Vector2(relative.x, relative.z))
 		adjustment = maxf(adjustment, below - origin_y - relative.y)
 	# A bound has an airborne phase. Retain the clearance above the contact envelope.
 	if clip == "Run":

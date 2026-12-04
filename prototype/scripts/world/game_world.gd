@@ -1589,7 +1589,7 @@ func _physics_process(delta: float) -> void:
 		regional_terrain.waystation._update_workshop_grove(get_player_position(),_quality_profile,
 			_vegetation_wind_time if _vegetation_wind_time >= 0.0 else _animation_time,
 			float(_weather_view.get("wind",1.0)),delta)
-	western_doe.follow(_state,get_player_position(),_player.get_real_velocity(),_active and _mode == "person",delta)
+	western_doe.follow(_state,get_player_position(),_player.get_real_velocity(),_active and _mode == "person",delta,scenery.brook_source_z)
 	population.update_nearby(get_player_position(),_active and _mode == "person")
 	_update_village_talks()
 	if is_instance_valid(vegetation):
