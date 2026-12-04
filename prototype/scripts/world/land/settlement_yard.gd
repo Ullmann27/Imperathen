@@ -25,6 +25,7 @@ const OUTLINES := {"villa":Vector3(11,4,10), "inn":Vector3(7,4,5), "store":Vecto
 	"insula":Vector3(10,10.5,9), "taberna":Vector3(7.5,5,8), "basilica":Vector3(13,10,17)}
 var center: Vector2
 var lod: int
+var buildings := {}
 var _batches := {}
 var _surfaces := {}
 var _body := StaticBody3D.new()
@@ -109,6 +110,13 @@ static func paint(kind: String) -> StandardMaterial3D:
 	if not _materials.has(kind):
 		var mat := StandardMaterial3D.new()
 		mat.albedo_texture = STONE if kind == "stone" else (WOOD if kind in ["wood","charred"] else ROAD)
+		if kind == "thatch": mat.albedo_texture = preload("res://assets/interiors/textures/straw_albedo.png")
+		if kind == "daub": mat.albedo_texture = preload("res://assets/roman_material_lab/lime_plaster_basecolor.png")
+		if kind == "clay": mat.albedo_texture = preload("res://assets/interiors/textures/hearth_clay_albedo.png")
+		if kind in ["wood","charred","thatch","daub","clay"]:
+			mat.uv1_triplanar = true
+			mat.uv1_world_triplanar = true
+			mat.uv1_scale = Vector3.ONE*.62
 		mat.albedo_color = {"soil":Color("745335"),"road":Color("aa9471"),"stone":Color("958b79"),
 			"wood":Color("ac8965"),"charred":Color("4c4039"),"thatch":Color("aa9366"),
 			"daub":Color("c8b188"),"clay":Color("ad7554")}[kind]
@@ -135,6 +143,13 @@ func _batch(mesh: Mesh, pose: Transform3D, material: Material) -> void:
 	if not _batches.has(key):
 		_batches[key] = [mesh,material,[]]
 	_batches[key][2].append(pose)
+
+func piece(mesh: Mesh, pose: Transform3D, material: String, solid: bool) -> void:
+	_batch(mesh,pose,paint(material))
+	if solid and lod == 0:
+		var shape := mesh.create_trimesh_shape()
+		shape.backface_collision = true
+		_collision(shape,pose)
 
 func path(a: Vector2, b: Vector2, width: float, material := "road") -> void:
 	var side := a.direction_to(b).orthogonal() * width * .5

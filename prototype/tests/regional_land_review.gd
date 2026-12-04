@@ -49,8 +49,15 @@ func _run() -> void:
 	var angles := [0]
 	if args.size() == 2:
 		targets.clear()
+		if args[1] == "rhine":
+			settlements.sync_tribes(preload("res://scripts/domain/tribal_world.gd").new_state(58))
+		elif args[1] != "roman":
+			printerr("Select roman or rhine.")
+			quit(2)
+			return
 		for id: String in settlements.places:
-			targets[id] = settlements.places[id].center
+			if (args[1] == "rhine") == id.begins_with("tribe_"):
+				targets[id] = settlements.places[id].center
 		hours = [12,22]
 		angles = [0,120,240]
 	var frames := 0
@@ -66,7 +73,8 @@ func _run() -> void:
 			Look.apply_solar_time(hour,0,sun,environment,null)
 			for angle: int in angles:
 				var eye := Vector3(68,42,76) if id != "oakwood" else Vector3(18,9,24)
-				if args.size() == 2 and angle == 120: eye = Vector3(9,3,14)
+				if args.size() == 2 and angle == 120:
+					eye = Vector3(9,3,14) if not id.begins_with("tribe_") else Vector3(-2,3,15)
 				camera.position = target + eye.rotated(Vector3.UP,deg_to_rad(angle))
 				camera.look_at(target)
 				await process_frame

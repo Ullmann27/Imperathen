@@ -2136,7 +2136,7 @@
 ## prototype/scripts/ui/regional_cartography.gd
 
 - `extends RefCounted`
-- `static func places() -> Array[Dictionary]`
+- `static func places(view: Dictionary = {}) -> Array[Dictionary]`
 - `static func position(place: Dictionary) -> Vector2`
 - `static func visible_at(place: Dictionary, level: int) -> bool`
 - `static func listed(place: Dictionary, view: Dictionary) -> bool`
@@ -3248,6 +3248,7 @@
 ## prototype/scripts/world/land/regional_settlements.gd
 
 - `extends Node3D`
+- `func sync_tribes(committed: Dictionary, force := false) -> void`
 - `func follow(player: Vector3, hour: float) -> void`
 
 ## prototype/scripts/world/land/regional_waters.gd
@@ -3260,6 +3261,13 @@
 - `extends RefCounted`
 - `static func add_cell(cell: Node3D, size_m: float, surface: Callable) -> void`
 - `static func collision(cell: Node3D, enabled: bool) -> void`
+
+## prototype/scripts/world/land/rhine_yards.gd
+
+- `extends RefCounted`
+- `static func project(site: Dictionary) -> Vector2`
+- `static func sites(state: Dictionary) -> Dictionary`
+- `static func build(y: Yard, site: Dictionary, day: bool) -> void`
 
 ## prototype/scripts/world/land/roman_yards.gd
 
@@ -3274,6 +3282,7 @@
 - `func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, lift := 0.0, charred := false) -> void`
 - `static func paint(kind: String) -> StandardMaterial3D`
 - `func beam(a: Vector3, b: Vector3, width: float, depth: float, material: String, solid := true) -> void`
+- `func piece(mesh: Mesh, pose: Transform3D, material: String, solid: bool) -> void`
 - `func path(a: Vector2, b: Vector2, width: float, material := "road") -> void`
 - `func field(p: Vector2, length: float, rows: int) -> void`
 - `func finish() -> void`

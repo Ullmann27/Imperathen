@@ -251,6 +251,7 @@ func setup(state: Dictionary) -> void:
 func sync_state(state: Dictionary) -> void:
 	_build_scene()
 	_state = state
+	regional_settlements.sync_tribes(state.get("tribes",{}),true)
 	farm_scene.sync(state)
 	crops.get_node("GrainHeads").visible = not farm_scene.visible
 	# Keep nearby interaction text compact; large 3D labels can cover the map.
@@ -663,6 +664,7 @@ func navigation_view() -> Dictionary:
 	if not _state.get("village",{}).get("enabled",false):
 		return result
 	result["map_farm"] = Farm.available(_state)
+	result["tribal_places"] = regional_settlements.pins
 	result["map_home"] = Childhood.enabled(_state)
 	var target: Variant = null
 	if Childhood.enabled(_state):
@@ -1572,6 +1574,7 @@ func _physics_process(delta: float) -> void:
 		# vector or a simulated riding speed. Inactive scenes do not prefetch.
 		var stream_velocity := _player.get_real_velocity() if _active and _mode == "person" and is_instance_valid(_player) else Vector3.ZERO
 		regional_terrain.follow(get_player_position(), _quality_profile, stream_velocity)
+		regional_settlements.sync_tribes(_state.get("tribes",{}))
 		regional_settlements.follow(get_player_position(),VillageBarks.hour_of(_state))
 		regional_terrain.waystation.update_nearby(get_player_position(),_state.village.economy.get("freight",{}),delta)
 		regional_terrain.waystation._update_workshop_grove(get_player_position(),_quality_profile,

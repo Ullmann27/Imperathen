@@ -100,7 +100,7 @@ func update_view(next: Dictionary) -> void:
 	if is_instance_valid(canvas):
 		canvas.update_view(view)
 	if is_instance_valid(index):
-		var key := str([view.get("map_home",false),view.get("map_farm",false),view.get("map_trips",{})])
+		var key := str([view.get("map_home",false),view.get("map_farm",false),view.get("map_trips",{}),view.get("tribal_places",[])])
 		if _index_key != key:
 			_index_key = key
 			_rebuild_index()
@@ -112,7 +112,7 @@ func _rebuild_index() -> void:
 	menu.clear()
 	for section in ["Siedlungen & Wege","Versorgung & Wasser","Geplante Orte"]:
 		menu.add_separator(section)
-		for place in Chart.places():
+		for place in Chart.places(view):
 			if not Chart.listed(place,view):
 				continue
 			var group := "Siedlungen & Wege"
@@ -137,7 +137,7 @@ func _locate(id: String) -> void:
 		canvas.level = 1
 		_select(id)
 		return
-	for place in Chart.places():
+	for place in Chart.places(view):
 		if place.id == id and Chart.listed(place,view):
 			canvas.center = Chart.position(place)
 			canvas.level = 3 if place.content_status == "planned" else (0 if place.kind in ["supply","water","home","agriculture","mill"] else 1)
@@ -159,7 +159,7 @@ func _select(id: String) -> void:
 	canvas.queue_redraw()
 	route_button.text = "Route setzen"
 	route_button.disabled = true
-	for place in Chart.places():
+	for place in Chart.places(view):
 		if place.id == id and Chart.listed(place,view):
 			route_button.disabled = not Footpath.DESTINATIONS.has(id)
 			var player: Vector2 = view.get("player",Vector2.ZERO)
@@ -275,7 +275,7 @@ class MapCanvas extends Control:
 	func _pick(pixel: Vector2) -> void:
 		var best := 23.0
 		var found := ""
-		for point in Chart.places():
+		for point in Chart.places(view):
 			if not Chart.listed(point,view) or not Chart.visible_at(point,level):
 				continue
 			var pos := project(Vector2(point.position[0],point.position[2]))
@@ -403,7 +403,7 @@ class MapCanvas extends Control:
 		var occupied: Array[Rect2] = [Rect2(8,8,44,55),Rect2(8,size.y-48,155,42)]
 		var marker_area := Rect2(LABEL_INSET,size-LABEL_INSET*2)
 		var visible_places: Array[Dictionary] = []
-		for place in Chart.places():
+		for place in Chart.places(view):
 			var at := project(Chart.position(place))
 			if not Chart.listed(place,view) or not Chart.visible_at(place,level) or not marker_area.has_point(at):
 				continue

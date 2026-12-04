@@ -39,6 +39,13 @@ func _run() -> void:
 	map._select("willow_station")
 	check(not map.route_button.disabled,"Actual waystation is navigable")
 	check(map.view.player==Vector2(241,119),"Panning or selecting cannot move player")
+	var live_pins := preload("res://scripts/world/land/rhine_yards.gd").sites(preload("res://scripts/domain/tribal_world.gd").new_state(58))
+	var pin: Dictionary = live_pins.tribe_ubii_rhine_s1.pin
+	map.update_view({"player":Vector2(241,119),"tribal_places":[pin]})
+	map._locate(pin.id)
+	check(canvas.center == Map.Chart.position(pin) and map.details.text.contains("unbesetzt") and map.route_button.disabled,"Physical Rhine settlement can be located without promising a vendor or travel route")
+	map.update_view({"player":Vector2(241,119)})
+	check(map.details.text.contains("nicht als Ziel verfügbar") and not Map.Chart.places().has(pin),"A different save has no stale selected tribe pin")
 	map._locate("gate_depot")
 	check(canvas.level == 0 and not map.route_button.disabled and map.details.text.contains("Depot"),"Touch index locates and explains the working supply depot")
 	map._locate("willow_station")

@@ -20,7 +20,7 @@ const TONES := {
 static var _textures := {}
 static var _places: Array[Dictionary] = []
 
-static func places() -> Array[Dictionary]:
+static func places(view: Dictionary = {}) -> Array[Dictionary]:
 	if _places.is_empty():
 		for place: Dictionary in Plan.POIS:
 			var item := place.duplicate()
@@ -43,6 +43,10 @@ static func places() -> Array[Dictionary]:
 			var pos := Footpath.destination(entry[0])
 			_places.append({"id":entry[0],"name":entry[1],"kind":entry[2],"view_flag":entry[3],
 				"position":[pos.x,0.0,pos.y],"content_status":"built_landscape"})
+	if not view.get("tribal_places",[]).is_empty():
+		var current := _places.duplicate()
+		current.append_array(view.tribal_places)
+		return current
 	return _places
 
 static func position(place: Dictionary) -> Vector2:
