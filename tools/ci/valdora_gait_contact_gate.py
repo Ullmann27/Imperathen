@@ -24,7 +24,8 @@ KEYS = ("below_floor_025m_samples", "max_penetration_m", "max_floor_gap_m", "sol
 IDENTITY = {
     "boy": {"model": "res://assets/characters/hero_meshy_italia_civil_0.glb", "joints": 35, "sha256": (
         "9e239c976974c27cd1eeaabadc90b1af84aed70d916d30728df81adeb0e04c42",)},
-    "marcus": {"model": "res://assets/characters/marcus_quality_0.glb", "joints": 17, "sha256": ()},
+    "marcus": {"model": "res://assets/meshy/characters/story_marcus_0.glb", "joints": 70, "sha256": (
+        "ff812856442bd87d29d5bf19d38b9a692796688e0601a14edf21de8522476ba0",)},
 }
 ## Every segment, not only braking: a loaded sole may not slide further than
 ## this, and no segment may fall back behind the recorded state by more than

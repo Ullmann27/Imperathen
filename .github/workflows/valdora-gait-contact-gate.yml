@@ -13,6 +13,7 @@ on:
       - 'prototype/tests/melee_visual_contact_test.gd'
       - 'prototype/tests/marcus_arena_play_test.gd'
       - 'tools/ci/valdora_gait_contact_*'
+      - 'tools/integration/*family_review*'
       - 'tools/ci/valdora_world_acceptance_gate.py'
       - '.github/workflows/valdora-gait-contact-gate.yml'
   workflow_dispatch:
@@ -34,12 +35,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Stage the original youth, Marcus and the checksum-verified engine
+      - name: Stage the original youth, named residents, separate arena Marcus and verified engine
         shell: bash
         run: |
           set -euo pipefail
           sudo apt-get update -q
-          sudo apt-get install -y --no-install-recommends python3-numpy python3-scipy python3-pil unzip xz-utils
+          sudo apt-get install -y --no-install-recommends unzip
           bash tools/ci/valdora_gait_contact_stage.sh "$RUNNER_TEMP/valdora-gait"
           echo "GODOT_BIN=$(cat "$RUNNER_TEMP/valdora-gait/godot_bin")" >> "$GITHUB_ENV"
       - name: Civil player youth is the documented original and keeps every loaded sole at its contact (reference route and six shifted stops)

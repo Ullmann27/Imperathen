@@ -9,7 +9,6 @@ const Person := preload("res://scripts/visuals/village_person.gd")
 const Childhood := preload("res://scripts/story/village_childhood.gd")
 const StoryFixture := preload("res://tests/motion_world_measurement.gd")
 const SoleObserver := preload("res://tests/valdora_gait_sole_observer.gd")
-const Motion := preload("res://scripts/visuals/character_motion.gd")
 const DT := 1.0 / 60.0
 const FLAT := Vector2(-18.0, -62.0)
 const REVERSE := Vector2(8.0, -56.0)
@@ -244,7 +243,8 @@ func _bind_roles() -> bool:
 		figure._reload(0)
 		figure._check_lod = 1000000.0
 		figure.set_process(false)
-		var exact: bool = figure.active_model_path == ("res://assets/characters/hero_meshy_italia_civil_0.glb" if id == "boy" else "res://assets/characters/marcus_quality_0.glb")
+		var expected := "res://assets/characters/hero_meshy_italia_civil_0.glb" if id == "boy" else "res://assets/meshy/characters/story_marcus_0.glb"
+		var exact := is_instance_valid(figure.body) and figure.body.scene_file_path == expected and figure.active_model_path == expected
 		if not _check(exact and figure.animator != null and figure.animator.has_animation("march"), "Exact imported original for " + id + " was not bound: " + figure.active_model_path):
 			valid = false
 			continue
@@ -256,13 +256,13 @@ func _bind_roles() -> bool:
 		var record: Dictionary = observer.contract()
 		record["model"] = figure.active_model_path
 		record["sha256"] = FileAccess.get_sha256(figure.active_model_path)
-		record["motion_A"] = "embedded ACCAD" if id == "boy" else "productive shared ACCAD upper body and stride, procedural legs"
+		record["motion_A"] = "embedded ACCAD" if id == "boy" else "original village Marcus, embedded Meshy walk and run"
 		if id == "boy":
 			valid = _check(figure._uses_youth_mocap(), "The civilian boy must have the original embedded ACCAD") and valid
 		else:
-			record["shared_accad_sha256"] = FileAccess.get_sha256(Motion.SHARED_GAITS)
-			valid = _check(figure._motion.civilian and not Motion._gait_profile("march").is_empty() and not Motion._gait_profile("run").is_empty(),
-				"Marcus A must be the production mixed ACCAD and procedural presentation") and valid
+			valid = _check(figure.meshy_asset_id == Person.MeshyCharacters.YOUTH_FRIEND and figure.is_marcus_figure()
+				and not figure._motion.civilian and figure.animator.has_animation("run"),
+				"Marcus A must use his own village rig and embedded movement, not arena Marcus") and valid
 		var before: Dictionary = evidence.source.get(id, {})
 		valid = _check(before.is_empty() or before == record, "Model, bind pose and measured sole IDs remain the same for " + id) and valid
 		evidence.source[id] = record

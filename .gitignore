@@ -101,6 +101,7 @@ prototype/assets/meshy/characters/story_*.png.import
 # private backup (imperathen-figuren-privat) and must never reach these
 # public projects, not even through "git add -A".
 prototype/assets/characters/marcus_quality_*
+prototype/assets/characters/marcus_eye_calibration.json
 prototype/assets/meshy/characters/unit_legacy_*
 prototype/assets/meshy/motions/*.glb
 prototype/assets/meshy/motions/*.glb.import

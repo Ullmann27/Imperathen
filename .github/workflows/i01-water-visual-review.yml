@@ -9,6 +9,7 @@ on:
       - 'prototype/tests/i01_flow_test.gd'
       - 'prototype/scripts/visuals/character_motion.gd'
       - '.github/workflows/i01-water-visual-review.yml'
+      - 'tools/integration/*family_review*'
   workflow_dispatch:
 permissions:
   contents: read
@@ -47,6 +48,8 @@ jobs:
           unzip -q "$file"
           chmod +x "${file%.zip}"
           echo "GODOT_BIN=$PWD/${file%.zip}" >> "$GITHUB_ENV"
+      - name: Restore the original campaign cast and verified workplaces
+        run: bash tools/integration/stage_family_review.sh --campaign
       - name: Stage and bake the exact reviewed Taberna and Fabrica workplaces
         env:
           GH_TOKEN: ${{ github.token }}
@@ -104,11 +107,14 @@ jobs:
               files = list(out.glob("*" + name + "*.png"))
               assert files and all(p.stat().st_size > 1024 for p in files), name
           PY
-      - name: Preserve actual rendered evidence (no APK release)
+      - name: Retain text measurements only; actual frames stay on the runner
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: i01-water-engine-frames-${{ github.run_id }}
-          path: artifacts/i01-water/
+          name: i01-water-measurements-${{ github.run_id }}
+          path: |
+            artifacts/i01-water/commit.txt
+            artifacts/i01-water/workplaces.json
+            artifacts/i01-water/i01-flow-report.json
           if-no-files-found: error
           retention-days: 30

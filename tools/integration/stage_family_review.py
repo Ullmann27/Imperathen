@@ -25,14 +25,22 @@ def fetch(relative, target, digest):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--campaign", action="store_true", help="Include the four additional actors on the tested route to the smithy")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--campaign", action="store_true", help="Include the four additional actors on the tested route to the smithy")
+    group.add_argument("--world-acceptance", action="store_true", help="Include the archived named village and separate arena cast for the world gates")
     args = parser.parse_args()
     root = youth.ROOT
     directory = workplaces.FABRICA_DIRECTORY
     cast = ["story_julia", "story_silvanus"]
-    if args.campaign:
+    if args.campaign or args.world_acceptance:
         cast += ["story_marcus", "story_aurelia", "story_cassia", "unit_legacy_blacksmith"]
+    if args.world_acceptance:
+        cast += ["unit_legacy_tunic_villager", "story_decimus", "story_severus", "story_gaius",
+                 "story_felix", "story_octavia", "story_titus"]
     runtime = [f"prototype/assets/meshy/characters/{asset}_{lod}.glb" for asset in cast for lod in range(4)]
+    if args.world_acceptance:
+        runtime += [f"prototype/assets/characters/marcus_quality_{lod}.glb" for lod in range(4)]
+        runtime.append("prototype/assets/characters/marcus_eye_calibration.json")
     runtime += [directory + name for name in workplaces.workplace_input_files(root)]
     runtime += [directory + Path(name).stem + suffix for name in workplaces.WORKPLACE_FILES
                 for suffix in (".tscn", "_collision.tres")]

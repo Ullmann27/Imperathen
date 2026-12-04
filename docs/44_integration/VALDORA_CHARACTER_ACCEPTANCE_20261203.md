@@ -3,7 +3,11 @@
 Fortschreibung von [VALDORA_CHARACTER_ACCEPTANCE_20261202.md](VALDORA_CHARACTER_ACCEPTANCE_20261202.md).
 Prüfbasis PR #260 (`qa/imperathen-valdora-playable-kuwojo` → `integration/valdora-zero-20261202`).
 
-**Keine Freigabe.** Die Kampagne bleibt gesperrt, es gibt keine APK, nichts wurde auf Android oder im Emulator
+**Nachprüfung vom 04.12., keine Freigabe:** Mit den verifizierten Archivdateien öffnet sich die Kampagne. Lokal in Godot 4.7.2 bestehen die I‑01-Besetzungsprüfung (28/28), der Kindheitsablauf (103/103) und der I‑01-Ablauf (311/311). Das sind keine Bild- oder Geräteabnahmen. Die I‑01-Bildprüfung lädt denselben Besetzungsstand; die Bilder für ihre Prüfung bleiben auf dem Runner, übertragen werden nur Textberichte.
+
+Für die Valdora-Prüfung lädt `stage_family_review.sh --world-acceptance` die 13 namentlich zugeordneten Dorf-/Trainingsfiguren aus dem `runtime/`-Archiv `f09c95ff` sowie den separaten Arena-Marcus. Die Gangmessung verlangt den **wirklich geladenen Dorf-Marcus** (`story_marcus_0.glb`, 70 Gelenke, feste SHA-256); sein Arena-Modell (17 Gelenke) und die alten A/B-Profile dürfen ihn nicht ersetzen. Auf der Referenzstrecke (`--shifts 0`) besteht der zivile Junge. Dorf-Marcus rutscht beim Gehen in der Ebene bis 68,1 cm; beim Bremsen am Hang sinkt die Sohle bis 18,3 cm ein. Die 6-cm-Driftgrenze und die 1-cm-Rückfallsperre sind unverändert. Am Brunnen bestehen 67/69 Messungen: Die linke Hand dringt beim Loslassen 9,2 mm in den Krug, die rechte 10,3 mm in die Kurbel (Grenze: 2 mm). Beides bleibt ein Sperrgrund, kein fehlendes CI-Asset.
+
+**Historischer Stand vom 03.12., keine Freigabe.** Die Kampagne bleibt gesperrt, es gibt keine APK, nichts wurde auf Android oder im Emulator
 geprüft, und keine Pflichtprüfung ist in GitHub oder GitLab tatsächlich gelaufen.
 
 Spalten: **Code** = im Zweig vorhanden · **Auto** = lokal automatisiert geprüft (Headless-Linux, Godot 4.7.2,
