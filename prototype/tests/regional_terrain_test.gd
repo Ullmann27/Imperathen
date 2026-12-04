@@ -322,6 +322,32 @@ func _test_predictive_support(stage: Node3D, terrain: Node3D) -> void:
 	_check_residency(terrain, edge, "low")
 
 
+func _roadside_woods(terrain: Node3D) -> void:
+	var road := Terrain.Footpath.WAYPOINTS
+	var stems := 0
+	var both := {}
+	var triangles := 0
+	var clearance := INF
+	for grove: Node3D in terrain.find_children("RegionalGrove","Node3D",true,false):
+		triangles += int(grove.get_meta("triangles"))
+		for pose: Transform3D in grove.get_meta("stems"):
+			var p := grove.to_global(pose.origin)
+			var flat := Vector2(p.x,p.z)
+			var nearest := INF
+			var leg := -1
+			for i in range(1,road.size()):
+				var d := flat.distance_to(Geometry2D.get_closest_point_to_segment(flat,road[i-1],road[i]))
+				if d<nearest:
+					nearest = d
+					leg = i-1
+			clearance = minf(clearance,nearest)
+			var along := (flat-road[leg]).dot(road[leg].direction_to(road[leg+1]))
+			_check((leg==1 and along>=50 and along<=125) or (leg==2 and along>=64 and along<=222),"Only the two surveyed stands acquire trunks")
+			both[Vector2i(leg,signi(roundi((road[leg+1]-road[leg]).cross(flat-road[leg]))))] = true
+			stems += 1
+	_check(both.size()==4 and stems>=110 and clearance>=4.4 and triangles<260000,"Dense stands on both verges, bounded geometry and clear carriageway")
+	print("ROAD_WOODS stems=%d triangles=%d clearance_m=%.2f" % [stems,triangles,clearance])
+
 func _run() -> void:
 	var nodes_before := get_node_count()
 	var orphans_before := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
@@ -334,6 +360,7 @@ func _run() -> void:
 	_check(terrain.report().loaded_sectors == 2,"First follow creates exactly two sectors")
 	_check(terrain.sectors.has(Plan.sector_id(Plan.sector_for_position(home))),"First batch contains player sector")
 	_drain(terrain,home,"balanced")
+	_roadside_woods(terrain)
 	_check_residency(terrain,home,"balanced")
 	_test_mesh(terrain,home)
 	_test_shared_edge(terrain)

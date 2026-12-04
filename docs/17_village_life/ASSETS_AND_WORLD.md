@@ -66,6 +66,8 @@ Prüfung: `prototype/tests/village_backdrop_test.gd` (Gruppe `village_backdrop`)
 
 ## Neue Regionalorte (öffentlicher Bau, ohne Besetzung)
 
+Am vorhandenen Ostweg liegen **nur zwei** dichte Waldstücke: 75 m auf der Etappe zum Weidenhof und 158 m auf der Etappe zur Kalkhofkehre. Eichen und Hainbuchen bilden das Kronendach, Hasel und Weißdorn den Saum. Die Tränke, die Weggabelung, die Herbergstür und der überwiegende Teil der Straße bleiben offen. `regional_land_review.gd -- /absoluter/privater/ordner ostweg` zeigt Wald und Öffnung auf Augenhöhe; `regional_terrain_test.gd` zählt die tatsächlichen Stämme und prüft ihre Lage zur Fahrspur.
+
 Die **Westlichen Höfe** gruppieren Speicher, Unterkünfte, Brunnen, Olivenhain und Feldstreifen um einen Gutshof. Im **Dorf an den Ostbrüchen** folgt die Häuserzeile dem Transportweg zwischen Abbau, Steinlager und offenen Werkstätten. **Ripa Frumentaria** ist eine fiktive Flusshandelsstadt: drei hölzerne Landestege, eine dem tatsächlichen Ufer folgende Speicherstraße und dahinter Läden, mehrgeschossige Insulae und eine Basilika. Keine Kopie eines Stadtplans; die Fernverbindungen sind nach wie vor geplant.
 
 Hinter Ripas Insulae führt eine zweite, **3,20 m breite Fassadengasse** aus neun engen Stadthäusern und drei Werkstatt-/Tabernamodulen zum Platz vor der Basilika. Die Fassaden und ihre Türöffnungen stammen aus `roman_quarter/workshop`, die Nahkollision aus den zugehörigen vereinfachten Originalen. Querwege verbinden beide Enden mit der Hauptstraße. An den Ostbrüchen führt die Abzweigung in die offene Westseite des bestehenden Abbaumodells, nicht durch die Felswand.

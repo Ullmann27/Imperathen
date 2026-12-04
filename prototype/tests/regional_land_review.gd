@@ -45,22 +45,32 @@ func _run() -> void:
 		"western_pass": Vector2(-9500,-10000)}
 	var settlements := Places.new()
 	stage.add_child(settlements)
+	var station := preload("res://scripts/world/regional_waystation.gd").new()
+	stage.add_child(station)
+	station.setup(Terrain.surface_height)
 	settlements.ground_changed.connect(ground.set_earthworks)
 	var hours := [12]
 	var angles := [0]
 	if args.size() == 2:
 		targets.clear()
-		if args[1] in ["rhine","earth"]:
+		if args[1]=="ostweg":
+			for stand: Dictionary in Terrain.Woods.STANDS:
+				var i := int(stand.leg)
+				var a := Terrain.Footpath.WAYPOINTS[i]
+				var axis := a.direction_to(Terrain.Footpath.WAYPOINTS[i+1])
+				targets["wald"+str(i)] = a+axis*(float(stand.start_m)+33)
+			targets["weidenhof"] = Terrain.Footpath.WAYPOINTS[2]
+		elif args[1] in ["rhine","earth"]:
 			settlements.sync_tribes(preload("res://scripts/domain/tribal_world.gd").new_state(58))
 		elif args[1] != "roman":
-			printerr("Select roman, rhine or earth.")
+			printerr("Select roman, rhine, earth or ostweg.")
 			quit(2)
 			return
 		if args[1] == "earth":
 			var site: Dictionary = settlements.places.tribe_ubii_rhine_s1
 			targets["work_pit"] = site.center+Vector2(10,8)
 			targets["ditch"] = site.center+Terrain.Earth.rim(site.center,0,Terrain.Earth.radius(site.counts.longhouse)+24.5)
-		else:
+		elif args[1]!="ostweg":
 			for id: String in settlements.places:
 				if (args[1] == "rhine") == id.begins_with("tribe_"):
 					targets[id] = settlements.places[id].center
@@ -70,6 +80,7 @@ func _run() -> void:
 	for id: String in targets:
 		var point: Vector2 = targets[id]
 		var target := Vector3(point.x, Terrain.surface_height(point) + 2.0, point.y)
+		station.follow_architecture(point)
 		far.follow(target, "balanced")
 		for i in 45:
 			ground.follow(target, "balanced")
@@ -85,6 +96,12 @@ func _run() -> void:
 					eye = Vector3(6,1.3,-.4) if id=="work_pit" else Vector3(5,2,6)
 					target.y = Terrain.cut_surface(point,settlements.cuts)+.16
 				camera.position = target + eye.rotated(Vector3.UP,deg_to_rad(angle))
+				if args.size()==2 and args[1]=="ostweg":
+					var leg := 2 if id=="wald2" else 1
+					var axis := Terrain.Footpath.WAYPOINTS[leg].direction_to(Terrain.Footpath.WAYPOINTS[leg+1])
+					var toward := point+axis*16 if id!="weidenhof" else Terrain.Footpath.HAMLET
+					camera.position = Vector3(point.x,Terrain.surface_height(point)+1.58,point.y)
+					target = Vector3(toward.x,Terrain.surface_height(toward)+1.7,toward.y)
 				camera.look_at(target)
 				await process_frame
 				await RenderingServer.frame_post_draw

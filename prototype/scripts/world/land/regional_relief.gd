@@ -5,6 +5,7 @@ const WEST_LAKE := Vector2(-17200, -6400)
 const BRIDGE := Vector2(750, 1750)
 const FORD := Vector2(-8500, 9500)
 const WEST_FORD_Z := -1500.0
+const WOOD_GLADE := Vector2(-4330,-5925)
 
 static func _reach(z: float, start: Vector2, end: Vector2, bend: float) -> float:
 	var t := clampf((z - start.y) / (end.y - start.y), 0.0, 1.0)
@@ -23,7 +24,8 @@ static func tributary_x(z: float) -> float:
 static func woodland(p: Vector2) -> float:
 	var d := minf(((p - Vector2(-4300,-5900)) / Vector2(2600,1250)).length(),
 		((p - Vector2(9300,-4600)) / Vector2(3300,2050)).length())
-	return 1.0 - smoothstep(.62, 1.0, d + .09 * sin(p.x * .003) * cos(p.y * .004))
+	var opening := minf(p.distance_to(WOOD_GLADE),p.distance_to(Vector2(9360,-4550)))
+	return (1.0-smoothstep(.62,1.0,d+.09*sin(p.x*.003)*cos(p.y*.004)))*smoothstep(17,35,opening)
 
 static func _lake(p: Vector2, center: Vector2, radii: Vector2, level: float) -> Vector2:
 	var d := (p - center) / radii

@@ -3429,6 +3429,7 @@
 - `static func at_counter(player: Vector3) -> bool`
 - `func setup(height: Callable) -> void`
 - `func update_nearby(player: Vector3, receipt: Dictionary, delta := 1.0) -> void`
+- `func follow_architecture(point: Vector2) -> void`
 
 ## prototype/scripts/world/roe_foot_placement.gd
 
@@ -3467,6 +3468,8 @@
 - `extends RefCounted`
 - `static func ground_tint(point: Vector2) -> Color`
 - `static func add_cell(sector: Node3D, size: float, surface_height: Callable) -> void`
+- `static func draw_batches(grove: Node3D,batch: Dictionary) -> int`
+- `static func add_plant(batch: Dictionary, stems: Array[Transform3D], origin: Vector3, point: Vector2, height: Callable, species: String, factor: float, lod: int, yaw: float, solid: bool) -> bool`
 - `static func add_collision(sector: Node3D) -> void`
 - `static func remove_collision(sector: Node3D) -> void`
 

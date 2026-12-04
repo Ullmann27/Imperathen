@@ -40,9 +40,19 @@ static func add_cell(sector: Node3D, size: float, surface_height: Callable) -> v
 	var stems: Array[Transform3D] = []
 	for tree: Vector2 in EDGE_OAKS:
 		if region.has_point(tree):
-			_add_plant(batch,stems,sector.position,tree,surface_height,"quercus_robur",1.04,2,tree.x*.6,true)
+			add_plant(batch,stems,sector.position,tree,surface_height,"quercus_robur",1.04,2,tree.x*.6,true)
 	_sample_plants(batch,stems,sector.position,region,surface_height,true)
 	_sample_plants(batch,stems,sector.position,region,surface_height,false)
+	var count_triangles := draw_batches(grove,batch)
+	var stone_count := _add_stones(grove, region, sector.position, surface_height)
+	if stems.is_empty() and count_triangles == 0 and stone_count == 0:
+		grove.free()
+		return
+	grove.set_meta("west_visible_triangles",count_triangles)
+	grove.set_meta("west_stem_count",stems.size())
+	grove.set_meta("west_stem_transforms",stems)
+
+static func draw_batches(grove: Node3D,batch: Dictionary) -> int:
 	var count_triangles := 0
 	for key: String in batch:
 		var plants: Dictionary = batch[key]
@@ -68,13 +78,7 @@ static func add_cell(sector: Node3D, size: float, surface_height: Callable) -> v
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if int(plants.lod) == 3 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		grove.add_child(node)
 		count_triangles += int(plants.triangles)*positions.size()
-	var stone_count := _add_stones(grove, region, sector.position, surface_height)
-	if stems.is_empty() and count_triangles == 0 and stone_count == 0:
-		grove.free()
-		return
-	grove.set_meta("west_visible_triangles",count_triangles)
-	grove.set_meta("west_stem_count",stems.size())
-	grove.set_meta("west_stem_transforms",stems)
+	return count_triangles
 
 
 static func _add_track(sector: Node3D, region: Rect2, surface_height: Callable) -> void:
@@ -164,7 +168,7 @@ static func _sample_plants(batch: Dictionary, stems: Array[Transform3D], origin:
 				species = "quercus_robur" if c < .40 else ("carpinus_betulus" if c < .84 else "acer_campestre")
 			var variant := rng.randf_range(.74, 1.12) if canopy else rng.randf_range(.43,.88)
 			var lod := 2 if Trail.is_near_route(p,18.0) else 3
-			if _add_plant(batch,stems,origin,p,height,species,variant,lod,rng.randf_range(-PI,PI),canopy):
+			if add_plant(batch,stems,origin,p,height,species,variant,lod,rng.randf_range(-PI,PI),canopy):
 				count += 1
 
 
@@ -182,7 +186,7 @@ static func _accept_wood_point(p: Vector2, canopy: bool) -> bool:
 	return ray.distance_to(p) >= (OUTLOOK_CLEARANCE if canopy else 6.0)
 
 
-static func _add_plant(batch: Dictionary, stems: Array[Transform3D], origin: Vector3, point: Vector2, height: Callable, species: String, factor: float, lod: int, yaw: float, solid: bool) -> bool:
+static func add_plant(batch: Dictionary, stems: Array[Transform3D], origin: Vector3, point: Vector2, height: Callable, species: String, factor: float, lod: int, yaw: float, solid: bool) -> bool:
 	var key := species + "_" + str(lod)
 	if not batch.has(key):
 		var asset: Dictionary = Library.asset(species)
