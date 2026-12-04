@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+KALKHOF_WALK {"bodenverluste":0,"budget":{"dreiecke":145112,"kamera_fern_m":650.0,"kollisionsformen":33,"mesh_nodes":58,"multimeshes":3,"pflanzen":54,"terrain":{"active_limit":33,"collision_limit":1,"collision_sectors":1,"inhabited_content":"authored village and Weidenhof; distant settlements remain planned","last_collider_builds":0,"last_mesh_builds":0,"last_unloads":0,"loaded_sectors":33,"pending_collisions":0,"pending_sectors":0,"pending_work":0,"prefetch_sectors":0,"quality":"low","resident_limit":145,"retiring_sectors":0,"support_sectors":1,"triangles":9478,"world_size_m":32000.0},"wald_sichtweite_m":115.0},"ende":"(398.4135, -105.3133)","fehler":[],"hoehe_max_m":25.8253784179688,"hoehe_min_m":19.6012306213379,"horizontale_strecke_m":203.975174499676,"start":"(398.3643, -105.2372)","wandanschlag_x_lokal_m":2.7728271484375}
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+KALKHOF_CAMERA {"augen":"(434.0, 25.06572, -124.0)","datei":"morgen.jpg","draw_calls":146,"groesse":"(960, 540)","render_objekte":146,"render_primitiven":138906,"weltsekunde":32400}
+KALKHOF_CAMERA {"augen":"(434.0, 25.06572, -124.0)","datei":"abend.jpg","draw_calls":185,"groesse":"(960, 540)","render_objekte":185,"render_primitiven":138906,"weltsekunde":64800}
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REGIONAL_TERRAIN_TIMING calls=1026 total_ms=1090.256 maximum_call_ms=42.978 environment=headless_cpu_not_device_fps
+REGIONAL_TERRAIN_RESULT checks=8937 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REGIONAL_MAP_RESULT checks=134 failures=0
+REGIONAL_MAP_PASS
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PORT_JOURNEYS_RESULT checks=37 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Missing offline workplace bake: res://assets/architecture/workplaces/valdora_taberna_01.tscn
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] build (res://scripts/world/village/authored_workplaces.gd:77)
+       [1] show_origin (res://scripts/world/regional_village.gd:99)
+       [2] setup (res://scripts/world/game_world.gd:234)
+       [3] _run (res://tests/regional_footpath_test.gd:33)
+ERROR: Missing offline workplace bake: res://assets/architecture/workplaces/valdora_fabrica_01.tscn
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] build (res://scripts/world/village/authored_workplaces.gd:77)
+       [1] show_origin (res://scripts/world/regional_village.gd:99)
+       [2] setup (res://scripts/world/game_world.gd:234)
+       [3] _run (res://tests/regional_footpath_test.gd:33)
+IMPERATHEN_VEGETATION_RENDER_PATH animated_world_space trees=2326 card_chunks=786
+REGIONAL_TRAVERSE_WALK {"distance_m":1780.79,"elapsed_seconds":1239.55,"end_xz_m":[1499.85803222656,-749.883361816406],"max_ground_offset_error_m":0.005,"sector_crossings":9,"sectors":10,"speed_m_s":1.45,"ungrounded_frames":0}
+REGIONAL_QUARRY {"origin":[1503.10278320312,76.4960250854492,-752.524475097656],"visible_meshes":5,"yaw_degrees":39.1330531703057}
+REGIONAL_FOOTPATH {"failures":[],"physics_hz":60,"rendered_entrance_m":44.0,"riding_speed_capsule_only":{"distance_m":1780.58,"elapsed_seconds":617.35,"end_xz_m":[1499.86108398438,-749.886596679688],"max_ground_offset_error_m":0.003,"sector_crossings":9,"sectors":10,"speed_m_s":2.9,"ungrounded_frames":0},"walk":{"distance_m":1780.79,"elapsed_seconds":1239.55,"end_xz_m":[1499.85803222656,-749.883361816406],"max_ground_offset_error_m":0.005,"sector_crossings":9,"sectors":10,"speed_m_s":1.45,"ungrounded_frames":0},"waypoint_length_m":1780.99028015137}
