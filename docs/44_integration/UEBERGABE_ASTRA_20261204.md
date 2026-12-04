@@ -16,7 +16,24 @@ vorankommen.
 - Mehrere Dörfer, römisch und germanisch.
 - Eine Weltkarte mit Gebirgen, Tälern und Seen, wie sie damals üblich waren.
 
-Abschnitt 4 sagt, wie die gekauften Meshy-Bewegungen auf die Figuren kommen. Abschnitt 9 ist der Arbeitsplan.
+Abschnitt 4 sagt, wie die gekauften Meshy-Bewegungen auf die Figuren kommen. Abschnitt 10 ist der Arbeitsplan.
+
+### 0. Arbeitsteilung (Heinz, 04.12.2026): Astra arbeitet ohne private Dateien
+
+Diese Regel geht allen anderen Abschnitten dieser Datei vor.
+
+- **Astra hat keinen Zugang zum privaten GitLab, zu Google Drive und zur Meshy-API. Das ist so gewollt.** Das
+  Repository ist öffentlich; so kann nichts Privates hineingeraten. Astra nimmt keine private Datei als vorhanden an.
+- **Astra pusht nur auf GitHub**, in `qa/imperathen-valdora-playable-kuwojo`. Die Regel „gleicher Hash auf GitHub und
+  GitLab“ gilt für Astra nicht. Den GitLab-Spiegel zieht Claude nach.
+- **Claude übernimmt alles, was private Dateien braucht:** den GitLab-Spiegel, die private Sicherung, den Einbau
+  von Figuren und Bewegungen (Abschnitt 4.2) und die Prüfung im Bild mit den echten Figuren.
+- **Astras Schwerpunkt** sind Code, Daten und Welt (Abschnitt 10). Code, der private Dateien braucht, darf Astra
+  vorbereiten, markiert ihn aber als „ungetestet, braucht private Dateien“.
+- Rollen ohne Figur bleiben abwesend; keine Platzhalterfiguren. Astra führt eine Bedarfsliste: je Rolle die benötigte
+  Meshy-Figur mit Beschreibung und geschätzten Credits.
+- Die Abschnitte 2.2, 2.3, 3 und 4.2 beschreiben den privaten Bestand, damit Astra weiß, was es gibt und wie es
+  angeschlossen wird. Ausführen kann sie nur, wer privaten Zugang hat.
 
 ---
 
@@ -135,6 +152,9 @@ https://www.meshy.ai/terms-of-use
 - Abgleichbewegung heute: die gekaufte Bewegung `pick_up` der jeweiligen Figur (3 Credits je Figur).
 
 ### 4.2 Was noch zu tun ist
+
+Nach Abschnitt 0 führt Claude diese Schritte aus, weil sie private Dateien brauchen. Astra kann den Code dafür
+vorbereiten, besonders den Träger für Vierbeiner in Punkt 3, und markiert ihn als ungetestet.
 
 1. **Die 117 neuen Menschenbewegungen in die Pakete aufnehmen.**
    - Werkzeug: `tools/characters/build_meshy_motion_library.py`. Aufruf: `blender -b -P … -- --raw DIR --keep library_keep.json [--only Unterkategorie,…]`.
@@ -306,16 +326,16 @@ Szenen und Dialoge nicht erfinden; das Drehbuch bei Heinz anfordern.
 
 ## 10. Arbeitsplan für Astra: Figuren, Tiere, offene Welt
 
-Reihenfolge nach Nutzen. Jeder Schritt endet mit: privat sichern, dann einbauen, testen, im Bild prüfen, committen und
-auf GitHub und GitLab pushen.
+Reihenfolge nach Nutzen. Für Astra endet jeder Schritt mit: testen (soweit Godot läuft), im Bild prüfen (soweit
+möglich), nur benannte Dateien committen und auf GitHub pushen. Sichern und Spiegeln auf GitLab übernimmt Claude
+(Abschnitt 0).
 
 1. **Umgebung klären (zuerst, ohne Änderungen).**
-   - Prüfen und Heinz in einer kurzen Liste melden: Kann Astra Godot 4.7.2 headless ausführen? Blender? Gibt es Zugang
-     zum privaten GitLab und zur Meshy-API (Schlüssel hinterlegt Heinz in Astras Einstellungen)? Wie viel Plattenplatz
-     ist frei?
-   - Ohne private Figuren nur an Code, Daten und Welt arbeiten und das ehrlich sagen.
-2. **Bewegungen anwenden** (Abschnitt 4.2, Punkte 1–3): die 117 neuen Bewegungen in die Pakete, Abgleich auf die
-   kostenlose Gehbewegung, Vierbeiner-Träger mit dem Wolf als erstem Tier.
+   - Heinz in einer kurzen Liste melden: Kann Astra Godot 4.7.2 headless ausführen? Blender? Wie viel Plattenplatz ist
+     frei?
+   - Was ohne Godot nicht geprüft werden kann, ausdrücklich als ungeprüft melden.
+2. **Bewegungen vorbereiten** (Abschnitt 4.2): Astra schreibt nur den Code, besonders den Träger für
+   Vierbeiner-Bewegungen, und markiert ihn als ungetestet. Den Einbau mit den privaten Dateien macht Claude.
 3. **Weltkarte vergrößern und formen.**
    - Den Weltplan von 32 × 32 km mit echter Geländeform füllen: Gebirgszüge mit Pässen, Täler, Seen, Flüsse mit Furten
      und Brücken, Wälder, Küste.
@@ -334,8 +354,10 @@ auf GitHub und GitLab pushen.
    - Personen: Anführer, Gefolgsleute, Krieger mit Waffen der Zeit (Framea/Speer, Schild, Sax, Axt; kaum Schwerter),
      Handwerker und Händler mit Läden (Tausch).
    - Alles aus den Daten von `bc58_rhine.json` speisen, damit Simulation und Bild übereinstimmen.
-6. **Figuren und Tiere für diese Orte bei Meshy.**
-   - Erst den Bestand prüfen (Abschnitt 2). Dann eine Liste mit Kosten an Heinz.
+6. **Figuren und Tiere für diese Orte: Bedarfsliste für Meshy.**
+   - Astra bestellt nicht selbst; nach Abschnitt 0 hat Astra keinen Meshy-Zugang.
+   - Astra schreibt je Rolle die benötigte Figur oder das Tier mit Beschreibung und geschätzten Credits in eine Liste
+     an Heinz. Vorher prüfen, ob die Rolle schon besetzt ist (Abschnitt 5).
    - Heinz' Regel vom 03.12.: sparsam. Größere Mengen nur, wenn sie wirklich gebraucht werden, und vorher sagen wofür.
    - Bei Meshy die Vorschau prüfen, bevor verfeinert wird, und die Gelenkliste, bevor Clips bestellt werden.
    - Tiere zuerst aus den 11 Arten der Bibliothek (Wolf ist da).
@@ -356,7 +378,8 @@ auf GitHub und GitLab pushen.
 - **Meshy ist Pflicht.** Figuren und Bewegungen nur aus Meshy. Nicht selbst animieren und keine eigenen Skelette oder
   Clips. Eigene Arbeit ist Einbinden, Zeitabgleich und Prüfung am Bild.
 - **Erst sichern, dann einbauen.** Jedes neue Meshy-Ergebnis sofort herunterladen und privat sichern (GitLab und Drive,
-  Prüfsumme zurücklesen). Meshy löscht API-Dateien nach 3 Tagen.
+  Prüfsumme zurücklesen). Meshy löscht API-Dateien nach 3 Tagen. Das macht, wer privaten Zugang hat; nach Abschnitt 0
+  ist das Claude, nicht Astra.
 - **Privat bleibt privat.** Figuren, Rohmodelle, Prüfbilder, Signierschlüssel, Zugangsdaten und APKs mit diesen Assets
   nie in dieses öffentliche Repository, in öffentliche CI-Artefakte oder in Paketregister.
 - **Kein Store-Release.** Kein Merge oder Push auf `main`. Keine parallele Arbeit überschreiben. Keine Käufe und keine
@@ -369,8 +392,8 @@ auf GitHub und GitLab pushen.
 - **Moderation.** Abgelehnte Meshy-Aufträge nicht umformulieren, um die Prüfung zu umgehen.
 - **Trennung.** LUMO, andere Projekte und verworfene Varianten getrennt halten. Der zivile Junge bleibt getrennt vom
   Arena-Marcus.
-- Nur benannte Dateien committen, nie `.import`. Pushen auf GitHub und GitLab mit gleichem Hash (GitLab mit
-  `-o ci.skip`).
+- Nur benannte Dateien committen, nie `.import`. Astra pusht nur auf GitHub (Abschnitt 0). Claude spiegelt danach auf
+  GitLab mit gleichem Hash (`-o ci.skip`).
 
 ---
 
