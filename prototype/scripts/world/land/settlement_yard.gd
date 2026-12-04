@@ -10,6 +10,9 @@ const MODELS := {
 	"trough":"world/waystation/trough", "quarry":"world/road_landmarks/old_quarry",
 	"longhouse":"landscape/wood_longhouse", "pales":"village/palisade_bay",
 	"olive":"landscape/olive_mid","amphora":"legio/transport_amphora","basket":"legio/neighbour_basket",
+	"shrine":"meshy/props/world_shrine_roadside_1", "wall":"meshy/props/world_drystone_wall_1",
+	"limestone":"meshy/props/resource_limestone_1", "woodpile":"meshy/props/resource_firewood_1",
+	"pitcher":"legio/water_pitcher",
 	"domus":"roman_quarter/workshop/roman_narrow_domus", "fabrica":"roman_quarter/workshop/roman_workshop",
 	"insula":"world_expansion/architecture/insula_lod%d",
 	"taberna":"world_expansion/architecture/taberna_lod%d",
@@ -28,19 +31,22 @@ var center: Vector2
 var lod: int
 var buildings := {}
 var cuts := {}
+var _local_ground: Callable
 var _batches := {}
 var _surfaces := {}
 var _body := StaticBody3D.new()
 
-func setup(at: Vector2, level: int, ground_cuts: Dictionary = {}) -> void:
+func setup(at: Vector2, level: int, ground_cuts: Dictionary = {}, local_ground := Callable()) -> void:
 	center = at
 	lod = level
 	cuts = ground_cuts
-	position = Vector3(at.x, Terrain.surface_height(at), at.y)
+	_local_ground = local_ground
+	position = Vector3(at.x,float(local_ground.call(at)) if local_ground.is_valid() else Terrain.surface_height(at),at.y)
 	add_child(_body)
 	_body.collision_mask = 0
 
 func height(p: Vector2) -> float:
+	if _local_ground.is_valid(): return float(_local_ground.call(center+p))-position.y
 	return Terrain.cut_surface(center+p,cuts)-position.y
 
 static func _parts(kind: String, level: int, collision := false) -> Array:

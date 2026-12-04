@@ -40,6 +40,11 @@ static func _farm(y: Yard) -> void:
 	y.path(Vector2(-1,43),Vector2(-1,-10),4)
 	y.path(Vector2(-22,13),Vector2(14,13),3)
 	y.path(Vector2(-20,-2),Vector2(15,-2),3)
+	y.model("shrine",3.9,30,65)
+	y.model("olive",7.8,31,42)
+	for z: float in [27.0,31.0,35.0]:
+		y.model("wall",-5.4,z,87)
+	_cart(y,Vector2(-8,34),-14)
 	y.model("well",4,4)
 	y.model("trough",-17,7,90)
 	y.model("table",-17,0)
@@ -58,6 +63,9 @@ static func _quarry(y: Yard) -> void:
 	y.model("barn",30,3,155)
 	if y.lod > 0: return
 	y.path(Vector2(-44,2),Vector2(38,14),4)
+	for i in 3:
+		y.model("limestone",-39+i*3.1,-1.7,-35+i*31,Vector3.ONE*(.64+i*.13))
+	_cart(y,Vector2(-31,8),64)
 	for i in range(1,QUARRY_APPROACH.size()):
 		y.path(QUARRY_APPROACH[i-1],QUARRY_APPROACH[i],3.2)
 	y.model("trough",-12,5,-10)

@@ -98,8 +98,18 @@ static func build(y: Yard, site: Dictionary) -> void:
 				"palisade": _perimeter(y,radius+21+i*4)
 			y.buildings[kind] = i+1
 	if y.lod != 0: return
-	y.path(_rim(y,PI*.5,radius+33),Vector2(0,0),3.7)
+	var gate := _rim(y,PI*.5,radius+33)
+	y.path(gate,Vector2(0,0),3.7)
 	y.path(Vector2(-17,0),Vector2(16,0),2.8)
+	if site.fuel and int(counts.smithy)>0:
+		y.model("woodpile",gate.x+5.0,gate.y-2.0,32)
+	if site.pin.kind=="town" and int(counts.hall)>0:
+		for side: int in [-1,1]:
+			var z := float(side)*2.1
+			y.beam(Vector3(4.0,y.height(Vector2(4,z))+.29,z),Vector3(7.0,y.height(Vector2(7,z))+.29,z),.50,.52,"wood")
+	elif int(counts.watchpost)>0 and int(counts.smithy)==0:
+		y.model("table",gate.x-5.0,gate.y-3,76)
+		y.model("pitcher",gate.x-5.0,gate.y-3,15,Vector3.ONE,.88)
 	var fields := int(site.fields)
 	for i in ceili(fields/30.0):
 		var angle := phase+(i+0.5)*TAU/maxi(3,ceili(fields/30.0))

@@ -3320,7 +3320,7 @@
 ## prototype/scripts/world/land/settlement_yard.gd
 
 - `extends Node3D`
-- `func setup(at: Vector2, level: int, ground_cuts: Dictionary = {}) -> void`
+- `func setup(at: Vector2, level: int, ground_cuts: Dictionary = {}, local_ground := Callable()) -> void`
 - `func height(p: Vector2) -> float`
 - `func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, lift := 0.0, charred := false) -> void`
 - `static func paint(kind: String) -> StandardMaterial3D`
