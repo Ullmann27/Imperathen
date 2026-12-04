@@ -5,7 +5,9 @@ extends RefCounted
 const PATH := "res://assets/meshy/characters/%s_%d.glb"
 const SUPPORTED := ["unit_roman_signifer", "unit_germanic_axe_fighter", "unit_legacy_blacksmith", "unit_legacy_tunic_villager", "story_julia", "story_silvanus", "story_aurelia", "story_decimus", "story_cassia", "story_severus", "story_marcus", "story_titus",
 	"story_gaius", "story_felix", "story_octavia",
-	"story_terentia_r2", "story_philon", "story_rutilus", "story_malchio", "combat_hero", "combat_legionary", "combat_raider",
+	"story_terentia_r2", "story_philon", "story_rutilus", "story_malchio",
+	"story_town_freedman", "story_town_servant", "story_town_farmer", "story_town_greying_man",
+	"story_town_cloth_merchant", "story_town_townsman", "story_town_woman", "combat_hero", "combat_legionary", "combat_raider",
 	"combat_archer", "combat_spearman", "combat_officer"]
 ## A recovered story face belongs to that person, not to a random crowd slot.
 ## The story_* figures are the owner's individual Meshy originals with Meshy's
@@ -16,9 +18,15 @@ const OWNER_STORY := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy
 	# training yard. He is not the carter Titus of the village.
 	"magister_titus": "story_titus",
 	# Residents of Valdora with a figure of their own (03.12.2026), each a person
-	# with their own face. The carter Titus has none yet and is not shown.
+	# with their own face.
 	"gaius": "story_gaius", "felix": "story_felix", "octavia": "story_octavia",
-	"terentia": "story_terentia_r2", "philon": "story_philon", "rutilus": "story_rutilus", "malchio": "story_malchio"}
+	"terentia": "story_terentia_r2", "philon": "story_philon", "rutilus": "story_rutilus", "malchio": "story_malchio",
+	# Town pool commissioned on 04.12.2026 (tools/characters/build_story_parent.py):
+	# seven Meshy figures cast to the residents whose age and trade they show.
+	# The carter Titus is played by the cloth merchant figure.
+	"hilarus": "story_town_freedman", "marcellus": "story_town_servant", "leontius": "story_town_farmer",
+	"cassian": "story_town_greying_man", "titus": "story_town_cloth_merchant", "naso": "story_town_townsman",
+	"livia": "story_town_woman"}
 ## Unnamed fighters the owner commissioned on 04.12.2026: each combat role is
 ## one exact Meshy figure with its own skeleton and clips. A role never borrows
 ## a resident's face, and a resident never fills a combat role.
@@ -30,7 +38,7 @@ const COMBAT_CAST := {"player": "combat_hero", "legionary": "combat_legionary", 
 const YOUTH_FRIEND := "story_marcus"
 ## The one appearance each named original may be shown as.
 const OWNER_APPEARANCE := {"julia": "civilian_woman", "aurelia": "civilian_woman", "cassia": "civilian_woman", "decimus": "elder", "severus": "legionary",
-	"octavia": "civilian_woman", "terentia": "civilian_woman"}
+	"octavia": "civilian_woman", "terentia": "civilian_woman", "leontius": "elder", "livia": "civilian_woman"}
 
 ## Metres one cycle of the figure's own walking and running clip covers,
 ## measured on the feet by tools/characters/build_story_parent.py.
@@ -50,6 +58,13 @@ const OWNER_STRIDES := {
 	"story_philon": {"march": 1.414, "run": 2.922},
 	"story_rutilus": {"march": 1.503, "run": 3.109},
 	"story_malchio": {"march": 1.457, "run": 3.011},
+	"story_town_freedman": {"march": 1.264, "run": 2.693},
+	"story_town_servant": {"march": 1.326, "run": 2.822},
+	"story_town_farmer": {"march": 1.283, "run": 2.746},
+	"story_town_greying_man": {"march": 1.325, "run": 2.833},
+	"story_town_cloth_merchant": {"march": 1.237, "run": 2.648},
+	"story_town_townsman": {"march": 1.34, "run": 2.782},
+	"story_town_woman": {"march": 1.338, "run": 2.777},
 	"combat_hero": {"march": 1.414, "run": 2.934},
 	"combat_legionary": {"march": 1.362, "run": 2.774},
 	"combat_raider": {"march": 1.367, "run": 2.778},

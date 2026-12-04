@@ -13,7 +13,9 @@ extends SceneTree
 const Library = preload("res://scripts/visuals/meshy_motion_library.gd")
 const MODEL := "res://assets/meshy/characters/%s_%d.glb"
 const FIGURES := ["story_julia", "story_silvanus", "story_aurelia", "story_decimus", "story_cassia", "story_severus", "story_marcus", "story_titus",
-	"story_gaius", "story_felix", "story_octavia"]
+	"story_gaius", "story_felix", "story_octavia",
+	"story_town_freedman", "story_town_servant", "story_town_farmer", "story_town_greying_man",
+	"story_town_cloth_merchant", "story_town_townsman", "story_town_woman"]
 const FEET := ["Foot_L", "Foot_R", "Toe_L", "Toe_R"]
 const OFF_GROUND := ["Climbing", "FallingFreely", "HangingfromLedge", "Swimming"]
 ## Moves the game teaches or shows, always measured; every EVERY-th other clip

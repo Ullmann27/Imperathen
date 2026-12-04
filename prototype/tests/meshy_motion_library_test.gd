@@ -22,11 +22,19 @@ const FIGURES := {
 	"story_aurelia": ["sit_down", "wave", "talk3", "agree"],
 	## Fighting moves Meshy animated on the drill master's own rig.
 	"story_titus": ["own_sword_slash", "own_jab", "own_archery_shot"],
+	## Town pool (04.12.2026): build_story_parent.py straightens the stand of
+	## idle, talk and look on six of them, so those compare only their
+	## untouched pick-up; the woman keeps all four as Meshy delivered them.
+	"story_town_freedman": ["pick_up"], "story_town_servant": ["pick_up"],
+	"story_town_farmer": ["pick_up"], "story_town_greying_man": ["pick_up"],
+	"story_town_cloth_merchant": ["pick_up"], "story_town_townsman": ["pick_up"],
+	"story_town_woman": ["idle", "talk", "look", "pick_up"],
 }
 const SAME := {"idle": "idle_4", "sit_down": "stand_to_sit_transition_male", "sit_idle": "chair_sit_idle_male", "stand_up": "sit_to_stand_transition_male",
 	"wave": "wave_one_hand", "talk2": "talk_passionately", "talk3": "talk_with_left_hand_on_hip", "agree": "agree_gesture",
 	"listen": "listening_gesture", "idle2": "idle_4",
-	"own_sword_slash": "right_hand_sword_slash", "own_jab": "left_jab_from_guard", "own_archery_shot": "archery_shot"}
+	"own_sword_slash": "right_hand_sword_slash", "own_jab": "left_jab_from_guard", "own_archery_shot": "archery_shot",
+	"talk": "talk_with_hands_open", "look": "short_breathe_and_look_around", "pick_up": "male_bend_over_pick_up"}
 const POINTS := ["Hand_L", "Hand_R", "Foot_L", "Foot_R", "Head"]
 ## Most a hand, foot or head may stand away from Meshy's own result. Measured
 ## on 03.12.2026 after each figure kept its own place of hips and ankles:

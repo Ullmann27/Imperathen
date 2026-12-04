@@ -13,7 +13,9 @@ extends SceneTree
 
 const FacialMotion = preload("res://scripts/visuals/facial_motion.gd")
 const FIGURES := ["story_julia", "story_silvanus", "story_cassia", "story_aurelia", "story_severus", "story_decimus",
-	"story_gaius", "story_octavia", "story_marcus", "story_titus", "story_felix"]
+	"story_gaius", "story_octavia", "story_marcus", "story_titus", "story_felix",
+	"story_town_freedman", "story_town_servant", "story_town_farmer", "story_town_greying_man",
+	"story_town_cloth_merchant", "story_town_townsman", "story_town_woman"]
 ## A shape may move nothing further from the head joint than this.
 const HEAD_REACH_M := 0.22
 const LID_TRAVEL_MIN_M := 0.003

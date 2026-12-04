@@ -309,7 +309,7 @@ committet.
 | Spieler zivil | `hero_meshy_italia_civil_0..3` | Original von Heinz. Per Prüfsumme festgeschrieben; Änderungen nur mit Freigabe. |
 | Story (Meshy) | Julia, Silvanus, Aurelia, Decimus, Cassia, Severus, Marcus (Dorffreund), Titus, Gaius, Felix, Octavia, Terentia, Philon, Rutilus, Malchio | eingebaut. Freigegeben: Julia und Silvanus. Die übrigen warten auf Heinz. |
 | Kampf (Meshy) | Held, Legionär, Plünderer, Bogenschütze, Speerträger, Offizier | gebaut und in `COMBAT_CAST` eingetragen. Im Bild **nicht abgenommen** (Abschnitt 7). |
-| Stadtpool (Meshy) | 12 Figuren, u. a. Händler, Matrone, Töpfer, Hafenträger, Marktfrau, Diener, Bauer, alter Mann, alte Frau | bei Meshy gerigget und gesichert (`rig_town_pool_*`), **noch nicht gebaut** |
+| Stadtpool (Meshy) | 12 Figuren, u. a. Händler, Matrone, Töpfer, Hafenträger, Marktfrau, Diener, Bauer, alter Mann, alte Frau | bei Meshy gerigget und gesichert (`rig_town_pool_*`). **Nachtrag 04.12.:** 7 gebaut und Dorfbewohnern zugeordnet, 5 nicht gebaut, siehe `STADTFIGUREN_20261204.md`. Abnahme durch Heinz offen. |
 | Ältere Originale | `unit_legacy_blacksmith`, `unit_legacy_tunic_villager`, `unit_roman_signifer`, `unit_germanic_axe_fighter` | erlaubt; ohne Finger, `hand_posture` rot |
 | Tiere | Reh (im Spiel), Wolf (Rig + 127 Bewegungen) | siehe 4.2 Punkt 3 |
 

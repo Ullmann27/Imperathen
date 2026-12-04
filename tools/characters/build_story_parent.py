@@ -100,6 +100,29 @@ PEOPLE = {
                         "sha256": "5f07112c3c85dab06a727baa51caa4cbbdac26ded86109bc138372d585a482e9"},
     "combat_officer": {"asset": "combat_officer", "height": 1.76, "stand_tall": 0.75,
                        "sha256": "5f8234e12ce9775e792fcae2be4e4f13dcbd94f65e34975d057f0a72cb6b9977"},
+    # Town pool commissioned on 04.12.2026: twelve people of a Roman town, each
+    # generated from text, refined, rigged by Meshy with finger joints and given
+    # four Meshy actions (Idle 4, Talk with Hands Open, Short Breathe and Look
+    # Around, Male Bend Over Pick Up; walking and running come with the rig).
+    # Seven are built. Not built: the old woman and the market woman (a man's
+    # beard on a woman's face), the dock porter (thumb and one finger chain per
+    # hand). The matron and the potter wait for the owner's eye (matron's face
+    # reads as a man's; red patches on the potter's cheeks). Not yet seen by the
+    # owner. Meshy did not keep to age: a figure plays the age it shows.
+    "town_freedman": {"asset": "story_town_freedman", "height": 1.71, "stand_tall": 0.75,
+                      "sha256": "c4446e5d03cbebe5f282ed4af9735261c0e08477d49db06219b17ab921b62835"},
+    "town_servant": {"asset": "story_town_servant", "height": 1.70, "stand_tall": 0.75,
+                     "sha256": "f052990f2b1751bf0a3f721e3289d78e8f54e36155fb6d2a837df35a69796b86"},
+    "town_farmer": {"asset": "story_town_farmer", "height": 1.73, "stand_tall": 0.75,
+                    "sha256": "7c5feacbf4e6969ebfd930e15b143f48bf3fb8ff945a6863fa6a30043869bd50"},
+    "town_greying_man": {"asset": "story_town_greying_man", "height": 1.68, "stand_tall": 0.75,
+                         "sha256": "5cd0090712c4d7a27823961dcd34279563cf1b260162e94ace2413dbfdf4c045"},
+    "town_cloth_merchant": {"asset": "story_town_cloth_merchant", "height": 1.72, "stand_tall": 0.75,
+                            "sha256": "6b3a1ad97ee34cfa9890dad06e82264bc8ce6d32d3e4fe789f4a430efbaf1c8b"},
+    "town_townsman": {"asset": "story_town_townsman", "height": 1.77, "stand_tall": 0.75,
+                      "sha256": "e7fdf73e21414868e04015a668d3c03190f05f90637e29b988ea9ecb057cbe24"},
+    "town_woman": {"asset": "story_town_woman", "height": 1.63,
+                   "sha256": "7babc6b74626ca9efd9d55ccb033ddbdae3a2c7a85bda814fa6fb8d5ea62823a"},
 }
 TIERS = ((0, 32000, 2048), (1, 12000, 1024), (2, 4000, 512), (3, 1400, 256))
 # The nearest tier keeps the hands as delivered; the others are never seen close.

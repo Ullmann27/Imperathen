@@ -16,9 +16,11 @@ const FIXTURE := "res://tests/fixtures/mission_bridge_data/handoff_i02_correct_v
 # Independent source receipts: docs/44_integration/evolution/asset-{sextus,vibius}-stage.json
 # and, for every named resident with a Meshy figure of their own, MANIFEST.sha256 of the
 # public archive branch figuren-archiv-20261204 (f09c95ff), runtime/prototype/assets/meshy/characters/.
+# The town pool cast on 04.12.2026 (hilarus to livia) is pinned to the build manifest of the private
+# figure backup stadtfiguren_gebaut_20261204 (stadtfiguren_gebaut_20261204_MANIFEST.tsv, commit 3a41a606).
 # These pins are kept apart from the runtime registry on purpose: a figure only counts as cast
 # when the installed bytes equal the archived Meshy original.
-const OWNER := {"sextus":"unit_legacy_blacksmith", "vibius":"unit_legacy_tunic_villager", "julia":"story_julia", "silvanus":"story_silvanus", "aurelia":"story_aurelia", "decimus":"story_decimus", "cassia":"story_cassia", "severus":"story_severus", "magister_titus":"story_titus", "gaius":"story_gaius", "felix":"story_felix", "octavia":"story_octavia"}
+const OWNER := {"sextus":"unit_legacy_blacksmith", "vibius":"unit_legacy_tunic_villager", "julia":"story_julia", "silvanus":"story_silvanus", "aurelia":"story_aurelia", "decimus":"story_decimus", "cassia":"story_cassia", "severus":"story_severus", "magister_titus":"story_titus", "gaius":"story_gaius", "felix":"story_felix", "octavia":"story_octavia", "hilarus":"story_town_freedman", "marcellus":"story_town_servant", "leontius":"story_town_farmer", "cassian":"story_town_greying_man", "titus":"story_town_cloth_merchant", "naso":"story_town_townsman", "livia":"story_town_woman"}
 const HASHES := {
 	"sextus":["9087d2b653bde81b6a3542d30561884fabc6b83b9070219922a2dd39e90f0a8d","b0fd3b707dc099fc26c0b09d719b1a29708304de9aeb9caefed672055dee1996","74350801003b757b615507b98d34f003cf7d1396bb0460424bb0421eae152b00","df96173a9ee3f46805cf6d96324e7dadfd32fe994107529fb0e267f19b1495eb"],
 	"vibius":["38def67d17497244ea9b066f137480c106f97c40a55e833861253c5e4dece9b0","dd92e8f710dab8a06582586a4a8be96ee9bc0975f305244a3fdb790e88caa487","51a40cf1fc1532f257a4f95402da2c8be717e41342aae5d369756560cf2a010c","18277372f3b3bf56665e1461b57e6b2b422820aac464151a0012a223d62d5c86"],
@@ -32,6 +34,13 @@ const HASHES := {
 	"gaius":["8f55ffe26563a51a70b79386924822f4abcae322e67802b00a13b94c938412e1","b8327d9050f297de083c94aa4965311433af788f3957cb267addbdd69fa471da","1ffc6d093bef0912d76d85c0f3e99f34647fb0c5aef0179e6f027df7cc9dd72d","b6028c4168fb69892fea8103237c7623df74fc36f42a0f6ad05e65f252c727d2"],
 	"felix":["32c4d02b236fc8f6a5d58a0cf4a9fc17d50df6dafcc858fd16a9dacfc99e7d26","906995a447385c2f0974fa801f53786880c4f0c8b18318e8aec8c652aca23216","76cf910344dc7444e0f04ccd9919b5b98684f84061ffc7b976e4738b9757951b","ed47f3abfb6b5ee9b798211c32d2c5d1c0322fc41503f37ab1a0505ce8244be5"],
 	"octavia":["109965a5751a4fdae91cb6c720127913d82d94f4b5c59a06458ef5f5cf45108d","813d02987cdd709c8b4f2071ae33e2ab38d28f7c7dd54d8235e1b3d248ab2292","39e883978da5b3a9666f6ea6fc71a4556ba7904de607c8a7d707af179602abae","dd1dcf822927f8bb0422809b0887bfa8272ff85b98ce099c25da832b6a4f4451"],
+	"hilarus":["b4bc72fbcc8c2a16230e103fe95bf955e3a294e73c9df275374e0b5dd9ec5de9","bc790efe6a4c951ac1d28445b1fe324ef6661589de8e2820392da0dd01bc3b7f","fe4772286f58128faf732190f1c8397a33d3a7110436c81ef3d7336e4a16957a","7c299a5f0ad669b95aedaa78722134adec9eba1e3777e452f988bdfb946855ad"],
+	"marcellus":["5832294d9dbbb8a65047a44de5d99c0fc1334f282c58756f18690604871b9d28","3929d29480024ce80354354358df24db5975a2af10f826de951e3f2a59418016","d9e3aec59a4a3d27bf236dd02fd4ad880627f944f2435ad7f1c24aad03ef0f86","fe87b44bbd4caf036226a480a1d63c4a9dede97c47a4610eae7d638c5626960f"],
+	"leontius":["37a36b7e8af5db3bed84d5475e51601e55c8f74a25da8a317acd262efe47df08","f7c3aecc754d1a5eddd49a1ad62cdbb7685d7826e16bbc000c3f904d5323742d","8f6e123d29dc8f4cf2e8358664cf606f86a497b5c4e5c61d28fa478845b38461","48ed182fa17ba01dfe063608c21bb1d9bd54af3a1db274627392e9663750ea57"],
+	"cassian":["59c4174d4c9e0ba88d1e76c611a5294c5f43887d7e2eeae663aaf49040d90b6c","35c058e2e6918a6ec34002ad4213a56193d3ddf7468a85fe3eefef8a192b5679","793f54876773d95ccec62bbd22d7ef10f02f0a2dabd07a8c35a1c2249bf335ca","6c9b143f68d3f8d10e5a014759a2fef772a2291e42908cb669de7accf6570b85"],
+	"titus":["52039315a0216e7a8da2006e077a3e1b8dd40c5fa303db0df56f2d7a893cea60","ec4835c8a87581cd6901ef8b00db1c6f479df822f710fd45e6133271686801ab","38805a01ebaae9d0d8419c34c91500dbaf14c4ffe3ec897b941dee1a83ea83c1","9837943566aaffca7c59a9f045b6d697cd9a20745043c28b099df6366590bab9"],
+	"naso":["1e46fbf11e522fecf82298412b1ea36f46e179da916b772cd539042f1a5f6681","cba712296ce5b91d1062fd3bb7c104b70306e7b64d81bd0af49ccba3014d5f22","a833ecbdd0603f5b5caf6ea2da83a4a20d05ab792739d8f7635b1a5ced4dc271","86fb5f4f23e5c03cee06f222639fc0b035ec9db58abd3307018d9edfba8af697"],
+	"livia":["539a855d2211dc877265fc0f764f9678c11398d523e63d9c0611ef556a6c269a","574764d1ace4e963ad0827f98070da12b211eb477c9e98c5f0b01c1f7d12463c","b21da3ebe687309116f4d86e8f83ac05a7a50e043269e62de7e92ddfa470ac3c","c6d2f06b1e6273bf9cb77020a2863aebcd137e02682ad5c65c84837a6acc16d9"],
 }
 var roles := {}
 var origins := {}
