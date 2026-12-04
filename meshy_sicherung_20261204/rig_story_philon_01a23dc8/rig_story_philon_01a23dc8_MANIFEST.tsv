@@ -1,0 +1,3 @@
+task	typ	schluessel	datei	bytes	sha256	fehler
+01a23dc3-3e6f-76aa-b04d-a23d47ed9394	text-to-3d-preview	output.thumbnail_url	rig_story_philon_01a23dc8/text-to-3d-preview_01a23dc3-3e6f-76aa-b04d-a23d47ed9394/output_thumbnail_url__preview.png	127738	78bab5e1b7c06148b099fc8ecfb1f0787a38003f8aae757325a15de897fd75cd	
+01a23dc5-6a05-704b-8c6d-6ff786cd0cd7	text-to-3d-refine	output.thumbnail_url	rig_story_philon_01a23dc8/text-to-3d-refine_01a23dc5-6a05-704b-8c6d-6ff786cd0cd7/output_thumbnail_url__preview.png	136203	192290efe5f010ec2c8766ffdf8eb48189c5e60baf0b92a39f2f15f96773ff7d	
