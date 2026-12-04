@@ -111,3 +111,9 @@ prototype/assets/meshy/motions/*.glb.import
 
 # Private spoken versions of the two Capua tablets.
 /prototype/assets/audio/capua_tablets/
+prototype/assets/meshy/characters/combat_*.glb
+prototype/assets/meshy/characters/combat_*.glb.import
+prototype/assets/meshy/characters/combat_*.jpg
+prototype/assets/meshy/characters/combat_*.jpg.import
+prototype/assets/meshy/characters/combat_*.png
+prototype/assets/meshy/characters/combat_*.png.import

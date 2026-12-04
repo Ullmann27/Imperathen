@@ -18,22 +18,71 @@ vorankommen.
 
 Abschnitt 4 sagt, wie die gekauften Meshy-Bewegungen auf die Figuren kommen. Abschnitt 10 ist der Arbeitsplan.
 
-### 0. Arbeitsteilung (Heinz, 04.12.2026): Astra arbeitet ohne private Dateien
+### 0. Vorhandenes verwenden (Heinz, 04.12.2026, mittags)
 
-Diese Regel geht allen anderen Abschnitten dieser Datei vor.
+Diese Regeln gehen allen anderen Abschnitten dieser Datei vor.
 
-- **Astra hat keinen Zugang zum privaten GitLab, zu Google Drive und zur Meshy-API. Das ist so gewollt.** Das
-  Repository ist öffentlich; so kann nichts Privates hineingeraten. Astra nimmt keine private Datei als vorhanden an.
-- **Astra pusht nur auf GitHub**, in `qa/imperathen-valdora-playable-kuwojo`. Die Regel „gleicher Hash auf GitHub und
-  GitLab“ gilt für Astra nicht. Den GitLab-Spiegel zieht Claude nach.
-- **Claude übernimmt alles, was private Dateien braucht:** den GitLab-Spiegel, die private Sicherung, den Einbau
-  von Figuren und Bewegungen (Abschnitt 4.2) und die Prüfung im Bild mit den echten Figuren.
-- **Astras Schwerpunkt** sind Code, Daten und Welt (Abschnitt 10). Code, der private Dateien braucht, darf Astra
-  vorbereiten, markiert ihn aber als „ungetestet, braucht private Dateien“.
-- Rollen ohne Figur bleiben abwesend; keine Platzhalterfiguren. Astra führt eine Bedarfsliste: je Rolle die benötigte
-  Meshy-Figur mit Beschreibung und geschätzten Credits.
-- Die Abschnitte 2.2, 2.3, 3 und 4.2 beschreiben den privaten Bestand, damit Astra weiß, was es gibt und wie es
-  angeschlossen wird. Ausführen kann sie nur, wer privaten Zugang hat.
+**Heinz: Astra soll alle vorhandenen Figuren und Gebäude verwenden.** Nichts doppelt bauen, nichts neu erfinden, was es
+schon gibt. Wo was liegt, steht in Abschnitt 0.2.
+
+#### 0.1 Heinz' Vorstellung der offenen Welt
+
+Heinz' Worte, zusammengefasst; Einzelheiten in `OFFENE_WELT_UND_UEBERLEBEN_20261203.md`:
+
+- **Wald, wie damals üblich**, mit Tieren, die selbst fressen und trinken: an Wasserstellen, auf Lichtungen, mit
+  Tagesablauf, Flucht und Jagd.
+- **Der Spieler muss essen und trinken**, wie die Tiere.
+- **Enge Städte mit engen Gassen**, wie es damals war. Dazu hohe Wohnhäuser (Insulae), mächtige Gebäude und
+  **Justizgebäude**: Die Basilika war in römischen Städten Gerichts- und Markthalle.
+- Römische und germanische Orte, mehrere Dörfer, eine Weltkarte mit Gebirgen, Tälern und Seen (Abschnitt 10).
+
+#### 0.2 Wo die Figuren und Gebäude liegen
+
+**Öffentlich auf GitHub** (Zweig `qa/imperathen-valdora-playable-kuwojo`). Basis-Adresse:
+`https://github.com/Ullmann27/Imperathen/tree/qa/imperathen-valdora-playable-kuwojo/`
+
+| Was | Pfad |
+|---|---|
+| Basilika (Gerichts- und Markthalle), Insula (hohes Wohnhaus), Taberna, Basaltstraße, je 3 Detailstufen | `prototype/assets/world_expansion/architecture/` (Dokumentation: `docs/26_world_expansion/`) |
+| Enges Stadthaus (`roman_narrow_domus`), Werkstatt, Kreuzung Nord, Brunnen, Stall, Pflaster, Wachstafel | `prototype/assets/roman_quarter/` |
+| Valdora-Hausfamilie (t1–t3, Schmiede), Atriumhaus, Dorfbrunnen | `prototype/assets/architecture/` (Dokumentation: `docs/36_architecture/VALDORA_HOUSE_FAMILY.md`) |
+| Ratsgebäude Valdora | `prototype/assets/politics/council/` |
+| Kolosseum (Arena, Module, Fernstufe) | `prototype/assets/monuments/colosseum/` |
+| Stadtbibliothek der Bauteile, Bäckerei, Straßenmöbel | `prototype/assets/city_detail/architecture/`, `prototype/assets/city/` |
+| Römische Teststadt mit Kollision | `prototype/assets/world/roman_city_test.glb`, `roman_city_manifest.json` |
+| Waffen, Ausrüstung, Requisiten (Meshy) | `prototype/assets/meshy/equipment/`, `prototype/assets/meshy/props/`, `prototype/assets/weapons/` |
+| Innenräume, Läden, Stadtleben (Pläne und Befunde) | `docs/35_interiors/`, `docs/43_shops_base/`, `docs/29_living_city/` |
+| Ältere Gebäudezweige, **nur als Referenz**, nicht blind mergen (PR #260, Kommentar 7410664448) | `art/roman-life-shops-interiors-20261125`, `feat/architecture-families-20261126`, `feat/colosseum-plaza-20261126` |
+
+**Privat auf GitLab:** `https://gitlab.com/Ullmann27/imperathen-figuren-privat`
+
+| Was | Ort |
+|---|---|
+| Story-Figuren (Meshy, alle Detailstufen) | Zweig `main`, `runtime/prototype/assets/meshy/characters/` |
+| Spielerjunge (`hero_meshy_italia_civil`, `hero_meshy_italia`) und Arena-Marcus (`marcus_quality`, nur Arena) | Zweig `main`, `runtime/prototype/assets/characters/`. Die `frontier_*`-Texturen dort gehören zu verbotenen Altfiguren und werden nicht verwendet. |
+| Bewegungspakete des Spiels (470 Clips) | `main`, `runtime/prototype/assets/meshy/motions/` |
+| Werkstätten (Taberna, Fabrica) | `main`, `runtime/prototype/assets/architecture/workplaces/` |
+| Meshy-Originale, Bestellnachweise | `main`, `originals/` |
+| Kampffiguren `combat_*` (6 Figuren × 4 Stufen) | Zweig `meshy-sicherung-20261204/arbeitsstand_kampffiguren_20261204` |
+| Projektneutrale Bewegungsbibliothek (587 Menschen, 127 Tiere) | Zweig `meshy-sicherung-20261204/bewegungsbibliothek_projektneutral_20261204` |
+| Meshy-Gesamtsicherung, eine Gruppe je Zweig | `meshy-sicherung-20261204/<gruppe>` (Abschnitt 2.2) |
+
+`runtime/` wird über den Checkout gelegt; die Pfade dahinter sind dieselben wie im Spiel.
+
+#### 0.3 Zugang und Schutz
+
+- **Der Zugang zum privaten GitLab entsteht nicht durch den Link.** Den Zugang richtet Heinz ein: einen nur-lesenden
+  Zugangsschlüssel für das private Projekt in GitHub unter *Settings → Security → Secrets and variables → Agents* und
+  die Freigabe von `gitlab.com` unter *Settings → Copilot → Internet access → Custom allowlist*.
+- Solange Astra den Zugang nicht hat, gilt: keine private Datei als vorhanden annehmen. Mit öffentlichen Gebäuden,
+  Code und Daten arbeiten. Code, der private Dateien braucht, als „ungetestet, braucht private Dateien“ markieren.
+- **Private Dateien nur lokal verwenden, nie committen.** Das Repository ist öffentlich. `.gitignore` sperrt die
+  privaten Figuren-, Bewegungs- und Werkstattpfade. Vor jedem Commit `git status` prüfen; nur benannte Dateien
+  hinzufügen, nie `git add -A`.
+- **Astra pusht auf GitHub** in `qa/imperathen-valdora-playable-kuwojo`. Den GitLab-Spiegel des öffentlichen
+  Repositorys zieht Claude nach.
+- Rollen ohne Figur bleiben abwesend; keine Platzhalterfiguren und keine verbotenen Altfiguren (Abschnitt 5). Fehlende
+  Figuren und Tiere kommen in eine Bedarfsliste für Meshy mit Beschreibung und geschätzten Credits.
 
 ---
 
@@ -153,8 +202,9 @@ https://www.meshy.ai/terms-of-use
 
 ### 4.2 Was noch zu tun ist
 
-Nach Abschnitt 0 führt Claude diese Schritte aus, weil sie private Dateien brauchen. Astra kann den Code dafür
-vorbereiten, besonders den Träger für Vierbeiner in Punkt 3, und markiert ihn als ungetestet.
+Diese Schritte brauchen private Dateien. Ohne GitLab-Zugang (Abschnitt 0.3) bereitet Astra nur den Code vor,
+besonders den Träger für Vierbeiner in Punkt 3, und markiert ihn als ungetestet. Den Einbau mit den privaten Dateien
+macht dann Claude.
 
 1. **Die 117 neuen Menschenbewegungen in die Pakete aufnehmen.**
    - Werkzeug: `tools/characters/build_meshy_motion_library.py`. Aufruf: `blender -b -P … -- --raw DIR --keep library_keep.json [--only Unterkategorie,…]`.
@@ -328,12 +378,14 @@ Szenen und Dialoge nicht erfinden; das Drehbuch bei Heinz anfordern.
 
 Reihenfolge nach Nutzen. Für Astra endet jeder Schritt mit: testen (soweit Godot läuft), im Bild prüfen (soweit
 möglich), nur benannte Dateien committen und auf GitHub pushen. Sichern und Spiegeln auf GitLab übernimmt Claude
-(Abschnitt 0).
+(Abschnitt 0.3).
 
 1. **Umgebung klären (zuerst, ohne Änderungen).**
-   - Heinz in einer kurzen Liste melden: Kann Astra Godot 4.7.2 headless ausführen? Blender? Wie viel Plattenplatz ist
-     frei?
+   - Heinz in einer kurzen Liste melden: Kann Astra Godot 4.7.2 headless ausführen? Blender? Erreicht Astra das private
+     GitLab-Projekt? Wie viel Plattenplatz ist frei?
    - Was ohne Godot nicht geprüft werden kann, ausdrücklich als ungeprüft melden.
+   - Die vorhandenen Gebäude aus Abschnitt 0.2 sichten und für jeden neuen Ort zuerst wiederverwenden: Basilika als
+     Gerichts- und Markthalle, Insulae und enge Stadthäuser für dichte Gassen, Tabernen als Läden.
 2. **Bewegungen vorbereiten** (Abschnitt 4.2): Astra schreibt nur den Code, besonders den Träger für
    Vierbeiner-Bewegungen, und markiert ihn als ungetestet. Den Einbau mit den privaten Dateien macht Claude.
 3. **Weltkarte vergrößern und formen.**
@@ -392,7 +444,7 @@ möglich), nur benannte Dateien committen und auf GitHub pushen. Sichern und Spi
 - **Moderation.** Abgelehnte Meshy-Aufträge nicht umformulieren, um die Prüfung zu umgehen.
 - **Trennung.** LUMO, andere Projekte und verworfene Varianten getrennt halten. Der zivile Junge bleibt getrennt vom
   Arena-Marcus.
-- Nur benannte Dateien committen, nie `.import`. Astra pusht nur auf GitHub (Abschnitt 0). Claude spiegelt danach auf
+- Nur benannte Dateien committen, nie `.import`. Astra pusht auf GitHub (Abschnitt 0.3). Claude spiegelt danach auf
   GitLab mit gleichem Hash (`-o ci.skip`).
 
 ---
