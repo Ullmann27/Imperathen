@@ -42,6 +42,7 @@ const WATER_LEVEL := 4.1
 const POIS := [
 	{"id":"home_village", "name":"Unser Grenzdorf", "kind":"village", "position":[0.0,0.0,0.0], "content_status":"existing_village"},
 	{"id":"willow_station", "name":"Weidenhof", "kind":"hamlet", "position":[241.0,0.0,119.0], "content_status":"inhabited_waystation"},
+	{"id":"kalkhof", "name":"Kalkhof", "kind":"hamlet", "position":[446.0,0.0,-141.0], "content_status":"built_settlement"},
 	{"id":"western_farm", "name":"Westliche Höfe", "kind":"farm", "position":[-1250.0,0.0,250.0], "content_status":"built_settlement"},
 	{"id":"forest_camp", "name":"Waldarbeiterlager", "kind":"woodcamp", "position":[-750.0,0.0,-1500.0], "content_status":"planned"},
 	{"id":"stone_quarry", "name":"Alter Steinbruch", "kind":"quarry", "position":[1500.0,0.0,-750.0], "content_status":"visible_workplace"},
@@ -57,6 +58,7 @@ const POIS := [
 	{"id":"coastal_port", "name":"Küstenhafen", "kind":"port", "position":[11000.0,0.0,11000.0], "content_status":"planned"}
 ]
 const ROAD_LINKS := [
+	["home_village","kalkhof"],
 	["home_village","willow_station"], ["home_village","western_farm"], ["home_village","forest_camp"],
 	["home_village","stone_quarry"], ["home_village","river_bridge"],
 	["stone_quarry","watch_fort"], ["western_farm","market_town"],
@@ -160,7 +162,7 @@ static func roads() -> Array:
 		var finish := Vector3(last.position[0],0.0,last.position[2])
 		result.append({"id":"%s__%s" % [first.id,last.id],"from":first.id,"to":last.id,
 			"start":first.position.duplicate(),"end":last.position.duplicate(),
-			"distance_m":start.distance_to(finish),"content_status":"walkable_track" if first.id == "home_village" and last.id in ["willow_station","stone_quarry"] else "planned"})
+			"distance_m":start.distance_to(finish),"content_status":"walkable_track" if first.id == "home_village" and last.id in ["willow_station","stone_quarry","kalkhof"] else "planned"})
 	return result
 
 

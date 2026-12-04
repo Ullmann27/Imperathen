@@ -14,7 +14,8 @@
 | Steinmetz / Steinmetzin | Ostbrüche | Erwachsen, staubiger Arbeitsstoff und Lederschurz; bewegliche Finger für Werkzeugkontakt. Kein alter Schmied als Ersatz. | 0 / ~35 |
 | Fuhrmann / Fuhrfrau | Ostbrüche, Ripa | Erwachsene Transportkraft in Reisekleidung, freie Hände, am Wagenmaß prüfen. Stadtpool auf geeignete Person sichten. | 0 / ~35 |
 | Hafenträger | Ripa, Speicherstege | Belastbare erwachsene Gestalt mit kurzer Arbeitstunika, ohne fest modellierte Ladung; „Hafenträger“ prüfen. | 0 / ~35 |
-| Marktfrau | Ripa, Verkaufszeile | Erwachsene im gegürteten Untergewand, freie Finger für Korb und Ware; „Marktfrau“ prüfen. | 0 / ~35 |
+| Marktfrau | Ripa, Verkaufszeile; Marktstand am Kalkhof | Erwachsene im gegürteten Untergewand, freie Finger für Korb und Ware; „Marktfrau“ prüfen. Keine doppelte Bestellung für zwei Orte. | 0 / ~35 |
+| Herbergswirt / Herbergswirtin | Kalkhof | Erwachsene Zivilperson in einfacher Reisetaverne, Schürze über der Tunika, Hände frei für Krug und Becher. Erst den zivilen Stadtpool prüfen. | 0 / ~35 |
 | Speicherhändler | Ripa, Tabernae | Erwachsener Händler in zeitpassender Tunika und Mantel, ohne fest angewachsenen Beutel; „Händler“ prüfen. | 0 / ~35 |
 | Töpferin / Töpfer | Ripa, Warenhof | Erwachsene Handwerkskraft in Arbeitskleidung, Hände für Gefäße; „Töpfer“ prüfen. | 0 / ~35 |
 | Ortsbewohnerin / Ortsbewohner | römische Orte | Ältere Zivilperson in einfacher Alltagskleidung; „alter Mann“ oder „alte Frau“ prüfen. Kein unbefristeter Klon einer Storyrolle. | 0 / ~35 |

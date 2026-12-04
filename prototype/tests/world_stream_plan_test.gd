@@ -120,7 +120,7 @@ func _test_routes() -> void:
 		if place.content_status == "visible_workplace":
 			workplaces.append(place.id)
 		_check(absf(place.position[0]) < World.WORLD_HALF_M and absf(place.position[2]) < World.WORLD_HALF_M,"Place lies inside world " + place.id)
-	_check(workplaces == ["stone_quarry"] and places.filter(func(p): return p.content_status=="built_settlement").size()==3 and planned == places.size()-10 and ids.has("willow_station"),"Three built settlements and four crossings or passes do not imply a new population")
+	_check(workplaces == ["stone_quarry"] and places.filter(func(p): return p.content_status=="built_settlement").size()==4 and planned == places.size()-11 and ids.has("willow_station"),"Four built settlements and four crossings or passes do not imply a new population")
 	var reachable := {"home_village":true}
 	var links: Array = World.roads()
 	for road in links:

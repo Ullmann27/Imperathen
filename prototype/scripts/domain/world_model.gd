@@ -532,19 +532,26 @@ func finish_tribes(max_frames: int = 100000) -> int:
 ## one world clock; the tribal world (in frame budgets), recovering soldiers
 ## and every date reader then live through them like any other time.
 func advance_city_visit(seconds: int, active_seconds := false) -> Dictionary:
+	return _book_visit(seconds,active_seconds,false)
+
+func wait_at_kalkhof(seconds: int) -> Dictionary:
+	return _book_visit(seconds,false,true)
+
+func _book_visit(seconds: int, active_seconds: bool, at_inn: bool) -> Dictionary:
 	if seconds < 1 or seconds > WorldClock.DAY or data.is_empty() or data.progress.career_terminal:
-		return _fail("Ungültiger Zeitabschnitt für den Stadtbesuch.")
+		return _fail("Ungültiger Zeitabschnitt für die Rast." if at_inn else "Ungültiger Zeitabschnitt für den Stadtbesuch.")
 	if data.encounter.active or data.village.get("raid", {}).get("status", "") in ["warning", "active"]:
-		return _fail("Ein laufender Angriff verhindert den Stadtbesuch.")
+		return _fail("Ein laufender Angriff verhindert die Rast." if at_inn else "Ein laufender Angriff verhindert den Stadtbesuch.")
 	var next := WorldCalendar.advance_clock(data.calendar.clock, seconds)
 	if next.is_empty():
 		return _fail("Dieser Tag liegt außerhalb des Weltkalenders.")
-	var continuing: bool = data.world_state.time.last.reason == "Aufenthalt in der Stadt"
+	var reason := "Rast am Kalkhof" if at_inn else "Aufenthalt in der Stadt"
+	var continuing: bool = not at_inn and data.world_state.time.last.reason == reason
 	var rescues := int(data.world_state.get("survival",{}).get("rescues",0))
 	var prior_day := WorldClock.jdn(data)
 	# The city already books its visits on the calendar. Actual unpaused
 	# seconds use the same metabolism as Valdora; a wait uses game hours.
-	WorldClock.book(data, "wait", seconds, "Aufenthalt in der Stadt",active_seconds)
+	WorldClock.book(data, "wait", seconds, reason,active_seconds)
 	if active_seconds and Survival.available(data):
 		var climate := Survival.climate_factors(data)
 		Survival.needs(data,seconds/Survival.REAL_SECONDS_PER_GAME_HOUR,climate.x,climate.y)
@@ -556,7 +563,7 @@ func advance_city_visit(seconds: int, active_seconds := false) -> Dictionary:
 	data.revision = int(data.revision) + 1
 	if int(data.world_state.get("survival",{}).get("rescues",0)) > rescues:
 		player_rescued.emit()
-	return _ok("Stadtzeit fortgeschrieben.")
+	return _ok("Rast am Kalkhof beendet." if at_inn else "Stadtzeit fortgeschrieben.")
 
 
 func checkpoint_city(session: CitySession, path: String) -> Dictionary:

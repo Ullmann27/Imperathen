@@ -660,6 +660,12 @@ func _near_freight(point: Vector2) -> bool:
 func at_waystation() -> bool:
 	return Waystation.at_counter(get_player_position())
 
+func kalkhof_wait_seconds() -> int:
+	var inn := regional_settlements.kalkhof
+	if inn == null or not inn.an_bank(get_player_position()-Vector3.UP*.9):
+		return 0
+	return inn.rastdauer(int(_state.calendar.clock.second))
+
 func navigation_view() -> Dictionary:
 	var result:={"player":Vector2(snappedf(_player.position.x,.1),snappedf(_player.position.z,.1)),"heading":snappedf(_figure.rotation.y,.02),"has_target":false,
 		"camera_yaw":snappedf(_camera_yaw,.01),"context":_hint.text if _hint != null and _active and _mode == "person" else ""}
@@ -2278,6 +2284,9 @@ func _interact() -> void:
 	if at_waystation() and bool(_state.get("village", {}).get("enabled", false)):
 		action_requested.emit("waystation_market",{})
 		return
+	if kalkhof_wait_seconds() > 0:
+		action_requested.emit("kalkhof_wait",{})
+		return
 	if Childhood.enabled(_state):
 		var at:=Vector2(_player.position.x,_player.position.z)
 		for item: Dictionary in Childhood.interactables(_state):
@@ -2534,6 +2543,9 @@ func _update_context_hint() -> void:
 		return
 	if at_waystation() and bool(_state.get("village", {}).get("enabled", false)):
 		_hint.text = "Weidenhof · zum Stadtmarkt weiterreisen"
+		return
+	if kalkhof_wait_seconds() > 0:
+		_hint.text = "E · In der Herberge bis zum Abend rasten" if regional_settlements.kalkhof._marktzeit(_state.calendar.clock.second) else "E · In der Herberge bis zum Morgen rasten"
 		return
 	if Childhood.enabled(_state):
 		var at:=Vector2(_player.position.x,_player.position.z)

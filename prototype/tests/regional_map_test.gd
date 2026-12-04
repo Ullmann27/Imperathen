@@ -57,6 +57,12 @@ func _run() -> void:
 	map._locate("willow_spring")
 	check(map.route_button.disabled and map.details.text.contains("Wasserstelle"),"Spring is visible without inventing a delivery route")
 	var router = preload("res://scripts/world/village/mission_route.gd").new()
+	map._locate("kalkhof")
+	var inn: Vector2 = Map.Footpath.destination("kalkhof")
+	check(canvas.center==inn and not map.route_button.disabled and map.details.text.contains("unbesetzt"),"Inn entrance and map pin agree")
+	for endpoints: Array in [[Vector2.ZERO,inn],[inn,Vector2.ZERO]]:
+		var inn_path: PackedVector2Array = router.route(endpoints[0],endpoints[1])
+		check(inn_path.has(Map.Footpath.KALKHOF[1]) and inn_path.has(Map.Footpath.KALKHOF[2]) and inn_path.has(Map.Footpath.WAYPOINTS[2]),"Kalkhof route uses the quarry road and doorway in both directions")
 	var path: PackedVector2Array = router.route(Map.Footpath.HAMLET,Map.West.OUTLOOK)
 	check(path.size() > 5 and path.has(Map.West.BRIDGE_EXIT) and path.has(Map.West.GLADE),"East to west crosses village, bridge and clearing")
 	path = router.route(Map.West.OUTLOOK,Map.Footpath.HAMLET)

@@ -386,6 +386,9 @@ class MapCanvas extends Control:
 		_line(actual,Color("433929"),4.5)
 		_line(actual,Color("e4c388"),2.4)
 		_line(PackedVector2Array([project(Footpath.WAYPOINTS[2]),project(Footpath.HAMLET)]),Color("e4c388"),2.4)
+		var courtyard := PackedVector2Array()
+		for point: Vector2 in Footpath.KALKHOF: courtyard.append(project(point))
+		_line(courtyard,Color("e4c388"),2.4)
 		if level<=1:
 			_line(PackedVector2Array([project(Vector2(0,-49)),project(Vector2(0,28))]),Color("d8c397"),3)
 			for home: Dictionary in Layout.HOMES:

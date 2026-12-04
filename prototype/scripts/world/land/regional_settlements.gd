@@ -5,6 +5,9 @@ const Roman := preload("res://scripts/world/land/roman_yards.gd")
 const Yard := preload("res://scripts/world/land/settlement_yard.gd")
 const Plan := preload("res://scripts/world/world_stream_plan.gd")
 const Rhine := preload("res://scripts/world/land/rhine_yards.gd")
+const KalkhofSite := preload("res://scripts/world/east_road/kalkhof_site.gd")
+const KALKHOF_SCENE := preload("res://scenes/east_road/kalkhof_site.tscn")
+var kalkhof: KalkhofSite
 var places := {}
 var residents := {}
 var pins: Array[Dictionary] = []
@@ -46,6 +49,16 @@ func _ready() -> void:
 
 func follow(player: Vector3, hour: float) -> void:
 	var p := Vector2(player.x,player.z)
+	var distance_to_inn := p.distance_to(KalkhofSite.Weg.KALKHOF[-1])
+	if distance_to_inn <= 160 or (kalkhof != null and distance_to_inn <= 185):
+		if kalkhof == null:
+			kalkhof = KALKHOF_SCENE.instantiate()
+			add_child(kalkhof)
+		kalkhof.waren(roundi(hour*3600))
+		kalkhof.waldrand_hoeren(player)
+	elif kalkhof != null:
+		kalkhof.free()
+		kalkhof = null
 	var period := "market" if hour>=7 and hour<18 else ("stores" if hour>=5 and hour<20 else "night")
 	for id: String in places:
 		var site: Dictionary = places[id]
@@ -89,5 +102,8 @@ func _update_activity(yard: Yard,id: String,site: Dictionary,period: String) -> 
 	else: tools.free()
 
 func unload() -> void:
+	if kalkhof != null:
+		kalkhof.free()
+		kalkhof = null
 	for yard: Yard in residents.values(): yard.free()
 	residents.clear()

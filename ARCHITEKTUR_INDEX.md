@@ -1299,6 +1299,7 @@
 - `func pump_tribes(budget: int = TRIBE_UNITS_PER_FRAME) -> Dictionary`
 - `func finish_tribes(max_frames: int = 100000) -> int`
 - `func advance_city_visit(seconds: int, active_seconds := false) -> Dictionary`
+- `func wait_at_kalkhof(seconds: int) -> Dictionary`
 - `func checkpoint_city(session: CitySession, path: String) -> Dictionary`
 - `func pass_calendar_days(days: int, reason: String = "", cause: String = "travel") -> Dictionary`
 - `func soldiers() -> Array`
@@ -3150,6 +3151,26 @@
 - `func advance(delta: float) -> void`
 - `func departing_for_market(data: Dictionary, at: Vector3) -> Array[CharacterBody3D]`
 
+## prototype/scripts/world/east_road/kalkhof.gd
+
+- `extends "res://scripts/world/east_road/kalkhof_site.gd"`
+- `func rasten() -> void`
+- `func einstieg() -> Vector2`
+- `func gehen(richtung: Vector2, laufen: bool, delta: float) -> void`
+
+## prototype/scripts/world/east_road/kalkhof_site.gd
+
+- `extends Node3D`
+- `func waren(sekunde: int) -> void`
+- `func waldrand_hoeren(ort: Vector3) -> void`
+- `func an_bank(fuss: Vector3) -> bool`
+- `static func rastdauer(sekunde: int) -> int`
+
+## prototype/scripts/world/east_road/kalkhof_umland.gd
+
+- `extends Node3D`
+- `func aufbauen(kehre: Vector2, haus: Node3D) -> void`
+
 ## prototype/scripts/world/game_world.gd
 
 - `extends Node3D`
@@ -3184,6 +3205,7 @@
 - `func cue_unarmed(technique: String) -> void`
 - `func select_route(id: String, label := "") -> bool`
 - `func at_waystation() -> bool`
+- `func kalkhof_wait_seconds() -> int`
 - `func navigation_view() -> Dictionary`
 - `func perform_interaction() -> void`
 - `func perform_attack(technique := "") -> void`

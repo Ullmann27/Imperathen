@@ -1108,6 +1108,13 @@ func _on_world_action(action: String, payload: Dictionary) -> void:
 					_open_city_exploration(true,true)
 			else:
 				ui.notify("Die Reise zum Stadtmarkt ist während dieser Aufgabe unterbrochen.")
+		"kalkhof_wait":
+			_flush_simulation()
+			var seconds: int = world.kalkhof_wait_seconds()
+			if seconds > 0:
+				var wait_result: Dictionary = model.wait_at_kalkhof(seconds)
+				ui.notify(wait_result.message)
+				if wait_result.ok: _refresh()
 		"politics_records": _show_council_records()
 		"combat_palette", "training_palette", "training_attempt": _on_ui_action(action,payload)
 		"village_block", "village_dodge": _on_ui_action(action, payload)

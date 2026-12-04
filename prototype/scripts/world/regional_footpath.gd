@@ -86,12 +86,18 @@ const BOARDING := Vector2(241,117.25)
 const FREIGHT_DESK := Vector2(235.5,115)
 const GATE_DEPOT := Vector2(51,-9.6)
 const HAMLET_ID := "willow_station"
+## Branch from the quarry road through the original PR 261 inn doorway.
+const KALKHOF: Array[Vector2] = [WAYPOINTS[3],WAYPOINTS[3]+Vector2(3,9),
+	WAYPOINTS[3]+Vector2(16,14),WAYPOINTS[3]+Vector2(16,8)]
 const DESTINATIONS := {"mission":"Missionsziel","willow_station":"Weidenhof","stone_quarry":"Alter Steinbruch","home_village":"Valdora","freight_desk":"Ladetisch am Weidenhof","gate_depot":"Empfang am Osttor",
+	"kalkhof":"Kalkhof · Herberge",
 	"west_wood_edge":"Eichenweg","west_wood_glade":"Westliche Lichtung","west_ridge_outlook":"Felsblick über Valdora",
 	"family_home":"Heimat · Familienhaus","wheat_farm":"Weizenhof","wheat_mill":"Handdrehmühle","travel_counter":"Abfahrt · Weidenhof"}
 const NEW_EXACT_GOALS := ["home_village","family_home","wheat_farm","wheat_mill","travel_counter"]
 
 static func destination(id: String) -> Vector2:
+	if id == "kalkhof":
+		return KALKHOF[-1]
 	for place: Dictionary in WestTrail.PLACES:
 		if place.id == id:
 			return Vector2(place.position[0], place.position[2])
@@ -125,13 +131,13 @@ static func approaches(id: String) -> PackedVector2Array:
 		"wheat_mill": return PackedVector2Array([Vector2(15.6,-9.6)])
 	return PackedVector2Array()
 
-static func _road_offset(point: Vector2) -> float:
+static func _road_offset(point: Vector2, path: Array[Vector2]) -> float:
 	var best_distance := INF
 	var best_offset := 0.0
 	var offset := 0.0
-	for i in range(1,WAYPOINTS.size()):
-		var a := WAYPOINTS[i-1]
-		var b := WAYPOINTS[i]
+	for i in range(1,path.size()):
+		var a := path[i-1]
+		var b := path[i]
 		var closest := Geometry2D.get_closest_point_to_segment(point,a,b)
 		var distance := point.distance_squared_to(closest)
 		if distance < best_distance:
@@ -141,17 +147,36 @@ static func _road_offset(point: Vector2) -> float:
 	return best_offset
 
 static func route_between(start: Vector2, goal: Vector2) -> PackedVector2Array:
-	var a := _road_offset(start)
-	var b := _road_offset(goal)
+	var from_inn := _on_kalkhof_branch(start)
+	var to_inn := _on_kalkhof_branch(goal)
+	if from_inn == to_inn:
+		return _along(start,goal,KALKHOF if from_inn else WAYPOINTS)
+	var first := _along(start,KALKHOF[0],KALKHOF if from_inn else WAYPOINTS)
+	first.append_array(_along(KALKHOF[0],goal,KALKHOF if to_inn else WAYPOINTS))
+	return first
+
+static func _on_kalkhof_branch(point: Vector2) -> bool:
+	if point.distance_squared_to(KALKHOF[0]) > 33*33: return false
+	var main_distance := INF
+	for i in range(1,WAYPOINTS.size()):
+		main_distance = minf(main_distance,point.distance_squared_to(Geometry2D.get_closest_point_to_segment(point,WAYPOINTS[i-1],WAYPOINTS[i])))
+	for i in range(1,KALKHOF.size()):
+		if point.distance_squared_to(Geometry2D.get_closest_point_to_segment(point,KALKHOF[i-1],KALKHOF[i])) < main_distance:
+			return true
+	return false
+
+static func _along(start: Vector2, goal: Vector2, path: Array[Vector2]) -> PackedVector2Array:
+	var a := _road_offset(start,path)
+	var b := _road_offset(goal,path)
 	if a > b:
-		var reversed := route_between(goal,start)
+		var reversed := _along(goal,start,path)
 		reversed.reverse()
 		return reversed
 	var line := PackedVector2Array([start])
 	var offset := 0.0
-	for i in range(1,WAYPOINTS.size()):
-		var prev := WAYPOINTS[i-1]
-		var next := WAYPOINTS[i]
+	for i in range(1,path.size()):
+		var prev := path[i-1]
+		var next := path[i]
 		var length := prev.distance_to(next)
 		if a >= offset and a < offset + length:
 			line.append(prev.lerp(next,(a-offset)/length))
@@ -188,10 +213,13 @@ static func add_tracks(sector: Node3D, size_m: float, height: Callable) -> void:
 				continue
 			var edges := [-1.5,-1.14,-.61,.61,1.14,1.5]
 			for j in range(edges.size()-1):
-				var tone := Color("595239") if j in [0,4] else (Color("81684a") if j in [1,3] else Color("77664c"))
-				for corner: Vector2 in [p+side*edges[j],q+side*edges[j],q+side*edges[j+1],p+side*edges[j],q+side*edges[j+1],p+side*edges[j+1]]:
+				for uv: Vector2 in [Vector2(0,0),Vector2(0,1),Vector2(1,0),Vector2(1,0),Vector2(0,1),Vector2(1,1)]:
+					var lateral: float = edges[j+int(uv.y)]
+					var corner := p.lerp(q,uv.x)+side*lateral
 					var ground := float(height.call(corner))
-					triangles.set_color(tone)
+					var shade := .82 if is_equal_approx(absf(lateral),.61) else .97
+					triangles.set_color(Color(shade,shade,shade,0 if absf(lateral)>=1.5 else .94))
+					triangles.set_uv(corner*.38)
 					triangles.set_normal(Vector3.UP)
 					triangles.add_vertex(Vector3(corner.x, ground + .044,corner.y)-sector.position)
 				count += 1
@@ -201,8 +229,9 @@ static func add_tracks(sector: Node3D, size_m: float, height: Callable) -> void:
 	strip.name = "CartTrack"
 	strip.mesh = triangles.commit()
 	var earth := StandardMaterial3D.new()
+	earth.albedo_texture = preload("res://assets/village/track_color.png")
+	earth.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	earth.vertex_color_use_as_albedo = true
-	earth.cull_mode = BaseMaterial3D.CULL_DISABLED
 	earth.roughness = .98
 	strip.material_override = earth
 	strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
