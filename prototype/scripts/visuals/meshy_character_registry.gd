@@ -5,7 +5,7 @@ extends RefCounted
 const PATH := "res://assets/meshy/characters/%s_%d.glb"
 const SUPPORTED := ["unit_roman_signifer", "unit_germanic_axe_fighter", "unit_legacy_blacksmith", "unit_legacy_tunic_villager", "story_julia", "story_silvanus", "story_aurelia", "story_decimus", "story_cassia", "story_severus", "story_marcus", "story_titus",
 	"story_gaius", "story_felix", "story_octavia",
-	"story_terentia_r2", "story_philon", "story_rutilus", "story_malchio"]
+	"story_terentia_r2", "story_philon", "story_rutilus", "story_malchio", "combat_hero", "combat_legionary", "combat_raider"]
 ## A recovered story face belongs to that person, not to a random crowd slot.
 ## The story_* figures are the owner's individual Meshy originals with Meshy's
 ## own skeleton and clips (tools/characters/build_story_parent.py).
@@ -18,6 +18,11 @@ const OWNER_STORY := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy
 	# with their own face. The carter Titus has none yet and is not shown.
 	"gaius": "story_gaius", "felix": "story_felix", "octavia": "story_octavia",
 	"terentia": "story_terentia_r2", "philon": "story_philon", "rutilus": "story_rutilus", "malchio": "story_malchio"}
+## Unnamed fighters the owner commissioned on 04.12.2026: each combat role is
+## one exact Meshy figure with its own skeleton and clips. A role never borrows
+## a resident's face, and a resident never fills a combat role.
+const COMBAT_CAST := {"player": "combat_hero", "legionary": "combat_legionary", "raider": "combat_raider",
+	"axe_fighter": "unit_germanic_axe_fighter"}
 ## The village boy Marcus as a child: his own figure with his own skeleton and
 ## clips. He is the player's friend, never a resident slot, and he is not the
 ## separate arena Marcus (marcus_model.gd), who keeps his own files.

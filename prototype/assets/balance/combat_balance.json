@@ -124,6 +124,12 @@
       "cost": 8.0,
       "source": "Nahkampfkern BASE_DAMAGE"
     },
+    "elbow": {
+      "base": 9.0,
+      "strike": "blunt",
+      "cost": 13.0,
+      "source": "Designwert aus der Faustfamilie abgeleitet: Ellenbogenstoß mit Schaden 9 und Ausdauer 13 wie in combat_actions.gd (elbow_left/elbow_right); wirksame Masse 2,0 kg als Annahme"
+    },
     "foot": {
       "base": 11.0,
       "strike": "blunt",

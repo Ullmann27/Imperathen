@@ -118,7 +118,12 @@ func _check_rig_inputs() -> Array[String]:
 	# sampler, produce null-node errors, or write a partial candidate.
 	var blockers: Array[String] = []
 	var child := _hero(12, false)
-	_add_rig_blocker(blockers, "youth_unarmed", child.body)
+	# The player's unarmed kit is measured on the owner's original civil youth,
+	# never on a retired or substitute body.
+	if not child.configure_meshy_youth(true, "civil") or child.youth_outfit != "civil":
+		blockers.append("youth_unarmed: exact original civil youth is not installed")
+	else:
+		_add_rig_blocker(blockers, "youth_unarmed", child.body)
 	for outfit: String in ["civil", "armoured"]:
 		if not child.configure_meshy_youth(true, outfit) or child.youth_outfit != outfit:
 			blockers.append("youth_" + outfit + ": exact original outfit is not installed")
@@ -221,13 +226,14 @@ func _body(actor: Node3D, model: Node3D, ground: float, mass: float, extra: Dict
 
 func _bake_youth(outfit: String = "") -> void:
 	var p := _hero(12, false)
-	var kit_id := "youth_unarmed"
-	if not outfit.is_empty():
-		if not p.configure_meshy_youth(true, outfit) or p.youth_outfit != outfit:
-			printerr("The original youth outfit is required to measure its actual combat clips: " + outfit)
-			quit(2)
-			return
-		kit_id = "youth_" + outfit
+	# youth_unarmed is the owner's original civil youth; the named outfits are
+	# measured on their own originals.
+	var body_outfit := "civil" if outfit.is_empty() else outfit
+	var kit_id := "youth_unarmed" if outfit.is_empty() else "youth_" + outfit
+	if not p.configure_meshy_youth(true, body_outfit) or p.youth_outfit != body_outfit:
+		printerr("The original youth outfit is required to measure its actual combat clips: " + body_outfit)
+		quit(2)
+		return
 	var skeleton := Probe.skeleton_of(p.body)
 	var head_axis := skeleton.get_bone_global_rest(skeleton.find_bone("Head")).basis.inverse() * Vector3(0, 0, 1)
 	var strikes := {
@@ -237,8 +243,7 @@ func _bake_youth(outfit: String = "") -> void:
 		"elbow_r":Probe.skin_joint_strike(p.body, "Forearm_R", "Hand_R"),
 		"foot_r":Probe.skin_strike(p.body, "Foot_R", Vector3.ZERO),
 		"head":Probe.skin_strike(p.body, "Head", head_axis)}
-	_kits[kit_id] = _body(p, p.body, 0.9, 40.0, {"rig":p.active_model_path, "armor":"linen", "shield":"", "weapon":"fist",
-		"adult_scale":1.14 if outfit.is_empty() else 1.0})
+	_kits[kit_id] = _body(p, p.body, 0.9, 40.0, {"rig":p.active_model_path, "armor":"linen", "shield":"", "weapon":"fist", "adult_scale":1.0})
 	for id: String in Combat.TECHNIQUES:
 		if Combat.is_armed(id):
 			continue
@@ -252,10 +257,9 @@ func _bake_youth(outfit: String = "") -> void:
 		var strike: Dictionary = strikes[key]
 		var duration := float(Combat.TECHNIQUES[id].duration)
 		var family := "elbow" if key.begins_with("elbow") else ("fist" if key.begins_with("fist") else ("foot" if key == "foot_r" else "head"))
-		if not outfit.is_empty():
-			p.cancel_action()
-			p._motion.advance(0.3)
-			p.sample_pose("idle", 0.0)
+		p.cancel_action()
+		p._motion.advance(0.3)
+		p.sample_pose("idle", 0.0)
 		_measure(kit_id, id, duration, family, float(strike.radius), p, 0.9,
 			func(t: float):
 				# Manual measurement must advance the same transition clock as
@@ -266,24 +270,6 @@ func _bake_youth(outfit: String = "") -> void:
 				var xf := Probe.bone_in(p, skeleton, strike.bone)
 				return [_actor_point(p, 0.9, xf, strike.base), _actor_point(p, 0.9, xf, strike.tip)],
 			Callable(), skeleton)
-	if not outfit.is_empty():
-		p.queue_free()
-		return
-	# Adult unarmed is the same pose on the 1.14 body; verify the scale claim.
-	var adult := _hero(18, false)
-	var askel := Probe.skeleton_of(adult.body)
-	var fist: Dictionary = strikes.fist_r
-	var worst := 0.0
-	for f in 38:
-		var t := f / FPS
-		p.sample_combat("jab_right", t / 0.68)
-		adult.sample_combat("jab_right", t / 0.68)
-		var young := _actor_point(p, 0.9, Probe.bone_in(p, skeleton, "Hand_R"), fist.tip)
-		var grown := _actor_point(adult, 0.9, Probe.bone_in(adult, askel, "Hand_R"), fist.tip * 1.0)
-		worst = maxf(worst, (young * 1.14).distance_to(grown))
-	_kits.youth_unarmed.adult_scale_error_m = _r(worst)
-	_log.append("youth adult-scale check: max |1.14*youth - adult| fist tip = %.4f m" % worst)
-	adult.queue_free()
 	p.queue_free()
 
 
@@ -738,6 +724,4 @@ func _compare() -> Array[String]:
 	for key: String in _guards:
 		if not data.GUARDS.has(key):
 			failures.append("Guard missing from committed data: " + key)
-	if float(_kits.youth_unarmed.adult_scale_error_m) > 0.002:
-		failures.append("Adult unarmed body is not a uniform 1.14 scale of the youth pose")
 	return failures

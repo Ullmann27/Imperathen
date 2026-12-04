@@ -2,8 +2,8 @@
   "format": "imperathen-city-catalog",
   "version": 1,
   "source": "Existing runtime GLBs; one station per model family.",
-  "family_count": 59,
-  "binary_count": 140,
+  "family_count": 72,
+  "binary_count": 179,
   "families": [
     {
       "id": "architecture/atrium_house",
@@ -975,6 +975,253 @@
         {
           "level": 2,
           "path": "res://assets/meshy/props/resource_limestone_2.glb"
+        }
+      ]
+    },
+    {
+      "id": "meshy/props/world_amphorae_group",
+      "name": "Amphorengruppe",
+      "category": "models",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "res://assets/meshy/props/world_amphorae_group_0.glb"
+        },
+        {
+          "level": 1,
+          "path": "res://assets/meshy/props/world_amphorae_group_1.glb"
+        },
+        {
+          "level": 2,
+          "path": "res://assets/meshy/props/world_amphorae_group_2.glb"
+        }
+      ]
+    },
+    {
+      "id": "meshy/props/world_archery_butt",
+      "name": "Bogenscheibe",
+      "category": "models",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "res://assets/meshy/props/world_archery_butt_0.glb"
+        },
+        {
+          "level": 1,
+          "path": "res://assets/meshy/props/world_archery_butt_1.glb"
+        },
+        {
+          "level": 2,
+          "path": "res://assets/meshy/props/world_archery_butt_2.glb"
+        }
+      ]
+    },
+    {
+      "id": "meshy/props/world_campfire_cauldron",
+      "name": "Lagerfeuer mit Kessel",
+      "category": "models",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "res://assets/meshy/props/world_campfire_cauldron_0.glb"
+        },
+        {
+          "level": 1,
+          "path": "res://assets/meshy/props/world_campfire_cauldron_1.glb"
+        },
+        {
+          "level": 2,
+          "path": "res://assets/meshy/props/world_campfire_cauldron_2.glb"
+        }
+      ]
+    },
+    {
+      "id": "meshy/props/world_cart_farm",
+      "name": "Bauernkarren",
+      "category": "models",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "res://assets/meshy/props/world_cart_farm_0.glb"
+        },
+        {
+          "level": 1,
+          "path": "res://assets/meshy/props/world_cart_farm_1.glb"
+        },
+        {
+          "level": 2,
+          "path": "res://assets/meshy/props/world_cart_farm_2.glb"
+        }
+      ]
+    },
+    {
+      "id": "meshy/props/world_crates_barrels",
+      "name": "Kisten und Fässer",
+      "category": "models",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "res://assets/meshy/props/world_crates_barrels_0.glb"
+        },
+        {
+          "level": 1,
+          "path": "res://assets/meshy/props/world_crates_barrels_1.glb"
+        },
+        {
+          "level": 2,
+          "path": "res://assets/meshy/props/world_crates_barrels_2.glb"
+        }
+      ]
+    },
+    {
+      "id": "meshy/props/world_drystone_wall",
+      "name": "Trockenmauer",
+      "category": "models",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "res://assets/meshy/props/world_drystone_wall_0.glb"
+        },
+        {
+          "level": 1,
+          "path": "res://assets/meshy/props/world_drystone_wall_1.glb"
+        },
+        {
+          "level": 2,
+          "path": "res://assets/meshy/props/world_drystone_wall_2.glb"
+        }
+      ]
+    },
+    {
+      "id": "meshy/props/world_shrine_roadside",
+      "name": "Wegschrein",
+      "category": "models",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "res://assets/meshy/props/world_shrine_roadside_0.glb"
+        },
+        {
+          "level": 1,
+          "path": "res://assets/meshy/props/world_shrine_roadside_1.glb"
+        },
+        {
+          "level": 2,
+          "path": "res://assets/meshy/props/world_shrine_roadside_2.glb"
+        }
+      ]
+    },
+    {
+      "id": "meshy/props/world_stall_cloth",
+      "name": "Tuchstand",
+      "category": "models",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "res://assets/meshy/props/world_stall_cloth_0.glb"
+        },
+        {
+          "level": 1,
+          "path": "res://assets/meshy/props/world_stall_cloth_1.glb"
+        },
+        {
+          "level": 2,
+          "path": "res://assets/meshy/props/world_stall_cloth_2.glb"
+        }
+      ]
+    },
+    {
+      "id": "meshy/props/world_stall_food",
+      "name": "Lebensmittelstand",
+      "category": "models",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "res://assets/meshy/props/world_stall_food_0.glb"
+        },
+        {
+          "level": 1,
+          "path": "res://assets/meshy/props/world_stall_food_1.glb"
+        },
+        {
+          "level": 2,
+          "path": "res://assets/meshy/props/world_stall_food_2.glb"
+        }
+      ]
+    },
+    {
+      "id": "meshy/props/world_stall_weapons",
+      "name": "Waffenstand",
+      "category": "models",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "res://assets/meshy/props/world_stall_weapons_0.glb"
+        },
+        {
+          "level": 1,
+          "path": "res://assets/meshy/props/world_stall_weapons_1.glb"
+        },
+        {
+          "level": 2,
+          "path": "res://assets/meshy/props/world_stall_weapons_2.glb"
+        }
+      ]
+    },
+    {
+      "id": "meshy/props/world_table_benches",
+      "name": "Tisch mit Bänken",
+      "category": "models",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "res://assets/meshy/props/world_table_benches_0.glb"
+        },
+        {
+          "level": 1,
+          "path": "res://assets/meshy/props/world_table_benches_1.glb"
+        },
+        {
+          "level": 2,
+          "path": "res://assets/meshy/props/world_table_benches_2.glb"
+        }
+      ]
+    },
+    {
+      "id": "meshy/props/world_training_palus",
+      "name": "Übungspfahl (Palus)",
+      "category": "models",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "res://assets/meshy/props/world_training_palus_0.glb"
+        },
+        {
+          "level": 1,
+          "path": "res://assets/meshy/props/world_training_palus_1.glb"
+        },
+        {
+          "level": 2,
+          "path": "res://assets/meshy/props/world_training_palus_2.glb"
+        }
+      ]
+    },
+    {
+      "id": "meshy/props/world_weapon_rack",
+      "name": "Waffengestell",
+      "category": "models",
+      "tiers": [
+        {
+          "level": 0,
+          "path": "res://assets/meshy/props/world_weapon_rack_0.glb"
+        },
+        {
+          "level": 1,
+          "path": "res://assets/meshy/props/world_weapon_rack_1.glb"
+        },
+        {
+          "level": 2,
+          "path": "res://assets/meshy/props/world_weapon_rack_2.glb"
         }
       ]
     }

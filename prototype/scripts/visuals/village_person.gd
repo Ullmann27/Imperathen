@@ -263,7 +263,7 @@ func configure_meshy(stable_id: String) -> bool:
 	# Keep authored child/player identity and retain the current live fallback
 	# until a complete imported derivative set exists.
 	var selected := stable_id if age >= 18 and role not in ["player", "companion"] and MeshyCharacters.owner_asset_allowed(stable_id, resident_id) and MeshyCharacters.has_complete_set(stable_id) and MeshyEquipment.has_complete_set(stable_id) else ""
-	if age >= 18 and not selected.is_empty() and not AdultCast.accepts(resident_id, MeshyCharacters.PATH % [selected, 0]):
+	if age >= 18 and not selected.is_empty() and not AdultCast.accepts(resident_id, MeshyCharacters.PATH % [selected, 0]) and not _combat_accepts(MeshyCharacters.PATH % [selected, 0]):
 		selected = ""
 	# A rejected override must not remove the already loaded named original.
 	# Explicit clearing and the other Meshy actor routes retain their contract.
@@ -392,7 +392,7 @@ func _path(level: int) -> String:
 		if AdultCast.complete(resident_id):
 			var adult_path := MeshyCharacters.PATH % [MeshyCharacters.OWNER_STORY[resident_id], level]
 			return adult_path if AdultCast.accepts(resident_id, adult_path) else ""
-		return ""
+		return _combat_cast_path(level)
 	if role == "regional_worker":
 		var worker_name := home + "_farmer" if home in ["han", "wa"] else "farmer"
 		return "res://assets/landscape/" + worker_name + ".glb"
@@ -407,6 +407,41 @@ func _path(level: int) -> String:
 			return youth_path(level)
 		return ""
 	return _legacy_path(level)
+
+
+## Combat roles this unnamed adult may fill (MeshyCharacters.COMBAT_CAST).
+## Named residents never fill one; the first role is the default figure.
+func combat_roles() -> Array[String]:
+	var roles: Array[String] = []
+	if age < 18 or (not resident_id.is_empty() and MeshyCharacters.OWNER_STORY.has(resident_id)):
+		return roles
+	if role == "player" and home == "italia":
+		roles.append("player")
+	elif role in ["enemy", "recruit", "mentor"] and home == "italia":
+		roles.append("legionary")
+	elif role == "enemy" and home == "germania":
+		roles.append_array(["raider", "axe_fighter"])
+	return roles
+
+
+func _combat_accepts(path: String) -> bool:
+	for combat: String in combat_roles():
+		if AdultCast.combat_complete(combat) and AdultCast.accepts_combat(combat, path):
+			return true
+	return false
+
+
+func _combat_cast_path(level: int) -> String:
+	# An explicitly chosen combat figure first (the axe fighter), then the
+	# role's own commissioned figure. Without it the fighter is absent.
+	if not meshy_asset_id.is_empty():
+		var chosen := MeshyCharacters.PATH % [meshy_asset_id, level]
+		if _combat_accepts(chosen):
+			return chosen
+	var roles := combat_roles()
+	if roles.is_empty() or not AdultCast.combat_complete(roles[0]):
+		return ""
+	return MeshyCharacters.PATH % [AdultCast.combat_asset(roles[0]), level]
 
 
 func _legacy_path(level: int) -> String:
