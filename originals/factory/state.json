@@ -1,0 +1,345 @@
+{
+ "house_village_a": {
+  "stage": "done",
+  "image_task": "01a23b02-66b4-71e0-8aff-4ee5113513ea",
+  "model_task": "01a23b02-a0db-7090-8787-ca7bcdb916cb"
+ },
+ "tree_oak_a": {
+  "stage": "done",
+  "image_task": "01a23b02-680d-7161-9113-3aad3066df56",
+  "model_task": "01a23b02-a601-70e6-ae9f-122be7f9ebab"
+ },
+ "weapon_gladius": {
+  "stage": "done",
+  "image_task": "01a23b02-6957-75d1-8b4b-031739ef5d55",
+  "model_task": "01a23b02-eae2-7293-8f36-5684f65f6067"
+ },
+ "wall_segment_tower": {
+  "stage": "done",
+  "image_task": "01a23b02-6a8e-7594-a4ec-e9552bed6bf6",
+  "model_task": "01a23b02-f02f-75ee-addd-cd823261d4a3"
+ },
+ "tent_contubernium": {
+  "stage": "done",
+  "image_task": "01a23b02-6bfd-7119-90a8-ad9168e6cb46",
+  "model_task": "01a23b02-abac-750b-b2d1-fec5aa0bddb9"
+ },
+ "animal_wolf": {
+  "stage": "done",
+  "image_task": "01a23b02-6d6e-71c3-b44f-a8dcc836156c",
+  "model_task": "01a23b02-b0e4-764e-804b-53734da89ffe",
+  "rig_task": "01a23b03-90ad-728e-a78d-24c4c508aa2b",
+  "rig_result_keys": [
+   "basic_animations",
+   "rigged_character_fbx_url",
+   "rigged_character_glb_url"
+  ],
+  "clips": {
+   "idle": "01a23b03-f978-7267-a773-a2ee4c05196f",
+   "walk": "01a23b03-fb4b-7109-9906-316e5b07d387",
+   "run": "01a23b03-fcde-76e9-abe1-a09d7584d91b"
+  }
+ },
+ "villager_woman_a": {
+  "stage": "done",
+  "image_task": "01a23b02-6ed5-760a-8bb8-3934f1d4ff29",
+  "model_task": "01a23b02-b5f0-70c6-8a49-6a2ec90322eb",
+  "rig_task": "01a23b04-9702-7502-8f61-43a8f737d1c0",
+  "rig_result_keys": [
+   "basic_animations",
+   "rigged_character_fbx_url",
+   "rigged_character_glb_url"
+  ],
+  "clips": {
+   "idle": "01a23b05-0939-70ac-bda0-2820704e5240",
+   "talk": "01a23b05-0a8a-700e-8e8e-90921fbb6d9c",
+   "look": "01a23b05-0b5d-712c-a9e5-0169eac722ea"
+  }
+ },
+ "house_village_b": {
+  "stage": "done",
+  "image_task": "01a23b06-10bc-740e-b575-6cea895ae04a",
+  "model_task": "01a23b06-5d74-715f-a0a3-cda7b8d8959a"
+ },
+ "house_village_c": {
+  "stage": "done",
+  "image_task": "01a23b06-1216-7225-9ed1-aef51b020afc",
+  "model_task": "01a23b06-6237-7099-8877-07b1df79f4cf"
+ },
+ "barn_farm": {
+  "stage": "done",
+  "image_task": "01a23b06-1386-75ba-8327-befb8fd1a325",
+  "model_task": "01a23b06-6686-761a-922a-ceb0b95dbdc5"
+ },
+ "domus_town": {
+  "stage": "done",
+  "image_task": "01a23b06-14b3-7793-b92b-2cdde7d9d935",
+  "model_task": "01a23b06-6ac6-744f-9fb3-c4b11218a361"
+ },
+ "insula_block": {
+  "stage": "done",
+  "image_task": "01a23b06-166a-77a7-87f7-13b88cb215ce",
+  "model_task": "01a23b06-6fb0-7173-b9f1-fa285d0b8b05"
+ },
+ "taberna_shop": {
+  "stage": "done",
+  "image_task": "01a23b06-17b3-73ca-bf13-30fdb4b9d33c",
+  "model_task": "01a23b06-73ce-76ce-85ad-e77ffb93227d"
+ },
+ "tavern_caupona": {
+  "stage": "done",
+  "image_task": "01a23b06-18ea-74f2-a3f1-d61a8124fa8d",
+  "model_task": "01a23b06-780a-708e-8a01-286e30050a98"
+ },
+ "bakery_oven": {
+  "stage": "done",
+  "image_task": "01a23b06-1a40-7537-b9f6-4406f2371329",
+  "model_task": "01a23b06-7c42-741c-9b32-30a657658d83"
+ },
+ "temple_small": {
+  "stage": "done",
+  "image_task": "01a23b06-1b91-744c-a4f8-00f412e426bf",
+  "model_task": "01a23b06-80e5-77ce-86c4-b8dd71fe1b1e"
+ },
+ "curia_senate": {
+  "stage": "done",
+  "image_task": "01a23b06-1cdd-7429-b15c-3a1f0d5be1f2",
+  "model_task": "01a23b06-84dd-7120-afc5-0b5772b553ca"
+ },
+ "city_gate": {
+  "stage": "done",
+  "image_task": "01a23b06-1e1c-7733-8fc4-ac8cf2b15b2c",
+  "model_task": "01a23b06-89d5-7549-87f6-f175e81b8a57"
+ },
+ "wall_segment_plain": {
+  "stage": "done",
+  "image_task": "01a23b06-1f88-7246-a052-fd92fe41db70",
+  "model_task": "01a23b06-8f50-731e-97e9-38d1ef41ee2b"
+ },
+ "wall_tower": {
+  "stage": "done",
+  "image_task": "01a23b06-20db-719b-9f4a-127f88e58d5a",
+  "model_task": "01a23b06-93dc-756c-ba70-0cb400790e57"
+ },
+ "palisade_segment": {
+  "stage": "done",
+  "image_task": "01a23b06-2225-76e3-acc0-9a44a730a65e",
+  "model_task": "01a23b06-9867-777f-bf9a-1d769c1f5ef1"
+ },
+ "camp_gate_wood": {
+  "stage": "done",
+  "image_task": "01a23b06-2319-74ee-a864-f41fe6dffcc0",
+  "model_task": "01a23b06-9d04-751e-83b2-8cc4d1cbbb5b"
+ },
+ "watchtower_wood": {
+  "stage": "done",
+  "image_task": "01a23b06-245c-733d-9047-5ec8798cfa8e",
+  "model_task": "01a23b06-a2ba-7518-b721-759234a0c6da"
+ },
+ "tent_praetorium": {
+  "stage": "done",
+  "image_task": "01a23b06-2587-77e4-ba86-3a8694f4076a",
+  "model_task": "01a23b06-a7f2-75a2-99d1-a6592725ec35"
+ },
+ "granary_horreum": {
+  "stage": "done",
+  "image_task": "01a23b06-26de-74e9-8ecf-1742165cc6d8",
+  "model_task": "01a23b06-ac2d-728b-84ca-d692eb9e22c4"
+ },
+ "shrine_roadside": {
+  "stage": "done",
+  "image_task": "01a23b06-2836-7079-86e7-62ff7257a2e6",
+  "model_task": "01a23b06-b082-75f6-b6a2-a77e7e143a47"
+ },
+ "stall_cloth": {
+  "stage": "done",
+  "image_task": "01a23b06-298b-779c-8797-f9144ece07fb",
+  "model_task": "01a23b06-b54f-7329-a576-5fb488352299"
+ },
+ "stall_weapons": {
+  "stage": "done",
+  "image_task": "01a23b06-2ac1-7408-a075-e7f8a9ab591f",
+  "model_task": "01a23b06-b952-70f8-bfe3-cb6886ee5a99"
+ },
+ "stall_food": {
+  "stage": "done",
+  "image_task": "01a23b06-2c04-70d5-89b6-533394ba1b19",
+  "model_task": "01a23b06-bda2-732b-80a0-0140d22c94be"
+ },
+ "archery_butt": {
+  "stage": "done",
+  "image_task": "01a23b07-a581-7535-95b1-e2e6516bf364",
+  "model_task": "01a23b07-ee28-7028-b9b0-ceca1b57f61e"
+ },
+ "training_palus": {
+  "stage": "done",
+  "image_task": "01a23b07-f10d-70b7-832f-5139062b57ae",
+  "model_task": "01a23b08-3134-7611-97ee-3de71b689e4c"
+ },
+ "weapon_rack": {
+  "stage": "done",
+  "image_task": "01a23b07-f241-7746-b58a-a9002fd5dbde",
+  "model_task": "01a23b08-3558-75dc-8e2b-31e728b25952"
+ },
+ "cart_farm": {
+  "stage": "done",
+  "image_task": "01a23b08-39a5-746d-aaf5-00c42693ca24",
+  "model_task": "01a23b08-81e0-74b6-a3cb-758e59c8fe94"
+ },
+ "campfire_cauldron": {
+  "stage": "done",
+  "image_task": "01a23b08-3ae1-70ac-8674-2f170a02afa6",
+  "model_task": "01a23b08-86f3-70c0-b31d-8d93c333e6d6"
+ },
+ "standard_aquila": {
+  "stage": "done",
+  "image_task": "01a23b08-3c2b-7031-bb2d-f47536d7da48",
+  "model_task": "01a23b08-8d78-7692-8618-89c431e32b1d"
+ },
+ "hunter_hut": {
+  "stage": "done",
+  "image_task": "01a23b08-3d2a-75b2-a35a-e7f3cf66772e",
+  "model_task": "01a23b08-9197-7460-8d79-a31e129886a4"
+ },
+ "charcoal_kiln": {
+  "stage": "done",
+  "image_task": "01a23b08-3e9e-70e4-9bb5-4265c77d4f1b",
+  "model_task": "01a23b08-9660-76aa-adbe-2dbc296c2431"
+ },
+ "drystone_wall": {
+  "stage": "done",
+  "image_task": "01a23b08-403a-726f-b534-a60ea9ccb215",
+  "model_task": "01a23b08-9bd5-740a-b227-1b08845c4fe0"
+ },
+ "amphorae_group": {
+  "stage": "done",
+  "image_task": "01a23b08-416c-7538-86dc-7fc9d57deb56",
+  "model_task": "01a23b08-a019-7344-89a2-d8ee4d224ccd"
+ },
+ "crates_barrels": {
+  "stage": "done",
+  "image_task": "01a23b08-42ae-7583-aaeb-0ec43fa15c9b",
+  "model_task": "01a23b08-a44c-72f3-8588-44493c85ba54"
+ },
+ "table_benches": {
+  "stage": "done",
+  "image_task": "01a23b08-43ea-706d-99e4-0605719e51bd",
+  "model_task": "01a23b08-a87b-7332-845e-8f8833a8fd76"
+ },
+ "column_tuscan": {
+  "stage": "image_ready",
+  "image_task": "01a23b08-ab86-763c-abd7-01fc5b80c235"
+ },
+ "arch_stone": {
+  "stage": "image_ready",
+  "image_task": "01a23b08-acc5-75fb-b258-c554b4524b7c"
+ },
+ "scaffold_wood": {
+  "stage": "image_ready",
+  "image_task": "01a23b08-ae37-71ef-ab1e-7e9a21c6b16f"
+ },
+ "crane_treadwheel": {
+  "stage": "image_ready",
+  "image_task": "01a23b08-afeb-7732-a9fb-58629aa03323"
+ },
+ "building_materials": {
+  "stage": "image_ready",
+  "image_task": "01a23b08-b144-7690-b5e1-35c84c098360"
+ },
+ "hay_stack": {
+  "stage": "new"
+ },
+ "tree_trunk_oak": {
+  "stage": "new"
+ },
+ "rock_group": {
+  "stage": "new"
+ },
+ "log_pile": {
+  "stage": "new"
+ },
+ "weapon_pugio": {
+  "stage": "new"
+ },
+ "weapon_pilum": {
+  "stage": "new"
+ },
+ "weapon_hasta": {
+  "stage": "new"
+ },
+ "weapon_bow_hunting": {
+  "stage": "new"
+ },
+ "weapon_bow_recurve": {
+  "stage": "new"
+ },
+ "weapon_quiver": {
+  "stage": "new"
+ },
+ "weapon_scutum": {
+  "stage": "new"
+ },
+ "weapon_parma": {
+  "stage": "new"
+ },
+ "weapon_axe": {
+  "stage": "new"
+ },
+ "weapon_club": {
+  "stage": "new"
+ },
+ "weapon_sling": {
+  "stage": "new"
+ },
+ "armor_helmet": {
+  "stage": "new"
+ },
+ "armor_hamata": {
+  "stage": "new"
+ },
+ "weapon_rudis": {
+  "stage": "new"
+ },
+ "weapon_celtic_sword": {
+  "stage": "new"
+ },
+ "weapon_knife": {
+  "stage": "new"
+ },
+ "animal_horse": {
+  "stage": "new"
+ },
+ "animal_dog": {
+  "stage": "new"
+ },
+ "animal_stag": {
+  "stage": "new"
+ },
+ "animal_doe": {
+  "stage": "new"
+ },
+ "animal_boar": {
+  "stage": "new"
+ },
+ "animal_sheep": {
+  "stage": "new"
+ },
+ "animal_goat": {
+  "stage": "new"
+ },
+ "animal_ox": {
+  "stage": "new"
+ },
+ "animal_fox": {
+  "stage": "new"
+ },
+ "animal_hare": {
+  "stage": "new"
+ },
+ "animal_bear": {
+  "stage": "new"
+ },
+ "animal_mule": {
+  "stage": "new"
+ }
+}

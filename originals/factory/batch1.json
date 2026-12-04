@@ -1,0 +1,457 @@
+[
+ {
+  "id": "house_village_b",
+  "prompt": "A rural Roman farmhouse of northern Italy with two rooms and a small timber porch, fieldstone base, cracked lime plaster, weathered terracotta tile roof, wooden shutters, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "house_village_c",
+  "prompt": "A poor rural hut of the Roman Republic with timber frame and wattle-and-daub walls, thick thatched reed roof, low plank door, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "barn_farm",
+  "prompt": "A Roman farm barn with fieldstone walls, large double wooden doors, terracotta tile roof, hay visible in the loft opening, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "domus_town",
+  "prompt": "A wealthy Roman town house (domus) of the late Republic, plain plastered street walls with a red painted lower band, heavy wooden double door, tiled roofs sloping inward around an open atrium roof opening, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "insula_block",
+  "prompt": "A three-storey Roman apartment block (insula) of brick and plaster with open shop fronts (tabernae) at street level, small upper windows with shutters, wooden balcony, tiled roof, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "taberna_shop",
+  "prompt": "A small Roman street shop (taberna) with a wide open front, masonry sales counter with inset jars, folded wooden shutters, tiled lean-to roof, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "tavern_caupona",
+  "prompt": "A Roman roadside tavern (caupona) with a cloth awning over the entrance, benches outside, amphorae leaning at the wall, plastered walls, tiled roof, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "bakery_oven",
+  "prompt": "A Roman village bakery with a domed brick bread oven attached to a small plastered building, stacked firewood, tiled roof, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "temple_small",
+  "prompt": "A small Roman tetrastyle temple of the late Republic on a high stone podium with front steps, four tufa columns with Tuscan capitals, terracotta roof and plain pediment, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "curia_senate",
+  "prompt": "The Roman Senate house (Curia) of the Republic: a tall plain rectangular hall of brick and stucco with large bronze double doors at the top of wide stone steps, high small windows, gabled tiled roof, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "city_gate",
+  "prompt": "A Roman town gate with two arched passages of grey limestone ashlar, flanked by two square towers with battlements, wooden gate leaves open, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "wall_segment_plain",
+  "prompt": "A straight segment of a Roman town wall of grey limestone ashlar blocks with a wall-walk and crenellated parapet, both ends cut flat so segments can join, side view slightly from above",
+  "faces": 13000
+ },
+ {
+  "id": "wall_tower",
+  "prompt": "A single square Roman town wall tower of grey limestone ashlar with battlements, arrow slits and a small door at wall-walk height, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "palisade_segment",
+  "prompt": "A straight segment of a Roman marching camp rampart: earth bank with a ditch in front and a palisade of sharpened wooden stakes on top, both ends cut flat, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "camp_gate_wood",
+  "prompt": "A timber gate tower of a Roman legionary camp: two heavy plank gate leaves between log posts, a fighting platform with wicker breastwork above, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "watchtower_wood",
+  "prompt": "A Roman wooden watchtower on four log posts with a railed platform, ladder and a small shingle roof, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "tent_praetorium",
+  "prompt": "A large Roman general's command tent (praetorium) of leather panels with a red cloth entrance canopy on poles, a legion standard holder beside the entrance, guy ropes, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "granary_horreum",
+  "prompt": "A Roman timber granary (horreum) raised on short posts, plank walls with louvre vents, shingle roof, loading ramp, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "shrine_roadside",
+  "prompt": "A small Roman roadside shrine: a stone altar under a tiny gabled stone niche with a clay offering bowl and a garland, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "stall_cloth",
+  "prompt": "A Roman market stall: wooden trestle table under a striped linen awning on poles, folded dyed cloth bolts and wool on the table, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "stall_weapons",
+  "prompt": "A Roman arms dealer's market stall: wooden table and rack under an awning displaying swords, daggers, spearheads, a helmet and a shield, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "stall_food",
+  "prompt": "A Roman market stall with baskets of bread, cheese wheels, olives in bowls and hanging sausages under a plain awning, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "archery_butt",
+  "prompt": "An archery practice target: a thick round coiled-straw butt with a painted cloth face mounted on a wooden tripod, a few arrows stuck in it, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "training_palus",
+  "prompt": "A Roman legionary training post (palus): a man-high stout wooden stake set in the ground, heavily notched and scarred by sword cuts, with a wicker practice shield and wooden sword leaning against it, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "weapon_rack",
+  "prompt": "A wooden military weapon rack holding four Roman spears (pila), two oval shields and two short swords, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "cart_farm",
+  "prompt": "A two-wheeled Roman farm cart with solid wooden wheels, plank bed with low sides and a single draught pole, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "campfire_cauldron",
+  "prompt": "A military camp cooking fire: iron tripod with a hanging bronze cauldron over a stone-ringed fire pit with logs, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "standard_aquila",
+  "prompt": "A Roman legion eagle standard (aquila): a gilded eagle with raised wings on a thunderbolt atop a long wooden pole with a butt spike, upright, full length",
+  "faces": 6000
+ },
+ {
+  "id": "hunter_hut",
+  "prompt": "A forest hunter's shelter of the Iron Age: low hut of branches, bark sheets and moss with a hide door flap, antlers above the entrance, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "charcoal_kiln",
+  "prompt": "A charcoal burner's earth-covered wood kiln mound in a clearing, smoke-stained, with a stack of cut logs and a rake beside it, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "drystone_wall",
+  "prompt": "A straight segment of a rural drystone field wall of rough grey stones, waist high, both ends cut flat, side view slightly from above",
+  "faces": 13000
+ },
+ {
+  "id": "amphorae_group",
+  "prompt": "A group of five Roman transport amphorae of different sizes leaning together with a coil of rope, three-quarter view from slightly above",
+  "faces": 6000
+ },
+ {
+  "id": "crates_barrels",
+  "prompt": "A stack of wooden crates, two wicker baskets and two wooden barrels with iron hoops, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "table_benches",
+  "prompt": "A rustic Roman wooden trestle table with two benches, clay cups and a bread board on it, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "column_tuscan",
+  "prompt": "A single Roman Tuscan column of grey tufa stone with base and capital, standing upright, full height",
+  "faces": 6000
+ },
+ {
+  "id": "arch_stone",
+  "prompt": "A free-standing Roman round arch of limestone voussoirs on two piers, front view slightly turned",
+  "faces": 6000
+ },
+ {
+  "id": "scaffold_wood",
+  "prompt": "A Roman wooden building scaffold of lashed poles and planks, three levels with a ladder, standing free, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "crane_treadwheel",
+  "prompt": "A Roman treadwheel crane (polyspastos): large wooden human treadwheel, timber A-frame jib with pulley blocks and rope, a stone block hanging from the hook, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "building_materials",
+  "prompt": "Roman building materials in a yard: a pile of dressed stone blocks, a stack of fired bricks, a stack of timber beams and a wooden mortar trough with trowel, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "hay_stack",
+  "prompt": "A conical farm haystack built around a central pole with a pitchfork leaning on it, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "tree_trunk_oak",
+  "prompt": "The bare trunk and main branches of an old oak tree without any leaves, thick gnarled bark, roots visible, complete from ground to branch tips",
+  "faces": 13000
+ },
+ {
+  "id": "rock_group",
+  "prompt": "A group of three weathered grey limestone boulders with patches of moss and lichen, three-quarter view from slightly above",
+  "faces": 6000
+ },
+ {
+  "id": "log_pile",
+  "prompt": "A fallen mossy tree trunk with a broken stump and a few cut logs beside it, forest floor debris, three-quarter view from slightly above",
+  "faces": 13000
+ },
+ {
+  "id": "weapon_pugio",
+  "prompt": "A Roman pugio dagger of the late Republic with broad leaf-shaped iron blade and midrib, bronze-inlaid iron hilt, beside its decorated frame scabbard, lying diagonally",
+  "faces": 3500
+ },
+ {
+  "id": "weapon_pilum",
+  "prompt": "A Roman heavy pilum javelin: long thin iron shank with small pyramidal head riveted to a wooden shaft with a block joint, iron butt spike, lying diagonally, full length visible",
+  "faces": 3500
+ },
+ {
+  "id": "weapon_hasta",
+  "prompt": "A Roman hasta thrusting spear with leaf-shaped iron head on an ash shaft and iron butt, lying diagonally, full length visible",
+  "faces": 3500
+ },
+ {
+  "id": "weapon_bow_hunting",
+  "prompt": "A simple hunting self bow of yew wood, strung with a gut string, leather grip wrap, lying diagonally, full bow visible",
+  "faces": 3500
+ },
+ {
+  "id": "weapon_bow_recurve",
+  "prompt": "A composite recurve war bow of auxiliary archers, horn and sinew with bone stiffeners at the tips, strung, lying diagonally, full bow visible",
+  "faces": 3500
+ },
+ {
+  "id": "weapon_quiver",
+  "prompt": "A cylindrical leather quiver with shoulder strap, filled with a dozen fletched arrows, lying diagonally",
+  "faces": 3500
+ },
+ {
+  "id": "weapon_scutum",
+  "prompt": "A Roman legionary scutum shield of the late Republic: tall curved oval of layered wood covered in red painted leather with a vertical wooden spine and iron boss, front view slightly turned",
+  "faces": 3500
+ },
+ {
+  "id": "weapon_parma",
+  "prompt": "A round Roman cavalry shield (parma) of wood covered with painted hide, bronze boss and rim, front view slightly turned",
+  "faces": 3500
+ },
+ {
+  "id": "weapon_axe",
+  "prompt": "An Iron Age Germanic battle axe with a bearded iron head on a long ash haft, lying diagonally",
+  "faces": 3500
+ },
+ {
+  "id": "weapon_club",
+  "prompt": "A heavy wooden club with iron studs and a leather wrist loop, lying diagonally",
+  "faces": 3500
+ },
+ {
+  "id": "weapon_sling",
+  "prompt": "A woven leather shepherd's sling with pouch and a small pile of almond-shaped lead sling bullets, lying flat",
+  "faces": 3500
+ },
+ {
+  "id": "armor_helmet",
+  "prompt": "A Roman Montefortino bronze helmet with cheek pieces, neck guard and a horsehair crest knob, three-quarter view",
+  "faces": 3500
+ },
+ {
+  "id": "armor_hamata",
+  "prompt": "A Roman lorica hamata chain mail shirt with leather-edged shoulder doubling displayed on a wooden cross stand, front view slightly turned",
+  "faces": 3500
+ },
+ {
+  "id": "weapon_rudis",
+  "prompt": "A wooden practice sword (rudis) and a round wicker training shield, lying together",
+  "faces": 3500
+ },
+ {
+  "id": "weapon_celtic_sword",
+  "prompt": "A long Celtic La Tene iron sword with anthropoid bronze hilt beside its iron scabbard, lying diagonally",
+  "faces": 3500
+ },
+ {
+  "id": "weapon_knife",
+  "prompt": "A simple iron hunting knife with antler handle and a leather sheath, lying diagonally",
+  "faces": 3500
+ },
+ {
+  "id": "animal_horse",
+  "prompt": "A bay Roman cavalry horse with a simple leather bridle and no saddle, standing still on all four legs in a neutral pose, side view slightly turned to camera, whole animal visible, the animal completely alone, nothing else in the picture",
+  "model": "meshy-t2.5",
+  "faces": 15000,
+  "rig": "quadruped",
+  "actions": {
+   "idle": 1155,
+   "walk": 1174,
+   "canter": 1152,
+   "sprint": 1160
+  },
+  "height": 1.55
+ },
+ {
+  "id": "animal_dog",
+  "prompt": "A large rough-coated herding dog like an ancient Molossian shepherd dog, standing still on all four legs in a neutral pose, side view slightly turned to camera, whole animal visible, the animal completely alone, nothing else in the picture",
+  "model": "meshy-t2.5",
+  "faces": 15000,
+  "rig": "quadruped",
+  "actions": {
+   "idle": 1097,
+   "walk": 1107,
+   "run": 1106,
+   "wag": 1108
+  },
+  "height": 0.65
+ },
+ {
+  "id": "animal_stag",
+  "prompt": "A red deer stag with full antlers, standing still on all four legs in a neutral pose, side view slightly turned to camera, whole animal visible, the animal completely alone, nothing else in the picture",
+  "model": "meshy-t2.5",
+  "faces": 15000,
+  "rig": "quadruped",
+  "actions": {
+   "idle": 1091,
+   "walk": 1094,
+   "run": 1093
+  },
+  "height": 1.9
+ },
+ {
+  "id": "animal_doe",
+  "prompt": "A red deer hind without antlers, standing still on all four legs in a neutral pose, side view slightly turned to camera, whole animal visible, the animal completely alone, nothing else in the picture",
+  "model": "meshy-t2.5",
+  "faces": 15000,
+  "rig": "quadruped",
+  "actions": {
+   "idle": 1109,
+   "walk": 1116,
+   "run": 1114,
+   "sniff": 1110
+  },
+  "height": 1.2
+ },
+ {
+  "id": "animal_boar",
+  "prompt": "A wild boar with bristly dark coat and tusks, standing still on all four legs in a neutral pose, side view slightly turned to camera, whole animal visible, the animal completely alone, nothing else in the picture",
+  "model": "meshy-t2.5",
+  "faces": 15000,
+  "rig": "quadruped",
+  "actions": {
+   "idle": 1251,
+   "walk": 1259,
+   "run": 1257
+  },
+  "height": 0.9
+ },
+ {
+  "id": "animal_sheep",
+  "prompt": "A domestic sheep of an ancient breed with coarse cream wool, standing still on all four legs in a neutral pose, side view slightly turned to camera, whole animal visible, the animal completely alone, nothing else in the picture",
+  "model": "meshy-t2.5",
+  "faces": 15000,
+  "rig": "quadruped",
+  "actions": {
+   "idle": 1066,
+   "walk": 1063,
+   "run": 1062
+  },
+  "height": 0.8
+ },
+ {
+  "id": "animal_goat",
+  "prompt": "A brown domestic goat with short horns and a beard, standing still on all four legs in a neutral pose, side view slightly turned to camera, whole animal visible, the animal completely alone, nothing else in the picture",
+  "model": "meshy-t2.5",
+  "faces": 15000,
+  "rig": "quadruped",
+  "actions": {
+   "idle": 1066,
+   "walk": 1063,
+   "run": 1062
+  },
+  "height": 0.8
+ },
+ {
+  "id": "animal_ox",
+  "prompt": "A large draught ox with grey-white coat and long horns, standing still on all four legs in a neutral pose, side view slightly turned to camera, whole animal visible, the animal completely alone, nothing else in the picture",
+  "model": "meshy-t2.5",
+  "faces": 15000,
+  "rig": "quadruped",
+  "actions": {
+   "idle": 1066,
+   "walk": 1063,
+   "run": 1062,
+   "alert": 1064
+  },
+  "height": 1.5
+ },
+ {
+  "id": "animal_fox",
+  "prompt": "A red fox, standing still on all four legs in a neutral pose, side view slightly turned to camera, whole animal visible, the animal completely alone, nothing else in the picture",
+  "model": "meshy-t2.5",
+  "faces": 15000,
+  "rig": "quadruped",
+  "actions": {
+   "idle": 1146,
+   "walk": 1150,
+   "run": 1148,
+   "sniff": 1151
+  },
+  "height": 0.4
+ },
+ {
+  "id": "animal_hare",
+  "prompt": "A brown European hare, standing still on all four legs in a neutral pose, side view slightly turned to camera, whole animal visible, the animal completely alone, nothing else in the picture",
+  "model": "meshy-t2.5",
+  "faces": 15000,
+  "rig": "quadruped",
+  "actions": {
+   "idle": 1229,
+   "hop": 1220,
+   "run": 1222
+  },
+  "height": 0.3
+ },
+ {
+  "id": "animal_bear",
+  "prompt": "A European brown bear, standing still on all four legs in a neutral pose, side view slightly turned to camera, whole animal visible, the animal completely alone, nothing else in the picture",
+  "model": "meshy-t2.5",
+  "faces": 15000,
+  "rig": "quadruped",
+  "actions": {
+   "idle": 1251,
+   "walk": 1259,
+   "run": 1257
+  },
+  "height": 1.2
+ },
+ {
+  "id": "animal_mule",
+  "prompt": "A pack mule carrying two wicker panniers and a rolled blanket, standing still on all four legs in a neutral pose, side view slightly turned to camera, whole animal visible, the animal completely alone, nothing else in the picture",
+  "model": "meshy-t2.5",
+  "faces": 15000,
+  "rig": "quadruped",
+  "actions": {
+   "idle": 1155,
+   "walk": 1174
+  },
+  "height": 1.5
+ }
+]

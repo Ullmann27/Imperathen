@@ -1,0 +1,82 @@
+{
+ "aurelia": {
+  "idle2": "01a23b12-86d8-70e1-ab39-9b756d4c5f56",
+  "talk2": "01a23b12-89b6-73df-8e1e-ce120b3941b0",
+  "talk3": "01a23b12-8ba4-7691-a35d-7dd2200cf5e6",
+  "listen": "01a23b12-8e86-7217-ac3a-8bec2c91b5fd",
+  "agree": "01a23b12-905d-7776-8f20-4ae141b87152",
+  "wave": "01a23b12-9259-7543-822e-89dbc5a0df31",
+  "pick_up": "01a23b12-9479-7293-841a-9fea6ac90557",
+  "sit_down": "01a23b12-9689-74ae-8086-4c79fc903218",
+  "sit_idle": "01a23b12-982b-7678-a338-d4b64f5c0cf6",
+  "stand_up": "01a23b12-9a78-731c-8134-17b9bcb2879f"
+ },
+ "decimus": {
+  "idle2": "01a23b12-9c1f-7627-8921-61b45030e163",
+  "talk2": "01a23b12-9eff-71d7-9121-eb072fe87fa9",
+  "talk3": "01a23b12-a1a3-705a-869d-13916d20e01b",
+  "listen": "01a23b12-a5d9-7109-9699-101bbae0b4ac",
+  "agree": "01a23b12-a7ce-7654-9838-7157bdb4c18a",
+  "wave": "01a23b12-a99e-7099-963c-319f137fce1a",
+  "pick_up": "01a23b12-ab5a-779f-bfbd-e1849d5ed9ad",
+  "sit_down": "01a23b12-ace8-760f-a253-f0f51280be23",
+  "sit_idle": "01a23b12-afa0-70bf-8907-0b23f2716256",
+  "stand_up": "01a23b12-b144-7243-8265-e33bada18fe9"
+ },
+ "cassia": {
+  "idle2": "01a23b12-b365-752e-8ee8-94895857955c",
+  "talk2": "01a23b12-b51f-743d-b881-0f2607a70a00",
+  "talk3": "01a23b12-b634-7255-bc67-f91dff634cc8",
+  "listen": "01a23b12-b777-744b-a665-e8064cfd3a69",
+  "agree": "01a23b12-b8b7-7410-ac4b-fbc265d14a1d",
+  "wave": "01a23b12-ba3a-7720-9c68-aa65eefea19d",
+  "pick_up": "01a23b12-bb43-7768-b333-3ac2f4e4a9bb",
+  "sit_down": "01a23b12-bc70-763d-a49a-dcdbd9cc0582",
+  "sit_idle": "01a23b12-bd8c-70c0-a46e-eedf1d78296b",
+  "stand_up": "01a23b12-bec0-70c1-8598-a46a27932d03"
+ },
+ "severus": {
+  "idle2": "01a23b12-d3e1-7459-a963-118a02d3cf68",
+  "talk2": "01a23b12-e931-702c-8a28-34b9f84efb95",
+  "talk3": "01a23b12-ea86-75ae-989b-182e25aab09d",
+  "listen": "01a23b12-ebf0-73c2-a116-9f66ffb84edf",
+  "agree": "01a23b12-ed02-7705-9043-c0100553c201",
+  "wave": "01a23b12-ee43-7271-97a6-70afef4f0ec9",
+  "pick_up": "01a23b12-ef56-7517-9da9-2fd6353084fc",
+  "sit_down": "01a23b12-f087-76c1-af39-0fe776a2a1b6",
+  "sit_idle": "01a23b12-f1cc-73bb-ba09-970b988bdd72",
+  "stand_up": "01a23b12-f2d9-75be-99b7-85365bf25ff5"
+ },
+ "marcus": {
+  "idle2": "01a23b12-f40b-7720-afe1-a0d2d635ef61",
+  "talk2": "01a23b12-f599-75c8-8c30-9955f376410d",
+  "talk3": "01a23b12-f6c9-70ed-8a08-dc3c222bf2ec",
+  "listen": "01a23b12-f804-76b0-9087-98eaa26451f0",
+  "agree": "01a23b12-f94b-70c4-9c17-17c4f013f4bf",
+  "wave": "01a23b12-fa85-72df-a357-7ffc5d50582b",
+  "pick_up": "01a23b12-fc8a-76b0-b776-87406d672513",
+  "sit_down": "01a23b12-fdb8-75aa-a611-231ca333f681",
+  "sit_idle": "01a23b12-ff00-71cd-9d54-186abfa25cff",
+  "stand_up": "01a23b13-002e-7690-9ede-36aa24540e16"
+ },
+ "julia": {
+  "idle2": "01a23b15-1f7b-72ae-8e6e-2c0afebad2b2",
+  "talk2": "01a23b15-21db-776b-ab50-1ac027d4ab2f",
+  "talk3": "01a23b15-23e4-762b-914d-11f1fc3faee0",
+  "listen": "01a23b15-2650-77e6-981e-f3b785d8e393",
+  "agree": "01a23b15-281f-77ba-8abe-aeaa40bce198",
+  "wave": "01a23b15-2a77-700d-9a2f-27d35a19963b",
+  "pick_up": "01a23b15-2cb8-7418-8690-78ea8f809f2d",
+  "sit_idle": "01a23b15-2e52-76b0-8e23-df28ed8a6880"
+ },
+ "silvanus": {
+  "idle2": "01a23b15-2fe8-7703-84fc-68ccc35752d8",
+  "talk2": "01a23b15-3331-768a-aeb7-11ef8acbe7f3",
+  "talk3": "01a23b15-359c-737d-8b86-a10e06525d7f",
+  "listen": "01a23b15-375d-7170-8a70-45860e67c448",
+  "agree": "01a23b15-3951-77d0-a0e5-517ee0bcbb61",
+  "wave": "01a23b15-3c74-72c0-bebd-ab6ad7369d76",
+  "pick_up": "01a23b15-3e32-7754-8115-06a340853f16",
+  "sit_idle": "01a23b15-3fec-726e-8f7a-8992a375c88f"
+ }
+}

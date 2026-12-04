@@ -1,0 +1,54 @@
+[
+ {
+  "id": "house_village_a",
+  "prompt": "A small rural Roman village house of northern Italy, rough fieldstone lower walls, lime-plastered upper walls with patches, low-pitched roof of weathered terracotta tegulae tiles, wooden plank door, two small shuttered windows, three-quarter view from slightly above",
+  "faces": 12000
+ },
+ {
+  "id": "tree_oak_a",
+  "prompt": "A mature European oak tree with a thick gnarled trunk and a broad dense green summer crown, complete tree from roots to top",
+  "faces": 14000
+ },
+ {
+  "id": "weapon_gladius",
+  "prompt": "A Roman gladius Hispaniensis short sword of the late Republic, straight leaf-shaped iron blade with worn edge, wooden guard, bone grip, round wooden pommel, lying diagonally, full sword",
+  "faces": 3000
+ },
+ {
+  "id": "wall_segment_tower",
+  "prompt": "A straight segment of a Roman town wall built of large grey limestone ashlar blocks with crenellated battlements and a wall-walk, with one square stone tower at its end, three-quarter view",
+  "faces": 14000
+ },
+ {
+  "id": "tent_contubernium",
+  "prompt": "A Roman legionary leather tent (contubernium papilio) made of stitched brown goat-leather panels, ridge roof, guy ropes and wooden pegs, front flap half open, three-quarter view",
+  "faces": 8000
+ },
+ {
+  "id": "animal_wolf",
+  "prompt": "A European grey wolf standing still on all four legs in a neutral pose, side view slightly turned to camera, whole animal, realistic fur",
+  "model": "meshy-t2.5",
+  "faces": 15000,
+  "rig": "quadruped",
+  "actions": {
+   "idle": 1251,
+   "walk": 1259,
+   "run": 1257
+  }
+ },
+ {
+  "id": "villager_woman_a",
+  "prompt": "Full-body picture of a Roman peasant woman about thirty years old from northern Italy, standing upright facing the camera in an A-pose with arms held slightly away from the body and legs slightly apart, sun-tanned natural face, dark brown hair tied back, long undyed wool tunic with a rope belt, leather sandals, empty hands, real person, natural proportions",
+  "aspect": "3:4",
+  "model": "meshy-t2.5",
+  "faces": 30000,
+  "pose": "a-pose",
+  "rig": "biped",
+  "height": 1.6,
+  "actions": {
+   "idle": 243,
+   "talk": 313,
+   "look": 338
+  }
+ }
+]
