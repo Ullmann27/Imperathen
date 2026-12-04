@@ -3149,8 +3149,14 @@
 ## prototype/scripts/world/east_road/kalkhof.gd
 
 - `extends Node3D`
+- `func rasten() -> void`
 - `func einstieg() -> Vector2`
 - `func gehen(richtung: Vector2, laufen: bool, delta: float) -> void`
+
+## prototype/scripts/world/east_road/kalkhof_umland.gd
+
+- `extends Node3D`
+- `func aufbauen(kehre: Vector2, haus: Node3D) -> void`
 
 ## prototype/scripts/world/game_world.gd
 

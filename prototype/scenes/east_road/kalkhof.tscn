@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/world/east_road/kalkhof.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/world/waystation/road_inn.glb" id="2"]
@@ -7,6 +7,10 @@
 [ext_resource type="PackedScene" path="res://assets/world/waystation/freight_table.glb" id="5"]
 [ext_resource type="Script" path="res://scripts/ui/touch_pad.gd" id="6"]
 [ext_resource type="Script" path="res://scripts/ui/touch_look.gd" id="7"]
+[ext_resource type="PackedScene" path="res://assets/world/waystation/grain_load.glb" id="8"]
+[ext_resource type="AudioStream" path="res://assets/frontier_ambience.wav" id="9"]
+[ext_resource type="Script" path="res://scripts/world/east_road/kalkhof_umland.gd" id="10"]
+[ext_resource type="PackedScene" path="res://assets/world/waystation/storehouse.glb" id="11"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 radius = 0.30
@@ -42,6 +46,11 @@ directional_shadow_max_distance = 65.0
 [node name="Herberge" parent="Hof" instance=ExtResource("2")]
 position = Vector3(16, 0, 8)
 
+[node name="Speicher" parent="Hof" instance=ExtResource("11")]
+position = Vector3(26, 0, 16)
+rotation = Vector3(0, -1.5707963, 0)
+scale = Vector3(1.22, 1.22, 1.22)
+
 [node name="Marktstand" parent="Hof" instance=ExtResource("3")]
 position = Vector3(7, 0, 15)
 rotation = Vector3(0, -0.5, 0)
@@ -50,10 +59,24 @@ rotation = Vector3(0, -0.5, 0)
 position = Vector3(8, 0, 5)
 
 [node name="Schreibpult" parent="Hof" instance=ExtResource("5")]
-position = Vector3(20, 0, 17)
+position = Vector3(20, 0, 20)
+
+[node name="Umland" type="Node3D" parent="."]
+script = ExtResource("10")
+
+[node name="Sackware" parent="." instance=ExtResource("8")]
+
+[node name="Waldrand" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("9")
+volume_db = -4.0
+unit_size = 12.0
+max_distance = 52.0
 
 [node name="Gast" type="CharacterBody3D" parent="."]
 floor_snap_length = 0.35
+
+[node name="Schrittklang" type="AudioStreamPlayer3D" parent="Gast"]
+volume_db = -12.0
 
 [node name="Kapsel" type="CollisionShape3D" parent="Gast"]
 shape = SubResource("Capsule")
@@ -73,6 +96,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("7")
+
+[node name="Rast" type="Button" parent="Anzeige"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -252.0
+offset_top = 18.0
+offset_right = -16.0
+offset_bottom = 74.0
+focus_mode = 0
 
 [node name="Schritte" type="Control" parent="Anzeige"]
 anchor_top = 1.0
