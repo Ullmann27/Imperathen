@@ -269,7 +269,7 @@ func _make_sector(entry: Dictionary) -> Node3D:
 	mesh.material_override = ground_material
 	node.add_child(mesh)
 	Footpath.add_entrance(node, Plan.SECTOR_SIZE_M)
-	Footpath.add_tracks(node,Plan.SECTOR_SIZE_M,surface_height)
+	Footpath.add_tracks(node,Plan.SECTOR_SIZE_M,surface_height,Plan.Highroads.segments(Plan.POIS))
 	Quarry.add_site(node, Plan.SECTOR_SIZE_M, surface_height)
 	WestWoods.add_cell(node, Plan.SECTOR_SIZE_M, surface_height)
 	Waters.add_cell(node, Plan.SECTOR_SIZE_M, GRID, heights)

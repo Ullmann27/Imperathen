@@ -4,6 +4,7 @@ extends RefCounted
 
 const WestTrail := preload("res://scripts/world/valdora_west_trail.gd")
 const Relief := preload("res://scripts/world/land/regional_relief.gd")
+const Highroads := preload("res://scripts/world/land/regional_highroads.gd")
 const WORLD_SIZE_M := 40000.0
 const WORLD_HALF_M := WORLD_SIZE_M / 2.0
 const SECTOR_SIZE_M := 250.0
@@ -59,8 +60,8 @@ const POIS := [
 ]
 const ROAD_LINKS := [
 	["home_village","kalkhof"],
-	["home_village","willow_station"], ["home_village","western_farm"], ["home_village","forest_camp"],
-	["home_village","stone_quarry"], ["home_village","river_bridge"],
+	["home_village","willow_station"], ["willow_station","western_farm"], ["home_village","forest_camp"],
+	["home_village","stone_quarry"], ["willow_station","river_bridge"], ["river_bridge","eastern_quarries"],
 	["stone_quarry","watch_fort"], ["western_farm","market_town"],
 	["forest_camp","forest_settlement"], ["forest_settlement","western_pass"],
 	["watch_fort","eastern_pass"], ["stone_quarry","eastern_quarries"],
@@ -163,6 +164,12 @@ static func roads() -> Array:
 		result.append({"id":"%s__%s" % [first.id,last.id],"from":first.id,"to":last.id,
 			"start":first.position.duplicate(),"end":last.position.duplicate(),
 			"distance_m":start.distance_to(finish),"content_status":"walkable_track" if first.id == "home_village" and last.id in ["willow_station","stone_quarry","kalkhof"] else "planned"})
+		var road: Dictionary = result.back()
+		if Highroads.paths(POIS).has(road.id):
+			var path: PackedVector2Array = Highroads.paths(POIS)[road.id]
+			road.content_status = "surfaced_track"
+			road.distance_m = 0.0
+			for i in range(1,path.size()): road.distance_m += path[i-1].distance_to(path[i])
 	return result
 
 

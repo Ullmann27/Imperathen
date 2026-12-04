@@ -13,12 +13,17 @@ var images := ""
 var failures: Array[String] = []
 var metres := 0.0
 var lost := 0
+var speed := 2.9
 
 func _initialize() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
+	var long_roads := args.has("--fernwege")
+	if long_roads:
+		args.remove_at(args.find("--fernwege"))
+		speed = 18.0 # Accelerated collision survey, not a rider or gameplay speed.
 	if not args.is_empty():
 		if args.size()!=1 or DisplayServer.get_name()=="headless" or not args[0].is_absolute_path() or not DirAccess.dir_exists_absolute(args[0]):
 			quit(2)
@@ -53,8 +58,13 @@ func _run() -> void:
 		stage.add_child(sun)
 		sun.shadow_enabled = true
 		Look.apply_solar_time(12,1,sun,eye.environment,null)
-	for id: String in sites.places:
-		await _site(id,sites.places[id])
+	if long_roads:
+		var roads := Terrain.Plan.Highroads.paths(Terrain.Plan.POIS)
+		for id: String in roads:
+			await _traverse(id,roads[id])
+	else:
+		for id: String in sites.places:
+			await _site(id,sites.places[id])
 	stage.free()
 	print("REGIONAL_YARD_WALK_RESULT ",JSON.stringify({"failures":failures}))
 	quit(0 if failures.is_empty() else 1)
@@ -73,8 +83,14 @@ func _site(id: String, site: Dictionary) -> void:
 			var radius := Terrain.Earth.radius(site.counts.longhouse)
 			route = PackedVector2Array([Terrain.Earth.rim(site.center,PI*.5,radius+33),Vector2.ZERO])
 	for i in route.size(): route[i] += Vector2(site.center)
+	await _traverse(id,route)
+
+func _traverse(id: String, route: PackedVector2Array) -> void:
 	var start := route[0]
 	walker.position = Vector3(start.x,Terrain.cut_surface(start,sites.cuts)+1.2,start.y)
+	if start==Terrain.Plan.Relief.BRIDGE:
+		# The deck, not the riverbed, is the departure surface for both eastern legs.
+		walker.position.y = Terrain.Plan.Relief.shore(start).y+3.0+1.2
 	walker.velocity = Vector3.ZERO
 	metres = 0.0
 	lost = 0
@@ -91,7 +107,7 @@ func _site(id: String, site: Dictionary) -> void:
 		if not await _walk(id,route[i]): return
 		if id=="river_town" and i==2: await _picture(id+"-gasse",route[i+1])
 	await _picture(id+"-ort",route[-2])
-	if id=="river_town": await _picture(id+"-basilika",Vector2(site.center)+Vector2(27,-54))
+	if id=="river_town": await _picture(id+"-basilika",Vector2(sites.places[id].center)+Vector2(27,-54))
 	for i in range(route.size()-2,-1,-1):
 		if not await _walk(id,route[i]): return
 	await _picture(id+"-zurueck",route[1])
@@ -102,18 +118,18 @@ func _here() -> Vector2:
 	return Vector2(walker.position.x,walker.position.z)
 
 func _step(axis: Vector2) -> void:
-	walker.velocity = Vector3(axis.x*2.9,-.3 if walker.is_on_floor() else walker.velocity.y-19.6*DT,axis.y*2.9)
+	walker.velocity = Vector3(axis.x*speed,-.3 if walker.is_on_floor() else walker.velocity.y-19.6*DT,axis.y*speed)
 	walker.move_and_slide()
 
 func _walk(id: String, target: Vector2) -> bool:
-	var budget := ceili((_here().distance_to(target)*1.3+3)/(2.9*DT))
+	var budget := ceili((_here().distance_to(target)*1.3+3)/(speed*DT))
 	for i in budget:
 		if _here().distance_to(target)<.09: return true
 		await physics_frame
 		var prev := _here()
 		ground.follow(walker.position,"low",walker.velocity)
 		sites.follow(walker.position,12)
-		_step(prev.direction_to(target))
+		_step((target-prev).limit_length(speed*DT)/(speed*DT))
 		metres += prev.distance_to(_here())
 		lost += int(not walker.is_on_floor())
 	var walls := []

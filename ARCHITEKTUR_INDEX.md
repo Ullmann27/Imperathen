@@ -3259,6 +3259,12 @@
 - `static func apply_season(materials: Array, season: int, tint: Color) -> void`
 - `static func sync_haze(materials: Array, environment: Environment, horizon: Color) -> void`
 
+## prototype/scripts/world/land/regional_highroads.gd
+
+- `extends RefCounted`
+- `static func paths(pois: Array) -> Dictionary`
+- `static func segments(pois: Array) -> Array`
+
 ## prototype/scripts/world/land/regional_relief.gd
 
 - `extends RefCounted`
@@ -3395,7 +3401,7 @@
 - `static func destination(id: String) -> Vector2`
 - `static func approaches(id: String) -> PackedVector2Array`
 - `static func route_between(start: Vector2, goal: Vector2) -> PackedVector2Array`
-- `static func add_tracks(sector: Node3D, size_m: float, height: Callable) -> void`
+- `static func add_tracks(sector: Node3D, size_m: float, height: Callable, highroads: Array = []) -> void`
 
 ## prototype/scripts/world/regional_quarry.gd
 

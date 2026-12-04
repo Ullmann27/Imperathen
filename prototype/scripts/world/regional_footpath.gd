@@ -6,8 +6,9 @@ extends RefCounted
 const WestTrail := preload("res://scripts/world/valdora_west_trail.gd")
 const Childhood := preload("res://scripts/story/village_childhood.gd")
 const Farm := preload("res://scripts/domain/valdora_farm.gd")
+const Highroads := preload("res://scripts/world/land/regional_highroads.gd")
 const WAYPOINTS: Array[Vector2] = [
-	Vector2(46, -13), Vector2(90, -13), Vector2(250, 100),
+	Vector2(46, -13), Vector2(90, -13), Highroads.EAST_FORK,
 	Vector2(430, -149), Vector2(620, -238), Vector2(860, -370),
 	Vector2(1090, -464), Vector2(1280, -571), Vector2(1500, -750),
 ]
@@ -190,7 +191,7 @@ static func _along(start: Vector2, goal: Vector2, path: Array[Vector2]) -> Packe
 
 ## Extend the dirt strip across the actual streamed collision terrain. Only
 ## segments whose midpoint belongs to this sector are built, including the spur.
-static func add_tracks(sector: Node3D, size_m: float, height: Callable) -> void:
+static func add_tracks(sector: Node3D, size_m: float, height: Callable, highroads: Array = []) -> void:
 	var area := Rect2(Vector2(sector.position.x,sector.position.z),Vector2.ONE*size_m)
 	var triangles := SurfaceTool.new()
 	triangles.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -199,6 +200,7 @@ static func add_tracks(sector: Node3D, size_m: float, height: Callable) -> void:
 	for i in range(2, WAYPOINTS.size()):
 		links.append([WAYPOINTS[i-1],WAYPOINTS[i]])
 	links.append([WAYPOINTS[2],HAMLET])
+	links.append_array(highroads)
 	for link: Array in links:
 		var a: Vector2 = link[0]
 		var b: Vector2 = link[1]
@@ -206,7 +208,10 @@ static func add_tracks(sector: Node3D, size_m: float, height: Callable) -> void:
 			continue
 		var side := a.direction_to(b).orthogonal()
 		var parts := ceili(a.distance_to(b)/3.0)
-		for i in parts:
+		var reach := area.size.length()*.5+4
+		var along := (area.get_center()-a).dot(a.direction_to(b))
+		var step_m := a.distance_to(b)/parts
+		for i in range(maxi(0,floori((along-reach)/step_m)),mini(parts,ceili((along+reach)/step_m))):
 			var p := a.lerp(b,float(i)/parts)
 			var q := a.lerp(b,float(i+1)/parts)
 			if not area.has_point((p+q)*0.5):

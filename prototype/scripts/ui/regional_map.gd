@@ -375,6 +375,9 @@ class MapCanvas extends Control:
 			_path(West.route_points(),Color("#f4deaa"),2.0)
 		# Actual trail is the authored polyline, not a straight planner link.
 		for road: Dictionary in Plan.roads():
+			if road.content_status=="surfaced_track":
+				_path(Plan.Highroads.paths(Plan.POIS)[road.id],Color("dfbd83"),2.4)
+				continue
 			if level < 2 or road.content_status=="walkable_track":
 				continue
 			var a: Array = road.start
