@@ -59,6 +59,11 @@ const CROP := {"wheat": 0, "barley": 2, "emmer": 3, "millet": 4, "foxtail": 5, "
 
 var seed := 58
 var ground_height: Callable
+## Keeps the object behind ground_height alive. A Callable does not hold its
+## RefCounted target; game_world builds the ground source as a local, so
+## without this every height outside the flat village fell back to 0.0 and
+## grass and trees on the regional terrain were planted under the ground.
+var _ground_owner: Object
 var brook_source_z := -95.0
 var trees: Array = []          # {asset, position, yaw, scale, custom, collider}
 var cards: Dictionary = {}     # chunk key -> {atlas, center, buffer, count}
@@ -71,6 +76,7 @@ var _rng := RandomNumberGenerator.new()
 
 func _init(height: Callable = Callable(), source_z: float = -95.0) -> void:
 	ground_height = height
+	_ground_owner = height.get_object() if height.is_valid() else null
 	brook_source_z = source_z
 	for spec: Array in [["clump", .045, 3], ["patch", .11, 2], ["edge", .022, 3], ["glade", .016, 2], ["wet", .03, 2],
 			["fine", .35, 1], ["stand", .011, 3], ["species", .028, 2]]:

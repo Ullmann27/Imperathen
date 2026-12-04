@@ -21,7 +21,7 @@ SOURCES = ["scripts/rendering/cc0_material_library.gd", "scripts/rendering/cc0_f
     "scripts/tests/cc0_materials_test.gd", "scenes/materials/cc0_foundation_review.tscn",
     "scripts/world/land/land_surface.gd", "scripts/world/land/terrain.gdshader", "scripts/world/land/far_relief.gdshader",
     "scripts/world/land/land_surface.gdshaderinc", "scripts/world/village/valdora_land.gdshaderinc", "scripts/world/village/ground.gdshader",
-    "assets/village/track_color.png", "assets/village/track_relief.png", "assets/village/verge_color.png", "assets/village/verge_relief.png",
+    "assets/village/track_color.png", "assets/village/track_relief.png", "assets/village/look/meadow_sod_color.png", "assets/village/look/meadow_sod_relief.png",
     "assets/landscape/terrain_macro.png", "assets/landscape/scree_color.png", "assets/landscape/brook_bed.png"]
 PROJECT_TEXT = '''config_version=5
 [application]

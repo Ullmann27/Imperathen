@@ -188,9 +188,9 @@ func set_quality(next_profile: String) -> void:
 func apply_season(index: int) -> void:
 	season = posmod(index, 4)
 	for material: ShaderMaterial in Library.materials():
-		if not Safe.active():
-			material.set_shader_parameter("wind_strength", SEASON_GUST[season]*_weather_wind)
 		var family: String = material.get_meta("vegetation_family","")
+		if _moves(family):
+			material.set_shader_parameter("wind_strength", SEASON_GUST[season]*_weather_wind)
 		if family in ["leaf","impostor"]:
 			material.set_shader_parameter("season_tint", SEASON_TINT[season])
 			material.set_shader_parameter("autumn", SEASON_AUTUMN[season])
@@ -211,8 +211,8 @@ func set_weather_state(wind: float, wet: float) -> void:
 	_weather_wind=clampf(wind,0.2,2.5)
 	_weather_wet=clampf(wet,0.0,1.0)
 	for material: ShaderMaterial in Library.materials():
-		# Android's known-safe native vegetation remains non-displaced.
-		if not Safe.active():
+		# On Android only the blade grass moves (capped in safe_grass.gdshader).
+		if _moves(material.get_meta("vegetation_family","")):
 			material.set_shader_parameter("wind_strength",SEASON_GUST[season]*_weather_wind)
 		if material.get_meta("vegetation_family","")=="bark":
 			material.set_shader_parameter("wetness",maxf([.25,.0,.55,.35][season]*0.3,_weather_wet))
@@ -220,10 +220,15 @@ func set_weather_state(wind: float, wet: float) -> void:
 
 func set_wind_time(seconds: float) -> void:
 	_wind_time = seconds
-	if Safe.active():
-		return
 	for material: ShaderMaterial in Library.materials():
-		material.set_shader_parameter("wind_time", seconds)
+		if _moves(material.get_meta("vegetation_family","")):
+			material.set_shader_parameter("wind_time", seconds)
+
+
+## Android's known-safe trees and cards stay non-displaced; its blade grass
+## has a bounded wind of its own. Every desktop plant moves.
+static func _moves(family: String) -> bool:
+	return not Safe.active() or family == "grass"
 
 
 ## The blade grass is pressed down around this point (the player's feet).

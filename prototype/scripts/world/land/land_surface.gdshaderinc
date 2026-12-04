@@ -17,7 +17,7 @@ uniform float verge_uv_scale = 0.31;
 uniform sampler2D macro_field : repeat_enable, filter_linear_mipmap;
 uniform vec3 season_tint : source_color = vec3(1.0);
 // Mean of verge_color: the distant ground keeps the hue of the near turf.
-uniform vec3 verge_mean : source_color = vec3(0.389, 0.386, 0.242);
+uniform vec3 verge_mean : source_color = vec3(0.376, 0.376, 0.227);
 // Drier and fresher open land around the village, relative to the turf.
 uniform vec3 dry_tint = vec3(1.10, 1.00, 0.80);
 uniform vec3 fresh_tint = vec3(0.84, 0.97, 0.88);
@@ -29,8 +29,52 @@ uniform float haze_height = 0.0;
 uniform float haze_height_density = 0.0;
 uniform float haze_cap = 1.0;
 
+// Quarter turn used to decorrelate noise octaves and the second turf copy.
+const mat2 LAND_TURN = mat2(vec2(.8, .6), vec2(-.6, .8));
+
+// Hash and value noise without trigonometry: no stripes or lattice that the
+// eye could follow across a meadow. p in metres (world xz).
+float land_hash(vec2 p) {
+	vec3 q = fract(vec3(p.xyx) * .1031);
+	q += dot(q, q.yzx + 33.33);
+	return fract((q.x + q.y) * q.z);
+}
+
+float land_noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	return mix(mix(land_hash(i), land_hash(i + vec2(1.0, 0.0)), u.x),
+		mix(land_hash(i + vec2(0.0, 1.0)), land_hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+// Small-scale unevenness of the ground, about -.25 .. .25.
 float land_grain(vec2 p) {
-	return sin(p.x * .69 + p.y * .39) * .15 + sin(p.y * 2.06 - p.x * .42) * .065 + sin(p.x * 5.01 + p.y * 2.33) * .032;
+	return (land_noise(p * .62) - .5) * .30 + (land_noise(LAND_TURN * p * 2.1 + 4.3) - .5) * .13
+		+ (land_noise(p * 5.3 + 9.1) - .5) * .065;
+}
+
+// Turf without a visible repeat: a second copy of the texture, turned and
+// shifted, takes over in irregular patches a few tiles wide.
+float land_turf_blend(vec2 p) {
+	return smoothstep(.36, .64, land_noise(LAND_TURN * p * .21 + vec2(3.7, 1.9)));
+}
+
+vec2 land_turf_uv2(vec2 uv) {
+	return LAND_TURN * uv * 1.07 + vec2(.31, .57);
+}
+
+vec3 land_turf_color(vec2 uv, float blend) {
+	return mix(texture(verge_color, uv).rgb, texture(verge_color, land_turf_uv2(uv)).rgb, blend);
+}
+
+// Relief layout RG = normal xy, B = roughness; the turned copy's normal is
+// turned back so the light falls the same way on both.
+vec3 land_turf_relief(vec2 uv, float blend) {
+	vec3 a = texture(verge_relief, uv).rgb;
+	vec3 b = texture(verge_relief, land_turf_uv2(uv)).rgb;
+	b.rg = transpose(LAND_TURN) * (b.rg * 2.0 - 1.0) * .5 + .5;
+	return mix(a, b, blend);
 }
 
 // Two scales of the macro field; .xyz = large, the fine one in land_fine().
@@ -50,10 +94,14 @@ vec3 land_open_tint(vec2 p, vec3 large, vec3 fine) {
 	return mix(vec3(1.0), tint, away);
 }
 
-// Turf as the village verge draws it. sod = texture(verge_color, p * .31).
+// Light and dark patches of the sward, irregular and 5-40 m across.
+float land_patches(vec2 p) {
+	return (land_noise(LAND_TURN * p * .043) - .5) * 1.3 + (land_noise(p * .13 + 7.1) - .5) * .7;
+}
+
+// Turf as the village verge draws it. sod = land_turf_color(p * verge_uv_scale, ...).
 vec3 land_meadow(vec3 sod, vec2 p, float grain, vec3 large, vec3 fine) {
-	float macro = sin(p.x * .21 + p.y * .14) * sin(p.y * .30 - p.x * .09);
-	return sod * season_tint * (.87 + .18 * macro + grain * .19) * land_open_tint(p, large, fine);
+	return sod * season_tint * (.88 + .22 * land_patches(p) + grain * .19) * land_open_tint(p, large, fine);
 }
 
 vec2 land_road_uv(vec2 p) {
@@ -68,13 +116,24 @@ uniform vec3 rock_color : source_color = vec3(0.47, 0.45, 0.42);
 uniform vec3 snow_color : source_color = vec3(0.90, 0.92, 0.95);
 uniform float snowline = 2300.0;
 
-vec4 land_cover(vec3 ground, vec2 p, float h, float slope) {
+vec3 land_wide(vec2 p) {
+	return texture(macro_field, p * .00041).rgb;
+}
+
+// 0 open land .. 1 wooded: foothills from about 150 m up to the treeline.
+float land_wooded(float h, vec3 wide) {
+	return smoothstep(150.0, 420.0, h + 160.0 * (wide.r - .5)) * (1.0 - smoothstep(1450.0, 1850.0, h + 420.0 * (wide.b - .5)));
+}
+
+// floor_shown: share of the wood that the caller already draws as a textured
+// forest floor up close (0 on the far relief); the flat canopy tint recedes there.
+vec4 land_cover(vec3 ground, vec2 p, float h, float slope, float floor_shown) {
 	if (h < 60.0) {
 		return vec4(ground, 0.0);
 	}
-	vec3 wide = texture(macro_field, p * .00041).rgb;
-	float wooded = smoothstep(150.0, 420.0, h + 160.0 * (wide.r - .5)) * (1.0 - smoothstep(1450.0, 1850.0, h + 420.0 * (wide.b - .5)));
-	ground = mix(ground, forest_color * season_tint * (.8 + .5 * wide.g), wooded * (.55 + .45 * smoothstep(.02, .10, slope)));
+	vec3 wide = land_wide(p);
+	float wooded = land_wooded(h, wide);
+	ground = mix(ground, forest_color * season_tint * (.8 + .5 * wide.g), wooded * (.55 + .45 * smoothstep(.02, .10, slope)) * (1.0 - .8 * floor_shown));
 	float bare = max(smoothstep(.30, .52, slope + .12 * (wide.b - .5)) * step(420.0, h), smoothstep(1500.0, 1950.0, h + 420.0 * (wide.b - .5)));
 	ground = mix(ground, rock_color * (.82 + .36 * wide.g), bare);
 	float snow = smoothstep(snowline - 160.0, snowline + 260.0, h + 380.0 * (wide.r - .5)) * (1.0 - .55 * smoothstep(.45, .7, slope));

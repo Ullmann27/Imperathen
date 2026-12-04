@@ -15,13 +15,23 @@ const HAZE_CAP_BASE := 0.46
 const HAZE_CAP_PER_DENSITY := 95.0
 
 
+## Meadow turf of all open land (blades, dry strands, clover; from
+## tools/world/village_look_textures.py), the same as the village verge.
+const TURF_COLOR = preload("res://assets/village/look/meadow_sod_color.png")
+const TURF_RELIEF = preload("res://assets/village/look/meadow_sod_relief.png")
+const TURF_UV_SCALE := 0.31
+## Mean colour of TURF_COLOR, for ground that no village ground follows.
+const TURF_MEAN := Color(0.376, 0.376, 0.227)
+
+
 static func _dress(material: ShaderMaterial) -> ShaderMaterial:
 	material.set_shader_parameter("road_color", preload("res://assets/village/track_color.png"))
-	material.set_shader_parameter("verge_color", preload("res://assets/village/verge_color.png"))
+	material.set_shader_parameter("verge_color", TURF_COLOR)
 	material.set_shader_parameter("road_relief", preload("res://assets/village/track_relief.png"))
-	material.set_shader_parameter("verge_relief", preload("res://assets/village/verge_relief.png"))
+	material.set_shader_parameter("verge_relief", TURF_RELIEF)
+	material.set_shader_parameter("verge_uv_scale", TURF_UV_SCALE)
+	material.set_shader_parameter("verge_mean", TURF_MEAN)
 	material.set_shader_parameter("macro_field", preload("res://assets/landscape/terrain_macro.png"))
-	_apply_source_materials(material)
 	return material
 
 
@@ -37,6 +47,8 @@ static func material_source() -> String:
 	return "cc0" if configured == "cc0" else "authored"
 
 
+## The CC0 forest floor lies under the wooded slopes of the streamed terrain;
+## the open land keeps the green meadow turf in both source selections.
 static func _apply_source_materials(material: ShaderMaterial) -> void:
 	if material_source() != "cc0":
 		return
@@ -44,10 +56,11 @@ static func _apply_source_materials(material: ShaderMaterial) -> void:
 	if sources.is_empty():
 		push_error("CC0 terrain requested, but source textures unavailable")
 		return
-	material.set_shader_parameter("verge_color", sources["color"])
-	material.set_shader_parameter("verge_relief", sources["relief"])
+	material.set_shader_parameter("litter_color", sources["color"])
+	material.set_shader_parameter("litter_relief", sources["relief"])
 	var entry: Dictionary = CC0Materials.catalog()["materials"]["forest_floor"]
-	material.set_shader_parameter("verge_uv_scale", 1.0 / float(entry["physical_width_m"]))
+	material.set_shader_parameter("litter_uv_scale", 1.0 / float(entry["physical_width_m"]))
+	material.set_shader_parameter("has_litter", true)
 
 
 ## Streamed terrain and backdrop hills.
@@ -63,7 +76,9 @@ static func make_terrain() -> ShaderMaterial:
 			material.set_shader_parameter("scree_relief", rock["relief"])
 			material.set_shader_parameter("scree_uv_scale", 1.0 / float(entry["physical_width_m"]))
 			material.set_shader_parameter("scree_pbr", true)
-	return _dress(material)
+	_dress(material)
+	_apply_source_materials(material)
+	return material
 
 
 static func make_far() -> ShaderMaterial:
@@ -76,14 +91,13 @@ static func make_far() -> ShaderMaterial:
 static func dress_village_ground(material: ShaderMaterial) -> void:
 	material.set_shader_parameter("macro_field", preload("res://assets/landscape/terrain_macro.png"))
 	material.set_shader_parameter("bed_color", preload("res://assets/landscape/brook_bed.png"))
-	_apply_source_materials(material)
 
 
 ## The village ground decides the turf and earth textures; the other land
 ## materials follow it, including the turf's mean colour for the distance.
 static func follow_village_ground(ground: ShaderMaterial, others: Array) -> void:
 	var verge := ground.get_shader_parameter("verge_color") as Texture2D
-	var mean := Color(0.389, 0.386, 0.242)
+	var mean := TURF_MEAN
 	if verge != null and verge.get_image() != null:
 		var image := verge.get_image()
 		if image.is_compressed():

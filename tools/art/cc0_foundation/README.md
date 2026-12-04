@@ -41,8 +41,11 @@ R=normal X, G=normal Y, B=roughness. It is **not** an ORM texture.
 ## Real game connection
 
 `prototype/project.godot` selects `imperathen/art/terrain_material_source="cc0"`.
-The existing `LandSurface` connects the forest-floor texture to village and
-streamed ground and the rock texture to the existing scree surface. Roads,
+The existing `LandSurface` connects the forest-floor texture to the wooded
+slopes of the streamed ground (`litter_color`, near the camera only) and the
+rock texture to the existing scree surface. Open land, village and far ground
+keep the green meadow turf (`assets/village/look/meadow_sod_*`) in both
+selections; until 04.12.2026 the forest floor also covered the meadows. Roads,
 terrain heights, collisions, streaming sectors, buildings, saves and simulation
 remain authored by their existing owners. Shared metric UV scale prevents a
 village/regional source scale mismatch.
