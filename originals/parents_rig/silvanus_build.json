@@ -1,0 +1,158 @@
+{
+ "schema": "imperathen.story-parent-build/v1",
+ "person": "silvanus",
+ "asset": "story_silvanus",
+ "original_sha256": "d5210b5ca478593d06b6539e4d390d433f3266a4a2202dbce1e6290983885657",
+ "rigged_sha256": "c2a8dd7aa1008ea67befd9aa2d5f9f5b1834b85b9c79414f2f63d24462eb9172",
+ "approved_surface": {
+  "triangles": 93196,
+  "width_per_height": 0.4972045738075951,
+  "depth_per_height": 0.2118168785687458,
+  "height": 1.9030919075012207,
+  "floor": -0.9518269896507263
+ },
+ "rigged_surface": {
+  "triangles": 93196,
+  "width_per_height": 0.49720454252357366,
+  "depth_per_height": 0.2118168631271627,
+  "height": 1.760000228881836,
+  "floor": -2.679737676203331e-08
+ },
+ "source_textures": {
+  "Image_0": [
+   4096,
+   4096
+  ],
+  "Image_1": [
+   2048,
+   2048
+  ],
+  "Image_2": [
+   4096,
+   4096
+  ]
+ },
+ "weld": {
+  "open_edges_as_delivered": 59560,
+  "open_edges_welded": 122,
+  "vertices": 46601
+ },
+ "joints": 50,
+ "clips": {
+  "idle": 9.967,
+  "march": 1.033,
+  "run": 0.633,
+  "talk": 3.733,
+  "look": 7.833,
+  "sit": 10.667,
+  "drink": 11.167,
+  "stand_up": 6.167,
+  "agree": 13.0,
+  "idle2": 13.967,
+  "listen": 9.333,
+  "pick_up": 7.167,
+  "sit_idle": 10.667,
+  "talk2": 10.267,
+  "talk3": 5.167,
+  "wave": 4.1
+ },
+ "strides_m": {
+  "march": 1.295,
+  "run": 2.692
+ },
+ "root_travel_m": {
+  "idle": [
+   0.051,
+   0.0
+  ],
+  "talk": [
+   0.019,
+   0.0
+  ],
+  "look": [
+   0.023,
+   0.0
+  ],
+  "sit": [
+   0.013,
+   0.0
+  ],
+  "drink": [
+   0.027,
+   0.0
+  ],
+  "stand_up": [
+   0.478,
+   0.447
+  ],
+  "agree": [
+   0.241,
+   0.214
+  ],
+  "idle2": [
+   0.102,
+   0.0
+  ],
+  "listen": [
+   0.151,
+   0.0
+  ],
+  "pick_up": [
+   0.187,
+   0.0
+  ],
+  "sit_idle": [
+   0.013,
+   0.0
+  ],
+  "talk2": [
+   0.058,
+   0.0
+  ],
+  "talk3": [
+   0.008,
+   0.0
+  ],
+  "wave": [
+   0.016,
+   0.0
+  ]
+ },
+ "stance_degrees_taken": {},
+ "hair_spike_vertices_laid": 0,
+ "files": [
+  {
+   "name": "story_silvanus_0.glb",
+   "bytes": 4728288,
+   "sha256": "26c6a4bd946bdfe93aa7b7768b5db902c96d3b2e7fb34533d95c4127616f4127",
+   "triangles": 31998,
+   "open_edges": 121,
+   "texture": 2048
+  },
+  {
+   "name": "story_silvanus_1.glb",
+   "bytes": 3383844,
+   "sha256": "dfa9d219afc2c6e636c46df00ecad034bab0408f452b6377b98f3fbb5fe59425",
+   "triangles": 11999,
+   "open_edges": 118,
+   "texture": 1024
+  },
+  {
+   "name": "story_silvanus_2.glb",
+   "bytes": 2864032,
+   "sha256": "af4d7f1094bf810481dc2fb27a5c6db151cbf976314874716089c6a00236a69f",
+   "triangles": 3998,
+   "open_edges": 117,
+   "texture": 512
+  },
+  {
+   "name": "story_silvanus_3.glb",
+   "bytes": 2661528,
+   "sha256": "6483ef440f1528a7dfd8ae972a46980f3bb80acd01cac06638663f66d805adf9",
+   "triangles": 1398,
+   "open_edges": 117,
+   "texture": 256
+  }
+ ],
+ "note": "Skeleton, skin and clips are Meshy's rigging and animation of the approved original."
+}

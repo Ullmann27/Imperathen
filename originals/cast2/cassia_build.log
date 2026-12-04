@@ -1,0 +1,84 @@
+13:22:50 | INFO: Data are loaded, start creating Blender stuff
+13:22:50 | INFO: Blender create Mesh node 0
+13:22:51 | INFO: glTF import finished in 0.15s
+13:22:51 | INFO: Data are loaded, start creating Blender stuff
+13:22:51 | INFO: Blender create Mesh node Mesh_0
+13:22:51 | INFO: glTF import finished in 0.42s
+13:22:51 | INFO: Data are loaded, start creating Blender stuff
+13:22:51 | INFO: Blender create Mesh node Mesh_0
+13:22:51 | INFO: glTF import finished in 0.46s
+13:22:52 | INFO: Data are loaded, start creating Blender stuff
+13:22:52 | INFO: Blender create Mesh node Mesh_0
+13:22:52 | INFO: glTF import finished in 0.50s
+13:22:52 | INFO: Data are loaded, start creating Blender stuff
+13:22:52 | INFO: Blender create Mesh node Mesh_0
+13:22:53 | INFO: glTF import finished in 0.54s
+13:22:53 | INFO: Data are loaded, start creating Blender stuff
+13:22:53 | INFO: Blender create Mesh node Mesh_0
+13:22:53 | INFO: glTF import finished in 0.58s
+13:22:53 | INFO: Data are loaded, start creating Blender stuff
+13:22:53 | INFO: Blender create Mesh node Mesh_0
+13:22:54 | INFO: glTF import finished in 0.50s
+13:22:54 | INFO: Data are loaded, start creating Blender stuff
+13:22:54 | INFO: Blender create Mesh node Mesh_0
+13:22:54 | INFO: glTF import finished in 0.45s
+13:22:54 | INFO: Data are loaded, start creating Blender stuff
+13:22:54 | INFO: Blender create Mesh node Mesh_0
+13:22:55 | INFO: glTF import finished in 0.59s
+13:22:55 | INFO: Data are loaded, start creating Blender stuff
+13:22:55 | INFO: Blender create Mesh node Mesh_0
+13:22:56 | INFO: glTF import finished in 0.70s
+13:22:56 | INFO: Data are loaded, start creating Blender stuff
+13:22:56 | INFO: Blender create Mesh node Mesh_0
+13:22:56 | INFO: glTF import finished in 0.62s
+13:22:56 | INFO: Data are loaded, start creating Blender stuff
+13:22:56 | INFO: Blender create Mesh node Mesh_0
+13:22:57 | INFO: glTF import finished in 0.41s
+13:22:57 | INFO: Data are loaded, start creating Blender stuff
+13:22:57 | INFO: Blender create Mesh node Mesh_0
+13:22:57 | INFO: glTF import finished in 0.43s
+13:22:57 | INFO: Data are loaded, start creating Blender stuff
+13:22:57 | INFO: Blender create Mesh node Mesh_0
+13:22:58 | INFO: glTF import finished in 0.40s
+13:22:58 | INFO: Data are loaded, start creating Blender stuff
+13:22:58 | INFO: Blender create Mesh node Mesh_0
+13:22:58 | INFO: glTF import finished in 0.54s
+13:22:58 | INFO: Data are loaded, start creating Blender stuff
+13:22:58 | INFO: Blender create Mesh node Mesh_0
+13:22:59 | INFO: glTF import finished in 0.38s
+13:22:59 | INFO: Data are loaded, start creating Blender stuff
+13:22:59 | INFO: Blender create Mesh node Mesh_0
+13:22:59 | INFO: glTF import finished in 0.44s
+INFO Draco mesh compression is available, use library at /tmp/claude-0/-home-user-Imperathen/e6d9d7e4-13cf-5f74-a7e6-6c35d2978a78/scratchpad/marcus-blender/4.3/python/lib/python3.11/site-packages/libextern_draco.so
+13:23:03 | INFO: Starting glTF 2.0 export
+13:23:03 | INFO: Extracting primitive: Mesh_0.001
+13:23:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:23:03 | INFO: Primitives created: 1
+13:23:03 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+13:23:14 | INFO: Finished glTF 2.0 export in 11.044851064682007 s
+
+13:23:17 | INFO: Starting glTF 2.0 export
+13:23:17 | INFO: Extracting primitive: Mesh_0.002
+13:23:18 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:23:18 | INFO: Primitives created: 1
+13:23:18 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+13:23:28 | INFO: Finished glTF 2.0 export in 10.994049787521362 s
+
+13:23:30 | INFO: Starting glTF 2.0 export
+13:23:30 | INFO: Extracting primitive: Mesh_0.003
+13:23:30 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:23:30 | INFO: Primitives created: 1
+13:23:30 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+13:23:41 | INFO: Finished glTF 2.0 export in 11.078630924224854 s
+
+13:23:43 | INFO: Starting glTF 2.0 export
+13:23:43 | INFO: Extracting primitive: Mesh_0.004
+13:23:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:23:43 | INFO: Primitives created: 1
+13:23:43 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+13:23:54 | INFO: Finished glTF 2.0 export in 11.454306840896606 s
+
+STORY_PARENT_BUILD {"person": "cassia", "clips": {"idle": 9.967, "march": 1.033, "run": 0.633, "talk": 5.167, "look": 7.833, "agree": 13.0, "idle2": 13.967, "listen": 9.333, "pick_up": 7.167, "sit_down": 4.733, "sit_idle": 10.667, "stand_up": 6.167, "talk2": 10.267, "talk3": 5.167, "wave": 4.1}, "files": ["story_cassia_0.glb", "story_cassia_1.glb", "story_cassia_2.glb", "story_cassia_3.glb"]}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
