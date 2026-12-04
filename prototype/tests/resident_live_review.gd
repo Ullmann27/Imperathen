@@ -109,9 +109,10 @@ func _run() -> void:
 				report.errors.append("missing body after LOD change " + id)
 				continue
 			figure.sample_pose("idle", 0.25)
+			print("RESIDENT_LIVE_FRAMING ", profile, " ", id, " camera=", camera.global_position, " head=", target)
 			RenderingServer.render_loop_enabled = true
-			for i in 4:
-				await RenderingServer.frame_post_draw
+			# The pose and camera are fixed. Read the framebuffer after their actual draw.
+			await RenderingServer.frame_post_draw
 			RenderingServer.render_loop_enabled = false
 			var name := "live-%s-%s-%dx%d.png" % [id, profile, root.size.x, root.size.y]
 			var saved := root.get_texture().get_image().save_png(output.path_join(name))

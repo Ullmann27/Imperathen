@@ -100,22 +100,36 @@ jobs:
           # rendering path. Preserve exactly the same scenes and capture checks.
           live_timeout=240s
           if [[ "${{ matrix.variant }}" == "baseline" ]]; then live_timeout=720s; fi
+          if [[ "${{ matrix.variant }}" == "current" || "${{ matrix.variant }}" == "rebuilt" ]]; then
+            export IMPERATHEN_VEGETATION_SAFE=1
+            # Four full village frames on llvmpipe: the first three took nearly 240 s.
+            live_timeout=420s
+          fi
           timeout --kill-after=10s "$live_timeout" xvfb-run -a -s '-screen 0 1280x720x24' "$GODOT_BIN" --path prototype --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 --fixed-fps 60 --script res://tests/resident_live_review.gd -- "$out/live" high,very_high julia,silvanus 2>&1 | tee "$out/live.log" || { status=1; echo "::error::Live capture did not finish within its budget or exited with an error"; }
+          if [[ "${IMPERATHEN_VEGETATION_SAFE:-0}" == "1" ]]; then
+            grep -Fq 'IMPERATHEN_VEGETATION_RENDER_PATH android_static' "$out/live.log"
+          fi
           if grep -F 'SCRIPT ERROR:' "$out"/studio-*.log "$out/live.log"; then status=1; fi
           python3 - "$out" "${{ matrix.variant }}" <<'PY'
-          import json, pathlib, sys
+          import json, pathlib, struct, sys
           root = pathlib.Path(sys.argv[1])
           original = sys.argv[2] in {"current", "rebuilt"}
-          def verify_model(entry):
-              assert entry["lod"] in range(4), entry
-              assert entry["model"] == f'res://assets/meshy/characters/story_{entry["id"]}_{entry["lod"]}.glb', entry
+          def verify_capture(directory, entry):
+              path = directory / entry["file"]
+              assert path.stat().st_size > 0, path
+              if original:
+                  assert entry["lod"] in range(4), entry
+                  assert entry["model"] == f'res://assets/meshy/characters/story_{entry["id"]}_{entry["lod"]}.glb', entry
+                  with path.open("rb") as stream:
+                      header = stream.read(24)
+                  assert header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR", path
+                  assert struct.unpack(">II", header[16:24]) == (1280, 720), path
           for file in root.glob("studio/*.json"):
               data = json.loads(file.read_text())
               assert not data["errors"] and len(data["captures"]) == 8, file
               for entry in data["captures"]:
-                  assert (file.parent / entry["file"]).stat().st_size > 0
+                  verify_capture(file.parent, entry)
                   if original:
-                      verify_model(entry)
                       assert entry["joints"] > 0 and entry["visible_triangles"] > 0, entry
               if original:
                   assert {(e["id"], e["shot"]) for e in data["captures"]} == {(i,s) for i in ("julia","silvanus") for s in ("close","talk","full","walk")}
@@ -126,9 +140,7 @@ jobs:
           data = json.loads(file.read_text())
           assert not data["errors"] and len(data["captures"]) == 4
           for entry in data["captures"]:
-              assert (file.parent / entry["file"]).stat().st_size > 0
-              if original:
-                  verify_model(entry)
+              verify_capture(file.parent, entry)
           if original:
               assert {(e["id"], e["profile"]) for e in data["captures"]} == {(i,p) for i in ("julia","silvanus") for p in ("high","very_high")}
           PY
