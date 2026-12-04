@@ -10,6 +10,13 @@ on:
       - 'prototype/assets/story/missions/**'
       - 'prototype/tests/parent_visual_contract_test.gd'
       - 'prototype/tests/resident_live_review.gd'
+      - 'prototype/tests/resident_identity_review.gd'
+      - 'prototype/scripts/visuals/meshy_character_registry.gd'
+      - 'prototype/scripts/visuals/village_person.gd'
+      - 'tools/integration/*family_review*'
+      - 'tools/integration/stage_local_originals.py'
+      - 'tools/integration/stage_nullstand_build_inputs.py'
+      - 'tools/characters/finish_youth_civil_neck.py'
       - 'prototype/tests/tools/export_dialogue_lines.gd'
       - 'art/village_characters/build_resident_identity.py'
       - 'tools/audio/audit_german_dialogue.py'
@@ -29,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [baseline, current, rebuilt]
+        variant: [baseline, current, rebuilt, historical-morph]
     env:
       GODOT_VERSION: '4.7.2'
       IMPERATHEN_ISOLATED_TEST: '1'
@@ -38,7 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ matrix.variant == 'baseline' && '7d2792e26a59e5f1403ec8f4e19436956b4bbec6' || github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ matrix.variant == 'baseline' && '7d2792e26a59e5f1403ec8f4e19436956b4bbec6' || matrix.variant == 'historical-morph' && 'a5f1a7e246b7a5451e2d29cd91a2b2f2e395b492' || github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Install renderer and verify Godot
         shell: bash
@@ -57,8 +64,11 @@ jobs:
           unzip -q "$file"
           chmod +x "${file%.zip}"
           echo "GODOT_BIN=$PWD/${file%.zip}" >> "$GITHUB_ENV"
-      - name: Rebuild real identity geometry in disposable candidate checkout
-        if: matrix.variant == 'rebuilt'
+      - name: Verify the two original parents, the civil youth and the two workplaces
+        if: matrix.variant == 'current' || matrix.variant == 'rebuilt'
+        run: bash tools/integration/stage_family_review.sh
+      - name: Rebuild the legacy age-morph candidate only in its historical consumer
+        if: matrix.variant == 'historical-morph'
         shell: bash
         run: |
           set -euo pipefail
@@ -77,6 +87,11 @@ jobs:
           export XDG_CACHE_HOME="$RUNNER_TEMP/parent-state/cache"
           git rev-parse HEAD > "$out/commit.txt"
           "$GODOT_BIN" --headless --path prototype --import --quit 2>&1 | tee "$out/import.log"
+          if [[ "${{ matrix.variant }}" == "rebuilt" ]]; then
+            "$GODOT_BIN" --headless --path prototype --script "$GITHUB_WORKSPACE/tools/world/build_authored_workplaces.gd" | tee "$out/bake.log"
+            grep -Fq 'AUTHORED_WORKPLACES_BUILD PASS' "$out/bake.log"
+            python3 tools/integration/stage_nullstand_build_inputs.py verify-workplace-bake --report "$out/workplace-bake.json"
+          fi
           status=0
           for profile in high very_high; do
             timeout --kill-after=10s 180s xvfb-run -a -s '-screen 0 1280x720x24' "$GODOT_BIN" --path prototype --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 --fixed-fps 60 --script res://tests/resident_identity_review.gd -- "$out/studio" "$profile" close,talk,full,walk julia,silvanus 2>&1 | tee "$out/studio-$profile.log" || status=1
@@ -86,20 +101,36 @@ jobs:
           live_timeout=240s
           if [[ "${{ matrix.variant }}" == "baseline" ]]; then live_timeout=720s; fi
           timeout --kill-after=10s "$live_timeout" xvfb-run -a -s '-screen 0 1280x720x24' "$GODOT_BIN" --path prototype --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 --fixed-fps 60 --script res://tests/resident_live_review.gd -- "$out/live" high,very_high julia,silvanus 2>&1 | tee "$out/live.log" || { status=1; echo "::error::Live capture did not finish within its budget or exited with an error"; }
-          python3 - "$out" <<'PY'
+          if grep -F 'SCRIPT ERROR:' "$out"/studio-*.log "$out/live.log"; then status=1; fi
+          python3 - "$out" "${{ matrix.variant }}" <<'PY'
           import json, pathlib, sys
           root = pathlib.Path(sys.argv[1])
+          original = sys.argv[2] in {"current", "rebuilt"}
+          def verify_model(entry):
+              assert entry["lod"] in range(4), entry
+              assert entry["model"] == f'res://assets/meshy/characters/story_{entry["id"]}_{entry["lod"]}.glb', entry
           for file in root.glob("studio/*.json"):
               data = json.loads(file.read_text())
               assert not data["errors"] and len(data["captures"]) == 8, file
               for entry in data["captures"]:
                   assert (file.parent / entry["file"]).stat().st_size > 0
+                  if original:
+                      verify_model(entry)
+                      assert entry["joints"] > 0 and entry["visible_triangles"] > 0, entry
+              if original:
+                  assert {(e["id"], e["shot"]) for e in data["captures"]} == {(i,s) for i in ("julia","silvanus") for s in ("close","talk","full","walk")}
           assert len(list(root.glob("studio/*.json"))) == 2
+          if original:
+              assert {json.loads(f.read_text())["profile"] for f in root.glob("studio/*.json")} == {"high","very_high"}
           file = root / "live/live-review.json"
           data = json.loads(file.read_text())
           assert not data["errors"] and len(data["captures"]) == 4
           for entry in data["captures"]:
               assert (file.parent / entry["file"]).stat().st_size > 0
+              if original:
+                  verify_model(entry)
+          if original:
+              assert {(e["id"], e["profile"]) for e in data["captures"]} == {(i,p) for i in ("julia","silvanus") for p in ("high","very_high")}
           PY
           exit "$status"
       - name: Verify applied parent anatomy and material
@@ -107,8 +138,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export IMPERATHEN_REQUIRE_PARENT_MORPHS="${{ matrix.variant == 'rebuilt' && '1' || '0' }}"
-          "$GODOT_BIN" --headless --path prototype --fixed-fps 60 --script res://tests/parent_visual_contract_test.gd 2>&1 | tee artifacts/parent/parent-contract.log
+          args=(-- --original-parents)
+          if [[ "${{ matrix.variant }}" == "historical-morph" ]]; then
+            export IMPERATHEN_REQUIRE_PARENT_MORPHS=1
+            args=()
+          fi
+          "$GODOT_BIN" --headless --path prototype --fixed-fps 60 --script res://tests/parent_visual_contract_test.gd "${args[@]}" 2>&1 | tee artifacts/parent/parent-contract.log
           grep -Fq PARENT_VISUAL_CONTRACT_PASS artifacts/parent/parent-contract.log
       - name: Export exact German coverage
         if: matrix.variant == 'current'
@@ -117,17 +152,15 @@ jobs:
           set -euo pipefail
           "$GODOT_BIN" --headless --path prototype --script res://tests/tools/export_dialogue_lines.gd -- "$GITHUB_WORKSPACE/artifacts/parent/authored-dialogue.json"
           python3 tools/audio/audit_german_dialogue.py artifacts/parent/authored-dialogue.json --report artifacts/parent/german-dialogue-coverage.json
-      - name: Preserve regenerated models for review, never auto-install
-        if: matrix.variant == 'rebuilt'
-        shell: bash
-        run: |
-          mkdir -p artifacts/parent/generated
-          cp prototype/assets/characters/frontier_civilian_{man,woman}_*.glb artifacts/parent/generated/
-      - name: Upload actual framebuffers and reports
+      - name: Preserve text measurements only (no models, framebuffers or APKs)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: parent-review-${{ matrix.variant }}-${{ github.run_id }}
-          path: artifacts/parent/
+          path: |
+            artifacts/parent/commit.txt
+            artifacts/parent/studio/review-*.json
+            artifacts/parent/live/live-review.json
+            artifacts/parent/german-dialogue-coverage.json
           retention-days: 30
           if-no-files-found: error

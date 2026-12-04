@@ -53,6 +53,10 @@ func _run() -> void:
 	game._opening_next()
 	await _frames(5)
 	_check(game.screen == "playing" and Childhood.enabled(game.model.data), "Production openings hand a new child to the actual game")
+	if game.screen != "playing" or not is_instance_valid(game.ui._touch_pad):
+		printerr("LOCOMOTION_FAIL: no playable touch HUD after VID-A; screen=", game.screen)
+		quit(1)
+		return
 
 	# A single down event must continue to drive the body and the animated skin.
 	_place(Vector3(63, 0.92, 40))

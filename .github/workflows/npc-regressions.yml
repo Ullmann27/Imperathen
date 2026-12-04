@@ -52,6 +52,7 @@ on:
       - 'prototype/tests/motion_mesh_clearance*.gd'
       - 'prototype/tests/motion_equipment_measurement.gd'
       - '.github/workflows/npc-regressions.yml'
+      - 'tools/integration/*family_review*'
   workflow_dispatch:
 
 permissions:
@@ -100,6 +101,8 @@ jobs:
           echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
           python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "$RUNNER_TEMP/vibius-stage.json"
           echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
+      - name: Stage the actual family for the campaign-entry regressions
+        run: bash tools/integration/stage_family_review.sh --campaign
       - name: Stage and bake the exact reviewed Taberna and Fabrica workplaces
         env:
           GH_TOKEN: ${{ github.token }}

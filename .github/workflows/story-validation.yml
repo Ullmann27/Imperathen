@@ -29,6 +29,7 @@ on:
       - 'tools/story/**'
       - 'tests/android_campaign_bible_test.py'
       - '.github/workflows/story-validation.yml'
+      - 'tools/integration/*family_review*'
   workflow_dispatch:
 
 permissions:
@@ -70,6 +71,8 @@ jobs:
           unzip -q godot.zip
           chmod +x "Godot_v${GODOT_VERSION}-stable_linux.x86_64"
           echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Stage the actual family and workplaces before the first family morning
+        run: bash tools/integration/stage_family_review.sh --campaign
       - name: Import project
         run: |
           "$GODOT_BIN" --headless --path prototype --import

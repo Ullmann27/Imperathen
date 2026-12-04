@@ -29,10 +29,9 @@ func _initialize() -> void:
 
 
 func _figure(id: String) -> Node3D:
-	for path: String in ["VillageLife/Resident_" + id + "/Figure"]:
-		var node = world.get_node_or_null(path)
-		if node:
-			return node
+	var resident := world.get_cinematic_figure(id)
+	if resident:
+		return resident
 	for node: Node in world.find_children(id, "", true, false):
 		var figure := node.get_node_or_null("Figure") as Node3D
 		if figure:
@@ -43,6 +42,8 @@ func _figure(id: String) -> Node3D:
 func _run() -> void:
 	# Setup the real game world from a clean model rather than waiting through
 	# the interactive opening film and its mandatory choices on a CPU renderer.
+	var render_loop := RenderingServer.render_loop_enabled
+	RenderingServer.render_loop_enabled = false
 	var model := Model.new()
 	model.new_game("italia", true, true, false, true)
 	world = World.new()
@@ -64,7 +65,7 @@ func _run() -> void:
 		world.set_quality(profile)
 		for id: String in ids:
 			var figure := _figure(id)
-			if figure == null or not figure.is_visible_in_tree():
+			if figure == null or not figure.is_visible_in_tree() or not is_instance_valid(figure.body):
 				report.errors.append("missing or hidden resident " + id)
 				continue
 			figure.sample_pose("idle", 0.25)
@@ -75,7 +76,11 @@ func _run() -> void:
 				report.errors.append("missing rig " + id)
 				continue
 			var rig := rigs[0] as Skeleton3D
-			var head: Vector3 = rig.global_transform * rig.get_bone_global_pose(rig.find_bone("Head")).origin
+			var bone := rig.find_bone("Head")
+			if bone < 0:
+				report.errors.append("missing head bone " + id)
+				continue
+			var head: Vector3 = rig.global_transform * rig.get_bone_global_pose(bone).origin
 			var target := head + Vector3.UP * 0.07
 			camera.fov = 34
 			# The earlier Julia frame contained only a wall. Choose a clear
@@ -100,19 +105,26 @@ func _run() -> void:
 				continue
 			camera.look_at(target, Vector3.UP)
 			figure.refresh_lod(camera)
+			if not is_instance_valid(figure.body):
+				report.errors.append("missing body after LOD change " + id)
+				continue
 			figure.sample_pose("idle", 0.25)
+			RenderingServer.render_loop_enabled = true
 			for i in 4:
 				await RenderingServer.frame_post_draw
+			RenderingServer.render_loop_enabled = false
 			var name := "live-%s-%s-%dx%d.png" % [id, profile, root.size.x, root.size.y]
 			var saved := root.get_texture().get_image().save_png(output.path_join(name))
 			if saved != OK:
 				report.errors.append("could not save " + name)
 				continue
-			report.captures.append({"id": id, "profile": profile, "file": name, "model": figure.active_model_path,
+			report.captures.append({"id": id, "profile": profile, "file": name, "model": figure.body.scene_file_path,
 				"lod": figure.detail, "ground": str(ground)})
+			print("RESIDENT_LIVE_CAPTURE ", profile, " ", id, " ", figure.body.scene_file_path)
 	var file := FileAccess.open(output.path_join("live-review.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(report, "  ") + "\n")
 	file.close()
 	print("RESIDENT_LIVE_REVIEW ", JSON.stringify(report.errors))
+	RenderingServer.render_loop_enabled = render_loop
 	world.free()
 	quit(0 if report.errors.is_empty() else 1)
