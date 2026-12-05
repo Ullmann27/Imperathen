@@ -320,8 +320,14 @@ func _test_time_causes() -> void:
 	var original_position: Array = child.data.player.position.duplicate()
 	child.set_player_position(Vector3(-9500,731,-10000))
 	var on_pass := WorldModel.new()
-	_check(child.save_game(_path("pass")).ok and on_pass.load_game(_path("pass")).ok and on_pass.data.player.position == [-9500,731,-10000],
-		"Migrated save retains its position above the former 500 m ceiling")
+	var pass_save := child.save_game(_path("pass"))
+	_check(pass_save.ok, "Position above 500m can be saved: " + str(pass_save.get("message", "")))
+	var pass_load := on_pass.load_game(_path("pass"))
+	_check(pass_load.ok, "Position above 500m can be loaded: " + str(pass_load.get("message", "")))
+	var loaded_pass: Array = on_pass.data.get("player", {}).get("position", [])
+	_check(loaded_pass.size() == 3 and float(loaded_pass[0]) == -9500.0
+		and float(loaded_pass[1]) == 731.0 and float(loaded_pass[2]) == -10000.0,
+		"Migrated save retains its exact numeric position above the former 500 m ceiling")
 	child.set_player_position(Vector3(original_position[0],original_position[1],original_position[2]))
 	_check(child.world_time().date_label == "1. Mai 58 v. Chr." and int(child.data.village.childhood.day) == 1, "Narrated day 1 is 1 May 58 BC")
 	var guard := 0

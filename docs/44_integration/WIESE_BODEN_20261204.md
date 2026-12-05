@@ -28,14 +28,21 @@ Auftrag des Eigentümers: keine Schachbrettmuster auf der Wiese, eine echte grü
   vorher 0,0 an allen Regionalpunkten; nachher (150,100) 0,66/0,71 · (330,190) 19,34/19,39 · (520,330) 35,12/35,18 ·
   (900,−1400) 17,34/17,40 m. Abweichung ≤ 0,15 m (Dreiecksnetz gegen Formel).
 - `cc0_materials_test` 66 Prüfungen, 0 Fehler. `vegetation_test` 261 Prüfungen, 0 Fehler.
-- `vegetation_safe_test` (Android-Pfad, Windrahmen gegen ruhigen Rahmen, Ausschlag ≤ 12 cm): Lauf gestartet,
-  Ergebnis in diesem Commit **nicht** enthalten.
-- Vorher-Bilder (alte Shader, 6 feste Ansichten) privat abgelegt. Nachher-Bilder: Lauf gestartet, **noch nicht
-  angesehen**. Der Stand ist damit technisch geprüft, aber nicht im Bild abgenommen und nicht gerätegeprüft.
+- `vegetation_safe_test` (Android-Pfad, echter Compatibility-Bildpuffer, Windrahmen gegen ruhigen Rahmen,
+  Ausschlag ≤ 12 cm): 4.060 Prüfungen, 0 Fehler.
+- Bilder (Android-Pfad, Profil `high`, 6 feste Ansichten, alte gegen neue Shader), selbst angesehen:
+  - Dorfwiese: Herbstlaub weg, Boden grün-oliv mit Flecken; die Grasbüschel stehen weiter als helle Inseln.
+  - Weidenhof und offenes Land nah: vorher sandiger Laubboden ohne einen Halm, nachher dichte grüne Wiese.
+  - Aufsicht aus 30 m: vorher deutliches Schachbrett, nachher unregelmäßige Fläche ohne Raster.
+  - Am Weidenhof wächst Gras über den Feldweg (heller, trockener Streifen statt freiem Weg).
+  - Ende der Halme bei etwa 42 m als weiche Linie sichtbar.
+  - Bilder privat (`pruefbilder_wiese_vorher_20261204`, `pruefbilder_wiese_nachher_20261204`).
+- Nicht gerätegeprüft.
 
 ## Offen
 
-- **Bildabnahme** vorher/nachher (6 Ansichten + Windfolge) steht aus.
+- **Windfolge** im Bild steht aus; Gerät (Fold7) steht aus.
+- **Gras auf Feldwegen** im Regionalgelände: Grasdecke kennt dort keine Wege.
 - **Android-Gras nur bis 2 km vom Ursprung:** `Safe.valid_transform` verwirft Positionen über 2000 m. In der 40-km-Welt
   fehlt damit auf Android fast überall Gras.
 - **Grasbudget:** Profil `high` misst im Test bis 539k Gras-Dreiecke (Grenze 700k gesamt); kein Test begrenzt `high`.
