@@ -7,10 +7,11 @@ const WestTrail := preload("res://scripts/world/valdora_west_trail.gd")
 const Childhood := preload("res://scripts/story/village_childhood.gd")
 const Farm := preload("res://scripts/domain/valdora_farm.gd")
 const Highroads := preload("res://scripts/world/land/regional_highroads.gd")
+const Relief := preload("res://scripts/world/land/regional_relief.gd")
 const WAYPOINTS: Array[Vector2] = [
 	Vector2(46, -13), Vector2(90, -13), Highroads.EAST_FORK,
 	Vector2(430, -149), Vector2(620, -238), Vector2(860, -370),
-	Vector2(1090, -464), Vector2(1280, -571), Vector2(1500, -750),
+	Relief.EAST_FORD_START, Relief.EAST_FORD_END, Vector2(1500, -750),
 ]
 const ROAD_ID := "home_village__stone_quarry"
 

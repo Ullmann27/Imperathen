@@ -97,6 +97,21 @@ static func active(data: Dictionary) -> bool:
 	return enabled(data) and int(data.get("player", {}).get("age", 0)) < 18
 
 
+## Only unguided errands may consume solar time. The first morning, supervised
+## watch, authored rests and the continuous raid/aftermath keep their story time.
+static func permits_roaming_time(data: Dictionary) -> bool:
+	if not enabled(data) or data.encounter.active or data.village.raid.active:
+		return false
+	if not active(data) or oath_earned(data):
+		return true
+	var step := _current(data)
+	var id := str(step.get("id", ""))
+	var mission := str(step.get("mission", SOURCE_MISSION_BY_STEP.get(id, "")))
+	return mission in ["I-04", "I-05", "I-06", "I-07"] and not step.get("rest", false) \
+		and data.village.childhood.active_work == "" and not id.begins_with("patrol_") \
+		and not id.begins_with("watch_") and not data.village.childhood.guard_absence.active
+
+
 static func oath_earned(data: Dictionary) -> bool:
 	if not enabled(data) or not data.village.childhood is Dictionary:
 		return false

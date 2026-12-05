@@ -221,6 +221,9 @@ func setup(state: Dictionary) -> void:
 	var coordinates: Array = person_data.get("position", [0, 1, 8])
 	if coordinates.size() == 3:
 		_player.position = Vector3(float(coordinates[0]), float(coordinates[1]), float(coordinates[2]))
+		var at := Vector2(_player.position.x,_player.position.z)
+		if at.length() > 125:
+			_player.position.y = maxf(_player.position.y,RegionalTerrain.surface_height(at)+.9)
 	else:
 		_player.position = Vector3(0, 1, 8)
 	_player.velocity = Vector3.ZERO

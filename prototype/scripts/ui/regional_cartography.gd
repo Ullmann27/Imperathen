@@ -31,6 +31,8 @@ static func places(view: Dictionary = {}) -> Array[Dictionary]:
 		for entry: Array in [["freight_desk","Ladetisch","supply",Footpath.FREIGHT_DESK],
 				["gate_depot","Depot am Osttor","supply",Footpath.GATE_DEPOT],
 				["western_lake","Westlicher Bergsee","water",Plan.Relief.WEST_LAKE],
+				["east_road_ford","Furt an der Oststraße","ford",Vector2(1172,-510)],
+				["alpine_spring","Quelle im Hochtal","water",Plan.Relief.ALPINE_SPRING],
 				["western_ford","Furt am Seeabfluss","ford",Vector2(Plan.Relief.tributary_x(Plan.Relief.WEST_FORD_Z),Plan.Relief.WEST_FORD_Z)],
 				["river_lake","See am Flussursprung","water",Plan.Relief.HEADWATER],
 				["willow_spring","Weidenquelle","water",Plan.SPRING]]:
@@ -103,6 +105,7 @@ static func relief(bounds: Rect2) -> Texture2D:
 			var slope := clampf((east/step.x + south/step.y)*1.6,-.24,.24)
 			var paper := .018 * sin(float(x*13+y*7)) * cos(float(y*17+x))
 			base = base.lerp(Color("#f7e7c7"), clampf(h/360.0,0,.68))
+			base = base.lerp(Color("#edeae4"), smoothstep(420,Plan.Relief.RIDGE_LIMIT_M,h))
 			var light := slope+paper
 			base = base.lightened(light) if light > 0 else base.darkened(-light)
 			var spread := maxf(absf(east),absf(south))

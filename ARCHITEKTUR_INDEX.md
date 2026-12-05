@@ -3290,6 +3290,8 @@
 ## prototype/scripts/world/land/regional_relief.gd
 
 - `extends RefCounted`
+- `static func landscape_weight(p: Vector2) -> float`
+- `static func alpine_brook(z: float) -> Vector2`
 - `static func river_x(z: float) -> float`
 - `static func tributary_x(z: float) -> float`
 - `static func woodland(p: Vector2) -> float`

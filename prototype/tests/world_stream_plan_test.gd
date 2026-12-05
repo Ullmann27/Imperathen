@@ -50,13 +50,18 @@ func _test_terrain() -> void:
 		for z in range(-20000,20001,1000):
 			var position := Vector2(x,z)
 			var height: float = World.terrain_height(position)
-			_check(is_finite(height) and height >= -35 and height <= 320,"Terrain height remains bounded")
+			_check(is_finite(height) and height >= -35 and height <= World.Relief.RIDGE_LIMIT_M,"Terrain height remains bounded by the designed summit")
 			_check(height == World.terrain_height(position),"Global coordinate height is deterministic")
 			var border_next: float = World.terrain_height(position+Vector2(0.01,0))
 			_check(absf(height-border_next) < 0.02,"Sector-coordinate sample stays continuous")
 			varied = varied or absf(height) > 10
 	_check(varied,"Regional terrain contains actual height variation")
 	for pass_at: Vector2 in [Vector2(-9500,-10000), Vector2(10500,-8500)]:
+		var steepest := 0.0
+		for dz in range(-2500,2500,20):
+			var p := pass_at + Vector2(0,dz)
+			steepest = maxf(steepest,absf(World.terrain_height(p+Vector2(0,20))-World.terrain_height(p))/20)
+		_check(steepest >= tan(deg_to_rad(20)) and steepest <= tan(deg_to_rad(30)), "Pass approach: measured maximum 20–30 degrees")
 		for side: int in [-1, 1]:
 			_check(World.terrain_height(pass_at + Vector2(2000 * side, 0)) > World.terrain_height(pass_at) + 60, "Traversable saddle below both flanks")
 	for lake: Vector2 in [World.Relief.HEADWATER, World.Relief.WEST_LAKE]:
@@ -65,6 +70,13 @@ func _test_terrain() -> void:
 	_check(is_equal_approx(World.Relief.shore(ford).y - World.terrain_height(ford), .25), "Ford has a shallow bed")
 	var downstream := Vector2(World.Relief.river_x(ford.y + 250), ford.y + 250)
 	_check(World.Relief.shore(downstream).y < World.Relief.shore(ford).y and World.terrain_height(downstream) < World.terrain_height(ford) - 2, "Beyond the ford the river descends and deepens again")
+	var last_level := INF
+	for z in range(-10400,-5800,20):
+		var brook := World.Relief.alpine_brook(z)
+		var at := Vector2(brook.x,z)
+		var water := World.Relief.shore(at)
+		_check(water.y <= last_level and World.terrain_height(at) < water.y,"Mountain stream drains continuously into lake")
+		last_level = water.y
 
 
 func _test_budgets() -> void:
