@@ -354,6 +354,11 @@ static func validate(world: Dictionary) -> String:
 		keys.append("city")
 	if state is Dictionary and state.has("allegiance"):
 		keys.append("allegiance")
+	# Free-play time of the childhood on the world clock (ba67a750). Its
+	# value is checked by Clock.validate below; without the key here every
+	# advance after the first booked second was rejected as a whole.
+	if state is Dictionary and state.has("roaming_seconds"):
+		keys.append("roaming_seconds")
 	if not _keys(state, keys) or not _int(state.version, VERSION, VERSION) or typeof(state.raids) != TYPE_DICTIONARY or state.raids.size() > MAX_RAIDS:
 		return "Der gemeinsame Weltzustand fehlt oder ist ungültig."
 	var clock_error := Clock.validate(world)

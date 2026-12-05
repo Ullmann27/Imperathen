@@ -25,6 +25,11 @@ const IDLE_4_FIGURES := ["story_terentia_r2", "story_philon", "story_rutilus", "
 ## these rigs with non-articulated fingers.
 const PORT_GESTURES := ["idle_4", "listening_gesture", "agree_gesture", "talk_with_right_hand_open", "talk_with_hands_open", "talk_with_left_hand_raised"]
 const IDLE_4_CALIBRATION := ["idle", "idle_4", 0.1]
+## Figures whose own file has no pick-up: another clip both rigs have, as
+## Meshy delivered it on each (build_story_parent.py alters no clip outside
+## IN_PLACE and STANDING). The player boy of 05.12.2026 was animated by Meshy
+## with Catching Breath (action 31), which the library holds as well.
+const OWN_CALIBRATION := {"story_player_youth": ["catch_breath", "catching_breath", 0.1]}
 const BRIDGE_PATH := "res://assets/meshy/motions/bridges.json"
 ## Hand shape of a bridged figure per clip category; every other clip: relaxed.
 const HAND_SHAPE := {"Punching": "fist", "AttackingwithWeapon": "grip", "Blocking": "fist"}
@@ -99,11 +104,13 @@ static func can_carry(animator: AnimationPlayer, asset_id: String) -> bool:
 		var own := animator.get_animation("idle") if animator.has_animation("idle") else null
 		var entry: Dictionary = catalog().get("idle_4", {})
 		return own != null and int(entry.get("action_id", -1)) == 244 and absf(own.length - float(entry.get("seconds", 0.0))) < .045 and has_clip("idle_4")
-	return animator.has_animation(str(CALIBRATION[0])) or not bridge(asset_id).is_empty()
+	return animator.has_animation(str(_calibration_pair(asset_id)[0])) or not bridge(asset_id).is_empty()
 
 
 static func _calibration_pair(asset_id: String) -> Array:
-	return IDLE_4_CALIBRATION if asset_id in IDLE_4_FIGURES else CALIBRATION
+	if asset_id in IDLE_4_FIGURES:
+		return IDLE_4_CALIBRATION
+	return OWN_CALIBRATION.get(asset_id, CALIBRATION)
 
 
 static func _quaternion(value: Variant) -> Quaternion:

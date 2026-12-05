@@ -123,6 +123,12 @@ PEOPLE = {
                       "sha256": "e7fdf73e21414868e04015a668d3c03190f05f90637e29b988ea9ecb057cbe24"},
     "town_woman": {"asset": "story_town_woman", "height": 1.63,
                    "sha256": "7babc6b74626ca9efd9d55ccb033ddbdae3a2c7a85bda814fa6fb8d5ea62823a"},
+    # The player as a village boy, generated on 05.12.2026 (Meshy model
+    # 01a245b8) after the earlier rig of the boy broke his texture and bent his
+    # legs; rigged by Meshy with finger joints (01a245c8). His clips are Meshy
+    # animations of this rig. Not yet seen by the owner in the game.
+    "player_youth": {"asset": "story_player_youth", "height": 1.50, "stand_tall": 0.75,
+                     "sha256": "9cf36639367c8ddf80e11f820affe09e1e46b622c444c3e411cf0a4dbc0d44c1"},
 }
 TIERS = ((0, 32000, 2048), (1, 12000, 1024), (2, 4000, 512), (3, 1400, 256))
 # The nearest tier keeps the hands as delivered; the others are never seen close.

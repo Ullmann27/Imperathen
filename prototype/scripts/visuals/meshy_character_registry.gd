@@ -8,7 +8,7 @@ const SUPPORTED := ["unit_roman_signifer", "unit_germanic_axe_fighter", "unit_le
 	"story_terentia_r2", "story_philon", "story_rutilus", "story_malchio",
 	"story_town_freedman", "story_town_servant", "story_town_farmer", "story_town_greying_man",
 	"story_town_cloth_merchant", "story_town_townsman", "story_town_woman", "combat_hero", "combat_legionary", "combat_raider",
-	"combat_archer", "combat_spearman", "combat_officer"]
+	"combat_archer", "combat_spearman", "combat_officer", "story_player_youth"]
 ## A recovered story face belongs to that person, not to a random crowd slot.
 ## The story_* figures are the owner's individual Meshy originals with Meshy's
 ## own skeleton and clips (tools/characters/build_story_parent.py).
@@ -36,6 +36,9 @@ const COMBAT_CAST := {"player": "combat_hero", "legionary": "combat_legionary", 
 ## clips. He is the player's friend, never a resident slot, and he is not the
 ## separate arena Marcus (marcus_model.gd), who keeps his own files.
 const YOUTH_FRIEND := "story_marcus"
+## The player as the village boy (05.12.2026): his own Meshy figure, rigged by
+## Meshy with finger joints, on Meshy's clips. Only the player wears him.
+const PLAYER_YOUTH := "story_player_youth"
 ## The one appearance each named original may be shown as.
 const OWNER_APPEARANCE := {"julia": "civilian_woman", "aurelia": "civilian_woman", "cassia": "civilian_woman", "decimus": "elder", "severus": "legionary",
 	"octavia": "civilian_woman", "terentia": "civilian_woman", "leontius": "elder", "livia": "civilian_woman"}
@@ -71,6 +74,7 @@ const OWNER_STRIDES := {
 	"combat_archer": {"march": 1.385, "run": 2.859},
 	"combat_spearman": {"march": 1.254, "run": 2.61},
 	"combat_officer": {"march": 1.351, "run": 2.788},
+	"story_player_youth": {"march": 1.145, "run": 2.326},
 }
 
 
@@ -85,13 +89,13 @@ static func story_asset(id: String, origin: String, years: int, appearance: Stri
 
 
 static func owner_asset_allowed(asset: String, named_id: String) -> bool:
-	if asset == YOUTH_FRIEND:
+	if asset == YOUTH_FRIEND or asset == PLAYER_YOUTH:
 		return false
 	return asset not in OWNER_STORY.values() or OWNER_STORY.get(named_id, "") == asset
 
 
 static func is_owner_civilian(asset: String) -> bool:
-	return asset in OWNER_STORY.values() or asset == YOUTH_FRIEND
+	return asset in OWNER_STORY.values() or asset == YOUTH_FRIEND or asset == PLAYER_YOUTH
 
 
 static func youth_friend_installed() -> bool:

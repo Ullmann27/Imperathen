@@ -12,9 +12,14 @@ extends RefCounted
 const Childhood = preload("res://scripts/story/village_childhood.gd")
 const CIVIL := "civil"
 const ARMOURED := "armoured"
+## The village boy as Meshy made and rigged him (05.12.2026): his own skeleton
+## with finger joints and Meshy's clips, no ACCAD capture. Without his private
+## files the wool-tunic boy stands in, then the armoured one.
+const MESHY := "meshy"
 const RESOURCES := {
 	ARMOURED: {"path":"res://assets/characters/hero_meshy_italia_%d.glb", "motion":"res://assets/animations/accad_youth_motion.json"},
 	CIVIL: {"path":"res://assets/characters/hero_meshy_italia_civil_%d.glb", "motion":"res://assets/animations/accad_youth_civil_motion.json"},
+	MESHY: {"path":"res://assets/meshy/characters/story_player_youth_%d.glb", "motion":"", "asset":"story_player_youth"},
 }
 
 
@@ -32,6 +37,8 @@ static func runtime_outfit(origin: String, years: int, requested: String) -> Str
 		return ""
 	if installed(requested):
 		return requested
+	if requested == MESHY and installed(CIVIL):
+		return CIVIL
 	return ARMOURED if installed(ARMOURED) else ""
 
 
@@ -40,6 +47,9 @@ static func for_state(state: Dictionary) -> String:
 	# villager in a wool tunic. No armour, no weapon (handbook "Der erste
 	# Morgen"; segmented plate armour is anachronistic before about AD 9).
 	if Childhood.enabled(state):
+		# The Meshy boy (MESHY) is prepared but not yet the default: his melee
+		# training still lacks Meshy strike clips, and the game shows no
+		# procedural stand-ins. Until then the measured wool-tunic boy plays.
 		return CIVIL
 	# Older saves without the childhood campaign keep the look they had.
 	return ARMOURED
