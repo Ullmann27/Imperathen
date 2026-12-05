@@ -1302,7 +1302,7 @@
 - `func capture_npc_observations() -> void`
 - `func set_player_position(position: Vector3) -> void`
 - `func interrupt_combat() -> void`
-- `func advance(delta: float, travel := Vector4.ZERO, sprint_m := 0.0) -> void`
+- `func advance(delta: float, travel := Vector4.ZERO, sprint_m := 0.0, free_play: bool = true) -> void`
 - `func calendar_day(state: Dictionary) -> int`
 - `func world_time() -> Dictionary`
 - `func tribes_pending_weeks() -> int`
@@ -1843,6 +1843,7 @@
 - `static func start(data: Dictionary) -> bool`
 - `static func enabled(data: Dictionary) -> bool`
 - `static func active(data: Dictionary) -> bool`
+- `static func permits_roaming_time(data: Dictionary) -> bool`
 - `static func oath_earned(data: Dictionary) -> bool`
 - `static func adult_paths(data: Dictionary) -> Array`
 - `static func migrate_legacy_ids(data: Dictionary) -> bool`
