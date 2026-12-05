@@ -2728,6 +2728,9 @@
 - `static func own_ground(asset_id: String) -> Dictionary`
 - `static func ground_own(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String) -> int`
 - `static func ensure(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String, key: String) -> bool`
+- `static func prepare(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String, keys: Array, urgent := false) -> int`
+- `static func is_ready(animator: AnimationPlayer, asset_id: String, key: String) -> bool`
+- `static func pending() -> int`
 
 ## prototype/scripts/visuals/meshy_world_buildings.gd
 

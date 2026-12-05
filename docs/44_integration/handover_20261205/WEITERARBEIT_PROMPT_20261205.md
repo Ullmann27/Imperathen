@@ -13,7 +13,7 @@ Du übernimmst die Arbeit am Godot-4.7.2-Spiel IMPERATHEN von Heinz. Antworte au
 ## 2. Repository und Stand
 
 - GitHub `Ullmann27/Imperathen` und GitLab `Ullmann27/Imperathen` (Projekt 89577832). **Beide sind öffentlich.**
-- Arbeitszweig: `qa/imperathen-valdora-playable-kuwojo`. Er steht auf beiden Remotes auf `9836d0eb`. Der Draft-PR #260 ist offen; nicht kommentieren.
+- Arbeitszweig: `qa/imperathen-valdora-playable-kuwojo`. Er steht auf beiden Remotes mindestens auf `6301a9c0` (aktuellen Kopf mit `git ls-remote` prüfen). Der Draft-PR #260 ist offen; nicht kommentieren.
 - Pflichtlektüre vor jedem Build oder jeder Auslieferung (liegt auf `origin/main`): `AGENTS.md`, `PROJECT_APK_PROFILE.md`, `docs/APK_PRODUCTION_AND_DELIVERY.md`. Das Profil ist vom 30.11. Aktueller als das Profil sind dieser Zweig und die QA-Pipeline in `.gitlab/ci/valdora-qa-candidate.yml`.
 - Frühere Übergaben: `docs/44_integration/UEBERGABE_ASTRA_20261204.md` und `docs/44_integration/UEBERGABE_ASTRA_OFFENE_WELT_20261204.md`.
 - **Diese Übergabe:** `docs/44_integration/handover_20261205/`
