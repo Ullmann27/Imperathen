@@ -9,8 +9,11 @@ uniform vec3 season_tint : source_color = vec3(1.0);
 uniform float bloom=1.0;
 uniform vec2 wind_direction=vec2(.83,.56);
 uniform float fade_end=40.0;
-// Lying weather snow (local_weather.gd snow_cover): blades are pressed down
-// and their upper parts whitened, so only stubs show through the cover.
+// Lying weather snow (local_weather.gd snow_cover): blades sink into the
+// cover by its depth, so short grass is buried and tall tufts poke out with
+// lightly frosted tips. Sinking keeps the blade shape and its normals; a
+// vertical squash flattened tufts into dark stars lying on the snow.
+const float SNOW_DEPTH_M = 0.22;
 uniform float snow_cover : hint_range(0.0,1.0) = 0.0;
 varying float tip;
 varying float petal;
@@ -36,7 +39,7 @@ void vertex() {
 	float distance_to_eye=length(anchor-CAMERA_POSITION_WORLD);
 	float keep=1.0-smoothstep(fade_end*.62,fade_end*.97,distance_to_eye);
 	VERTEX*=vec3(mix(.55,1.0,keep),keep,mix(.55,1.0,keep));
-	VERTEX.y*=1.0-.8*snow_cover;
+	VERTEX.y-=SNOW_DEPTH_M*snow_cover;
 }
 
 void fragment() {
@@ -48,7 +51,7 @@ void fragment() {
 	flower=pick<1.0?vec3(.93,.91,.82):(pick<2.0?vec3(.95,.78,.22):(pick<3.0?vec3(.56,.46,.80):(pick<4.0?vec3(.82,.17,.10):vec3(.43,.57,.86))));
 	flower=mix(leaf*vec3(1.05,.86,.6),flower,bloom);
 	ALBEDO=mix(leaf,flower*COLOR.rgb,petal);
-	ALBEDO=mix(ALBEDO,vec3(.90, .92, .95),snow_cover*mix(.35,.85,tip));
+	ALBEDO=mix(ALBEDO,vec3(.90, .92, .95),snow_cover*mix(.15,.45,tip));
 	ROUGHNESS=.9;
 }
 

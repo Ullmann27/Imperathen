@@ -8,8 +8,11 @@ uniform float bloom = 1.0;
 uniform int crop_stage = 1;
 uniform bool crops = false;
 uniform float dryness = 0.0;
-// Lying weather snow (local_weather.gd snow_cover): clumps bend under the
-// load and their upper parts carry snow.
+// Lying weather snow (local_weather.gd snow_cover): clumps sink into the
+// cover by its depth (as the grass), so flat rosettes are buried and tall
+// clumps poke out with lightly frosted tops. A vertical squash left flat
+// rosettes as dark stars lying on the snow.
+const float SNOW_DEPTH_M = 0.22;
 uniform float snow_cover : hint_range(0.0,1.0) = 0.0;
 varying float ao;
 varying float tip;
@@ -22,13 +25,13 @@ void vertex() {
 	UV = clamp(UV,vec2(0.001),vec2(0.249)) + vec2(mod(tile,4.0)*0.25,floor(tile/4.0)*0.25);
 	ao = clamp(COLOR.a,0.0,1.0);
 	tip = clamp(COLOR.b,0.0,1.0);
-	VERTEX.y *= 1.0 - .4*snow_cover;
+	VERTEX.y -= SNOW_DEPTH_M*snow_cover;
 }
 void fragment() {
 	vec4 tex = texture(card_albedo,UV);
 	vec3 c = tex.rgb*season_tint*mix(0.85,1.12,variation);
 	c = mix(c,c*vec3(1.25,1.05,0.62)+vec3(0.05,0.03,0.0),dryness*variation*tip);
-	c = mix(c,vec3(.90,.92,.95),snow_cover*mix(.25,.7,tip));
+	c = mix(c,vec3(.90,.92,.95),snow_cover*mix(.15,.45,tip));
 	ALBEDO = c*mix(0.55,1.0,ao);
 	ALPHA = tex.a;
 	ALPHA_SCISSOR_THRESHOLD = alpha_cut;

@@ -131,6 +131,7 @@ func apply_season(index: int, sun: DirectionalLight3D, environment: Environment)
 	grass_material.set_shader_parameter("season_tint",leaves[season])
 	grass_material.set_shader_parameter("gust",GUST[season]*_weather_wind)
 	grass_material.set_shader_parameter("bloom",[1.0,.85,.25,0.0][season])
+	Grove.apply_season(season)
 	_apply_wetness(maxf(WET[season]*0.30,_weather_wet))
 	_apply_snow_cover(_snow_cover)
 	# Sun, sky, ambient and haze presets are owned by the look script.
@@ -168,6 +169,7 @@ func _apply_snow_cover(cover: float) -> void:
 			material.set_shader_parameter("snow_cover",cover)
 	grass_material.set_shader_parameter("snow_cover",cover)
 	LandSurface.set_track_snow(cover)
+	HouseFamily.set_snow_cover(cover)
 
 func _update_rain_count() -> void:
 	if not is_instance_valid(_rain):
@@ -514,7 +516,7 @@ func _make_rain() -> void:
 	# it toward the camera and shrinks it to a round flake in snow. A quad
 	# with UVs lets the shader draw a soft streak or disc instead of a
 	# hard-edged triangle.
-	var corners := [Vector3(-0.02,0,0),Vector3(0.02,0,0),Vector3(0.02,0.7,0),Vector3(-0.02,0.7,0)]
+	var corners := [Vector3(-0.013,0,0),Vector3(0.013,0,0),Vector3(0.013,0.7,0),Vector3(-0.013,0.7,0)]
 	var uvs := [Vector2(0,1),Vector2(1,1),Vector2(1,0),Vector2(0,0)]
 	for i: int in [0,1,2,0,2,3]:
 		streak.set_uv(uvs[i])
@@ -528,7 +530,7 @@ func _make_rain() -> void:
 	rng.seed=71591
 	for i in RAIN_SITES:
 		_rain_offsets.append(Vector2(rng.randf_range(-11.0,11.0),rng.randf_range(-11.0,11.0)))
-	rain.custom_aabb=AABB(Vector3(-12,-15,-12),Vector3(24,42,24))
+	rain.custom_aabb=AABB(Vector3(-18,-15,-18),Vector3(36,42,36))
 	_rain=MultiMeshInstance3D.new()
 	_rain.name="AutumnDrizzle"
 	_rain.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

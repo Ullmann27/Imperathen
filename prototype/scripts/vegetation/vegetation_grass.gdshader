@@ -16,8 +16,11 @@ uniform vec3 tip_color : source_color = vec3(0.47, 0.56, 0.21);
 uniform vec3 dry_color : source_color = vec3(0.66, 0.58, 0.31);
 uniform vec3 season_tint : source_color = vec3(1.0);
 uniform float dryness = 0.0;
-// Lying weather snow (local_weather.gd snow_cover): blades are pressed down
-// and their upper parts whitened, so only stubs show through the cover.
+// Lying weather snow (local_weather.gd snow_cover): blades sink into the
+// cover by its depth, so short grass is buried and tall tufts poke out with
+// lightly frosted tips. Sinking keeps the blade shape and its normals; a
+// vertical squash flattened tufts into dark stars lying on the snow.
+const float SNOW_DEPTH_M = 0.22;
 uniform float snow_cover : hint_range(0.0,1.0) = 0.0;
 uniform float fade_end = 30.0;
 uniform float lean = 0.34;
@@ -35,7 +38,7 @@ void vertex() {
 	// Blades shrink into the ground before the range ends: no popping edge.
 	float keep = 1.0 - smoothstep(fade_end * 0.78, fade_end, d + INSTANCE_CUSTOM.w * fade_end * 0.12);
 	vec3 rel = VERTEX - anchor;
-	rel.y *= keep * (1.0 - .8 * snow_cover);
+	rel.y *= keep;
 	float stiffness = max(0.4, INSTANCE_CUSTOM.y);
 	vec2 wind = normalize(wind_direction);
 	vec2 root = VERTEX.xz - rel.xz * COLOR.b * 0.5;
@@ -58,6 +61,7 @@ void vertex() {
 	// Keep the blade length: a leaning blade loses height.
 	rel.y *= sqrt(max(0.12, 1.0 - 0.55 * bent * bent)) * (1.0 - 0.45 * near * COLOR.b);
 	VERTEX = anchor + rel;
+	VERTEX.y -= SNOW_DEPTH_M * snow_cover;
 	float dry = clamp(INSTANCE_CUSTOM.x * 0.75 + dryness * (0.35 + 0.65 * INSTANCE_CUSTOM.z), 0.0, 1.0);
 	vec3 green = mix(blade_color, tip_color, COLOR.b * COLOR.b);
 	green *= mix(0.82, 1.16, INSTANCE_CUSTOM.z) * mix(0.9, 1.1, COLOR.g);
@@ -70,7 +74,7 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = mix(tint * mix(0.5, 1.0, ao), vec3(.90, .92, .95), snow_cover * mix(.35, .85, clamp(COLOR.b, 0.0, 1.0)));
+	ALBEDO = mix(tint * mix(0.5, 1.0, ao), vec3(.90, .92, .95), snow_cover * mix(.15, .45, clamp(COLOR.b, 0.0, 1.0)));
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}

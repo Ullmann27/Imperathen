@@ -2547,6 +2547,7 @@
 - `func populate(placements: Array) -> void`
 - `func set_quality(profile: String) -> void`
 - `static func set_wind_time(seconds: float) -> void`
+- `static func apply_season(season: int) -> void`
 
 ## prototype/scripts/visuals/hand_care.gd
 
@@ -3513,6 +3514,7 @@
 - `static func navigation_footprints(home: Dictionary) -> Array[Rect2]`
 - `static func material(profile: String, tint: Color, age_state: String) -> ShaderMaterial`
 - `static func set_wetness(value: float) -> void`
+- `static func set_snow_cover(value: float) -> void`
 - `static func register_material(material: ShaderMaterial) -> void`
 - `static func instantiate(home: Dictionary, profile: String) -> Node3D`
 - `static func instantiate_forge_shell(profile: String) -> Node3D`
