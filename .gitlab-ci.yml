@@ -5,11 +5,16 @@ include:
   - local: .gitlab/ci/canonical-source.yml
   - local: .gitlab/ci/fabrica-r4.yml
   - local: .gitlab/ci/valdora-gait-contact.yml
+  - local: .gitlab/ci/valdora-qa-candidate.yml
 
 # The original full fold7-city-apk workflow remains the authoritative gate set.
 # Migration commits can use [skip ci]; main is intentionally excluded.
 workflow:
   rules:
+    # Purchased-minute QA candidate only (.gitlab/ci/valdora-qa-candidate.yml).
+    - if: '$IMPERATHEN_QA_CANDIDATE == "1" && $CI_PIPELINE_SOURCE == "push"'
+    - if: '$IMPERATHEN_QA_CANDIDATE == "1"'
+      when: never
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH =~ /^(integration\/nullstand-complete-|integration\/github-gitlab-quality-|fix\/nullstand-gitlab-)/'
     - when: never
@@ -62,6 +67,10 @@ variables:
       - artifacts/**/*.zip
 
 nullstand-source-contract:
+  rules:
+    - if: '$IMPERATHEN_QA_CANDIDATE == "1"'
+      when: never
+    - when: on_success
   stage: contract
   needs:
     - job: dual-platform-source-provenance
@@ -78,6 +87,10 @@ nullstand-source-contract:
     - node tools/architecture/build_index.mjs --check
 
 nullstand-apk:
+  rules:
+    - if: '$IMPERATHEN_QA_CANDIDATE == "1"'
+      when: never
+    - when: on_success
   stage: validate
   extends: .evidence
   timeout: 3 hours
@@ -94,6 +107,10 @@ nullstand-apk:
     - python3 -B tools/ci/gitlab_nullstand.py build
 
 nullstand-visual:
+  rules:
+    - if: '$IMPERATHEN_QA_CANDIDATE == "1"'
+      when: never
+    - when: on_success
   stage: validate
   extends: .evidence
   timeout: 2 hours
@@ -112,7 +129,10 @@ nullstand-visual:
 nullstand-report:
   stage: report
   image: ubuntu:24.04
-  when: always
+  rules:
+    - if: '$IMPERATHEN_QA_CANDIDATE == "1"'
+      when: never
+    - when: always
   timeout: 10 minutes
   # Stage ordering plus when:always also runs this after a failed source contract.
   dependencies:

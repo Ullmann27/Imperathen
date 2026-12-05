@@ -1,6 +1,10 @@
 # Merge this local include into the existing root config. Preserve all build jobs.
 # A source receipt is not a build, gameplay, device or release approval.
 common-source-identity:
+  rules:
+    - if: '$IMPERATHEN_QA_CANDIDATE == "1"'
+      when: never
+    - when: on_success
   stage: .pre
   image: node:22-bookworm
   tags: [saas-linux-small-amd64]

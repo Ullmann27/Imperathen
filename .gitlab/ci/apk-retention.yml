@@ -4,6 +4,8 @@ apk-retention-contracts:
   needs: []
   timeout: 10 minutes
   rules:
+    - if: '$IMPERATHEN_QA_CANDIDATE == "1"'
+      when: never
     - changes:
         - tools/apk_retention.py
         - tools/ci/apk_retention.py
