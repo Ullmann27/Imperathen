@@ -1989,6 +1989,12 @@
 - `extends SubViewportContainer`
 - `func clear_model() -> void`
 - `func present(id: String) -> bool`
+- `func present_combat(role: String) -> bool`
+- `func present_youth(asset: String) -> bool`
+- `func present_gear(asset: String) -> bool`
+- `func summary() -> String`
+- `func held_assets() -> Array[String]`
+- `static func self_built(skeleton: Skeleton3D) -> bool`
 
 ## prototype/scripts/ui/combat_action.gd
 
@@ -2005,6 +2011,13 @@
 - `extends MarginContainer`
 - `signal closed`
 - `static func arrival_ids(home: String, _years: int = 12) -> Array`
+- `static func village_ids() -> Array`
+- `static func combat_ids() -> Array`
+- `static func youth_ids() -> Array`
+- `static func gear_ids() -> Array`
+- `static func section_ids(group: String) -> Array`
+- `static func is_original(id: String) -> bool`
+- `static func original_path(id: String) -> String`
 - `static func texture(id: String) -> Texture2D`
 - `static func caption(id: String) -> Dictionary`
 - `func dismiss_workbench() -> bool`
@@ -2899,6 +2912,7 @@
 - `func set_market_gear(pieces: Array) -> void`
 - `func sample_service_combat(style: String, normalized: float) -> bool`
 - `func needs_combat_preparation(technique: String) -> bool`
+- `static func youth_strike_seconds(technique: String, strike: Array, progress: float) -> float`
 - `func prepare_combat(technique: String) -> bool`
 - `func combat_preparation_ready(technique: String) -> bool`
 - `func cancel_combat_preparation() -> void`
@@ -2965,6 +2979,8 @@
 - `static func installed(outfit: String) -> bool`
 - `static func runtime_outfit(origin: String, years: int, requested: String) -> String`
 - `static func for_state(state: Dictionary) -> String`
+- `static func ready_for(state: Dictionary) -> bool`
+- `static func shows_technique(state: Dictionary, id: String) -> bool`
 
 ## prototype/scripts/visuals/youth_sole_contact.gd
 
@@ -3347,7 +3363,7 @@
 ## prototype/scripts/world/land/roman_yards.gd
 
 - `extends RefCounted`
-- `static func build(y: Yard, id: String) -> void`
+- `static func build(y: Yard, id: String, republic := true) -> void`
 - `static func activity(y: Yard,id: String,period: String) -> void`
 
 ## prototype/scripts/world/land/settlement_yard.gd

@@ -11,7 +11,12 @@ const LOOPS := ["idle","march","run","talk","work","retreat"]
 ## the plain stance stays the usual one).
 const CIVIL_YOUTH_FILES := "res://assets/characters/hero_meshy_italia_civil_"
 const CIVIL_YOUTH_LIBRARY := "hero_meshy_italia_civil"
-const CLIP_VARIANTS := {"idle": ["idle", "idle", "idle2"], "talk": ["talk", "talk2", "talk3"]}
+## "work": Meshy library clips that stay in place (catalog root_travel_m under
+## 0.19 m), in turn, for figures whose own file has no work clip (the fruit
+## basket pick left out: without a basket the arms spread and a shawl opens,
+## render 05.12.2026); before them
+## an own procedural arm cycle (imported_work) stood in (05.12.2026).
+const CLIP_VARIANTS := {"idle": ["idle", "idle", "idle2"], "talk": ["talk", "talk2", "talk3"], "work": ["work", "collect_object", "male_bend_over_pick_up"]}
 ## Standing with nothing to do: bought Meshy actions take turns with the plain
 ## stance, each played once through: a scratch at the head (Confused Scratch),
 ## a stretch of both arms (Idle 2), breathing and looking about, calm stances.
@@ -1440,6 +1445,9 @@ func _variant_list(action: String) -> Array:
 		return YOUTH_IDLE_BREAKS if _library_asset() == CIVIL_YOUTH_LIBRARY else IDLE_BREAKS
 	if CLIP_VARIANTS.has(action) and _uses_owner_civilian():
 		return CLIP_VARIANTS[action]
+	if action == "wave" and _uses_owner_civilian() and not animator.has_animation("wave"):
+		# Meshy's own one-handed wave from the library (move_sets ambient.greet).
+		return ["wave_one_hand"]
 	return []
 
 
@@ -1478,9 +1486,10 @@ func can_play(action: String) -> bool:
 	return not asset.is_empty() and MeshyMotions.can_carry(animator, asset) and MeshyMotions.has_clip(action)
 
 
-## A raised hand for someone who comes near; figures without that clip speak.
+## A raised hand for someone who comes near: the figure's own wave or Meshy's
+## library wave; figures without either speak.
 func greet() -> void:
-	if animator and animator.has_animation("wave") and _uses_owner_civilian() and speed < 0.06:
+	if animator and _uses_owner_civilian() and speed < 0.06 and (animator.has_animation("wave") or _clip_variant("wave") != "wave"):
 		cue("wave")
 	else:
 		cue("talk")
@@ -1730,8 +1739,11 @@ func apply_hand_grasps(left: Dictionary, right: Dictionary, lean_degrees: float 
 		else:
 			errors.y = error
 	_hands.spans = Vector2(float(left.get("span", 0.0)), float(right.get("span", 0.0)))
+	# A Meshy hand closes its fingers only while it really holds (hand_pose.gd).
+	_hands.engaged = true
 	_hands.set_grip(.72)
 	_hands.set_sides(float(left.get("hold", 0.1)), float(right.get("hold", 0.1)))
+	_hands.engaged = false
 	set_meta("water_wrist_residual_m", errors)
 	set_meta("hand_wrist_targets", wrists)
 	_work_lean = lean_degrees
@@ -1755,8 +1767,10 @@ func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weigh
 		_motion.water_upper_body(lean_degrees)
 	var left_error := _motion.reach_world_wrist("L",left,orientation,weights.x) if left.is_finite() else 0.0
 	var right_error := _motion.reach_world_wrist("R",right,orientation,weights.y) if right.is_finite() else 0.0
+	_hands.engaged = true
 	_hands.set_grip(.72)
 	_hands.set_sides(hold.x, hold.y)
+	_hands.engaged = false
 	set_meta("water_wrist_residual_m",Vector2(left_error,right_error))
 
 
@@ -1825,9 +1839,11 @@ func _apply_presenting_hands() -> void:
 func _apply_jug_carry() -> void:
 	if _carry_weight > 0.0 and role == "player" and clip in ["idle","march","run","talk"] and _combat_id.is_empty() and not _service_external:
 		_motion.carry_left(smoothstep(0.0, 1.0, _carry_weight))
+		_hands.engaged = true
 		_hands.set_grip(lerpf(0.18, .65, _carry_weight))
 		# The jug hangs from the left hand; the right one stays loose.
 		_hands.set_sides(lerpf(0.1, 1.0, _carry_weight), 0.3 if clip == "run" else 0.1)
+		_hands.engaged = false
 		if hand_joints():
 			# Fingers lie across the upright handle, the palm toward the jug.
 			var skeleton := _motion.skeleton
@@ -1949,7 +1965,8 @@ func _apply_motion(review: bool = false) -> void:
 	elif clip in ["attack", "train"] and role in ["player", "companion"] and not _has_sword:
 		_hands.set_grip(0.18 + 0.82 * sin(phase * PI))
 		_motion.combat("jab_right", phase)
-	elif clip in ["work", "gather"] and animator and not animator.has_animation(clip):
+	elif clip in ["work", "gather"] and animator and not animator.has_animation(_file_clip):
+		# Only where no Meshy clip plays (legacy rigs without a work track).
 		_hands.set_grip(0.34)
 		_motion.imported_work(phase)
 	else:

@@ -4,8 +4,38 @@ signal closed
 
 const ApprovedResidentView := preload("res://scripts/ui/approved_resident_view.gd")
 const ParentWorkbench := preload("res://scripts/ui/parent_model_workbench.gd")
-const OWNER_IDS := ["sextus","vibius"]
+const Registry := preload("res://scripts/visuals/meshy_character_registry.gd")
+const Cast := preload("res://scripts/visuals/adult_cast.gd")
+const Equipment := preload("res://scripts/visuals/meshy_equipment.gd")
 const Origins := preload("res://scripts/strategy/origins.gd")
+## Sections after the illustrated arrivals. Each lists only what has a
+## complete Meshy file set and passes the cast tables that admit it in play.
+const SECTIONS := [["people","Herkunft & Gefährten"],["village","Menschen aus Valdora"],["combat","Kämpfer"],
+	["youth","Kinder aus Valdora"],["gear","Waffen & Ausrüstung"]]
+const RESIDENTS := {"sextus":["Sextus","Dorfschmied · Valdora"], "vibius":["Vibius","Feldarbeiter · Valdora"],
+	"julia":["Julia","Mutter des Jungen · Valdora"], "silvanus":["Silvanus","Vater des Jungen · Valdora"],
+	"aurelia":["Aurelia","Heilerin · Valdora"], "decimus":["Decimus","Dorfverwalter · Valdora"],
+	"cassia":["Cassia","Händlerin · Valdora"], "severus":["Severus","Wachausbilder · Valdora"],
+	"magister_titus":["Magister Titus","Veteran und Ausbilder · Übungsplatz"],
+	"gaius":["Gaius","Töpfer · Valdora"], "felix":["Felix","Fassbinder · Valdora"], "octavia":["Octavia","Weinbäuerin · Valdora"],
+	"terentia":["Terentia","Töpferhelferin · Valdora"], "philon":["Philon","Hafen von Ostia"],
+	"rutilus":["Rutilus","Capua"], "malchio":["Malchio","Capua"],
+	"hilarus":["Hilarus","Müller · Valdora"], "marcellus":["Marcellus","Lagerarbeiter · Valdora"],
+	"leontius":["Leontius","Hirte · Valdora"], "cassian":["Cassian","Schreiber · Valdora"],
+	"titus":["Titus","Wagenführer · Valdora"], "naso":["Naso","Ölhändler · Valdora"], "livia":["Livia","Händlerin · Valdora"]}
+const COMBAT_ROLES := {"player":["Held","Kampfbesetzung · der Spieler als Erwachsener"],
+	"legionary":["Legionär","Kampfbesetzung · Rom"], "raider":["Plünderer","Kampfbesetzung · Überfall"],
+	"axe_fighter":["Axtkämpfer","Kampfbesetzung · Germanen"], "archer":["Bogenschütze","Kampfbesetzung · Rom"],
+	"spearman":["Speerträger","Kampfbesetzung · Rom"], "officer":["Offizier","Kampfbesetzung · Rom"]}
+const YOUTH_NAMES := {"story_player_youth":["Der Junge","Spielfigur der Kindheit · Valdora · 12 Jahre"],
+	"story_marcus":["Marcus","Freund des Jungen · Valdora"]}
+const GEAR_NAMES := {"weap_roman_gladius_pompeii":["Gladius (Typ Pompeji)","Kurzschwert · Rom"],
+	"weap_roman_spatha":["Spatha","Langschwert · Rom"], "weap_roman_pugio":["Pugio","Dolch · Rom"],
+	"weap_roman_pilum":["Pilum","Wurfspeer · Rom"], "gear_roman_scutum":["Scutum","Schild der Legion · Rom"],
+	"gear_roman_cavalry_lance":["Reiterlanze","Reiterei · Rom"], "gear_roman_cavalry_oval_shield":["Ovalschild der Reiterei","Reiterei · Rom"],
+	"gear_roman_signum":["Signum","Feldzeichen · Rom"], "weap_germanic_hand_axe":["Handaxt","Waffe · Germanen"],
+	"gear_germanic_round_shield":["Rundschild","Schild · Germanen"], "weap_germanic_spear":["Speer","Waffe · Germanen"],
+	"gear_sling":["Schleuder","Fernwaffe"]}
 const ORIGIN_IDS := ["italia","germania","han","wa","vistula"]
 const FRIENDS := {"italia":"marcus","germania":"albrun","han":"lin","wa":"aki","vistula":"mira"}
 const GOLD := Color("#cdaa76")
@@ -39,6 +69,77 @@ static func arrival_ids(home: String, _years: int = 12) -> Array:
 	return ["hero_" + known_home, FRIENDS[known_home]]
 
 
+## Named residents with their own complete Meshy set (AdultCast.complete).
+static func village_ids() -> Array:
+	var result: Array = []
+	for id: String in Registry.OWNER_STORY:
+		if Cast.complete(id):
+			result.append(id)
+	return result
+
+
+## Combat roles with their own complete Meshy set (AdultCast.combat_complete)
+## on Meshy's own rig. A role on the self-built rig waits for its Meshy rig.
+static func combat_ids() -> Array:
+	var result: Array = []
+	for role: String in Registry.COMBAT_CAST:
+		if Cast.combat_complete(role) and Cast.combat_asset(role) not in ApprovedResidentView.SELF_BUILT_RIGS:
+			result.append(ApprovedResidentView.COMBAT_PREFIX + role)
+	return result
+
+
+static func youth_ids() -> Array:
+	var result: Array = []
+	for asset: String in ApprovedResidentView.YOUTHS:
+		if Registry.has_complete_set(asset):
+			result.append(ApprovedResidentView.YOUTH_PREFIX + asset)
+	return result
+
+
+static func gear_ids() -> Array:
+	var result: Array = []
+	for asset: String in ApprovedResidentView.GEAR:
+		if ResourceLoader.exists(Equipment.PATH % [asset, 0], "PackedScene"):
+			result.append(ApprovedResidentView.GEAR_PREFIX + asset)
+	return result
+
+
+static func section_ids(group: String) -> Array:
+	match group:
+		"village":
+			return village_ids()
+		"combat":
+			return combat_ids()
+		"youth":
+			return youth_ids()
+		"gear":
+			return gear_ids()
+	var result: Array = []
+	for home: String in ORIGIN_IDS:
+		result.append_array(arrival_ids(home))
+	return result
+
+
+## Whether the stage shows a Meshy file for this entry instead of a portrait.
+static func is_original(id: String) -> bool:
+	return Registry.OWNER_STORY.has(id) or id.begins_with(ApprovedResidentView.COMBAT_PREFIX) \
+		or id.begins_with(ApprovedResidentView.YOUTH_PREFIX) or id.begins_with(ApprovedResidentView.GEAR_PREFIX)
+
+
+## The one LOD0 file the stage may show for an entry; empty for a portrait.
+static func original_path(id: String) -> String:
+	if Registry.OWNER_STORY.has(id):
+		return Registry.PATH % [Registry.OWNER_STORY[id], 0]
+	if id.begins_with(ApprovedResidentView.COMBAT_PREFIX):
+		var asset := Cast.combat_asset(id.trim_prefix(ApprovedResidentView.COMBAT_PREFIX))
+		return "" if asset.is_empty() else Registry.PATH % [asset, 0]
+	if id.begins_with(ApprovedResidentView.YOUTH_PREFIX):
+		return Registry.PATH % [id.trim_prefix(ApprovedResidentView.YOUTH_PREFIX), 0]
+	if id.begins_with(ApprovedResidentView.GEAR_PREFIX):
+		return Equipment.PATH % [id.trim_prefix(ApprovedResidentView.GEAR_PREFIX), 0]
+	return ""
+
+
 static func texture(id: String) -> Texture2D:
 	# The original illustrated arrival portraits are the youth collection.
 	# An old journal key cannot publish an uncast adult portrait by filename.
@@ -50,10 +151,17 @@ static func texture(id: String) -> Texture2D:
 
 
 static func caption(id: String) -> Dictionary:
-	if id == "sextus":
-		return {"name":"Sextus","context":"Dorfschmied · Valdora"}
-	if id == "vibius":
-		return {"name":"Vibius","context":"Feldarbeiter · Valdora"}
+	var named: Array = []
+	if RESIDENTS.has(id):
+		named = RESIDENTS[id]
+	elif id.begins_with(ApprovedResidentView.COMBAT_PREFIX):
+		named = COMBAT_ROLES.get(id.trim_prefix(ApprovedResidentView.COMBAT_PREFIX), [])
+	elif id.begins_with(ApprovedResidentView.YOUTH_PREFIX):
+		named = YOUTH_NAMES.get(id.trim_prefix(ApprovedResidentView.YOUTH_PREFIX), [])
+	elif id.begins_with(ApprovedResidentView.GEAR_PREFIX):
+		named = GEAR_NAMES.get(id.trim_prefix(ApprovedResidentView.GEAR_PREFIX), [])
+	if named.size() == 2:
+		return {"name":named[0], "context":named[1]}
 	for home in ORIGIN_IDS:
 		var people: Dictionary = Origins.PEOPLES[home]
 		if id == "hero_" + home:
@@ -114,9 +222,10 @@ func _ready() -> void:
 		menu.custom_minimum_size.y = 42
 		menu.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		_details.add_child(menu)
-	_filters.assign(["people","village"])
-	_section.add_item("Herkunft & Gefährten")
-	_section.add_item("Menschen aus Valdora")
+	for spec: Array in SECTIONS:
+		if spec[0] == "people" or not section_ids(spec[0]).is_empty():
+			_filters.append(spec[0])
+			_section.add_item(spec[1])
 	if from_journal:
 		_filters.append("journal")
 		_section.add_item("Mein Lebensweg")
@@ -133,7 +242,7 @@ func _ready() -> void:
 	_details.add_child(navigation)
 	for spec in [["‹ Vorige",-1],["Nächste ›",1]]:
 		var delta := int(spec[1])
-		var button := _button(spec[0],func(): _select(posmod(_picker.selected + delta,_ids.size())))
+		var button := _button(spec[0],_step.bind(delta))
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		navigation.add_child(button)
 	if not from_journal and ParentWorkbench.available():
@@ -202,20 +311,27 @@ func _resize() -> void:
 
 func _set_filter(group: String, prefer: String = "") -> void:
 	filter = group if group in _filters else "people"
-	_ids = []
-	if filter == "journal":
-		_ids = arrival_ids(origin,age)
-	elif filter == "village":
-		_ids = OWNER_IDS.duplicate()
-	else:
-		for home: String in ORIGIN_IDS:
-			_ids.append_array(arrival_ids(home))
+	_ids = arrival_ids(origin,age) if filter == "journal" else section_ids(filter)
 	_section.select(_filters.find(filter))
 	_picker.clear()
 	for id in _ids:
 		var label := String(caption(id).name)
 		_picker.add_item(label)
+	if _ids.is_empty():
+		_model_view.clear_model()
+		_image.texture = null
+		_image.hide()
+		_missing.text = "Keine Originalmodelle installiert"
+		_missing.show()
+		_title.text = ""
+		_caption.text = ""
+		return
 	_select(maxi(0,_ids.find(prefer)))
+
+
+func _step(delta: int) -> void:
+	if not _ids.is_empty():
+		_select(posmod(_picker.selected + delta,_ids.size()))
 
 
 func _select(index: int) -> void:
@@ -223,18 +339,34 @@ func _select(index: int) -> void:
 	_picker.select(index)
 	_image.texture = texture(current_id)
 	_image.visible = _image.texture != null
-	var showing_model := false
-	if current_id in OWNER_IDS:
-		showing_model = _model_view.present(current_id)
-	else:
+	var modelled := is_original(current_id)
+	var showing_model := _present(current_id) if modelled else false
+	if not modelled:
 		_model_view.clear_model()
-	_missing.text = "Originalmodell nicht verfügbar" if current_id in OWNER_IDS else "Porträt nicht verfügbar"
+	_missing.text = "Originalmodell nicht verfügbar" if modelled else "Porträt nicht verfügbar"
 	_missing.visible = _image.texture == null and not showing_model
 	if _image.texture != null and OS.is_debug_build() and OS.has_feature("android"):
 		RenderingServer.frame_post_draw.connect(_report_drawn.bind(current_id,_image.texture),CONNECT_ONE_SHOT)
 	var data := caption(current_id)
 	_title.text = data.name
 	_caption.text = data.context
+	if showing_model:
+		_caption.text += "\n" + _model_view.summary()
+		var held: Array[String] = []
+		for asset: String in _model_view.held_assets():
+			held.append(String(GEAR_NAMES.get(asset, ["Meshy-Gegenstand"])[0]))
+		if not held.is_empty():
+			_caption.text += " · trägt " + ", ".join(held)
+
+
+func _present(id: String) -> bool:
+	if id.begins_with(ApprovedResidentView.COMBAT_PREFIX):
+		return _model_view.present_combat(id.trim_prefix(ApprovedResidentView.COMBAT_PREFIX))
+	if id.begins_with(ApprovedResidentView.YOUTH_PREFIX):
+		return _model_view.present_youth(id.trim_prefix(ApprovedResidentView.YOUTH_PREFIX))
+	if id.begins_with(ApprovedResidentView.GEAR_PREFIX):
+		return _model_view.present_gear(id.trim_prefix(ApprovedResidentView.GEAR_PREFIX))
+	return _model_view.present(id)
 
 func _report_drawn(id: String, shown: Texture2D) -> void:
 	if is_visible_in_tree() and current_id == id and _image.texture == shown:

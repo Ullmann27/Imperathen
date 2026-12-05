@@ -58,6 +58,14 @@ static func for_state(state: Dictionary) -> String:
 	return ARMOURED
 
 
+## Whether the youth this state asks for, or the wool-tunic boy standing in
+## for the Meshy boy, is installed. The armoured original never stands in for
+## the childhood (Band I has no armour).
+static func ready_for(state: Dictionary) -> bool:
+	var requested := for_state(state)
+	return installed(requested) or (requested == MESHY and installed(CIVIL))
+
+
 ## Whether the youth the state shows can show this technique with a Meshy clip.
 static func shows_technique(state: Dictionary, id: String) -> bool:
 	return not (id in MESHY_WITHOUT_CLIP and for_state(state) == MESHY and installed(MESHY))

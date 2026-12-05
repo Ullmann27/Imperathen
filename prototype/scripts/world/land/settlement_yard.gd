@@ -5,13 +5,23 @@ const MeshyBuildings := preload("res://scripts/visuals/meshy_world_buildings.gd"
 ## Meshy buildings (closed shells, private derivatives; see building()).
 const MESHY := {"m_house":"bld_village_house", "m_farmhouse":"bld_farmhouse", "m_hut":"bld_wattle_hut",
 	"m_barn":"bld_stone_barn", "m_granary":"bld_granary", "m_insula":"bld_insula", "m_domus":"bld_domus",
-	"m_bakery":"bld_bakery", "m_caupona":"bld_caupona", "m_temple":"bld_temple_tetrastyle"}
+	"m_bakery":"bld_bakery", "m_caupona":"bld_caupona", "m_temple":"bld_temple_tetrastyle",
+	"m_taberna":"bld_taberna", "m_curia":"bld_curia", "m_kiln":"bld_charcoal_kiln", "m_shelter":"bld_hunter_shelter",
+	"m_rampart":"bld_camp_rampart", "m_camp_gate":"bld_camp_gate", "m_watchtower":"bld_watchtower",
+	"m_praetorium":"bld_praetorium_tent", "m_tent":"bld_contubernium_tent"}
+## Earthworks, timber posts, tents, a kiln mound and the small stands stand on
+## the ground itself: on a slope they settle to the lowest corner of their
+## outline instead of getting a stone plinth. Far away they have no roof.
+const GROUNDED := ["m_kiln", "m_shelter", "m_rampart", "m_camp_gate", "m_watchtower", "m_praetorium", "m_tent",
+	"food_stall", "benches", "ore"]
+## A cart rests on its wheels and follows the slope (length x, width z in m).
+const TILTED := {"cart":Vector2(3.1,1.48)}
 const MODELS := {
 	"villa":"architecture/atrium_house", "inn":"world/waystation/road_inn",
 	"store":"world/waystation/storehouse", "barn":"village/storehouse",
 	"workshop":"village/workshop", "stall":"world/waystation/stall", "well":"architecture/village_well",
 	"table":"world/waystation/freight_table", "sacks":"world/waystation/grain_load",
-	"cart":"world/waystation/cart", "wheel":"world/waystation/cart_wheel",
+	"cart":"meshy/props/world_cart_farm_1",
 	"trough":"world/waystation/trough", "quarry":"world/road_landmarks/old_quarry",
 	"longhouse":"landscape/wood_longhouse", "pales":"village/palisade_bay",
 	"olive":"landscape/olive_mid","amphora":"legio/transport_amphora","basket":"legio/neighbour_basket",
@@ -26,7 +36,15 @@ const MODELS := {
 	"m_hut":"meshy/buildings/bld_wattle_hut_%d", "m_barn":"meshy/buildings/bld_stone_barn_%d",
 	"m_granary":"meshy/buildings/bld_granary_%d", "m_insula":"meshy/buildings/bld_insula_%d",
 	"m_domus":"meshy/buildings/bld_domus_%d", "m_bakery":"meshy/buildings/bld_bakery_%d",
-	"m_caupona":"meshy/buildings/bld_caupona_%d", "m_temple":"meshy/buildings/bld_temple_tetrastyle_%d"}
+	"m_caupona":"meshy/buildings/bld_caupona_%d", "m_temple":"meshy/buildings/bld_temple_tetrastyle_%d",
+	"m_taberna":"meshy/buildings/bld_taberna_%d", "m_curia":"meshy/buildings/bld_curia_%d",
+	"m_kiln":"meshy/buildings/bld_charcoal_kiln_%d", "m_shelter":"meshy/buildings/bld_hunter_shelter_%d",
+	"m_rampart":"meshy/buildings/bld_camp_rampart_%d", "m_camp_gate":"meshy/buildings/bld_camp_gate_%d",
+	"m_watchtower":"meshy/buildings/bld_watchtower_%d", "m_praetorium":"meshy/buildings/bld_praetorium_tent_%d",
+	"m_tent":"meshy/buildings/bld_contubernium_tent_%d",
+	# Near detail only, like the shrine (prepared Meshy props).
+	"food_stall":"meshy/props/world_stall_food_1", "benches":"meshy/props/world_table_benches_1",
+	"ore":"meshy/props/resource_iron_ore_1"}
 const ROAD := preload("res://assets/village/track_color.png")
 const STONE := preload("res://assets/world_expansion/architecture/basalt_road_lod1_limestone_basecolor.png")
 const WOOD := preload("res://assets/roman_material_lab/oak_worked_basecolor.png")
@@ -41,7 +59,12 @@ const OUTLINES := {"villa":Vector3(11,4,10), "inn":Vector3(7,4,5), "store":Vecto
 	"m_house":Vector3(6.2,5,5.7), "m_farmhouse":Vector3(9.1,4.8,8.2), "m_hut":Vector3(4.8,4.3,4.8),
 	"m_barn":Vector3(7.5,6.2,6.5), "m_granary":Vector3(3.2,3.5,6.5), "m_insula":Vector3(11.1,13.5,8.7),
 	"m_domus":Vector3(13,7.1,12.5), "m_bakery":Vector3(7,4.6,6.4), "m_caupona":Vector3(6.7,4.6,6.8),
-	"m_temple":Vector3(9.8,14,13.1)}
+	"m_temple":Vector3(9.8,14,13.1), "m_taberna":Vector3(4.7,4.3,4.6), "m_curia":Vector3(12.5,20,17),
+	"m_kiln":Vector3(6,3.6,6), "m_shelter":Vector3(3.4,2.7,3.4), "m_rampart":Vector3(12,3.6,5.9),
+	"m_camp_gate":Vector3(7.1,8.5,4.3), "m_watchtower":Vector3(2.9,8.5,3.3), "m_praetorium":Vector3(8,4.3,8.7),
+	"m_tent":Vector3(3.3,2.1,3.4),
+	# Near detail only, so never drawn as an outline; they size the footing.
+	"food_stall":Vector3(2.2,2.45,1.35), "benches":Vector3(2.1,1.32,2.05), "ore":Vector3(2.2,1.05,1.32)}
 var center: Vector2
 var lod: int
 var buildings := {}
@@ -107,7 +130,23 @@ func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, li
 	if MESHY.has(kind) and not MeshyBuildings.installed(MESHY[kind]):
 		return
 	var p := Vector2(x,z)
-	var pose := Transform3D(Basis(Vector3.UP,deg_to_rad(yaw)).scaled_local(size),Vector3(x,height(p)+lift,z))
+	var ground := height(p)
+	var basis := Basis(Vector3.UP,deg_to_rad(yaw))
+	if kind in GROUNDED:
+		var corners := Vector2(OUTLINES[kind].x*size.x,OUTLINES[kind].z*size.z)*.5
+		for corner: Vector2 in [corners,-corners,Vector2(corners.x,-corners.y),Vector2(-corners.x,corners.y)]:
+			ground = minf(ground,height(p+corner.rotated(-deg_to_rad(yaw))))
+	elif TILTED.has(kind):
+		var half: Vector2 = TILTED[kind]*Vector2(size.x,size.z)*.5
+		var along := Vector2(half.x,0).rotated(-deg_to_rad(yaw))
+		var across := Vector2(0,half.y).rotated(-deg_to_rad(yaw))
+		var front := height(p+along)
+		var back := height(p-along)
+		var right := height(p+across)
+		var left := height(p-across)
+		ground = (front+back+right+left)*.25
+		basis = basis*Basis(Vector3.BACK,atan2(front-back,half.x*2))*Basis(Vector3.RIGHT,-atan2(right-left,half.y*2))
+	var pose := Transform3D(basis.scaled_local(size),Vector3(x,ground+lift,z))
 	placed.append([kind,pose])
 	var frontage := kind in ["domus","fabrica"]
 	# Quarter GLBs are authored around their front door, not their centre.
@@ -118,7 +157,11 @@ func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, li
 		_batch(_roof,middle.translated_local(Vector3.UP*dims.y*.85).scaled_local(dims*Vector3(1,.30,1)),paint("clay"))
 		return
 	if lod == 2:
-		if OUTLINES.has(kind):
+		if OUTLINES.has(kind) and kind in GROUNDED:
+			# Earth banks, timber and tents: a low unroofed block in earth colour.
+			var bank: Vector3 = OUTLINES[kind] * Vector3(1,.70,1)
+			_batch(_block,pose.translated_local(Vector3.UP * bank.y*.5).scaled_local(bank),paint("soil"))
+		elif OUTLINES.has(kind):
 			var dims: Vector3 = OUTLINES[kind]
 			var walls := dims * Vector3(1,.70,1)
 			var wall_pose := pose.translated_local(Vector3.UP * walls.y*.5)
@@ -126,7 +169,7 @@ func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, li
 			var roof_pose := pose.translated_local(Vector3.UP * dims.y*.85)
 			_batch(_roof,roof_pose.scaled_local(Vector3(dims.x,dims.y*.30,dims.z)),paint("thatch" if kind == "longhouse" else "clay"))
 		return
-	if (OUTLINES.has(kind) or frontage) and kind not in ["inn","store"]:
+	if (OUTLINES.has(kind) or frontage) and kind not in ["inn","store"] and kind not in GROUNDED:
 		var bounds: Vector3 = OUTLINES.get(kind,Vector3(5,6.7,9) if kind=="domus" else Vector3(6.4,4.7,9.6))
 		var half := Vector2(bounds.x*size.x,bounds.z*size.z)*(.495 if frontage else .44)
 		var base := p+Vector2(half.x,0).rotated(-deg_to_rad(yaw)) if frontage else p

@@ -99,7 +99,7 @@ func follow(point: Vector2) -> void:
 		var y := Yard.new()
 		y.name = id
 		y.setup(center,level,{},floor_height)
-		Roman.build(y,id)
+		Roman.build(y,id,false)
 		Roman.activity(y,id,"market")
 		y.finish()
 		add_child(y)

@@ -145,10 +145,9 @@ func _only_assigned_geometry(gallery: Control) -> bool:
 	if viewports.size() != 1 or viewports[0].get_parent() != view:
 		return false
 	var meshes := viewports[0].find_children("*", "MeshInstance3D", true, false)
-	var originals := {"sextus":"unit_legacy_blacksmith", "vibius":"unit_legacy_tunic_villager"}
-	if not originals.has(gallery.current_id):
+	var expected := _expected_original(str(gallery.current_id))
+	if expected.is_empty():
 		return meshes.is_empty() and not is_instance_valid(view.model)
-	var expected := "res://assets/meshy/characters/%s_0.glb" % originals[gallery.current_id]
 	if not ResourceLoader.exists(expected, "PackedScene"):
 		return meshes.is_empty() and not is_instance_valid(view.model)
 	if not is_instance_valid(view.model) or view.model.scene_file_path != expected or meshes.is_empty():
@@ -157,3 +156,18 @@ func _only_assigned_geometry(gallery: Control) -> bool:
 		if not view.model.is_ancestor_of(mesh) and view.model != mesh:
 			return false
 	return true
+
+
+## The LOD0 file a gallery entry stands for, derived from the cast tables and
+## not from the gallery: named residents, combat roles ("combat:"), children
+## ("youth:") and Meshy items ("gear:"). Illustrations have none.
+func _expected_original(id: String) -> String:
+	var registry := preload("res://scripts/visuals/meshy_character_registry.gd")
+	if id.begins_with("combat:"):
+		var role := id.trim_prefix("combat:")
+		return registry.PATH % [registry.COMBAT_CAST[role], 0] if registry.COMBAT_CAST.has(role) else ""
+	if id.begins_with("youth:"):
+		return registry.PATH % [id.trim_prefix("youth:"), 0]
+	if id.begins_with("gear:"):
+		return preload("res://scripts/visuals/meshy_equipment.gd").PATH % [id.trim_prefix("gear:"), 0]
+	return registry.PATH % [registry.OWNER_STORY[id], 0] if registry.OWNER_STORY.has(id) else ""

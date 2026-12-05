@@ -23,6 +23,19 @@ const THICK_SPAN := 0.028
 const THICK_CLOSURE := 0.5
 ## Share of the finger bend that palm and thumb follow.
 const FINGER_FLEXION := {"Palm": 0.2, "FingerCurl": 1.0, "Thumb": 0.5}
+const HandleHook := preload("res://scripts/visuals/handle_hook.gd")
+## The Meshy village boy (05.12.2026) has Meshy's own finger chains
+## (Left/RightHand Index, Middle, Ring, Pinky, Thumb 1-3), straight in the
+## rest pose. Only while he holds something (engaged) are they closed on it,
+## within hand_care.gd's limits; otherwise Meshy's clips keep his fingers.
+const MESHY_PREFIX := "res://assets/meshy/characters/story_player_youth_"
+const MESHY_FINGERS := ["Index", "Middle", "Ring", "Pinky"]
+## Bend toward the palm per finger joint (1 knuckle, 2 middle, 3 outer), in
+## degrees from the straight rest: closed around a thin handle, and hanging
+## loose. Flat open is the rest.
+const MESHY_FIST := {1: 62.0, 2: 80.0, 3: 50.0}
+const MESHY_LOOSE := {1: 10.0, 2: 14.0, 3: 8.0}
+const MESHY_THUMB_FIST := {1: 18.0, 2: 22.0, 3: 18.0}
 
 static var _cache := {}
 static var _bend_cache := {}
@@ -35,6 +48,10 @@ var _grip_centre := {}
 var _palm_centre := {}
 var _knuckles := {}
 var _civil_youth := false
+var _meshy := false
+## Set by the holder only while a hand really holds something; a Meshy hand
+## closes its fingers only then (see MESHY_PREFIX).
+var engaged := false
 ## Thickness of what the left and right hand hold, in metres.
 var spans := Vector2.ZERO
 ## Least closure per hand (left, right) while something is held in it.
@@ -49,8 +66,11 @@ func bind(model: Node3D, asset_path: String) -> void:
 	_palm_centre.clear()
 	_knuckles.clear()
 	_skeleton = null
+	_meshy = false
 	for found: Node in model.find_children("*", "Skeleton3D", true, false):
 		var skeleton := found as Skeleton3D
+		if asset_path.begins_with(MESHY_PREFIX) and _bind_meshy(skeleton):
+			break
 		if skeleton.find_bone("FingerCurl_L") < 0 or skeleton.find_bone("FingerCurl_R") < 0:
 			continue
 		_skeleton = skeleton
@@ -138,6 +158,10 @@ func set_sides(left: float, right: float) -> void:
 	_sides = Vector2(clampf(maxf(left, held.x), -1.0, 1.0), clampf(maxf(right, held.y), -1.0, 1.0))
 	if not jointed():
 		return
+	if _meshy:
+		if engaged:
+			_close_meshy()
+		return
 	for side: String in _joints:
 		var closure := _sides.x if side == "L" else _sides.y
 		if closure > 0.0:
@@ -147,6 +171,101 @@ func set_sides(left: float, right: float) -> void:
 			var entry: Dictionary = _joints[side][joint]
 			var bend := Quaternion(Vector3.RIGHT, deg_to_rad(degrees * float(FINGER_FLEXION[joint])))
 			_skeleton.set_bone_pose_rotation(entry.bone, entry.rest * bend)
+
+
+## Binds the Meshy finger chains of the village boy. The bend of each joint
+## turns its finger toward the palm (handle_hook.gd's convention); the crook
+## of the closed fingers, the palm and the knuckle line are read from his own
+## rest skeleton, in each hand joint's space, as for the civil youth.
+func _bind_meshy(skeleton: Skeleton3D) -> bool:
+	if not HandleHook.fits(skeleton, "L") or not HandleHook.fits(skeleton, "R"):
+		return false
+	_skeleton = skeleton
+	_meshy = true
+	for side: String in ["L", "R"]:
+		var word := "Left" if side == "L" else "Right"
+		var hand := skeleton.get_bone_global_rest(skeleton.find_bone("Hand_" + side))
+		var to_hand := hand.affine_inverse()
+		var palm := HandleHook.rest_frame(skeleton, side).y
+		var joints := {}
+		var crooks := Vector3.ZERO
+		var crook_count := 0
+		var knuckles := Vector3.ZERO
+		for finger: String in MESHY_FINGERS + ["Thumb"]:
+			var chain: Array[Dictionary] = []
+			for index: int in [1, 2, 3]:
+				var bone := skeleton.find_bone("%sHand%s%d" % [word, finger, index])
+				if bone < 0:
+					continue
+				var rest := skeleton.get_bone_global_rest(bone)
+				var next := skeleton.find_bone("%sHand%s%d" % [word, finger, index + 1])
+				var along := (skeleton.get_bone_global_rest(next).origin - rest.origin) if next >= 0 \
+					else (rest.origin - skeleton.get_bone_global_rest(skeleton.get_bone_parent(bone)).origin)
+				var axis := along.normalized().cross(palm)
+				if axis.length_squared() < 0.0001:
+					continue
+				var entry := {"bone": bone, "rest": skeleton.get_bone_rest(bone).basis.get_rotation_quaternion(),
+					"axis": (rest.basis.orthonormalized().inverse() * axis.normalized()).normalized(), "joint": index, "thumb": finger == "Thumb"}
+				joints["%s%d" % [finger, index]] = entry
+				chain.append(entry)
+			if finger == "Thumb" or chain.size() < 3:
+				continue
+			knuckles += to_hand * skeleton.get_bone_global_rest(int(chain[0].bone)).origin
+			# The closed finger's three joints lie on a circle; the handle it
+			# encloses lies at that circle's middle.
+			var posed := _closed_chain(skeleton, chain)
+			var middle := _circle_middle(posed[0], posed[1], posed[2])
+			if middle.is_finite():
+				crooks += to_hand * middle
+				crook_count += 1
+		_joints[side] = joints
+		_bend[side] = 1.0
+		var origin := knuckles / float(MESHY_FINGERS.size())
+		var inward := (to_hand.basis * palm).normalized()
+		var along := origin.normalized()
+		_knuckles[side] = {"origin": origin, "along": along, "inward": inward}
+		_grip_centre[side] = crooks / float(crook_count) if crook_count > 0 else origin + along * 0.030 + inward * 0.028
+		_palm_centre[side] = origin * 0.55 + inward * 0.022
+	return true
+
+
+## Skeleton-space places of a finger's three joints with the finger closed.
+func _closed_chain(skeleton: Skeleton3D, chain: Array[Dictionary]) -> Array[Vector3]:
+	var first := int(chain[0].bone)
+	var parent := skeleton.get_bone_global_rest(skeleton.get_bone_parent(first))
+	var points: Array[Vector3] = []
+	for entry: Dictionary in chain:
+		var local := skeleton.get_bone_rest(int(entry.bone))
+		var turn := Quaternion(Vector3(entry.axis), deg_to_rad(float(MESHY_FIST[int(entry.joint)])))
+		parent = parent * Transform3D(Basis((Quaternion(entry.rest) * turn).normalized()), local.origin)
+		points.append(parent.origin)
+	return points
+
+
+static func _circle_middle(a: Vector3, b: Vector3, c: Vector3) -> Vector3:
+	var ab := b - a
+	var ac := c - a
+	var normal := ab.cross(ac)
+	var area := normal.length_squared()
+	if area < 1e-12:
+		return Vector3.INF
+	return a + (normal.cross(ab) * ac.length_squared() + ac.cross(normal) * ab.length_squared()) / (2.0 * area)
+
+
+func _close_meshy() -> void:
+	for side: String in _joints:
+		var closure := _sides.x if side == "L" else _sides.y
+		# A hand left loose holds nothing: Meshy's clip keeps its fingers.
+		if absf(closure) < 0.5:
+			continue
+		if closure > 0.0:
+			closure *= wrap_closure(spans.x if side == "L" else spans.y)
+		for entry: Dictionary in (_joints[side] as Dictionary).values():
+			var joint := int(entry.joint)
+			var fist := float((MESHY_THUMB_FIST if entry.thumb else MESHY_FIST)[joint])
+			var loose := 0.0 if entry.thumb else float(MESHY_LOOSE[joint])
+			var degrees := lerpf(loose, fist, closure) if closure >= 0.0 else lerpf(loose, 0.0, -closure)
+			_skeleton.set_bone_pose_rotation(int(entry.bone), (Quaternion(entry.rest) * Quaternion(Vector3(entry.axis), deg_to_rad(degrees))).normalized())
 
 
 ## The sense that closes this hand of the bound model.

@@ -8,10 +8,29 @@ const IDS := ["western_farm","eastern_quarries","river_town"]
 const LANE_WEST := 51.0
 const LANE_EAST := 54.2
 const QUARRY_APPROACH: Array[Vector2] = [Vector2(5,9),Vector2(2,-12),Vector2(-4,-15),Vector2(-4,-24),Vector2(7,-24)]
+## A late-Republican field post on the meadow west of the farm: one century
+## under leather (eight contubernium tents and the centurion's tent) that
+## guards the road and collects grain from the farms (frumentatio) for an army
+## in the field. Not a legion's one-night marching camp and not a stone fort:
+## rampart and ditch on all four sides, a timber gate tower towards the farm,
+## an open rear gap (porta decumana) and a lookout. Camp space, +z is the gate
+## side: [kind, x, z, yaw]. The ditch faces outwards (+z of a segment). The
+## gate-side and rear banks end at the gate posts' wall box (x 3.12), so no
+## daylight shows between bank and post; the side banks keep the corners flush.
+const CAMP_AT := Vector3(-80,-14,90)
+const CAMP := [["m_camp_gate",0,14.2,0], ["m_rampart",-9.14,15.1,0], ["m_rampart",9.14,15.1,0],
+	["m_rampart",-9.14,-15.1,180], ["m_rampart",9.14,-15.1,180],
+	["m_rampart",14.04,-6.03,90], ["m_rampart",14.04,6.03,90],
+	["m_rampart",-14.04,-6.03,-90], ["m_rampart",-14.04,6.03,-90],
+	["m_praetorium",0,-4,0], ["m_watchtower",-9.6,10.2,180],
+	["m_tent",8.3,-9,-90], ["m_tent",8.3,-4,-90], ["m_tent",8.3,1,-90], ["m_tent",8.3,6,-90],
+	["m_tent",-8.3,-9,90], ["m_tent",-8.3,-4,90], ["m_tent",-8.3,1,90], ["m_tent",-8.3,6,90]]
 
-static func build(y: Yard, id: String) -> void:
+## `republic` is false where another era reuses these builders (the Rome
+## 100 AD hinterland in imperial_outskirts.gd): the field post is left out.
+static func build(y: Yard, id: String, republic := true) -> void:
 	match id:
-		"western_farm": _farm(y)
+		"western_farm": _farm(y,republic)
 		"eastern_quarries": _quarry(y)
 		"river_town": _port(y)
 
@@ -32,7 +51,7 @@ static func activity(y: Yard,id: String,period: String) -> void:
 				else:
 					y.model("amphora",_bank(y,z)+15,z+3.1)
 
-static func _farm(y: Yard) -> void:
+static func _farm(y: Yard, republic := true) -> void:
 	y.model("villa",-5,-14)
 	for z: int in [-8,6,20]:
 		y.model("store",-24,z,90)
@@ -40,6 +59,10 @@ static func _farm(y: Yard) -> void:
 	y.model("workshop",-7,19,180)
 	y.building("m_barn",-35,14,90,"barn")
 	y.building("m_granary",-35,26,0)
+	# Brushwood hut of the grove keeper north-west of the olives, door to the trees
+	# (level ground here and in the Rome hinterland, which reuses this farm).
+	y.building("m_shelter",-50,-60,45)
+	if republic: _camp(y)
 	if y.lod > 0: return
 	y.path(Vector2(-1,43),Vector2(-1,-10),4)
 	y.path(Vector2(-22,13),Vector2(14,13),3)
@@ -67,7 +90,11 @@ static func _quarry(y: Yard) -> void:
 	y.building("m_barn",30,3,155,"barn")
 	# Roadside tavern where the highroad reaches the village (added, front to the road).
 	y.building("m_caupona",-52,-5,0)
+	# Charcoal for the village forge, burned well clear of the thatch.
+	y.building("m_kiln",46,24,-90)
 	if y.lod > 0: return
+	# Table and benches before the tavern's west half, the door and the road kept clear.
+	y.model("benches",-55.0,-0.1,0)
 	y.path(Vector2(-44,2),Vector2(38,14),4)
 	for i in 3:
 		y.model("limestone",-39+i*3.1,-1.7,-35+i*31,Vector3.ONE*(.64+i*.13))
@@ -97,8 +124,11 @@ static func _port(y: Yard) -> void:
 		var at := Vector3(17+i*1.1,-28+i*19,84)
 		# The cross path at z 6 ran through the third insula; its shell stands 2 m south.
 		y.building("m_insula",at.x,at.y+(2.0 if i == 2 else 0.0),at.z,"insula",at)
-		y.model("taberna",39+i*1.1,-26+i*19,-90)
+		# The Meshy shop is shallower; its counter keeps the old shop front line.
+		y.building("m_taberna",37.3+i*1.1,-26+i*19,-90,"taberna",Vector3(39+i*1.1,-26+i*19,-90))
 	y.model("basilica",27,-54,5)
+	# Council hall beside the basilica, fronting the forum lane like the temple.
+	y.building("m_curia",44,-60,0)
 	# The domus is a little deeper than the villa: 0.6 m north (-z) keeps the lane
 	# corner at z -36 open for a walker.
 	y.building("m_domus",54,-42.6,90,"villa",Vector3(54,-42,90))
@@ -121,17 +151,23 @@ static func _port(y: Yard) -> void:
 	y.model("well",47,10)
 	for z: int in [-17,17]:
 		y.model("stall",_bank(y,z)+30,z,65)
+	# Food stall north of the northern market stall, counter to the river street.
+	y.model("food_stall",_bank(y,-21.5)+29.3,-21.5,-112)
 	for i in 12:
 		var z := -31.0 + (i%4)*19.0
 		y.model("amphora",_bank(y,z)+11+i/4,z+i%3*1.1,i*17)
 	for i in 3:
 		_cart(y,Vector2(_bank(y,i*22-19)+23,i*22-19),25)
 
+## The Meshy farm cart (wheels included) is authored along x, the old cart
+## along z: +90 keeps every parked cart's long axis where it was.
 static func _cart(y: Yard,p: Vector2,yaw: float) -> void:
-	y.model("cart",p.x,p.y,yaw)
-	for side: int in [-1,1]:
-		var wheel := p+Vector2(side*.77,-.16).rotated(-deg_to_rad(yaw))
-		y.model("wheel",wheel.x,wheel.y,yaw,Vector3.ONE,.53+y.height(p)-y.height(wheel))
+	y.model("cart",p.x,p.y,yaw+90)
+
+static func _camp(y: Yard) -> void:
+	for piece: Array in CAMP:
+		var at := Vector2(CAMP_AT.x,CAMP_AT.y)+Vector2(piece[1],piece[2]).rotated(-deg_to_rad(CAMP_AT.z))
+		y.building(piece[0],at.x,at.y,float(piece[3])+CAMP_AT.z)
 
 static func _bank(y: Yard,z: float) -> float:
 	return Yard.Terrain.Plan.Relief.river_x(y.center.y+z)+62-y.center.x

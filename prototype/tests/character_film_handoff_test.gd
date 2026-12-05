@@ -127,7 +127,10 @@ func _run() -> void:
 	var geometry: Array[int] = []
 	for mesh: MeshInstance3D in meshes:
 		if mesh.is_visible_in_tree() and mesh.mesh: geometry.append(mesh.mesh.get_instance_id())
-	check(actor.active_model_path=="res://assets/characters/hero_meshy_italia_civil_0.glb" and skin.get_bone_count()>20 and not geometry.is_empty(),"Live family shot uses the admitted civil player rig")
+	# Since 05.12.2026 the Meshy village boy plays the childhood; without his
+	# private files the wool-tunic boy stands in (youth_outfit.gd).
+	var player_rig := "res://assets/meshy/characters/story_player_youth_0.glb" if preload("res://scripts/visuals/youth_outfit.gd").installed("meshy") else "res://assets/characters/hero_meshy_italia_civil_0.glb"
+	check(actor.active_model_path==player_rig and skin.get_bone_count()>20 and not geometry.is_empty(),"Live family shot uses the admitted player rig of the childhood")
 	check(not game.opening_overlay._footage.screen.visible,"Character reaction is rendered by the game")
 	var film: Camera3D = game.opening_director.camera
 	var last := film.global_transform

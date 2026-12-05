@@ -103,6 +103,8 @@ static func build(y: Yard, site: Dictionary) -> void:
 	y.path(Vector2(-17,0),Vector2(16,0),2.8)
 	if site.fuel and int(counts.smithy)>0:
 		y.model("woodpile",gate.x+5.0,gate.y-2.0,32)
+		# The ore that the fuel condition already asks for: bog iron beside the fuel.
+		y.model("ore",gate.x+7.7,gate.y-3.7,32)
 	if site.pin.kind=="town" and int(counts.hall)>0:
 		for side: int in [-1,1]:
 			var z := float(side)*2.1

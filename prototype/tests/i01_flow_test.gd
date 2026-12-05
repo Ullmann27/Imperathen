@@ -209,9 +209,16 @@ func _prop_at_hand(prop: Node3D, hand: String, offset: Vector3) -> bool:
 ## The visible grip is the measured GLB handle, not the jug's mesh origin.
 ## Derive the expected palm target from the live skeleton independently of
 ## the jug transform. This tests the contact anchor, not individual fingers.
+## Measured on the pose that is drawn: after the skeleton's update, when the
+## hand modifiers of a Meshy figure (hand_care.gd) have run and the props
+## have followed the hand (i01_props.gd _move_held_props on skeleton_updated).
 func _check_jug_grip(jug: Node3D, label: String) -> void:
 	var rig: Skeleton3D = game.world._figure._motion.skeleton
 	if not check(is_instance_valid(jug) and jug.is_visible_in_tree() and is_instance_valid(rig), label + ": visible pitcher and actual rig"):
+		return
+	print("I01_JUG_GRIP_BETWEEN_FRAMES ", label, " error_m=", _jug_grip_error(jug, rig))
+	await rig.skeleton_updated
+	if not check(is_instance_valid(jug) and jug.is_visible_in_tree() and is_instance_valid(rig), label + ": visible pitcher and actual rig when drawn"):
 		return
 	var hand := rig.find_bone("Hand_L")
 	if not check(hand >= 0, label + ": actual left wrist exists"):
@@ -227,8 +234,26 @@ func _check_jug_grip(jug: Node3D, label: String) -> void:
 	if figure._hands.jointed():
 		palm = figure.hand_crook("L")
 	var error_m := jug.to_global(Vector3(0.168, 0.28, 0)).distance_to(palm)
+	print("I01_JUG_GRIP_DRAWN ", label, " error_m=", error_m)
 	check(error_m < 0.002, label + ": measured GLB handle within 2 mm of the hand's grip point (" + str(error_m) + ")")
 	check(jug.global_basis.y.normalized().dot(Vector3.UP) > 0.98, label + ": pitcher stays upright during carry")
+
+
+func _jug_grip_error(jug: Node3D, rig: Skeleton3D) -> float:
+	var hand := rig.find_bone("Hand_L")
+	if hand < 0:
+		return INF
+	var wrist := rig.to_global(rig.get_bone_global_pose(hand).origin)
+	var expected_basis := rig.global_basis.orthonormalized()
+	if rig.get_bone_global_rest(hand).origin.x < 0.0:
+		expected_basis *= Basis(Vector3.UP, PI)
+	var palm := wrist + expected_basis * Vector3(0, 0, 0.035)
+	# A hand with finger joints holds the handle in the crook of its closed
+	# fingers; only a jointless hand keeps the former point before the wrist.
+	var figure = game.world._figure
+	if figure._hands.jointed():
+		palm = figure.hand_crook("L")
+	return jug.to_global(Vector3(0.168, 0.28, 0)).distance_to(palm)
 
 
 ## Cover every authored branch, not just the one dialogue path the player
@@ -385,7 +410,7 @@ func _test_hud_and_props() -> bool:
 	await _interact()
 	check(_childhood().screenplay.i01_water == "empty_jug" and props.jug_in_hand() and not props.full_jug_carried(), "Real pickup gives the empty jug")
 	await frames(40)
-	_check_jug_grip(props.jug_node(), "Empty family pitcher")
+	await _check_jug_grip(props.jug_node(), "Empty family pitcher")
 	await capture("empty-jug")
 	if not await _test_well_transaction_guards(props):
 		# Preserve the actual failed state in the report; a broken water
@@ -414,7 +439,7 @@ func _test_hud_and_props() -> bool:
 	check(is_instance_valid(carried_jug) and props.jug_node() == carried_jug
 		and carried_jug.get_parent() == props and props.full_jug_carried(),
 		"The filled jug survives a second model replacement and remains in two-hand carry")
-	_check_jug_grip(carried_jug, "Full family pitcher after model replacement")
+	await _check_jug_grip(carried_jug, "Full family pitcher after model replacement")
 	_place(I01.POINTS.player_table)
 	await _interact()
 	check(_childhood().screenplay.i01_water == "poured" and game.screen == "opening" and game.opening_sequence.id == I01Film.VID_B, "Return with water directly opens the continuation film")
@@ -721,7 +746,7 @@ func _test_marcus_and_vid_c() -> void:
 	var props = game.world.i01_props
 	var jug: Node3D = props.jug_node()
 	await frames(40)
-	_check_jug_grip(jug, "Later delivery to Silvanus")
+	await _check_jug_grip(jug, "Later delivery to Silvanus")
 	await capture("father-delivery-jug")
 	var father: Vector2 = Life.actor_position(game.model.data, "silvanus")
 	_place(father + Vector2(0.6, 0.6))

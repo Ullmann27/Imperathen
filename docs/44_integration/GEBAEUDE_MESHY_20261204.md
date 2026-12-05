@@ -91,8 +91,28 @@ Hafenviertel der Kampagnenbesuche (`port_district.gd`, Kai 24 × 32 m):
   - Der leere Tempelplatz ist in der Freigabeprüfung auf Task 629bd668 festgelegt. Die Sicherungsliste vom 25.11. verzeichnet für diesen Task fehlgeschlagene Downloads.
   - Ein Ersatz durch den Tempel von 03.12. braucht die Entscheidung des Eigentümers.
 - **Lager, Tore, Stadtmauern:**
-  - Für Lagerwall, Lagertor, Wachturm, Feldherrnzelt und Zelt gibt es noch keinen Lager-Code.
+  - Lagerwall, Lagertor, Wachturm, Feldherrnzelt und Zelt stehen seit 05.12. als Feldposten bei den westlichen Höfen (Nachtrag unten). Stadttor, beide Mauerstücke und der Mauerturm sind weiter nicht gesetzt.
   - Stadtmauer und Tore der Stadt tragen das Jahr 271 und sind 58 v. Chr. ausgeblendet.
   - Tor-Hüllen brauchen eigene Kollision für den Durchgang.
 - **Capua:** Tausch ist möglich, aber noch nicht gemacht.
 - **APK-Bewegungsprüfung** (`tools/motion_quality_gate.py`): Die privaten Stufen sind wie die privaten Figuren `story_*` nicht in `quality/motion_contract.json` registriert. Für einen APK-Bau mit diesen Dateien muss das entschieden werden.
+
+## Nachtrag 05.12.2026: bisher nicht eingebaute Meshy-Bauten
+
+Code: `roman_yards.gd`, `settlement_yard.gd`, `rhine_yards.gd`, `imperial_outskirts.gd`. Keine neuen Meshy-Aufträge, keine neuen Dateien, keine geänderten Prüfschranken.
+
+| Ort | neu gesetzt |
+|---|---|
+| Westliche Höfe | Feldposten einer Zenturie (späte Republik): Lagerwall (8 Stücke), Lagertor, Wachturm, Feldherrnzelt, 8 Zelte; Unterstand; Meshy-Bauernkarren statt Waystation-Karren |
+| Dorf an den Ostbrüchen | Kalkofen; Tisch mit Bänken vor der Schenke; Meshy-Karren |
+| Ripa Frumentaria | Kurie, Tabernen, Garküche; Meshy-Karren |
+| Rhein-Siedlungen mit Schmiede | Eisenerz neben dem Holzstapel am Südtor (5 Orte) |
+
+- Der Feldposten steht nur in der Welt von 58 v. Chr. (`Roman.build(y, id, republic)`); im Rom-Umland von 100 n. Chr. stehen Hof, Unterstand und Kalkofen ohne Lager.
+- Fernstufe (LOD2): Lagerteile als niedrige Erdblöcke ohne Dach statt kleiner Häuser.
+- Tor und Wall schließen jetzt ohne Lücke; die Lücken der Palisade an den Wallstößen stammen aus dem Modell. Die hintere Lücke von 6,28 m bleibt begehbar; Flutprobe mit 0,30-m-Kapsel: mit geschlossener Lücke ist das Innere unerreichbar.
+- Nicht gesetzt: Stadttor, Mauerstücke, Mauerturm, Ton, Kupfererz, Übungspfahl.
+- Offen für Heinz: ob der Feldposten nur in bestimmten Feldzugsjahren stehen soll; Größe der Kurie (20 m) in einer Flussstadt.
+- Leistung: gezeichnete LOD0-Dreiecke am Desktop gezählt (Höfe 477k, davon Feldposten und Unterstand rund 231k; Ripa 817k). Bildzeit auf Android ist nicht gemessen.
+
+Prüfungen (Headless, kein Gerätebeleg): `meshy_world_buildings_test` 3.889 Prüfungen, 0 Fehler; `regional_settlements_test` 60/0; `settlement_geometry_test` 1.851/0; `regional_yard_walk_test` normal, `--stadtland` und `--fernwege` ohne Fehler, kein Läufer verloren; `regional_survey_test`, `world_stream_plan_test`, `regional_footpath_test`, `regional_map_test` ohne Fehler. `roman_city_routes_test` hat vorher wie nachher dieselben 28 Fehler der Stadt Rom (Stände und Gartenpinie durchquerbar, Bordsteine 0,11 statt 0,16 m). Bilder aus Augenhöhe, Luft und Fernstufe wurden angesehen.

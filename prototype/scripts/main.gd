@@ -609,7 +609,7 @@ func _supported_village_chapter(candidate: Dictionary = {}) -> bool:
 	var outfit := preload("res://scripts/visuals/youth_outfit.gd")
 	# The village friend Marcus is his own figure (story_marcus), never the
 	# separate arena Marcus; without him the chapter waits instead of swapping.
-	if not outfit.installed(outfit.for_state(state)) or not preload("res://scripts/visuals/meshy_character_registry.gd").youth_friend_installed():
+	if not outfit.ready_for(state) or not preload("res://scripts/visuals/meshy_character_registry.gd").youth_friend_installed():
 		return false
 	var step := Childhood.current_step(state)
 	var target := str(step.get("npc", ""))
