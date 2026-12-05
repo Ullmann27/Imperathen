@@ -88,6 +88,7 @@ Du übernimmst die Arbeit am Godot-4.7.2-Spiel IMPERATHEN von Heinz. Antworte au
 - Draw-Call-Budget und Verdeckung.
 - Kamera in I-01: Die Rückführung fährt etwa 0,9 s durch den Kopf des Vaters; der Marcus-Dialog liegt hinter einer Hauswand.
 - Tests, die vorher schon rot waren: `action_adapter` (3), `meshy_motion_library` (7), `adult_cast_inventory`, `roman_city_routes` (28).
+- CI auf PR #260: `headless-regressions` ist seit 8ae4a842 unverändert rot mit `NATURAL_MOTION_FIXTURE_FAIL: the historical generic youth has no admitted animator`. Abhilfe: natural_motion_test auf den Meshy-Jungen umstellen (ohne hero_quality-Bezug), Schranken nicht senken. `verify` und `source-identity` sind ab 45471c36 wieder grün.
 
 ## 6. Eigentümerentscheidungen (Heinz fragen, nicht selbst entscheiden)
 
