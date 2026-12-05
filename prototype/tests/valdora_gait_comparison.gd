@@ -9,7 +9,6 @@ const Person := preload("res://scripts/visuals/village_person.gd")
 const Childhood := preload("res://scripts/story/village_childhood.gd")
 const StoryFixture := preload("res://tests/motion_world_measurement.gd")
 const SoleObserver := preload("res://tests/valdora_gait_sole_observer.gd")
-const Motion := preload("res://scripts/visuals/character_motion.gd")
 const DT := 1.0 / 60.0
 const FLAT := Vector2(-18.0, -62.0)
 const REVERSE := Vector2(8.0, -56.0)
@@ -41,6 +40,13 @@ const REVIEW_FRAMES := {
 }
 const BRAKE_FRAMES := {"flat/brake": [[82, 17, 4, "marcus"]]}
 const TURN_FRAMES := {"flat_reverse/turn_180": [[15, 19, 3, "boy"]]}
+## Stop review at 30 source frames per second from the brake onset; Marcus
+## follows and stops later. Every due tick is rendered three times: side
+## review camera, foot-level insert and the production gameplay camera.
+const STOP_FRAMES := {
+	"flat/brake": [[0, 30, 2, "boy"], [70, 30, 2, "marcus"]],
+	"slope/brake": [[0, 30, 2, "boy"], [70, 30, 2, "marcus"]],
+}
 
 var world: World
 var boy: CharacterBody3D
@@ -60,6 +66,9 @@ var baseline_path: String
 var capture: bool = false
 var frames_dir: String
 var frame_plan: String = "review"
+## Extra jog ticks before each brake. The stop then begins at another point of
+## the stride, so one lucky phase cannot hide a sliding sole. 0 = reference.
+var brake_shift: int = 0
 var segment_key: String
 var frame_manifest: Array[Dictionary] = []
 var close_feet: bool = false
@@ -81,6 +90,8 @@ func _initialize() -> void:
 			view_actor = arg.trim_prefix("--view=")
 		elif arg.begins_with("--baseline="):
 			baseline_path = arg.trim_prefix("--baseline=")
+		elif arg.begins_with("--brake-shift="):
+			brake_shift = clampi(int(arg.trim_prefix("--brake-shift=")), 0, 60)
 		elif arg.begins_with("--frames-dir="):
 			frames_dir = arg.trim_prefix("--frames-dir=")
 			capture = true
@@ -105,8 +116,8 @@ func _initialize() -> void:
 		# llvmpipe geometry artifacts from the desktop instanced wind path.
 		OS.set_environment("IMPERATHEN_VEGETATION_SAFE", "1")
 	if not frames_dir.is_empty():
-		if frame_plan not in ["review", "brake", "turn"] or not DirAccess.dir_exists_absolute(frames_dir) or not DirAccess.get_files_at(frames_dir).is_empty():
-			printerr("Selected native capture requires a fresh empty directory and --frame-plan=review|brake|turn")
+		if frame_plan not in ["review", "brake", "turn", "stop"] or not DirAccess.dir_exists_absolute(frames_dir) or not DirAccess.get_files_at(frames_dir).is_empty():
+			printerr("Selected native capture requires a fresh empty directory and --frame-plan=review|brake|turn|stop")
 			quit(2)
 			return
 		RenderingServer.render_loop_enabled = false
@@ -133,7 +144,7 @@ func _run() -> void:
 		"youth_sole_contact": FileAccess.get_sha256("res://scripts/visuals/youth_sole_contact.gd"),
 		"comparison_retarget": FileAccess.get_sha256("res://scripts/visuals/gait_comparison.gd") if FileAccess.file_exists("res://scripts/visuals/gait_comparison.gd") else "",
 	}
-	evidence["conditions"] = {"sample_hz": 60, "view": view_actor, "graphical": capture, "android_device_test": false,
+	evidence["conditions"] = {"sample_hz": 60, "brake_shift_ticks": brake_shift, "view": view_actor, "graphical": capture, "android_device_test": false,
 		"engine": Engine.get_version_info().string, "renderer": RenderingServer.get_current_rendering_method(),
 		"presentation": "Leicht/low production shadows, static Android-safe plants, 14:00 clear production light" if capture else "balanced physics observation, headless",
 		"rig_policy": "Original LOD0; B changes the gait only; no root motion; unchanged collision and follow controller",
@@ -186,7 +197,7 @@ func _setup_camera() -> void:
 	var target_view: Viewport = root
 	if not frames_dir.is_empty():
 		excerpt_view = SubViewport.new()
-		excerpt_view.size = Vector2i(480, 270)
+		excerpt_view.size = Vector2i(960, 540) if frame_plan == "stop" else Vector2i(480, 270)
 		excerpt_view.world_3d = world.get_world_3d()
 		excerpt_view.msaa_3d = root.msaa_3d
 		excerpt_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -232,7 +243,8 @@ func _bind_roles() -> bool:
 		figure._reload(0)
 		figure._check_lod = 1000000.0
 		figure.set_process(false)
-		var exact: bool = figure.active_model_path == ("res://assets/characters/hero_meshy_italia_civil_0.glb" if id == "boy" else "res://assets/characters/marcus_quality_0.glb")
+		var expected := "res://assets/characters/hero_meshy_italia_civil_0.glb" if id == "boy" else "res://assets/meshy/characters/story_marcus_0.glb"
+		var exact := is_instance_valid(figure.body) and figure.body.scene_file_path == expected and figure.active_model_path == expected
 		if not _check(exact and figure.animator != null and figure.animator.has_animation("march"), "Exact imported original for " + id + " was not bound: " + figure.active_model_path):
 			valid = false
 			continue
@@ -244,13 +256,13 @@ func _bind_roles() -> bool:
 		var record: Dictionary = observer.contract()
 		record["model"] = figure.active_model_path
 		record["sha256"] = FileAccess.get_sha256(figure.active_model_path)
-		record["motion_A"] = "embedded ACCAD" if id == "boy" else "productive shared ACCAD upper body and stride, procedural legs"
+		record["motion_A"] = "embedded ACCAD" if id == "boy" else "original village Marcus, embedded Meshy walk and run"
 		if id == "boy":
 			valid = _check(figure._uses_youth_mocap(), "The civilian boy must have the original embedded ACCAD") and valid
 		else:
-			record["shared_accad_sha256"] = FileAccess.get_sha256(Motion.SHARED_GAITS)
-			valid = _check(figure._motion.civilian and not Motion._gait_profile("march").is_empty() and not Motion._gait_profile("run").is_empty(),
-				"Marcus A must be the production mixed ACCAD and procedural presentation") and valid
+			valid = _check(figure.meshy_asset_id == Person.MeshyCharacters.YOUTH_FRIEND and figure.is_marcus_figure()
+				and not figure._motion.civilian and figure.animator.has_animation("run"),
+				"Marcus A must use his own village rig and embedded movement, not arena Marcus") and valid
 		var before: Dictionary = evidence.source.get(id, {})
 		valid = _check(before.is_empty() or before == record, "Model, bind pose and measured sole IDs remain the same for " + id) and valid
 		evidence.source[id] = record
@@ -313,7 +325,7 @@ func _play_run(label: String, sequence: Array) -> void:
 		if input.length_squared() > 0.1:
 			camera_axis = input
 		_label(str(entry[4]), false)
-		await _ticks(int(entry[1]), entry[2], bool(entry[3]), true)
+		await _ticks(int(entry[1]) + (brake_shift if str(entry[0]) in ["jog", "hill_jog"] else 0), entry[2], bool(entry[3]), true)
 		log.segments[entry[0]] = {"axis": [entry[2].x, entry[2].y], "run_button": entry[3],
 			"boy": observers.boy.result(), "marcus": observers.marcus.result(), "trace": current_trace}
 	log["final"] = {"boy": _vec(boy.global_position), "marcus": _vec(marcus.global_position)}
@@ -346,6 +358,9 @@ func _ticks(count: int, axis: Vector2, running: bool, measure: bool = false) -> 
 			observers.marcus.observe(marcus, figures.marcus, marcus.global_rotation.y)
 			current_trace.append({"tick": tick, "boy": observers.boy.trace, "marcus": observers.marcus.trace})
 		if capture:
+			if frame_plan == "stop" and not frames_dir.is_empty():
+				# The gameplay camera eases towards the player; keep it running.
+				world._update_camera(DT)
 			if frames_dir.is_empty():
 				if view_actor == "both" and measure and tick == count / 2:
 					camera_actor = "marcus" if camera_actor == "boy" else "boy"
@@ -356,7 +371,7 @@ func _ticks(count: int, axis: Vector2, running: bool, measure: bool = false) -> 
 
 
 func _capture_due_frames(tick: int) -> void:
-	var schedule: Dictionary = {"brake": BRAKE_FRAMES, "review": REVIEW_FRAMES, "turn": TURN_FRAMES}[frame_plan]
+	var schedule: Dictionary = {"brake": BRAKE_FRAMES, "review": REVIEW_FRAMES, "turn": TURN_FRAMES, "stop": STOP_FRAMES}[frame_plan]
 	var windows: Array = schedule.get(segment_key, [])
 	for window: Array in windows:
 		var offset: int = tick - int(window[0])
@@ -365,28 +380,38 @@ func _capture_due_frames(tick: int) -> void:
 			continue
 		camera_actor = str(window[3])
 		_paint_label()
-		_update_camera()
-		camera.force_update_transform()
-		# This viewport shares the real world and its posed bodies, but not the
-		# production viewport's camera or framebuffer. Do not copy any actors.
-		RenderingServer.viewport_attach_camera(excerpt_view.get_viewport_rid(), camera.get_camera_rid())
-		RenderingServer.camera_set_transform(camera.get_camera_rid(), camera.global_transform)
-		await process_frame
-		excerpt_view.render_target_update_mode = SubViewport.UPDATE_ONCE
-		RenderingServer.render_loop_enabled = true
-		await RenderingServer.frame_post_draw
-		var image: Image = excerpt_view.get_texture().get_image()
-		RenderingServer.render_loop_enabled = false
-		var name: String = "%s_%s_%04d.png" % [segment_key.replace("/", "_"), camera_actor, tick]
-		if not _check(image != null and not image.is_empty() and image.save_png(frames_dir.path_join(name)) == OK, "Native framebuffer did not capture " + name):
-			continue
-		frame_manifest.append({"segment": segment_key, "actor": camera_actor, "tick": tick,
-			"source_hz": 60.0 / float(stride), "file": name, "pixels": [image.get_width(), image.get_height()],
-			"camera": _vec(camera.global_position), "viewport_camera_is_review_camera": excerpt_view.get_camera_3d() == camera,
-			"shoes_in_frame": _project_shoes(camera_actor, image.get_size())})
+		for view: String in (["side", "feet", "game"] if frame_plan == "stop" else ["side"]):
+			var lens: Camera3D = camera
+			if view == "game":
+				lens = world._camera
+			else:
+				var wide: bool = close_feet
+				if view == "feet":
+					close_feet = true
+				_update_camera()
+				close_feet = wide
+				camera.force_update_transform()
+			# This viewport shares the real world and its posed bodies, but not the
+			# production viewport's framebuffer. Do not copy any actors.
+			RenderingServer.viewport_attach_camera(excerpt_view.get_viewport_rid(), lens.get_camera_rid())
+			RenderingServer.camera_set_transform(lens.get_camera_rid(), lens.global_transform)
+			await process_frame
+			excerpt_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+			RenderingServer.render_loop_enabled = true
+			await RenderingServer.frame_post_draw
+			var image: Image = excerpt_view.get_texture().get_image()
+			RenderingServer.render_loop_enabled = false
+			var name: String = "%s_%s_%04d.png" % [segment_key.replace("/", "_"), camera_actor if view == "side" else camera_actor + "_" + view, tick]
+			if not _check(image != null and not image.is_empty() and image.save_png(frames_dir.path_join(name)) == OK, "Native framebuffer did not capture " + name):
+				continue
+			frame_manifest.append({"segment": segment_key, "actor": camera_actor, "view": view, "tick": tick,
+				"source_hz": 60.0 / float(stride), "file": name, "pixels": [image.get_width(), image.get_height()],
+				"camera": _vec(lens.global_position), "viewport_camera_is_review_camera": view != "game" and excerpt_view.get_camera_3d() == camera,
+				"gameplay_camera": view == "game",
+				"shoes_in_frame": _project_shoes(camera_actor, image.get_size(), lens)})
 
 
-func _project_shoes(id: String, image_bounds: Vector2i) -> bool:
+func _project_shoes(id: String, image_bounds: Vector2i, lens: Camera3D) -> bool:
 	var feet: Dictionary = observers[id].trace.get("feet", {})
 	var inset := Rect2(Vector2(8, 8), Vector2(image_bounds) - Vector2(16, 16))
 	for side: String in ["L", "R"]:
@@ -394,7 +419,9 @@ func _project_shoes(id: String, image_bounds: Vector2i) -> bool:
 		if point.size() != 3:
 			return false
 		var pos := Vector3(point[0], point[1], point[2])
-		if camera.is_position_behind(pos) or not inset.has_point(camera.unproject_position(pos)):
+		# The gameplay camera projects for its own viewport; scale to the excerpt.
+		var scale := Vector2(image_bounds) / lens.get_viewport().get_visible_rect().size if lens != camera else Vector2.ONE
+		if lens.is_position_behind(pos) or not inset.has_point(lens.unproject_position(pos) * scale):
 			return false
 	return true
 
@@ -453,9 +480,17 @@ func _validate_coverage() -> void:
 			var floor_motion: int = 0
 			var contact: int = 0
 			var grade: float = 0.0
-			for row: Dictionary in run.segments.values():
+			for segment: String in run.segments:
+				var row: Dictionary = run.segments[segment]
 				var stat: Dictionary = row[id]
 				_check(stat.finite, "Finite actual bone transforms in " + terrain + "/" + id)
+				# Measured on the posed skin against the ground under that foot.
+				_check(int(stat.below_floor_025m_samples) == 0, "No sole deeper than 2.5 cm in its ground: %s/%s/%s has %d samples, %.1f cm at most" % [
+					terrain, segment, id, int(stat.below_floor_025m_samples), float(stat.max_penetration_m) * 100.0])
+				if segment == "brake":
+					# A loaded sole keeps its contact point while the actor stops.
+					_check(float(stat.sole_drift_max_m) <= 0.06 and float(stat.max_floor_gap_m) <= 0.05, "Loaded sole stays at its contact while braking: %s/%s/%s drifts %.1f cm, hovers %.1f cm" % [
+						terrain, segment, id, float(stat.sole_drift_max_m) * 100.0, float(stat.max_floor_gap_m) * 100.0])
 				floor_motion += int(stat.foot_floor_samples)
 				contact += int(stat.stance_samples)
 				grade = maxf(grade, float(stat.max_floor_grade_deg))

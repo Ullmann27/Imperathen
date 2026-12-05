@@ -54,6 +54,18 @@
       "timing_source": "measured_clip",
       "balance_family": "fist"
     },
+    "elbow": {
+      "class": "unarmed",
+      "mechanism": "strike",
+      "material": "flesh",
+      "strike_kind": "blunt",
+      "effective_mass_kg": 2.0,
+      "valid_from": -100000,
+      "valid_to": 100000,
+      "attestation": "design_assumption",
+      "timing_source": "measured_clip",
+      "balance_family": "elbow"
+    },
     "foot": {
       "class": "unarmed",
       "mechanism": "strike",

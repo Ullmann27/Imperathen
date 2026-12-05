@@ -28,10 +28,17 @@ func _run() -> void:
 	root.add_child(game)
 	await _frames(3)
 	game.ui._finish_intro()
-	game.model.new_game("italia",true,true,false,true)
-	game.world.setup(game.model.data)
-	game.session_started = true
-	game._resume()
+	# The new life as the game starts it: the opening, then the boy in the
+	# village. The earlier six-year start is held by the cast gate, which
+	# leaves the whole world hidden, so nobody could be seen speaking there.
+	game.ui.action_requested.emit("new_game", {})
+	game._opening_skip()
+	game._opening_next()
+	game._opening_skip()
+	game.opening_overlay.choice_requested.emit("i01_yard")
+	game._opening_skip()
+	game._opening_next()
+	_check(game.screen == "playing" and game.world.visible, "The new life reaches the visible village")
 	await _frames(3)
 	var figure: Node3D = game.world.get_cinematic_figure("julia")
 	var first: Dictionary = Voice.find_line_id("I01_A_BED")
@@ -50,7 +57,12 @@ func _run() -> void:
 		_check(game.opening_voice.current.lip_sync_valid, "Actual imported viseme track is connected")
 		_check(figure.detail == 0 and figure._cinematic_detail, "Speaking named figure uses its original near LOD")
 		_check(game.opening_voice.current.mouth_output_bound and is_instance_valid(game.opening_voice.face), "Real mother has an actual mouth output, not merely a valid track")
-		var real_body: MeshInstance3D = figure.body.find_child("HeroBody", true, false) as MeshInstance3D
+		# The mother's own imported surface, whatever its node is called: the
+		# earlier kit body was named "HeroBody", her Meshy original is not.
+		var real_body: MeshInstance3D
+		for mesh: MeshInstance3D in figure.body.find_children("*", "MeshInstance3D", true, false):
+			if mesh.find_blend_shape_by_name("JawOpen") >= 0:
+				real_body = mesh
 		var jaw_slot: int = real_body.find_blend_shape_by_name("JawOpen") if is_instance_valid(real_body) else -1
 		_check(jaw_slot >= 0 and figure._face._audio_jaw_owned, "Real imported mother morph is owned by recorded speech")
 		if jaw_slot >= 0 and is_instance_valid(game.opening_voice.face):

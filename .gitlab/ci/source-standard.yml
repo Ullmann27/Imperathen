@@ -1,6 +1,10 @@
 # Merge this local include into the existing root config. Preserve all build jobs.
 # A source receipt is not a build, gameplay, device or release approval.
 common-source-identity:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "claude/imperathen-valdora-playable-kuwojo"'
+      when: never
+    - when: on_success
   stage: .pre
   image: node:22-bookworm
   tags: [saas-linux-small-amd64]

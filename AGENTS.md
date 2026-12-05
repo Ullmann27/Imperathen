@@ -1,5 +1,38 @@
 # Arbeitsauftrag für Agenten – IMPERATHEN
 
+## APK nur vollständig, Hände an jeder Figur – Anweisungen von Heinz, 03.12.2026
+
+- **Eine APK wird erst gebaut, wenn ausnahmslos alles eingearbeitet ist, was Heinz verlangt hat.** Keine Zwischen-APK,
+  keine Teil-APK, kein „Stand zum Ansehen“. Solange ein Pflichtpunkt offen ist, wird der Punkt benannt und
+  weitergearbeitet, nicht gebaut. Der Stand je Kriterium steht in
+  [docs/44_integration/APK_ABNAHME_MATRIX_20261203.md](docs/44_integration/APK_ABNAHME_MATRIX_20261203.md).
+- **Finger, Handgelenke und Handdrehung passen bei jeder Figur zur Körperhaltung, ausnahmslos; bei Tieren ebenso
+  Pfoten und Hufe.** Keine Figur kommt ohne `hand_posture_test` und ohne Nahaufnahme jeder Hand im echten Renderer ins
+  Spiel. Verfahren und Grenzen:
+  [docs/44_integration/VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md](docs/44_integration/VALDORA_HAENDE_BEWOHNER_GESPRAECHE_20261203.md).
+
+## GitHub und GitLab: derselbe Stand auf beiden – Anweisung von Heinz, 03.12.2026
+
+Heinz hat am 03.12.2026 zuerst angewiesen, alles nach GitLab zu übertragen und dort zu arbeiten, und dies am selben Tag
+berichtigt. Es gilt die spätere Fassung:
+
+- **Kein Unterschied zwischen GitHub und GitLab.** Jeder Commit des Arbeitszweigs geht mit demselben Hash auf beide
+  Plattformen (`origin` = GitHub, `gitlab` = GitLab). Keine Plattform führt.
+- **Die nächste APK wird dort gebaut, wo der Bau gerade funktioniert.** Die Wahl trifft, wer baut, und nennt sie mit
+  Nachweis. Stand 03.12.2026: GitLab-Pipelines scheitern an erschöpften Rechenminuten (`ci_quota_exceeded`); GitHub
+  Actions laufen.
+- Keine liegengebliebenen Zweige: Neues wird in den Arbeitszweig eingebaut, angeschlossen und geprüft, nicht daneben
+  abgelegt.
+- Unverändert gelten: kein Force-Push, kein Push auf `main`, kein Überschreiben auseinandergelaufener Zweige, keine
+  gesenkte Prüfschranke, keine Freigabe ohne Geräteabnahme, keine Käufe.
+- **Beide Projekte sind öffentlich**, auf GitLab auch die Paketablage. Private Figuren, Rohmodelle und Renderbilder
+  privater Modelle gehören in keines der beiden. Sie sind im privaten GitLab-Projekt
+  `Ullmann27/imperathen-figuren-privat` gesichert (Laufzeitdateien, Originale, Bestellnachweise).
+- GitLab-Pipelines starten nach `.gitlab-ci.yml` nur für Merge Requests und wenige benannte Zweigmuster. Reine
+  Übertragungen mit `git push -o ci.skip` ausführen.
+
+Stand und Nachweis der Übertragung: [GITLAB_TRANSFER_20261203.md](docs/44_integration/GITLAB_TRANSFER_20261203.md).
+
 ## Werkzeugvorgabe für Figuren, Animation und Film – Heinz, 02.12.2026
 
 Bei beauftragter Figuren-, Bewegungs-, Sprach- und Filmszenenproduktion die vorhandenen

@@ -37,6 +37,7 @@ func _run() -> void:
 	_test_no_year_zero_and_rulers()
 	_test_single_ageing()
 	_test_time_causes()
+	_test_free_play_time()
 	_test_raid_booked_once()
 	_test_soldiers_on_world_time()
 	_test_v5_migration()
@@ -317,6 +318,18 @@ func _test_time_causes() -> void:
 	file.store_string(source)
 	file.close()
 	_check(child.load_game(_path("i02")).ok, "Recorded day-1 childhood save loads")
+	var original_position: Array = child.data.player.position.duplicate()
+	child.set_player_position(Vector3(-9500,731,-10000))
+	var on_pass := WorldModel.new()
+	var pass_save := child.save_game(_path("pass"))
+	_check(pass_save.ok, "Position above 500m can be saved: " + str(pass_save.get("message", "")))
+	var pass_load := on_pass.load_game(_path("pass"))
+	_check(pass_load.ok, "Position above 500m can be loaded: " + str(pass_load.get("message", "")))
+	var loaded_pass: Array = on_pass.data.get("player", {}).get("position", [])
+	_check(loaded_pass.size() == 3 and float(loaded_pass[0]) == -9500.0
+		and float(loaded_pass[1]) == 731.0 and float(loaded_pass[2]) == -10000.0,
+		"Migrated save retains its exact numeric position above the former 500 m ceiling")
+	child.set_player_position(Vector3(original_position[0],original_position[1],original_position[2]))
 	_check(child.world_time().date_label == "1. Mai 58 v. Chr." and int(child.data.village.childhood.day) == 1, "Narrated day 1 is 1 May 58 BC")
 	var guard := 0
 	while int(child.data.village.childhood.day) < 2 and guard < 60:
@@ -386,6 +399,23 @@ func _plunder_lines(tribes: Dictionary) -> Array:
 		if line.reason == "plunder_reported":
 			lines.append(line)
 	return lines
+
+
+## Free-play time of the childhood (ba67a750) is a derived passage of the one
+## clock; the strict key list of world_state.gd must admit it (a1b5d872).
+func _test_free_play_time() -> void:
+	var model = _campaign()
+	var start := int(model.data.calendar.clock.jdn) * DAY + int(model.data.calendar.clock.second)
+	model.data.world_state.roaming_seconds = 3600.5
+	WorldClock.sync(model.data)
+	_check(WorldState.validate(model.data).is_empty() and model._validate_state(model.data).is_empty(), "Free-play time is part of a valid childhood world")
+	_check(int(model.data.calendar.clock.jdn) * DAY + int(model.data.calendar.clock.second) == start + 3600, "Free-play time moves the clock by whole seconds")
+	var loaded = WorldModel.new()
+	_check(model.save_game(_path("roaming")).ok and loaded.load_game(_path("roaming")).ok and _json(loaded.data.calendar) == _json(model.data.calendar) and float(loaded.data.world_state.roaming_seconds) == 3600.5, "Free-play time survives save and load")
+	var legacy = WorldModel.new()
+	legacy.new_game("italia", true)
+	legacy.data.world_state.roaming_seconds = 0.0
+	_check(WorldState.validate(legacy.data) == "Ungültige Freispielzeit.", "A world without childhood carries no free-play time")
 
 
 func _test_raid_booked_once() -> void:

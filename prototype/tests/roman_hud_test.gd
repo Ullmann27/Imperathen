@@ -238,7 +238,7 @@ func _integration() -> void:
 		var screen: Control = ui.get("_screen")
 		for action in ["attack", "guard", "dodge", "techniques"]:
 			_check(not _visible_action(ui, action), "%s: the twelve-year-old's first mission shows no %s control" % [extent, action])
-		_check(not ui.get("_hud_labels").objective_text.is_visible_in_tree(), "%s: the objective detail rests in calm exploration" % extent)
+		_check(ui.get("_hud_labels").objective_text.is_visible_in_tree(), "%s: only the first mission pins a compact objective; its coverage limit still applies" % extent)
 		_check(not ui.get("_hud_labels").wood.is_visible_in_tree(), "%s: the village stock stays off the calm child HUD" % extent)
 		_check_targets(ui, Rect2(Vector2.ZERO, Vector2(extent)), "%s calm" % extent)
 	# Setting "Anzeigen dauerhaft einblenden": nothing rests, the child rules stay.

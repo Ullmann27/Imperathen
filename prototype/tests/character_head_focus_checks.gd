@@ -5,6 +5,9 @@ const Gaze := preload("res://scripts/visuals/head_gaze.gd")
 static func _figure(parent: Node3D, role: String, at: Vector3) -> Person:
 	var person := Person.new()
 	parent.add_child(person)
+	# The eye checks need the arena Marcus, the only Marcus with two weighted
+	# eyeballs. Outside the arena the village friend is his own figure.
+	person.arena_marcus = role == "companion"
 	person.configure(role, "italia", 12)
 	person.position = at
 	person.set_process(false)
@@ -35,7 +38,7 @@ static func run(tree: SceneTree, check: Callable) -> void:
 		return
 	if OS.get_environment("IMPERATHEN_FULL_ASSET_ACCEPTANCE") == "1":
 		check.call(player.active_model_path.contains("hero_meshy_italia_civil_"), "Focus QA uses actual civil player")
-		check.call(Person.MarcusModel.owns(first.active_model_path), "Focus QA uses actual Marcus")
+		check.call(first.is_marcus_figure(), "Focus QA uses actual Marcus")
 	# Fresh import must never sweep its previously reversed rest head through
 	# a visible sideways pose during the first displayed frames.
 	_tick(player, 1.0 / 60.0)

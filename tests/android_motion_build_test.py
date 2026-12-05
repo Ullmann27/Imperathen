@@ -68,6 +68,7 @@ class ApprovedMotionBuildTest(unittest.TestCase):
             with mock.patch.object(BUILD, "REPOSITORY", root), \
                  mock.patch.object(BUILD, "require_export", return_value=proof), \
                  mock.patch.object(BUILD, "gate_digest", return_value="d" * 64), \
+                 mock.patch.object(BUILD, "verify_world_quality", return_value="e" * 64), \
                  mock.patch.object(BUILD.shutil, "copytree", side_effect=corrupt_copy), \
                  mock.patch.object(BUILD, "run") as run:
                 with self.assertRaisesRegex(BUILD.BuildError, "isolated export copy"):

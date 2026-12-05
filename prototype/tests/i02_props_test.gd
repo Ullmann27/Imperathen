@@ -53,11 +53,12 @@ func _run() -> void:
 		_finish()
 		return
 	var original_id: int = props.basket_node().get_instance_id()
+	actor.set_handle_carry(false, true)
 	_check_original_asset(props)
 	await physics_frame
 	await process_frame
 	_check_actual_hand(props, actor, "Initial correction")
-	_check(props.attachment_error_m() >= 0.0 and props.attachment_error_m() < 0.001, "Authored handle meets actual Hand_L within 1 mm")
+	_check(props.attachment_error_m() >= 0.0 and props.attachment_error_m() < 0.001, "Authored handle meets the finger crook within 1 mm")
 	_check(props.anchor("i02_correct").is_finite(), "Correction insert uses the live prop anchor")
 	_check(not props.anchor("unrelated").is_finite(), "Unknown anchors do not invent a world position")
 	var before := JSON.stringify(model.data)
@@ -141,7 +142,7 @@ func _contact_samples(props, actor, state: Dictionary) -> void:
 		await physics_frame
 		await process_frame
 		_check(props.basket_in_hand(), "Basket remains held at march phase %.2f" % phase)
-		_check(props.attachment_error_m() < 0.001, "Handle follows animated wrist at phase %.2f" % phase)
+		_check(props.attachment_error_m() < 0.001, "Handle follows the animated finger crook at phase %.2f" % phase)
 		_check_actual_hand(props, actor, "March phase %.2f" % phase)
 
 
@@ -200,7 +201,7 @@ func _check_actual_hand(props, actor, label: String) -> void:
 	rig.force_update_all_bone_transforms()
 	var wrist := rig.global_transform * rig.get_bone_global_pose(hand).origin
 	var grip: Vector3 = props.grip_world()
-	_check(wrist.is_finite() and grip.is_finite() and wrist.distance_to(grip) < 0.001, label + ": measured original rig wrist to handle within 1 mm")
+	_check(wrist.is_finite() and grip.is_finite() and wrist.distance_to(grip) > 0.035 and (actor.hand_crook("L") + (rig.global_transform * rig.get_bone_global_pose(rig.find_bone("Hand_L"))).basis * props.CROOK_OFFSET_M).distance_to(grip) < 0.001, label + ": measured original finger crook to handle within 1 mm and clear of the wrist")
 
 
 func _move_to_npc(model, npc: String) -> void:

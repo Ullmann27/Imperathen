@@ -93,7 +93,7 @@ func presence_target(id: String) -> float:
 		"compass":
 			return 1.0 if awake or float(context.get("announce", 0.0)) > 0.0 else REST.compass
 		"vitals":
-			var needed := danger or int(context.get("health", 100)) < 100 or float(context.get("stamina", 100.0)) < 99.0
+			var needed := danger or bool(context.get("low_provisions",false)) or int(context.get("health", 100)) < 100 or float(context.get("stamina", 100.0)) < 99.0
 			return 1.0 if needed or awake else 0.0
 		"resources":
 			if bool(context.get("no_stock", false)):

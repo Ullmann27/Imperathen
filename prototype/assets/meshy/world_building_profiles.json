@@ -1,0 +1,167 @@
+{
+ "schema": "imperathen.meshy-world-building-profiles/v1",
+ "note": "Already paid Meshy image-to-3d results of 03.12.2026 (meshy-t2, one mesh, one base-colour texture, normalised to a unit box). One stated measure in metres per building (height, length along x, or depth); yaw in degrees. Sources and runtime derivatives are private (not in this public repository); they are matched by SHA-256. Closed shells: doors and windows are painted, no interiors.",
+ "buildings": {
+  "bld_village_house": {
+   "source": "bld_village_house",
+   "meshy_task": "01a23b02-a0db-7090-8787-ca7bcdb916cb",
+   "sha256": "d3ebb03a19cf3160f1379760a23450b49fbdb873233c1b28bdf9573d49269d2f",
+   "height": 5.0,
+   "note": "rural village house, fieldstone socle, lime plaster"
+  },
+  "bld_farmhouse": {
+   "source": "bld_farmhouse",
+   "meshy_task": "01a23b06-5d74-715f-a0a3-cda7b8d8959a",
+   "sha256": "d2a771c4429f91554ed7440b9220725a7c7cd3fa67c3af56fb134072b570369c",
+   "height": 4.8,
+   "note": "two-room farmhouse with timber porch"
+  },
+  "bld_wattle_hut": {
+   "source": "bld_wattle_hut",
+   "meshy_task": "01a23b06-6237-7099-8877-07b1df79f4cf",
+   "sha256": "d4c808e7abd6cc8fc8c13bc12b18287c5e95c81752baaff866310903a4d273cb",
+   "height": 4.3,
+   "note": "poor wattle-and-daub hut, thatched"
+  },
+  "bld_stone_barn": {
+   "source": "bld_stone_barn",
+   "meshy_task": "01a23b06-6686-761a-922a-ceb0b95dbdc5",
+   "sha256": "3e29bdf1ef6223c1ac4715f6a9f47f0054999f59630982ce9f5491f312611e12",
+   "height": 6.2,
+   "note": "fieldstone farm barn, double doors"
+  },
+  "bld_domus": {
+   "source": "bld_domus",
+   "meshy_task": "01a23b06-6ac6-744f-9fb3-c4b11218a361",
+   "sha256": "325d7d2ac5a7c0fd02f698084b9de072d52ba60051d0dc7037a8b518367f3263",
+   "length": 13.0,
+   "note": "town house with red dado and compluvium roof"
+  },
+  "bld_insula": {
+   "source": "bld_insula",
+   "meshy_task": "01a23b06-6fb0-7173-b9f1-fa285d0b8b05",
+   "sha256": "675a66e44383f54d04516da904750b35d872b844c4917985516e5ccc931c2488",
+   "height": 13.5,
+   "note": "three-storey insula with tabernae"
+  },
+  "bld_taberna": {
+   "source": "bld_taberna",
+   "meshy_task": "01a23b06-73ce-76ce-85ad-e77ffb93227d",
+   "sha256": "fd93d1485e34996b57b509b4a1162b56ed9bb4f4e12a9379fe0d7d34336c8fc0",
+   "height": 4.3,
+   "note": "street shop with open front and counter"
+  },
+  "bld_caupona": {
+   "source": "bld_caupona",
+   "meshy_task": "01a23b06-780a-708e-8a01-286e30050a98",
+   "sha256": "cfb6408824ad11093435d52457efedead9248f39294ca954c45efcbdb73d2d9e",
+   "height": 4.6,
+   "note": "roadside tavern with awning"
+  },
+  "bld_bakery": {
+   "source": "bld_bakery",
+   "meshy_task": "01a23b06-7c42-741c-9b32-30a657658d83",
+   "sha256": "00f62e0802c0a0e5d2c9953faa5e21608a33108adc06412f26ed86353ce46c13",
+   "height": 4.6,
+   "note": "bakery with domed bread oven"
+  },
+  "bld_temple_tetrastyle": {
+   "source": "bld_temple_tetrastyle",
+   "meshy_task": "01a23b06-80e5-77ce-86c4-b8dd71fe1b1e",
+   "sha256": "d9d4a12f5f3bcd73c8157cd3df1f8ab602ecc956002708b2aba2cc44a939d5ce",
+   "height": 14.0,
+   "note": "small tetrastyle temple on podium"
+  },
+  "bld_curia": {
+   "source": "bld_curia",
+   "meshy_task": "01a23b06-84dd-7120-afc5-0b5772b553ca",
+   "sha256": "f5a9688c17768cc46cbb87259c141aa110e4178247958b517ebf284e81e74901",
+   "height": 20.0,
+   "note": "curia, tall brick hall"
+  },
+  "bld_town_gate": {
+   "source": "bld_town_gate",
+   "meshy_task": "01a23b06-89d5-7549-87f6-f175e81b8a57",
+   "sha256": "311854673b3f372988fa612c01f1202433ac0c3514cccd580624fa04d921d7b9",
+   "height": 14.0,
+   "note": "twin-arch town gate with towers"
+  },
+  "bld_town_wall_a": {
+   "source": "bld_town_wall_a",
+   "meshy_task": "01a23b02-f02f-75ee-addd-cd823261d4a3",
+   "sha256": "3941d939af7024e9e6b32ba2d266cf33d964be5d781b98381c8e7ddd4687ee7e",
+   "length": 26.0,
+   "note": "town wall segment with end tower"
+  },
+  "bld_town_wall_b": {
+   "source": "bld_town_wall_b",
+   "meshy_task": "01a23b06-8f50-731e-97e9-38d1ef41ee2b",
+   "sha256": "7a5446d3fb4f6c0e6cb75147c498eaee0bd8978e5f36a98d17a80c7112856061",
+   "length": 26.0,
+   "note": "town wall segment with wall-walk"
+  },
+  "bld_wall_tower": {
+   "source": "bld_wall_tower",
+   "meshy_task": "01a23b06-93dc-756c-ba70-0cb400790e57",
+   "sha256": "10d1f1c13fe31538c246787b1f4218d188b2e89feaa5281375336b8504013161",
+   "height": 15.0,
+   "note": "square town wall tower"
+  },
+  "bld_camp_rampart": {
+   "source": "bld_camp_rampart",
+   "meshy_task": "01a23b06-9867-777f-bf9a-1d769c1f5ef1",
+   "sha256": "44c29fc6f7cc37ccbef82bef31785d97d6114b21676786af284b11f8a605df2a",
+   "length": 12.0,
+   "note": "marching camp rampart with ditch and palisade"
+  },
+  "bld_camp_gate": {
+   "source": "bld_camp_gate",
+   "meshy_task": "01a23b06-9d04-751e-83b2-8cc4d1cbbb5b",
+   "sha256": "a058dbc11eaa525cbf544e9280a5b60f9e795249159a42cbdbd06a9245f8b716",
+   "height": 8.5,
+   "note": "timber camp gate tower"
+  },
+  "bld_watchtower": {
+   "source": "bld_watchtower",
+   "meshy_task": "01a23b06-a2ba-7518-b721-759234a0c6da",
+   "sha256": "ca93c77d94fc4a810c3e9ab455c21171cd256e57def929c61206270204cddba9",
+   "height": 8.5,
+   "note": "timber watchtower on four posts"
+  },
+  "bld_praetorium_tent": {
+   "source": "bld_praetorium_tent",
+   "meshy_task": "01a23b06-a7f2-75a2-99d1-a6592725ec35",
+   "sha256": "231dc20047314112d03730abc541b26978f4a627a7a858b9fb164a5cdbff448b",
+   "length": 8.0,
+   "note": "general's command tent"
+  },
+  "bld_contubernium_tent": {
+   "source": "bld_contubernium_tent",
+   "meshy_task": "01a23b02-abac-750b-b2d1-fec5aa0bddb9",
+   "sha256": "1700668ece50068f11bfe8a6314dbeec14311bf1796726c213f530d34afafa45",
+   "length": 3.3,
+   "note": "legionary leather tent"
+  },
+  "bld_granary": {
+   "source": "bld_granary",
+   "meshy_task": "01a23b06-ac2d-728b-84ca-d692eb9e22c4",
+   "sha256": "8277a7f8ec308ab7e26ef6aced1eced40df4c93e2d3a6b850dd2b6ef1682763d",
+   "depth": 6.5,
+   "note": "raised timber granary"
+  },
+  "bld_hunter_shelter": {
+   "source": "bld_hunter_shelter",
+   "meshy_task": "01a23b08-9197-7460-8d79-a31e129886a4",
+   "sha256": "b3535ccd9d6fed4c098020be0ab527478684d3aff5296aa3c686639dd35e69aa",
+   "height": 2.7,
+   "note": "forest hunter's shelter"
+  },
+  "bld_charcoal_kiln": {
+   "source": "bld_charcoal_kiln",
+   "meshy_task": "01a23b08-9660-76aa-adbe-2dbc296c2431",
+   "sha256": "f3d38087def0e67fd47b7888eff6f13da3885a59743812e76c775a666f02ad6e",
+   "length": 6.0,
+   "note": "charcoal burner's kiln mound with wood stack"
+  }
+ }
+}

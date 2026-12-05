@@ -1,0 +1,47 @@
+# Valdora QA test candidate on purchased GitLab minutes (owner decision of
+# 05.12.2026). Runs only in a push pipeline of the GitLab branch
+# claude/imperathen-valdora-playable-kuwojo, which is pushed only on purpose to start
+# one build (every push there costs minutes; it is never pushed to GitHub):
+#   git push gitlab <commit>:refs/heads/claude/imperathen-valdora-playable-kuwojo
+# Every other job of this project stays out of such a pipeline. This is a
+# QA package (at.heinz.imperathen.qa), not a release: the original release
+# gates are neither run nor satisfied, and it is no device evidence.
+valdora-qa-candidate:
+  stage: validate
+  image: ubuntu:24.04
+  tags: [saas-linux-medium-amd64]
+  timeout: 2 hours
+  interruptible: false
+  needs: []
+  cache: []
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "claude/imperathen-valdora-playable-kuwojo" && $CI_PIPELINE_SOURCE == "push" && $CI_PROJECT_ID == "89577832"'
+    - when: never
+  variables:
+    GIT_DEPTH: "1"
+    GIT_STRATEGY: clone
+    # Public runtime files of the local candidate e188da73 (MANIFEST.sha256 inside).
+    OVERLAY_REPOSITORY: https://github.com/Ullmann27/Imperathen.git
+    OVERLAY_COMMIT: b79405f4a886c5ec20aabf6e380f8275a1cac758
+    QA_BASE_COMMIT: e188da7358b2a8eaf01749f42b8e1e5134eda1d7
+    # Project source fingerprint of the local candidate IMPERATHEN-Valdora-TEST-e188da73.apk.
+    QA_LOCAL_SOURCE_SHA256: 7538d5b815abde61d4f8717a4ac4b9ef33d0db59d34e24de04c414114e8ebb49
+  before_script:
+    - bash tools/ci/gitlab_bootstrap.sh full
+  script:
+    - bash tools/ci/gitlab_valdora_qa_candidate.sh
+  artifacts:
+    # Logs and the encrypted QA key envelope stay developer-only.
+    access: developer
+    when: always
+    expire_in: 30 days
+    name: 'imperathen-valdora-qa-$CI_COMMIT_SHORT_SHA-$CI_JOB_ID'
+    paths:
+      - artifacts/gitlab/
+      - artifacts/signing-recovery/
+    exclude:
+      - artifacts/**/*.apk
+      - artifacts/**/*.jks
+      - artifacts/**/*.keystore
+      - artifacts/**/*.p12
+      - artifacts/**/*.env

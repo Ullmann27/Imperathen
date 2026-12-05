@@ -55,7 +55,7 @@ func _check_anchor(world, props, key: String, label: String) -> void:
 	if not _check(bone >= 0, label + ": real Hand_L exists"):
 		return
 	var wrist := rig.global_transform * rig.get_bone_global_pose(bone).origin
-	_check(wrist.is_finite() and grip.is_finite() and wrist.distance_to(grip) < LIMIT, label + ": real wrist-to-handle contact within 1 mm")
+	_check(wrist.is_finite() and grip.is_finite() and wrist.distance_to(grip) > 0.035 and (actor.hand_crook("L") + (rig.global_transform * rig.get_bone_global_pose(rig.find_bone("Hand_L"))).basis * props.CROOK_OFFSET_M).distance_to(grip) < LIMIT, label + ": measured grip at the fingers within 1 mm and clear of the wrist")
 
 func _move_to(world, model, npc: String) -> void:
 	var point: Vector2 = Life.actor_position(model.data,npc)
@@ -84,7 +84,10 @@ func _run() -> void:
 	var actor = world.get_cinematic_figure("player")
 	actor.set_process(false)
 	actor.set_physics_process(false)
-	if not _check(actor.youth_outfit == "civil" and actor.active_model_path == actor.youth_path(actor.detail), "Exact staged original civil youth used in the live world"):
+	# Since 05.12.2026 the Meshy village boy plays the childhood; without his
+	# private files the wool-tunic boy stands in (youth_outfit.gd).
+	var childhood_outfit := "meshy" if preload("res://scripts/visuals/youth_outfit.gd").installed("meshy") else "civil"
+	if not _check(actor.youth_outfit == childhood_outfit and actor.active_model_path == actor.youth_path(actor.detail), "Exact staged childhood youth (" + childhood_outfit + ") used in the live world"):
 		world.free()
 		_finish()
 		return
@@ -122,7 +125,7 @@ func _run() -> void:
 		actor._reload(lod)
 		actor.sample_pose("march",.35)
 		await _settle()
-		_check(actor.detail == lod and actor.active_model_path == actor.youth_path(lod),"Exact original civil LOD %d" % lod)
+		_check(actor.detail == lod and actor.active_model_path == actor.youth_path(lod),"Exact childhood youth LOD %d" % lod)
 		_check(item.get_instance_id() == identity and item.get_parent() == props and props.get_child_count() == 1,"World-owned item survives LOD %d without duplicate" % lod)
 		_check_anchor(world,props,"i02_correct","LOD %d" % lod)
 

@@ -8,6 +8,8 @@ const Art = preload("res://scripts/world/village_art.gd")
 const Vexillum := preload("res://scripts/cinematic/i00_vexillum.gd")
 const CampScenery := preload("res://scripts/cinematic/i00_camp_scenery.gd")
 const OFFSET := Vector3(180.0, 0.0, 160.0)
+const PRIVATE_REVIEW_ASSET := "IMPERATHEN_PRIVATE_I00_MESHY_REVIEW_GLB"
+const MAIL_SOLDIER_REVIEW_SHA := "08c2a0c4da2d5e07442290f29a2153057cf45edc61fc462faf63085ac8ad8543"
 const ANCHORS := {
 	"i00_standard": Vector3(-9.0, 0.0, -3.0),
 	"i00_legions": Vector3(0.0, 0.0, -11.0),
@@ -24,6 +26,7 @@ var _legion_clock := 0.0
 var _wind_clock := 0.0
 var _presentation_paused := false
 var _standards: Array[Node3D] = []
+var _review_player: AnimationPlayer
 
 
 func ensure_built() -> void:
@@ -36,6 +39,7 @@ func ensure_built() -> void:
 	_wood = Art.material(Color("554638"), 0.94)
 	_build_ground()
 	_build_rain()
+	_mount_private_mail_review()
 
 
 func anchor(key: String) -> Vector3:
@@ -65,6 +69,44 @@ func _standard(at: Vector3) -> void:
 	bronze.metallic = .62
 	node.build(_wood, bronze, float(_standards.size())*1.37)
 	_standards.append(node)
+
+
+func _mount_private_mail_review() -> void:
+	# Explicit native review only. Never spawn the previously rejected cast,
+	# read a save, or treat this technical scene as a campaign admission.
+	if OS.get_environment("IMPERATHEN_ISOLATED_TEST") != "1":
+		return
+	var candidate := OS.get_environment(PRIVATE_REVIEW_ASSET)
+	if candidate.is_empty() or not candidate.ends_with(".glb") or not FileAccess.file_exists(candidate):
+		return
+	if FileAccess.get_sha256(candidate) != MAIL_SOLDIER_REVIEW_SHA:
+		return
+	var doc := GLTFDocument.new()
+	var state := GLTFState.new()
+	if doc.append_from_file(candidate,state) != OK:
+		return
+	var actor := doc.generate_scene(state,60,false,false) as Node3D
+	if actor == null:
+		return
+	var rigs := actor.find_children("*","Skeleton3D",true,false)
+	var players := actor.find_children("*","AnimationPlayer",true,false)
+	if rigs.size() != 1 or players.size() != 1:
+		actor.free()
+		return
+	var rig := rigs[0] as Skeleton3D
+	var playback := players[0] as AnimationPlayer
+	if rig.get_bone_count() != 15 or rig.find_bone("Head") < 0 or not playback.has_animation("idle"):
+		actor.free()
+		return
+	actor.name = "MeshyMailSoldierReview"
+	var mark := Vector3(-1.70,0.0,-3.70)
+	mark.y = CampScenery.grounded_elevation(Vector2(position.x+mark.x,position.z+mark.z))-position.y
+	actor.position = mark
+	add_child(actor)
+	playback.play("idle")
+	playback.advance(0.0)
+	playback.pause()
+	_review_player = playback
 
 
 func set_presentation_paused(value: bool) -> void:
@@ -105,6 +147,11 @@ func sample_presentation(seconds: float) -> void:
 	_wind_clock = fposmod(seconds,40.0)
 	for standard: Node3D in _standards:
 		standard.call("sample_wind",_wind_clock)
+	if is_instance_valid(_review_player):
+		var length := _review_player.get_animation("idle").length
+		if length > .001:
+			_review_player.seek(fposmod(seconds,length),true)
+
 
 
 func _build_rain() -> void:

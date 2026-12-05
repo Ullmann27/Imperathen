@@ -138,6 +138,21 @@ func _expression(action: String, at_time: float) -> PackedFloat32Array:
 	return result
 
 
+func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0) -> void:
+	if _distant:
+		return
+	# The two actors blink at different times. Use the same clock as the
+	# recording so pausing, resuming or cutting does not change the face.
+	var time := fposmod(seconds + (1.28 if speaking else .54), 3.83)
+	for side in 2:
+		var t := time - side * .011
+		_values[side] = smoothstep(0, .058, t) * (1.0 - smoothstep(.065, .17, t))
+	if pleased:
+		_values[3] = maxf(_values[3], .22 * weight)
+	_values[3] = maxf(_values[3], smile)
+	_apply()
+
+
 func _apply() -> void:
 	for target: Dictionary in _targets:
 		var mesh := target.mesh as MeshInstance3D

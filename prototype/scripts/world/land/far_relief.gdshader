@@ -18,7 +18,7 @@ void fragment() {
 	vec3 large = land_macro(p);
 	vec3 fine = land_fine(p);
 	vec3 ground = land_meadow(verge_mean * (.9 + .2 * fine.g), p, 0.0, large, fine);
-	vec4 cover = land_cover(ground, p, h, 1.0 - normalize(land_normal).y);
+	vec4 cover = land_cover(ground, p, h, 1.0 - normalize(land_normal).y, 0.0);
 	ALBEDO = cover.rgb;
 	ROUGHNESS = mix(.95, .7, cover.a);
 	FOG = land_haze(VERTEX, h, smoothstep(160.0, 1000.0, h));

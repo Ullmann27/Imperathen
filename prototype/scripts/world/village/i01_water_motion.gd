@@ -12,6 +12,9 @@ const FOOTPRINT := .53
 const RIM_HEIGHT := .62
 const AXLE_HEIGHT := 1.30
 const CRANK_RADIUS := .16
+## The crank's handle is a square bar: .09 m in the source mesh, scaled with
+## the crank in bind_well.
+const CRANK_HANDLE_SPAN := .09*CRANK_RADIUS/.38
 const SOURCE_BASE := Vector3(.13,.3725,.10)
 const BASE := Vector3(.13*FOOTPRINT,.3725,.10*FOOTPRINT)
 ## Original wound rope centreline radius (m); axle core radius .092 m.

@@ -417,6 +417,13 @@ def infrastructure_step(step: dict, root: Path, environment: dict, toolchain: di
     return None
 
 
+def candidate_world_quality(root: Path, apk: Path, source: str, build: dict) -> str:
+    world_quality = _module("imperathen_world_quality", root / "tools/imperathen_delivery_quality.py")
+    world_receipt = LEGACY.regular(root, apk.with_suffix(".world-quality.json").relative_to(root).as_posix())
+    return world_quality.verify(world_receipt, source, build.get("motion_source_fingerprint"),
+                                root / world_quality.APPROVALS)
+
+
 def verify_candidate(root: Path, receipt: dict, name: str) -> dict:
     """Read the existing builder's verified output; do not certify a dummy APK."""
     if name == "release":
@@ -471,8 +478,11 @@ def verify_candidate(root: Path, receipt: dict, name: str) -> dict:
                 and gate.get("source_commit") == receipt["product_source_commit"]
                 and gate.get("source_fingerprint") == delivery["source_fingerprint"],
                 "Snapshot must disclose the exact current motion and coverage failures")
+    measured_quality = candidate_world_quality(root, apk, receipt["product_source_commit"], build)
+    require(build.get("world_quality_sha256") == measured_quality,
+            "World quality evidence must bind to the exact APK builder receipt")
     return {"path": apk.relative_to(root).as_posix(), "bytes": apk.stat().st_size, "sha256": checksum,
-            "build_receipt_sha256": sha256(build_path), "signer_certificates_sha256": signing["signer_certificates_sha256"],
+            "build_receipt_sha256": sha256(build_path), "world_quality_sha256": measured_quality, "signer_certificates_sha256": signing["signer_certificates_sha256"],
             "package": build["package"], "recipe": name, "release_approved": False,
             "physical_device_test": "not_run", "same_commit_dual_platform_acceptance": False}
 

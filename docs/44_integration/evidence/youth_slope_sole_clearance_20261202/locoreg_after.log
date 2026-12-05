@@ -1,0 +1,3 @@
+LOCOMOTION_FAIL: Prerequisite: campaign entry must open the native prologue; Für den ersten Familienmorgen fehlen Julias und Silvanus’ individuelle Figuren.
+LOCOMOTION_RESULT checks=1 failures=1
+LOCOMOTION_FAIL

@@ -6,6 +6,57 @@ const COMPANION_COLORS := {"italia":"ddd0ab","germania":"91907a","han":"8197a4",
 const HAIR := {"italia":["",""],"germania":["","braid"],"han":["knot","knot"],"wa":["tie","tie"],"vistula":["braid","braid"]}
 const COMPANIONS := {"italia":"marcus","germania":"albrun","han":"lin","wa":"aki","vistula":"mira"}
 const LOOPS := ["idle","march","run","talk","work","retreat"]
+## Clips of Meshy's animation library that stand in turn for one of the game's
+## clips, where the figure's file carries them (order of use; "idle" twice so
+## the plain stance stays the usual one).
+const CIVIL_YOUTH_FILES := "res://assets/characters/hero_meshy_italia_civil_"
+const CIVIL_YOUTH_LIBRARY := "hero_meshy_italia_civil"
+## "work": Meshy library clips that stay in place (catalog root_travel_m under
+## 0.19 m), in turn, for figures whose own file has no work clip (the fruit
+## basket pick left out: without a basket the arms spread and a shawl opens,
+## render 05.12.2026); before them
+## an own procedural arm cycle (imported_work) stood in (05.12.2026).
+const CLIP_VARIANTS := {"idle": ["idle", "idle", "idle2"], "talk": ["talk", "talk2", "talk3"], "work": ["work", "collect_object", "male_bend_over_pick_up"]}
+## Standing with nothing to do: bought Meshy actions take turns with the plain
+## stance, each played once through: a scratch at the head (Confused Scratch),
+## a stretch of both arms (Idle 2), breathing and looking about, calm stances.
+## Chosen on the rendered image; fighting stances and raised hands left out.
+const IDLE_BREAKS := ["idle", "idle_3", "confused_scratch", "idle2", "short_breathe_and_look_around", "idle", "idle_4", "idle_2", "idle2", "long_breathe_and_look_around", "idle_6", "idle", "idle_12"]
+## Breaks a figure leaves out: a mantle or shawl bound to the arms opens like
+## a wing when both arms go up in the stretch (seen on the render, 04.12.2026).
+const IDLE_BREAK_SKIP := {"story_severus": ["idle_2"], "story_decimus": ["idle_2"], "story_julia": ["idle_2"]}
+## The player's youth: his file's own stance is motion capture (ACCAD). He
+## takes these Meshy stances and breaks only where his own file carries them,
+## ordered on his own Meshy rig: carried over from the library through his
+## bridge they turn his feet sideways (seen on the render, 04.12.2026).
+const YOUTH_IDLE_BREAKS := ["idle_3", "idle_6", "confused_scratch", "idle_12", "short_breathe_and_look_around", "idle_4", "idle_2", "idle_6", "long_breathe_and_look_around"]
+## The player as the Meshy village boy (05.12.2026). His own file carries idle,
+## look, march, run, wave, catch_breath and kneel; every other clip the game
+## asks of him is a clip of Meshy's animation library carried over to his rig
+## (MeshyMotions), in turn where several are listed. Measured on his rig: all
+## stand in place except the fall (scratchpad boyprobe, 05.12.2026).
+const PLAYER_YOUTH_CLIPS := {"talk": ["talk_with_hands_open", "talk_with_right_hand_open", "talk_with_left_hand_raised"],
+	"gather": ["male_bend_over_pick_up"], "work": ["male_bend_over_pick_up"], "attack": ["right_jab_from_guard"],
+	"train": ["punch_combo"], "block": ["block2"], "hit": ["face_punch_reaction"], "death": ["dying_backwards"]}
+## His fist and kick techniques, each a Meshy library clip: [clip, second the
+## technique starts from (guard), second the blow lands, second the guard is
+## back, foot that leaves the floor]. The domain keeps its own clock: the clip
+## is timed so its blow lands in the middle of the technique's active window
+## (CombatActions.TECHNIQUES). Landing seconds measured on his rig: the striking
+## hand, elbow or foot furthest forward. Meshy has no headbutt; the boy does
+## not offer it (YouthOutfit.MESHY_WITHOUT_CLIP).
+const PLAYER_YOUTH_TECHNIQUES := {
+	"jab_left": ["left_jab_from_guard", 0.25, 0.567, 1.25, ""],
+	"jab_right": ["right_jab_from_guard", 0.25, 0.65, 1.25, ""],
+	"hook_left": ["left_hook_from_guard", 0.0, 0.283, 1.0, ""],
+	"hook_right": ["right_upper_hook_from_guard", 0.4, 0.767, 1.5, ""],
+	"uppercut_left": ["left_uppercut_from_guard", 0.1, 0.4, 1.1, ""],
+	"uppercut_right": ["right_uppercut_from_guard", 0.3, 0.667, 1.0, ""],
+	"elbow_left": ["elbow_strike", 0.6, 1.05, 1.3, ""],
+	"elbow_right": ["elbow_strike", 1.1, 1.433, 2.0, ""],
+	"front_kick": ["boxing_guard_right_straight_kick", 0.4, 0.767, 1.25, "R"],
+	"side_kick": ["spartan_kick", 0.25, 0.667, 1.25, "R"],
+	"high_kick": ["step_in_high_kick", 0.1, 0.583, 1.25, "L"]}
 # Company-authored locomotion cycles: one full cycle advances this many metres
 # (art/soldiers/build.py STRIDES, shared by the battle soldiers).
 const COMPANY_STRIDES := {"march":1.30,"run":1.75,"retreat":1.48}
@@ -35,12 +86,27 @@ const ResidentFootwear := preload("res://scripts/visuals/resident_footwear.gd")
 const ServiceGear := preload("res://scripts/visuals/service_gear.gd")
 const GearVisuals := preload("res://scripts/visuals/gear_visuals.gd")
 const MeshyCharacters := preload("res://scripts/visuals/meshy_character_registry.gd")
+const MeshyMotions = preload("res://scripts/visuals/meshy_motion_library.gd")
+const ForearmTwist = preload("res://scripts/visuals/forearm_twist.gd")
+const HandCare = preload("res://scripts/visuals/hand_care.gd")
+const HandleHook = preload("res://scripts/visuals/handle_hook.gd")
+## The neighbour's basket as it is carried: its size, and where its handle
+## stands above the rim, in the basket's own metres.
+const BASKET_SIZE := 0.75
+## Metres in Gaius's posed wrist frame. All four original skins share this
+## basket contact; the four knuckles follow its measured wicker arc.
+const GAIUS_BASKET_CONTACT := Vector3(.027142, .074443, -.019830)
+const GAIUS_BASKET_KNUCKLES := {"Index":-9.49,"Middle":19.11,"Ring":14.42,"Pinky":-17.60}
+const BASKET_HANDLE_FROM_M := 0.19
+const BASKET_HANDLE_HALF_M := 0.067
+## Half the width of a hand on the handle, in world metres.
+const BASKET_HAND_HALF_M := 0.03
 const MeshyEquipment := preload("res://scripts/visuals/meshy_equipment.gd")
 const RaiderStrike := preload("res://scripts/domain/raider_strike.gd")
-const HERO_PATH := "res://assets/characters/hero_quality_%d.glb"
 const MarcusModel := preload("res://scripts/visuals/marcus_model.gd")
 const MESHY_YOUTH_PATH := "res://assets/characters/hero_meshy_italia_%d.glb"
 const YouthOutfit := preload("res://scripts/visuals/youth_outfit.gd")
+const CombatRules := preload("res://scripts/domain/combat_actions.gd")
 ## Outfits of the same original youth: identical 35-joint rig, MoCap clips and
 ## sole calibration, each with its own LOD meshes and retarget report. The
 ## original Meshy look ("armoured") stays the default; "civil" is the D-032 wool
@@ -78,6 +144,9 @@ var animator: AnimationPlayer
 var _animation_sources: Dictionary = {}
 var active_model_path := ""
 var clip := "idle"
+var _file_clip := "idle"
+var _variant_turn := 0
+var _variant_left := 0.0
 var phase := 0.0
 var speed := 0.0
 var _remaining := 0.0
@@ -100,6 +169,7 @@ var _motion18_bones := 0
 
 var _gait_comparison: RefCounted
 var _carrying_jug := false
+var _carrying_basket := false
 ## Arm hold weight for the jug; eases pickup/set-down over CARRY_BLEND_TIME.
 var _carry_weight := 0.0
 const CARRY_BLEND_TIME := 0.22
@@ -107,6 +177,17 @@ const ResidentActivity := preload("res://scripts/visuals/resident_activity.gd")
 var _resident_prop_kind := ""
 var _resident_prop: Node3D
 var _hands := HandPose.new()
+var _grasp_memory := {}
+var _grasp_tick := 0
+## What the hands work on. The head turns to it for as long as the owner of
+## the action repeats the call every frame; no call, no gaze.
+var _work_gaze := Vector3.INF
+var _work_gaze_goal := Vector3.INF
+var _work_gaze_age := 99
+var _work_anchor := Vector3.INF
+var _work_lean := 0.0
+## Measurement switch (before/after); production keeps it on.
+var work_gaze_enabled := true
 var _turn_rate := 0.0
 var _automatic_turn_rate := true
 var _previous_motion_yaw := INF
@@ -138,6 +219,7 @@ var _city_role := ""
 var _city_wealth := -1
 var look: Dictionary = {}
 var _resident_tempo := 1.0
+var _resident_walk_style := preload("res://scripts/visuals/resident_walk_style.gd").new()
 var _loaned_gear := false
 var _gear_nodes: Array[Node3D] = []
 var meshy_asset_id := ""
@@ -168,6 +250,10 @@ var _npc_floor_drop := INF
 var _npc_floor_contact := KinematicCollision3D.new()
 ## The controlled arena Marcus also plants his original boots through a standing practice cue.
 var fit_marcus_arena_floor := false
+## 0..1: both hands held out palm up (see _apply_presenting_hands).
+var presenting_hands := 0.0
+## The training arena keeps its own Marcus; the village friend is another figure.
+var arena_marcus := false
 var youth_ground_floor_y := INF
 var _youth_soles := YouthSoleContact.new()
 var _overlay_offsets: Array[Quaternion] = []
@@ -196,6 +282,11 @@ func configure(kind: String, origin: String, years: int) -> void:
 	home = origin
 	age = years
 	identity = COMPANIONS.get(home,"marcus") if role == "companion" else ("hero_"+home if role == "player" else role)
+	if role == "companion" and home == "italia" and age < 18 and not arena_marcus and MeshyCharacters.youth_friend_installed():
+		meshy_asset_id = MeshyCharacters.YOUTH_FRIEND
+	if role == "player" and _meshy_youth and YouthOutfit.runtime_outfit(home, age, requested_youth_outfit) == YouthOutfit.MESHY:
+		youth_outfit = YouthOutfit.MESHY
+		meshy_asset_id = MeshyCharacters.PLAYER_YOUTH
 	_reload(maxi(0,detail))
 
 
@@ -219,7 +310,7 @@ func configure_meshy(stable_id: String) -> bool:
 	# Keep authored child/player identity and retain the current live fallback
 	# until a complete imported derivative set exists.
 	var selected := stable_id if age >= 18 and role not in ["player", "companion"] and MeshyCharacters.owner_asset_allowed(stable_id, resident_id) and MeshyCharacters.has_complete_set(stable_id) and MeshyEquipment.has_complete_set(stable_id) else ""
-	if age >= 18 and not selected.is_empty() and not AdultCast.accepts(resident_id, MeshyCharacters.PATH % [selected, 0]):
+	if age >= 18 and not selected.is_empty() and not AdultCast.accepts(resident_id, MeshyCharacters.PATH % [selected, 0]) and not _combat_accepts(MeshyCharacters.PATH % [selected, 0]):
 		selected = ""
 	# A rejected override must not remove the already loaded named original.
 	# Explicit clearing and the other Meshy actor routes retain their contract.
@@ -231,6 +322,19 @@ func configure_meshy(stable_id: String) -> bool:
 	return not selected.is_empty()
 
 
+## A named adult who is no village resident (a trainer, an officer): shown only
+## as his own approved figure. Without that figure nobody stands in for him.
+func configure_named_adult(named_id: String, years: int) -> bool:
+	configure("resident", "italia", years)
+	if years < 18 or not AdultCast.complete(named_id):
+		return false
+	resident_id = named_id
+	meshy_asset_id = str(MeshyCharacters.OWNER_STORY[named_id])
+	identity = "resident_" + named_id
+	_reload(maxi(0, detail))
+	return is_instance_valid(body)
+
+
 func configure_meshy_youth(enabled: bool = true, outfit: String = "") -> bool:
 	# Exact adolescent identity; this is not an adult or companion morph.
 	# An empty outfit keeps the current request (the armoured original by default).
@@ -238,10 +342,16 @@ func configure_meshy_youth(enabled: bool = true, outfit: String = "") -> bool:
 		requested_youth_outfit = outfit if MESHY_YOUTH_OUTFITS.has(outfit) else "armoured"
 	var shown := YouthOutfit.runtime_outfit(home, age, requested_youth_outfit)
 	var selected := enabled and role=="player" and not shown.is_empty()
-	if selected!=_meshy_youth or (selected and shown!=youth_outfit):
+	# The Meshy boy is a figure on Meshy's rig: his id gives him the library
+	# clips, the measured ground and the hand limits of the other Meshy figures.
+	var asset := MeshyCharacters.PLAYER_YOUTH if selected and shown == YouthOutfit.MESHY else ""
+	var asset_changed := role == "player" and (asset != meshy_asset_id and (not asset.is_empty() or meshy_asset_id == MeshyCharacters.PLAYER_YOUTH))
+	if selected!=_meshy_youth or (selected and shown!=youth_outfit) or asset_changed:
 		_meshy_youth = selected
 		youth_outfit = shown
-		if body:
+		if asset_changed:
+			meshy_asset_id = asset
+		if selected or is_instance_valid(body):
 			_reload(maxi(0,detail))
 	return selected
 
@@ -261,7 +371,9 @@ func configure_resident(origin: String, years: int, new_appearance: String, vari
 	var selected_variation := posmod(variation, 18)
 	var seed_value := variation if actor_uid.is_empty() else actor_uid.hash()
 	var named_id := actor_uid.trim_prefix("vil:")
-	if origin != "italia" or years < 18 or not ResidentIdentity.has_person(named_id):
+	# A named figure is either drawn from the resident identities or brings
+	# its own approved model with its own look.
+	if origin != "italia" or years < 18 or not (ResidentIdentity.has_person(named_id) or MeshyCharacters.OWNER_STORY.has(named_id)):
 		named_id = ""
 	var assigned_asset := MeshyCharacters.story_asset(named_id, origin, years, selected)
 	# Existing military call sites may still select their own vetted model.
@@ -321,13 +433,19 @@ func _frontier_identity() -> String:
 
 func _path(level: int) -> String:
 	# Marcus is a separate authored identity, never the private player model.
+	if role == "companion" and meshy_asset_id == MeshyCharacters.YOUTH_FRIEND:
+		return MeshyCharacters.PATH % [meshy_asset_id, level]
+	# The arena Marcus never stands in for the village boy: without the boy's
+	# own figure he is absent, not replaced.
+	if role == "companion" and home == "italia" and age < 18 and not arena_marcus:
+		return ""
 	if role == "companion" and home == "italia" and MarcusModel.installed():
 		return MarcusModel.PATH % level
 	if age >= 18:
 		if AdultCast.complete(resident_id):
 			var adult_path := MeshyCharacters.PATH % [MeshyCharacters.OWNER_STORY[resident_id], level]
 			return adult_path if AdultCast.accepts(resident_id, adult_path) else ""
-		return ""
+		return _combat_cast_path(level)
 	if role == "regional_worker":
 		var worker_name := home + "_farmer" if home in ["han", "wa"] else "farmer"
 		return "res://assets/landscape/" + worker_name + ".glb"
@@ -335,17 +453,48 @@ func _path(level: int) -> String:
 		var meshy_path := MeshyCharacters.path_for(meshy_asset_id, age, level)
 		if not meshy_path.is_empty():
 			return meshy_path
-	# Other origins retain their own appearances.
-	if role == "player" and home == "italia":
-		if _meshy_youth and age>=12 and age<18 and youth_outfit_installed(youth_outfit):
+	if home == "italia":
+		# A missing or unassigned youth does not stand for a named character.
+		# The original player outfit and the original companion bind separately.
+		if role == "player" and _meshy_youth and age >= 12 and youth_outfit_installed(youth_outfit):
 			return youth_path(level)
-		var complete_set := true
-		for candidate in 4:
-			if not ResourceLoader.exists(HERO_PATH % candidate, "PackedScene"):
-				complete_set = false
-		if complete_set:
-			return HERO_PATH % level
+		return ""
 	return _legacy_path(level)
+
+
+## Combat roles this unnamed adult may fill (MeshyCharacters.COMBAT_CAST).
+## Named residents never fill one; the first role is the default figure.
+func combat_roles() -> Array[String]:
+	var roles: Array[String] = []
+	if age < 18 or (not resident_id.is_empty() and MeshyCharacters.OWNER_STORY.has(resident_id)):
+		return roles
+	if role == "player" and home == "italia":
+		roles.append("player")
+	elif role in ["enemy", "recruit", "mentor"] and home == "italia":
+		roles.append("legionary")
+	elif role == "enemy" and home == "germania":
+		roles.append_array(["raider", "axe_fighter"])
+	return roles
+
+
+func _combat_accepts(path: String) -> bool:
+	for combat: String in combat_roles():
+		if AdultCast.combat_complete(combat) and AdultCast.accepts_combat(combat, path):
+			return true
+	return false
+
+
+func _combat_cast_path(level: int) -> String:
+	# An explicitly chosen combat figure first (the axe fighter), then the
+	# role's own commissioned figure. Without it the fighter is absent.
+	if not meshy_asset_id.is_empty():
+		var chosen := MeshyCharacters.PATH % [meshy_asset_id, level]
+		if _combat_accepts(chosen):
+			return chosen
+	var roles := combat_roles()
+	if roles.is_empty() or not AdultCast.combat_complete(roles[0]):
+		return ""
+	return MeshyCharacters.PATH % [AdultCast.combat_asset(roles[0]), level]
 
 
 func _legacy_path(level: int) -> String:
@@ -384,11 +533,11 @@ func _reload(level: int) -> void:
 		if previous_path.ends_with(old_suffix) and path.ends_with(new_suffix) and previous_path.trim_suffix(old_suffix) == path.trim_suffix(new_suffix):
 			push_warning("Character LOD unavailable; retaining working model: " + path)
 			return
-	if not replacement and age < 18 and path != _legacy_path(level):
+	if not replacement and age < 18 and home != "italia" and path != _legacy_path(level):
 		path = _legacy_path(level)
 		replacement = _instantiate(path)
 	if not replacement:
-		if age >= 18:
+		if age >= 18 or home == "italia":
 			_withhold_body(level)
 		push_warning("Character model unavailable: " + path)
 		return
@@ -416,11 +565,23 @@ func _reload(level: int) -> void:
 	if role in ["player","companion"]:
 		size_factor = 1.14 if age >= 18 else 1.0
 		if role == "companion": size_factor *= 0.97
+		# The friend's own figure is built at his height, and so is every
+		# Meshy figure (story and combat cast): the old adult enlargement of
+		# the youth body must not stretch a person built at their own size.
+		if meshy_asset_id == MeshyCharacters.YOUTH_FRIEND or path.begins_with("res://assets/meshy/characters/"): size_factor = 1.0
 	elif active_model_path.begins_with("res://assets/characters/frontier_") and _frontier_identity() in ["civilian_man", "civilian_woman", "elder"]:
 		size_factor = 1.14 * float(look.get("height", RESIDENT_HEIGHTS[appearance_variation % RESIDENT_HEIGHTS.size()]))
 	body.scale = Vector3.ONE * size_factor
 	add_child(body)
 	body.position.y = -0.9
+	# A figure on its own clips has no foot solver to find the ground: under a
+	# collision body its soles belong at the foot of that body's capsule.
+	var carried_by := get_parent() as CharacterBody3D
+	if carried_by != null and meshy_asset_id in [MeshyCharacters.YOUTH_FRIEND, MeshyCharacters.PLAYER_YOUTH]:
+		for shape: Node in carried_by.get_children():
+			if shape is CollisionShape3D and (shape as CollisionShape3D).shape is CapsuleShape3D:
+				body.position.y = (shape as CollisionShape3D).position.y - ((shape as CollisionShape3D).shape as CapsuleShape3D).height * 0.5 - position.y
+				break
 	# Military frontier exports stand on soles above their origin (see
 	# authored_ground.gd). Procedural civilians use the world-foot solver and
 	# the original youth its own sole contact; neither is shifted here.
@@ -428,6 +589,13 @@ func _reload(level: int) -> void:
 		body.position.y -= AuthoredGround.sole_lift(active_model_path, body) * body.scale.y
 	animator = body.find_child("AnimationPlayer",true,false) as AnimationPlayer
 	_animation_sources.clear()
+	if animator and not meshy_asset_id.is_empty():
+		# Meshy's own clips do not stand on the floor as delivered.
+		MeshyMotions.ground_own(animator, body.find_child("Skeleton3D", true, false) as Skeleton3D, meshy_asset_id)
+	# Wrists and fingers stay within what a hand can do, in the motion library and in blends too.
+	HandCare.attach(body.find_child("Skeleton3D", true, false) as Skeleton3D, meshy_asset_id)
+	# The forearm turns along its length with the hand (figures built with the joints for it).
+	ForearmTwist.attach(body.find_child("Skeleton3D", true, false) as Skeleton3D)
 	if animator:
 		animator.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 		for animation_name: StringName in animator.get_animation_list():
@@ -459,7 +627,7 @@ func _reload(level: int) -> void:
 		if _frontier_identity() == "elder":
 			stride_scale *= 0.96
 	_motion.bind(body, civilian_motion and not imported_youth and not _uses_owner_civilian(), identity, stride_scale)
-	_motion.settle_npc_landing = role in ["resident", "regional_worker"]
+	_motion.settle_npc_landing = role in ["resident", "regional_worker", "companion"]
 	_pose_dress.clear()
 	if resident_id == "julia":
 		_pose_dress.bind(body)
@@ -723,7 +891,34 @@ func sample_service_combat(style: String, normalized: float) -> bool:
 
 
 func needs_combat_preparation(technique: String) -> bool:
-	return technique in CharacterMotion.TECHNIQUES and _uses_youth_mocap()
+	return technique in CharacterMotion.TECHNIQUES and (_uses_youth_mocap() or not _youth_strike(technique).is_empty())
+
+
+## The Meshy boy's library clip for a technique (PLAYER_YOUTH_TECHNIQUES), or [].
+func _youth_strike(technique: String) -> Array:
+	if role != "player" or meshy_asset_id != MeshyCharacters.PLAYER_YOUTH or not _uses_owner_civilian() or not animator:
+		return []
+	return PLAYER_YOUTH_TECHNIQUES.get(technique, [])
+
+
+## Carries the strike clip over to the boy's rig on first use.
+func _take_strike_clip(strike: Array) -> bool:
+	if strike.is_empty():
+		return false
+	_take_library_clip(str(strike[0]))
+	return animator.has_animation(str(strike[0]))
+
+
+## Second of the strike clip for the domain's progress of the technique: the
+## blow lands in the middle of the active window, guard to guard in between.
+static func youth_strike_seconds(technique: String, strike: Array, progress: float) -> float:
+	var rule: Dictionary = CombatRules.TECHNIQUES.get(technique, {})
+	var duration := maxf(0.05, float(rule.get("duration", 1.0)))
+	var contact := clampf(float(rule.get("windup", 0.0)) + float(rule.get("active", 0.0)) * 0.5, 0.01, duration - 0.01)
+	var t := clampf(progress, 0.0, 1.0) * duration
+	if t <= contact:
+		return lerpf(float(strike[1]), float(strike[2]), t / contact)
+	return lerpf(float(strike[2]), float(strike[3]), (t - contact) / (duration - contact))
 
 
 ## The collision owner first stops the body, then asks this existing pose
@@ -737,7 +932,7 @@ func prepare_combat(technique: String) -> bool:
 	_gaze.suspend()
 	_align_collision_feet()
 	_motion.capture_transition(COMBAT_ENTRY_SECONDS)
-	_authored_combat_anchors = _canonical_combat_support()
+	_authored_combat_anchors = _canonical_combat_support(technique)
 	_motion.reset_world_contacts()
 	_combat_preparing = technique
 	_service_external = false
@@ -757,10 +952,18 @@ func cancel_combat_preparation() -> void:
 		cancel_action()
 
 
-func _canonical_combat_support() -> Dictionary:
+func _canonical_combat_support(technique: String = "") -> Dictionary:
 	# A frame-zero source reference makes replay, save/resume, LOD and live
 	# entry use the same measured support. Capturing the last running frame
 	# instead moved both the rendered hand and its pelvis away from the table.
+	var strike := _youth_strike(technique)
+	if _take_strike_clip(strike):
+		# The Meshy boy keeps his feet where the clip's guard puts them: a
+		# stepping jab lands from the guard without walking off his spot.
+		animator.play(str(strike[0]), 0.0)
+		animator.seek(float(strike[1]), true)
+		animator.advance(0.0)
+		return _motion.capture_authored_support()
 	animator.play("idle", 0.0)
 	animator.seek(0.0, true)
 	animator.advance(0.0)
@@ -779,7 +982,7 @@ func sample_combat(technique: String, normalized: float) -> void:
 	if _combat_id != technique or normalized + 0.00001 < _combat_progress:
 		if needs_combat_preparation(technique):
 			if _combat_preparing != technique or _authored_combat_anchors.is_empty():
-				_authored_combat_anchors = _canonical_combat_support()
+				_authored_combat_anchors = _canonical_combat_support(technique)
 			_motion.capture_transition(0.0)
 			_motion.reset_world_contacts()
 		else:
@@ -1004,6 +1207,34 @@ func _locomotion_clip() -> String:
 	return "idle" if speed < stop_threshold else ("march" if speed < run_threshold else "run")
 
 
+## A jog has a flight phase where a walk has double support. Carrying the
+## phase unchanged from run into march declared a foot that was just leaving
+## the ground a loaded mid-stance walking foot; the crossfade then dragged
+## that planted sole forward (20° brake: 16.9 cm drift). Map the gait events
+## instead: run stance onto march stance and run flight onto the march
+## toe-off, per half cycle, so both feet keep their opposition.
+func _brake_carry_phase(run_phase: float) -> float:
+	var run_stance := _contact_stance("run")
+	var march_stance := _contact_stance("march")
+	var half := fposmod(run_phase, 0.5)
+	var mapped := half * march_stance / run_stance if half <= run_stance else march_stance + (half - run_stance) * 0.1
+	return fposmod(run_phase - half + mapped, 1.0)
+
+
+## Share of one stride a foot bears weight, per figure family and gait.
+func _contact_stance(action: String) -> float:
+	var stance := 0.40 if action == "run" else (0.51 if action == "retreat" else 0.58)
+	if _motion.civilian:
+		stance = 0.32 if action == "run" else 0.53
+	elif active_model_path.contains("meshy/") or active_model_path.begins_with("res://assets/characters/hero_meshy_italia_"):
+		stance = 0.40 if action == "run" else 0.56
+	if _uses_youth_mocap() and action in ["march", "run"]:
+		stance = 0.35 if action == "run" else 0.56
+	if _gait_comparison != null and _gait_comparison.stance.has(action):
+		stance = float(_gait_comparison.stance[action])
+	return stance
+
+
 func _step_off_phase(action: String) -> float:
 	if action not in ["march", "run"]:
 		return 0.0
@@ -1026,7 +1257,17 @@ func _uses_youth_mocap() -> bool:
 
 
 func _sample_combat_pose(technique: String, progress: float, preparing: bool = false) -> void:
-	if _uses_youth_mocap() and animator.has_animation(technique):
+	var strike := _youth_strike(technique)
+	if _take_strike_clip(strike):
+		# The Meshy boy: Meshy's clip at the domain's exact phase.
+		var key := str(strike[0])
+		_playback_animation(key, false)
+		if animator.current_animation != key:
+			animator.play(key, 0.0)
+		animator.seek(youth_strike_seconds(technique, strike, progress), true)
+		animator.advance(0.0)
+		_motion.stabilize_authored_support(_authored_combat_anchors, str(strike[4]))
+	elif _uses_youth_mocap() and animator.has_animation(technique):
 		# The domain owns elapsed time and contact windows. Use that exact
 		# phase, not an independently advancing cosmetic attack timer.
 		var animation := _playback_animation(technique,false)
@@ -1067,6 +1308,8 @@ func locomotion_stride(action: String) -> float:
 		return float(_gait_comparison.strides[action]) * model_scale
 	if _uses_youth_mocap() and YOUTH_MOCAP_STRIDES.has(action):
 		return float(YOUTH_MOCAP_STRIDES[action])*model_scale
+	if _uses_owner_civilian() and MeshyCharacters.owner_stride(meshy_asset_id, action) > 0.0:
+		return MeshyCharacters.owner_stride(meshy_asset_id, action) * model_scale
 	if _motion.available and _motion.civilian:
 		return maxf(0.01, _motion.gait_stride(action, speed / model_scale, _stride_turn_rate) * model_scale)
 	var soldier_gait := active_model_path.begins_with("res://assets/soldiers/") or active_model_path.begins_with("res://assets/meshy/characters/") or active_model_path.begins_with("res://assets/characters/hero_meshy_italia_")
@@ -1075,6 +1318,25 @@ func locomotion_stride(action: String) -> float:
 		soldier_gait = soldier_gait or active_model_path.begins_with("res://assets/village_characters/" + family + "_")
 	var stride := float(COMPANY_STRIDES.get(action, 1.75)) if soldier_gait else (1.10 if action == "march" else 1.49)
 	return stride * model_scale
+
+
+var _dialog_performance := preload("res://scripts/visuals/conversation_performance.gd").new()
+
+
+func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: float, span: float) -> bool:
+	if not _resident_prop_kind.is_empty() or _carrying_jug or _carrying_basket or _service_external or _has_sword or _has_shield or not _combat_id.is_empty():
+		return false
+	if _library_asset().is_empty() or speed > .12:
+		return false
+	sample_pose("talk" if is_speaker else "idle",fposmod(seconds / (1.7 if is_speaker else 3.6),1.0))
+	_dialog_performance.sample(animator,_motion.skeleton,_library_asset(),is_speaker,cue_id,seconds,span)
+	var smile := 0.0
+	if is_speaker and meshy_asset_id == "story_rutilus" and cue_id == "capua_rutilus_hearth":
+		smile = smoothstep(.20, .64, seconds) * (1.0 - smoothstep(.89, 1.48, seconds))
+	_face.sample_dialogue_expression(seconds, is_speaker, "joke" in cue_id or "react_help" in cue_id, _dialog_performance.last_weight, smile)
+	_apply_gaze(1.0/60)
+	_update_pose_dress()
+	return true
 
 
 func sample_pose(action: String, normalized: float) -> void:
@@ -1096,23 +1358,38 @@ func sample_pose(action: String, normalized: float) -> void:
 
 
 func _play(action: String, normalized: float, blend: float) -> void:
+	if action == "idle" and clip != "idle":
+		# Coming to a stand starts with the plain stance; breaks come later.
+		_variant_turn = 0
 	_gaze.restore()
 	_motion18.restore()
 	if action != "attack":
 		_strike_windup = 0.0
 	var continuous_gait := action in ["march", "run"] and clip in ["idle", "march", "run"]
-	_motion.capture_transition(blend if action != clip else 0.0, continuous_gait)
+	var name_in_file := _clip_variant(action)
+	_take_library_clip(name_in_file)
+	# A change of variant inside the same clip is a change of pose all the same.
+	_motion.capture_transition(blend if action != clip or name_in_file != _file_clip else 0.0, continuous_gait)
 	clip = action
+	_file_clip = name_in_file
+	_variant_left = 0.0
 	if action not in ["attack","train","block"]:
 		_armed_style = ""
 	_update_weapon_visibility()
 	phase = clampf(normalized,0,1)
 	if not animator: return
-	var name_in_file := action
 	if not animator.has_animation(name_in_file):
 		name_in_file = "attack" if action == "train" else "idle"
 	if not animator.has_animation(name_in_file): return
-	var animation := _playback_animation(name_in_file, action in LOOPS)
+	var looping := action in LOOPS or (name_in_file == action and _library_loops(action))
+	if name_in_file != action and _animation_sources.has(name_in_file):
+		# A library clip standing in for the game's clip keeps Meshy's own loop
+		# flag: a single break (a scratch, a stretch) holds its last frame
+		# until the next stance takes over instead of jumping back to its start.
+		looping = bool((MeshyMotions.catalog().get(name_in_file, {}) as Dictionary).get("loop", false))
+	var animation := _playback_animation(name_in_file, looping)
+	if _clip_variant_count(action) > 1:
+		_variant_left = animation.length * (1.0 - phase)
 	# Every bound CharacterMotion rig already owns the skeletal crossfade.
 	# Let the imported clip produce its unblended destination pose; otherwise
 	# the native mixer and the saved skeletal transition blend it twice.
@@ -1122,6 +1399,100 @@ func _play(action: String, normalized: float, blend: float) -> void:
 	animator.advance(0)
 	_apply_motion()
 	_update_pose_dress()
+
+
+## The clip in the model's file that stands for one of the game's clips. A
+## figure with several standing or talking clips from the animation library
+## takes them in turn; the game's own clip name stays what it was.
+func _clip_variant(action: String) -> String:
+	if not animator:
+		return action
+	var listed := _variant_list(action)
+	if action == "idle" and _takes_idle_breaks() and not _idle_breaks_free():
+		# Busy (a load, a word, a sword, a pose): the stance without breaks.
+		listed = CLIP_VARIANTS.idle if _uses_owner_civilian() else []
+	var options: Array = []
+	for name: String in listed:
+		if _can_stand_in(name):
+			options.append(name)
+	return action if options.is_empty() else str(options[_variant_turn % options.size()])
+
+
+func _clip_variant_count(action: String) -> int:
+	if not animator:
+		return 1
+	var seen := {}
+	for name: String in _variant_list(action):
+		if _can_stand_in(name):
+			seen[name] = true
+	return maxi(1, seen.size())
+
+
+## Whether a listed stance can stand in for the game's clip on this figure.
+## The youth only with clips of his own file, never through the bridge.
+func _can_stand_in(name: String) -> bool:
+	if name in (IDLE_BREAK_SKIP.get(meshy_asset_id, []) as Array):
+		return false
+	if _library_asset() == CIVIL_YOUTH_LIBRARY:
+		return animator.has_animation(name) and not _animation_sources.has(name)
+	return can_play(name)
+
+
+func _variant_list(action: String) -> Array:
+	if role == "player" and meshy_asset_id == MeshyCharacters.PLAYER_YOUTH and PLAYER_YOUTH_CLIPS.has(action) and not animator.has_animation(action):
+		return PLAYER_YOUTH_CLIPS[action]
+	if action == "idle" and _takes_idle_breaks():
+		return YOUTH_IDLE_BREAKS if _library_asset() == CIVIL_YOUTH_LIBRARY else IDLE_BREAKS
+	if CLIP_VARIANTS.has(action) and _uses_owner_civilian():
+		return CLIP_VARIANTS[action]
+	if action == "wave" and _uses_owner_civilian() and not animator.has_animation("wave"):
+		# Meshy's own one-handed wave from the library (move_sets ambient.greet).
+		return ["wave_one_hand"]
+	return []
+
+
+## A clip of Meshy's animation library the figure's own file does not carry:
+## carried over to this figure's body the first time it is asked for.
+func _take_library_clip(action: String) -> void:
+	var asset := _library_asset()
+	if not animator or animator.has_animation(action) or asset.is_empty() or not is_instance_valid(_motion.skeleton):
+		return
+	# The game's own fighting techniques keep the display their hits are measured on.
+	if action in CharacterMotion.TECHNIQUES:
+		return
+	if MeshyMotions.ensure(animator, _motion.skeleton, asset, action):
+		_animation_sources[action] = animator.get_animation(action)
+
+
+## Under which name this figure takes clips of the motion library: a figure on
+## Meshy's rig by its own id, the civil youth through his bridge; else none.
+func _library_asset() -> String:
+	if _uses_owner_civilian():
+		return meshy_asset_id
+	if active_model_path.begins_with(CIVIL_YOUTH_FILES):
+		return CIVIL_YOUTH_LIBRARY
+	return ""
+
+
+func _library_loops(action: String) -> bool:
+	return not _library_asset().is_empty() and bool((MeshyMotions.catalog().get(action, {}) as Dictionary).get("loop", false))
+
+
+## Whether this figure can play a clip: from its own file or from the library.
+func can_play(action: String) -> bool:
+	if animator and animator.has_animation(action):
+		return true
+	var asset := _library_asset()
+	return not asset.is_empty() and MeshyMotions.can_carry(animator, asset) and MeshyMotions.has_clip(action)
+
+
+## A raised hand for someone who comes near: the figure's own wave or Meshy's
+## library wave; figures without either speak.
+func greet() -> void:
+	if animator and _uses_owner_civilian() and speed < 0.06 and (animator.has_animation("wave") or _clip_variant("wave") != "wave"):
+		cue("wave")
+	else:
+		cue("talk")
 
 
 func _playback_animation(name_in_file: String, looping: bool) -> Animation:
@@ -1143,10 +1514,16 @@ func _playback_animation(name_in_file: String, looping: bool) -> Animation:
 
 
 func set_jug_carry(enabled: bool) -> void:
+	set_handle_carry(enabled, false)
+
+
+func set_handle_carry(jug: bool, basket: bool) -> void:
+	var enabled := jug or basket
 	_gaze.restore()
-	if _carrying_jug == enabled:
+	if _carrying_jug == enabled and _carrying_basket == basket:
 		return
 	_carrying_jug = enabled
+	_carrying_basket = basket
 	if not _combat_id.is_empty() or _service_external:
 		return
 	# Resample once so release also removes the last held arm pose.
@@ -1199,6 +1576,9 @@ func _sync_resident_prop() -> void:
 		return
 	_motion.carry_left()
 	_hands.set_grip(.65)
+	if _resident_prop_kind == "basket" and HandleHook.fits(skeleton):
+		_hang_basket_from_hook(skeleton)
+		return
 	var correction := skeleton.get_bone_global_rest(hand).basis.orthonormalized().inverse()
 	var pose := skeleton.global_transform * skeleton.get_bone_global_pose(hand)
 	var offset := Vector3(0,-.24,.055)
@@ -1217,23 +1597,270 @@ func _sync_resident_prop() -> void:
 	_resident_prop.show()
 
 
+## A hand with finger joints carries the basket by its handle: the fingers
+## close to a hook and the handle lies in it where their skin bears it
+## (handle_hook.gd). The basket hangs plumb under the hand.
+func _hang_basket_from_hook(skeleton: Skeleton3D) -> void:
+	var hand := skeleton.find_bone("Hand_L")
+	var upright := skeleton.global_basis.orthonormalized()
+	var scale := skeleton.global_basis.get_scale().y
+	_motion.reach_world_wrist("L", skeleton.to_global(skeleton.get_bone_global_pose(hand).origin), upright * HandleHook.turn(skeleton, "L"))
+	var gaius := meshy_asset_id == "story_gaius"
+	HandleHook.close(skeleton, "L", GAIUS_BASKET_KNUCKLES if gaius else {})
+	skeleton.force_update_all_bone_transforms()
+	var handle: Dictionary = HandleHook.handle(_resident_prop, "basket", BASKET_HANDLE_FROM_M, BASKET_HANDLE_HALF_M)
+	var crook: Vector3
+	if gaius:
+		crook = skeleton.get_bone_global_pose(hand) * (GAIUS_BASKET_CONTACT / scale)
+		upright *= Basis(Vector3.UP,deg_to_rad(5.10)) * Basis(Vector3.BACK,deg_to_rad(-2.63))
+	else:
+		var line := PackedVector3Array()
+		for point: Vector3 in handle.line:
+			if absf(point.x - Vector3(handle.middle).x) * BASKET_SIZE <= BASKET_HAND_HALF_M:
+				line.append((point - Vector3(handle.middle)) * BASKET_SIZE / scale)
+		crook = HandleHook.crook(skeleton, body, "L", active_model_path, line, float(handle.radius) * BASKET_SIZE / scale)
+	var basis := upright.scaled(Vector3.ONE * BASKET_SIZE)
+	_resident_prop.global_transform = Transform3D(basis, skeleton.to_global(crook) - basis * Vector3(handle.middle))
+	_resident_prop.show()
+
+
+## Whether this figure closes its hands on real finger joints.
+func hand_joints() -> bool:
+	return _hands.jointed() and _motion.available and is_instance_valid(_motion.skeleton)
+
+
+## World frame of a hand that lays its fingers across a bar through `at`
+## (axis: the bar's direction) or its open palm on a surface (axis zero).
+## palm: the way the palm faces. The hand continues the arm from the shoulder.
+func hand_frame(side: String, at: Vector3, axis: Vector3, palm: Vector3, along: Vector3 = Vector3.ZERO, prefer: Vector3 = Vector3.ZERO) -> Basis:
+	var skeleton := _motion.skeleton
+	# `along` fixes where the fingers point for a handle that moves in the
+	# hand; without it they continue the arm from the shoulder.
+	var reach := along if along.length_squared() > 0.000001 else at - skeleton.to_global(skeleton.get_bone_global_pose(skeleton.find_bone("Arm_" + side)).origin)
+	var normal := palm.normalized()
+	var fingers := reach - normal * reach.dot(normal)
+	if axis.length_squared() > 0.000001:
+		var bar := axis.normalized()
+		fingers = reach - bar * reach.dot(bar)
+		if fingers.length_squared() < 0.0001:
+			fingers = bar.cross(palm)
+		fingers = fingers.normalized()
+		normal = bar.cross(fingers).normalized()
+		# `prefer`: the side of the bar the palm already lies on.
+		if normal.dot(prefer if prefer.length_squared() > 0.000001 else palm) < 0.0:
+			normal = -normal
+	if fingers.length_squared() < 0.0001:
+		fingers = normal.cross(Vector3.UP) if absf(normal.y) < 0.9 else normal.cross(Vector3.RIGHT)
+	fingers = fingers.normalized()
+	var inward := normal * _hands.bend(side)
+	return Basis(fingers.cross(inward), fingers, inward).orthonormalized()
+
+
+func _grasp_frame(side: String, grasp: Dictionary) -> Basis:
+	# The palm keeps the side of a bar it has taken: the hint decides only
+	# where the hand first meets the handle, never while it holds it.
+	var memory: Dictionary = _grasp_memory.get(side, {})
+	var prefer := Vector3.ZERO
+	if not memory.is_empty() and int(memory.tick) == _grasp_tick - 1 and Vector3(memory.at).distance_to(grasp.at) < 0.15:
+		prefer = memory.normal
+	var axis: Vector3 = grasp.get("axis", Vector3.ZERO)
+	var along: Vector3 = _hooked_fingers(side, grasp.at, axis) if grasp.get("hooked", false) else grasp.get("along", Vector3.ZERO)
+	# A handle tipped by the wrist: the hand keeps the hold it took and turns with it.
+	if grasp.has("turned"):
+		var turned: Basis = grasp.turned
+		along = turned * _hooked_fingers(side, grasp.taken_at, turned.inverse() * axis)
+	var frame := hand_frame(side, grasp.at, axis, grasp.palm, along, prefer)
+	var kept := frame if axis.length_squared() > 0.000001 else Basis()
+	var barred := axis.length_squared() > 0.000001
+	var blend := float(grasp.get("blend", 0.0))
+	if grasp.has("to_palm"):
+		var to_axis: Vector3 = grasp.get("to_axis", Vector3.ZERO)
+		var to_along: Vector3 = _hooked_fingers(side, grasp.at, to_axis) if grasp.get("to_hooked", false) else grasp.get("to_along", Vector3.ZERO)
+		var next := hand_frame(side, grasp.at, to_axis, grasp.to_palm, to_along, prefer)
+		if to_axis.length_squared() > 0.000001:
+			kept = next
+			barred = true
+		if blend > 0.0:
+			frame = Basis(frame.get_rotation_quaternion().slerp(next.get_rotation_quaternion(), clampf(blend, 0.0, 1.0)))
+	if barred:
+		_grasp_memory[side] = {"tick": _grasp_tick, "at": grasp.at, "normal": kept.z * _hands.bend(side)}
+	return frame
+
+
+## Fingers of a hand hooked on a bar: hanging from a wrist above it while the
+## bar is below the shoulder, continuing the raised arm once the bar is lifted
+## to shoulder height, where a wrist above it would be out of reach.
+func _hooked_fingers(side: String, at: Vector3, axis: Vector3) -> Vector3:
+	var skeleton := _motion.skeleton
+	var reach := at - skeleton.to_global(skeleton.get_bone_global_pose(skeleton.find_bone("Arm_" + side)).origin)
+	var bar := axis.normalized()
+	var across := reach - bar * reach.dot(bar)
+	# Only a bar that also lies across the arm gives the raised hand a direction.
+	var raised := smoothstep(-0.05, 0.15, reach.y) * smoothstep(0.03, 0.2, across.length())
+	if raised <= 0.0:
+		return Vector3.DOWN
+	return Vector3.DOWN.lerp(across.normalized(), raised).normalized()
+
+
+## World direction from this hand's shoulder to the other one: toward the
+## middle of the body.
+func hand_medial(side: String) -> Vector3:
+	var skeleton := _motion.skeleton
+	var here := skeleton.get_bone_global_pose(skeleton.find_bone("Arm_" + side)).origin
+	var there := skeleton.get_bone_global_pose(skeleton.find_bone("Arm_" + ("R" if side == "L" else "L"))).origin
+	return (skeleton.global_basis * (there - here)).normalized()
+
+
+## Each hand: {hold} and, when it is on something, {at, axis, palm, weight,
+## bearing}: the handle lies in the crook of the closed fingers (bearing 0)
+## or the load on the open palm (bearing 1). A hand holds only what its
+## fingers have closed on; being near a handle is not a grip.
+func apply_hand_grasps(left: Dictionary, right: Dictionary, lean_degrees: float = 0.0) -> void:
+	if role != "player" or not hand_joints() or not _combat_id.is_empty() or _service_external:
+		return
+	if lean_degrees > 0.0:
+		_motion.water_upper_body(lean_degrees)
+	var skeleton := _motion.skeleton
+	var size := skeleton.global_basis.get_scale().y
+	_grasp_tick += 1
+	var errors := Vector2.ZERO
+	var wrists := {"left": Vector3.INF, "right": Vector3.INF}
+	for side: String in ["L", "R"]:
+		var grasp := left if side == "L" else right
+		if not grasp.has("at") or not Vector3(grasp.at).is_finite():
+			continue
+		var frame := _grasp_frame(side, grasp)
+		var wrist: Vector3 = grasp.at - frame * (_hands.contact_centre(side, float(grasp.get("bearing", 0.0)), float(grasp.get("span", 0.0))) * size)
+		var rest := skeleton.get_bone_global_rest(skeleton.find_bone("Hand_" + side)).basis.orthonormalized()
+		var error := _motion.reach_world_wrist(side, wrist, frame * rest.inverse(), float(grasp.get("weight", 1.0)))
+		wrists["left" if side == "L" else "right"] = wrist
+		if side == "L":
+			errors.x = error
+		else:
+			errors.y = error
+	_hands.spans = Vector2(float(left.get("span", 0.0)), float(right.get("span", 0.0)))
+	# A Meshy hand closes its fingers only while it really holds (hand_pose.gd).
+	_hands.engaged = true
+	_hands.set_grip(.72)
+	_hands.set_sides(float(left.get("hold", 0.1)), float(right.get("hold", 0.1)))
+	_hands.engaged = false
+	set_meta("water_wrist_residual_m", errors)
+	set_meta("hand_wrist_targets", wrists)
+	_work_lean = lean_degrees
+	_work_anchor = _gaze.anchor_world()
+
+
+## Where the crook of a hand's closed fingers is right now, in world space.
+func hand_crook(side: String, span: float = 0.0) -> Vector3:
+	var skeleton := _motion.skeleton
+	return skeleton.global_transform * (skeleton.get_bone_global_pose(skeleton.find_bone("Hand_" + side)) * _hands.contact_centre(side, 0.0, span))
+
+
 ## Late water-interaction layer, after the authored locomotion pose. This uses
 ## the fitted live rig rather than replacing the character or scaling its arms.
-func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0) -> void:
+## hold: closure of the left and right hand, 0 open to 1 closed around what
+## it carries. A hand only holds what its fingers have closed on.
+func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0, hold: Vector2 = Vector2(.72, .72)) -> void:
 	if role != "player" or not _motion.available or not _combat_id.is_empty() or _service_external:
 		return
 	if lean_degrees > 0.0:
 		_motion.water_upper_body(lean_degrees)
 	var left_error := _motion.reach_world_wrist("L",left,orientation,weights.x) if left.is_finite() else 0.0
 	var right_error := _motion.reach_world_wrist("R",right,orientation,weights.y) if right.is_finite() else 0.0
+	_hands.engaged = true
 	_hands.set_grip(.72)
+	_hands.set_sides(hold.x, hold.y)
+	_hands.engaged = false
 	set_meta("water_wrist_residual_m",Vector2(left_error,right_error))
+
+
+## Where a hand with real finger joints points right now, in the skeleton's
+## own space: {"wrist", "fingers", "thumb", "palm"} - palm is the direction
+## the inside of the hand faces. Empty for a hand without finger joints.
+func finger_hand(side: String) -> Dictionary:
+	var rig := _motion.skeleton
+	if not is_instance_valid(rig):
+		return {}
+	var word := "Left" if side == "L" else "Right"
+	var hand := rig.find_bone("Hand_" + side)
+	var middle := rig.find_bone(word + "HandMiddle1")
+	var thumb := rig.find_bone(word + "HandThumb1")
+	if hand < 0 or middle < 0 or thumb < 0:
+		return {}
+	var wrist := rig.get_bone_global_pose(hand).origin
+	var fingers := (rig.get_bone_global_pose(middle).origin - wrist).normalized()
+	var to_thumb := rig.get_bone_global_pose(thumb).origin - wrist
+	to_thumb = (to_thumb - fingers * to_thumb.dot(fingers)).normalized()
+	var palm := to_thumb.cross(fingers) if rig.get_bone_global_rest(hand).origin.x < 0.0 else fingers.cross(to_thumb)
+	return {"wrist": wrist, "fingers": fingers, "thumb": to_thumb, "palm": palm.normalized()}
+
+
+## Film pose for a figure with real fingers: both forearms come up in front of
+## the belly, palms up - the right hand shows what lies on it, the left one
+## bears what stands on it. Shoulders, elbows and wrists turn; nothing is stretched.
+## Hold both hands out from this frame on. What lies on a palm is placed from
+## the live pose in the same frame; waiting for the next pose update left the
+## first picture of a hand insert aimed at the hanging hand.
+func present_hands(amount: float) -> void:
+	var raised := amount > 0.0 and presenting_hands <= 0.0
+	presenting_hands = amount
+	if raised:
+		_apply_presenting_hands()
+
+
+func _apply_presenting_hands() -> void:
+	if presenting_hands <= 0.0 or not _motion.available or clip not in ["idle", "talk", "look"]:
+		return
+	var rig := _motion.skeleton
+	for side: String in ["L", "R"]:
+		var word := "Left" if side == "L" else "Right"
+		var hand := rig.find_bone("Hand_" + side)
+		var middle := rig.find_bone(word + "HandMiddle1")
+		var thumb := rig.find_bone(word + "HandThumb1")
+		if hand < 0 or middle < 0 or thumb < 0:
+			return
+		# The figure looks along the skeleton's +Z; its own outside is where the arm hangs.
+		var out := signf(rig.get_bone_global_rest(hand).origin.x)
+		var rest_wrist := rig.get_bone_global_rest(hand).origin
+		var rest_fingers := (rig.get_bone_global_rest(middle).origin - rest_wrist).normalized()
+		var rest_thumb := rig.get_bone_global_rest(thumb).origin - rest_wrist
+		var rest_frame := Basis(rest_fingers, rest_fingers.cross(rest_thumb).normalized(), rest_fingers.cross(rest_fingers.cross(rest_thumb)).normalized())
+		var fingers := Vector3(-out * (0.34 if side == "L" else 0.16), 0.06, 1.0).normalized()
+		var to_thumb := Vector3(out, 0.10, 0.0)
+		var frame := Basis(fingers, fingers.cross(to_thumb).normalized(), fingers.cross(fingers.cross(to_thumb)).normalized())
+		var turn := frame * rest_frame.inverse()
+		rig.force_update_all_bone_transforms()
+		var shoulder := rig.get_bone_global_pose(rig.find_bone("Arm_" + side)).origin
+		var arm: float = rig.get_bone_rest(rig.find_bone("Forearm_" + side)).origin.length() + rig.get_bone_rest(hand).origin.length()
+		var wrist := shoulder + Vector3(-out * (0.10 if side == "L" else 0.04), -0.56 if side == "L" else -0.50, 0.50) * arm
+		_motion.reach_world_wrist(side, rig.to_global(wrist), rig.global_basis.orthonormalized() * turn, smoothstep(0.0, 1.0, presenting_hands))
 
 
 func _apply_jug_carry() -> void:
 	if _carry_weight > 0.0 and role == "player" and clip in ["idle","march","run","talk"] and _combat_id.is_empty() and not _service_external:
 		_motion.carry_left(smoothstep(0.0, 1.0, _carry_weight))
+		_hands.engaged = true
 		_hands.set_grip(lerpf(0.18, .65, _carry_weight))
+		# The jug hangs from the left hand; the right one stays loose.
+		_hands.set_sides(lerpf(0.1, 1.0, _carry_weight), 0.3 if clip == "run" else 0.1)
+		_hands.engaged = false
+		if hand_joints():
+			# Fingers lie across the upright handle, the palm toward the jug.
+			var skeleton := _motion.skeleton
+			var hand := skeleton.find_bone("Hand_L")
+			var wrist := skeleton.to_global(skeleton.get_bone_global_pose(hand).origin)
+			var inside := -skeleton.global_basis.x.normalized() * signf(skeleton.get_bone_global_rest(hand).origin.x)
+			var frame := hand_frame("L", hand_crook("L"), skeleton.global_basis.y, inside)
+			if _carrying_basket:
+				var axis := global_basis.z.slide(Vector3.UP).normalized()
+				frame = hand_frame("L", hand_crook("L"), axis, inside, Vector3.DOWN)
+			_motion.reach_world_wrist("L", wrist, frame * skeleton.get_bone_global_rest(hand).basis.orthonormalized().inverse(), smoothstep(0.0, 1.0, _carry_weight))
+
+
+## Marcus as his own figure: the village child, or the separate family kept
+## for the arena and the grown man. Never the player's body.
+func is_marcus_figure() -> bool:
+	return MarcusModel.owns(active_model_path) or (meshy_asset_id == MeshyCharacters.YOUTH_FRIEND and _uses_owner_civilian())
 
 
 func _uses_owner_civilian() -> bool:
@@ -1299,6 +1926,7 @@ func _advance_motion18(delta: float) -> void:
 
 
 func _apply_motion(review: bool = false) -> void:
+	_resident_walk_style.sampled_clip = ""
 	if _gait_comparison != null and clip in ["march", "run"]:
 		_gait_comparison.apply(_motion.skeleton, clip, phase)
 		_motion.blend_transition()
@@ -1307,11 +1935,19 @@ func _apply_motion(review: bool = false) -> void:
 	if _uses_owner_civilian():
 		# These are the actual fitted and tested imported body clips. Never
 		# replace them with the procedural base-rig pose at the same time.
+		if not review and not _posed and role == "resident" and clip == "march" and detail <= 1 \
+				and not _conversation_focused and _resident_prop_kind.is_empty() and not _has_sword and not _has_shield:
+			_resident_walk_style.apply(animator, _motion.skeleton, meshy_asset_id, phase, speed)
 		_motion.blend_transition()
+		_apply_presenting_hands()
 		return
 	if active_model_path.begins_with("res://assets/characters/hero_meshy_italia_"):
 		# Preserve the fitted adolescent rig's authored limb and sword clips.
 		_motion.blend_transition()
+		# Loose fingers at rest, a closed hand around the hilt it carries.
+		_hands.held.y = 0.92 if _has_sword else -1.0
+		_hands.spans = Vector2.ZERO
+		_hands.set_sides(0.3 if clip == "run" else 0.1, 0.3 if clip == "run" else 0.1)
 		_apply_jug_carry()
 		return
 	if clip in ["attack","train","block"] and _can_armed_style(_armed_style):
@@ -1329,7 +1965,8 @@ func _apply_motion(review: bool = false) -> void:
 	elif clip in ["attack", "train"] and role in ["player", "companion"] and not _has_sword:
 		_hands.set_grip(0.18 + 0.82 * sin(phase * PI))
 		_motion.combat("jab_right", phase)
-	elif clip in ["work", "gather"] and animator and not animator.has_animation(clip):
+	elif clip in ["work", "gather"] and animator and not animator.has_animation(_file_clip):
+		# Only where no Meshy clip plays (legacy rigs without a work track).
 		_hands.set_grip(0.34)
 		_motion.imported_work(phase)
 	else:
@@ -1421,6 +2058,12 @@ func set_cinematic_detail(enabled: bool) -> void:
 		_lod_profile = ""
 
 
+## Whether there is anybody to see. Someone whose own figure is not installed
+## has no body, and nobody stands in for them.
+func shown() -> bool:
+	return is_instance_valid(body)
+
+
 func refresh_lod(camera: Camera3D) -> void:
 	if not is_instance_valid(camera) or not body: return
 	if _cinematic_detail:
@@ -1509,6 +2152,8 @@ func _process(delta: float) -> void:
 			var next := _locomotion_clip()
 			if next != clip:
 				var carry_phase := phase if clip in ["march", "run"] and next in ["march", "run"] else 0.0
+				if clip == "run" and next == "march":
+					carry_phase = _brake_carry_phase(phase)
 				if next in ["march", "run"] and clip not in ["march", "run"]:
 					carry_phase = _step_off_phase(next)
 				_play(next, carry_phase, _locomotion_blend(next, 0.20 if _uses_youth_mocap() else (ENEMY_RECOVER_BLEND if role == "enemy" and clip in ENEMY_CUE_BLENDS else 0.13)))
@@ -1523,16 +2168,51 @@ func _process(delta: float) -> void:
 			advance = _strike_clip_time(_strike_elapsed+delta)-_strike_clip_time(_strike_elapsed)
 			_strike_elapsed += delta
 		animator.advance(advance)
+		if _variant_left > 0.0 and _clip_variant_count(clip) > 1 and not _posed:
+			_variant_left -= advance
+			if _variant_left <= 0.0:
+				# The clip has run once through: the next one of its kind takes over.
+				_variant_turn += 1
+				if _clip_variant(clip) != _file_clip:
+					var held := _remaining
+					_play(clip, 0.0, 0.35)
+					_remaining = held
+				else:
+					_variant_left = animator.current_animation_length
 		if animator.current_animation != "":
 			phase = animator.current_animation_position / animator.current_animation_length
+	elif animator and _variant_left > 0.0 and _clip_variant_count(clip) > 1 and not _posed:
+		# A single Meshy break (a scratch, a stretch) has ended on its last
+		# frame: the next stance takes over from that pose.
+		_variant_left = 0.0
+		_variant_turn += 1
+		var held := _remaining
+		_play(clip, 0.0, 0.35)
+		_remaining = held
 	_apply_motion()
 	_advance_motion18(delta)
-	_sync_resident_prop()
 	_plant_contacts(delta)
 	_ground_youth()
 	_face.advance(delta,clip,detail)
 	_apply_gaze(delta)
 	_update_cloth_sway(delta)
+	# Setting a carried prop earlier leaves it above the planted hand.
+	_sync_resident_prop()
+
+
+## Standing with nothing to do: the player's figure and the named story
+## figures take Meshy's idle breaks. Any step, word, load or pose ends them.
+func _takes_idle_breaks() -> bool:
+	return (role == "player" or _uses_owner_civilian()) and not _library_asset().is_empty()
+
+
+func _idle_breaks_free() -> bool:
+	if not _takes_idle_breaks():
+		return false
+	return speed < 0.05 and absf(_turn_rate) < 0.2 and detail <= 1 and not _posed and not _service_external \
+		and _combat_id.is_empty() and _combat_preparing.is_empty() and not _carrying_jug and not _has_sword and not _loaned_gear \
+		and not _conversation_focused and _motion18_id.is_empty() and _resident_prop_kind.is_empty() \
+		and not is_instance_valid(_social_focus.partner) and not is_instance_valid(_social_focus.speaker)
 
 
 ## Measurement switch (before/after); production player keeps it on.
@@ -1641,6 +2321,26 @@ func _physics_process(delta: float) -> void:
 			global_rotation = heading
 
 
+func set_work_gaze(point: Vector3) -> void:
+	# A new action starts at its own point; within one the gaze travels.
+	if _work_gaze_age > 2 or not _work_gaze.is_finite():
+		_work_gaze = point
+	_work_gaze_goal = point
+	_work_gaze_age = 0
+
+
+## The work point as the head layer must see it. The head is aimed before the
+## upper body leans over the work, so the lean is taken out of the direction
+## and the direction is read from where the head really was.
+func _work_gaze_point() -> Vector3:
+	var anchor := _gaze.anchor_world()
+	var toward := _work_gaze - (_work_anchor if _work_anchor.is_finite() else anchor)
+	if absf(_work_lean) > 0.01 and is_instance_valid(_gaze.skeleton):
+		var frame := _gaze.skeleton.global_basis.orthonormalized()
+		toward = frame * (Basis(Vector3.RIGHT, -deg_to_rad(_work_lean)) * (frame.inverse() * toward))
+	return anchor + toward
+
+
 func _apply_gaze(delta: float) -> void:
 	var relevant := role in ["player", "companion"] or is_instance_valid(_social_focus.target())
 	# The original youth has a chest/neck but no independent eyeball rig.
@@ -1651,6 +2351,12 @@ func _apply_gaze(delta: float) -> void:
 	# registered. The same reversible head layer returns to neutral smoothly;
 	# suspending it used to expose whichever sideways pose was in the clip.
 	var point := Vector3.INF if clip == "run" else _social_focus.point()
+	_work_gaze_age += 1
+	if work_gaze_enabled and _work_gaze_age <= 2 and _work_gaze.is_finite() and not is_instance_valid(_social_focus.target()):
+		# The eyes leave one thing for the next; they do not jump with the phase.
+		_work_gaze = _work_gaze.lerp(_work_gaze_goal, 1.0 - exp(-4.0 * clampf(delta, 0.0, 0.1)))
+		point = _work_gaze_point()
+		natural_scan = false
 	_gaze.apply(delta, global_basis, point, clip, relevant and _gaze_allowed(), natural_scan, upper_body)
 
 
@@ -1698,6 +2404,45 @@ func _ground_youth() -> void:
 		# (lower) ground, not on the capsule's centre support.
 		var uneven := _motion._terrain_active and _motion.terrain_uneven()
 		_youth_soles.apply_to_floor(youth_ground_floor_y + _terrain_floor_offset,clip,phase,0.0 if uneven else .16)
+		if uneven:
+			_clear_youth_soles()
+
+
+## The recorded stride reaches below the body's support plane before each
+## landing. Level ground absorbs that in the pelvis pass above; on a grade
+## that pass may only remove floating, so the landing sole sank into the
+## rising ground (20° jog: 35 samples deeper than 2.5 cm, 9.1 cm at most).
+## Each foot now clears its own sampled ground: only a penetrating foot is
+## lifted, with unchanged leg lengths. Never the body, capsule or a planted
+## sole that already rests on its ground.
+const YOUTH_SOLE_CLEAR_MAX_M := .16
+func _clear_youth_soles() -> void:
+	var collision_owner := get_parent() as CharacterBody3D
+	if collision_owner == null or not _terrain_contacts_enabled(collision_owner):
+		return
+	var rig := _motion.skeleton
+	var space := collision_owner.get_world_3d().direct_space_state
+	for side in 2:
+		var label := "L" if side == 0 else "R"
+		var bone := rig.find_bone("Foot_" + label)
+		if bone < 0:
+			continue
+		var ankle := rig.global_transform * rig.get_bone_global_pose(bone).origin
+		var query := PhysicsRayQueryParameters3D.create(ankle + Vector3.UP * .22, ankle + Vector3.DOWN * .50, 1, [collision_owner.get_rid()])
+		var hit := space.intersect_ray(query)
+		if hit.is_empty():
+			continue
+		var normal: Vector3 = hit.normal
+		if not normal.is_finite() or normal.dot(Vector3.UP) < cos(collision_owner.floor_max_angle):
+			continue
+		var gap := _youth_soles.side_gap(side, hit.position, normal)
+		if is_finite(gap) and gap < 0.0:
+			_motion.raise_foot(label, minf(-gap / normal.y, YOUTH_SOLE_CLEAR_MAX_M), clip in ["march", "run"])
+
+
+## Read-only copy of the per-foot ground probe for measurements.
+func terrain_probe_report() -> Dictionary:
+	return _motion.terrain_report.duplicate() if _motion._terrain_active else {}
 
 
 func _terrain_contacts_enabled(collision_owner: CharacterBody3D) -> bool:
@@ -1781,16 +2526,8 @@ func _plant_contacts(delta: float) -> void:
 			_motion.capture_transition(TURN_RELEASE_BLEND)
 		_motion.reset_world_contacts()
 		return
-	var stance := 0.40 if clip == "run" else (0.51 if clip == "retreat" else 0.58)
-	if _motion.civilian:
-		stance = 0.32 if clip == "run" else 0.53
-	elif active_model_path.contains("meshy/") or active_model_path.begins_with("res://assets/characters/hero_meshy_italia_"):
-		stance = 0.40 if clip == "run" else 0.56
+	var stance := _contact_stance(clip)
 	var preserve_roll := _uses_youth_mocap() and clip in ["march","run"]
-	if preserve_roll:
-		stance = 0.35 if clip == "run" else 0.56
-	if _gait_comparison != null and _gait_comparison.stance.has(clip):
-		stance = float(_gait_comparison.stance[clip])
 	var surface_target := Callable()
 	var arena_contact := fit_marcus_arena_floor and role == "companion" and MarcusModel.owns(active_model_path) and clip in ["idle", "march", "run", "block", "train"]
 	if arena_contact and collision_owner != null and collision_owner.is_on_floor():
@@ -1894,4 +2631,9 @@ func _swept_npc_support(owner: CharacterBody3D) -> bool:
 
 
 func world_foot_supported(side: String) -> bool:
+	# A figure that walks on its own clips has no solved contact: its foot
+	# bears while the ankle is down at its standing height.
+	if _uses_owner_civilian() and is_instance_valid(_motion.skeleton) and _motion._ids.has("Foot_" + side):
+		var foot: int = _motion._ids["Foot_" + side]
+		return _motion.skeleton.get_bone_global_pose(foot).origin.y <= _motion.skeleton.get_bone_global_rest(foot).origin.y + 0.015
 	return _motion.world_foot_supported(side)

@@ -32,7 +32,10 @@ func _run() -> void:
 		actor.set_process(false)
 		actor.set_physics_process(false)
 		actor.configure("player", "italia", 12)
-		_check(actor.configure_meshy_youth(true, Outfit.for_state(model.data)), "Actual original outfit is installed: " + outfit)
+		# The childhood asks for the Meshy boy (checked below); the wool-tunic
+		# boy is requested by name, as runtime_outfit does when he stands in.
+		_check(Outfit.for_state(model.data) == (Outfit.MESHY if outfit == "civil" else outfit), "The campaign state asks for its own youth: " + outfit)
+		_check(actor.configure_meshy_youth(true, outfit), "Actual original outfit is installed: " + outfit)
 		var count := 0
 		var imported_pairs := 0
 		var procedural_pairs := 0
@@ -69,6 +72,8 @@ func _run() -> void:
 		_check(Combat.strike_kit("jab_left", model.data) == Tracks.PLAYER_UNARMED, "Another origin cannot silently use Italian original contact geometry")
 		_check(Combat.strike_kit("thrust", model.data) == Tracks.PLAYER_ARMED, "Armed contact stays in its existing measured family")
 		actor.free()
+	if Outfit.installed(Outfit.MESHY):
+		_check_meshy_boy()
 	var report := {"checks": checks, "failures": failures, "profiles": records, "visual_quality_approved": false, "android_device_test": false}
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--output="):
@@ -79,3 +84,44 @@ func _run() -> void:
 				file.store_string(JSON.stringify(report, "\t") + "\n")
 	print("YOUTH_COMBAT_PROFILE_RESULT ", JSON.stringify(report))
 	quit(0 if failures.is_empty() else 1)
+
+
+## The Meshy boy who plays the childhood: his own rig at every LOD, a Meshy
+## library clip for every technique he offers (none for the headbutt), and
+## contact on the measured tracks of the wool-tunic boy (combat_actions.gd).
+func _check_meshy_boy() -> void:
+	var model := Model.new()
+	model.new_game("italia", true, true, true)
+	var before := JSON.stringify(model.data)
+	var actor := Person.new()
+	root.add_child(actor)
+	actor.set_process(false)
+	actor.set_physics_process(false)
+	actor.configure("player", "italia", 12)
+	_check(actor.configure_meshy_youth(true, Outfit.for_state(model.data)), "The Meshy boy is installed for the childhood")
+	var offered := 0
+	for level in 4:
+		actor._reload(level)
+		_check(actor.active_model_path == String(Outfit.RESOURCES[Outfit.MESHY].path) % level, "Displayed body is the Meshy boy at LOD%d" % level)
+		var skeleton: Skeleton3D = actor._motion.skeleton
+		_check(skeleton != null and skeleton.find_bone("Pelvis") >= 0 and skeleton.find_bone("Hand_R") >= 0, "The Meshy boy's own skin is bound at LOD%d" % level)
+	for technique: String in Combat.TECHNIQUES:
+		if Combat.is_armed(technique):
+			continue
+		_check(Combat.strike_kit(technique, model.data) == "youth_" + Outfit.CIVIL, "Meshy boy contact uses the wool-tunic boy's measured tracks for " + technique)
+		_check(is_equal_approx(Combat.strike_scale(model.data, technique), 1.0), "Meshy boy contact is not scaled as an adult")
+		var strike: Array = actor._youth_strike(technique)
+		if technique in Outfit.MESHY_WITHOUT_CLIP:
+			_check(not Outfit.shows_technique(model.data, technique) and strike.is_empty(), "The Meshy boy does not offer " + technique)
+			continue
+		offered += 1
+		_check(Outfit.shows_technique(model.data, technique) and strike.size() == 5, "The Meshy boy offers " + technique)
+		if strike.size() != 5:
+			continue
+		_check(actor._take_strike_clip(strike), "Meshy library clip is carried onto the boy for " + technique)
+		var clip: Animation = actor.animator.get_animation(str(strike[0])) if actor.animator.has_animation(str(strike[0])) else null
+		_check(clip != null and float(strike[1]) < float(strike[2]) and float(strike[2]) < float(strike[3]) and float(strike[3]) <= clip.length + 0.02, "Strike window lies inside the Meshy clip for " + technique)
+	_check(offered == 11, "Eleven unarmed techniques have a Meshy clip")
+	_check(JSON.stringify(model.data) == before, "The Meshy boy's presentation never writes campaign state")
+	records.append({"outfit": Outfit.MESHY, "lods": 4, "offered_techniques": offered, "model": actor.active_model_path})
+	actor.free()

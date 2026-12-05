@@ -13,6 +13,10 @@ var output := ""
 var samples: Array[Dictionary] = []
 var game
 var graphical := false
+## Calm framebuffer per grass mesh, to prove the storm frame really moves.
+var _calm_frames: Dictionary = {}
+## Tip offset cap of the Android grass wind (WIND_TIP_MAX_M in safe_grass.gdshader).
+const GRASS_WIND_CAP_M := 0.12
 
 func _initialize() -> void:
 	if OS.get_environment("IMPERATHEN_ISOLATED_TEST") != "1":
@@ -60,6 +64,7 @@ func _check_transforms() -> void:
 	_check(Safe.transforms(record,2).is_empty(),"Truncated instance record is rejected")
 	_check(not Safe.valid_transform(Transform3D(Basis.IDENTITY.scaled(Vector3(1,0,1)),Vector3.ZERO)),"Zero-scale geometry is rejected")
 	_check(not Safe.valid_transform(Transform3D(Basis.IDENTITY,Vector3(100000,0,0))),"Out-of-world translation is rejected")
+	_check(Safe.valid_transform(Transform3D(Basis.IDENTITY,Vector3(19500,310,-19500))),"A plant in the far corner of the 40 km world is kept")
 
 
 func _bounds_rect(camera: Camera3D, box: AABB, t: Transform3D) -> Rect2:
@@ -80,7 +85,9 @@ func _frame(view: Viewport) -> Image:
 	return view.get_texture().get_image()
 
 
-func _projection(label: String, mesh: Mesh, scale: float, card := false, cpu_grass := false) -> void:
+## wind: wind_strength of the grass material for this frame (cpu_grass only),
+## 0 calm; the stray-pixel bound then grows by GRASS_WIND_CAP_M at most.
+func _projection(label: String, mesh: Mesh, scale: float, card := false, cpu_grass := false, wind := 0.0) -> void:
 	if mesh == null:
 		_check(false,label+" imported geometry missing")
 		return
@@ -105,6 +112,10 @@ func _projection(label: String, mesh: Mesh, scale: float, card := false, cpu_gra
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 8.0
 	camera.current = true
+	if cpu_grass:
+		var grass_material := Library.grass_material()
+		grass_material.set_shader_parameter("wind_time", 7.3)
+		grass_material.set_shader_parameter("wind_strength", wind)
 	var blank: Image = await _frame(view)
 	var transforms: Array[Transform3D] = [
 		Transform3D(Basis(Vector3.UP,.41).scaled(Vector3.ONE*scale),centre+Vector3(-3,0,0)),
@@ -112,8 +123,9 @@ func _projection(label: String, mesh: Mesh, scale: float, card := false, cpu_gra
 	var data := _record(transforms[0],Color(0,1,.3,.1))
 	data.append_array(_record(transforms[1],Color(0,1,.7,.2)))
 	var rectangles: Array[Rect2] = []
+	var sway_px := GRASS_WIND_CAP_M * float(view.size.y) / camera.size if cpu_grass and wind > 0.0 else 0.0
 	for t in transforms:
-		rectangles.append(_bounds_rect(camera,mesh.get_aabb(),t))
+		rectangles.append(_bounds_rect(camera,mesh.get_aabb(),t).grow(sway_px))
 	if card or cpu_grass:
 		var instance := MeshInstance3D.new()
 		instance.mesh = Safe.merge_cards(mesh,data,2,centre,not cpu_grass)
@@ -152,6 +164,18 @@ func _projection(label: String, mesh: Mesh, scale: float, card := false, cpu_gra
 					stray += 1
 		_check(hits[0]>12 and hits[1]>12,label+" both actual plants render separately: "+str(hits))
 		_check(stray <= 4,label+" no stretched pixels outside the transformed mesh bounds: "+str(stray))
+		if cpu_grass and wind <= 0.0:
+			_calm_frames[mesh] = image
+		elif cpu_grass and _calm_frames.has(mesh):
+			var calm: Image = _calm_frames[mesh]
+			var moved := 0
+			for y in image.get_height():
+				for x in image.get_width():
+					var c := calm.get_pixel(x,y)
+					var w := image.get_pixel(x,y)
+					if absf(c.r-w.r)+absf(c.g-w.g)+absf(c.b-w.b) >= .12:
+						moved += 1
+			_check(moved > 20,label+" the wind visibly moves the blades: "+str(moved)+" pixels")
 		var path := output.path_join(label+".png")
 		_check(image.save_png(path)==OK,label+" framebuffer saved")
 		samples.append({"name":label,"pixels_per_instance":hits,"stray_pixels":stray,"image":path.get_file(),"sha256":FileAccess.get_sha256(path)})
@@ -209,6 +233,10 @@ func _run() -> void:
 	if graphical and failures.is_empty():
 		await _projection("isolated-grass-near",grass_near,1.25,false,true)
 		await _projection("isolated-grass-far",grass_far,1.25,false,true)
+		await _projection("isolated-grass-near-storm",grass_near,1.25,false,true,2.5)
+		await _projection("isolated-grass-far-storm",grass_far,1.25,false,true,2.5)
+		Library.grass_material().set_shader_parameter("wind_time", -1.0)
+		Library.grass_material().set_shader_parameter("wind_strength", 1.0)
 		await _projection("isolated-herbs",card,1.0,true)
 		await _projection("isolated-tree-lod3",oak.lods[3],.16)
 		await _projection("isolated-tree-impostor",oak.impostor,.16)

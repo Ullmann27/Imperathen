@@ -8,7 +8,9 @@ import shutil
 import tempfile
 
 
-OWNERS = {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy_tunic_villager"}
+OWNERS = {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy_tunic_villager",
+          # A story parent and a resident of the village layout: the same rule for every named figure.
+          "julia": "story_julia", "felix": "story_felix"}
 ASSET_FOLDER = Path("assets/meshy/characters")
 
 
@@ -50,7 +52,8 @@ def probe(project, godot, owner, levels, output):
             raise SystemExit(f"Failed to capture an original missing-LOD observation: {log}")
         data = json.loads(report.read_text())
         shutil.copyfile(report, output / (case + ".json"))
-    own = data["rollen"].get("village_story/"+owner, {})
+    own = next((row for key, row in data["rollen"].items()
+                if key.split("/")[0] in ("village_story", "village_frontier") and key.endswith("/" + owner)), {})
     present = {str(i) for i in range(4) if data["originale"][owner]["files"][i]["verified"]}
     expected = {str(i) for i in range(4) if i not in levels}
     protected = (run.returncode == 1 and not data["besetzung_vollstaendig"] and data["schutz_ok"]
@@ -75,7 +78,7 @@ def main():
     if not (project/".godot"/"imported").is_dir():
         parser.error("Use a prepared imported native project")
     results = [probe(project,args.godot,owner,tiers,output)
-               for owner,tiers in [("sextus",[2]),("vibius",[0,1,2,3])]]
+               for owner,tiers in [("sextus",[2]),("vibius",[0,1,2,3]),("julia",[1]),("felix",[0,1,2,3])]]
     return 0 if all(results) else 1
 
 

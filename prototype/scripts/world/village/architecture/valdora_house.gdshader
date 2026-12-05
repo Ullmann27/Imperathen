@@ -18,6 +18,9 @@ uniform float age_moss : hint_range(0, 1) = 0.5;
 uniform float age_soot : hint_range(0, 1) = 0.6;
 uniform float age_wear : hint_range(0, 1) = 0.5;
 uniform float wetness : hint_range(0, 1) = 0.0;
+// Lying weather snow (local_weather.gd snow_cover); only on up-facing roof tiles.
+uniform float snow_cover : hint_range(0, 1) = 0.0;
+uniform vec3 snow_color : source_color = vec3(0.90, 0.92, 0.95);
 uniform vec3 moss_color : source_color = vec3(0.24, 0.29, 0.13);
 uniform vec3 lichen_color : source_color = vec3(0.63, 0.62, 0.50);
 uniform vec3 damp_color : source_color = vec3(0.47, 0.44, 0.38);
@@ -93,17 +96,28 @@ void fragment() {
 	// Wet stone and plaster darken; up-facing surfaces gain a sheen.
 	float porous = (tile || plaster || stone || layer > 1.5 && layer < 5.5) ? 1.0 : 0.6;
 	base *= 1.0 - wetness * 0.30 * porous;
+	// Snow on the roof: tile layers only, so interior floors, furniture and
+	// walls never whiten. Thin or thawing cover lies in patches; steep faces
+	// shed it (same rule as land_snow on the ground).
+	float lying = 0.0;
+	if (tile && snow_cover > 0.001) {
+		float facing = smoothstep(0.45, 0.80, world_up_normal.y);
+		float patchy = value_noise(world_pos.xz * 1.7) * 0.6 + detail_noise * 0.4;
+		lying = smoothstep(1.0 - snow_cover - 0.1, 1.0 - snow_cover + 0.1, patchy * 0.6 + facing * 0.4);
+		lying = max(lying, smoothstep(0.85, 1.0, snow_cover)) * facing;
+		base = mix(base, snow_color * (0.95 + 0.08 * detail_noise), lying);
+	}
 	ALBEDO = base;
 	float rough = orm.g;
 	rough = mix(rough, 0.95, moss * 0.6);
 	rough = mix(rough, max(0.18, rough - 0.45), wetness * (0.35 + 0.65 * up));
-	ROUGHNESS = rough;
+	ROUGHNESS = mix(rough, 0.85, lying);
 	METALLIC = (layer > 10.5 && layer < 11.5) ? 0.45 : 0.0;
 	SPECULAR = 0.4;
 	AO = mix(1.0, orm.r, 0.85);
 	AO_LIGHT_AFFECT = 0.25;
 	if (use_normal_map) {
 		NORMAL_MAP = texture(normal_layers, vec3(uv, layer)).rgb;
-		NORMAL_MAP_DEPTH = normal_strength * (1.0 - moss * 0.5);
+		NORMAL_MAP_DEPTH = normal_strength * (1.0 - moss * 0.5) * (1.0 - 0.7 * lying);
 	}
 }

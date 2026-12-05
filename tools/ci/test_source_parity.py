@@ -254,6 +254,25 @@ class SourceParityTests(unittest.TestCase):
             with self.assertRaisesRegex(MODULE.ProvenanceError, "different commit"):
                 MODULE.github_tree("Example/game", self.sha)
 
+    def test_github_lookup_uses_workflow_token_and_names_http_status(self):
+        def answer():
+            response = io.BytesIO(json.dumps({"sha": self.sha, "tree": {"sha": self.tree}}).encode())
+            response.status = 200
+            return response
+        with patch.dict(MODULE.os.environ, {"GITHUB_TOKEN": "example-token"}):
+            with patch.object(MODULE.urllib.request, "urlopen", return_value=answer()) as request:
+                self.assertEqual(MODULE.github_tree("Example/game", self.sha), self.tree)
+                self.assertEqual(request.call_args[0][0].get_header("Authorization"), "Bearer example-token")
+        with patch.dict(MODULE.os.environ, {}, clear=False):
+            MODULE.os.environ.pop("GITHUB_TOKEN", None)
+            with patch.object(MODULE.urllib.request, "urlopen", return_value=answer()) as request:
+                self.assertEqual(MODULE.github_tree("Example/game", self.sha), self.tree)
+                self.assertIsNone(request.call_args[0][0].get_header("Authorization"))
+        refused = MODULE.urllib.error.HTTPError("https://api.github.com/", 403, "rate limited", {}, None)
+        with patch.object(MODULE.urllib.request, "urlopen", side_effect=refused):
+            with self.assertRaisesRegex(MODULE.ProvenanceError, "unavailable: HTTP 403"):
+                MODULE.github_tree("Example/game", self.sha)
+
     def test_cli_metadata_record_has_explicit_limits(self):
         config = {"schema_version": 1, "github_repository": "Example/game",
                   "gitlab_project_id": 1, "gitlab_project_path": "example/game",

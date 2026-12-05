@@ -8,12 +8,15 @@ const BASKET_ID := "neighbor_basket"
 ## Centreline of the authored braided handle, derived from
 ## tools/world/build_valdora_handgoods.py: 0.148 + 0.155 metres.
 const HANDLE_GRIP := Vector3(0.0, 0.303, 0.0)
+## Seated in the diagonal crease of the original civil left hand. Fitted to
+## the seven central willow sections against posed skin at both near LODs.
+const CROOK_OFFSET_M := Vector3(-0.0015, -0.0093, 0.0056)
+const HANDLE_YAW := deg_to_rad(42.0)
+const HANG_ROLL := deg_to_rad(-0.85)
 
 var _built := false
 var _basket: Node3D
 var _carrier: Node3D
-var _figure_body: Node3D
-var _hand: Node3D
 var _holding := false
 
 
@@ -73,13 +76,11 @@ func sync_state(state: Dictionary, figure: Node3D) -> void:
 	var ready := _build() if _holding else is_instance_valid(_basket)
 	set_process(_holding and ready)
 	set_physics_process(_holding and ready)
-	if _holding and ready:
-		_ensure_hand(_carrier)
 	_carry()
 
 
 func basket_in_hand() -> bool:
-	return _built and visible and _holding and is_instance_valid(_basket) and _basket.is_visible_in_tree() and is_instance_valid(_hand)
+	return _built and visible and _holding and is_instance_valid(_basket) and _basket.is_visible_in_tree() and _has_hand()
 
 
 func basket_node() -> Node3D:
@@ -91,7 +92,11 @@ func grip_world() -> Vector3:
 
 
 func hand_world() -> Vector3:
-	return _hand.global_position if basket_in_hand() else Vector3.INF
+	if not _has_hand():
+		return Vector3.INF
+	var rig: Skeleton3D = _carrier._motion.skeleton
+	var wrist := rig.global_transform * rig.get_bone_global_pose(rig.find_bone("Hand_L"))
+	return _carrier.hand_crook("L") + wrist.basis * CROOK_OFFSET_M
 
 
 func attachment_error_m() -> float:
@@ -114,56 +119,22 @@ func _physics_process(_delta: float) -> void:
 func _follow_hand() -> void:
 	if not _holding or not _build():
 		return
-	_ensure_hand(_carrier)
 	_carry()
+
+
+func _has_hand() -> bool:
+	return is_instance_valid(_carrier) and _carrier.has_method("hand_joints") and _carrier.hand_joints()
 
 
 func _carry() -> void:
 	if not is_instance_valid(_basket):
 		return
-	if _holding and is_instance_valid(_hand):
-		# Put the measured handle centreline exactly on the actual wrist socket.
-		# The basket hangs below it without rescaling the original asset.
-		var basis := _hand.global_basis.orthonormalized()
-		_basket.global_transform = Transform3D(basis, _hand.global_position - basis * HANDLE_GRIP)
-		_basket.show()
-	else:
+	if not _holding or not _has_hand():
 		_basket.hide()
-
-
-func _ensure_hand(figure: Node3D) -> void:
-	if not is_instance_valid(figure):
-		_hand = null
 		return
-	var body: Variant = figure.get("body")
-	if not body is Node3D:
-		_figure_body = null
-		_hand = null
-		return
-	if body == _figure_body and is_instance_valid(_hand):
-		return
-	_figure_body = body as Node3D
-	_hand = null
-	var skeletons: Array[Node] = (body as Node3D).find_children("*", "Skeleton3D", true, false)
-	if skeletons.is_empty():
-		return
-	_hand = _attachment(skeletons[0] as Skeleton3D, "Hand_L", "I02CarryLeft")
-
-
-func _attachment(skeleton: Skeleton3D, bone: String, label: String) -> Node3D:
-	var index := skeleton.find_bone(bone)
-	if index < 0:
-		return null
-	var existing := skeleton.get_node_or_null(label)
-	if existing != null:
-		return existing.get_node_or_null("Props") as Node3D
-	var attachment := BoneAttachment3D.new()
-	attachment.name = label
-	attachment.bone_name = bone
-	attachment.override_pose = false
-	skeleton.add_child(attachment)
-	var props := Node3D.new()
-	props.name = "Props"
-	props.basis = skeleton.get_bone_global_rest(index).basis.inverse()
-	attachment.add_child(props)
-	return props
+	# The carrying hand turns around the willow. The basket hangs plumb
+	# below it, with its longer axis in the direction of travel.
+	var axis := _carrier.global_basis.z.slide(Vector3.UP).normalized()
+	var hanging := Basis(axis, Vector3.UP, axis.cross(Vector3.UP)) * Basis(Vector3.UP, HANDLE_YAW) * Basis(Vector3.BACK, HANG_ROLL)
+	_basket.global_transform = Transform3D(hanging, hand_world() - hanging * HANDLE_GRIP)
+	_basket.show()

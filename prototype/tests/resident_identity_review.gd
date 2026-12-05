@@ -163,12 +163,6 @@ func _spawn(entry: Dictionary, at: Vector3) -> Person:
 	return figure
 
 
-func _head(figure: Person) -> Vector3:
-	var rig := figure.body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	var bone := rig.find_bone("Head")
-	return rig.global_transform * rig.get_bone_global_pose(bone).origin if bone >= 0 else figure.global_position + Vector3.UP * 0.6
-
-
 func _triangles(figure: Person) -> int:
 	var count := 0
 	for mesh: MeshInstance3D in figure.body.find_children("*", "MeshInstance3D", true, false):
@@ -178,10 +172,11 @@ func _triangles(figure: Person) -> int:
 	return count
 
 
-func _bone(figure: Person, bone_name: String) -> Vector3:
-	var rig := figure.body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	var bone := rig.find_bone(bone_name)
-	return rig.global_transform * rig.get_bone_global_pose(bone).origin if bone >= 0 else figure.global_position
+func _rig(figure: Person) -> Skeleton3D:
+	if not is_instance_valid(figure.body):
+		return null
+	var rigs := figure.body.find_children("*", "Skeleton3D", true, false)
+	return null if rigs.is_empty() else rigs[0] as Skeleton3D
 
 
 ## Clip and normalised time of each single shot. The cameras depend only on
@@ -195,13 +190,19 @@ func _single(entry: Dictionary, shot: String) -> void:
 	var actor := figure.get_parent() as Node3D
 	var clip: String = POSES[shot][0]
 	var at: float = POSES[shot][1]
+	var rig := _rig(figure)
+	var focus := "Hand_R" if shot == "hand" else "Head"
+	if rig == null or rig.find_bone(focus) < 0:
+		report.errors.append("%s/%s: missing body, skeleton or %s" % [entry.id, shot, focus])
+		actor.free()
+		return
 	# An unrotated resident faces -Z, toward the studio camera.
 	figure.sample_pose(clip, at)
 	await process_frame
-	var head := _head(figure)
+	var anchor := rig.global_transform * rig.get_bone_global_pose(rig.find_bone(focus)).origin
 	if shot in ["close", "talk"]:
 		camera.fov = 30
-		var target := head + Vector3(0, 0.07, 0)
+		var target := anchor + Vector3(0, 0.07, 0)
 		camera.position = target + Vector3(0.20, 0.03, -0.95)
 		camera.look_at(target, Vector3.UP)
 	elif shot == "walk":
@@ -211,7 +212,7 @@ func _single(entry: Dictionary, shot: String) -> void:
 		camera.look_at(target, Vector3.UP)
 	elif shot == "hand":
 		camera.fov = 24
-		var target := _bone(figure, "Hand_R") + Vector3(0, -0.04, 0)
+		var target := anchor + Vector3(0, -0.04, 0)
 		camera.position = target + Vector3(-0.42, 0.10, -0.62)
 		camera.look_at(target, Vector3.UP)
 	else:
@@ -220,6 +221,11 @@ func _single(entry: Dictionary, shot: String) -> void:
 		camera.position = target + Vector3(0.45, 0.15, -3.9)
 		camera.look_at(target, Vector3.UP)
 	figure.refresh_lod(camera)
+	rig = _rig(figure)
+	if rig == null or rig.find_bone(focus) < 0:
+		report.errors.append("%s/%s: missing rig after LOD change" % [entry.id, shot])
+		actor.free()
+		return
 	figure.sample_pose(clip, at)
 	for i in 4:
 		await RenderingServer.frame_post_draw
@@ -228,10 +234,9 @@ func _single(entry: Dictionary, shot: String) -> void:
 		report.errors.append("capture failed " + name)
 		actor.free()
 		return
-	var rig := figure.body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	report.captures.append({"id": entry.id, "name": entry.name, "role": entry.role, "shot": shot, "file": name,
 		"clip": clip, "clip_time": at, "joints": rig.get_bone_count(),
-		"model": figure.active_model_path, "lod": figure.detail, "visible_triangles": _triangles(figure),
+		"model": figure.body.scene_file_path, "lod": figure.detail, "visible_triangles": _triangles(figure),
 		"camera_distance_m": snappedf(camera.global_position.distance_to(figure.global_position), 0.01)})
 	actor.free()
 

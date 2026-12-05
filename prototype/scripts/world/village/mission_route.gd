@@ -2,6 +2,7 @@ extends RefCounted
 ## The static grid is baked by querying actual walls, doorways, fences and
 ## furniture in Godot. NPCs keep moving independently. No walk order is issued.
 const Footpath = preload("res://scripts/world/regional_footpath.gd")
+const West := preload("res://scripts/world/valdora_west_trail.gd")
 const GRID_PATH := "res://assets/world/waystation/valdora_walk_grid.json"
 const EAST_GATE := Vector2(46,-13)
 static var _grid: AStarGrid2D
@@ -130,20 +131,55 @@ static func local_path(start: Vector2, goal: Vector2) -> PackedVector2Array:
 		result = _joined(result,ending)
 	return result
 
+static func _west_path(start: Vector2, goal: Vector2) -> PackedVector2Array:
+	var trail := Curve2D.new()
+	for point in West.route_points():
+		trail.add_point(point)
+	var a := trail.get_closest_offset(start)
+	var b := trail.get_closest_offset(goal)
+	var path := PackedVector2Array([start,trail.sample_baked(a)])
+	var distances := PackedFloat32Array([0.0])
+	for i in range(1,trail.point_count):
+		distances.append(distances[-1]+trail.get_point_position(i-1).distance_to(trail.get_point_position(i)))
+	for n in trail.point_count:
+		var i := n if a <= b else trail.point_count-1-n
+		if distances[i] > minf(a,b) and distances[i] < maxf(a,b):
+			path.append(trail.get_point_position(i))
+	return _joined(path,PackedVector2Array([trail.sample_baked(b),goal]))
+
+
+static func _gate_for(point: Vector2) -> Vector2:
+	return West.ENTRY if point.x < _bounds.position.x else EAST_GATE
+
+
+static func _outside_path(start: Vector2, goal: Vector2, gate: Vector2) -> PackedVector2Array:
+	return _west_path(start,goal) if gate == West.ENTRY else Footpath.route_between(start,goal)
+
+
 func route(start: Vector2, goal: Vector2) -> PackedVector2Array:
 	if _from.distance_squared_to(start) < 1.44 and _to.distance_squared_to(goal) < 0.36:
 		return _route
 	_from = start
 	_to = goal
 	_prepare()
-	if _bounds.has_point(start) and _bounds.has_point(goal):
+	var inside_start := _bounds.has_point(start)
+	var inside_goal := _bounds.has_point(goal)
+	var from_gate := _gate_for(start)
+	var to_gate := _gate_for(goal)
+	if inside_start and inside_goal:
 		_route = local_path(start,goal)
-	elif _bounds.has_point(start):
-		_route = local_path(start,EAST_GATE)
-		_route.append_array(Footpath.route_between(EAST_GATE,goal))
-	elif _bounds.has_point(goal):
-		_route = Footpath.route_between(start,EAST_GATE)
-		_route.append_array(local_path(EAST_GATE,goal))
+	elif inside_start:
+		_route = local_path(start,to_gate)
+		if not _route.is_empty():
+			_route = _joined(_route,_outside_path(to_gate,goal,to_gate))
+	elif inside_goal:
+		var arrival := local_path(from_gate,goal)
+		_route = _joined(_outside_path(start,from_gate,from_gate),arrival) if not arrival.is_empty() else arrival
+	elif from_gate == to_gate:
+		_route = _outside_path(start,goal,from_gate)
 	else:
-		_route = Footpath.route_between(start,goal)
+		var crossing := local_path(from_gate,to_gate)
+		_route = crossing
+		if not crossing.is_empty():
+			_route = _joined(_joined(_outside_path(start,from_gate,from_gate),crossing),_outside_path(to_gate,goal,to_gate))
 	return _route

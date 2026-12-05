@@ -24,6 +24,8 @@ from datetime import datetime, timezone
 
 from motion_quality_gate import require_export, digest as gate_digest
 from android_test_snapshot_evidence import require_test_snapshot
+from imperathen_delivery_quality import APPROVALS as WORLD_APPROVALS, FILENAME as WORLD_QUALITY_FILENAME
+from imperathen_delivery_quality import QualityError, verify as verify_world_quality
 from android_signing_identity import (SigningIdentityError, expected_certificate,
                                       verify_signing_identity)
 
@@ -371,6 +373,12 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
     proof = proof_reader(REPOSITORY, evidence)
     proof_hash = gate_digest(proof_file)
     verify_build_source(toolchain, proof, environment, args.renderer)
+    quality_proof = REPOSITORY / "artifacts" / "quality" / WORLD_QUALITY_FILENAME
+    try:
+        quality_hash = verify_world_quality(quality_proof, proof["source_commit"],
+                                            proof["source_fingerprint"], REPOSITORY / WORLD_APPROVALS)
+    except QualityError as err:
+        raise BuildError(str(err)) from err
     package_id = QA_PACKAGE if getattr(args, "qa_package", False) else PACKAGE
     output_name = f"IMPERATHEN-{args.abi}-qa-debug.apk" if getattr(args, "qa_package", False) else f"IMPERATHEN-{args.abi}-debug.apk"
     output = (args.output or REPOSITORY / "builds/android" / output_name).expanduser().resolve()
@@ -489,7 +497,15 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         verify_build_source(toolchain, proof, environment, args.renderer)
         if source_fingerprint(project) != export_source_sha256:
             raise BuildError("The configured export source changed before APK promotion.")
+        if verify_world_quality(quality_proof, proof["source_commit"],
+                                proof["source_fingerprint"], REPOSITORY / WORLD_APPROVALS) != quality_hash:
+            raise BuildError("Exact world quality evidence changed during export.")
+        staged_quality = temporary / WORLD_QUALITY_FILENAME
+        staged_quality.write_bytes(quality_proof.read_bytes())
+        if file_sha256(staged_quality) != quality_hash:
+            raise BuildError("Exact world quality evidence changed before copying.")
         atomic_copy(apk, output)
+        atomic_copy(staged_quality, output.with_suffix(".world-quality.json"))
         atomic_copy(verification, output.with_suffix(".validation.json"))
         sha_file = temporary / "artifact.sha256"
         sha_file.write_text(f"{checksum}  {output.name}\n", encoding="utf-8")
@@ -497,6 +513,7 @@ def build(args: argparse.Namespace, toolchain: dict, environment: dict[str, str]
         build_report = {key: value for key, value in toolchain.items()
                         if key not in {"preset_section", "validator"}}
         build_report["authored_dialogue_sha256"] = authored_sha256
+        build_report["world_quality_sha256"] = quality_hash
         build_report["package"] = package_id
         build_report["update_compatible_with_installed_imperathen"] = (
             False if getattr(args, "qa_package", False) else "requires_actual_signer_match_and_device_install")

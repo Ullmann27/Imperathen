@@ -163,8 +163,8 @@ func _check_residency(terrain: Node3D, position: Vector3, quality: String) -> vo
 
 
 func _test_shared_edge(terrain: Node3D) -> void:
-	var left: Node3D = terrain.sectors[Plan.sector_id(Vector2i(64,64))]
-	var right: Node3D = terrain.sectors[Plan.sector_id(Vector2i(65,64))]
+	var left: Node3D = terrain.sectors[Plan.sector_id(Plan.sector_for_position(Vector3.ZERO))]
+	var right: Node3D = terrain.sectors[Plan.sector_id(Plan.sector_for_position(Vector3(250,0,0)))]
 	var edge := {}
 	var compared := 0
 	var equal := true
@@ -314,12 +314,39 @@ func _test_predictive_support(stage: Node3D, terrain: Node3D) -> void:
 	_check(terrain.report().prefetch_sectors == 0 and terrain.report().collision_sectors == 1, "Stationary low profile returns to its normal physics residency")
 	_check_residency(terrain, corner, "low")
 	# Saturated world edges must not produce out-of-world or duplicate cells.
-	_follow(terrain, Vector3(15999,0,15999), "low", Vector3(1000,0,1000))
+	var edge := Vector3(Plan.WORLD_HALF_M - 1, 0, Plan.WORLD_HALF_M - 1)
+	_follow(terrain, edge, "low", Vector3(1000,0,1000))
 	_check(terrain.report().prefetch_sectors == 0, "Outward motion at the modeled world corner creates no fictitious cells")
-	_follow(terrain, Vector3(15999,0,15999), "low")
-	_drain(terrain, Vector3(15999,0,15999), "low")
-	_check_residency(terrain, Vector3(15999,0,15999), "low")
+	_follow(terrain, edge, "low")
+	_drain(terrain, edge, "low")
+	_check_residency(terrain, edge, "low")
 
+
+func _roadside_woods(terrain: Node3D) -> void:
+	var road := Terrain.Footpath.WAYPOINTS
+	var stems := 0
+	var both := {}
+	var triangles := 0
+	var clearance := INF
+	for grove: Node3D in terrain.find_children("RegionalGrove","Node3D",true,false):
+		triangles += int(grove.get_meta("triangles"))
+		for pose: Transform3D in grove.get_meta("stems"):
+			var p := grove.to_global(pose.origin)
+			var flat := Vector2(p.x,p.z)
+			var nearest := INF
+			var leg := -1
+			for i in range(1,road.size()):
+				var d := flat.distance_to(Geometry2D.get_closest_point_to_segment(flat,road[i-1],road[i]))
+				if d<nearest:
+					nearest = d
+					leg = i-1
+			clearance = minf(clearance,nearest)
+			var along := (flat-road[leg]).dot(road[leg].direction_to(road[leg+1]))
+			_check((leg==1 and along>=50 and along<=125) or (leg==2 and along>=64 and along<=222),"Only the two surveyed stands acquire trunks")
+			both[Vector2i(leg,signi(roundi((road[leg+1]-road[leg]).cross(flat-road[leg]))))] = true
+			stems += 1
+	_check(both.size()==4 and stems>=110 and clearance>=4.4 and triangles<260000,"Dense stands on both verges, bounded geometry and clear carriageway")
+	print("ROAD_WOODS stems=%d triangles=%d clearance_m=%.2f" % [stems,triangles,clearance])
 
 func _run() -> void:
 	var nodes_before := get_node_count()
@@ -333,6 +360,7 @@ func _run() -> void:
 	_check(terrain.report().loaded_sectors == 2,"First follow creates exactly two sectors")
 	_check(terrain.sectors.has(Plan.sector_id(Plan.sector_for_position(home))),"First batch contains player sector")
 	_drain(terrain,home,"balanced")
+	_roadside_woods(terrain)
 	_check_residency(terrain,home,"balanced")
 	_test_mesh(terrain,home)
 	_test_shared_edge(terrain)
@@ -377,19 +405,44 @@ func _run() -> void:
 	var before_invalid: Dictionary = terrain.report()
 	_follow(terrain,Vector3(NAN,0,0),"very_high")
 	_check(terrain.report() == before_invalid,"Invalid follow leaves the live terrain intact")
-	_follow(terrain,Vector3(15999,0,15999),"balanced")
-	_drain(terrain,Vector3(15999,0,15999),"balanced")
-	_check_residency(terrain,Vector3(15999,0,15999),"balanced")
+	var edge := Vector3(Plan.WORLD_HALF_M - 1, 0, Plan.WORLD_HALF_M - 1)
+	_follow(terrain,edge,"balanced")
+	_drain(terrain,edge,"balanced")
+	_check_residency(terrain,edge,"balanced")
 	await physics_frame
 	await physics_frame
-	hit = _ray(stage,Vector3(15999,0,15999))
+	hit = _ray(stage,edge)
 	_check(not hit.is_empty(),"Physics reaches the modeled world corner")
+	var bridge := Vector3(Plan.Relief.BRIDGE.x, 0, Plan.Relief.BRIDGE.y)
+	_follow(terrain,bridge,"low")
+	_drain(terrain,bridge,"low")
+	await physics_frame
+	await physics_frame
+	hit = _ray(stage,bridge)
+	_check(not hit.is_empty() and absf(hit.position.y - Plan.Relief.shore(Plan.Relief.BRIDGE).y - 3.0) < .02, "Deck supports the walker above the water")
 	await _test_stream_lifecycle(stage,terrain)
 	await _test_predictive_support(stage,terrain)
 	for quality: String in ["low", "balanced", "high", "very_high"]:
 		await _walk_boundary(stage,terrain,quality,Vector3(248,0,14),Vector3.RIGHT)
 	await _walk_boundary(stage,terrain,"low",Vector3(-248,0,-14),Vector3.LEFT)
 	await _walk_boundary(stage,terrain,"low",Vector3(248,0,248),Vector3(1,0,1).normalized())
+	var crossing := PackedVector2Array([Plan.Relief.WEST_BANK, Plan.Relief.EAST_FORD_START,
+		Plan.Relief.EAST_FORD_END, Plan.Relief.EAST_BANK])
+	for i in range(61):
+		var leg := mini(floori(i / 20.0),2)
+		var point := crossing[leg].lerp(crossing[leg+1], i / 20.0 - leg)
+		var at := Vector3(point.x, 0, point.y)
+		terrain.follow(at,"balanced")
+		await physics_frame
+		var ford_hit := _ray(stage, at)
+		var water := Plan.Relief.shore(point)
+		_check(not ford_hit.is_empty(), "Ostfurt: tragender Boden, Probe %d" % i)
+		if not ford_hit.is_empty():
+			var floor_point: Vector3 = ford_hit.position
+			_check(absf(floor_point.y - Terrain.surface_height(point)) < .02 and water.y - floor_point.y <= .25,
+				"Ostfurt: Kollisionsboden entspricht dem Mesh, höchstens knöcheltief")
+			if i == 0 or i == 60:
+				_check(floor_point.y > water.y, "Ostfurt: trockener Uferanschluss")
 	stage.free()
 	await physics_frame
 	await process_frame

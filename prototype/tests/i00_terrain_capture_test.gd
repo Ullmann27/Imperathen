@@ -15,6 +15,9 @@ var coverage_failures: Array[String] = []
 var samples: Array[Dictionary] = []
 var checks := 0
 var countershot_only := false
+## The read-only menu entry shows the same production prologue while the
+## family mission stays locked for a missing cast.
+var preview_entry := false
 
 func _initialize() -> void:
 	if OS.get_environment("IMPERATHEN_ISOLATED_TEST") != "1" or DisplayServer.get_name() == "headless":
@@ -24,6 +27,8 @@ func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg == "--countershot-only":
 			countershot_only = true
+		elif arg == "--preview-prologue":
+			preview_entry = true
 		elif arg.begins_with("--capture-dir="):
 			out = arg.trim_prefix("--capture-dir=")
 		elif arg.begins_with("--size="):
@@ -79,9 +84,9 @@ func _run() -> void:
 	game.set_process(false)
 	game.set_physics_process(false)
 	game.ui._finish_intro()
-	game.ui.action_requested.emit("new_game", {})
+	game.ui.action_requested.emit("preview_prologue" if preview_entry else "new_game", {})
 	await _frames(3)
-	if not _check(game.screen == "opening" and game.opening_sequence.id == "i00_aquileia", "Production New Life opens I00"):
+	if not _check(game.screen == "opening" and game.opening_sequence.id == "i00_aquileia", "Production %s opens I00" % ("prologue preview" if preview_entry else "New Life")):
 		game.queue_free()
 		quit(1)
 		return
@@ -103,6 +108,10 @@ func _run() -> void:
 			break
 		await process_frame
 	_check(game.world.regional_terrain.get_node_or_null(path) is MeshInstance3D, "Actual terrain mesh below the stage is loaded")
+	if preview_entry and not game.world.is_visible_in_tree():
+		var source := game.world.regional_terrain.get_node_or_null(path) as MeshInstance3D
+		var displayed := stage.get_node_or_null("PreviewGround/Ground_"+sector.replace(":","_")) as MeshInstance3D
+		_check(source!=null and displayed!=null and displayed.is_visible_in_tree() and displayed.mesh==source.mesh and displayed.global_transform.is_equal_approx(source.global_transform),"Public preview shows the same ground at its true position without revealing the village cast")
 	_check(stage._standards.size() == 3 and not stage.has_node("LegionBlocks"), "Actual three field signs, no unapproved cast")
 	var wide_coverage := {}
 	for shot: String in SHOTS:

@@ -147,6 +147,27 @@ func _reach(figure: Node3D, side: String, pose: Transform3D, handle: Vector3, we
 	if rig.get_bone_global_rest(rig.find_bone("Hand_L")).origin.x < 0.0:
 		basis *= Basis(Vector3.UP, PI)
 	var desired: Vector3 = pose * handle
+	_lean_toward(figure, side, desired - basis * PALM, weight)
 	figure._motion.reach_world_wrist(side, desired - basis * PALM, basis, weight)
 	figure._hands.set_grip(0.72)
 	return (_bone(rig, "Hand_" + side) + basis * PALM).distance_to(desired)
+
+
+## A shorter arm does not stop short of the ceramic: the body leans in from the
+## spine by what the straight arm lacks, as a person taking a jug across a stall does.
+func _lean_toward(figure: Node3D, side: String, wrist: Vector3, weight: float) -> void:
+	var motion = figure._motion
+	var rig: Skeleton3D = motion.skeleton
+	var size := rig.global_basis.get_scale().y
+	var arm: float = (motion._rest[motion._ids["Forearm_" + side]].origin.length() + motion._rest[motion._ids["Hand_" + side]].origin.length()) * size
+	var leaned := 0.0
+	# The shoulder sinks as it comes forward; two or three corrections settle it.
+	for pass_index in 3:
+		var shoulder := _bone(rig, "Arm_" + side)
+		var lacking := shoulder.distance_to(wrist) - arm * 0.97
+		var torso := shoulder.y - _bone(rig, "Spine").y
+		if lacking <= 0.002 or torso < 0.05 or leaned >= 38.0:
+			return
+		var step := minf(rad_to_deg(asin(clampf(lacking / torso, 0.0, 1.0))) * clampf(weight, 0.0, 1.0), 38.0 - leaned)
+		motion.water_upper_body(step)
+		leaned += step

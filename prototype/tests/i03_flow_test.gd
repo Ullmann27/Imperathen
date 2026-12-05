@@ -107,10 +107,27 @@ func _press_choice(action_id: String) -> bool:
 	return true
 
 
+func _check_early_playback(beat: Dictionary) -> void:
+	if OS.get_environment("IMPERATHEN_REQUIRE_EARLY_VOICES") != "1" or game.opening_sequence.id not in [I03Film.VID_A, I03Film.VID_B, I03Film.VID_C]:
+		return
+	var line_id := str(beat.get("line_id", ""))
+	if line_id.is_empty():
+		check(not game.opening_voice.is_active(), "The player's choice or a silent shot stops the previous speaker")
+		return
+	var voice: Dictionary = game.opening_voice.current
+	check(game.opening_voice.is_active() and voice.get("line_id") == line_id and voice.get("speaker_id") == game.VoiceLines.speaker_id(str(beat.speaker_id)), "Staged German voice reaches the actual film for " + line_id)
+	check(voice.get("lip_sync_valid", false) and voice.get("text") == game.opening_overlay._text.text, "Subtitle and timed track belong to the same heard line " + line_id)
+	print("I03_NATIVE_VOICE " + line_id + " " + str(voice.get("speaker_id", "")))
+
+
 func _play_film(limit := 400.0) -> float:
 	var played := 0.0
+	var sampled_index := -1
 	while game.screen == "opening" and played < limit:
 		var beat := _beat()
+		if game.opening_index != sampled_index:
+			sampled_index = game.opening_index
+			_check_early_playback(beat)
 		if game._film_choice_open(beat) or bool(beat.get("final", false)):
 			break
 		game._opening_process(0.1)
@@ -142,8 +159,18 @@ func _let_marcus_walk(seconds: float, until: Callable) -> float:
 ## New life up to the lane: I-00/VID-A through the films, the rest of I-01
 ## and I-02 through the real commands with fixture placement.
 func _to_lane() -> bool:
-	game._start_new_game()
+	var new_life: Button
+	for control in game.ui.find_children("*", "Button", true, false):
+		if control.is_visible_in_tree() and control.text.strip_edges().begins_with("Neues Leben"):
+			new_life = control as Button
+			break
+	if not check(new_life != null and not new_life.disabled, "Neues Leben ist im echten Hauptmenü als bedienbare Schaltfläche vorhanden"):
+		return false
+	new_life.pressed.emit()
 	await frames()
+	if not check(game.screen == "opening" and is_instance_valid(game.opening_overlay),
+			"I-03 prerequisite: campaign entry must open the native prologue; " + game._start_cast_problem()):
+		return false
 	game._opening_skip()
 	game._opening_next()
 	await frames(6)
@@ -290,7 +317,7 @@ func _test_vid_a() -> void:
 		check(not props.coins_visible() and props.pot_fill() == "absent", "No duplicate visible money or pot on the stall")
 		var figure: Node3D = game.world.get_cinematic_figure("marcus")
 		if OS.get_environment("IMPERATHEN_REQUIRE_MARCUS") == "1":
-			check(str(figure.get("active_model_path")) == "res://assets/characters/marcus_quality_0.glb", "The lane film uses the distinct authored Marcus close rig")
+			check(bool(figure.call("is_marcus_figure")) and str(figure.get("active_model_path")).ends_with("_0.glb"), "The lane film uses Marcus' own figure on its close detail level")
 		var rig: Skeleton3D = figure.get_node("Model").find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 		var right: int = rig.find_bone("Hand_R")
 		var left: int = rig.find_bone("Hand_L")
@@ -298,6 +325,10 @@ func _test_vid_a() -> void:
 		if right >= 0 and left >= 0:
 			check(coins.global_position.distance_to(rig.to_global(rig.get_bone_global_pose(right).origin)) < 0.08, "Copper coins are in the live right-hand envelope")
 			check(pot.global_position.distance_to(rig.to_global(rig.get_bone_global_pose(left).origin)) < 0.08, "The pot follows the opposite live hand")
+		# The game samples the composition on every frame; this harness holds
+		# Main's own processing. Marcus' presenting hands settle over the first
+		# frames, so take the one sample the running game would have taken now.
+		game._opening_process(0.0)
 		var lens: Camera3D = game.opening_director.camera
 		check((-lens.global_basis.z).normalized().dot((coins.global_position - lens.global_position).normalized()) > 0.999, "Lane insert aims at the exact carried coin geometry")
 	check(_norm(game.model.data.village.childhood) == before, "A film start alone changes nothing")
@@ -314,12 +345,14 @@ func _test_vid_a() -> void:
 	check(float(close.fov) < float(wide.fov) and (close.position as Vector3).distance_to(marcus) < (wide.position as Vector3).distance_to(marcus), "The close shot is tighter and nearer than the wide one")
 	director.sample(str(_beat().shot_id), 0.0)
 	await capture("vid-a-coins")
+	_check_early_playback(_beat())
 	# T20: skip lands on the open choice and decides nothing.
 	game.opening_overlay._request_skip()
 	await frames(3)
 	check(str(_beat().get("id", "")) == "i03_a_choice" and game._film_choice_open(_beat()) and _norm(game.model.data.village.childhood) == before, "T20: skip stops at the route choice and chooses nothing")
 	var choice_index: int = game.opening_index
 	await capture("vid-a-choice")
+	_check_early_playback(_beat())
 	# T21: Back pauses, suspend checkpoints, Continue returns to the same beat.
 	root.go_back_requested.emit()
 	check(game.opening_paused, "T21: Back pauses the film")
@@ -343,7 +376,11 @@ func _test_stall() -> void:
 	var stall: Vector2 = I03.marcus_stall(ctx)
 	# Getrennte Route / später treffen: Marcus walks to the stall himself.
 	var start := _marcus().distance_to(stall)
-	var walked := _let_marcus_walk(12.0, func() -> bool: return false)
+	# Observe the refusal while Marcus is actually outside the stall's
+	# interaction range. A fixed twelve seconds can already put him inside.
+	var midway := start * 0.5
+	var walked := _let_marcus_walk(12.0, func() -> bool: return _marcus().distance_to(stall) <= midway)
+	check(_marcus().distance_to(stall) > I03.STALL_RANGE, "Marcus is still outside the conversation range for the early attempt")
 	check(_marcus().distance_to(stall) < start - 3.0 and str(game.world._companion.get_meta("companion_mode", "")) == "errand", "Marcus walks his own way to the stall (%.1f m in %.1f s)" % [start - _marcus().distance_to(stall), walked])
 	_place((ctx.cassia as Vector2) + Vector2(0.4, 2.2))
 	if not bool(Childhood.relationship(game.model.data, "cassia").get("met", false)):
@@ -484,9 +521,24 @@ func _test_farewell() -> void:
 		if str(view.stage) not in ["market_meeting", "market_purchase"]:
 			break
 		_place((_ctx().cassia as Vector2) + Vector2(0.4, 2.2))
-		var step: Dictionary = game._command("village_childhood_action", {"action_id":str(view.actions[0].payload.action_id)})
-		check(bool(step.get("ok", false)), "Julia's order: " + str(view.stage) + " " + str(step.get("message", "")))
-		await frames(4)
+		if view.stage == "market_purchase":
+			var offer = game.world.i03_props.order
+			check(offer.place == "stall" and offer.parcel.is_visible_in_tree() and offer.parcel.scene_file_path == "res://assets/legio/kitchen_parcel.glb", "Cassias verschnürte Originalbestellung ist vor dem Bezahlen auf dem Ladentisch zu sehen")
+			await capture("cassia-familienbestellung")
+		var actor: Node3D = game.world.get_cinematic_figure("cassia")
+		if not check(is_instance_valid(actor) and actor.active_model_path.begins_with("res://assets/meshy/characters/story_cassia_") and actor.is_visible_in_tree(), "Cassias eigene Dorfbesetzung steht am Markt"):
+			return
+		var ledger: Array = game.model.data.village.childhood.carried
+		if view.stage == "market_purchase":
+			check(ledger.count("household_coin") == 1 and not ledger.has("family_parcel"), "Vor dem Kauf ist Julias reservierter Haushaltsdenar beim Jungen")
+		if not await _press_npc_story("cassia", str(view.actions[0].payload.action_id)):
+			return
+		if view.stage == "market_purchase":
+			ledger = game.model.data.village.childhood.carried
+			check(not ledger.has("household_coin") and ledger.count("family_parcel") == 1, "Ein Denar wird genau einmal gegen eine Familienbestellung getauscht")
+		if game.screen == "village_dialog":
+			game._on_ui_action("village_close", {})
+			await frames(3)
 	if not check(game.screen == "opening" and game.opening_sequence.id == I03Film.VID_C, "With the order bought VID-C opens at the stall"):
 		return
 	check(not game.model.data.companion.met, "Nothing is summarised about Marcus before they part")
@@ -512,6 +564,54 @@ func _test_farewell() -> void:
 	check(_stage() == "deliver_food" and _sp().i03s == "complete" and game.model.data.companion.met, "Continue keeps the finished errand")
 	var market: Node3D = game.world.i03_props
 	check(not market.jug_in_hand() and market._jug.is_visible_in_tree() and market._jug.position.is_equal_approx(I03.STALL_TABLE + Vector3(0.80, 0.0, 0.38)) and not market.is_processing(), "Reload places the received pitcher on Cassia's existing table without replaying or rescheduling the handoff")
+
+	await _deliver_family_order()
+
+
+func _press_npc_story(npc: String, action: String) -> bool:
+	game._show_village_npc(npc)
+	await frames(4)
+	for control: Button in game.ui.find_children("*", "Button", true, false):
+		if control.is_visible_in_tree() and not control.disabled and control.get_meta("village_args", {}).get("action_id", "") == action:
+			if not check(game.screen == "village_dialog" and game.village_npc == npc, "Echter Dialog der aktuellen Zielperson: " + npc):
+				return false
+			control.pressed.emit()
+			await frames(6)
+			return true
+	return check(false, "Sichtbare, aktive Dialogwahl %s bei %s" % [action, npc])
+
+
+func _deliver_family_order() -> void:
+	var order = game.world.i03_props.order
+	var figure: Node3D = game.world.get_cinematic_figure("player")
+	if not check(order.place == "hands" and order.parcel.is_visible_in_tree() and figure.hand_joints(), "Der Junge trägt die aus dem Spielstand wiederhergestellte Familienbestellung"):
+		return
+	var before_id: int = order.parcel.get_instance_id()
+	var rig: Skeleton3D = figure._motion.skeleton
+	for side: String in ["L", "R"]:
+		var joint := rig.find_bone("Hand_" + side)
+		var palm: Vector3 = rig.global_transform * (rig.get_bone_global_pose(joint) * figure._hands.contact_centre(side, 1.0))
+		var support: Vector3 = order.parcel.to_global(order.LEFT_SUPPORT if side == "L" else order.RIGHT_SUPPORT)
+		check(palm.distance_to(support) < 0.005, "Originalhand %s am Tuch der Bestellung (%.1f mm)" % [side, palm.distance_to(support)*1000.0])
+	await capture("junge-traegt-bestellung")
+	var target: Vector2 = Childhood.view(game.model.data).point
+	_place(target + Vector2(0.5, 0.4))
+	if not await _press_npc_story("julia", "deliver_food"):
+		return
+	if game.screen == "opening":
+		await _finish_film()
+	elif game.screen == "village_dialog":
+		game._on_ui_action("village_close", {})
+		await frames()
+	check(_stage() == "woodcutter_request" and not game.model.data.village.childhood.carried.has("family_parcel") and game.model.data.village.childhood.completed.count("deliver_food") == 1, "I-03 endet bei Julia genau einmal und eröffnet I-04")
+	check(order.parcel.get_instance_id() == before_id and order.place == "table" and order.parcel.is_visible_in_tree(), "Dasselbe Päckchen liegt anschließend auf dem Familientisch")
+	await capture("familienbestellung-bei-julia")
+	game._show_menu()
+	game._continue_game()
+	await frames(6)
+	var restored = game.world.i03_props.order
+	check(_stage() == "woodcutter_request" and restored.place == "table" and restored.parcel.is_visible_in_tree() and game.model.data.village.childhood.completed.count("deliver_food") == 1, "Fortsetzen nach I-03 erhält das einzige gelieferte Päckchen am Tisch und das nächste Ziel")
+
 
 
 func capture(id: String) -> void:

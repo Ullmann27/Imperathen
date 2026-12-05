@@ -32,6 +32,10 @@ const VERSION := 3
 const LEGACY_KEYS := ["version", "time", "raids", "military"]
 const POLITICAL_KEYS := LEGACY_KEYS + ["politics"]
 const KEYS := POLITICAL_KEYS + ["party"]
+const Wildlife := preload("res://scripts/domain/western_wildlife.gd")
+const Survival := preload("res://scripts/domain/player_survival.gd")
+const Farm := preload("res://scripts/domain/valdora_farm.gd")
+const CapuaLudus := preload("res://scripts/domain/capua_ludus.gd")
 const RAID_STATUS := ["committed", "booked", "no_band"]
 ## Balance value (central): a promoted soldier serves a season in grade first.
 const MIN_DAYS_IN_GRADE := 90
@@ -327,15 +331,41 @@ static func validate(world: Dictionary) -> String:
 	if has_city and not CityCheckpoint.valid_header(state.city):
 		return "Der Stadtstand ist beschädigt."
 	var keys := KEYS.duplicate()
+	if state is Dictionary and state.has("port_journeys"):
+		if not preload("res://scripts/domain/port_journeys.gd").valid(state.port_journeys):
+			return "Die gespeicherten Hafenreisen sind beschädigt."
+		keys.append("port_journeys")
+	if state is Dictionary and state.has("west_roe"):
+		if not Wildlife.valid(state.west_roe):
+			return "Der gespeicherte Wildbestand ist beschädigt."
+		keys.append("west_roe")
+	if state is Dictionary and state.has("survival"):
+		if not Survival.valid(state.survival):
+			return "Die Versorgung des Spielers ist beschädigt."
+		keys.append("survival")
+	var has_farm: bool = state is Dictionary and state.has("farm")
+	if has_farm:
+		keys.append("farm")
+	if state is Dictionary and state.has("capua_ludus"):
+		if not CapuaLudus.valid(world,state.capua_ludus):
+			return "Das Reisebuch der Gladiatorenschule ist beschädigt."
+		keys.append("capua_ludus")
 	if has_city:
 		keys.append("city")
 	if state is Dictionary and state.has("allegiance"):
 		keys.append("allegiance")
+	# Free-play time of the childhood on the world clock (ba67a750). Its
+	# value is checked by Clock.validate below; without the key here every
+	# advance after the first booked second was rejected as a whole.
+	if state is Dictionary and state.has("roaming_seconds"):
+		keys.append("roaming_seconds")
 	if not _keys(state, keys) or not _int(state.version, VERSION, VERSION) or typeof(state.raids) != TYPE_DICTIONARY or state.raids.size() > MAX_RAIDS:
 		return "Der gemeinsame Weltzustand fehlt oder ist ungültig."
 	var clock_error := Clock.validate(world)
 	if not clock_error.is_empty():
 		return clock_error
+	if has_farm and not Farm.valid(world,state.farm):
+		return "Das gespeicherte Weizenbeet oder sein Vorrat ist beschädigt."
 	var allegiance_error := Allegiance.validate(world)
 	if not allegiance_error.is_empty():
 		return allegiance_error
@@ -394,6 +424,8 @@ static func normalize(world: Dictionary) -> void:
 	var state: Dictionary = world.world_state
 	state.version = int(state.version)
 	Clock.normalize(world)
+	if state.has("farm"):
+		Farm.normalize(state.farm)
 	Politics.normalize(world)
 	for record: Dictionary in state.raids.values():
 		record.jdn = int(record.jdn)

@@ -36,14 +36,19 @@ func clip_fingerprint(animation: Animation) -> PackedByteArray:
 	return var_to_bytes([animation.length,tracks])
 
 func run() -> void:
-	var original := load("res://assets/characters/hero_quality_0.glb").instantiate() as Node3D
-	var original_player := original.find_child("AnimationPlayer", true, false) as AnimationPlayer
-	var original_idle := original_player.get_animation("idle")
-	var fingerprint := clip_fingerprint(original_idle)
 	var person := Person.new()
 	root.add_child(person)
 	person.set_process(false)
 	person.configure("player", "italia", 12)
+	if not is_instance_valid(person.animator):
+		check(false, "NATURAL_MOTION_FIXTURE_FAIL: the historical generic youth has no admitted animator; no poses measured")
+		person.free()
+		quit(1)
+		return
+	var original := load("res://assets/characters/hero_quality_0.glb").instantiate() as Node3D
+	var original_player := original.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	var original_idle := original_player.get_animation("idle")
+	var fingerprint := clip_fingerprint(original_idle)
 	check(fingerprint == clip_fingerprint(person.animator.get_animation("idle")), "The integrated pose solver preserves the imported animation tracks")
 	check(person._motion.available and person._motion.civilian, "The actual civilian actor uses the single anatomical pose solver")
 	for action: String in ["idle", "march", "run"]:

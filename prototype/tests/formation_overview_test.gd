@@ -163,6 +163,11 @@ func _test_menu() -> void:
 	game.ui._finish_intro()
 	await process_frame
 	var state := JSON.stringify(game.model.data)
+	for option: Button in game.ui._screen.find_children("*", "Button", true, false):
+		if option.text == "Extras":
+			option.pressed.emit()
+			break
+	await process_frame
 	var button: Button
 	for option: Node in game.ui._screen.find_children("*", "Button", true, false):
 		if option.text == "Formationsübersicht":

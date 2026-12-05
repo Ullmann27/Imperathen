@@ -61,23 +61,28 @@ func _initialize() -> void:
 func _test_land_owner() -> void:
 	ProjectSettings.set_setting("imperathen/art/terrain_material_source", "authored")
 	var authored: ShaderMaterial = LandSurface.make_terrain()
-	var original: Texture2D = authored.get_shader_parameter("verge_color") as Texture2D
-	_check(original.resource_path == "res://assets/village/verge_color.png", "default source retained")
+	var turf: Texture2D = authored.get_shader_parameter("verge_color") as Texture2D
+	_check(turf.resource_path == "res://assets/village/look/meadow_sod_color.png", "meadow turf is the default open-land source")
+	_check(authored.get_shader_parameter("has_litter") != true, "authored source draws no CC0 forest floor")
 	ProjectSettings.set_setting("imperathen/art/terrain_material_source", "cc0")
 	var candidate: ShaderMaterial = LandSurface.make_terrain()
-	var source: Texture2D = candidate.get_shader_parameter("verge_color") as Texture2D
+	var source: Texture2D = candidate.get_shader_parameter("litter_color") as Texture2D
 	_check(candidate.shader == authored.shader, "existing terrain shader retained")
-	_check(source.resource_path == "res://assets/cc0_foundation/forest_floor/albedo.png", "real CC0 terrain hookup")
+	_check(source != null and source.resource_path == "res://assets/cc0_foundation/forest_floor/albedo.png", "real CC0 forest-floor hookup")
+	_check(candidate.get_shader_parameter("has_litter") == true, "forest floor enabled under the wood")
+	_check(candidate.get_shader_parameter("verge_color") == turf, "open land keeps the meadow turf with CC0 sources")
 	_check(candidate.get_shader_parameter("road_color") == authored.get_shader_parameter("road_color"), "authored road retained")
-	_check(is_equal_approx(float(candidate.get_shader_parameter("verge_uv_scale")), 1.0 / 2.1), "terrain source metres")
+	_check(is_equal_approx(float(candidate.get_shader_parameter("litter_uv_scale")), 1.0 / 2.1), "forest-floor source metres")
 	_check(candidate.get_shader_parameter("scree_pbr") == true, "rock PBR enabled")
 	var village: ShaderMaterial = ShaderMaterial.new()
 	village.shader = VillageGround
+	village.set_shader_parameter("verge_color", turf)
+	village.set_shader_parameter("verge_uv_scale", LandSurface.TURF_UV_SCALE)
 	LandSurface.dress_village_ground(village)
-	_check(village.get_shader_parameter("verge_color") == source, "village and region same texture")
-	_check(is_equal_approx(float(village.get_shader_parameter("verge_uv_scale")), 1.0 / 2.1), "village and region same UV scale")
+	_check(village.get_shader_parameter("verge_color") == candidate.get_shader_parameter("verge_color"), "village and region same turf")
+	_check(is_equal_approx(float(village.get_shader_parameter("verge_uv_scale")), float(candidate.get_shader_parameter("verge_uv_scale"))), "village and region same UV scale")
 	ProjectSettings.set_setting("imperathen/art/terrain_material_source", "authored")
-	_check(LandSurface.make_terrain().get_shader_parameter("verge_color") == original, "opt-in reversible for new materials")
+	_check(LandSurface.make_terrain().get_shader_parameter("has_litter") != true, "opt-in reversible for new materials")
 
 
 func _image(texture: Texture2D) -> Image:
