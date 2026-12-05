@@ -1,6 +1,8 @@
 # Valdora QA test candidate on purchased GitLab minutes (owner decision of
-# 05.12.2026). Runs only in a push pipeline that sets the variable itself:
-#   git push -o ci.variable="IMPERATHEN_QA_CANDIDATE=1" gitlab <commit>:refs/heads/<branch>
+# 05.12.2026). Runs only in a push pipeline of the GitLab branch
+# claude/imperathen-valdora-playable-kuwojo, which is pushed only on purpose to start
+# one build (every push there costs minutes; it is never pushed to GitHub):
+#   git push gitlab <commit>:refs/heads/claude/imperathen-valdora-playable-kuwojo
 # Every other job of this project stays out of such a pipeline. This is a
 # QA package (at.heinz.imperathen.qa), not a release: the original release
 # gates are neither run nor satisfied, and it is no device evidence.
@@ -13,7 +15,7 @@ valdora-qa-candidate:
   needs: []
   cache: []
   rules:
-    - if: '$IMPERATHEN_QA_CANDIDATE == "1" && $CI_PIPELINE_SOURCE == "push" && $CI_PROJECT_ID == "89577832"'
+    - if: '$CI_COMMIT_BRANCH == "claude/imperathen-valdora-playable-kuwojo" && $CI_PIPELINE_SOURCE == "push" && $CI_PROJECT_ID == "89577832"'
     - when: never
   variables:
     GIT_DEPTH: "1"

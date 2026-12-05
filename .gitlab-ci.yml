@@ -12,9 +12,7 @@ include:
 workflow:
   rules:
     # Purchased-minute QA candidate only (.gitlab/ci/valdora-qa-candidate.yml).
-    - if: '$IMPERATHEN_QA_CANDIDATE == "1" && $CI_PIPELINE_SOURCE == "push"'
-    - if: '$IMPERATHEN_QA_CANDIDATE == "1"'
-      when: never
+    - if: '$CI_COMMIT_BRANCH == "claude/imperathen-valdora-playable-kuwojo" && $CI_PIPELINE_SOURCE == "push"'
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH =~ /^(integration\/nullstand-complete-|integration\/github-gitlab-quality-|fix\/nullstand-gitlab-)/'
     - when: never
@@ -68,7 +66,7 @@ variables:
 
 nullstand-source-contract:
   rules:
-    - if: '$IMPERATHEN_QA_CANDIDATE == "1"'
+    - if: '$CI_COMMIT_BRANCH == "claude/imperathen-valdora-playable-kuwojo"'
       when: never
     - when: on_success
   stage: contract
@@ -88,7 +86,7 @@ nullstand-source-contract:
 
 nullstand-apk:
   rules:
-    - if: '$IMPERATHEN_QA_CANDIDATE == "1"'
+    - if: '$CI_COMMIT_BRANCH == "claude/imperathen-valdora-playable-kuwojo"'
       when: never
     - when: on_success
   stage: validate
@@ -108,7 +106,7 @@ nullstand-apk:
 
 nullstand-visual:
   rules:
-    - if: '$IMPERATHEN_QA_CANDIDATE == "1"'
+    - if: '$CI_COMMIT_BRANCH == "claude/imperathen-valdora-playable-kuwojo"'
       when: never
     - when: on_success
   stage: validate
@@ -130,7 +128,7 @@ nullstand-report:
   stage: report
   image: ubuntu:24.04
   rules:
-    - if: '$IMPERATHEN_QA_CANDIDATE == "1"'
+    - if: '$CI_COMMIT_BRANCH == "claude/imperathen-valdora-playable-kuwojo"'
       when: never
     - when: always
   timeout: 10 minutes

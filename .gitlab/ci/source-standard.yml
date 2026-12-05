@@ -2,7 +2,7 @@
 # A source receipt is not a build, gameplay, device or release approval.
 common-source-identity:
   rules:
-    - if: '$IMPERATHEN_QA_CANDIDATE == "1"'
+    - if: '$CI_COMMIT_BRANCH == "claude/imperathen-valdora-playable-kuwojo"'
       when: never
     - when: on_success
   stage: .pre
