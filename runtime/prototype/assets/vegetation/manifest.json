@@ -1,0 +1,341 @@
+{
+  "assets": {
+    "acer_campestre": {
+      "bark": "maple",
+      "crown_radius_m": 5.008,
+      "height_m": 9.718,
+      "impostor": {
+        "center_height_m": 5.107822863271192,
+        "frame_px": 256,
+        "frame_size_m": 10.315645726542384,
+        "views": 8
+      },
+      "impostor_source_sha256": "0b65971df013d6e473abfa351fc444ad8d914d43f09775c784100c3babb372c3",
+      "kind": "tree",
+      "leaf": "maple",
+      "triangles": [
+        14112,
+        3014,
+        572,
+        240
+      ]
+    },
+    "acer_campestre_arbustum": {
+      "bark": "maple",
+      "crown_radius_m": 2.299,
+      "height_m": 5.805,
+      "impostor": {
+        "center_height_m": 2.9685158538818364,
+        "frame_px": 256,
+        "frame_size_m": 6.037031707763672,
+        "views": 8
+      },
+      "impostor_source_sha256": "5dda5318b7ad5c81af8c2154558eecb4aca0db0bfec9e6a3fef4fe3bd13f70c1",
+      "kind": "tree",
+      "leaf": "maple",
+      "triangles": [
+        3728,
+        1768,
+        564,
+        68
+      ]
+    },
+    "alnus_glutinosa": {
+      "bark": "alder",
+      "crown_radius_m": 3.78,
+      "height_m": 14.251,
+      "impostor": {
+        "center_height_m": 7.360406150817871,
+        "frame_px": 256,
+        "frame_size_m": 14.820812301635742,
+        "views": 8
+      },
+      "impostor_source_sha256": "172126a333f5b91ffaca0da16761ed356bebd8d2ec03e92ffaa1541e32b131f3",
+      "kind": "tree",
+      "leaf": "alder",
+      "triangles": [
+        12280,
+        3022,
+        622,
+        306
+      ]
+    },
+    "carpinus_betulus": {
+      "bark": "hornbeam",
+      "crown_radius_m": 5.403,
+      "height_m": 12.379,
+      "impostor": {
+        "center_height_m": 6.3870005035400395,
+        "frame_px": 256,
+        "frame_size_m": 12.874001007080079,
+        "views": 8
+      },
+      "impostor_source_sha256": "5f42a1d95406f4562be044ce7c94c63b4a8baff2f541dd78b1b34b5b8cfe1a1d",
+      "kind": "tree",
+      "leaf": "hornbeam",
+      "triangles": [
+        18136,
+        3504,
+        678,
+        300
+      ]
+    },
+    "corylus_avellana": {
+      "bark": "hazel",
+      "crown_radius_m": 3.27,
+      "height_m": 5.228,
+      "impostor": {
+        "center_height_m": 3.31813661921718,
+        "frame_px": 256,
+        "frame_size_m": 6.73627323843436,
+        "views": 8
+      },
+      "impostor_source_sha256": "a308847ef1f2ae35b39fcfac32f8ac0e121a39df567e262b6f05a704843798e7",
+      "kind": "shrub",
+      "leaf": "hazel",
+      "triangles": [
+        9112,
+        2284,
+        648,
+        316
+      ]
+    },
+    "crataegus_monogyna": {
+      "bark": "thorn",
+      "crown_radius_m": 2.476,
+      "height_m": 4.506,
+      "impostor": {
+        "center_height_m": 2.500193263414463,
+        "frame_px": 256,
+        "frame_size_m": 5.100386526828926,
+        "views": 8
+      },
+      "impostor_source_sha256": "a8fb23f144e5e500ce53e12677e56e10568987377f80415f8a9b7a78db416263",
+      "kind": "shrub",
+      "leaf": "hawthorn",
+      "triangles": [
+        5816,
+        1274,
+        250,
+        108
+      ]
+    },
+    "fraxinus_angustifolia": {
+      "bark": "ash",
+      "crown_radius_m": 5.73,
+      "height_m": 16.516,
+      "impostor": {
+        "center_height_m": 8.53810218811035,
+        "frame_px": 256,
+        "frame_size_m": 17.176204376220703,
+        "views": 8
+      },
+      "impostor_source_sha256": "d3eb9dd7207015a80db07cfd1340c1f2896d2e110ae0e07af3fc564cec5b311f",
+      "kind": "tree",
+      "leaf": "ash",
+      "triangles": [
+        8412,
+        2144,
+        532,
+        238
+      ]
+    },
+    "herb_cards": {
+      "kind": "cards",
+      "triangles": [
+        18,
+        4,
+        154,
+        27
+      ]
+    },
+    "populus_nigra": {
+      "bark": "poplar",
+      "crown_radius_m": 7.371,
+      "height_m": 21.775,
+      "impostor": {
+        "center_height_m": 11.27283317565918,
+        "frame_px": 256,
+        "frame_size_m": 22.64566635131836,
+        "views": 8
+      },
+      "impostor_source_sha256": "65c1a73b45d05a862fd95ffbc899cf8cd7ed35a6cb7e9f443fe52c203f6d9896",
+      "kind": "tree",
+      "leaf": "poplar",
+      "triangles": [
+        15664,
+        3318,
+        798,
+        344
+      ]
+    },
+    "prunus_spinosa": {
+      "bark": "thorn",
+      "crown_radius_m": 2.178,
+      "height_m": 2.927,
+      "impostor": {
+        "center_height_m": 2.1933852251663493,
+        "frame_px": 256,
+        "frame_size_m": 4.486770450332698,
+        "views": 8
+      },
+      "impostor_source_sha256": "8e7ad71504cc327fd08bd4efde27a28aec12cfdc0df5fb5f729baa1993e3c7b0",
+      "kind": "shrub",
+      "leaf": "blackthorn",
+      "triangles": [
+        7904,
+        2174,
+        582,
+        328
+      ]
+    },
+    "quercus_cerris": {
+      "bark": "cerris",
+      "crown_radius_m": 5.926,
+      "height_m": 17.198,
+      "impostor": {
+        "center_height_m": 8.892998657226562,
+        "frame_px": 256,
+        "frame_size_m": 17.885997314453125,
+        "views": 8
+      },
+      "impostor_source_sha256": "c65b5bb523bbe19cf689f4f93910d4c147a63d258ed536d0e7b9570d08787495",
+      "kind": "tree",
+      "leaf": "cerris",
+      "triangles": [
+        12844,
+        2756,
+        588,
+        282
+      ]
+    },
+    "quercus_robur": {
+      "bark": "oak",
+      "crown_radius_m": 8.039,
+      "height_m": 16.407,
+      "impostor": {
+        "center_height_m": 8.481785583496093,
+        "frame_px": 256,
+        "frame_size_m": 17.063571166992187,
+        "views": 8
+      },
+      "impostor_source_sha256": "64e4ee393bfbc34ec877ba2690e88b475160d2e2efc906640122c9e0a153bb26",
+      "kind": "tree",
+      "leaf": "oak",
+      "triangles": [
+        15012,
+        3192,
+        754,
+        346
+      ]
+    },
+    "salix_alba": {
+      "bark": "willow",
+      "crown_radius_m": 6.238,
+      "height_m": 14.319,
+      "impostor": {
+        "center_height_m": 7.395733337402344,
+        "frame_px": 256,
+        "frame_size_m": 14.891466674804688,
+        "views": 8
+      },
+      "impostor_source_sha256": "76e64887ab205d8c71c2b012025784e4da080ffa64cbe580ea37b3c56299fc8f",
+      "kind": "tree",
+      "leaf": "willow",
+      "triangles": [
+        17468,
+        3350,
+        660,
+        146
+      ]
+    },
+    "salix_alba_pollard": {
+      "bark": "willow",
+      "crown_radius_m": 2.549,
+      "height_m": 6.969,
+      "impostor": {
+        "center_height_m": 3.5738891029357913,
+        "frame_px": 256,
+        "frame_size_m": 7.247778205871582,
+        "views": 8
+      },
+      "impostor_source_sha256": "15a1112aa2a85e6b2bd21475cdd2b5d6fb47f98bb81ff61220cf53d58be7bd77",
+      "kind": "tree",
+      "leaf": "willow",
+      "triangles": [
+        8552,
+        3784,
+        958,
+        76
+      ]
+    },
+    "sambucus_nigra": {
+      "bark": "elder",
+      "crown_radius_m": 3.368,
+      "height_m": 4.689,
+      "impostor": {
+        "center_height_m": 3.4188907064278298,
+        "frame_px": 256,
+        "frame_size_m": 6.937781412855659,
+        "views": 8
+      },
+      "impostor_source_sha256": "e162c2751aae54255b9166fa5e1fd1e8aa07e52e531c42d08dcb7e9d9adedb76",
+      "kind": "shrub",
+      "leaf": "elder",
+      "triangles": [
+        5908,
+        1614,
+        476,
+        218
+      ]
+    },
+    "ulmus_minor": {
+      "bark": "elm",
+      "crown_radius_m": 6.234,
+      "height_m": 16.005,
+      "impostor": {
+        "center_height_m": 8.272831649780272,
+        "frame_px": 256,
+        "frame_size_m": 16.645663299560546,
+        "views": 8
+      },
+      "impostor_source_sha256": "06f0a1ff1c3f3cc62c4e6fb11eff9c098f1b6dcaa990475f84924f51cae85fc5",
+      "kind": "tree",
+      "leaf": "elm",
+      "triangles": [
+        14488,
+        2872,
+        592,
+        240
+      ]
+    },
+    "vitis_arbustum": {
+      "bark": "vine",
+      "crown_radius_m": 2.991,
+      "height_m": 3.776,
+      "kind": "vine",
+      "leaf": "vine",
+      "triangles": [
+        1228,
+        740,
+        114,
+        66
+      ]
+    },
+    "vitis_stake": {
+      "bark": "vine",
+      "crown_radius_m": 1.638,
+      "height_m": 2.671,
+      "kind": "vine",
+      "leaf": "vine",
+      "triangles": [
+        720,
+        460,
+        62,
+        48
+      ]
+    }
+  },
+  "generator": "art/vegetation/build.py",
+  "schema_version": 1
+}
