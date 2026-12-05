@@ -139,6 +139,7 @@ func set_weather_state(sample: Dictionary) -> void:
 	grass_material.set_shader_parameter("gust",GUST[season]*_weather_wind)
 	rain_material.set_shader_parameter("intensity",_rain_amount)
 	rain_material.set_shader_parameter("wind",_weather_wind)
+	rain_material.set_shader_parameter("snow",clampf(float(sample.get("snow",0.0)),0.0,1.0))
 	if old_amount <= 0.025 and _rain_amount > 0.025:
 		_rain_anchor = Vector3.INF
 		_rain_cursor = 0

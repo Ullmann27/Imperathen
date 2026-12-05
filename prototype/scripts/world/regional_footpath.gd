@@ -191,17 +191,27 @@ static func _along(start: Vector2, goal: Vector2, path: Array[Vector2]) -> Packe
 
 ## Extend the dirt strip across the actual streamed collision terrain. Only
 ## segments whose midpoint belongs to this sector are built, including the spur.
-static func add_tracks(sector: Node3D, size_m: float, height: Callable, highroads: Array = []) -> void:
-	var area := Rect2(Vector2(sector.position.x,sector.position.z),Vector2.ONE*size_m)
-	var triangles := SurfaceTool.new()
-	triangles.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var count := 0
+## Half width of the drawn cart-track tread (add_tracks: alpha 0 at 1.5 m).
+const TRACK_TREAD_HALF_M := 1.5
+
+
+## Every regional cart-track segment [a, b] that add_tracks draws: the
+## quarry footpath, the spur to the hamlet and the highroads.
+static func track_links(highroads: Array = []) -> Array:
 	var links: Array = []
 	for i in range(2, WAYPOINTS.size()):
 		links.append([WAYPOINTS[i-1],WAYPOINTS[i]])
 	links.append([WAYPOINTS[2],HAMLET])
 	links.append_array(highroads)
-	for link: Array in links:
+	return links
+
+
+static func add_tracks(sector: Node3D, size_m: float, height: Callable, highroads: Array = []) -> void:
+	var area := Rect2(Vector2(sector.position.x,sector.position.z),Vector2.ONE*size_m)
+	var triangles := SurfaceTool.new()
+	triangles.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var count := 0
+	for link: Array in track_links(highroads):
 		var a: Vector2 = link[0]
 		var b: Vector2 = link[1]
 		if not Rect2(a,Vector2.ZERO).expand(b).grow(2.0).intersects(area):

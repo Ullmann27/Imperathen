@@ -64,6 +64,7 @@ func _check_transforms() -> void:
 	_check(Safe.transforms(record,2).is_empty(),"Truncated instance record is rejected")
 	_check(not Safe.valid_transform(Transform3D(Basis.IDENTITY.scaled(Vector3(1,0,1)),Vector3.ZERO)),"Zero-scale geometry is rejected")
 	_check(not Safe.valid_transform(Transform3D(Basis.IDENTITY,Vector3(100000,0,0))),"Out-of-world translation is rejected")
+	_check(Safe.valid_transform(Transform3D(Basis.IDENTITY,Vector3(19500,310,-19500))),"A plant in the far corner of the 40 km world is kept")
 
 
 func _bounds_rect(camera: Camera3D, box: AABB, t: Transform3D) -> Rect2:

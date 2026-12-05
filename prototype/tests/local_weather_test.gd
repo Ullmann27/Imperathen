@@ -48,6 +48,35 @@ func _run()->void:
 			var b:=Weather.sample(now,"italia")
 			check(absf(float(a.rain)-float(b.rain))<0.001 and absf(float(a.wind)-float(b.wind))<0.001 and absf(float(a.wetness)-float(b.wetness))<0.001,"Weather transition continuous at block boundary")
 	check(seen.size()==5,"All five fictional weather regimes occur")
+	# Temperature and snow (fictional upper-Adriatic lowland climate).
+	var year := Calendar.year_of(start)
+	var january := Calendar.to_jdn(year + 1, 1, 15)
+	var july := Calendar.to_jdn(year, 7, 15)
+	check(Weather.air_temperature(january,3*3600,"clear","clear",1.0) < 0.0,"Clear January night freezes")
+	check(Weather.air_temperature(july,15*3600,"clear","clear",1.0) > 27.0,"Clear July afternoon is hot")
+	check(Weather.air_temperature(july,3*3600,"clear","clear",1.0) < Weather.air_temperature(july,15*3600,"clear","clear",1.0) - 10.0,"Clear nights are much colder than afternoons")
+	check(Weather.air_temperature(july,15*3600,"storm","storm",1.0) < Weather.air_temperature(july,15*3600,"clear","clear",1.0) - 5.0,"Storms cool the afternoon")
+	check(is_equal_approx(Weather.at_height(10.0,1000.0),3.5),"6.5 degrees colder per kilometre of height")
+	check(Weather.snow_share(-3.0)==1.0 and Weather.snow_share(5.0)==0.0,"Snow below freezing, rain when mild")
+	var snowy := 0
+	var summer_snow := 0
+	var smooth := true
+	for day in range(start,start+366):
+		var month := int(Calendar.from_jdn(day).month)
+		for hour in range(0,24,3):
+			var a:=Weather.sample(Calendar.new_clock(day,hour*3600),"italia")
+			var b:=Weather.sample(Calendar.new_clock(day,hour*3600+1),"italia")
+			smooth = smooth and is_finite(float(a.temperature_c)) and absf(float(a.temperature_c)-float(b.temperature_c))<0.01
+			if float(a.rain)>0.0 and float(a.snow)>0.5:
+				snowy += 1
+				if month in [5,6,7,8,9]:
+					summer_snow += 1
+	check(smooth,"Temperature is finite and continuous second by second")
+	check(snowy>0,"Some lowland precipitation falls as snow in a year")
+	check(summer_snow==0,"No lowland snow from May to September")
+	var turn_a := Weather.sample(Calendar.new_clock(start+40,21599),"italia")
+	var turn_b := Weather.sample(Calendar.new_clock(start+40,21600),"italia")
+	check(absf(float(turn_a.temperature_c)-float(turn_b.temperature_c))<0.05,"Temperature continuous at a weather block boundary")
 	check(Weather.sample(null,"italia",2).kind=="rain","Clockless legacy autumn preserved")
 	var fire:=Fires.new()
 	root.add_child(fire)

@@ -42,12 +42,26 @@ Auftrag des Eigentümers: keine Schachbrettmuster auf der Wiese, eine echte grü
 ## Offen
 
 - **Windfolge** im Bild steht aus; Gerät (Fold7) steht aus.
-- **Gras auf Feldwegen** im Regionalgelände: Grasdecke kennt dort keine Wege.
-- **Android-Gras nur bis 2 km vom Ursprung:** `Safe.valid_transform` verwirft Positionen über 2000 m. In der 40-km-Welt
-  fehlt damit auf Android fast überall Gras.
 - **Grasbudget:** Profil `high` misst im Test bis 539k Gras-Dreiecke (Grenze 700k gesamt); kein Test begrenzt `high`.
 - **Büschel-Look:** Einzelne helle Büschel wirken wie Inseln; dichter Rasenteppich fehlt.
 - Durch die Fehlerbehebung stehen Bäume und Gras im Regionalgelände jetzt auf dem Boden. Bäume dort haben damit auch
   wirksame Kollision. Wege und Siedlungen dort im Bild prüfen.
 
 - **Gerät:** Wind auf dem Fold7 nicht geprüft. Der Hotfix vom 26.11. hatte jede Verschiebung abgeschaltet, ohne Ursache am Gerät nachzuweisen. Der neue Wind verschiebt nur Eckpunkte des CPU-gebackenen Grases, begrenzt auf 12 cm. Falls am Gerät wieder gestreckte Dreiecke erscheinen: `wind_strength` 0 setzen.
+
+## Nachtrag 05.12.2026
+
+- **Gras auf Karrenwegen:** Die Wiese kannte nur die vier Wege am Dorf. Die Karrenwege zwischen den Orten (Fußweg zum
+  Steinbruch, Abzweig zum Weiler, Fernstraßen; `CartTrack` in `regional_footpath.gd`) waren überwachsen.
+  - `regional_footpath.gd` gibt die Wegstücke jetzt über `track_links()` heraus.
+  - `vegetation_ecology.gd` fragt sie über `way_distance()` ab, mit einem 64-m-Raster.
+  - Auf der Lauffläche (1,6 m beiderseits) wächst kein Gras; bis 2,6 m wird es dichter.
+  - Bild am Weidenhof selbst angesehen: Weg vorher zugewachsen, nachher frei, mit Grasrand.
+- **Android ohne Pflanzen ab 2 km:** `Safe.valid_transform` verwarf jede Pflanze weiter als 2.000 m vom Ursprung (Grenze
+  aus der Zeit der kleinen Dorfkarte). Neue Grenze: 30.000 m (40-km-Welt samt Ecken). Die zusammengefügten Grasstücke
+  rechnen in örtlichen Koordinaten; es geht keine Genauigkeit verloren.
+- Prüfungen:
+  - `vegetation_test` 264/0 (neu: Weg frei, Abstand wächst neben dem Weg);
+  - `vegetation_safe_test` 4.061/0 (neu: Pflanze in der fernen Weltecke bleibt);
+  - `regional_terrain_test` 9.223/0;
+  - `regional_footpath_test` (feste 60 Bilder/s wie in CI) 0 Fehler.

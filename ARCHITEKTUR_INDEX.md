@@ -686,6 +686,9 @@
 - `extends RefCounted`
 - `static func kind_for(jdn: int, block: int, origin: String) -> String`
 - `static func sample(clock: Variant, origin: String, legacy_season: int = 0) -> Dictionary`
+- `static func air_temperature(jdn: int, second: int, from_kind: String, to_kind: String, blend: float) -> float`
+- `static func at_height(temperature_c: float, height_m: float) -> float`
+- `static func snow_share(temperature_c: float) -> float`
 - `static func settled_wetness(day: int, block: int, origin: String) -> float`
 - `static func city_kind(clock: Variant, origin: String = "italia") -> String`
 - `static func for_state(data: Dictionary) -> Dictionary`
@@ -2359,6 +2362,7 @@
 - `func wood_edge_x(z: float) -> float`
 - `func hill_rise(p: Vector2) -> float`
 - `func in_track(p: Vector2, margin := 0.0) -> bool`
+- `func way_distance(p: Vector2) -> float`
 - `func near_house(p: Vector2, margin: float) -> bool`
 - `func house_clearance(p: Vector2) -> float`
 - `func grass_cover(p: Vector2) -> Vector3`
@@ -3418,6 +3422,7 @@
 - `static func destination(id: String) -> Vector2`
 - `static func approaches(id: String) -> PackedVector2Array`
 - `static func route_between(start: Vector2, goal: Vector2) -> PackedVector2Array`
+- `static func track_links(highroads: Array = []) -> Array`
 - `static func add_tracks(sector: Node3D, size_m: float, height: Callable, highroads: Array = []) -> void`
 
 ## prototype/scripts/world/regional_quarry.gd
