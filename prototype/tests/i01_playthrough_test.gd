@@ -135,7 +135,10 @@ func _observe_runtime(label: String, require_family := false, require_marcus := 
 			var actor: Dictionary = observed.actors[id]
 			# Only the owner's approved Meshy originals may play the parents;
 			# the former frontier bodies are not accepted in their place.
-			var prefix := "res://assets/characters/hero_meshy_italia_civil_" if id == "player" else "res://assets/meshy/characters/story_" + id + "_"
+			# Since 05.12.2026 the Meshy village boy plays the childhood; without
+			# his private files the wool-tunic boy stands in (youth_outfit.gd).
+			var player_prefix := "res://assets/meshy/characters/story_player_youth_" if Person.youth_outfit_installed("meshy") else "res://assets/characters/hero_meshy_italia_civil_"
+			var prefix := player_prefix if id == "player" else "res://assets/meshy/characters/story_" + id + "_"
 			var path := str(actor.get("model_path", ""))
 			var original_family := path.begins_with(prefix)
 			check(actor.get("present",false) and original_family and str(actor.get("body_scene_path", "")) == path

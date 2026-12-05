@@ -9,6 +9,7 @@ const Life = preload("res://scripts/story/village_life.gd")
 const Childhood = preload("res://scripts/story/village_childhood.gd")
 const LocalWeather := preload("res://scripts/domain/local_weather.gd")
 const SocialMemory = preload("res://scripts/domain/npc_social_memory.gd")
+const Region := preload("res://scripts/world/world_stream_plan.gd")
 const VERSION := 1
 const STEP := 0.5
 const PLAYER_CENTER_HEIGHT := 0.9
@@ -601,5 +602,7 @@ static func _number(value: Variant, minimum: float, maximum: float) -> bool:
 	return typeof(value) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(value)) and float(value) >= minimum and float(value) <= maximum
 
 
+## Companions follow the player onto the Nordkamm (bfeca2f0): the upper bound is
+## the player's own save height, so someone beside him above 1000 m stays observed.
 static func _position(value: Variant) -> bool:
-	return typeof(value) == TYPE_ARRAY and value.size() == 3 and _number(value[0],-100000.0,100000.0) and _number(value[1],-1000.0,1000.0) and _number(value[2],-100000.0,100000.0)
+	return typeof(value) == TYPE_ARRAY and value.size() == 3 and _number(value[0],-100000.0,100000.0) and _number(value[1],-1000.0,Region.MAX_SAVE_HEIGHT_M) and _number(value[2],-100000.0,100000.0)

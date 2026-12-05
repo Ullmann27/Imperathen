@@ -213,7 +213,7 @@ func update_state(state: Dictionary) -> void:
 func set_nearest(name: String, distance: float) -> void:
 	interact_button.disabled = name.is_empty() or distance > 3.0
 	interact_button.text = "Ansprechen" if name.is_empty() else name
-	hint_label.text = "Zu einem Geschäft gehen" if name.is_empty() else "%s · %.1f m" % [name, distance]
+	hint_label.text = "Zu einem Geschäft gehen" if name.is_empty() else "%s · %s m" % [name, ("%.1f" % distance).replace(".",",")]
 
 
 func notify(message: String) -> void:

@@ -380,8 +380,11 @@ func advance(delta: float, travel := Vector4.ZERO, sprint_m := 0.0, free_play: b
 		candidate.timers[key] = maxf(0.0, float(candidate.timers[key]) - delta)
 	if candidate.village.enabled:
 		if free_play and Childhood.permits_roaming_time(candidate):
-			candidate.world_state.roaming_seconds = float(candidate.world_state.get("roaming_seconds", 0.0)) \
-				+ delta * WorldClock.DAY / WorldClock.REAL_SECONDS_PER_DAY
+			# On a 2^-20 s grid no stored value sits a few ulps below a whole
+			# second, so the JSON round trip of the save cannot move floori() in
+			# WorldClock.village_seconds (3.9999999999999996 was read back as 4.0).
+			candidate.world_state.roaming_seconds = snappedf(float(candidate.world_state.get("roaming_seconds", 0.0)) \
+				+ delta * WorldClock.DAY / WorldClock.REAL_SECONDS_PER_DAY, 1.0 / 1048576.0)
 		# All ongoing systems share the actual life-tick boundaries. Resources
 		# produced before an alarm remain valid; an attack cannot cancel earlier work.
 		Childhood.advance(candidate, delta)

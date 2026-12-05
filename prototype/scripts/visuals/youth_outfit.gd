@@ -21,6 +21,9 @@ const RESOURCES := {
 	CIVIL: {"path":"res://assets/characters/hero_meshy_italia_civil_%d.glb", "motion":"res://assets/animations/accad_youth_civil_motion.json"},
 	MESHY: {"path":"res://assets/meshy/characters/story_player_youth_%d.glb", "motion":"", "asset":"story_player_youth"},
 }
+## Techniques Meshy has no clip for: the Meshy boy does not offer them, and no
+## procedural pose stands in (village_person.gd PLAYER_YOUTH_TECHNIQUES).
+const MESHY_WITHOUT_CLIP := ["headbutt"]
 
 
 static func installed(outfit: String) -> bool:
@@ -47,9 +50,14 @@ static func for_state(state: Dictionary) -> String:
 	# villager in a wool tunic. No armour, no weapon (handbook "Der erste
 	# Morgen"; segmented plate armour is anachronistic before about AD 9).
 	if Childhood.enabled(state):
-		# The Meshy boy (MESHY) is prepared but not yet the default: his melee
-		# training still lacks Meshy strike clips, and the game shows no
-		# procedural stand-ins. Until then the measured wool-tunic boy plays.
-		return CIVIL
+		# The Meshy boy plays the childhood (05.12.2026): Meshy's own clips and
+		# the strike clips of Meshy's library. Without his private files the
+		# wool-tunic boy stands in (runtime_outfit).
+		return MESHY
 	# Older saves without the childhood campaign keep the look they had.
 	return ARMOURED
+
+
+## Whether the youth the state shows can show this technique with a Meshy clip.
+static func shows_technique(state: Dictionary, id: String) -> bool:
+	return not (id in MESHY_WITHOUT_CLIP and for_state(state) == MESHY and installed(MESHY))

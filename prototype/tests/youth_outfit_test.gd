@@ -24,12 +24,17 @@ func _run() -> void:
 	model.new_game("italia", true, true)
 	var childhood: Dictionary = model.data
 	var before := JSON.stringify(childhood)
-	_check(YouthOutfit.for_state(childhood) == "civil", "Band I childhood shows the civilian outfit")
+	# Since 05.12.2026 the Meshy village boy plays the childhood; without his
+	# private files the wool-tunic boy stands in (runtime_outfit).
+	_check(YouthOutfit.for_state(childhood) == "meshy", "Band I childhood shows the Meshy village boy")
+	var shown_outfit := YouthOutfit.runtime_outfit("italia", 12, "meshy")
+	var expected_outfit := "meshy" if YouthOutfit.installed("meshy") else ("civil" if YouthOutfit.installed("civil") else ("armoured" if YouthOutfit.installed("armoured") else ""))
+	_check(shown_outfit == expected_outfit, "Meshy boy falls back to the wool tunic, then the armoured original")
 	_check(int(childhood.village.history.start_year) == -58 and int(childhood.player.age) == 12, "childhood starts in 58 BC at age 12")
 	_check(JSON.stringify(childhood) == before, "outfit policy never writes the save")
 	# A saved and reloaded childhood state keeps its outfit (presentation only).
 	var reloaded: Variant = JSON.parse_string(before)
-	_check(reloaded is Dictionary and YouthOutfit.for_state(reloaded) == "civil", "reloaded childhood save shows the civilian outfit")
+	_check(reloaded is Dictionary and YouthOutfit.for_state(reloaded) == "meshy", "reloaded childhood save shows the Meshy village boy")
 	model.new_game("italia")
 	_check(YouthOutfit.for_state(model.data) == "armoured", "legacy village game keeps the original armoured look")
 	_check(YouthOutfit.for_state({}) == "armoured", "empty state falls back to the original")

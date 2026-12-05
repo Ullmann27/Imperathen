@@ -19,7 +19,7 @@ Uhr = Beginn + gebuchte Zeitspannen + abgeleitete Zeitspannen
 | `jump` | gebucht | Zeitsprungvertrag (sechs Kalenderjahre zu Beginn der Ausbildung), höchstens einmal |
 | `season` | gebucht | eine Jahreszeit der Regionalkampagne, bis zum nächsten Jahreszeitbeginn des Kalenders |
 | `migration` | gebucht | Tage, die ein älterer Spielstand beim Übergang bereits gelebt hatte |
-| `village` | abgeleitet | älterer Dorfalltag: ein Wirtschaftstag ist ein Kalendertag |
+| `village` | abgeleitet | älterer Dorfalltag: ein Wirtschaftstag ist ein Kalendertag; in der Kindheit statt dessen die Freispielzeit `world_state.roaming_seconds` (ganze Sekunden zählen, nur mit `village.childhood`, optionaler Schlüssel; ältere Stände ohne ihn zählen 0) |
 | `battle` | abgeleitet | Sekunden des gespielten Talgefechts |
 
 Ein Spielstand, dessen Uhr von dieser Summe abweicht, ist widersprüchlich und wird abgelehnt (`WorldClock.validate`). Dasselbe gilt, wenn erzählte Kindheitstage und gebuchter Schlaf, Kampagnenrunden und gebuchte Jahreszeiten oder Altersstufe und Zeitsprung nicht zusammenpassen.

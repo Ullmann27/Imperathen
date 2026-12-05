@@ -275,6 +275,12 @@ static func strike_kit(id: String, data: Dictionary = {}) -> String:
 		return Tracks.PLAYER_ARMED
 	var years := int(data.get("player", {}).get("age", 0))
 	var outfit := YouthOutfit.runtime_outfit(str(data.get("origin_id", "")), years, YouthOutfit.for_state(data))
+	# The Meshy village boy (05.12.2026) has no baked contact tracks of his own.
+	# His library strikes are timed onto the measured windows of the civil
+	# youth (village_person.gd PLAYER_YOUTH_TECHNIQUES); his measured jab reach
+	# differs by 2 cm, so contacts keep using the civil youth's measured tracks.
+	if outfit == YouthOutfit.MESHY:
+		outfit = YouthOutfit.CIVIL
 	return Tracks.PLAYER_UNARMED if outfit.is_empty() else "youth_" + outfit
 
 

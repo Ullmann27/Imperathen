@@ -34,8 +34,11 @@ static func _fresh() -> Dictionary:
 
 ## Active playing time matures crops without a second calendar. Booked
 ## calendar travel or sleep counts too. Pausing, loading and closing do not.
+## Free play on the world clock (world_state.roaming_seconds, ba67a750) is the
+## same active playing time that world_seconds already counts: count it once.
 static func _now(world: Dictionary) -> int:
-	return Clock.total_seconds(world) + floori(float(world.get("world_seconds", 0.0)))
+	var roaming := floori(float(world.get("world_state", {}).get("roaming_seconds", 0.0)))
+	return Clock.total_seconds(world) - roaming + floori(float(world.get("world_seconds", 0.0)))
 
 static func view(world: Dictionary) -> Dictionary:
 	return world.get("world_state", {}).get("farm", {})

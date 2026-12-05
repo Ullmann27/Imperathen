@@ -37,6 +37,7 @@ func _run() -> void:
 	_test_no_year_zero_and_rulers()
 	_test_single_ageing()
 	_test_time_causes()
+	_test_free_play_time()
 	_test_raid_booked_once()
 	_test_soldiers_on_world_time()
 	_test_v5_migration()
@@ -398,6 +399,23 @@ func _plunder_lines(tribes: Dictionary) -> Array:
 		if line.reason == "plunder_reported":
 			lines.append(line)
 	return lines
+
+
+## Free-play time of the childhood (ba67a750) is a derived passage of the one
+## clock; the strict key list of world_state.gd must admit it (a1b5d872).
+func _test_free_play_time() -> void:
+	var model = _campaign()
+	var start := int(model.data.calendar.clock.jdn) * DAY + int(model.data.calendar.clock.second)
+	model.data.world_state.roaming_seconds = 3600.5
+	WorldClock.sync(model.data)
+	_check(WorldState.validate(model.data).is_empty() and model._validate_state(model.data).is_empty(), "Free-play time is part of a valid childhood world")
+	_check(int(model.data.calendar.clock.jdn) * DAY + int(model.data.calendar.clock.second) == start + 3600, "Free-play time moves the clock by whole seconds")
+	var loaded = WorldModel.new()
+	_check(model.save_game(_path("roaming")).ok and loaded.load_game(_path("roaming")).ok and _json(loaded.data.calendar) == _json(model.data.calendar) and float(loaded.data.world_state.roaming_seconds) == 3600.5, "Free-play time survives save and load")
+	var legacy = WorldModel.new()
+	legacy.new_game("italia", true)
+	legacy.data.world_state.roaming_seconds = 0.0
+	_check(WorldState.validate(legacy.data) == "Ungültige Freispielzeit.", "A world without childhood carries no free-play time")
 
 
 func _test_raid_booked_once() -> void:

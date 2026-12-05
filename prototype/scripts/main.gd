@@ -437,7 +437,7 @@ func _show_provisions(feedback := "") -> void:
 	var choices: Array = []
 	if room.is_empty() and d.get("origin_id","") == "italia":
 		if Survival.fire_distance(d) <= 2.0*Survival.FIRE_REACH_M:
-			choices.append({"label":"Dein Lagerfeuer brennt hier · noch %.1f Stunden" % float(s.get("fire_hours",0.0)),"action":"make_fire","enabled":false})
+			choices.append({"label":"Dein Lagerfeuer brennt hier · noch %s Stunden" % ("%.1f" % float(s.get("fire_hours",0.0))).replace(".",","),"action":"make_fire","enabled":false})
 		else:
 			choices.append({"label":"Lagerfeuer anlegen · %d Holz (Vorrat %d)" % [Survival.FIRE_WOOD,int(d.resources.wood)],"action":"make_fire",
 				"enabled":int(d.resources.wood) >= Survival.FIRE_WOOD})

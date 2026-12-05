@@ -37,6 +37,7 @@ func _run() -> void:
 		activities[view.activity] = true
 		_check(not view.interest_label.is_empty() and not view.mood_label.is_empty() and not view.reason.is_empty(),"Visible motive and mood exist for "+id)
 	_check(activities.size() >= 2,"Residents do not all choose one identical routine")
+	_check(Behavior._position([10.0,1200.0,10.0]) and Behavior._position([10.0,Behavior.Region.MAX_SAVE_HEIGHT_M,10.0]) and not Behavior._position([10.0,Behavior.Region.MAX_SAVE_HEIGHT_M + 1.0,10.0]),"A companion beside the player on the Nordkamm (above 1000 m) stays observed, nothing above the player's save height")
 	_test_observations(model)
 	_test_needs_and_work()
 	_test_senses()

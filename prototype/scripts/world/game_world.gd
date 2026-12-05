@@ -750,7 +750,7 @@ func perform_interaction() -> void:
 func perform_attack(technique := "") -> void:
 	if _active:
 		if not technique.is_empty():
-			if CombatActions.enabled(_actions.state) and not CombatActions.available(_actions.state,technique):
+			if CombatActions.enabled(_actions.state) and (not CombatActions.available(_actions.state,technique) or not YouthOutfit.shows_technique(_state,technique)):
 				return
 			set_selected_technique(technique)
 		_attack()
@@ -766,7 +766,7 @@ func is_sprinting() -> bool:
 
 
 func set_selected_technique(technique: String) -> void:
-	if CombatActions.available(_actions.state,technique):
+	if CombatActions.available(_actions.state,technique) and YouthOutfit.shows_technique(_state,technique):
 		_actions.selected = technique
 
 

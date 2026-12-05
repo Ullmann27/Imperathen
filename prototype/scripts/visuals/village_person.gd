@@ -25,6 +25,33 @@ const IDLE_BREAK_SKIP := {"story_severus": ["idle_2"], "story_decimus": ["idle_2
 ## ordered on his own Meshy rig: carried over from the library through his
 ## bridge they turn his feet sideways (seen on the render, 04.12.2026).
 const YOUTH_IDLE_BREAKS := ["idle_3", "idle_6", "confused_scratch", "idle_12", "short_breathe_and_look_around", "idle_4", "idle_2", "idle_6", "long_breathe_and_look_around"]
+## The player as the Meshy village boy (05.12.2026). His own file carries idle,
+## look, march, run, wave, catch_breath and kneel; every other clip the game
+## asks of him is a clip of Meshy's animation library carried over to his rig
+## (MeshyMotions), in turn where several are listed. Measured on his rig: all
+## stand in place except the fall (scratchpad boyprobe, 05.12.2026).
+const PLAYER_YOUTH_CLIPS := {"talk": ["talk_with_hands_open", "talk_with_right_hand_open", "talk_with_left_hand_raised"],
+	"gather": ["male_bend_over_pick_up"], "work": ["male_bend_over_pick_up"], "attack": ["right_jab_from_guard"],
+	"train": ["punch_combo"], "block": ["block2"], "hit": ["face_punch_reaction"], "death": ["dying_backwards"]}
+## His fist and kick techniques, each a Meshy library clip: [clip, second the
+## technique starts from (guard), second the blow lands, second the guard is
+## back, foot that leaves the floor]. The domain keeps its own clock: the clip
+## is timed so its blow lands in the middle of the technique's active window
+## (CombatActions.TECHNIQUES). Landing seconds measured on his rig: the striking
+## hand, elbow or foot furthest forward. Meshy has no headbutt; the boy does
+## not offer it (YouthOutfit.MESHY_WITHOUT_CLIP).
+const PLAYER_YOUTH_TECHNIQUES := {
+	"jab_left": ["left_jab_from_guard", 0.25, 0.567, 1.25, ""],
+	"jab_right": ["right_jab_from_guard", 0.25, 0.65, 1.25, ""],
+	"hook_left": ["left_hook_from_guard", 0.0, 0.283, 1.0, ""],
+	"hook_right": ["right_upper_hook_from_guard", 0.4, 0.767, 1.5, ""],
+	"uppercut_left": ["left_uppercut_from_guard", 0.1, 0.4, 1.1, ""],
+	"uppercut_right": ["right_uppercut_from_guard", 0.3, 0.667, 1.0, ""],
+	"elbow_left": ["elbow_strike", 0.6, 1.05, 1.3, ""],
+	"elbow_right": ["elbow_strike", 1.1, 1.433, 2.0, ""],
+	"front_kick": ["boxing_guard_right_straight_kick", 0.4, 0.767, 1.25, "R"],
+	"side_kick": ["spartan_kick", 0.25, 0.667, 1.25, "R"],
+	"high_kick": ["step_in_high_kick", 0.1, 0.583, 1.25, "L"]}
 # Company-authored locomotion cycles: one full cycle advances this many metres
 # (art/soldiers/build.py STRIDES, shared by the battle soldiers).
 const COMPANY_STRIDES := {"march":1.30,"run":1.75,"retreat":1.48}
@@ -74,6 +101,7 @@ const RaiderStrike := preload("res://scripts/domain/raider_strike.gd")
 const MarcusModel := preload("res://scripts/visuals/marcus_model.gd")
 const MESHY_YOUTH_PATH := "res://assets/characters/hero_meshy_italia_%d.glb"
 const YouthOutfit := preload("res://scripts/visuals/youth_outfit.gd")
+const CombatRules := preload("res://scripts/domain/combat_actions.gd")
 ## Outfits of the same original youth: identical 35-joint rig, MoCap clips and
 ## sole calibration, each with its own LOD meshes and retarget report. The
 ## original Meshy look ("armoured") stays the default; "civil" is the D-032 wool
@@ -251,6 +279,9 @@ func configure(kind: String, origin: String, years: int) -> void:
 	identity = COMPANIONS.get(home,"marcus") if role == "companion" else ("hero_"+home if role == "player" else role)
 	if role == "companion" and home == "italia" and age < 18 and not arena_marcus and MeshyCharacters.youth_friend_installed():
 		meshy_asset_id = MeshyCharacters.YOUTH_FRIEND
+	if role == "player" and _meshy_youth and YouthOutfit.runtime_outfit(home, age, requested_youth_outfit) == YouthOutfit.MESHY:
+		youth_outfit = YouthOutfit.MESHY
+		meshy_asset_id = MeshyCharacters.PLAYER_YOUTH
 	_reload(maxi(0,detail))
 
 
@@ -306,9 +337,15 @@ func configure_meshy_youth(enabled: bool = true, outfit: String = "") -> bool:
 		requested_youth_outfit = outfit if MESHY_YOUTH_OUTFITS.has(outfit) else "armoured"
 	var shown := YouthOutfit.runtime_outfit(home, age, requested_youth_outfit)
 	var selected := enabled and role=="player" and not shown.is_empty()
-	if selected!=_meshy_youth or (selected and shown!=youth_outfit):
+	# The Meshy boy is a figure on Meshy's rig: his id gives him the library
+	# clips, the measured ground and the hand limits of the other Meshy figures.
+	var asset := MeshyCharacters.PLAYER_YOUTH if selected and shown == YouthOutfit.MESHY else ""
+	var asset_changed := role == "player" and (asset != meshy_asset_id and (not asset.is_empty() or meshy_asset_id == MeshyCharacters.PLAYER_YOUTH))
+	if selected!=_meshy_youth or (selected and shown!=youth_outfit) or asset_changed:
 		_meshy_youth = selected
 		youth_outfit = shown
+		if asset_changed:
+			meshy_asset_id = asset
 		if selected or is_instance_valid(body):
 			_reload(maxi(0,detail))
 	return selected
@@ -535,7 +572,7 @@ func _reload(level: int) -> void:
 	# A figure on its own clips has no foot solver to find the ground: under a
 	# collision body its soles belong at the foot of that body's capsule.
 	var carried_by := get_parent() as CharacterBody3D
-	if carried_by != null and meshy_asset_id == MeshyCharacters.YOUTH_FRIEND:
+	if carried_by != null and meshy_asset_id in [MeshyCharacters.YOUTH_FRIEND, MeshyCharacters.PLAYER_YOUTH]:
 		for shape: Node in carried_by.get_children():
 			if shape is CollisionShape3D and (shape as CollisionShape3D).shape is CapsuleShape3D:
 				body.position.y = (shape as CollisionShape3D).position.y - ((shape as CollisionShape3D).shape as CapsuleShape3D).height * 0.5 - position.y
@@ -849,7 +886,34 @@ func sample_service_combat(style: String, normalized: float) -> bool:
 
 
 func needs_combat_preparation(technique: String) -> bool:
-	return technique in CharacterMotion.TECHNIQUES and _uses_youth_mocap()
+	return technique in CharacterMotion.TECHNIQUES and (_uses_youth_mocap() or not _youth_strike(technique).is_empty())
+
+
+## The Meshy boy's library clip for a technique (PLAYER_YOUTH_TECHNIQUES), or [].
+func _youth_strike(technique: String) -> Array:
+	if role != "player" or meshy_asset_id != MeshyCharacters.PLAYER_YOUTH or not _uses_owner_civilian() or not animator:
+		return []
+	return PLAYER_YOUTH_TECHNIQUES.get(technique, [])
+
+
+## Carries the strike clip over to the boy's rig on first use.
+func _take_strike_clip(strike: Array) -> bool:
+	if strike.is_empty():
+		return false
+	_take_library_clip(str(strike[0]))
+	return animator.has_animation(str(strike[0]))
+
+
+## Second of the strike clip for the domain's progress of the technique: the
+## blow lands in the middle of the active window, guard to guard in between.
+static func youth_strike_seconds(technique: String, strike: Array, progress: float) -> float:
+	var rule: Dictionary = CombatRules.TECHNIQUES.get(technique, {})
+	var duration := maxf(0.05, float(rule.get("duration", 1.0)))
+	var contact := clampf(float(rule.get("windup", 0.0)) + float(rule.get("active", 0.0)) * 0.5, 0.01, duration - 0.01)
+	var t := clampf(progress, 0.0, 1.0) * duration
+	if t <= contact:
+		return lerpf(float(strike[1]), float(strike[2]), t / contact)
+	return lerpf(float(strike[2]), float(strike[3]), (t - contact) / (duration - contact))
 
 
 ## The collision owner first stops the body, then asks this existing pose
@@ -863,7 +927,7 @@ func prepare_combat(technique: String) -> bool:
 	_gaze.suspend()
 	_align_collision_feet()
 	_motion.capture_transition(COMBAT_ENTRY_SECONDS)
-	_authored_combat_anchors = _canonical_combat_support()
+	_authored_combat_anchors = _canonical_combat_support(technique)
 	_motion.reset_world_contacts()
 	_combat_preparing = technique
 	_service_external = false
@@ -883,10 +947,18 @@ func cancel_combat_preparation() -> void:
 		cancel_action()
 
 
-func _canonical_combat_support() -> Dictionary:
+func _canonical_combat_support(technique: String = "") -> Dictionary:
 	# A frame-zero source reference makes replay, save/resume, LOD and live
 	# entry use the same measured support. Capturing the last running frame
 	# instead moved both the rendered hand and its pelvis away from the table.
+	var strike := _youth_strike(technique)
+	if _take_strike_clip(strike):
+		# The Meshy boy keeps his feet where the clip's guard puts them: a
+		# stepping jab lands from the guard without walking off his spot.
+		animator.play(str(strike[0]), 0.0)
+		animator.seek(float(strike[1]), true)
+		animator.advance(0.0)
+		return _motion.capture_authored_support()
 	animator.play("idle", 0.0)
 	animator.seek(0.0, true)
 	animator.advance(0.0)
@@ -905,7 +977,7 @@ func sample_combat(technique: String, normalized: float) -> void:
 	if _combat_id != technique or normalized + 0.00001 < _combat_progress:
 		if needs_combat_preparation(technique):
 			if _combat_preparing != technique or _authored_combat_anchors.is_empty():
-				_authored_combat_anchors = _canonical_combat_support()
+				_authored_combat_anchors = _canonical_combat_support(technique)
 			_motion.capture_transition(0.0)
 			_motion.reset_world_contacts()
 		else:
@@ -1180,7 +1252,17 @@ func _uses_youth_mocap() -> bool:
 
 
 func _sample_combat_pose(technique: String, progress: float, preparing: bool = false) -> void:
-	if _uses_youth_mocap() and animator.has_animation(technique):
+	var strike := _youth_strike(technique)
+	if _take_strike_clip(strike):
+		# The Meshy boy: Meshy's clip at the domain's exact phase.
+		var key := str(strike[0])
+		_playback_animation(key, false)
+		if animator.current_animation != key:
+			animator.play(key, 0.0)
+		animator.seek(youth_strike_seconds(technique, strike, progress), true)
+		animator.advance(0.0)
+		_motion.stabilize_authored_support(_authored_combat_anchors, str(strike[4]))
+	elif _uses_youth_mocap() and animator.has_animation(technique):
 		# The domain owns elapsed time and contact windows. Use that exact
 		# phase, not an independently advancing cosmetic attack timer.
 		var animation := _playback_animation(technique,false)
@@ -1352,6 +1434,8 @@ func _can_stand_in(name: String) -> bool:
 
 
 func _variant_list(action: String) -> Array:
+	if role == "player" and meshy_asset_id == MeshyCharacters.PLAYER_YOUTH and PLAYER_YOUTH_CLIPS.has(action) and not animator.has_animation(action):
+		return PLAYER_YOUTH_CLIPS[action]
 	if action == "idle" and _takes_idle_breaks():
 		return YOUTH_IDLE_BREAKS if _library_asset() == CIVIL_YOUTH_LIBRARY else IDLE_BREAKS
 	if CLIP_VARIANTS.has(action) and _uses_owner_civilian():

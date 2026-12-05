@@ -21,6 +21,7 @@ const TouchLookScript := preload("res://scripts/ui/touch_look.gd")
 const TouchModalScript := preload("res://scripts/ui/touch_modal.gd")
 const LessonTarget := preload("res://scripts/ui/lesson_target.gd")
 const CombatActions := preload("res://scripts/domain/combat_actions.gd")
+const YouthOutfit := preload("res://scripts/visuals/youth_outfit.gd")
 ## Interior of the family home (baker_home at (-13, 11), walls inset).
 const FAMILY_HOME := Rect2(-15.6, 8.9, 5.2, 4.2)
 const PartyPanel = preload("res://scripts/ui/party_panel.gd")
@@ -1364,7 +1365,7 @@ func _interaction_caption(text: String) -> String:
 
 
 func select_combat_technique(id: String) -> void:
-	if CombatActions.available(_state, id):
+	if _technique_usable(id):
 		_selected_technique = id
 		_update_combat_controls()
 
@@ -2528,7 +2529,7 @@ func _update_combat_controls() -> void:
 	if not is_instance_valid(_touch_attack_button):
 		return
 	var enabled := CombatActions.enabled(_state)
-	if enabled and not CombatActions.available(_state, _selected_technique):
+	if enabled and not _technique_usable(_selected_technique):
 		_selected_technique = "jab_left"
 		_emit("select_technique", {"technique": _selected_technique})
 	_touch_attack_button.text = (("Gladius\n" if CombatActions.is_armed(_selected_technique) else "Schlag\n") + str(CombatActions.TECHNIQUES[_selected_technique].short)) if enabled else "Angreifen"
@@ -2621,6 +2622,8 @@ func _show_technique_menu() -> void:
 		column.add_child(equipment)
 	for technique: Dictionary in combat.techniques:
 		var id := str(technique.id)
+		if not YouthOutfit.shows_technique(_state, id):
+			continue
 		var available := bool(technique.available)
 		var caption := "%s · %d Ausdauer" % [technique.label, int(technique.cost)]
 		if not available:
@@ -2744,8 +2747,13 @@ func _sync_lesson_panel() -> void:
 	(_lesson_panel.find_child("Target", true, false) as Control).call("set_lesson", lesson, float(_state.get("world_seconds", 0.0)))
 
 
+## Learned, and shown by the player's figure with a Meshy clip.
+func _technique_usable(id: String) -> bool:
+	return CombatActions.available(_state, id) and YouthOutfit.shows_technique(_state, id)
+
+
 func _choose_technique(id: String) -> void:
-	if not CombatActions.available(_state, id):
+	if not _technique_usable(id):
 		return
 	_selected_technique = id
 	_close_touch_overlays()

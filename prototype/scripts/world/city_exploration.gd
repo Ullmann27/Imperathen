@@ -781,6 +781,9 @@ func _refresh_training_techniques() -> void:
 		var id: String = str(entry.id)
 		if CombatActions.is_armed(id):
 			continue
+		# The Meshy boy shows only techniques Meshy has a clip for.
+		if campaign != null and not YouthOutfit.shows_technique(campaign.data, id):
+			continue
 		var unlocked: bool = bool(entry.available)
 		var caption: String = str(entry.label)
 		if not unlocked:
