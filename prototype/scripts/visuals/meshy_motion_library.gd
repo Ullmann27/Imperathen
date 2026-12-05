@@ -50,6 +50,16 @@ static var _stands := {}
 static var _made: Dictionary = {}
 static var _bridges: Dictionary = {}
 static var _bridges_read := false
+static var _has_clip: Dictionary = {}
+## Clips carried over on worker threads (prepare): {asset/key: job}. The
+## dictionary itself is only changed on the main thread; a job's state and
+## result change under _jobs_lock.
+static var _jobs: Dictionary = {}
+static var _job_tasks: Dictionary = {}
+static var _jobs_lock := Mutex.new()
+const JOB_QUEUED := 0
+const JOB_RUNNING := 1
+const JOB_DONE := 2
 
 
 static func catalog() -> Dictionary:
@@ -61,7 +71,10 @@ static func catalog() -> Dictionary:
 
 
 static func has_clip(key: String) -> bool:
-	return catalog().has(key) and ResourceLoader.exists(PACK_PATH % str(catalog()[key].pack), "PackedScene")
+	# Asked many times per frame (variants, idle breaks); the files do not change.
+	if not _has_clip.has(key):
+		_has_clip[key] = catalog().has(key) and ResourceLoader.exists(PACK_PATH % str(catalog()[key].pack), "PackedScene")
+	return _has_clip[key]
 
 
 ## Keys of one sub-category ("Punching", "Idle", ...), sorted.
@@ -330,6 +343,8 @@ static func ensure(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: St
 		return false
 	var cache := asset_id + "/" + key
 	var animation: Animation = _made.get(cache)
+	if animation == null and _jobs.has(cache):
+		animation = _collect(cache)
 	if animation == null:
 		animation = _carry_over(animator, skeleton, asset_id, key)
 		if animation == null:
@@ -344,11 +359,143 @@ static func ensure(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: St
 	return true
 
 
+## Carries clips over on worker threads before they are played, so the
+## frame that first plays one does not wait for it (17-68 ms each on a
+## desktop core, several figures in one frame). Everything that reads the
+## figure's nodes or fills the shared tables runs here on the main thread;
+## the worker only reads what it is handed. Urgent clips (a conversation
+## about to start) go ahead of the rest. Returns how many were queued.
+static func prepare(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String, keys: Array, urgent := false) -> int:
+	if animator == null or skeleton == null or not can_carry(animator, asset_id):
+		return 0
+	_reap()
+	var queued := 0
+	for key: String in keys:
+		if animator.has_animation(key) or not has_clip(key):
+			continue
+		if asset_id in IDLE_4_FIGURES and key not in PORT_GESTURES:
+			continue
+		var cache := asset_id + "/" + key
+		if _made.has(cache) or _jobs.has(cache):
+			continue
+		var inputs := _carry_inputs(animator, skeleton, asset_id, key)
+		if inputs.is_empty():
+			continue
+		var job := {"state": JOB_QUEUED, "inputs": inputs, "result": null}
+		_jobs_lock.lock()
+		_jobs[cache] = job
+		_jobs_lock.unlock()
+		_job_tasks[cache] = WorkerThreadPool.add_task(func() -> void: _run_job(cache), urgent, "Meshy clip " + cache)
+		queued += 1
+	return queued
+
+
+## Whether a clip is ready for this figure without work in the frame.
+static func is_ready(animator: AnimationPlayer, asset_id: String, key: String) -> bool:
+	if animator != null and animator.has_animation(key):
+		return true
+	var cache := asset_id + "/" + key
+	if _made.has(cache):
+		return true
+	if not _jobs.has(cache):
+		return false
+	_jobs_lock.lock()
+	var done := int((_jobs[cache] as Dictionary).state) == JOB_DONE
+	_jobs_lock.unlock()
+	return done
+
+
+## Clips still being carried over on worker threads.
+static func pending() -> int:
+	_reap()
+	return _jobs.size()
+
+
+static func _run_job(cache: String) -> void:
+	_jobs_lock.lock()
+	var job: Dictionary = _jobs.get(cache, {})
+	if job.is_empty() or int(job.state) != JOB_QUEUED:
+		# Taken by the main thread already (it needed the clip first).
+		_jobs_lock.unlock()
+		return
+	job.state = JOB_RUNNING
+	var inputs: Dictionary = job.inputs
+	_jobs_lock.unlock()
+	var made := _carry_from(inputs)
+	_jobs_lock.lock()
+	job.result = made
+	job.inputs = {}
+	job.state = JOB_DONE
+	_jobs_lock.unlock()
+
+
+## The clip of a queued job, now: one still waiting is carried over here,
+## one a worker is carrying is waited for.
+static func _collect(cache: String) -> Animation:
+	_jobs_lock.lock()
+	var job: Dictionary = _jobs[cache]
+	var state := int(job.state)
+	var inputs: Dictionary = {}
+	if state == JOB_QUEUED:
+		job.state = JOB_RUNNING
+		inputs = job.inputs
+	_jobs_lock.unlock()
+	var made: Animation = null
+	if state == JOB_QUEUED:
+		made = _carry_from(inputs)
+		_jobs_lock.lock()
+		job.result = made
+		job.inputs = {}
+		job.state = JOB_DONE
+		_jobs_lock.unlock()
+	else:
+		if state == JOB_RUNNING:
+			WorkerThreadPool.wait_for_task_completion(int(_job_tasks[cache]))
+			_job_tasks.erase(cache)
+		_jobs_lock.lock()
+		made = job.result
+		_jobs_lock.unlock()
+	_jobs_lock.lock()
+	_jobs.erase(cache)
+	_jobs_lock.unlock()
+	if made != null:
+		_made[cache] = made
+	_reap()
+	return made
+
+
+## Hands finished worker results to the cache and releases their tasks.
+static func _reap() -> void:
+	for cache: String in _job_tasks.keys():
+		var task := int(_job_tasks[cache])
+		if not WorkerThreadPool.is_task_completed(task):
+			continue
+		WorkerThreadPool.wait_for_task_completion(task)
+		_job_tasks.erase(cache)
+		if not _jobs.has(cache):
+			continue
+		_jobs_lock.lock()
+		var job: Dictionary = _jobs[cache]
+		var done := int(job.state) == JOB_DONE
+		var made: Animation = job.result
+		if done:
+			_jobs.erase(cache)
+		_jobs_lock.unlock()
+		if done and made != null:
+			_made[cache] = made
+
+
 static func _carry_over(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String, key: String) -> Animation:
+	var inputs := _carry_inputs(animator, skeleton, asset_id, key)
+	return null if inputs.is_empty() else _carry_from(inputs)
+
+
+## What carrying a clip over needs from the figure and the shared tables.
+static func _carry_inputs(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String, key: String) -> Dictionary:
 	var entry: Dictionary = catalog()[key]
 	var source: Animation = _pack(str(entry.pack)).get(key)
 	if source == null or _donor.is_empty():
-		return null
+		return {}
 	var frame := _frame(skeleton)
 	var bridged := bridge(asset_id)
 	var turns := {}
@@ -363,9 +510,8 @@ static func _carry_over(animator: AnimationPlayer, skeleton: Skeleton3D, asset_i
 			if (frame.index as Dictionary).has(joint) and (_donor.index as Dictionary).has(str(follows.get(joint, joint))):
 				turns[joint] = _quaternion(bridged.turns[joint])
 	if turns.is_empty() or not (frame.index as Dictionary).has("Pelvis"):
-		return null
+		return {}
 	var prefix := str(own.track_get_path(0).get_concatenated_names())
-	var source_tracks := _tracks(source)
 	var size := 1.0
 	var donor_leg := _leg_length(_donor, LEGS[0])
 	if donor_leg > 0.01 and _leg_length(frame, LEGS[0]) > 0.01:
@@ -378,6 +524,29 @@ static func _carry_over(animator: AnimationPlayer, skeleton: Skeleton3D, asset_i
 	if not raw_ground:
 		var measured: Dictionary = figure_ground(asset_id).get("library", {})
 		ground = float(measured[key]) / size if measured.has(key) else float(entry.get("ground_m", 0.0))
+	# Where Meshy stands this figure's hips over its origin, against the donor's
+	# (read from the same motion on both): a body rigged a few centimetres
+	# further back keeps that place in every carried clip.
+	var stand := {"hips": Vector3.ZERO, "feet": {}}
+	if bridged.is_empty():
+		stand = _stand_place(asset_id, own, frame, size)
+	return {"entry": entry, "source": source, "frame": frame, "bridged": bridged, "turns": turns, "follows": follows, "prefix": prefix, "size": size, "ground": ground, "stand": stand}
+
+
+## The carried clip from _carry_inputs alone: touches no node and changes no
+## shared table, so it can run on a worker thread.
+static func _carry_from(inputs: Dictionary) -> Animation:
+	var entry: Dictionary = inputs.entry
+	var source: Animation = inputs.source
+	var frame: Dictionary = inputs.frame
+	var bridged: Dictionary = inputs.bridged
+	var turns: Dictionary = inputs.turns
+	var follows: Dictionary = inputs.follows
+	var prefix: String = inputs.prefix
+	var size: float = inputs.size
+	var ground: float = inputs.ground
+	var stand: Dictionary = inputs.stand
+	var source_tracks := _tracks(source)
 	var result := Animation.new()
 	result.length = source.length
 	result.loop_mode = Animation.LOOP_LINEAR if bool(entry.get("loop", false)) else Animation.LOOP_NONE
@@ -404,12 +573,6 @@ static func _carry_over(animator: AnimationPlayer, skeleton: Skeleton3D, asset_i
 	var donor_pelvis: int = int(_donor.index.Pelvis)
 	var donor_pelvis_rest: Vector3 = (_donor.rests[donor_pelvis] as Transform3D).origin
 	var pelvis_rest: Vector3 = (frame.rests[pelvis] as Transform3D).origin
-	# Where Meshy stands this figure's hips over its origin, against the donor's
-	# (read from the same motion on both): a body rigged a few centimetres
-	# further back keeps that place in every carried clip.
-	var stand := {"hips": Vector3.ZERO, "feet": {}}
-	if bridged.is_empty():
-		stand = _stand_place(asset_id, own, frame, size)
 	var hips_stand: Vector3 = stand.hips
 	var timing: Array = source_tracks.get("Pelvis", [-1, -1])
 	var clock: int = int(timing[1]) if int(timing[1]) >= 0 else int(timing[0])
