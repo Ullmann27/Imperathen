@@ -41,6 +41,8 @@ const MORNING := 21600
 const CAMPAIGN_OPENING_SECOND := 9*3600
 const NIGHT := 79200
 const DAY := 86400
+const REAL_SECONDS_PER_DAY := 3600.0
+const DAYS_PER_SEASON := 10
 ## Balance value (central, D-045 3): haggling and paying in a shop.
 const TRADE_SECONDS := 1800
 ## Legacy careers keep their own Trajan-era timeline (D-044).
@@ -132,7 +134,9 @@ static func start(world: Dictionary, regular_opening: bool = false) -> void:
 static func village_seconds(world: Dictionary) -> int:
 	## Legacy village: one economy day is one calendar day from the epoch.
 	var village: Dictionary = world.get("village", {})
-	if not bool(village.get("enabled", false)) or village.has("childhood") or not village.has("economy"):
+	if village.has("childhood"):
+		return floori(float(world.world_state.get("roaming_seconds", 0.0)))
+	if not bool(village.get("enabled", false)) or not village.has("economy"):
 		return 0
 	var economy: Dictionary = village.economy
 	var length := VillageEconomy.day_length(world)
@@ -213,7 +217,7 @@ static func sleep(world: Dictionary, reason := "Schlaf bis zum Morgen") -> int:
 
 static func night(world: Dictionary, reason := "Nachtruhe") -> int:
 	var second := int(world.calendar.clock.second)
-	return book(world, "night", maxi(0, NIGHT - second), reason)
+	return book(world, "night", posmod(NIGHT - second, DAY), reason)
 
 
 static func next_season_jdn(world: Dictionary) -> int:
@@ -316,6 +320,11 @@ static func validate(world: Dictionary) -> String:
 	if not world.calendar.divergences.is_empty() and not Era.validate_overrides(world.calendar.divergences).is_empty():
 		return "Ungültige markierte Geschichtsdivergenz."
 	var ledger: Variant = world.get("world_state", {}).get("time")
+	if world.get("world_state", {}).has("roaming_seconds"):
+		var elapsed: Variant = world.world_state.roaming_seconds
+		if not world.get("village", {}).has("childhood") or typeof(elapsed) not in [TYPE_INT, TYPE_FLOAT] \
+			or not is_finite(float(elapsed)) or elapsed < 0 or elapsed > 9007199254740991:
+			return "Ungültige Freispielzeit."
 	if not _keys(ledger, ["version", "epoch", "passed", "counts", "last"]) or not _int(ledger.version, VERSION, VERSION):
 		return "Das Zeitbuch der Weltzeit fehlt."
 	if not _keys(ledger.epoch, ["jdn", "second"]) or not _int(ledger.epoch.jdn, 0, Calendar.max_jdn()) or not _int(ledger.epoch.second, 0, DAY - 1):

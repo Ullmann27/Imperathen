@@ -237,7 +237,8 @@ func _flush_simulation() -> void:
 	var elapsed := simulation_elapsed
 	simulation_elapsed = 0.0
 	model.set_player_position(world.get_player_position())
-	model.advance(elapsed,world.take_survival_travel(),world.take_survival_sprint())
+	var free_play := screen == "playing" and mode == "person" and _live_dialogue_screen.is_empty() and _mission_notice_text.is_empty()
+	model.advance(elapsed,world.take_survival_travel(),world.take_survival_sprint(),free_play)
 	world.sync_combat_state(model.data)
 
 
@@ -883,6 +884,7 @@ func _request_menu() -> void:
 func _set_mode(next_mode: String) -> void:
 	if screen != "playing" or (next_mode == "city" and UIScript.guidance_chapter(model.data)):
 		return
+	_flush_simulation()
 	mode = next_mode
 	world.set_mode(mode)
 	if mode == "map":

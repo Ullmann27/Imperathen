@@ -360,7 +360,7 @@ func interrupt_combat() -> void:
 		changed.emit()
 
 
-func advance(delta: float, travel := Vector4.ZERO, sprint_m := 0.0) -> void:
+func advance(delta: float, travel := Vector4.ZERO, sprint_m := 0.0, free_play: bool = true) -> void:
 	if not is_finite(delta) or delta <= 0.0 or delta > 3600.0 or data.is_empty():
 		return
 	if not _validate_state(data).is_empty() or data.progress.career_terminal:
@@ -379,6 +379,9 @@ func advance(delta: float, travel := Vector4.ZERO, sprint_m := 0.0) -> void:
 	for key in candidate.timers:
 		candidate.timers[key] = maxf(0.0, float(candidate.timers[key]) - delta)
 	if candidate.village.enabled:
+		if free_play and Childhood.permits_roaming_time(candidate):
+			candidate.world_state.roaming_seconds = float(candidate.world_state.get("roaming_seconds", 0.0)) \
+				+ delta * WorldClock.DAY / WorldClock.REAL_SECONDS_PER_DAY
 		# All ongoing systems share the actual life-tick boundaries. Resources
 		# produced before an alarm remain valid; an attack cannot cancel earlier work.
 		Childhood.advance(candidate, delta)
