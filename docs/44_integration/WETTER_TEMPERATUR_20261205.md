@@ -150,12 +150,78 @@ rechts zieht im Prüfbild nicht nach, weil das Skript nur die Spieluhr umstellt.
 Tests: `vegetation_safe_test` 4.061/0; `vegetation_test` 264/0; `house_interiors_test` 8.037/0;
 `art/village/verify.gd` `VILLAGE_SCENERY errors []`; `art/landscape/verify.gd` Exit 0. Gerät: nicht geprüft.
 
+## Kälte für die Figur (05.12.)
+
+Heinz' Auftrag: „frieren … langsamer geht oder eben dann Kraft verliert, Lebenspunkte, man muss halt einen
+Unterschlupf suchen oder auf Lagerfeuer machen oder nach Hause reiten“. Eingebaut im vorhandenen Überlebensmodul
+`domain/player_survival.gd` (Hunger, Durst, Ausdauer), kein zweites System. Zeitbasis wie dort:
+150 echte Sekunden je Spielstunde, 1 Spieltag = 1 echte Stunde (`REAL_SECONDS_PER_GAME_HOUR`; Astras Uhr-Zweig
+legt denselben Wert als `REAL_SECONDS_PER_DAY` fest).
+
+**Gefühlte Temperatur** (`felt_temperature`):
+- Draußen: Lufttemperatur aus `local_weather` in Spielerhöhe, minus 1,6 °C je Windstufe, minus bis zu 6 °C für
+  nasse Kleidung.
+- In einem Valdora-Haus (Grundriss aus `village_layout.gd`): kein Wind und kein Regen, mindestens 12 °C.
+- Im Elternhaus am Herd: mindestens 19 °C.
+- Am eigenen Lagerfeuer (bis 2,6 m): bis 28 °C, mit dem Abstand abnehmend.
+- Gehen und Laufen erzeugen eigene Wärme (+5 °C bei vollem Lauf).
+
+**Wärme 0–100** (neu im Spielstand, `chill`):
+- Unter 10 °C gefühlt sinkt sie um 4 Punkte je Grad und Spielstunde. Bei −4 °C, Wind 1 und Stillstand ist sie nach
+  etwa 1,6 Spielstunden (4 echten Minuten) leer.
+- Darüber steigt sie um 8 Punkte je Grad und Spielstunde.
+- Regen im Freien durchnässt die Kleidung in etwa 30 Spielminuten. Im Haus trocknet sie langsam, am Feuer in rund
+  20 Minuten.
+
+**Wirkung:**
+- Unter 50: Hinweis „Dir wird kalt“, HUD-Zeile WÄRME.
+- Unter 35: Ausdauergrenze 2/3 (Kraft).
+- Unter 20: kein Rennen mehr.
+- Unter 8: steife Schritte (80 % Gehtempo).
+- Bei 0: Lebenskraft sinkt wie beim Verdursten (100 Punkte in 4 Spielstunden). Das Kind wird, wie bei Hunger und
+  Durst, ohnmächtig nach Hause gebracht. Erwachsene fallen nicht unter 1 (bisherige Regel).
+
+**Lagerfeuer** (Pause → Versorgung → „Lagerfeuer anlegen“):
+- Kostet 1 Holz aus dem Dorfvorrat. Die Holzbilanz zählt die Feuer mit (`world_model`).
+- Nur im Freien; nicht im Sturmregen (Regen über 0,8); höchstens eins in der Nähe.
+- Die Welt schlägt den ebenen Boden etwa 1,3 m vor der Figur vor (Strahl nach unten, kein Hindernis dazwischen).
+  Das Spielmodell prüft Abstand und Höhe.
+- Brennt 3 Spielstunden (7,5 echte Minuten), im Regen schneller herunter.
+- Modell: das bezahlte Meshy-Modell `world_campfire_cauldron` (3 Detailstufen, 1,5 m). Flamme und Licht kommen vom
+  vorhandenen Feuer-Shader.
+
+**Alte Spielstände:** Spielstände ohne die neuen Felder bleiben gültig und erhalten beim ersten Spielschritt volle
+Wärme. Ein halber Kältesatz wird abgelehnt.
+
+**Prüfung (05.12.):**
+- Tests: `player_survival_test` 74/74, `player_survival_main_test` 21/21, `valdora_farm` 28/0,
+  `valdora_farm_main` 24/0, `world_state` 217, `local_weather` 4417/0, `childhood_integration` 103/0;
+  `village_provisions`, `village_childhood`, `village_model`, `domain`, `city_campaign_trade` bestanden.
+- `campaign_market_visit_test` scheitert an Prüfung 2 („Besuch ist in der Kampagnenpause erreichbar“). Er scheitert
+  gleich auch ohne diese Änderung (Vergleichslauf auf 4d251bdd); der Fehler stammt nicht vom Kälte-Kreislauf.
+- Bild (echtes Spiel, I-08-Spielstand, 12. Dezember 58 v. Chr., 16:30 Uhr, Nebel, 5 °C): Der Junge steht draußen
+  bei gefühlt 1 °C. Die Auswahl in Pause · Versorgung legt das Meshy-Lagerfeuer 1,3 m vor ihm auf den Boden.
+  Holz geht von 10 auf 9, die Brenndauer ist 2,97 h. Glut, Flamme und Lichtschein sind zu sehen, und der Junge
+  steht nicht im Dreibein. Die Wärme-Zeile im HUD erscheint (32/100). Nicht im Bild geprüft: das Ausbrennen,
+  Regen auf dem Feuer und die neue Beschriftung „Dein Lagerfeuer brennt hier“; die letzte ist nur durch die Tests
+  abgedeckt.
+
 ## Nicht in diesem Schritt
 
 - Schnee auf Zäunen, Bäumen und auf Dächern anderer Gebäudemodelle (nur `valdora_house.gdshader` hat ihn). Ein
   allgemeiner Überzug ist nicht eingebaut: `frontier_house` hat Tisch und Bank in dieselbe Fläche wie die Dachbretter
   gebacken, ohne Abdeckungsprüfung läge Schnee dann auch auf dem Tisch im Haus.
 - Fernrelief (`far_relief`): nur die vorhandene Höhen-Schneegrenze, keine Wetterdecke.
-- Kälte für die Figur (Frieren, Kraft und Lebenspunkte, Unterschlupf, Lagerfeuer): braucht die laufende Uhr (Astra)
-  und für die Bewegungen Meshy-Clips (Freigabe Heinz).
+- Kälte: Zittern, Arme um den Körper und Hände ans Feuer als Bewegung. Das braucht Meshy-Clips. Freigegeben
+  (05.12.), aber nicht gekauft: Das Neu-Rigging des Spielerjungen (Meshy-Task 01a24579, 5 Credits) ist wieder
+  unbrauchbar, weil das Eingangsmodell aus losen Teilen ohne durchgehenden Rumpf besteht. Die vier Bein-Knochen
+  bekommen dabei das Gewicht 0. Eigene Animation ist ausgeschlossen. Bis dahin zeigen nur HUD, Hinweise und
+  langsameres Gehen die Kälte.
+- Der goldene Ring unter dem Spieler (`game_world.gd`, vorhanden seit 24bc5410) leuchtet am Lagerfeuer fast
+  deckend gelb. Er ist nicht Teil dieses Schritts und wurde nicht geändert.
+- Kälte: Kohlebecken an den Straßen wärmen nicht. Holz sammeln (Reisig) gibt es nicht; das Feuer nimmt Holz aus
+  dem Dorfvorrat. „Nach Hause reiten“ ist in diesem Schritt nicht angebunden.
+- Im Kindheitsteil steht die Uhr im freien Spiel still (`WorldClock.village_seconds` liefert dort 0); sie läuft
+  erst mit Astras Zweig `feature/astra-freispiel-sonnenuhr-20261205`. Bis dahin ändert sich die Temperatur nur
+  über gebuchte Zeit (Schlaf, Rast, Warten), Wärme und Nässe wirken aber schon jetzt.
 - Gerät: nicht geprüft.

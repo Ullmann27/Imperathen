@@ -864,7 +864,13 @@ func update_state(state: Dictionary) -> void:
 		_vitals.show_stamina = CombatActions.enabled(state)
 		_vitals.water = float(needs.get("water",100.0))
 		_vitals.food = float(needs.get("food",100.0))
-		var next_height := 52.0 + (26.0 if _vitals.water < 50.0 else 0.0) + (26.0 if _vitals.food < 50.0 else 0.0)
+		var warmth := float(needs.get("warmth",100.0))
+		if warmth < 50.0 and _vitals.warmth >= 50.0:
+			notify("Dir wird kalt. Geh in ein Haus oder mach ein Lagerfeuer (Pause · Versorgung).")
+		elif warmth < 20.0 and _vitals.warmth >= 20.0:
+			notify("Du frierst stark und kannst nicht mehr rennen. Such Wärme, sonst verlierst du Lebenskraft.")
+		_vitals.warmth = warmth
+		var next_height := 52.0 + (26.0 if _vitals.water < 50.0 else 0.0) + (26.0 if _vitals.food < 50.0 else 0.0) + (26.0 if _vitals.warmth < 60.0 else 0.0)
 		if _vitals.size.y != next_height:
 			_vitals.size.y = next_height
 			_place_vitals()
@@ -872,7 +878,7 @@ func update_state(state: Dictionary) -> void:
 	if is_instance_valid(_navigation):
 		announce = float(_navigation.announce)
 	_director.observe({"objective": objective[0] + "|" + objective[1], "resources": {"wood": int(resources.get("wood", 0)), "grain": int(resources.get("grain", 0)), "denarii": int(resources.get("denarii", 0))},
-		"health": int(health), "stamina": stamina, "low_provisions":minf(needs.get("food",100.0),needs.get("water",100.0)) < 50.0, "danger": danger, "mode": _mode, "build": _build_active,
+		"health": int(health), "stamina": stamina, "low_provisions":minf(minf(needs.get("food",100.0),needs.get("water",100.0)),needs.get("warmth",100.0)) < 50.0, "danger": danger, "mode": _mode, "build": _build_active,
 		"overlay": _touch_overlay_open(), "prompt": _context, "announce": announce, "no_stock": calm_child,
 		"pinned_detail": calm_child})
 	_update_coach_story(state)

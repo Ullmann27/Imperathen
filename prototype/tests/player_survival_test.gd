@@ -171,8 +171,104 @@ func _run() -> void:
 	var waiting_before := float(S.state(shopper.data).water)
 	shopper.advance_city_visit(3600)
 	_check(is_equal_approx(waiting_before-S.state(shopper.data).water,10.0),"Explicit city waits use game hours once")
+	_cold_checks()
 	var corrupt := S.fresh()
 	corrupt.trained_m=NAN
 	_check(not S.valid(corrupt),"Nonfinite counters rejected")
-	quit(0 if failures.is_empty() else 1)
 	print("PLAYER_SURVIVAL ",checks-failures.size(),"/",checks," failures=",failures)
+	quit(0 if failures.is_empty() else 1)
+
+
+## Cold (05.12.2026): warmth, wet clothes, shelter, campfire, freezing.
+func _cold_checks() -> void:
+	var legacy := S.fresh()
+	for key: String in S.COLD_KEYS:
+		legacy.erase(key)
+	_check(S.valid(legacy),"Saves from before the cold step stay valid")
+	var partial := legacy.duplicate()
+	partial.warmth = 50.0
+	_check(not S.valid(partial),"A partial cold record is rejected")
+	var burning := S.fresh()
+	burning.fire_hours = 1.0
+	_check(not S.valid(burning),"A burning fire needs its place")
+	var base := Model.new()
+	_check(_load_fixture(base,"handoff_i08_report_v5"),"Cold fixture loads")
+	# The fixture hour is a storm; wait on the existing clock for weather a fire takes.
+	var waited := 0
+	while float(S.Weather.for_state(base.data).rain) > 0.8 and waited < 72:
+		Clock.book(base.data,"wait",3600,"Warten auf Feuerwetter")
+		waited += 1
+	_check(float(S.Weather.for_state(base.data).rain) <= 0.8,"Existing clock reaches weather without storm rain")
+	var w: Dictionary = base.data.duplicate(true)
+	w.world_state.survival = legacy.duplicate(true)
+	_check(S.state(w).warmth == 100.0 and S.valid(w.world_state.survival),"Old record gains full warmth on first use")
+	var frost := {"kind":"clear","temperature_c":-4.0,"wind":1.0,"rain":0.0,"snow":0.0}
+	w.player.position = [2.0,1.0,2.0]
+	_check(S.shelter(w).is_empty(),"Village green is outdoors")
+	_check(S.felt_temperature(w,frost) < -5.0,"Frost and wind feel colder outdoors")
+	var home := w.duplicate(true)
+	home.player.position = [S.HOME.x,S.HOME.y,S.HOME.z]
+	var smith := w.duplicate(true)
+	smith.player.position = [38.0,1.35,-26.0]
+	_check(S.shelter(home) == "home" and S.felt_temperature(home,frost) >= 19.0,"Family hearth keeps the house warm")
+	_check(S.shelter(smith) == "house" and S.felt_temperature(smith,frost) >= 12.0,"Any village house keeps wind and frost out")
+	var health := int(w.player.health)
+	S.chill(w,1.0,frost)
+	_check(absf(S.state(w).warmth-(100.0-(S.COMFORT_C-S.felt_temperature(w,frost))*S.CHILL_PER_C_HOUR)) < 0.01 and int(w.player.health) == health,"One frost hour outdoors costs warmth, not yet health")
+	var runner := base.data.duplicate(true)
+	runner.player.position = [2.0,1.0,2.0]
+	S.state(runner).warmth = 100.0
+	S.chill(runner,1.0,frost,1.0)
+	_check(S.state(runner).warmth > S.state(w).warmth,"Running makes its own heat")
+	S.chill(w,1.0,frost)
+	_check(S.state(w).warmth == 0.0 and int(w.player.health) < health,"Zero warmth costs health")
+	_check(not S.can_run(w) and S.limit(S.state(w)) < 100.0,"Freezing child loses strength and cannot run")
+	var rainy := base.data.duplicate(true)
+	rainy.player.position = [2.0,1.0,2.0]
+	var shower := {"kind":"rain","temperature_c":8.0,"wind":1.3,"rain":0.62,"snow":0.0}
+	var dry_felt := S.felt_temperature(rainy,shower)
+	S.chill(rainy,0.5,shower)
+	_check(S.state(rainy).wet > 0.5 and S.felt_temperature(rainy,shower) < dry_felt - 3.0,"Rain soaks the clothes and wet clothes feel colder")
+	var warming := w.duplicate(true)
+	warming.player.position = [S.HOME.x,S.HOME.y,S.HOME.z]
+	S.chill(warming,1.0,frost)
+	_check(S.state(warming).warmth >= 50.0,"An hour at the home hearth warms the child again")
+	# Campfire: the world proposes the spot, the ledger pays one wood.
+	var camp: Dictionary = base.data.duplicate(true)
+	camp.player.position = [2.0,1.0,2.0]
+	camp.resources.wood = 2
+	var spot := [3.2,0.05,2.0]
+	_check(not S.use(camp,"make_fire",{"at":[9.0,0.05,2.0]}).ok,"A fire cannot be set out of reach")
+	var lit := S.use(camp,"make_fire",{"at":spot})
+	_check(lit.ok and int(camp.resources.wood) == 1 and S.state(camp).fires == 1 and S.state(camp).fire_hours == S.FIRE_HOURS,"Campfire burns one wood from the stock: " + str(lit.message))
+	_check(not S.use(camp,"make_fire",{"at":spot}).ok,"A second fire beside the first is refused")
+	_check(S.felt_temperature(camp,frost) >= 20.0 and S.valid(S.state(camp)),"Sitting at the fire is warm even in frost")
+	S.state(camp).warmth = 10.0
+	S.state(camp).wet = 1.0
+	S.chill(camp,0.5,frost)
+	_check(S.state(camp).warmth > 60.0 and S.state(camp).wet < 0.1,"The fire warms and dries within half an hour")
+	S.chill(camp,3.0,frost)
+	_check(S.state(camp).fire_hours == 0.0 and S.state(camp).fire_at.is_empty() and S.valid(S.state(camp)),"The fire burns down after its hours")
+	var inside := base.data.duplicate(true)
+	inside.player.position = [S.HOME.x,S.HOME.y,S.HOME.z]
+	inside.resources.wood = 2
+	_check(not S.use(inside,"make_fire",{"at":[S.HOME.x+1.0,0.4,S.HOME.z]}).ok,"No campfire inside a house")
+	# Through the model: ledger balance and save round trip.
+	base.data.resources.wood = int(base.data.resources.wood) + 2
+	base.data.village.economy.ledger.wood = int(base.data.village.economy.ledger.wood) + 2
+	base.set_player_position(Vector3(2.0,1.0,2.0))
+	var made: Dictionary = base.execute("make_fire",{"at":spot},"campfire1")
+	_check(made.ok and S.state(base.data).fires == 1,"Model accepts the campfire: " + str(made.message))
+	var replay: Dictionary = base.execute("make_fire",{"at":spot},"campfire1")
+	_check(replay.ok and S.state(base.data).fires == 1,"Replayed campfire command burns no second wood")
+	var path := "user://survival_cold_"+str(Time.get_ticks_usec())+".json"
+	var saved: Dictionary = base.save_game(path)
+	var back := Model.new()
+	_check(saved.ok and back.load_game(path).ok and S.state(back.data).fires == 1 and S.state(back.data).fire_at.size() == 3,"Wood balance with the fire survives save and load: " + str(saved.message))
+	# A child frozen to the bone is carried home like after thirst.
+	var lost := base.data.duplicate(true)
+	lost.player.position = [2.0,1.0,2.0]
+	S.state(lost).warmth = 0.0
+	var rescues := int(S.state(lost).rescues)
+	S.chill(lost,10.0,frost)
+	_check(int(S.state(lost).rescues) == rescues+1 and lost.player.position == [S.HOME.x,S.HOME.y,S.HOME.z] and int(lost.player.health) == 35,"Freezing child wakes at home")

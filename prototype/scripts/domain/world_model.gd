@@ -67,7 +67,7 @@ const STAGES := ["prologue", "settlement", "civil", "training", "trained", "skir
 const NODE_POSITIONS := [[-8.0, 2.0], [-11.0, -3.0], [-5.0, -7.0]]
 const ENEMY_POSITIONS := [[6.0, -10.0], [10.0, -11.0], [14.0, -10.0]]
 const COMMAND_FIELDS := {
-	"drink_at_water":[], "eat_porridge":[],
+	"drink_at_water":[], "eat_porridge":[], "make_fire":["at"],
 	"gather": ["node_id"], "choose_companion": ["choice"], "build": ["x", "z"],
 	"choose_adult_path": ["path"], "train": [], "training_hit": [], "recruit": [], "start_skirmish": [],
 	"strike_enemy": ["enemy_id"], "receive_damage": ["amount"],
@@ -1004,8 +1004,8 @@ func politics_view() -> Dictionary:
 func _apply_command(state: Dictionary, command: String, args: Dictionary, sites: Dictionary, quote: Dictionary) -> Dictionary:
 	if Farm.COMMAND_FIELDS.has(command):
 		return Farm.apply(state,command,args)
-	if command in ["drink_at_water", "eat_porridge"]:
-		return Survival.use(state,command)
+	if command in ["drink_at_water", "eat_porridge", "make_fire"]:
+		return Survival.use(state,command,args)
 	if Allegiance.COMMAND_FIELDS.has(command):
 		return Allegiance.apply(state,command,args)
 	if command in ["recruit","start_skirmish","city_issue_service"] and not Allegiance.roman_command(state):
@@ -1596,7 +1596,9 @@ func _validate_state(state: Variant, allow_old_resident_roster := false) -> Stri
 	var help_cost := 0 if childhood_marcus_friend else (4 if companion.choice == "help" else 0)
 	if state.world_state.party.get("mending","") == "delivered":
 		help_cost += Party.FRAME_WOOD
-	if int(state.resources.wood) + int(state.world_state.party.staff_made) + HUT_COST * state.buildings.size() + help_cost != 48 - remaining_wood + int(village_ledger.wood):
+	# Campfires burn wood from the same stock (player_survival "fires").
+	var burnt := int(state.world_state.get("survival",{}).get("fires",0)) * Survival.FIRE_WOOD
+	if int(state.resources.wood) + int(state.world_state.party.staff_made) + HUT_COST * state.buildings.size() + help_cost + burnt != 48 - remaining_wood + int(village_ledger.wood):
 		return "Die Holzbilanz wurde verletzt."
 	if int(state.resources.stone) != int(village_ledger.stone):
 		return "Die Steinbilanz wurde verletzt."

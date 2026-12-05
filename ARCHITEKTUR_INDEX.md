@@ -917,13 +917,18 @@
 - `static func limit(s: Dictionary) -> float`
 - `static func can_run(world: Dictionary) -> bool`
 - `static func needs(world: Dictionary, hours: float, food_factor: float, water_factor: float) -> void`
+- `static func harm(world: Dictionary, amount: float) -> void`
 - `static func measured(before: Vector3, after: Vector3, delta: float, running: bool, grounded: bool, speed_limit: float) -> Vector4`
-- `static func climate_factors(world: Dictionary) -> Vector2`
+- `static func climate_factors(world: Dictionary, weather: Dictionary = {}) -> Vector2`
 - `static func exert(world: Dictionary, seconds: float, travel: Vector4, sprint_m := 0.0) -> float`
+- `static func shelter(world: Dictionary) -> String`
+- `static func fire_distance(world: Dictionary) -> float`
+- `static func felt_temperature(world: Dictionary, weather: Dictionary) -> float`
+- `static func chill(world: Dictionary, hours: float, weather: Dictionary, effort := 0.0) -> void`
 - `static func settle(world: Dictionary) -> void`
 - `static func source(world: Dictionary) -> String`
 - `static func at_hearth(world: Dictionary) -> bool`
-- `static func use(world: Dictionary, command: String) -> Dictionary`
+- `static func use(world: Dictionary, command: String, args: Dictionary = {}) -> Dictionary`
 - `static func nourish(world: Dictionary, id: String) -> bool`
 
 ## prototype/scripts/domain/political_offices.gd
@@ -3194,6 +3199,7 @@
 - `func return_home_after_collapse() -> void`
 - `func set_active(active: bool) -> void`
 - `func get_player_position() -> Vector3`
+- `func campfire_spot() -> Array`
 - `func prepare_cinematic_camera() -> void`
 - `func get_cinematic_anchor(key: String) -> Vector3`
 - `func get_cinematic_figure(actor_id: String) -> Node3D`
@@ -3582,6 +3588,12 @@
 - `static func ground_mesh(source_z: float) -> ArrayMesh`
 - `static func collision_shape(source_z: float) -> ConcavePolygonShape3D`
 - `static func water_mesh(source_z: float) -> ArrayMesh`
+
+## prototype/scripts/world/village/campfire_view.gd
+
+- `extends Node3D`
+- `func show_fire(at: Vector3, hours_left: float) -> void`
+- `func hide_fire() -> void`
 
 ## prototype/scripts/world/village/frontier_dressing.gd
 

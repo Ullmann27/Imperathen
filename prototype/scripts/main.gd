@@ -420,6 +420,7 @@ func _on_player_rescued() -> void:
 
 
 const ValdoraFarm := preload("res://scripts/domain/valdora_farm.gd")
+const LocalWeather := preload("res://scripts/domain/local_weather.gd")
 
 func _show_provisions(feedback := "") -> void:
 	if not session_started or not Survival.available(model.data):
@@ -428,7 +429,17 @@ func _show_provisions(feedback := "") -> void:
 	var d: Dictionary = model.data
 	var s: Dictionary = d.world_state.get("survival",Survival.fresh())
 	var text := "Sättigung %d / 100 · Wasser %d / 100\nAusdauer %d / %d · Stufe %d · %.0f m unter Belastung" % [roundi(s.food),roundi(s.water),roundi(d.village.unarmed.stamina),roundi(Survival.limit(s)),Survival.level(s,d.player.age),s.trained_m]
+	var weather := LocalWeather.for_state(d)
+	var room := Survival.shelter(d)
+	text += "\nWärme %d / 100 · gefühlt %d °C%s%s" % [roundi(float(s.get("warmth",100.0))), roundi(Survival.felt_temperature(d,weather)),
+		" · Kleidung nass" if float(s.get("wet",0.0)) > 0.3 else "", "" if room.is_empty() else (" · zu Hause am Herd" if room == "home" else " · im Haus")]
 	var choices: Array = []
+	if room.is_empty() and d.get("origin_id","") == "italia":
+		if Survival.fire_distance(d) <= 2.0*Survival.FIRE_REACH_M:
+			choices.append({"label":"Dein Lagerfeuer brennt hier · noch %.1f Stunden" % float(s.get("fire_hours",0.0)),"action":"make_fire","enabled":false})
+		else:
+			choices.append({"label":"Lagerfeuer anlegen · %d Holz (Vorrat %d)" % [Survival.FIRE_WOOD,int(d.resources.wood)],"action":"make_fire",
+				"enabled":int(d.resources.wood) >= Survival.FIRE_WOOD})
 	var water := Survival.source(d)
 	if not water.is_empty():
 		choices.append({"label":water+" · trinken","action":"drink_at_water","enabled":s.water<99.999})
@@ -946,6 +957,8 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 			_begin_drink()
 		elif action in ["eat_porridge","city_consume","farm_eat"]:
 			_use_provision(action,payload)
+		elif action == "make_fire":
+			_use_provision("make_fire",{"at":world.campfire_spot()})
 		return
 	if screen == "saved_life" and action not in ["saved_chronicle", "atlas", "cancel_new_game", "new_game"]:
 		return

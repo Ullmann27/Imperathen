@@ -115,6 +115,8 @@ var _active := false
 ## desktop key prompt); the label above the boy then stays hidden.
 var hud_prompts := false
 const Survival := preload("res://scripts/domain/player_survival.gd")
+const CampfireView := preload("res://scripts/world/village/campfire_view.gd")
+var _campfire: Node3D
 var _survival_travel := Vector4.ZERO
 var _measured_sprint := 0.0
 var _sprinting := false
@@ -290,6 +292,7 @@ func sync_state(state: Dictionary) -> void:
 	if interiors:
 		interiors.set_forge_work(str(state.get("village",{}).get("childhood",{}).get("active_work","")))
 	_sync_world_light(state)
+	_sync_campfire(state)
 	_sync_resources()
 	_sync_buildings()
 	_sync_companion()
@@ -462,6 +465,40 @@ func set_active(active: bool) -> void:
 
 func get_player_position() -> Vector3:
 	return _player.global_position if _player != null else Vector3(0, 1, 8)
+
+
+## Level ground about a pace in front of the child, for player_survival's
+## campfire. Empty when walls, water or steep ground leave no spot.
+func campfire_spot() -> Array:
+	if _player == null or not is_instance_valid(_figure) or not is_inside_tree():
+		return []
+	var yaw := _figure.rotation.y
+	var ahead := _player.global_position + Vector3(-sin(yaw), 0.0, -cos(yaw)) * 1.3
+	var query := PhysicsRayQueryParameters3D.create(ahead + Vector3.UP * 1.2, ahead + Vector3.DOWN * 2.5, 1)
+	query.exclude = [_player.get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty() or Vector3(hit.normal).y < 0.85:
+		return []
+	var ground: Vector3 = hit.position
+	var walk := PhysicsRayQueryParameters3D.create(_player.global_position, ground + Vector3.UP * 0.6, 1)
+	walk.exclude = [_player.get_rid()]
+	if not get_world_3d().direct_space_state.intersect_ray(walk).is_empty():
+		return []
+	return [ground.x, ground.y, ground.z]
+
+
+func _sync_campfire(state: Dictionary) -> void:
+	var fire: Dictionary = state.get("world_state",{}).get("survival",{})
+	var at: Array = fire.get("fire_at",[])
+	if at.size() != 3 or float(fire.get("fire_hours",0.0)) <= 0.0:
+		if is_instance_valid(_campfire):
+			_campfire.hide_fire()
+		return
+	if not is_instance_valid(_campfire):
+		_campfire = CampfireView.new()
+		_campfire.name = "PlayerCampfire"
+		add_child(_campfire)
+	_campfire.show_fire(Vector3(float(at[0]),float(at[1]),float(at[2])),float(fire.fire_hours))
 
 
 func prepare_cinematic_camera() -> void:
@@ -1715,6 +1752,9 @@ func _move_player(delta: float) -> void:
 		top_speed *= 1.25
 	var supplies: Dictionary = _state.get("world_state",{}).get("survival",{})
 	if not supplies.is_empty() and minf(supplies.food,supplies.water) < 10.0:
+		top_speed = minf(top_speed,WALK_SPEED*0.8)
+	# Numb with cold: stiff, short steps until a house or a fire warms the child.
+	if not supplies.is_empty() and float(supplies.get("warmth",100.0)) < Survival.COLD_STIFF_BELOW:
 		top_speed = minf(top_speed,WALK_SPEED*0.8)
 	if full_family_jug:
 		top_speed *= 0.76

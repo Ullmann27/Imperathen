@@ -4,6 +4,8 @@ extends Control
 ## calm exploration they rest invisible.
 
 const Style = preload("res://scripts/ui/roman_hud/hud_style.gd")
+## Frost blue for the warmth gauge; the low end turns minium like the others.
+const COLD := Color(0.56, 0.74, 0.88)
 
 var health := 100.0:
 	set(value):
@@ -15,6 +17,7 @@ var stamina := 100.0:
 		queue_redraw()
 var food := 100.0
 var water := 100.0
+var warmth := 100.0
 var show_stamina := true:
 	set(value):
 		show_stamina = value
@@ -46,6 +49,8 @@ func _draw() -> void:
 		rows.append(["WASSER",water,water])
 	if food < 50.0:
 		rows.append(["SÄTTIGUNG",food,food])
+	if warmth < 60.0:
+		rows.append(["WÄRME",warmth,warmth])
 	var font := Style.display_font(600, 2)
 	var y := 2.0
 	var width := size.x - 4.0
@@ -61,7 +66,7 @@ func _draw() -> void:
 		draw_rect(bar.grow(1.0), Color(0.03, 0.02, 0.015, 0.75))
 		var fill := bar
 		fill.size.x = bar.size.x * value / 100.0
-		var top := Style.MINIUM if low else (Style.AERUGO if str(row[0]) == "AUSDAUER" else Style.AURUM)
+		var top := Style.MINIUM if low else (Style.AERUGO if str(row[0]) == "AUSDAUER" else (COLD if str(row[0]) == "WÄRME" else Style.AURUM))
 		draw_rect(fill, top)
 		draw_rect(Rect2(fill.position, Vector2(fill.size.x, 1.5)), Color(1, 1, 1, 0.25))
 		draw_rect(bar.grow(1.0), Color(Style.BRONZE, 0.85), false, 1.0)
