@@ -30,11 +30,30 @@ brauchen nichts Neues (die Werte werden aus Datum und Uhrzeit berechnet, nicht g
 pendelnden Flocken (Ausschlag höchstens 0,3 m, Android-Regel „kleine begrenzte Verschiebung“ eingehalten).
 `village_scenery.gd` reicht den Wert weiter.
 
-**Bildprüfung (selbst angesehen): nicht bestanden.** Regen und Schnee sind im Dorfbild kaum zu sehen.
-- 208 Striche bzw. Flocken sichtbar (Profil `high`); zwischen Regen- und Schneebild unterscheiden sich 0,4 % der Pixel.
-- Ursache: Der vorhandene Niederschlag ist zu dünn (höchstens 244 kurze Striche von 22 cm, 3-cm-Flocken).
-- Nächster Schritt: dichterer, sichtbarer Niederschlag (mehr Teilchen um die Kamera, längere Regenstriche,
-  größere Flocken), Schneedecke auf dem Boden, Himmel und Licht bei Schnee.
+**Erste Bildprüfung (selbst angesehen): nicht bestanden.** Regen und Schnee waren im Dorfbild kaum zu sehen
+(0,4 % abweichende Pixel; höchstens 244 kurze Striche von 22 cm, die Flocken waren eckige Dreiecke).
+
+**Zweiter Stand (05.12.):**
+- Mehr Teilchen um die Kamera: 1.400 Stellen, Budget `low`/`balanced`/`high`/`very_high` = 280/640/1.000/1.400,
+  96 Bodenproben je Physikschritt.
+- Ein Viereck mit UV statt eines Dreiecks: weicher, 70 cm langer Strich, der nach oben ausläuft; bei Schnee eine
+  runde Flocke von etwa 5 cm.
+- Striche und Flocken drehen sich um die Hochachse zur Kamera.
+- Beleuchtet statt `unshaded`: Niederschlag wird nachts und unter Wolken dunkler und leuchtet nicht.
+- Prüfbild über denselben Weg wie `game_world._sync_world_light` (`look.set_conditions` und
+  `scenery.set_weather_state`), Schneebild im Winter. Je Wetter ein Vergleichsbild ohne Niederschlag.
+
+**Bildprüfung zweiter Stand (selbst angesehen, Dorfwiese, Profil `high`, 850 Teilchen):**
+- Regen: sichtbar. Grauer Himmel, gedämpftes Licht, deutliche Striche. 2,1 % der Pixel weichen um mehr als
+  12 Stufen vom Bild ohne Regen ab (vorher 0,4 %).
+- Schnee: runde weiße Flocken vor grauem Himmel, 2,7 % abweichende Pixel.
+- Noch schwach:
+  - Regenstriche fallen senkrecht (Wind neigt sie kaum) und wirken nah am Boden teils zu hell.
+  - Der Schneefall ist leicht.
+  - Im Winterbild bleibt die Wiese grün; eine Schneedecke fehlt.
+
+Tests: `art/village/verify.gd` → `VILLAGE_SCENERY errors []` (Regen auf gemessener Oberfläche, Budget je Profil);
+`i00_weather_test` 44 Prüfungen, 0 Fehler.
 
 ## Nicht in diesem Schritt
 

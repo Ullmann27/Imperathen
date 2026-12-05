@@ -17,8 +17,12 @@ const STORE := Vector3(-10.6,0,15.6)
 const MARKET := Vector3(-9,0,0)
 const RANGES := {"low":24.0,"balanced":40.0,"high":58.0,"very_high":72.0}
 const FLORA_SITES := 6500
-const RAIN_SITES := 360
-const RAIN_BUDGET := {"low":64,"balanced":144,"high":244,"very_high":360}
+## Precipitation around the camera (22 x 22 m, starting above roof/terrain
+## hits). Until 05.12.2026 at most 244 short streaks; in a rendered frame rain
+## and snow covered 0.4 % of the pixels, i.e. they were not visible.
+const RAIN_SITES := 1400
+const RAIN_BUDGET := {"low":280,"balanced":640,"high":1000,"very_high":1400}
+const RAIN_PROBES_PER_FRAME := 96
 const CELL := 14.0
 const GUST := [.78,.55,1.48,1.04]
 const WET := [.2,.03,.83,.42]
@@ -176,9 +180,9 @@ func _physics_process(_delta: float) -> void:
 		_rain_valid=0
 		_rain_surface_transforms.clear()
 	var space := get_world_3d().direct_space_state
-	# Up to 32 exact static-surface queries per physics frame. Rain starts
+	# Up to RAIN_PROBES_PER_FRAME exact static-surface queries per physics frame. Rain starts
 	# ABOVE roof/terrain hits rather than continuing through interiors.
-	for probe in range(_rain_cursor,mini(_rain_cursor+32,_rain_offsets.size())):
+	for probe in range(_rain_cursor,mini(_rain_cursor+RAIN_PROBES_PER_FRAME,_rain_offsets.size())):
 		var offset: Vector2 = _rain_offsets[probe]
 		var at := _rain_anchor+Vector3(offset.x,0,offset.y)
 		var ray := PhysicsRayQueryParameters3D.create(at+Vector3.UP*16.0,at-Vector3.UP*14.0,1)
@@ -494,8 +498,15 @@ func _make_rain() -> void:
 	var streak := SurfaceTool.new()
 	streak.begin(Mesh.PRIMITIVE_TRIANGLES)
 	streak.set_material(rain_material)
-	for v: Vector3 in [Vector3(-0.009,0.22,0),Vector3(0.002,0,0),Vector3(0.009,0.22,0)]:
-		streak.add_vertex(v)
+	# A falling drop reads as a short motion-blurred streak; the shader turns
+	# it toward the camera and shrinks it to a round flake in snow. A quad
+	# with UVs lets the shader draw a soft streak or disc instead of a
+	# hard-edged triangle.
+	var corners := [Vector3(-0.02,0,0),Vector3(0.02,0,0),Vector3(0.02,0.7,0),Vector3(-0.02,0.7,0)]
+	var uvs := [Vector2(0,1),Vector2(1,1),Vector2(1,0),Vector2(0,0)]
+	for i: int in [0,1,2,0,2,3]:
+		streak.set_uv(uvs[i])
+		streak.add_vertex(corners[i])
 	var rain := MultiMesh.new()
 	rain.transform_format=MultiMesh.TRANSFORM_3D
 	rain.mesh=streak.commit()
