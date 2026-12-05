@@ -16,6 +16,9 @@ uniform float bloom = 1.0;
 uniform int crop_stage = 1;
 uniform bool crops = false;
 uniform float dryness = 0.0;
+// Lying weather snow (local_weather.gd snow_cover): clumps bend under the
+// load and their upper parts carry snow.
+uniform float snow_cover : hint_range(0.0,1.0) = 0.0;
 varying float ao;
 varying float tip;
 varying float variation;
@@ -38,7 +41,7 @@ void vertex() {
 	float keep = 1.0 - smoothstep(fade_end * 0.7, fade_end, d);
 	float widen = mix(1.0, 1.9, smoothstep(widen_start, fade_end, d));
 	vec3 rel = VERTEX - anchor;
-	VERTEX = anchor + vec3(rel.x * widen * mix(0.6, 1.0, keep), rel.y * keep, rel.z * widen * mix(0.6, 1.0, keep));
+	VERTEX = anchor + vec3(rel.x * widen * mix(0.6, 1.0, keep), rel.y * keep * (1.0 - .4 * snow_cover), rel.z * widen * mix(0.6, 1.0, keep));
 	ao = COLOR.a;
 	tip = COLOR.b;
 	variation = INSTANCE_CUSTOM.z;
@@ -52,6 +55,7 @@ void fragment() {
 	float mip = max(0.0, 0.5 * log2(max(dot(dx, dx), dot(dy, dy))));
 	vec3 c = tex.rgb * season_tint * mix(0.85, 1.12, variation);
 	c = mix(c, c * vec3(1.25, 1.05, 0.62) + vec3(0.05, 0.03, 0.0), dryness * variation * tip);
+	c = mix(c, vec3(.90, .92, .95), snow_cover * mix(.25, .7, tip));
 	ALBEDO = c * mix(0.55, 1.0, ao);
 	ALPHA = tex.a * (1.0 + mip * 0.3);
 	ALPHA_SCISSOR_THRESHOLD = alpha_cut;

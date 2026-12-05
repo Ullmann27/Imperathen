@@ -968,7 +968,7 @@ func _set_vegetation_origin(id: String) -> void:
 		if season_index >= 0:
 			vegetation.apply_season(season_index)
 		if not _weather_view.is_empty():
-			vegetation.set_weather_state(float(_weather_view.wind),float(_weather_view.wetness))
+			vegetation.set_weather_state(float(_weather_view.wind),float(_weather_view.wetness),float(_weather_view.get("snow_cover",0.0)))
 
 
 func _create_terrain() -> void:
@@ -2646,7 +2646,7 @@ func _sync_world_light(state: Dictionary) -> void:
 		look.set_conditions(solar_hours,_weather_view)
 		scenery.set_weather_state(_weather_view)
 		if is_instance_valid(vegetation):
-			vegetation.set_weather_state(float(_weather_view.wind),float(_weather_view.wetness))
+			vegetation.set_weather_state(float(_weather_view.wind),float(_weather_view.wetness),float(_weather_view.get("snow_cover",0.0)))
 
 
 func _apply_season(index: int) -> void:

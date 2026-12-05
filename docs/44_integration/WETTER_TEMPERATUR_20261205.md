@@ -55,9 +55,52 @@ pendelnden Flocken (Ausschlag höchstens 0,3 m, Android-Regel „kleine begrenzt
 Tests: `art/village/verify.gd` → `VILLAGE_SCENERY errors []` (Regen auf gemessener Oberfläche, Budget je Profil);
 `i00_weather_test` 44 Prüfungen, 0 Fehler.
 
+## Schneedecke (05.12.)
+
+**Modell (`local_weather.gd`):**
+- `snow_cover(jdn, second, origin)`: liegender Schnee von 0 (blank) bis 1 (geschlossen).
+- Stündlich über die letzten 120 Stunden des deterministischen Wetters gerechnet. Kein neuer Spielstandwert, alte
+  Spielstände laden unverändert.
+- Aufbau: Niederschlag × Schneeanteil × 0,35 je Stunde.
+- Abbau: 0,03 je Stunde und Grad über +0,5 °C, dazu Regen auf Schnee mit 0,15 je Stunde.
+- `sample()` liefert `snow_cover` mit; ohne Uhr (Alt-Spielstand) ist sie 0.
+- Erstes Kampagnenjahr, mittags gemessen: an 20 Tagen liegt Schnee (Dezember 5, Januar 10, Februar 5), an einem Tag
+  ist die Decke geschlossen.
+
+**Bild:**
+- Boden (`terrain.gdshader`, Dorf `ground.gdshader`, gemeinsame Funktion `land_snow` in
+  `land_surface.gdshaderinc`): auf flachem Boden geschlossen, ab etwa 17–27° Hang abnehmend, beim Aufbauen und
+  Tauen fleckig, auf Wegen grauer Matsch, nicht unter Wasser.
+- Gras (`breeze`, `safe_grass`, `vegetation_grass`): bis 80 % niedergedrückt, Halme oben weiß.
+- Kräuter- und Grasbüschel-Karten (`safe_card`, `vegetation_card`): 40 % niedergedrückt (Schneelast), oben weiß.
+- Karrenwege: gemeinsames Material `LandSurface.track_material()` mit `cart_track.gdshader`. Ohne Schnee wie das
+  frühere `StandardMaterial3D`, mit Schnee festgetretener grau-weißer Schnee, Spuren dunkler.
+- Weiterleitung: `village_scenery.set_weather_state` → Boden, Dorfgras, Wege; `vegetation_field.set_weather_state`
+  nimmt einen optionalen dritten Wert. In `game_world.gd` (Astras Bereich) reichen die zwei bestehenden Aufrufe
+  `snow_cover` weiter; in `regional_footpath.gd` (Astras Bereich) ersetzt eine Zeile das Wegmaterial.
+
+**Bildprüfung (selbst angesehen, Profil `high`, Android-sichere Vegetation):**
+- Dorf, volle Decke: Boden geschlossen weiß, Gras und Büschel niedergedrückt und verschneit, Schneefall. Glaubwürdig.
+- Dorf, Tauwetter (45 %): fleckige Schneereste, dazwischen brauner Boden. Glaubwürdig.
+- Weidenhof, volle Decke: Halme mit weißen Spitzen ragen aus dem Schnee; ferne Hügel weiß.
+- Mängel:
+  - **Die Dorfbäume (`visuals/grove.gd`) reagieren nicht auf die Jahreszeit** und tragen im Winter volles grünes
+    Laub. Das gilt im Spiel, nicht nur im Prüfbild.
+  - Der Karrenweg war im ersten Weidenhof-Bild sandgelb im Schnee. Mit dem neuen Wegmaterial ist er festgetretener,
+    grau-weißer Schnee und bleibt als Weg erkennbar. Sommeransicht 07 vorher/nachher: Der Weg sieht gleich aus
+    (5,95 % der Pixel weichen um mehr als 12 Stufen ab, durch Wind und Wolken; 0,29 % um mehr als 40).
+  - Das Schneebild ist insgesamt sehr hell.
+
+Tests: `local_weather_test` 4.417/0 (neu: Decke in 0…1 und stetig, im Winter mindestens einmal geschlossen, Mai bis
+September nie, Alt-Spielstand 0); `vegetation_safe_test` 4.061/0; `vegetation_test` 264/0;
+`art/village/verify.gd` `VILLAGE_SCENERY errors []`; `regional_footpath_test` `failures []`;
+`regional_terrain_test` 9.223/0.
+
 ## Nicht in diesem Schritt
 
-- Schneedecke auf Boden und Pflanzen.
+- Laubfall der Dorfbäume im Winter (`grove.gd`).
+- Schnee auf Dächern, Zäunen und Bäumen.
+- Fernrelief (`far_relief`): nur die vorhandene Höhen-Schneegrenze, keine Wetterdecke.
 - Kälte für die Figur (Frieren, Kraft und Lebenspunkte, Unterschlupf, Lagerfeuer): braucht die laufende Uhr (Astra)
   und für die Bewegungen Meshy-Clips (Freigabe Heinz).
 - Gerät: nicht geprüft.

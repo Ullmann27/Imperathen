@@ -140,6 +140,21 @@ vec4 land_cover(vec3 ground, vec2 p, float h, float slope, float floor_shown) {
 	return vec4(mix(ground, snow_color, snow), snow);
 }
 
+// Lying weather snow (local_weather.gd snow_cover): closed on flat ground,
+// patchy while it builds up or thaws, shed by steep faces; trodden tracks
+// turn to grey slush. Returns colour and the lying share (for roughness).
+vec4 land_snow(vec3 base, vec2 p, float cover, float slope, float wear, vec3 fine) {
+	if (cover <= .001) {
+		return vec4(base, 0.0);
+	}
+	float patchy = land_noise(p * .11) * .6 + fine.r * .4;
+	float lie = smoothstep(1.0 - cover - .08, 1.0 - cover + .08, patchy);
+	lie = max(lie, smoothstep(.88, 1.0, cover));
+	lie *= 1.0 - smoothstep(.30, .50, slope);
+	vec3 snow = mix(snow_color * (.95 + .08 * fine.g), vec3(.56, .53, .50), wear * .75);
+	return vec4(mix(base, snow, lie), lie);
+}
+
 // view_vertex = VERTEX in fragment(); clear = 0 valley floor .. 1 high relief.
 vec4 land_haze(vec3 view_vertex, float world_y, float clear) {
 	float amount = 1.0 - exp(-length(view_vertex) * haze_density);

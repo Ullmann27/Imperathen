@@ -686,6 +686,7 @@
 - `extends RefCounted`
 - `static func kind_for(jdn: int, block: int, origin: String) -> String`
 - `static func sample(clock: Variant, origin: String, legacy_season: int = 0) -> Dictionary`
+- `static func snow_cover(jdn: int, second: int, origin: String) -> float`
 - `static func air_temperature(jdn: int, second: int, from_kind: String, to_kind: String, blend: float) -> float`
 - `static func at_height(temperature_c: float, height_m: float) -> float`
 - `static func snow_share(temperature_c: float) -> float`
@@ -2375,7 +2376,7 @@
 - `func build(ground_height: Callable, legacy_sites: Array, brook_source_z := -95.0) -> void`
 - `func set_quality(next_profile: String) -> void`
 - `func apply_season(index: int) -> void`
-- `func set_weather_state(wind: float, wet: float) -> void`
+- `func set_weather_state(wind: float, wet: float, snow_cover: float = 0.0) -> void`
 - `func set_wind_time(seconds: float) -> void`
 - `func set_player_position(at: Vector3) -> void`
 - `func refresh(camera: Camera3D, complete_grass := true) -> void`
@@ -3270,6 +3271,8 @@
 - `static func follow_village_ground(ground: ShaderMaterial, others: Array) -> void`
 - `static func apply_season(materials: Array, season: int, tint: Color) -> void`
 - `static func sync_haze(materials: Array, environment: Environment, horizon: Color) -> void`
+- `static func track_material() -> ShaderMaterial`
+- `static func set_track_snow(cover: float) -> void`
 
 ## prototype/scripts/world/land/regional_highroads.gd
 

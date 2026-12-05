@@ -243,11 +243,7 @@ static func add_tracks(sector: Node3D, size_m: float, height: Callable, highroad
 	var strip := MeshInstance3D.new()
 	strip.name = "CartTrack"
 	strip.mesh = triangles.commit()
-	var earth := StandardMaterial3D.new()
-	earth.albedo_texture = preload("res://assets/village/track_color.png")
-	earth.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	earth.vertex_color_use_as_albedo = true
-	earth.roughness = .98
-	strip.material_override = earth
+	# Shared shader material (land_surface.gd): same look, plus lying snow.
+	strip.material_override = preload("res://scripts/world/land/land_surface.gd").track_material()
 	strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sector.add_child(strip)

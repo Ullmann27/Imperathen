@@ -11,6 +11,9 @@ uniform vec3 tip_color : source_color = vec3(0.47,0.56,0.21);
 uniform vec3 dry_color : source_color = vec3(0.66,0.58,0.31);
 uniform vec3 season_tint : source_color = vec3(1.0);
 uniform float dryness = 0.0;
+// Lying weather snow (local_weather.gd snow_cover): blades are pressed down
+// and their upper parts whitened, so only stubs show through the cover.
+uniform float snow_cover : hint_range(0.0,1.0) = 0.0;
 // Same names as the desktop vegetation wind (vegetation_field.gd).
 uniform float wind_time = -1.0;
 uniform vec2 wind_direction = vec2(0.83, 0.56);
@@ -42,6 +45,8 @@ void vertex() {
 	vec3 green = mix(blade_color,tip_color,h*h)*mix(0.83,1.12,shade);
 	vec3 c = mix(green,dry_color,clamp(dryness*(0.55+0.35*shade)*smoothstep(0.1,0.7,h),0.0,1.0));
 	tint = mix(root_color,c,smoothstep(0.0,0.3,h))*season_tint;
+	tint = mix(tint,vec3(.90, .92, .95),snow_cover*mix(.35,.85,h));
+	VERTEX.y *= 1.0 - .8 * snow_cover;
 	ao = clamp(COLOR.a,0.0,1.0);
 	float t = wind_time >= 0.0 ? wind_time : TIME;
 	VERTEX.xz += safe_grass_wind(MODEL_MATRIX[3].xz + VERTEX.xz, h, t);

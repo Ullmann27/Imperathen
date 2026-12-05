@@ -21,6 +21,13 @@ const LAPSE_C_PER_M := -0.0065
 const SNOW_ALL_C := -1.0
 const SNOW_NONE_C := 2.0
 const LEGACY_SEASON_C := [12.5, 22.0, 13.5, 4.0]
+# Lying snow (0 bare .. 1 closed cover), integrated hour by hour over the
+# last SNOW_LOOKBACK_H hours of this deterministic weather: no save field.
+const SNOW_LOOKBACK_H := 120
+const SNOW_PER_H := 0.35        # cover gained per hour of storm-strength snowfall
+const SNOW_MELT_PER_C_H := 0.03 # cover lost per hour and degree above SNOW_MELT_C
+const SNOW_MELT_C := 0.5
+const SNOW_RAIN_MELT_PER_H := 0.15
 # Clear / cloudy / rain / mist cumulative percentages, by season.
 const CHANCES := [[44,68,86,96],[62,78,92,95],[29,54,83,95],[35,61,83,97]]
 
@@ -44,7 +51,7 @@ static func sample(clock: Variant, origin: String, legacy_season: int = 0) -> Di
 		var legacy := "rain" if posmod(legacy_season,4)==2 else "clear"
 		var mild := float(LEGACY_SEASON_C[posmod(legacy_season,4)])
 		return {"from":legacy,"to":legacy,"mix":1.0,"rain":RAIN[legacy],"wind":WIND[legacy],"wetness":WET[legacy],"kind":legacy,
-			"temperature_c":mild,"snow":snow_share(mild)}
+			"temperature_c":mild,"snow":snow_share(mild),"snow_cover":0.0}
 	var day := int(clock.jdn)
 	var second := int(clock.second)
 	@warning_ignore("integer_division")
@@ -62,7 +69,25 @@ static func sample(clock: Variant, origin: String, legacy_season: int = 0) -> Di
 		"rain":lerpf(float(RAIN[previous]),float(RAIN[current]),blend),
 		"wind":lerpf(float(WIND[previous]),float(WIND[current]),blend),
 		"wetness":lerpf(before_wet,after_wet,wet_mix),"kind":current if blend>=0.5 else previous,
-		"temperature_c":air,"snow":snow_share(air)}
+		"temperature_c":air,"snow":snow_share(air),"snow_cover":snow_cover(day,second,origin)}
+
+
+## Lying snow on lowland ground at this moment: snowfall builds it up,
+## warmth above SNOW_MELT_C and rain on snow wear it down.
+static func snow_cover(jdn: int, second: int, origin: String) -> float:
+	var cover := 0.0
+	for back in range(SNOW_LOOKBACK_H, -1, -1):
+		var at := second - back * 3600
+		var day := jdn + floori(float(at) / float(Calendar.DAY_SECONDS))
+		var of_day := posmod(at, Calendar.DAY_SECONDS)
+		@warning_ignore("integer_division")
+		var kind := kind_for(day, of_day / BLOCK_SECONDS, origin)
+		var air := air_temperature(day, of_day, kind, kind, 1.0)
+		var fall := float(RAIN[kind])
+		var share := snow_share(air)
+		cover += fall * share * SNOW_PER_H - fall * (1.0 - share) * SNOW_RAIN_MELT_PER_H - maxf(air - SNOW_MELT_C, 0.0) * SNOW_MELT_PER_C_H
+		cover = clampf(cover, 0.0, 1.0)
+	return cover
 
 
 ## Air temperature at sea level (°C) for a saved day and second, blended

@@ -12,6 +12,7 @@ uniform vec3 scrub_tint = vec3(0.72, 0.86, 0.74);
 uniform vec3 stone_tint : source_color = vec3(0.86, 0.80, 0.68);
 uniform float relief_strength = 0.75;
 uniform float wetness : hint_range(0.0,1.0) = 0.0;
+uniform float snow_cover : hint_range(0.0,1.0) = 0.0;
 // Forest floor under the wooded slopes (CC0 source bank); off without it.
 uniform sampler2D litter_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D litter_relief : repeat_enable, filter_linear_mipmap;
@@ -73,6 +74,10 @@ void fragment() {
 	NORMAL_MAP = vec3(surface.rg, sqrt(max(.012, 1.0 - dot(surface.rg * 2.0 - 1.0, surface.rg * 2.0 - 1.0))) * .5 + .5);
 	NORMAL_MAP_DEPTH = relief_strength * close_up * (1.0 - rocky * .6);
 	ROUGHNESS = mix(.95, clamp(surface.b-wetness*(.12+.20*wear), .33, 1.0), close_up);
+	vec4 lying = land_snow(ALBEDO, p, snow_cover, slope, wear, fine);
+	ALBEDO = lying.rgb;
+	ROUGHNESS = mix(ROUGHNESS, .8, lying.a);
+	NORMAL_MAP_DEPTH *= 1.0 - .7 * lying.a;
 	SPECULAR = mix(.12, .27, close_up);
 	FOG = land_haze(VERTEX, land_position.y, 0.0);
 }

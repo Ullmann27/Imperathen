@@ -4,6 +4,9 @@ extends RefCounted
 ## materials receives the season and the environment's haze together.
 
 const TERRAIN_SHADER = preload("res://scripts/world/land/terrain.gdshader")
+const TRACK_SHADER = preload("res://scripts/world/land/cart_track.gdshader")
+const TRACK_COLOR = preload("res://assets/village/track_color.png")
+static var _track: ShaderMaterial
 const FAR_SHADER = preload("res://scripts/world/land/far_relief.gdshader")
 const CC0Materials = preload("res://scripts/rendering/cc0_material_library.gd")
 const SHARED := ["road_color", "road_relief", "verge_color", "verge_relief", "verge_uv_scale"]
@@ -139,3 +142,17 @@ static func sync_haze(materials: Array, environment: Environment, horizon: Color
 		material.set_shader_parameter("haze_height", height)
 		material.set_shader_parameter("haze_height_density", height_density)
 		material.set_shader_parameter("haze_cap", cap)
+
+
+## One shared material for all regional cart-track strips, so weather can
+## lay snow on them (cart_track.gdshader).
+static func track_material() -> ShaderMaterial:
+	if _track == null:
+		_track = ShaderMaterial.new()
+		_track.shader = TRACK_SHADER
+		_track.set_shader_parameter("track_color", TRACK_COLOR)
+	return _track
+
+
+static func set_track_snow(cover: float) -> void:
+	track_material().set_shader_parameter("snow_cover", clampf(cover, 0.0, 1.0))

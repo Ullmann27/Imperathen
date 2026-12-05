@@ -61,12 +61,21 @@ func _run()->void:
 	var snowy := 0
 	var summer_snow := 0
 	var smooth := true
+	var cover_ok := true
+	var winter_cover := 0.0
+	var warm_cover := 0.0
 	for day in range(start,start+366):
 		var month := int(Calendar.from_jdn(day).month)
 		for hour in range(0,24,3):
 			var a:=Weather.sample(Calendar.new_clock(day,hour*3600),"italia")
 			var b:=Weather.sample(Calendar.new_clock(day,hour*3600+1),"italia")
 			smooth = smooth and is_finite(float(a.temperature_c)) and absf(float(a.temperature_c)-float(b.temperature_c))<0.01
+			var cover := float(a.snow_cover)
+			cover_ok = cover_ok and cover>=0.0 and cover<=1.0 and absf(cover-float(b.snow_cover))<0.01
+			if month in [12,1,2]:
+				winter_cover = maxf(winter_cover,cover)
+			if month in [5,6,7,8,9]:
+				warm_cover = maxf(warm_cover,cover)
 			if float(a.rain)>0.0 and float(a.snow)>0.5:
 				snowy += 1
 				if month in [5,6,7,8,9]:
@@ -74,6 +83,10 @@ func _run()->void:
 	check(smooth,"Temperature is finite and continuous second by second")
 	check(snowy>0,"Some lowland precipitation falls as snow in a year")
 	check(summer_snow==0,"No lowland snow from May to September")
+	check(cover_ok,"Lying snow stays within 0..1 and changes smoothly")
+	check(winter_cover>0.5,"Snow settles into a closed cover at least once in winter")
+	check(warm_cover==0.0,"No lying snow from May to September")
+	check(float(Weather.sample(null,"italia",3).snow_cover)==0.0,"Clockless legacy winter has no lying snow")
 	var turn_a := Weather.sample(Calendar.new_clock(start+40,21599),"italia")
 	var turn_b := Weather.sample(Calendar.new_clock(start+40,21600),"italia")
 	check(absf(float(turn_a.temperature_c)-float(turn_b.temperature_c))<0.05,"Temperature continuous at a weather block boundary")

@@ -32,6 +32,7 @@ var ground_material := ShaderMaterial.new()
 var water_material := ShaderMaterial.new()
 var grass_material := ShaderMaterial.new()
 var rain_material := ShaderMaterial.new()
+var _snow_cover := 0.0
 var sky_material := ShaderMaterial.new()
 var _plants: Array[MultiMeshInstance3D] = []
 var _plant_kinds: Dictionary = {}
@@ -131,6 +132,7 @@ func apply_season(index: int, sun: DirectionalLight3D, environment: Environment)
 	grass_material.set_shader_parameter("gust",GUST[season]*_weather_wind)
 	grass_material.set_shader_parameter("bloom",[1.0,.85,.25,0.0][season])
 	_apply_wetness(maxf(WET[season]*0.30,_weather_wet))
+	_apply_snow_cover(_snow_cover)
 	# Sun, sky, ambient and haze presets are owned by the look script.
 	Look.apply_season_light(season,sun,environment,sky_material)
 	
@@ -139,7 +141,9 @@ func set_weather_state(sample: Dictionary) -> void:
 	_rain_amount = clampf(float(sample.get("rain",0.0)),0.0,1.0)
 	_weather_wind = clampf(float(sample.get("wind",1.0)),0.2,2.5)
 	_weather_wet = clampf(float(sample.get("wetness",0.0)),0.0,1.0)
+	_snow_cover = clampf(float(sample.get("snow_cover",0.0)),0.0,1.0)
 	_apply_wetness(maxf(WET[season]*0.30,_weather_wet))
+	_apply_snow_cover(_snow_cover)
 	grass_material.set_shader_parameter("gust",GUST[season]*_weather_wind)
 	rain_material.set_shader_parameter("intensity",_rain_amount)
 	rain_material.set_shader_parameter("wind",_weather_wind)
@@ -157,6 +161,13 @@ func _apply_wetness(wet: float) -> void:
 			material.set_shader_parameter("wetness",wet)
 	water_material.set_shader_parameter("wetness",wet)
 	HouseFamily.set_wetness(wet)
+
+func _apply_snow_cover(cover: float) -> void:
+	for material: ShaderMaterial in land_materials:
+		if material == ground_material or material.shader == LandSurface.TERRAIN_SHADER:
+			material.set_shader_parameter("snow_cover",cover)
+	grass_material.set_shader_parameter("snow_cover",cover)
+	LandSurface.set_track_snow(cover)
 
 func _update_rain_count() -> void:
 	if not is_instance_valid(_rain):
@@ -240,6 +251,7 @@ func register_land(material: ShaderMaterial) -> void:
 	LandSurface.follow_village_ground(ground_material,land_materials.slice(1))
 	LandSurface.apply_season(land_materials,season,_season_tint)
 	_apply_wetness(maxf(WET[season]*0.30,_weather_wet))
+	_apply_snow_cover(_snow_cover)
 
 func _sync_atmosphere() -> void:
 	var world := get_world_3d()

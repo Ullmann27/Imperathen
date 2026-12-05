@@ -6,6 +6,7 @@ render_mode diffuse_burley, specular_schlick_ggx;
 #include "res://scripts/world/land/land_surface.gdshaderinc"
 uniform sampler2D bed_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float wetness : hint_range(0,1) = 0.0;
+uniform float snow_cover : hint_range(0,1) = 0.0;
 uniform float relief_strength = 0.75;
 uniform float frontier_expanded = 0.0;
 // The water surfaces at a spring at the hill foot; banks and bed begin there.
@@ -70,6 +71,10 @@ void fragment() {
 	NORMAL_MAP=vec3(surface.rg,sqrt(max(.012,1.0-dot(surface.rg*2.0-1.0,surface.rg*2.0-1.0)))*.5+.5);
 	NORMAL_MAP_DEPTH=relief_strength*mix(close_up,1.0,max(wear,cultivated));
 	ROUGHNESS=clamp(surface.b-wetness*(.10+.31*wear)-damp*.22-under*.2,.33,1.0);
+	vec4 lying=land_snow(ALBEDO,p,snow_cover*(1.0-under),0.0,max(wear,cultivated*.5),fine);
+	ALBEDO=lying.rgb;
+	ROUGHNESS=mix(ROUGHNESS,.8,lying.a);
+	NORMAL_MAP_DEPTH*=1.0-.7*lying.a;
 	SPECULAR=.27;
 	FOG=land_haze(VERTEX,ground_y,0.0);
 }

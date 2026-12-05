@@ -207,10 +207,12 @@ func apply_season(index: int) -> void:
 			material.set_shader_parameter("dryness", [.0, .3, .6, .75][season])
 
 
-func set_weather_state(wind: float, wet: float) -> void:
+func set_weather_state(wind: float, wet: float, snow_cover: float = 0.0) -> void:
 	_weather_wind=clampf(wind,0.2,2.5)
 	_weather_wet=clampf(wet,0.0,1.0)
 	for material: ShaderMaterial in Library.materials():
+		if material.get_meta("vegetation_family","") in ["grass","card"]:
+			material.set_shader_parameter("snow_cover",clampf(snow_cover,0.0,1.0))
 		# On Android only the blade grass moves (capped in safe_grass.gdshader).
 		if _moves(material.get_meta("vegetation_family","")):
 			material.set_shader_parameter("wind_strength",SEASON_GUST[season]*_weather_wind)

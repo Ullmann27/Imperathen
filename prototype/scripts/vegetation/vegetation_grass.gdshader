@@ -16,6 +16,9 @@ uniform vec3 tip_color : source_color = vec3(0.47, 0.56, 0.21);
 uniform vec3 dry_color : source_color = vec3(0.66, 0.58, 0.31);
 uniform vec3 season_tint : source_color = vec3(1.0);
 uniform float dryness = 0.0;
+// Lying weather snow (local_weather.gd snow_cover): blades are pressed down
+// and their upper parts whitened, so only stubs show through the cover.
+uniform float snow_cover : hint_range(0.0,1.0) = 0.0;
 uniform float fade_end = 30.0;
 uniform float lean = 0.34;
 uniform vec3 player_position = vec3(0.0, -1000.0, 0.0);
@@ -32,7 +35,7 @@ void vertex() {
 	// Blades shrink into the ground before the range ends: no popping edge.
 	float keep = 1.0 - smoothstep(fade_end * 0.78, fade_end, d + INSTANCE_CUSTOM.w * fade_end * 0.12);
 	vec3 rel = VERTEX - anchor;
-	rel.y *= keep;
+	rel.y *= keep * (1.0 - .8 * snow_cover);
 	float stiffness = max(0.4, INSTANCE_CUSTOM.y);
 	vec2 wind = normalize(wind_direction);
 	vec2 root = VERTEX.xz - rel.xz * COLOR.b * 0.5;
@@ -67,7 +70,7 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = tint * mix(0.5, 1.0, ao);
+	ALBEDO = mix(tint * mix(0.5, 1.0, ao), vec3(.90, .92, .95), snow_cover * mix(.35, .85, clamp(COLOR.b, 0.0, 1.0)));
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}
