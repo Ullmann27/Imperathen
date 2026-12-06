@@ -39,10 +39,24 @@ const HAND_BEARING := -.9
 const HAND_CLOSED := 1.0
 const JUG_MOUTH := Vector3(0,.389,0)
 const JUG_POUR_LIP := Vector3(0,.389,.046)
-# Actual imported mouth vertices (min radii: jug .04596 m; cups >= .07819 m).
-# Keep the presentation ring within the receiver opening, not on the table.
+# Actual imported mouth vertices (min radii: jug .04596 m; cups >= .07819 m
+# as authored, .0352 m at CUP_SCALE). Keep the presentation ring within the
+# receiver opening, not on the table.
 const JUG_RIPPLE_RADIUS := .040
-const CUP_RIPPLE_RADIUS := .072
+const CUP_RIPPLE_RADIUS := .031
+## The family cup GLBs are authored about 2.5 times a Roman beaker
+## (0.21 x 0.15 x 0.21 m, a flowerpot next to the candle). Their mesh children
+## are scaled once to 9.5 cm across and 9 cm tall; the root stays unscaled
+## because _place and _follow_hand own its transform.
+const CUP_SCALE := Vector3(.45, .60, .45)
+## Authored cup mouth (centre of the rim plane); the player's cup has its bowl
+## off-centre towards +X, away from its handle.
+const CUP_MOUTH_AUTHORED := Vector3(0.0, .147, 0.0)
+const PLAYER_CUP_MOUTH_AUTHORED := Vector3(.033, .147, 0.0)
+## Filled and empty water surface heights in the authored cup.
+const CUP_WATER_FULL := .118
+const CUP_WATER_EMPTY := .024
+const CUP_WATER_RADIUS := .084
 const WELL_DURATION := 15.2
 ## The crank is on the well's +X side. Reach it around the stone ring; the
 ## player controller remains the only owner of collision and translation.
@@ -63,7 +77,20 @@ const WELL_APPROACH_TIMEOUT := 18.0
 const POUR_DURATION := 6.6
 const POUR_START := 0.45
 const POUR_CUP_SPAN := 1.75
+## Fallback without jointed hands: offsets in the rest-corrected Hand_R frame.
 const HAND_CUPS := {"julia":Vector3(0.0, -0.02, 0.05), "silvanus":Vector3(0.0, 0.10, 0.05), "player":Vector3(0.0, 0.22, 0.05)}
+## Carried cups stand upright (like the carried jug) as one nested stack: the
+## boy's own crooked cup on top lies in his right hand, its axis through the
+## hand's measured grip centre for an object of its outer diameter at the grip
+## height (hand_crook with that span), so palm and fingers lie on its outside
+## wall. Silvanus's and Julia's cups hang nested below it, each HAND_CUP_NEST
+## lower: the scaled cups taper from 6.8 cm at the base to 7.4 cm inside the
+## rim, so a nested base clears the wall around it, and the stack never rises
+## through a hand that holds it from above.
+const HAND_CUP_SPAN := .085
+const HAND_CUP_GRIP_HEIGHT := .062
+const HAND_CUP_NEST := .05
+const HAND_CUP_STACK := {"julia":0, "silvanus":1, "player":2}
 
 var _cups: Dictionary = {}
 var _water: Dictionary = {}
@@ -287,16 +314,20 @@ func _build() -> void:
 		cup.set_meta("i01_cup", owner)
 		add_child(cup)
 		_cups[owner] = cup
+		# Scale the imported parts about the cup's base centre (its origin).
+		for part: Node in cup.get_children():
+			if part is Node3D:
+				(part as Node3D).transform = Transform3D(Basis.from_scale(CUP_SCALE), Vector3.ZERO) * (part as Node3D).transform
 		var surface := MeshInstance3D.new()
 		surface.name = "Water"
 		var disc := CylinderMesh.new()
-		disc.top_radius = .084
-		disc.bottom_radius = .084
-		disc.height = .006
+		disc.top_radius = CUP_WATER_RADIUS * CUP_SCALE.x
+		disc.bottom_radius = CUP_WATER_RADIUS * CUP_SCALE.x
+		disc.height = .004
 		disc.radial_segments = 12
 		surface.mesh = disc
 		surface.material_override = water
-		surface.position = Vector3(0.033 if owner == "player" else 0.0, .118, 0)
+		surface.position = _cup_mouth_local(owner) * Vector3(1, 0, 1) + Vector3.UP * CUP_WATER_FULL * CUP_SCALE.y
 		cup.add_child(surface)
 		_water[owner] = surface
 	_jug = (load(Objects.ENTRIES.water_jug.model) as PackedScene).instantiate() as Node3D
@@ -539,7 +570,7 @@ func _sample_water_action() -> void:
 func _set_water_level(owner: String, amount: float) -> void:
 	var surface: MeshInstance3D = _water[owner]
 	surface.visible = amount > .001
-	surface.position.y = lerpf(.024,.118,clampf(amount,0,1))
+	surface.position.y = lerpf(CUP_WATER_EMPTY,CUP_WATER_FULL,clampf(amount,0,1)) * CUP_SCALE.y
 
 
 func _carry_transform() -> Transform3D:
@@ -952,7 +983,12 @@ func _sample_well(seconds: float) -> void:
 
 func _cup_mouth(owner: String) -> Vector3:
 	var cup: Node3D = _cups[owner]
-	return cup.to_global(Vector3(.033 if owner == "player" else 0.0,.147,0))
+	return cup.to_global(_cup_mouth_local(owner))
+
+
+## Centre of the cup's rim plane in the unscaled cup root, after CUP_SCALE.
+static func _cup_mouth_local(owner: String) -> Vector3:
+	return (PLAYER_CUP_MOUTH_AUTHORED if owner == "player" else CUP_MOUTH_AUTHORED) * CUP_SCALE
 
 
 func _pour_pose(owner: String, tilt: float) -> Transform3D:
@@ -1072,12 +1108,31 @@ func _move_held_props() -> void:
 	if _solving_grip:
 		return
 	for owner in _held_cups:
-		_follow_hand(_cups[owner], _right_bone, _right_rest, HAND_CUPS[owner], 1.0)
+		if _hand_grips():
+			_cups[owner].visible = _right_bone >= 0
+			if _cups[owner].visible:
+				_cups[owner].global_transform = held_cup_transform(owner)
+		else:
+			_follow_hand(_cups[owner], _right_bone, _right_rest, HAND_CUPS[owner], 1.0)
 	if _holding_jug and is_instance_valid(_skeleton) and _left_bone >= 0:
 		_jug_goal = _carry_transform()
 		if not jug_animating() and handoff.phase not in ["offer","contact"]:
 			_jug.global_transform = _jug_goal
 			_jug.show()
+
+
+func _hand_grips() -> bool:
+	return is_instance_valid(_skeleton) and is_instance_valid(_carrier) and _carrier.has_method("hand_joints") and _carrier.hand_joints()
+
+
+## Upright carried cup in the boy's right hand; see HAND_CUP_SPAN. Each cup's
+## rim centre lies on the stack axis (the crooked cup's bowl is off its origin).
+func held_cup_transform(owner: String) -> Transform3D:
+	var basis := _skeleton.global_basis.orthonormalized()
+	var axis: Vector3 = _carrier.hand_crook("R", HAND_CUP_SPAN)
+	var level := -HAND_CUP_GRIP_HEIGHT - HAND_CUP_NEST * float(HAND_CUP_STACK.player - HAND_CUP_STACK.get(owner, 0))
+	var bowl := _cup_mouth_local(owner) * Vector3(1, 0, 1)
+	return Transform3D(basis, axis + basis * (Vector3.UP * level - bowl))
 
 
 func _hand_transform(bone: int,correction: Basis,at: Vector3,size: float) -> Transform3D:

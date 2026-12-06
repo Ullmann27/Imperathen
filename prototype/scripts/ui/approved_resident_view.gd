@@ -155,6 +155,7 @@ func _show(path: String, id: String, figure: bool, allow_still: bool) -> bool:
 	model = scene.instantiate() as Node3D
 	if model == null:
 		return false
+	preload("res://scripts/visuals/meshy_rig_repair.gd").repair(model)
 	_view.add_child(model)
 	if figure:
 		var skeletons := model.find_children("*","Skeleton3D",true,false)

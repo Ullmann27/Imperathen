@@ -6,6 +6,9 @@ const AudioBuses = preload("res://scripts/audio/audio_buses.gd")
 const DialoguePlayer = preload("res://scripts/audio/dialogue_player.gd")
 const VoiceLines = preload("res://scripts/audio/voice_lines.gd")
 const FaceDriver = preload("res://scripts/audio/face_driver.gd")
+## Meshy story faces turn their JawOpen morph 6 deg (add_face_shapes.py); the
+## FaceDriver speech range is 13 deg, so their morph is scaled by 13/6.
+const MESHY_JAW_MORPH_GAIN := 13.0 / 6.0
 const ModelScript = preload("res://scripts/domain/world_model.gd")
 const GearMarket = preload("res://scripts/domain/gear_market.gd")
 const WorldScript = preload("res://scripts/world/game_world.gd")
@@ -1860,6 +1863,7 @@ func _update_opening_voice(beat: Dictionary) -> void:
 	var speaker_figure: Node3D = world.get_cinematic_figure(str(line.speaker_id))
 	if is_instance_valid(speaker_figure):
 		var face := FaceDriver.new()
+		face.jaw_morph_gain = MESHY_JAW_MORPH_GAIN if str(speaker_figure.get("active_model_path")).begins_with("res://assets/meshy/characters/") else 1.0
 		face.blink_enabled = false
 		face.process_priority = 20
 		opening_voice.add_child(face)
@@ -1955,6 +1959,7 @@ func _bind_live_voice_face() -> void:
 		opening_voice.face = null
 	_live_dialogue_body = body
 	var face := FaceDriver.new()
+	face.jaw_morph_gain = MESHY_JAW_MORPH_GAIN if str(_live_dialogue_figure.get("active_model_path")).begins_with("res://assets/meshy/characters/") else 1.0
 	face.blink_enabled = false
 	face.process_priority = 20
 	opening_voice.add_child(face)

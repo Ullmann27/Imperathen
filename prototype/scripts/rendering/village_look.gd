@@ -36,8 +36,15 @@ static var BOUNCE_LOCAL: Vector3 = VALUES.interior.bounce_local
 static var WINDOW_LOCAL: Vector3 = VALUES.interior.window_local
 # Front openings (x0, x1, y0, y1 at the inner wall face z = 2.17) for sunbeams.
 static var OPENINGS: Array = VALUES.interior.openings
-var interior_ambient: Color = VALUES.interior.ambient
-var interior_sky_share := float(VALUES.interior.sky_share)
+## Gameplay rooms take the film's warm, sky-free interior ambient
+## (opening_director._apply_safe_camera_grade: colour (.86, .78, .67), no sky
+## share), scaled to the gameplay exposure. The former #4a433b plus a 28 %
+## blue sky share and the cool window light turned skin and white linen grey
+## in the very room the film shows warm.
+const FILM_INTERIOR_AMBIENT := Color(.86, .78, .67)
+const FILM_INTERIOR_LEVEL := .45
+var interior_ambient := Color(FILM_INTERIOR_AMBIENT.r * FILM_INTERIOR_LEVEL, FILM_INTERIOR_AMBIENT.g * FILM_INTERIOR_LEVEL, FILM_INTERIOR_AMBIENT.b * FILM_INTERIOR_LEVEL)
+var interior_sky_share := 0.0
 var interior_exposure := float(VALUES.interior.exposure)
 var bounce_energy := float(VALUES.interior.bounce_energy)
 var window_energy := float(VALUES.interior.window_energy)

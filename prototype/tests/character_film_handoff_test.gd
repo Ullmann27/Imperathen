@@ -110,7 +110,8 @@ func _run() -> void:
 					wrist_range = Vector2(minf(wrist_range.x,pixel.y), maxf(wrist_range.y,pixel.y))
 					visible = visible or (camera.is_position_in_frustum(point) and pixel.y > 0 and pixel.y < clear_of_text)
 			if visible: visible_hands += 1
-		speaker_take = speaker_take or (first_face._dialog_performance.last_source == "talk_with_hands_open" and first_face._dialog_performance.last_weight > .8)
+		# Julia's own talk is talk_with_hands_open: the layer phrases with the next Meshy talk clip.
+		speaker_take = speaker_take or (first_face._dialog_performance.last_source == "talk_with_right_hand_open" and first_face._dialog_performance.last_weight > .8)
 		listener_take = listener_take or (reaction._dialog_performance.last_source == "agree_gesture" and reaction._dialog_performance.last_weight > .8 and game.opening_director.shot_id == "i01_react_boy")
 		if not out.is_empty(): await _image("Line-%04d"%frame)
 	print("GESTURE_FRAMING visible_hand_frames=",visible_hands, " wrist_y=", wrist_range, " panel_y=", game.opening_overlay._panel.position.y)

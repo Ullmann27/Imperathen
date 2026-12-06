@@ -674,7 +674,11 @@ func _sample_speaker_pose() -> void:
 						_acting_listener = listener
 			else:
 				_stop_listening()
-				_speaker.sample_pose("talk", fposmod(_acting_seconds / 1.7, 1.0))
+				# The figure's own Meshy talk clip at its recorded speed.
+				if _speaker.has_method("sample_dialogue_body"):
+					_speaker.sample_dialogue_body(true, _acting_seconds)
+				else:
+					_speaker.sample_pose("talk", fposmod(_acting_seconds / 1.7, 1.0))
 			_speaker_posed = true
 		elif _speaker_posed:
 			# A silent pause or reaction: nobody mouths a line.

@@ -16,6 +16,12 @@ const GROUNDED := ["m_kiln", "m_shelter", "m_rampart", "m_camp_gate", "m_watchto
 	"food_stall", "benches", "ore"]
 ## A cart rests on its wheels and follows the slope (length x, width z in m).
 const TILTED := {"cart":Vector2(3.1,1.48)}
+## Loose stock (log piles, sacks, stone) lies on the ground by its own lowest
+## vertex: on a slope at the lowest point under its measured outline, never at
+## the centre height with the downhill side in the air. grain_load.glb is
+## authored with its base 0.753 m above its origin (a cart load).
+const PILES := ["woodpile", "sacks", "limestone"]
+static var _bounds := {}
 const MODELS := {
 	"villa":"architecture/atrium_house", "inn":"world/waystation/road_inn",
 	"store":"world/waystation/storehouse", "barn":"village/storehouse",
@@ -115,6 +121,22 @@ static func _parts(kind: String, level: int, collision := false) -> Array:
 		_models[asset] = parts
 	return _models[asset]
 
+## Measured box of a model's drawn parts in its own, unscaled space.
+static func bounds(kind: String, level: int) -> AABB:
+	var key := "%s:%d" % [kind,level]
+	if not _bounds.has(key):
+		var box := AABB()
+		var first := true
+		for part: Array in _parts(kind,level):
+			var mesh: Mesh = part[0]
+			if mesh == null:
+				continue
+			var part_box: AABB = (part[1] as Transform3D) * mesh.get_aabb()
+			box = part_box if first else box.merge(part_box)
+			first = false
+		_bounds[key] = box
+	return _bounds[key]
+
 ## A Meshy building where its private levels are installed. Otherwise the
 ## yard keeps what stood there before: `fallback` at the same place, or at
 ## `before` (x, z, yaw) where the shell had to move; nothing when `fallback`
@@ -146,6 +168,12 @@ func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, li
 		var left := height(p-across)
 		ground = (front+back+right+left)*.25
 		basis = basis*Basis(Vector3.BACK,atan2(front-back,half.x*2))*Basis(Vector3.RIGHT,-atan2(right-left,half.y*2))
+	elif kind in PILES:
+		var box := bounds(kind,lod)
+		for corner: Vector2 in [Vector2(box.position.x,box.position.z),Vector2(box.end.x,box.position.z),
+				Vector2(box.position.x,box.end.z),Vector2(box.end.x,box.end.z)]:
+			ground = minf(ground,height(p+(corner*Vector2(size.x,size.z)).rotated(-deg_to_rad(yaw))))
+		ground -= box.position.y*size.y
 	var pose := Transform3D(basis.scaled_local(size),Vector3(x,ground+lift,z))
 	placed.append([kind,pose])
 	var frontage := kind in ["domus","fabrica"]

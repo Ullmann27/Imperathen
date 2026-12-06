@@ -23,6 +23,7 @@ static func instantiate_family(family: String, level: int) -> CharacterCore:
 	var model: Node3D = packed.instantiate() as Node3D
 	if model == null:
 		return null
+	preload("res://scripts/visuals/meshy_rig_repair.gd").repair(model)
 	var actor: CharacterCore = Scene.instantiate() as CharacterCore
 	var rig_root: Node3D = actor.get_node("RigRoot") as Node3D
 	var previous: Node = rig_root.get_child(0)

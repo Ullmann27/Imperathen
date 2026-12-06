@@ -74,12 +74,69 @@ const OWNER_STRIDES := {
 	"combat_archer": {"march": 1.385, "run": 2.859},
 	"combat_spearman": {"march": 1.254, "run": 2.61},
 	"combat_officer": {"march": 1.351, "run": 2.788},
-	"story_player_youth": {"march": 1.145, "run": 2.326},
+	# The boy's own march and run with their loop closed (OWNER_LOOP_GAPS):
+	# measured in the game on the closed clips by the same rule as
+	# ground_stride (median speed of a planted ankle x cycle length, 05.12.2026).
+	# Before closing: 1.145 / 2.326 (build tool), 1.133 / 2.316 (same rule).
+	"story_player_youth": {"march": 1.168, "run": 2.423},
+}
+
+## Meshy's own walk and run of the boy end one key before their first key, so
+## a looping clip jumps a whole key interval at the wrap in no time (Foot_L
+## 8 cm in the walk, 12 cm in the run). Seconds of playback between the last
+## key and the first one, measured on the clips: the wrap step against the
+## speed around it (least squares over all joints: walk 0.035 s; run 0.063 s,
+## where one key interval already brings the wrap below the cycle's own
+## largest change of speed). Timing only: Godot interpolates between two of
+## Meshy's keys. Other figures' clips are not closed here.
+const OWNER_LOOP_GAPS := {"story_player_youth": {"march": 1.0 / 30.0, "run": 1.0 / 30.0}}
+
+## Where each figure's own walk and run put the feet on the ground, measured on
+## its clips (ankle within 2.5 cm of its lowest, the rule of ground_stride; the
+## boy on his closed loops, 05.12.2026): [second of the right heel strike,
+## share of one cycle a sole is held, second of the left heel strike]. The
+## game's foot lock assumed the right heel strikes at phase 0 and the left half
+## a cycle later; Meshy's walks strike a quarter cycle later and their runs put
+## the left foot down 0.44-0.48 of a cycle after the right. The held share is
+## the shorter of the two measured windows, so no swinging foot is ever held.
+## story_town_servant walks on the ball of his left foot (its ankle stays
+## 3-4 cm above its lowest through stance): his right window gives the share.
+const OWNER_CONTACTS := {
+	"story_player_youth": {"march": [0.743, 0.488, 0.245], "run": [0.367, 0.146, 0.690]},
+	"story_marcus": {"march": [0.710, 0.440, 0.235], "run": [0.499, 0.163, 0.150]},
+	"story_julia": {"march": [0.748, 0.513, 0.254], "run": [0.511, 0.173, 0.182]},
+	"story_silvanus": {"march": [0.727, 0.504, 0.246], "run": [0.506, 0.175, 0.173]},
+	"story_aurelia": {"march": [0.735, 0.519, 0.252], "run": [0.508, 0.179, 0.181]},
+	"story_decimus": {"march": [0.738, 0.467, 0.250], "run": [0.506, 0.150, 0.173]},
+	"story_cassia": {"march": [0.752, 0.485, 0.256], "run": [0.511, 0.175, 0.174]},
+	"story_severus": {"march": [0.731, 0.506, 0.246], "run": [0.506, 0.169, 0.173]},
+	"story_titus": {"march": [0.740, 0.513, 0.254], "run": [0.509, 0.173, 0.184]},
+	"story_gaius": {"march": [0.733, 0.515, 0.254], "run": [0.509, 0.169, 0.186]},
+	"story_felix": {"march": [0.731, 0.513, 0.248], "run": [0.506, 0.173, 0.176]},
+	"story_octavia": {"march": [0.733, 0.481, 0.240], "run": [0.509, 0.179, 0.159]},
+	"story_town_freedman": {"march": [0.744, 0.517, 0.258], "run": [0.512, 0.171, 0.188]},
+	"story_town_servant": {"march": [0.771, 0.488, 0.258], "run": [0.513, 0.152, 0.168]},
+	"story_town_farmer": {"march": [0.733, 0.510, 0.250], "run": [0.509, 0.179, 0.176]},
+	"story_town_greying_man": {"march": [0.733, 0.506, 0.250], "run": [0.508, 0.179, 0.174]},
+	"story_town_cloth_merchant": {"march": [0.731, 0.525, 0.250], "run": [0.508, 0.177, 0.184]},
+	"story_town_townsman": {"march": [0.731, 0.477, 0.258], "run": [0.506, 0.173, 0.173]},
+	"story_town_woman": {"march": [0.735, 0.515, 0.248], "run": [0.506, 0.171, 0.177]},
 }
 
 
 static func owner_stride(asset_id: String, action: String) -> float:
 	return float((OWNER_STRIDES.get(asset_id, {}) as Dictionary).get(action, 0.0))
+
+
+static func owner_loop_gap(asset_id: String, action: String) -> float:
+	return float((OWNER_LOOP_GAPS.get(asset_id, {}) as Dictionary).get(action, 0.0))
+
+
+## [second of the right heel strike, held share of the cycle, second of the
+## left heel strike], or [] where the figure's clips follow the game's own
+## convention.
+static func owner_contact(asset_id: String, action: String) -> Array:
+	return (OWNER_CONTACTS.get(asset_id, {}) as Dictionary).get(action, []) as Array
 
 static func story_asset(id: String, origin: String, years: int, appearance: String) -> String:
 	if origin != "italia" or years < 18 or appearance != str(OWNER_APPEARANCE.get(id, "civilian_man")):

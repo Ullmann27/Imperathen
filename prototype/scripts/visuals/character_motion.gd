@@ -524,7 +524,10 @@ func _rolling_foot_target(side: String, u: float, stance: float, current: Transf
 	return corrected
 
 
-func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false, surface_target: Callable = Callable()) -> void:
+## left_offset: share of the cycle from the right heel strike (phase 0) to the
+## left one. Half a cycle unless a figure's own clip measured otherwise
+## (an asymmetric run on its own Meshy clip).
+func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false, surface_target: Callable = Callable(), left_offset: float = 0.5) -> void:
 	# Root translation and turning are owned by the collision body. A local
 	# animation alone cannot keep a planted sole at its world contact while the
 	# body turns or changes speed. Solve those same, unstretched leg lengths to
@@ -565,7 +568,7 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 	var targets := {}
 	var local_from_world := current.affine_inverse()
 	for side: String in ["L", "R"]:
-		var u := fposmod(phase + (0.5 if side == "L" else 0.0), 1.0)
+		var u := fposmod(phase + ((1.0 - left_offset) if side == "L" else 0.0), 1.0)
 		var supported := standing or u <= stance
 		# On sampled ground a foot that was still swinging when the actor
 		# stopped is descending through the crossfade; it carries no weight yet.

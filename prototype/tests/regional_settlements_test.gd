@@ -38,8 +38,39 @@ func _run() -> void:
 		check(not world.residents.has(id),id+" distant site unloaded")
 	await _rhine(world)
 	world.free()
+	_piles()
 	print("REGIONAL_SETTLEMENTS_RESULT checks=%d failures=%d" % [checks,failures])
 	quit(1 if failures else 0)
+
+## Loose stock (logs, sacks, stone) rests on the ground: no vertex of its base
+## hovers more than 3 cm over the terrain under it, level or on a slope.
+func _piles() -> void:
+	for slope: float in [0.0,.15]:
+		var yard := Places.Yard.new()
+		root.add_child(yard)
+		yard.setup(Vector2(1000,1000),0,{},func(p: Vector2) -> float: return 20.0+(p.x-1000.0)*slope+(p.y-1000.0)*slope*.4)
+		for kind: String in Places.Yard.PILES:
+			yard.model(kind,0,0,30)
+			var pose: Transform3D = yard.placed[-1][1]
+			# The pile's base: vertices within 1.5 cm of its own bottom, in model
+			# space. Every one must sit on (or in) the ground, also downhill.
+			var local := PackedVector3Array()
+			for part: Array in Places.Yard._parts(kind,0):
+				for vertex: Vector3 in (part[0] as Mesh).get_faces():
+					local.append((part[1] as Transform3D)*vertex)
+			var low := INF
+			for point: Vector3 in local:
+				low = minf(low,point.y)
+			var points := PackedVector3Array()
+			var hover := -INF
+			for point: Vector3 in local:
+				if point.y-low < .015:
+					var at := pose*point
+					points.append(at)
+					hover = maxf(hover,at.y-yard.height(Vector2(at.x,at.z)))
+			print("YARD_PILE_GROUNDING %s slope=%.2f base_hover_m=%.4f" % [kind,slope,hover])
+			check(points.size() > 0 and hover <= .03,"%s rests on the ground at slope %.2f (base hovers %.3f m)" % [kind,slope,hover])
+		yard.free()
 
 func _ray(a: Vector3,b: Vector3) -> Dictionary:
 	return root.world_3d.direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(a,b))

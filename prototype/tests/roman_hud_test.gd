@@ -241,6 +241,30 @@ func _integration() -> void:
 		_check(ui.get("_hud_labels").objective_text.is_visible_in_tree(), "%s: only the first mission pins a compact objective; its coverage limit still applies" % extent)
 		_check(not ui.get("_hud_labels").wood.is_visible_in_tree(), "%s: the village stock stays off the calm child HUD" % extent)
 		_check_targets(ui, Rect2(Vector2.ZERO, Vector2(extent)), "%s calm" % extent)
+	# The first pickup notice of I-01 never covers the objective card and keeps
+	# its real one-line height: the 20:9 phone frame and a 2400 x 1080 landscape
+	# phone at 2.625 px per dp (both about 914 x 411 dp).
+	for case: Array in [[Vector2i(960, 432), 0.0, "960x432"], [Vector2i(2400, 1080), 2.625, "2400x1080 landscape"]]:
+		Style.dp_override = case[1]
+		root.size = case[0]
+		await _settle()
+		ui.show_game(_state(model, true))
+		await _settle()
+		ui.notify("Du nimmst die drei Becher vom oberen Brett.")
+		await _settle()
+		var toast: Control = ui.get("_toast_panel")
+		var card: Control = ui.get("_screen").get_node("ObjectiveCard")
+		var dp: float = ui.get("_screen_scale")
+		var toast_rect := toast.get_global_rect()
+		var card_rect := card.get_global_rect()
+		print("ROMAN_HUD_TOAST %s dp=%.3f card=%s toast=%s" % [case[2], dp, card_rect, toast_rect])
+		_check(toast.visible and not toast_rect.intersects(card_rect), "%s: the notice stays clear of the objective card" % case[2])
+		_check(toast_rect.size.y / dp <= 80.0, "%s: a one-line notice keeps its real height (%.0f dp)" % [case[2], toast_rect.size.y / dp])
+		_check(Rect2(Vector2.ZERO, Vector2(case[0])).grow(1.0).encloses(toast_rect), "%s: the notice stays on the display" % case[2])
+		ui.clear_notification()
+	Style.dp_override = 0.0
+	root.size = Vector2i(1280, 720)
+	await _settle()
 	# Setting "Anzeigen dauerhaft einblenden": nothing rests, the child rules stay.
 	ui.set("_hud_always", true)
 	ui.show_game(_state(model, true))

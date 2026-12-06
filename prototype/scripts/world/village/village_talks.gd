@@ -150,8 +150,11 @@ func update(actors: Dictionary, intents: Dictionary, player: Vector3, now: float
 		var speaker: String = talk.a if int(line[0]) == 0 else talk.b
 		var listener: String = talk.b if int(line[0]) == 0 else talk.a
 		var line_time := fposmod(now - float(talk.since), LINE_SECONDS)
-		_act(speaker, actors[speaker], actors[listener], true, talk.topic, line_time)
-		_act(listener, actors[listener], actors[speaker], false, talk.topic, line_time)
+		# The bodies keep the conversation's clock: their Meshy talk and stance
+		# run on through the lines instead of starting over with each one.
+		var talk_time := now - float(talk.since)
+		_act(speaker, actors[speaker], actors[listener], true, talk.topic, line_time, talk_time)
+		_act(listener, actors[listener], actors[speaker], false, talk.topic, line_time, talk_time)
 		if index != int(talk.line):
 			talk.line = index
 			_say(actors[speaker], str(line[1]))
@@ -170,7 +173,7 @@ func active_pairs() -> Dictionary:
 	return _pairs.duplicate(true)
 
 
-func _act(id: String, participant: Node3D, other: Node3D, speaking: bool, cue: String, seconds: float) -> void:
+func _act(id: String, participant: Node3D, other: Node3D, speaking: bool, cue: String, seconds: float, body_seconds: float) -> void:
 	var actor := participant.get_node_or_null("Figure")
 	var partner := other.get_node_or_null("Figure")
 	if not is_instance_valid(partner) or not is_instance_valid(actor) or not actor.has_method("sample_dialogue_performance"):
@@ -180,7 +183,7 @@ func _act(id: String, participant: Node3D, other: Node3D, speaking: bool, cue: S
 	if not _performers.has(id):
 		_performers[id] = [weakref(actor), weakref(partner)]
 		actor.set_gaze_target(partner, false)
-	actor.sample_dialogue_performance(speaking, cue, seconds, LINE_SECONDS)
+	actor.sample_dialogue_performance(speaking, cue, seconds, LINE_SECONDS, body_seconds)
 
 
 func _say(actor: Node3D, text: String) -> void:

@@ -1406,6 +1406,8 @@ func _show_notice(message: String, voice_seconds: float) -> void:
 	_toast_label.text = message
 	_toast_panel.show()
 	_layout_notice()
+	# Settle once more after this frame's container layout (font or HUD changes).
+	_layout_notice.call_deferred()
 	_toast_panel.modulate.a = 1.0
 	_toast_tween = create_tween()
 	var narrated: bool = is_finite(voice_seconds) and voice_seconds > 0.0
@@ -1430,8 +1432,13 @@ func _layout_notice() -> void:
 	var area := _root.size / maxf(0.01, scale_factor)
 	var width := minf(560.0, area.x - 32.0)
 	_toast_panel.scale = Vector2.ONE * scale_factor
+	# Width first: the autowrapped label measures its line count at its own
+	# width. Sizing the plaque before that kept the per-word wrap of a
+	# zero-width label (a 560 x 835 dp empty plaque on the first notice).
 	_toast_label.custom_minimum_size.x = width - 44.0
+	_toast_label.size = Vector2(width - 44.0, _toast_label.size.y)
 	_toast_panel.size = Vector2(width, 0)
+	_toast_panel.reset_size()
 	var top := float(_hud.get("toast_top", 72.0)) if in_game else area.y * 0.12
 	if in_game and is_instance_valid(_mission_card):
 		# The card grows with the carried-items and goal text. Both are laid

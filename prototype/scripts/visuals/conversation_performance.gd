@@ -5,6 +5,10 @@ extends RefCounted
 const Motions := preload("res://scripts/visuals/meshy_motion_library.gd")
 const TRUNK := ["Spine", "Chest", "UpperChest"]
 const BONES := TRUNK + ["Clavicle_L", "Clavicle_R", "Arm_L", "Arm_R", "Forearm_L", "Forearm_R"]
+## The Meshy figures' own talk clips are these library clips (measured on
+## Julia, Silvanus and the boy, 05.12.2026): when the body already plays the
+## chosen one, the layer phrases with the next instead of doubling it.
+const SPEAKER_SWAP := {"talk_with_hands_open": "talk_with_right_hand_open", "talk_with_right_hand_open": "talk_with_left_hand_raised", "talk_with_left_hand_raised": "talk_with_hands_open"}
 
 var _skeleton: Skeleton3D
 var _clips := {}
@@ -12,7 +16,9 @@ var last_source := ""
 var last_weight := 0.0
 
 
-func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float) -> void:
+## body_clip and body_seconds name the Meshy clip the body plays under the
+## layer (and its length), so the layer never repeats the same gesture.
+func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float, body_clip := "", body_seconds := 0.0) -> void:
 	last_weight = 0.0
 	last_source = ""
 	if asset.is_empty() or not is_instance_valid(skeleton) or not is_instance_valid(animator):
@@ -28,12 +34,16 @@ func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, spea
 			key = "talk_with_hands_open"
 		elif "report" in cue or "warning" in cue:
 			key = "talk_with_left_hand_raised"
+		# The body already plays a Meshy talk clip at 1.0x; the same clip on
+		# top would only double it (own talk ~ talk_with_hands_open, measured).
+		var clip_seconds := float((Motions.catalog().get(key, {}) as Dictionary).get("seconds", 0.0))
+		if key == body_clip or absf(clip_seconds - body_seconds) < .08:
+			key = SPEAKER_SWAP[key]
 	elif "help" in cue or "joke" in cue or "react" in cue:
 		key = "agree_gesture"
 
 	var delay := .14 if speaking else maxf(.5, span * (.60 if cue.begins_with("i01_") else .37))
-	var available := minf(4.0 if speaking else 2.8, span - delay)
-	if available < .45 or seconds < delay or seconds >= delay + available:
+	if seconds < delay or span - delay < .45:
 		return
 	if not _clips.has(key):
 		if not Motions.ensure(animator, skeleton, asset, key):
@@ -50,9 +60,15 @@ func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, spea
 
 	var entry: Dictionary = _clips[key]
 	var take: Animation = entry.animation
+	# Meshy's clip at its own speed (1.0x): the layer ends with the clip, the
+	# line or the shot cap, whichever comes first; a longer clip is cut by the
+	# existing fade, never compressed into the window.
+	var available := minf(minf(4.0 if speaking else 2.8, take.length), span - delay)
+	if available < .45 or seconds >= delay + available:
+		return
 	var elapsed := seconds - delay
 	var weight := smoothstep(0.0, .40, elapsed) * (1.0 - smoothstep(available - .55, available, elapsed))
-	var sample_at := clampf(elapsed / available, 0, 1) * take.length
+	var sample_at := clampf(elapsed, 0.0, take.length)
 	for index: int in entry.tracks:
 		var original := skeleton.get_bone_pose_rotation(index).normalized()
 		var goal := take.rotation_track_interpolate(entry.tracks[index], sample_at).normalized()

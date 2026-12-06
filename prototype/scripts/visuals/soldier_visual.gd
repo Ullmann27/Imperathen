@@ -229,6 +229,7 @@ func _replace_body() -> void:
 		if scene == null:
 			return
 		_body = scene.instantiate() as Node3D
+		preload("res://scripts/visuals/meshy_rig_repair.gd").repair(_body)
 		# Frontier replacements stand on soles above their origin; lower the
 		# whole model by the authored lift (bones and clips are unchanged).
 		if scene.resource_path.begins_with("res://assets/characters/frontier_"):

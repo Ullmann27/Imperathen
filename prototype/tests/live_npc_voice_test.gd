@@ -81,6 +81,25 @@ func _run() -> void:
 			var jaw_before: float = real_body.get_blend_shape_value(jaw_slot)
 			figure._face.pose("talk",0.32,0)
 			_check(peak > 0.1 and jaw_before > 0.1 and is_equal_approx(real_body.get_blend_shape_value(jaw_slot),jaw_before), "Audio morph visibly opens on actual imported mesh and cannot be overwritten by expressive talk")
+			# A full Meshy JawOpen turns the jaw only 6 degrees, so the speech
+			# face scales it (jaw_morph_gain). Over the whole recorded line the
+			# real mesh must reach half open on a fair share of frames; mapped
+			# 1:1 it did so on about 12 % of frames and the mouth looked still.
+			var meshy_face: bool = str(figure.active_model_path).begins_with("res://assets/meshy/characters/")
+			var line_seconds: float = float(first.get("duration_s", 0.0))
+			var frames_total: int = 0
+			var frames_open: int = 0
+			var sample_t: float = 0.0
+			while sample_t < line_seconds:
+				speech.sample(sample_t)
+				speech._apply()
+				frames_total += 1
+				if real_body.get_blend_shape_value(jaw_slot) >= 0.5:
+					frames_open += 1
+				sample_t += 1.0 / 60.0
+			var open_share: float = float(frames_open) / maxf(1.0, float(frames_total))
+			print("LIVE_NPC_VOICE_JAW_SHARE line=%s meshy=%s frames=%d half_open=%.3f" % [str(first.line_id), str(meshy_face), frames_total, open_share])
+			_check(meshy_face and frames_total > 60 and open_share >= 0.33, "Meshy mother's real JawOpen reaches half open on at least a third of the recorded line's frames")
 			# Restore the live audio clock after the deterministic morph sample.
 			speech._process(0.0)
 		var player: Node = game.opening_voice._player

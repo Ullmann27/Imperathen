@@ -206,6 +206,54 @@ func _prop_at_hand(prop: Node3D, hand: String, offset: Vector3) -> bool:
 	return prop.global_position.distance_to(expected) < 0.002
 
 
+## A carried cup stands upright on the stack axis through the live right
+## hand's grip centre for the cup's diameter (derived from the rig).
+func _cup_in_grip(cup: Node3D, props, owner: String) -> bool:
+	var actor = game.world._figure
+	if not is_instance_valid(cup) or not cup.visible or not actor.hand_joints():
+		return false
+	var rig: Skeleton3D = actor._motion.skeleton
+	var basis := rig.global_basis.orthonormalized()
+	var level: float = -props.HAND_CUP_GRIP_HEIGHT - props.HAND_CUP_NEST * float(props.HAND_CUP_STACK.player - props.HAND_CUP_STACK[owner])
+	var bowl := Vector3(.033 * props.CUP_SCALE.x if owner == "player" else 0.0, 0.0, 0.0)
+	var expected: Vector3 = actor.hand_crook("R", props.HAND_CUP_SPAN) + basis * (Vector3.UP * level - bowl)
+	return cup.global_position.distance_to(expected) < 0.002 and cup.global_basis.y.normalized().dot(Vector3.UP) > .985
+
+
+## Palm outside the cups, cups apart: no right-hand joint lies inside any
+## carried cup's wall, and every nested cup's base sits in the cup below it,
+## centred on its rim and clear of its wall.
+func _check_cup_stack(props) -> void:
+	var actor = game.world._figure
+	var rig: Skeleton3D = actor._motion.skeleton
+	var order: Array[String] = []
+	for owner: String in ["julia", "silvanus", "player"]:
+		if props.cup_location(owner) == "hand":
+			order.append(owner)
+	var inside: Array[String] = []
+	for owner: String in order:
+		var cup: Node3D = props.cup_node(owner)
+		var rim: Vector3 = props._cup_mouth_local(owner) * Vector3(1, 0, 1)
+		for bone in rig.get_bone_count():
+			var name := rig.get_bone_name(bone)
+			if not name.begins_with("RightHand") and name != "Hand_R":
+				continue
+			var at: Vector3 = cup.global_transform.affine_inverse() * rig.to_global(rig.get_bone_global_pose(bone).origin) - rim
+			# Outer wall of the scaled cup at this height (6.8 cm base, 9.5 cm
+			# rim), less 5 mm for the joint's own flesh.
+			var wall := lerpf(.0338, .0473, clampf(at.y / .088, 0.0, 1.0)) - .005
+			if at.y > 0.0 and at.y < .088 and Vector2(at.x, at.z).length() < wall:
+				inside.append("%s in %s" % [name, owner])
+	check(order.size() == 3 and inside.is_empty(), "No right-hand joint is inside a carried cup %s" % [inside])
+	for index in range(1, order.size()):
+		var below: Node3D = props.cup_node(order[index - 1])
+		var above: Node3D = props.cup_node(order[index])
+		var axis_below: Vector3 = props._cup_mouth_local(order[index - 1]) * Vector3(1, 0, 1)
+		var base: Vector3 = below.global_transform.affine_inverse() * (above.global_transform * (props._cup_mouth_local(order[index]) * Vector3(1, 0, 1))) - axis_below
+		check(base.y >= .045 and Vector2(base.x, base.z).length() < .004,
+			"%s nests in %s with its base %.3f m up, centred" % [order[index], order[index - 1], base.y])
+
+
 ## The visible grip is the measured GLB handle, not the jug's mesh origin.
 ## Derive the expected palm target from the live skeleton independently of
 ## the jug transform. This tests the contact anchor, not individual fingers.
@@ -388,8 +436,9 @@ func _test_hud_and_props() -> bool:
 	check(is_instance_valid(carried_cup) and props.cup_node("silvanus") == carried_cup
 		and carried_cup.get_parent() == props and props.cup_location("silvanus") == "hand",
 		"Carried cup survives model replacement as the same visible node")
-	check(_prop_at_hand(carried_cup, "Hand_R", props.HAND_CUPS.silvanus),
-		"The same cup follows the new model's right hand within 2 mm")
+	check(_cup_in_grip(carried_cup, props, "silvanus"),
+		"The same cup follows the new model's right-hand grip within 2 mm, upright")
+	_check_cup_stack(props)
 	await capture("cups-in-hand")
 	check(game.ui._hud_labels.compact_life.text.contains("Drei Becher"), "Carried cups appear contextually on the objective card")
 	_place(I01.POINTS.player_table)
@@ -453,6 +502,7 @@ func _test_hud_and_props() -> bool:
 	check(first_focus.is_finite(), "First pour has a live world-space camera focus")
 	_check_live_pour_focus(props, "julia")
 	_check_pour_grip(props, "julia")
+	_check_player_bare("Film first pour")
 	await capture("film-first-cup-pour")
 	_sample_pour_ticks(props, 1.75)
 	check(props._water.julia.visible and props._water.silvanus.visible and not props._water.player.visible,"Second cup starts after first, not before")
@@ -597,7 +647,14 @@ func _check_pour_grip(props, owner: String) -> void:
 
 func _check_live_pour_focus(props, owner: String) -> void:
 	var cup: Node3D = props.cup_node(owner)
-	var expected := cup.to_global(Vector3(.033 if owner == "player" else 0.0, .147, 0)).lerp(
+	# The authored GLB mouth, carried through the cup mesh's own (scaled) pose.
+	var cup_mesh: MeshInstance3D
+	for mesh: MeshInstance3D in cup.find_children("*", "MeshInstance3D", true, false):
+		if mesh.name != "Water" and mesh.mesh != null:
+			cup_mesh = mesh
+			break
+	var mouth_owner: Node3D = cup_mesh if cup_mesh != null else cup
+	var expected := mouth_owner.to_global(Vector3(.033 if owner == "player" else 0.0, .147, 0)).lerp(
 		props.jug_node().to_global(props.JUG_POUR_LIP), 0.5)
 	var focus: Vector3 = props.cinematic_pour_focus()
 	check(focus.is_equal_approx(expected), "Camera focus matches real water endpoints: " + owner)
@@ -671,17 +728,33 @@ func _check_vid_b_direction() -> void:
 	var first_phase: float = father.get("phase")
 	game._opening_process(total * 0.02)
 	check(director.shot_id == "i01_react_boy" and director._speaker == father, "Production reaction cut retains the original speaking figure")
-	check(is_equal_approx(float(father.get("phase")), fposmod(float(game.opening_elapsed) / 1.7, 1.0)) and is_equal_approx(first_phase, fposmod(before_cut / 1.7, 1.0)), "Body animation phase follows absolute beat seconds on both sides of the cut")
+	# Meshy's own talk clip at its recorded speed (1.0x), on the absolute beat
+	# clock: no 1.7 s window that compressed the gesture (device test 05.12.).
+	check(is_equal_approx(float(father.get("phase")), father.dialogue_phase("talk", float(game.opening_elapsed))) and is_equal_approx(first_phase, father.dialogue_phase("talk", before_cut)), "Body animation phase follows absolute beat seconds on both sides of the cut")
 	check(game.opening_voice.face == current_face and str(game.opening_voice.current.get("line_id","")) == line_id, "Camera cut does not rebind the voice or viseme track")
 	game._opening_process(total * 0.25)
-	check(director.shot_id == "i01_close_speaker" and director._speaker == father and is_equal_approx(float(father.get("phase")), fposmod(float(game.opening_elapsed) / 1.7, 1.0)), "Returning to the speaker retains continuous beat timing")
+	check(director.shot_id == "i01_close_speaker" and director._speaker == father and is_equal_approx(float(father.get("phase")), father.dialogue_phase("talk", float(game.opening_elapsed))), "Returning to the speaker retains continuous beat timing")
 	game.opening_index = original_index
 	game._opening_present()
+
+
+## Film shots show the Player node's figure and nothing else of it: no ground
+## ring, marker or helper mesh hangs visibly under the Player.
+func _check_player_bare(label: String) -> void:
+	var player: Node3D = game.world.get_node("Player")
+	var figure: Node = game.world._figure
+	var extra: Array[String] = []
+	for item: Node in player.find_children("*", "GeometryInstance3D", true, false):
+		var geometry := item as GeometryInstance3D
+		if geometry.is_visible_in_tree() and not (figure != null and (geometry == figure or figure.is_ancestor_of(geometry))):
+			extra.append(str(player.get_path_to(geometry)))
+	check(extra.is_empty(), "%s: no visible mesh under the Player besides the figure %s" % [label, extra])
 
 
 func _test_vid_b_interrupted() -> void:
 	# T20 at VID-B: skip lands on the topic choice without choosing.
 	var before := JSON.stringify(game.model.data.village.childhood)
+	_check_player_bare("VID-B table shot")
 	await capture("vid-b-0-table")
 	_check_vid_b_direction()
 	var choice_index: int = game.opening_sequence.beats.map(func(b): return str(b.id)).find("i01_b_choice")

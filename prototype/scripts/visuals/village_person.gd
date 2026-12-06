@@ -21,7 +21,15 @@ const CLIP_VARIANTS := {"idle": ["idle", "idle", "idle2"], "talk": ["talk", "tal
 ## stance, each played once through: a scratch at the head (Confused Scratch),
 ## a stretch of both arms (Idle 2), breathing and looking about, calm stances.
 ## Chosen on the rendered image; fighting stances and raised hands left out.
-const IDLE_BREAKS := ["idle", "idle_3", "confused_scratch", "idle2", "short_breathe_and_look_around", "idle", "idle_4", "idle_2", "idle2", "long_breathe_and_look_around", "idle_6", "idle", "idle_12"]
+## Widened 06.12.2026 with more of the bought library, again chosen on the
+## rendered image (Decimus with mantle, Aurelia with skirt; scratchpad
+## idlecheck): calm stances Idle 7, 9 and 11, a shrug, looking about puzzled,
+## a hand to the hip. Left out after the image: the crouched and boxing
+## stances (Idle 5, 8, 10, 13), the raised waving hand (Idle 15), a lean with
+## the arm stretched out (Idle 1), drinking without a cup, the headache, the
+## happy sway.
+const IDLE_BREAKS := ["idle", "idle_3", "confused_scratch", "idle2", "short_breathe_and_look_around", "idle", "idle_7", "idle_4", "idle_2", "shrug", "idle2",
+	"long_breathe_and_look_around", "idle_9", "idle", "idle_6", "look_around_dumbfounded", "idle_11", "hand_on_hip_gesture", "idle", "idle_12"]
 ## Breaks a figure leaves out: a mantle or shawl bound to the arms opens like
 ## a wing when both arms go up in the stretch (seen on the render, 04.12.2026).
 const IDLE_BREAK_SKIP := {"story_severus": ["idle_2"], "story_decimus": ["idle_2"], "story_julia": ["idle_2"]}
@@ -88,6 +96,7 @@ const GearVisuals := preload("res://scripts/visuals/gear_visuals.gd")
 const MeshyCharacters := preload("res://scripts/visuals/meshy_character_registry.gd")
 const MeshyMotions = preload("res://scripts/visuals/meshy_motion_library.gd")
 const ForearmTwist = preload("res://scripts/visuals/forearm_twist.gd")
+const MeshyRigRepair = preload("res://scripts/visuals/meshy_rig_repair.gd")
 const HandCare = preload("res://scripts/visuals/hand_care.gd")
 const HandleHook = preload("res://scripts/visuals/handle_hook.gd")
 ## The neighbour's basket as it is carried: its size, and where its handle
@@ -131,6 +140,14 @@ const OVERLAY_FADE_TO := deg_to_rad(170.0)
 const OVERLAY_RATE := deg_to_rad(240.0)
 const CROWD_LOD_DISTANCES := [6.0,15.0,30.0]
 static var scenes := {}
+## Detail tiers loading on a worker thread ahead of the camera: {path: true}.
+static var _tier_loads := {}
+## Live VillagePerson nodes. When the last one goes (scene change, quit),
+## every background clip carry-over and tier load is settled first.
+static var _live_people := 0
+## Library clips a conversation uses (conversation_performance.gd), carried
+## over ahead of the rest.
+const CONVERSATION_CLIPS := ["listening_gesture", "agree_gesture", "talk_with_right_hand_open", "talk_with_hands_open", "talk_with_left_hand_raised"]
 static var materials := {}
 static var _far_foot_contacts := {}
 var role := "player"
@@ -260,6 +277,26 @@ var _overlay_offsets: Array[Quaternion] = []
 var _overlay_rig := 0
 var _overlay_style := ""
 var _overlay_phase := 0.0
+
+
+func _init() -> void:
+	_live_people += 1
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		_live_people = maxi(0, _live_people - 1)
+		if _live_people == 0:
+			settle_background_work()
+
+
+## Collects every background job this script started (Meshy clip carry-overs,
+## tier loads), so nothing is left for Godot's exit to wait on.
+static func settle_background_work() -> void:
+	MeshyMotions.settle_all()
+	for wanted: String in _tier_loads.keys():
+		_collect_tier(wanted, true)
+	_tier_loads.clear()
 
 
 func _ready() -> void:
@@ -606,6 +643,7 @@ func _reload(level: int) -> void:
 			var library := animator.get_animation_library(library_name).duplicate() as AnimationLibrary
 			animator.remove_animation_library(library_name)
 			animator.add_animation_library(library_name, library)
+		_close_own_loops()
 	for shape: MeshInstance3D in body.find_children("*","MeshInstance3D",true,false):
 		_style(shape)
 	if role == "resident" and active_model_path.begins_with("res://assets/characters/frontier_"):
@@ -697,6 +735,24 @@ func _reload(level: int) -> void:
 		for cached_path: String in scenes.keys():
 			if cached_path.begins_with(family) and cached_path != path:
 				scenes.erase(cached_path)
+	_warm_library_clips()
+
+
+## Library clips this figure may play are carried over to its body on worker
+## threads now, the conversation's first, so that the frame which first plays
+## one does not stop for it (17-68 ms each, several figures at once).
+func _warm_library_clips() -> void:
+	var asset := _library_asset()
+	if not animator or asset.is_empty() or asset == CIVIL_YOUTH_LIBRARY or not is_instance_valid(_motion.skeleton):
+		return
+	var urgent: Array = CONVERSATION_CLIPS.duplicate()
+	for action: String in ["talk", "wave"]:
+		urgent.append_array(_variant_list(action))
+	MeshyMotions.prepare(animator, _motion.skeleton, asset, urgent, true)
+	var later: Array = []
+	for action: String in ["idle", "work", "march", "run"]:
+		later.append_array(_variant_list(action))
+	MeshyMotions.prepare(animator, _motion.skeleton, asset, later)
 
 
 ## A role change can reuse a live node. Release the previous person's rig and
@@ -727,6 +783,7 @@ func _withhold_body(level: int) -> void:
 
 
 func _instantiate(path: String) -> Node3D:
+	_collect_tier(path, true)
 	if not scenes.has(path):
 		if not ResourceLoader.exists(path, "PackedScene"):
 			return null
@@ -736,6 +793,8 @@ func _instantiate(path: String) -> Node3D:
 		scenes[path] = scene
 	var instance: Node = (scenes[path] as PackedScene).instantiate()
 	if instance is Node3D:
+		# Skin on Meshy helper bones no clip moves follows the real limb (Titus, archers).
+		MeshyRigRepair.repair(instance)
 		return instance as Node3D
 	instance.free()
 	scenes.erase(path)
@@ -1230,9 +1289,69 @@ func _contact_stance(action: String) -> float:
 		stance = 0.40 if action == "run" else 0.56
 	if _uses_youth_mocap() and action in ["march", "run"]:
 		stance = 0.35 if action == "run" else 0.56
+	# A figure on its own Meshy clips: the share measured on those clips.
+	var own := _owner_contact(action)
+	if own.size() == 3:
+		stance = float(own[1])
 	if _gait_comparison != null and _gait_comparison.stance.has(action):
 		stance = float(_gait_comparison.stance[action])
 	return stance
+
+
+## The figure's own measured contact timing (MeshyCharacters.OWNER_CONTACTS),
+## or [] where its clip follows the game's convention.
+func _owner_contact(action: String) -> Array:
+	if action not in ["march", "run"] or not _uses_owner_civilian():
+		return []
+	return MeshyCharacters.owner_contact(meshy_asset_id, action)
+
+
+## Clip phase of the right heel strike: the foot lock counts its stance from
+## there (right strike = 0). 0 where the clip already follows that
+## convention. Meshy's own walks strike a quarter cycle later.
+func _contact_offset(action: String) -> float:
+	var own := _owner_contact(action)
+	if own.size() != 3 or not animator or not animator.has_animation(action):
+		return 0.0
+	var length := animator.get_animation(action).length
+	return fposmod(float(own[0]) / length, 1.0) if length > 0.0 else 0.0
+
+
+## Share of the cycle from the right heel strike to the left one: half a cycle
+## by convention, measured where the figure's own run is uneven.
+func _left_contact_offset(action: String) -> float:
+	var own := _owner_contact(action)
+	if own.size() != 3 or not animator or not animator.has_animation(action):
+		return 0.5
+	var length := animator.get_animation(action).length
+	return fposmod((float(own[2]) - float(own[0])) / length, 1.0) if length > 0.0 else 0.5
+
+
+## Meshy's own walk and run of the boy end one key before their first key:
+## looping, they jumped a whole key interval at the wrap in no time. The wrap
+## gets its measured playback time back (MeshyCharacters.OWNER_LOOP_GAPS);
+## Godot interpolates there between Meshy's last and first key. Only the
+## actor's playback copy changes; library resources and original clips stay put.
+func _close_own_loops() -> void:
+	if not animator.has_animation_library(&""):
+		return
+	var library := animator.get_animation_library(&"")
+	for action: String in ["march", "run"]:
+		var gap := MeshyCharacters.owner_loop_gap(meshy_asset_id, action)
+		if gap <= 0.0 or not library.has_animation(action):
+			continue
+		var animation := library.get_animation(action)
+		if animation.has_meta("meshy_loop_closed"):
+			continue
+		var playback := animation.duplicate() as Animation
+		if playback == null:
+			continue
+		playback.set_meta("meshy_loop_closed", gap)
+		playback.loop_mode = Animation.LOOP_LINEAR
+		playback.length += gap
+		library.remove_animation(action)
+		library.add_animation(action, playback)
+		_animation_sources[action] = playback
 
 
 func _step_off_phase(action: String) -> float:
@@ -1248,7 +1367,8 @@ func _step_off_phase(action: String) -> float:
 	# entire stance, putting it beyond reach during acceleration and turns.
 	if _uses_youth_mocap():
 		return 0.175 if action == "run" else 0.28
-	return 0.16 if action == "run" else 0.265
+	# Counted from the clip's own right heel strike (Meshy's own clips).
+	return fposmod((0.16 if action == "run" else 0.265) + _contact_offset(action), 1.0)
 
 
 func _uses_youth_mocap() -> bool:
@@ -1323,13 +1443,19 @@ func locomotion_stride(action: String) -> float:
 var _dialog_performance := preload("res://scripts/visuals/conversation_performance.gd").new()
 
 
-func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: float, span: float) -> bool:
+## seconds is the line's clock (the layer's window); body_seconds, where the
+## caller keeps one across lines (village talks, a port visit), the body's own
+## continuous clock, so the body neither restarts nor freezes with each line.
+func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: float, span: float, body_seconds := -1.0) -> bool:
 	if not _resident_prop_kind.is_empty() or _carrying_jug or _carrying_basket or _service_external or _has_sword or _has_shield or not _combat_id.is_empty():
 		return false
 	if _library_asset().is_empty() or speed > .12:
 		return false
-	sample_pose("talk" if is_speaker else "idle",fposmod(seconds / (1.7 if is_speaker else 3.6),1.0))
-	_dialog_performance.sample(animator,_motion.skeleton,_library_asset(),is_speaker,cue_id,seconds,span)
+	sample_dialogue_body(is_speaker, body_seconds if body_seconds >= 0.0 else seconds)
+	# The layer is told which Meshy clip the body already plays, so it never
+	# doubles the same gesture on top of it.
+	var body_length := animator.current_animation_length if animator and not str(animator.current_animation).is_empty() else 0.0
+	_dialog_performance.sample(animator,_motion.skeleton,_library_asset(),is_speaker,cue_id,seconds,span,_file_clip,body_length)
 	var smile := 0.0
 	if is_speaker and meshy_asset_id == "story_rutilus" and cue_id == "capua_rutilus_hearth":
 		smile = smoothstep(.20, .64, seconds) * (1.0 - smoothstep(.89, 1.48, seconds))
@@ -1339,7 +1465,35 @@ func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: floa
 	return true
 
 
-func sample_pose(action: String, normalized: float) -> void:
+## The dialogue body at Meshy's own speed (1.0x): the figure's first talk clip
+## or its plain stance, looped when the line is longer than the clip (own talk
+## and idle loops close within 5 mm, measured 05.12.2026), never compressed.
+func dialogue_phase(action: String, seconds: float) -> float:
+	var name_in_file := _clip_variant(action)
+	_take_library_clip(name_in_file)
+	if animator and not animator.has_animation(name_in_file):
+		# The same stand-in _play falls back to.
+		name_in_file = "idle"
+	if not animator or not animator.has_animation(name_in_file):
+		return 0.0
+	var length := animator.get_animation(name_in_file).length
+	return fposmod(maxf(seconds, 0.0) / length, 1.0) if length > 0.05 else 0.0
+
+
+## Speaker and listener take turns (village talks): the change between the
+## figure's talk and its stance crossfades like a change of variant.
+const DIALOGUE_ROLE_BLEND := 0.35
+
+
+func sample_dialogue_body(is_speaker: bool, seconds: float) -> void:
+	var action := "talk" if is_speaker else "idle"
+	# Always the first talk or the plain stance, never a leftover idle break.
+	_variant_turn = 0
+	var in_dialogue := _posed and clip in ["talk", "idle"] and _combat_id.is_empty()
+	sample_pose(action, dialogue_phase(action, seconds), DIALOGUE_ROLE_BLEND if in_dialogue else 0.0)
+
+
+func sample_pose(action: String, normalized: float, blend := 0.0) -> void:
 	_set_cloth_sway(Vector2.ZERO)
 	if action in CharacterMotion.TECHNIQUES:
 		sample_combat(action, normalized)
@@ -1351,7 +1505,7 @@ func sample_pose(action: String, normalized: float) -> void:
 	_combat_id = ""
 	_combat_external = false
 	_posed = true
-	_play(action,normalized,0)
+	_play(action,normalized,blend)
 	_face.pose(action,normalized,detail)
 	_apply_motion(true)
 	_update_pose_dress()
@@ -1369,7 +1523,12 @@ func _play(action: String, normalized: float, blend: float) -> void:
 	var name_in_file := _clip_variant(action)
 	_take_library_clip(name_in_file)
 	# A change of variant inside the same clip is a change of pose all the same.
-	_motion.capture_transition(blend if action != clip or name_in_file != _file_clip else 0.0, continuous_gait)
+	# The same clip asked again with a blend keeps a crossfade still running
+	# (sampled dialogue frames after a speaker/listener change); without one
+	# it stays the snap it always was.
+	var changed := action != clip or name_in_file != _file_clip
+	if changed or blend <= 0.0:
+		_motion.capture_transition(blend if changed else 0.0, continuous_gait)
 	clip = action
 	_file_clip = name_in_file
 	_variant_left = 0.0
@@ -1455,7 +1614,13 @@ func _variant_list(action: String) -> Array:
 ## carried over to this figure's body the first time it is asked for.
 func _take_library_clip(action: String) -> void:
 	var asset := _library_asset()
-	if not animator or animator.has_animation(action) or asset.is_empty() or not is_instance_valid(_motion.skeleton):
+	if not animator or asset.is_empty() or not is_instance_valid(_motion.skeleton):
+		return
+	if animator.has_animation(action):
+		# Carried over earlier by the conversation layer: the body may use it
+		# too, so its source must be known (_playback_animation reads it).
+		if not _animation_sources.has(action):
+			_animation_sources[action] = animator.get_animation(action)
 		return
 	# The game's own fighting techniques keep the display their hits are measured on.
 	if action in CharacterMotion.TECHNIQUES:
@@ -2087,7 +2252,43 @@ func refresh_lod(camera: Camera3D) -> void:
 			return
 		if level < detail and distance > float(distances[detail - 1]) * factor * 0.90:
 			return
-	if level != detail: _reload(level)
+	if level != detail:
+		_reload(level)
+		return
+	# The next tier toward the camera loads on a worker thread while the camera
+	# is still a quarter of the way off its boundary, so the switch finds it
+	# ready (a near tier takes 260-330 ms from storage on the main thread).
+	var coming := _distance_lod(distance * 0.75)
+	if coming == level:
+		coming = _distance_lod(distance * 1.25)
+	if coming != level:
+		_prefetch_tier(coming)
+
+
+## Starts loading a detail tier of this figure on a worker thread.
+func _prefetch_tier(level: int) -> void:
+	if level < 0 or level > 3 or level == detail:
+		return
+	var wanted := _path(level)
+	if wanted.is_empty() or scenes.has(wanted) or _tier_loads.has(wanted) or not wanted.begins_with("res://assets/meshy/characters/"):
+		return
+	if ResourceLoader.load_threaded_request(wanted, "PackedScene", true) == OK:
+		_tier_loads[wanted] = true
+
+
+## A tier loaded on a worker thread joins the scene cache; `wait` takes it
+## even before the worker is done (the switch needs it now).
+static func _collect_tier(wanted: String, wait: bool) -> void:
+	if not _tier_loads.has(wanted):
+		return
+	var status := ResourceLoader.load_threaded_get_status(wanted)
+	if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS and not wait:
+		return
+	if status in [ResourceLoader.THREAD_LOAD_IN_PROGRESS, ResourceLoader.THREAD_LOAD_LOADED]:
+		var scene := ResourceLoader.load_threaded_get(wanted) as PackedScene
+		if scene != null:
+			scenes[wanted] = scene
+	_tier_loads.erase(wanted)
 
 
 func _process(delta: float) -> void:
@@ -2155,9 +2356,11 @@ func _process(delta: float) -> void:
 		if _remaining <= 0 and not (_conversation_focused and clip == "talk"):
 			var next := _locomotion_clip()
 			if next != clip:
-				var carry_phase := phase if clip in ["march", "run"] and next in ["march", "run"] else 0.0
+				# Gait events carry over, not clip time: counted from each
+				# clip's own right heel strike (0 for the convention's clips).
+				var carry_phase := fposmod(phase - _contact_offset(clip) + _contact_offset(next), 1.0) if clip in ["march", "run"] and next in ["march", "run"] else 0.0
 				if clip == "run" and next == "march":
-					carry_phase = _brake_carry_phase(phase)
+					carry_phase = fposmod(_brake_carry_phase(fposmod(phase - _contact_offset("run"), 1.0)) + _contact_offset("march"), 1.0)
 				if next in ["march", "run"] and clip not in ["march", "run"]:
 					carry_phase = _step_off_phase(next)
 				_play(next, carry_phase, _locomotion_blend(next, 0.20 if _uses_youth_mocap() else (ENEMY_RECOVER_BLEND if role == "enemy" and clip in ENEMY_CUE_BLENDS else 0.13)))
@@ -2550,7 +2753,9 @@ func _plant_contacts(delta: float) -> void:
 				var soles := AuthoredGround.civilian_sandal_patches(active_model_path, body, _motion.skeleton)
 				if not soles.is_empty():
 					surface_target = _authored_surface_target.bind(collision_owner, soles)
-	_motion.plant_world_feet(clip, phase, delta, stance, preserve_roll, surface_target)
+	# The lock counts from the right heel strike; a Meshy clip of the figure's
+	# own puts both strikes where they were measured, not at the clip's start.
+	_motion.plant_world_feet(clip, fposmod(phase - _contact_offset(clip), 1.0), delta, stance, preserve_roll, surface_target, _left_contact_offset(clip))
 
 
 func _authored_surface_target(side: String, target: Transform3D, supported: bool, owner: CharacterBody3D, soles: Dictionary = {}) -> Transform3D:

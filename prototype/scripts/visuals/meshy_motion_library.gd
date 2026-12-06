@@ -464,6 +464,33 @@ static func _collect(cache: String) -> Animation:
 	return made
 
 
+## Settles every carry-over still queued or running, when the last figure
+## goes (scene change, quit): a queued job is dropped (its task returns at
+## once, the clip is carried over again when it is first played), a running
+## one is waited for and kept. Without this Godot's exit waited forever for
+## worker tasks nobody collected (06.12.2026: headless tests hung in quit()
+## with queued Meshy clip jobs; the same applies to quitting the game).
+static func settle_all() -> void:
+	_jobs_lock.lock()
+	for cache: String in _jobs.keys():
+		var job: Dictionary = _jobs[cache]
+		if int(job.state) == JOB_QUEUED:
+			job.state = JOB_DONE
+			job.inputs = {}
+			job.result = null
+	_jobs_lock.unlock()
+	for cache: String in _job_tasks.keys():
+		WorkerThreadPool.wait_for_task_completion(int(_job_tasks[cache]))
+	_job_tasks.clear()
+	_jobs_lock.lock()
+	for cache: String in _jobs.keys():
+		var made: Animation = (_jobs[cache] as Dictionary).result
+		if made != null:
+			_made[cache] = made
+	_jobs.clear()
+	_jobs_lock.unlock()
+
+
 ## Hands finished worker results to the cache and releases their tasks.
 static func _reap() -> void:
 	for cache: String in _job_tasks.keys():

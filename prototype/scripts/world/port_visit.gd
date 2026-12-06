@@ -41,6 +41,9 @@ var overlay := CanvasLayer.new()
 var modal := false
 var conversation_time := 0.0
 var conversation_span := 0.0
+## The bodies' clock: runs on after the line's span, so the speaker's Meshy
+## talk does not freeze mid-gesture while the answer is still open.
+var conversation_body_time := 0.0
 var conversation_cue := ""
 var walking_view := Transform3D.IDENTITY
 var walking_fov := 0.0
@@ -226,6 +229,7 @@ func _begin_dialogue(actor: Node3D, cue: String, line: String) -> void:
 	_frame_speaker()
 	conversation_cue = cue
 	conversation_time = 0
+	conversation_body_time = 0
 	conversation_span = clampf(line.length() / 13.0, 2.8, 18.0)
 
 
@@ -346,8 +350,9 @@ func _physics_process(delta: float) -> void:
 	if modal:
 		if is_instance_valid(interlocutor):
 			conversation_time = minf(conversation_time + delta, conversation_span)
-			interlocutor.sample_dialogue_performance(true, conversation_cue, conversation_time, conversation_span)
-			world._figure.sample_dialogue_performance(false, conversation_cue, conversation_time, conversation_span)
+			conversation_body_time += delta
+			interlocutor.sample_dialogue_performance(true, conversation_cue, conversation_time, conversation_span, conversation_body_time)
+			world._figure.sample_dialogue_performance(false, conversation_cue, conversation_time, conversation_span, conversation_body_time)
 		return
 	world._move_player(delta)
 	if body.position.y < -1.0 or absf(body.position.x)>44 or absf(body.position.z)>44:
