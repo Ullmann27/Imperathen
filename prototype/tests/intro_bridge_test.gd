@@ -40,7 +40,7 @@ func _bridge(reduce_motion: bool, case: String) -> void:
 	_check(director.intro_bridge_active() and director.shot_id == Director.INTRO_BRIDGE_SHOT and not director.is_processing(), "The bridge holds legions_halt on the film owner's clock (" + mode + ")")
 	var stage := director._i00_stage as Node3D
 	_check(stage != null and stage.visible and stage._standards.size() == 3, "The bridge shows the existing camp field signs (" + mode + ")")
-	_check(stage.find_children("*", "Skeleton3D", true, false).is_empty() and not stage.has_node("LegionBlocks"), "No shown or hidden replacement ranks (" + mode + ")")
+	_check(preload("res://scripts/cinematic/i00_legion.gd").stage_cast_admitted(stage) and not stage.has_node("LegionBlocks"), "Only the admitted Meshy legion, no shown or hidden replacement ranks (" + mode + ")")
 	_check(not director.intro_bridge_from_title and director.find_child("TitleHaltFrame", true, false) == null, "A cached title cannot replay a generic cast (" + mode + ")")
 	var first := director.camera.global_transform
 	var first_fov := director.camera.fov

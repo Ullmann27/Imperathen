@@ -135,7 +135,7 @@ func _run() -> void:
 				var banner: Node3D = stage._standards[0]
 				subject_in_frame = camera.is_position_in_frustum(banner.to_global(Vector3(0,Vexillum.TOP - Vexillum.HEIGHT * 0.5,Vexillum.FRONT)))
 			else:
-				_check(stage.find_children("*", "Skeleton3D", true, false).is_empty(), "No hidden or visible stand-in in either offscreen historical countershot")
+				_check(preload("res://scripts/cinematic/i00_legion.gd").stage_cast_admitted(stage), "No stand-in for the offscreen commanders: every rig is the admitted Meshy legion, clear of both anchors")
 				subject_in_frame = standards[0 if shot == "labienus_orders" else 1]
 			if not subject_in_frame:
 				coverage_failures.append(shot + " fraction=" + str(fraction) + ": intended subject outside camera frustum")
