@@ -18,6 +18,7 @@ extends RefCounted
 ## neck (hair, caps, veils, braids) and helpers far from any limb (skirts,
 ## quivers, cloth) keep their binding.
 
+const MeshyFaceBinding := preload("res://scripts/visuals/meshy_face_binding.gd")
 const MARK := "imperathen_meshy_rig_repair"
 const MAX_GAP_M := 0.05
 const KEEP := ["Head", "Neck"]
@@ -100,10 +101,12 @@ static func moving_bones(body: Node, skeleton: Skeleton3D) -> Dictionary:
 ## Repairs the skins of one instantiated Meshy figure. Skins are shared by
 ## every instance of the same file, so the work happens once per file; the
 ## return value is the number of binds moved (0 when nothing was wrong or the
-## file was already repaired).
+## file was already repaired). The face of a figure listed in
+## face_binding.json is bound to its head here as well (meshy_face_binding.gd).
 static func repair(body: Node) -> int:
 	if body == null:
 		return 0
+	MeshyFaceBinding.apply(body)
 	var meshes: Array[MeshInstance3D] = []
 	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
 		if mesh.skin != null and not mesh.skin.has_meta(MARK):

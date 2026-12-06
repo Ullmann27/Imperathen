@@ -2722,6 +2722,14 @@
 - `static func has_complete_set(identity: String) -> bool`
 - `static func attach(model: Node3D, identity: String, detail: int) -> Array[Node3D]`
 
+## prototype/scripts/visuals/meshy_face_binding.gd
+
+- `extends RefCounted`
+- `static func data() -> Dictionary`
+- `static func key_of(body: Node) -> String`
+- `static func matches(mesh: ArrayMesh, entry: Dictionary) -> bool`
+- `static func apply(body: Node) -> int`
+
 ## prototype/scripts/visuals/meshy_loadout_registry.gd
 
 - `extends RefCounted`
