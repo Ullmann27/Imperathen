@@ -763,11 +763,29 @@ func _i01_framing(id: String) -> Array:
 			var beside := Vector3.UP.cross(ahead).normalized()
 			return [from - ahead * 1.05 - beside * 0.55 + Vector3.UP * 0.52, from - ahead * 0.90 - beside * 0.50 + Vector3.UP * 0.50,
 				middle, middle, 50.0, 47.0]
-		"i01_bed", "i01_choice", "i01_topic_choice":
+		"i01_topic_choice":
+			# The choice can stay open indefinitely. Keep Silvanus readable
+			# instead of holding a near, magnified view of the boy's head.
+			var boy := _mission_figure("player")
+			var father := _mission_figure("silvanus")
+			var from := boy.global_position if is_instance_valid(boy) else _anchor("i01_player_table") + Vector3.UP * 0.9
+			var to := father.global_position if is_instance_valid(father) else _anchor("i01_silvanus") + Vector3.UP * 0.9
+			var toward := to - from
+			toward.y = 0.0
+			var separation := toward.length()
+			toward = toward / separation if separation > 0.1 else Vector3.FORWARD
+			var side := Vector3.UP.cross(toward).normalized()
+			var eyes := _face_anchor(father, to + Vector3.UP * 0.42)
+			var spread := clampf(separation * .63, .82, 1.26)
+			var aim := eyes - Vector3.UP * .19
+			return [eyes - toward * spread + side * .54 + Vector3.UP * .02,
+				eyes - toward * (spread * .92) + side * .50 + Vector3.UP * .02,
+				aim, aim, 49.0, 46.0]
+		"i01_bed", "i01_choice":
 			var boy := _mission_figure("player")
 			var origin := boy.global_position if is_instance_valid(boy) else _anchor("i01_bed") + Vector3.UP * 0.9
-			var partner := _mission_figure("silvanus" if id == "i01_topic_choice" else "julia")
-			var facing := partner.global_position if is_instance_valid(partner) else _anchor("i01_silvanus" if id == "i01_topic_choice" else "i01_julia") + Vector3.UP * 0.9
+			var partner := _mission_figure("julia")
+			var facing := partner.global_position if is_instance_valid(partner) else _anchor("i01_julia") + Vector3.UP * 0.9
 			var direction := facing - origin
 			direction.y = 0.0
 			direction = direction.normalized() if direction.length() > 0.1 else Vector3.FORWARD

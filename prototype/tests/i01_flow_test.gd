@@ -687,6 +687,24 @@ func _test_vid_b_interrupted() -> void:
 	await frames(3)
 	check(str(_beat().get("id", "")) == "i01_b_choice" and game._film_choice_open(_beat()), "T20: skip stops at the open table-talk choice")
 	check(JSON.stringify(game.model.data.village.childhood) == before, "T20: skip makes no choice")
+	# The choice can remain open. On the original actor rigs, keep the
+	# father's eyes clear of the lower card; the near head of the boy must
+	# stay behind the choice camera instead of filling the foreground.
+	var director: Node3D = game.opening_director
+	var father: Node3D = game.world.get_cinematic_figure("silvanus")
+	var boy: Node3D = game.world.get_cinematic_figure("player")
+	if check(is_instance_valid(father) and is_instance_valid(boy), "Topic shot uses its two staged actors"):
+		for fraction: float in [0.0, 0.5, 1.0]:
+			director.sample("i01_topic_choice", fraction)
+			var lens: Camera3D = director.camera
+			var eyes: Vector3 = father.gaze_anchor()
+			var on_screen := lens.unproject_position(eyes) / Vector2(root.size)
+			check(lens.is_position_in_frustum(eyes) and Rect2(.20, .12, .60, .53).has_point(on_screen),
+				"Topic shot retains Silvanus above the choices at %.1f" % fraction)
+			var boy_eyes: Vector3 = boy.gaze_anchor()
+			check(lens.to_local(boy_eyes).z > .10,
+				"Topic shot leaves the near head behind the camera plane at %.1f" % fraction)
+		director.sample("i01_topic_choice", 0.0)
 	await capture("vid-b-choice")
 	# T21: Android Back pauses; suspension checkpoints; Continue resumes here.
 	root.go_back_requested.emit()
