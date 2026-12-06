@@ -1740,8 +1740,10 @@ func apply_hand_grasps(left: Dictionary, right: Dictionary, lean_degrees: float 
 			errors.y = error
 	_hands.spans = Vector2(float(left.get("span", 0.0)), float(right.get("span", 0.0)))
 	# A Meshy hand closes its fingers only while it really holds (hand_pose.gd).
-	_hands.engaged = true
+	# Update legacy grip morphs without seeding a generic finger pose on Meshy.
+	# Its fingers must follow this hand's requested hold, or keep the clip.
 	_hands.set_grip(.72)
+	_hands.engaged = true
 	_hands.set_sides(float(left.get("hold", 0.1)), float(right.get("hold", 0.1)))
 	_hands.engaged = false
 	set_meta("water_wrist_residual_m", errors)
@@ -1767,8 +1769,10 @@ func apply_water_wrists(left: Vector3, right: Vector3, orientation: Basis, weigh
 		_motion.water_upper_body(lean_degrees)
 	var left_error := _motion.reach_world_wrist("L",left,orientation,weights.x) if left.is_finite() else 0.0
 	var right_error := _motion.reach_world_wrist("R",right,orientation,weights.y) if right.is_finite() else 0.0
-	_hands.engaged = true
+	# Update legacy grip morphs without seeding a generic finger pose on Meshy.
+	# Its fingers must follow this hand's requested hold, or keep the clip.
 	_hands.set_grip(.72)
+	_hands.engaged = true
 	_hands.set_sides(hold.x, hold.y)
 	_hands.engaged = false
 	set_meta("water_wrist_residual_m",Vector2(left_error,right_error))
