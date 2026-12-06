@@ -284,6 +284,8 @@ func _test_vid_a_normal() -> void:
 	# T19: normal film start, AwaitChoice, commit, exact handoff to play.
 	if not await _start():
 		return
+	var marker: MeshInstance3D = game.world.get_node_or_null("Player/PlayerOverviewMarker")
+	check(marker != null and not marker.is_visible_in_tree(), "The overview marker cannot appear beneath the player in the breakfast cinematic")
 	var opening_beat := _beat()
 	check(bool(opening_beat.get("silent", false)) and str(opening_beat.shot_id) == "i01_table_wide" and str(opening_beat.line_id).is_empty() and float(opening_beat.duration) >= 4.0 and float(opening_beat.duration) <= 7.0 and not game.opening_voice.is_active(), "VID-A SHOT 01: silent wide room shot of 4–7 s before the first line")
 	var choice_index := _vid_a_index("i01_a_choice")
