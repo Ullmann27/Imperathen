@@ -323,6 +323,21 @@
 - `extends RefCounted`
 - `static func sample(caesar: Node3D, beat_id: String, speaker: String, seconds: float) -> void`
 
+## prototype/scripts/cinematic/i00_host.gd
+
+- `extends Node3D`
+- `static func layout(count: int) -> Array`
+- `static func open_ground(at: Vector2) -> bool`
+- `func build(profile: String) -> int`
+
+## prototype/scripts/cinematic/i00_legion.gd
+
+- `extends Node3D`
+- `static func cast_complete() -> bool`
+- `func build(profile: String) -> int`
+- `func sample_film(seconds: float) -> void`
+- `static func stage_cast_admitted(stage: Node) -> bool`
+
 ## prototype/scripts/cinematic/i00_stage.gd
 
 - `extends Node3D`
@@ -2484,7 +2499,7 @@
 - `func reset_terrain() -> void`
 - `func probe_terrain(floor_y: float, delta: float) -> float`
 - `func terrain_uneven() -> bool`
-- `func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false, surface_target: Callable = Callable()) -> void`
+- `func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false, surface_target: Callable = Callable(), left_offset: float = 0.5) -> void`
 - `func raise_foot(side: String, metres: float, preserve_authored_roll: bool = false) -> void`
 - `func gait_stride(action: String, metres_per_second: float, turn_rate: float = 0.0) -> float`
 - `func locomotion(action: String, phase: float, metres_per_second: float, turn_rate: float = 0.0, curve_turn_rate: float = INF) -> void`
@@ -2508,7 +2523,7 @@
 ## prototype/scripts/visuals/conversation_performance.gd
 
 - `extends RefCounted`
-- `func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float) -> void`
+- `func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float, body_clip := "", body_seconds := 0.0) -> void`
 
 ## prototype/scripts/visuals/facial_motion.gd
 
@@ -2690,6 +2705,8 @@
 
 - `extends RefCounted`
 - `static func owner_stride(asset_id: String, action: String) -> float`
+- `static func owner_loop_gap(asset_id: String, action: String) -> float`
+- `static func owner_contact(asset_id: String, action: String) -> Array`
 - `static func story_asset(id: String, origin: String, years: int, appearance: String) -> String`
 - `static func owner_asset_allowed(asset: String, named_id: String) -> bool`
 - `static func is_owner_civilian(asset: String) -> bool`
@@ -2731,6 +2748,14 @@
 - `static func prepare(animator: AnimationPlayer, skeleton: Skeleton3D, asset_id: String, keys: Array, urgent := false) -> int`
 - `static func is_ready(animator: AnimationPlayer, asset_id: String, key: String) -> bool`
 - `static func pending() -> int`
+- `static func settle_all() -> void`
+
+## prototype/scripts/visuals/meshy_rig_repair.gd
+
+- `extends RefCounted`
+- `static func targets(skeleton: Skeleton3D, moving: Dictionary) -> Dictionary`
+- `static func moving_bones(body: Node, skeleton: Skeleton3D) -> Dictionary`
+- `static func repair(body: Node) -> int`
 
 ## prototype/scripts/visuals/meshy_world_buildings.gd
 
@@ -2900,6 +2925,7 @@
 
 - `extends Node3D`
 - `signal locomotion_phase_changed(previous: int, current: int)`
+- `static func settle_background_work() -> void`
 - `func configure(kind: String, origin: String, years: int) -> void`
 - `func configure_appearance(new_appearance: String, variation: int = 0) -> void`
 - `func configure_meshy(stable_id: String) -> bool`
@@ -2936,8 +2962,10 @@
 - `func set_gait_comparison(profile_path: String) -> bool`
 - `func get_gait_comparison_receipt() -> Dictionary`
 - `func locomotion_stride(action: String) -> float`
-- `func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: float, span: float) -> bool`
-- `func sample_pose(action: String, normalized: float) -> void`
+- `func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: float, span: float, body_seconds := -1.0) -> bool`
+- `func dialogue_phase(action: String, seconds: float) -> float`
+- `func sample_dialogue_body(is_speaker: bool, seconds: float) -> void`
+- `func sample_pose(action: String, normalized: float, blend := 0.0) -> void`
 - `func can_play(action: String) -> bool`
 - `func greet() -> void`
 - `func set_jug_carry(enabled: bool) -> void`
@@ -2975,6 +3003,7 @@
 - `static func pile_count(quantity: int, capacity: int, slots: int = 3) -> int`
 - `static func build(parent: Node3D, workplace: String) -> Array[Node3D]`
 - `static func sync(piles: Array, workplace: String, stocks: Dictionary) -> void`
+- `static func local_bottom(model: Node3D) -> float`
 
 ## prototype/scripts/visuals/youth_outfit.gd
 
@@ -3374,6 +3403,7 @@
 - `extends Node3D`
 - `func setup(at: Vector2, level: int, ground_cuts: Dictionary = {}, local_ground := Callable()) -> void`
 - `func height(p: Vector2) -> float`
+- `static func bounds(kind: String, level: int) -> AABB`
 - `func building(kind: String, x: float, z: float, yaw: float, fallback := "", before := Vector3.INF) -> void`
 - `func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, lift := 0.0, charred := false) -> void`
 - `static func paint(kind: String) -> StandardMaterial3D`
@@ -3670,6 +3700,7 @@
 - `func cup_location(owner: String) -> String`
 - `func cup_node(owner: String) -> Node3D`
 - `func jug_node() -> Node3D`
+- `func held_cup_transform(owner: String) -> Transform3D`
 
 ## prototype/scripts/world/village/i01_water_motion.gd
 
@@ -3773,6 +3804,9 @@
 - `func keeps_post(id: String, post: Vector3) -> bool`
 - `func advance(id: String, actor: CharacterBody3D, post: Vector3, activity: String, may_leave: bool, neighbours: Dictionary, now: float, delta: float) -> float`
 - `static func beat_goals(here: Vector2, now: float) -> Array[Vector2]`
+- `func take_arrival(id: String) -> Dictionary`
+- `static func wants_stroll(id: String, activity: String, now: float) -> bool`
+- `static func stroll_goals(id: String, here: Vector2, activity: String, now: float) -> Array[Vector2]`
 
 ## prototype/scripts/world/village/seat_action.gd
 
