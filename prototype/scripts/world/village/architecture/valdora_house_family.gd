@@ -55,6 +55,7 @@ static var _materials: Dictionary = {}
 static var _textures: Dictionary = {}
 static var _extra: Array[ShaderMaterial] = []
 static var _wetness := 0.0
+static var _snow_cover := 0.0
 
 
 static func variant_for(home_id: String) -> String:
@@ -130,6 +131,7 @@ static func material(profile: String, tint: Color, age_state: String) -> ShaderM
 	result.set_shader_parameter("age_soot", age[2])
 	result.set_shader_parameter("age_wear", age[3])
 	result.set_shader_parameter("wetness", _wetness)
+	result.set_shader_parameter("snow_cover", _snow_cover)
 	_materials[key] = result
 	return result
 
@@ -143,10 +145,20 @@ static func set_wetness(value: float) -> void:
 		material.set_shader_parameter("wetness", value)
 
 
+## Lying snow (local_weather.gd snow_cover) on the roof tiles of every house.
+static func set_snow_cover(value: float) -> void:
+	_snow_cover = value
+	for material: ShaderMaterial in _materials.values():
+		material.set_shader_parameter("snow_cover", value)
+	for material: ShaderMaterial in _extra:
+		material.set_shader_parameter("snow_cover", value)
+
+
 static func register_material(material: ShaderMaterial) -> void:
 	if material not in _extra:
 		_extra.append(material)
 	material.set_shader_parameter("wetness", _wetness)
+	material.set_shader_parameter("snow_cover", _snow_cover)
 
 
 static func instantiate(home: Dictionary, profile: String) -> Node3D:

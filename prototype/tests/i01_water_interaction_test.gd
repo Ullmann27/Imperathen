@@ -79,6 +79,7 @@ func _run() -> void:
 	var max_contact := Vector2.ZERO
 	var max_root_step := 0.0
 	var worst_right := {}
+	var worst_left := {}
 	var min_ring_distance := INF
 	var max_sole_overlay := 0.0
 	var max_segment_change := 0.0
@@ -125,6 +126,8 @@ func _run() -> void:
 			var error: Vector2 = world._figure.get_meta("water_wrist_residual_m",Vector2.ZERO)
 			if not contacts.is_empty() and props._well_ready:
 				if contacts.weights.x>=.999:
+					if error.x > max_contact.x:
+						worst_left = {"phase":phase,"clock":props._jug_clock,"body":str(here),"target":str(contacts.left)}
 					max_contact.x = maxf(max_contact.x,error.x)
 				if contacts.weights.y>=.999:
 					if error.y > max_contact.y:
@@ -195,7 +198,7 @@ func _run() -> void:
 	_check(max_sole_overlay < .00002, "The water overlay does not move either supporting sole: "+str(max_sole_overlay))
 	_check(max_segment_change < .00002, "The overlay preserves every imported bone segment length: "+str(max_segment_change))
 	_check(max_phase_wrist_step < .04, "Phase boundaries do not snap either wrist by more than 40 mm at 60 Hz: "+str(max_phase_wrist_step))
-	_check(max_contact.x < .012 and max_contact.y < .012, "Full-weight hand contacts stay within 12 mm: "+str(max_contact))
+	_check(max_contact.x < .012 and max_contact.y < .012, "Full-weight hand contacts stay within 12 mm: "+str(max_contact)+" left "+str(worst_left))
 	for phase: String in ["place_jug","lower_bucket","fill_bucket","raise_bucket","recover_bucket","pour_into_jug","return_bucket","secure_bucket","lift_full_jug"]:
 		_check(phases.has(phase),"Production timeline includes "+phase)
 	_check(props.full_jug_carried(), "The same full jug returns to carry")

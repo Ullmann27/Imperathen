@@ -1,0 +1,13 @@
+# IMPERATHEN · Menü und die ersten Schritte
+
+- **S2 · Hauptmenü.** Neues Leben, ggf. Fortsetzen oder Spielstand ansehen, Einstellungen, Extras und Spiel beenden. Valdora ist die einzige angebotene Herkunft, solange nur der italienische Einstieg vorgesehen ist. Frühere Vorschau-, Galerie-, Arena-, Stadt-, Atlas- und Werkstattaktionen bleiben unter Extras erreichbar. Diese Wege verleihen keine zusätzlichen Rechte. Die Figurengalerie kehrt zu Extras zurück, Extras zum Hauptmenü.
+- **S5 · Alter Spielstand.** Das Hauptmenü prüft einen separaten, nur gelesenen Kandidaten. Der aktive Spielzustand und bestehende Haupt-/Sicherungsdateien bleiben unangetastet. Nicht spielbare Abschnitte öffnen den vorhandenen Lesemodus mit Chronik, Atlas und der Wahl eines neuen Lebens. Nur ein zugelassener Einstieg nach ausdrücklicher Bestätigung ersetzt einen vorhandenen Spielstand. Abbrechen und System-Zurück kehren zur vorherigen Ansicht zurück.
+- **S4 · Erste drei Kindheitsmissionen.** Karte, Figur und Chronik bleiben. Stadtbau, Gefolge, Vorhaben und Weltkugel stehen in diesen HUDs und im zugehörigen Pausemenü nicht im Weg. Das separat zugelassene Versorgungsmenü erscheint bei den bestehenden Bedingungen. System-Zurück schließt die Karte zur steuerbaren Figur.
+- **S1 · Erste Schritte in I-01.** Der kleine Hinweis verwendet Realitätssignale: 1,5 m tatsächlich gesteuert gehen, den Blick mindestens 45° drehen, eine bestätigte erste Morgenhandlung auslösen und die Aufgabe antippen. Die Aufgabe bleibt als kompakte Zeile sichtbar, Antippen zeigt den vollständigen Auftrag. Film und Pause enthalten keinen Coach. Die abgeschlossene Hilfe wird in den Geräteeinstellungen und nicht in der Kampagne gespeichert. Kein Fortschrittsersatz durch Zeitablauf.
+- **S7 · Übergabe.** Nach dem historischen Prolog „Weiter nach Valdora“, im Familienfilm „Selbst spielen“. Die ausdrückliche Bestätigung, Film-IDs, Storyaufgaben, Stimmen und Besetzungssperren sind unverändert.
+
+## Abnahme auf dem Desktop
+
+Native Godot-4.7.2-Läufe mit isolierten Daten. `main_start_usability_test.gd` prüft den öffentlichen Menüpfad und den bytegenauen Erhalt beider Dateien. `first_steps_coach_test.gd` benutzt die eigentliche Steuerung, die Karte, die I-01-Becherhandlung und die echte Geräteeinstellung. Die isolierte HUD-Fixture ersetzt keine öffentliche Prüfung der Besetzungsfreigabe. Der unveränderte Flächen-Grenzwert des HUD beträgt 14,0 % bei 1280 × 720 und 7,0 % bei 1384 × 1536. Die gemessene Deckung der kompakten Erstaufgabe lag bei 12,60 % bzw. 6,11 %. Der einstellbare Ruhemodus anderer Kapitel bleibt erhalten.
+
+Am physischen Fold7 noch offen sind Benutzerbeobachtung, Startdauer und Ergonomie. Keine Paket- oder Gerätefreigabe aus dieser Desktop-Prüfung.

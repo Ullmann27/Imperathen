@@ -1,7 +1,7 @@
 extends Node3D
 ## Land beyond the streamed terrain, out to a mountain horizon, in two draw
 ## calls. "Near" is four nested grids of the regional height field (250 m
-## cells around the walker up to 2 km cells over the whole 32 km region); it
+## cells around the walker up to 2 km cells over the whole region); it
 ## lies a little below the streamed sectors, which cover it where they are
 ## loaded. "Massif" is a fixed mountain range north of the region's edge.
 ## Neither has collision: nothing here can be reached on foot.
@@ -48,7 +48,7 @@ func _layer(label: String) -> MeshInstance3D:
 	return node
 
 
-## Height of the range above the regional ground: 0 inside the 32 km region
+## Height of the range above the regional ground: 0 inside the playable region
 ## and to its south, foothills from the northern, western and eastern edge.
 static func massif_height(p: Vector2) -> float:
 	var beyond := maxf(absf(p.x), absf(p.y)) - Plan.WORLD_HALF_M
@@ -123,8 +123,19 @@ func _build_near(centre: Vector2) -> ArrayMesh:
 		var hole := Rect2()
 		if level > 0:
 			hole = level_rect(level - 1, centre).grow(-cell)
-		surface.add(rect, cell, -LEVEL_DROP_M[level], hole, func(p: Vector2) -> float: return Plan.terrain_height(p))
+		surface.add(rect, cell, -LEVEL_DROP_M[level], hole, func(p: Vector2) -> float: return _lower_envelope(p, cell))
 	return surface.commit()
+
+
+## A coarse triangle must not roof over a narrow river or saddle between
+## its corners. Sample the footprint; include the bed for meandering channels
+## which can be narrower than even the finest distant lattice.
+static func _lower_envelope(p: Vector2, cell: float) -> float:
+	var h := Plan.terrain_height(p)
+	for direction: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+		h = minf(h, Plan.terrain_height(p + direction * cell * .5))
+	var water := Plan.Relief.shore(p)
+	return minf(h, water.y - 4.0) if water.x < 2.5 * cell else h
 
 
 func _build_massif(step: float) -> ArrayMesh:

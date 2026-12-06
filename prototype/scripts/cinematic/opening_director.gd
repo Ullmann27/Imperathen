@@ -7,6 +7,7 @@ signal shot_finished(shot_id: String)
 
 const SafeVegetation := preload("res://scripts/vegetation/vegetation_safe.gd")
 const HistoricalStage = preload("res://scripts/cinematic/i00_stage.gd")
+const RegionalTerrain := preload("res://scripts/world/regional_terrain.gd")
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
 const ImperialIntro = preload("res://scripts/ui/imperial_intro.gd")
 const I00_SHOTS := ["legions_halt", "aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart"]
@@ -81,6 +82,9 @@ var focus_key := ""
 ## False during silent pause and reaction beats (set by the film owner).
 var speaking := true
 var _speaker_posed := false
+var _acting_listener: Node3D
+var _performance_cue := ""
+var _line_duration := 0.0
 # Main owns the absolute beat clock and the identity of the spoken line.
 # Standalone playback/review retains its original shot-clock contract.
 var _beat_owned := false
@@ -134,7 +138,10 @@ func play(next_shot: String, seconds: float, reduce_motion := false, beat_second
 
 ## Establish the line identity separately from the actor framed by the camera.
 ## The following cuts can change framing without resetting the same speaker.
-func begin_beat(actor_id: String, beat_id := "") -> void:
+func begin_beat(actor_id: String, beat_id := "", line_duration := 0.0, line_id := "") -> void:
+	_stop_listening()
+	_line_duration = line_duration
+	_performance_cue = beat_id if line_id.is_empty() else line_id.to_lower()
 	_i00_beat_origin = float(_i00_stage.get("_legion_clock")) if active and is_instance_valid(_i00_stage) else 0.0
 	_beat_owned = true
 	_line_actor_id = actor_id
@@ -302,6 +309,37 @@ func _ensure_i00_stage() -> Node3D:
 	return _i00_stage
 
 
+## The menu can hide the entire gameplay world when its cast is missing.
+## Share the streamer's ground meshes with the film, never its actors or props.
+func prepare_preview_ground(terrain: RegionalTerrain, quality: String) -> void:
+	var stage := _ensure_i00_stage()
+	var patch := Node3D.new()
+	patch.name = "PreviewGround"
+	stage.add_child(patch)
+	var focus := stage.global_position
+	var center := RegionalTerrain.Plan.sector_for_position(focus)
+	var waiting := []
+	for z in range(-1,2):
+		for x in range(-1,2):
+			waiting.append(RegionalTerrain.Plan.sector_id(center+Vector2i(x,z)))
+	for frame in range(120):
+		if not active or not stage.visible or waiting.is_empty(): return
+		terrain.follow(focus,quality)
+		for id: String in waiting.duplicate():
+			if not terrain.sectors.has(id): continue
+			var source := terrain.sectors[id].get_node("Ground") as MeshInstance3D
+			if not source.is_visible_in_tree():
+				var visible_ground := MeshInstance3D.new()
+				visible_ground.name = "Ground_"+id.replace(":","_")
+				visible_ground.mesh = source.mesh
+				visible_ground.material_override = source.material_override
+				patch.add_child(visible_ground)
+				visible_ground.global_transform = source.global_transform
+			waiting.erase(id)
+		if not waiting.is_empty(): await get_tree().process_frame
+	if not waiting.is_empty(): push_error("Nicht geladene Geländesektoren der Prologvorschau: "+str(waiting))
+
+
 func _anchor(key: String) -> Vector3:
 	if key.begins_with("i00_"):
 		var historical_anchor: Variant = _ensure_i00_stage().call("anchor", key)
@@ -370,6 +408,17 @@ func _apply_sample(normalized_time: float) -> void:
 			target_end = anchor+Vector3(0,1.2,-.25)
 			fov_start = 57.0
 			fov_end = 55.0
+			# The licensed, exact cast candidate is mounted only by the
+			# isolated I-00 review; normal intro stays on the campsite.
+			var review := _i00_stage.get_node_or_null("MeshyMailSoldierReview") as Node3D
+			if is_instance_valid(review):
+				var mark := review.global_position
+				start = mark + Vector3(.32,1.53,2.52)
+				end = mark + Vector3(.24,1.48,2.44)
+				target_start = mark + Vector3(0,1.0,0)
+				target_end = target_start
+				fov_start = 46.0
+				fov_end = 46.0
 		"caesar_orders":
 			# The legacy shot ID still resolves when loading an old checkpoint.
 			# Hold the central field sign and tent line, not an actor mark.
@@ -591,6 +640,11 @@ func _apply_sample(normalized_time: float) -> void:
 					continue
 				camera.global_position = candidate
 				break
+	# Keep the speaking mouth and the listening eyes above the touch subtitle panel.
+	# Offset the aim after obstruction selection so the ray to the face stays intact.
+	if shot_id in ["i01_close_speaker", "i01_react_julia", "i01_react_boy"]:
+		var half_height := tan(deg_to_rad(lerpf(fov_start, fov_end, eased)) * 0.5) * camera.global_position.distance_to(target)
+		target.y -= half_height * 0.35
 	if camera.global_position.distance_squared_to(target) > 0.001:
 		camera.look_at(target, Vector3.UP)
 	camera.fov = lerpf(fov_start, fov_end, eased)
@@ -611,7 +665,20 @@ func _sample_speaker_pose() -> void:
 		return
 	if is_instance_valid(_speaker):
 		if speaking:
-			_speaker.sample_pose("talk", fposmod(_acting_seconds / 1.7, 1.0))
+			var gestures := _beat_owned and _line_duration>0 and _speaker.has_method("sample_dialogue_performance") and shot_id in ["i01_close_speaker","i01_react_boy","i01_bed","duo_close","duo_react","duo_ots","mission_dialogue","mission_reaction"] and _line_beat_id!="i01_b_table"
+			if gestures:
+				_speaker.sample_dialogue_performance(true, _performance_cue, _acting_seconds, _line_duration)
+				var listener := _mission_figure("player")
+				if listener != _speaker and is_instance_valid(listener) and listener.has_method("sample_dialogue_performance"):
+					if listener.sample_dialogue_performance(false, _performance_cue, _acting_seconds, _line_duration):
+						_acting_listener = listener
+			else:
+				_stop_listening()
+				# The figure's own Meshy talk clip at its recorded speed.
+				if _speaker.has_method("sample_dialogue_body"):
+					_speaker.sample_dialogue_body(true, _acting_seconds)
+				else:
+					_speaker.sample_pose("talk", fposmod(_acting_seconds / 1.7, 1.0))
 			_speaker_posed = true
 		elif _speaker_posed:
 			# A silent pause or reaction: nobody mouths a line.
@@ -648,7 +715,9 @@ func _i01_framing(id: String) -> Array:
 			if not reduced_motion and is_instance_valid(props) and props.has_method("cinematic_pour_focus"):
 				var focus: Vector3 = props.call("cinematic_pour_focus")
 				if focus.is_finite():
-					return [focus + Vector3(-0.82, 0.39, 1.15), focus + Vector3(-0.74, 0.34, 1.05),
+					# The child serves from the south edge. The tabletop side
+					# sees the pitcher and both hands in front of his chest.
+					return [focus + Vector3(-0.58, 0.44, -0.82), focus + Vector3(-0.53, 0.40, -0.75),
 						focus, focus, 33.0, 30.5]
 			return [table + Vector3(-0.62, 0.30, 0.86), table + Vector3(-0.50, 0.26, 0.74),
 				table + Vector3(0.32, 0.07, 0.30), table + Vector3(0.30, 0.07, 0.34), 33.0, 30.5]
@@ -662,6 +731,12 @@ func _i01_framing(id: String) -> Array:
 			toward.y = 0.0
 			toward = toward.normalized() if toward.length() > 0.1 else Vector3.BACK
 			var side := Vector3.UP.cross(toward).normalized() * (0.34 if subject_id == "silvanus" else -0.34)
+			# Hold a medium shot through Julia's two-handed phrase. The camera
+			# moves closer only once her hands settle and the child answers.
+			if id == "i01_close_speaker" and _line_beat_id == "i01_a_react":
+				var chest := face - Vector3.UP * .20
+				return [face + toward * 1.90 + side, face + toward * 1.62 + side * .92,
+					chest, chest + Vector3.UP * .10, 46.0, 38.0]
 			return [face + toward * 1.42 + side + Vector3.UP * 0.03, face + toward * 1.20 + side * 0.85 + Vector3.UP * 0.02,
 				face, face + Vector3.UP * 0.015, 35.0 if id == "i01_close_speaker" else 33.0, 31.5 if id == "i01_close_speaker" else 31.0]
 		"i01_react_boy":
@@ -692,11 +767,29 @@ func _i01_framing(id: String) -> Array:
 			var beside := Vector3.UP.cross(ahead).normalized()
 			return [from - ahead * 1.05 - beside * 0.55 + Vector3.UP * 0.52, from - ahead * 0.90 - beside * 0.50 + Vector3.UP * 0.50,
 				middle, middle, 50.0, 47.0]
-		"i01_bed", "i01_choice", "i01_topic_choice":
+		"i01_topic_choice":
+			# The choice can stay open indefinitely. Keep Silvanus readable
+			# instead of holding a near, magnified view of the boy's head.
+			var boy := _mission_figure("player")
+			var father := _mission_figure("silvanus")
+			var from := boy.global_position if is_instance_valid(boy) else _anchor("i01_player_table") + Vector3.UP * 0.9
+			var to := father.global_position if is_instance_valid(father) else _anchor("i01_silvanus") + Vector3.UP * 0.9
+			var toward := to - from
+			toward.y = 0.0
+			var separation := toward.length()
+			toward = toward / separation if separation > 0.1 else Vector3.FORWARD
+			var side := Vector3.UP.cross(toward).normalized()
+			var eyes := _face_anchor(father, to + Vector3.UP * 0.42)
+			var spread := clampf(separation * .63, .82, 1.26)
+			var aim := eyes - Vector3.UP * .19
+			return [eyes - toward * spread + side * .54 + Vector3.UP * .02,
+				eyes - toward * (spread * .92) + side * .50 + Vector3.UP * .02,
+				aim, aim, 49.0, 46.0]
+		"i01_bed", "i01_choice":
 			var boy := _mission_figure("player")
 			var origin := boy.global_position if is_instance_valid(boy) else _anchor("i01_bed") + Vector3.UP * 0.9
-			var partner := _mission_figure("silvanus" if id == "i01_topic_choice" else "julia")
-			var facing := partner.global_position if is_instance_valid(partner) else _anchor("i01_silvanus" if id == "i01_topic_choice" else "i01_julia") + Vector3.UP * 0.9
+			var partner := _mission_figure("julia")
+			var facing := partner.global_position if is_instance_valid(partner) else _anchor("i01_julia") + Vector3.UP * 0.9
 			var direction := facing - origin
 			direction.y = 0.0
 			direction = direction.normalized() if direction.length() > 0.1 else Vector3.FORWARD
@@ -731,16 +824,23 @@ func _duo_framing(id: String) -> Array:
 			return [middle + side * back - axis * 0.5 + Vector3.UP * 0.50, middle + side * (back - 0.35) - axis * 0.4 + Vector3.UP * 0.46,
 				middle, middle, 52.0, 49.0]
 		"duo_close":
-			return [speaker_face - axis * 1.40 + side * 0.36 + Vector3.UP * 0.03, speaker_face - axis * 1.20 + side * 0.30 + Vector3.UP * 0.02,
+			# The lens stays in front of the listener: at an arm's length
+			# apart, 1.4 m back would put his shoulder into the picture.
+			var close_back := clampf(gap - 0.55, 0.85, 1.40)
+			return [speaker_face - axis * close_back + side * 0.36 + Vector3.UP * 0.03, speaker_face - axis * (close_back - 0.20) + side * 0.30 + Vector3.UP * 0.02,
 				speaker_face, speaker_face + Vector3.UP * 0.015, 35.0, 32.0]
 		"duo_react":
 			# Shot/reverse-shot: stay on the same side of the dialogue axis
 			# as duo_close, duo_wide and duo_ots to preserve screen direction.
-			return [boy_face + axis * 1.12 + side * 0.30 + Vector3.UP * 0.06, boy_face + axis * 1.02 + side * 0.27 + Vector3.UP * 0.05,
+			var react_back := clampf(gap - 0.55, 0.80, 1.12)
+			return [boy_face + axis * react_back + side * 0.30 + Vector3.UP * 0.06, boy_face + axis * (react_back - 0.10) + side * 0.27 + Vector3.UP * 0.05,
 				boy_face, boy_face + Vector3.UP * 0.01, 36.0, 34.0]
 		"duo_ots":
 			var shoulder := boy_at + Vector3.UP * 0.32
-			return [shoulder - axis * 0.95 + side * 0.42 + Vector3.UP * 0.10, shoulder - axis * 0.80 + side * 0.36 + Vector3.UP * 0.10,
+			# Over the shoulder: the boy's shoulder stands at the edge of the
+			# picture and the speaker is free. Closer to his back axis, his
+			# own back covered the person he was talking to.
+			return [shoulder - axis * 0.78 + side * 0.76 + Vector3.UP * 0.10, shoulder - axis * 0.70 + side * 0.70 + Vector3.UP * 0.10,
 				speaker_face, speaker_face + Vector3.UP * 0.03, 46.0, 42.0]
 		"duo_hands":
 			var hands := _hand_anchor(speaker, speaker_at - axis * 0.22 - Vector3.UP * 0.10)
@@ -973,7 +1073,14 @@ func _change_speaker(next_shot: String) -> void:
 			_speaker = figure
 
 
+func _stop_listening() -> void:
+	if is_instance_valid(_acting_listener):
+		_acting_listener.reset_motion()
+	_acting_listener=null
+
+
 func _release_speaker() -> void:
+	_stop_listening()
 	if is_instance_valid(_speaker):
 		_speaker.reset_motion()
 	_speaker = null
@@ -995,7 +1102,7 @@ func _apply_grade(amount: float) -> void:
 	var interior := _interior_weight()
 	# The historical camp is a separate authored stage, not the Valdora
 	# ecology. Do not draw village plants across the cinematic platform.
-	if SafeVegetation.active() and active and historical and weight > 0.001:
+	if active and historical and weight > 0.001:
 		var plants := _world.get("vegetation") as Node3D
 		if is_instance_valid(plants) and not _vegetation_hidden:
 			_vegetation_was_visible = plants.visible

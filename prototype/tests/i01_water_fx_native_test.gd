@@ -57,6 +57,29 @@ func _mouth_clearance(prop: Node3D, mouth: Vector3) -> float:
 				minimum = minf(minimum,Vector2(local.x-mouth.x,local.z-mouth.z).length())
 	return minimum
 
+## The cup GLBs keep their authored geometry; the props scale their mesh parts
+## (i01_props.gd CUP_SCALE). Measure the rim in the mesh's own, authored space
+## around the authored mouth, then express the clearance in world metres.
+func _cup_mouth_clearance(cup: Node3D, authored_mouth: Vector3) -> Dictionary:
+	var minimum := INF
+	var horizontal := 1.0
+	for mesh: MeshInstance3D in cup.find_children("*","MeshInstance3D",true,false):
+		if mesh.mesh == null or mesh.name == "Water":
+			continue
+		horizontal = mesh.global_basis.x.length()
+		for vertex: Vector3 in mesh.mesh.get_faces():
+			if absf(vertex.y-authored_mouth.y)<.008:
+				minimum = minf(minimum,Vector2(vertex.x-authored_mouth.x,vertex.z-authored_mouth.z).length())
+	return {"authored":minimum,"metres":minimum*horizontal}
+
+## A point of the cup root expressed in the cup mesh's authored space.
+func _cup_authored(cup: Node3D, point: Vector3) -> Vector3:
+	for mesh: MeshInstance3D in cup.find_children("*","MeshInstance3D",true,false):
+		if mesh.mesh != null and mesh.name != "Water":
+			var mesh_in_cup: Transform3D = cup.global_transform.affine_inverse() * mesh.global_transform
+			return mesh_in_cup.affine_inverse() * point
+	return Vector3.INF
+
 func _no_fx(props: Node3D) -> bool:
 	var s: Node3D = props._water_motion.splash
 	if s.active() or s.droplets.visible:
@@ -100,8 +123,9 @@ func _run() -> void:
 	vessel_clearances["jug"] = _mouth_clearance(props.jug_node(),Props.JUG_MOUTH)
 	_check(is_finite(vessel_clearances["jug"]) and vessel_clearances["jug"]>.04,"Real jug opening has measurable clearance")
 	for owner: String in I01.CUPS:
-		vessel_clearances[owner] = _mouth_clearance(props.cup_node(owner),Vector3(.033 if owner=="player" else 0,.147,0))
-		_check(is_finite(vessel_clearances[owner]) and vessel_clearances[owner]>.072,"Real cup opening has measurable clearance: "+owner)
+		var opening := _cup_mouth_clearance(props.cup_node(owner),Vector3(.033 if owner=="player" else 0,.147,0))
+		vessel_clearances[owner] = opening.metres
+		_check(is_finite(opening.authored) and opening.authored>.072,"Real cup opening has measurable clearance: "+owner)
 		max_cup_ripple_m[owner] = 0.0
 	var droplet_material: StandardMaterial3D = s.droplets.mesh.material
 	var droplet_texture: Texture2D = droplet_material.albedo_texture
@@ -159,6 +183,17 @@ func _run() -> void:
 	for owner: String in I01.CUPS:
 		props._place(props.cup_node(owner),Props.world_point(Props.TABLE_SLOTS[owner]),Basis.IDENTITY)
 		cup_flow_samples[owner] = 0
+		# A Roman beaker in a child's hand: about 7-11 cm across its bowl and
+		# 8-10 cm tall, not the authored 21 x 15 cm flowerpot.
+		var box := AABB()
+		var first := true
+		for mesh: MeshInstance3D in props.cup_node(owner).find_children("*","MeshInstance3D",true,false):
+			if mesh.mesh != null and mesh.name != "Water":
+				var part: AABB = mesh.global_transform * mesh.get_aabb()
+				box = part if first else box.merge(part)
+				first = false
+		print("I01_NATIVE_FX_CUP_SIZE %s bowl_m=%.4f height_m=%.4f" % [owner,box.size.z,box.size.y])
+		_check(box.size.z >= .07 and box.size.z <= .11 and box.size.y >= .08 and box.size.y <= .10,"Family cup has a real beaker size: "+owner)
 	props.set_world_active(false)
 	props._jug_action = "i01_pour"
 	props._jug_duration = Props.POUR_DURATION
@@ -175,9 +210,9 @@ func _run() -> void:
 				cup_flow_samples[owner] += 1
 				max_cup_ripple_m[owner] = maxf(max_cup_ripple_m[owner],s.ring.scale.x)
 				_check(s.ring.scale.x <= float(vessel_clearances[owner])-.003,"Cup ripple stays inside the measured mouth: "+owner)
-				_stream_check(props,props.jug_node().to_global(Props.JUG_MOUTH),props._cup_mouth(owner))
+				_stream_check(props,props.jug_node().to_global(Props.JUG_POUR_LIP),props._cup_mouth(owner))
 		_check(cup_flow_samples[owner]>=10,"Sustained original cup pour: "+owner)
-		_check(props._water[owner].visible and is_equal_approx(props._water[owner].position.y,.118),"Cup fills to calibrated surface: "+owner)
+		_check(props._water[owner].visible and is_equal_approx(_cup_authored(props.cup_node(owner),props._water[owner].position).y,.118),"Cup fills to calibrated surface: "+owner)
 	props.settle_film_pour()
 	_check(_no_fx(props),"Film completion clears effects")
 	_check(not s.can_process() and is_zero_approx(s.droplets.speed_scale),"Film completion restores inactive world clock")

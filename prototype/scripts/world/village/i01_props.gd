@@ -20,24 +20,56 @@ const FLOOR := 0.3925
 const ROOM := Vector3(-13.0, FLOOR, 11.0)
 const SHELF_SLOTS := {"julia":Vector3(-2.32, 1.08, -0.27), "silvanus":Vector3(-2.32, 1.08, 0.03), "player":Vector3(-2.32, 1.08, 0.33)}
 const SHELF_ORIGIN := Vector3(0.0, 0.0, 1.05)
-## Silvanus stands at the table's east end so his way to the door stays open.
-const TABLE_SLOTS := {"julia":Vector3(-1.35, 0.865, -0.98), "silvanus":Vector3(-0.50, 0.865, -0.50), "player":Vector3(-0.85, 0.865, -0.15)}
-const JUG_TABLE := Vector3(-0.55, 0.865, -0.85)
+## Set the three individual cups along the serving edge of the real table.
+## The bed and both parents block access to its north and east sides.
+const TABLE_SLOTS := {"julia":Vector3(-1.42, 0.865, -0.17), "silvanus":Vector3(-0.62, 0.865, -0.17), "player":Vector3(-1.0, 0.865, -0.17)}
+const JUG_TABLE := Vector3(-1.69, 0.865, -0.23)
 const JUG_BENCH := Vector3(1.93, 0.515, 0.18)
 const JUG_HAND := Vector3(0.0, -0.34, 0.06)
 # Measured from water_pitcher.glb: handle is on +X; rim is 0.389 m high.
 const JUG_GRIP := Vector3(.168,.28,0)
-const JUG_SUPPORT := Vector3(-.149,.173,0)
+# The bearing landmark is behind the skin. In this open right hand it must
+# lie 13 mm outside the clay belly, whose radius here is 149 mm.
+const JUG_SUPPORT := Vector3(-.162,.173,0)
+## Finger closure, -1 flat open, 0 hanging loose, 1 closed: reaching, loose,
+## bearing a load on the open palm, sliding along a handle, closed around it.
+const HAND_OPEN := -.7
+const HAND_LOOSE := .1
+const HAND_BEARING := -.9
+const HAND_CLOSED := 1.0
 const JUG_MOUTH := Vector3(0,.389,0)
-# Actual imported mouth vertices (min radii: jug .04596 m; cups >= .07819 m).
-# Keep the presentation ring within the receiver opening, not on the table.
+const JUG_POUR_LIP := Vector3(0,.389,.046)
+# Actual imported mouth vertices (min radii: jug .04596 m; cups >= .07819 m
+# as authored, .0352 m at CUP_SCALE). Keep the presentation ring within the
+# receiver opening, not on the table.
 const JUG_RIPPLE_RADIUS := .040
-const CUP_RIPPLE_RADIUS := .072
+const CUP_RIPPLE_RADIUS := .031
+## The family cup GLBs are authored about 2.5 times a Roman beaker
+## (0.21 x 0.15 x 0.21 m, a flowerpot next to the candle). Their mesh children
+## are scaled once to 9.5 cm across and 9 cm tall; the root stays unscaled
+## because _place and _follow_hand own its transform.
+const CUP_SCALE := Vector3(.45, .60, .45)
+## Authored cup mouth (centre of the rim plane); the player's cup has its bowl
+## off-centre towards +X, away from its handle.
+const CUP_MOUTH_AUTHORED := Vector3(0.0, .147, 0.0)
+const PLAYER_CUP_MOUTH_AUTHORED := Vector3(.033, .147, 0.0)
+## Filled and empty water surface heights in the authored cup.
+const CUP_WATER_FULL := .118
+const CUP_WATER_EMPTY := .024
+const CUP_WATER_RADIUS := .084
 const WELL_DURATION := 15.2
 ## The crank is on the well's +X side. Reach it around the stone ring; the
 ## player controller remains the only owner of collision and translation.
-const WELL_OPERATOR := Vector3(.82, 0.0, .22)
-const WELL_CRANK_OPERATOR := Vector3(1.08, 0.0, .16)
+## He fetches and pours the bucket from in front of the windlass post, not
+## from behind it: the bucket station, the jug on the rim and the pour are
+## turned by WELL_STAGE about the well's axis, so no arm reaches through the
+## post. At the crank he stands clear of the circle its handle sweeps.
+const WELL_STAGE := -PI/6.0
+## Arm weight of a hand that reaches for, or lets go of, something it does not
+## touch: full weight is reserved for contact.
+const HAND_REACHING := .98
+const WELL_OPERATOR := Vector3(.575, 0.0, .644)
+const WELL_CRANK_OPERATOR := Vector3(1.15, 0.0, .16)
 const WELL_STATION_CHANGES := [1.1, 5.9, 11.5, 13.4]
 const WELL_APPROACH_RADIUS := .92
 const WELL_APPROACH_SPEED := 1.25
@@ -45,7 +77,20 @@ const WELL_APPROACH_TIMEOUT := 18.0
 const POUR_DURATION := 6.6
 const POUR_START := 0.45
 const POUR_CUP_SPAN := 1.75
+## Fallback without jointed hands: offsets in the rest-corrected Hand_R frame.
 const HAND_CUPS := {"julia":Vector3(0.0, -0.02, 0.05), "silvanus":Vector3(0.0, 0.10, 0.05), "player":Vector3(0.0, 0.22, 0.05)}
+## Carried cups stand upright (like the carried jug) as one nested stack: the
+## boy's own crooked cup on top lies in his right hand, its axis through the
+## hand's measured grip centre for an object of its outer diameter at the grip
+## height (hand_crook with that span), so palm and fingers lie on its outside
+## wall. Silvanus's and Julia's cups hang nested below it, each HAND_CUP_NEST
+## lower: the scaled cups taper from 6.8 cm at the base to 7.4 cm inside the
+## rim, so a nested base clears the wall around it, and the stack never rises
+## through a hand that holds it from above.
+const HAND_CUP_SPAN := .085
+const HAND_CUP_GRIP_HEIGHT := .062
+const HAND_CUP_NEST := .05
+const HAND_CUP_STACK := {"julia":0, "silvanus":1, "player":2}
 
 var _cups: Dictionary = {}
 var _water: Dictionary = {}
@@ -65,6 +110,8 @@ var _family_carry := false
 var _water_motion := WaterMotion.new()
 var _solving_grip := false
 var _film_pour := false
+var _serving_clock := 0.0
+var _serving_distance := 0.0
 var _jug_mode := ""
 var _jug_pending := ""
 var _jug_action := ""
@@ -158,7 +205,7 @@ func water_approach_motion(from: Vector3, delta: float) -> Dictionary:
 	var to := well.to_global(target) - from
 	to.y = 0.0
 	var remaining := (Vector2(local.x, local.z) - Vector2(operator.x, operator.z)).length()
-	var facing := well.global_basis * Vector3.LEFT
+	var facing := well.global_basis * (Vector3.LEFT if operator == WELL_CRANK_OPERATOR else Basis(Vector3.UP,WELL_STAGE)*Vector3.LEFT)
 	facing.y = 0.0
 	facing = facing.normalized()
 	if remaining < .006:
@@ -194,6 +241,8 @@ func water_interaction_active() -> bool:
 
 func begin_film_pour() -> void:
 	_film_pour = _jug_action == "i01_pour"
+	_serving_clock = 0.0
+	_serving_distance = 0.0
 	_sync_water_fx_clock()
 
 func sample_film_pour(seconds: float) -> void:
@@ -217,7 +266,7 @@ func cinematic_pour_focus() -> Vector3:
 	if index > 0:
 		var local := clampf((_jug_clock - POUR_START - float(index) * POUR_CUP_SPAN) / POUR_CUP_SPAN, 0.0, 1.0)
 		mouth = _cup_mouth(I01.CUPS[index - 1]).lerp(mouth, smoothstep(0.0, 0.25, local))
-	var lip := _jug.to_global(JUG_MOUTH)
+	var lip := _jug.to_global(JUG_POUR_LIP)
 	return mouth.lerp(lip, 0.5) if mouth.is_finite() and lip.is_finite() else Vector3.INF
 
 
@@ -265,16 +314,20 @@ func _build() -> void:
 		cup.set_meta("i01_cup", owner)
 		add_child(cup)
 		_cups[owner] = cup
+		# Scale the imported parts about the cup's base centre (its origin).
+		for part: Node in cup.get_children():
+			if part is Node3D:
+				(part as Node3D).transform = Transform3D(Basis.from_scale(CUP_SCALE), Vector3.ZERO) * (part as Node3D).transform
 		var surface := MeshInstance3D.new()
 		surface.name = "Water"
 		var disc := CylinderMesh.new()
-		disc.top_radius = .084
-		disc.bottom_radius = .084
-		disc.height = .006
+		disc.top_radius = CUP_WATER_RADIUS * CUP_SCALE.x
+		disc.bottom_radius = CUP_WATER_RADIUS * CUP_SCALE.x
+		disc.height = .004
 		disc.radial_segments = 12
 		surface.mesh = disc
 		surface.material_override = water
-		surface.position = Vector3(0.033 if owner == "player" else 0.0, .118, 0)
+		surface.position = _cup_mouth_local(owner) * Vector3(1, 0, 1) + Vector3.UP * CUP_WATER_FULL * CUP_SCALE.y
 		cup.add_child(surface)
 		_water[owner] = surface
 	_jug = (load(Objects.ENTRIES.water_jug.model) as PackedScene).instantiate() as Node3D
@@ -370,7 +423,8 @@ func sync_state(state: Dictionary, figure: Node3D, father: Node3D = null) -> voi
 		_jug_goal = global_transform*Transform3D(Basis.IDENTITY,Vector3(1.0,.04,-46.0))
 	else:
 		var destination := JUG_TABLE if next_mode == "table" else JUG_BENCH
-		_jug_goal = global_transform*Transform3D(Basis.IDENTITY,world_point(destination))
+		var orientation := Basis(Vector3.UP,PI) if next_mode == "table" else Basis.IDENTITY
+		_jug_goal = global_transform*Transform3D(orientation,world_point(destination))
 	if not _jug_pending.is_empty():
 		_jug_action = _jug_pending
 		_jug_pending = ""
@@ -516,7 +570,7 @@ func _sample_water_action() -> void:
 func _set_water_level(owner: String, amount: float) -> void:
 	var surface: MeshInstance3D = _water[owner]
 	surface.visible = amount > .001
-	surface.position.y = lerpf(.024,.118,clampf(amount,0,1))
+	surface.position.y = lerpf(CUP_WATER_EMPTY,CUP_WATER_FULL,clampf(amount,0,1)) * CUP_SCALE.y
 
 
 func _carry_transform() -> Transform3D:
@@ -528,22 +582,153 @@ func _carry_transform() -> Transform3D:
 	# The mesh handle is +X; rotate it to the left side of the actual rig.
 	if _skeleton.get_bone_global_rest(_left_bone).origin.x < 0.0:
 		basis *= Basis(Vector3.UP,PI)
+	if is_instance_valid(_carrier) and _carrier.has_method("hand_joints") and _carrier.hand_joints():
+		# The handle hangs in the crook of the fingers that closed on it.
+		return Transform3D(basis,_carrier.hand_crook("L")-basis*JUG_GRIP)
 	return Transform3D(basis,wrist+basis*Vector3(0,0,.035)-basis*JUG_GRIP)
 
 
 func _grip(pose: Transform3D, support: bool) -> void:
 	if not is_instance_valid(_carrier) or not _carrier.has_method("apply_water_wrists"):
 		return
-	var palm := pose.basis*Vector3(0,0,.035)
-	_wrists(pose*JUG_GRIP-palm,pose*JUG_SUPPORT-palm if support else Vector3.INF,pose.basis)
+	_wrists(pose*JUG_GRIP,pose*JUG_SUPPORT if support else Vector3.INF,pose.basis,Vector2.ONE,0.0,
+		Vector2(HAND_CLOSED,HAND_BEARING if support else HAND_LOOSE),
+		[_on_jug(pose,false),_on_jug(pose,true) if support else {}])
 
 
-func _wrists(left: Vector3, right: Vector3, basis: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0) -> void:
+## How a hand lies on what it holds: the bar its fingers close across (none
+## for a bearing palm), the way its palm faces, and whether it bears.
+func _on_jug(pose: Transform3D, bearing: bool) -> Dictionary:
+	var across := pose.basis.x.normalized()
+	if bearing:
+		return {"palm":across,"bearing":1.0,"jug":true}
+	return {"axis":pose.basis.y,"palm":-across,"jug":true}
+
+
+## Level direction toward the middle of the carrier's body from one of its
+## hands; zero for a carrier without finger joints.
+func _medial(side: String) -> Vector3:
+	if not is_instance_valid(_carrier) or not _carrier.has_method("hand_medial") or not _carrier.hand_joints():
+		return Vector3.ZERO
+	var medial: Vector3 = _carrier.hand_medial(side)
+	medial.y = 0.0
+	return medial.normalized() if medial.length() > .01 else Vector3.ZERO
+
+
+## taken: the pose in which the hand took the bar. A rigid bail is tipped by
+## the wrist: from there on the hand turns with the bar instead of letting it
+## turn inside the fist, and the wrist stays above the rim.
+func _on_bail(bucket: Transform3D, side: String, taken := Transform3D(), at := Vector3.ZERO) -> Dictionary:
+	# Hooked over the bar from above while it hangs below the shoulder; the
+	# palm meets the bar from the body's side.
+	var palm := _medial(side)
+	if is_instance_valid(_carrier):
+		var home := _carrier.global_position-bucket.origin
+		home.y = 0.0
+		if home.length() > .01:
+			palm += home.normalized()
+	if palm.length() < .01:
+		palm = -bucket.basis.z
+	var grasp := {"axis":bucket.basis.x,"hooked":true,"palm":palm.normalized()}
+	if at != Vector3.ZERO:
+		grasp.turned = (bucket.basis*taken.basis.inverse()).orthonormalized()
+		grasp.taken_at = taken*at
+	return grasp
+
+
+## Way of a hand between the bail and the staves' outer side, in the bucket's
+## own space: out over the rim first, never through the staves.
+func _around_rim(from: Vector3, to: Vector3, blend: float) -> Vector3:
+	# The wrist travels outside the upper hoop while the fingers open.
+	var over := Vector3(maxf(from.x,to.x)+.13,maxf(from.y,to.y)+.02,(from.z+to.z)*.5)
+	return from.lerp(over,blend).lerp(over.lerp(to,blend),blend)
+
+
+## The near leg of the bail slants from the bar's corner out to the rim: the
+## fist closes around it like a pole, palm from the carrier's side.
+func _on_leg(bucket: Transform3D) -> Dictionary:
+	var grasp := _on_bail(bucket,"R")
+	grasp.erase("hooked")
+	grasp.axis = bucket.basis*Vector3(.06,-.15,0).normalized()
+	return grasp
+
+
+## The bearing palm lies flat on the staves at `at`, a place in the bucket's
+## own space, and faces the bucket's axis.
+func _under_bucket(bucket: Transform3D, at: Vector3) -> Dictionary:
+	return {"palm":-(bucket.basis*Vector3(at.x,0,at.z)).normalized(),"bearing":1.0}
+
+
+func _on_crank(well_basis: Basis, at: Vector3) -> Dictionary:
+	# The handle turns inside a hand that keeps its own orientation: fingers up
+	# over the bar, palm toward the middle of the body. A hand that follows the
+	# shoulder flips where the handle passes the shoulder's own height.
+	var palm := _medial("R")
+	if palm == Vector3.ZERO:
+		palm = well_basis.x.cross(Vector3.UP).normalized()
+		if is_instance_valid(_carrier) and (_carrier.global_position-at).dot(palm) < 0.0:
+			palm = -palm
+	return {"axis":well_basis.x,"along":Vector3.UP,"palm":palm,"span":WaterMotion.CRANK_HANDLE_SPAN}
+
+
+## A hand that changes from one hold to another on the same object.
+func _between(from: Dictionary, to: Dictionary, blend: float) -> Dictionary:
+	var result := from.duplicate()
+	result.to_axis = to.get("axis",Vector3.ZERO)
+	result.to_palm = to.palm
+	result.to_along = to.get("along",Vector3.ZERO)
+	result.to_hooked = to.get("hooked",false)
+	result.blend = blend
+	result.bearing = lerpf(float(from.get("bearing",0.0)),float(to.get("bearing",0.0)),blend)
+	return result
+
+
+## left, right: the handle or surface each hand meets (INF: none).
+## hold: closure of the left and right hand around it. on: how each hand lies
+## on it, see _on_jug. The fifteen-joint body has no fingers to close and
+## keeps its measured wrist places.
+func _wrists(left: Vector3, right: Vector3, basis: Basis, weights: Vector2 = Vector2.ONE, lean_degrees: float = 0.0, hold: Vector2 = Vector2(HAND_CLOSED,HAND_CLOSED), on: Array = [{},{}]) -> void:
 	if not is_instance_valid(_carrier) or not _carrier.has_method("apply_water_wrists"):
 		return
+	set_meta("hand_contacts",{"left":left,"right":right,"hold":hold,"spans":Vector2(float((on[0] as Dictionary).get("span",0.0)),float((on[1] as Dictionary).get("span",0.0))),
+		"bars":[(on[0] as Dictionary).get("axis",Vector3.ZERO),(on[1] as Dictionary).get("axis",Vector3.ZERO)]})
 	_solving_grip = true
-	_carrier.apply_water_wrists(left,right,basis,weights,lean_degrees)
+	if _carrier.has_method("hand_joints") and _carrier.hand_joints():
+		var grasps: Array = []
+		for index in 2:
+			var grasp: Dictionary = (on[index] as Dictionary).duplicate()
+			var at := left if index == 0 else right
+			grasp.hold = hold.x if index == 0 else hold.y
+			if at.is_finite() and grasp.has("palm"):
+				grasp.at = at
+				grasp.weight = weights.x if index == 0 else weights.y
+			grasps.append(grasp)
+		_carrier.apply_hand_grasps(grasps[0],grasps[1],lean_degrees)
+		set_meta("well_wrist_targets",_carrier.get_meta("hand_wrist_targets",{"left":left,"right":right}))
+	else:
+		var palm := basis*Vector3(0,0,.035)
+		if left.is_finite() and (on[0] as Dictionary).get("jug",false):
+			left -= palm
+		if right.is_finite() and (on[1] as Dictionary).get("jug",false):
+			right -= palm
+		_carrier.apply_water_wrists(left,right,basis,weights,lean_degrees,hold)
+		set_meta("well_wrist_targets",{"left":left,"right":right})
 	_solving_grip = false
+
+
+## Fingers close over the last stretch of a reach, as the hand arrives.
+func _closing(from: float, to: float, seconds: float) -> float:
+	return lerpf(HAND_OPEN,HAND_CLOSED,smoothstep(lerpf(from,to,.62),to,seconds))
+
+
+## Fingers open first; the hand leaves only afterwards.
+func _opening(from: float, to: float, seconds: float) -> float:
+	return lerpf(HAND_CLOSED,HAND_OPEN,smoothstep(from,lerpf(from,to,.34),seconds))
+
+
+## Withdrawal of a hand whose fingers have opened: 0 at the handle, 1 away.
+func _leaving(from: float, to: float, seconds: float) -> float:
+	return smoothstep(lerpf(from,to,.3),to,seconds)
 
 
 func _sample_well(seconds: float) -> void:
@@ -554,8 +739,12 @@ func _sample_well(seconds: float) -> void:
 	set_meta("well_visual_bound",true)
 	var well: Node3D = _water_motion.well
 	var basis := well.global_basis.orthonormalized()
-	var jar_basis := basis*Basis(Vector3.UP,-PI*.5)
-	var jar_pose := Transform3D(jar_basis,well.to_global(Vector3(.46,WaterMotion.RIM_HEIGHT,.18)))
+	var stage := Basis(Vector3.UP,WELL_STAGE)
+	var hand_basis := basis*stage*Basis(Vector3.UP,-PI*.5)
+	# The jug stands on the rim beside the windlass with its handle to the
+	# carrier, clear of post and axle, so the bucket can be tipped over it
+	# from the well side without touching either.
+	var jar_pose := Transform3D(basis*stage,well.to_global(stage*Vector3(.24,WaterMotion.RIM_HEIGHT,.44)))
 	var base := _water_motion.bucket_base()
 	var lowered := base
 	# The real imported water surface is at 0.085 m. Immerse the bucket lip,
@@ -570,14 +759,30 @@ func _sample_well(seconds: float) -> void:
 	var left := Vector3.INF
 	var right := Vector3.INF
 	var weights := Vector2.ONE
-	var grip_basis := jar_basis
+	var grip_basis := hand_basis
+	# Left hand arrives holding the jug; the right one hangs loose.
+	var hold := Vector2(HAND_CLOSED,HAND_LOOSE)
 	var phase := "place_jug"
-	var palm := jar_basis*Vector3(0,0,.035)
-	var jug_left := jar_pose*JUG_GRIP-palm
-	var bucket_grip := Vector3(.12,.4275,0)
-	var bucket_second := Vector3(-.08,.4275,0)
-	var bucket_support := Vector3(-.17,.15,0)
-	var ready_pose := Transform3D(jar_basis,well.to_global(Vector3(.51,.82,.18)))
+	var jug_left := jar_pose*JUG_GRIP
+	# How each hand (left, right) lies on what it holds.
+	var on: Array = [{},{}]
+	# The bail is a trapezoid: a level bar .24 m long with the rope in its
+	# middle, on two legs that slant out to the rim. The left hand has room on
+	# the carrier's half of the bar; the right one draws the hanging bucket in
+	# by the near leg and then steadies the staves (their outer faces are .187
+	# to .194 m from the bucket's axis).
+	var bucket_grip := Vector3(.143,.37,0)
+	var bucket_second := Vector3(.085,.4275,0)
+	# The skinned heel of the open palm lies inside its solver landmark.
+	var bucket_support := Vector3(.2055,.10,0)
+	# The bucket is drawn toward the carrier with its lip to the jug and is
+	# tipped sideways over it while it is raised: it stays in front of him,
+	# never in his chest, the jug, the post or the axle above.
+	var ready_at := well.to_global(stage*Vector3(.30,.70,.08))
+	var toward := (jar_pose.origin-ready_at).slide(basis.y).normalized()
+	var ready_pose := Transform3D(Basis(basis.y.cross(toward),basis.y,toward),ready_at)
+	var ready_lean := 37.0
+	var pour_lean := 25.0
 	# The active pour branch updates the stream itself. Stopping every frame
 	# restarted the ripple and emitter continuously instead of advancing them.
 	if seconds < 7.9 or seconds >= 9.7:
@@ -586,33 +791,41 @@ func _sample_well(seconds: float) -> void:
 	if seconds < .8:
 		var t := smoothstep(0,.8,seconds)
 		_jug.global_transform = _jug_from.interpolate_with(jar_pose,t)
-		left = _jug.global_transform*JUG_GRIP-_jug.global_transform.basis*Vector3(0,0,.035)
-		lean = 12.0*t
+		left = _jug.global_transform*JUG_GRIP
+		on[0] = _on_jug(_jug.global_transform,false)
+		lean = 20.0*t
 	elif seconds < 1.1:
 		phase = "release_jug"
-		var t := smoothstep(.8,1.1,seconds)
+		var t := _leaving(.8,1.1,seconds)
 		left = jug_left
+		on[0] = _on_jug(jar_pose,false)
 		weights.x = 1.0-t
-		lean = 12.0*(1.0-t)
+		lean = 20.0*(1.0-t)
+		hold.x = _opening(.8,1.1,seconds)
 	elif seconds < 1.5:
 		phase = "reach_crank"
 		weights.y = smoothstep(1.1,1.5,seconds)
+		hold = Vector2(HAND_LOOSE,_closing(1.1,1.5,seconds))
 	elif seconds < 2.5:
 		phase = "lower_bucket"
 		bucket = base.interpolate_with(lowered,smoothstep(1.5,2.5,seconds))
+		hold = Vector2(HAND_LOOSE,HAND_CLOSED)
 	elif seconds < 3.2:
 		phase = "fill_bucket"
 		bucket = lowered
 		amount = smoothstep(2.5,3.2,seconds)
+		hold = Vector2(HAND_LOOSE,HAND_CLOSED)
 	elif seconds < 5.3:
 		phase = "raise_bucket"
 		bucket = lowered.interpolate_with(pickup,smoothstep(3.2,5.3,seconds))
 		amount = 1.0
+		hold = Vector2(HAND_LOOSE,HAND_CLOSED)
 	elif seconds < 5.9:
 		phase = "release_crank"
 		bucket = pickup
 		amount = 1.0
-		weights.y = 1.0-smoothstep(5.3,5.9,seconds)
+		weights.y = 1.0-_leaving(5.3,5.9,seconds)
+		hold = Vector2(HAND_LOOSE,_opening(5.3,5.9,seconds))
 	elif seconds < 6.7:
 		phase = "reach_bucket"
 		bucket = pickup
@@ -622,106 +835,160 @@ func _sample_well(seconds: float) -> void:
 		right = bucket*bucket_grip
 		weights.y = t
 		grip_basis = basis
+		hold = Vector2(HAND_LOOSE,_closing(5.9,6.7,seconds))
+		on[1] = _on_leg(bucket)
 	elif seconds < 7.5:
 		phase = "recover_bucket"
 		var t := smoothstep(6.7,7.5,seconds)
 		bucket = pickup.interpolate_with(ready_pose,t)
 		amount = 1.0
-		lean = lerpf(55.0,25.0,t)
+		lean = lerpf(55.0,ready_lean,t)
 		right = bucket*bucket_grip
+		# The left hand is stretched out toward the bar early and the bucket
+		# comes to it: it meets the bar over the rim, not through the staves.
 		left = bucket*bucket_second
-		weights.x = t
-		grip_basis = bucket.basis
+		# Full weight claims contact: the reaching hand stays just short of it
+		# until the bar has arrived.
+		weights.x = minf(smoothstep(0.0,.35,t),lerpf(HAND_REACHING,1.0,smoothstep(.8,1.0,t)))
+		grip_basis = hand_basis
+		hold = Vector2(_closing(6.7,7.5,seconds),HAND_CLOSED)
+		on = [_on_bail(bucket,"L"),_on_leg(bucket)]
 	elif seconds < 7.9:
 		phase = "support_bucket"
 		var t := smoothstep(7.5,7.9,seconds)
 		bucket = ready_pose
 		amount = 1.0
-		lean = 25.0
-		left = bucket*bucket_second.lerp(Vector3(.08,.4275,0),t)
-		right = bucket*bucket_grip.lerp(bucket_support,t)
-		grip_basis = bucket.basis
+		lean = ready_lean
+		left = bucket*bucket_second
+		right = bucket*_around_rim(bucket_grip,bucket_support,t)
+		grip_basis = hand_basis
+		# The left hand keeps the bail while the right one lets go and moves
+		# to the bucket's side to bear it.
+		hold = Vector2(HAND_CLOSED,lerpf(HAND_CLOSED,HAND_BEARING,smoothstep(0,.34,t)))
+		on = [_on_bail(bucket,"L"),_between(_on_leg(bucket),_under_bucket(bucket,bucket_support),t)]
 	elif seconds < 9.7:
 		phase = "pour_into_jug"
 		var t := (seconds-7.9)/1.8
-		var turn := smoothstep(0,.26,t)*(1.0-smoothstep(.72,1.0,t))
-		tilt = turn*1.05
-		var tilted := jar_basis*Basis(Vector3.RIGHT,tilt)
-		var lip := jar_pose*JUG_MOUTH+Vector3.UP*.10
+		# A full bucket is raised and tipped in a good half second, not snatched.
+		var turn := smoothstep(0,.33,t)*(1.0-smoothstep(.69,1.0,t))
+		tilt = turn*.96
+		var tilted := ready_pose.basis*Basis(Vector3.RIGHT,tilt)
+		# The lip stops short of the mouth's middle and above its rim.
+		var lip := jar_pose*JUG_MOUTH-toward*.03+Vector3.UP*.04
 		var aimed := Transform3D(tilted,lip-tilted*WaterMotion.BUCKET_LIP)
 		bucket = ready_pose.interpolate_with(aimed,turn)
-		lean = 25.0
-		amount = 1.0-smoothstep(.28,.70,t)
-		var flow := smoothstep(.27,.34,t)*(1.0-smoothstep(.65,.72,t))
+		# He straightens early in the lift, before the bail's near end is at his head.
+		lean = lerpf(ready_lean,pour_lean,smoothstep(0.0,.5,turn))
+		amount = 1.0-smoothstep(.34,.68,t)
+		var flow := smoothstep(.33,.39,t)*(1.0-smoothstep(.63,.69,t))
 		_water_motion.water_between(bucket*WaterMotion.BUCKET_LIP,jar_pose*JUG_MOUTH,flow,JUG_RIPPLE_RADIUS)
-		left = bucket*Vector3(.08,.4275,0)
+		left = bucket*bucket_second
 		right = bucket*bucket_support
-		grip_basis = bucket.basis
+		grip_basis = hand_basis
+		hold = Vector2(HAND_CLOSED,HAND_BEARING)
+		on = [_on_bail(bucket,"L",ready_pose,bucket_second),_under_bucket(bucket,bucket_support)]
 	elif seconds < 10.1:
 		phase = "return_grip"
 		var t := smoothstep(9.7,10.1,seconds)
 		bucket = ready_pose
-		lean = 25.0
-		left = bucket*Vector3(.08,.4275,0).lerp(bucket_second,t)
-		right = bucket*bucket_support.lerp(bucket_grip,t)
-		grip_basis = bucket.basis
+		lean = ready_lean
+		left = bucket*bucket_second
+		right = bucket*_around_rim(bucket_support,bucket_grip,t)
+		grip_basis = hand_basis
+		hold = Vector2(HAND_CLOSED,lerpf(HAND_BEARING,HAND_CLOSED,smoothstep(.62,1,t)))
+		on = [_on_bail(bucket,"L"),_between(_under_bucket(bucket,bucket_support),_on_leg(bucket),t)]
 	elif seconds < 10.9:
 		phase = "return_bucket"
 		var t := smoothstep(10.1,10.9,seconds)
 		bucket = ready_pose.interpolate_with(pickup,t)
-		lean = lerpf(25.0,55.0,t)
+		lean = lerpf(ready_lean,55.0,t)
 		right = bucket*bucket_grip
-		left = bucket*bucket_second
-		weights.x = 1.0-t
-		grip_basis = bucket.basis
+		# Once the fingers open, lift away from the near stave.
+		left = bucket*bucket_second + Vector3.UP*(0.10*_leaving(10.1,10.6,seconds))
+		weights.x = minf(1.0-smoothstep(.68,1.0,t),lerpf(1.0,HAND_REACHING,smoothstep(0.0,.1,t)))
+		grip_basis = hand_basis
+		hold = Vector2(_opening(10.1,10.9,seconds),HAND_CLOSED)
+		on = [_on_bail(bucket,"L"),_on_leg(bucket)]
 	elif seconds < 11.5:
 		phase = "release_bucket"
 		bucket = pickup
-		var t := smoothstep(10.9,11.5,seconds)
+		var t := _leaving(10.9,11.5,seconds)
 		lean = 55.0*(1.0-t)
 		right = bucket*bucket_grip
 		weights.y = 1.0-t
 		grip_basis = basis
+		hold = Vector2(HAND_LOOSE,_opening(10.9,11.5,seconds))
+		on[1] = _on_leg(bucket)
 	elif seconds < 11.9:
 		phase = "reach_crank"
 		bucket = pickup
 		weights.y = smoothstep(11.5,11.9,seconds)
+		hold = Vector2(HAND_LOOSE,_closing(11.5,11.9,seconds))
 	elif seconds < 12.8:
 		phase = "secure_bucket"
 		bucket = pickup.interpolate_with(base,smoothstep(11.9,12.8,seconds))
+		hold = Vector2(HAND_LOOSE,HAND_CLOSED)
 	elif seconds < 13.4:
 		phase = "release_crank"
-		weights.y = 1.0-smoothstep(12.8,13.4,seconds)
+		weights.y = 1.0-_leaving(12.8,13.4,seconds)
+		hold = Vector2(HAND_LOOSE,_opening(12.8,13.4,seconds))
 	elif seconds < 14.0:
 		phase = "grasp_full_jug"
 		var t := smoothstep(13.4,14.0,seconds)
 		left = jug_left
+		on[0] = _on_jug(jar_pose,false)
 		weights.x = t
-		lean = 20.0*t
+		lean = 24.0*t
+		hold = Vector2(_closing(13.4,14.0,seconds),HAND_LOOSE)
 	else:
 		phase = "lift_full_jug"
 		var t := smoothstep(14.0,WELL_DURATION,seconds)
 		_jug.global_transform = jar_pose.interpolate_with(_jug_goal,t)
 		var held := _jug.global_transform
-		var held_palm := held.basis*Vector3(0,0,.035)
-		left = held*JUG_GRIP-held_palm
-		right = (held*JUG_SUPPORT-held_palm)
+		left = held*JUG_GRIP
+		right = held*JUG_SUPPORT
+		on = [_on_jug(held,false),_on_jug(held,true)]
 		weights.y = t
 		grip_basis = held.basis
-		lean = 20.0*(1.0-t)
+		lean = 24.0*(1.0-t)
+		hold = Vector2(HAND_CLOSED,lerpf(HAND_LOOSE,HAND_BEARING,t))
 	var crank := _water_motion.windlass_for_bucket(bucket)
 	if phase in ["reach_crank","lower_bucket","fill_bucket","raise_bucket","secure_bucket","release_crank"]:
-		right = crank
+		# Grip near the projecting end of the 15.9 cm peg. The thumb and
+		# fingers can then surround its two faces clear of the lever.
+		right = crank + basis.x * 0.054
+		if phase == "reach_crank":
+			var start := 1.1 if seconds < 6.0 else 11.5
+			var gather := smoothstep(start,start + 0.32,seconds)
+			right += basis.x * (0.12 * (1.0 - gather))
+			weights.y = smoothstep(start,start + 0.12,seconds)
+		elif phase == "release_crank":
+			var start := 5.3 if seconds < 6.0 else 12.8
+			right += basis.x * (0.14 * _leaving(start,start + 0.55,seconds))
+			weights.y = 1.0 - smoothstep(start + 0.38,start + 0.6,seconds)
 		grip_basis = basis
-	_wrists(left,right,grip_basis,weights,lean)
+		on[1] = _on_crank(basis,crank)
+	_wrists(left,right,grip_basis,weights,lean,hold,on)
+	# He watches what his hands do: the jug while he handles or fills it, the
+	# bucket while he lowers, raises and fetches it.
+	if is_instance_valid(_carrier) and _carrier.has_method("set_work_gaze"):
+		var jug_work := phase in ["place_jug","release_jug","pour_into_jug","grasp_full_jug","lift_full_jug"]
+		_carrier.set_work_gaze(_jug.global_transform*JUG_MOUTH if jug_work else bucket*WaterMotion.BUCKET_HANDLE)
+		set_meta("well_work_point",_jug.global_transform*JUG_MOUTH if jug_work else bucket*WaterMotion.BUCKET_HANDLE)
 	_water_motion.bucket_at(bucket,amount,tilt)
 	set_meta("well_phase",phase)
-	set_meta("well_contact_targets",{"left":left,"right":right,"weights":weights,"lean":lean})
+	var wrists: Dictionary = get_meta("well_wrist_targets",{"left":left,"right":right})
+	set_meta("well_contact_targets",{"left":wrists.left,"right":wrists.right,"weights":weights,"lean":lean})
 
 
 func _cup_mouth(owner: String) -> Vector3:
 	var cup: Node3D = _cups[owner]
-	return cup.to_global(Vector3(.033 if owner == "player" else 0.0,.147,0))
+	return cup.to_global(_cup_mouth_local(owner))
+
+
+## Centre of the cup's rim plane in the unscaled cup root, after CUP_SCALE.
+static func _cup_mouth_local(owner: String) -> Vector3:
+	return (PLAYER_CUP_MOUTH_AUTHORED if owner == "player" else CUP_MOUTH_AUTHORED) * CUP_SCALE
 
 
 func _pour_pose(owner: String, tilt: float) -> Transform3D:
@@ -730,13 +997,18 @@ func _pour_pose(owner: String, tilt: float) -> Transform3D:
 	direction.y = 0.0
 	direction = direction.normalized() if direction.length()>.01 else Vector3.FORWARD
 	var basis := Basis(Vector3.UP,atan2(direction.x,direction.z))*Basis(Vector3.RIGHT,tilt*1.08)
-	var lip := mouth+Vector3.UP*.21-direction*.055
-	return Transform3D(basis,lip-basis*JUG_MOUTH)
+	# Lead from the downhill ceramic rim, 25 mm clear of the receiver while
+	# flowing. Lift the upright vessel clear of the cups on its way across.
+	var lip := mouth+Vector3.UP*lerpf(.295,.025,tilt)-direction*.04*(1.0-tilt)
+	return Transform3D(basis,lip-basis*JUG_POUR_LIP)
 
 
 func _sample_pour(seconds: float) -> void:
 	var start := POUR_START
 	var span := POUR_CUP_SPAN
+	var receiving := ""
+	var flow := 0.0
+	_approach_pour_station(seconds)
 	if seconds < start or seconds >= start+span*I01.CUPS.size():
 		_water_motion.clear_stream()
 	for i in I01.CUPS.size():
@@ -753,12 +1025,78 @@ func _sample_pour(seconds: float) -> void:
 		var previous := _pour_pose(I01.CUPS[maxi(index-1,0)],0)
 		var pose := previous.interpolate_with(_pour_pose(owner,tilt),smoothstep(0,.25,phase))
 		_jug.global_transform = pose
-		var flow := smoothstep(.48,.53,phase)*(1.0-smoothstep(.74,.79,phase))
-		_water_motion.water_between(pose*JUG_MOUTH,_cup_mouth(owner),flow,CUP_RIPPLE_RADIUS)
+		receiving = owner
+		flow = smoothstep(.48,.53,phase)*(1.0-smoothstep(.74,.79,phase))
 	else:
 		var end_pose := _pour_pose(I01.CUPS[-1],0)
-		_jug.global_transform = end_pose.interpolate_with(_jug_goal,smoothstep(start+span*I01.CUPS.size(),POUR_DURATION,seconds))
-	_grip(_jug.global_transform,true)
+		_jug.global_transform = end_pose.interpolate_with(_jug_goal,smoothstep(start+span*I01.CUPS.size(),POUR_DURATION-.36,seconds))
+	if seconds < POUR_DURATION-.36:
+		_grip(_jug.global_transform,true)
+		if _film_pour and is_instance_valid(_carrier) and _carrier.hand_joints():
+			_fit_carried_pour()
+	else:
+		# The vessel rests on its base before the fingers open and withdraw.
+		var pose := _jug.global_transform
+		var withdrawal := _leaving(POUR_DURATION-.36,POUR_DURATION,seconds)
+		var retreat := (_carrier.global_position-pose.origin).slide(Vector3.UP).normalized()*.12+Vector3.UP*.05 if is_instance_valid(_carrier) else Vector3.UP*.12
+		var opening := _opening(POUR_DURATION-.36,POUR_DURATION,seconds)
+		_wrists(pose*JUG_GRIP+retreat*withdrawal,pose*JUG_SUPPORT+retreat*withdrawal,pose.basis,
+			Vector2.ONE,0.0,Vector2(opening,HAND_OPEN),[_on_jug(pose,false),_on_jug(pose,true)])
+	if not receiving.is_empty():
+		_water_motion.water_between(_jug.to_global(JUG_POUR_LIP),_cup_mouth(receiving),flow,CUP_RIPPLE_RADIUS)
+
+
+## While stepping, keep the full jug in both hands even when the predicted
+## tabletop path briefly exceeds either arm's reach. In a reachable pose
+## the existing solve already meets both targets and the jug stays put.
+func _fit_carried_pour() -> void:
+	var skeleton := _skeleton
+	if not is_instance_valid(skeleton):
+		return
+	for attempt in 3:
+		var residual: Vector2 = _carrier.get_meta("water_wrist_residual_m",Vector2.ZERO)
+		if maxf(residual.x,residual.y) < .0005:
+			return
+		var targets: Dictionary = _carrier.get_meta("hand_wrist_targets",{})
+		if targets.is_empty():
+			return
+		var is_left := residual.x > residual.y
+		var bone := _left_bone if is_left else _right_bone
+		var desired: Vector3 = targets.left if is_left else targets.right
+		var offset := skeleton.to_global(skeleton.get_bone_global_pose(bone).origin)-desired
+		_jug.global_position += offset
+		_grip(_jug.global_transform,true)
+
+
+## The film temporarily owns a collision-checked step along the table. The
+## normal world mover is paused; both hands and the camera sample this root.
+func _approach_pour_station(seconds: float) -> void:
+	if not _film_pour or not is_instance_valid(_carrier):
+		return
+	var body := _carrier.get_parent() as CharacterBody3D
+	if not is_instance_valid(body):
+		return
+	var dt := maxf(0.0,seconds-_serving_clock)
+	_serving_clock = seconds
+	var index := clampi(floori((seconds-POUR_START)/POUR_CUP_SPAN),0,I01.CUPS.size()-1)
+	var receiver := _cup_mouth(I01.CUPS[index])
+	var setting_down := seconds >= POUR_START+POUR_CUP_SPAN*I01.CUPS.size()
+	if setting_down:
+		receiver = _jug_goal.origin
+	var station := Vector3(receiver.x,body.global_position.y,to_global(world_point(Vector3(0,0,.25))).z)
+	var previous := body.global_position
+	var step := (station-previous).limit_length(1.45*dt)
+	if step.length_squared() > .0000001:
+		body.move_and_collide(step)
+	var walked := body.global_position.distance_to(previous)
+	_serving_distance += walked
+	if walked > .0001:
+		_carrier.sample_pose("march",fposmod(_serving_distance/_carrier.locomotion_stride("march"),1.0))
+	elif dt > 0.0:
+		_carrier.sample_pose("idle",seconds*.14)
+	var heading := (receiver-body.global_position).slide(Vector3.UP)
+	if heading.length_squared() > .0001:
+		_carrier.rotation.y = rotate_toward(_carrier.rotation.y,atan2(-heading.x,-heading.z),dt*6.0)
 
 
 func _sync_hands() -> void:
@@ -770,12 +1108,31 @@ func _move_held_props() -> void:
 	if _solving_grip:
 		return
 	for owner in _held_cups:
-		_follow_hand(_cups[owner], _right_bone, _right_rest, HAND_CUPS[owner], 1.0)
+		if _hand_grips():
+			_cups[owner].visible = _right_bone >= 0
+			if _cups[owner].visible:
+				_cups[owner].global_transform = held_cup_transform(owner)
+		else:
+			_follow_hand(_cups[owner], _right_bone, _right_rest, HAND_CUPS[owner], 1.0)
 	if _holding_jug and is_instance_valid(_skeleton) and _left_bone >= 0:
 		_jug_goal = _carry_transform()
 		if not jug_animating() and handoff.phase not in ["offer","contact"]:
 			_jug.global_transform = _jug_goal
 			_jug.show()
+
+
+func _hand_grips() -> bool:
+	return is_instance_valid(_skeleton) and is_instance_valid(_carrier) and _carrier.has_method("hand_joints") and _carrier.hand_joints()
+
+
+## Upright carried cup in the boy's right hand; see HAND_CUP_SPAN. Each cup's
+## rim centre lies on the stack axis (the crooked cup's bowl is off its origin).
+func held_cup_transform(owner: String) -> Transform3D:
+	var basis := _skeleton.global_basis.orthonormalized()
+	var axis: Vector3 = _carrier.hand_crook("R", HAND_CUP_SPAN)
+	var level := -HAND_CUP_GRIP_HEIGHT - HAND_CUP_NEST * float(HAND_CUP_STACK.player - HAND_CUP_STACK.get(owner, 0))
+	var bowl := _cup_mouth_local(owner) * Vector3(1, 0, 1)
+	return Transform3D(basis, axis + basis * (Vector3.UP * level - bowl))
 
 
 func _hand_transform(bone: int,correction: Basis,at: Vector3,size: float) -> Transform3D:

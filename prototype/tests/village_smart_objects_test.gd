@@ -41,7 +41,10 @@ func _stations() -> void:
 		var radius := station.distance_to(Smart.WELL)
 		check(radius >= .49 + Layout.CITIZEN_RADIUS + .1 and radius <= 1.1, "Resident station sits outside the stone ring")
 		check(station.x < Smart.WELL.x, "Residents use only the west half of the well")
-		check(station.distance_to(operator) > 1.4 and station.distance_to(crank) > 1.6, "Resident never stands on a player operator station")
+		# Four body radii: the player fetches the bucket from in front of the
+		# windlass post (i01_props WELL_STAGE), 1.25 m from the nearest station,
+		# and residents wait while he is within WELL_PLAYER_CLEARANCE anyway.
+		check(station.distance_to(operator) > 4.0 * Layout.CITIZEN_RADIUS and station.distance_to(crank) > 1.6, "Resident never stands on a player operator station")
 		check(not Layout.reserved(station, 0.0, false), "Station is not inside a house footprint")
 	for id: String in Smart.WATER_CARRIERS:
 		var item := Layout.resident(id)

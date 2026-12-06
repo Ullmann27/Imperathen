@@ -168,7 +168,7 @@ Die Zahlen stammen aus den Testläufen dieses Branches; sie sind keine Geräteme
 - Bildbudget (Entwicklungsrechner, headless, 4 Kerne bei Last 6–8, nur relativ, keine Gerätemessung): je Bild höchstens 6 Einheiten (Test, keine Uhrzeit). Gemessene Bildzeiten über 52 Wochen Aufholen: p50 0,58–0,79 ms, p95 1,8–2,7 ms, p99 2,7–5,5 ms, Maximum 3,6–7,4 ms. Die Ausreißer entstehen durch Verdrängung auf dem überlasteten Rechner. Minimum je Scheibe aus drei gleichen Läufen: p95 1,36 ms je Bild. Die größten regulären Scheiben sind Nachrichten (bis 1,9 ms), Entscheidung und Führung (bis 1,3 ms). Ein Maximum von 2 ms ist auf diesem Rechner nicht belegbar; die Messung auf einem ruhigen Rechner und auf dem Fold7 steht aus.
 - Konfliktanlässe: 3 × 400 Wochen ohne Konfliktereignis ohne erlaubten Anlass (40 Konfliktereignisse); eine satte Welt ohne Streit bleibt ein halbes Jahr ohne Kriegszug; ein Hungerzug bucht `need` mit Anlass.
 
-## 11. Germanische Siedlungen · Grafik- und LOD-Plan (späteres Paket)
+## 11. Germanische Siedlungen · Grafik- und LOD-Plan
 
 Qualitätsmaßstab ist die Lesbarkeit und Dichte, die der Eigentümer mit Assassin's Creed Valhalla verbindet; keine Übernahme von Modellen, Texturen, Layouts oder Namen.
 
@@ -177,6 +177,16 @@ Qualitätsmaßstab ist die Lesbarkeit und Dichte, die der Eigentümer mit Assass
 3. **LOD**: L0 begehbar (≤ 150 m, echte Kollision, Innenräume nur für Halle, Schmiede, ein Wohnhaus), L1 vereinfachte Hüllen und Instanzen (150–600 m), L2 Atlas-/Impostor-Silhouetten mit Rauchsäulen (600 m–3 km), L3 Kartenpin. Personen: Gefolgsleute und Anführer als benannte Akteure, Aufgebot als Gruppen mit Ausrüstung aus `gear`.
 4. **Fold7-Budget**: messen, nicht versprechen; Zielwerte für eine Siedlung im Bild (Draw Calls, Dreiecke, Texturspeicher) werden mit dem vorhandenen `fold7_quality_policy.gd`-Rahmen festgelegt.
 5. **Quellen und Prüfung**: Rekonstruktionen eisenzeitlicher Höfe (z. B. Freilichtmuseen) als Referenz mit Herkunftsnachweis; Fachprüfung vor Produktion.
+
+**Umsetzung im öffentlichen Regionalbau:** `rhine_yards.gd` liest nur aktive Stammesorte aus dem übernommenen Zustand `tribes` des Szenarios `bc58_rhine`. Identität ist **Gruppe und Orts-ID**, nicht allein `s1`. Am Anfang erscheinen sechs Orte, darunter der Hof am Rheinbogen als Hauptort, Eichenhang und Ravensteg. Ihre Lage am regionalen Zufluss ist eine fiktive Verkleinerung der Szenario-Koordinaten. Der Strategieatlas bleibt unverändert. Kein verborgener Reiterverband, keine ungegründete Siedlung und keine Stammesorte in einer anderen Epoche.
+
+Gebäudezähler bestimmen Wohnstallhäuser, Pfostenspeicher, Halle, Schmiedehof mit Rennofen, Palisadenringe und Warte; Felder bestimmen die Zahl der dargestellten Furchen, der Rinderbestand die Hauptort-Weide. Die Tiere selbst fehlen. Schäden verändern die Materialien; Gründungen, Abgänge und Reparaturen folgen der Simulation. Bis 150 m: Architektur mit Kollision und zugängliche Halle, Werkraum und erstes Wohnhaus. Bis 600 m: Hüllen ohne Kollision. Bis 3 km: gebündelte Silhouetten. Darüber: Kartenpin. Kein eigener Simulationsschritt im Renderer.
+
+**Erdarbeiten:** Nur die Geländekacheln mit einem vorhandenen Schmiedegrubenhaus oder Palisadengraben werden feiner unterteilt. Vertiefung, Kollisionsdreiecke und Untergrund für die Ausstattung verwenden dieselbe Geometrie. Die Zugänge der Palisade bleiben eben; der Boden steigt an der Werkstatttür wieder an. Eine Neugründung oder ein Abgang ändert nur die betroffenen Sektoren im bestehenden Streamingbudget.
+
+Der südliche Hofweg bleibt auch unter Dachüberständen und neben Weidezäunen frei. Im ersten physischen Hin- und Rückgang versperrten Hofgruppen fünf der sechs Zugänge. Nach dem Versetzen der Häuser und Zäune schaffte die Kapsel alle sechs Wege vom Ortsrand zur Mitte und zurück ohne Bodenverlust, am Rheinbogen rund 216 m. `regional_yard_walk_test.gd` nimmt dabei Bilder auf Augenhöhe auf. Weder der mitgeführte Blick noch die Gebäudekollision ist ein Nachweis einer Kampagnenreise aus Valdora.
+
+**Nachweis und Grenzen:** `regional_settlements_test.gd` prüft unter anderem die reale Öffnung der Hallentür, die massive Seitenwand, Physikstrahlen auf Grube, Graben und Tor, Gebäudeänderung, Gründung, Gruppenabgang und Epochenwechsel. `regional_land_review.gd -- /absoluter/privater/ordner rhine` rendert die sechs Anfangsorte aus je drei Richtungen bei Tag und Nacht. Im Bild unterscheiden sich das befestigte Zentrum mit Warte, Eichenhang ohne Warte und Ravensteg ohne Halle oder Schmiede. Keine historische oder Fold7-Abnahme. Die unbesetzten Rollen sind auch nicht hörbar, anklickbar oder durch Körperkollision vorgetäuscht. Siehe [Meshy-Bedarf je Rolle](../44_integration/MESHY_BEDARF_REGIONALORTE.md).
 
 ## 12. Drei Zeithorizonte (Beispiele)
 

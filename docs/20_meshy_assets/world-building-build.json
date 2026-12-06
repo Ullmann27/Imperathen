@@ -1,0 +1,718 @@
+{
+ "buildings": {
+  "bld_bakery": {
+   "levels": [
+    {
+     "bytes": 545928,
+     "file": "bld_bakery_0.glb",
+     "sha256": "c489816c724fa959d137b605159dd3e4375ff2e3b4307fe2129b79073eaf7a5c",
+     "texture_px": 1024,
+     "triangles": 13419
+    },
+    {
+     "bytes": 274088,
+     "file": "bld_bakery_1.glb",
+     "sha256": "ee4498f5ca4026cae718af9865dfe688f77ff8359f3025df82569da5f4570b8c",
+     "texture_px": 512,
+     "triangles": 6038
+    },
+    {
+     "bytes": 119604,
+     "file": "bld_bakery_2.glb",
+     "sha256": "3ab28e4df5aaa813717ce494405c92e04a020d7b30b85701e1fde4c181de82fb",
+     "texture_px": 256,
+     "triangles": 2147
+    }
+   ],
+   "size_m_xyz_godot": [
+    7.049,
+    4.6,
+    6.446
+   ],
+   "source_sha256": "00f62e0802c0a0e5d2c9953faa5e21608a33108adc06412f26ed86353ce46c13"
+  },
+  "bld_camp_gate": {
+   "levels": [
+    {
+     "bytes": 561444,
+     "file": "bld_camp_gate_0.glb",
+     "sha256": "c067dec86ba92823c47de2e126894adc446614c549ad15824fe64071bb8daadc",
+     "texture_px": 1024,
+     "triangles": 13727
+    },
+    {
+     "bytes": 290532,
+     "file": "bld_camp_gate_1.glb",
+     "sha256": "ab77fb2778b09789bb227cbfd808d1bcbbb1259a09faa4e24d6b92bc0a64f07f",
+     "texture_px": 512,
+     "triangles": 6177
+    },
+    {
+     "bytes": 128328,
+     "file": "bld_camp_gate_2.glb",
+     "sha256": "56e41b7ab624fc8d14137749ff3d5136e4ccad2451877bc266e00e7dd079bd6f",
+     "texture_px": 256,
+     "triangles": 2196
+    }
+   ],
+   "size_m_xyz_godot": [
+    7.086,
+    8.5,
+    4.334
+   ],
+   "source_sha256": "a058dbc11eaa525cbf544e9280a5b60f9e795249159a42cbdbd06a9245f8b716"
+  },
+  "bld_camp_rampart": {
+   "levels": [
+    {
+     "bytes": 527172,
+     "file": "bld_camp_rampart_0.glb",
+     "sha256": "d340090439ffd65e37953b3b1bd2a1a6db7fbaaeb7f759fbe58d8a322e0ef94c",
+     "texture_px": 1024,
+     "triangles": 13809
+    },
+    {
+     "bytes": 268784,
+     "file": "bld_camp_rampart_1.glb",
+     "sha256": "4f95b8eaad73cf992a0df07c6a7aedd5a17dc591ba5b41e6befb2267f167e0ae",
+     "texture_px": 512,
+     "triangles": 6214
+    },
+    {
+     "bytes": 119292,
+     "file": "bld_camp_rampart_2.glb",
+     "sha256": "d69a287ffea3bfac77e6b8bc8cd9b0df01c2b3f4d3284792cc861edb6821dfaf",
+     "texture_px": 256,
+     "triangles": 2209
+    }
+   ],
+   "size_m_xyz_godot": [
+    12.0,
+    3.62,
+    5.917
+   ],
+   "source_sha256": "44c29fc6f7cc37ccbef82bef31785d97d6114b21676786af284b11f8a605df2a"
+  },
+  "bld_caupona": {
+   "levels": [
+    {
+     "bytes": 464996,
+     "file": "bld_caupona_0.glb",
+     "sha256": "238948a83531bab028540943dab28ae0045ace44d6a92ef134c89ccbe96a3064",
+     "texture_px": 1024,
+     "triangles": 11076
+    },
+    {
+     "bytes": 231264,
+     "file": "bld_caupona_1.glb",
+     "sha256": "090c9b917d369b2d236a1b46fea62fe338861db40df83950f10c07e9bc3aa644",
+     "texture_px": 512,
+     "triangles": 4984
+    },
+    {
+     "bytes": 98300,
+     "file": "bld_caupona_2.glb",
+     "sha256": "b813218204f276d4f7dc17845888edc77f8af4d88cc3a49924ef0a33c6634350",
+     "texture_px": 256,
+     "triangles": 1771
+    }
+   ],
+   "size_m_xyz_godot": [
+    6.674,
+    4.6,
+    6.849
+   ],
+   "source_sha256": "cfb6408824ad11093435d52457efedead9248f39294ca954c45efcbdb73d2d9e"
+  },
+  "bld_charcoal_kiln": {
+   "levels": [
+    {
+     "bytes": 563168,
+     "file": "bld_charcoal_kiln_0.glb",
+     "sha256": "b931aa89cba8d4ca1f83db9316ff76db6a14f4eb26f0a5a737564ee61ff31dbd",
+     "texture_px": 1024,
+     "triangles": 12498
+    },
+    {
+     "bytes": 312624,
+     "file": "bld_charcoal_kiln_1.glb",
+     "sha256": "196b34644139bc51982130c7fd1e201b18a1c4e6811c54f668aae46395c0dd2b",
+     "texture_px": 512,
+     "triangles": 5624
+    },
+    {
+     "bytes": 136164,
+     "file": "bld_charcoal_kiln_2.glb",
+     "sha256": "7740dd246e7ae59663793e919dcdb4c933fcdca464f93584eb166d625905849d",
+     "texture_px": 256,
+     "triangles": 1999
+    }
+   ],
+   "size_m_xyz_godot": [
+    6.0,
+    3.636,
+    6.0
+   ],
+   "source_sha256": "f3d38087def0e67fd47b7888eff6f13da3885a59743812e76c775a666f02ad6e"
+  },
+  "bld_contubernium_tent": {
+   "levels": [
+    {
+     "bytes": 356608,
+     "file": "bld_contubernium_tent_0.glb",
+     "sha256": "ce7b3cbe75ea506f5ff36c4264321fec9602ad36dac1d831b7d82636066e0910",
+     "texture_px": 1024,
+     "triangles": 8610
+    },
+    {
+     "bytes": 179456,
+     "file": "bld_contubernium_tent_1.glb",
+     "sha256": "0b466ae5f28a6a259d018e38ea8d9a781f582da0c614654b49c296899515baf2",
+     "texture_px": 512,
+     "triangles": 3874
+    },
+    {
+     "bytes": 77112,
+     "file": "bld_contubernium_tent_2.glb",
+     "sha256": "02264b9e18548c6af5c85794a015ec807c3b2ba3d193405e8fac328c3b5b3279",
+     "texture_px": 256,
+     "triangles": 1377
+    }
+   ],
+   "size_m_xyz_godot": [
+    3.3,
+    2.118,
+    3.443
+   ],
+   "source_sha256": "1700668ece50068f11bfe8a6314dbeec14311bf1796726c213f530d34afafa45"
+  },
+  "bld_curia": {
+   "levels": [
+    {
+     "bytes": 538920,
+     "file": "bld_curia_0.glb",
+     "sha256": "a9efdfdf82b4d7628044894da5731068896c397726ba0de761fc764f4b1da8c6",
+     "texture_px": 1024,
+     "triangles": 13565
+    },
+    {
+     "bytes": 274400,
+     "file": "bld_curia_1.glb",
+     "sha256": "ed97239fe3aab39af996a16575170acb0190f93a402427ca6d66a545e0e6e7ce",
+     "texture_px": 512,
+     "triangles": 6103
+    },
+    {
+     "bytes": 121492,
+     "file": "bld_curia_2.glb",
+     "sha256": "2d17c9fc301351c4cdb1d8fea62ee20f285dd900ea1d120fa3c878bb72474b84",
+     "texture_px": 256,
+     "triangles": 2170
+    }
+   ],
+   "size_m_xyz_godot": [
+    12.493,
+    20.0,
+    17.028
+   ],
+   "source_sha256": "f5a9688c17768cc46cbb87259c141aa110e4178247958b517ebf284e81e74901"
+  },
+  "bld_domus": {
+   "levels": [
+    {
+     "bytes": 572380,
+     "file": "bld_domus_0.glb",
+     "sha256": "a4e364053f2cf0fae5abf580bed464e70b63ce8b8dea180606bdfd24c5357d8e",
+     "texture_px": 1024,
+     "triangles": 13363
+    },
+    {
+     "bytes": 298464,
+     "file": "bld_domus_1.glb",
+     "sha256": "ebcb40d3bd3eec9ee18a648e0aa9ac23a763fb76f44c6600d9c41cf438571d06",
+     "texture_px": 512,
+     "triangles": 6013
+    },
+    {
+     "bytes": 135332,
+     "file": "bld_domus_2.glb",
+     "sha256": "ccda512449b636438ae95d17280c234ddbb5b544866586335f89d3705eaf2654",
+     "texture_px": 256,
+     "triangles": 2138
+    }
+   ],
+   "size_m_xyz_godot": [
+    13.0,
+    7.124,
+    12.479
+   ],
+   "source_sha256": "325d7d2ac5a7c0fd02f698084b9de072d52ba60051d0dc7037a8b518367f3263"
+  },
+  "bld_farmhouse": {
+   "levels": [
+    {
+     "bytes": 560400,
+     "file": "bld_farmhouse_0.glb",
+     "sha256": "3cfd66e9dff5b3a6e3df9d2ac34b3b412d4e3faaeebf2025d5f4b9f340dfaa19",
+     "texture_px": 1024,
+     "triangles": 11018
+    },
+    {
+     "bytes": 292564,
+     "file": "bld_farmhouse_1.glb",
+     "sha256": "691b8de96d82c85a366e01872fd89ebba4f38c8b0d1cc8e0a38c33047317d59c",
+     "texture_px": 512,
+     "triangles": 4957
+    },
+    {
+     "bytes": 140044,
+     "file": "bld_farmhouse_2.glb",
+     "sha256": "672616c6d0146c1f2057e67702e31c6ca2b636222c56879f04373de903b3b5e4",
+     "texture_px": 256,
+     "triangles": 1762
+    }
+   ],
+   "size_m_xyz_godot": [
+    9.069,
+    4.8,
+    8.247
+   ],
+   "source_sha256": "d2a771c4429f91554ed7440b9220725a7c7cd3fa67c3af56fb134072b570369c"
+  },
+  "bld_granary": {
+   "levels": [
+    {
+     "bytes": 559064,
+     "file": "bld_granary_0.glb",
+     "sha256": "ff1f1f26bdd3a86ffcaef7f352e0ffe6aea4974efc1811737681b654ba4bcefa",
+     "texture_px": 1024,
+     "triangles": 10963
+    },
+    {
+     "bytes": 308824,
+     "file": "bld_granary_1.glb",
+     "sha256": "0de4c55c7b0c132d9603927d164cb83b2c588632423a2f681a9895531048971c",
+     "texture_px": 512,
+     "triangles": 4933
+    },
+    {
+     "bytes": 138832,
+     "file": "bld_granary_2.glb",
+     "sha256": "e0a78ef7a1ce0b1df6d6d4607ac3640f0d4148ef5d444e8609fa100cbd055e93",
+     "texture_px": 256,
+     "triangles": 1754
+    }
+   ],
+   "size_m_xyz_godot": [
+    3.243,
+    3.49,
+    6.5
+   ],
+   "source_sha256": "8277a7f8ec308ab7e26ef6aced1eced40df4c93e2d3a6b850dd2b6ef1682763d"
+  },
+  "bld_hunter_shelter": {
+   "levels": [
+    {
+     "bytes": 669012,
+     "file": "bld_hunter_shelter_0.glb",
+     "sha256": "1510bbb138f4e03b6ba5b0f458d01b9c370dc1bfb722548a41cdf2db987350cb",
+     "texture_px": 1024,
+     "triangles": 11828
+    },
+    {
+     "bytes": 398552,
+     "file": "bld_hunter_shelter_1.glb",
+     "sha256": "6f1e3c86f394bdabb176e7c56e8bbf06ea58f5539cde9dac2e192e90629c695d",
+     "texture_px": 512,
+     "triangles": 5321
+    },
+    {
+     "bytes": 161896,
+     "file": "bld_hunter_shelter_2.glb",
+     "sha256": "61238136df18a62077334d1c6f2c378068877820ec6b23d3be65c1134b2d3ebf",
+     "texture_px": 256,
+     "triangles": 1892
+    }
+   ],
+   "size_m_xyz_godot": [
+    3.425,
+    2.7,
+    3.425
+   ],
+   "source_sha256": "b3535ccd9d6fed4c098020be0ab527478684d3aff5296aa3c686639dd35e69aa"
+  },
+  "bld_insula": {
+   "levels": [
+    {
+     "bytes": 576252,
+     "file": "bld_insula_0.glb",
+     "sha256": "1042934600b90dde41af3379f4682ed17ba5ffb47fca47327af18caad1ceb8f5",
+     "texture_px": 1024,
+     "triangles": 11672
+    },
+    {
+     "bytes": 305136,
+     "file": "bld_insula_1.glb",
+     "sha256": "69d7863a6165f184175279d4aef8ac18f3e06374a0c7f79fa6047de17b05d11f",
+     "texture_px": 512,
+     "triangles": 5252
+    },
+    {
+     "bytes": 131792,
+     "file": "bld_insula_2.glb",
+     "sha256": "aece4d9b5c829cbdb4bd258e3c81f003281b24d3b6d19b2e806f0338ee437cad",
+     "texture_px": 256,
+     "triangles": 1867
+    }
+   ],
+   "size_m_xyz_godot": [
+    11.072,
+    13.5,
+    8.726
+   ],
+   "source_sha256": "675a66e44383f54d04516da904750b35d872b844c4917985516e5ccc931c2488"
+  },
+  "bld_praetorium_tent": {
+   "levels": [
+    {
+     "bytes": 495740,
+     "file": "bld_praetorium_tent_0.glb",
+     "sha256": "72e669fa1c941d9280e65ac7057e44279c5334dc5502ce1358547546028336a7",
+     "texture_px": 1024,
+     "triangles": 13188
+    },
+    {
+     "bytes": 257028,
+     "file": "bld_praetorium_tent_1.glb",
+     "sha256": "bcab06923a2221ba29a8c08d0ed66b7c139c9cb4707e63965e4fad060991f6fe",
+     "texture_px": 512,
+     "triangles": 5934
+    },
+    {
+     "bytes": 111748,
+     "file": "bld_praetorium_tent_2.glb",
+     "sha256": "898416e4d90e25363b9a78e670a261203c1b15a40f93989946ea897a627c9256",
+     "texture_px": 256,
+     "triangles": 2110
+    }
+   ],
+   "size_m_xyz_godot": [
+    8.0,
+    4.34,
+    8.712
+   ],
+   "source_sha256": "231dc20047314112d03730abc541b26978f4a627a7a858b9fb164a5cdbff448b"
+  },
+  "bld_stone_barn": {
+   "levels": [
+    {
+     "bytes": 584912,
+     "file": "bld_stone_barn_0.glb",
+     "sha256": "aced9a9dd7db4eced2620777d03427550dc190f1208ce459fb6b5268a7d7e725",
+     "texture_px": 1024,
+     "triangles": 11653
+    },
+    {
+     "bytes": 299416,
+     "file": "bld_stone_barn_1.glb",
+     "sha256": "582ef97518cfdcfcfde5bc904bb7991f075f6ada896a941c9a4db8f5371c4c74",
+     "texture_px": 512,
+     "triangles": 5243
+    },
+    {
+     "bytes": 139988,
+     "file": "bld_stone_barn_2.glb",
+     "sha256": "cccf9177dac124d5bd5a480d2209cd4c1a8f1b5c08ff4100db1e1c72c571e62b",
+     "texture_px": 256,
+     "triangles": 1864
+    }
+   ],
+   "size_m_xyz_godot": [
+    7.547,
+    6.2,
+    6.46
+   ],
+   "source_sha256": "3e29bdf1ef6223c1ac4715f6a9f47f0054999f59630982ce9f5491f312611e12"
+  },
+  "bld_taberna": {
+   "levels": [
+    {
+     "bytes": 514172,
+     "file": "bld_taberna_0.glb",
+     "sha256": "bb3e2d12a8d0e452db7c99ba26a15de29fb7b4438af836d9e372c07596593c9e",
+     "texture_px": 1024,
+     "triangles": 11365
+    },
+    {
+     "bytes": 260300,
+     "file": "bld_taberna_1.glb",
+     "sha256": "ce925cc455702867a7cf4ec325d90712f0f6918e75c5fa37096f39cee30f0bd5",
+     "texture_px": 512,
+     "triangles": 5114
+    },
+    {
+     "bytes": 115804,
+     "file": "bld_taberna_2.glb",
+     "sha256": "a167cafb4f28635848d33f16296e7651fc65991ac28ebafc9aef7f6763cc1b52",
+     "texture_px": 256,
+     "triangles": 1817
+    }
+   ],
+   "size_m_xyz_godot": [
+    4.665,
+    4.3,
+    4.639
+   ],
+   "source_sha256": "fd93d1485e34996b57b509b4a1162b56ed9bb4f4e12a9379fe0d7d34336c8fc0"
+  },
+  "bld_temple_tetrastyle": {
+   "levels": [
+    {
+     "bytes": 528012,
+     "file": "bld_temple_tetrastyle_0.glb",
+     "sha256": "137b8b1383b0d43355f3b8b39b2d589f73642a6858f552fcfb13b268302c3b72",
+     "texture_px": 1024,
+     "triangles": 11659
+    },
+    {
+     "bytes": 273740,
+     "file": "bld_temple_tetrastyle_1.glb",
+     "sha256": "1bfa8277a2cf9bce79b5256a3909b3e382979fa2bae77fa9f7d56dccb7f902e0",
+     "texture_px": 512,
+     "triangles": 5245
+    },
+    {
+     "bytes": 124860,
+     "file": "bld_temple_tetrastyle_2.glb",
+     "sha256": "0f883de8445f57a09ea370fa4ace269da15cbaaca54158c520374912b0123963",
+     "texture_px": 256,
+     "triangles": 1865
+    }
+   ],
+   "size_m_xyz_godot": [
+    9.802,
+    14.0,
+    13.093
+   ],
+   "source_sha256": "d9d4a12f5f3bcd73c8157cd3df1f8ab602ecc956002708b2aba2cc44a939d5ce"
+  },
+  "bld_town_gate": {
+   "levels": [
+    {
+     "bytes": 567004,
+     "file": "bld_town_gate_0.glb",
+     "sha256": "b45c5333e596252e5021dfeaa0ccd1f00d1f005da050f67f74caba420d095627",
+     "texture_px": 1024,
+     "triangles": 12670
+    },
+    {
+     "bytes": 298872,
+     "file": "bld_town_gate_1.glb",
+     "sha256": "59e813c7951bb1826b051e7fd84417f3331ce796a3ed6225fe04d47f36ff2eec",
+     "texture_px": 512,
+     "triangles": 5701
+    },
+    {
+     "bytes": 139812,
+     "file": "bld_town_gate_2.glb",
+     "sha256": "68ca0085f24600c0476cb61e16b9176175331e55bf8bf2ba540be1a6e8172d44",
+     "texture_px": 256,
+     "triangles": 2027
+    }
+   ],
+   "size_m_xyz_godot": [
+    12.91,
+    14.0,
+    6.472
+   ],
+   "source_sha256": "311854673b3f372988fa612c01f1202433ac0c3514cccd580624fa04d921d7b9"
+  },
+  "bld_town_wall_a": {
+   "levels": [
+    {
+     "bytes": 495656,
+     "file": "bld_town_wall_a_0.glb",
+     "sha256": "8c78b2e169b21e84895bfcd7105e45ca982ddeeffc09b26994ff670034134419",
+     "texture_px": 1024,
+     "triangles": 13117
+    },
+    {
+     "bytes": 261096,
+     "file": "bld_town_wall_a_1.glb",
+     "sha256": "d46ad3de0ed734df94b10ca2036cd01873c7e4129b2e100eab09c500e524f780",
+     "texture_px": 512,
+     "triangles": 5902
+    },
+    {
+     "bytes": 116512,
+     "file": "bld_town_wall_a_2.glb",
+     "sha256": "5adb0bb288aae4ba40450f02873a473d481ce709bcff565beba59ac74d874468",
+     "texture_px": 256,
+     "triangles": 2098
+    }
+   ],
+   "size_m_xyz_godot": [
+    26.0,
+    8.112,
+    5.609
+   ],
+   "source_sha256": "3941d939af7024e9e6b32ba2d266cf33d964be5d781b98381c8e7ddd4687ee7e"
+  },
+  "bld_town_wall_b": {
+   "levels": [
+    {
+     "bytes": 596476,
+     "file": "bld_town_wall_b_0.glb",
+     "sha256": "2136822a5b899c5483e8925995bd7f456600b27e44d23096a68b9bca3521d4ab",
+     "texture_px": 1024,
+     "triangles": 13366
+    },
+    {
+     "bytes": 314916,
+     "file": "bld_town_wall_b_1.glb",
+     "sha256": "23e05ac79fe0ac7f81b1193cc74d5cb3fd4bbf1ec0ff01540e80126cd5a3238d",
+     "texture_px": 512,
+     "triangles": 6014
+    },
+    {
+     "bytes": 145444,
+     "file": "bld_town_wall_b_2.glb",
+     "sha256": "b48e8f230c44b6fdf05734c77691ab3dd43a50e3df2be6dc5fd0739cc5c25740",
+     "texture_px": 256,
+     "triangles": 2138
+    }
+   ],
+   "size_m_xyz_godot": [
+    26.0,
+    6.427,
+    2.36
+   ],
+   "source_sha256": "7a5446d3fb4f6c0e6cb75147c498eaee0bd8978e5f36a98d17a80c7112856061"
+  },
+  "bld_village_house": {
+   "levels": [
+    {
+     "bytes": 515876,
+     "file": "bld_village_house_0.glb",
+     "sha256": "6010dc788ce8fd1a91657cceb3d096fb714ebdaca76397154da11068b8c25c52",
+     "texture_px": 1024,
+     "triangles": 11112
+    },
+    {
+     "bytes": 257940,
+     "file": "bld_village_house_1.glb",
+     "sha256": "1b6b0e6313e04af0c8add1e4bbbc318be09e37f7c1607ecf6d447ba68ebec943",
+     "texture_px": 512,
+     "triangles": 5000
+    },
+    {
+     "bytes": 110496,
+     "file": "bld_village_house_2.glb",
+     "sha256": "eee500bfd645475c19d8f9685ddd81efa96e3e78b984f24a3434349b0056813b",
+     "texture_px": 256,
+     "triangles": 1777
+    }
+   ],
+   "size_m_xyz_godot": [
+    6.199,
+    5.0,
+    5.688
+   ],
+   "source_sha256": "d3ebb03a19cf3160f1379760a23450b49fbdb873233c1b28bdf9573d49269d2f"
+  },
+  "bld_wall_tower": {
+   "levels": [
+    {
+     "bytes": 521892,
+     "file": "bld_wall_tower_0.glb",
+     "sha256": "0387e3dfc2d174c4c0a4d0190f1df97ab81c3978a382762f952e9d50413df598",
+     "texture_px": 1024,
+     "triangles": 12697
+    },
+    {
+     "bytes": 257216,
+     "file": "bld_wall_tower_1.glb",
+     "sha256": "5266fb43c98eb6cc4b490a6d261ab37bcb9c06e284d54fa602546f55c30cccac",
+     "texture_px": 512,
+     "triangles": 5713
+    },
+    {
+     "bytes": 105360,
+     "file": "bld_wall_tower_2.glb",
+     "sha256": "6f9452a9a3fca29fd3ecfff162697b614eece970070c78eba56b2cdde5705952",
+     "texture_px": 256,
+     "triangles": 2031
+    }
+   ],
+   "size_m_xyz_godot": [
+    7.537,
+    15.0,
+    7.425
+   ],
+   "source_sha256": "10d1f1c13fe31538c246787b1f4218d188b2e89feaa5281375336b8504013161"
+  },
+  "bld_watchtower": {
+   "levels": [
+    {
+     "bytes": 541788,
+     "file": "bld_watchtower_0.glb",
+     "sha256": "98ee51d938e89b1a8fea29098c589db476b58d392c82193adf17ef63bccfedca",
+     "texture_px": 1024,
+     "triangles": 12962
+    },
+    {
+     "bytes": 286172,
+     "file": "bld_watchtower_1.glb",
+     "sha256": "1890e136c3c5177897a41eb43b9c3eafaeac193bd809eb09db25f0c8ffbc013f",
+     "texture_px": 512,
+     "triangles": 5831
+    },
+    {
+     "bytes": 130988,
+     "file": "bld_watchtower_2.glb",
+     "sha256": "9f3c75141b08ee6a90444cf95383f34084152274f53568966932373307dd4e6a",
+     "texture_px": 256,
+     "triangles": 2073
+    }
+   ],
+   "size_m_xyz_godot": [
+    2.864,
+    8.5,
+    3.298
+   ],
+   "source_sha256": "ca93c77d94fc4a810c3e9ab455c21171cd256e57def929c61206270204cddba9"
+  },
+  "bld_wattle_hut": {
+   "levels": [
+    {
+     "bytes": 519584,
+     "file": "bld_wattle_hut_0.glb",
+     "sha256": "940411d3955e649a71a22a20fbf0f3b7527e7d28502c167c7741beb29fccf0d2",
+     "texture_px": 1024,
+     "triangles": 13042
+    },
+    {
+     "bytes": 264316,
+     "file": "bld_wattle_hut_1.glb",
+     "sha256": "c8accd1fbbf1bd7254ee49038daf27af555d429c22a327379dc94594e437924c",
+     "texture_px": 512,
+     "triangles": 5867
+    },
+    {
+     "bytes": 114520,
+     "file": "bld_wattle_hut_2.glb",
+     "sha256": "a14deffe98c9f0db4012f91ca72e0ff39f1247db7154271cdd331c718afc2e9b",
+     "texture_px": 256,
+     "triangles": 2086
+    }
+   ],
+   "size_m_xyz_godot": [
+    4.804,
+    4.3,
+    4.804
+   ],
+   "source_sha256": "d4c808e7abd6cc8fc8c13bc12b18287c5e95c81752baaff866310903a4d273cb"
+  }
+ },
+ "schema": "imperathen.meshy-world-buildings/v1"
+}

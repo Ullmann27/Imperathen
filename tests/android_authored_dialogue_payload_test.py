@@ -121,6 +121,7 @@ class AuthoredDialogueCoverageTest(unittest.TestCase):
                      mock.patch.object(BUILDER, "REPOSITORY", root), \
                      mock.patch.object(BUILDER, "require_export", return_value=proof), \
                      mock.patch.object(BUILDER, "gate_digest", return_value="d" * 64), \
+                     mock.patch.object(BUILDER, "verify_world_quality", return_value="e" * 64), \
                      mock.patch.object(BUILDER, "run") as run:
                     with self.assertRaisesRegex(BUILDER.BuildError, "runtime dialogue export"):
                         BUILDER.build(args, toolchain, {})
@@ -179,6 +180,7 @@ class AuthoredDialogueCoverageTest(unittest.TestCase):
                 with mock.patch.object(BUILDER, "REPOSITORY", root), \
                      mock.patch.object(BUILDER, "require_export", return_value=proof), \
                      mock.patch.object(BUILDER, "gate_digest", return_value="c" * 64), \
+                     mock.patch.object(BUILDER, "verify_world_quality", return_value="e" * 64), \
                      mock.patch.object(BUILDER, "configure_copy"), \
                      mock.patch.object(BUILDER, "write_isolated_settings"), \
                      mock.patch.object(BUILDER, "run", side_effect=run), \

@@ -28,6 +28,8 @@ var original_render_loop := true
 var captures: Array = []
 var timing := {}
 var runtime_observations: Array[Dictionary] = []
+## New Life did not reach the opening film; nothing after it is run.
+var start_refused := false
 var size := Vector2i(1280, 720)
 
 
@@ -129,14 +131,22 @@ func _vid_a_authored_shots() -> Array[String]:
 	return shots
 
 
-func _start() -> void:
+## False when New Life did not open I-00. The run stops there and says what
+## was on screen and why the cast gate refused, instead of reading film beats
+## that do not exist.
+func _start() -> bool:
 	game._start_new_game()
 	await frames()
-	check(game.screen == "opening" and game.opening_sequence.id == "i00_aquileia", "New Life begins with I-00")
+	var sequence_id := str(game.opening_sequence.get("id", "")) if game.opening_sequence is Dictionary else ""
+	if not check(game.screen == "opening" and sequence_id == "i00_aquileia", "New Life begins with I-00"):
+		start_refused = true
+		var reason := str(game._start_cast_problem())
+		printerr("I01_FLOW_START_REFUSED screen=%s sequence=%s cast_gate=%s" % [game.screen, sequence_id if not sequence_id.is_empty() else "none", reason if not reason.is_empty() else "none"])
+		return false
 	game._opening_skip()
 	game._opening_next()
 	await frames(6)
-	check(game.screen == "opening" and game.opening_sequence.id == I01Film.VID_A and game.opening_index == 0, "I-00 chains into VID-A")
+	return check(game.screen == "opening" and game.opening_sequence.id == I01Film.VID_A and game.opening_index == 0, "I-00 chains into VID-A")
 
 
 func _run() -> void:
@@ -156,8 +166,11 @@ func _run() -> void:
 	_check_i01_voice_catalog()
 	print("I01_PHASE vid_a_normal")
 	await _test_vid_a_normal()
-	print("I01_PHASE hud_and_props")
-	if await _test_hud_and_props():
+	if start_refused:
+		print("I01_FLOW_STOPPED New Life did not open I-00; the later phases need the opening film and are not run.")
+	else:
+		print("I01_PHASE hud_and_props")
+	if not start_refused and await _test_hud_and_props():
 		print("I01_PHASE vid_b_interrupted")
 		await _test_vid_b_interrupted()
 		print("I01_PHASE marcus_and_vid_c")
@@ -170,7 +183,7 @@ func _run() -> void:
 	print("I01_FLOW_RUNTIME " + JSON.stringify(runtime_observations))
 	if not capture_dir.is_empty():
 		var file := FileAccess.open(capture_dir.path_join("i01-flow-report.json"), FileAccess.WRITE)
-		file.store_string(JSON.stringify({"checks":checks, "failures":failures, "captures":captures, "timing_film_seconds":timing, "runtime":runtime_observations,
+		file.store_string(JSON.stringify({"checks":checks, "failures":failures, "captures":captures, "timing_film_seconds":timing, "runtime":runtime_observations, "start_refused":start_refused,
 			"size":[size.x, size.y], "renderer":RenderingServer.get_current_rendering_method(),
 			"capture_mode":"on_demand" if capture_on_demand else "continuous",
 			"note":"Engine frames from the production Main; travel between authored points is fixture placement, not a timed walk."}, "\t"))
@@ -193,12 +206,67 @@ func _prop_at_hand(prop: Node3D, hand: String, offset: Vector3) -> bool:
 	return prop.global_position.distance_to(expected) < 0.002
 
 
+## A carried cup stands upright on the stack axis through the live right
+## hand's grip centre for the cup's diameter (derived from the rig).
+func _cup_in_grip(cup: Node3D, props, owner: String) -> bool:
+	var actor = game.world._figure
+	if not is_instance_valid(cup) or not cup.visible or not actor.hand_joints():
+		return false
+	var rig: Skeleton3D = actor._motion.skeleton
+	var basis := rig.global_basis.orthonormalized()
+	var level: float = -props.HAND_CUP_GRIP_HEIGHT - props.HAND_CUP_NEST * float(props.HAND_CUP_STACK.player - props.HAND_CUP_STACK[owner])
+	var bowl := Vector3(.033 * props.CUP_SCALE.x if owner == "player" else 0.0, 0.0, 0.0)
+	var expected: Vector3 = actor.hand_crook("R", props.HAND_CUP_SPAN) + basis * (Vector3.UP * level - bowl)
+	return cup.global_position.distance_to(expected) < 0.002 and cup.global_basis.y.normalized().dot(Vector3.UP) > .985
+
+
+## Palm outside the cups, cups apart: no right-hand joint lies inside any
+## carried cup's wall, and every nested cup's base sits in the cup below it,
+## centred on its rim and clear of its wall.
+func _check_cup_stack(props) -> void:
+	var actor = game.world._figure
+	var rig: Skeleton3D = actor._motion.skeleton
+	var order: Array[String] = []
+	for owner: String in ["julia", "silvanus", "player"]:
+		if props.cup_location(owner) == "hand":
+			order.append(owner)
+	var inside: Array[String] = []
+	for owner: String in order:
+		var cup: Node3D = props.cup_node(owner)
+		var rim: Vector3 = props._cup_mouth_local(owner) * Vector3(1, 0, 1)
+		for bone in rig.get_bone_count():
+			var name := rig.get_bone_name(bone)
+			if not name.begins_with("RightHand") and name != "Hand_R":
+				continue
+			var at: Vector3 = cup.global_transform.affine_inverse() * rig.to_global(rig.get_bone_global_pose(bone).origin) - rim
+			# Outer wall of the scaled cup at this height (6.8 cm base, 9.5 cm
+			# rim), less 5 mm for the joint's own flesh.
+			var wall := lerpf(.0338, .0473, clampf(at.y / .088, 0.0, 1.0)) - .005
+			if at.y > 0.0 and at.y < .088 and Vector2(at.x, at.z).length() < wall:
+				inside.append("%s in %s" % [name, owner])
+	check(order.size() == 3 and inside.is_empty(), "No right-hand joint is inside a carried cup %s" % [inside])
+	for index in range(1, order.size()):
+		var below: Node3D = props.cup_node(order[index - 1])
+		var above: Node3D = props.cup_node(order[index])
+		var axis_below: Vector3 = props._cup_mouth_local(order[index - 1]) * Vector3(1, 0, 1)
+		var base: Vector3 = below.global_transform.affine_inverse() * (above.global_transform * (props._cup_mouth_local(order[index]) * Vector3(1, 0, 1))) - axis_below
+		check(base.y >= .045 and Vector2(base.x, base.z).length() < .004,
+			"%s nests in %s with its base %.3f m up, centred" % [order[index], order[index - 1], base.y])
+
+
 ## The visible grip is the measured GLB handle, not the jug's mesh origin.
 ## Derive the expected palm target from the live skeleton independently of
 ## the jug transform. This tests the contact anchor, not individual fingers.
+## Measured on the pose that is drawn: after the skeleton's update, when the
+## hand modifiers of a Meshy figure (hand_care.gd) have run and the props
+## have followed the hand (i01_props.gd _move_held_props on skeleton_updated).
 func _check_jug_grip(jug: Node3D, label: String) -> void:
 	var rig: Skeleton3D = game.world._figure._motion.skeleton
 	if not check(is_instance_valid(jug) and jug.is_visible_in_tree() and is_instance_valid(rig), label + ": visible pitcher and actual rig"):
+		return
+	print("I01_JUG_GRIP_BETWEEN_FRAMES ", label, " error_m=", _jug_grip_error(jug, rig))
+	await rig.skeleton_updated
+	if not check(is_instance_valid(jug) and jug.is_visible_in_tree() and is_instance_valid(rig), label + ": visible pitcher and actual rig when drawn"):
 		return
 	var hand := rig.find_bone("Hand_L")
 	if not check(hand >= 0, label + ": actual left wrist exists"):
@@ -208,9 +276,32 @@ func _check_jug_grip(jug: Node3D, label: String) -> void:
 	if rig.get_bone_global_rest(hand).origin.x < 0.0:
 		expected_basis *= Basis(Vector3.UP, PI)
 	var palm := wrist + expected_basis * Vector3(0, 0, 0.035)
+	# A hand with finger joints holds the handle in the crook of its closed
+	# fingers; only a jointless hand keeps the former point before the wrist.
+	var figure = game.world._figure
+	if figure._hands.jointed():
+		palm = figure.hand_crook("L")
 	var error_m := jug.to_global(Vector3(0.168, 0.28, 0)).distance_to(palm)
-	check(error_m < 0.002, label + ": measured GLB handle within 2 mm of palm target (" + str(error_m) + ")")
+	print("I01_JUG_GRIP_DRAWN ", label, " error_m=", error_m)
+	check(error_m < 0.002, label + ": measured GLB handle within 2 mm of the hand's grip point (" + str(error_m) + ")")
 	check(jug.global_basis.y.normalized().dot(Vector3.UP) > 0.98, label + ": pitcher stays upright during carry")
+
+
+func _jug_grip_error(jug: Node3D, rig: Skeleton3D) -> float:
+	var hand := rig.find_bone("Hand_L")
+	if hand < 0:
+		return INF
+	var wrist := rig.to_global(rig.get_bone_global_pose(hand).origin)
+	var expected_basis := rig.global_basis.orthonormalized()
+	if rig.get_bone_global_rest(hand).origin.x < 0.0:
+		expected_basis *= Basis(Vector3.UP, PI)
+	var palm := wrist + expected_basis * Vector3(0, 0, 0.035)
+	# A hand with finger joints holds the handle in the crook of its closed
+	# fingers; only a jointless hand keeps the former point before the wrist.
+	var figure = game.world._figure
+	if figure._hands.jointed():
+		palm = figure.hand_crook("L")
+	return jug.to_global(Vector3(0.168, 0.28, 0)).distance_to(palm)
 
 
 ## Cover every authored branch, not just the one dialogue path the player
@@ -239,7 +330,10 @@ func _check_exact_voice(text: String, speaker: String, id: String) -> void:
 
 func _test_vid_a_normal() -> void:
 	# T19: normal film start, AwaitChoice, commit, exact handoff to play.
-	await _start()
+	if not await _start():
+		return
+	var marker: MeshInstance3D = game.world.get_node_or_null("Player/PlayerOverviewMarker")
+	check(marker != null and not marker.is_visible_in_tree(), "The overview marker cannot appear beneath the player in the breakfast cinematic")
 	var opening_beat := _beat()
 	check(bool(opening_beat.get("silent", false)) and str(opening_beat.shot_id) == "i01_table_wide" and str(opening_beat.line_id).is_empty() and float(opening_beat.duration) >= 4.0 and float(opening_beat.duration) <= 7.0 and not game.opening_voice.is_active(), "VID-A SHOT 01: silent wide room shot of 4–7 s before the first line")
 	var choice_index := _vid_a_index("i01_a_choice")
@@ -342,8 +436,9 @@ func _test_hud_and_props() -> bool:
 	check(is_instance_valid(carried_cup) and props.cup_node("silvanus") == carried_cup
 		and carried_cup.get_parent() == props and props.cup_location("silvanus") == "hand",
 		"Carried cup survives model replacement as the same visible node")
-	check(_prop_at_hand(carried_cup, "Hand_R", props.HAND_CUPS.silvanus),
-		"The same cup follows the new model's right hand within 2 mm")
+	check(_cup_in_grip(carried_cup, props, "silvanus"),
+		"The same cup follows the new model's right-hand grip within 2 mm, upright")
+	_check_cup_stack(props)
 	await capture("cups-in-hand")
 	check(game.ui._hud_labels.compact_life.text.contains("Drei Becher"), "Carried cups appear contextually on the objective card")
 	_place(I01.POINTS.player_table)
@@ -366,7 +461,7 @@ func _test_hud_and_props() -> bool:
 	await _interact()
 	check(_childhood().screenplay.i01_water == "empty_jug" and props.jug_in_hand() and not props.full_jug_carried(), "Real pickup gives the empty jug")
 	await frames(40)
-	_check_jug_grip(props.jug_node(), "Empty family pitcher")
+	await _check_jug_grip(props.jug_node(), "Empty family pitcher")
 	await capture("empty-jug")
 	if not await _test_well_transaction_guards(props):
 		# Preserve the actual failed state in the report; a broken water
@@ -395,28 +490,32 @@ func _test_hud_and_props() -> bool:
 	check(is_instance_valid(carried_jug) and props.jug_node() == carried_jug
 		and carried_jug.get_parent() == props and props.full_jug_carried(),
 		"The filled jug survives a second model replacement and remains in two-hand carry")
-	_check_jug_grip(carried_jug, "Full family pitcher after model replacement")
+	await _check_jug_grip(carried_jug, "Full family pitcher after model replacement")
 	_place(I01.POINTS.player_table)
 	await _interact()
 	check(_childhood().screenplay.i01_water == "poured" and game.screen == "opening" and game.opening_sequence.id == I01Film.VID_B, "Return with water directly opens the continuation film")
 	check(not props.jug_in_hand() and props.jug_animating(),"Film owns the actual sequential pour")
-	game._opening_process(1.55)
+	_sample_pour_ticks(props, 1.55)
 	check(props._water.julia.visible and not props._water.silvanus.visible and not props._water.player.visible,"Only first cup is filling")
 	check(props._water_motion.stream.any(func(item: MeshInstance3D)->bool: return item.visible),"The water stream is actual visible geometry")
 	var first_focus: Vector3 = props.cinematic_pour_focus()
 	check(first_focus.is_finite(), "First pour has a live world-space camera focus")
 	_check_live_pour_focus(props, "julia")
+	_check_pour_grip(props, "julia")
+	_check_player_bare("Film first pour")
 	await capture("film-first-cup-pour")
-	game._opening_process(1.75)
+	_sample_pour_ticks(props, 1.75)
 	check(props._water.julia.visible and props._water.silvanus.visible and not props._water.player.visible,"Second cup starts after first, not before")
 	_check_live_pour_focus(props, "silvanus")
+	_check_pour_grip(props, "silvanus")
 	check(props.cinematic_pour_focus().distance_to(first_focus) > 0.2, "Insert follows the physical receiver instead of a fixed tabletop point")
 	await capture("film-second-cup-pour")
-	game._opening_process(1.75)
+	_sample_pour_ticks(props, 1.75)
 	check(props._water.player.visible,"Third cup is now filling")
 	_check_live_pour_focus(props, "player")
+	_check_pour_grip(props, "player")
 	await capture("film-third-cup-pour")
-	game._opening_process(1.60)
+	_sample_pour_ticks(props, 1.60)
 	check(not props.jug_animating() and carried_jug.global_position.distance_to(props.world_point(props.JUG_TABLE)) < .025,"The same jug settles at the real table")
 	check(not props.cinematic_pour_focus().is_finite(), "Finished pour releases the dynamic camera focus")
 	for owner: String in I01.CUPS:
@@ -487,10 +586,76 @@ func _wait_water_phase(props: Node3D, phase: String) -> bool:
 	return false
 
 
+func _sample_pour_ticks(props, seconds: float) -> void:
+	var figure: Node3D = game.world.get_cinematic_figure("player")
+	var rig: Skeleton3D = figure._motion.skeleton
+	var right := rig.find_bone("Hand_R")
+	var jug: Node3D = props.jug_node()
+	var last := figure.global_position
+	var furthest_step := 0.0
+	var grip_errors := Vector2.ZERO
+	var flowing := 0
+	var transit := Vector2.ZERO
+	var withdrawal := 0.0
+	var remaining := seconds
+	while remaining > .00001:
+		var step := minf(1.0/60.0,remaining)
+		game._opening_process(step)
+		furthest_step = maxf(furthest_step,last.distance_to(figure.global_position))
+		last = figure.global_position
+		var bearing := rig.to_global(rig.get_bone_global_pose(right)*figure._hands.contact_centre("R",1.0))
+		var hand := Vector2(figure.hand_crook("L").distance_to(jug.to_global(props.JUG_GRIP)),
+			bearing.distance_to(jug.to_global(props.JUG_SUPPORT)))
+		if game.opening_elapsed < props.POUR_DURATION-.36:
+			transit = transit.max(hand)
+		elif game.opening_elapsed >= props.POUR_DURATION-.035 and game.opening_elapsed < props.POUR_DURATION:
+			withdrawal = minf(hand.x,hand.y)
+		if props._water_motion.stream.any(func(item: MeshInstance3D)->bool: return item.visible):
+			grip_errors = grip_errors.max(hand)
+			flowing += 1
+		remaining -= step
+	print("I01_POUR_TICKS root_step_mm=%.2f flowing_ticks=%d flow_hand_mm=%s transit_hand_mm=%s withdrawal_mm=%.1f" % [
+		furthest_step*1000.0,flowing,grip_errors*1000.0,transit*1000.0,withdrawal*1000.0])
+	check(transit.x < .002 and transit.y < .002,"Both hands keep the full jug through the approach, between cups and during setdown")
+	if not props.jug_animating():
+		check(withdrawal > .07,"Both open hands visibly leave the resting jug after setdown")
+	check(furthest_step < .026,"The original player capsule advances by less than 2.6 cm per 60 Hz frame")
+	check(grip_errors.x < .002 and grip_errors.y < .002,"Both real hand anchors stay on the original pitcher throughout the stream")
+
+
+## During the film's pour the jug must hang in the closed left hand of the
+## pourer exactly as in the carry: the same measured handle point, 2 mm.
+## A jug that tilts on its own with the hand somewhere else is no pour.
+func _check_pour_grip(props, owner: String) -> void:
+	var jug: Node3D = props.jug_node()
+	var figure = game.world._figure
+	var rig: Skeleton3D = figure._motion.skeleton
+	if not check(is_instance_valid(jug) and is_instance_valid(rig), "Pour into %s: pitcher and pourer's rig exist" % owner):
+		return
+	var hand := rig.find_bone("Hand_L")
+	var wrist := rig.to_global(rig.get_bone_global_pose(hand).origin)
+	var palm: Vector3 = figure.hand_crook("L") if figure._hands.jointed() else wrist
+	var handle := jug.to_global(Vector3(0.168, 0.28, 0))
+	var error_m := handle.distance_to(palm)
+	print("I01_POUR_GRIP owner=%s error_m=%.4f pourer=%s handle=%s palm=%s" % [owner, error_m, figure.global_position, handle, palm])
+	check(error_m < 0.002, "Pour into %s: the handle lies in the pourer's closed hand (%.4f m)" % [owner, error_m])
+	var clearance := jug.to_global(props.JUG_POUR_LIP)-props._cup_mouth(owner) as Vector3
+	print("I01_POUR_LIP owner=%s clearance_mm=%.2f lateral_mm=%.2f" % [owner,clearance.y*1000.0,clearance.slide(Vector3.UP).length()*1000.0])
+	check(clearance.y > .012 and clearance.y <= .03 and clearance.slide(Vector3.UP).length() < .003,
+		"The real tipped rim clears the actual cup by at most 3 cm: "+owner)
+
+
 func _check_live_pour_focus(props, owner: String) -> void:
 	var cup: Node3D = props.cup_node(owner)
-	var expected := cup.to_global(Vector3(.033 if owner == "player" else 0.0, .147, 0)).lerp(
-		props.jug_node().to_global(props.JUG_MOUTH), 0.5)
+	# The authored GLB mouth, carried through the cup mesh's own (scaled) pose.
+	var cup_mesh: MeshInstance3D
+	for mesh: MeshInstance3D in cup.find_children("*", "MeshInstance3D", true, false):
+		if mesh.name != "Water" and mesh.mesh != null:
+			cup_mesh = mesh
+			break
+	var mouth_owner: Node3D = cup_mesh if cup_mesh != null else cup
+	var expected := mouth_owner.to_global(Vector3(.033 if owner == "player" else 0.0, .147, 0)).lerp(
+		props.jug_node().to_global(props.JUG_POUR_LIP), 0.5)
 	var focus: Vector3 = props.cinematic_pour_focus()
 	check(focus.is_equal_approx(expected), "Camera focus matches real water endpoints: " + owner)
 	var camera: Camera3D = game.opening_director.camera
@@ -563,17 +728,33 @@ func _check_vid_b_direction() -> void:
 	var first_phase: float = father.get("phase")
 	game._opening_process(total * 0.02)
 	check(director.shot_id == "i01_react_boy" and director._speaker == father, "Production reaction cut retains the original speaking figure")
-	check(is_equal_approx(float(father.get("phase")), fposmod(float(game.opening_elapsed) / 1.7, 1.0)) and is_equal_approx(first_phase, fposmod(before_cut / 1.7, 1.0)), "Body animation phase follows absolute beat seconds on both sides of the cut")
+	# Meshy's own talk clip at its recorded speed (1.0x), on the absolute beat
+	# clock: no 1.7 s window that compressed the gesture (device test 05.12.).
+	check(is_equal_approx(float(father.get("phase")), father.dialogue_phase("talk", float(game.opening_elapsed))) and is_equal_approx(first_phase, father.dialogue_phase("talk", before_cut)), "Body animation phase follows absolute beat seconds on both sides of the cut")
 	check(game.opening_voice.face == current_face and str(game.opening_voice.current.get("line_id","")) == line_id, "Camera cut does not rebind the voice or viseme track")
 	game._opening_process(total * 0.25)
-	check(director.shot_id == "i01_close_speaker" and director._speaker == father and is_equal_approx(float(father.get("phase")), fposmod(float(game.opening_elapsed) / 1.7, 1.0)), "Returning to the speaker retains continuous beat timing")
+	check(director.shot_id == "i01_close_speaker" and director._speaker == father and is_equal_approx(float(father.get("phase")), father.dialogue_phase("talk", float(game.opening_elapsed))), "Returning to the speaker retains continuous beat timing")
 	game.opening_index = original_index
 	game._opening_present()
+
+
+## Film shots show the Player node's figure and nothing else of it: no ground
+## ring, marker or helper mesh hangs visibly under the Player.
+func _check_player_bare(label: String) -> void:
+	var player: Node3D = game.world.get_node("Player")
+	var figure: Node = game.world._figure
+	var extra: Array[String] = []
+	for item: Node in player.find_children("*", "GeometryInstance3D", true, false):
+		var geometry := item as GeometryInstance3D
+		if geometry.is_visible_in_tree() and not (figure != null and (geometry == figure or figure.is_ancestor_of(geometry))):
+			extra.append(str(player.get_path_to(geometry)))
+	check(extra.is_empty(), "%s: no visible mesh under the Player besides the figure %s" % [label, extra])
 
 
 func _test_vid_b_interrupted() -> void:
 	# T20 at VID-B: skip lands on the topic choice without choosing.
 	var before := JSON.stringify(game.model.data.village.childhood)
+	_check_player_bare("VID-B table shot")
 	await capture("vid-b-0-table")
 	_check_vid_b_direction()
 	var choice_index: int = game.opening_sequence.beats.map(func(b): return str(b.id)).find("i01_b_choice")
@@ -581,6 +762,24 @@ func _test_vid_b_interrupted() -> void:
 	await frames(3)
 	check(str(_beat().get("id", "")) == "i01_b_choice" and game._film_choice_open(_beat()), "T20: skip stops at the open table-talk choice")
 	check(JSON.stringify(game.model.data.village.childhood) == before, "T20: skip makes no choice")
+	# The choice can remain open. On the original actor rigs, keep the
+	# father's eyes clear of the lower card; the near head of the boy must
+	# stay behind the choice camera instead of filling the foreground.
+	var director: Node3D = game.opening_director
+	var father: Node3D = game.world.get_cinematic_figure("silvanus")
+	var boy: Node3D = game.world.get_cinematic_figure("player")
+	if check(is_instance_valid(father) and is_instance_valid(boy), "Topic shot uses its two staged actors"):
+		for fraction: float in [0.0, 0.5, 1.0]:
+			director.sample("i01_topic_choice", fraction)
+			var lens: Camera3D = director.camera
+			var eyes: Vector3 = father.gaze_anchor()
+			var on_screen := lens.unproject_position(eyes) / Vector2(root.size)
+			check(lens.is_position_in_frustum(eyes) and Rect2(.20, .12, .60, .53).has_point(on_screen),
+				"Topic shot retains Silvanus above the choices at %.1f" % fraction)
+			var boy_eyes: Vector3 = boy.gaze_anchor()
+			check(lens.to_local(boy_eyes).z > .10,
+				"Topic shot leaves the near head behind the camera plane at %.1f" % fraction)
+		director.sample("i01_topic_choice", 0.0)
 	await capture("vid-b-choice")
 	# T21: Android Back pauses; suspension checkpoints; Continue resumes here.
 	root.go_back_requested.emit()
@@ -640,7 +839,7 @@ func _test_marcus_and_vid_c() -> void:
 	var props = game.world.i01_props
 	var jug: Node3D = props.jug_node()
 	await frames(40)
-	_check_jug_grip(jug, "Later delivery to Silvanus")
+	await _check_jug_grip(jug, "Later delivery to Silvanus")
 	await capture("father-delivery-jug")
 	var father: Vector2 = Life.actor_position(game.model.data, "silvanus")
 	_place(father + Vector2(0.6, 0.6))
@@ -682,7 +881,8 @@ func _test_marcus_and_vid_c() -> void:
 
 func _test_vid_a_skip_and_resume() -> void:
 	# T20/T21 on VID-A in a fresh life; also absent Marcus and contact choice.
-	await _start()
+	if not await _start():
+		return
 	var before := JSON.stringify(game.model.data)
 	game.opening_overlay._request_skip()
 	await frames(3)
@@ -779,7 +979,8 @@ func _test_film_aborted_equivalence() -> void:
 	# "Film abgebrochen": watching VID-B fully or skipping it leads to the same state.
 	var results: Array[String] = []
 	for watch in [true, false]:
-		await _start()
+		if not await _start():
+			return
 		game._opening_skip()
 		await frames(2)
 		await _press_choice("i01_talk")

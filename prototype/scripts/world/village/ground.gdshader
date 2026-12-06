@@ -6,6 +6,7 @@ render_mode diffuse_burley, specular_schlick_ggx;
 #include "res://scripts/world/land/land_surface.gdshaderinc"
 uniform sampler2D bed_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float wetness : hint_range(0,1) = 0.0;
+uniform float snow_cover : hint_range(0,1) = 0.0;
 uniform float relief_strength = 0.75;
 uniform float frontier_expanded = 0.0;
 // The water surfaces at a spring at the hill foot; banks and bed begin there.
@@ -46,7 +47,10 @@ void fragment() {
 	vec2 vuv=p*verge_uv_scale;
 	vec2 ruv=land_road_uv(p);
 	vec3 soil=texture(road_color,ruv).rgb;
-	vec3 sod=texture(verge_color,vuv).rgb;
+	// Same turf as the regional terrain: untiled near, its mean far away.
+	float turn=land_turf_blend(p);
+	float close_up=1.0-smoothstep(45.0,150.0,length(VERTEX));
+	vec3 sod=mix(verge_mean*(.9+.2*fine.g),land_turf_color(vuv,turn),close_up);
 	sod=land_meadow(sod,p,grain,large,fine);
 	float grooves=(1.0-smoothstep(.055,.19,abs(lane-.70-.045*sin(p.y*1.18))))*longitudinal;
 	grooves=max(grooves,(1.0-smoothstep(.035,.18,abs(crossroad-.68)))*transverse);
@@ -62,11 +66,15 @@ void fragment() {
 	vec3 bed=texture(bed_color,p*.47).rgb*mix(vec3(.80,.78,.70),vec3(.42,.47,.40),depth);
 	float damp=(1.0-smoothstep(.0,.55,shore+grain))*step(shore,90.0);
 	ALBEDO=mix(textured*(1.0-damp*.30)*(1.0-wetness*.10),bed,under);
-	vec3 surface=mix(texture(verge_relief,vuv).rgb,texture(road_relief,ruv).rgb,wear);
+	vec3 surface=mix(land_turf_relief(vuv,turn),texture(road_relief,ruv).rgb,wear);
 	surface.r+=cultivated*.085*cos((p.x-6.73)*8.37758+.14*sin(p.y*1.80));
 	NORMAL_MAP=vec3(surface.rg,sqrt(max(.012,1.0-dot(surface.rg*2.0-1.0,surface.rg*2.0-1.0)))*.5+.5);
-	NORMAL_MAP_DEPTH=relief_strength;
+	NORMAL_MAP_DEPTH=relief_strength*mix(close_up,1.0,max(wear,cultivated));
 	ROUGHNESS=clamp(surface.b-wetness*(.10+.31*wear)-damp*.22-under*.2,.33,1.0);
+	vec4 lying=land_snow(ALBEDO,p,snow_cover*(1.0-under),0.0,max(wear,cultivated*.5),fine);
+	ALBEDO=lying.rgb;
+	ROUGHNESS=mix(ROUGHNESS,.8,lying.a);
+	NORMAL_MAP_DEPTH*=1.0-.7*lying.a;
 	SPECULAR=.27;
 	FOG=land_haze(VERTEX,ground_y,0.0);
 }

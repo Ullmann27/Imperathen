@@ -3,23 +3,160 @@ extends RefCounted
 ## Four imported tiers are required together so distance cannot swap identity.
 
 const PATH := "res://assets/meshy/characters/%s_%d.glb"
-const SUPPORTED := ["unit_roman_signifer", "unit_germanic_axe_fighter", "unit_legacy_blacksmith", "unit_legacy_tunic_villager"]
+const SUPPORTED := ["unit_roman_signifer", "unit_germanic_axe_fighter", "unit_legacy_blacksmith", "unit_legacy_tunic_villager", "story_julia", "story_silvanus", "story_aurelia", "story_decimus", "story_cassia", "story_severus", "story_marcus", "story_titus",
+	"story_gaius", "story_felix", "story_octavia",
+	"story_terentia_r2", "story_philon", "story_rutilus", "story_malchio",
+	"story_town_freedman", "story_town_servant", "story_town_farmer", "story_town_greying_man",
+	"story_town_cloth_merchant", "story_town_townsman", "story_town_woman", "combat_hero", "combat_legionary", "combat_raider",
+	"combat_archer", "combat_spearman", "combat_officer", "story_player_youth"]
 ## A recovered story face belongs to that person, not to a random crowd slot.
-const OWNER_STORY := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy_tunic_villager"}
+## The story_* figures are the owner's individual Meshy originals with Meshy's
+## own skeleton and clips (tools/characters/build_story_parent.py).
+const OWNER_STORY := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy_tunic_villager", "julia": "story_julia", "silvanus": "story_silvanus",
+	"aurelia": "story_aurelia", "decimus": "story_decimus", "cassia": "story_cassia", "severus": "story_severus",
+	# The veteran who trains the village boys: no resident slot, he stands at the
+	# training yard. He is not the carter Titus of the village.
+	"magister_titus": "story_titus",
+	# Residents of Valdora with a figure of their own (03.12.2026), each a person
+	# with their own face.
+	"gaius": "story_gaius", "felix": "story_felix", "octavia": "story_octavia",
+	"terentia": "story_terentia_r2", "philon": "story_philon", "rutilus": "story_rutilus", "malchio": "story_malchio",
+	# Town pool commissioned on 04.12.2026 (tools/characters/build_story_parent.py):
+	# seven Meshy figures cast to the residents whose age and trade they show.
+	# The carter Titus is played by the cloth merchant figure.
+	"hilarus": "story_town_freedman", "marcellus": "story_town_servant", "leontius": "story_town_farmer",
+	"cassian": "story_town_greying_man", "titus": "story_town_cloth_merchant", "naso": "story_town_townsman",
+	"livia": "story_town_woman"}
+## Unnamed fighters the owner commissioned on 04.12.2026: each combat role is
+## one exact Meshy figure with its own skeleton and clips. A role never borrows
+## a resident's face, and a resident never fills a combat role.
+const COMBAT_CAST := {"player": "combat_hero", "legionary": "combat_legionary", "raider": "combat_raider",
+	"axe_fighter": "unit_germanic_axe_fighter", "archer": "combat_archer", "spearman": "combat_spearman", "officer": "combat_officer"}
+## The village boy Marcus as a child: his own figure with his own skeleton and
+## clips. He is the player's friend, never a resident slot, and he is not the
+## separate arena Marcus (marcus_model.gd), who keeps his own files.
+const YOUTH_FRIEND := "story_marcus"
+## The player as the village boy (05.12.2026): his own Meshy figure, rigged by
+## Meshy with finger joints, on Meshy's clips. Only the player wears him.
+const PLAYER_YOUTH := "story_player_youth"
+## The one appearance each named original may be shown as.
+const OWNER_APPEARANCE := {"julia": "civilian_woman", "aurelia": "civilian_woman", "cassia": "civilian_woman", "decimus": "elder", "severus": "legionary",
+	"octavia": "civilian_woman", "terentia": "civilian_woman", "leontius": "elder", "livia": "civilian_woman"}
+
+## Metres one cycle of the figure's own walking and running clip covers,
+## measured on the feet by tools/characters/build_story_parent.py.
+const OWNER_STRIDES := {
+	"story_julia": {"march": 1.418, "run": 2.981},
+	"story_silvanus": {"march": 1.356, "run": 2.843},
+	"story_aurelia": {"march": 1.348, "run": 2.831},
+	"story_decimus": {"march": 1.530, "run": 3.245},
+	"story_cassia": {"march": 1.474, "run": 3.080},
+	"story_severus": {"march": 1.351, "run": 2.812},
+	"story_marcus": {"march": 1.174, "run": 2.465},
+	"story_titus": {"march": 1.390, "run": 2.868},
+	"story_gaius": {"march": 1.337, "run": 2.852},
+	"story_octavia": {"march": 1.280, "run": 2.639},
+	"story_felix": {"march": 1.356, "run": 2.812},
+	"story_terentia_r2": {"march": 1.385, "run": 2.812},
+	"story_philon": {"march": 1.414, "run": 2.922},
+	"story_rutilus": {"march": 1.503, "run": 3.109},
+	"story_malchio": {"march": 1.457, "run": 3.011},
+	"story_town_freedman": {"march": 1.264, "run": 2.693},
+	"story_town_servant": {"march": 1.326, "run": 2.822},
+	"story_town_farmer": {"march": 1.283, "run": 2.746},
+	"story_town_greying_man": {"march": 1.325, "run": 2.833},
+	"story_town_cloth_merchant": {"march": 1.237, "run": 2.648},
+	"story_town_townsman": {"march": 1.34, "run": 2.782},
+	"story_town_woman": {"march": 1.338, "run": 2.777},
+	"combat_hero": {"march": 1.414, "run": 2.934},
+	"combat_legionary": {"march": 1.362, "run": 2.774},
+	"combat_raider": {"march": 1.367, "run": 2.778},
+	"combat_archer": {"march": 1.385, "run": 2.859},
+	"combat_spearman": {"march": 1.254, "run": 2.61},
+	"combat_officer": {"march": 1.351, "run": 2.788},
+	# The boy's own march and run with their loop closed (OWNER_LOOP_GAPS):
+	# measured in the game on the closed clips by the same rule as
+	# ground_stride (median speed of a planted ankle x cycle length, 05.12.2026).
+	# Before closing: 1.145 / 2.326 (build tool), 1.133 / 2.316 (same rule).
+	"story_player_youth": {"march": 1.168, "run": 2.423},
+}
+
+## Meshy's own walk and run of the boy end one key before their first key, so
+## a looping clip jumps a whole key interval at the wrap in no time (Foot_L
+## 8 cm in the walk, 12 cm in the run). Seconds of playback between the last
+## key and the first one, measured on the clips: the wrap step against the
+## speed around it (least squares over all joints: walk 0.035 s; run 0.063 s,
+## where one key interval already brings the wrap below the cycle's own
+## largest change of speed). Timing only: Godot interpolates between two of
+## Meshy's keys. Other figures' clips are not closed here.
+const OWNER_LOOP_GAPS := {"story_player_youth": {"march": 1.0 / 30.0, "run": 1.0 / 30.0}}
+
+## Where each figure's own walk and run put the feet on the ground, measured on
+## its clips (ankle within 2.5 cm of its lowest, the rule of ground_stride; the
+## boy on his closed loops, 05.12.2026): [second of the right heel strike,
+## share of one cycle a sole is held, second of the left heel strike]. The
+## game's foot lock assumed the right heel strikes at phase 0 and the left half
+## a cycle later; Meshy's walks strike a quarter cycle later and their runs put
+## the left foot down 0.44-0.48 of a cycle after the right. The held share is
+## the shorter of the two measured windows, so no swinging foot is ever held.
+## story_town_servant walks on the ball of his left foot (its ankle stays
+## 3-4 cm above its lowest through stance): his right window gives the share.
+const OWNER_CONTACTS := {
+	"story_player_youth": {"march": [0.743, 0.488, 0.245], "run": [0.367, 0.146, 0.690]},
+	"story_marcus": {"march": [0.710, 0.440, 0.235], "run": [0.499, 0.163, 0.150]},
+	"story_julia": {"march": [0.748, 0.513, 0.254], "run": [0.511, 0.173, 0.182]},
+	"story_silvanus": {"march": [0.727, 0.504, 0.246], "run": [0.506, 0.175, 0.173]},
+	"story_aurelia": {"march": [0.735, 0.519, 0.252], "run": [0.508, 0.179, 0.181]},
+	"story_decimus": {"march": [0.738, 0.467, 0.250], "run": [0.506, 0.150, 0.173]},
+	"story_cassia": {"march": [0.752, 0.485, 0.256], "run": [0.511, 0.175, 0.174]},
+	"story_severus": {"march": [0.731, 0.506, 0.246], "run": [0.506, 0.169, 0.173]},
+	"story_titus": {"march": [0.740, 0.513, 0.254], "run": [0.509, 0.173, 0.184]},
+	"story_gaius": {"march": [0.733, 0.515, 0.254], "run": [0.509, 0.169, 0.186]},
+	"story_felix": {"march": [0.731, 0.513, 0.248], "run": [0.506, 0.173, 0.176]},
+	"story_octavia": {"march": [0.733, 0.481, 0.240], "run": [0.509, 0.179, 0.159]},
+	"story_town_freedman": {"march": [0.744, 0.517, 0.258], "run": [0.512, 0.171, 0.188]},
+	"story_town_servant": {"march": [0.771, 0.488, 0.258], "run": [0.513, 0.152, 0.168]},
+	"story_town_farmer": {"march": [0.733, 0.510, 0.250], "run": [0.509, 0.179, 0.176]},
+	"story_town_greying_man": {"march": [0.733, 0.506, 0.250], "run": [0.508, 0.179, 0.174]},
+	"story_town_cloth_merchant": {"march": [0.731, 0.525, 0.250], "run": [0.508, 0.177, 0.184]},
+	"story_town_townsman": {"march": [0.731, 0.477, 0.258], "run": [0.506, 0.173, 0.173]},
+	"story_town_woman": {"march": [0.735, 0.515, 0.248], "run": [0.506, 0.171, 0.177]},
+}
+
+
+static func owner_stride(asset_id: String, action: String) -> float:
+	return float((OWNER_STRIDES.get(asset_id, {}) as Dictionary).get(action, 0.0))
+
+
+static func owner_loop_gap(asset_id: String, action: String) -> float:
+	return float((OWNER_LOOP_GAPS.get(asset_id, {}) as Dictionary).get(action, 0.0))
+
+
+## [second of the right heel strike, held share of the cycle, second of the
+## left heel strike], or [] where the figure's clips follow the game's own
+## convention.
+static func owner_contact(asset_id: String, action: String) -> Array:
+	return (OWNER_CONTACTS.get(asset_id, {}) as Dictionary).get(action, []) as Array
 
 static func story_asset(id: String, origin: String, years: int, appearance: String) -> String:
-	if origin != "italia" or years < 18 or appearance != "civilian_man":
+	if origin != "italia" or years < 18 or appearance != str(OWNER_APPEARANCE.get(id, "civilian_man")):
 		return ""
 	var asset := str(OWNER_STORY.get(id, ""))
 	return asset if has_complete_set(asset) else ""
 
 
 static func owner_asset_allowed(asset: String, named_id: String) -> bool:
+	if asset == YOUTH_FRIEND or asset == PLAYER_YOUTH:
+		return false
 	return asset not in OWNER_STORY.values() or OWNER_STORY.get(named_id, "") == asset
 
 
 static func is_owner_civilian(asset: String) -> bool:
-	return asset in OWNER_STORY.values()
+	return asset in OWNER_STORY.values() or asset == YOUTH_FRIEND or asset == PLAYER_YOUTH
+
+
+static func youth_friend_installed() -> bool:
+	return has_complete_set(YOUTH_FRIEND)
 
 
 static func has_complete_set(stable_id: String) -> bool:

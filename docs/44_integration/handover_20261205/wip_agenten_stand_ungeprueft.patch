@@ -1,0 +1,1246 @@
+diff --git a/prototype/scripts/audio/face_driver.gd b/prototype/scripts/audio/face_driver.gd
+index 8c5aaabe..4f19330f 100644
+--- a/prototype/scripts/audio/face_driver.gd
++++ b/prototype/scripts/audio/face_driver.gd
+@@ -49,6 +49,10 @@ const ACTIVITY_SIL := 0
+ @export var jaw_axis := Vector3(1.0, 0.0, 0.0)
+ @export var jaw_bone_name := "Jaw"
+ @export var blink_enabled := true
++## A full "JawOpen" morph equals this share of jaw_max_angle. Hero morphs: 1.0
++## (12 deg, extend_adult_rig.py). Meshy story faces turn 6 deg (add_face_shapes.py
++## JAW_TURN_DEG), so the caller sets 13/6 to reach the same speech range.
++@export var jaw_morph_gain := 1.0
+ 
+ var track: Dictionary = {}
+ ## Callable returning the dialogue clock in seconds since line start.
+@@ -233,7 +237,9 @@ func _shape_weight(name: String) -> float:
+ 		"jaw_open", "jawOpen", "JawOpen":
+ 			# Rigs with a Jaw bone open the mouth through the bone; a mesh-level
+ 			# jaw morph on the same face would double the opening.
+-			return float(params.jaw_open) * (0.0 if _jaw != -1 and name != "jaw_open" else 1.0)
++			if _jaw != -1 and name != "jaw_open":
++				return 0.0
++			return float(params.jaw_open) * (jaw_morph_gain if name == "JawOpen" else 1.0)
+ 		"lip_round":
+ 			return float(params.lip_round)
+ 		"mouthFunnel":
+diff --git a/prototype/scripts/cinematic/opening_director.gd b/prototype/scripts/cinematic/opening_director.gd
+index 9997a202..96b2bf4c 100644
+--- a/prototype/scripts/cinematic/opening_director.gd
++++ b/prototype/scripts/cinematic/opening_director.gd
+@@ -674,7 +674,11 @@ func _sample_speaker_pose() -> void:
+ 						_acting_listener = listener
+ 			else:
+ 				_stop_listening()
+-				_speaker.sample_pose("talk", fposmod(_acting_seconds / 1.7, 1.0))
++				# The figure's own Meshy talk clip at its recorded speed.
++				if _speaker.has_method("sample_dialogue_body"):
++					_speaker.sample_dialogue_body(true, _acting_seconds)
++				else:
++					_speaker.sample_pose("talk", fposmod(_acting_seconds / 1.7, 1.0))
+ 			_speaker_posed = true
+ 		elif _speaker_posed:
+ 			# A silent pause or reaction: nobody mouths a line.
+diff --git a/prototype/scripts/main.gd b/prototype/scripts/main.gd
+index b800ec3a..b3777ead 100644
+--- a/prototype/scripts/main.gd
++++ b/prototype/scripts/main.gd
+@@ -6,6 +6,9 @@ const AudioBuses = preload("res://scripts/audio/audio_buses.gd")
+ const DialoguePlayer = preload("res://scripts/audio/dialogue_player.gd")
+ const VoiceLines = preload("res://scripts/audio/voice_lines.gd")
+ const FaceDriver = preload("res://scripts/audio/face_driver.gd")
++## Meshy story faces turn their JawOpen morph 6 deg (add_face_shapes.py); the
++## FaceDriver speech range is 13 deg, so their morph is scaled by 13/6.
++const MESHY_JAW_MORPH_GAIN := 13.0 / 6.0
+ const ModelScript = preload("res://scripts/domain/world_model.gd")
+ const GearMarket = preload("res://scripts/domain/gear_market.gd")
+ const WorldScript = preload("res://scripts/world/game_world.gd")
+@@ -1860,6 +1863,7 @@ func _update_opening_voice(beat: Dictionary) -> void:
+ 	var speaker_figure: Node3D = world.get_cinematic_figure(str(line.speaker_id))
+ 	if is_instance_valid(speaker_figure):
+ 		var face := FaceDriver.new()
++		face.jaw_morph_gain = MESHY_JAW_MORPH_GAIN if str(speaker_figure.get("active_model_path")).begins_with("res://assets/meshy/characters/") else 1.0
+ 		face.blink_enabled = false
+ 		face.process_priority = 20
+ 		opening_voice.add_child(face)
+@@ -1955,6 +1959,7 @@ func _bind_live_voice_face() -> void:
+ 		opening_voice.face = null
+ 	_live_dialogue_body = body
+ 	var face := FaceDriver.new()
++	face.jaw_morph_gain = MESHY_JAW_MORPH_GAIN if str(_live_dialogue_figure.get("active_model_path")).begins_with("res://assets/meshy/characters/") else 1.0
+ 	face.blink_enabled = false
+ 	face.process_priority = 20
+ 	opening_voice.add_child(face)
+diff --git a/prototype/scripts/rendering/village_look.gd b/prototype/scripts/rendering/village_look.gd
+index 7bdd4521..24c2d5e4 100644
+--- a/prototype/scripts/rendering/village_look.gd
++++ b/prototype/scripts/rendering/village_look.gd
+@@ -36,8 +36,15 @@ static var BOUNCE_LOCAL: Vector3 = VALUES.interior.bounce_local
+ static var WINDOW_LOCAL: Vector3 = VALUES.interior.window_local
+ # Front openings (x0, x1, y0, y1 at the inner wall face z = 2.17) for sunbeams.
+ static var OPENINGS: Array = VALUES.interior.openings
+-var interior_ambient: Color = VALUES.interior.ambient
+-var interior_sky_share := float(VALUES.interior.sky_share)
++## Gameplay rooms take the film's warm, sky-free interior ambient
++## (opening_director._apply_safe_camera_grade: colour (.86, .78, .67), no sky
++## share), scaled to the gameplay exposure. The former #4a433b plus a 28 %
++## blue sky share and the cool window light turned skin and white linen grey
++## in the very room the film shows warm.
++const FILM_INTERIOR_AMBIENT := Color(.86, .78, .67)
++const FILM_INTERIOR_LEVEL := .45
++var interior_ambient := Color(FILM_INTERIOR_AMBIENT.r * FILM_INTERIOR_LEVEL, FILM_INTERIOR_AMBIENT.g * FILM_INTERIOR_LEVEL, FILM_INTERIOR_AMBIENT.b * FILM_INTERIOR_LEVEL)
++var interior_sky_share := 0.0
+ var interior_exposure := float(VALUES.interior.exposure)
+ var bounce_energy := float(VALUES.interior.bounce_energy)
+ var window_energy := float(VALUES.interior.window_energy)
+diff --git a/prototype/scripts/ui/game_ui.gd b/prototype/scripts/ui/game_ui.gd
+index 828dfb84..7e8fe695 100644
+--- a/prototype/scripts/ui/game_ui.gd
++++ b/prototype/scripts/ui/game_ui.gd
+@@ -1403,16 +1403,9 @@ func _show_notice(message: String, voice_seconds: float) -> void:
+ 	if _toast_tween != null and _toast_tween.is_valid():
+ 		_toast_tween.kill()
+ 	_toast_label.text = message
+-	# A short Roman notice under the top edge of the HUD; it never covers the
+-	# thumb controls or the middle of the frame.
+-	var scale_factor := _screen_scale if _view_state in HUD_SCREENS else HudStyle.units_per_dp(get_viewport())
+-	var area := _root.size / maxf(0.01, scale_factor)
+-	var width := minf(560.0, area.x - 32.0)
+-	_toast_panel.scale = Vector2.ONE * scale_factor
+-	_toast_panel.size = Vector2(width, 0)
+-	_toast_label.custom_minimum_size.x = width - 44.0
+-	var top := float(_hud.get("toast_top", 72.0)) if _view_state == "game" else area.y * 0.12
+-	_toast_panel.position = Vector2((area.x - width) * 0.5 * scale_factor, top * scale_factor)
++	_place_toast()
++	# Settle once more after this frame's container layout (font or HUD changes).
++	_place_toast.call_deferred()
+ 	_toast_panel.show()
+ 	_toast_panel.modulate.a = 1.0
+ 	_toast_tween = create_tween()
+@@ -1430,6 +1423,30 @@ func _show_notice(message: String, voice_seconds: float) -> void:
+ 	_toast_tween.tween_callback(_toast_panel.hide)
+ 
+ 
++## A short Roman notice under the top edge of the HUD; it never covers the
++## thumb controls, the objective card or the middle of the frame.
++func _place_toast() -> void:
++	if not is_instance_valid(_toast_panel) or not is_instance_valid(_root):
++		return
++	var scale_factor := _screen_scale if _view_state in HUD_SCREENS else HudStyle.units_per_dp(get_viewport())
++	var area := _root.size / maxf(0.01, scale_factor)
++	var width := minf(560.0, area.x - 32.0)
++	_toast_panel.scale = Vector2.ONE * scale_factor
++	# Width first: the autowrapped label measures its line count at its own
++	# width. Sizing the plaque before that kept the per-word wrap of a
++	# zero-width label (a 560 x 835 dp empty plaque on the first notice).
++	_toast_label.custom_minimum_size.x = width - 44.0
++	_toast_label.size = Vector2(width - 44.0, _toast_label.size.y)
++	_toast_panel.size = Vector2(width, 0)
++	_toast_panel.reset_size()
++	var top := float(_hud.get("toast_top", 72.0)) if _view_state == "game" else area.y * 0.12
++	if _view_state == "game" and is_instance_valid(_mission_card) and _mission_card.visible:
++		# Below the objective card's real height (3 lines at 20:9), in dp.
++		var card_top: float = (_hud.mission as Rect2).position.y if _hud.has("mission") else _mission_card.position.y
++		top = maxf(top, card_top + _mission_card.size.y + HudStyle.GAP)
++	_toast_panel.position = Vector2((area.x - width) * 0.5 * scale_factor, top * scale_factor)
++
++
+ func set_mode(mode: String) -> void:
+ 	if mode not in ["person", "city", "map"]:
+ 		return
+@@ -1966,6 +1983,10 @@ func _build_objective_card() -> void:
+ 	else:
+ 		_director.register("mission_detail", kicker, true)
+ 	panel.minimum_size_changed.connect(_fit_width.bind(panel, width))
++	# A notice on screen stays below the card when its detail lines change.
++	panel.resized.connect(func() -> void:
++		if is_instance_valid(_toast_panel) and _toast_panel.visible:
++			_place_toast())
+ 	panel.size = Vector2(width, 0)
+ 	_hud.mission = Rect2(panel.position, Vector2(width, 0))
+ 	_hud.toast_top = top + 64.0 if _hud.single_row else top + 96.0
+diff --git a/prototype/scripts/visuals/character_motion.gd b/prototype/scripts/visuals/character_motion.gd
+index f5f8f6f8..656665d3 100644
+--- a/prototype/scripts/visuals/character_motion.gd
++++ b/prototype/scripts/visuals/character_motion.gd
+@@ -524,7 +524,10 @@ func _rolling_foot_target(side: String, u: float, stance: float, current: Transf
+ 	return corrected
+ 
+ 
+-func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false, surface_target: Callable = Callable()) -> void:
++## left_offset: share of the cycle from the right heel strike (phase 0) to the
++## left one. Half a cycle unless a figure's own clip measured otherwise
++## (an asymmetric run on its own Meshy clip).
++func plant_world_feet(action: String, phase: float, delta: float, stance: float, preserve_authored_roll: bool = false, surface_target: Callable = Callable(), left_offset: float = 0.5) -> void:
+ 	# Root translation and turning are owned by the collision body. A local
+ 	# animation alone cannot keep a planted sole at its world contact while the
+ 	# body turns or changes speed. Solve those same, unstretched leg lengths to
+@@ -565,7 +568,7 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
+ 	var targets := {}
+ 	var local_from_world := current.affine_inverse()
+ 	for side: String in ["L", "R"]:
+-		var u := fposmod(phase + (0.5 if side == "L" else 0.0), 1.0)
++		var u := fposmod(phase + ((1.0 - left_offset) if side == "L" else 0.0), 1.0)
+ 		var supported := standing or u <= stance
+ 		# On sampled ground a foot that was still swinging when the actor
+ 		# stopped is descending through the crossfade; it carries no weight yet.
+diff --git a/prototype/scripts/visuals/conversation_performance.gd b/prototype/scripts/visuals/conversation_performance.gd
+index d8859a09..8194df50 100644
+--- a/prototype/scripts/visuals/conversation_performance.gd
++++ b/prototype/scripts/visuals/conversation_performance.gd
+@@ -5,6 +5,10 @@ extends RefCounted
+ const Motions := preload("res://scripts/visuals/meshy_motion_library.gd")
+ const TRUNK := ["Spine", "Chest", "UpperChest"]
+ const BONES := TRUNK + ["Clavicle_L", "Clavicle_R", "Arm_L", "Arm_R", "Forearm_L", "Forearm_R"]
++## The Meshy figures' own talk clips are these library clips (measured on
++## Julia, Silvanus and the boy, 05.12.2026): when the body already plays the
++## chosen one, the layer phrases with the next instead of doubling it.
++const SPEAKER_SWAP := {"talk_with_hands_open": "talk_with_right_hand_open", "talk_with_right_hand_open": "talk_with_left_hand_raised", "talk_with_left_hand_raised": "talk_with_hands_open"}
+ 
+ var _skeleton: Skeleton3D
+ var _clips := {}
+@@ -12,7 +16,9 @@ var last_source := ""
+ var last_weight := 0.0
+ 
+ 
+-func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float) -> void:
++## body_clip and body_seconds name the Meshy clip the body plays under the
++## layer (and its length), so the layer never repeats the same gesture.
++func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float, body_clip := "", body_seconds := 0.0) -> void:
+ 	last_weight = 0.0
+ 	last_source = ""
+ 	if asset.is_empty() or not is_instance_valid(skeleton) or not is_instance_valid(animator):
+@@ -28,12 +34,16 @@ func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, spea
+ 			key = "talk_with_hands_open"
+ 		elif "report" in cue or "warning" in cue:
+ 			key = "talk_with_left_hand_raised"
++		# The body already plays a Meshy talk clip at 1.0x; the same clip on
++		# top would only double it (own talk ~ talk_with_hands_open, measured).
++		var clip_seconds := float((Motions.catalog().get(key, {}) as Dictionary).get("seconds", 0.0))
++		if key == body_clip or absf(clip_seconds - body_seconds) < .08:
++			key = SPEAKER_SWAP[key]
+ 	elif "help" in cue or "joke" in cue or "react" in cue:
+ 		key = "agree_gesture"
+ 
+ 	var delay := .14 if speaking else maxf(.5, span * (.60 if cue.begins_with("i01_") else .37))
+-	var available := minf(4.0 if speaking else 2.8, span - delay)
+-	if available < .45 or seconds < delay or seconds >= delay + available:
++	if seconds < delay or span - delay < .45:
+ 		return
+ 	if not _clips.has(key):
+ 		if not Motions.ensure(animator, skeleton, asset, key):
+@@ -50,9 +60,15 @@ func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, spea
+ 
+ 	var entry: Dictionary = _clips[key]
+ 	var take: Animation = entry.animation
++	# Meshy's clip at its own speed (1.0x): the layer ends with the clip, the
++	# line or the shot cap, whichever comes first; a longer clip is cut by the
++	# existing fade, never compressed into the window.
++	var available := minf(minf(4.0 if speaking else 2.8, take.length), span - delay)
++	if available < .45 or seconds >= delay + available:
++		return
+ 	var elapsed := seconds - delay
+ 	var weight := smoothstep(0.0, .40, elapsed) * (1.0 - smoothstep(available - .55, available, elapsed))
+-	var sample_at := clampf(elapsed / available, 0, 1) * take.length
++	var sample_at := clampf(elapsed, 0.0, take.length)
+ 	for index: int in entry.tracks:
+ 		var original := skeleton.get_bone_pose_rotation(index).normalized()
+ 		var goal := take.rotation_track_interpolate(entry.tracks[index], sample_at).normalized()
+diff --git a/prototype/scripts/visuals/meshy_character_registry.gd b/prototype/scripts/visuals/meshy_character_registry.gd
+index b8303156..abca15d1 100644
+--- a/prototype/scripts/visuals/meshy_character_registry.gd
++++ b/prototype/scripts/visuals/meshy_character_registry.gd
+@@ -74,13 +74,70 @@ const OWNER_STRIDES := {
+ 	"combat_archer": {"march": 1.385, "run": 2.859},
+ 	"combat_spearman": {"march": 1.254, "run": 2.61},
+ 	"combat_officer": {"march": 1.351, "run": 2.788},
+-	"story_player_youth": {"march": 1.145, "run": 2.326},
++	# The boy's own march and run with their loop closed (OWNER_LOOP_GAPS):
++	# measured in the game on the closed clips by the same rule as
++	# ground_stride (median speed of a planted ankle x cycle length, 05.12.2026).
++	# Before closing: 1.145 / 2.326 (build tool), 1.133 / 2.316 (same rule).
++	"story_player_youth": {"march": 1.168, "run": 2.423},
++}
++
++## Meshy's own walk and run of the boy end one key before their first key, so
++## a looping clip jumps a whole key interval at the wrap in no time (Foot_L
++## 8 cm in the walk, 12 cm in the run). Seconds of playback between the last
++## key and the first one, measured on the clips: the wrap step against the
++## speed around it (least squares over all joints: walk 0.035 s; run 0.063 s,
++## where one key interval already brings the wrap below the cycle's own
++## largest change of speed). Timing only: Godot interpolates between two of
++## Meshy's keys. Other figures' clips are not closed here.
++const OWNER_LOOP_GAPS := {"story_player_youth": {"march": 1.0 / 30.0, "run": 1.0 / 30.0}}
++
++## Where each figure's own walk and run put the feet on the ground, measured on
++## its clips (ankle within 2.5 cm of its lowest, the rule of ground_stride; the
++## boy on his closed loops, 05.12.2026): [second of the right heel strike,
++## share of one cycle a sole is held, second of the left heel strike]. The
++## game's foot lock assumed the right heel strikes at phase 0 and the left half
++## a cycle later; Meshy's walks strike a quarter cycle later and their runs put
++## the left foot down 0.44-0.48 of a cycle after the right. The held share is
++## the shorter of the two measured windows, so no swinging foot is ever held.
++## story_town_servant walks on the ball of his left foot (its ankle stays
++## 3-4 cm above its lowest through stance): his right window gives the share.
++const OWNER_CONTACTS := {
++	"story_player_youth": {"march": [0.743, 0.488, 0.245], "run": [0.367, 0.146, 0.690]},
++	"story_marcus": {"march": [0.710, 0.440, 0.235], "run": [0.499, 0.163, 0.150]},
++	"story_julia": {"march": [0.748, 0.513, 0.254], "run": [0.511, 0.173, 0.182]},
++	"story_silvanus": {"march": [0.727, 0.504, 0.246], "run": [0.506, 0.175, 0.173]},
++	"story_aurelia": {"march": [0.735, 0.519, 0.252], "run": [0.508, 0.179, 0.181]},
++	"story_decimus": {"march": [0.738, 0.467, 0.250], "run": [0.506, 0.150, 0.173]},
++	"story_cassia": {"march": [0.752, 0.485, 0.256], "run": [0.511, 0.175, 0.174]},
++	"story_severus": {"march": [0.731, 0.506, 0.246], "run": [0.506, 0.169, 0.173]},
++	"story_titus": {"march": [0.740, 0.513, 0.254], "run": [0.509, 0.173, 0.184]},
++	"story_gaius": {"march": [0.733, 0.515, 0.254], "run": [0.509, 0.169, 0.186]},
++	"story_felix": {"march": [0.731, 0.513, 0.248], "run": [0.506, 0.173, 0.176]},
++	"story_octavia": {"march": [0.733, 0.481, 0.240], "run": [0.509, 0.179, 0.159]},
++	"story_town_freedman": {"march": [0.744, 0.517, 0.258], "run": [0.512, 0.171, 0.188]},
++	"story_town_servant": {"march": [0.771, 0.488, 0.258], "run": [0.513, 0.152, 0.168]},
++	"story_town_farmer": {"march": [0.733, 0.510, 0.250], "run": [0.509, 0.179, 0.176]},
++	"story_town_greying_man": {"march": [0.733, 0.506, 0.250], "run": [0.508, 0.179, 0.174]},
++	"story_town_cloth_merchant": {"march": [0.731, 0.525, 0.250], "run": [0.508, 0.177, 0.184]},
++	"story_town_townsman": {"march": [0.731, 0.477, 0.258], "run": [0.506, 0.173, 0.173]},
++	"story_town_woman": {"march": [0.735, 0.515, 0.248], "run": [0.506, 0.171, 0.177]},
+ }
+ 
+ 
+ static func owner_stride(asset_id: String, action: String) -> float:
+ 	return float((OWNER_STRIDES.get(asset_id, {}) as Dictionary).get(action, 0.0))
+ 
++
++static func owner_loop_gap(asset_id: String, action: String) -> float:
++	return float((OWNER_LOOP_GAPS.get(asset_id, {}) as Dictionary).get(action, 0.0))
++
++
++## [second of the right heel strike, held share of the cycle, second of the
++## left heel strike], or [] where the figure's clips follow the game's own
++## convention.
++static func owner_contact(asset_id: String, action: String) -> Array:
++	return (OWNER_CONTACTS.get(asset_id, {}) as Dictionary).get(action, []) as Array
++
+ static func story_asset(id: String, origin: String, years: int, appearance: String) -> String:
+ 	if origin != "italia" or years < 18 or appearance != str(OWNER_APPEARANCE.get(id, "civilian_man")):
+ 		return ""
+diff --git a/prototype/scripts/visuals/village_person.gd b/prototype/scripts/visuals/village_person.gd
+index 44549e47..750fda25 100644
+--- a/prototype/scripts/visuals/village_person.gd
++++ b/prototype/scripts/visuals/village_person.gd
+@@ -592,6 +592,7 @@ func _reload(level: int) -> void:
+ 	if animator and not meshy_asset_id.is_empty():
+ 		# Meshy's own clips do not stand on the floor as delivered.
+ 		MeshyMotions.ground_own(animator, body.find_child("Skeleton3D", true, false) as Skeleton3D, meshy_asset_id)
++		_close_own_loops()
+ 	# Wrists and fingers stay within what a hand can do, in the motion library and in blends too.
+ 	HandCare.attach(body.find_child("Skeleton3D", true, false) as Skeleton3D, meshy_asset_id)
+ 	# The forearm turns along its length with the hand (figures built with the joints for it).
+@@ -1230,11 +1231,62 @@ func _contact_stance(action: String) -> float:
+ 		stance = 0.40 if action == "run" else 0.56
+ 	if _uses_youth_mocap() and action in ["march", "run"]:
+ 		stance = 0.35 if action == "run" else 0.56
++	# A figure on its own Meshy clips: the share measured on those clips.
++	var own := _owner_contact(action)
++	if own.size() == 3:
++		stance = float(own[1])
+ 	if _gait_comparison != null and _gait_comparison.stance.has(action):
+ 		stance = float(_gait_comparison.stance[action])
+ 	return stance
+ 
+ 
++## The figure's own measured contact timing (MeshyCharacters.OWNER_CONTACTS),
++## or [] where its clip follows the game's convention.
++func _owner_contact(action: String) -> Array:
++	if action not in ["march", "run"] or not _uses_owner_civilian():
++		return []
++	return MeshyCharacters.owner_contact(meshy_asset_id, action)
++
++
++## Clip phase of the right heel strike: the foot lock counts its stance from
++## there (right strike = 0). 0 where the clip already follows that
++## convention. Meshy's own walks strike a quarter cycle later.
++func _contact_offset(action: String) -> float:
++	var own := _owner_contact(action)
++	if own.size() != 3 or not animator or not animator.has_animation(action):
++		return 0.0
++	var length := animator.get_animation(action).length
++	return fposmod(float(own[0]) / length, 1.0) if length > 0.0 else 0.0
++
++
++## Share of the cycle from the right heel strike to the left one: half a cycle
++## by convention, measured where the figure's own run is uneven.
++func _left_contact_offset(action: String) -> float:
++	var own := _owner_contact(action)
++	if own.size() != 3 or not animator or not animator.has_animation(action):
++		return 0.5
++	var length := animator.get_animation(action).length
++	return fposmod((float(own[2]) - float(own[0])) / length, 1.0) if length > 0.0 else 0.5
++
++
++## Meshy's own walk and run of the boy end one key before their first key:
++## looping, they jumped a whole key interval at the wrap in no time. The wrap
++## gets its measured playback time back (MeshyCharacters.OWNER_LOOP_GAPS);
++## Godot interpolates there between Meshy's last and first key. The clips are
++## shared by every instance of the file: closed once, marked on the clip.
++func _close_own_loops() -> void:
++	for action: String in ["march", "run"]:
++		var gap := MeshyCharacters.owner_loop_gap(meshy_asset_id, action)
++		if gap <= 0.0 or not animator.has_animation(action):
++			continue
++		var animation := animator.get_animation(action)
++		if animation.has_meta("meshy_loop_closed"):
++			continue
++		animation.set_meta("meshy_loop_closed", gap)
++		animation.loop_mode = Animation.LOOP_LINEAR
++		animation.length += gap
++
++
+ func _step_off_phase(action: String) -> float:
+ 	if action not in ["march", "run"]:
+ 		return 0.0
+@@ -1248,7 +1300,8 @@ func _step_off_phase(action: String) -> float:
+ 	# entire stance, putting it beyond reach during acceleration and turns.
+ 	if _uses_youth_mocap():
+ 		return 0.175 if action == "run" else 0.28
+-	return 0.16 if action == "run" else 0.265
++	# Counted from the clip's own right heel strike (Meshy's own clips).
++	return fposmod((0.16 if action == "run" else 0.265) + _contact_offset(action), 1.0)
+ 
+ 
+ func _uses_youth_mocap() -> bool:
+@@ -1323,13 +1376,19 @@ func locomotion_stride(action: String) -> float:
+ var _dialog_performance := preload("res://scripts/visuals/conversation_performance.gd").new()
+ 
+ 
+-func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: float, span: float) -> bool:
++## seconds is the line's clock (the layer's window); body_seconds, where the
++## caller keeps one across lines (village talks, a port visit), the body's own
++## continuous clock, so the body neither restarts nor freezes with each line.
++func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: float, span: float, body_seconds := -1.0) -> bool:
+ 	if not _resident_prop_kind.is_empty() or _carrying_jug or _carrying_basket or _service_external or _has_sword or _has_shield or not _combat_id.is_empty():
+ 		return false
+ 	if _library_asset().is_empty() or speed > .12:
+ 		return false
+-	sample_pose("talk" if is_speaker else "idle",fposmod(seconds / (1.7 if is_speaker else 3.6),1.0))
+-	_dialog_performance.sample(animator,_motion.skeleton,_library_asset(),is_speaker,cue_id,seconds,span)
++	sample_dialogue_body(is_speaker, body_seconds if body_seconds >= 0.0 else seconds)
++	# The layer is told which Meshy clip the body already plays, so it never
++	# doubles the same gesture on top of it.
++	var body_length := animator.current_animation_length if animator and not str(animator.current_animation).is_empty() else 0.0
++	_dialog_performance.sample(animator,_motion.skeleton,_library_asset(),is_speaker,cue_id,seconds,span,_file_clip,body_length)
+ 	var smile := 0.0
+ 	if is_speaker and meshy_asset_id == "story_rutilus" and cue_id == "capua_rutilus_hearth":
+ 		smile = smoothstep(.20, .64, seconds) * (1.0 - smoothstep(.89, 1.48, seconds))
+@@ -1339,7 +1398,35 @@ func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: floa
+ 	return true
+ 
+ 
+-func sample_pose(action: String, normalized: float) -> void:
++## The dialogue body at Meshy's own speed (1.0x): the figure's first talk clip
++## or its plain stance, looped when the line is longer than the clip (own talk
++## and idle loops close within 5 mm, measured 05.12.2026), never compressed.
++func dialogue_phase(action: String, seconds: float) -> float:
++	var name_in_file := _clip_variant(action)
++	_take_library_clip(name_in_file)
++	if animator and not animator.has_animation(name_in_file):
++		# The same stand-in _play falls back to.
++		name_in_file = "idle"
++	if not animator or not animator.has_animation(name_in_file):
++		return 0.0
++	var length := animator.get_animation(name_in_file).length
++	return fposmod(maxf(seconds, 0.0) / length, 1.0) if length > 0.05 else 0.0
++
++
++## Speaker and listener take turns (village talks): the change between the
++## figure's talk and its stance crossfades like a change of variant.
++const DIALOGUE_ROLE_BLEND := 0.35
++
++
++func sample_dialogue_body(is_speaker: bool, seconds: float) -> void:
++	var action := "talk" if is_speaker else "idle"
++	# Always the first talk or the plain stance, never a leftover idle break.
++	_variant_turn = 0
++	var in_dialogue := _posed and clip in ["talk", "idle"] and _combat_id.is_empty()
++	sample_pose(action, dialogue_phase(action, seconds), DIALOGUE_ROLE_BLEND if in_dialogue else 0.0)
++
++
++func sample_pose(action: String, normalized: float, blend := 0.0) -> void:
+ 	_set_cloth_sway(Vector2.ZERO)
+ 	if action in CharacterMotion.TECHNIQUES:
+ 		sample_combat(action, normalized)
+@@ -1351,7 +1438,7 @@ func sample_pose(action: String, normalized: float) -> void:
+ 	_combat_id = ""
+ 	_combat_external = false
+ 	_posed = true
+-	_play(action,normalized,0)
++	_play(action,normalized,blend)
+ 	_face.pose(action,normalized,detail)
+ 	_apply_motion(true)
+ 	_update_pose_dress()
+@@ -1369,7 +1456,12 @@ func _play(action: String, normalized: float, blend: float) -> void:
+ 	var name_in_file := _clip_variant(action)
+ 	_take_library_clip(name_in_file)
+ 	# A change of variant inside the same clip is a change of pose all the same.
+-	_motion.capture_transition(blend if action != clip or name_in_file != _file_clip else 0.0, continuous_gait)
++	# The same clip asked again with a blend keeps a crossfade still running
++	# (sampled dialogue frames after a speaker/listener change); without one
++	# it stays the snap it always was.
++	var changed := action != clip or name_in_file != _file_clip
++	if changed or blend <= 0.0:
++		_motion.capture_transition(blend if changed else 0.0, continuous_gait)
+ 	clip = action
+ 	_file_clip = name_in_file
+ 	_variant_left = 0.0
+@@ -1455,7 +1547,13 @@ func _variant_list(action: String) -> Array:
+ ## carried over to this figure's body the first time it is asked for.
+ func _take_library_clip(action: String) -> void:
+ 	var asset := _library_asset()
+-	if not animator or animator.has_animation(action) or asset.is_empty() or not is_instance_valid(_motion.skeleton):
++	if not animator or asset.is_empty() or not is_instance_valid(_motion.skeleton):
++		return
++	if animator.has_animation(action):
++		# Carried over earlier by the conversation layer: the body may use it
++		# too, so its source must be known (_playback_animation reads it).
++		if not _animation_sources.has(action):
++			_animation_sources[action] = animator.get_animation(action)
+ 		return
+ 	# The game's own fighting techniques keep the display their hits are measured on.
+ 	if action in CharacterMotion.TECHNIQUES:
+@@ -2151,9 +2249,11 @@ func _process(delta: float) -> void:
+ 		if _remaining <= 0 and not (_conversation_focused and clip == "talk"):
+ 			var next := _locomotion_clip()
+ 			if next != clip:
+-				var carry_phase := phase if clip in ["march", "run"] and next in ["march", "run"] else 0.0
++				# Gait events carry over, not clip time: counted from each
++				# clip's own right heel strike (0 for the convention's clips).
++				var carry_phase := fposmod(phase - _contact_offset(clip) + _contact_offset(next), 1.0) if clip in ["march", "run"] and next in ["march", "run"] else 0.0
+ 				if clip == "run" and next == "march":
+-					carry_phase = _brake_carry_phase(phase)
++					carry_phase = fposmod(_brake_carry_phase(fposmod(phase - _contact_offset("run"), 1.0)) + _contact_offset("march"), 1.0)
+ 				if next in ["march", "run"] and clip not in ["march", "run"]:
+ 					carry_phase = _step_off_phase(next)
+ 				_play(next, carry_phase, _locomotion_blend(next, 0.20 if _uses_youth_mocap() else (ENEMY_RECOVER_BLEND if role == "enemy" and clip in ENEMY_CUE_BLENDS else 0.13)))
+@@ -2546,7 +2646,9 @@ func _plant_contacts(delta: float) -> void:
+ 				var soles := AuthoredGround.civilian_sandal_patches(active_model_path, body, _motion.skeleton)
+ 				if not soles.is_empty():
+ 					surface_target = _authored_surface_target.bind(collision_owner, soles)
+-	_motion.plant_world_feet(clip, phase, delta, stance, preserve_roll, surface_target)
++	# The lock counts from the right heel strike; a Meshy clip of the figure's
++	# own puts both strikes where they were measured, not at the clip's start.
++	_motion.plant_world_feet(clip, fposmod(phase - _contact_offset(clip), 1.0), delta, stance, preserve_roll, surface_target, _left_contact_offset(clip))
+ 
+ 
+ func _authored_surface_target(side: String, target: Transform3D, supported: bool, owner: CharacterBody3D, soles: Dictionary = {}) -> Transform3D:
+diff --git a/prototype/scripts/visuals/workplace_stock.gd b/prototype/scripts/visuals/workplace_stock.gd
+index 02671132..44854ca4 100644
+--- a/prototype/scripts/visuals/workplace_stock.gd
++++ b/prototype/scripts/visuals/workplace_stock.gd
+@@ -29,6 +29,9 @@ static func build(parent: Node3D, workplace: String) -> Array[Node3D]:
+ 		model.name = "StockPile%d" % index
+ 		model.position = Vector3(-1.45 + float(index)*1.45,0,-0.80)
+ 		model.scale = Vector3.ONE * (0.68 if workplace == "quarry" else 0.60 if workplace == "woodcamp" else 0.55)
++		# Stand every model on the apron by its own lowest vertex. grain_load.glb
++		# (a waystation cart load) has its base 0.753 m above its origin.
++		model.position.y = -local_bottom(model) * model.scale.y
+ 		for body: CollisionObject3D in model.find_children("*","CollisionObject3D",true,false):
+ 			body.collision_layer = 0
+ 			body.collision_mask = 0
+@@ -47,3 +50,19 @@ static func sync(piles: Array, workplace: String, stocks: Dictionary) -> void:
+ 	for index: int in piles.size():
+ 		if is_instance_valid(piles[index]):
+ 			(piles[index] as Node3D).visible = index < count
++
++
++## Lowest point of every mesh of `model` in the model's own, unscaled space.
++## Works before the model enters the tree (no global transforms needed).
++static func local_bottom(model: Node3D) -> float:
++	var bottom := INF
++	for mesh: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
++		if mesh.mesh == null:
++			continue
++		var to_model := Transform3D.IDENTITY
++		var node: Node = mesh
++		while node != model and node is Node3D:
++			to_model = (node as Node3D).transform * to_model
++			node = node.get_parent()
++		bottom = minf(bottom, (to_model * mesh.get_aabb()).position.y)
++	return bottom if is_finite(bottom) else 0.0
+diff --git a/prototype/scripts/world/game_world.gd b/prototype/scripts/world/game_world.gd
+index 40e57b8d..f42eacce 100644
+--- a/prototype/scripts/world/game_world.gd
++++ b/prototype/scripts/world/game_world.gd
+@@ -1180,9 +1180,9 @@ func _create_player() -> void:
+ 	shape.shape = capsule
+ 	_player.add_child(shape)
+ 	add_child(_player)
++	# The Meshy figure alone marks the player. The former unshaded yellow
++	# prototype ground ring floated over slopes and showed in films and rooms.
+ 	_figure = Art.person(_player,"player","italia",12)
+-	var player_ring := Art.cylinder(_player, 0.46, 0.018, Vector3(0, -0.87, 0), Art.transparent_material(Color(0.91, 0.76, 0.41, 0.48)))
+-	player_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ 
+ 
+ func _create_companion_and_training() -> void:
+diff --git a/prototype/scripts/world/land/settlement_yard.gd b/prototype/scripts/world/land/settlement_yard.gd
+index f0e3933c..1413bdf2 100644
+--- a/prototype/scripts/world/land/settlement_yard.gd
++++ b/prototype/scripts/world/land/settlement_yard.gd
+@@ -16,6 +16,12 @@ const GROUNDED := ["m_kiln", "m_shelter", "m_rampart", "m_camp_gate", "m_watchto
+ 	"food_stall", "benches", "ore"]
+ ## A cart rests on its wheels and follows the slope (length x, width z in m).
+ const TILTED := {"cart":Vector2(3.1,1.48)}
++## Loose stock (log piles, sacks, stone) lies on the ground by its own lowest
++## vertex: on a slope at the lowest point under its measured outline, never at
++## the centre height with the downhill side in the air. grain_load.glb is
++## authored with its base 0.753 m above its origin (a cart load).
++const PILES := ["woodpile", "sacks", "limestone"]
++static var _bounds := {}
+ const MODELS := {
+ 	"villa":"architecture/atrium_house", "inn":"world/waystation/road_inn",
+ 	"store":"world/waystation/storehouse", "barn":"village/storehouse",
+@@ -115,6 +121,22 @@ static func _parts(kind: String, level: int, collision := false) -> Array:
+ 		_models[asset] = parts
+ 	return _models[asset]
+ 
++## Measured box of a model's drawn parts in its own, unscaled space.
++static func bounds(kind: String, level: int) -> AABB:
++	var key := "%s:%d" % [kind,level]
++	if not _bounds.has(key):
++		var box := AABB()
++		var first := true
++		for part: Array in _parts(kind,level):
++			var mesh: Mesh = part[0]
++			if mesh == null:
++				continue
++			var part_box: AABB = (part[1] as Transform3D) * mesh.get_aabb()
++			box = part_box if first else box.merge(part_box)
++			first = false
++		_bounds[key] = box
++	return _bounds[key]
++
+ ## A Meshy building where its private levels are installed. Otherwise the
+ ## yard keeps what stood there before: `fallback` at the same place, or at
+ ## `before` (x, z, yaw) where the shell had to move; nothing when `fallback`
+@@ -146,6 +168,12 @@ func model(kind: String, x: float, z: float, yaw := 0.0, size := Vector3.ONE, li
+ 		var left := height(p-across)
+ 		ground = (front+back+right+left)*.25
+ 		basis = basis*Basis(Vector3.BACK,atan2(front-back,half.x*2))*Basis(Vector3.RIGHT,-atan2(right-left,half.y*2))
++	elif kind in PILES:
++		var box := bounds(kind,lod)
++		for corner: Vector2 in [Vector2(box.position.x,box.position.z),Vector2(box.end.x,box.position.z),
++				Vector2(box.position.x,box.end.z),Vector2(box.end.x,box.end.z)]:
++			ground = minf(ground,height(p+(corner*Vector2(size.x,size.z)).rotated(-deg_to_rad(yaw))))
++		ground -= box.position.y*size.y
+ 	var pose := Transform3D(basis.scaled_local(size),Vector3(x,ground+lift,z))
+ 	placed.append([kind,pose])
+ 	var frontage := kind in ["domus","fabrica"]
+diff --git a/prototype/scripts/world/port_visit.gd b/prototype/scripts/world/port_visit.gd
+index 3cefea27..af646aa7 100644
+--- a/prototype/scripts/world/port_visit.gd
++++ b/prototype/scripts/world/port_visit.gd
+@@ -41,6 +41,9 @@ var overlay := CanvasLayer.new()
+ var modal := false
+ var conversation_time := 0.0
+ var conversation_span := 0.0
++## The bodies' clock: runs on after the line's span, so the speaker's Meshy
++## talk does not freeze mid-gesture while the answer is still open.
++var conversation_body_time := 0.0
+ var conversation_cue := ""
+ var walking_view := Transform3D.IDENTITY
+ var walking_fov := 0.0
+@@ -226,6 +229,7 @@ func _begin_dialogue(actor: Node3D, cue: String, line: String) -> void:
+ 	_frame_speaker()
+ 	conversation_cue = cue
+ 	conversation_time = 0
++	conversation_body_time = 0
+ 	conversation_span = clampf(line.length() / 13.0, 2.8, 18.0)
+ 
+ 
+@@ -346,8 +350,9 @@ func _physics_process(delta: float) -> void:
+ 	if modal:
+ 		if is_instance_valid(interlocutor):
+ 			conversation_time = minf(conversation_time + delta, conversation_span)
+-			interlocutor.sample_dialogue_performance(true, conversation_cue, conversation_time, conversation_span)
+-			world._figure.sample_dialogue_performance(false, conversation_cue, conversation_time, conversation_span)
++			conversation_body_time += delta
++			interlocutor.sample_dialogue_performance(true, conversation_cue, conversation_time, conversation_span, conversation_body_time)
++			world._figure.sample_dialogue_performance(false, conversation_cue, conversation_time, conversation_span, conversation_body_time)
+ 		return
+ 	world._move_player(delta)
+ 	if body.position.y < -1.0 or absf(body.position.x)>44 or absf(body.position.z)>44:
+diff --git a/prototype/scripts/world/village/i01_props.gd b/prototype/scripts/world/village/i01_props.gd
+index a1a1d86f..2d7e8fe1 100644
+--- a/prototype/scripts/world/village/i01_props.gd
++++ b/prototype/scripts/world/village/i01_props.gd
+@@ -39,10 +39,24 @@ const HAND_BEARING := -.9
+ const HAND_CLOSED := 1.0
+ const JUG_MOUTH := Vector3(0,.389,0)
+ const JUG_POUR_LIP := Vector3(0,.389,.046)
+-# Actual imported mouth vertices (min radii: jug .04596 m; cups >= .07819 m).
+-# Keep the presentation ring within the receiver opening, not on the table.
++# Actual imported mouth vertices (min radii: jug .04596 m; cups >= .07819 m
++# as authored, .0352 m at CUP_SCALE). Keep the presentation ring within the
++# receiver opening, not on the table.
+ const JUG_RIPPLE_RADIUS := .040
+-const CUP_RIPPLE_RADIUS := .072
++const CUP_RIPPLE_RADIUS := .031
++## The family cup GLBs are authored about 2.5 times a Roman beaker
++## (0.21 x 0.15 x 0.21 m, a flowerpot next to the candle). Their mesh children
++## are scaled once to 9.5 cm across and 9 cm tall; the root stays unscaled
++## because _place and _follow_hand own its transform.
++const CUP_SCALE := Vector3(.45, .60, .45)
++## Authored cup mouth (centre of the rim plane); the player's cup has its bowl
++## off-centre towards +X, away from its handle.
++const CUP_MOUTH_AUTHORED := Vector3(0.0, .147, 0.0)
++const PLAYER_CUP_MOUTH_AUTHORED := Vector3(.033, .147, 0.0)
++## Filled and empty water surface heights in the authored cup.
++const CUP_WATER_FULL := .118
++const CUP_WATER_EMPTY := .024
++const CUP_WATER_RADIUS := .084
+ const WELL_DURATION := 15.2
+ ## The crank is on the well's +X side. Reach it around the stone ring; the
+ ## player controller remains the only owner of collision and translation.
+@@ -63,7 +77,20 @@ const WELL_APPROACH_TIMEOUT := 18.0
+ const POUR_DURATION := 6.6
+ const POUR_START := 0.45
+ const POUR_CUP_SPAN := 1.75
++## Fallback without jointed hands: offsets in the rest-corrected Hand_R frame.
+ const HAND_CUPS := {"julia":Vector3(0.0, -0.02, 0.05), "silvanus":Vector3(0.0, 0.10, 0.05), "player":Vector3(0.0, 0.22, 0.05)}
++## Carried cups stand upright (like the carried jug) as one nested stack: the
++## boy's own crooked cup on top lies in his right hand, its axis through the
++## hand's measured grip centre for an object of its outer diameter at the grip
++## height (hand_crook with that span), so palm and fingers lie on its outside
++## wall. Silvanus's and Julia's cups hang nested below it, each HAND_CUP_NEST
++## lower: the scaled cups taper from 6.8 cm at the base to 7.4 cm inside the
++## rim, so a nested base clears the wall around it, and the stack never rises
++## through a hand that holds it from above.
++const HAND_CUP_SPAN := .085
++const HAND_CUP_GRIP_HEIGHT := .062
++const HAND_CUP_NEST := .05
++const HAND_CUP_STACK := {"julia":0, "silvanus":1, "player":2}
+ 
+ var _cups: Dictionary = {}
+ var _water: Dictionary = {}
+@@ -287,16 +314,20 @@ func _build() -> void:
+ 		cup.set_meta("i01_cup", owner)
+ 		add_child(cup)
+ 		_cups[owner] = cup
++		# Scale the imported parts about the cup's base centre (its origin).
++		for part: Node in cup.get_children():
++			if part is Node3D:
++				(part as Node3D).transform = Transform3D(Basis.from_scale(CUP_SCALE), Vector3.ZERO) * (part as Node3D).transform
+ 		var surface := MeshInstance3D.new()
+ 		surface.name = "Water"
+ 		var disc := CylinderMesh.new()
+-		disc.top_radius = .084
+-		disc.bottom_radius = .084
+-		disc.height = .006
++		disc.top_radius = CUP_WATER_RADIUS * CUP_SCALE.x
++		disc.bottom_radius = CUP_WATER_RADIUS * CUP_SCALE.x
++		disc.height = .004
+ 		disc.radial_segments = 12
+ 		surface.mesh = disc
+ 		surface.material_override = water
+-		surface.position = Vector3(0.033 if owner == "player" else 0.0, .118, 0)
++		surface.position = _cup_mouth_local(owner) * Vector3(1, 0, 1) + Vector3.UP * CUP_WATER_FULL * CUP_SCALE.y
+ 		cup.add_child(surface)
+ 		_water[owner] = surface
+ 	_jug = (load(Objects.ENTRIES.water_jug.model) as PackedScene).instantiate() as Node3D
+@@ -539,7 +570,7 @@ func _sample_water_action() -> void:
+ func _set_water_level(owner: String, amount: float) -> void:
+ 	var surface: MeshInstance3D = _water[owner]
+ 	surface.visible = amount > .001
+-	surface.position.y = lerpf(.024,.118,clampf(amount,0,1))
++	surface.position.y = lerpf(CUP_WATER_EMPTY,CUP_WATER_FULL,clampf(amount,0,1)) * CUP_SCALE.y
+ 
+ 
+ func _carry_transform() -> Transform3D:
+@@ -952,7 +983,12 @@ func _sample_well(seconds: float) -> void:
+ 
+ func _cup_mouth(owner: String) -> Vector3:
+ 	var cup: Node3D = _cups[owner]
+-	return cup.to_global(Vector3(.033 if owner == "player" else 0.0,.147,0))
++	return cup.to_global(_cup_mouth_local(owner))
++
++
++## Centre of the cup's rim plane in the unscaled cup root, after CUP_SCALE.
++static func _cup_mouth_local(owner: String) -> Vector3:
++	return (PLAYER_CUP_MOUTH_AUTHORED if owner == "player" else CUP_MOUTH_AUTHORED) * CUP_SCALE
+ 
+ 
+ func _pour_pose(owner: String, tilt: float) -> Transform3D:
+@@ -1072,7 +1108,12 @@ func _move_held_props() -> void:
+ 	if _solving_grip:
+ 		return
+ 	for owner in _held_cups:
+-		_follow_hand(_cups[owner], _right_bone, _right_rest, HAND_CUPS[owner], 1.0)
++		if _hand_grips():
++			_cups[owner].visible = _right_bone >= 0
++			if _cups[owner].visible:
++				_cups[owner].global_transform = held_cup_transform(owner)
++		else:
++			_follow_hand(_cups[owner], _right_bone, _right_rest, HAND_CUPS[owner], 1.0)
+ 	if _holding_jug and is_instance_valid(_skeleton) and _left_bone >= 0:
+ 		_jug_goal = _carry_transform()
+ 		if not jug_animating() and handoff.phase not in ["offer","contact"]:
+@@ -1080,6 +1121,20 @@ func _move_held_props() -> void:
+ 			_jug.show()
+ 
+ 
++func _hand_grips() -> bool:
++	return is_instance_valid(_skeleton) and is_instance_valid(_carrier) and _carrier.has_method("hand_joints") and _carrier.hand_joints()
++
++
++## Upright carried cup in the boy's right hand; see HAND_CUP_SPAN. Each cup's
++## rim centre lies on the stack axis (the crooked cup's bowl is off its origin).
++func held_cup_transform(owner: String) -> Transform3D:
++	var basis := _skeleton.global_basis.orthonormalized()
++	var axis: Vector3 = _carrier.hand_crook("R", HAND_CUP_SPAN)
++	var level := -HAND_CUP_GRIP_HEIGHT - HAND_CUP_NEST * float(HAND_CUP_STACK.player - HAND_CUP_STACK.get(owner, 0))
++	var bowl := _cup_mouth_local(owner) * Vector3(1, 0, 1)
++	return Transform3D(basis, axis + basis * (Vector3.UP * level - bowl))
++
++
+ func _hand_transform(bone: int,correction: Basis,at: Vector3,size: float) -> Transform3D:
+ 	var pose := _skeleton.global_transform*_skeleton.get_bone_global_pose(bone)
+ 	var orientation := (pose.basis*correction).orthonormalized().scaled(Vector3.ONE*size)
+diff --git a/prototype/scripts/world/village/village_talks.gd b/prototype/scripts/world/village/village_talks.gd
+index 2e90dcc9..11b8045c 100644
+--- a/prototype/scripts/world/village/village_talks.gd
++++ b/prototype/scripts/world/village/village_talks.gd
+@@ -150,8 +150,11 @@ func update(actors: Dictionary, intents: Dictionary, player: Vector3, now: float
+ 		var speaker: String = talk.a if int(line[0]) == 0 else talk.b
+ 		var listener: String = talk.b if int(line[0]) == 0 else talk.a
+ 		var line_time := fposmod(now - float(talk.since), LINE_SECONDS)
+-		_act(speaker, actors[speaker], actors[listener], true, talk.topic, line_time)
+-		_act(listener, actors[listener], actors[speaker], false, talk.topic, line_time)
++		# The bodies keep the conversation's clock: their Meshy talk and stance
++		# run on through the lines instead of starting over with each one.
++		var talk_time := now - float(talk.since)
++		_act(speaker, actors[speaker], actors[listener], true, talk.topic, line_time, talk_time)
++		_act(listener, actors[listener], actors[speaker], false, talk.topic, line_time, talk_time)
+ 		if index != int(talk.line):
+ 			talk.line = index
+ 			_say(actors[speaker], str(line[1]))
+@@ -170,7 +173,7 @@ func active_pairs() -> Dictionary:
+ 	return _pairs.duplicate(true)
+ 
+ 
+-func _act(id: String, participant: Node3D, other: Node3D, speaking: bool, cue: String, seconds: float) -> void:
++func _act(id: String, participant: Node3D, other: Node3D, speaking: bool, cue: String, seconds: float, body_seconds: float) -> void:
+ 	var actor := participant.get_node_or_null("Figure")
+ 	var partner := other.get_node_or_null("Figure")
+ 	if not is_instance_valid(partner) or not is_instance_valid(actor) or not actor.has_method("sample_dialogue_performance"):
+@@ -180,7 +183,7 @@ func _act(id: String, participant: Node3D, other: Node3D, speaking: bool, cue: S
+ 	if not _performers.has(id):
+ 		_performers[id] = [weakref(actor), weakref(partner)]
+ 		actor.set_gaze_target(partner, false)
+-	actor.sample_dialogue_performance(speaking, cue, seconds, LINE_SECONDS)
++	actor.sample_dialogue_performance(speaking, cue, seconds, LINE_SECONDS, body_seconds)
+ 
+ 
+ func _say(actor: Node3D, text: String) -> void:
+diff --git a/prototype/tests/character_film_handoff_test.gd b/prototype/tests/character_film_handoff_test.gd
+index 0fde7dc7..fefd8474 100644
+--- a/prototype/tests/character_film_handoff_test.gd
++++ b/prototype/tests/character_film_handoff_test.gd
+@@ -110,7 +110,8 @@ func _run() -> void:
+ 					wrist_range = Vector2(minf(wrist_range.x,pixel.y), maxf(wrist_range.y,pixel.y))
+ 					visible = visible or (camera.is_position_in_frustum(point) and pixel.y > 0 and pixel.y < clear_of_text)
+ 			if visible: visible_hands += 1
+-		speaker_take = speaker_take or (first_face._dialog_performance.last_source == "talk_with_hands_open" and first_face._dialog_performance.last_weight > .8)
++		# Julia's own talk is talk_with_hands_open: the layer phrases with the next Meshy talk clip.
++		speaker_take = speaker_take or (first_face._dialog_performance.last_source == "talk_with_right_hand_open" and first_face._dialog_performance.last_weight > .8)
+ 		listener_take = listener_take or (reaction._dialog_performance.last_source == "agree_gesture" and reaction._dialog_performance.last_weight > .8 and game.opening_director.shot_id == "i01_react_boy")
+ 		if not out.is_empty(): await _image("Line-%04d"%frame)
+ 	print("GESTURE_FRAMING visible_hand_frames=",visible_hands, " wrist_y=", wrist_range, " panel_y=", game.opening_overlay._panel.position.y)
+diff --git a/prototype/tests/conversation_performance_test.gd b/prototype/tests/conversation_performance_test.gd
+index f734b240..8ff1a365 100644
+--- a/prototype/tests/conversation_performance_test.gd
++++ b/prototype/tests/conversation_performance_test.gd
+@@ -16,14 +16,15 @@ func check(ok: bool, label: String) -> void:
+ 		push_error(label)
+ 
+ func run() -> void:
+-	for name_id: String in ["julia", "player"]:
++	# "boy" is the shipped Meshy village boy (his talk is a library clip).
++	for name_id: String in ["julia", "player", "boy"]:
+ 		var actor := Person.new()
+ 		root.add_child(actor)
+ 		if name_id == "julia":
+ 			check(actor.configure_named_adult("julia", 38), "Julia's original")
+ 		else:
+ 			actor.configure("player", "italia", 12)
+-			actor.configure_meshy_youth(true, "civil")
++			actor.configure_meshy_youth(true, "meshy" if name_id == "boy" else "civil")
+ 		actor.set_cinematic_detail(true)
+ 		var skeleton: Skeleton3D = actor._motion.skeleton
+ 		check(is_instance_valid(skeleton), name_id+" original skeleton")
+@@ -32,7 +33,9 @@ func run() -> void:
+ 			continue
+ 		for speaking in [true, false]:
+ 			var t := 1.3 if speaking else 6.9
+-			actor.sample_pose("talk" if speaking else "idle", fposmod(t / (1.7 if speaking else 3.6), 1))
++			var action := "talk" if speaking else "idle"
++			actor._variant_turn = 0
++			actor.sample_pose(action, actor.dialogue_phase(action, t))
+ 			var base := {}
+ 			for joint: String in LOWER + ARMS:
+ 				var i := skeleton.find_bone(joint)
+@@ -40,7 +43,16 @@ func run() -> void:
+ 				if i >= 0: base[joint] = skeleton.get_bone_pose(i)
+ 			check(actor.sample_dialogue_performance(speaking, "i01_react_help", t, 9.1), name_id+" actor animated")
+ 			var layer = actor._dialog_performance
+-			check(layer.last_source == ("talk_with_hands_open" if speaking else "agree_gesture"), name_id+" calibrated clip "+layer.last_source)
++			# Julia's own talk and the boy's talk are talk_with_hands_open itself:
++			# the layer phrases with the next Meshy talk clip instead of doubling it.
++			var speaker_clip := "talk_with_hands_open" if name_id == "player" else "talk_with_right_hand_open"
++			check(layer.last_source == (speaker_clip if speaking else "agree_gesture"), name_id+" calibrated clip "+layer.last_source)
++			check(layer.last_source != actor._file_clip, name_id+" layer never doubles the body clip "+actor._file_clip)
++			# The body plays its Meshy clip at the recorded speed: half a second
++			# of the line is half a second of the clip (1.0x), on the line's clock.
++			var body_length: float = actor.animator.get_animation(actor._file_clip).length
++			check(is_equal_approx(fposmod(actor.dialogue_phase(action, 1.5) - actor.dialogue_phase(action, 1.0), 1.0) * body_length, 0.5), name_id+" body clip at 1.0x "+actor._file_clip)
++			check(is_equal_approx(float(actor.phase), actor.dialogue_phase(action, t)), name_id+" body phase follows the line clock")
+ 			var peak := 0.0
+ 			for joint: String in base:
+ 				var pose := skeleton.get_bone_pose(skeleton.find_bone(joint))
+diff --git a/prototype/tests/i01_flow_test.gd b/prototype/tests/i01_flow_test.gd
+index 34c83e17..fd4e1e81 100644
+--- a/prototype/tests/i01_flow_test.gd
++++ b/prototype/tests/i01_flow_test.gd
+@@ -206,6 +206,54 @@ func _prop_at_hand(prop: Node3D, hand: String, offset: Vector3) -> bool:
+ 	return prop.global_position.distance_to(expected) < 0.002
+ 
+ 
++## A carried cup stands upright on the stack axis through the live right
++## hand's grip centre for the cup's diameter (derived from the rig).
++func _cup_in_grip(cup: Node3D, props, owner: String) -> bool:
++	var actor = game.world._figure
++	if not is_instance_valid(cup) or not cup.visible or not actor.hand_joints():
++		return false
++	var rig: Skeleton3D = actor._motion.skeleton
++	var basis := rig.global_basis.orthonormalized()
++	var level: float = -props.HAND_CUP_GRIP_HEIGHT - props.HAND_CUP_NEST * float(props.HAND_CUP_STACK.player - props.HAND_CUP_STACK[owner])
++	var bowl := Vector3(.033 * props.CUP_SCALE.x if owner == "player" else 0.0, 0.0, 0.0)
++	var expected: Vector3 = actor.hand_crook("R", props.HAND_CUP_SPAN) + basis * (Vector3.UP * level - bowl)
++	return cup.global_position.distance_to(expected) < 0.002 and cup.global_basis.y.normalized().dot(Vector3.UP) > .985
++
++
++## Palm outside the cups, cups apart: no right-hand joint lies inside any
++## carried cup's wall, and every nested cup's base sits in the cup below it,
++## centred on its rim and clear of its wall.
++func _check_cup_stack(props) -> void:
++	var actor = game.world._figure
++	var rig: Skeleton3D = actor._motion.skeleton
++	var order: Array[String] = []
++	for owner: String in ["julia", "silvanus", "player"]:
++		if props.cup_location(owner) == "hand":
++			order.append(owner)
++	var inside: Array[String] = []
++	for owner: String in order:
++		var cup: Node3D = props.cup_node(owner)
++		var rim: Vector3 = props._cup_mouth_local(owner) * Vector3(1, 0, 1)
++		for bone in rig.get_bone_count():
++			var name := rig.get_bone_name(bone)
++			if not name.begins_with("RightHand") and name != "Hand_R":
++				continue
++			var at: Vector3 = cup.global_transform.affine_inverse() * rig.to_global(rig.get_bone_global_pose(bone).origin) - rim
++			# Outer wall of the scaled cup at this height (6.8 cm base, 9.5 cm
++			# rim), less 5 mm for the joint's own flesh.
++			var wall := lerpf(.0338, .0473, clampf(at.y / .088, 0.0, 1.0)) - .005
++			if at.y > 0.0 and at.y < .088 and Vector2(at.x, at.z).length() < wall:
++				inside.append("%s in %s" % [name, owner])
++	check(order.size() == 3 and inside.is_empty(), "No right-hand joint is inside a carried cup %s" % [inside])
++	for index in range(1, order.size()):
++		var below: Node3D = props.cup_node(order[index - 1])
++		var above: Node3D = props.cup_node(order[index])
++		var axis_below: Vector3 = props._cup_mouth_local(order[index - 1]) * Vector3(1, 0, 1)
++		var base: Vector3 = below.global_transform.affine_inverse() * (above.global_transform * (props._cup_mouth_local(order[index]) * Vector3(1, 0, 1))) - axis_below
++		check(base.y >= .045 and Vector2(base.x, base.z).length() < .004,
++			"%s nests in %s with its base %.3f m up, centred" % [order[index], order[index - 1], base.y])
++
++
+ ## The visible grip is the measured GLB handle, not the jug's mesh origin.
+ ## Derive the expected palm target from the live skeleton independently of
+ ## the jug transform. This tests the contact anchor, not individual fingers.
+@@ -386,8 +434,9 @@ func _test_hud_and_props() -> bool:
+ 	check(is_instance_valid(carried_cup) and props.cup_node("silvanus") == carried_cup
+ 		and carried_cup.get_parent() == props and props.cup_location("silvanus") == "hand",
+ 		"Carried cup survives model replacement as the same visible node")
+-	check(_prop_at_hand(carried_cup, "Hand_R", props.HAND_CUPS.silvanus),
+-		"The same cup follows the new model's right hand within 2 mm")
++	check(_cup_in_grip(carried_cup, props, "silvanus"),
++		"The same cup follows the new model's right-hand grip within 2 mm, upright")
++	_check_cup_stack(props)
+ 	await capture("cups-in-hand")
+ 	check(game.ui._hud_labels.compact_life.text.contains("Drei Becher"), "Carried cups appear contextually on the objective card")
+ 	_place(I01.POINTS.player_table)
+@@ -451,6 +500,7 @@ func _test_hud_and_props() -> bool:
+ 	check(first_focus.is_finite(), "First pour has a live world-space camera focus")
+ 	_check_live_pour_focus(props, "julia")
+ 	_check_pour_grip(props, "julia")
++	_check_player_bare("Film first pour")
+ 	await capture("film-first-cup-pour")
+ 	_sample_pour_ticks(props, 1.75)
+ 	check(props._water.julia.visible and props._water.silvanus.visible and not props._water.player.visible,"Second cup starts after first, not before")
+@@ -595,7 +645,14 @@ func _check_pour_grip(props, owner: String) -> void:
+ 
+ func _check_live_pour_focus(props, owner: String) -> void:
+ 	var cup: Node3D = props.cup_node(owner)
+-	var expected := cup.to_global(Vector3(.033 if owner == "player" else 0.0, .147, 0)).lerp(
++	# The authored GLB mouth, carried through the cup mesh's own (scaled) pose.
++	var cup_mesh: MeshInstance3D
++	for mesh: MeshInstance3D in cup.find_children("*", "MeshInstance3D", true, false):
++		if mesh.name != "Water" and mesh.mesh != null:
++			cup_mesh = mesh
++			break
++	var mouth_owner: Node3D = cup_mesh if cup_mesh != null else cup
++	var expected := mouth_owner.to_global(Vector3(.033 if owner == "player" else 0.0, .147, 0)).lerp(
+ 		props.jug_node().to_global(props.JUG_POUR_LIP), 0.5)
+ 	var focus: Vector3 = props.cinematic_pour_focus()
+ 	check(focus.is_equal_approx(expected), "Camera focus matches real water endpoints: " + owner)
+@@ -669,17 +726,31 @@ func _check_vid_b_direction() -> void:
+ 	var first_phase: float = father.get("phase")
+ 	game._opening_process(total * 0.02)
+ 	check(director.shot_id == "i01_react_boy" and director._speaker == father, "Production reaction cut retains the original speaking figure")
+-	check(is_equal_approx(float(father.get("phase")), fposmod(float(game.opening_elapsed) / 1.7, 1.0)) and is_equal_approx(first_phase, fposmod(before_cut / 1.7, 1.0)), "Body animation phase follows absolute beat seconds on both sides of the cut")
++	check(is_equal_approx(float(father.get("phase")), father.dialogue_phase("talk", float(game.opening_elapsed))) and is_equal_approx(first_phase, father.dialogue_phase("talk", before_cut)), "Body animation phase follows absolute beat seconds on both sides of the cut")
+ 	check(game.opening_voice.face == current_face and str(game.opening_voice.current.get("line_id","")) == line_id, "Camera cut does not rebind the voice or viseme track")
+ 	game._opening_process(total * 0.25)
+-	check(director.shot_id == "i01_close_speaker" and director._speaker == father and is_equal_approx(float(father.get("phase")), fposmod(float(game.opening_elapsed) / 1.7, 1.0)), "Returning to the speaker retains continuous beat timing")
++	check(director.shot_id == "i01_close_speaker" and director._speaker == father and is_equal_approx(float(father.get("phase")), father.dialogue_phase("talk", float(game.opening_elapsed))), "Returning to the speaker retains continuous beat timing")
+ 	game.opening_index = original_index
+ 	game._opening_present()
+ 
+ 
++## Film shots show the Player node's figure and nothing else of it: no ground
++## ring, marker or helper mesh hangs visibly under the Player.
++func _check_player_bare(label: String) -> void:
++	var player: Node3D = game.world.get_node("Player")
++	var figure: Node = game.world._figure
++	var extra: Array[String] = []
++	for item: Node in player.find_children("*", "GeometryInstance3D", true, false):
++		var geometry := item as GeometryInstance3D
++		if geometry.is_visible_in_tree() and not (figure != null and (geometry == figure or figure.is_ancestor_of(geometry))):
++			extra.append(str(player.get_path_to(geometry)))
++	check(extra.is_empty(), "%s: no visible mesh under the Player besides the figure %s" % [label, extra])
++
++
+ func _test_vid_b_interrupted() -> void:
+ 	# T20 at VID-B: skip lands on the topic choice without choosing.
+ 	var before := JSON.stringify(game.model.data.village.childhood)
++	_check_player_bare("VID-B table shot")
+ 	await capture("vid-b-0-table")
+ 	_check_vid_b_direction()
+ 	var choice_index: int = game.opening_sequence.beats.map(func(b): return str(b.id)).find("i01_b_choice")
+diff --git a/prototype/tests/i01_water_fx_native_test.gd b/prototype/tests/i01_water_fx_native_test.gd
+index f846da80..dc484544 100644
+--- a/prototype/tests/i01_water_fx_native_test.gd
++++ b/prototype/tests/i01_water_fx_native_test.gd
+@@ -57,6 +57,29 @@ func _mouth_clearance(prop: Node3D, mouth: Vector3) -> float:
+ 				minimum = minf(minimum,Vector2(local.x-mouth.x,local.z-mouth.z).length())
+ 	return minimum
+ 
++## The cup GLBs keep their authored geometry; the props scale their mesh parts
++## (i01_props.gd CUP_SCALE). Measure the rim in the mesh's own, authored space
++## around the authored mouth, then express the clearance in world metres.
++func _cup_mouth_clearance(cup: Node3D, authored_mouth: Vector3) -> Dictionary:
++	var minimum := INF
++	var horizontal := 1.0
++	for mesh: MeshInstance3D in cup.find_children("*","MeshInstance3D",true,false):
++		if mesh.mesh == null or mesh.name == "Water":
++			continue
++		horizontal = mesh.global_basis.x.length()
++		for vertex: Vector3 in mesh.mesh.get_faces():
++			if absf(vertex.y-authored_mouth.y)<.008:
++				minimum = minf(minimum,Vector2(vertex.x-authored_mouth.x,vertex.z-authored_mouth.z).length())
++	return {"authored":minimum,"metres":minimum*horizontal}
++
++## A point of the cup root expressed in the cup mesh's authored space.
++func _cup_authored(cup: Node3D, point: Vector3) -> Vector3:
++	for mesh: MeshInstance3D in cup.find_children("*","MeshInstance3D",true,false):
++		if mesh.mesh != null and mesh.name != "Water":
++			var mesh_in_cup: Transform3D = cup.global_transform.affine_inverse() * mesh.global_transform
++			return mesh_in_cup.affine_inverse() * point
++	return Vector3.INF
++
+ func _no_fx(props: Node3D) -> bool:
+ 	var s: Node3D = props._water_motion.splash
+ 	if s.active() or s.droplets.visible:
+@@ -100,8 +123,9 @@ func _run() -> void:
+ 	vessel_clearances["jug"] = _mouth_clearance(props.jug_node(),Props.JUG_MOUTH)
+ 	_check(is_finite(vessel_clearances["jug"]) and vessel_clearances["jug"]>.04,"Real jug opening has measurable clearance")
+ 	for owner: String in I01.CUPS:
+-		vessel_clearances[owner] = _mouth_clearance(props.cup_node(owner),Vector3(.033 if owner=="player" else 0,.147,0))
+-		_check(is_finite(vessel_clearances[owner]) and vessel_clearances[owner]>.072,"Real cup opening has measurable clearance: "+owner)
++		var opening := _cup_mouth_clearance(props.cup_node(owner),Vector3(.033 if owner=="player" else 0,.147,0))
++		vessel_clearances[owner] = opening.metres
++		_check(is_finite(opening.authored) and opening.authored>.072,"Real cup opening has measurable clearance: "+owner)
+ 		max_cup_ripple_m[owner] = 0.0
+ 	var droplet_material: StandardMaterial3D = s.droplets.mesh.material
+ 	var droplet_texture: Texture2D = droplet_material.albedo_texture
+@@ -159,6 +183,17 @@ func _run() -> void:
+ 	for owner: String in I01.CUPS:
+ 		props._place(props.cup_node(owner),Props.world_point(Props.TABLE_SLOTS[owner]),Basis.IDENTITY)
+ 		cup_flow_samples[owner] = 0
++		# A Roman beaker in a child's hand: about 7-11 cm across its bowl and
++		# 8-10 cm tall, not the authored 21 x 15 cm flowerpot.
++		var box := AABB()
++		var first := true
++		for mesh: MeshInstance3D in props.cup_node(owner).find_children("*","MeshInstance3D",true,false):
++			if mesh.mesh != null and mesh.name != "Water":
++				var part: AABB = mesh.global_transform * mesh.get_aabb()
++				box = part if first else box.merge(part)
++				first = false
++		print("I01_NATIVE_FX_CUP_SIZE %s bowl_m=%.4f height_m=%.4f" % [owner,box.size.z,box.size.y])
++		_check(box.size.z >= .07 and box.size.z <= .11 and box.size.y >= .08 and box.size.y <= .10,"Family cup has a real beaker size: "+owner)
+ 	props.set_world_active(false)
+ 	props._jug_action = "i01_pour"
+ 	props._jug_duration = Props.POUR_DURATION
+@@ -177,7 +212,7 @@ func _run() -> void:
+ 				_check(s.ring.scale.x <= float(vessel_clearances[owner])-.003,"Cup ripple stays inside the measured mouth: "+owner)
+ 				_stream_check(props,props.jug_node().to_global(Props.JUG_POUR_LIP),props._cup_mouth(owner))
+ 		_check(cup_flow_samples[owner]>=10,"Sustained original cup pour: "+owner)
+-		_check(props._water[owner].visible and is_equal_approx(props._water[owner].position.y,.118),"Cup fills to calibrated surface: "+owner)
++		_check(props._water[owner].visible and is_equal_approx(_cup_authored(props.cup_node(owner),props._water[owner].position).y,.118),"Cup fills to calibrated surface: "+owner)
+ 	props.settle_film_pour()
+ 	_check(_no_fx(props),"Film completion clears effects")
+ 	_check(not s.can_process() and is_zero_approx(s.droplets.speed_scale),"Film completion restores inactive world clock")
+diff --git a/prototype/tests/live_npc_voice_test.gd b/prototype/tests/live_npc_voice_test.gd
+index 8818545f..8d9e8d26 100644
+--- a/prototype/tests/live_npc_voice_test.gd
++++ b/prototype/tests/live_npc_voice_test.gd
+@@ -81,6 +81,25 @@ func _run() -> void:
+ 			var jaw_before: float = real_body.get_blend_shape_value(jaw_slot)
+ 			figure._face.pose("talk",0.32,0)
+ 			_check(peak > 0.1 and jaw_before > 0.1 and is_equal_approx(real_body.get_blend_shape_value(jaw_slot),jaw_before), "Audio morph visibly opens on actual imported mesh and cannot be overwritten by expressive talk")
++			# A full Meshy JawOpen turns the jaw only 6 degrees, so the speech
++			# face scales it (jaw_morph_gain). Over the whole recorded line the
++			# real mesh must reach half open on a fair share of frames; mapped
++			# 1:1 it did so on about 12 % of frames and the mouth looked still.
++			var meshy_face: bool = str(figure.active_model_path).begins_with("res://assets/meshy/characters/")
++			var line_seconds: float = float(first.get("duration_s", 0.0))
++			var frames_total: int = 0
++			var frames_open: int = 0
++			var sample_t: float = 0.0
++			while sample_t < line_seconds:
++				speech.sample(sample_t)
++				speech._apply()
++				frames_total += 1
++				if real_body.get_blend_shape_value(jaw_slot) >= 0.5:
++					frames_open += 1
++				sample_t += 1.0 / 60.0
++			var open_share: float = float(frames_open) / maxf(1.0, float(frames_total))
++			print("LIVE_NPC_VOICE_JAW_SHARE line=%s meshy=%s frames=%d half_open=%.3f" % [str(first.line_id), str(meshy_face), frames_total, open_share])
++			_check(meshy_face and frames_total > 60 and open_share >= 0.33, "Meshy mother's real JawOpen reaches half open on at least a third of the recorded line's frames")
+ 			# Restore the live audio clock after the deterministic morph sample.
+ 			speech._process(0.0)
+ 		var player: Node = game.opening_voice._player
+diff --git a/prototype/tests/regional_settlements_test.gd b/prototype/tests/regional_settlements_test.gd
+index 4b9e852f..aacc739f 100644
+--- a/prototype/tests/regional_settlements_test.gd
++++ b/prototype/tests/regional_settlements_test.gd
+@@ -38,9 +38,40 @@ func _run() -> void:
+ 		check(not world.residents.has(id),id+" distant site unloaded")
+ 	await _rhine(world)
+ 	world.free()
++	_piles()
+ 	print("REGIONAL_SETTLEMENTS_RESULT checks=%d failures=%d" % [checks,failures])
+ 	quit(1 if failures else 0)
+ 
++## Loose stock (logs, sacks, stone) rests on the ground: no vertex of its base
++## hovers more than 3 cm over the terrain under it, level or on a slope.
++func _piles() -> void:
++	for slope: float in [0.0,.15]:
++		var yard := Places.Yard.new()
++		root.add_child(yard)
++		yard.setup(Vector2(1000,1000),0,{},func(p: Vector2) -> float: return 20.0+(p.x-1000.0)*slope+(p.y-1000.0)*slope*.4)
++		for kind: String in Places.Yard.PILES:
++			yard.model(kind,0,0,30)
++			var pose: Transform3D = yard.placed[-1][1]
++			# The pile's base: vertices within 1.5 cm of its own bottom, in model
++			# space. Every one must sit on (or in) the ground, also downhill.
++			var local := PackedVector3Array()
++			for part: Array in Places.Yard._parts(kind,0):
++				for vertex: Vector3 in (part[0] as Mesh).get_faces():
++					local.append((part[1] as Transform3D)*vertex)
++			var low := INF
++			for point: Vector3 in local:
++				low = minf(low,point.y)
++			var points := PackedVector3Array()
++			var hover := -INF
++			for point: Vector3 in local:
++				if point.y-low < .015:
++					var at := pose*point
++					points.append(at)
++					hover = maxf(hover,at.y-yard.height(Vector2(at.x,at.z)))
++			print("YARD_PILE_GROUNDING %s slope=%.2f base_hover_m=%.4f" % [kind,slope,hover])
++			check(points.size() > 0 and hover <= .03,"%s rests on the ground at slope %.2f (base hovers %.3f m)" % [kind,slope,hover])
++		yard.free()
++
+ func _ray(a: Vector3,b: Vector3) -> Dictionary:
+ 	return root.world_3d.direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(a,b))
+ 
+diff --git a/prototype/tests/resident_activity_test.gd b/prototype/tests/resident_activity_test.gd
+index 1119b301..c6aa8bf6 100644
+--- a/prototype/tests/resident_activity_test.gd
++++ b/prototype/tests/resident_activity_test.gd
+@@ -77,6 +77,23 @@ func _run() -> void:
+ 	Stock.sync(piles,"woodcamp",{"forest":240})
+ 	check(piles.all(func(item: Node3D)->bool: return item.visible),"Replenished stock appears")
+ 	workplace.free()
++	# Every imported stock model stands on the workplace apron (top at y = 0):
++	# its lowest drawn vertex lies within 3 cm of it, none floats or sinks.
++	for kind: String in ["woodcamp","quarry","farm"]:
++		var site := Node3D.new()
++		root.add_child(site)
++		var built := Stock.build(site,kind)
++		check(built.size()==3,"Three imported stock models for "+kind)
++		for pile: Node3D in built:
++			var low := INF
++			for mesh: MeshInstance3D in pile.find_children("*","MeshInstance3D",true,false):
++				if mesh.mesh == null:
++					continue
++				for vertex: Vector3 in mesh.mesh.get_faces():
++					low = minf(low,(mesh.global_transform*vertex).y)
++			print("STOCK_GROUNDING %s %s bottom_m=%.4f" % [kind,pile.name,low])
++			check(is_finite(low) and absf(low) <= .03,"%s %s stands on the apron within 3 cm (%.3f m)" % [kind,pile.name,low])
++		site.free()
+ 	var actor := Person.new()
+ 	root.add_child(actor)
+ 	# The basket's bearer is a resident with an approved figure of his own where
+diff --git a/prototype/tests/roman_hud_test.gd b/prototype/tests/roman_hud_test.gd
+index 68628b0b..d444540f 100644
+--- a/prototype/tests/roman_hud_test.gd
++++ b/prototype/tests/roman_hud_test.gd
+@@ -241,6 +241,30 @@ func _integration() -> void:
+ 		_check(ui.get("_hud_labels").objective_text.is_visible_in_tree(), "%s: only the first mission pins a compact objective; its coverage limit still applies" % extent)
+ 		_check(not ui.get("_hud_labels").wood.is_visible_in_tree(), "%s: the village stock stays off the calm child HUD" % extent)
+ 		_check_targets(ui, Rect2(Vector2.ZERO, Vector2(extent)), "%s calm" % extent)
++	# The first pickup notice of I-01 never covers the objective card and keeps
++	# its real one-line height: the 20:9 phone frame and a 2400 x 1080 landscape
++	# phone at 2.625 px per dp (both about 914 x 411 dp).
++	for case: Array in [[Vector2i(960, 432), 0.0, "960x432"], [Vector2i(2400, 1080), 2.625, "2400x1080 landscape"]]:
++		Style.dp_override = case[1]
++		root.size = case[0]
++		await _settle()
++		ui.show_game(_state(model, true))
++		await _settle()
++		ui.notify("Du nimmst die drei Becher vom oberen Brett.")
++		await _settle()
++		var toast: Control = ui.get("_toast_panel")
++		var card: Control = ui.get("_screen").get_node("ObjectiveCard")
++		var dp: float = ui.get("_screen_scale")
++		var toast_rect := toast.get_global_rect()
++		var card_rect := card.get_global_rect()
++		print("ROMAN_HUD_TOAST %s dp=%.3f card=%s toast=%s" % [case[2], dp, card_rect, toast_rect])
++		_check(toast.visible and not toast_rect.intersects(card_rect), "%s: the notice stays clear of the objective card" % case[2])
++		_check(toast_rect.size.y / dp <= 80.0, "%s: a one-line notice keeps its real height (%.0f dp)" % [case[2], toast_rect.size.y / dp])
++		_check(Rect2(Vector2.ZERO, Vector2(case[0])).grow(1.0).encloses(toast_rect), "%s: the notice stays on the display" % case[2])
++		ui.clear_notification()
++	Style.dp_override = 0.0
++	root.size = Vector2i(1280, 720)
++	await _settle()
+ 	# Setting "Anzeigen dauerhaft einblenden": nothing rests, the child rules stay.
+ 	ui.set("_hud_always", true)
+ 	ui.show_game(_state(model, true))

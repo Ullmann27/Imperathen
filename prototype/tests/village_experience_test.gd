@@ -18,6 +18,8 @@ var checks := 0
 var failures: Array[String] = []
 var captures: Array[Dictionary] = []
 var capture_dir := ""
+var journey_completed := false
+var journey_blocked := false
 
 
 func _initialize() -> void:
@@ -36,6 +38,15 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	# A GDScript runtime error ends only the awaited journey; record it and quit red
+	# instead of leaving the SceneTree running until the external timeout.
+	await _journey()
+	# A journey stopped at the withheld Continue button already failed red there.
+	_check(journey_completed or journey_blocked, "The village journey completed without an aborted script function")
+	_finish()
+
+
+func _journey() -> void:
 	root.content_scale_size = Vector2i.ZERO
 	root.size = Vector2i(1280,720)
 	game = Entry.instantiate()
@@ -62,6 +73,13 @@ func _run() -> void:
 	_click("Fortsetzen")
 	await _frames()
 	_check(game.screen=="playing" and game.model.data.world_id==legacy.data.world_id and not Childhood.enabled(game.model.data),"The actual Continue button restores the legacy village without fabricated childhood progress")
+	if game.screen != "playing":
+		# Since 0e00bde3 Main withholds Continue for a legacy village until every
+		# named adult has an individual figure (Main._village_cast_ready). The rest
+		# of this journey needs that village; stop with a count instead of a hang.
+		printerr("VILLAGE_EXPERIENCE_BLOCKED screen=%s village_cast_ready=%s" % [game.screen, game._village_cast_ready()])
+		journey_blocked = true
+		return
 	game._begin_opening(OpeningStory.sequence("italia"))
 	_check(game.screen=="opening" and game.opening_sequence.id=="first_day" and game.model.data.village.enabled,"The saved legacy village retains its original introduction and village system")
 	_check(game.model.data.player.age==12 and not game.model.data.village.economy.authority.player_is_ruler,"The child starts under an existing authority")
@@ -138,7 +156,7 @@ func _run() -> void:
 	await _frames()
 	var work_snapshot: Dictionary = diagnostics.snapshot()
 	_check(game.ui.get("_village_tab") == "work" and work_snapshot.controls.has("aelia_assignment"), "A native touch reaches the work tab and exposes Aelia in a new diagnostic snapshot")
-	_check(work_snapshot.controls.get("aelia_assignment", {}).get("enabled", false), "The diagnostic selector is enabled after the real steward's permission")
+	_check(work_snapshot.get("controls", {}).get("aelia_assignment", {}).get("enabled", false), "The diagnostic selector is enabled after the real steward's permission")
 	var aelia_selector := _selector("Aelia")
 	if aelia_selector != null:
 		var work_scrolls: Array[Node] = game.ui.get("_screen").find_children("*", "ScrollContainer", true, false)
@@ -146,7 +164,7 @@ func _run() -> void:
 			(work_scrolls[0] as ScrollContainer).ensure_control_visible(aelia_selector)
 			await _frames()
 	var visible_snapshot: Dictionary = diagnostics.snapshot()
-	_check(visible_snapshot.controls.get("aelia_assignment", {}).get("visible", false), "Scrolling reveals the actual enabled Aelia selector inside the clipped work panel")
+	_check(visible_snapshot.get("controls", {}).get("aelia_assignment", {}).get("visible", false), "Scrolling reveals the actual enabled Aelia selector inside the clipped work panel")
 	_check(_person("aelia").assignment == "idle", "Opening and inspecting work controls does not invent a worker assignment")
 	_check(game.screen=="village_panel" and game.ui.get("_view_state")=="village","The HUD opens the actual work panel")
 	_modal_bounds("landscape workplace panel")
@@ -208,7 +226,7 @@ func _run() -> void:
 	game.ui.action_requested.emit("interact",{})
 	_check(game.model.data.village.raid.alarm and game.model.data.village.attributes.tactics==2,"The visible alarm interaction changes the real defense preparation")
 	await _open_panel("map")
-	_check(_has_label("32 × 32 km") and _has_label("geplante Siedlungen"),"The actual regional panel shows the planned extent and honest content boundary")
+	_check(_has_label("40 × 40 km") and _has_label("geplante Siedlungen"),"The actual regional panel shows the planned extent and honest content boundary")
 	await _capture("05-regional-map")
 	root.size = Vector2i(540,960)
 	await _frames(6)
@@ -377,7 +395,7 @@ func _run() -> void:
 		_check(FileAccess.file_exists(game.SAVE_PATH),"Named militia and civilian removal remain saveable after the real progression")
 	game.queue_free()
 	await _frames()
-	_finish()
+	journey_completed = true
 
 
 func _check_defeated_raider_restore(defeated_id: String) -> void:

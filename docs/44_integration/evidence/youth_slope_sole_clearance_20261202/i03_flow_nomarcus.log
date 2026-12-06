@@ -1,0 +1,3 @@
+SCRIPT ERROR: Invalid call. Nonexistent function 'find_child' in base 'Nil'.
+SCRIPT ERROR: Invalid access to property or key 'point' on a base object of type 'Dictionary'.
+I03_FLOW_PASS checks=0 failures=0

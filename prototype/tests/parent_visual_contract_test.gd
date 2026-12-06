@@ -27,6 +27,9 @@ func _run() -> void:
 			check(actor.body != null and actor.detail == level and actor.resident_id == id, id + " retains its real identity and LOD")
 			if actor.body == null:
 				continue
+			if "--original-parents" in OS.get_cmdline_user_args():
+				_check_original(actor, id, level)
+				continue
 			if require_dedicated:
 				check(actor.active_model_path == Person.PARENT_PATH % [id,level], id + " uses dedicated parent model rather than generic civilian")
 			var body := actor.body.find_child("HeroBody", true, false) as MeshInstance3D
@@ -48,3 +51,35 @@ func _run() -> void:
 		actor.free()
 	print("PARENT_VISUAL_CONTRACT_PASS" if failures == 0 else "PARENT_VISUAL_CONTRACT_FAIL", " checks=", checks, " failures=", failures)
 	quit(0 if failures == 0 else 1)
+
+
+func _check_original(actor: Person, id: String, level: int) -> void:
+	var asset := "story_" + id
+	var path := Person.MeshyCharacters.PATH % [asset, level]
+	check(actor.meshy_asset_id == asset and actor.active_model_path == path and actor.body.scene_file_path == path, id + " exact instantiated Meshy body")
+	var rigs := actor.body.find_children("*", "Skeleton3D", true, false)
+	var meshes := actor.body.find_children("*", "MeshInstance3D", true, false).filter(func(node): return node.skin != null)
+	check(rigs.size() == 1 and meshes.size() == 1, id + " one rig and one skinned body")
+	if rigs.size() != 1 or meshes.size() != 1:
+		return
+	var mesh := meshes[0] as MeshInstance3D
+	check(mesh.is_visible_in_tree() and mesh.mesh != null and mesh.mesh.get_surface_count() > 0, id + " visible mesh")
+	if mesh.mesh == null:
+		return
+	for surface in mesh.mesh.get_surface_count():
+		var mat := mesh.get_active_material(surface) as StandardMaterial3D
+		check(mat != null and mat.albedo_texture != null and mat.resource_name == "Meshy_" + asset, id + " own textured surface")
+	if level == 0:
+		for expression: String in ["Blink_L", "Blink_R", "JawOpen", "Smile", "BrowDown"]:
+			check(mesh.find_blend_shape_by_name(expression) >= 0, id + " facial geometry " + expression)
+	for clip: String in ["idle", "march", "talk"]:
+		check(actor.animator != null and actor.animator.has_animation(clip), id + " imported " + clip)
+	var rig := rigs[0] as Skeleton3D
+	var foot := rig.find_bone("Foot_R")
+	check(foot >= 0 and rig.find_bone("Head") >= 0, id + " actual head and foot")
+	if foot >= 0:
+		actor.sample_pose("march", 0.13)
+		var start := rig.get_bone_global_pose(foot).origin
+		actor.sample_pose("march", 0.65)
+		check(start.distance_to(rig.get_bone_global_pose(foot).origin) > 0.12, id + " original rig walks")
+	print("PARENT_MODEL ", id, " LOD=", level, " path=", actor.body.scene_file_path)

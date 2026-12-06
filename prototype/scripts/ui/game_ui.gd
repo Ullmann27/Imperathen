@@ -19,7 +19,9 @@ const TouchPadScript := preload("res://scripts/ui/touch_pad.gd")
 const TouchActionScript := preload("res://scripts/ui/touch_action.gd")
 const TouchLookScript := preload("res://scripts/ui/touch_look.gd")
 const TouchModalScript := preload("res://scripts/ui/touch_modal.gd")
+const LessonTarget := preload("res://scripts/ui/lesson_target.gd")
 const CombatActions := preload("res://scripts/domain/combat_actions.gd")
+const YouthOutfit := preload("res://scripts/visuals/youth_outfit.gd")
 ## Interior of the family home (baker_home at (-13, 11), walls inset).
 const FAMILY_HOME := Rect2(-15.6, 8.9, 5.2, 4.2)
 const PartyPanel = preload("res://scripts/ui/party_panel.gd")
@@ -103,7 +105,18 @@ var _gear_feedback := ""
 var _gallery_from := "menu"
 var _settings_return := "menu"
 var _confirm_return := "menu"
+var _guided_hud := false
+var _coach_hint: Label
+var _coach_done := false
+var _coach_walk := 0.0
+var _coach_turn := 0.0
+var _coach_position := Vector2.INF
+var _coach_yaw := INF
+var _coach_events := -1
+var _coach_action := false
+var _coach_goal := false
 var _can_continue := false
+var _menu_resume_available := false
 var _state: Dictionary = {}
 var _mode := "person"
 var _ui_scale := 1.0
@@ -138,10 +151,12 @@ var _touch_actions: Array[Button] = []
 var _touch_look: Control
 var _touch_menu_layer: Control
 var _technique_menu_layer: Control
+var _lesson_panel: PanelContainer
 var _touch_attack_button: Button
 var _touch_technique_button: Button
 var _pace_button: Button
 var _running := false
+var _sprinting := false
 var _selected_technique := "jab_left"
 var _cancel_build_button: Button
 var _build_active := false
@@ -254,9 +269,10 @@ func intro_is_full() -> bool:
 	return is_instance_valid(_intro_node) and _intro_node.full
 
 
-func show_menu(can_continue: bool) -> void:
+func show_menu(can_continue: bool, playable_save: bool = true, extras: bool = false) -> void:
 	_can_continue = can_continue
-	_open_screen("menu", true, true)
+	_menu_resume_available = can_continue and playable_save
+	_open_screen("menu_extras" if extras else "menu", true, true)
 	var area := _area()
 	var portrait := area.y > area.x * 1.15
 	# Portrait phones get a single large column; landscape gets a framed tablet
@@ -353,7 +369,7 @@ func show_menu(can_continue: bool) -> void:
 	var meander := RomanStyle.MeanderBand.new()
 	meander.custom_minimum_size = Vector2(0, px.call(9 if compact else 13))
 	layout.add_child(meander)
-	var pitch := _label("Dein Anfang ist klein. Was daraus wird, entscheidest du.", 15, MUTED)
+	var pitch := _label("Extras · Figuren, Werkstätten und eigenständige Vorschauen" if extras else "Valdora bei Aquileia · 58 v. Chr.", 15, MUTED)
 	pitch.add_theme_font_size_override("font_size", px.call(15))
 	pitch.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pitch.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -369,43 +385,23 @@ func show_menu(can_continue: bool) -> void:
 	more.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	columns.add_child(more)
 	var font_size: int = px.call(17)
-	var continue_button := _roman_button("Fortsetzen", func(): _emit("continue"), true, font_size, button_height)
-	continue_button.disabled = not can_continue
-	continue_button.tooltip_text = "Deinen gespeicherten Lebensweg fortsetzen." if can_continue else "Es wurde noch kein Spielstand gefunden."
-	life.add_child(continue_button)
-	_add_origin_picker(life, k)
-	var new_button := _roman_button("Neues Leben", _request_new_game, not can_continue, font_size, button_height)
-	life.add_child(new_button)
-	var arena_button := _roman_button("Arena · Marcus spielen", func(): _emit("marcus_arena"), false, font_size, button_height)
-	arena_button.name = "MarcusArena"
-	life.add_child(arena_button)
-	var demo_button := _roman_button("Formationsübersicht", func(): _emit("valley_demo"), false, font_size, button_height)
-	var city_button := _roman_button("Stadt frei erkunden", func(): _emit("city_exploration"), false, font_size, button_height)
-	city_button.name = "FreeCityExploration"
-	city_button.tooltip_text = "Stadtrundgang um 100 n. Chr. mit Kolosseum, Übungspfahl und eigener Positionsspeicherung."
-	life.add_child(city_button)
-	var workshop_button := _roman_button("Weltwerkstatt", func(): _emit("world_workshop"), false, font_size, button_height)
-	workshop_button.name = "WorldWorkshopEntry"
-	workshop_button.tooltip_text = "Originalmodelle, Siedlungen, Vegetation und Handelsrouten ansehen; dein Lebensweg bleibt unverändert."
-	life.add_child(workshop_button)
-	var imperial_button := _roman_button("Rom 100 n. Chr. · Kolosseum", func(): _emit("imperial_city_exploration"), false, font_size, button_height)
-	imperial_button.name = "ImperialCityExploration"
-	imperial_button.tooltip_text = "Direkt am begehbaren Kolosseum beginnen; verändert deinen Kampagnenspielstand nicht."
-	more.add_child(imperial_button)
-	more.add_child(demo_button)
-	var atlas_button := _roman_button("Weltkugel erkunden", func(): _emit("atlas_demo"), false, font_size, button_height)
-	more.add_child(atlas_button)
-	more.add_child(_roman_button("Historischen Prolog anhören", func(): _emit("preview_prologue"), false, font_size, button_height))
-	var gallery_button := _roman_button("Figuren", func(): _show_gallery("menu"), false, font_size, button_height)
-	more.add_child(gallery_button)
-	if OS.is_debug_build() and OS.has_feature("android"):
-		_log_menu_buttons.call_deferred(demo_button, atlas_button, continue_button, gallery_button, scroll)
-		scroll.get_v_scroll_bar().value_changed.connect(func(_value: float):
-			_log_gallery_button.call_deferred(gallery_button,scroll)
-		)
-	more.add_child(_roman_button("Einstellungen", func(): _show_settings("menu"), false, font_size, button_height))
-	more.add_child(_roman_button("Spiel beenden", func(): _confirm("Spiel beenden?", "Ein laufender Lebensweg wird vor dem Beenden gespeichert.", "quit", {}), false, font_size, button_height))
-	(continue_button if can_continue else new_button).grab_focus.call_deferred()
+	if extras:
+		_build_menu_extras(life, more, scroll, font_size, button_height)
+	else:
+		var resume: Button
+		if can_continue:
+			resume = _roman_button("Fortsetzen" if _menu_resume_available else "Spielstand ansehen", func(): _emit("continue"), _menu_resume_available, font_size, button_height)
+			life.add_child(resume)
+		var start := _roman_button("Neues Leben", _request_new_game, not _menu_resume_available, font_size, button_height)
+		life.add_child(start)
+		life.add_child(_roman_button("Einstellungen", func(): _show_settings("menu"), false, font_size, button_height))
+		var more_button := _roman_button("Extras", _show_menu_extras, false, font_size, button_height)
+		more_button.name = "MenuExtras"
+		more.add_child(more_button)
+		more.add_child(_roman_button("Spiel beenden", func(): _confirm("Spiel beenden?", "Ein laufender Lebensweg wird vor dem Beenden gespeichert.", "quit", {}), false, font_size, button_height))
+		if OS.is_debug_build() and OS.has_feature("android"):
+			_log_primary_menu.call_deferred(resume,more_button)
+		(resume if _menu_resume_available else start).grab_focus.call_deferred()
 	var province := _panel(false)
 	province.name = "ProvinceNote"
 	province.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -420,10 +416,40 @@ func show_menu(can_continue: bool) -> void:
 	RomanStyle.style_caps(province_kicker, roundi(12 * _ui_scale), RomanStyle.GOLD, 2)
 	province_content.add_child(province_kicker)
 	province_content.add_child(_label("Eine Heimat. Eine Entscheidung.", 17, CREAM, true))
-	province_content.add_child(_label("Grenzdorf · spielbarer Funktionsprototyp", 12, MUTED))
+	province_content.add_child(_label("Valdora · Grenzdorf bei Aquileia", 12, MUTED))
 	province.visible = not portrait and area.x - (panel_width + 40) > 380
 	panel.resized.connect(_place_menu_decor.bind(stage, panel, portrait))
 	_place_menu_decor.call_deferred(stage, panel, portrait)
+
+
+func _show_menu_extras() -> void:
+	show_menu(_can_continue, _menu_resume_available, true)
+
+
+func _build_menu_extras(life: VBoxContainer, more: VBoxContainer, scroll: ScrollContainer, font_size: int, height: int) -> void:
+	var back := _roman_button("Zum Hauptmenü", func(): show_menu(_can_continue,_menu_resume_available), true, font_size, height)
+	life.add_child(back)
+	for page: Array in [
+		["Arena · Marcus spielen","marcus_arena","MarcusArena"],
+		["Stadt frei erkunden","city_exploration","FreeCityExploration"],
+		["Land und Städte überblicken","regional_survey","RegionalSurveyEntry"],
+		["Weltwerkstatt","world_workshop","WorldWorkshopEntry"],
+		["Rom 100 n. Chr. · Kolosseum","imperial_city_exploration","ImperialCityExploration"],
+	]:
+		var button := _roman_button(page[0],_emit.bind(page[1],{}),false,font_size,height)
+		button.name = page[2]
+		life.add_child(button)
+	var demo := _roman_button("Formationsübersicht", _emit.bind("valley_demo",{}), false, font_size, height)
+	var atlas := _roman_button("Weltkugel erkunden", _emit.bind("atlas_demo",{}), false, font_size, height)
+	var gallery := _roman_button("Figuren", _show_gallery.bind("menu_extras"), false, font_size, height)
+	more.add_child(demo)
+	more.add_child(atlas)
+	more.add_child(_roman_button("Historischen Prolog anhören",_emit.bind("preview_prologue",{}),false,font_size,height))
+	more.add_child(gallery)
+	back.grab_focus.call_deferred()
+	if OS.is_debug_build() and OS.has_feature("android"):
+		_log_menu_buttons.call_deferred(demo,atlas,gallery,scroll)
+		scroll.get_v_scroll_bar().value_changed.connect(func(_value: float): _log_gallery_button.call_deferred(gallery,scroll))
 
 
 ## Stage behind the menu tablet: colour grade and vignette over the village,
@@ -610,26 +636,34 @@ func _log_gallery_button(button: Button, scroll: ScrollContainer) -> void:
 		"visible":scroll.get_global_rect().has_point(center)}))
 
 
-func _log_menu_buttons(demo: Button, atlas: Button, resume: Button, gallery: Button, scroll: ScrollContainer) -> void:
+func _log_primary_menu(resume: Button, extras: Button) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not is_instance_valid(extras) or not extras.is_visible_in_tree():
+		return
+	var transform := get_viewport().get_screen_transform()
+	var extra := transform * extras.get_global_rect().get_center()
+	var hit := transform * resume.get_global_rect().get_center() if is_instance_valid(resume) else Vector2.ZERO
+	print("IMPERATHEN_MENU_TOUCH " + JSON.stringify({"extras":[extra.x,extra.y],"continue":[hit.x,hit.y],"can_continue":_menu_resume_available}))
+
+
+func _log_menu_buttons(demo: Button, atlas: Button, gallery: Button, scroll: ScrollContainer) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	if not is_instance_valid(demo) or not demo.is_visible_in_tree():
 		return
 	var transform := get_viewport().get_screen_transform()
 	var demo_center := transform * demo.get_global_rect().get_center()
-	var resume_center := transform * resume.get_global_rect().get_center()
 	var atlas_center := transform * atlas.get_global_rect().get_center()
 	var gallery_center := transform * gallery.get_global_rect().get_center()
-	print("IMPERATHEN_MENU_TOUCH " + JSON.stringify({
-		"demo": [demo_center.x, demo_center.y],
-		"atlas": [atlas_center.x, atlas_center.y],
+	print("IMPERATHEN_EXTRAS_TOUCH " + JSON.stringify({
+		"demo": [demo_center.x, demo_center.y], "atlas": [atlas_center.x, atlas_center.y],
 		"gallery": [gallery_center.x, gallery_center.y],
-		"gallery_visible": scroll.get_global_rect().has_point(gallery.get_global_rect().get_center()),
-		"continue": [resume_center.x, resume_center.y],
-		"can_continue": not resume.disabled}))
+		"gallery_visible": scroll.get_global_rect().has_point(gallery.get_global_rect().get_center())}))
 
 
 func show_game(state: Dictionary) -> void:
+	_guided_hud = guidance_chapter(state)
 	_sync_pace_from_state(state)
 	_state = state.duplicate(true)
 	_state["running"] = _running
@@ -650,6 +684,7 @@ func show_game(state: Dictionary) -> void:
 	_build_touch_controls()
 	_build_prompt()
 	_place_hud()
+	_layout_notice()
 	update_state(state)
 	set_mode(_mode)
 	if entering:
@@ -716,9 +751,13 @@ func set_opening_reading(enabled: bool) -> void:
 
 
 func update_state(state: Dictionary) -> void:
+	if _view_state == "game" and _guided_hud != guidance_chapter(state):
+		show_game(state)
+		return
 	_sync_pace_from_state(state)
 	_state = state.duplicate(true)
 	_state["running"] = _running
+	_sync_lesson_panel()
 	if _view_state != "game":
 		return
 	_update_pace_caption()
@@ -816,6 +855,7 @@ func update_state(state: Dictionary) -> void:
 			_hud_labels["status"].text = "SPUREN VOR DEM DORF · %d s" % ceili(float(raid.remaining))
 		elif raid.active:
 			_hud_labels["status"].text = "ÜBERFALL · AUSDAUER %d" % int(raid.stamina)
+	var needs: Dictionary = state.get("world_state",{}).get("survival",{})
 	var danger := _danger(state)
 	if is_instance_valid(_alert):
 		# Danger and its count-down sit under the compass; calm leaves it empty.
@@ -824,12 +864,26 @@ func update_state(state: Dictionary) -> void:
 		_vitals.health = health
 		_vitals.stamina = stamina
 		_vitals.show_stamina = CombatActions.enabled(state)
+		_vitals.water = float(needs.get("water",100.0))
+		_vitals.food = float(needs.get("food",100.0))
+		var warmth := float(needs.get("warmth",100.0))
+		if warmth < 50.0 and _vitals.warmth >= 50.0:
+			notify("Dir wird kalt. Geh in ein Haus oder mach ein Lagerfeuer (Pause · Versorgung).")
+		elif warmth < 20.0 and _vitals.warmth >= 20.0:
+			notify("Du frierst stark und kannst nicht mehr rennen. Such Wärme, sonst verlierst du Lebenskraft.")
+		_vitals.warmth = warmth
+		var next_height := 52.0 + (26.0 if _vitals.water < 50.0 else 0.0) + (26.0 if _vitals.food < 50.0 else 0.0) + (26.0 if _vitals.warmth < 60.0 else 0.0)
+		if _vitals.size.y != next_height:
+			_vitals.size.y = next_height
+			_place_vitals()
 	var announce := 0.0
 	if is_instance_valid(_navigation):
 		announce = float(_navigation.announce)
 	_director.observe({"objective": objective[0] + "|" + objective[1], "resources": {"wood": int(resources.get("wood", 0)), "grain": int(resources.get("grain", 0)), "denarii": int(resources.get("denarii", 0))},
-		"health": int(health), "stamina": stamina, "danger": danger, "mode": _mode, "build": _build_active,
-		"overlay": _touch_overlay_open(), "prompt": _context, "announce": announce, "no_stock": calm_child})
+		"health": int(health), "stamina": stamina, "low_provisions":minf(minf(needs.get("food",100.0),needs.get("water",100.0)),needs.get("warmth",100.0)) < 50.0, "danger": danger, "mode": _mode, "build": _build_active,
+		"overlay": _touch_overlay_open(), "prompt": _context, "announce": announce, "no_stock": calm_child,
+		"pinned_detail": calm_child})
+	_update_coach_story(state)
 	_update_combat_controls()
 	_update_touch_visibility()
 
@@ -849,6 +903,83 @@ func _child_first_mission(state: Dictionary) -> bool:
 	if bool(state.get("village", {}).get("raid", {}).get("active", false)) or bool(state.get("encounter", {}).get("active", false)):
 		return false
 	return bool(state.get("childhood_view", {}).get("in_first_mission", false))
+
+
+static func guidance_chapter(state: Dictionary) -> bool:
+	if not Childhood.active(state):
+		return false
+	var step: Dictionary = Childhood.current_step(state)
+	var mission := str(step.get("mission",Childhood.SOURCE_MISSION_BY_STEP.get(str(step.get("id","")),"")))
+	return mission in ["I-01","I-02","I-03"]
+
+
+func _coach_active() -> bool:
+	return not _coach_done and _view_state == "game" and _mode == "person" and _child_first_mission(_state) and not _touch_overlay_open()
+
+
+func _update_coach_story(state: Dictionary) -> void:
+	if not _coach_active():
+		_sync_coach_hint()
+		return
+	var events: Array = state.get("village",{}).get("childhood",{}).get("screenplay",{}).get("i01_events",[])
+	# Only the accepted story action emits an event. Tapping the context
+	# medallion when nothing can happen must not advance the coach.
+	if _coach_events >= 0 and events.size() > _coach_events:
+		_coach_action = true
+	_coach_events = events.size()
+	_sync_coach_hint()
+
+
+func _sample_coach(value: Dictionary) -> void:
+	if not _coach_active():
+		_coach_position = Vector2.INF
+		_coach_yaw = INF
+		_sync_coach_hint()
+		return
+	var point: Vector2 = value.get("coach_position",Vector2.INF)
+	var yaw := float(value.get("camera_yaw",INF))
+	if point.is_finite() and _coach_position.is_finite() and bool(value.get("coach_walking",false)):
+		var distance := point.distance_to(_coach_position)
+		if distance <= .42: # a fixture jump, teleport or save restore is not a step
+			_coach_walk = minf(1.5,_coach_walk+distance)
+	if is_finite(yaw) and is_finite(_coach_yaw):
+		var turn := angle_difference(_coach_yaw,yaw)
+		if absf(turn)<deg_to_rad(90):
+			_coach_turn += turn
+	_coach_position = point
+	_coach_yaw = yaw
+	_sync_coach_hint()
+
+
+func _sync_coach_hint() -> void:
+	if not is_instance_valid(_coach_hint):
+		return
+	_coach_hint.visible = _coach_active()
+	if not _coach_hint.visible:
+		return
+	if _coach_walk < 1.5:
+		_coach_hint.text = "1/4  Gehen · Zieh links am Stick." if _touch_enabled else "1/4  Gehen · Drücke W, A, S oder D."
+	elif absf(_coach_turn) < deg_to_rad(45):
+		_coach_hint.text = "2/4  Umsehen · Wische rechts." if _touch_enabled else "2/4  Umsehen · Mit rechter Maustaste ziehen."
+	elif not _coach_action:
+		_coach_hint.text = ("3/4  Handeln · %s" % _context) if not _context.is_empty() else "3/4  Nähere dich dem Ziel."
+	elif not _coach_goal:
+		_coach_hint.text = "4/4  Ziel · Tippe auf die Aufgabe."
+	else:
+		_coach_done = true
+		_coach_hint.hide()
+		_save_settings()
+
+
+func _goal_pressed(event: InputEvent) -> void:
+	if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed):
+		_director.wake("mission")
+		_director.wake("mission_detail")
+		if _child_first_mission(_state):
+			notify(_objective(_state)[1])
+		if _coach_active() and _coach_walk >= 1.5 and absf(_coach_turn) >= deg_to_rad(45) and _coach_action:
+			_coach_goal = true
+			_sync_coach_hint()
 
 
 func _family_line(state: Dictionary) -> String:
@@ -893,13 +1024,16 @@ func show_pause() -> void:
 	var resume_button := _tablet_button("Weiterspielen", func(): _emit("resume"), true)
 	column.add_child(resume_button)
 	column.add_child(_tablet_button("Chronik", func(): _show_journal(false)))
-	if _state.get("village", {}).get("enabled", false):
+	if preload("res://scripts/domain/player_survival.gd").available(_state):
+		column.add_child(_tablet_button("Versorgung", _emit.bind("provisions", {})))
+	if not guidance_chapter(_state) and _state.get("village", {}).get("enabled", false):
 		column.add_child(_tablet_button("Dorfleben und Wiederaufbau", _emit.bind("village_panel", {})))
 		if int(_state.get("player", {}).get("age", 0)) >= 18:
 			column.add_child(_tablet_button("Ausrüstung und Truhe", _emit.bind("gear_panel", {})))
-	if _state.get("can_visit_market", false):
+	if not guidance_chapter(_state) and _state.get("can_visit_market", false):
 		column.add_child(_tablet_button("Stadtmarkt besuchen", func(): _emit("campaign_market")))
-	column.add_child(_tablet_button("Weltkugel", func(): _emit("atlas")))
+	if not guidance_chapter(_state):
+		column.add_child(_tablet_button("Weltkugel", func(): _emit("atlas")))
 	if not child:
 		# The regional legion is an adult career step; the child never sees it.
 		var legion := _tablet_button("Grenzlegion im Tal", func(): _emit("valley"))
@@ -1182,6 +1316,7 @@ func update_navigation(value: Dictionary) -> void:
 	if _view_state != "game":
 		return
 	_set_context(str(value.get("context", "")))
+	_sample_coach(value)
 	_update_chrome()
 	if is_instance_valid(_regional_map):
 		_regional_map.update_view(value)
@@ -1231,7 +1366,7 @@ func _interaction_caption(text: String) -> String:
 
 
 func select_combat_technique(id: String) -> void:
-	if CombatActions.available(_state, id):
+	if _technique_usable(id):
 		_selected_technique = id
 		_update_combat_controls()
 
@@ -1241,6 +1376,13 @@ func show_combat_palette(state: Dictionary) -> void:
 		return
 	_state = state.duplicate(true)
 	_show_technique_menu()
+
+
+func show_training_palette(state: Dictionary) -> void:
+	if _view_state != "game":
+		return
+	_state = state.duplicate(true)
+	_show_lesson_menu()
 
 
 func clear_notification() -> void:
@@ -1262,17 +1404,10 @@ func _show_notice(message: String, voice_seconds: float) -> void:
 	if _toast_tween != null and _toast_tween.is_valid():
 		_toast_tween.kill()
 	_toast_label.text = message
-	# A short Roman notice under the top edge of the HUD; it never covers the
-	# thumb controls or the middle of the frame.
-	var scale_factor := _screen_scale if _view_state in HUD_SCREENS else HudStyle.units_per_dp(get_viewport())
-	var area := _root.size / maxf(0.01, scale_factor)
-	var width := minf(560.0, area.x - 32.0)
-	_toast_panel.scale = Vector2.ONE * scale_factor
-	_toast_panel.size = Vector2(width, 0)
-	_toast_label.custom_minimum_size.x = width - 44.0
-	var top := float(_hud.get("toast_top", 72.0)) if _view_state == "game" else area.y * 0.12
-	_toast_panel.position = Vector2((area.x - width) * 0.5 * scale_factor, top * scale_factor)
 	_toast_panel.show()
+	_layout_notice()
+	# Settle once more after this frame's container layout (font or HUD changes).
+	_layout_notice.call_deferred()
 	_toast_panel.modulate.a = 1.0
 	_toast_tween = create_tween()
 	var narrated: bool = is_finite(voice_seconds) and voice_seconds > 0.0
@@ -1287,6 +1422,29 @@ func _show_notice(message: String, voice_seconds: float) -> void:
 	if not _reduce_motion:
 		_toast_tween.tween_property(_toast_panel, "modulate:a", 0.0, 0.3)
 	_toast_tween.tween_callback(_toast_panel.hide)
+
+
+func _layout_notice() -> void:
+	if not is_instance_valid(_toast_panel) or not _toast_panel.visible:
+		return
+	var in_game := _view_state == "game"
+	var scale_factor := _screen_scale if _view_state in HUD_SCREENS else HudStyle.units_per_dp(get_viewport())
+	var area := _root.size / maxf(0.01, scale_factor)
+	var width := minf(560.0, area.x - 32.0)
+	_toast_panel.scale = Vector2.ONE * scale_factor
+	# Width first: the autowrapped label measures its line count at its own
+	# width. Sizing the plaque before that kept the per-word wrap of a
+	# zero-width label (a 560 x 835 dp empty plaque on the first notice).
+	_toast_label.custom_minimum_size.x = width - 44.0
+	_toast_label.size = Vector2(width - 44.0, _toast_label.size.y)
+	_toast_panel.size = Vector2(width, 0)
+	_toast_panel.reset_size()
+	var top := float(_hud.get("toast_top", 72.0)) if in_game else area.y * 0.12
+	if in_game and is_instance_valid(_mission_card):
+		# The card grows with the carried-items and goal text. Both are laid
+		# out in the same logical units before the HUD scale is applied.
+		top = maxf(top, _mission_card.position.y + _mission_card.size.y + HudStyle.GAP)
+	_toast_panel.position = Vector2((area.x - width) * 0.5 * scale_factor, top * scale_factor)
 
 
 func set_mode(mode: String) -> void:
@@ -1320,8 +1478,11 @@ func set_mode(mode: String) -> void:
 	_life_panel.visible = not _compact_layout and mode != "person" and not calm_child
 	_chronicle_panel.visible = _life_panel.visible
 	_hud_labels.compact_life.visible = not _life_panel.visible and not _hud_labels.compact_life.text.is_empty() and not (_touch_enabled and _area().y < 470)
-	_action_buttons["atlas"].visible = mode == "map"
+	_action_buttons["atlas"].visible = mode == "map" and not _guided_hud
 	_hud_labels["controls"].text = hints[mode]
+	if _guided_hud and mode == "person":
+		_hud_labels["controls"].text = "WASD gehen · Rechte Maustaste zum Umsehen · E handeln" if not _touch_enabled else "Links gehen · rechts umsehen."
+	_sync_coach_hint()
 	var objective := _objective(_state)
 	_hud_labels["objective_title"].text = objective[0]
 	_hud_labels["objective_text"].text = objective[1]
@@ -1341,6 +1502,7 @@ func _show_regional_map(open: bool) -> void:
 	if is_instance_valid(_regional_map):
 		return
 	_regional_map = RegionalMap.new()
+	_regional_map.allow_atlas = not _guided_hud
 	_screen.add_child(_regional_map)
 	_regional_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_regional_map.close_requested.connect(func(): _emit("mode_person",{}))
@@ -1352,7 +1514,7 @@ func _show_regional_map(open: bool) -> void:
 
 
 func _update_map_objective() -> void:
-	if _mode == "map" and not _state.get("valley", {}).is_empty():
+	if not _guided_hud and _mode == "map" and not _state.get("valley", {}).is_empty():
 		_hud_labels["objective_title"].text = "Regionaler Lagebericht"
 		_hud_labels["objective_text"].text = _region_report()
 
@@ -1393,6 +1555,8 @@ func handle_back() -> bool:
 		"game":
 			if _touch_overlay_open():
 				_close_touch_overlays()
+			elif _guided_hud and _mode == "map":
+				_emit("mode_person")
 			else:
 				_emit("cancel_build" if _build_active else "pause")
 		"pause", "journal", "village", "party_folio", "party_wheel", "gear": _emit("resume")
@@ -1402,6 +1566,7 @@ func handle_back() -> bool:
 				_close_gallery()
 		"settings": _return_to(_settings_return)
 		"confirm": _return_to(_confirm_return)
+		"menu_extras": show_menu(_can_continue,_menu_resume_available)
 		"menu": _confirm("Spiel beenden?", "Ein laufender Lebensweg wird vor dem Beenden gespeichert.", "quit", {})
 		"dialog": notify("Wähle eine Antwort, um dieses Gespräch abzuschließen.")
 		"frontier_dialog": _emit(str(_frontier_dialog_data.get("close_action", "frontier_close")))
@@ -1410,6 +1575,9 @@ func handle_back() -> bool:
 
 
 func _open_screen(screen_name: String, darken: bool, menu_style := false) -> void:
+	_coach_position = Vector2.INF
+	_coach_yaw = INF
+	_coach_hint = null
 	_reset_touch()
 	_touch_pad = null
 	_touch_look = null
@@ -1442,7 +1610,7 @@ func _open_screen(screen_name: String, darken: bool, menu_style := false) -> voi
 	# display. Screens built with the Roman HUD kit also carry the text scale;
 	# the title screens keep their own portrait compensation.
 	var dp := HudStyle.units_per_dp(get_viewport())
-	_screen_scale = 1.0 if screen_name in ["intro", "menu", "gallery"] else dp * (_ui_scale if screen_name in HUD_SCREENS else 1.0)
+	_screen_scale = 1.0 if screen_name in ["intro", "menu", "menu_extras", "gallery"] else dp * (_ui_scale if screen_name in HUD_SCREENS else 1.0)
 	var viewport_size := _area()
 	_compact_layout = _touch_enabled or viewport_size.x < 1120 or viewport_size.y < 640
 	_screen = Control.new()
@@ -1452,7 +1620,7 @@ func _open_screen(screen_name: String, darken: bool, menu_style := false) -> voi
 	_screen.mouse_filter = Control.MOUSE_FILTER_STOP if darken else Control.MOUSE_FILTER_IGNORE
 	_root.move_child(_toast_panel, -1)
 	if darken:
-		if menu_style or screen_name in ["intro", "menu", "gallery"]:
+		if menu_style or screen_name in ["intro", "menu", "menu_extras", "gallery"]:
 			var atmosphere := Atmosphere.new()
 			atmosphere.menu_style = menu_style
 			atmosphere.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -1529,7 +1697,7 @@ func _return_to(screen_name: String) -> void:
 	if screen_name == "pause":
 		show_pause()
 	else:
-		show_menu(_can_continue)
+		show_menu(_can_continue,_menu_resume_available)
 
 
 ## Command corner (top right): the village stock as engraved chips that only
@@ -1753,6 +1921,9 @@ func _build_objective_card() -> void:
 	else:
 		top = _hud.top + 56.0
 		width = minf(area.x - gutter * 2.0, 520.0)
+	var guided_card := _child_first_mission(_state)
+	if guided_card:
+		width = minf(width,346.0)
 	var limit := area.y * 0.42
 	if _touch_enabled:
 		limit = (_hud.pad as Rect2).position.y - HudStyle.GAP - top
@@ -1773,7 +1944,7 @@ func _build_objective_card() -> void:
 	column.add_child(kicker)
 	_hud_labels["objective_title"] = HudStyle.label("", 18 if area.y >= 600 else 16, HudStyle.CHARTA, true, 1)
 	_hud_labels["objective_title"].autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_hud_labels["objective_title"].max_lines_visible = 2 if lines >= 2 else 1
+	_hud_labels["objective_title"].max_lines_visible = 2 if lines >= 2 and not guided_card else 1
 	_hud_labels["objective_title"].text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	column.add_child(_hud_labels["objective_title"])
 	var detail := VBoxContainer.new()
@@ -1783,7 +1954,7 @@ func _build_objective_card() -> void:
 	column.add_child(detail)
 	_hud_labels["objective_text"] = HudStyle.label("", HudStyle.TYPE_BODY - 1, HudStyle.CHARTA_MUTED)
 	_hud_labels["objective_text"].autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_hud_labels["objective_text"].max_lines_visible = maxi(1, lines - 1)
+	_hud_labels["objective_text"].max_lines_visible = 1 if guided_card else maxi(1,lines-1)
 	_hud_labels["objective_text"].text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	detail.add_child(_hud_labels["objective_text"])
 	if _touch_enabled:
@@ -1807,16 +1978,25 @@ func _build_objective_card() -> void:
 		_hud_labels["compact_life"].hide()
 	_director.register("mission", panel)
 	_director.register("mission_detail", detail, true)
-	_director.register("mission_detail", kicker, true)
+	if guided_card:
+		kicker.hide()
+	else:
+		_director.register("mission_detail", kicker, true)
 	panel.minimum_size_changed.connect(_fit_width.bind(panel, width))
+	panel.resized.connect(_layout_notice)
 	panel.size = Vector2(width, 0)
 	_hud.mission = Rect2(panel.position, Vector2(width, 0))
 	_hud.toast_top = top + 64.0 if _hud.single_row else top + 96.0
-	panel.gui_input.connect(func(event: InputEvent):
-		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			_director.wake("mission")
-			_director.wake("mission_detail")
-	)
+	if _child_first_mission(_state):
+		_coach_hint = HudStyle.label("", HudStyle.TYPE_CAPTION + 1, HudStyle.AURUM_LIGHT)
+		_coach_hint.name = "FirstStepsHint"
+		_coach_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_coach_hint.max_lines_visible = 1
+		_coach_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		_coach_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		detail.add_child(_coach_hint)
+		_coach_hint.hide()
+	panel.gui_input.connect(_goal_pressed)
 	panel.mouse_entered.connect(func():
 		_director.wake("mission")
 		_director.wake("mission_detail")
@@ -1922,16 +2102,18 @@ func _build_toolbar() -> void:
 	column.add_child(projects_row)
 	var modes := [["person", "Figur", "person"], ["city", "Stadt", "city"], ["map", "Karte", "map"]] if _compact_layout else [["person", "Persönlich", "person"], ["city", "Städtebau · Tab", "city"], ["map", "Landkarte · M", "map"]]
 	for item in modes:
+		if _guided_hud and item[0] == "city":
+			continue
 		var button := _hud_button(item[1], _emit.bind("mode_" + item[0], {}), item[2])
 		_mode_buttons[item[0]] = button
 		modes_row.add_child(button)
 	var atlas := _hud_button("Weltkugel", func(): _emit("atlas"), "globe")
-	atlas.visible = _mode == "map"
+	atlas.visible = _mode == "map" and not _guided_hud
 	modes_row.add_child(atlas)
 	_action_buttons["atlas"] = atlas
-	if _state.get("village", {}).get("enabled", false):
+	if not _guided_hud and _state.get("village", {}).get("enabled", false):
 		modes_row.add_child(_hud_button("Dorfleben", _emit.bind("village_panel", {}), "village", true))
-	if _state.get("village", {}).get("enabled", false) or _state.get("companion", {}).get("met", false):
+	if not _guided_hud and (_state.get("village", {}).get("enabled", false) or _state.get("companion", {}).get("met", false)):
 		var party := _hud_button("Gefolge", _emit.bind("party_wheel", {}), "family")
 		party.name = "PartyQuickOrders"
 		modes_row.add_child(party)
@@ -1972,18 +2154,21 @@ func _build_touch_toolbar() -> void:
 	panel.add_child(row)
 	var items := [["person", "Figur", "person"], ["city", "Stadt", "city"], ["map", "Karte", "map"]]
 	for item in items:
+		if _guided_hud and item[0] == "city":
+			continue
 		var button := _hud_button(item[1], _emit.bind("mode_" + item[0], {}), item[2])
 		_mode_buttons[item[0]] = button
 		row.add_child(button)
-	if _state.get("village", {}).get("enabled", false):
+	if not _guided_hud and _state.get("village", {}).get("enabled", false):
 		row.add_child(_hud_button("Dorf", _emit.bind("village_panel", {}), "village"))
-	if _state.get("village", {}).get("enabled", false) or _state.get("companion", {}).get("met", false):
+	if not _guided_hud and (_state.get("village", {}).get("enabled", false) or _state.get("companion", {}).get("met", false)):
 		var party := _hud_button("Gefolge", _emit.bind("party_wheel", {}), "family")
 		party.name = "PartyQuickOrders"
 		row.add_child(party)
-	var commands := _hud_button("Vorhaben", _toggle_command_menu, "projects")
-	commands.name = "OpenCommands"
-	row.add_child(commands)
+	if not _guided_hud:
+		var commands := _hud_button("Vorhaben", _toggle_command_menu, "projects")
+		commands.name = "OpenCommands"
+		row.add_child(commands)
 	var natural := row.get_combined_minimum_size().x + 68.0
 	var width := minf(natural, area.x - gutter * 2.0)
 	for child: Node in row.get_children():
@@ -2327,25 +2512,32 @@ func _touch_action(action: String) -> void:
 		"dodge": _emit("village_unarmed_dodge" if CombatActions.enabled(_state) else "village_dodge")
 		"techniques": _show_technique_menu()
 		"pace":
-			_running = not _running
+			if _running and not _sprinting and preload("res://scripts/domain/player_survival.gd").available(_state):
+				_sprinting = true
+			else:
+				_running = not _running
+				_sprinting = false
 			_state["running"] = _running
+			_state["sprinting"] = _sprinting
 			_update_pace_caption()
-			_emit("movement_pace", {"running": _running})
+			_emit("movement_pace", {"running": _running, "sprinting":_sprinting})
 		_: _emit(action)
 
 
 func _sync_pace_from_state(state: Dictionary) -> void:
 	if state.has("running"):
 		_running = bool(state.running)
+		_sprinting = bool(state.get("sprinting",false))
 	elif state.get("world_id", "") != _state.get("world_id", ""):
 		_running = false
 
 
 func _update_pace_caption() -> void:
 	if is_instance_valid(_pace_button):
-		_pace_button.text = "Laufen" if _running else "Gehen"
+		_pace_button.text = "Sprint" if _sprinting else ("Laufen" if _running else "Gehen")
 		_pace_button.set_action_icon("run" if _running else "pace")
-		_pace_button.tooltip_text = "Antippen: zum Gehen wechseln." if _running else "Antippen: zum Laufen wechseln."
+		var next_pace := "Gehen" if _sprinting else ("Sprint" if _running else "Laufen")
+		_pace_button.tooltip_text = "Nächstes Tempo: " + next_pace
 		if "primary" in _pace_button:
 			_pace_button.primary = _running
 			_pace_button.queue_redraw()
@@ -2355,7 +2547,7 @@ func _update_combat_controls() -> void:
 	if not is_instance_valid(_touch_attack_button):
 		return
 	var enabled := CombatActions.enabled(_state)
-	if enabled and not CombatActions.available(_state, _selected_technique):
+	if enabled and not _technique_usable(_selected_technique):
 		_selected_technique = "jab_left"
 		_emit("select_technique", {"technique": _selected_technique})
 	_touch_attack_button.text = (("Gladius\n" if CombatActions.is_armed(_selected_technique) else "Schlag\n") + str(CombatActions.TECHNIQUES[_selected_technique].short)) if enabled else "Angreifen"
@@ -2438,12 +2630,18 @@ func _show_technique_menu() -> void:
 	var help := HudStyle.label("Ausdauer %d/100 · %d kontrollierte Übungstreffer\nEine Technik wählen, dann im Spiel mit der Schlagtaste ausführen." % [int(combat.stamina), int(combat.practice_hits)], HudStyle.TYPE_CAPTION + 1, HudStyle.CHARTA_MUTED)
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(help)
+	var lessons := _list_button("Lehrstunden bei Titus\nBewegungen lernen, Ringe sammeln, stärkere Waffen verdienen", _show_lesson_menu, true)
+	lessons.name = "OpenLessons"
+	lessons.custom_minimum_size.y = 64
+	column.add_child(lessons)
 	if combat.get("service_gear",false):
 		var equipment := HudStyle.label("Dienstausrüstung: Gladius und Scutum · ausgebildeter Soldat. Wähle Faust- oder Waffentechnik.", HudStyle.TYPE_CAPTION + 1, HudStyle.CHARTA_MUTED)
 		equipment.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		column.add_child(equipment)
 	for technique: Dictionary in combat.techniques:
 		var id := str(technique.id)
+		if not YouthOutfit.shows_technique(_state, id):
+			continue
 		var available := bool(technique.available)
 		var caption := "%s · %d Ausdauer" % [technique.label, int(technique.cost)]
 		if not available:
@@ -2457,8 +2655,123 @@ func _show_technique_menu() -> void:
 	_update_touch_visibility()
 
 
+## The lessons the trainer gives: what each asks, what was reached, why one is closed.
+func _show_lesson_menu() -> void:
+	_reset_touch()
+	if is_instance_valid(_touch_menu_layer):
+		_touch_menu_layer.hide()
+	if is_instance_valid(_technique_menu_layer):
+		_technique_menu_layer.queue_free()
+	_technique_menu_layer = _new_touch_overlay("LessonMenu", "Lehrstunden bei Titus")
+	var column: VBoxContainer = _technique_menu_layer.get_meta("content")
+	var view: Dictionary = _state.get("training_view", {})
+	var experience: Dictionary = view.get("skill", {})
+	var owned: Array[String] = []
+	for discipline: String in view.get("weapons", {}):
+		for weapon: Dictionary in view.weapons[discipline]:
+			if bool(weapon.owned):
+				owned.append("%s (Stärke %d)" % [str(weapon.name), int(weapon.power)])
+	var help := HudStyle.label("Titus zeigt jede Bewegung vor. Du hast eine feste Zahl von Versuchen: Lass los, wenn die Marke in der Mitte der Scheibe steht – je näher, desto mehr Ringe. Ein gutes Ergebnis bringt die nächste Waffe: stärker, aber schwerer ruhig zu halten.\nErfahrung · Faust %d · Schwert %d · Bogen %d · Körper %d\nWaffen · %s" % [
+		int(experience.get("fist", 0)), int(experience.get("sword", 0)), int(experience.get("bow", 0)), int(experience.get("body", 0)), ", ".join(owned)], HudStyle.TYPE_CAPTION + 1, HudStyle.CHARTA_MUTED)
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(help)
+	var busy := not (view.get("active", {}) as Dictionary).is_empty()
+	for row: Dictionary in view.get("sets", []):
+		var caption := "%s\n%s · %d Versuche · bestanden ab %d von %d Ringen" % [str(row.title), str(row.place), int(row.attempts), int(row.pass), int(row.max)]
+		if int(row.best) >= 0:
+			caption += "\nBestes Ergebnis: %d – %s" % [int(row.best), str(row.grade_name)]
+		var reason := ""
+		if str(row.state) == "locked":
+			reason = "Erst lernen: %s" % ", ".join(row.missing)
+		elif not bool(row.place_built):
+			reason = "Diesen Übungsort gibt es im Dorf noch nicht"
+		elif not bool(row.gear_ready):
+			reason = "Verlangt: %s – verdiene es mit einem guten Ergebnis davor" % str(row.needs_gear_name)
+		elif not bool(row.here):
+			reason = "Geh dafür zum %s" % str(row.place)
+		elif busy:
+			reason = "Du bist schon in einer Lehrstunde"
+		if not reason.is_empty():
+			caption += "\n" + reason
+		elif not str(row.gear_name).is_empty():
+			caption += "\nMit: %s" % str(row.gear_name)
+		var button := _list_button(caption, _begin_lesson.bind(str(row.id), int(row.gear)), str(row.state) == "learned")
+		button.name = "Lesson_" + str(row.id)
+		button.icon = HudIcons.texture("gladius" if str(row.discipline) in ["sword", "bow"] else "attack", roundi(22 * _screen_scale), 1.6)
+		button.custom_minimum_size.y = 92 if int(row.best) >= 0 or not reason.is_empty() else 72
+		button.disabled = not reason.is_empty()
+		column.add_child(button)
+	_update_touch_visibility()
+
+
+func _begin_lesson(id: String, tier: int) -> void:
+	_close_touch_overlays()
+	_emit("training_begin", {"set_id": id, "gear": tier})
+
+
+## The running lesson: the target with its wandering mark, the count of
+## attempts and the two buttons. Gone when no lesson runs.
+func _sync_lesson_panel() -> void:
+	var lesson: Dictionary = (_state.get("training_view", {}) as Dictionary).get("active", {})
+	if lesson.is_empty() or _view_state != "game":
+		if is_instance_valid(_lesson_panel):
+			_lesson_panel.queue_free()
+			_lesson_panel = null
+		return
+	if not is_instance_valid(_lesson_panel):
+		_lesson_panel = PanelContainer.new()
+		_lesson_panel.name = "LessonPanel"
+		_lesson_panel.add_theme_stylebox_override("panel", HudStyle.plaque(true, Vector4(14, 10, 14, 12), 0.9))
+		_screen.add_child(_lesson_panel)
+		var column := VBoxContainer.new()
+		column.add_theme_constant_override("separation", 6)
+		_lesson_panel.add_child(column)
+		var title := HudStyle.label("", HudStyle.TYPE_BODY, HudStyle.AURUM_LIGHT, true, 2)
+		title.name = "Title"
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		column.add_child(title)
+		var target: Control = LessonTarget.new()
+		target.name = "Target"
+		target.custom_minimum_size = Vector2(230, 230)
+		target.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_child(target)
+		var count := HudStyle.label("", HudStyle.TYPE_CAPTION + 1, HudStyle.CHARTA_MUTED)
+		count.name = "Count"
+		count.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		column.add_child(count)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		column.add_child(row)
+		var release := Button.new()
+		release.name = "Release"
+		release.text = "Loslassen · E"
+		HudStyle.style_plaque_button(release, true, HudStyle.TYPE_CAPTION + 1)
+		release.custom_minimum_size = Vector2(120, HudStyle.TOUCH_MIN)
+		release.pressed.connect(func(): _emit("training_attempt", {}))
+		row.add_child(release)
+		var stop := Button.new()
+		stop.name = "Stop"
+		stop.text = "Abbrechen"
+		HudStyle.style_plaque_button(stop, false, HudStyle.TYPE_CAPTION + 1)
+		stop.custom_minimum_size = Vector2(100, HudStyle.TOUCH_MIN)
+		stop.pressed.connect(func(): _emit("training_stop", {}))
+		row.add_child(stop)
+	var extent := _area()
+	_lesson_panel.size = Vector2(262, 0)
+	_lesson_panel.position = Vector2(extent.x - 262.0 - 24.0, maxf(96.0, extent.y * 0.5 - 200.0))
+	(_lesson_panel.find_child("Title", true, false) as Label).text = "Lehrstunde · %s" % str(lesson.title)
+	var weapon := "" if str(lesson.gear_name).is_empty() else " · %s" % str(lesson.gear_name)
+	(_lesson_panel.find_child("Count", true, false) as Label).text = "Versuch %d von %d · bisher %d Ringe%s" % [int(lesson.attempt) + 1, int(lesson.attempts), int(lesson.points), weapon]
+	(_lesson_panel.find_child("Target", true, false) as Control).call("set_lesson", lesson, float(_state.get("world_seconds", 0.0)))
+
+
+## Learned, and shown by the player's figure with a Meshy clip.
+func _technique_usable(id: String) -> bool:
+	return CombatActions.available(_state, id) and YouthOutfit.shows_technique(_state, id)
+
+
 func _choose_technique(id: String) -> void:
-	if not CombatActions.available(_state, id):
+	if not _technique_usable(id):
 		return
 	_selected_technique = id
 	_close_touch_overlays()
@@ -2571,8 +2884,10 @@ func _close_gallery() -> void:
 		print("IMPERATHEN_GALLERY_CLOSED " + _gallery_from)
 	if _gallery_from == "journal":
 		_show_journal(false)
+	elif _gallery_from == "menu_extras":
+		_show_menu_extras()
 	else:
-		show_menu(_can_continue)
+		show_menu(_can_continue,_menu_resume_available)
 
 
 func _add_journal_portraits(column: VBoxContainer) -> void:
@@ -2637,7 +2952,8 @@ func _rebuild_layout() -> void:
 		"game": show_game(_state)
 		"party_folio", "party_wheel": show_party(_view_state, _party_data, _party_figures, _party_feedback)
 		"gear": show_gear_panel(_gear_view, _gear_feedback)
-		"menu": show_menu(_can_continue)
+		"menu": show_menu(_can_continue,_menu_resume_available)
+		"menu_extras": _show_menu_extras()
 		"settings": _show_settings(_settings_return)
 		"pause": show_pause()
 		"journal": _show_journal(false)
@@ -2887,7 +3203,7 @@ func _show_settings(return_screen: String) -> void:
 		var replay := _button("Vorspann jetzt ansehen", _replay_intro)
 		replay.name = "ReplayIntro"
 		column.add_child(replay)
-	var note := _label("Das Menüthema ist eine eigene, synthetisch erzeugte Komposition. Ein Teil der Gespräche ist bereits vertont; nicht aufgenommene Zeilen bleiben als Text lesbar.\n\nDie Grundfunktionen sind ohne Mikrofon bedienbar.", 13, MUTED)
+	var note := _label("Du kannst ohne Mikrofon spielen. Gespräche lassen sich auch als Text lesen.", 13, MUTED)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(note)
 	_spacer(column, 6)
@@ -3111,6 +3427,7 @@ func _load_settings() -> void:
 		_volume = clampf(float(config.get_value("audio", "volume", 0.55)), 0.0, 1.0)
 		_music_volume = clampf(float(config.get_value("audio", "music", 0.7)), 0.0, 1.0)
 		_intro_seen = bool(config.get_value("interface", "intro_seen", false))
+		_coach_done = bool(config.get_value("interface", "first_steps_done", false))
 		_always_intro = bool(config.get_value("interface", "always_intro", false))
 		_touch_enabled = bool(config.get_value("input", "touch_controls", _touch_enabled))
 		_diagnostics = bool(config.get_value("graphics", "diagnostics", false))
@@ -3136,6 +3453,7 @@ func _save_settings() -> void:
 	config.set_value("audio", "volume", _volume)
 	config.set_value("audio", "music", _music_volume)
 	config.set_value("interface", "intro_seen", _intro_seen)
+	config.set_value("interface", "first_steps_done", _coach_done)
 	config.set_value("interface", "always_intro", _always_intro)
 	config.set_value("input", "touch_controls", _touch_enabled)
 	config.set_value("graphics", "quality", _quality)
@@ -3197,9 +3515,9 @@ func _update_music(screen_name: String) -> void:
 	var wanted := _music_wanted
 	match screen_name:
 		"intro": wanted = not _intro_full_pending
-		"menu": wanted = true
+		"menu", "menu_extras": wanted = true
 		"settings": wanted = _settings_return == "menu"
-		"gallery": wanted = _gallery_from == "menu"
+		"gallery": wanted = _gallery_from in ["menu", "menu_extras"]
 		"confirm": wanted = _confirm_return == "menu"
 		"dialog": pass
 		_: wanted = false

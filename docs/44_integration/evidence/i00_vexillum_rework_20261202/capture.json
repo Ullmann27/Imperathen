@@ -1,0 +1,29 @@
+{
+ "schema": "imperathen.i00-vexillum-rework/v1",
+ "date": "2026-12-02",
+ "android_device_test": false,
+ "renderer": "Godot 4.7.2 GL Compatibility on Mesa llvmpipe under Xvfb (software rasteriser, Linux)",
+ "command": "xvfb-run godot --path prototype -s res://tests/i00_terrain_capture_test.gd -- --preview-prologue --capture-dir=<dir> --size=1280x720",
+ "entry": "menu action preview_prologue (read-only I-00); the campaign entry stays locked for the missing cast",
+ "runs": {
+  "before": {
+   "checks": 76,
+   "coverage_failures": [],
+   "failures": [
+    "Actual terrain mesh below the stage is loaded"
+   ],
+   "frames": 15,
+   "vexillum_glb_sha256": "49ca430af66239c9d74b719afd82b325cdf4486b7d38890624743a2683240649"
+  },
+  "after": {
+   "checks": 76,
+   "coverage_failures": [],
+   "failures": [
+    "Actual terrain mesh below the stage is loaded"
+   ],
+   "frames": 15,
+   "vexillum_glb_sha256": "abcdf4e8bc0179201d23f8e9bd13695dafdc9f90b981fb80b2b372d57e3c199f"
+  }
+ },
+ "note": "Both runs fail the same pre-existing check 'Actual terrain mesh below the stage is loaded' under the preview entry; the captured shots show no figures."
+}

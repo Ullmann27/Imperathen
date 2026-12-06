@@ -41,12 +41,15 @@ const MORNING := 21600
 const CAMPAIGN_OPENING_SECOND := 9*3600
 const NIGHT := 79200
 const DAY := 86400
+const REAL_SECONDS_PER_DAY := 3600.0
+const DAYS_PER_SEASON := 10
 ## Balance value (central, D-045 3): haggling and paying in a shop.
 const TRADE_SECONDS := 1800
 ## Legacy careers keep their own Trajan-era timeline (D-044).
 const LEGACY_ORIGIN_YEAR := 100
 const CAMPAIGN_ORIGIN_YEAR := -58
 const START_AGE := 12
+const Survival := preload("res://scripts/domain/player_survival.gd")
 const BOOKED := ["sleep", "night", "travel", "wait", "rest", "trade", "jump", "season", "migration"]
 const COUNTED := ["sleep", "night", "travel", "wait", "rest", "trade", "jump", "season"]
 ## Causes a caller of WorldModel.pass_calendar_days may name -> ledger cause.
@@ -131,7 +134,9 @@ static func start(world: Dictionary, regular_opening: bool = false) -> void:
 static func village_seconds(world: Dictionary) -> int:
 	## Legacy village: one economy day is one calendar day from the epoch.
 	var village: Dictionary = world.get("village", {})
-	if not bool(village.get("enabled", false)) or village.has("childhood") or not village.has("economy"):
+	if village.has("childhood"):
+		return floori(float(world.world_state.get("roaming_seconds", 0.0)))
+	if not bool(village.get("enabled", false)) or not village.has("economy"):
 		return 0
 	var economy: Dictionary = village.economy
 	var length := VillageEconomy.day_length(world)
@@ -182,7 +187,7 @@ static func _sync_ages(world: Dictionary) -> void:
 
 
 ## Books a passage of time and moves the clock; returns the seconds booked.
-static func book(world: Dictionary, cause: String, seconds: int, reason: String) -> int:
+static func book(world: Dictionary, cause: String, seconds: int, reason: String, recovery := false) -> int:
 	if cause not in BOOKED or seconds < 0:
 		return 0
 	var ledger: Dictionary = world.world_state.time
@@ -190,6 +195,13 @@ static func book(world: Dictionary, cause: String, seconds: int, reason: String)
 	if COUNTED.has(cause):
 		ledger.counts[cause] = int(ledger.counts[cause]) + 1
 	ledger.last = {"cause": cause, "reason": reason.left(160), "seconds": seconds}
+	if not recovery and seconds > 0 and cause in ["sleep","night","rest","travel","wait","trade"] and Survival.available(world):
+		var s := Survival.state(world)
+		var before := int(s.rescues)
+		var sleeping := cause in ["sleep","night"]
+		Survival.needs(world,seconds/3600.0,0.5 if sleeping else 1.0,0.3 if sleeping else 1.0)
+		if int(s.rescues) > before:
+			book(world,"rest",3600*Survival.RECOVERY_HOURS,"Versorgung zu Hause",true)
 	sync(world)
 	return seconds
 
@@ -205,7 +217,7 @@ static func sleep(world: Dictionary, reason := "Schlaf bis zum Morgen") -> int:
 
 static func night(world: Dictionary, reason := "Nachtruhe") -> int:
 	var second := int(world.calendar.clock.second)
-	return book(world, "night", maxi(0, NIGHT - second), reason)
+	return book(world, "night", posmod(NIGHT - second, DAY), reason)
 
 
 static func next_season_jdn(world: Dictionary) -> int:
@@ -308,6 +320,11 @@ static func validate(world: Dictionary) -> String:
 	if not world.calendar.divergences.is_empty() and not Era.validate_overrides(world.calendar.divergences).is_empty():
 		return "Ungültige markierte Geschichtsdivergenz."
 	var ledger: Variant = world.get("world_state", {}).get("time")
+	if world.get("world_state", {}).has("roaming_seconds"):
+		var elapsed: Variant = world.world_state.roaming_seconds
+		if not world.get("village", {}).has("childhood") or typeof(elapsed) not in [TYPE_INT, TYPE_FLOAT] \
+			or not is_finite(float(elapsed)) or elapsed < 0 or elapsed > 9007199254740991:
+			return "Ungültige Freispielzeit."
 	if not _keys(ledger, ["version", "epoch", "passed", "counts", "last"]) or not _int(ledger.version, VERSION, VERSION):
 		return "Das Zeitbuch der Weltzeit fehlt."
 	if not _keys(ledger.epoch, ["jdn", "second"]) or not _int(ledger.epoch.jdn, 0, Calendar.max_jdn()) or not _int(ledger.epoch.second, 0, DAY - 1):

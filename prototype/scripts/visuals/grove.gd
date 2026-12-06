@@ -14,6 +14,11 @@ const CANOPY_BOUNDS := {
 const CANOPY_WIND := preload("res://scripts/visuals/canopy_wind.gdshader")
 static var _meshes: Dictionary = {}
 static var _canopies: Array[ShaderMaterial] = []
+# Season index as village_scenery: 0 spring, 1 summer, 2 autumn, 3 winter.
+# Only the oak is deciduous; pine and olive stay green all year.
+const OAK_AUTUMN := [0.0, 0.0, 0.65, 1.0]
+const OAK_LEAVES := [1.0, 1.0, 0.85, 0.4]
+static var _season := 1
 var _placements: Array = []
 var _batches: Dictionary = {}
 var _profile := "balanced"
@@ -132,14 +137,14 @@ static func _mesh(key: String) -> Mesh:
 		var mesh_node := node as MeshInstance3D
 		if mesh_node == null:
 			mesh_node = node.find_children("*", "MeshInstance3D", true, false)[0]
-		_meshes[key] = _windy(mesh_node.mesh)
+		_meshes[key] = _windy(mesh_node.mesh, key.begins_with("oak"))
 		node.free()
 	return _meshes[key]
 
 
 ## A copy of the tree whose alpha-scissor foliage surfaces move in the wind.
 ## Geometry, bounds and bark stay identical to the imported asset.
-static func _windy(source: Mesh) -> Mesh:
+static func _windy(source: Mesh, deciduous := false) -> Mesh:
 	var result := source.duplicate() as Mesh
 	var height := maxf(source.get_aabb().end.y, 1.0)
 	for surface in result.get_surface_count():
@@ -151,6 +156,8 @@ static func _windy(source: Mesh) -> Mesh:
 		canopy.set_shader_parameter("foliage", original.albedo_texture)
 		canopy.set_shader_parameter("alpha_cut", original.alpha_scissor_threshold)
 		canopy.set_shader_parameter("canopy_height", height)
+		canopy.set_meta("deciduous", deciduous)
+		_season_canopy(canopy)
 		result.surface_set_material(surface, canopy)
 		_canopies.append(canopy)
 	return result
@@ -160,3 +167,16 @@ static func _windy(source: Mesh) -> Mesh:
 static func set_wind_time(seconds: float) -> void:
 	for canopy in _canopies:
 		canopy.set_shader_parameter("fixed_time", seconds)
+
+
+## Seasonal foliage for every grove tree, including meshes loaded later.
+static func apply_season(season: int) -> void:
+	_season = posmod(season, 4)
+	for canopy in _canopies:
+		_season_canopy(canopy)
+
+
+static func _season_canopy(canopy: ShaderMaterial) -> void:
+	var deciduous := bool(canopy.get_meta("deciduous", false))
+	canopy.set_shader_parameter("autumn", float(OAK_AUTUMN[_season]) if deciduous else 0.0)
+	canopy.set_shader_parameter("leaf_presence", float(OAK_LEAVES[_season]) if deciduous else 1.0)

@@ -3,6 +3,7 @@ extends SceneTree
 const Person := preload("res://scripts/visuals/village_person.gd")
 const World := preload("res://scripts/world/game_world.gd")
 const Model := preload("res://scripts/domain/world_model.gd")
+const Meshy := preload("res://scripts/visuals/meshy_character_registry.gd")
 var failures := 0
 var checks := 0
 
@@ -42,8 +43,19 @@ func _run() -> void:
 	world.set_physics_process(false)
 	var friend := world.get_node("Marcus/Figure") as Person
 	var hero := world.get_node("Player/Figure") as Person
-	_check(friend.identity == "marcus" and Person.MarcusModel.owns(friend.active_model_path),"Actual campaign uses the distinct Marcus family")
+	# The village friend is his own figure; the arena Marcus never stands in.
+	_check(friend.identity == "marcus" and friend.is_marcus_figure() and friend.meshy_asset_id == Meshy.YOUTH_FRIEND
+		and not Person.MarcusModel.owns(friend.active_model_path),"Actual campaign uses the village friend's own figure, not the arena Marcus")
 	_check(not Person.MarcusModel.owns(hero.active_model_path),"Player identity is untouched")
+	friend.meshy_asset_id = ""
+	_check(friend._path(0).is_empty(),"Without his own figure the village friend is absent, not replaced by the arena Marcus")
+	# The arena Marcus keeps his own four-tier family with eyeballs and tunic.
+	friend = Person.new()
+	friend.detail = 0
+	root.add_child(friend)
+	friend.arena_marcus = true
+	friend.configure("companion","italia",12)
+	_check(friend.identity == "marcus" and Person.MarcusModel.owns(friend.active_model_path),"The arena uses the distinct Marcus family")
 	friend.set_process(false)
 	var previous := 1000000
 	friend.sample_pose("march",.37)
@@ -85,6 +97,7 @@ func _run() -> void:
 		_check(slot >= 0 and adult.get_blend_shape_value(slot) > .99,"Adult morphology is active")
 	friend.configure("companion","germania",12)
 	_check(not Person.MarcusModel.owns(friend.active_model_path),"Other cultures keep their own companion")
+	friend.free()
 	world.free()
 	await process_frame
 	await preload("res://tests/character_head_focus_checks.gd").run(self, _check)

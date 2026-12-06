@@ -29,6 +29,9 @@ const Layout = preload("res://scripts/world/village/village_layout.gd")
 const Plan = preload("res://scripts/world/world_stream_plan.gd")
 ## Shared land mask of the terrain branch (tracks, brook, fen channel, bed).
 const Land = preload("res://scripts/world/village/valdora_land.gd")
+const Footpath = preload("res://scripts/world/regional_footpath.gd")
+## Bucket size of the cart-track lookup (way_distance).
+const WAY_CELL_M := 64.0
 
 ## Survey area of the static raid-route plan: only collider-free plants here.
 const RAID_SURVEY := Rect2(-30.0, -110.0, 86.0, 146.0)
@@ -59,6 +62,11 @@ const CROP := {"wheat": 0, "barley": 2, "emmer": 3, "millet": 4, "foxtail": 5, "
 
 var seed := 58
 var ground_height: Callable
+## Keeps the object behind ground_height alive. A Callable does not hold its
+## RefCounted target; game_world builds the ground source as a local, so
+## without this every height outside the flat village fell back to 0.0 and
+## grass and trees on the regional terrain were planted under the ground.
+var _ground_owner: Object
 var brook_source_z := -95.0
 var trees: Array = []          # {asset, position, yaw, scale, custom, collider}
 var cards: Dictionary = {}     # chunk key -> {atlas, center, buffer, count}
@@ -67,10 +75,12 @@ var counts: Dictionary = {}
 var _noise: Dictionary = {}
 var _grid: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
+var _ways: Dictionary = {}     # Vector2i bucket -> Array of [a, b] cart-track segments
 
 
 func _init(height: Callable = Callable(), source_z: float = -95.0) -> void:
 	ground_height = height
+	_ground_owner = height.get_object() if height.is_valid() else null
 	brook_source_z = source_z
 	for spec: Array in [["clump", .045, 3], ["patch", .11, 2], ["edge", .022, 3], ["glade", .016, 2], ["wet", .03, 2],
 			["fine", .35, 1], ["stand", .011, 3], ["species", .028, 2]]:
@@ -161,6 +171,33 @@ func in_track(p: Vector2, margin := 0.0) -> bool:
 	return Land.in_track(p, margin + (1.0 if p.y < Land.NORTH_GATE_Z else 0.0))
 
 
+## Lateral distance to the nearest regional cart track (footpath to the
+## quarry, spur to the hamlet, highroads), INF where none runs within a bucket.
+## The streamed terrain draws these treads as CartTrack strips
+## (regional_footpath.gd); without this the meadow grew over them.
+func way_distance(p: Vector2) -> float:
+	if _ways.is_empty():
+		_build_ways()
+	var best := INF
+	for link: Array in _ways.get(Vector2i(floori(p.x / WAY_CELL_M), floori(p.y / WAY_CELL_M)), []):
+		var a: Vector2 = link[0]
+		var b: Vector2 = link[1]
+		best = minf(best, p.distance_to(Geometry2D.get_closest_point_to_segment(p, a, b)))
+	return best
+
+
+func _build_ways() -> void:
+	_ways[Vector2i(1 << 20, 1 << 20)] = []  # marks the lookup as built
+	for link: Array in Footpath.track_links(Plan.Highroads.segments(Plan.POIS)):
+		var box := Rect2(link[0], Vector2.ZERO).expand(link[1]).grow(4.0)
+		for x in range(floori(box.position.x / WAY_CELL_M), floori(box.end.x / WAY_CELL_M) + 1):
+			for z in range(floori(box.position.y / WAY_CELL_M), floori(box.end.y / WAY_CELL_M) + 1):
+				var key := Vector2i(x, z)
+				if not _ways.has(key):
+					_ways[key] = []
+				(_ways[key] as Array).append(link)
+
+
 func near_house(p: Vector2, margin: float) -> bool:
 	if not LAYOUT_BOUNDS.grow(margin + 1.0).has_point(p):
 		return false
@@ -192,7 +229,10 @@ func grass_cover(p: Vector2) -> Vector3:
 	var wear := Land.track_wear(p)
 	if wear > .85:
 		return Vector3.ZERO
-	var cover := 1.0 - wear
+	var way := way_distance(p)
+	if way < Footpath.TRACK_TREAD_HALF_M + .1:
+		return Vector3.ZERO
+	var cover := (1.0 - wear) * smoothstep(Footpath.TRACK_TREAD_HALF_M + .1, Footpath.TRACK_TREAD_HALF_M + 1.1, way)
 	var clump := noise("clump", p)
 	var tall := .62 + .38 * clump + .18 * noise("fine", p)
 	var dry := clampf(.28 - .5 * clump, 0.0, 1.0)

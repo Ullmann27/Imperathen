@@ -1,0 +1,24 @@
+ prototype/scripts/audio/face_driver.gd             |   8 +-
+ prototype/scripts/cinematic/opening_director.gd    |   6 +-
+ prototype/scripts/main.gd                          |   5 +
+ prototype/scripts/rendering/village_look.gd        |  11 +-
+ prototype/scripts/ui/game_ui.gd                    |  41 +++++--
+ prototype/scripts/visuals/character_motion.gd      |   7 +-
+ .../scripts/visuals/conversation_performance.gd    |  24 +++-
+ .../scripts/visuals/meshy_character_registry.gd    |  59 +++++++++-
+ prototype/scripts/visuals/village_person.gd        | 124 +++++++++++++++++++--
+ prototype/scripts/visuals/workplace_stock.gd       |  19 ++++
+ prototype/scripts/world/game_world.gd              |   4 +-
+ prototype/scripts/world/land/settlement_yard.gd    |  28 +++++
+ prototype/scripts/world/port_visit.gd              |   9 +-
+ prototype/scripts/world/village/i01_props.gd       |  75 +++++++++++--
+ prototype/scripts/world/village/village_talks.gd   |  11 +-
+ prototype/tests/character_film_handoff_test.gd     |   3 +-
+ prototype/tests/conversation_performance_test.gd   |  20 +++-
+ prototype/tests/i01_flow_test.gd                   |  81 +++++++++++++-
+ prototype/tests/i01_water_fx_native_test.gd        |  41 ++++++-
+ prototype/tests/live_npc_voice_test.gd             |  19 ++++
+ prototype/tests/regional_settlements_test.gd       |  31 ++++++
+ prototype/tests/resident_activity_test.gd          |  17 +++
+ prototype/tests/roman_hud_test.gd                  |  24 ++++
+ 23 files changed, 604 insertions(+), 63 deletions(-)

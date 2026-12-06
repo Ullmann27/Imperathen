@@ -68,6 +68,21 @@ func _drag(old: Vector2, next: Vector2) -> void:
 	root.push_input(event, true)
 
 
+func _enter_arena() -> bool:
+	for id: String in ["MenuExtras", "MarcusArena"]:
+		var button := game.ui.find_child(id, true, false) as Button
+		var available := is_instance_valid(button) and button.is_visible_in_tree() and not button.disabled
+		_check(available, "Visible and enabled menu entry: " + id)
+		if not available:
+			return false
+		button.pressed.emit()
+		await process_frame
+	arena = game._marcus_arena
+	var entered: bool = is_instance_valid(arena) and game.screen == "marcus_arena" and is_instance_valid(arena.camera)
+	_check(entered, "Normal menu action entered standalone arena")
+	return entered
+
+
 func _run() -> void:
 	game = load("res://main.tscn").instantiate()
 	root.add_child(game)
@@ -75,16 +90,7 @@ func _run() -> void:
 	game.ui.action_requested.emit("intro_finished", {})
 	await process_frame
 	var before: Dictionary = game.model.data.duplicate(true)
-	var menu: Button = game.ui.find_child("MarcusArena", true, false)
-	_check(is_instance_valid(menu) and menu.is_visible_in_tree(), "Visible menu entry")
-	if not is_instance_valid(menu):
-		quit(1)
-		return
-	menu.pressed.emit()
-	await process_frame
-	arena = game._marcus_arena
-	_check(is_instance_valid(arena) and game.screen == "marcus_arena", "Normal menu action entered standalone arena")
-	if not is_instance_valid(arena) or not is_instance_valid(arena.camera):
+	if not await _enter_arena():
 		quit(1)
 		return
 	if prior_floor:
@@ -261,10 +267,9 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	_check(game.screen == "menu" and not is_instance_valid(old.get_ref()), "Leaving destroys the controlled body")
-	menu = game.ui.find_child("MarcusArena", true, false)
-	menu.pressed.emit()
-	await process_frame
-	arena = game._marcus_arena
+	if not await _enter_arena():
+		quit(1)
+		return
 	_check(is_instance_valid(arena) and arena.phase == "idle" and arena.player.position.distance_to(Arena.SPAWN) < 0.20, "Re-entry creates an independent unplayed visit")
 	_tap(arena._controls.get_node("Leave"))
 	_check(before == game.model.data and not FileAccess.file_exists(game.SAVE_PATH) and not FileAccess.file_exists("user://imperathen_city_exploration.json"), "No campaign writes, position saves, equipment or damage")

@@ -9,9 +9,12 @@ on:
       - 'prototype/tests/i01_flow_test.gd'
       - 'prototype/scripts/visuals/character_motion.gd'
       - '.github/workflows/i01-water-visual-review.yml'
+      - 'tools/integration/*family_review*'
   workflow_dispatch:
 permissions:
   contents: read
+  # The pinned Taberna original is an Actions artifact of this repository.
+  actions: read
 concurrency:
   group: i01-water-review-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -45,7 +48,18 @@ jobs:
           unzip -q "$file"
           chmod +x "${file%.zip}"
           echo "GODOT_BIN=$PWD/${file%.zip}" >> "$GITHUB_ENV"
-      - name: Actual imported meshes and graphical opening playthrough
+      - name: Restore the original campaign cast and verified workplaces
+        run: bash tools/integration/stage_family_review.sh --campaign
+      - name: Stage and bake the exact reviewed Taberna and Fabrica workplaces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/artifacts/i01-water"
+          python3 -B tools/integration/prepare_local_workplaces.py --godot "$GODOT_BIN" \
+            --cache "$RUNNER_TEMP/workplace-cache" --report "$GITHUB_WORKSPACE/artifacts/i01-water/workplaces.json"
+      - name: Cast of the first family morning before the render
         shell: bash
         run: |
           set -euo pipefail
@@ -56,6 +70,21 @@ jobs:
           export XDG_CACHE_HOME="$RUNNER_TEMP/i01-state/cache"
           git rev-parse HEAD > "$out/commit.txt"
           "$GODOT_BIN" --headless --path prototype --import --quit 2>&1 | tee "$out/import.log"
+          # Julia and Silvanus in all four detail levels, as their own figures.
+          # Without them New Life is refused, so the render is not started.
+          "$GODOT_BIN" --headless --path prototype --script res://tests/i01_cast_preflight_test.gd 2>&1 | tee "$out/cast-preflight.log"
+          grep -Fq I01_CAST_PREFLIGHT_PASS "$out/cast-preflight.log"
+      - name: Actual imported meshes and graphical opening playthrough
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/artifacts/i01-water"
+          export XDG_DATA_HOME="$RUNNER_TEMP/i01-state/data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/i01-state/config"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/i01-state/cache"
+          for scene in valdora_taberna_01 valdora_fabrica_01; do
+            test -s "prototype/assets/architecture/workplaces/$scene.tscn"
+          done
           timeout --kill-after=10s 120s xvfb-run -a -s '-screen 0 1280x720x24' "$GODOT_BIN" --path prototype --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 --script res://tests/regional_map_test.gd -- "$out" 2>&1 | tee "$out/map.log"
           grep -Fq REGIONAL_MAP_PASS "$out/map.log"
           timeout --kill-after=15s 1500s xvfb-run -a -s '-screen 0 1280x720x24' "$GODOT_BIN" --path prototype --audio-driver Dummy --rendering-method gl_compatibility --fixed-fps 60 --script res://tests/i01_flow_test.gd -- --capture-dir="$out" --size=1280x720 --capture-on-demand 2>&1 | tee "$out/flow.log"
@@ -78,11 +107,14 @@ jobs:
               files = list(out.glob("*" + name + "*.png"))
               assert files and all(p.stat().st_size > 1024 for p in files), name
           PY
-      - name: Preserve actual rendered evidence (no APK release)
+      - name: Retain text measurements only; actual frames stay on the runner
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: i01-water-engine-frames-${{ github.run_id }}
-          path: artifacts/i01-water/
+          name: i01-water-measurements-${{ github.run_id }}
+          path: |
+            artifacts/i01-water/commit.txt
+            artifacts/i01-water/workplaces.json
+            artifacts/i01-water/i01-flow-report.json
           if-no-files-found: error
           retention-days: 30

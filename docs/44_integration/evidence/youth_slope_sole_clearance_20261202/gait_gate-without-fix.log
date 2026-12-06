@@ -1,0 +1,3 @@
+FAIL: No sole deeper than 2.5 cm in its ground: slope/hill_jog/boy has 35 samples, 9.1 cm at most
+FAIL: No sole deeper than 2.5 cm in its ground: slope/brake/boy has 13 samples, 5.9 cm at most
+VALDORA_GAIT_RESULT variant=A failed=2 report=<scratch>/gait/gate-without-fix.json

@@ -1,30 +1,30 @@
 {
   "design": "Original Roman-inspired reconstruction, not a surviving historically authenticated flag",
   "blender": "4.3.2",
-  "cloth_vertices": 721,
-  "cloth_triangles": 1200,
+  "cloth_vertices": 913,
+  "cloth_triangles": 1296,
   "alpha_min": 0.0,
   "alpha_max": 1.0,
   "files": {
     "i00_vexillum.glb": {
-      "sha256": "49ca430af66239c9d74b719afd82b325cdf4486b7d38890624743a2683240649",
-      "bytes": 666872
+      "sha256": "abcdf4e8bc0179201d23f8e9bd13695dafdc9f90b981fb80b2b372d57e3c199f",
+      "bytes": 662960
     },
     "i00_vexillum.blend": {
-      "sha256": "638c812506635a86d8649b444a652a7fca0a15aea70203293954853ce3c2eec6",
-      "bytes": 1348116
+      "sha256": "5bdbce34ac183253d00d79a882c2c22d2d4feb5ac1dc6744bbf0a967e2eec740",
+      "bytes": 1359284
     },
     "i00_vexillum_transparent.png": {
-      "sha256": "0f481ef43a76977144a51e025cad0b965824149776ed8784a202c58d3900812d",
-      "bytes": 544832
+      "sha256": "4f0f8e87d2e0f4d5b34714e175735b1b20b74064a0977a29e9882aa6766ec79e",
+      "bytes": 546759
     },
     "i00_vexillum_detail.png": {
-      "sha256": "04e3fc521d7ea8f852f1b54556c38d35789fcb906514814da74b2cedac0e6f56",
-      "bytes": 949022
+      "sha256": "c91f28af6c845be5bb53f3d3baa2f9a17177b5b99f61393d52abd34070c7552c",
+      "bytes": 910694
     },
     "i00_vexillum_textile.png": {
-      "sha256": "85a993862a3fdea08e83ac65befca7d673bc189fb1cb891668ed15b3c4dd43bf",
-      "bytes": 568950
+      "sha256": "749a563650c53b71a6e4c1999fa2c33ee56f5ff244f839ded5c2bdf74ec1d9ea",
+      "bytes": 547464
     }
   }
 }

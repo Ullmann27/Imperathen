@@ -83,7 +83,7 @@ static func vid_a(data: Dictionary) -> Dictionary:
 		"film_id":"I-01.VID-A", "title":"Ein Morgen zu Hause", "location":LOCATION, "chapter":CHAPTER,
 		"beats":beats, "objective_title":"Die drei Becher · Familienhaus",
 		"objective_text":str(objective.get("objective", "Du stehst an deinem Bett im Familienhaus. Julia wartet am Frühstückstisch auf deine Antwort.")),
-		"handoff_label":"Ins Haus"}
+		"handoff_label":"Selbst spielen"}
 
 
 ## VID-B: table talk after the meal. Julia reacts to the stored facts; the

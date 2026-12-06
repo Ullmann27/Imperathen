@@ -382,25 +382,29 @@ class RecipeExecutionTest(unittest.TestCase):
                    "status":"verified_test_snapshot_apk","apk":apk.name,"apk_sha256":CI.sha256(apk),"apk_size_bytes":apk.stat().st_size,
                    "package":"at.heinz.imperathen.qa","release_approved":False,"update_compatible_with_installed_imperathen":False,
                    "test_snapshot_evidence_sha256":"c"*64,"evolution_capture_manifest_sha256":CI.sha256(capture_path),
+                   "world_quality_sha256":"f"*64,
                    "signing_identity":{"status":"verified","apk_sha256":CI.sha256(apk),"signer_certificates_sha256":["d"*64]}}
             delivery={**source,"release_approved":False,"same_commit_dual_platform_acceptance":False,
                       "motion_gate_sha256":CI.sha256(gate_path),"open_motion_and_coverage_failures":["existing motion failure"],
                       "evolution_capture_manifest_sha256":CI.sha256(capture_path)}
             apk.with_suffix(".validation.json").write_text(json.dumps({"passed":True}))
             from types import SimpleNamespace
-            with patch.object(CI,"_module",return_value=SimpleNamespace(validate=lambda *_: {"qa_signer_sha256":"d"*64})):
-                for changed in (None,"build","delivery"):
+            with (patch.object(CI,"_module",return_value=SimpleNamespace(validate=lambda *_: {"qa_signer_sha256":"d"*64})),
+                  patch.object(CI,"candidate_world_quality",return_value="f"*64)):
+                for changed in (None,"build","delivery","world"):
                     with self.subTest(changed=changed):
                         current_build=dict(build);current_delivery=dict(delivery)
                         if changed=="build": current_build["evolution_capture_manifest_sha256"]="e"*64
                         if changed=="delivery": current_delivery["evolution_capture_manifest_sha256"]="e"*64
+                        if changed=="world": current_build["world_quality_sha256"]="a"*64
                         apk.with_suffix(".build.json").write_text(json.dumps(current_build))
                         (mobile/"DELIVERY_STATUS.json").write_text(json.dumps(current_delivery))
                         if changed is None:
                             result=CI.verify_candidate(root,{"product_source_commit":source["source_commit"]},"playable-snapshot")
                             self.assertIs(result["release_approved"],False)
                         else:
-                            with self.assertRaisesRegex(ValueError,"exact current capture manifest"):
+                            reason = "exact APK builder receipt" if changed == "world" else "exact current capture manifest"
+                            with self.assertRaisesRegex(ValueError,reason):
                                 CI.verify_candidate(root,{"product_source_commit":source["source_commit"]},"playable-snapshot")
 
 

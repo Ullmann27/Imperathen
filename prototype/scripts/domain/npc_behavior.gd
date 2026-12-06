@@ -9,10 +9,15 @@ const Life = preload("res://scripts/story/village_life.gd")
 const Childhood = preload("res://scripts/story/village_childhood.gd")
 const LocalWeather := preload("res://scripts/domain/local_weather.gd")
 const SocialMemory = preload("res://scripts/domain/npc_social_memory.gd")
+const Region := preload("res://scripts/world/world_stream_plan.gd")
 const VERSION := 1
 const STEP := 0.5
 const PLAYER_CENTER_HEIGHT := 0.9
 const SmartObjects := preload("res://scripts/world/village/village_smart_objects.gd")
+## How close the boy must come before someone at leisure greets him, and how
+## long one greeting lasts before the same person greets again.
+const GREET_REACH := 2.2
+const GREET_PAUSE := 120.0
 const ACTIVITIES := ["work", "patrol", "explore", "socialize", "rest", "meal", "errand", "weather_pause", "greet", "yield", "space", "flee", "alert", "assist", "absent"]
 const REASONS := ["daily_work", "watch", "curiosity", "company", "shared_interest", "familiar_neighbor", "tired", "injured", "rain", "familiar_face", "friendly", "distrust", "personal_space", "danger", "alarm", "help_injured", "unavailable", "midday_break", "household_errand", "evening_rest"]
 const INTEREST_LABELS := {
@@ -45,6 +50,17 @@ const EXPLANATIONS := {
 	"help_injured":"Beim Überfall werden Verletzte versorgt.", "unavailable":"Tod oder Truppendienst nimmt diese Person aus dem zivilen Alltag."
 }
 const GUARDS := ["aulus", "lucius", "sergius", "severus", "valeria"]
+## What a person at work says first, by what they are busy with.
+const WORK_GREETINGS := {
+	"family":"»Im Haus ist immer etwas zu tun. Für dich habe ich Zeit.«",
+	"craft":"»Die Hände sind gerade frei. Was gibt es?«",
+	"trade":"»Am Stand ist es gerade ruhig. Was gibt es?«",
+	"care":"»Ich sehe gerade meine Kräuter durch. Für ein paar Worte reicht die Zeit.«",
+	"community":"»Die Tafeln warten einen Augenblick. Was gibt es?«",
+	"security":"»Ich habe den Weg im Blick. Sprich ruhig.«",
+	"nature":"»Ich richte gerade mein Zeug für den Wald. Was gibt es?«",
+	"learning":"»Ich bin gerade fertig geworden. Was machst du?«"
+}
 const CARERS := ["aurelia", "priscilla"]
 const SPECIAL_INTERESTS := {"julia":"family", "silvanus":"craft", "sextus":"craft", "marcus":"learning", "decimus":"community", "aelia":"craft", "varro":"nature", "aurelia":"care", "priscilla":"care", "cassia":"trade", "livia":"trade", "severus":"security", "valeria":"security"}
 static var _roster_cache: Dictionary = {}
@@ -269,7 +285,12 @@ static func _decide_all(data: Dictionary, delta: float, sight_check: Callable = 
 			continue
 		person.next_decision = now+3.0+float(_seed(id)%9)*0.25
 		person.partner = ""
-		if player_visible and at.distance_to(player_at) < 3.0 and now-float(person.last_greet) > 25.0 and trust >= 0 and (trust > 0 or float(traits.sociability) >= 0.55):
+		# A passer-by is no reason to drop work, an errand or a beat: nobody in a
+		# village stops and stares at everyone who walks past. Only someone at
+		# leisure, or a trader at the stall, turns to the boy who really comes up
+		# close, and not again for two minutes (owner feedback 06.12.2026).
+		var busy: bool = old_activity in ["work","patrol","explore","errand"] and str(traits.get("interest","")) != "trade"
+		if player_visible and not busy and at.distance_to(player_at) < GREET_REACH and now-float(person.last_greet) > GREET_PAUSE and trust >= 0 and (trust > 0 or float(traits.sociability) >= 0.55):
 			_choose(person,"greet","familiar_face" if trust > 0 else "friendly",now)
 			person.partner = "player"
 			person.last_greet = now
@@ -475,10 +496,13 @@ static func _greeting(data: Dictionary, id: String, person: Dictionary) -> Strin
 		"socialize": return "»Für ein Gespräch nehme ich mir gern einen Moment.«" if not person.partner.is_empty() else "»Ich sehe mich nach den Nachbarn um. Vielleicht gibt es Neuigkeiten.«"
 		"explore": return "»Ich sehe nach, was sich an unserem Weg verändert hat.«"
 		"patrol": return "»Ich halte den Weg frei und schaue nach Reisenden und Nachbarn.«"
+		"meal": return "»Ich esse gerade einen Bissen. Sag ruhig, was du brauchst.«"
+		"errand": return "»Ich bin mit dem Korb unterwegs. Für ein paar Worte bleibe ich stehen.«"
 		"absent": return ""
 	if _trust(data,id) < 0:
 		return "»Ich habe deine letzte Entscheidung nicht vergessen. Was möchtest du besprechen?«"
-	return "»Ich bin gerade bei meiner Arbeit. Für ein paar Worte reicht die Zeit.«"
+	# At work a person speaks from what they are busy with.
+	return str(WORK_GREETINGS.get(SPECIAL_INTERESTS.get(id, ""), "»Ich bin gerade bei meiner Arbeit. Für ein paar Worte reicht die Zeit.«"))
 
 
 static func validate(data: Dictionary, allow_old_roster := false) -> String:
@@ -587,5 +611,7 @@ static func _number(value: Variant, minimum: float, maximum: float) -> bool:
 	return typeof(value) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(value)) and float(value) >= minimum and float(value) <= maximum
 
 
+## Companions follow the player onto the Nordkamm (bfeca2f0): the upper bound is
+## the player's own save height, so someone beside him above 1000 m stays observed.
 static func _position(value: Variant) -> bool:
-	return typeof(value) == TYPE_ARRAY and value.size() == 3 and _number(value[0],-100000.0,100000.0) and _number(value[1],-1000.0,1000.0) and _number(value[2],-100000.0,100000.0)
+	return typeof(value) == TYPE_ARRAY and value.size() == 3 and _number(value[0],-100000.0,100000.0) and _number(value[1],-1000.0,Region.MAX_SAVE_HEIGHT_M) and _number(value[2],-100000.0,100000.0)

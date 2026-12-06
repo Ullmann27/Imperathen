@@ -1,0 +1,106 @@
+# Same sole-contact gate as .github/workflows/valdora-gait-contact-gate.yml.
+# It also fails when the player is not the documented original figure or shares
+# a model with Marcus.
+# Headless measurement only: no device, emulator or visual acceptance.
+.valdora-figures:
+  stage: validate
+  needs: []
+  timeout: 90 minutes
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - prototype/scripts/**/*
+        - prototype/scenes/**/*
+        - prototype/assets/meshy/**/*
+        - prototype/tests/valdora_gait_*.gd
+        - prototype/tests/valdora_solid_world_test.gd
+        - prototype/tests/i01_well_grip_test.gd
+        - prototype/tests/adult_cast_inventory_test.gd
+        - prototype/tests/melee_visual_contact_test.gd
+        - prototype/tests/marcus_arena_play_test.gd
+        - tools/ci/valdora_gait_contact_*
+        - tools/ci/valdora_world_acceptance_gate.py
+        - .gitlab/ci/valdora-gait-contact.yml
+    - when: never
+  variables:
+    DEBIAN_FRONTEND: noninteractive
+    GODOT_VERSION: "4.7.2"
+    GODOT_SILENCE_ROOT_WARNING: "1"
+    IMPERATHEN_ISOLATED_TEST: "1"
+  before_script:
+    - bash tools/ci/gitlab_bootstrap.sh full
+    - apt-get install -y --no-install-recommends python3-numpy python3-scipy python3-pil
+    - bash tools/ci/valdora_gait_contact_stage.sh /tmp/valdora-gait
+  artifacts:
+    access: developer
+    when: always
+    expire_in: 30 days
+    name: 'imperathen-$CI_JOB_NAME-$CI_PIPELINE_ID-$CI_JOB_ID'
+    paths:
+      - artifacts/valdora-gait-contact/summary.json
+      - artifacts/valdora-gait-contact/*.log
+      - artifacts/valdora-world-acceptance/*.json
+      - artifacts/valdora-world-acceptance/*.log
+      - artifacts/gitlab/
+
+# Every Valdora resident has an approved, really loaded model; a hidden uncast
+# adult is a missing role and a forbidden fallback fails the guard.
+valdora-cast:
+  extends: .valdora-figures
+  script:
+    - python3 tools/ci/valdora_world_acceptance_gate.py --godot "$(cat /tmp/valdora-gait/godot_bin)" --out artifacts/valdora-world-acceptance --only cast
+
+# The real player controller against every solid wall, piece of furniture and
+# the well; the family home is entered and left through its door.
+valdora-solid-world:
+  extends: .valdora-figures
+  script:
+    - python3 tools/ci/valdora_world_acceptance_gate.py --godot "$(cat /tmp/valdora-gait/godot_bin)" --out artifacts/valdora-world-acceptance --only solids
+
+# At the well the original youth really grips jug, crank and bucket: fingers
+# close before the object moves and open before the hand leaves.
+valdora-well-grasp:
+  extends: .valdora-figures
+  script:
+    - python3 tools/ci/valdora_world_acceptance_gate.py --godot "$(cat /tmp/valdora-gait/godot_bin)" --out artifacts/valdora-world-acceptance --only grasp
+
+# Rendered strikes on real rigs (a missing rig fails) and Marcus' arena visit.
+valdora-combat-contact:
+  extends: .valdora-figures
+  script:
+    - python3 tools/ci/valdora_world_acceptance_gate.py --godot "$(cat /tmp/valdora-gait/godot_bin)" --out artifacts/valdora-world-acceptance --only combat --only arena
+
+valdora-gait-contact:
+  stage: validate
+  needs: []
+  timeout: 60 minutes
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - prototype/scripts/visuals/**/*
+        - prototype/tests/valdora_gait_*.gd
+        - tools/ci/valdora_gait_contact_*
+        - .gitlab/ci/valdora-gait-contact.yml
+    - when: never
+  variables:
+    DEBIAN_FRONTEND: noninteractive
+    GODOT_VERSION: "4.7.2"
+    GODOT_SILENCE_ROOT_WARNING: "1"
+    IMPERATHEN_ISOLATED_TEST: "1"
+  before_script:
+    - bash tools/ci/gitlab_bootstrap.sh full
+    - apt-get install -y --no-install-recommends python3-numpy python3-scipy python3-pil
+  script:
+    - bash tools/ci/valdora_gait_contact_stage.sh /tmp/valdora-gait
+    - mkdir -p artifacts/valdora-gait-contact
+    - python3 tools/ci/valdora_gait_contact_gate.py --godot "$(cat /tmp/valdora-gait/godot_bin)" --out artifacts/valdora-gait-contact --strict-actors boy
+    - python3 tools/ci/valdora_gait_contact_gate.py --out artifacts/valdora-gait-contact --reuse --strict-actors marcus
+  artifacts:
+    access: developer
+    when: always
+    expire_in: 30 days
+    name: 'imperathen-valdora-gait-contact-$CI_PIPELINE_ID-$CI_JOB_ID'
+    paths:
+      - artifacts/valdora-gait-contact/summary.json
+      - artifacts/valdora-gait-contact/*.log
+      - artifacts/gitlab/

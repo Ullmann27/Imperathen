@@ -224,7 +224,7 @@ func _run() -> void:
 	ground.add_child(ground_shape)
 	world.add_child(ground)
 	_setup_review(ground)
-	_check(Person.MarcusModel.owns(marcus.active_model_path),"Production companion uses the actual Marcus family")
+	_check(marcus.is_marcus_figure(),"Production companion uses the actual Marcus family")
 	_check(world._figure.active_model_path.begins_with("res://assets/characters/hero_meshy_italia_civil_"),"Fixture player uses the production childhood outfit")
 	var mesh_count := 0
 	for mesh: MeshInstance3D in marcus.body.find_children("*","MeshInstance3D",true,false):

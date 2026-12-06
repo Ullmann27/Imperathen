@@ -28,23 +28,23 @@ const PRACTICE_HEIGHT := 2.0
 ## Adult player body scale (village_person.gd size factor for age >= 18).
 const ADULT_BODY_SCALE := 1.14
 const TECHNIQUES := {
-	"jab_left":{"label":"Linke Gerade", "short":"Gerade L", "duration":0.62, "windup":0.0667, "active":0.2833, "reach":0.723, "arc_dot":0.69, "damage":6, "cost":7.0, "practice":0, "family":"fist"},
-	"jab_right":{"label":"Rechte Gerade", "short":"Gerade R", "duration":0.68, "windup":0.0667, "active":0.3167, "reach":0.7231, "arc_dot":0.64, "damage":7, "cost":8.0, "practice":0, "family":"fist"},
-	"hook_left":{"label":"Linker Haken", "short":"Haken L", "duration":0.82, "windup":0.1, "active":0.5667, "reach":0.6414, "arc_dot":0.63, "damage":9, "cost":11.0, "practice":3, "family":"fist"},
-	"hook_right":{"label":"Rechter Haken", "short":"Haken R", "duration":0.82, "windup":0.1, "active":0.5667, "reach":0.6414, "arc_dot":0.63, "damage":9, "cost":11.0, "practice":3, "family":"fist"},
-	"uppercut_left":{"label":"Linker Uppercut", "short":"Uppercut L", "duration":0.9, "windup":0.1, "active":0.5, "reach":0.5805, "arc_dot":0.79, "damage":10, "cost":13.0, "practice":6, "family":"fist"},
-	"uppercut_right":{"label":"Rechter Uppercut", "short":"Uppercut R", "duration":0.9, "windup":0.1, "active":0.5, "reach":0.5805, "arc_dot":0.79, "damage":10, "cost":13.0, "practice":6, "family":"fist"},
-	"elbow_left":{"label":"Linker Ellenbogen", "short":"Ellenbogen L", "duration":0.94, "windup":0.2, "active":0.5, "reach":0.5948, "arc_dot":0.56, "damage":9, "cost":13.0, "practice":8, "family":"elbow"},
-	"elbow_right":{"label":"Rechter Ellenbogen", "short":"Ellenbogen R", "duration":0.94, "windup":0.2, "active":0.5, "reach":0.5948, "arc_dot":0.56, "damage":9, "cost":13.0, "practice":8, "family":"elbow"},
-	"headbutt":{"label":"Kopfstoß", "short":"Kopfstoß", "duration":0.76, "windup":0.1333, "active":0.3, "reach":0.6391, "arc_dot":0.92, "damage":7, "cost":12.0, "practice":8, "family":"head"},
-	"front_kick":{"label":"Frontkick", "short":"Frontkick", "duration":1.05, "windup":0.0667, "active":0.4667, "reach":1.0152, "arc_dot":0.52, "damage":11, "cost":15.0, "practice":4, "family":"kick"},
-	"side_kick":{"label":"Sidekick", "short":"Sidekick", "duration":1.2, "windup":0.0833, "active":0.5333, "reach":1.0846, "arc_dot":0.46, "damage":12, "cost":18.0, "practice":10, "family":"kick"},
-	"high_kick":{"label":"Highkick", "short":"Highkick", "duration":1.3, "windup":0.0833, "active":0.6333, "reach":1.0396, "arc_dot":0.47, "damage":12, "cost":21.0, "practice":14, "family":"kick"},
-	"cut_inward":{"label":"Gladius · Innenhieb", "short":"Innenhieb", "duration":0.90, "windup":0.3167, "active":0.1667, "reach":1.645, "arc_dot":0.0, "damage":16, "cost":14.0, "practice":0, "family":"sword"},
-	"cut_outward":{"label":"Gladius · Außenhieb", "short":"Außenhieb", "duration":0.94, "windup":0.2667, "active":0.2333, "reach":1.7177, "arc_dot":0.08, "damage":16, "cost":14.0, "practice":0, "family":"sword"},
-	"thrust":{"label":"Gladius · Stoß", "short":"Stoß", "duration":0.82, "windup":0.2167, "active":0.25, "reach":1.8307, "arc_dot":0.7, "damage":18, "cost":15.0, "practice":0, "family":"sword"},
-	"overhead":{"label":"Gladius · Überkopfhieb", "short":"Oben", "duration":1.12, "windup":0.4167, "active":0.2667, "reach":1.7572, "arc_dot":0.41, "damage":22, "cost":21.0, "practice":0, "family":"sword"},
-	"turn_cut":{"label":"Gladius · Drehhieb", "short":"Drehhieb", "duration":1.24, "windup":0.5, "active":0.2, "reach":1.6702, "arc_dot":0.0, "damage":20, "cost":23.0, "practice":0, "family":"sword"}
+	"jab_left":{"label":"Linke Gerade", "short":"Gerade L", "duration":0.62, "windup":0.1833, "active":0.1167, "reach":0.8985, "arc_dot":0.69, "damage":6, "cost":7.0, "practice":0, "family":"fist"},
+	"jab_right":{"label":"Rechte Gerade", "short":"Gerade R", "duration":0.68, "windup":0.2167, "active":0.1333, "reach":0.8315, "arc_dot":0.64, "damage":7, "cost":8.0, "practice":0, "family":"fist"},
+	"hook_left":{"label":"Linker Haken", "short":"Haken L", "duration":0.82, "windup":0.2500, "active":0.1167, "reach":0.7856, "arc_dot":0.63, "damage":9, "cost":11.0, "practice":3, "family":"fist"},
+	"hook_right":{"label":"Rechter Haken", "short":"Haken R", "duration":0.82, "windup":0.2500, "active":0.1167, "reach":0.6897, "arc_dot":0.63, "damage":9, "cost":11.0, "practice":3, "family":"fist"},
+	"uppercut_left":{"label":"Linker Uppercut", "short":"Uppercut L", "duration":0.9, "windup":0.2500, "active":0.1333, "reach":0.6270, "arc_dot":0.79, "damage":10, "cost":13.0, "practice":6, "family":"fist"},
+	"uppercut_right":{"label":"Rechter Uppercut", "short":"Uppercut R", "duration":0.9, "windup":0.2500, "active":0.2833, "reach":0.6774, "arc_dot":0.79, "damage":10, "cost":13.0, "practice":6, "family":"fist"},
+	"elbow_left":{"label":"Linker Ellenbogen", "short":"Ellenbogen L", "duration":0.94, "windup":0.1833, "active":0.5333, "reach":0.6020, "arc_dot":0.56, "damage":9, "cost":13.0, "practice":8, "family":"elbow"},
+	"elbow_right":{"label":"Rechter Ellenbogen", "short":"Ellenbogen R", "duration":0.94, "windup":0.2000, "active":0.5167, "reach":0.5774, "arc_dot":0.56, "damage":9, "cost":13.0, "practice":8, "family":"elbow"},
+	"headbutt":{"label":"Kopfstoß", "short":"Kopfstoß", "duration":0.76, "windup":0.1333, "active":0.3000, "reach":0.6647, "arc_dot":0.92, "damage":7, "cost":12.0, "practice":8, "family":"head"},
+	"front_kick":{"label":"Frontkick", "short":"Frontkick", "duration":1.05, "windup":0.2167, "active":0.2833, "reach":1.0506, "arc_dot":0.52, "damage":11, "cost":15.0, "practice":4, "family":"kick"},
+	"side_kick":{"label":"Sidekick", "short":"Sidekick", "duration":1.2, "windup":0.1000, "active":0.5000, "reach":1.0346, "arc_dot":0.46, "damage":12, "cost":18.0, "practice":10, "family":"kick"},
+	"high_kick":{"label":"Highkick", "short":"Highkick", "duration":1.3, "windup":0.1333, "active":0.5833, "reach":0.9120, "arc_dot":0.47, "damage":12, "cost":21.0, "practice":14, "family":"kick"},
+	"cut_inward":{"label":"Gladius · Innenhieb", "short":"Innenhieb", "duration":0.90, "windup":0.3333, "active":0.1500, "reach":1.4399, "arc_dot":0.0, "damage":16, "cost":14.0, "practice":0, "family":"sword"},
+	"cut_outward":{"label":"Gladius · Außenhieb", "short":"Außenhieb", "duration":0.94, "windup":0.2667, "active":0.2333, "reach":1.5050, "arc_dot":0.08, "damage":16, "cost":14.0, "practice":0, "family":"sword"},
+	"thrust":{"label":"Gladius · Stoß", "short":"Stoß", "duration":0.82, "windup":0.2167, "active":0.2500, "reach":1.6194, "arc_dot":0.7, "damage":18, "cost":15.0, "practice":0, "family":"sword"},
+	"overhead":{"label":"Gladius · Überkopfhieb", "short":"Oben", "duration":1.12, "windup":0.4333, "active":0.2500, "reach":1.5424, "arc_dot":0.41, "damage":22, "cost":21.0, "practice":0, "family":"sword"},
+	"turn_cut":{"label":"Gladius · Drehhieb", "short":"Drehhieb", "duration":1.24, "windup":0.5000, "active":0.2000, "reach":1.4733, "arc_dot":0.0, "damage":20, "cost":23.0, "practice":0, "family":"sword"}
 }
 const COMMAND_FIELDS := {
 	"village_unarmed_attack":["technique", "target_id", "facing_x", "facing_z"],
@@ -149,7 +149,7 @@ static func execute(data: Dictionary, command: String, args: Dictionary) -> Dict
 ## sight_check(Vector2 from, Vector2 to) -> bool must confirm world geometry.
 ## apply_hit(Dictionary data, String target_id, int damage) -> bool owns health,
 ## encounter outcome and progression. Missing callbacks grant no combat hit.
-static func advance(data: Dictionary, delta: float, sight_check: Callable = Callable(), apply_hit: Callable = Callable()) -> Dictionary:
+static func advance(data: Dictionary, delta: float, sight_check: Callable = Callable(), apply_hit: Callable = Callable(), recovery_rate: float = STAMINA_RECOVERY) -> Dictionary:
 	var event := {"hit":false, "practice":false, "interrupted":false, "finished":false, "technique":"", "target_id":""}
 	if not enabled(data) or not is_finite(delta) or delta <= 0.0 or delta > 3600.0 or not validate(data).is_empty():
 		return event
@@ -172,7 +172,7 @@ static func advance(data: Dictionary, delta: float, sight_check: Callable = Call
 		if old_dodge > 0.0 and float(combat.dodge_remaining) <= EPSILON and raid.has("dodge_window"):
 			raid.dodge_window = 0.0
 	if combat.technique.is_empty():
-		combat.stamina = minf(STAMINA_LIMIT, float(combat.stamina) + maxf(0.0, delta - busy_seconds) * STAMINA_RECOVERY)
+		combat.stamina = minf(STAMINA_LIMIT, float(combat.stamina) + maxf(0.0, delta - busy_seconds) * recovery_rate)
 		return event
 	var spec: Dictionary = TECHNIQUES[combat.technique]
 	var timing := measured(combat.technique, data)
@@ -216,7 +216,7 @@ static func advance(data: Dictionary, delta: float, sight_check: Callable = Call
 		_clear_motion(combat)
 		event.finished = true
 	var idle_seconds := maxf(0.0, delta - maxf(0.0, float(spec.duration) - previous))
-	combat.stamina = minf(STAMINA_LIMIT, float(combat.stamina) + idle_seconds * STAMINA_RECOVERY)
+	combat.stamina = minf(STAMINA_LIMIT, float(combat.stamina) + idle_seconds * recovery_rate)
 	return event
 
 
@@ -275,6 +275,12 @@ static func strike_kit(id: String, data: Dictionary = {}) -> String:
 		return Tracks.PLAYER_ARMED
 	var years := int(data.get("player", {}).get("age", 0))
 	var outfit := YouthOutfit.runtime_outfit(str(data.get("origin_id", "")), years, YouthOutfit.for_state(data))
+	# The Meshy village boy (05.12.2026) has no baked contact tracks of his own.
+	# His library strikes are timed onto the measured windows of the civil
+	# youth (village_person.gd PLAYER_YOUTH_TECHNIQUES); his measured jab reach
+	# differs by 2 cm, so contacts keep using the civil youth's measured tracks.
+	if outfit == YouthOutfit.MESHY:
+		outfit = YouthOutfit.CIVIL
 	return Tracks.PLAYER_UNARMED if outfit.is_empty() else "youth_" + outfit
 
 

@@ -102,7 +102,7 @@ func _run() -> void:
 	var rain := stage.get_node_or_null("Rain") as GPUParticles3D
 	_check(rain != null and rain.amount >= 700 and rain.lifetime > 1.0, "The Aquileia cold open owns a real rain layer")
 	_check(stage.find_child("Caesar", true, false) == null and stage.find_child("Labienus", true, false) == null, "Both historical voices remain uncast")
-	_check(stage.find_children("*", "Skeleton3D", true, false).is_empty(), "No hidden rig, generic or otherwise, is loaded by the current camp stage")
+	_check(preload("res://scripts/cinematic/i00_legion.gd").stage_cast_admitted(stage), "Every rig on the camp stage is an exact tier of the admitted Meshy legion (no generic or hidden stand-in)")
 	var anchors := ["i00_standard","i00_legions","i00_caesar","i00_labienus","i00_road","i00_centre_standard"]
 	var positions: Array[Vector3] = []
 	for key: String in anchors:

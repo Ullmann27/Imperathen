@@ -6,6 +6,12 @@ const Plan = preload("res://scripts/world/world_stream_plan.gd")
 const Footpath = preload("res://scripts/world/regional_footpath.gd")
 const Waystation = preload("res://scripts/world/regional_waystation.gd")
 const Quarry = preload("res://scripts/world/regional_quarry.gd")
+const WestWoods := preload("res://scripts/world/valdora_west_woods.gd")
+const Waters := preload("res://scripts/world/land/regional_waters.gd")
+const Woods := preload("res://scripts/world/land/regional_woods.gd")
+const Earth := preload("res://scripts/world/land/rhine_earthworks.gd")
+var earthworks := {}
+var _changed_ground := {}
 const GRID := 12
 const MESH_BUILD_BUDGET := 2
 const COLLIDER_BUILD_BUDGET := 2
@@ -76,7 +82,7 @@ func follow(position: Vector3, quality: String, velocity: Vector3 = Vector3.ZERO
 		_retiring.clear()
 		for entry: Dictionary in demand.get("sectors", []):
 			_demand_ids[entry.id] = true
-			if not sectors.has(entry.id):
+			if not sectors.has(entry.id) or _changed_ground.has(entry.id):
 				_pending.append(entry)
 		for id: String in sectors.keys():
 			if not _demand_ids.has(id):
@@ -101,16 +107,20 @@ func follow(position: Vector3, quality: String, velocity: Vector3 = Vector3.ZERO
 		remove_child(node)
 		node.free()
 		sectors.erase(id)
+		_changed_ground.erase(id)
 		_last_unloads += 1
 	while _last_mesh_builds < MESH_BUILD_BUDGET and not _pending.is_empty():
 		var entry: Dictionary = _pending.front()
 		# Immediate ground support has priority over the cosmetic residency cap.
 		# Each call retires more meshes than it can create, so even teleports and
 		# profile reductions remain under the largest existing profile's cap.
-		if sectors.size() >= int(demand.active_limit) and not _support_ids.has(str(entry.id)):
+		if not sectors.has(entry.id) and sectors.size() >= int(demand.active_limit) and not _support_ids.has(str(entry.id)):
 			break
 		_pending.pop_front()
 		var sector := _make_sector(entry)
+		if sectors.has(entry.id):
+			sectors[entry.id].free()
+			_changed_ground.erase(entry.id)
 		add_child(sector)
 		sectors[entry.id] = sector
 		_last_mesh_builds += 1
@@ -218,34 +228,74 @@ func _make_sector(entry: Dictionary) -> Node3D:
 	var normals := PackedVector3Array()
 	var colors := PackedColorArray()
 	var uvs := PackedVector2Array()
+	var cuts: Array = earthworks.get(entry.id,[])
+	var detailed := SurfaceTool.new()
+	detailed.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var cut_tiles := 0
+	var origin_xz := Vector2(node.position.x,node.position.z)
+	var west_wood := WestWoods.WOOD.intersects(Rect2(Vector2(node.position.x,node.position.z),Vector2.ONE*Plan.SECTOR_SIZE_M))
 	for z in GRID:
 		for x in GRID:
 			if AuthoredGround.replaces_terrain(Vector2(node.position.x + (x + .5) * step, node.position.z + (z + .5) * step)):
 				continue
+			if not cuts.is_empty():
+				var tile := Rect2(origin_xz+Vector2(x,z)*step,Vector2.ONE*step)
+				var local := cuts.filter(func(c: Dictionary): return tile.intersects(c.bounds,true))
+				if not local.is_empty():
+					var i := (z+1)*side+x+1
+					Earth.append_tile(detailed,cut_tiles,tile.position,origin_xz,step,Vector4(heights[i],heights[i+1],heights[i+side],heights[i+side+1]),local)
+					cut_tiles += 1
+					continue
 			for corner: Vector2i in [Vector2i(x, z), Vector2i(x + 1, z), Vector2i(x, z + 1), Vector2i(x + 1, z), Vector2i(x + 1, z + 1), Vector2i(x, z + 1)]:
 				var index := (corner.y + 1) * side + corner.x + 1
 				vertices.append(Vector3(corner.x * step, heights[index] - 0.06, corner.y * step))
 				normals.append(Vector3(heights[index - 1] - heights[index + 1], 2.0 * step, heights[index - side] - heights[index + side]).normalized())
-				colors.append(OPEN_GROUND)
-				uvs.append(Vector2(node.position.x + corner.x * step, node.position.z + corner.y * step) * 0.04)
+				var metres := Vector2(node.position.x + corner.x * step, node.position.z + corner.y * step)
+				colors.append(WestWoods.ground_tint(metres) if west_wood else OPEN_GROUND)
+				uvs.append(metres * 0.04)
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_COLOR] = colors
 	arrays[Mesh.ARRAY_TEX_UV] = uvs
-	node.set_meta("triangles", vertices.size() / 3)
+	node.set_meta("triangles", vertices.size()/3 + cut_tiles*2*Earth.DIVISIONS*Earth.DIVISIONS)
 	var ground_mesh := ArrayMesh.new()
-	ground_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	if not vertices.is_empty(): ground_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	if cut_tiles: detailed.commit(ground_mesh)
 	var mesh := MeshInstance3D.new()
 	mesh.name = "Ground"
 	mesh.mesh = ground_mesh
 	mesh.material_override = ground_material
 	node.add_child(mesh)
 	Footpath.add_entrance(node, Plan.SECTOR_SIZE_M)
-	Footpath.add_tracks(node,Plan.SECTOR_SIZE_M,surface_height)
+	Footpath.add_tracks(node,Plan.SECTOR_SIZE_M,surface_height,Plan.Highroads.segments(Plan.POIS))
 	Quarry.add_site(node, Plan.SECTOR_SIZE_M, surface_height)
+	WestWoods.add_cell(node, Plan.SECTOR_SIZE_M, surface_height)
+	Waters.add_cell(node, Plan.SECTOR_SIZE_M, GRID, heights)
+	Woods.add_cell(node, Plan.SECTOR_SIZE_M, surface_height)
 	return node
+
+func set_earthworks(next: Dictionary) -> void:
+	if earthworks == next: return
+	for id: String in sectors.keys():
+		if earthworks.get(id,[]) != next.get(id,[]):
+			_changed_ground[id] = true
+			_last_cell = ""
+	earthworks = next
+
+static func cut_surface(p: Vector2,cuts_by_sector: Dictionary) -> float:
+	var h := surface_height(p)
+	if cuts_by_sector.is_empty(): return h
+	var sector := Plan.sector_for_position(Vector3(p.x,0,p.y))
+	var cuts: Array = cuts_by_sector.get(Plan.sector_id(sector),[])
+	if cuts.is_empty(): return h
+	var origin := Plan.sector_origin(sector)
+	var step := Plan.SECTOR_SIZE_M/(GRID*Earth.DIVISIONS)
+	var grid := (p-Vector2(origin.x,origin.z))/step
+	var a := Vector2(origin.x,origin.z)+grid.floor()*step
+	return h-Earth.triangle(Earth.depth(a,cuts),Earth.depth(a+Vector2.RIGHT*step,cuts),
+		Earth.depth(a+Vector2.DOWN*step,cuts),Earth.depth(a+Vector2.ONE*step,cuts),grid-grid.floor())
 
 
 ## sRGB albedo of the streamed ground at a global point (also used by the
@@ -297,10 +347,14 @@ func _set_collision(node: Node3D, enabled: bool) -> void:
 		body.add_child(shape)
 		node.add_child(body)
 		Quarry.add_collision(node)
+		WestWoods.add_collision(node)
+		Woods.collision(node, true)
 	elif not enabled and collision != null:
 		node.remove_child(collision)
 		collision.free()
 		Quarry.remove_collision(node)
+		WestWoods.remove_collision(node)
+		Woods.collision(node, false)
 
 
 func report() -> Dictionary:
@@ -321,4 +375,4 @@ func report() -> Dictionary:
 		"last_mesh_builds":_last_mesh_builds, "last_collider_builds":_last_collider_builds,
 		"last_unloads":_last_unloads, "quality":_last_quality,
 		"world_size_m":Plan.WORLD_SIZE_M,
-		"inhabited_content":"authored village and Weidenhof; distant settlements remain planned"}
+		"inhabited_content":"authored village and Weidenhof; regional Roman and Rhine yards have architecture but no cast"}

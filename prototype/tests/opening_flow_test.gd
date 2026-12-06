@@ -39,7 +39,7 @@ func _run() -> void:
 	var campaign: String = JSON.stringify(game.model.data)
 	var player: Vector3 = game.world.get_player_position()
 	# Title-to-I-00 bridge (Regie A): picture only, before the first line.
-	_check(not game.opening_director.intro_bridge_from_title and game.opening_director._intro_frame == null and not ImperialIntro.halt_seen, "Without a title seen to its halt, New Life cuts hard onto the standing formation")
+	_check(not game.opening_director.intro_bridge_from_title and game.opening_director._intro_bridge.get_child_count() == 0 and not ImperialIntro.halt_seen, "Without a title seen to its halt, New Life cuts hard onto the standing formation")
 	_check(game.opening_bridge_elapsed == 0.0 and game.opening_director.intro_bridge_active() and game.opening_director.shot_id == "legions_halt" and game.opening_overlay._active and not game.opening_overlay._panel.visible, "A fresh I-00 opens on the title bridge without a subtitle panel")
 	root.go_back_requested.emit()
 	_advance_game(2.0)
@@ -85,17 +85,18 @@ func _run() -> void:
 		game.ui._reduce_motion = reduce_motion
 		ImperialIntro.consume_halt_seen()
 		game._begin_opening(OpeningStory.historical_prologue(), 0)
-		_check(game.opening_bridge_elapsed == 0.0 and game.opening_director.shot_id == "legions_halt" and game.opening_director._intro_frame == null and game.opening_director.reduced_motion == reduce_motion and game.opening_index == 0, "(c) Savegame/menu start at beat 0: hard cut onto legions_halt" + label)
+		_check(game.opening_bridge_elapsed == 0.0 and game.opening_director.shot_id == "legions_halt" and game.opening_director._intro_bridge.get_child_count() == 0 and game.opening_director.reduced_motion == reduce_motion and game.opening_index == 0, "(c) Savegame/menu start at beat 0: hard cut onto legions_halt" + label)
 		_advance_game(game.opening_director.INTRO_BRIDGE_SECONDS - 0.1)
 		_check(game.opening_bridge_elapsed > 0.0 and game.opening_director.shot_id == "legions_halt" and not game.opening_overlay._panel.visible, "(c) The 4.6 s hold carries no dialogue" + label)
 		_advance_game(0.2)
 		_check(game.opening_bridge_elapsed < 0.0 and game.opening_director.shot_id == "aquileia_detail" and game.opening_index == 0, "(c) Beat 0 follows the hold" + label)
 		ImperialIntro.halt_seen = true
 		game._begin_opening(OpeningStory.historical_prologue(), 0)
-		_check(game.opening_director.intro_bridge_from_title and is_instance_valid(game.opening_director._intro_frame) and not ImperialIntro.halt_seen, "(a) Title seen to its halt: 2D halt frame opens the bridge" + label)
+		# Since 02.12.2026 the title's drawn legion is a rejected cast and is
+		# not carried into the film: the silent hold opens it either way.
+		_check(not game.opening_director.intro_bridge_from_title and game.opening_director.intro_bridge_active() and game.opening_director._intro_bridge.get_child_count() == 0 and not ImperialIntro.halt_seen, "(a) Title seen to its halt: the mark is consumed and no drawn halt frame is laid over the film" + label)
 		_advance_game(game.opening_director.INTRO_BRIDGE_HOLD + game.opening_director.INTRO_BRIDGE_DISSOLVE * 0.5)
-		var mix: float = game.opening_director._intro_frame.modulate.a
-		_check((is_zero_approx(mix) if reduce_motion else (mix > 0.2 and mix < 0.8)), "(a) Seen title: " + ("hard cut" if reduce_motion else "dissolve") + label)
+		_check(game.opening_bridge_elapsed > 0.0 and game.opening_director.shot_id == "legions_halt" and game.opening_director._intro_bridge.get_child_count() == 0, "(a) Seen title: the hold shows the standing formation itself" + label)
 		ImperialIntro.halt_seen = true
 		game._begin_opening(OpeningStory.historical_prologue(), 1)
 		_check(game.opening_index == 1 and game.opening_bridge_elapsed < 0.0 and not game.opening_director.intro_bridge_active() and ImperialIntro.halt_seen, "(d) Restoring at beat 1 neither plays nor consumes the bridge" + label)
@@ -141,6 +142,14 @@ func _run() -> void:
 	_check(saved.get("ok", false) and not Childhood.enabled(legacy.data), "An explicit extended-village legacy fixture is saved without creating childhood completion flags")
 	game._show_menu()
 	game.ui.action_requested.emit("continue", {})
+	if not game._village_cast_ready():
+		_check(game.screen == "saved_life" and game.model.data.world_id == legacy.data.world_id and game.model.data.world_id != world_id and not game.session_started,"Its actual legacy save is preserved in the read-only view when cast is incomplete")
+		var choices: Array = game.ui.get("_dialog_data").choices
+		_check(choices.any(func(choice: Dictionary) -> bool: return choice.get("action") == "new_game"),"The read-only view offers a protected new life instead of trying an unsupported film")
+		game._on_go_back_requested()
+		_check(game.screen == "menu","No stranded legacy view")
+		_report()
+		return # The playable legacy law below remains tested when it is admitted.
 	_check(game.screen == "playing" and game.model.data.world_id == legacy.data.world_id and game.model.data.world_id != world_id and not Childhood.enabled(game.model.data), "Continue loads the distinct legacy campaign without attaching the fresh child's checkpoint")
 	game._begin_opening(OpeningStory.sequence("italia"))
 	_check(game.screen == "opening" and game.opening_sequence.id == "first_day", "The saved legacy campaign still supports its original first-day presentation")
@@ -165,6 +174,14 @@ func _run() -> void:
 	_move(Vector3(8, 1, 4))
 	game.world.action_requested.emit("build", {"x": 8.0, "z": 4.0})
 	_advance_game(13.0)
+	if game.model.data.buildings.is_empty():
+		# While the village cast is incomplete the game holds a legacy campaign
+		# instead of playing it with stand-in figures; then nothing is gathered
+		# or built and the rest of this scenario cannot be judged. That is a
+		# failure of this run, named as what it is, not a pass.
+		_check(false, "The opening leads into a real completed shelter (nothing was built: wood %d, screen %s, village cast complete: %s)" % [int(game.model.data.resources.wood), game.screen, str(not game._partial_village)])
+		_report()
+		return
 	_check(game.model.data.buildings[0].completed, "The opening leads into a real completed shelter")
 	_complete_village_phase()
 	_move(Vector3(0, 1, -7))
@@ -202,11 +219,16 @@ func _run() -> void:
 	file.close()
 	_check(Checkpoint.read(str(game.model.data.world_id)).is_empty(), "A fractional scene index is rejected instead of truncated")
 	_check(Checkpoint.write(world_id, "first_day", -1, false) == ERR_INVALID_PARAMETER, "Invalid scene positions are rejected before writing")
+	_report()
+
+
+func _report() -> void:
 	game.queue_free()
 	await process_frame
 	print("OPENING_FLOW_RESULT checks=%d failures=%d" % [checks, failures.size()])
 	for failure in failures:
 		printerr(failure)
+		print("FAIL: " + failure)
 	print("OPENING_FLOW_PASS" if failures.is_empty() else "OPENING_FLOW_FAIL")
 	quit(0 if failures.is_empty() else 1)
 

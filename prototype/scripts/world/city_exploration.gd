@@ -2,6 +2,7 @@ extends Node3D
 ## The menu tour owns its sandbox. Campaign visits borrow the running WorldModel.
 signal leave_requested
 signal story_requested
+signal landscape_requested
 const Person := preload("res://scripts/visuals/village_person.gd")
 const YouthOutfit := preload("res://scripts/visuals/youth_outfit.gd")
 const State := preload("res://scripts/world/city_exploration_state.gd")
@@ -34,6 +35,7 @@ const RomanQuarter := preload("res://scripts/world/roman_quarter.gd")
 const RidingTrial := preload("res://scripts/world/city_riding_trial.gd")
 const ArenaRehearsal := preload("res://scripts/monuments/arena_rehearsal.gd")
 const FlavianAmphitheatre := preload("res://scripts/monuments/colosseum.gd")
+const Outskirts := preload("res://scripts/world/land/imperial_outskirts.gd")
 const CITY_PATH := "res://assets/world/roman_city_test.glb"
 const CITY_COLLISION := "res://assets/world/roman_city_collision.glb"
 const TEMPLE_PATH := "res://assets/world/roman_meshy_temple_%d.glb"
@@ -80,6 +82,8 @@ var world_jdn := Calendar.campaign_start_jdn()
 var use_flavian_kit := false
 var arena_rehearsal: ArenaRehearsal
 var start_at_colosseum := false
+var with_outskirts := false
+var outskirts: Outskirts
 # Review toggle: keep an exact legacy light/ground path for comparison.
 var viva_visuals := true
 var save_path := State.PATH
@@ -232,6 +236,24 @@ func _ready() -> void:
 	print("IMPERATHEN_CITY_READY "+JSON.stringify({"city":city_available,"meshy_youth":youth_available,"selected_player_model":figure.active_model_path,"original_youth_active":youth_available and figure.active_model_path.begins_with("res://assets/characters/hero_meshy_italia_"),"catalog_families":catalog.size(),"campaign_started":campaign != null,"combat_mode":"authoritative_unarmed_training","mocap_active":figure._uses_youth_mocap()}))
 
 func _build_ground() -> void:
+	if with_outskirts and campaign==null:
+		outskirts = Outskirts.new()
+		add_child(outskirts)
+		outskirts.follow(Vector2.ZERO)
+	else:
+		_build_flat_ground()
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-38,-24,0)
+	sun.light_color = Color(1.0,0.88,0.72)
+	sun.light_energy = 1.05
+	sun.shadow_enabled = profile!="low"
+	sun.directional_shadow_max_distance = 90.0
+	if viva_visuals:
+		VivaAtmosphere.configure_sun(sun, profile)
+	add_child(sun)
+	_market_sun = sun
+
+func _build_flat_ground() -> void:
 	var ground := MeshInstance3D.new()
 	ground.name = "ExplorationGround"
 	var mesh := PlaneMesh.new()
@@ -244,31 +266,36 @@ func _build_ground() -> void:
 	ground.position.y = -0.025
 	add_child(ground)
 	_box_collision(self,Vector3(1400,0.2,1400),Vector3(0,-0.125,0))
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-38,-24,0)
-	sun.light_color = Color(1.0,0.88,0.72)
-	sun.light_energy = 1.05
-	sun.shadow_enabled = profile!="low"
-	sun.directional_shadow_max_distance = 90.0
-	if viva_visuals:
-		VivaAtmosphere.configure_sun(sun, profile)
-	add_child(sun)
-	_market_sun = sun
 
-func _scene(path: String) -> Node3D:
+static func _scene(path: String) -> Node3D:
 	if not ResourceLoader.exists(path,"PackedScene"):
 		return null
 	var packed := load(path) as PackedScene
 	return packed.instantiate() as Node3D if packed!=null else null
 
-func _load_city() -> void:
+static func dated_city(jdn: int, flavian: bool, excluded: Dictionary) -> Node3D:
 	var city := _scene(CITY_PATH)
-	var excluded := {}
 	if city!=null:
 		city.name = "RomanCity"
-		prune_future_city_nodes(city, world_jdn, excluded)
-		if use_flavian_kit and FlavianAmphitheatre.available_at(world_jdn):
+		prune_future_city_nodes(city, jdn, excluded)
+		if flavian and FlavianAmphitheatre.available_at(jdn):
 			_remove_legacy_amphitheatre(city)
+	return city
+
+static func add_monument(parent: Node3D, quality: String, jdn: int) -> FlavianAmphitheatre:
+	var monument := FlavianAmphitheatre.new()
+	monument.name = "FlavianAmphitheatre"
+	# The city builder places the legacy kit at Blender (181, 42, 0); glTF converts Y to -Z.
+	monument.position = Vector3(181, 0, -42)
+	monument.profile = quality
+	monument.world_jdn = jdn
+	parent.add_child(monument)
+	return monument
+
+func _load_city() -> void:
+	var excluded := {}
+	var city := dated_city(world_jdn,use_flavian_kit,excluded)
+	if city!=null:
 		add_child(city)
 		city_available = true
 		var reach := 270.0 if profile in ["low","balanced"] else 450.0
@@ -285,13 +312,7 @@ func _load_city() -> void:
 		_add_static_colliders(collision,"CityCollision_")
 		collision.queue_free()
 	if city_available and use_flavian_kit and FlavianAmphitheatre.available_at(world_jdn):
-		var monument := FlavianAmphitheatre.new()
-		monument.name = "FlavianAmphitheatre"
-		# The city builder places the legacy kit at Blender (181, 42, 0); glTF converts Y to -Z.
-		monument.position = Vector3(181, 0, -42)
-		monument.profile = profile
-		monument.world_jdn = world_jdn
-		add_child(monument)
+		var monument := add_monument(self,profile,world_jdn)
 		if not architecture_only:
 			arena_rehearsal = ArenaRehearsal.new()
 			arena_rehearsal.name = "ArenaRehearsal"
@@ -400,6 +421,9 @@ static func surface_tile_extra_reach(mesh: MeshInstance3D) -> float:
 	return 0.5*Vector2(size.x,size.z).length()+2.0*VISIBILITY_MARGIN
 
 func _add_static_colliders(source: Node3D,prefix: String) -> void:
+	install_static_colliders(self,source,prefix)
+
+static func install_static_colliders(parent: Node3D,source: Node3D,prefix: String) -> void:
 	# Godot's -colonly importer may already have generated the physics body.
 	var imported_bodies: Array[Node] = source.find_children("*","StaticBody3D",true,false)
 	if source is StaticBody3D:
@@ -410,7 +434,7 @@ func _add_static_colliders(source: Node3D,prefix: String) -> void:
 			copy.name = prefix+str(original.name)
 			copy.collision_layer = 1
 			copy.collision_mask = 0
-			add_child(copy)
+			parent.add_child(copy)
 			copy.global_transform = original.global_transform
 		return
 	for mesh: MeshInstance3D in source.find_children("*","MeshInstance3D",true,false):
@@ -423,7 +447,7 @@ func _add_static_colliders(source: Node3D,prefix: String) -> void:
 		var shape := CollisionShape3D.new()
 		shape.shape = mesh.mesh.create_trimesh_shape()
 		body.add_child(shape)
-		add_child(body)
+		parent.add_child(body)
 		body.global_transform = mesh.global_transform
 
 func _build_ambient_people() -> void:
@@ -703,6 +727,20 @@ func _build_ui() -> void:
 	column.add_child(_button("Weiter erkunden",func(): set_paused(false)))
 	if campaign == null:
 		column.add_child(_day_button)
+		var overview := _button("Land und Dörfer überblicken",func(): landscape_requested.emit())
+		overview.name = "LandscapeSurvey"
+		column.add_child(overview)
+		if outskirts!=null:
+			var destinations := OptionButton.new()
+			destinations.name = "OutskirtsDestinations"
+			for text: String in ["Ortswechsel mit Figur …","Westlicher Gutshof","Dorf an den Ostbrüchen","Stadtmitte (Startplatz)"]: destinations.add_item(text)
+			destinations.item_selected.connect(func(i: int):
+				destinations.select(0)
+				if i==3 and not _horse_mounted():
+					teleport(State.SPAWN)
+					set_paused(false)
+				elif i in [1,2] and go_to_outskirts(i==1): set_paused(false))
+			column.add_child(destinations)
 		if is_instance_valid(get_node_or_null("FlavianAmphitheatre")):
 			var monument_button := _button("Zum Kolosseum", func():
 				if go_to_colosseum():
@@ -711,7 +749,11 @@ func _build_ui() -> void:
 			column.add_child(monument_button)
 		column.add_child(_button("Neues Leben · Geschichte beginnen",_request_story))
 	column.add_child(_button("Zurück ins Dorf" if campaign != null else "Zum Hauptmenü",_request_leave))
-	_pause_panel.add_child(column)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_pause_panel.add_child(scroll)
+	scroll.add_child(column)
 	_safe.add_child(_pause_panel)
 	_pause_panel.hide()
 	_tablet_dialog.title = "Wachstafel am Tresen"
@@ -738,6 +780,9 @@ func _refresh_training_techniques() -> void:
 	for entry: Dictionary in state.get("techniques", []):
 		var id: String = str(entry.id)
 		if CombatActions.is_armed(id):
+			continue
+		# The Meshy boy shows only techniques Meshy has a clip for.
+		if campaign != null and not YouthOutfit.shows_technique(campaign.data, id):
 			continue
 		var unlocked: bool = bool(entry.available)
 		var caption: String = str(entry.label)
@@ -783,6 +828,7 @@ func _layout_ui() -> void:
 	_pause_panel.position = (_safe.size-_pause_panel.size)*0.5
 
 func _physics_process(delta: float) -> void:
+	if outskirts!=null and not paused: outskirts.follow(Vector2(player.position.x,player.position.z))
 	if arena_rehearsal != null and is_instance_valid(arena_rehearsal.lead) and (paused or market.is_open() or not arena_rehearsal.reachable(player)):
 		arena_rehearsal.cancel()
 	if paused or market.is_open() or _tablet_dialog.visible:
@@ -970,7 +1016,7 @@ func _process(delta: float) -> void:
 			var seconds := floori(_visit_elapsed)
 			if seconds > 0:
 				_visit_elapsed -= seconds
-				var moved: Dictionary = campaign.advance_city_visit(seconds)
+				var moved: Dictionary = campaign.advance_city_visit(seconds,true)
 				if not moved.ok:
 					_market_message(str(moved.message))
 					set_paused(true)
@@ -1336,6 +1382,29 @@ func go_to_colosseum() -> bool:
 	figure.rotation.y = _yaw
 	_pitch = -0.18
 	_place_camera(0.0)
+	return true
+
+func go_to_survey_place(id: String) -> bool:
+	if outskirts==null or campaign!=null or not youth_available or _horse_mounted(): return false
+	match id:
+		"rome_farm","rome_quarry": return go_to_outskirts(id=="rome_farm")
+		"rome_arena": return go_to_colosseum()
+		"rome_forum":
+			# Inside Forum_Piazza, looking north at the original civic basilica.
+			teleport(Vector3(-41,SOLE_OFFSET+.15,-54))
+			_yaw = 0
+			figure.rotation.y = 0
+			return true
+	return false
+
+func go_to_outskirts(west: bool) -> bool:
+	if outskirts==null or campaign!=null or _horse_mounted(): return false
+	var p: Vector2 = Outskirts.WEST[-1] if west else Outskirts.EAST[-1]
+	outskirts.follow(p)
+	teleport(Vector3(p.x,Outskirts.floor_height(p)+SOLE_OFFSET+.03,p.y))
+	var ahead := p.direction_to(Outskirts.FARM if west else Outskirts.QUARRY)
+	_yaw = atan2(-ahead.x,-ahead.y)
+	figure.rotation.y = _yaw
 	return true
 
 func teleport(point: Vector3) -> void:

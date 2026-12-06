@@ -33,6 +33,17 @@ func _run() -> void:
 	game.ui._touch_enabled = true
 	game.ui._finish_intro()
 	game.ui.action_requested.emit("new_game", {})
+	# An unadmitted cast keeps the campaign closed. Report that prerequisite
+	# instead of running into a missing prologue until the job times out.
+	if not (game.screen == "opening" and is_instance_valid(game.opening_overlay)):
+		checks += 1
+		failures.append("Prerequisite: campaign entry must open the native prologue; " + str(game._start_cast_problem()))
+		for failure: String in failures:
+			printerr("LOCOMOTION_FAIL: " + failure)
+		print("LOCOMOTION_RESULT checks=%d failures=%d" % [checks, failures.size()])
+		print("LOCOMOTION_FAIL")
+		quit(1)
+		return
 	game._opening_skip()
 	game._opening_next()
 	game._opening_skip()
@@ -42,6 +53,10 @@ func _run() -> void:
 	game._opening_next()
 	await _frames(5)
 	_check(game.screen == "playing" and Childhood.enabled(game.model.data), "Production openings hand a new child to the actual game")
+	if game.screen != "playing" or not is_instance_valid(game.ui._touch_pad):
+		printerr("LOCOMOTION_FAIL: no playable touch HUD after VID-A; screen=", game.screen)
+		quit(1)
+		return
 
 	# A single down event must continue to drive the body and the animated skin.
 	_place(Vector3(63, 0.92, 40))

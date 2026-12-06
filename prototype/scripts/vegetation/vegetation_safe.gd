@@ -8,6 +8,12 @@ const CARD := preload("res://scripts/vegetation/safe_card.gdshader")
 const GRASS := preload("res://scripts/vegetation/safe_grass.gdshader")
 const IMPOSTOR := preload("res://scripts/vegetation/safe_impostor.gdshader")
 const STRIDE := 16
+## Sanity bound for plant positions: the 40 x 40 km world plan
+## (world_stream_plan.gd WORLD_SIZE_M) with its corners and a margin. Merged
+## chunks keep local vertex coordinates, so far positions lose no precision.
+## Until 04.12.2026 this was 2000 m, from the small village map; on Android
+## that dropped every plant beyond 2 km from the origin.
+const WORLD_LIMIT_M := 30000.0
 
 static func active() -> bool:
 	# Always use this path on Android, regardless of profile or renderer.
@@ -25,7 +31,7 @@ static func read_transform(data: PackedFloat32Array, offset: int) -> Transform3D
 
 
 static func valid_transform(t: Transform3D) -> bool:
-	if not t.is_finite() or t.origin.abs().length() > 2000.0:
+	if not t.is_finite() or t.origin.abs().length() > WORLD_LIMIT_M:
 		return false
 	var scale := t.basis.get_scale()
 	if not scale.is_finite() or scale.x < .001 or scale.y < .001 or scale.z < .001 or maxf(scale.x,maxf(scale.y,scale.z)) > 12.0:

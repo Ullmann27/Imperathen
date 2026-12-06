@@ -4,6 +4,15 @@ extends Node3D
 const Art = preload("res://scripts/world/village_art.gd")
 const Layout = preload("res://scripts/world/village/village_layout.gd")
 const MarketVisuals = preload("res://scripts/visuals/valdora_market_visuals.gd")
+const MeshyWorldProps = preload("res://scripts/visuals/meshy_world_props.gd")
+## Stands and goods on the open ground east of the trading shelter, selling
+## side to the lane: [prop, place, turn in degrees]. Solid; no route crosses them.
+const MARKET_STANDS := [
+	["world_stall_cloth", Vector3(29.3, 0, 23.4), 0.0],
+	["world_stall_weapons", Vector3(32.0, 0, 23.5), 0.0],
+	["world_amphorae_group", Vector3(27.7, 0, 22.4), 20.0],
+	["world_crates_barrels", Vector3(30.7, 0, 22.0), -15.0],
+]
 var _materials: Dictionary = {}
 var _groups: Array[Node3D] = []
 var _jar_mesh: ArrayMesh
@@ -41,6 +50,7 @@ func build(houses: Node3D) -> void:
 		_furnish(building,home.id,index)
 	_make_forge()
 	_make_market_goods()
+	_make_market_stands()
 	_make_watering_place()
 	_make_gardens()
 	for group: Node3D in _groups:
@@ -229,6 +239,37 @@ func _make_market_goods() -> void:
 		_interactive.append(produce)
 	var pennant := Art.box(market,Vector3(1.1,.48,.035),Vector3(0,1.84,1.36),_materials.red_cloth)
 	pennant.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Prepared Meshy props of the market. A prop that is not installed is left
+## out; nothing stands in for it.
+func _make_market_stands() -> void:
+	var stands := Node3D.new()
+	stands.name = "MarketStands"
+	add_child(stands)
+	for entry: Array in MARKET_STANDS:
+		var prop := MeshyWorldProps.instantiate(str(entry[0]), 0)
+		if prop == null:
+			continue
+		prop.name = str(entry[0])
+		prop.position = entry[1]
+		prop.rotation_degrees.y = float(entry[2])
+		stands.add_child(prop)
+		var box := _prop_bounds(prop, Transform3D.IDENTITY, AABB(), true)
+		if box.size.x > 0.05 and box.size.z > 0.05:
+			Art.box_collider(prop, box.size, box.get_center())
+
+
+## Bounds of a prop's meshes in the prop's own space.
+func _prop_bounds(node: Node, pose: Transform3D, so_far: AABB, top: bool) -> AABB:
+	var here := pose if top else pose * (node as Node3D).transform if node is Node3D else pose
+	var box := so_far
+	if node is MeshInstance3D and (node as MeshInstance3D).mesh != null:
+		var own: AABB = here * (node as MeshInstance3D).mesh.get_aabb()
+		box = own if box.size == Vector3.ZERO else box.merge(own)
+	for child: Node in node.get_children():
+		box = _prop_bounds(child, here, box, false)
+	return box
 
 
 func _attach_market_variant(fallback: MeshInstance3D, asset_id: String) -> void:

@@ -44,17 +44,27 @@ MISSING = "IMPERATHEN_LOCAL_ORIGINALS_MISSING"
 ## Deterministic outputs of the three CI steps (19-clip youth mocap), measured
 ## 01.12.2026 by Bot C; the armoured LODs and both motion manifests match the
 ## Leitung backup /tmp/imperathen-leitung/sicherung-youth-mocap-19/SHA256SUMS.
+## Civil LODs and their motion manifest pin the finished original neck and brow.
 PINNED_OUTPUTS = {
     "prototype/assets/characters/hero_meshy_italia_0.glb": "fbdd24f808b97f0b0202dcb0e569090f34e0ba72663b504d650a01b95f24f785",
     "prototype/assets/characters/hero_meshy_italia_1.glb": "00b1541d15f37bb767e1b7b5ca5c8f3ebe87eadd8eb1d3a367a6727da06e89ca",
     "prototype/assets/characters/hero_meshy_italia_2.glb": "4c803f55431792582aa7026f3a3c9bbb04b05cecd6efcb7775debe305dee7794",
     "prototype/assets/characters/hero_meshy_italia_3.glb": "efd8fd99ebcc9270a8e322409bbdd26d7b07ffd6be0d9ce7aeb1b79da9ef9297",
-    "prototype/assets/characters/hero_meshy_italia_civil_0.glb": "c2937c043ff2fd9e29684db5b04849c2c5912c7f28e8055ec5290e66a31d89f1",
-    "prototype/assets/characters/hero_meshy_italia_civil_1.glb": "f312bb1929a87544754ada9f37d72061f0ee02af9b18d637b287173d22503be8",
-    "prototype/assets/characters/hero_meshy_italia_civil_2.glb": "7dc729b697f1930df1023d7aef911f6cd4dc257e740b01e475d2b68e2e994545",
-    "prototype/assets/characters/hero_meshy_italia_civil_3.glb": "5d81a533ee307c2d4a734cad0ba00e4930a30375405b4c7618d8d2c096392a7a",
-    "prototype/assets/animations/accad_youth_motion.json": "19cf84b398d0bf8529fb6306cdd3cd19816a2ae74063eca8e07b81ef8a955dfd",
-    "prototype/assets/animations/accad_youth_civil_motion.json": "a0805e92f3d826a21368c5590bc2a20d8d92377b6e55b3c0501a9c39d0c01782"
+    "prototype/assets/characters/hero_meshy_italia_civil_0.glb": "9e239c976974c27cd1eeaabadc90b1af84aed70d916d30728df81adeb0e04c42",
+    "prototype/assets/characters/hero_meshy_italia_civil_1.glb": "bb842bd4f81226df5210f1967c87a504721c2311a11d33aded7706145dc10f2e",
+    "prototype/assets/characters/hero_meshy_italia_civil_2.glb": "d7ecd9f570d451a40385f48764376f3fe0fb6502ddb91db64d78f45d5c2188d1",
+    "prototype/assets/characters/hero_meshy_italia_civil_3.glb": "3858b59ab587f866156499241e65db31270435972e39ca868cc417eccaca1676",
+    "prototype/assets/animations/accad_youth_motion.json": "886b91683fd70c5f5464a07fa18ce12b18a12bccaa11cf74ada6643521180d0d",
+    "prototype/assets/animations/accad_youth_civil_motion.json": "a1d81131962822bc8d00f6efce923e4fff3d50f99f7d4d38d59d86538064e50e"
+}
+
+
+PREVIOUS_CIVIL = {
+    f"{CHARACTERS}/hero_meshy_italia_civil_0.glb": "ed71106ed8a3cccd9cd3486a2700332dbc2b6728e7d75bb1aa8efed1b49462f6",
+    f"{CHARACTERS}/hero_meshy_italia_civil_1.glb": "feba76722e8aedc274c4db635d59125569ef1c00952db0ef4aee345e57956814",
+    f"{CHARACTERS}/hero_meshy_italia_civil_2.glb": "730fe2080bd7f45e06b50dd223581e6c4599b1e651a4b9f17ddef9e9977c64f3",
+    f"{CHARACTERS}/hero_meshy_italia_civil_3.glb": "7982bbbec304a4e1189dbb37f4f08c885dd10265786e1400c2c981b939d2c12d",
+    "prototype/assets/animations/accad_youth_civil_motion.json": "0f9e66cc25c488be48d84af30e0407c5e298d113af76a9f71fbf830391b50ead",
 }
 
 
@@ -216,10 +226,33 @@ def copy_prebuilt(prebuilt: Path) -> None:
         source = regular_beneath(prebuilt, name.strip().lstrip("*"))
         base = source.name
         target = f"{CHARACTERS}/{base}" if base.endswith(".glb") else f"prototype/assets/animations/{base}"
-        if target in candidates or target not in PINNED_OUTPUTS or PINNED_OUTPUTS[target] != checksum:
+        if target in candidates or target not in PINNED_OUTPUTS or checksum not in (PINNED_OUTPUTS[target], PREVIOUS_CIVIL.get(target)):
             raise SystemExit(f"{MISSING} duplicate or unpinned prebuilt output: {base}")
+        if not source.is_file() or sha(source) != checksum:
+            raise ValueError("Private input differs from its declared digest: " + base)
         candidates[target] = source
-    publish_verified(candidates)
+    previous = [item for item in candidates if item in PREVIOUS_CIVIL and sha(candidates[item]) == PREVIOUS_CIVIL[item]]
+    if not previous:
+        publish_verified(candidates)
+        return
+    if set(previous) != set(PREVIOUS_CIVIL):
+        raise SystemExit(f"{MISSING} mixed private youth revisions in {prebuilt}")
+    sys.path.insert(0, str(ROOT / "tools/characters"))
+    from finish_youth_civil_neck import finish_neck_and_brow
+    with tempfile.TemporaryDirectory(prefix="imperathen-civil-finish-") as temp:
+        for index in range(4):
+            item = f"{CHARACTERS}/hero_meshy_italia_civil_{index}.glb"
+            target = Path(temp) / candidates[item].name
+            target.write_bytes(finish_neck_and_brow(candidates[item].read_bytes()))
+            candidates[item] = target
+        item = "prototype/assets/animations/accad_youth_civil_motion.json"
+        motion = json.loads(candidates[item].read_text(encoding="utf-8"))
+        for index, level in enumerate(motion["lods"]):
+            level["installed_sha256"] = sha(candidates[f"{CHARACTERS}/hero_meshy_italia_civil_{index}.glb"])
+        target = Path(temp) / candidates[item].name
+        target.write_text(json.dumps(motion, indent=2) + "\n", encoding="utf-8")
+        candidates[item] = target
+        publish_verified(candidates)
 
 
 def prepare_producer(work: Path) -> Path:

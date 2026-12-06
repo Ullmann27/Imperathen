@@ -19,11 +19,13 @@ const PACE := 1.4
 const RETREAT_PACE := 0.6
 ## Fighting styles per warrior family (design data, not measurements):
 ## move weights, how far inside the measured reach they stand, and how often
-## they read an incoming strike. Roman: stab from behind the scutum; Germanic
+## they read an incoming strike. Roman: close in and stab from behind the
+## scutum (the gladius is a short blade: on the real adult build with its
+## 0.61 m blade the legionary stands 0.26 m inside his measured reach); Germanic
 ## axe: committed overhead/diagonal cuts at closer range; spear: keep the
 ## longer distance. Unknown kits fall back to equal weights.
 const STYLES := {
-	"legionary":{"weights":{"thrust":5.0, "cut_inward":1.5, "cut_outward":1.5, "overhead":0.7, "turn_cut":0.3}, "spacing":0.10, "skill":0.75},
+	"legionary":{"weights":{"thrust":5.0, "cut_inward":1.5, "cut_outward":1.5, "overhead":0.7, "turn_cut":0.3}, "spacing":0.26, "skill":0.75},
 	"axe_fighter":{"weights":{"axe_overhead":3.0, "axe_cut_inward":2.0, "axe_cut_outward":1.2}, "spacing":0.18, "skill":0.6},
 	"spearman":{"weights":{"spear_thrust":1.0}, "spacing":0.05, "skill":0.65},
 	"youth_unarmed":{"weights":{"jab_left":3.0, "jab_right":3.0, "front_kick":1.0}, "spacing":0.05, "skill":0.5}}

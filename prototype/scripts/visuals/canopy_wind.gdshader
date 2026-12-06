@@ -9,12 +9,20 @@ uniform float canopy_height = 7.0;
 uniform float sway = 1.0;
 uniform float fixed_time = -1.0;
 uniform vec2 wind_direction = vec2(.83, .56);
+// Season (grove.gd apply_season), deciduous oak only: autumn turns the
+// leaves yellow-brown; in winter dry brown leaves stay in thinned clusters
+// (marcescent downy oak). leaf_presence drops whole ~0.7 m leaf clusters.
+uniform float autumn = 0.0;
+uniform float leaf_presence = 1.0;
+uniform vec3 autumn_color : source_color = vec3(.58, .40, .20);
 varying float crown;
+varying vec3 cluster;
 
 void vertex() {
 	vec3 anchor = MODEL_MATRIX[3].xyz;
 	float t = fixed_time >= 0.0 ? fixed_time : TIME;
 	crown = clamp(VERTEX.y / canopy_height, 0.0, 1.0);
+	cluster = floor(VERTEX * 1.4) + anchor;
 	float phase = dot(anchor.xz, vec2(.37, .23));
 	float front = sin(dot(anchor.xz, wind_direction) * .23 - t * 1.35) * .5 + .5;
 	float bough = sin(t * .92 + phase) * .55 + sin(t * 1.63 + phase * 1.31) * .22 + front * .5;
@@ -25,8 +33,10 @@ void vertex() {
 
 void fragment() {
 	vec4 leaf = texture(foliage, UV);
-	ALBEDO = leaf.rgb * mix(.82, 1.06, crown);
-	ALPHA = leaf.a;
+	float pick = fract(sin(dot(cluster, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+	vec3 turned = autumn_color * (.62 + .76 * leaf.g);
+	ALBEDO = mix(leaf.rgb, turned, clamp(autumn * (.55 + .6 * pick), 0.0, 1.0)) * mix(.82, 1.06, crown);
+	ALPHA = leaf.a * step(pick, leaf_presence);
 	ALPHA_SCISSOR_THRESHOLD = alpha_cut;
 	ROUGHNESS = .86;
 	// Inner and lower leaves see less sky.

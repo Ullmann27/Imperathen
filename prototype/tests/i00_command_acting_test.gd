@@ -151,11 +151,13 @@ func _offscreen(director: Node, stage: Node3D) -> void:
 
 
 func _no_historical_cast(stage: Node3D) -> void:
-	var actors := 0
+	# No posed/acted body (VillagePerson-style sample_pose) and no generic
+	# ranks; the only rigs are the admitted Meshy legion on its own clips.
+	var acted := 0
 	for node: Node in stage.find_children("*", "Node3D", true, false):
-		if node.has_method("sample_pose") or node is Skeleton3D:
-			actors += 1
-	_expect(actors == 0 and not stage.has_node("LegionBlocks"), "No shown or hidden generic troops or historical bodies anywhere in I-00")
+		if node.has_method("sample_pose"):
+			acted += 1
+	_expect(acted == 0 and not stage.has_node("LegionBlocks") and preload("res://scripts/cinematic/i00_legion.gd").stage_cast_admitted(stage), "No hand-acted or generic troops in I-00; only the admitted Meshy legion")
 
 
 func _expect(ok: bool, label: String) -> void:

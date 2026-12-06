@@ -1,0 +1,78 @@
+{
+  "language": "de",
+  "authored": 170,
+  "accepted": 170,
+  "missing_or_invalid": 0,
+  "scopes": {
+    "I-00": {
+      "authored": 5,
+      "accepted": 5
+    },
+    "I-01": {
+      "authored": 30,
+      "accepted": 30
+    },
+    "I-02": {
+      "authored": 5,
+      "accepted": 5
+    },
+    "I-03": {
+      "authored": 31,
+      "accepted": 31
+    },
+    "I-04": {
+      "authored": 28,
+      "accepted": 28
+    },
+    "I-05": {
+      "authored": 5,
+      "accepted": 5
+    },
+    "I-06": {
+      "authored": 7,
+      "accepted": 7
+    },
+    "I-07": {
+      "authored": 25,
+      "accepted": 25
+    },
+    "I-08": {
+      "authored": 4,
+      "accepted": 4
+    },
+    "I-09": {
+      "authored": 4,
+      "accepted": 4
+    },
+    "I-10": {
+      "authored": 3,
+      "accepted": 3
+    },
+    "I-11": {
+      "authored": 2,
+      "accepted": 2
+    },
+    "I-12": {
+      "authored": 3,
+      "accepted": 3
+    },
+    "I-13": {
+      "authored": 3,
+      "accepted": 3
+    },
+    "I-14": {
+      "authored": 2,
+      "accepted": 2
+    },
+    "village": {
+      "authored": 10,
+      "accepted": 10
+    },
+    "legacy_opening": {
+      "authored": 3,
+      "accepted": 3
+    }
+  },
+  "issues": [],
+  "limits": "Manifest, exact text, checksums, stored ASR and viseme metadata; not a new audio transcription or a device lip-sync measurement."
+}

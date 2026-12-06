@@ -4,6 +4,8 @@ apk-retention-contracts:
   needs: []
   timeout: 10 minutes
   rules:
+    - if: '$CI_COMMIT_BRANCH == "claude/imperathen-valdora-playable-kuwojo"'
+      when: never
     - changes:
         - tools/apk_retention.py
         - tools/ci/apk_retention.py

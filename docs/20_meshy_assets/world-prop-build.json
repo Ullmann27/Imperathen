@@ -1,0 +1,408 @@
+{
+ "props": {
+  "world_amphorae_group": {
+   "levels": [
+    {
+     "bytes": 338272,
+     "file": "world_amphorae_group_0.glb",
+     "sha256": "860497b7afa2fe12758ce2baf9fc40d35339fd8fed05ce6d9d052cad4f23ddc8",
+     "texture_px": 1024,
+     "triangles": 6542
+    },
+    {
+     "bytes": 156520,
+     "file": "world_amphorae_group_1.glb",
+     "sha256": "711bb6953587bc99401f41f3c8b5fab72f10fd56af9df95dfc56a501949892e1",
+     "texture_px": 512,
+     "triangles": 2943
+    },
+    {
+     "bytes": 64536,
+     "file": "world_amphorae_group_2.glb",
+     "sha256": "1eecd52d054f62f40ba43491c60561e4a647a28aaeb5e0814b03f83716e376cb",
+     "texture_px": 256,
+     "triangles": 1046
+    }
+   ],
+   "size_m_xyz_godot": [
+    1.019,
+    1.05,
+    1.04
+   ],
+   "source_sha256": "480304c98c2f43dff920977b1d1e36c1bf616c652c92598d6309ce0a57aa8733"
+  },
+  "world_archery_butt": {
+   "levels": [
+    {
+     "bytes": 525516,
+     "file": "world_archery_butt_0.glb",
+     "sha256": "8d5b0a1e9835ecac032d391e7e7e90595707f4d25c7d47481947bfcefbf50d63",
+     "texture_px": 1024,
+     "triangles": 10834
+    },
+    {
+     "bytes": 265292,
+     "file": "world_archery_butt_1.glb",
+     "sha256": "9d8de5d90e4c4f716fb0b1703d694fc06ad012d37b0296f5d8194bd888b9314f",
+     "texture_px": 512,
+     "triangles": 4875
+    },
+    {
+     "bytes": 117660,
+     "file": "world_archery_butt_2.glb",
+     "sha256": "377552c443eb22489216d023ec3439801383e53a32bec4f0033dd28b1873f8eb",
+     "texture_px": 256,
+     "triangles": 1732
+    }
+   ],
+   "size_m_xyz_godot": [
+    0.948,
+    1.65,
+    1.214
+   ],
+   "source_sha256": "96aba84b69148218b1891ed7541ff75b9d7b3c72bf8ccbbc9c5b90260fa074d2"
+  },
+  "world_campfire_cauldron": {
+   "levels": [
+    {
+     "bytes": 531236,
+     "file": "world_campfire_cauldron_0.glb",
+     "sha256": "acee735860acccf4e903ce9ef8435ace64e0a816a8b29e210cb758f7dbffde22",
+     "texture_px": 1024,
+     "triangles": 13243
+    },
+    {
+     "bytes": 263604,
+     "file": "world_campfire_cauldron_1.glb",
+     "sha256": "ac831a5e7da36a11d3752083081b1233703453039c488f9d8fc6f5bba26ee717",
+     "texture_px": 512,
+     "triangles": 5958
+    },
+    {
+     "bytes": 116688,
+     "file": "world_campfire_cauldron_2.glb",
+     "sha256": "c250606469dee453b6ae0359462adf6a81247d3f0eba9c9384e763f5bd41cc93",
+     "texture_px": 256,
+     "triangles": 2117
+    }
+   ],
+   "size_m_xyz_godot": [
+    1.501,
+    1.5,
+    1.501
+   ],
+   "source_sha256": "37e65b9af8b451a96397ccc667f4867e1bc0c7d5a2becd0ab4248e882f322a78"
+  },
+  "world_cart_farm": {
+   "levels": [
+    {
+     "bytes": 489044,
+     "file": "world_cart_farm_0.glb",
+     "sha256": "32dccc79204a34b4b37bb9dca60645d3bdadf8107b7fee61bd1f575ec0021642",
+     "texture_px": 1024,
+     "triangles": 11822
+    },
+    {
+     "bytes": 250488,
+     "file": "world_cart_farm_1.glb",
+     "sha256": "fcf3c8bdbad2df374d158dff62fe76883557d7e00b92da2734e2fd19e0b29279",
+     "texture_px": 512,
+     "triangles": 5319
+    },
+    {
+     "bytes": 103512,
+     "file": "world_cart_farm_2.glb",
+     "sha256": "dade54dee8c3e29f78fb784e67b73bdd5954fbd3d4d8b9d15347b7e079bc994c",
+     "texture_px": 256,
+     "triangles": 1891
+    }
+   ],
+   "size_m_xyz_godot": [
+    3.1,
+    0.966,
+    1.485
+   ],
+   "source_sha256": "ad2c23fa6c7f52123f47c5ef2b767b642ddfa23ab97f3ec23a503823d2d581ea"
+  },
+  "world_crates_barrels": {
+   "levels": [
+    {
+     "bytes": 546816,
+     "file": "world_crates_barrels_0.glb",
+     "sha256": "8893e6c1b8ab11eddf8ed1035cb3fe17482d7cc06e9dabe8c5bca245a84f6c73",
+     "texture_px": 1024,
+     "triangles": 13266
+    },
+    {
+     "bytes": 275172,
+     "file": "world_crates_barrels_1.glb",
+     "sha256": "4d76784c8b4b959901157f6dbf0bee55eeebaa682c9f4f654e692498cfc193d8",
+     "texture_px": 512,
+     "triangles": 5969
+    },
+    {
+     "bytes": 117568,
+     "file": "world_crates_barrels_2.glb",
+     "sha256": "45b4a4b0b47f1bcb8cd257b80c4ec9442d69f5a828d72f519d3c4bd5cb487ff7",
+     "texture_px": 256,
+     "triangles": 2122
+    }
+   ],
+   "size_m_xyz_godot": [
+    1.229,
+    1.15,
+    1.073
+   ],
+   "source_sha256": "b81b60cc6f5ae80d1fcca325d2daa5cfd4254883861acc62bb7a924c9138860a"
+  },
+  "world_drystone_wall": {
+   "levels": [
+    {
+     "bytes": 590444,
+     "file": "world_drystone_wall_0.glb",
+     "sha256": "6a5acddaa037f6984434f12ed735c37a933c51f8c3a82c226b24a7eae8013a3c",
+     "texture_px": 1024,
+     "triangles": 13875
+    },
+    {
+     "bytes": 298020,
+     "file": "world_drystone_wall_1.glb",
+     "sha256": "20314d1679d6a1506306d1691ade57de8a43102b8d17e227701fabdc395d334c",
+     "texture_px": 512,
+     "triangles": 6243
+    },
+    {
+     "bytes": 129120,
+     "file": "world_drystone_wall_2.glb",
+     "sha256": "26caf27e14ca274ba87d5ae2dadf6233f22365088eee0c8d5e5c2523ebdef0c3",
+     "texture_px": 256,
+     "triangles": 2220
+    }
+   ],
+   "size_m_xyz_godot": [
+    4.2,
+    1.167,
+    0.433
+   ],
+   "source_sha256": "33fdd2c9ad5b52d1406a8ff20af27da267701a1bc9ecdf52b92a016245022180"
+  },
+  "world_shrine_roadside": {
+   "levels": [
+    {
+     "bytes": 498840,
+     "file": "world_shrine_roadside_0.glb",
+     "sha256": "04edc36cda9e68c6f13c795bb0709b310c152d0ac565619ba4ba3619b906536c",
+     "texture_px": 1024,
+     "triangles": 11049
+    },
+    {
+     "bytes": 271512,
+     "file": "world_shrine_roadside_1.glb",
+     "sha256": "ceed406f60cfceef79cb814f9a3075568383cce88bf4e83bf65027ae0d657de1",
+     "texture_px": 512,
+     "triangles": 4972
+    },
+    {
+     "bytes": 124624,
+     "file": "world_shrine_roadside_2.glb",
+     "sha256": "442ba08c87975f89126483ad792ff495ad6d08d55302a3e9976d1c6168430173",
+     "texture_px": 256,
+     "triangles": 1767
+    }
+   ],
+   "size_m_xyz_godot": [
+    0.991,
+    2.1,
+    0.927
+   ],
+   "source_sha256": "7a10c623c8f9ef704758fa1d343e4f17026c382eec69b035fb781c40d3f05379"
+  },
+  "world_stall_cloth": {
+   "levels": [
+    {
+     "bytes": 504072,
+     "file": "world_stall_cloth_0.glb",
+     "sha256": "fe669832ae95f2bb54ecb2b7c62b792d820d26a93b091c7cac191c3735325477",
+     "texture_px": 1024,
+     "triangles": 13829
+    },
+    {
+     "bytes": 258784,
+     "file": "world_stall_cloth_1.glb",
+     "sha256": "4afa1054c5f4fd8310dadb550730254ee757f2fdf2639557a719c89bc266d49e",
+     "texture_px": 512,
+     "triangles": 6222
+    },
+    {
+     "bytes": 113172,
+     "file": "world_stall_cloth_2.glb",
+     "sha256": "01bc674b06583020492e940be80c560cc714d632f3f9816d327354ab7b12afdd",
+     "texture_px": 256,
+     "triangles": 2211
+    }
+   ],
+   "size_m_xyz_godot": [
+    2.499,
+    2.5,
+    1.397
+   ],
+   "source_sha256": "1014aa571d16b7ce47dea5dcb5a4ee6f7a3971902f0d3042f3b116a56c49ebc7"
+  },
+  "world_stall_food": {
+   "levels": [
+    {
+     "bytes": 550700,
+     "file": "world_stall_food_0.glb",
+     "sha256": "8597ebf5c74b6f6334d1263c49fd46beca7fb1cb64bc4a04e041a3e30e5bba62",
+     "texture_px": 1024,
+     "triangles": 13633
+    },
+    {
+     "bytes": 277840,
+     "file": "world_stall_food_1.glb",
+     "sha256": "204f6ecbaeef6f20e39440f3480da59e561891afaa68c1b33c2723ecef759760",
+     "texture_px": 512,
+     "triangles": 6133
+    },
+    {
+     "bytes": 120580,
+     "file": "world_stall_food_2.glb",
+     "sha256": "976a2154fab604199b417a4f50ab80c672c5d513922cb2a8f7328ba35232ea03",
+     "texture_px": 256,
+     "triangles": 2181
+    }
+   ],
+   "size_m_xyz_godot": [
+    2.221,
+    2.45,
+    1.347
+   ],
+   "source_sha256": "a55f6b0b195edc4a543b8b9498d889852e725c244e9e3aca5a018d3c70d6e2bf"
+  },
+  "world_stall_weapons": {
+   "levels": [
+    {
+     "bytes": 510344,
+     "file": "world_stall_weapons_0.glb",
+     "sha256": "7bd3dfa283f95746d28f2aa6ee62821db3ab268e1c8daddbb027f9162b301c91",
+     "texture_px": 1024,
+     "triangles": 13320
+    },
+    {
+     "bytes": 258796,
+     "file": "world_stall_weapons_1.glb",
+     "sha256": "fdc66a221718fd85b0901989a46420475410032456015fc52848e8af9f3e8299",
+     "texture_px": 512,
+     "triangles": 5993
+    },
+    {
+     "bytes": 112556,
+     "file": "world_stall_weapons_2.glb",
+     "sha256": "aa88e6be130efaa3b604c630a3cba281d40455814582aa05c6f187633ad27791",
+     "texture_px": 256,
+     "triangles": 2131
+    }
+   ],
+   "size_m_xyz_godot": [
+    2.057,
+    2.4,
+    1.262
+   ],
+   "source_sha256": "2189c6dffb3c86b6443ec0ecfcec100e122e1441e89bbbee6ad5319da7d1a44f"
+  },
+  "world_table_benches": {
+   "levels": [
+    {
+     "bytes": 498724,
+     "file": "world_table_benches_0.glb",
+     "sha256": "7561b9fc9c275741e7cffa06525cefeee1a9c1eed158fdf51f363bf69bdcf18a",
+     "texture_px": 1024,
+     "triangles": 13924
+    },
+    {
+     "bytes": 250032,
+     "file": "world_table_benches_1.glb",
+     "sha256": "5b9c3daa6dacb893292997998a6de98d709a77b82dd21493e8dfb435a39cb943",
+     "texture_px": 512,
+     "triangles": 6265
+    },
+    {
+     "bytes": 108900,
+     "file": "world_table_benches_2.glb",
+     "sha256": "1c04aeb18e01d2b4491534c0c2f5fd5245c940c2702b17b0380defe8449c2001",
+     "texture_px": 256,
+     "triangles": 2227
+    }
+   ],
+   "size_m_xyz_godot": [
+    2.1,
+    1.32,
+    2.052
+   ],
+   "source_sha256": "26321a40c8e609b745b02bb306fd696317cd878dff65ade4848c8a6610b20daa"
+  },
+  "world_training_palus": {
+   "levels": [
+    {
+     "bytes": 476908,
+     "file": "world_training_palus_0.glb",
+     "sha256": "4512ca53df8b3fcfa128ecfc877c380f8a2b2aab34a31f2db277e9ef512a6cc5",
+     "texture_px": 1024,
+     "triangles": 13388
+    },
+    {
+     "bytes": 236576,
+     "file": "world_training_palus_1.glb",
+     "sha256": "3dd542a09d6a2a90c23dd7d2fb612575b70ae2103b8ded76d5ead2c14aeadbb5",
+     "texture_px": 512,
+     "triangles": 6023
+    },
+    {
+     "bytes": 100512,
+     "file": "world_training_palus_2.glb",
+     "sha256": "2656fe5edc8fc2a278dad2d02121e4cc07aa0221564cde39285ea154d8e86c83",
+     "texture_px": 256,
+     "triangles": 2142
+    }
+   ],
+   "size_m_xyz_godot": [
+    0.823,
+    1.95,
+    0.541
+   ],
+   "source_sha256": "f8fc325b46f872f862d31bd05e87607106abeebe0fd14902189f510294a0943c"
+  },
+  "world_weapon_rack": {
+   "levels": [
+    {
+     "bytes": 494524,
+     "file": "world_weapon_rack_0.glb",
+     "sha256": "7606f464f9163b35f669cbb2c8e147bdad3455d10cdd993a1e9f2c9798392e63",
+     "texture_px": 1024,
+     "triangles": 13496
+    },
+    {
+     "bytes": 248320,
+     "file": "world_weapon_rack_1.glb",
+     "sha256": "71f3d37880a9a605258c69d0379f8444c690b3f57cac736066dfb4e10cae140c",
+     "texture_px": 512,
+     "triangles": 6072
+    },
+    {
+     "bytes": 105948,
+     "file": "world_weapon_rack_2.glb",
+     "sha256": "d7ce72433cbc32173177c830dab9ab694524a44dc106eab06db6653799556d57",
+     "texture_px": 256,
+     "triangles": 2159
+    }
+   ],
+   "size_m_xyz_godot": [
+    1.253,
+    2.1,
+    0.521
+   ],
+   "source_sha256": "3382b483ee7dce9b20212cc06adf58475b6d68aded1b19a155aba9fceea29b6f"
+  }
+ },
+ "schema": "imperathen.meshy-world-props/v1"
+}

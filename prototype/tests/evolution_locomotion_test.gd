@@ -23,6 +23,9 @@ func _actor(role: String, years: int) -> Person:
 	var actor := Person.new()
 	root.add_child(actor)
 	actor.position.y = 0.9
+	# The captured gait drives the arena Marcus rig (Spine, Foot_R). The village
+	# friend moves with his own Meshy clips and is measured by the Meshy tests.
+	actor.arena_marcus = role == "companion"
 	actor.configure(role, "italia", years)
 	actor.set_process(false)
 	actor.set_physics_process(false)

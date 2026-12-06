@@ -35,7 +35,7 @@ func _run() -> void:
 	await _frames()
 	# Earlier groups share this disposable user directory and may leave a save.
 	# Take the same replacement confirmation as a player instead of deleting it.
-	if game.screen == "dialog":
+	if game.screen == "new_life_confirm":
 		var can_replace := false
 		for entry: Dictionary in game.ui._dialog_data.get("choices", []):
 			can_replace = can_replace or entry.get("action", "") == "confirm_new_game"

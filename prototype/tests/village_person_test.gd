@@ -34,6 +34,18 @@ func is_original_youth(person: Person) -> bool:
 	return person.active_model_path.begins_with("res://assets/characters/hero_meshy_italia_")
 
 
+## A figure is shown when it carries at least one mesh.
+func shown(person: Person) -> bool:
+	return is_instance_valid(person.body) and not person.body.find_children("*","MeshInstance3D",true,false).is_empty()
+
+
+## The adult player's weapons are the service gear on his own rig.
+func gear_visible(person: Person) -> bool:
+	for node: Node3D in person._service_nodes:
+		if is_instance_valid(node) and node.is_visible_in_tree(): return true
+	return false
+
+
 func blade_visible(person: Person) -> bool:
 	# The original youth's source sword is removed offline; a missing blade
 	# node is the expected bare-handed state, never a hidden test failure.
@@ -89,6 +101,13 @@ func run() -> void:
 				check_original_youth(person,home)
 				youth_seen = true
 				continue
+			if not person.meshy_asset_id.is_empty():
+				# A Meshy figure (the village friend since 03.12.2026) has its own
+				# body, skin and skeleton; the parts of the older bodies do not apply.
+				var meshy_skinned := person.body.find_children("*","MeshInstance3D",true,false).filter(func(shape: MeshInstance3D) -> bool: return shape.skin != null)
+				var meshy_skeleton: Skeleton3D = person.body.find_children("*","Skeleton3D",true,false)[0]
+				check(not meshy_skinned.is_empty() and meshy_skeleton.find_bone("Pelvis") >= 0 and meshy_skeleton.find_bone("Hand_R") >= 0,home+" Meshy figure "+person.meshy_asset_id+" uses its imported skin")
+				continue
 			var hero_asset := person.active_model_path.begins_with("res://assets/characters/hero_quality_") or Person.MarcusModel.owns(person.active_model_path)
 			var civilian: MeshInstance3D = person.body.find_child("HeroBody" if hero_asset else "Civilian",true,false)
 			var skeleton: Skeleton3D = person.body.find_children("*","Skeleton3D",true,false)[0]
@@ -128,18 +147,28 @@ func run() -> void:
 	for tint: String in swatches.values(): tints[tint] = true
 	check(swatches.size() == (4 if youth_seen else 5) and tints.size() == swatches.size(),"each home tunic uses a separate material tint")
 	check(youth_seen == youth_available,"original youth presence is exercised exactly when installed")
-	# D-032: the childhood campaign (Band I, 58 BC) shows the civilian outfit
-	# when it is installed; a legacy village save keeps the armoured original.
+	# D-032: the childhood campaign (Band I, 58 BC) shows the Meshy village boy
+	# since 05.12.2026; without his private files the civilian outfit stands
+	# in, then the armoured original. A legacy village save keeps the armoured one.
 	if youth_available:
 		model.new_game("italia", true, true)
 		world.setup(model.data)
 		var child: Person = world.get_node("Player/Figure")
+		var meshy_installed := Person.youth_outfit_installed("meshy")
 		var civil_installed := Person.youth_outfit_installed("civil")
-		check(child.requested_youth_outfit == "civil","childhood campaign requests the civilian youth outfit")
-		check(child.youth_outfit == ("civil" if civil_installed else "armoured"),"childhood campaign shows the installed civilian outfit")
-		check(is_original_youth(child) and child.active_model_path == child.youth_path(maxi(0,child.detail)),"civilian outfit keeps the original youth identity and LOD path")
-		if civil_installed:
-			check(child.active_model_path.begins_with("res://assets/characters/hero_meshy_italia_civil_"),"childhood campaign loads the civilian LOD set")
+		var expected_outfit := "meshy" if meshy_installed else ("civil" if civil_installed else "armoured")
+		check(child.requested_youth_outfit == "meshy","childhood campaign requests the Meshy village boy")
+		check(child.youth_outfit == expected_outfit,"childhood campaign shows the installed boy, else the civilian, else the armoured youth")
+		check(child.active_model_path == child.youth_path(maxi(0,child.detail)),"childhood youth keeps its LOD path")
+		if meshy_installed:
+			check(child.active_model_path.begins_with("res://assets/meshy/characters/story_player_youth_"),"childhood campaign loads the Meshy boy's LOD set")
+			check(child.meshy_asset_id == "story_player_youth","Meshy boy carries his own Meshy identity")
+			var boy_skeletons := child.body.find_children("*","Skeleton3D",true,false)
+			var boy_skinned := child.body.find_children("*","MeshInstance3D",true,false).filter(func(shape: MeshInstance3D) -> bool: return shape.skin != null)
+			check(not boy_skinned.is_empty() and not boy_skeletons.is_empty() and (boy_skeletons[0] as Skeleton3D).find_bone("Pelvis") >= 0 and (boy_skeletons[0] as Skeleton3D).find_bone("Hand_R") >= 0,"Meshy boy uses his imported skin on Meshy's rig")
+			check(not blade_visible(child),"Meshy boy carries no blade")
+		elif civil_installed:
+			check(is_original_youth(child) and child.active_model_path.begins_with("res://assets/characters/hero_meshy_italia_civil_"),"childhood campaign loads the civilian LOD set")
 			check_original_youth(child,"childhood")
 			check(not blade_visible(child),"civilian youth carries no blade")
 		model.new_game("italia")
@@ -162,8 +191,13 @@ func run() -> void:
 		check(not blade_visible(hero),"child uses bare hands")
 	world._player.position = World.TRAINING_LOCATION
 	hero.cue("train")
-	mentor.cue("block")
-	check(hero.clip == "train" and mentor.animator.current_animation == "block","legacy training and mentor presentation retain independent clips")
+	# An adult without an approved figure shows nobody (AdultCast): the old
+	# drill master then has no body and no clips.
+	var mentor_shown := mentor.animator != null
+	check(mentor_shown or not is_instance_valid(mentor.body) or mentor.body.find_children("*","MeshInstance3D",true,false).is_empty(),"a drill master without an approved figure shows no body")
+	if mentor_shown:
+		mentor.cue("block")
+	check(hero.clip == "train" and (not mentor_shown or mentor.animator.current_animation == "block"),"legacy training and mentor presentation retain independent clips")
 	var state := model.data.duplicate(true)
 	state.buildings = [{"id":"hut_1","x":8.0,"z":4.0,"progress":0.0,"completed":false}]
 	state.player.age = 18
@@ -189,23 +223,37 @@ func run() -> void:
 	state.buildings[0].progress = .12
 	world.sync_state(state)
 	check(hero.clip == "work" and is_equal_approx(hero.phase,time_before),"construction progress preserves work phase")
-	var hero_asset := hero.active_model_path.begins_with("res://assets/characters/hero_quality_")
-	var adult: MeshInstance3D = hero.body.find_child("HeroBody" if hero_asset else "Civilian",true,false)
-	check(hero.body.scale.y > 1.10 and adult.get_blend_shape_value(adult.find_blend_shape_by_name("Mature")) > .99,"adult height and proportions")
-	if hero_asset:
-		check(surface(adult,"HeroSkin").albedo_texture != null,"adult keeps authored skin UV")
-	else:
-		check(surface(adult,"PortraitSkin").albedo_texture.resource_path.ends_with("/adult_italia.webp"),"adult Italian portrait UV")
-	hero.sample_pose("train",.4)
-	check(not blade_visible(hero),"adulthood alone does not grant equipment")
-	hero.set_equipment(true)
-	hero.sample_pose("train",.4)
-	check(blade_visible(hero),"explicitly equipped adult blade follows action")
-	hero.sample_pose("idle",.4)
-	check(not blade_visible(hero),"idle stows equipment")
-	hero.set_equipment(false)
+	# An adult without an approved figure of his own shows nobody (AdultCast,
+	# owner's rule of 03.12.2026: no old kit figure steps in). His look and his
+	# blade are judged only when such a figure exists.
+	var adult_shown := shown(hero)
+	check(adult_shown or hero.active_model_path.is_empty(),"an adult hero without an approved figure shows no body and names no model")
+	if adult_shown:
+		# Since 43f1ee6d the adult player is only his commissioned combat-cast
+		# figure (MeshyCharacters.COMBAT_CAST "player"); the retired kit bodies
+		# (HeroBody/Civilian, Mature shape, portrait UV, practice blade) never
+		# return. A Meshy figure is built at its own height (scale 1).
+		check(Person.AdultCast.accepts_combat("player",hero.active_model_path) and hero.active_model_path == Person.MeshyCharacters.PATH % [Person.AdultCast.combat_asset("player"),maxi(0,hero.detail)],"an adult hero shows only the admitted combat-cast figure at its active LOD")
+		var adult_skinned := hero.body.find_children("*","MeshInstance3D",true,false).filter(func(shape: MeshInstance3D) -> bool: return shape.skin != null)
+		var adult_textured := false
+		for shape: MeshInstance3D in adult_skinned:
+			for i in shape.mesh.get_surface_count():
+				var material := shape.get_active_material(i) as BaseMaterial3D
+				adult_textured = adult_textured or (material != null and material.albedo_texture != null)
+		check(not adult_skinned.is_empty() and adult_textured and is_equal_approx(hero.body.scale.y,1.0),"adult combat hero keeps its imported skin, authored texture and own height")
+		hero.sample_pose("train",.4)
+		check(not blade_visible(hero) and not gear_visible(hero),"adulthood alone does not grant equipment")
+		hero.set_service_gear(true)
+		hero.sample_pose("train",.4)
+		check(gear_visible(hero),"explicitly equipped adult gear follows action")
+		hero.sample_pose("idle",.4)
+		check(not gear_visible(hero),"idle stows equipment")
+		hero.set_service_gear(false)
 	for node_path in ["TrainingGround/Mentor/Figure","Squad/Recruit1/Figure","Encounter/rover/Figure"]:
 		var soldier: Person = world.get_node(node_path)
+		if not shown(soldier):
+			check(soldier.active_model_path.is_empty(),"%s without an approved figure shows no body and names no model" % node_path)
+			continue
 		var previous := 1000000
 		soldier.sample_pose("block",.43)
 		for level in 4:
@@ -214,12 +262,13 @@ func run() -> void:
 			check(count > 0 and count < previous and soldier.animator.current_animation == "block", "%s skinned LOD%d (%d triangles)" % [node_path,level,count])
 			previous = count
 	var camera: Camera3D = world.get_node("WorldCamera")
-	mentor.sample_pose("block",.38)
-	for distance: float in [100.0,1.25]:
-		camera.global_position = mentor.global_position + Vector3.BACK * distance
-		mentor.refresh_lod(camera)
-		check(mentor.detail == (3 if distance > 50 else 0),"frozen camera distance immediately selects real NPC LOD")
-		check(is_equal_approx(mentor.animator.current_animation_position / mentor.animator.current_animation_length,.38),"fixed photographic pose survives camera LOD")
+	if mentor_shown:
+		mentor.sample_pose("block",.38)
+		for distance: float in [100.0,1.25]:
+			camera.global_position = mentor.global_position + Vector3.BACK * distance
+			mentor.refresh_lod(camera)
+			check(mentor.detail == (3 if distance > 50 else 0),"frozen camera distance immediately selects real NPC LOD")
+			check(is_equal_approx(mentor.animator.current_animation_position / mentor.animator.current_animation_length,.38),"fixed photographic pose survives camera LOD")
 	state.player.health = 70
 	state.encounter.enemies[0].health = 30
 	world.sync_state(state)

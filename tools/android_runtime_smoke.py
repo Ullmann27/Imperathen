@@ -1338,6 +1338,14 @@ def main():
             time.sleep(1)
         raise RuntimeError("Relaunch did not produce a new game process")
 
+    def enter_extras(menu: dict) -> dict:
+        if "extras" not in menu:
+            return menu  # older audited snapshots exposed test entries directly
+        marker = "IMPERATHEN_EXTRAS_TOUCH "
+        previous = checked_logs().count(marker)
+        tap(menu["extras"])
+        return json.loads(wait_for_new_marker(marker, previous))
+
     try:
         inventory_deadline = time.monotonic() + 110
         targets = []
@@ -1463,7 +1471,7 @@ def main():
             record("npc_behavior_survives_restart", True, verify_behavior_restart(behavior_checkpoint, restored))
         if has_meshy_characters:
             verify_meshy_actor(village_snapshot("playing"), "meshy_severus_loaded_after_restart")
-        practice_menu = relaunch(diagnostics=True)
+        practice_menu = enter_extras(relaunch(diagnostics=True))
         tap(practice_menu["demo"])
         valley_ready = wait_marker("IMPERATHEN_VALLEY_READY")
         record("formation_valley", True, "Actual practice menu touch opened the valley scene")
@@ -1496,7 +1504,7 @@ def main():
         record("measured_valley_frames", bool(samples), {"intervals": len(samples),
                "scope": "Software-rendered emulator; CPU/GPU values are latest renderer timings, frame time is an interval mean"})
 
-        atlas_menu = relaunch()
+        atlas_menu = enter_extras(relaunch())
         tap(atlas_menu["atlas"])
         wait_marker("IMPERATHEN_ATLAS_READY")
         time.sleep(2)
@@ -1508,7 +1516,9 @@ def main():
             menu_marker = "IMPERATHEN_MENU_TOUCH "
             before_menu = checked_logs().count(menu_marker)
             adb("shell", "input", "keyevent", "4")
-            gallery_menu = json.loads(wait_for_new_marker(menu_marker, before_menu))
+            home_menu = json.loads(wait_for_new_marker(menu_marker, before_menu))
+            gallery_source = "menu_extras" if "extras" in home_menu else "menu"
+            gallery_menu = enter_extras(home_menu)
             record("gallery_menu_action", "gallery" in gallery_menu, gallery_menu)
             dismiss_fullscreen_hint("gallery_menu")
             center = gallery_menu["gallery"]
@@ -1526,14 +1536,19 @@ def main():
                 center, visible = button["center"], button["visible"]
             record("gallery_button_visible", visible, center)
             tap(center)
-            wait_marker("IMPERATHEN_GALLERY_OPEN menu")
+            wait_marker("IMPERATHEN_GALLERY_OPEN " + gallery_source)
             wait_marker("IMPERATHEN_GALLERY_PORTRAIT hero_italia")
             screenshot("08_android_figuren.png")
             record("real_portrait_loaded", True, "Tapped Figuren and rendered the Italian childhood arrival illustration from the exported game")
-            before_menu = checked_logs().count(menu_marker)
+            back_marker = "IMPERATHEN_EXTRAS_TOUCH " if gallery_source == "menu_extras" else menu_marker
+            before_menu = checked_logs().count(back_marker)
             adb("shell", "input", "keyevent", "4")
-            wait_marker("IMPERATHEN_GALLERY_CLOSED menu")
-            wait_for_new_marker(menu_marker, before_menu)
+            wait_marker("IMPERATHEN_GALLERY_CLOSED " + gallery_source)
+            wait_for_new_marker(back_marker, before_menu)
+            if gallery_source == "menu_extras":
+                before_menu = checked_logs().count(menu_marker)
+                adb("shell", "input", "keyevent", "4")
+                wait_for_new_marker(menu_marker, before_menu)
             record("gallery_back_to_menu", True, "Android Back restored the menu")
 
         final_log = logs() + "\n" + "\n".join(path.read_text(encoding="utf-8") for path in args.output.glob("logcat-*.txt"))

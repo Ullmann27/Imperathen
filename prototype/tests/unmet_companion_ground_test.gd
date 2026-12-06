@@ -41,7 +41,7 @@ func _run() -> void:
 	figure._reload(0)
 	figure._check_lod = 10000.0
 	_check(not Story.available(model.data, "marcus") and Story.member(model.data, "marcus").is_empty(), "Fixture starts before Marcus acquaintance/party membership")
-	_check(body.is_visible_in_tree() and Person.MarcusModel.owns(figure.active_model_path), "Real Marcus is visible at the original village lane")
+	_check(body.is_visible_in_tree() and figure.is_marcus_figure(), "Real Marcus is visible at the original village lane")
 	var initial := body.global_position
 	body.global_position += Vector3.UP * 0.25
 	var raised := body.global_position.y

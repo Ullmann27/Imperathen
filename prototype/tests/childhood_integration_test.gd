@@ -52,7 +52,11 @@ func _run() -> void:
 	game.ui._finish_intro()
 	game.ui.action_requested.emit("new_game",{})
 	await frames()
-	check(game.screen=="opening" and game.opening_sequence.id=="i00_aquileia","New Life begins with the I-00 Aquileia cold open")
+	if game.screen!="opening" or not is_instance_valid(game.opening_overlay):
+		printerr("CHILDHOOD_INTEGRATION_FAIL: campaign entry did not open I-00; ", game._start_cast_problem())
+		quit(1)
+		return
+	check(game.opening_sequence.id=="i00_aquileia","New Life begins with the I-00 Aquileia cold open")
 	check(Childhood.enabled(game.model.data),"Fresh Roman campaign contains the new chapter")
 	var before_i00: Variant = JSON.parse_string(JSON.stringify(game.model.data))
 	game._opening_skip()
@@ -69,6 +73,10 @@ func _run() -> void:
 	game._opening_next()
 	await frames(12)
 	check(game.screen=="playing","Family opening hands over control")
+	if game.screen!="playing":
+		printerr("CHILDHOOD_INTEGRATION_FAIL: no playable village after VID-A; screen=", game.screen)
+		quit(1)
+		return
 	check(game.model.data.player.age==12 and game.model.data.buildings.is_empty(),"Child has existing family home without a mandatory built hut")
 	check(game.world.get_player_position().y>.9,"Boy is above the raised family floor")
 	check(game.ui._objective(game._ui_state())[0]=="Die drei Becher · Familienhaus","HUD names occasion and place of I-01 (HB 3.0 S. 44), not a mission ID or rebuilding")
@@ -231,7 +239,7 @@ func _run() -> void:
 		touch(pace.get_global_rect().get_center(),9,false)
 	await frames()
 	check(not game.world.is_running(),"Walk remains explicitly selectable")
-	check(pace_events==[{"running":true},{"running":false}],"Two native tempo taps send exactly one command each")
+	check(pace_events==[{"running":true,"sprinting":false},{"running":false,"sprinting":false}],"Two native childhood tempo taps send exactly one non-sprint command each")
 	check(not game.ui._running and find_action(game.ui,"pace").text=="Gehen","Walking caption and UI state agree with the actual world")
 	await tap_action("pace",11)
 	check(game.world.is_running() and game.ui._state.get("running",false),"A native run tap updates the cached layout state immediately")

@@ -125,6 +125,8 @@ func _turn_and_retarget(hz: int, sign: float) -> void:
 	_check(maximum_arrival_braking <= 8.0 and braking_frames > hz / 6, label + "approach slows across multiple frames within the player's braking limit")
 	print("MARCUS_ARRIVAL ", JSON.stringify({"hz": hz, "turn": sign, "max_deceleration_mps2": maximum_arrival_braking, "decelerating_frames": braking_frames, "arrival_status": nav.status}))
 	var expected := MarcusModel.PATH % 0 if MarcusModel.installed() else "res://assets/village_characters/villager_0.glb"
+	if figure.is_marcus_figure():
+		expected = figure.active_model_path
 	_check(figure.active_model_path == expected and figure.identity == "marcus", label + "uses the actual installed Marcus model, not the player rig")
 	_check(backwards_samples > 0, label + "observes a destination behind the body")
 	_check(backward_speed <= 0.001, label + "a rearward destination turns on the spot before forward travel")

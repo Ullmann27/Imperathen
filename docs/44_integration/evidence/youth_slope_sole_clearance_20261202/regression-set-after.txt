@@ -1,0 +1,10 @@
+evolution_locomotion_test.log: EVOLUTION_LOCOMOTION_RESULT {"android_device_test":false,"checks":49,"failures":[],"measur
+locomotion_phase_test.log: LOCOMOTION_PHASE_PASS
+locomotion_regression_test.log: (run before the prerequisite guard: timeout 280 s, SCRIPT ERROR; identical without the fix, see locoreg_before.log / locoreg_after.log)
+terrain_foot_normal_test.log: TERRAIN_FOOT_NORMAL_PASS
+unmet_companion_ground_test.log: UNMET_COMPANION_RESULT {"android_device_test":false,"capsule_bottom_y":-0.0094444751739502
+village_collision_test.log: VILLAGE_COLLISION_PASS
+village_foot_lock_test-civil.log: VILLAGE_FOOT_LOCK_PASS
+village_foot_lock_test.log: VILLAGE_FOOT_LOCK_PASS
+youth_authored_support_test.log: YOUTH_AUTHORED_SUPPORT_RESULT {"android_device_test":false,"checks":338,"failures":[],"mea
+youth_mocap_test.log: YOUTH_MOCAP_RUNTIME_PASS

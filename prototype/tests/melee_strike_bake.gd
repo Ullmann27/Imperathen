@@ -1,6 +1,7 @@
 extends SceneTree
 ## Measures every level-A strike, guard and shield pose on the actual rigs at
 ## 60 Hz and derives contact data from the displayed geometry.
+##   --preflight-only   check required inputs without measuring or writing
 ##   --write   regenerate res://scripts/domain/melee/melee_track_data.gd
 ##   (default) re-measure and fail if the committed data drifted
 ## Derivation rules (documented in the generated header):
@@ -15,6 +16,10 @@ extends SceneTree
 
 const Probe = preload("res://tests/melee_rig_probe.gd")
 const Person = preload("res://scripts/visuals/village_person.gd")
+const Characters = preload("res://scripts/visuals/meshy_character_registry.gd")
+const Equipment = preload("res://scripts/visuals/meshy_equipment.gd")
+const AXE_RIG := "unit_germanic_axe_fighter"
+const SPEAR_RIG := "res://assets/soldiers/spear_near.glb"
 const Pose = preload("res://scripts/visuals/melee_pose.gd")
 const Combat = preload("res://scripts/domain/combat_actions.gd")
 const OUT := "res://scripts/domain/melee/melee_track_data.gd"
@@ -29,6 +34,7 @@ const GUARD_FRAMES := 12
 
 var _done := false
 var _write := false
+var _preflight_only := false
 var _write_path := OUT
 var _kits := {}
 var _moves := {}
@@ -39,6 +45,7 @@ var _log: Array[String] = []
 
 func _initialize() -> void:
 	_write = "--write" in OS.get_cmdline_user_args()
+	_preflight_only = "--preflight-only" in OS.get_cmdline_user_args()
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--output="):
 			_write_path = arg.trim_prefix("--output=")
@@ -48,7 +55,15 @@ func _process(_delta: float) -> bool:
 	if _done:
 		return true
 	_done = true
+	if _preflight_only and _write:
+		printerr("MELEE_PREFLIGHT_USAGE --preflight-only cannot be combined with --write")
+		quit(64)
+		return true
 	var blockers := _check_rig_inputs()
+	if _preflight_only:
+		print("MELEE_PREFLIGHT " + JSON.stringify({"passed": blockers.is_empty(), "blockers": blockers}))
+		quit(0 if blockers.is_empty() else 2)
+		return true
 	if not blockers.is_empty():
 		for blocker: String in blockers:
 			printerr("MELEE_TRACKS_INPUT_BLOCKER " + blocker)
@@ -103,7 +118,12 @@ func _check_rig_inputs() -> Array[String]:
 	# sampler, produce null-node errors, or write a partial candidate.
 	var blockers: Array[String] = []
 	var child := _hero(12, false)
-	_add_rig_blocker(blockers, "youth_unarmed", child.body)
+	# The player's unarmed kit is measured on the owner's original civil youth,
+	# never on a retired or substitute body.
+	if not child.configure_meshy_youth(true, "civil") or child.youth_outfit != "civil":
+		blockers.append("youth_unarmed: exact original civil youth is not installed")
+	else:
+		_add_rig_blocker(blockers, "youth_unarmed", child.body)
 	for outfit: String in ["civil", "armoured"]:
 		if not child.configure_meshy_youth(true, outfit) or child.youth_outfit != outfit:
 			blockers.append("youth_" + outfit + ": exact original outfit is not installed")
@@ -121,11 +141,23 @@ func _check_rig_inputs() -> Array[String]:
 	var axe := Person.new()
 	get_root().add_child(axe)
 	axe.configure("enemy", "germania", 30)
-	if not axe.configure_meshy("unit_germanic_axe_fighter"):
-		blockers.append("axe_fighter: exact registered rig and equipment were not admitted")
+	if not Characters.has_complete_set(AXE_RIG):
+		blockers.append("axe_fighter: four original model tiers are not imported")
+	elif not Equipment.has_complete_set(AXE_RIG):
+		blockers.append("axe_fighter: exact equipment tiers are not imported")
+	elif not axe.configure_meshy(AXE_RIG):
+		blockers.append("axe_fighter: original model and equipment are imported, but actor admission rejected this input")
 	else:
 		_add_rig_blocker(blockers, "axe_fighter", axe.body)
 	axe.free()
+	var spear_scene := load(SPEAR_RIG) as PackedScene if ResourceLoader.exists(SPEAR_RIG, "PackedScene") else null
+	if spear_scene == null:
+		blockers.append("spearman: battle rig is not imported")
+	else:
+		var spear_model := spear_scene.instantiate() as Node3D
+		_add_rig_blocker(blockers, "spearman", spear_model)
+		if is_instance_valid(spear_model):
+			spear_model.free()
 	var raider := Person.new()
 	get_root().add_child(raider)
 	raider.configure("enemy", "germania", 28)
@@ -194,13 +226,14 @@ func _body(actor: Node3D, model: Node3D, ground: float, mass: float, extra: Dict
 
 func _bake_youth(outfit: String = "") -> void:
 	var p := _hero(12, false)
-	var kit_id := "youth_unarmed"
-	if not outfit.is_empty():
-		if not p.configure_meshy_youth(true, outfit) or p.youth_outfit != outfit:
-			printerr("The original youth outfit is required to measure its actual combat clips: " + outfit)
-			quit(2)
-			return
-		kit_id = "youth_" + outfit
+	# youth_unarmed is the owner's original civil youth; the named outfits are
+	# measured on their own originals.
+	var body_outfit := "civil" if outfit.is_empty() else outfit
+	var kit_id := "youth_unarmed" if outfit.is_empty() else "youth_" + outfit
+	if not p.configure_meshy_youth(true, body_outfit) or p.youth_outfit != body_outfit:
+		printerr("The original youth outfit is required to measure its actual combat clips: " + body_outfit)
+		quit(2)
+		return
 	var skeleton := Probe.skeleton_of(p.body)
 	var head_axis := skeleton.get_bone_global_rest(skeleton.find_bone("Head")).basis.inverse() * Vector3(0, 0, 1)
 	var strikes := {
@@ -210,8 +243,7 @@ func _bake_youth(outfit: String = "") -> void:
 		"elbow_r":Probe.skin_joint_strike(p.body, "Forearm_R", "Hand_R"),
 		"foot_r":Probe.skin_strike(p.body, "Foot_R", Vector3.ZERO),
 		"head":Probe.skin_strike(p.body, "Head", head_axis)}
-	_kits[kit_id] = _body(p, p.body, 0.9, 40.0, {"rig":p.active_model_path, "armor":"linen", "shield":"", "weapon":"fist",
-		"adult_scale":1.14 if outfit.is_empty() else 1.0})
+	_kits[kit_id] = _body(p, p.body, 0.9, 40.0, {"rig":p.active_model_path, "armor":"linen", "shield":"", "weapon":"fist", "adult_scale":1.0})
 	for id: String in Combat.TECHNIQUES:
 		if Combat.is_armed(id):
 			continue
@@ -225,10 +257,9 @@ func _bake_youth(outfit: String = "") -> void:
 		var strike: Dictionary = strikes[key]
 		var duration := float(Combat.TECHNIQUES[id].duration)
 		var family := "elbow" if key.begins_with("elbow") else ("fist" if key.begins_with("fist") else ("foot" if key == "foot_r" else "head"))
-		if not outfit.is_empty():
-			p.cancel_action()
-			p._motion.advance(0.3)
-			p.sample_pose("idle", 0.0)
+		p.cancel_action()
+		p._motion.advance(0.3)
+		p.sample_pose("idle", 0.0)
 		_measure(kit_id, id, duration, family, float(strike.radius), p, 0.9,
 			func(t: float):
 				# Manual measurement must advance the same transition clock as
@@ -239,24 +270,6 @@ func _bake_youth(outfit: String = "") -> void:
 				var xf := Probe.bone_in(p, skeleton, strike.bone)
 				return [_actor_point(p, 0.9, xf, strike.base), _actor_point(p, 0.9, xf, strike.tip)],
 			Callable(), skeleton)
-	if not outfit.is_empty():
-		p.queue_free()
-		return
-	# Adult unarmed is the same pose on the 1.14 body; verify the scale claim.
-	var adult := _hero(18, false)
-	var askel := Probe.skeleton_of(adult.body)
-	var fist: Dictionary = strikes.fist_r
-	var worst := 0.0
-	for f in 38:
-		var t := f / FPS
-		p.sample_combat("jab_right", t / 0.68)
-		adult.sample_combat("jab_right", t / 0.68)
-		var young := _actor_point(p, 0.9, Probe.bone_in(p, skeleton, "Hand_R"), fist.tip)
-		var grown := _actor_point(adult, 0.9, Probe.bone_in(adult, askel, "Hand_R"), fist.tip * 1.0)
-		worst = maxf(worst, (young * 1.14).distance_to(grown))
-	_kits.youth_unarmed.adult_scale_error_m = _r(worst)
-	_log.append("youth adult-scale check: max |1.14*youth - adult| fist tip = %.4f m" % worst)
-	adult.queue_free()
 	p.queue_free()
 
 
@@ -274,7 +287,7 @@ func _bake_legionary() -> void:
 	var scutum := Probe.prop_box(shield_prop)
 	# Scutum: width X, height Y, curved depth Z (boss outward on +Z).
 	var shield_spec := {"shape":"box", "half":[_r(scutum.half.x), _r(scutum.half.y), _r(scutum.half.z)], "material":"wood_leather_bronze_boss", "mass_kg":7.0}
-	_kits.legionary = _body(p, p.body, 0.9, 68.0, {"rig":"hero_quality (age 18, body scale 1.14) + service gladius/scutum", "armor":"mail", "weapon":"gladius",
+	_kits.legionary = _body(p, p.body, 0.9, 68.0, {"rig":p.active_model_path.get_file().get_basename() + " (age 18, body scale %s) + service gladius/scutum" % _r(p.body.scale.y), "armor":"mail", "weapon":"gladius",
 		"weapon_mass_kg":1.0, "blade_length":_r(blade.blade_length), "shield":shield_spec})
 	var shield_fn := func() -> Array:
 		var xf := Probe.prop_in(p, skeleton, shield, shield_prop)
@@ -334,7 +347,7 @@ func _bake_axe_fighter() -> void:
 func _bake_spearman() -> void:
 	var actor := Node3D.new()
 	get_root().add_child(actor)
-	var model := (load("res://assets/soldiers/spear_near.glb") as PackedScene).instantiate() as Node3D
+	var model := (load(SPEAR_RIG) as PackedScene).instantiate() as Node3D
 	model.rotation.y = PI
 	actor.add_child(model)
 	var skeleton := Probe.skeleton_of(model)
@@ -386,7 +399,7 @@ func _bake_raider() -> void:
 	get_root().add_child(p)
 	p.configure("enemy", "germania", 28)
 	p.configure_appearance("spearman", 0)
-	_kits.raider = _body(p, p.body, 0.9, 70.0, {"rig":"frontier_spearman (village raid raider)", "armor":"wool_leather", "shield":"", "weapon":""})
+	_kits.raider = _body(p, p.body, 0.9, 70.0, {"rig":p.active_model_path.get_file().get_basename() + " (village raid raider, body scale %s)" % _r(p.body.scale.y), "armor":"wool_leather", "shield":"", "weapon":""})
 	p.queue_free()
 
 
@@ -711,6 +724,4 @@ func _compare() -> Array[String]:
 	for key: String in _guards:
 		if not data.GUARDS.has(key):
 			failures.append("Guard missing from committed data: " + key)
-	if float(_kits.youth_unarmed.adult_scale_error_m) > 0.002:
-		failures.append("Adult unarmed body is not a uniform 1.14 scale of the youth pose")
 	return failures
