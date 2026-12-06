@@ -2272,7 +2272,10 @@ func _prefetch_tier(level: int) -> void:
 	var wanted := _path(level)
 	if wanted.is_empty() or scenes.has(wanted) or _tier_loads.has(wanted) or not wanted.begins_with("res://assets/meshy/characters/"):
 		return
-	if ResourceLoader.load_threaded_request(wanted, "PackedScene", true) == OK:
+	# One worker per tier, no sub-threads: with sub-threads Godot 4.7 left
+	# dependency tasks behind that loaded an empty path at exit and kept the
+	# exit waiting on the worker pool for ever (06.12.2026, headless tests).
+	if ResourceLoader.load_threaded_request(wanted, "PackedScene", false) == OK:
 		_tier_loads[wanted] = true
 
 
