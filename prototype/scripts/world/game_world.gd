@@ -149,6 +149,7 @@ var _quality_profile := "balanced"
 var _sun: DirectionalLight3D
 var _village_environment := Environment.new()
 var _player: CharacterBody3D
+var _player_overview_marker: MeshInstance3D
 const VillagePerson := preload("res://scripts/visuals/village_person.gd")
 var _shown_health := -1
 var _shown_work := -1.0
@@ -355,6 +356,8 @@ func set_mode(mode: String) -> void:
 	if mode not in ["person", "city", "map"]:
 		return
 	_mode = mode
+	if is_instance_valid(_player_overview_marker):
+		_player_overview_marker.visible = mode != "person"
 	if is_instance_valid(_figure):
 		_figure.set_ambient_gaze(_active and mode == "person")
 	if mode != "person":
@@ -1181,8 +1184,12 @@ func _create_player() -> void:
 	_player.add_child(shape)
 	add_child(_player)
 	_figure = Art.person(_player,"player","italia",12)
-	var player_ring := Art.cylinder(_player, 0.46, 0.018, Vector3(0, -0.87, 0), Art.transparent_material(Color(0.91, 0.76, 0.41, 0.48)))
-	player_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# The marker locates the player from above. Never draw the flat disk
+	# under their feet while walking or in a personal-camera cinematic.
+	_player_overview_marker = Art.cylinder(_player, 0.46, 0.018, Vector3(0, -0.87, 0), Art.transparent_material(Color(0.91, 0.76, 0.41, 0.48)))
+	_player_overview_marker.name = "PlayerOverviewMarker"
+	_player_overview_marker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_player_overview_marker.visible = _mode != "person"
 
 
 func _create_companion_and_training() -> void:
