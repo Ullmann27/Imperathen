@@ -253,6 +253,27 @@ func _integration() -> void:
 	for action in ["attack", "guard", "dodge", "techniques"]:
 		_check(not _visible_action(ui, action), "Always-visible adds no %s control for the twelve-year-old" % action)
 	_check_targets(ui, Rect2(Vector2.ZERO, Vector2(root.size)), "always visible")
+	# Android screenshot regression: the recorded jug pickup used to cover the
+	# objective while it and the visible inventory guidance were active.
+	var pickup := _state(model, true)
+	pickup.childhood_view.objective = "Bring den Krug zu deinem Vater."
+	pickup.childhood_view.carried = ["Reservewasser am Frühstückstisch", "Gefüllter Familienkrug"]
+	var pickup_line := "Du nimmst den Krug mit dem Wasser vom Frühstückstisch. Die drei Becher bleiben dort stehen, wo ihr gegessen habt."
+	for extent: Vector2i in [Vector2i(1384, 1536), Vector2i(960, 540)]:
+		root.size = extent
+		await _settle()
+		ui.show_game(pickup)
+		ui._show_notice(pickup_line, 7.0)
+		await _settle()
+		var objective_card: Control = ui.get("_mission_card")
+		var notice: Control = ui.get("_toast_panel")
+		_check(notice.is_visible_in_tree() and ui.get("_toast_label").text == pickup_line, "%s: the recorded pickup line remains intact" % extent)
+		_check(objective_card.is_visible_in_tree() and notice.get_global_rect().position.y >= objective_card.get_global_rect().end.y + 1.0, "%s: pickup notice leaves the entire objective card unobstructed" % extent)
+		var pad: Control = ui.get("_touch_pad")
+		_check(not pad.is_visible_in_tree() or not notice.get_global_rect().intersects(pad.get_global_rect()), "%s: pickup notice leaves movement available" % extent)
+		notice.hide()
+	root.size = Vector2i(1384, 1536)
+	await _settle()
 	ui.set("_hud_always", false)
 	ui.show_game(_state(model, true))
 	await _settle()

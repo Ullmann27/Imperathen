@@ -684,6 +684,7 @@ func show_game(state: Dictionary) -> void:
 	_build_touch_controls()
 	_build_prompt()
 	_place_hud()
+	_layout_notice()
 	update_state(state)
 	set_mode(_mode)
 	if entering:
@@ -1403,17 +1404,8 @@ func _show_notice(message: String, voice_seconds: float) -> void:
 	if _toast_tween != null and _toast_tween.is_valid():
 		_toast_tween.kill()
 	_toast_label.text = message
-	# A short Roman notice under the top edge of the HUD; it never covers the
-	# thumb controls or the middle of the frame.
-	var scale_factor := _screen_scale if _view_state in HUD_SCREENS else HudStyle.units_per_dp(get_viewport())
-	var area := _root.size / maxf(0.01, scale_factor)
-	var width := minf(560.0, area.x - 32.0)
-	_toast_panel.scale = Vector2.ONE * scale_factor
-	_toast_panel.size = Vector2(width, 0)
-	_toast_label.custom_minimum_size.x = width - 44.0
-	var top := float(_hud.get("toast_top", 72.0)) if _view_state == "game" else area.y * 0.12
-	_toast_panel.position = Vector2((area.x - width) * 0.5 * scale_factor, top * scale_factor)
 	_toast_panel.show()
+	_layout_notice()
 	_toast_panel.modulate.a = 1.0
 	_toast_tween = create_tween()
 	var narrated: bool = is_finite(voice_seconds) and voice_seconds > 0.0
@@ -1428,6 +1420,24 @@ func _show_notice(message: String, voice_seconds: float) -> void:
 	if not _reduce_motion:
 		_toast_tween.tween_property(_toast_panel, "modulate:a", 0.0, 0.3)
 	_toast_tween.tween_callback(_toast_panel.hide)
+
+
+func _layout_notice() -> void:
+	if not is_instance_valid(_toast_panel) or not _toast_panel.visible:
+		return
+	var in_game := _view_state == "game"
+	var scale_factor := _screen_scale if _view_state in HUD_SCREENS else HudStyle.units_per_dp(get_viewport())
+	var area := _root.size / maxf(0.01, scale_factor)
+	var width := minf(560.0, area.x - 32.0)
+	_toast_panel.scale = Vector2.ONE * scale_factor
+	_toast_label.custom_minimum_size.x = width - 44.0
+	_toast_panel.size = Vector2(width, 0)
+	var top := float(_hud.get("toast_top", 72.0)) if in_game else area.y * 0.12
+	if in_game and is_instance_valid(_mission_card):
+		# The card grows with the carried-items and goal text. Both are laid
+		# out in the same logical units before the HUD scale is applied.
+		top = maxf(top, _mission_card.position.y + _mission_card.size.y + HudStyle.GAP)
+	_toast_panel.position = Vector2((area.x - width) * 0.5 * scale_factor, top * scale_factor)
 
 
 func set_mode(mode: String) -> void:
@@ -1966,6 +1976,7 @@ func _build_objective_card() -> void:
 	else:
 		_director.register("mission_detail", kicker, true)
 	panel.minimum_size_changed.connect(_fit_width.bind(panel, width))
+	panel.resized.connect(_layout_notice)
 	panel.size = Vector2(width, 0)
 	_hud.mission = Rect2(panel.position, Vector2(width, 0))
 	_hud.toast_top = top + 64.0 if _hud.single_row else top + 96.0
