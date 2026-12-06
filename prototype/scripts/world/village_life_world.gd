@@ -229,8 +229,15 @@ func _advance_rounds(delta: float) -> void:
 		var speed := rounds.advance(id, actor, plan.post, str(plan.activity), bool(plan.may_leave) and focused != id, at_post, _round_seconds, delta)
 		if was_away or rounds.away(id):
 			at_post.erase(id)
-			(actor.get_node("Figure") as Node3D).drive(speed)
+			var figure := actor.get_node("Figure") as Node3D
+			figure.drive(speed)
 			actor.set_meta("actual_speed", speed)
+			# At the end of a stroll the person does what they came for: an
+			# errand stoops for something (Meshy's Collect Object), curiosity
+			# looks about. The figure's idle breaks take over after.
+			var arrival := rounds.take_arrival(id)
+			if str(arrival.get("kind", "")) == "stroll":
+				figure.cue("collect_object" if str(arrival.get("for", "")) == "errand" else "long_breathe_and_look_around")
 
 
 func _plan_rounds() -> Dictionary:

@@ -14,6 +14,10 @@ const VERSION := 1
 const STEP := 0.5
 const PLAYER_CENTER_HEIGHT := 0.9
 const SmartObjects := preload("res://scripts/world/village/village_smart_objects.gd")
+## How close the boy must come before someone at leisure greets him, and how
+## long one greeting lasts before the same person greets again.
+const GREET_REACH := 2.2
+const GREET_PAUSE := 120.0
 const ACTIVITIES := ["work", "patrol", "explore", "socialize", "rest", "meal", "errand", "weather_pause", "greet", "yield", "space", "flee", "alert", "assist", "absent"]
 const REASONS := ["daily_work", "watch", "curiosity", "company", "shared_interest", "familiar_neighbor", "tired", "injured", "rain", "familiar_face", "friendly", "distrust", "personal_space", "danger", "alarm", "help_injured", "unavailable", "midday_break", "household_errand", "evening_rest"]
 const INTEREST_LABELS := {
@@ -281,7 +285,12 @@ static func _decide_all(data: Dictionary, delta: float, sight_check: Callable = 
 			continue
 		person.next_decision = now+3.0+float(_seed(id)%9)*0.25
 		person.partner = ""
-		if player_visible and at.distance_to(player_at) < 3.0 and now-float(person.last_greet) > 25.0 and trust >= 0 and (trust > 0 or float(traits.sociability) >= 0.55):
+		# A passer-by is no reason to drop work, an errand or a beat: nobody in a
+		# village stops and stares at everyone who walks past. Only someone at
+		# leisure, or a trader at the stall, turns to the boy who really comes up
+		# close, and not again for two minutes (owner feedback 06.12.2026).
+		var busy: bool = old_activity in ["work","patrol","explore","errand"] and str(traits.get("interest","")) != "trade"
+		if player_visible and not busy and at.distance_to(player_at) < GREET_REACH and now-float(person.last_greet) > GREET_PAUSE and trust >= 0 and (trust > 0 or float(traits.sociability) >= 0.55):
 			_choose(person,"greet","familiar_face" if trust > 0 else "friendly",now)
 			person.partner = "player"
 			person.last_greet = now

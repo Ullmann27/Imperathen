@@ -77,6 +77,23 @@ func _run() -> void:
 	Stock.sync(piles,"woodcamp",{"forest":240})
 	check(piles.all(func(item: Node3D)->bool: return item.visible),"Replenished stock appears")
 	workplace.free()
+	# Every imported stock model stands on the workplace apron (top at y = 0):
+	# its lowest drawn vertex lies within 3 cm of it, none floats or sinks.
+	for kind: String in ["woodcamp","quarry","farm"]:
+		var site := Node3D.new()
+		root.add_child(site)
+		var built := Stock.build(site,kind)
+		check(built.size()==3,"Three imported stock models for "+kind)
+		for pile: Node3D in built:
+			var low := INF
+			for mesh: MeshInstance3D in pile.find_children("*","MeshInstance3D",true,false):
+				if mesh.mesh == null:
+					continue
+				for vertex: Vector3 in mesh.mesh.get_faces():
+					low = minf(low,(mesh.global_transform*vertex).y)
+			print("STOCK_GROUNDING %s %s bottom_m=%.4f" % [kind,pile.name,low])
+			check(is_finite(low) and absf(low) <= .03,"%s %s stands on the apron within 3 cm (%.3f m)" % [kind,pile.name,low])
+		site.free()
 	var actor := Person.new()
 	root.add_child(actor)
 	# The basket's bearer is a resident with an approved figure of his own where

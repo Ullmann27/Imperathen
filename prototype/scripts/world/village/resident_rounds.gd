@@ -6,6 +6,16 @@ extends RefCounted
 ## the body follows the decision. Someone looking for company walks over to the
 ## nearest neighbour and stays for the talk; the guard walks a short beat.
 ##
+## Nobody stands on one spot all day either (owner feedback 06.12.2026: "kein
+## normaler Mensch steht 24/7 auf einem Fleck"). Whoever may leave and is not
+## out to visit or on a beat takes a stroll now and then: to the square, to a
+## neighbour's door, to Cassia's stall, stays there a while (the figure's own
+## Meshy idle breaks: looking about, breathing, scratching the head; an errand
+## stoops for something) and walks back. Curious people and errands always
+## go, a rest sometimes, work rarely; a meal is eaten where one is. Each
+## stroll is drawn from the person's id and the time, so it is the same on
+## every run, and two people never head for the same spot.
+##
 ## The post stays the person's place in the story. Nobody leaves it while the
 ## story needs them there, and everybody walks back to it. Presentation only:
 ## nothing is saved and no trust, goods or quest progress depends on a round.
@@ -27,6 +37,22 @@ const STUCK_METRES := 0.25
 const REST_SECONDS := 22.0
 ## A decision has to hold this long before the body turns round for it.
 const PATIENCE := 4.0
+## Share of the stroll windows in which a person sets out, by activity.
+const STROLL_CHANCE := {"explore":1.0, "errand":1.0, "rest":0.5, "work":0.3}
+## A window in which nobody set out is drawn again after this long.
+const STROLL_WINDOW := 20.0
+## How far a stroll may lead from the post: errands and curiosity further.
+const STROLL_REACH := {"explore":24.0, "errand":24.0, "rest":13.0, "work":11.0}
+const STROLL_STAY := Vector2(20.0, 40.0)
+## Two strollers never stand closer than this at their goals.
+const STROLL_SPACING := 2.2
+## Open places of Valdora a stroll may lead to: the market square, the lanes
+## in front of the neighbours' doors, Cassia's stall, the north and south
+## squares. All on the open walk grid, none at the well (the player's water
+## task needs it free) and none inside a house.
+const STROLL_PLACES: Array[Vector2] = [Vector2(-5.0, 0.5), Vector2(-9.5, -3.0), Vector2(-2.0, 3.5), Vector2(3.0, 2.2),
+	Vector2(1.0, 11.0), Vector2(6.5, 15.5), Vector2(0.0, -10.0), Vector2(-8.5, -11.0), Vector2(12.0, -22.5),
+	Vector2(4.0, 22.5), Vector2(17.5, 15.0), Vector2(-3.5, -6.5), Vector2(10.0, 9.0)]
 
 var _rounds: Dictionary = {}
 
@@ -83,13 +109,28 @@ func advance(id: String, actor: CharacterBody3D, post: Vector3, activity: String
 					if not path.is_empty():
 						break
 				goal = beats[0]
+			elif STROLL_CHANCE.has(activity):
+				if not wants_stroll(id, activity, now):
+					_rounds[id] = {"phase":"home", "rest_until":now + STROLL_WINDOW}
+					return 0.0
+				for place: Vector2 in stroll_goals(id, here, activity, now):
+					if _claimed(id, place):
+						continue
+					path = _path(here, place)
+					if not path.is_empty():
+						goal = place
+						break
+				if goal == Vector2.INF:
+					_rounds[id] = {"phase":"home", "rest_until":now + STROLL_WINDOW}
+					return 0.0
 			if goal == Vector2.INF:
 				return 0.0
 			if path.is_empty():
 				_rounds[id] = {"phase":"home", "rest_until":now + REST_SECONDS}
 				return 0.0
-			_rounds[id] = {"phase":"going", "kind":activity, "host":host_id, "post":post, "path":path, "index":0,
-				"headway_at":now, "headway_from":here, "changed_at":-1.0, "turn":actor.rotation.y}
+			var kind := activity if activity in ["socialize", "patrol"] else "stroll"
+			_rounds[id] = {"phase":"going", "kind":kind, "for":activity, "goal":goal, "host":host_id, "post":post, "path":path, "index":0,
+				"headway_at":now, "headway_from":here, "changed_at":-1.0, "turn":actor.rotation.y, "arrived":false}
 			return 0.0
 		"going":
 			if not may_leave or _changed_mind(round, activity, now):
@@ -101,7 +142,11 @@ func advance(id: String, actor: CharacterBody3D, post: Vector3, activity: String
 			var speed := _walk(actor, round, delta)
 			if int(round.index) >= (round.path as PackedVector2Array).size():
 				round.phase = "there"
-				round.until = now + (BEAT_PAUSE if str(round.kind) == "patrol" else VISIT_SECONDS)
+				round.arrived = true
+				match str(round.kind):
+					"patrol": round.until = now + BEAT_PAUSE
+					"stroll": round.until = now + lerpf(STROLL_STAY.x, STROLL_STAY.y, _draw(id, "stay", now))
+					_: round.until = now + VISIT_SECONDS
 			return speed
 		"there":
 			var host_id := str(round.get("host", ""))
@@ -142,6 +187,58 @@ static func beat_goals(here: Vector2, now: float) -> Array[Vector2]:
 	return [here + along * side * BEAT_METRES, here - along * side * BEAT_METRES]
 
 
+## The kind of round this person just arrived at ("stroll", "socialize",
+## "patrol") and what it was for, once: the figure plays its arrival there.
+func take_arrival(id: String) -> Dictionary:
+	var round: Dictionary = _rounds.get(id, {})
+	if not bool(round.get("arrived", false)):
+		return {}
+	round.arrived = false
+	return {"kind":str(round.kind), "for":str(round.get("for", round.kind))}
+
+
+## Whether this person sets out on a stroll in the window `now` falls in.
+static func wants_stroll(id: String, activity: String, now: float) -> bool:
+	return _draw(id, activity, floorf(now / STROLL_WINDOW)) < float(STROLL_CHANCE.get(activity, 0.0))
+
+
+## The open places within this person's reach, in the order they try them:
+## a different order for every person and every window.
+static func stroll_goals(id: String, here: Vector2, activity: String, now: float) -> Array[Vector2]:
+	var reach := float(STROLL_REACH.get(activity, 11.0))
+	var window := floorf(now / STROLL_WINDOW)
+	var found: Array = []
+	for place: Vector2 in STROLL_PLACES:
+		var distance := here.distance_to(place)
+		if distance <= reach and distance > 3.0:
+			found.append([_draw(id, str(place), window), place])
+	found.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	var result: Array[Vector2] = []
+	for entry: Array in found:
+		result.append(entry[1])
+	return result
+
+
+## A number in [0, 1) fixed by the person, a topic and a time window. The
+## string hash counts up with the last character (window 1, 2, 3 gave
+## neighbouring numbers), so it is mixed before use.
+static func _draw(id: String, topic: String, window: float) -> float:
+	var mixed := hash("%s|%s|%d" % [id, topic, int(window)])
+	mixed = (((mixed >> 16) ^ mixed) * 0x45d9f3b) & 0xFFFFFFFF
+	mixed = (((mixed >> 16) ^ mixed) * 0x45d9f3b) & 0xFFFFFFFF
+	mixed = (mixed >> 16) ^ mixed
+	return float(mixed & 0xFFFF) / 65536.0
+
+
+func _claimed(id: String, place: Vector2) -> bool:
+	for other: String in _rounds:
+		var round: Dictionary = _rounds[other]
+		if other != id and str(round.get("phase", "home")) in ["going", "there"] and round.has("goal") \
+				and (round.goal as Vector2).distance_to(place) < STROLL_SPACING:
+			return true
+	return false
+
+
 ## The nearest person standing at their own post, within reach.
 func _next_door(id: String, here: Vector2, neighbours: Dictionary) -> String:
 	var best := ""
@@ -175,7 +272,10 @@ func _path(from: Vector2, to: Vector2) -> PackedVector2Array:
 
 
 func _changed_mind(round: Dictionary, activity: String, now: float) -> bool:
-	if activity == str(round.kind):
+	var meant := str(round.get("for", round.kind))
+	# A stroll goes on while the person stays at leisure; it ends for a talk,
+	# a beat or a meal like any other round.
+	if activity == meant or str(round.kind) == "stroll" and STROLL_CHANCE.has(activity):
 		round.changed_at = -1.0
 		return false
 	if float(round.changed_at) < 0.0:
