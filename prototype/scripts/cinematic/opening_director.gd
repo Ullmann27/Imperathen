@@ -1080,7 +1080,7 @@ func _apply_grade(amount: float) -> void:
 	var interior := _interior_weight()
 	# The historical camp is a separate authored stage, not the Valdora
 	# ecology. Do not draw village plants across the cinematic platform.
-	if SafeVegetation.active() and active and historical and weight > 0.001:
+	if active and historical and weight > 0.001:
 		var plants := _world.get("vegetation") as Node3D
 		if is_instance_valid(plants) and not _vegetation_hidden:
 			_vegetation_was_visible = plants.visible
