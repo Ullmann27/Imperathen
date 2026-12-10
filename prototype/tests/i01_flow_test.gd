@@ -357,6 +357,8 @@ func _test_vid_a_normal() -> void:
 	var beat_seen := -1
 	var wake_samples := 0
 	var wake_wall_hits: Array[String] = []
+	var wake_view_blocks: Array[String] = []
+	var wake_views := 0
 	var room: Node = game.world.room_sound
 	room.history.clear()
 	var loop_starts_in_film := int(room.loop_starts)
@@ -375,6 +377,11 @@ func _test_vid_a_normal() -> void:
 		if str(beat.get("id", "")) == "i01_a_wake":
 			wake_samples += 1
 			wake_wall_hits.append_array(_arm_wall_hits(game.world.get_cinematic_figure("player")))
+			if str(game.opening_director.shot_id) == "i01_bed":
+				wake_views += 1
+				var blocked := _sightline_block(game.opening_director)
+				if not blocked.is_empty():
+					wake_view_blocks.append(blocked)
 		if game.opening_index != beat_seen:
 			# Authored film time: each beat's length on Main's clock.
 			beat_seen = game.opening_index
@@ -390,6 +397,7 @@ func _test_vid_a_normal() -> void:
 	check(call_voice, "Marcus' call from the well is his own recording")
 	check(longest_silent <= 7.0, "No silent shot holds longer than 7 s")
 	check(wake_samples >= 10 and wake_wall_hits.is_empty(), "While the boy wakes neither arm passes into the house wall (%d samples): %s" % [wake_samples, wake_wall_hits.slice(0, 4)])
+	check(wake_views >= 10 and wake_view_blocks.is_empty(), "While the boy wakes nothing stands between the lens and his eyes (%d samples): %s" % [wake_views, wake_view_blocks.slice(0, 4)])
 	check(room.history.has("coin_cup") and room.history.has("hammer_hard") and room.history.has("splash") and room.hammer_mode == "slow", "The coin answers the hammer; after the call the hammer goes on slowly: " + str(room.history))
 	check(shots.slice(0, 3) == ["i01_room_door", "i01_bed", "i01_door_ots"] and shots.has("i01_react_julia") and shots.has("i01_julia_door") and shots.has("i01_shelf_cups") and shots.has("i01_react_boy") and shots.has("i01_choice"), "VID-A shows door, boy, father, mother, cups and the boy's view in authored order: " + str(shots))
 	var bed_line: Dictionary = film_beats[film_beats.find_custom(func(b): return str(b.id) == "i01_a_bed")]
@@ -1088,6 +1096,16 @@ func _all_text(node: Node) -> String:
 	for child: Node in node.get_children():
 		text += _all_text(child)
 	return text
+
+
+## What stands between the lens and the point the shot aims at (the boy's
+## eyes in the wake shot): a scenery collider on the line, or "" when clear.
+## The table beside the pallet once hid his face entirely (10.12.2026).
+func _sightline_block(director: Node) -> String:
+	var camera: Camera3D = director.camera
+	var aim: Vector3 = director._i01_framing(str(director.shot_id))[2]
+	var hit: Dictionary = director.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(aim, camera.global_position, 1))
+	return "" if hit.is_empty() else "%s at %.2f m from the eyes" % [(hit.collider as Node).name, aim.distance_to(hit.position)]
 
 
 ## Which of the figure's arms reach into a house wall: rays along the arm,

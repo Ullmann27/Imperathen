@@ -907,11 +907,15 @@ func _i01_framing(id: String) -> Array:
 				# E2 „Junge am Lager“: close on his face from the room side of
 				# the pallet, a little toward his feet; the head end is the
 				# place's +X, the room its +Z (wall props face the room).
+				# Since the body lies I01Wake.ROOM_SHIFT further into the room,
+				# the table edge stands 0.24 m beside his eyes: the old lens
+				# 0.78 m out looked at the planks of the table top (10.12.2026).
+				# Within that edge the line to his eyes stays clear.
 				var head := _face_anchor(boy, boy.global_position)
 				var along := place.global_basis.x.normalized()
 				var room := place.global_basis.z.normalized()
 				var eye := head - along * 0.10 - Vector3.UP * 0.02
-				return [head + room * 0.78 - along * 0.32 + Vector3.UP * 0.78, head + room * 0.72 - along * 0.30 + Vector3.UP * 0.74,
+				return [head + room * 0.22 - along * 0.40 + Vector3.UP * 0.40, head + room * 0.21 - along * 0.38 + Vector3.UP * 0.38,
 					eye, eye, 40.0, 37.0]
 			var origin := boy.global_position if is_instance_valid(boy) else _anchor("i01_bed") + Vector3.UP * 0.9
 			var partner := _mission_figure("julia")
