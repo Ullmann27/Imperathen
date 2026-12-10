@@ -16,6 +16,8 @@ on:
 
 permissions:
   contents: write
+  # The pinned Taberna and Fabrica originals are Actions artifacts of this repository.
+  actions: read
 
 concurrency:
   group: unreleased-city-qa-${{ github.ref }}
@@ -150,6 +152,16 @@ jobs:
       - name: Complete native vegetation meshes and distance impostors
         shell: bash
         run: bash tools/integration/prepare_vegetation_assets.sh
+      - name: Stage the actual family for the campaign-entry functional gates
+        run: bash tools/integration/stage_family_review.sh --campaign
+      - name: Stage and bake the exact reviewed Taberna and Fabrica workplaces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/integration/prepare_local_workplaces.py --godot "$GODOT_BIN" \
+            --cache "$RUNNER_TEMP/workplace-cache" --report artifacts/qa/workplaces.json
       - name: Reconcile three measured kick tracks before functional gates
         shell: bash
         run: |
