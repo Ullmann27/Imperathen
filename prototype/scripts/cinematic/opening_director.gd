@@ -10,6 +10,13 @@ const HistoricalStage = preload("res://scripts/cinematic/i00_stage.gd")
 const RegionalTerrain := preload("res://scripts/world/regional_terrain.gd")
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
 const ImperialIntro = preload("res://scripts/ui/imperial_intro.gd")
+## Authored framings assume 16:9. On a narrower screen (Fold7 inner display
+## 1968x2184) a fixed vertical field left half the width: Silvanus filled the
+## I-04 close-up (09.12.2026). Widen the vertical field by the square root of
+## the lost width, so a close-up keeps air beside the head without shrinking
+## the face to a long shot.
+const AUTHORED_ASPECT := 16.0 / 9.0
+const MAX_ASPECT_FOV := 65.0
 const I00_SHOTS := ["legions_halt", "aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart"]
 const SHOT_IDS := ["legions_halt", "aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart", "valley", "market", "well", "plot", "player", "mission_dialogue", "mission_reaction", "i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "duo_wide", "duo_close", "duo_react", "duo_ots", "duo_hands", "prop_insert"]
 ## I-01 shots inside the real family home (HB S. 13): table, cups and hands,
@@ -643,11 +650,11 @@ func _apply_sample(normalized_time: float) -> void:
 	# Keep the speaking mouth and the listening eyes above the touch subtitle panel.
 	# Offset the aim after obstruction selection so the ray to the face stays intact.
 	if shot_id in ["i01_close_speaker", "i01_react_julia", "i01_react_boy"]:
-		var half_height := tan(deg_to_rad(lerpf(fov_start, fov_end, eased)) * 0.5) * camera.global_position.distance_to(target)
+		var half_height := tan(deg_to_rad(_aspect_fov(lerpf(fov_start, fov_end, eased))) * 0.5) * camera.global_position.distance_to(target)
 		target.y -= half_height * 0.35
 	if camera.global_position.distance_squared_to(target) > 0.001:
 		camera.look_at(target, Vector3.UP)
-	camera.fov = lerpf(fov_start, fov_end, eased)
+	camera.fov = _aspect_fov(lerpf(fov_start, fov_end, eased)) if shot_id != "player" else lerpf(fov_start, fov_end, eased)
 	_apply_grade(1.0 - eased if shot_id == "player" else 1.0)
 	if shot_id in I00_SHOTS and is_instance_valid(_i00_stage):
 		_i00_stage.call("sample_presentation", _i00_beat_origin + _acting_seconds)
@@ -657,6 +664,18 @@ func _apply_sample(normalized_time: float) -> void:
 		# Exact handoff, including any aspect-dependent camera basis. No jump.
 		camera.global_transform = _game_camera.global_transform
 		camera.fov = _game_camera.fov
+
+
+func _aspect_fov(vertical_fov: float) -> float:
+	var size := get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(16.0, 9.0)
+	var aspect := size.x / maxf(size.y, 1.0)
+	if aspect >= AUTHORED_ASPECT or aspect <= 0.0:
+		return vertical_fov
+	var widen := sqrt(AUTHORED_ASPECT / aspect)
+	var widened := rad_to_deg(2.0 * atan(tan(deg_to_rad(vertical_fov) * 0.5) * widen))
+	# Past the authored lens range faces bulge in close-ups; a square screen
+	# keeps 65 degrees instead of the 70 the formula asks for at 56.
+	return minf(widened, maxf(vertical_fov, MAX_ASPECT_FOV))
 
 
 func _sample_speaker_pose() -> void:
@@ -827,13 +846,16 @@ func _duo_framing(id: String) -> Array:
 			# The lens stays in front of the listener: at an arm's length
 			# apart, 1.4 m back would put his shoulder into the picture.
 			var close_back := clampf(gap - 0.55, 0.85, 1.40)
-			return [speaker_face - axis * close_back + side * 0.36 + Vector3.UP * 0.03, speaker_face - axis * (close_back - 0.20) + side * 0.30 + Vector3.UP * 0.02,
+			# Near the eye line: the speaker looks just past the lens at the
+			# listener. At 0.36 m beside the axis Marcus visibly talked to
+			# someone off to the side (I-03, Fold7, 09.12.2026).
+			return [speaker_face - axis * close_back + side * 0.22 + Vector3.UP * 0.03, speaker_face - axis * (close_back - 0.20) + side * 0.18 + Vector3.UP * 0.02,
 				speaker_face, speaker_face + Vector3.UP * 0.015, 35.0, 32.0]
 		"duo_react":
 			# Shot/reverse-shot: stay on the same side of the dialogue axis
 			# as duo_close, duo_wide and duo_ots to preserve screen direction.
 			var react_back := clampf(gap - 0.55, 0.80, 1.12)
-			return [boy_face + axis * react_back + side * 0.30 + Vector3.UP * 0.06, boy_face + axis * (react_back - 0.10) + side * 0.27 + Vector3.UP * 0.05,
+			return [boy_face + axis * react_back + side * 0.20 + Vector3.UP * 0.06, boy_face + axis * (react_back - 0.10) + side * 0.17 + Vector3.UP * 0.05,
 				boy_face, boy_face + Vector3.UP * 0.01, 36.0, 34.0]
 		"duo_ots":
 			var shoulder := boy_at + Vector3.UP * 0.32
