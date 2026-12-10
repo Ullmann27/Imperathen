@@ -77,20 +77,23 @@
         "npc": "julia",
         "chapter": "Ein Morgen zu Hause",
         "label": "Was tust du zuerst?",
-        "objective": "Julia steht am Frühstückstisch im Familienhaus. Entscheide, ob du mit ihr redest, beim Tischdecken hilfst oder zuerst in den Hof gehst.",
+        "objective": "Julia wartet am Tisch. Geh zu ihr, zum Becherbrett oder zur Tür: Wohin du gehst, entscheidet deinen Morgen.",
         "text": "»Du bist wach. Das Brot liegt bereit, die drei Becher stehen noch oben im Regal. Willst du mir helfen, mit mir reden – oder erst hinaus in den Hof?«",
         "options": [
           {
             "id": "i01_talk",
-            "label": "Mit Julia reden"
+            "label": "Mit Julia reden",
+            "point": "julia_table"
           },
           {
             "id": "i01_help",
-            "label": "Beim Tischdecken helfen"
+            "label": "Beim Tischdecken helfen",
+            "point": "home_shelf"
           },
           {
             "id": "i01_yard",
-            "label": "Erst in den Hof gehen"
+            "label": "Erst in den Hof gehen",
+            "point": "home_door"
           }
         ]
       },
@@ -328,6 +331,22 @@
       "I01_A_REACT_YARD": {
         "speaker_id": "julia",
         "text": "»Geh nur. Ich decke selbst. Aber zum Brot bist du wieder hier.«"
+      },
+      "I01_A_MARCUS_CALL": {
+        "speaker_id": "marcus",
+        "text": "»Nicht schon wieder! Der Eimer leckt!«"
+      },
+      "I01_A_KEEP": {
+        "speaker_id": "julia",
+        "text": "»Lass ihn drin.«"
+      },
+      "I01_W_THUMB": {
+        "speaker_id": "marcus",
+        "text": "»Daumen drauf, da, wo es spritzt – schnell!«"
+      },
+      "I01_W_LOOKAWAY": {
+        "speaker_id": "marcus",
+        "text": "»Nicht hinschauen. Halt einfach fest.«"
       },
       "I01_B_TABLE": {
         "speaker_id": "chronik",

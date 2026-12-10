@@ -27,7 +27,7 @@ func _run() -> void:
 	_check(not room.is_active(), "silent before any state")
 	room.sync_state(_state("pending", []))
 	_check(room.is_active() and room.snapshot().loops.eaves and room.snapshot().loops.hearth, "I-01 morning: eaves and hearth on")
-	_check(room.hammer_mode == "off", "hammer waits for the film's cue (Silvanus is not at the door yet)")
+	_check(room.hammer_mode == "slow", "Silvanus works at the door: in play his hammer goes slowly until a film cue changes it")
 	room.set_world_active(false)
 	_check(not room.is_active(), "suspended world without a film is silent (menu)")
 	room.set_film_active(true)
@@ -64,6 +64,11 @@ func _run() -> void:
 		repeats += int(picked == last)
 		last = picked
 	_check(repeats == 0, "coin variants never repeat back to back")
+	var breakfast := _state("pending", [])
+	breakfast.village.childhood.screenplay.i01_meal = "done"
+	room.set_hammer("slow")
+	room.sync_state(breakfast)
+	_check(room.is_active() and room.hammer_mode == "off", "at breakfast Silvanus sits at the table: his hammer rests")
 	room.set_hammer("regular")
 	room.set_knife(true)
 	room.sync_state(_state("pending", ["mother_morning"]))

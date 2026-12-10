@@ -295,6 +295,12 @@ static func anchor(key: String) -> Vector3:
 	match key:
 		"i01_table": return world_point(Vector3(-1.1, 0.865, -0.61))
 		"i01_shelf": return world_point(SHELF_ORIGIN + Vector3(-2.32, 1.08, 0.0))
+		# The loaf on the table (household_designs.gd baker_home "table_bread").
+		"i01_bread": return world_point(Vector3(-1.55, 0.90, -0.42))
+		# Centre of the open family door (south wall, clear width 1.12 m).
+		"i01_door": return world_point(Vector3(0.0, 1.0, 2.15))
+		# Just in front of the cooking hearth (household_designs.gd HEARTH, SE corner).
+		"i01_hearth": return world_point(Vector3(1.40, 0.55, 1.30))
 		"i01_bed": return Vector3(I01.POINTS.home_bed.x, FLOOR, I01.POINTS.home_bed.y)
 		"i01_well": return Vector3(I01.POINTS.well.x, 0.0, I01.POINTS.well.y)
 		"i01_julia": return Vector3(I01.POINTS.julia_table.x, FLOOR, I01.POINTS.julia_table.y)

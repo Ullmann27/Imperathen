@@ -26,6 +26,8 @@ const PLACES := {
 	# West hinge post of the door (valdora_house_family.gd: leaf hinged at local (-0.575, 2.15)).
 	"door_post": Vector3(-13.575, 1.3, 13.15),
 	"table": Vector3(-14.1, 1.30, 10.39),
+	# The cup shelf on the west wall (i01_props.gd anchor "i01_shelf").
+	"shelf": Vector3(-15.32, 1.47, 12.05),
 	"well": Vector3(-7.0, 1.0, 6.0),
 	# Marcus' family stall is not placed in the layout yet (open decision 2);
 	# until then the lame ox is heard from the lane behind his place at the well.
@@ -51,6 +53,9 @@ const EVENTS := {
 var hammer_mode := "off"
 var knife_active := false
 var _active := false
+## Silvanus works at the door (I01.presentation): his slow hammer is the
+## room's state in play; films override it with their cues.
+var _door_work := false
 var _world_active := true
 ## main.gd suspends the world during films; the I-01 films still need the room.
 var _film_active := false
@@ -104,9 +109,14 @@ func _make_player(at: Vector3, bus: StringName, db: float) -> AudioStreamPlayer3
 ## morning; afterwards the house is quiet apart from the world's own ambience.
 func sync_state(state: Dictionary) -> void:
 	var active: bool = I01.active(state)
-	if active == _active:
+	var door := active and bool(I01.presentation(state).get("silvanus_at_door", false))
+	if active == _active and door == _door_work:
 		return
 	_active = active
+	if door != _door_work:
+		_door_work = door
+		if not _film_active:
+			set_hammer("slow" if door else "off")
 	if not active:
 		hammer_mode = "off"
 		knife_active = false

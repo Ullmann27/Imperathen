@@ -29,9 +29,13 @@ func actor(id: String) -> CharacterBody3D:
 func home(id: String) -> Vector3:
 	# During the open I-01 morning Silvanus sits at the breakfast table on the
 	# raised house floor; afterwards he walks out to his door work.
-	if id == "silvanus" and bool(I01.presentation(world._state).get("silvanus_at_table", false)):
+	var morning: Dictionary = I01.presentation(world._state) if id == "silvanus" else {}
+	if bool(morning.get("silvanus_at_table", false)):
 		var seat: Vector2 = I01.POINTS.silvanus_table
 		return Vector3(seat.x, Layout.HOUSE_FLOOR, seat.y)
+	if bool(morning.get("silvanus_at_door", false)):
+		var door: Vector2 = I01.POINTS.silvanus_door
+		return Vector3(door.x, Layout.HOUSE_FLOOR, door.y)
 	if id not in Story.ACTORS:
 		if Childhood.EXTRA_NPCS.has(id):
 			var at: Vector2 = Childhood.POINTS[Childhood.EXTRA_NPCS[id].point]
@@ -83,6 +87,9 @@ func reset(data: Dictionary) -> void:
 			continue
 		# Einmalige Platzierung beim Neu-/Laden, niemals beim normalen State-Sync.
 		body.global_position = Story.restored_position(data, id, world.to_global(home(id)))
+		if id == "silvanus" and bool(I01.presentation(data).get("silvanus_at_door", false)):
+			# The first film may start before play: he already faces the post.
+			_face_door_work(body, 0.0, true)
 
 
 func pause() -> void:
@@ -252,6 +259,20 @@ func advance(delta: float) -> void:
 				activity = "work"
 				body.get_node("Figure").keep_working()
 		body.set_meta("activity", activity)
+		if id == "silvanus" and activity == "rest" and controllers[id].status == "arrived" \
+				and bool(I01.presentation(data).get("silvanus_at_door", false)):
+			_face_door_work(body, delta)
+
+
+## At the door Silvanus works with his back to the room: he turns to the west
+## hinge post at the follower's turn rate and his gaze rests on it.
+func _face_door_work(body: CharacterBody3D, delta: float, instant := false) -> void:
+	var post := world.to_global(I01.DOOR_POST)
+	var offset := post - body.global_position
+	if Vector2(offset.x, offset.z).length() > 0.05:
+		var yaw := atan2(-offset.x, -offset.z)
+		body.rotation.y = yaw if instant else rotate_toward(body.rotation.y, yaw, minf(delta, 0.1) * Follow.MAX_TURN_RATE)
+	body.get_node("Figure").set_work_gaze(post)
 
 
 ## Freeze only the village return anchors. The market receives the existing

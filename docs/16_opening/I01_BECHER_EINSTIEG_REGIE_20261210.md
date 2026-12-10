@@ -194,9 +194,9 @@ Regel für alle Figuren: höchstens eine bewusste Geste pro Figur und Einstellun
 |---|---|---|---|
 | I01_A_MARCUS_CALL | `marcus` | »Nicht schon wieder! Der Eimer leckt!« | VID-A E7, aus dem Off (Nordseite) |
 | I01_A_KEEP | `julia` | »Lass ihn drin.« | Spiel, Weg „Helfen“, nach dem Münzton |
-| I01_W_THUMB | `marcus` | »Daumen drauf, da wo’s spritzt – schnell!« | Brunnen-Dialog, zweiter Absatz |
+| I01_W_THUMB | `marcus` | »Daumen drauf, da, wo es spritzt – schnell!« | Brunnen-Dialog, zweiter Absatz |
 | I01_W_LOOKAWAY | `marcus` | »Nicht hinschauen. Halt einfach fest.« | während des Zuhaltens |
-| I01_B_FOR_CASSIA | `silvanus` | »Für Cassia.« | VID-B, `i01_b_coin_table` |
+| I01_B_FOR_CASSIA | `silvanus` | »Für Cassia.« | VID-B, `i01_b_coin_table`  **Zurückgestellt (10.12.2026):** 32 Seeds, beste WER 0,50; die Erkennung schreibt den Namen „Kasia“/„Kassier“, bei zwei Wörtern reißt das die Schwelle 0,12. Die Schwelle bleibt; die Zeile kommt mit VID-B zurück (längerer Satz oder Abnahme durch Hören). |
 | I04_A_HINGES | `sextus` | »Die Angeln für eure Tür hat er mir gleich bezahlt, bar. Ich hätte gewartet. Schenken lässt er sich nichts.« | I-04 VID-A nach I04_A_MEMORY (Leitung bestätigt) |
 
 Aufnahme mit dem vorhandenen lokalen Sprachgenerator, mit demselben Modell und denselben Referenzen wie die bestehenden Zeilen derselben Sprecher (Felder `model` und `reference_*` im Manifest). Danach ASR-Prüfung; keine bezahlten Dienste.
@@ -626,7 +626,7 @@ Jeder Weg führt bis etwa Sekunde 70 zu einer eigenen Entscheidung.
 **Neu (5):**
 - M1 Marcus: »Vater kommt heute nicht aus dem Stall. Kommst du?«
 - J1 Julia: »Dann nimm den Krug von der Bank. Wir brauchen Wasser – und deinen Becher bringst du wieder mit.«
-- M2 Marcus: »Daumen drauf, da wo’s spritzt – schnell!«
+- M2 Marcus: »Daumen drauf, da, wo es spritzt – schnell!«
 - M3 Marcus: »Du zuerst. Ich halt zu – dann du für mich.«
 - M4 Marcus: »Schon gut. Ist ja deiner.«
 

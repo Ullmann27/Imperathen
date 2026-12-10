@@ -338,13 +338,13 @@ func _run() -> void:
 	await _capture("01-prolog")
 	await _watch("I-00 Prolog")
 	await _confirm_handoff()
-	await _watch("VID-A bis zur Wahl")
-	check(game._film_choice_open(game.opening_sequence.beats[game.opening_index]), "VID-A waits for the choice")
+	# VID-A v4 hands over by itself; the morning choice is made by walking
+	# (Julia, cup shelf or door), not by a film button.
+	await _watch("VID-A bis zur Übergabe")
+	check(game.screen == "playing", "VID-A returns control at the bed without a film choice")
+	_observe_runtime("after_handoff_" + I01Film.VID_A, true)
+	check(Childhood.view(game.model.data).stage == "i01_choice", "The morning choice waits in play")
 	await _capture("02-morgenwahl")
-	await _choose("i01_help")
-	await _watch("VID-A Reaktion und Übergabe")
-	await _confirm_handoff()
-	check(game.screen == "playing", "Control returns at the bed")
 	check(int(game.model.data.player.age) == 12 and int(game.model.data.resources.denarii) == 0, "Regulärer Start als Zwölfjähriger ohne eigenes Geld")
 	await _capture("03-familienhaus")
 	# Measured level route: the door ramp leads out toward the provision store,
@@ -356,6 +356,8 @@ func _run() -> void:
 	var to_well := [door_in, door_out, store_corner, store_east, Vector2(-8.1, 7.6)]
 	var from_well := [store_east, store_corner, door_out, door_in, I01.POINTS.player_table]
 	await _walk("Bett -> Regal", [Vector2(-12.6, 11.55), Vector2(-14.5, 11.7)])
+	await _interact("Zum Becherbrett: helfen")
+	check(Childhood.view(game.model.data).stage == "i01_take_cups", "Going to the cup shelf chooses to help")
 	await _interact("Becher nehmen")
 	await _walk("Regal -> Tisch", [I01.POINTS.player_table])
 	for i in 3:

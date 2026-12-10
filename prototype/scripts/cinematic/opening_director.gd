@@ -9,6 +9,8 @@ const SafeVegetation := preload("res://scripts/vegetation/vegetation_safe.gd")
 const HistoricalStage = preload("res://scripts/cinematic/i00_stage.gd")
 const RegionalTerrain := preload("res://scripts/world/regional_terrain.gd")
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
+const I01 = preload("res://scripts/story/i01_three_cups.gd")
+const GazeMark = preload("res://scripts/cinematic/gaze_mark.gd")
 const ImperialIntro = preload("res://scripts/ui/imperial_intro.gd")
 ## Authored framings assume 16:9. On a narrower screen (Fold7 inner display
 ## 1968x2184) a fixed vertical field left half the width: Silvanus filled the
@@ -18,10 +20,14 @@ const ImperialIntro = preload("res://scripts/ui/imperial_intro.gd")
 const AUTHORED_ASPECT := 16.0 / 9.0
 const MAX_ASPECT_FOV := 65.0
 const I00_SHOTS := ["legions_halt", "aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart"]
-const SHOT_IDS := ["legions_halt", "aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart", "valley", "market", "well", "plot", "player", "mission_dialogue", "mission_reaction", "i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "duo_wide", "duo_close", "duo_react", "duo_ots", "duo_hands", "prop_insert"]
+const SHOT_IDS := ["legions_halt", "aquileia_detail", "legions_rain", "caesar_orders", "labienus_orders", "legions_depart", "valley", "market", "well", "plot", "player", "mission_dialogue", "mission_reaction", "i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "i01_room_door", "i01_door_ots", "i01_julia_door", "duo_wide", "duo_close", "duo_react", "duo_ots", "duo_hands", "prop_insert"]
 ## I-01 shots inside the real family home (HB S. 13): table, cups and hands,
 ## the shelf, the boy's bed, the breakfast table and the table-talk choice.
-const I01_SHOTS := ["i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia"]
+const I01_SHOTS := ["i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "i01_room_door", "i01_door_ots", "i01_julia_door"]
+## VID-A v4 (docs/16_opening/I01_BECHER_EINSTIEG_REGIE_20261210.md): Silvanus
+## works at the door post with his back to the room and is never turned to the
+## family; Julia keeps her eyes on the bread until a gaze cue lifts them.
+const I01_DOOR_BEATS := ["i01_a_room", "i01_a_wake", "i01_a_joke", "i01_a_wait", "i01_a_clink", "i01_a_hush", "i01_a_call", "i01_a_bed"]
 ## Shot sizes of the table talk (VID-B): insert (cups), close (speaker),
 ## reaction close (boy, Julia), medium two-shot, wide (i01_table_wide).
 ## Interior film light: daylight through the north window (shadowed key),
@@ -99,6 +105,12 @@ var _line_actor_id := ""
 var _line_beat_id := ""
 var _acting_seconds := 0.0
 var _interior_film := false
+# VID-A v4 gaze cues of the current beat ([{at, who, to}]) and the standing
+# gazes left by earlier beats; sampled on the beat clock every frame.
+var _film_cues: Array = []
+var _standing_gaze: Dictionary = {}
+var _gaze_applied: Dictionary = {}
+var _gaze_marks: Dictionary = {}
 
 
 func setup(world: Node3D) -> bool:
@@ -145,6 +157,16 @@ func play(next_shot: String, seconds: float, reduce_motion := false, beat_second
 
 ## Establish the line identity separately from the actor framed by the camera.
 ## The following cuts can change framing without resetting the same speaker.
+## Gaze cues of the next beat and the gazes earlier beats left standing.
+func set_film_cues(cues: Array, standing_gaze: Dictionary) -> void:
+	_film_cues.clear()
+	for cue: Variant in cues:
+		if cue is Dictionary and str(cue.get("kind", "")) == "gaze":
+			_film_cues.append(cue.duplicate())
+	_standing_gaze = standing_gaze.duplicate()
+	_gaze_applied.clear()
+
+
 func begin_beat(actor_id: String, beat_id := "", line_duration := 0.0, line_id := "") -> void:
 	_stop_listening()
 	_line_duration = line_duration
@@ -369,8 +391,10 @@ func _anchor(key: String) -> Vector3:
 
 
 func _apply_sample(normalized_time: float) -> void:
-	if is_finite(_breakfast_table_yaw) and _line_beat_id in ["i01_a_room", "i01_a_table"]:
+	if is_finite(_breakfast_table_yaw) and _line_beat_id in I01_DOOR_BEATS:
 		_turn_to_son_before_breakfast()
+	if _line_beat_id in I01_DOOR_BEATS:
+		_sample_door_morning()
 	var t := clampf(normalized_time, 0.0, 1.0)
 	# A calm, fixed composition replaces all camera travel in reduced-motion mode.
 	if reduced_motion:
@@ -520,7 +544,7 @@ func _apply_sample(normalized_time: float) -> void:
 			target_end = face + Vector3.UP * 0.02
 			fov_start = 43.0
 			fov_end = 38.0
-		"i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia":
+		"i01_table_detail", "i01_shelf_cups", "i01_bed", "i01_choice", "i01_table_wide", "i01_topic_choice", "i01_cups_insert", "i01_close_speaker", "i01_react_boy", "i01_two_shot", "i01_react_julia", "i01_room_door", "i01_door_ots", "i01_julia_door":
 			var framing := _i01_framing(shot_id)
 			start = framing[0]
 			end = framing[1]
@@ -804,6 +828,38 @@ func _i01_framing(id: String) -> Array:
 			return [eyes - toward * spread + side * .54 + Vector3.UP * .02,
 				eyes - toward * (spread * .92) + side * .50 + Vector3.UP * .02,
 				aim, aim, 49.0, 46.0]
+		"i01_room_door", "i01_julia_door":
+			# VID-A v4: the open south door is the axis of the morning. From the
+			# wet threshold Silvanus stands at the hinge post in the grey light,
+			# deep inside Julia works at the warm table: one frame holds the
+			# father waiting and the mother not answering. Fixed lens, no pan.
+			var door := _anchor("i01_door")
+			var mother := _mission_figure("julia")
+			var seat := mother.global_position if is_instance_valid(mother) else _anchor("i01_julia") + Vector3.UP * 0.9
+			var face := _face_anchor(mother, seat + Vector3.UP * 0.42)
+			if id == "i01_room_door":
+				# On the threshold, right of the axis: from 2.6 m out Silvanus
+				# stood exactly in the line to Julia and hid her; further right
+				# the jamb and the outer wall filled a third of the frame.
+				var aim := face.lerp(door, 0.40) - Vector3.UP * 0.08
+				return [door + Vector3(0.58, 0.62, 1.08), door + Vector3(0.55, 0.60, 1.00), aim, aim, 48.0, 45.0]
+			var deep := face - Vector3.UP * 0.12
+			return [door + Vector3(0.55, 0.60, 1.00), door + Vector3(0.53, 0.59, 0.95), deep, deep, 41.0, 40.0]
+		"i01_door_ots":
+			# Over the boy's shoulder to his father at the door; Silvanus speaks
+			# over his shoulder, the grey yard behind him.
+			var boy := _mission_figure("player")
+			var father := _mission_figure("silvanus")
+			var origin := boy.global_position if is_instance_valid(boy) else _anchor("i01_bed") + Vector3.UP * 0.9
+			var at := father.global_position if is_instance_valid(father) else Vector3(I01.POINTS.silvanus_door.x, I01Props.FLOOR + 0.9, I01.POINTS.silvanus_door.y)
+			var direction := at - origin
+			direction.y = 0.0
+			direction = direction.normalized() if direction.length() > 0.1 else Vector3.BACK
+			var lateral := Vector3.UP.cross(direction).normalized()
+			var shoulder := origin + Vector3.UP * 0.32
+			var face := _face_anchor(father, at + Vector3.UP * 0.42) - Vector3.UP * 0.10
+			return [shoulder - direction * 0.95 + lateral * 0.40 + Vector3.UP * 0.08, shoulder - direction * 0.90 + lateral * 0.37 + Vector3.UP * 0.08,
+				face, face, 42.0, 41.0]
 		"i01_bed", "i01_choice":
 			var boy := _mission_figure("player")
 			var origin := boy.global_position if is_instance_valid(boy) else _anchor("i01_bed") + Vector3.UP * 0.9
@@ -965,8 +1021,13 @@ func _face_family(adult_id: String) -> void:
 	var mother := _mission_figure("julia")
 	var father := _mission_figure("silvanus")
 	var adult := father if adult_id == "silvanus" else mother
+	var door_morning := _line_beat_id in I01_DOOR_BEATS
 	for figure: Node3D in [boy, mother, father]:
 		if not is_instance_valid(figure) or not figure.has_method("set_gaze_target"):
+			continue
+		if door_morning and figure == father:
+			# He stays at the hinge post; _sample_door_morning keeps his
+			# eyes on the work.
 			continue
 		var partner := adult if figure != adult else boy
 		if not is_instance_valid(partner) or partner == figure:
@@ -985,11 +1046,13 @@ func _face_family(adult_id: String) -> void:
 			_family_rotations[figure] = figure.rotation
 			var angle := figure.global_rotation
 			angle.y = atan2(-heading.x, -heading.z)
-			if figure == mother and _line_beat_id == "i01_a_room":
+			if figure == mother and door_morning:
 				var table := _anchor("i01_table") - mother.global_position
 				_breakfast_table_yaw = atan2(-table.x, -table.z)
 				angle.y = _breakfast_table_yaw
 			figure.global_rotation = angle
+		if door_morning and figure == mother:
+			continue
 		figure.set_gaze_target(partner)
 
 
@@ -1003,14 +1066,58 @@ func _turn_to_son_before_breakfast() -> void:
 	var to_boy := (boy.global_position - mother.global_position).slide(Vector3.UP)
 	if to_boy.length() < 0.25 or to_boy.length() > 5.5:
 		return
-	var progress := smoothstep(0.0, 0.9, _acting_seconds) if _line_beat_id == "i01_a_room" else 1.0
+	# VID-A v4: she works at the table through the hush and turns to the boy
+	# only with her question (i01_a_bed).
+	var progress := smoothstep(0.0, 0.9, _acting_seconds) if _line_beat_id == "i01_a_bed" else 0.0
 	var angle := mother.global_rotation
 	angle.y = lerp_angle(_breakfast_table_yaw, atan2(-to_boy.x, -to_boy.z), progress)
 	mother.global_rotation = angle
 
 
+## VID-A v4 on the beat clock: Silvanus' eyes on the hinge post, Julia's on the
+## bread unless a gaze cue (or one left standing by an earlier beat) sends them
+## to someone; the boy follows his cues. Gaze targets change only on a cue.
+func _sample_door_morning() -> void:
+	var father := _mission_figure("silvanus")
+	if is_instance_valid(father) and father.has_method("set_work_gaze"):
+		father.set_work_gaze(_world.to_global(I01.DOOR_POST))
+	var wanted := _standing_gaze.duplicate()
+	if not wanted.has("julia"):
+		wanted["julia"] = "work"
+	for cue: Dictionary in _film_cues:
+		if float(cue.get("at", 0.0)) <= _acting_seconds + 0.0001:
+			wanted[str(cue.who)] = str(cue.to)
+	for who: String in wanted:
+		var figure := _mission_figure(who)
+		if not is_instance_valid(figure) or not figure.has_method("set_gaze_target"):
+			continue
+		var to := str(wanted[who])
+		if to == "work":
+			if who == "julia" and figure.has_method("set_work_gaze"):
+				figure.set_work_gaze(_anchor("i01_bread"))
+			if _gaze_applied.get(who, "") != to:
+				figure.clear_gaze_target()
+		elif _gaze_applied.get(who, "") != to:
+			var target: Node3D = _gaze_mark(to) if to in ["shelf", "door"] else _mission_figure(to)
+			if is_instance_valid(target) and target != figure:
+				figure.set_gaze_target(target)
+		_gaze_applied[who] = to
+
+
+func _gaze_mark(key: String) -> Node3D:
+	var mark: Node3D = _gaze_marks.get(key)
+	if not is_instance_valid(mark):
+		mark = GazeMark.new()
+		mark.name = "GazeMark_" + key
+		add_child(mark)
+		_gaze_marks[key] = mark
+	mark.global_position = _anchor("i01_shelf") if key == "shelf" else _world.to_global(I01.DOOR_POST)
+	return mark
+
+
 func _release_family() -> void:
 	_breakfast_table_yaw = INF
+	_gaze_applied.clear()
 	for figure: Variant in _family_rotations:
 		if is_instance_valid(figure):
 			figure.clear_gaze_target()
@@ -1274,8 +1381,10 @@ func _apply_interior_rig(weight: float) -> void:
 		window.name = "WindowKey"
 		window.light_color = Color(1.0, 0.95, 0.86)
 		window.spot_range = 8.0
-		window.spot_angle = 46.0
-		window.spot_angle_attenuation = 0.8
+		# Narrow and soft-edged: a 46° cone painted a clipped arc on the west
+		# wall behind the table (VID-A stills 10.12.2026).
+		window.spot_angle = 32.0
+		window.spot_angle_attenuation = 1.8
 		window.spot_attenuation = 0.9
 		window.shadow_enabled = true
 		window.shadow_bias = 0.06
@@ -1297,11 +1406,15 @@ func _apply_interior_rig(weight: float) -> void:
 	var table := _world.to_global(I01Props.anchor("i01_table"))
 	var key := _rig.get_node("WindowKey") as SpotLight3D
 	key.global_position = table + Vector3(1.15, 1.45, -1.75)
-	key.look_at(table + Vector3(-0.1, 0.25, 0.55), Vector3.UP)
+	# Onto the table top towards the room: aimed further west, the beam axis
+	# ended on the cup shelf and the west wall (washed-out VID-A stills).
+	key.look_at(table + Vector3(0.35, 0.0, 0.30), Vector3.UP)
 	key.shadow_enabled = not SafeVegetation.active()
-	key.light_energy = (0.85 if SafeVegetation.active() else 2.6) * weight
+	key.light_energy = (0.85 if SafeVegetation.active() else 2.2) * weight
 	var hearth_light := _rig.get_node("HearthWarm") as OmniLight3D
-	hearth_light.global_position = table + Vector3(-1.25, 0.55, 1.95)
+	# At the real hearth (SE corner). The former offset from the table put the
+	# glow on the west wall at the cup shelf and burnt it out white.
+	hearth_light.global_position = _world.to_global(I01Props.anchor("i01_hearth"))
 	# A slow, shallow breathing of the fire; no flicker in reduced motion.
 	var breathe := 1.0 if reduced_motion else 1.0 + 0.05 * sin(elapsed * 2.3) + 0.03 * sin(elapsed * 5.1 + 1.0)
 	hearth_light.light_energy = (0.45 if SafeVegetation.active() else 1.25) * weight * breathe

@@ -65,61 +65,55 @@ func _run() -> void:
 	game._opening_next()
 	for frame in 4: await process_frame
 	check(game.opening_sequence.id=="childhood_home","Prologue chains into the family scene")
-	while not game.opening_sequence.beats[game.opening_index].get("await_choice",false):
+	# VID-A v4 (Becher-Einstieg) has no film choice: its last spoken shot is
+	# Julia's question to the boy in bed, then the film hands over by itself.
+	while str(game.opening_sequence.beats[game.opening_index].get("id","")) != "i01_a_bed":
 		game._opening_next()
-	game._opening_choose("i01_help")
 	for frame in 4: await process_frame
-	check(game.opening_sequence.beats[game.opening_index].id=="i01_a_react","Julia reacts to the choice made in the live scene")
+	var bed: Dictionary = game.opening_sequence.beats[game.opening_index]
+	check(bed.id=="i01_a_bed","Julia asks the boy in the live scene")
 	var where: Vector3 = game.world.get_player_position()
 	check(Vector2(where.x,where.z).distance_to(I01.POINTS.home_bed)<.30,"Original child actually stands in the family house")
-	var span: float = maxf(float(game.opening_sequence.beats[game.opening_index].duration),game.opening_voice_duration)
+	var span: float = game._beat_seconds(bed)
 	game.opening_manual = true
 	var first_face: Node3D = game.world.get_cinematic_figure("julia")
-	var eyes: Vector2 = game.opening_director.camera.unproject_position(first_face.gaze_anchor())
-	check(eyes.y<root.size.y*.48,"Julia’s mouth and eyes clear the subtitle panel")
 	# Offline screenshots may take longer than their film time. Sample the
 	# production recording's bound viseme track at this exact exported frame.
 	var voice = game.opening_voice
 	var face = voice.face
 	var max_jaw := 0.0
-	check(is_instance_valid(face) and voice.current.get("mouth_output_bound",false), "Actual recording binds the speaking mouth")
+	check(is_instance_valid(face) and voice.current.get("mouth_output_bound",false) and voice.current.get("line_id","") == "I01_A_BED", "Actual recording of Julia's question binds the speaking mouth")
 	if not out.is_empty():
 		voice.set_paused(true)
-	var visible_hands := 0
-	var wrist_range := Vector2(INF,-INF)
 	var speaker_take := false
 	var listener_take := false
+	var face_frames := 0
+	var face_clear := 0
 	var reaction: Node3D = game.world.get_cinematic_figure("player")
 	var frames_in_line := ceili(span*15)
 	for frame in frames_in_line:
 		game._opening_process(1.0/15)
+		if game.screen != "opening":
+			break
 		if not out.is_empty() and is_instance_valid(face):
 			face.sample(game.opening_elapsed)
 			face._apply()
 			max_jaw = maxf(max_jaw, float(face.params.get("jaw_open", 0)))
-		if first_face._dialog_performance.last_weight > .6 and game.opening_director.shot_id=="i01_close_speaker":
-			var rig: Skeleton3D = first_face._motion.skeleton
-			var clear_of_text: float = game.opening_overlay._panel.get_global_rect().position.y - 6
-			var camera: Camera3D = game.opening_director.camera
-			var visible := false
-			for label: String in ["Hand_L","Hand_R"]:
-				var bone := rig.find_bone(label)
-				if bone >= 0:
-					var point := rig.to_global(rig.get_bone_global_pose(bone).origin)
-					var pixel := camera.unproject_position(point)
-					wrist_range = Vector2(minf(wrist_range.x,pixel.y), maxf(wrist_range.y,pixel.y))
-					visible = visible or (camera.is_position_in_frustum(point) and pixel.y > 0 and pixel.y < clear_of_text)
-			if visible: visible_hands += 1
-		# Julia's own talk is talk_with_hands_open: the layer phrases with the next Meshy talk clip.
-		speaker_take = speaker_take or (first_face._dialog_performance.last_source == "talk_with_right_hand_open" and first_face._dialog_performance.last_weight > .8)
-		listener_take = listener_take or (reaction._dialog_performance.last_source == "agree_gesture" and reaction._dialog_performance.last_weight > .8 and game.opening_director.shot_id == "i01_react_boy")
+		var camera: Camera3D = game.opening_director.camera
+		if camera.is_position_in_frustum(first_face.gaze_anchor()):
+			face_frames += 1
+			if camera.unproject_position(first_face.gaze_anchor()).y < game.opening_overlay._panel.get_global_rect().position.y - 6:
+				face_clear += 1
+		# Julia's own talk is a Meshy talk clip: the layer phrases with the next one.
+		speaker_take = speaker_take or (first_face._dialog_performance.last_source.begins_with("talk_with_") and first_face._dialog_performance.last_weight > .8)
+		listener_take = listener_take or (reaction._dialog_performance.last_source in ["listening_gesture","agree_gesture"] and reaction._dialog_performance.last_weight > .8 and game.opening_director.shot_id == "i01_react_boy")
 		if not out.is_empty(): await _image("Line-%04d"%frame)
-	print("GESTURE_FRAMING visible_hand_frames=",visible_hands, " wrist_y=", wrist_range, " panel_y=", game.opening_overlay._panel.position.y)
-	check(visible_hands >= 14, "At least one full second of the hand phrase clears the actual subtitle panel")
-	check(speaker_take, "Julia uses a retargeted two-handed phrase while speaking")
-	check(listener_take, "The child answers physically during his own reaction close-up")
+	print("FACE_FRAMING julia_frames=", face_frames, " clear_of_subtitle=", face_clear)
+	check(face_frames == face_clear, "Whenever Julia is in frame, her eyes clear the subtitle panel")
+	check(speaker_take, "Julia phrases her question with a Meshy talk gesture")
+	check(listener_take, "The boy listens physically in his own reaction shot")
 	if not out.is_empty():
-		check(max_jaw > .15 and voice.current.get("line_id","") == "I01_A_REACT_HELP", "The recorded voice drives mouth shapes throughout capture")
+		check(max_jaw > .15, "The recorded voice drives mouth shapes throughout capture")
 		voice.set_paused(false)
 	print("VOICE_PROOF ",voice.current," seconds=",span, " jaw_max=",max_jaw)
 	var actor: Node3D = game.world.get_cinematic_figure("player")
@@ -138,10 +132,9 @@ func _run() -> void:
 	var fov := film.fov
 	await _image("01-Familienfilm")
 	game._opening_next()
-	check(game.opening_sequence.beats[game.opening_index].get("final",false) and last.is_equal_approx(film.global_transform),"Last frame survives the handoff card")
-	game._opening_next()
+	for frame in 2: await process_frame
 	var lens: Camera3D = game.world._camera
-	check(game.screen=="playing" and lens.current and game.world._story_return != null,"The ordinary live camera returns control immediately")
+	check(game.screen=="playing" and lens.current and game.world._story_return != null,"The film hands over by itself to the ordinary live camera")
 	check(last.is_equal_approx(lens.global_transform) and is_equal_approx(fov,lens.fov),"First controllable frame retains the exact film lens and field of view")
 	await _image("02-Steuerung")
 	var position_before: Vector3 = game.world.get_player_position()

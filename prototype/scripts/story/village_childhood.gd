@@ -280,6 +280,8 @@ static func actor_override(data: Dictionary, id: String) -> Variant:
 			return POINTS.patrol_gate + Vector2(1.8, 0)
 	if id in ["julia", "silvanus"] and bool(I01.presentation(data).get(id + "_at_table", false)) and str(_person(data, id).get("assignment", "idle")) == "idle":
 		return I01.POINTS[id + "_table"]
+	if id == "silvanus" and bool(I01.presentation(data).get("silvanus_at_door", false)) and str(_person(data, id).get("assignment", "idle")) == "idle":
+		return I01.POINTS.silvanus_door
 	if EXTRA_NPCS.has(id) and str(_person(data, id).get("assignment", "idle")) == "idle":
 		return POINTS[EXTRA_NPCS[id].point]
 	if child.completed.size() < STEPS.size() and NEIGHBORS.has(id):
@@ -713,6 +715,10 @@ static func dialogue(data: Dictionary, npc_id: String) -> Dictionary:
 		var step := _current(data)
 		if step.get("npc", "") == npc_id:
 			text = step.text
+			if step.get("id", "") == "i01_choice":
+				# Julia has just asked aloud in the film (I01_A_BED); her
+				# question is not voiced a second time, only the choices stay.
+				text = str(step.get("label", step.text))
 			var remembered := I01.hook_lines(data, str(step.get("id", "")))
 			remembered.append_array(I03.hook_lines(data, str(step.get("id", ""))))
 			remembered.append_array(I04.hook_lines(data, str(step.get("id", ""))))

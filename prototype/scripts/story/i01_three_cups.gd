@@ -12,6 +12,9 @@ const PATHS := ["talk", "help", "yard"]
 const TOPICS := ["workshop", "fields", "contact"]
 const NPC_RANGE := 3.2
 const POINT_RANGE := 1.6
+## VID-A v4: the morning choice is made by walking. Close to Julia the boy
+## talks; the shelf means help, the door means the yard (Regie Abschnitt 2).
+const CHOICE_TALK_RANGE := 1.8
 const WELL_RANGE := 2.2
 ## World X/Z of the family home (baker_home at (-13,0,11), yaw 0).
 const HOME_ORIGIN := Vector3(-13.0, 0.3925, 11.0)
@@ -19,8 +22,15 @@ const POINTS := {
 	"home_shelf":Vector2(-15.32, 12.05), "home_table":Vector2(-14.1, 10.39),
 	"home_bed":Vector2(-12.05, 10.55), "home_jug":Vector2(-11.8, 11.18), "well":Vector2(-7.0, 6.0),
 	"julia_table":Vector2(-14.15, 9.28), "silvanus_table":Vector2(-12.95, 10.95),
-	"player_table":Vector2(-14.0, 11.55)
+	"player_table":Vector2(-14.0, 11.55),
+	# Inside the open door of baker_home ((-13, 0, 11), yaw 0): Silvanus works
+	# at the west hinge post with his back to the room; the passage east of him
+	# stays at least 0.6 m clear (docs/16_opening/I01_BECHER_EINSTIEG_REGIE_20261210.md).
+	"silvanus_door":Vector2(-13.35, 12.62), "home_door":Vector2(-12.95, 12.6)
 }
+## The west hinge post of the family door (valdora_house_family.gd: leaf hinged
+## at local (-0.575, 2.15)), where Silvanus sets the new iron hinges.
+const DOOR_POST := Vector3(-13.575, 1.3, 13.15)
 const KEYS := ["i01", "i01_path", "i01_cups", "i01_table_by", "i01_water", "i01_contacts", "i01_meal", "i01_topic", "i01_events"]
 static var _slice: Dictionary = {}
 
@@ -97,11 +107,14 @@ static func presentation(data: Dictionary) -> Dictionary:
 	elif water in ["jug_table", "poured", "silvanus"] or status == "legacy" or completed >= 2:
 		jug = "table"
 	# Julia stays at the breakfast table until the father has the jug (no
-	# visible jump while the boy is in the house); Silvanus leaves after the
-	# table talk and walks to his door work himself.
+	# visible jump while the boy is in the house). Silvanus hangs the door
+	# until breakfast, sits at the table for it (the change of place lies under
+	# VID-B's first cut) and walks back to his door work himself afterwards.
+	var breakfast := str(screenplay.get("i01_meal", "pending")) == "done"
 	return {"status":status, "cups":cup_state, "jug":jug, "water":water,
 		"julia_at_table":status in ["pending", "complete"] and completed < 3,
-		"silvanus_at_table":status == "pending" and completed == 0}
+		"silvanus_at_door":status == "pending" and completed == 0 and not breakfast,
+		"silvanus_at_table":status == "pending" and completed == 0 and breakfast}
 
 
 static func event_ids(data: Dictionary) -> Array:
@@ -288,8 +301,12 @@ static func reason(data: Dictionary, action: String, villager_positions: Diction
 			return "Diese Entscheidung ist bereits getroffen."
 		if not _present(data, "julia"):
 			return "Julia ist gerade nicht im Haus."
-		if _distance(data, POINTS.julia_table) > NPC_RANGE:
-			return "Geh zu Julia an den Frühstückstisch."
+		# Each way is chosen at its own place; Julia's question (in reach of
+		# her) still offers all three.
+		var place := str(choice_point(action))
+		var at_place := not place.is_empty() and place != "julia_table" and _distance(data, POINTS[place]) <= POINT_RANGE
+		if _distance(data, POINTS.julia_table) > NPC_RANGE and not at_place:
+			return "Geh zu Julia an den Frühstückstisch." if action == "i01_talk" else ("Geh zum Becherbrett." if action == "i01_help" else "Geh zur Haustür.")
 		return ""
 	if path.is_empty():
 		return "Entscheide zuerst, was du an diesem Morgen tust."
@@ -637,6 +654,14 @@ static func migrate(child: Dictionary) -> bool:
 	return true
 
 
+## The place where a morning choice is made (I-01.json option "point").
+static func choice_point(action: String) -> String:
+	for option: Dictionary in slice().get("steps", {}).get("i01_choice", {}).get("options", []):
+		if str(option.get("id", "")) == action:
+			return str(option.get("point", ""))
+	return ""
+
+
 ## Interactable world points for the active morning (primary plus optional).
 static func interactables(data: Dictionary, reason_for: Callable) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
@@ -644,7 +669,12 @@ static func interactables(data: Dictionary, reason_for: Callable) -> Array[Dicti
 		return result
 	var step := current_step(data)
 	var entries: Array[Dictionary] = []
-	if step.has("point"):
+	if str(step.get("id", "")) == "i01_choice":
+		for option: Dictionary in options(data, step):
+			var place := choice_point(str(option.id))
+			if not place.is_empty():
+				entries.append({"id":option.id, "label":option.label, "point":place})
+	elif step.has("point"):
 		for option: Dictionary in options(data, step):
 			entries.append({"id":option.id, "label":option.label, "point":str(step.point)})
 	entries.append_array(optional_actions(data))
@@ -655,7 +685,7 @@ static func interactables(data: Dictionary, reason_for: Callable) -> Array[Dicti
 			"action_id":entry.id, "point":point, "command":"village_childhood_action",
 			"payload":{"action_id":entry.id}, "enabled":why.is_empty(), "reason":why,
 			"x":point.x, "z":point.y, "position":[point.x, point.y],
-			"radius":WELL_RANGE if entry.point == "well" else POINT_RANGE})
+			"radius":WELL_RANGE if entry.point == "well" else (CHOICE_TALK_RANGE if entry.point == "julia_table" else POINT_RANGE)})
 	return result
 
 
@@ -674,7 +704,7 @@ static func hook_lines(data: Dictionary, step_id: String) -> Array[String]:
 static func hud_place(step: Dictionary) -> String:
 	var point := str(step.get("point", ""))
 	var npc := str(step.get("npc", ""))
-	if point in ["home_shelf", "home_table", "home_bed", "home_jug", "family_water", "family_rest"] or npc in ["julia", "silvanus"] and str(step.get("id", "")).begins_with("i01_"):
+	if point in ["home_shelf", "home_table", "home_bed", "home_jug", "home_door", "family_water", "family_rest"] or npc in ["julia", "silvanus"] and str(step.get("id", "")).begins_with("i01_"):
 		return "Familienhaus"
 	if point == "well":
 		return "Brunnen im Hof"

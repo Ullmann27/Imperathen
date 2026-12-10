@@ -96,6 +96,8 @@ var opening_paused := false
 var opening_bridge_elapsed := -1.0
 var opening_manual := false
 var opening_checkpoint_failed := false
+## Index of the next unfired cue of the current film beat (room sound).
+var _film_cue_cursor := 0
 var pending_opening: Dictionary = {}
 var frontier_npc := ""
 var village_npc := ""
@@ -1281,6 +1283,10 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 			else:
 				pending_opening = transition
 				_pause()
+		elif persisted and screen == "playing" and str(previous_childhood_step.get("id", "")) == "i01_choice":
+			# VID-A v4: the choice is made by walking; Julia answers in the
+			# room, voiced, while the boy keeps control.
+			_play_room_line(str(result.get("message", "")), "julia")
 		elif persisted and screen == "playing":
 			_play_mission_notice(str(result.get("message","")),previous_childhood_step,following)
 	return result
@@ -1512,7 +1518,11 @@ func _village_command(command: String, args: Dictionary) -> void:
 		var dialog := _npc_dialog(village_npc)
 		dialog["feedback"] = str(result.get("message", ""))
 		ui.show_village_dialog(dialog)
-		_play_live_dialogue(str(dialog.get("text", "")), village_npc, world.get_cinematic_figure(village_npc))
+		var said := str(dialog.get("text", ""))
+		if result.get("ok", false) and str(args.get("action_id", "")) in ["i01_talk", "i01_help", "i01_yard"]:
+			# The chosen morning is answered with Julia's recorded reaction.
+			said = str(result.get("message", ""))
+		_play_live_dialogue(said, village_npc, world.get_cinematic_figure(village_npc))
 
 
 func _npc_dialog(npc_id: String) -> Dictionary:
@@ -1831,8 +1841,9 @@ func _opening_present() -> void:
 	_update_opening_voice(beat)
 	opening_director.mission_actor_id = str(cut.actor_id)
 	opening_director.focus_key = str(beat.get("anchor", ""))
-	opening_director.begin_beat(_film_line_actor(beat), str(beat.get("id", "")), maxf(float(beat.duration), opening_voice_duration), str(beat.get("line_id", "")))
-	opening_director.play(str(cut.shot_id), maxf(0.1, maxf(float(beat.duration), opening_voice_duration) * float(cut.span)), bool(ui.opening_preferences().reduce_motion), 0.0)
+	_start_film_cues(beat)
+	opening_director.begin_beat(_film_line_actor(beat), str(beat.get("id", "")), _beat_seconds(beat), str(beat.get("line_id", "")))
+	opening_director.play(str(cut.shot_id), maxf(0.1, _beat_seconds(beat) * float(cut.span)), bool(ui.opening_preferences().reduce_motion), 0.0)
 	# One clock drives subtitle timing and camera travel. Reading mode can hold
 	# the finished composition without skipping a sentence or simulating time.
 	opening_director.set_process(false)
@@ -1848,6 +1859,10 @@ func _opening_present() -> void:
 		opening_overlay.set_progress(0.0)
 	_write_opening_checkpoint(false)
 	_log_opening_geometry.call_deferred()
+	if bool(beat.get("final", false)) and bool(opening_sequence.get("auto_handoff", false)):
+		# VID-A v4: the last framing is the start pose of play. No objective
+		# card and no button; the camera returns from the film lens.
+		_opening_finish()
 
 
 func _update_opening_voice(beat: Dictionary) -> void:
@@ -1862,7 +1877,14 @@ func _update_opening_voice(beat: Dictionary) -> void:
 	var stream := VoiceLines.stream_for(line)
 	if stream == null:
 		return
-	var speaker_figure: Node3D = world.get_cinematic_figure(str(line.speaker_id))
+	_bind_voice_face(world.get_cinematic_figure(str(line.speaker_id)))
+	opening_voice.play(phrase, speaker)
+	opening_voice.set_paused(opening_paused)
+	opening_voice_duration = stream.get_length()
+
+
+## Drives the speaker's mouth from the playing recording (film and room lines).
+func _bind_voice_face(speaker_figure: Node3D) -> void:
 	if is_instance_valid(speaker_figure):
 		var face := FaceDriver.new()
 		face.jaw_morph_gain = MESHY_JAW_MORPH_GAIN if str(speaker_figure.get("active_model_path")).begins_with("res://assets/meshy/characters/") else 1.0
@@ -1876,9 +1898,6 @@ func _update_opening_voice(beat: Dictionary) -> void:
 		else:
 			face.set_process(false)
 			face.queue_free()
-	opening_voice.play(phrase, speaker)
-	opening_voice.set_paused(opening_paused)
-	opening_voice_duration = stream.get_length()
 
 
 ## Only exact recorded phrases of the actual speaker may be played.
@@ -2038,6 +2057,27 @@ func _play_mission_notice(message: String, previous: Dictionary, following: Dict
 	opening_voice.play(message,"Chronik")
 
 
+## A recorded line spoken in the world (Raumzeile): voice, mouth and the
+## notice as subtitle, without locking input. Only the exact recording of the
+## actual speaker plays; otherwise the ordinary notice text stays silent.
+func _play_room_line(text: String, speaker: String) -> bool:
+	if screen != "playing" or text.is_empty():
+		return false
+	var entry: Dictionary = VoiceLines.find(text, speaker)
+	if entry.is_empty() or str(entry.get("speaker_id", "")) != VoiceLines.speaker_id(speaker):
+		return false
+	var stream: AudioStream = VoiceLines.stream_for(entry)
+	if stream == null:
+		return false
+	_stop_opening_voice()
+	_mission_notice_text = text
+	ui._show_notice(text, stream.get_length())
+	_bind_voice_face(world.get_cinematic_figure(str(entry.speaker_id)))
+	opening_voice.set_paused(false)
+	opening_voice.play(text, speaker)
+	return true
+
+
 func _advance_mission_notice() -> void:
 	if _mission_notice_text.is_empty():
 		return
@@ -2084,8 +2124,9 @@ func _opening_process(delta: float) -> void:
 	var beat: Dictionary = opening_sequence.beats[opening_index]
 	if bool(beat.get("final", false)):
 		return
-	var duration := maxf(0.1, maxf(float(beat.duration), opening_voice_duration))
+	var duration := _beat_seconds(beat)
 	opening_elapsed = minf(duration, opening_elapsed + maxf(0.0, delta))
+	_fire_film_cues(beat, opening_elapsed)
 	if opening_sequence.id == I01Film.VID_B and opening_index == 0 and is_instance_valid(world.i01_props):
 		world.i01_props.sample_film_pour(opening_elapsed)
 	var cut := _beat_cut(beat, opening_elapsed / duration)
@@ -2103,6 +2144,52 @@ func _opening_process(delta: float) -> void:
 	# Silent pauses carry no sentence, so reading mode does not hold them.
 	if opening_elapsed >= duration and (not opening_manual or bool(beat.get("silent", false))) and not _film_choice_open(beat):
 		_opening_next()
+
+
+## Beat length on the film clock: authored minimum or the recording, plus an
+## authored hold after the recording (VID-A v4) instead of the reading time.
+func _beat_seconds(beat: Dictionary) -> float:
+	var hold := float(beat.get("hold", 0.0)) if opening_voice_duration > 0.0 else 0.0
+	return maxf(0.1, maxf(float(beat.duration), opening_voice_duration + hold))
+
+
+## A beat's cues (VID-A v4): room sound changes and single sounds on the beat
+## clock; gazes are sampled by the director. Entering a beat first applies the
+## end state of every earlier cue, so a skip, jump or reload lands on the same
+## hammer, knife and gaze as an unbroken viewing.
+func _start_film_cues(beat: Dictionary) -> void:
+	_film_cue_cursor = 0
+	var cues: Array = beat.get("cues", [])
+	var state := I01Film.cue_state(opening_sequence, opening_index)
+	if is_instance_valid(opening_director):
+		opening_director.set_film_cues(cues, state.gaze)
+	if not is_instance_valid(world) or not is_instance_valid(world.room_sound):
+		return
+	if not str(state.hammer).is_empty():
+		world.room_sound.set_hammer(str(state.hammer))
+	if state.knife != null:
+		world.room_sound.set_knife(bool(state.knife))
+	_fire_film_cues(beat, 0.0)
+
+
+func _fire_film_cues(beat: Dictionary, seconds: float) -> void:
+	var cues: Array = beat.get("cues", [])
+	while _film_cue_cursor < cues.size() and float(cues[_film_cue_cursor].get("at", 0.0)) <= seconds + 0.0001:
+		var cue: Dictionary = cues[_film_cue_cursor]
+		_film_cue_cursor += 1
+		if not is_instance_valid(world) or not is_instance_valid(world.room_sound):
+			continue
+		match str(cue.get("kind", "")):
+			"hammer":
+				world.room_sound.set_hammer(str(cue.mode))
+			"knife":
+				world.room_sound.set_knife(bool(cue.on))
+			"sfx":
+				world.room_sound.play_event(str(cue.id), world.room_sound.PLACES.get(str(cue.get("place", ""))))
+			"clip":
+				var figure: Node3D = world.get_cinematic_figure(str(cue.who))
+				if is_instance_valid(figure) and figure.has_method("can_play") and figure.can_play(str(cue.clip)):
+					figure.cue(str(cue.clip))
 
 
 ## The shot of a beat at a normalized time. A beat may list "cuts"
@@ -2287,8 +2374,13 @@ func _opening_reading_changed(value: bool) -> void:
 func _write_opening_checkpoint(completed: bool) -> void:
 	if _prologue_preview or opening_sequence.is_empty() or model == null:
 		return
-	var result := OpeningCheckpoint.write(str(model.data.world_id), str(opening_sequence.id), opening_index, completed)
+	var result := OpeningCheckpoint.write(str(model.data.world_id), str(opening_sequence.id), opening_index, completed, OpeningCheckpoint.PATH, _film_version(opening_sequence))
 	opening_checkpoint_failed = result != OK
+
+
+## Version of an I-01 film for its checkpoint; other films keep the plain record.
+func _film_version(sequence: Dictionary) -> int:
+	return int(sequence.get("version", 0)) if str(sequence.get("id", "")) in [I01Film.VID_A, I01Film.VID_B] else 0
 
 
 func _restore_opening() -> bool:
@@ -2316,7 +2408,12 @@ func _restore_opening() -> bool:
 		return false
 	if int(checkpoint.index) > sequence.beats.size():
 		return false
-	_begin_opening(sequence, int(checkpoint.index))
+	var index := int(checkpoint.index)
+	if _film_version(sequence) != int(checkpoint.get("sequence_version", 0)):
+		# A beat index of an older film version: the film starts again; it
+		# has written nothing into the campaign.
+		index = 0
+	_begin_opening(sequence, index)
 	return true
 
 
