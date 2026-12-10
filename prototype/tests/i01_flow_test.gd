@@ -1100,15 +1100,25 @@ func _arm_wall_hits(figure: Node3D) -> Array[String]:
 		return ["no skeleton"]
 	var space := figure.get_world_3d().direct_space_state
 	for side: String in ["L", "R"]:
+		# Shoulder, elbow and wrist exist on every youth rig that can play the boy:
+		# the Meshy original and the civil fallback staged in CI.
 		var chain: Array[Vector3] = []
-		for bone: String in ["Arm_" + side, "Hand_" + side, ("Left" if side == "L" else "Right") + "HandMiddle3"]:
+		for bone: String in ["Arm_" + side, "Forearm_" + side, "Hand_" + side]:
 			var index := skeleton.find_bone(bone)
 			if index >= 0:
 				chain.append(skeleton.global_transform * skeleton.get_bone_global_pose(index).origin)
 		if chain.size() < 3:
 			hits.append("no arm bones " + side)
 			continue
-		for i in 2:
+		# Fingertips: the original rig has them; the civil fallback has none, so its
+		# hand is extended along the forearm by the longest reach measured on the
+		# original (Hand to Middle3 = 0.612 x forearm), never shorter.
+		var tip := skeleton.find_bone(("Left" if side == "L" else "Right") + "HandMiddle3")
+		if tip >= 0:
+			chain.append(skeleton.global_transform * skeleton.get_bone_global_pose(tip).origin)
+		else:
+			chain.append(chain[2] + (chain[2] - chain[1]) * 0.62)
+		for i in chain.size() - 1:
 			var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(chain[i], chain[i + 1], 1))
 			if not hit.is_empty() and str((hit.collider as Node).name).begins_with("Wall"):
 				hits.append("%s %s in %s" % [figure.get("clip"), side, (hit.collider as Node).name])
