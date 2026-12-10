@@ -1834,6 +1834,244 @@
    },
    "duration_s": 0.139,
    "sha256": "55f719556b3adfb2dccb91d9560d07baa541ace58696d096f32d3a730b4c88b9"
+  },
+  {
+   "event": "room",
+   "name": "coin_cup",
+   "variant": 0,
+   "file": "room/coin_cup_00.wav",
+   "seed": 7001,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": false
+   },
+   "duration_s": 0.524,
+   "sha256": "ed5a1aa8bd6f998dbddb259b2d0874cfbd43764851daf18b6d3bdcc8e21b79b5"
+  },
+  {
+   "event": "room",
+   "name": "coin_cup",
+   "variant": 1,
+   "file": "room/coin_cup_01.wav",
+   "seed": 7002,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": false
+   },
+   "duration_s": 0.5,
+   "sha256": "cbbe259947bf5ee8e369a546c024f439f1d1060ca0017ac3236f3c3d37922f53"
+  },
+  {
+   "event": "room",
+   "name": "coin_cup",
+   "variant": 2,
+   "file": "room/coin_cup_02.wav",
+   "seed": 7003,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": false
+   },
+   "duration_s": 0.499,
+   "sha256": "5f3346b8c8b5d37a8a6da50de757f05666fa735bb2076eb25aaf952aea39901b"
+  },
+  {
+   "event": "room",
+   "name": "drip_loop",
+   "variant": 0,
+   "file": "room/drip_loop_00.wav",
+   "seed": 7004,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": true
+   },
+   "duration_s": 9.0,
+   "sha256": "8387729d29696f08d6bee842d4292ae504a38a939fa67cf7b37ef8252144b2e8"
+  },
+  {
+   "event": "room",
+   "name": "fire_loop",
+   "variant": 0,
+   "file": "room/fire_loop_00.wav",
+   "seed": 7005,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": true
+   },
+   "duration_s": 10.0,
+   "sha256": "afd22a54b905e467aae750256fb5cfa7a92cb85f70801ad58682fb43c6a63ff4"
+  },
+  {
+   "event": "room",
+   "name": "knife_crust",
+   "variant": 0,
+   "file": "room/knife_crust_00.wav",
+   "seed": 7006,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": false
+   },
+   "duration_s": 0.75,
+   "sha256": "72c3db85436e65aaa35a22fb14fdc58b3c12de2c8067b7e37742e8dcbffd9f64"
+  },
+  {
+   "event": "room",
+   "name": "knife_crust",
+   "variant": 1,
+   "file": "room/knife_crust_01.wav",
+   "seed": 7007,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": false
+   },
+   "duration_s": 0.75,
+   "sha256": "3357d11605b43222bdb15abe99f0f3e17d01ecdfaf0f808400d65a082fd3e338"
+  },
+  {
+   "event": "room",
+   "name": "knife_crust",
+   "variant": 2,
+   "file": "room/knife_crust_02.wav",
+   "seed": 7008,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": false
+   },
+   "duration_s": 0.75,
+   "sha256": "d85f239d15c4faf7ab8afb0112f8ee8cdfcba7eaafc4bab05539c6f460f12743"
+  },
+  {
+   "event": "room",
+   "name": "cart_far",
+   "variant": 0,
+   "file": "room/cart_far_00.wav",
+   "seed": 7009,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": false
+   },
+   "duration_s": 5.99,
+   "sha256": "9842b2f006e66fbaa9c6aac940bbc64dfd4e70efe19a5cb6084afd085ce347ea"
+  },
+  {
+   "event": "room",
+   "name": "march_far",
+   "variant": 0,
+   "file": "room/march_far_00.wav",
+   "seed": 7010,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": false
+   },
+   "duration_s": 5.85,
+   "sha256": "d7a520b5e9e7440648404aac967beabd55b744975a5e5653d21609d50c5013ac"
+  },
+  {
+   "event": "room",
+   "name": "limp",
+   "variant": 0,
+   "file": "room/limp_00.wav",
+   "seed": 7011,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": false
+   },
+   "duration_s": 3.781,
+   "sha256": "8806631473407c9fce8c8da7ece4e2ed8f9a6be8d5122d0e52dd2b6a6a816bec"
+  },
+  {
+   "event": "room",
+   "name": "limp",
+   "variant": 1,
+   "file": "room/limp_01.wav",
+   "seed": 7012,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": false
+   },
+   "duration_s": 3.876,
+   "sha256": "d551119a9ce350f04a00414902665a0937af97f05802bcbed8f527399736e4a0"
+  },
+  {
+   "event": "room",
+   "name": "rain_loop",
+   "variant": 0,
+   "file": "room/rain_loop_00.wav",
+   "seed": 7013,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": true
+   },
+   "duration_s": 12.0,
+   "sha256": "98b2db59bc28ba0ffd8d4f88a14b6677de91dded094fdd76d1d799b22d3113ef"
+  },
+  {
+   "event": "room",
+   "name": "splash",
+   "variant": 0,
+   "file": "room/splash_00.wav",
+   "seed": 7014,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": false
+   },
+   "duration_s": 1.2,
+   "sha256": "00108969a5f2096ef3af88a24071625c686e746bf2eace76c70811422bcf427f"
+  },
+  {
+   "event": "room",
+   "name": "splash",
+   "variant": 1,
+   "file": "room/splash_01.wav",
+   "seed": 7015,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": false
+   },
+   "duration_s": 1.2,
+   "sha256": "65bc1a268a5bfc8274401a3a6eec916c30187b32ecdca2db1eef8991008ed72f"
+  },
+  {
+   "event": "room",
+   "name": "splash",
+   "variant": 2,
+   "file": "room/splash_02.wav",
+   "seed": 7016,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": false
+   },
+   "duration_s": 1.2,
+   "sha256": "05665fe5a4ad02676599b7289175c61cec5cdb08b1b876b1496390f48f8aa617"
+  },
+  {
+   "event": "room",
+   "name": "leak_loop",
+   "variant": 0,
+   "file": "room/leak_loop_00.wav",
+   "seed": 7017,
+   "params": {
+    "generator": "tools/audio/synth_room_sfx.py",
+    "version": 1,
+    "loop": true
+   },
+   "duration_s": 6.0,
+   "sha256": "7e72edf37a9d9f54d3884ea35639c0bc3547f0d1314cdab6ebea866680b42656"
   }
  ]
 }
