@@ -86,6 +86,11 @@ jobs:
           echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
           python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "artifacts/city/vibius-stage.json"
           echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
+      - name: Stage the commissioned combat cast from the approved public figure archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/stage_combat_cast.py --report artifacts/city/combat-cast-stage.json
       - name: Stage all 19 original-source model families from pinned derivatives
         shell: bash
         run: |
@@ -595,6 +600,11 @@ jobs:
           echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
           python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "artifacts/visual/vibius-stage.json"
           echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
+      - name: Stage the commissioned combat cast from the approved public figure archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/stage_combat_cast.py --report artifacts/visual/combat-cast-stage.json
       - name: Stage all 19 original-source model families from pinned derivatives
         shell: bash
         run: |

@@ -80,6 +80,11 @@ jobs:
           echo "IMPERATHEN_REQUIRE_SEXTUS=1" >> "$GITHUB_ENV"
           python3 tools/characters/stage_owner_runtime.py --family vibius --archive "$RUNNER_TEMP/vibius-runtime.zip" --report "artifacts/qa/vibius-stage.json"
           echo "IMPERATHEN_REQUIRE_VIBIUS=1" >> "$GITHUB_ENV"
+      - name: Stage the commissioned combat cast from the approved public figure archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/stage_combat_cast.py --report artifacts/qa/combat-cast-stage.json
       - name: Import the user's already rigged original boy without new secrets
         shell: bash
         run: |

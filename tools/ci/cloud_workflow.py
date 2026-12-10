@@ -45,13 +45,13 @@ SHA256 = re.compile(r"[0-9a-f]{64}")
 RECIPES = {
     "release": {
         "path": ".github/workflows/fold7-city-apk.yml",
-        "sha256": "7844e1b4ff7a0f1480c09e0480d17d18df22101ebf563d62871d88021857da29",
+        "sha256": "4656de3c1b65faad3a70bf0ba20cb69d142a24f4f050d5269d37869049c0ef0e",
         "jobs": {"build": "real-city-arm64-qa-apk", "visual": "actual-city-visual-review"},
         "execution_blocker": None,
     },
     "playable-snapshot": {
         "path": ".github/workflows/fold7-playable-snapshot.yml",
-        "sha256": "e90f7e6beb06ef7195aa816b8ef5a7e3d182a62629f6a273b97c55cf4c60a26a",
+        "sha256": "7dad53f43770f049e9e70d87d1d22e641dc0963a54c3052e9e8519f4eca9f000",
         "jobs": {"build": "real-city-arm64-qa-apk"},
         "execution_blocker": None,
     },

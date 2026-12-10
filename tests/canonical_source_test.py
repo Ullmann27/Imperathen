@@ -168,15 +168,15 @@ class CandidatePublicationTest(unittest.TestCase):
         for changed in ("missing", "failed", "optional", "wrong_index", "false_exit"):
             result = copy.deepcopy(self.result)
             if changed == "missing":
-                result["steps"].pop(22)
+                result["steps"].pop(23)
             elif changed == "failed":
-                result["steps"][22]["status"] = "skipped_after_required_failure"
+                result["steps"][23]["status"] = "skipped_after_required_failure"
             elif changed == "optional":
-                result["steps"][22]["status"] = "original_optional_input_unavailable"
+                result["steps"][23]["status"] = "original_optional_input_unavailable"
             elif changed == "wrong_index":
-                result["steps"][22]["index"] = 23
+                result["steps"][23]["index"] = 24
             else:
-                result["steps"][22]["exit_code"] = False
+                result["steps"][23]["exit_code"] = False
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 CS.publication_contract(result, self.receipt, self.job)
 
@@ -685,8 +685,8 @@ def release_fixture(kind):
 class ReleaseContractTest(unittest.TestCase):
     def test_both_original_jobs_keep_exact_recipe_and_deadlines(self):
         self.assertEqual(CS.CI.RECIPES["release"]["sha256"],
-                         "7844e1b4ff7a0f1480c09e0480d17d18df22101ebf563d62871d88021857da29")
-        for kind, deadline, count in (("build", 120, 28), ("visual", 65, 16)):
+                         "4656de3c1b65faad3a70bf0ba20cb69d142a24f4f050d5269d37869049c0ef0e")
+        for kind, deadline, count in (("build", 120, 29), ("visual", 65, 17)):
             with self.subTest(kind=kind):
                 receipt, job, result = release_fixture(kind)
                 self.assertEqual(job["timeout-minutes"], deadline)
@@ -712,23 +712,23 @@ class ReleaseContractTest(unittest.TestCase):
         for changed in ("missing", "failed", "optional", "false_exit", "wrong_index", "fake_upload", "fake_checkout"):
             result = copy.deepcopy(original)
             if changed == "missing":
-                result["steps"].pop(22)
+                result["steps"].pop(23)
             elif changed == "failed":
-                result["steps"][22]["status"] = "skipped_after_required_failure"
+                result["steps"][23]["status"] = "skipped_after_required_failure"
             elif changed == "optional":
-                result["steps"][22]["status"] = "original_optional_input_unavailable"
+                result["steps"][23]["status"] = "original_optional_input_unavailable"
             elif changed == "false_exit":
-                result["steps"][22]["exit_code"] = False
+                result["steps"][23]["exit_code"] = False
             elif changed == "wrong_index":
-                result["steps"][22]["index"] = 21
+                result["steps"][23]["index"] = 22
             elif changed == "fake_upload":
-                result["steps"][26]["is_upload_or_release_confirmation"] = True
+                result["steps"][27]["is_upload_or_release_confirmation"] = True
             else:
                 result["steps"][0]["status"] = "passed"
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 CS.release_execution_contract(result, receipt, "build", job)
         optional = copy.deepcopy(original)
-        optional["steps"][17]["status"] = "original_optional_input_unavailable"
+        optional["steps"][18]["status"] = "original_optional_input_unavailable"
         CS.release_execution_contract(optional, receipt, "build", job)
 
     def test_only_four_complete_original_signing_inputs_reach_release_build_environment(self):
