@@ -1225,6 +1225,13 @@ func root_offset(name_in_file: String, seconds: float) -> Vector3:
 	return Vector3.ZERO
 
 
+## Length of a motion-library clip this figure can play, once taken over to
+## its rig; zero when the figure has no such clip.
+func library_clip_length(action: String) -> float:
+	_take_library_clip(action)
+	return animator.get_animation(action).length if animator and animator.has_animation(action) else 0.0
+
+
 func _has_meshy_axe() -> bool:
 	return meshy_asset_id == "unit_germanic_axe_fighter" and active_model_path.begins_with("res://assets/meshy/characters/unit_germanic_axe_fighter_")
 

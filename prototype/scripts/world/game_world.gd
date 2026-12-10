@@ -72,6 +72,9 @@ const I02Props = preload("res://scripts/world/village/i02_props.gd")
 const I03Props = preload("res://scripts/world/village/i03_props.gd")
 const I04Props = preload("res://scripts/world/village/i04_props.gd")
 var i01_props: Node3D
+## VID-A: the boy on his pallet (presentation only; the save keeps him at HOME).
+const I01Wake = preload("res://scripts/world/village/i01_wake.gd")
+var _film_wake_home := {}
 ## Eaves, hearth, hammer and the well of the I-01 morning (scripts/audio/room_sound.gd).
 var room_sound: Node3D
 var i02_props: Node3D
@@ -564,6 +567,39 @@ func get_cinematic_figure(actor_id: String) -> Node3D:
 		if is_instance_valid(actor) and actor.visible:
 			return actor.get_node_or_null("Figure") as Node3D
 	return null
+
+
+## VID-A v4 E1-E3 (I01Wake): the boy sleeps on the family pallet, wakes and
+## gets up on the film clock. A beat without a wake body, a skip or the end of
+## the film puts him back where the film found him, standing.
+func sample_film_wake(beat_id: String, seconds: float) -> void:
+	var pose := I01Wake.body(beat_id, seconds)
+	var place: Node3D = I01Wake.nearest_place(get_tree(), Survival.HOME, 4.5) if not pose.is_empty() else null
+	if place == null or not is_instance_valid(_figure) or not _figure.can_play(str(pose.clip)):
+		settle_film_wake()
+		return
+	if _film_wake_home.is_empty():
+		_film_wake_home = {"position": _player.global_position, "yaw": _figure.rotation.y}
+	var clip := str(pose.clip)
+	_figure.rotation.y = I01Wake.yaw(place.global_transform)
+	_figure.sample_pose(clip, I01Wake.normalized(pose, _figure.library_clip_length(clip)))
+	var hips := _figure.root_offset(clip, float(pose.get("from", 0.0)))
+	_player.global_position = I01Wake.origin(place.global_transform, hips, 0.9)
+	_player.velocity = Vector3.ZERO
+
+
+func settle_film_wake() -> void:
+	if _film_wake_home.is_empty():
+		return
+	_player.global_position = _film_wake_home.position
+	_player.velocity = Vector3.ZERO
+	_figure.rotation.y = float(_film_wake_home.yaw)
+	_film_wake_home = {}
+	_figure.reset_motion()
+
+
+func film_wake_active() -> bool:
+	return not _film_wake_home.is_empty()
 
 
 func set_frontier_time(seconds: float) -> void:

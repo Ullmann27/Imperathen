@@ -1862,6 +1862,12 @@ func _opening_present() -> void:
 	opening_director.mission_actor_id = str(cut.actor_id)
 	opening_director.focus_key = str(beat.get("anchor", ""))
 	_start_film_cues(beat)
+	if is_instance_valid(world):
+		# A jump or reload lands on the same body as an unbroken viewing.
+		if opening_sequence.id == I01Film.VID_A:
+			world.sample_film_wake(str(beat.get("id", "")), 0.0)
+		else:
+			world.settle_film_wake()
 	opening_director.begin_beat(_film_line_actor(beat), str(beat.get("id", "")), _beat_seconds(beat), str(beat.get("line_id", "")))
 	opening_director.play(str(cut.shot_id), maxf(0.1, _beat_seconds(beat) * float(cut.span)), bool(ui.opening_preferences().reduce_motion), 0.0)
 	# One clock drives subtitle timing and camera travel. Reading mode can hold
@@ -2147,6 +2153,8 @@ func _opening_process(delta: float) -> void:
 	var duration := _beat_seconds(beat)
 	opening_elapsed = minf(duration, opening_elapsed + maxf(0.0, delta))
 	_fire_film_cues(beat, opening_elapsed)
+	if opening_sequence.id == I01Film.VID_A and is_instance_valid(world):
+		world.sample_film_wake(str(beat.get("id", "")), opening_elapsed)
 	if opening_sequence.id == I01Film.VID_B and opening_index == 0 and is_instance_valid(world.i01_props):
 		world.i01_props.sample_film_pour(opening_elapsed)
 	var cut := _beat_cut(beat, opening_elapsed / duration)
@@ -2491,6 +2499,8 @@ func _release_opening() -> void:
 	_last_character_view.clear()
 	if not opening_sequence.is_empty() and is_instance_valid(world.i01_props):
 		world.i01_props.settle_film_pour()
+	if is_instance_valid(world):
+		world.settle_film_wake()
 	if is_instance_valid(world) and is_instance_valid(world.room_sound):
 		world.room_sound.set_film_active(false)
 	_stop_opening_voice()

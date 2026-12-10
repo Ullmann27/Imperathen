@@ -586,6 +586,14 @@ func _collide(room: Node3D, placed: Array) -> void:
 			seat.set_meta("seat_prop", record.prop)
 			body.add_child(seat)
 			seat.add_to_group("valdora_seats")
+		if Kit.SLEEP_TOPS.has(record.prop):
+			# Centre of the lying surface; its +X runs along the length (I01Wake).
+			var sleep := Marker3D.new()
+			sleep.name = "SleepPlace_" + str(body.get_child_count())
+			sleep.transform = record.transform * Transform3D(Basis.IDENTITY, Vector3.UP * float(Kit.SLEEP_TOPS[record.prop]))
+			sleep.set_meta("sleep_prop", record.prop)
+			body.add_child(sleep)
+			sleep.add_to_group("valdora_sleep_places")
 		if not record.collides:
 			continue
 		for part: Dictionary in Kit.collision(record.prop):

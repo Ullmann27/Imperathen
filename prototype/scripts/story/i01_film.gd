@@ -70,8 +70,9 @@ static func vid_a(data: Dictionary) -> Dictionary:
 	room.cues = [{"at":0.0, "kind":"hammer", "mode":"regular"}, {"at":0.0, "kind":"knife", "on":true},
 		{"at":0.2, "kind":"sfx", "id":"march_far"}, {"at":1.6, "kind":"sfx", "id":"cart_far"}]
 	var wake := _pause("i01_a_wake", "i01_bed", 3.0, "julia")
-	wake.cues = [{"at":0.0, "kind":"clip", "who":"player", "clip":"look"},
-		{"at":1.2, "kind":"gaze", "who":"player", "to":"silvanus"}]
+	# The boy lies on his pallet and wakes with Meshy's wake_up_and_look_up
+	# (I01Wake, sampled by main.gd on this clock); no clip cue on top of it.
+	wake.cues = [{"at":1.2, "kind":"gaze", "who":"player", "to":"silvanus"}]
 	var joke := _beat("i01_a_joke", "i01_door_ots", "I01_A_JOKE", 7.0, "silvanus", {"hold":0.46})
 	joke.cuts = [{"at":0.0, "shot_id":"i01_door_ots", "actor_id":"silvanus"},
 		{"at":0.70, "shot_id":"i01_react_julia", "actor_id":"silvanus"}]

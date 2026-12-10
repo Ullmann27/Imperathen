@@ -2988,6 +2988,7 @@
 - `func cue(action: String, preferred_style: String = "") -> void`
 - `func fall_drift(name_in_file: String) -> Vector3`
 - `func root_offset(name_in_file: String, seconds: float) -> Vector3`
+- `func library_clip_length(action: String) -> float`
 - `func sample_armed_pose(style: String, normalized: float) -> bool`
 - `func cue_unarmed(action: String) -> bool`
 - `func set_loaned_gear(enabled: bool) -> void`
@@ -3288,6 +3289,9 @@
 - `func prepare_cinematic_camera() -> void`
 - `func get_cinematic_anchor(key: String) -> Vector3`
 - `func get_cinematic_figure(actor_id: String) -> Node3D`
+- `func sample_film_wake(beat_id: String, seconds: float) -> void`
+- `func settle_film_wake() -> void`
+- `func film_wake_active() -> bool`
 - `func set_frontier_time(seconds: float) -> void`
 - `func get_frontier_npc_position(id: String) -> Vector3`
 - `func get_frontier_npc_info(id: String) -> Dictionary`
@@ -3737,6 +3741,15 @@
 - `func cup_node(owner: String) -> Node3D`
 - `func jug_node() -> Node3D`
 - `func held_cup_transform(owner: String) -> Transform3D`
+
+## prototype/scripts/world/village/i01_wake.gd
+
+- `extends RefCounted`
+- `static func body(beat_id: String, seconds: float) -> Dictionary`
+- `static func normalized(pose: Dictionary, length: float) -> float`
+- `static func yaw(place: Transform3D) -> float`
+- `static func origin(place: Transform3D, offset: Vector3, centre_height: float) -> Vector3`
+- `static func nearest_place(tree: SceneTree, near: Vector3, reach: float) -> Node3D`
 
 ## prototype/scripts/world/village/i01_water_motion.gd
 

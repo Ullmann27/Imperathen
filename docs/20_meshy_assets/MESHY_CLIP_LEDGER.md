@@ -7,14 +7,14 @@ Gesamt: 656 Clips
 
 | Status | Anzahl |
 |---|---|
-| aktiv (Code) | 55 |
-| aktiv (Bewegungssatz) | 64 |
+| aktiv (Code) | 57 |
+| aktiv (Bewegungssatz) | 63 |
 | namensgleich im Code, Bibliotheksnutzung nicht belegt | 8 |
-| eingeplant | 322 |
+| eingeplant | 321 |
 | ungeeignet | 127 |
 | zurückgestellt | 80 |
 
-## aktiv (Code) (55)
+## aktiv (Code) (57)
 
 | Clip | Gruppe | Sek. | Zielzustand | Beleg / Grund |
 |---|---|---|---|---|
@@ -61,6 +61,7 @@ Gesamt: 656 Clips
 | `sit_to_stand_transition_male` | Transitioning | 6.2 | Hinsetzen, Aufstehen, Knien | scripts/domain/story_reactions.gd |
 | `sitting_answering_questions` | Interacting | 9.7 | Hinsetzen, Aufstehen, Knien | scripts/domain/story_reactions.gd |
 | `sitting_clap` | Transitioning | 3.3 | Hinsetzen, Aufstehen, Knien | scripts/domain/story_reactions.gd |
+| `sleep_normally` | Sleeping | 1.7 | Liegen, Schlafen, Aufwachen | scripts/world/village/i01_wake.gd |
 | `spartan_kick` | Punching | 1.4 | Kampf, Abwehr, Training | scripts/visuals/village_person.gd |
 | `spear_walk` | Walking | 1.1 | Gehen in Varianten | scripts/cinematic/i00_legion.gd |
 | `stand_and_drink` | Drinking | 8.9 | Trinken | scripts/domain/story_reactions.gd |
@@ -71,10 +72,11 @@ Gesamt: 656 Clips
 | `talk_with_left_hand_on_hip` | Interacting | 5.2 | Gesten, Zuhören, Gefühle | scripts/domain/story_reactions.gd |
 | `talk_with_left_hand_raised` | Interacting | 4.6 | Gesten, Zuhören, Gefühle | scripts/visuals/conversation_performance.gd, scripts/visuals/meshy_motion_library.gd, scripts/visuals/village_person.gd |
 | `talk_with_right_hand_open` | Interacting | 3.7 | Gesten, Zuhören, Gefühle | scripts/domain/story_reactions.gd, scripts/visuals/conversation_performance.gd, scripts/visuals/meshy_motion_library.gd (+1 weitere) |
+| `wake_up_and_look_up` | Sleeping | 3.5 | Liegen, Schlafen, Aufwachen | scripts/world/village/i01_wake.gd |
 | `walking_woman` | Walking | 1.0 | Gehen in Varianten | scripts/visuals/resident_walk_style.gd |
 | `wave_one_hand` | Interacting | 4.1 | Gesten, Zuhören, Gefühle | scripts/visuals/village_person.gd |
 
-## aktiv (Bewegungssatz) (64)
+## aktiv (Bewegungssatz) (63)
 
 | Clip | Gruppe | Sek. | Zielzustand | Beleg / Grund |
 |---|---|---|---|---|
@@ -128,7 +130,6 @@ Gesamt: 656 Clips
 | `simple_kick` | AttackingwithWeapon | 2.3 | Kampf, Abwehr, Training | assets/meshy/motions/move_sets.json |
 | `sit_cross_legged_on_floor` | Transitioning | 2.5 | Hinsetzen, Aufstehen, Knien | assets/meshy/motions/move_sets.json |
 | `situps` | WorkingOut | 2.3 | Hinsetzen, Aufstehen, Knien | assets/meshy/motions/move_sets.json |
-| `sleep_normally` | Sleeping | 1.7 | Liegen, Schlafen, Aufwachen | assets/meshy/motions/move_sets.json |
 | `stand_and_chat` | Interacting | 5.2 | Gesten, Zuhören, Gefühle | assets/meshy/motions/move_sets.json |
 | `stand_dodge` | Transitioning | 1.4 | Getroffen werden, Stürzen, Sterben | assets/meshy/motions/move_sets.json |
 | `stand_dodge_1` | Transitioning | 1.3 | Getroffen werden, Stürzen, Sterben | assets/meshy/motions/move_sets.json |
@@ -156,7 +157,7 @@ Gesamt: 656 Clips
 | `sleep` | Sleeping | 5.7 | Liegen, Schlafen, Aufwachen | scripts/domain/city_life.gd, scripts/domain/world_clock.gd |
 | `victory` | Acting | 8.5 | Gesten, Zuhören, Gefühle | scripts/battle/battle_model.gd, scripts/battle/soldier_life.gd, scripts/city_trade.gd (+4 weitere) |
 
-## eingeplant (322)
+## eingeplant (321)
 
 | Clip | Gruppe | Sek. | Zielzustand | Beleg / Grund |
 |---|---|---|---|---|
@@ -448,7 +449,6 @@ Gesamt: 656 Clips
 | `unsteady_walk_b` | Walking | 3.0 | Verletzt, krank, alt oder betrunken | Verwundete, Alte, Gäste der Taberna |
 | `victory_cheer` | Acting | 9.3 | Gesten, Zuhören, Gefühle | sprechende Figuren, Zuschauer der Arena, Familie |
 | `victory_fist_pump` | Acting | 1.5 | Gesten, Zuhören, Gefühle | sprechende Figuren, Zuschauer der Arena, Familie |
-| `wake_up_and_look_up` | Sleeping | 3.5 | Liegen, Schlafen, Aufwachen | Familie im Haus, Kranke, Wachablösung |
 | `walk_backward` | Walking | 0.9 | Gehen in Varianten | rollengerecht: stolz (Offiziere), schleichend, rückwärts, Frauen |
 | `walk_backward_b` | Walking | 0.9 | Gehen in Varianten | rollengerecht: stolz (Offiziere), schleichend, rückwärts, Frauen |
 | `walk_backward_with_bow` | Walking | 1.5 | Gesten, Zuhören, Gefühle | sprechende Figuren, Zuschauer der Arena, Familie |

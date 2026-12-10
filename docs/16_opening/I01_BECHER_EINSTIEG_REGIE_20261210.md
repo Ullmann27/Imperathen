@@ -90,6 +90,8 @@ Hinweis: Die Regel „am Bild prüfen, nicht an grünen Tests“ stammt nicht au
 - Teilung der Aufnahme `I-01.contact.marcus`.
 - Marcus in der Sichtachse vom Haus aus: Es gibt keine.
 - Liegendes Aufwachen (`wake_up_and_look_up`): Es gibt keinen Liegemechanismus.
+  *Nachtrag 10.12.2026:* Inzwischen umgesetzt in `prototype/scripts/world/village/i01_wake.gd`. In E1 schläft der Junge auf dem Familienlager (`sleep_normally`), in E2 wacht er dort auf (`wake_up_and_look_up`). Beides sind gekaufte Meshy-Clips. Ab E3 steht er am Tisch, der Schnitt ist die Ellipse.
+  Das Aufstehen (`stand_up_1`) bleibt draußen: Vom Lager aus verdecken Tisch und offener Türflügel den Vater in der Tür (gemessen). Außerdem liefe es nur außerhalb des Bildes.
 - Silvanus trinkt (`sit_and_drink`, `stand_and_drink`).
 - Neue Ereignis-IDs `I-01.cup.coin` und `I-01.coin.table`.
 

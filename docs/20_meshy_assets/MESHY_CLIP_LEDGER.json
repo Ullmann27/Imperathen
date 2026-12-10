@@ -3,10 +3,10 @@
  "source": "prototype/assets/meshy/motions/catalog.json",
  "total": 656,
  "counts": {
-  "aktiv": 55,
-  "aktiv_bewegungssatz": 64,
+  "aktiv": 57,
+  "aktiv_bewegungssatz": 63,
   "aktiv_namensgleich": 8,
-  "eingeplant": 322,
+  "eingeplant": 321,
   "ungeeignet": 127,
   "zurueckgestellt": 80
  },
@@ -5463,9 +5463,9 @@
    "sub_category": "Sleeping",
    "seconds": 1.7,
    "loop": true,
-   "status": "aktiv_bewegungssatz",
+   "status": "aktiv",
    "state": "Liegen, Schlafen, Aufwachen",
-   "note": "assets/meshy/motions/move_sets.json"
+   "note": "scripts/world/village/i01_wake.gd"
   },
   {
    "key": "sleep_on_desk",
@@ -6629,9 +6629,9 @@
    "sub_category": "Sleeping",
    "seconds": 3.5,
    "loop": false,
-   "status": "eingeplant",
+   "status": "aktiv",
    "state": "Liegen, Schlafen, Aufwachen",
-   "note": "Familie im Haus, Kranke, Wachablösung"
+   "note": "scripts/world/village/i01_wake.gd"
   },
   {
    "key": "walk_backward",

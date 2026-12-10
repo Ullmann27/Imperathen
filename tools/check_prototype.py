@@ -246,6 +246,7 @@ def main():
             ("i01_family_eyeline", ["--fixed-fps", "60", "--script", "res://tests/i01_family_eyeline_test.gd"], "I01_FAMILY_EYELINE"),
             ("i01_family_eyeline_alternate", ["--fixed-fps", "60", "--script", "res://tests/i01_family_eyeline_test.gd", "--", "--alternate"], "I01_FAMILY_EYELINE"),
             ("i01_flow", ["--fixed-fps", "60", "--script", "res://tests/i01_flow_test.gd"], "I01_FLOW_PASS"),
+            ("i01_wake", ["--fixed-fps", "60", "--script", "res://tests/i01_wake_test.gd"], "I01_WAKE_PASS"),
             ("i01_water_interaction", ["--fixed-fps", "60", "--script", "res://tests/i01_water_interaction_test.gd"], "I01_WATER_INTERACTION_PASS"),
             ("i01_well_asset_contract", ["--script", "res://tests/i01_well_asset_contract_test.gd"], "I01_WELL_ASSET_PASS"),
             ("well_rope_splash", ["--fixed-fps", "60", "--script", "res://tests/well_rope_splash_test.gd"], "WELL_ROPE_SPLASH_PASS"),

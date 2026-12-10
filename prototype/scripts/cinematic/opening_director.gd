@@ -10,6 +10,7 @@ const HistoricalStage = preload("res://scripts/cinematic/i00_stage.gd")
 const RegionalTerrain := preload("res://scripts/world/regional_terrain.gd")
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
 const I01 = preload("res://scripts/story/i01_three_cups.gd")
+const I01Wake = preload("res://scripts/world/village/i01_wake.gd")
 const GazeMark = preload("res://scripts/cinematic/gaze_mark.gd")
 const ImperialIntro = preload("res://scripts/ui/imperial_intro.gd")
 ## Authored framings assume 16:9. On a narrower screen (Fold7 inner display
@@ -901,6 +902,17 @@ func _i01_framing(id: String) -> Array:
 				face, face, 42.0, 41.0]
 		"i01_bed", "i01_choice":
 			var boy := _mission_figure("player")
+			var place: Node3D = I01Wake.nearest_place(get_tree(), boy.global_position, 3.0) if id == "i01_bed" and is_instance_valid(boy) and str(boy.get("clip")) in I01Wake.CLIPS else null
+			if place != null:
+				# E2 „Junge am Lager“: close on his face from the room side of
+				# the pallet, a little toward his feet; the head end is the
+				# place's +X, the room its +Z (wall props face the room).
+				var head := _face_anchor(boy, boy.global_position)
+				var along := place.global_basis.x.normalized()
+				var room := place.global_basis.z.normalized()
+				var eye := head - along * 0.10 - Vector3.UP * 0.02
+				return [head + room * 0.78 - along * 0.32 + Vector3.UP * 0.78, head + room * 0.72 - along * 0.30 + Vector3.UP * 0.74,
+					eye, eye, 40.0, 37.0]
 			var origin := boy.global_position if is_instance_valid(boy) else _anchor("i01_bed") + Vector3.UP * 0.9
 			var partner := _mission_figure("julia")
 			var facing := partner.global_position if is_instance_valid(partner) else _anchor("i01_julia") + Vector3.UP * 0.9
