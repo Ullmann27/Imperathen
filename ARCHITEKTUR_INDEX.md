@@ -60,6 +60,9 @@
 - `func set_world_active(active: bool) -> void`
 - `func set_film_active(active: bool) -> void`
 - `func is_active() -> bool`
+- `func begin_handover() -> void`
+- `func end_handover() -> void`
+- `func loop_position(loop: String) -> float`
 - `func set_hammer(mode: String) -> void`
 - `func set_knife(active: bool) -> void`
 - `func play_event(id: String, at: Variant = null) -> bool`
@@ -3997,7 +4000,7 @@
 - `static func label(parent: Node3D, words: String, location: Vector3, color: Color = Color(0.94, 0.88, 0.72), font_size: int = 40) -> Label3D`
 - `static func roof(parent: Node3D, width: float, depth: float, wall_height: float, rise: float, paint: Material) -> MeshInstance3D`
 - `static func hut(parent: Node3D, stone: Material, timber: Material, tiles: Material, solid: bool = true) -> Node3D`
-- `static func person(parent: Node3D, role: String, home := "italia", age := 18) -> Node3D`
+- `static func person(parent: Node3D, role: String, home := "italia", age := 18, lift := 0.0) -> Node3D`
 - `static func tree(parent: Node3D, at: Vector3, height: float, bark: Material, foliage: Material, solid: bool = true) -> Node3D`
 - `static func textured_surface(texture: Texture2D, tint: Color, repeat: float, normal: Texture2D = null) -> StandardMaterial3D`
 - `static func place_model(parent: Node3D, path: String, at: Vector3, yaw: float, width: float, solid: bool = false) -> Node3D`
