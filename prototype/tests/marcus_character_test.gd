@@ -47,6 +47,11 @@ func _run() -> void:
 	_check(friend.identity == "marcus" and friend.is_marcus_figure() and friend.meshy_asset_id == Meshy.YOUTH_FRIEND
 		and not Person.MarcusModel.owns(friend.active_model_path),"Actual campaign uses the village friend's own figure, not the arena Marcus")
 	_check(not Person.MarcusModel.owns(hero.active_model_path),"Player identity is untouched")
+	# Seated before the first LOD reload: the figure's lift is known when the
+	# model is placed, so he does not hover 0.9 m above his capsule.
+	var space := world.get_node("Marcus/PersonalSpace") as CollisionShape3D
+	var sole := space.global_position.y - (space.shape as CapsuleShape3D).height * 0.5
+	_check(absf(friend.body.global_position.y - sole) < 0.01, "The village friend stands at the foot of his capsule from creation: model %.3f, capsule foot %.3f" % [friend.body.global_position.y, sole])
 	friend.meshy_asset_id = ""
 	_check(friend._path(0).is_empty(),"Without his own figure the village friend is absent, not replaced by the arena Marcus")
 	# The arena Marcus keeps his own four-tier family with eyeballs and tunic.

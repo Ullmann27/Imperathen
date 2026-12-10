@@ -1216,7 +1216,8 @@ func _create_companion_and_training() -> void:
 	shape.position.y = 0.9
 	_companion.add_child(shape)
 	add_child(_companion)
-	Art.person(_companion,"companion","italia",12).position.y = 0.9
+	# Seated at its capsule from the first frame (not only after a LOD reload).
+	Art.person(_companion,"companion","italia",12,0.9)
 	_companion_label = Art.label(_companion, "Marcus · E\nGefährten kennenlernen", Vector3(0, 2.05, 0), Color(0.85, 0.92, 0.74), 36)
 	_companion_label.font_size = 24
 	_companion_label.pixel_size = 0.0024
