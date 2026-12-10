@@ -53,6 +53,18 @@
 - `extends Node3D`
 - `func build() -> void`
 
+## prototype/scripts/audio/room_sound.gd
+
+- `extends Node3D`
+- `func sync_state(state: Dictionary) -> void`
+- `func set_world_active(active: bool) -> void`
+- `func set_film_active(active: bool) -> void`
+- `func is_active() -> bool`
+- `func set_hammer(mode: String) -> void`
+- `func set_knife(active: bool) -> void`
+- `func play_event(id: String, at: Variant = null) -> bool`
+- `func snapshot() -> Dictionary`
+
 ## prototype/scripts/audio/voice_lines.gd
 
 - `extends RefCounted`
@@ -312,6 +324,11 @@
 - `func restore_target() -> void`
 - `func sample(delta: float) -> bool`
 
+## prototype/scripts/cinematic/gaze_mark.gd
+
+- `extends Node3D`
+- `func gaze_anchor() -> Vector3`
+
 ## prototype/scripts/cinematic/i00_camp_scenery.gd
 
 - `extends RefCounted`
@@ -357,7 +374,7 @@
 ## prototype/scripts/cinematic/opening_checkpoint.gd
 
 - `extends RefCounted`
-- `static func write(world_id: String, sequence_id: String, index: int, completed: bool, path: String = PATH) -> Error`
+- `static func write(world_id: String, sequence_id: String, index: int, completed: bool, path: String = PATH, sequence_version: int = 0) -> Error`
 - `static func read(world_id: String, path: String = PATH) -> Dictionary`
 
 ## prototype/scripts/cinematic/opening_director.gd
@@ -367,6 +384,7 @@
 - `signal shot_finished(shot_id: String)`
 - `func setup(world: Node3D) -> bool`
 - `func play(next_shot: String, seconds: float, reduce_motion := false, beat_seconds: float = -1.0, shot_fraction: float = 0.0) -> bool`
+- `func set_film_cues(cues: Array, standing_gaze: Dictionary) -> void`
 - `func begin_beat(actor_id: String, beat_id := "", line_duration := 0.0, line_id := "") -> void`
 - `func begin_intro_bridge(reduce_motion: bool, _quality := "balanced") -> bool`
 - `static func intro_bridge_mix(seconds: float, reduce_motion: bool) -> float`
@@ -1665,6 +1683,7 @@
 
 - `extends RefCounted`
 - `static func vid_a(data: Dictionary) -> Dictionary`
+- `static func cue_state(sequence: Dictionary, index: int) -> Dictionary`
 - `static func vid_b(data: Dictionary) -> Dictionary`
 - `static func vid_c_beats(data: Dictionary, chapter: String, location: String) -> Array[Dictionary]`
 - `static func restore(data: Dictionary, sequence_id: String) -> Dictionary`
@@ -1698,6 +1717,7 @@
 - `static func expected_events(s: Dictionary) -> Array`
 - `static func validate(screenplay: Dictionary, completed: int) -> String`
 - `static func migrate(child: Dictionary) -> bool`
+- `static func choice_point(action: String) -> String`
 - `static func interactables(data: Dictionary, reason_for: Callable) -> Array[Dictionary]`
 - `static func hook_lines(data: Dictionary, step_id: String) -> Array[String]`
 - `static func hud_place(step: Dictionary) -> String`
@@ -2713,6 +2733,8 @@
 - `static func youth_friend_installed() -> bool`
 - `static func has_complete_set(stable_id: String) -> bool`
 - `static func path_for(stable_id: String, age: int, level: int) -> String`
+- `static func tier_level(stable_id: String, level: int) -> int`
+- `static func tier_path(stable_id: String, level: int) -> String`
 - `static func family_prefix(stable_id: String) -> String`
 
 ## prototype/scripts/visuals/meshy_equipment.gd
