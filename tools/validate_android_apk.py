@@ -131,7 +131,12 @@ CHAPTER_STORY_RESOURCES = (
     "assets/story/chapter1_abilities.json",
     "scripts/story/mission_data.gd",
     "assets/story/missions/band1/index.json",
-    *(f"assets/story/missions/band1/{mission}.json" for mission in ("I-01", "I-03", "I-04", "I-05", "I-06", "I-07", "I-09")),
+    *(f"assets/story/missions/band1/I-{number:02d}.json" for number in range(1, 15)),
+)
+COMPANION_STORY_RESOURCES = (
+    "scripts/story/companion_story.gd",
+    "scripts/story/companion_follow.gd",
+    "scripts/world/companion_world.gd",
 )
 FIRST_MORNING_RESOURCES = (
     "scripts/story/i01_three_cups.gd",
@@ -505,6 +510,7 @@ FEATURE_RESOURCE_GROUPS = (
     ("childhood_content", CHILDHOOD_RESOURCES),
     ("campaign_bible_content", CAMPAIGN_BIBLE_RESOURCES),
     ("chapter_story_content", CHAPTER_STORY_RESOURCES),
+    ("companion_story_content", COMPANION_STORY_RESOURCES),
     ("first_morning_content", FIRST_MORNING_RESOURCES),
     ("valdora_smart_objects_content", VALDORA_SMART_OBJECT_RESOURCES),
     ("valdora_water_fx_content", VALDORA_WATER_FX_RESOURCES),
