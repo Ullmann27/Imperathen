@@ -1807,6 +1807,8 @@ func _opening_present() -> void:
 	var beat: Dictionary = opening_sequence.beats[opening_index]
 	if is_instance_valid(world.i01_props) and (opening_sequence.id != I01Film.VID_B or opening_index > 0):
 		world.i01_props.settle_film_pour()
+	if is_instance_valid(world.room_sound):
+		world.room_sound.set_film_active(str(opening_sequence.id) in [I01Film.VID_A, I01Film.VID_B])
 	if bool(beat.get("await_choice", false)) and not _film_choice_open(beat) and opening_index < opening_sequence.beats.size() - 1:
 		# Resumed after the choice was committed: never offer or commit it twice.
 		opening_index += 1
@@ -2363,6 +2365,8 @@ func _release_opening() -> void:
 	_last_character_view.clear()
 	if not opening_sequence.is_empty() and is_instance_valid(world.i01_props):
 		world.i01_props.settle_film_pour()
+	if is_instance_valid(world) and is_instance_valid(world.room_sound):
+		world.room_sound.set_film_active(false)
 	_stop_opening_voice()
 	opening_bridge_elapsed = -1.0
 	if is_instance_valid(opening_director):

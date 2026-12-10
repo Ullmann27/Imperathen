@@ -67,10 +67,13 @@ var opening_props = preload("res://scripts/world/village/opening_props.gd").new(
 ## I-01 cups and jug follow the saved morning state (presentation only).
 ## Created with the scene so worlds that never build it own no orphan node.
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
+const RoomSound = preload("res://scripts/audio/room_sound.gd")
 const I02Props = preload("res://scripts/world/village/i02_props.gd")
 const I03Props = preload("res://scripts/world/village/i03_props.gd")
 const I04Props = preload("res://scripts/world/village/i04_props.gd")
 var i01_props: Node3D
+## Eaves, hearth, hammer and the well of the I-01 morning (scripts/audio/room_sound.gd).
+var room_sound: Node3D
 var i02_props: Node3D
 var i03_props: Node3D
 var i04_props: Node3D
@@ -314,6 +317,8 @@ func sync_state(state: Dictionary) -> void:
 	if is_instance_valid(i01_props):
 		var father: Node3D = village_life_world.actors.get("silvanus")
 		i01_props.sync_state(state, _figure, father.get_node_or_null("Figure") if is_instance_valid(father) else null)
+	if is_instance_valid(room_sound):
+		room_sound.sync_state(state)
 	if is_instance_valid(i02_props):
 		i02_props.sync_state(state, _figure)
 	if is_instance_valid(i03_props):
@@ -439,6 +444,8 @@ func set_active(active: bool) -> void:
 	_active = active
 	if is_instance_valid(i01_props):
 		i01_props.set_world_active(active)
+	if is_instance_valid(room_sound):
+		room_sound.set_world_active(active)
 	if active:
 		set_menu_flight(false)
 	population.set_active(active)
@@ -928,6 +935,8 @@ func _build_scene() -> void:
 	add_child(opening_props)
 	i01_props = I01Props.new()
 	add_child(i01_props)
+	room_sound = RoomSound.new()
+	add_child(room_sound)
 	i02_props = I02Props.new()
 	add_child(i02_props)
 	i03_props = I03Props.new()
