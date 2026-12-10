@@ -70,14 +70,20 @@ func _check_figure(origin: String) -> void:
 	person.cancel_action()
 	# Falls in open ground: all three own falls in turn, each landing lying.
 	var falls: Array[String] = []
-	for fall in 3:
+	for fall in 2:
 		person.cue("death")
 		falls.append(person._file_clip)
 		person.cancel_action()
 	falls.sort()
-	_check(falls == ["death", "dying_backwards", "knock_down"], id + " open ground takes every own fall in turn: " + str(falls))
+	_check(falls.has("death") and falls.has("dying_backwards"), id + " open ground takes every own fall in turn: " + str(falls))
 	for name: String in Person.COMBAT_REACTIONS.death:
-		_check(person.fall_drift(name).length() > .5, id + " fall clip travels as measured: " + name + " " + str(person.fall_drift(name)))
+		_check(person.fall_drift(name).length() > .5 and person.fall_drift(name).length() < 1.0, id + " fall clip lands as measured: " + name + " " + str(person.fall_drift(name)))
+	# No reaction may make the body jump on its first frame (knock_down's
+	# root starts 1.4 m off its rest place and stays out).
+	for action: String in Person.COMBAT_REACTIONS:
+		for name: String in Person.COMBAT_REACTIONS[action]:
+			_check(person.root_offset(name, 0.0).length() < Person.REACTION_START_LIMIT, id + " " + name + " starts at the body: " + str(person.root_offset(name, 0.0)))
+	_check(person.root_offset("knock_down", 0.0).length() > 1.0, id + " knock_down still starts away from the body, so it stays out")
 	# A wall right behind the figure: no backward fall may be chosen.
 	var back: Vector3 = person.fall_drift("dying_backwards").normalized()
 	var wall := StaticBody3D.new()
@@ -90,7 +96,7 @@ func _check_figure(origin: String) -> void:
 	wall.global_transform = Transform3D(Basis.looking_at(back, Vector3.UP), person.global_position + back * .7 + Vector3.UP * 1.25)
 	await physics_frame
 	await physics_frame
-	_check(not person._fall_has_room("dying_backwards") and not person._fall_has_room("knock_down"), id + " the wall 0.7 m behind blocks both backward falls")
+	_check(not person._fall_has_room("dying_backwards"), id + " the wall 0.7 m behind blocks the backward fall")
 	_check(person._fall_has_room("death"), id + " the forward fall keeps its room in front")
 	var walled: Array[String] = []
 	for fall in 4:

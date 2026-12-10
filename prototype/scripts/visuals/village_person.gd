@@ -138,9 +138,14 @@ const ENEMY_CUE_BLENDS := {"block":0.32,"hit":0.18,"attack":0.12}
 ## on their pelvis tracks (10.12.2026): hit and hit_reaction_b stay in place
 ## and end standing; hit_reaction drifts 1.0 m sideways and stays out, the
 ## stance would pull the body back across the floor. death falls 0.65 m
-## forward, dying_backwards 0.83 m and knock_down 0.76 m backward; all three
-## end lying (pelvis 0.19 to 0.25 m above the floor).
-const COMBAT_REACTIONS := {"hit": ["hit", "hit_reaction_b"], "death": ["death", "dying_backwards", "knock_down"]}
+## forward and dying_backwards 0.85 m backward, both end lying (pelvis about
+## 0.2 m above the floor). knock_down stays out: its root starts 1.4 m from
+## the body and ends 2.1 m away, so the body would jump at its first frame
+## (seen in the rendered check of 10.12.2026).
+const COMBAT_REACTIONS := {"hit": ["hit", "hit_reaction_b"], "death": ["death", "dying_backwards"]}
+## A reaction clip whose root starts farther than this from its rest place
+## would make the body jump on its first frame.
+const REACTION_START_LIMIT := 0.15
 const COMBAT_CAST_FILES := "res://assets/meshy/characters/combat_"
 ## Beyond the pelvis drift a fallen body still reaches shoulders and crown.
 const FALL_BODY_REACH := 0.9
@@ -1189,9 +1194,17 @@ func _fall_has_room(name_in_file: String) -> bool:
 	return space.intersect_ray(query).is_empty()
 
 
-## Horizontal travel of the root bone over a clip of the figure's own file,
-## in world space; zero without a skeleton or a root position track.
+## Where the body lies at the end of a fall clip of the figure's own file:
+## the root bone's horizontal offset from its rest place, in world space.
 func fall_drift(name_in_file: String) -> Vector3:
+	if not animator or not animator.has_animation(name_in_file):
+		return Vector3.ZERO
+	return root_offset(name_in_file, animator.get_animation(name_in_file).length)
+
+
+## Horizontal offset of the root bone from its rest place at a clip second,
+## in world space; zero without a skeleton or a root position track.
+func root_offset(name_in_file: String, seconds: float) -> Vector3:
 	if not animator or not animator.has_animation(name_in_file) or not is_instance_valid(_motion.skeleton):
 		return Vector3.ZERO
 	var skeleton: Skeleton3D = _motion.skeleton
@@ -1207,7 +1220,7 @@ func fall_drift(name_in_file: String) -> Vector3:
 	for track in animation.get_track_count():
 		if animation.track_get_type(track) != Animation.TYPE_POSITION_3D or str(animation.track_get_path(track).get_concatenated_subnames()) != bone_name:
 			continue
-		var travel := animation.position_track_interpolate(track, animation.length)-animation.position_track_interpolate(track, 0.0)
+		var travel := animation.position_track_interpolate(track, clampf(seconds, 0.0, animation.length))-skeleton.get_bone_rest(root).origin
 		return (skeleton.global_basis*travel).slide(Vector3.UP)
 	return Vector3.ZERO
 
