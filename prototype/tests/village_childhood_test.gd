@@ -147,9 +147,13 @@ func _test_fresh_opt_in_and_legacy() -> void:
 	_check(model.data.village.economy.people.size() == 14 and Life.npc_catalog(model.data).size() == 10, "Parents and smith reuse the fourteen real adults and expand seven dialogue people to ten")
 	_check(model.data.buildings.is_empty() and _current(model) == "i01_choice", "Family beginning needs no newly built hut and opens with the I-01 morning choice")
 	_check(Life.relationship(model.data, "julia").met and Life.relationship(model.data, "silvanus").met and not Life.relationship(model.data, "sextus").met, "Parents are already known; the smith is met in play")
-	# Screenplay v4: during the open I-01 morning the parents are at the breakfast
-	# table; afterwards they return to the authored points of the family steps.
-	_check(Life.actor_position(model.data, "julia") == I01.POINTS.julia_table and Life.actor_position(model.data, "silvanus") == I01.POINTS.silvanus_table, "Parents are at the breakfast table during the I-01 morning")
+	# VID-A v4: during the open I-01 morning Julia is at the breakfast table and
+	# Silvanus hangs the door until breakfast; he sits at the table for the meal
+	# and afterwards both return to the authored points of the family steps.
+	_check(Life.actor_position(model.data, "julia") == I01.POINTS.julia_table and Life.actor_position(model.data, "silvanus") == I01.POINTS.silvanus_door, "Julia is at the breakfast table and Silvanus at the open door during the I-01 morning")
+	var at_meal: Dictionary = model.data.duplicate(true)
+	at_meal.village.childhood.screenplay.i01_meal = "done"
+	_check(Life.actor_position(at_meal, "julia") == I01.POINTS.julia_table and Life.actor_position(at_meal, "silvanus") == I01.POINTS.silvanus_table, "At breakfast both parents are at the table")
 	var after_morning = _new()
 	_check(_morning(after_morning), "The I-01 morning can be played through its commands")
 	_check(Life.actor_position(after_morning.data, "julia") == I01.POINTS.julia_table and Life.actor_position(after_morning.data, "silvanus") == Childhood.POINTS.father, "After breakfast Julia stays at the table for her errand and Silvanus goes to his door work")

@@ -79,9 +79,8 @@ func _run() -> void:
 	game._opening_skip()
 	game._opening_next()
 	game._opening_skip()
-	game.opening_overlay.choice_requested.emit("i01_yard")
-	game._opening_skip()
-	game._opening_next()
+	# I-01 VID-A v4 hands over by itself; the boy then takes the yard way.
+	game._command("village_childhood_action", {"action_id":"i01_yard"})
 	_check(game.screen == "playing" and int(game.model.data.player.age) == 12, "The new life reaches the village as the boy")
 	await _frames()
 	var training: Dictionary = game.model.data.village.get("training", {})

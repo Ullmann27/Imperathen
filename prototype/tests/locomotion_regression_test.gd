@@ -47,10 +47,8 @@ func _run() -> void:
 	game._opening_skip()
 	game._opening_next()
 	game._opening_skip()
-	# I-01 VID-A waits for the player's morning choice (screenplay v4).
-	game.opening_overlay.choice_requested.emit("i01_yard")
-	game._opening_skip()
-	game._opening_next()
+	# I-01 VID-A v4 hands over by itself; the boy then takes the yard way.
+	game._command("village_childhood_action", {"action_id":"i01_yard"})
 	await _frames(5)
 	_check(game.screen == "playing" and Childhood.enabled(game.model.data), "Production openings hand a new child to the actual game")
 	if game.screen != "playing" or not is_instance_valid(game.ui._touch_pad):

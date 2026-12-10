@@ -174,11 +174,10 @@ func _to_lane() -> bool:
 	game._opening_skip()
 	game._opening_next()
 	await frames(6)
+	# I-01 VID-A v4 hands over by itself; the boy then walks to Julia.
 	game._opening_skip()
-	await _press_choice("i01_talk")
-	game._opening_skip()
-	game._opening_next()
 	await frames(6)
+	check(game.screen == "playing" and bool(game._command("village_childhood_action", {"action_id":"i01_talk"}).get("ok", false)), "I-01 morning: talking to Julia is chosen in play")
 	for _index in 40:
 		if game.screen == "opening":
 			# Films between the earlier steps: decide open choices, then leave.

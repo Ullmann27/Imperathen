@@ -172,8 +172,7 @@ func _enter_village() -> void:
 	await _frames(5)
 	for i in 2:
 		if game.screen == "opening":
-			game._opening_skip()
-			game._opening_choose("i01_yard")
+			# I-00 needs Next; I-01 VID-A v4 hands over to play by itself.
 			game._opening_skip()
 			game._opening_next()
 			await _frames(12)

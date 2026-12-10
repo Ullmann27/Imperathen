@@ -264,9 +264,8 @@ func _run() -> void:
 	game.opening_overlay._request_advance()
 	_check(game.screen=="opening" and game.opening_sequence.id=="childhood_home","Actual I-01 family scene")
 	game.opening_overlay._request_skip()
-	game.opening_overlay.choice_requested.emit("i01_yard")
-	game.opening_overlay._request_skip()
-	game.opening_overlay._request_advance()
+	# I-01 VID-A v4 hands over by itself; the boy then takes the yard way.
+	game._command("village_childhood_action", {"action_id":"i01_yard"})
 	_check(game.screen=="playing","Actual opening hands off to the playable village")
 	_check(game.world.vegetation.visible,"Vegetation is not globally disabled in gameplay")
 	var at: Vector2 = I01.POINTS.well + Vector2(1.5,.3)
