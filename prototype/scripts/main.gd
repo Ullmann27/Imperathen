@@ -1748,6 +1748,18 @@ func _show_companion() -> void:
 
 
 func _begin_opening(sequence: Dictionary, start_index: int = 0) -> void:
+	# Play -> film (and one film into the next) hands the room over like
+	# film -> play: the world going quiet and the film taking the room are
+	# applied together, so eaves and hearth never stop and restart in between.
+	var room: Node = world.room_sound if is_instance_valid(world) and is_instance_valid(world.room_sound) else null
+	if room != null:
+		room.begin_handover()
+	_begin_opening_now(sequence, start_index)
+	if is_instance_valid(room):
+		room.end_handover()
+
+
+func _begin_opening_now(sequence: Dictionary, start_index: int) -> void:
 	if _partial_village:
 		for beat: Dictionary in sequence.get("beats", []):
 			var id := str(beat.get("actor_id", ""))
