@@ -12,6 +12,7 @@ const Watch := preload("res://scripts/domain/city_watch.gd")
 const Waystation := preload("res://scripts/world/regional_waystation.gd")
 const District := preload("res://scenes/city_support_district.tscn")
 const Trade := preload("res://scripts/city_trade.gd")
+const WatchSoldier := preload("res://scripts/visuals/watch_meshy_soldier.gd")
 const FIXTURE := "res://tests/fixtures/mission_bridge_data/handoff_i02_correct_v5.json"
 # Independent source receipts: docs/44_integration/evolution/asset-{sextus,vibius}-stage.json
 # and, for every named resident with a Meshy figure of their own, MANIFEST.sha256 of the
@@ -247,6 +248,12 @@ func _role(scope: String, id: String, job: String) -> Dictionary:
 	# A presentation-only slot (city, market, merchant, waystation) cannot borrow a
 	# named owner's face.
 	var approved := scope in ["village_story","village_frontier"] and has_parts
+	# Casting decision by Heinz, 10.12.2026: the commissioned Meshy fighters of
+	# COMBAT_CAST (officer, spearman, legionary; first admitted for the I-00
+	# legion) may play the market watch. Only that scope, and only while every
+	# one of them is installed with all four tiers (WatchSoldier.cast_complete).
+	if scope == "market_watch":
+		approved = WatchSoldier.cast_complete()
 	var row := {"id":id,"occupation":job,"cast_complete":approved,"observed":false,"visible_meshes":0}
 	roles[ticket] = row
 	if not approved:

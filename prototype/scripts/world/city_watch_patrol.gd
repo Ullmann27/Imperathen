@@ -1,10 +1,12 @@
 extends Node3D
 ## A visiting market escort (creative campaign extension), walking on the same
-## baked road graph as urban commuters. The visible bodies use army roster UIDs.
+## baked road graph as urban commuters. The visible bodies use army roster UIDs
+## and the owner's own Meshy fighters (watch_meshy_soldier.gd); the rejected
+## formation bodies of soldier_visual.gd stay locked.
 const Watch = preload("res://scripts/domain/city_watch.gd")
 const Streets = preload("res://scripts/domain/city_streets.gd")
 const Slots = preload("res://scripts/battle/formation_slots.gd")
-const Soldier = preload("res://scripts/visuals/soldier_visual.gd")
+const WatchSoldier = preload("res://scripts/visuals/watch_meshy_soldier.gd")
 const MeshyCore = preload("res://scripts/character_core/meshy_core_adapter.gd")
 const Era = preload("res://scripts/domain/era_registry.gd")
 const Touch = preload("res://scripts/ui/touch_action.gd")
@@ -38,9 +40,13 @@ var _yield: Touch
 var _answer: Touch
 
 func setup(host: Node3D, streets: Streets, hud: Control) -> bool:
-	if not Soldier.has_admitted_formation_cast():
-		# No active collisions, threats or invisible interactable quest bodies.
+	# The watch is fielded only with its admitted Meshy fighters (COMBAT_CAST).
+	# Without them: no active collisions, threats or invisible quest bodies.
+	if not WatchSoldier.cast_complete():
 		host._market_message("Stadtwache · Die Begegnung ist ohne freigegebene Figuren noch nicht verfügbar.")
+		return false
+	if streets == null or host.get("campaign") == null:
+		host._market_message("Stadtwache · Ohne Kampagne und Straßennetz ist die Begegnung nicht verfügbar.")
 		return false
 	city = host
 	records = Watch.roster(city.campaign.data)
@@ -112,12 +118,12 @@ func _add_soldier(person: Dictionary) -> void:
 	collider.shape = capsule
 	collider.position.y = 0.85
 	unit.add_child(collider)
-	var figure := Soldier.new()
+	var figure := WatchSoldier.new()
 	figure.name = "Soldier"
 	figure.detail = 1 if city.profile in ["balanced","low"] else 0
 	var role: String = ["officer","spear","heavy","heavy","spear","heavy"][bodies.size()]
 	figure.configure(role,int(person.appearance_seed))
-	# Company Blender meshes face +Z after glTF conversion. The city
+	# The Meshy exports face +Z after glTF conversion. The city
 	# CharacterBody navigation contract faces -Z; rotate only its visual.
 	figure.rotation.y = PI
 	unit.add_child(figure)
@@ -257,7 +263,9 @@ func tick(delta: float) -> void:
 		"scuffle":
 			contact_time += delta
 			var contact_phase := Combat.phase("jab_right",contact_time)
-			leader.get_node("Soldier").present("block",minf(1,contact_time/0.68),delta)
+			# The officer's own block clip at its recorded speed.
+			var block_model: WatchSoldier = leader.get_node("Soldier")
+			block_model.present("block",contact_time/maxf(block_model.clip_length("block"),0.01),delta)
 			if gap < 1.65 and contact_phase == "active" and _clear_path():
 				var hit: Dictionary = city.campaign.execute("city_watch_contact")
 				if hit.ok:
@@ -302,20 +310,21 @@ func _drive(body: CharacterBody3D, target: Vector3, speed: float, delta: float) 
 	var moving := movement.length_squared() > .000001
 	if moving:
 		body.rotation.y = rotate_toward(body.rotation.y, atan2(-movement.x,-movement.z),delta*4.0)
-	var model: Soldier = body.get_node("Soldier")
+	var model: WatchSoldier = body.get_node("Soldier")
 	if body == bodies[0] and phase == "scuffle":
 		return
 	# Actual displacement, not a perpetual one-second walk cycle, drives
 	# the imported gait. The column stops moving its feet when blocked.
 	var gait_phase := float(body.get_meta("city_watch_gait_phase",0.0))
 	if moving:
-		gait_phase = fposmod(gait_phase + movement.length()/float(Soldier.STRIDES.march),1.0)
+		# The figure's own march covers its measured stride per cycle.
+		gait_phase = fposmod(gait_phase + movement.length()/model.stride("march"),1.0)
 		body.set_meta("city_watch_gait_phase",gait_phase)
 		model.present("march",gait_phase,delta)
 	else:
-		# Breathing advances in time. Keep the march phase at the last
-		# collision-resolved footfall for the first step after a stop.
-		var idle_phase := fposmod(float(body.get_meta("city_watch_idle_phase", gait_phase)) + delta / 2.0, 1.0)
+		# Breathing advances in time at the idle clip's recorded speed. Keep the
+		# march phase at the last collision-resolved footfall for the first step.
+		var idle_phase := fposmod(float(body.get_meta("city_watch_idle_phase", gait_phase)) + delta / maxf(model.clip_length("idle"),0.01), 1.0)
 		body.set_meta("city_watch_idle_phase", idle_phase)
 		model.present("idle", idle_phase, delta)
 
@@ -325,7 +334,7 @@ func _update_detail(body: CharacterBody3D) -> void:
 		# IK may be disabled beyond the existing close presentation range.
 		(body as CharacterCore).set_ik_enabled(_gap(body) < (8.0 if city.profile == "low" else 24.0))
 		return
-	var figure: Soldier = body.get_node("Soldier")
+	var figure: WatchSoldier = body.get_node("Soldier")
 	var gap := _gap(body)
 	var near_range := 8.0 if city.profile == "low" else 16.0
 	var far_range := 36.0 if city.profile == "low" else 58.0

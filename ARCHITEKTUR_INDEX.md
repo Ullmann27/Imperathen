@@ -3040,6 +3040,17 @@
 - `static func far_foot_contacts(profile_id: String) -> bool`
 - `func world_foot_supported(side: String) -> bool`
 
+## prototype/scripts/visuals/watch_meshy_soldier.gd
+
+- `extends Node3D`
+- `static func cast_complete() -> bool`
+- `func configure(new_role: String, _appearance_seed: int = 0) -> void`
+- `func set_detail(level: int) -> void`
+- `func asset() -> String`
+- `func stride(clip: String = "march") -> float`
+- `func clip_length(clip: String) -> float`
+- `func present(pose: String, phase: float, _delta: float) -> void`
+
 ## prototype/scripts/visuals/workplace_stock.gd
 
 - `extends RefCounted`
