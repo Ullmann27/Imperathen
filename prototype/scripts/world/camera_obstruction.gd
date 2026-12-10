@@ -7,6 +7,13 @@ const MARGIN := 0.015
 const CONTACT_GAP := 0.005
 const RECOVERY_LIMIT := 1.0
 const RECOVERY_STEPS := 8
+## Lens feelers: geometry this close in front of the lens at the image edge
+## (an open door leaf, a post) covers a large wedge of the frame although the
+## boom sweep from the actor to the lens is clear.
+const LENS_FEELER_LENGTH := 0.9
+const LENS_FEELER_SPREAD: Array[float] = [-0.85, -0.45, 0.45, 0.85]
+const LENS_SIDE_STEPS: Array[float] = [0.15, 0.3, 0.45]
+const LENS_PUSH_STEPS: Array[float] = [0.2, 0.4, 0.6]
 var _shape := SphereShape3D.new()
 var _query := PhysicsShapeQueryParameters3D.new()
 var _last_clear := Vector3.INF
@@ -52,7 +59,8 @@ static func shoulder_target(anchor: Vector3, wanted: Vector3, placed: Vector3,
 
 
 func place(space: PhysicsDirectSpaceState3D, anchor: Vector3, wanted: Vector3,
-		previous: Vector3, smoothing: float, excluded: Array[RID] = [], minimum_planar_distance: float = 0.0) -> Vector3:
+		previous: Vector3, smoothing: float, excluded: Array[RID] = [], minimum_planar_distance: float = 0.0,
+		look_point: Vector3 = Vector3.INF, half_fov: float = 0.0) -> Vector3:
 	_query.exclude = excluded
 	if not anchor.is_finite() or not wanted.is_finite() or not is_finite(smoothing):
 		return _verified_history(space,previous)
@@ -67,6 +75,10 @@ func place(space: PhysicsDirectSpaceState3D, anchor: Vector3, wanted: Vector3,
 		if not sweep_anchor.is_finite():
 			return Vector3.INF
 	var safe := _sweep(space,sweep_anchor,wanted)
+	# Settle the lens before smoothing so the smoothed camera converges on a
+	# stable, unobstructed view instead of oscillating against the feelers.
+	if look_point.is_finite() and is_finite(half_fov) and half_fov > 0.0:
+		safe = _clear_lens(space,sweep_anchor,anchor,safe,look_point,half_fov,excluded,minimum_planar_distance)
 	if previous.is_finite():
 		safe = _sweep(space,sweep_anchor,previous.lerp(safe,clampf(smoothing,0.0,1.0)))
 	# A world-clear camera can still be unusably close to the excluded
@@ -76,6 +88,75 @@ func place(space: PhysicsDirectSpaceState3D, anchor: Vector3, wanted: Vector3,
 		safe = _spaced_shoulder(space,sweep_anchor,anchor,wanted,previous,safe,minimum_planar_distance)
 	_last_clear = safe
 	return safe
+
+
+## Side of the image that world geometry close in front of the lens covers:
+## -1 left, 1 right, 2 both, 0 clear. Feelers run at lens height across the
+## horizontal field of view and test the same world layer as the volume.
+func lens_blocked_side(space: PhysicsDirectSpaceState3D, lens: Vector3, look_point: Vector3,
+		half_fov: float, excluded: Array[RID] = []) -> int:
+	var forward := look_point-lens
+	forward.y = 0.0
+	if not lens.is_finite() or not forward.is_finite() or forward.length_squared() < 0.0001 \
+			or not is_finite(half_fov) or half_fov <= 0.0:
+		return 0
+	forward = forward.normalized()
+	var ray := PhysicsRayQueryParameters3D.new()
+	ray.collision_mask = _query.collision_mask
+	ray.exclude = excluded
+	ray.collide_with_areas = false
+	ray.collide_with_bodies = true
+	var left := false
+	var right := false
+	for spread: float in LENS_FEELER_SPREAD:
+		# A positive rotation about UP turns left; positive spread looks right.
+		ray.from = lens
+		ray.to = lens+forward.rotated(Vector3.UP,-spread*half_fov)*LENS_FEELER_LENGTH
+		if space.intersect_ray(ray).is_empty():
+			continue
+		if spread < 0.0:
+			left = true
+		else:
+			right = true
+	if left and right:
+		return 2
+	return -1 if left else (1 if right else 0)
+
+
+## Move a swept camera off geometry that stands in front of the lens: first
+## sideways away from the covered image edge, then in along the boom. Every
+## candidate must be reachable by the same volume sweep and keep the person
+## spacing; when none qualifies the verified placement stays unchanged.
+func _clear_lens(space: PhysicsDirectSpaceState3D, sweep_anchor: Vector3, anchor: Vector3,
+		placed: Vector3, look_point: Vector3, half_fov: float, excluded: Array[RID],
+		minimum_planar_distance: float) -> Vector3:
+	var side := lens_blocked_side(space,placed,look_point,half_fov,excluded)
+	if side == 0:
+		return placed
+	var forward := look_point-placed
+	forward.y = 0.0
+	if forward.length_squared() < 0.0001:
+		return placed
+	var right := forward.normalized().cross(Vector3.UP)
+	var candidates: Array[Vector3] = []
+	if side != 2:
+		for step: float in LENS_SIDE_STEPS:
+			candidates.append(placed-right*float(side)*step)
+	var boom := anchor-placed
+	for step: float in LENS_PUSH_STEPS:
+		if boom.length() > step+RADIUS:
+			candidates.append(placed+boom.normalized()*step)
+	for candidate: Vector3 in candidates:
+		if minimum_planar_distance > 0.0 and _planar_distance(candidate,anchor) < minimum_planar_distance:
+			continue
+		# Use the swept point itself: a contact stop can lie within millimetres
+		# of an overlapping candidate, and only the swept point is verified.
+		var reached := _sweep(space,sweep_anchor,candidate)
+		if reached.distance_to(candidate) > 0.01 or not _clear(space,reached):
+			continue
+		if lens_blocked_side(space,reached,look_point,half_fov,excluded) == 0:
+			return reached
+	return placed
 
 
 func _planar_distance(a: Vector3, b: Vector3) -> float:

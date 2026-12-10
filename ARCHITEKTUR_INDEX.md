@@ -2985,7 +2985,7 @@
 - `func strike_contact_seconds() -> float`
 - `func cue_strike(seconds_to_contact: float) -> float`
 - `func strike_progress() -> Dictionary`
-- `func cue(action: String, preferred_style: String = "") -> void`
+- `func cue(action: String, preferred_style: String = "", blend: float = -1.0) -> void`
 - `func fall_drift(name_in_file: String) -> Vector3`
 - `func root_offset(name_in_file: String, seconds: float) -> Vector3`
 - `func library_clip_length(action: String) -> float`
@@ -3095,7 +3095,8 @@
 - `extends RefCounted`
 - `func reset() -> void`
 - `static func shoulder_target(anchor: Vector3, wanted: Vector3, placed: Vector3, authored_target: Vector3) -> Vector3`
-- `func place(space: PhysicsDirectSpaceState3D, anchor: Vector3, wanted: Vector3, previous: Vector3, smoothing: float, excluded: Array[RID] = [], minimum_planar_distance: float = 0.0) -> Vector3`
+- `func place(space: PhysicsDirectSpaceState3D, anchor: Vector3, wanted: Vector3, previous: Vector3, smoothing: float, excluded: Array[RID] = [], minimum_planar_distance: float = 0.0, look_point: Vector3 = Vector3.INF, half_fov: float = 0.0) -> Vector3`
+- `func lens_blocked_side(space: PhysicsDirectSpaceState3D, lens: Vector3, look_point: Vector3, half_fov: float, excluded: Array[RID] = []) -> int`
 
 ## prototype/scripts/world/capua_ludus_scene.gd
 
@@ -3728,6 +3729,7 @@
 - `func full_jug_carried() -> bool`
 - `func jug_animating() -> bool`
 - `func water_interaction_active() -> bool`
+- `func owns_figure_pose() -> bool`
 - `func begin_film_pour() -> void`
 - `func sample_film_pour(seconds: float) -> void`
 - `func cinematic_pour_focus() -> Vector3`

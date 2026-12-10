@@ -24,7 +24,9 @@ const SHELF_ORIGIN := Vector3(0.0, 0.0, 1.05)
 ## The bed and both parents block access to its north and east sides.
 const TABLE_SLOTS := {"julia":Vector3(-1.42, 0.865, -0.17), "silvanus":Vector3(-0.62, 0.865, -0.17), "player":Vector3(-1.0, 0.865, -0.17)}
 const JUG_TABLE := Vector3(-1.69, 0.865, -0.23)
-const JUG_BENCH := Vector3(1.93, 0.515, 0.18)
+## The empty family jug waits on the floor at the foot of the wall bench
+## (bench front at x 1.68), where the boy picks it up (TAKE_CLIP).
+const JUG_BENCH := Vector3(1.49, 0.0, 0.18)
 const JUG_HAND := Vector3(0.0, -0.34, 0.06)
 # Measured from water_pitcher.glb: handle is on +X; rim is 0.389 m high.
 const JUG_GRIP := Vector3(.168,.28,0)
@@ -77,6 +79,33 @@ const WELL_APPROACH_TIMEOUT := 18.0
 const POUR_DURATION := 6.6
 const POUR_START := 0.45
 const POUR_CUP_SPAN := 1.75
+## Taking the family jug is one Meshy clip on the boy, Meshy's "Collect
+## Object" from the motion library (picking up an item): he crouches, his
+## left hand closes on the jug standing on the floor at the foot of the wall
+## bench, and he rises with it at his side. The library has no standing
+## left-hand take at bench height for the Meshy boy (measured 10.12.2026, all
+## 656 clips), so the jug waits on the floor, where a clay water jug stands in
+## a farmhouse anyway. Measured on the Meshy boy: at clip second TAKE_CONTACT,
+## when the crouched hand starts to rise, his left finger crook lies
+## TAKE_REACH from his origin (x right, -z ahead) and 0.34 m above his floor,
+## the top of the handle (TAKE_GRIP). Until then the jug stands; from then on
+## it hangs upright from the crook; at TAKE_REST he stands upright again and
+## the carry takes the jug over. No arm is posed by code during the pickup.
+const TAKE_CLIP := "collect_object"
+const TAKE_FROM := .45
+const TAKE_CONTACT := 3.50
+const TAKE_REST := 4.60
+const TAKE_REACH := Vector3(-.2015, 0.0, -.3938)
+const TAKE_GRIP := Vector3(.15, .34, 0)
+## The jug joins the closing hand over TAKE_CATCH; the carry eases in over
+## TAKE_SETTLE while the clip crossfades into the stance.
+const TAKE_CATCH := .15
+const TAKE_SETTLE := .30
+const TAKE_BLEND := .30
+const TAKE_APPROACH_SPEED := .9
+const TAKE_APPROACH_TIMEOUT := 5.0
+## The boy faces the wall bench (room +X) to take the jug.
+const TAKE_FACING := Vector3.RIGHT
 ## Fallback without jointed hands: offsets in the rest-corrected Hand_R frame.
 const HAND_CUPS := {"julia":Vector3(0.0, -0.02, 0.05), "silvanus":Vector3(0.0, 0.10, 0.05), "player":Vector3(0.0, 0.22, 0.05)}
 ## Carried cups stand upright (like the carried jug) as one nested stack: the
@@ -124,6 +153,12 @@ var _well_ready := false
 var _well_approach_clock := 0.0
 var _well_arrival_time := 0.0
 var _well_started := false
+## "approach", "reach" or "settle" while the bench pickup runs; empty otherwise.
+var _take_phase := ""
+var _take_clock := 0.0
+var _take_length := 0.0
+var _take_caught := -1.0
+var _take_from := Transform3D.IDENTITY
 
 
 func _well_operator_at(seconds: float) -> Vector3:
@@ -165,6 +200,8 @@ func cancel_water_presentation() -> void:
 	_well_approach_clock = 0.0
 	_well_arrival_time = 0.0
 	_well_started = false
+	_take_phase = ""
+	_take_caught = -1.0
 	if is_instance_valid(_jug):
 		_jug.global_transform = _jug_goal
 		_jug.visible = visible and _jug_mode != "away"
@@ -175,6 +212,8 @@ func cancel_water_presentation() -> void:
 ## A request to GameWorld's existing movement authority, never a teleport or
 ## a second move_and_slide. The arc stays outside the imported stone ring.
 func water_approach_motion(from: Vector3, delta: float) -> Dictionary:
+	if _jug_action == "i01_take_jug" and _take_phase == "approach" and _world_active:
+		return _take_approach(from, delta)
 	if _jug_action != "i01_well" or _well_ready or not _world_active:
 		return {}
 	if not _water_motion.bind_well() or not from.is_finite():
@@ -228,7 +267,8 @@ func begin_jug_action(action: String) -> void:
 		_jug_pending = action
 
 func jug_in_hand() -> bool:
-	return visible and _holding_jug
+	# Taken in the saved state, but in the hand only once the pickup releases it.
+	return visible and _holding_jug and _take_phase not in ["approach", "reach"]
 
 func full_jug_carried() -> bool:
 	return jug_in_hand() and _full_jug
@@ -238,6 +278,11 @@ func jug_animating() -> bool:
 
 func water_interaction_active() -> bool:
 	return _jug_action in ["i01_well","i01_pour","i01_take_jug"]
+
+## While the boy reaches for the jug on the bench the clip clock here owns his
+## pose: the world must not drive his figure back towards a stance meanwhile.
+func owns_figure_pose() -> bool:
+	return _take_phase == "reach"
 
 func begin_film_pour() -> void:
 	_film_pour = _jug_action == "i01_pour"
@@ -429,7 +474,7 @@ func sync_state(state: Dictionary, figure: Node3D, father: Node3D = null) -> voi
 		_jug_goal = global_transform*Transform3D(Basis.IDENTITY,Vector3(1.0,.04,-46.0))
 	else:
 		var destination := JUG_TABLE if next_mode == "table" else JUG_BENCH
-		var orientation := Basis(Vector3.UP,PI) if next_mode == "table" else Basis.IDENTITY
+		var orientation := Basis(Vector3.UP,PI) if next_mode == "table" else _bench_basis()
 		_jug_goal = global_transform*Transform3D(orientation,world_point(destination))
 	if not _jug_pending.is_empty():
 		_jug_action = _jug_pending
@@ -444,7 +489,9 @@ func sync_state(state: Dictionary, figure: Node3D, father: Node3D = null) -> voi
 			set_meta("well_phase", "")
 		_jug_duration = POUR_DURATION if _jug_action == "i01_pour" else WELL_DURATION if _jug_action == "i01_well" else .32
 		_jug_from = prior
-		if _holding_jug and (_jug_action == "i07_water_fetch" or not prior_visible or prior.origin.distance_to(_jug_goal.origin) > 1.25):
+		if _jug_action == "i01_take_jug" and _begin_take(prior if prior_visible else global_transform*Transform3D(_bench_basis(),world_point(JUG_BENCH))):
+			pass
+		elif _holding_jug and (_jug_action == "i07_water_fetch" or not prior_visible or prior.origin.distance_to(_jug_goal.origin) > 1.25):
 			# The well action starts locally, never flies from the family bench.
 			_jug_from = _jug_goal
 			_jug_from.origin.y -= .24
@@ -519,6 +566,10 @@ func _process(delta: float) -> void:
 				_sync_hands()
 		return
 	if jug_animating():
+		if not _take_phase.is_empty():
+			if _world_active and _take_phase != "approach":
+				_sample_take(delta)
+			return
 		if _jug_action == "i01_well" and not _well_ready:
 			# During the collision-driven approach the empty vessel stays in
 			# the live hand; neither the bucket nor the timeline runs ahead.
@@ -584,20 +635,125 @@ func _carry_transform() -> Transform3D:
 	# delivery, legacy saves and supervised gate watch. Only the family
 	# sequence owns the additional two-hand IK/pour choreography.
 	var wrist := _skeleton.to_global(_skeleton.get_bone_global_pose(_left_bone).origin)
-	var basis := _skeleton.global_basis.orthonormalized()
-	# The mesh handle is +X; rotate it to the left side of the actual rig.
-	if _skeleton.get_bone_global_rest(_left_bone).origin.x < 0.0:
-		basis *= Basis(Vector3.UP,PI)
+	var basis := _carry_basis()
 	if is_instance_valid(_carrier) and _carrier.has_method("hand_joints") and _carrier.hand_joints():
 		# The handle hangs in the crook of the fingers that closed on it.
 		return Transform3D(basis,_carrier.hand_crook("L")-basis*JUG_GRIP)
 	return Transform3D(basis,wrist+basis*Vector3(0,0,.035)-basis*JUG_GRIP)
 
 
-func _grip(pose: Transform3D, support: bool) -> void:
+## Upright carry frame of the jug: the mesh handle (+X) on the left side of
+## the actual rig.
+func _carry_basis() -> Basis:
+	var basis := _skeleton.global_basis.orthonormalized()
+	if _skeleton.get_bone_global_rest(_left_bone).origin.x < 0.0:
+		basis *= Basis(Vector3.UP,PI)
+	return basis
+
+
+## The jug stands at the bench as the boy's left hand will carry it, turned
+## toward the place from which he takes it (see TAKE_FACING).
+func _bench_basis() -> Basis:
+	var facing := (global_basis*TAKE_FACING).slide(Vector3.UP).normalized()
+	# Carry frame in the carrier's own frame; the measured youth rig as default.
+	var relative := Basis(Vector3.UP,PI)
+	_ensure_hands()
+	if is_instance_valid(_skeleton) and _left_bone >= 0 and is_instance_valid(_carrier):
+		relative = (_carrier.global_basis.orthonormalized().inverse()*_carry_basis()).orthonormalized()
+	return Basis(Vector3.UP,atan2(-facing.x,-facing.z))*relative
+
+
+## Stages the pickup at the bench when the carrier can play the clip; false keeps
+## the short presentation of rigs without the motion library.
+func _begin_take(bench: Transform3D) -> bool:
+	_take_phase = ""
+	_take_caught = -1.0
+	_ensure_hands()
+	if not is_instance_valid(_carrier) or not _carrier.has_method("library_clip_length") or not is_instance_valid(_skeleton) or _left_bone < 0 or not _carrier.has_method("hand_joints") or not _carrier.hand_joints():
+		return false
+	_take_length = _carrier.library_clip_length(TAKE_CLIP)
+	if _take_length < TAKE_REST:
+		return false
+	_take_phase = "approach"
+	_take_clock = 0.0
+	_jug_from = bench
+	_jug.global_transform = bench
+	set_meta("take_approach_failure", "")
+	set_meta("take_contact_m", -1.0)
+	return true
+
+
+func _take_facing() -> Vector3:
+	return (global_basis*TAKE_FACING).slide(Vector3.UP).normalized()
+
+
+## Where the boy stands so that his crook meets the handle top at contact.
+func _take_stand(facing: Vector3) -> Vector3:
+	var handle := _jug_from*TAKE_GRIP
+	var stand := handle-Basis(Vector3.UP,atan2(-facing.x,-facing.z))*TAKE_REACH
+	stand.y = handle.y
+	return stand
+
+
+## A request to GameWorld's movement authority, like the well approach.
+func _take_approach(from: Vector3, delta: float) -> Dictionary:
+	_take_clock += maxf(delta, 0.0)
+	var facing := _take_facing()
+	var to := _take_stand(facing)-from
+	to.y = 0.0
+	var forward := (-_carrier.global_basis.z).slide(Vector3.UP).normalized() if is_instance_valid(_carrier) else facing
+	if to.length() < .012 or _take_clock >= TAKE_APPROACH_TIMEOUT:
+		if _take_clock >= TAKE_APPROACH_TIMEOUT:
+			set_meta("take_approach_failure", "blocked_stand")
+		elif forward.dot(facing) < .998:
+			return {"direction":Vector3.ZERO, "speed":0.0, "facing":facing}
+		_take_phase = "reach"
+		_take_clock = 0.0
+		return {}
+	return {"direction":to.normalized(), "speed":minf(TAKE_APPROACH_SPEED, to.length()*3.0),
+		"facing":to.normalized() if to.length() > .30 else facing}
+
+
+func _sample_take(delta: float) -> void:
+	_take_clock += maxf(delta, 0.0)
+	if _take_phase == "reach":
+		var seconds := minf(TAKE_FROM+_take_clock, TAKE_REST)
+		# The same blend on every sample keeps the opening crossfade running.
+		_carrier.sample_pose(TAKE_CLIP, seconds/_take_length, TAKE_BLEND)
+		if _take_caught < 0.0 and seconds >= TAKE_CONTACT:
+			_take_caught = 0.0
+			_take_from = _jug.global_transform
+			set_meta("take_contact_m", _carrier.hand_crook("L").distance_to(_jug.global_transform*TAKE_GRIP))
+		if _take_caught >= 0.0:
+			_take_caught += maxf(delta, 0.0)
+			var hung := Transform3D(_carry_basis(), _carrier.hand_crook("L")-_carry_basis()*TAKE_GRIP)
+			_jug.global_transform = _take_from.interpolate_with(hung, smoothstep(0.0, 1.0, _take_caught/TAKE_CATCH))
+		if seconds >= TAKE_REST:
+			_take_phase = "settle"
+			_take_clock = 0.0
+			_take_from = _jug.global_transform
+			_carrier.cue("idle", "", TAKE_SETTLE)
+			if _carrier.has_method("set_handle_carry"):
+				_carrier.set_handle_carry(true, false)
+		return
+	var weight := smoothstep(0.0, 1.0, clampf(_take_clock/TAKE_SETTLE, 0.0, 1.0))
+	var hung := Transform3D(_carry_basis(), _carrier.hand_crook("L")-_carry_basis()*TAKE_GRIP)
+	_jug.global_transform = hung.interpolate_with(_carry_transform(), weight)
+	_grip(_jug.global_transform, false, weight)
+	if _take_clock >= TAKE_SETTLE:
+		_take_phase = ""
+		_take_caught = -1.0
+		_jug_action = ""
+		_jug_goal = _carry_transform()
+		_jug.global_transform = _jug_goal
+		set_process(true)
+		jug_action_finished.emit("i01_take_jug", true)
+
+
+func _grip(pose: Transform3D, support: bool, weight: float = 1.0) -> void:
 	if not is_instance_valid(_carrier) or not _carrier.has_method("apply_water_wrists"):
 		return
-	_wrists(pose*JUG_GRIP,pose*JUG_SUPPORT if support else Vector3.INF,pose.basis,Vector2.ONE,0.0,
+	_wrists(pose*JUG_GRIP,pose*JUG_SUPPORT if support else Vector3.INF,pose.basis,Vector2.ONE*weight,0.0,
 		Vector2(HAND_CLOSED,HAND_BEARING if support else HAND_LOOSE),
 		[_on_jug(pose,false),_on_jug(pose,true) if support else {}])
 

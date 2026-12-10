@@ -15,6 +15,7 @@ const Entry = preload("res://main.tscn")
 const Childhood = preload("res://scripts/story/village_childhood.gd")
 const I01 = preload("res://scripts/story/i01_three_cups.gd")
 const I01Film = preload("res://scripts/story/i01_film.gd")
+const I01Props = preload("res://scripts/world/village/i01_props.gd")
 const VoiceLines = preload("res://scripts/audio/voice_lines.gd")
 const Life = preload("res://scripts/story/village_life.gd")
 const Checkpoint = preload("res://scripts/cinematic/opening_checkpoint.gd")
@@ -479,6 +480,7 @@ func _test_hud_and_props() -> bool:
 	await capture("table-set")
 	_place(I01.POINTS.home_jug)
 	await _interact()
+	await _check_bench_pickup(props)
 	check(_childhood().screenplay.i01_water == "empty_jug" and props.jug_in_hand() and not props.full_jug_carried(), "Real pickup gives the empty jug")
 	await frames(40)
 	await _check_jug_grip(props.jug_node(), "Empty family pitcher")
@@ -1082,6 +1084,52 @@ func _all_text(node: Node) -> String:
 	for child: Node in node.get_children():
 		text += _all_text(child)
 	return text
+
+
+## The bench pickup: the boy walks to his place, plays Meshy's checkout
+## gesture, his left crook meets the handle top and the jug stays on or above
+## the bench while it is over it. The carry arm only follows the real jug.
+func _check_bench_pickup(props) -> void:
+	var actor = game.world._figure
+	var jug: Node3D = props.jug_node()
+	var floor_y: float = I01Props.world_point(Vector3.ZERO).y
+	var bench_front: float = I01Props.world_point(Vector3(1.68, 0, 0)).x
+	check(props.jug_animating() and not props.jug_in_hand(), "Pickup starts with the jug still at the bench, not in the hand")
+	check(absf(jug.global_position.y - floor_y) < .01, "The empty jug waits on the floor at the foot of the bench")
+	var played := false
+	var sank := 0.0
+	var into_bench := 0.0
+	var carried_empty := false
+	var shots := ["jug-take-reach", "jug-take-contact", "jug-take-rise"]
+	for i in 900:
+		if not props.jug_animating():
+			break
+		played = played or actor.clip == I01Props.TAKE_CLIP
+		# Rendered evidence: hand at the handle, the catch, the jug lifted.
+		var shot := ""
+		if shots.has("jug-take-reach") and str(props.get("_take_phase")) == "reach" and float(props.get("_take_clock")) > 1.6:
+			shot = "jug-take-reach"
+		elif shots.has("jug-take-contact") and float(props.get_meta("take_contact_m", -1.0)) >= 0.0:
+			shot = "jug-take-contact"
+		elif shots.has("jug-take-rise") and jug.global_position.y > floor_y + .25:
+			shot = "jug-take-rise"
+		if not shot.is_empty():
+			shots.erase(shot)
+			await capture(shot)
+		carried_empty = carried_empty or (bool(actor.get("_carrying_jug")) and not props.jug_in_hand())
+		var at := jug.global_position
+		sank = maxf(sank, floor_y - at.y)
+		if at.y < floor_y + .515:
+			into_bench = maxf(into_bench, at.x + .16 - bench_front)
+		await process_frame
+	check(not props.jug_animating() and props.jug_in_hand(), "Pickup finishes with the jug in the hand")
+	check(played, "The boy picks the jug up with Meshy's collect-object clip, not a coded arm pose")
+	check(str(props.get_meta("take_approach_failure", "x")) == "", "The boy reaches his place at the bench")
+	var contact := float(props.get_meta("take_contact_m", 9.0))
+	check(contact >= 0.0 and contact < .04, "Left finger crook meets the handle top at contact (%.3f m)" % contact)
+	check(sank < .01, "The jug never sinks into the floor (%.3f m)" % sank)
+	check(into_bench < .01, "The jug never enters the bench (%.3f m)" % into_bench)
+	check(not carried_empty, "No carry arm while the hand is still empty")
 
 
 func capture(id: String) -> void:

@@ -274,6 +274,7 @@ def main():
             ("roman_hud", ["--fixed-fps", "60", "--script", "res://tests/roman_hud_test.gd"], "ROMAN_HUD_PASS"),
             ("camera_collision", ["--fixed-fps", "60", "--script", "res://tests/camera_collision_test.gd"], "CAMERA_COLLISION_PASS"),
             ("camera_shoulder_framing", ["--fixed-fps", "60", "--script", "res://tests/camera_shoulder_framing_test.gd"], "CAMERA_SHOULDER_FRAMING_PASS"),
+            ("camera_lens_feeler", ["--fixed-fps", "60", "--script", "res://tests/camera_lens_feeler_test.gd"], "CAMERA_LENS_FEELER_PASS"),
             ("companion_dialog_camera", ["--fixed-fps", "60", "--script", "res://tests/companion_dialog_camera_test.gd"], "COMPANION_DIALOG_CAMERA_PASS"),
             ("runtime_display_lifecycle", ["--fixed-fps", "60", "--script", "res://tests/runtime_display_lifecycle_test.gd"], "RUNTIME_DISPLAY_LIFECYCLE_PASS"),
             ("fold7_graphics_policy", ["--fixed-fps", "60", "--script", "res://tests/fold7_graphics_policy_test.gd"], "FOLD7_GRAPHICS_POLICY_PASS"),
