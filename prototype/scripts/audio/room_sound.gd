@@ -60,6 +60,14 @@ var _world_active := true
 ## main.gd suspends the world during films; the I-01 films still need the room.
 var _film_active := false
 var _audible := false
+## Open hand-overs (film -> play). While one is open the switches only record
+## their new values; the room applies the end state once when it closes.
+var _handover_depth := 0
+var _handover_pending := false
+## Whether the loops are logically running, and how often they were started.
+## A stop/restart shows up here even where no audio device plays them.
+var _loops_on := false
+var loop_starts := 0
 var _players := {}
 var _event_pool: Array[AudioStreamPlayer3D] = []
 var _far: AudioStreamPlayer
@@ -76,7 +84,8 @@ func _ready() -> void:
 	name = "RoomSound"
 	_rng.seed = 5801
 	# Headless checks have no audio device; logic and history still run.
-	_audible = DisplayServer.get_name() != "headless" and AudioServer.get_driver_name() != "Dummy"
+	# Movie Maker captures record the dummy driver's mix, so they play.
+	_audible = DisplayServer.get_name() != "headless" and (AudioServer.get_driver_name() != "Dummy" or OS.has_feature("movie"))
 	if _audible:
 		AudioBuses.ensure_layout()
 	for loop: String in LOOPS:
@@ -139,6 +148,32 @@ func is_active() -> bool:
 	return _active and (_world_active or _film_active)
 
 
+## Film -> play is one hand-over: main.gd releases the film before the world
+## resumes. Between begin and end the room keeps playing as it is, and the
+## state both switches end in is applied once, so eaves and hearth continue
+## at their loop position instead of being stopped and restarted. A hand-over
+## that ends in a suspended world (menu, held scene) still falls silent.
+func begin_handover() -> void:
+	_handover_depth += 1
+
+
+func end_handover() -> void:
+	if _handover_depth == 0:
+		return
+	_handover_depth -= 1
+	if _handover_depth == 0 and _handover_pending:
+		_handover_pending = false
+		_apply()
+
+
+## Playback position of a loop in seconds, -1 when it is not playing.
+func loop_position(loop: String) -> float:
+	var p: AudioStreamPlayer3D = _players.get(loop)
+	if p == null or not p.playing:
+		return -1.0
+	return p.get_playback_position()
+
+
 func set_hammer(mode: String) -> void:
 	if not mode in HAMMER_MODES:
 		push_warning("RoomSound: unknown hammer mode " + mode)
@@ -187,11 +222,17 @@ func snapshot() -> Dictionary:
 	for loop: String in LOOPS:
 		loops[loop] = is_active()
 	return {"active": is_active(), "hammer": hammer_mode, "knife": knife_active, "loops": loops,
-		"history": history.duplicate()}
+		"loops_running": _loops_on, "loop_starts": loop_starts, "history": history.duplicate()}
 
 
 func _apply() -> void:
+	if _handover_depth > 0:
+		_handover_pending = true
+		return
 	var on := is_active()
+	if on != _loops_on:
+		_loops_on = on
+		loop_starts += int(on)
 	for loop: String in LOOPS:
 		var p: AudioStreamPlayer3D = _players[loop]
 		if on and _audible and not p.playing:

@@ -357,6 +357,8 @@ func _test_vid_a_normal() -> void:
 	var beat_seen := -1
 	var room: Node = game.world.room_sound
 	room.history.clear()
+	var loop_starts_in_film := int(room.loop_starts)
+	check(bool(room.snapshot().loops_running), "Eaves and hearth run during VID-A")
 	while game.screen == "opening" and played < 120.0:
 		var beat := _beat()
 		if bool(beat.get("final", false)):
@@ -396,6 +398,7 @@ func _test_vid_a_normal() -> void:
 	check(JSON.stringify(game.model.data) == before, "Playing VID-A mutates nothing")
 	await frames(6)
 	check(game.screen == "playing" and game.world.get_node("WorldCamera").current and game.world.get("_active"), "T19: control returns with the ordinary camera, without a button")
+	check(bool(room.snapshot().loops_running) and int(room.loop_starts) == loop_starts_in_film, "Film -> play hands the room over: eaves and hearth keep running, no stop/restart (starts %d -> %d)" % [loop_starts_in_film, room.loop_starts])
 	var at: Vector3 = game.world.get_player_position()
 	check(Vector2(at.x, at.z).distance_to(I01.POINTS.home_bed) < 0.3, "Control starts at the boy's actual bed")
 	await capture("vid-a-handoff")
@@ -462,7 +465,9 @@ func _test_hud_and_props() -> bool:
 	# Save am Tisch: one cup on the table, two in hand, through Main.
 	var events := _events()
 	check(game._save(false).ok, "Save at the table through Main")
+	check(bool(game.world.room_sound.snapshot().loops_running), "The I-01 room sounds in play before the menu")
 	game._show_menu()
+	check(not bool(game.world.room_sound.snapshot().loops_running), "The menu really silences eaves and hearth")
 	game._continue_game()
 	await frames(6)
 	check(game.screen == "playing" and I01.cups(game.model.data) == {"julia":"table", "silvanus":"hand", "player":"hand"} and _events() == events, "Continue restores cups in hand and on the table without new events")

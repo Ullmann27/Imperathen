@@ -2442,8 +2442,15 @@ func _opening_finish() -> void:
 	_write_opening_checkpoint(true)
 	var checkpoint_failed := opening_checkpoint_failed
 	var return_view := _last_character_view.duplicate()
+	var to_childhood := chain_to == "childhood_home" and Childhood.enabled(model.data)
+	# Film -> play: the film releases the room before the world resumes. One
+	# hand-over keeps eaves and hearth running at their loop position; if the
+	# resume ends elsewhere (menu, held scene) the room still falls silent.
+	var room: Node = world.room_sound if not to_childhood and is_instance_valid(world) and is_instance_valid(world.room_sound) else null
+	if room != null:
+		room.begin_handover()
 	_release_opening()
-	if chain_to == "childhood_home" and Childhood.enabled(model.data):
+	if to_childhood:
 		_begin_opening(OpeningStory.childhood(model.data))
 		if checkpoint_failed:
 			ui.notify("Der Prolog-Fortschritt konnte nicht gespeichert werden. Die Kindheitsszene läuft weiter; beim Fortsetzen kann der Prolog erneut erscheinen.")
@@ -2451,6 +2458,8 @@ func _opening_finish() -> void:
 		return
 	screen = "playing"
 	_resume()
+	if room != null:
+		room.end_handover()
 	if screen == "playing" and mode == "person" and not return_view.is_empty():
 		world.begin_story_camera_return(return_view.pose,return_view.fov)
 	if checkpoint_failed:

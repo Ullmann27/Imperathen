@@ -34,6 +34,7 @@ func _run() -> void:
 	_check(room.is_active(), "the I-01 films keep the room audible while the world is suspended")
 	room.set_film_active(false)
 	room.set_world_active(true)
+	_check_handover(room)
 	for mode: String in ["regular", "pause", "slow", "off"]:
 		room.set_hammer(mode)
 		_check(room.hammer_mode == mode, "hammer state " + mode)
@@ -83,6 +84,43 @@ func _run() -> void:
 	if failures.is_empty():
 		print("ROOM_SOUND_PASS")
 	quit(0 if failures.is_empty() else 1)
+
+
+## Film -> play: main.gd releases the film before the world resumes. Inside
+## one hand-over the loops keep running; a hand-over that ends in a suspended
+## world (menu) still stops them; single switches outside a hand-over are as
+## immediate as before.
+func _check_handover(room: Node) -> void:
+	room.set_world_active(false)
+	room.set_film_active(true)
+	var starts: int = room.loop_starts
+	_check(room.snapshot().loops_running, "film: loops running")
+	room.begin_handover()
+	room.set_film_active(false)
+	_check(room.snapshot().loops_running and room.loop_starts == starts, "inside the hand-over the film switch does not stop the loops")
+	room.set_world_active(true)
+	room.end_handover()
+	_check(room.snapshot().loops_running and room.loop_starts == starts and room.is_active(), "film -> play: loops continue, no restart")
+	room.set_world_active(false)
+	room.set_film_active(true)
+	starts = room.loop_starts
+	room.begin_handover()
+	room.set_film_active(false)
+	room.end_handover()
+	_check(not room.snapshot().loops_running and not room.is_active(), "film -> menu: the hand-over still ends silent")
+	room.end_handover()
+	_check(not room.snapshot().loops_running, "an unmatched end changes nothing")
+	room.set_film_active(true)
+	_check(room.snapshot().loops_running and room.loop_starts == starts + 1, "a new film after the menu starts the loops again")
+	room.set_film_active(false)
+	_check(not room.snapshot().loops_running, "outside a hand-over the film switch acts at once (skip to menu stays silent)")
+	room.begin_handover()
+	room.begin_handover()
+	room.set_world_active(true)
+	room.end_handover()
+	_check(not room.snapshot().loops_running, "nested hand-overs apply only when the last one ends")
+	room.end_handover()
+	_check(room.snapshot().loops_running, "the outer end applies the state")
 
 
 func _check(ok: bool, label: String) -> void:
