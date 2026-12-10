@@ -965,6 +965,7 @@
 - `static func source(world: Dictionary) -> String`
 - `static func at_hearth(world: Dictionary) -> bool`
 - `static func use(world: Dictionary, command: String, args: Dictionary = {}) -> Dictionary`
+- `static func home_meals_left(world: Dictionary) -> int`
 - `static func nourish(world: Dictionary, id: String) -> bool`
 
 ## prototype/scripts/domain/political_offices.gd
@@ -2985,6 +2986,8 @@
 - `func cue_strike(seconds_to_contact: float) -> float`
 - `func strike_progress() -> Dictionary`
 - `func cue(action: String, preferred_style: String = "") -> void`
+- `func fall_drift(name_in_file: String) -> Vector3`
+- `func root_offset(name_in_file: String, seconds: float) -> Vector3`
 - `func sample_armed_pose(style: String, normalized: float) -> bool`
 - `func cue_unarmed(action: String) -> bool`
 - `func set_loaned_gear(enabled: bool) -> void`
