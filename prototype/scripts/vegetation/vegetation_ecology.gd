@@ -42,6 +42,12 @@ const VILLAGE_PLANE := Rect2(-90.0, -100.0, 180.0, 170.0)
 ## The village keeps its own trodden verges (village_scenery.gd): no meadow
 ## blades and no meadow cards inside this rectangle.
 const GRASS_FREE := Rect2(-44.0, -50.0, 90.0, 86.0)
+## Paved yard of the village well (valdora_paving.gd, flagstones r 2.3 m) and
+## the boy's I-01 approach to it. No crown may stand inside: an elder rooted
+## 1.74 m from the shaft filled the gameplay camera at the well (Fold7,
+## 09.12.2026).
+const WELL_YARD := Vector2(-7.0, 6.0)
+const WELL_YARD_CLEAR := 4.5
 const EXTENT := Rect2(-300.0, -230.0, 520.0, 420.0)
 const CHUNK := 16.0
 const FIELD_ROTATION := 0.14
@@ -722,7 +728,12 @@ func _village_plants() -> void:
 			continue
 		if absf(p.x) < 3.5 or absf(p.x - 30.0) < 3.5:
 			continue  # main and east streets stay clear
-		_tree("sambucus_nigra", p, _rng.randf_range(.55, .75), false, 9.0)
+		if _tree("sambucus_nigra", p, _rng.randf_range(.55, .75), false, 9.0) and p.distance_to(WELL_YARD) < WELL_YARD_CLEAR:
+			# Drawn and spaced as before, so every other elder keeps its place;
+			# only this crown leaves the paved well yard.
+			trees.pop_back()
+			_count("sambucus_nigra", -1)
+			continue
 		_count("village_elders")
 
 
