@@ -501,6 +501,13 @@ func _path(level: int) -> String:
 		return MarcusModel.PATH % level
 	if age >= 18:
 		if AdultCast.complete(resident_id):
+			# The roster decides the anatomy: a named figure stands only where it
+			# was cast, by configure_resident through story_asset (the roster's
+			# appearance is the figure's) or by configure_named_adult. A roster
+			# entry of another kind is not shown as that person; like every adult
+			# without a figure of their own, it stays absent.
+			if meshy_asset_id != str(MeshyCharacters.OWNER_STORY[resident_id]):
+				return ""
 			var adult_path := MeshyCharacters.tier_path(MeshyCharacters.OWNER_STORY[resident_id], level)
 			return adult_path if AdultCast.accepts(resident_id, adult_path) else ""
 		return _combat_cast_path(level)
