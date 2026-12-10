@@ -172,6 +172,7 @@ func _run() -> void:
 	shopper.advance_city_visit(3600)
 	_check(is_equal_approx(waiting_before-S.state(shopper.data).water,10.0),"Explicit city waits use game hours once")
 	_cold_checks()
+	_pantry_checks()
 	var corrupt := S.fresh()
 	corrupt.trained_m=NAN
 	_check(not S.valid(corrupt),"Nonfinite counters rejected")
@@ -272,3 +273,56 @@ func _cold_checks() -> void:
 	var rescues := int(S.state(lost).rescues)
 	S.chill(lost,10.0,frost)
 	_check(int(S.state(lost).rescues) == rescues+1 and lost.player.position == [S.HOME.x,S.HOME.y,S.HOME.z] and int(lost.player.health) == 35,"Freezing child wakes at home")
+
+
+## Family pantry (Heinz 10.12.2026): with the village grain eaten up, the
+## hungry child still eats at the family table, three meals a calendar day,
+## without touching the village grain ledger.
+func _pantry_checks() -> void:
+	var legacy := S.fresh()
+	for key: String in S.PANTRY_KEYS:
+		legacy.erase(key)
+	_check(S.valid(legacy),"Saves from before the family pantry stay valid")
+	var partial := legacy.duplicate()
+	partial.pantry_left = 2
+	_check(not S.valid(partial),"A partial pantry record is rejected")
+	var forged := S.fresh()
+	forged.pantry_left = S.PANTRY_MEALS + 1
+	_check(not S.valid(forged),"More than a day of pantry meals is rejected")
+	var fractional := S.fresh()
+	fractional.home_meals = 1.5
+	_check(not S.valid(fractional),"Fractional pantry meals are rejected")
+	var base := Model.new()
+	_check(_load_fixture(base,"handoff_i08_report_v5"),"Pantry fixture loads")
+	# The villagers have eaten the grain store (as village_economy._meal books it).
+	var eaten := int(base.data.resources.grain)
+	base.data.resources.grain = 0
+	base.data.village.economy.ledger.grain = int(base.data.village.economy.ledger.grain) - eaten
+	base.set_player_position(Vector3(-14.1,1.35,10.39))
+	var s := S.state(base.data)
+	var grain_meals := int(s.meals)
+	s.food = 30.0
+	_check(S.home_meals_left(base.data) == S.PANTRY_MEALS,"An empty grain store still leaves the day's pantry meals")
+	var first: Dictionary = base.execute("eat_porridge",{},"pantry1")
+	_check(first.ok and is_equal_approx(S.state(base.data).food,30.0+S.PANTRY_FOOD) and int(base.data.resources.grain) == 0,"Hungry without village grain the child eats from the family pantry: " + str(first.get("message","")))
+	_check(int(S.state(base.data).meals) == grain_meals and int(S.state(base.data).home_meals) == 1 and int(S.state(base.data).pantry_left) == S.PANTRY_MEALS - 1,"A pantry meal is counted apart from the village grain meals")
+	S.state(base.data).food = 30.0
+	_check(base.execute("eat_porridge",{},"pantry2").ok,"Second pantry meal of the day")
+	S.state(base.data).food = 30.0
+	_check(base.execute("eat_porridge",{},"pantry3").ok,"Third pantry meal of the day")
+	S.state(base.data).food = 30.0
+	var fourth: Dictionary = base.execute("eat_porridge",{},"pantry4")
+	_check(not fourth.ok and S.home_meals_left(base.data) == 0 and is_equal_approx(S.state(base.data).food,30.0),"A fourth pantry meal on the same day is refused and changes nothing")
+	var away := base.data.duplicate(true)
+	away.player.position = [45.0,1.35,45.0]
+	_check(not S.use(away,"eat_porridge").ok,"The pantry is eaten at the family table, not anywhere")
+	var path := "user://survival_pantry_"+str(Time.get_ticks_usec())+".json"
+	var written: Dictionary = base.save_game(path)
+	_check(written.ok,"The grain ledger stays valid with pantry meals: " + str(written.get("message","")))
+	var reload := Model.new()
+	_check(reload.load_game(path).ok and int(S.state(reload.data).home_meals) == int(S.state(base.data).home_meals) and int(S.state(reload.data).pantry_left) == int(S.state(base.data).pantry_left),"Pantry state round trips")
+	# The next calendar day (only the clock day advances in this copy).
+	var tomorrow: Dictionary = base.data.duplicate(true)
+	tomorrow.calendar.clock.jdn = int(tomorrow.calendar.clock.jdn) + 1
+	S.state(tomorrow).food = 30.0
+	_check(S.home_meals_left(tomorrow) == S.PANTRY_MEALS and S.use(tomorrow,"eat_porridge").ok and int(S.state(tomorrow).pantry_left) == S.PANTRY_MEALS - 1,"The next calendar day the pantry is full again")

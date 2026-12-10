@@ -450,7 +450,11 @@ func _show_provisions(feedback := "") -> void:
 	if not water.is_empty():
 		choices.append({"label":water+" · trinken","action":"drink_at_water","enabled":s.water<99.999})
 	if Survival.at_hearth(d):
-		choices.append({"label":"Getreidebrei essen · 1 Getreide","action":"eat_porridge","enabled":s.food<99.999 and d.resources.grain>0})
+		if int(d.resources.grain) > 0:
+			choices.append({"label":"Getreidebrei essen · 1 Getreide","action":"eat_porridge","enabled":s.food<99.999})
+		else:
+			choices.append({"label":"Aus dem Familienvorrat essen · heute noch %d" % Survival.home_meals_left(d),"action":"eat_porridge",
+				"enabled":s.food<99.999 and Survival.home_meals_left(d) > 0})
 	if ValdoraFarm.available(d):
 		text += "\nWeizenhof nordöstlich des Dorfplatzes. " + ValdoraFarm.describe(d)
 		if ValdoraFarm.bread(d) > 0:
@@ -460,7 +464,7 @@ func _show_provisions(feedback := "") -> void:
 		if int(bag.get(id,0)) > 0:
 			choices.append({"label":"%s · %d im Beutel" % [Provisions.ITEMS[id].name,bag[id]],"action":"city_consume","payload":{"item_id":id}})
 	if choices.is_empty():
-		text += "\nAm Dorfbrunnen kannst du trinken. Am Familientisch kannst du aus dem Dorfvorrat Brei essen."
+		text += "\nAm Dorfbrunnen kannst du trinken. Am Familientisch gibt es immer etwas zu essen: Brei aus dem Dorfgetreide oder den Familienvorrat."
 	if not feedback.is_empty():
 		text += "\n" + feedback
 	choices.append({"label":"Zur Pause","action":"provisions_back"})
@@ -1115,6 +1119,10 @@ func _on_ui_action(action: String, payload: Dictionary) -> void:
 func _on_world_action(action: String, payload: Dictionary) -> void:
 	if action == "drink_at_water" and screen == "playing":
 		_begin_drink()
+		return
+	if action == "eat_porridge" and screen == "playing":
+		# Hungry at the family table: the interact button serves the meal.
+		_use_provision("eat_porridge",{})
 		return
 	if action == "combat_interrupt":
 		_flush_simulation()

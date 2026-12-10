@@ -404,6 +404,11 @@ func is_menu_flight() -> bool:
 	return _menu_flight
 
 
+## Hungry at the family table (Survival.at_hearth): the interact button eats.
+func _needs_food_here() -> bool:
+	return Survival.available(_state) and float(_state.get("world_state",{}).get("survival",{}).get("food",100)) < Survival.HUNGRY_BELOW and Survival.at_hearth(_state)
+
+
 func _needs_water_here() -> bool:
 	return Survival.available(_state) and float(_state.get("world_state",{}).get("survival",{}).get("water",100)) < 50.0 and not Survival.source(_state).is_empty()
 
@@ -2356,6 +2361,9 @@ func _interact() -> void:
 				return
 	if _needs_water_here():
 		action_requested.emit("drink_at_water",{})
+		return
+	if _needs_food_here():
+		action_requested.emit("eat_porridge",{})
 		return
 	var farm_station := Farm.nearest(_state,_player.position)
 	if not farm_station.is_empty():
