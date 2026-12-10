@@ -673,6 +673,9 @@ func _reload(level: int) -> void:
 	if active_model_path.begins_with("res://assets/characters/frontier_") and (level < 2 or not look.is_empty()):
 		preload("res://scripts/visuals/roman_faces.gd").apply(body, face_seed, look)
 	_face.bind(body, identity)
+	# The boy, Julia and Silvanus have their own face (FacialMotion.PERSONAS);
+	# every other figure keeps the shared one.
+	_face.set_persona(meshy_asset_id if active_model_path.begins_with("res://assets/meshy/characters/") else "")
 	_bind_cloth_sway()
 	var imported_youth := active_model_path.begins_with("res://assets/characters/hero_meshy_italia_")
 	var civilian_motion := role in ["player", "companion", "regional_worker"] or (role == "resident" and _frontier_identity() in ["", "civilian_man", "civilian_woman", "elder"])
@@ -1552,7 +1555,7 @@ func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: floa
 	var smile := 0.0
 	if is_speaker and meshy_asset_id == "story_rutilus" and cue_id == "capua_rutilus_hearth":
 		smile = smoothstep(.20, .64, seconds) * (1.0 - smoothstep(.89, 1.48, seconds))
-	_face.sample_dialogue_expression(seconds, is_speaker, "joke" in cue_id or "react_help" in cue_id, _dialog_performance.last_weight, smile)
+	_face.sample_dialogue_expression(seconds, is_speaker, "joke" in cue_id or "react_help" in cue_id, _dialog_performance.last_weight, smile, cue_id)
 	_apply_gaze(1.0/60)
 	_update_pose_dress()
 	return true
@@ -2444,6 +2447,8 @@ func _process(delta: float) -> void:
 		if is_instance_valid(_resident_prop):
 			_resident_prop.hide()
 		_ground_youth()
+		# A film-posed face with its own blink rhythm keeps blinking.
+		_face.tick_posed(delta, detail)
 		# Cinematic talk poses remain manually sampled; explicit social gaze
 		# is applied only after the authored pose. Combat samples stay pure.
 		if not _service_external and is_instance_valid(_social_focus.target()):
@@ -2573,6 +2578,11 @@ func _turn_contacts_wanted() -> bool:
 	if not _uses_locomotion_phases() or clip != "idle":
 		return false
 	return locomotion_phase == LocomotionPhases.Phase.TURN_IN_PLACE or (_turn_contacts_active and not _motion._turn_step_side.is_empty())
+
+
+## Largest JawOpen weight of this figure's face for a voice-driven mouth.
+func face_jaw_cap() -> float:
+	return _face.jaw_cap()
 
 
 func gaze_anchor() -> Vector3:

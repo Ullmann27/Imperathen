@@ -355,6 +355,8 @@ func _test_vid_a_normal() -> void:
 	var longest_silent := 0.0
 	var film_seconds := 0.0
 	var beat_seen := -1
+	var wake_samples := 0
+	var wake_wall_hits: Array[String] = []
 	var room: Node = game.world.room_sound
 	room.history.clear()
 	var loop_starts_in_film := int(room.loop_starts)
@@ -370,6 +372,9 @@ func _test_vid_a_normal() -> void:
 			call_voice = game.opening_voice.is_active() and str(game.opening_voice.current.get("line_id", "")) == "I01_A_MARCUS_CALL"
 		if bool(beat.get("silent", false)):
 			longest_silent = maxf(longest_silent, float(beat.duration))
+		if str(beat.get("id", "")) == "i01_a_wake":
+			wake_samples += 1
+			wake_wall_hits.append_array(_arm_wall_hits(game.world.get_cinematic_figure("player")))
 		if game.opening_index != beat_seen:
 			# Authored film time: each beat's length on Main's clock.
 			beat_seen = game.opening_index
@@ -384,6 +389,7 @@ func _test_vid_a_normal() -> void:
 	check(joke_voice and joke_hammer == "pause", "Silvanus' recorded joke plays while the hammer rests")
 	check(call_voice, "Marcus' call from the well is his own recording")
 	check(longest_silent <= 7.0, "No silent shot holds longer than 7 s")
+	check(wake_samples >= 10 and wake_wall_hits.is_empty(), "While the boy wakes neither arm passes into the house wall (%d samples): %s" % [wake_samples, wake_wall_hits.slice(0, 4)])
 	check(room.history.has("coin_cup") and room.history.has("hammer_hard") and room.history.has("splash") and room.hammer_mode == "slow", "The coin answers the hammer; after the call the hammer goes on slowly: " + str(room.history))
 	check(shots.slice(0, 3) == ["i01_room_door", "i01_bed", "i01_door_ots"] and shots.has("i01_react_julia") and shots.has("i01_julia_door") and shots.has("i01_shelf_cups") and shots.has("i01_react_boy") and shots.has("i01_choice"), "VID-A shows door, boy, father, mother, cups and the boy's view in authored order: " + str(shots))
 	var bed_line: Dictionary = film_beats[film_beats.find_custom(func(b): return str(b.id) == "i01_a_bed")]
@@ -1082,6 +1088,31 @@ func _all_text(node: Node) -> String:
 	for child: Node in node.get_children():
 		text += _all_text(child)
 	return text
+
+
+## Which of the figure's arms reach into a house wall: rays along the arm,
+## shoulder joint -> wrist -> middle finger (Meshy smart rig), that meet a
+## collider named Wall*.
+func _arm_wall_hits(figure: Node3D) -> Array[String]:
+	var hits: Array[String] = []
+	var skeleton: Skeleton3D = figure._motion.skeleton if is_instance_valid(figure) else null
+	if not is_instance_valid(skeleton):
+		return ["no skeleton"]
+	var space := figure.get_world_3d().direct_space_state
+	for side: String in ["L", "R"]:
+		var chain: Array[Vector3] = []
+		for bone: String in ["Arm_" + side, "Hand_" + side, ("Left" if side == "L" else "Right") + "HandMiddle3"]:
+			var index := skeleton.find_bone(bone)
+			if index >= 0:
+				chain.append(skeleton.global_transform * skeleton.get_bone_global_pose(index).origin)
+		if chain.size() < 3:
+			hits.append("no arm bones " + side)
+			continue
+		for i in 2:
+			var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(chain[i], chain[i + 1], 1))
+			if not hit.is_empty() and str((hit.collider as Node).name).begins_with("Wall"):
+				hits.append("%s %s in %s" % [figure.get("clip"), side, (hit.collider as Node).name])
+	return hits
 
 
 func capture(id: String) -> void:

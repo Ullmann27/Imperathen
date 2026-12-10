@@ -1914,6 +1914,7 @@ func _bind_voice_face(speaker_figure: Node3D) -> void:
 	if is_instance_valid(speaker_figure):
 		var face := FaceDriver.new()
 		face.jaw_morph_gain = MESHY_JAW_MORPH_GAIN if str(speaker_figure.get("active_model_path")).begins_with("res://assets/meshy/characters/") else 1.0
+		face.jaw_morph_cap = float(speaker_figure.call("face_jaw_cap")) if speaker_figure.has_method("face_jaw_cap") else 1.0
 		face.blink_enabled = false
 		face.process_priority = 20
 		opening_voice.add_child(face)
@@ -2007,6 +2008,7 @@ func _bind_live_voice_face() -> void:
 	_live_dialogue_body = body
 	var face := FaceDriver.new()
 	face.jaw_morph_gain = MESHY_JAW_MORPH_GAIN if str(_live_dialogue_figure.get("active_model_path")).begins_with("res://assets/meshy/characters/") else 1.0
+	face.jaw_morph_cap = float(_live_dialogue_figure.call("face_jaw_cap")) if is_instance_valid(_live_dialogue_figure) and _live_dialogue_figure.has_method("face_jaw_cap") else 1.0
 	face.blink_enabled = false
 	face.process_priority = 20
 	opening_voice.add_child(face)

@@ -584,7 +584,7 @@ func sample_film_wake(beat_id: String, seconds: float) -> void:
 	_figure.rotation.y = I01Wake.yaw(place.global_transform)
 	_figure.sample_pose(clip, I01Wake.normalized(pose, _figure.library_clip_length(clip)))
 	var hips := _figure.root_offset(clip, float(pose.get("from", 0.0)))
-	_player.global_position = I01Wake.origin(place.global_transform, hips, 0.9)
+	_player.global_position = I01Wake.origin(place.global_transform, hips, 0.9) + I01Wake.room_shift(place.global_transform)
 	_player.velocity = Vector3.ZERO
 
 

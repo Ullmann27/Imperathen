@@ -18,6 +18,15 @@ const WAKE := "wake_up_and_look_up"
 const CLIPS := [SLEEP, WAKE]
 ## Kit pallets are 1.8 m long; their sleeping surface is the kit top.
 const SLEEP_GROUP := "valdora_sleep_places"
+## How far the body lies off the pallet's centre toward the room (the place's
+## +Z; wall props face the room). wake_up_and_look_up spreads the arms: on the
+## family pallet, centred, the boy's right fingers went 11.5 cm into the west
+## wall from 1.1 s on and the arm showed as a stump (measured 10.12.2026:
+## wall 0.445 m, table 0.41 m from the centre; tests/i01_flow_test.gd). 14 cm
+## keeps the fingers clear of the wall and the shoulders 12 cm inside the
+## pallet's edge; the other hand lies under the table edge, out of the bed
+## shot. Placement only, the clip is unchanged.
+const ROOM_SHIFT := 0.14
 
 
 ## The boy's body for a VID-A beat at a beat second. Empty means he stands as
@@ -55,6 +64,12 @@ static func yaw(place: Transform3D) -> float:
 static func origin(place: Transform3D, offset: Vector3, centre_height: float) -> Vector3:
 	var centre := place.origin
 	return Vector3(centre.x - offset.x, centre.y + centre_height, centre.z - offset.z)
+
+
+## Horizontal offset of the lying body from the pallet's centre toward the room.
+static func room_shift(place: Transform3D) -> Vector3:
+	var room := Vector3(place.basis.z.x, 0.0, place.basis.z.z)
+	return room.normalized() * ROOM_SHIFT if room.length() > 0.001 else Vector3.ZERO
 
 
 ## The sleeping place nearest to a point, or null beyond `reach` metres.

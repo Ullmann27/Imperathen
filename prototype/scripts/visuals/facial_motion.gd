@@ -16,6 +16,47 @@ var _distant := false
 # The recorded dialogue clock owns JawOpen while a voice is bound. Other
 # expressions (including both eyelids) continue to use this actor's motion.
 var _audio_jaw_owned: bool = false
+## The figure's own face (PERSONAS), or empty: then nothing below changes.
+var _persona_id := ""
+var _persona: Dictionary = {}
+## Running clock of a posed (film) face; frame of the last dialogue sample.
+var _pose_clock := 0.0
+var _dialogue_frame := -10
+## Last posed clip and its normalized time (closed lids in sleep and waking).
+var _pose_action := ""
+var _pose_normalized := 0.0
+
+## Owner exception of 10.12.2026, for these three Meshy figures only: a resting
+## expression of the figure's own five shapes, its own blink rhythm (in film
+## poses too) and how far its voice opens its mouth. Only face shapes move;
+## no body motion, clip or model changes.
+## smile/brow/lid: at rest; talk_*/listen_*: in a dialogue line; pleased: the
+## smile at a joke or help (times the gesture weight); jaw_cap: the largest
+## JawOpen this face shows. Only the boy's own JawOpen (added from his render,
+## tools/characters/add_face_shapes.py) drops the lower lip 10 mm and at full
+## weight stretches the closed lips into stripes (there is no mouth behind
+## them), so his is capped. Julia's and Silvanus' Meshy JawOpen turns the jaw
+## only 6 degrees and needs the full range to be seen at all
+## (tests/live_npc_voice_test.gd): 1.0, no cap. blink/talk_blink: seconds
+## between blinks; double: share of blinks followed by a second one.
+const PERSONAS := {
+	# The boy: open and curious, quick to smile, lively blink when he speaks.
+	"story_player_youth": {"smile": .05, "brow": 0.0, "lid": 0.0, "talk_smile": .10, "talk_brow": 0.0,
+		"listen_smile": .03, "listen_brow": .05, "pleased": .30, "jaw_cap": .35,
+		"blink": [2.2, 4.8], "talk_blink": [1.8, 3.6], "double": .10},
+	# Julia hides how little money is left: a held brow, lids a little low, no
+	# laugh at the joke (I01 Figurenblatt: lacht nicht, zu normaler Ton).
+	"story_julia": {"smile": 0.0, "brow": .16, "lid": .08, "talk_smile": .03, "talk_brow": .10,
+		"listen_smile": 0.0, "listen_brow": .24, "pleased": .06, "jaw_cap": 1.0,
+		"blink": [2.8, 5.4], "talk_blink": [2.2, 4.2], "double": .05},
+	# Silvanus jokes where everyone is silent: a ready half smile, open brow,
+	# a broader smile when he talks.
+	"story_silvanus": {"smile": .16, "brow": 0.0, "lid": .03, "talk_smile": .22, "talk_brow": 0.0,
+		"listen_smile": .12, "listen_brow": 0.0, "pleased": .42, "jaw_cap": 1.0,
+		"blink": [2.0, 4.4], "talk_blink": [1.6, 3.2], "double": .14},
+}
+## Length of one blink schedule before it repeats (s).
+const BLINK_CYCLE := 120.0
 
 
 func _set_audio_jaw_owner(owned: bool) -> void:
@@ -56,6 +97,21 @@ func bind(model: Node3D, actor_identity: String) -> void:
 	_apply()
 
 
+## Selects the figure's own face; "" or an unknown id keeps the shared face.
+func set_persona(asset_id: String) -> void:
+	_persona_id = asset_id if PERSONAS.has(asset_id) else ""
+	_persona = PERSONAS.get(_persona_id, {})
+
+
+func has_persona() -> bool:
+	return not _persona.is_empty()
+
+
+## The largest JawOpen of this face (1.0 when it has no own face).
+func jaw_cap() -> float:
+	return float(_persona.get("jaw_cap", 1.0))
+
+
 func advance(delta: float, action: String, detail: int) -> void:
 	if _targets.is_empty() or not is_finite(delta) or delta < 0.0:
 		return
@@ -81,6 +137,7 @@ func advance(delta: float, action: String, detail: int) -> void:
 	var desired := _expression(action, _clock)
 	desired[0] = _blink(0.0)
 	desired[1] = _blink(0.012)
+	desired = _with_rest(desired, action)
 	if action == "death":
 		desired[0] = 1.0
 		desired[1] = 1.0
@@ -92,8 +149,17 @@ func advance(delta: float, action: String, detail: int) -> void:
 
 
 func pose(action: String, normalized: float, detail: int) -> void:
-	# A posed review frame is reproducible and keeps the eyes open unless dead.
+	# A posed review frame is reproducible and keeps the eyes open unless dead;
+	# a figure with its own face blinks on its pose clock (still at 0 for a
+	# single sampled frame, so that frame stays reproducible).
 	_values = _expression(action, clampf(normalized, 0.0, 1.0) * 1.35)
+	_pose_action = action
+	_pose_normalized = clampf(normalized, 0.0, 1.0)
+	_values = _with_rest(_values, action, _pose_normalized)
+	if not _persona.is_empty() and action != "death":
+		var lids := _posed_lids()
+		_values[0] = maxf(_values[0], lids.x)
+		_values[1] = maxf(_values[1], lids.y)
 	if action == "death":
 		_values[0] = 1.0
 		_values[1] = 1.0
@@ -102,6 +168,90 @@ func pose(action: String, normalized: float, detail: int) -> void:
 		_values.fill(0.0)
 		_elapsed = 0.0
 	_apply()
+
+
+## A posed (film) face of a figure with its own face keeps blinking on its own
+## clock; a dialogue sample of this or the last frame owns the lids instead.
+func tick_posed(delta: float, detail: int) -> void:
+	if _persona.is_empty() or _targets.is_empty() or not is_finite(delta) or delta < 0.0:
+		return
+	_pose_clock += delta
+	if detail >= 2 or _distant or _pose_action == "death" or Engine.get_process_frames() - _dialogue_frame <= 1:
+		return
+	var lids := _posed_lids()
+	_values[0] = lids.x
+	_values[1] = lids.y
+	_apply()
+
+
+## Lids of a posed face on its own clock: closed in sleep, opening as the boy
+## wakes, otherwise its resting lid with its own blinks. pose() and the frame
+## tick read the same clock, so their order within a frame does not matter.
+func _posed_lids() -> Vector2:
+	var closed := _closed_lids(_pose_action, _pose_normalized)
+	if closed >= 1.0:
+		return Vector2.ONE
+	var since := _since_blink(_persona_id + ":pose", _pose_clock, _persona.blink, float(_persona.double))
+	var lid := maxf(float(_persona.lid), closed)
+	return Vector2(maxf(_lid_curve(since), lid), maxf(_lid_curve(since - .011), lid))
+
+
+## Lids a clip itself closes: Meshy's sleep_normally lies with closed eyes and
+## wake_up_and_look_up opens them as the head lifts (I01Wake, VID-A E1-E2).
+static func _closed_lids(action: String, normalized: float) -> float:
+	if action.begins_with("sleep"):
+		return 1.0
+	if action == "wake_up_and_look_up":
+		return 1.0 - smoothstep(.04, .16, normalized)
+	return 0.0
+
+
+## Resting expression and mouth range of the figure's own face.
+func _with_rest(given: PackedFloat32Array, action: String, normalized := 0.0) -> PackedFloat32Array:
+	var values := given.duplicate()
+	if _persona.is_empty() or action == "death":
+		return values
+	var talking := action == "talk"
+	var lid := maxf(float(_persona.lid), _closed_lids(action, normalized))
+	values[0] = maxf(values[0], lid)
+	values[1] = maxf(values[1], lid)
+	values[3] = maxf(values[3], float(_persona.talk_smile if talking else _persona.smile))
+	values[4] = maxf(values[4], float(_persona.talk_brow if talking else _persona.brow))
+	values[2] = soft_jaw(values[2], jaw_cap())
+	return values
+
+
+## A jaw weight brought under the face's cap: linear while small, easing into
+## the cap instead of clipping, so loud syllables still differ from soft ones.
+static func soft_jaw(weight: float, cap: float) -> float:
+	if cap >= 1.0 or weight <= 0.0:
+		return weight
+	return cap * (1.0 - exp(-weight / cap))
+
+
+## Seconds since the last blink began on a fixed, seeded schedule: the same
+## clock gives the same face (pausing, cutting, a second run), and each figure
+## and line has its own irregular rhythm.
+static func _since_blink(seed_text: String, seconds: float, interval: Array, double_chance := 0.0) -> float:
+	var at := fposmod(maxf(seconds, 0.0), BLINK_CYCLE)
+	var random := RandomNumberGenerator.new()
+	random.seed = seed_text.hash()
+	var start := random.randf_range(.3, float(interval[0]))
+	var last := -10.0
+	while start <= at:
+		last = start
+		if random.randf() < double_chance:
+			var again := start + random.randf_range(.26, .34)
+			if again <= at:
+				last = again
+			start = again
+		start += random.randf_range(float(interval[0]), float(interval[1]))
+	return at - last
+
+
+## Lid weight t seconds into a blink: closed in 58 ms, open again by 170 ms.
+static func _lid_curve(t: float) -> float:
+	return smoothstep(0, .058, t) * (1.0 - smoothstep(.065, .17, t))
 
 
 func _blink(offset: float) -> float:
@@ -138,8 +288,22 @@ func _expression(action: String, at_time: float) -> PackedFloat32Array:
 	return result
 
 
-func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0) -> void:
+func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0, line: String = "") -> void:
 	if _distant:
+		return
+	_dialogue_frame = Engine.get_process_frames()
+	if not _persona.is_empty():
+		# Own rhythm per figure, per line and per side of the conversation.
+		var since := _since_blink("%s:%s:%s" % [_persona_id, "talk" if speaking else "listen", line], seconds,
+			_persona.talk_blink if speaking else _persona.blink, float(_persona.double))
+		var lid := float(_persona.lid)
+		_values[0] = maxf(_lid_curve(since), lid)
+		_values[1] = maxf(_lid_curve(since - .011), lid)
+		_values[3] = maxf(float(_persona.talk_smile if speaking else _persona.listen_smile), smile)
+		if pleased:
+			_values[3] = maxf(_values[3], float(_persona.pleased) * weight)
+		_values[4] = float(_persona.talk_brow if speaking else _persona.listen_brow)
+		_apply()
 		return
 	# The two actors blink at different times. Use the same clock as the
 	# recording so pausing, resuming or cutting does not change the face.

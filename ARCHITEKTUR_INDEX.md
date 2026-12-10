@@ -2553,9 +2553,14 @@
 
 - `extends RefCounted`
 - `func bind(model: Node3D, actor_identity: String) -> void`
+- `func set_persona(asset_id: String) -> void`
+- `func has_persona() -> bool`
+- `func jaw_cap() -> float`
 - `func advance(delta: float, action: String, detail: int) -> void`
 - `func pose(action: String, normalized: float, detail: int) -> void`
-- `func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0) -> void`
+- `func tick_posed(delta: float, detail: int) -> void`
+- `static func soft_jaw(weight: float, cap: float) -> float`
+- `func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0, line: String = "") -> void`
 
 ## prototype/scripts/visuals/far_ranks.gd
 
@@ -3024,6 +3029,7 @@
 - `func shown() -> bool`
 - `func refresh_lod(camera: Camera3D) -> void`
 - `func reset_locomotion_phase() -> void`
+- `func face_jaw_cap() -> float`
 - `func gaze_anchor() -> Vector3`
 - `func set_gaze_target(target: Node3D, turn_body: bool = false) -> void`
 - `func set_gaze_speaker(target: Node3D) -> void`
@@ -3749,6 +3755,7 @@
 - `static func normalized(pose: Dictionary, length: float) -> float`
 - `static func yaw(place: Transform3D) -> float`
 - `static func origin(place: Transform3D, offset: Vector3, centre_height: float) -> Vector3`
+- `static func room_shift(place: Transform3D) -> Vector3`
 - `static func nearest_place(tree: SceneTree, near: Vector3, reach: float) -> Node3D`
 
 ## prototype/scripts/world/village/i01_water_motion.gd
