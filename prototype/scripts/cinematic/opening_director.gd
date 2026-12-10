@@ -39,6 +39,8 @@ const INTERIOR_RIG_RADIUS := 6.5
 ## boy, over-the-shoulder, insert on the speaker's hands and an insert on a
 ## named prop anchor (focus_key).
 const DUO_SHOTS := ["duo_wide", "duo_close", "duo_react", "duo_ots", "duo_hands", "prop_insert"]
+## Narrowest lens a pulled-back close-up may use (authored lenses stay 30-65).
+const MIN_PULLED_FOV := 30.0
 const DEFAULT_ANCHORS := {
 	"road": Vector3(0, 0, 18),
 	"market": Vector3(-14, 0, 4),
@@ -410,6 +412,9 @@ func _apply_sample(normalized_time: float) -> void:
 	var target_end: Vector3
 	var fov_start := 49.0
 	var fov_end := 46.0
+	# Distance of the chosen lens relative to the authored one. A pulled-back
+	# alternate narrows the lens by the same ratio so the face keeps its size.
+	var lens_reach := 1.0
 	match shot_id:
 		"legions_halt":
 			# A fixed tableau of the real centre field sign and camp. The
@@ -629,14 +634,43 @@ func _apply_sample(normalized_time: float) -> void:
 			clearance.margin = 0.015
 			clearance.collide_with_areas = false
 			var candidates: Array[Vector3] = [camera.global_position]
+			var reaches: Array[float] = [1.0]
 			for angle: float in [0.0,20.0,-20.0,40.0,-40.0,60.0,-60.0,80.0,-80.0]:
 				var alternate := offset.rotated(Vector3.UP,deg_to_rad(angle))
 				if absf(authored_side)>0.001 and alternate.dot(side)*authored_side<0.0:
 					continue
 				candidates.append(target+alternate)
+				reaches.append(1.0)
 				if angle != 0.0:
 					candidates.append(target+alternate*0.80+Vector3.UP*0.08)
-			for candidate: Vector3 in candidates:
+					reaches.append(1.0)
+			if is_instance_valid(partner) and is_instance_valid(subject):
+				# At an arm's length the rotations above only clear the listener
+				# 40-60 degrees off the eye line, so the speaker looks past the
+				# viewer (I-03, Fold7). Further back, finer angles clear him
+				# nearer the eye line; the lens narrows to keep the face size.
+				for pull: float in [1.5, 2.0]:
+					for angle: float in [10.0,-10.0,15.0,-15.0,20.0,-20.0,25.0,-25.0,30.0,-30.0,35.0,-35.0]:
+						var alternate := offset.rotated(Vector3.UP,deg_to_rad(angle))*pull
+						if absf(authored_side)>0.001 and alternate.dot(side)*authored_side<0.0:
+							continue
+						candidates.append(target+alternate)
+						reaches.append(pull)
+			var order: Array = range(candidates.size())
+			if is_instance_valid(partner) and is_instance_valid(subject) and candidates.size() > 1:
+				# The authored lens stays first. Among the alternates the one
+				# nearest the subject's eye line to the partner wins; a pulled-back
+				# lens pays a small penalty so a near one is kept when equal.
+				var face_2d := Vector2(target.x,target.z)
+				var look := Vector2(partner.global_position.x,partner.global_position.z)-face_2d
+				var scores: Array[float] = []
+				for index: int in candidates.size():
+					var lens_dir := Vector2(candidates[index].x,candidates[index].z)-face_2d
+					var off_line := rad_to_deg(absf(look.angle_to(lens_dir))) if look.length()>0.01 and lens_dir.length()>0.01 else 180.0
+					scores.append(-1.0 if index == 0 else off_line+(reaches[index]-1.0)*6.0)
+				order.sort_custom(func(a: int, b: int) -> bool: return scores[a] < scores[b] or (scores[a] == scores[b] and a < b))
+			for index: int in order:
+				var candidate: Vector3 = candidates[index]
 				if not candidate.is_finite() or candidate.distance_to(target)<0.70:
 					continue
 				var start_2d := Vector2(target.x,target.z)
@@ -670,6 +704,7 @@ func _apply_sample(normalized_time: float) -> void:
 				if not space.intersect_shape(clearance,1).is_empty():
 					continue
 				camera.global_position = candidate
+				lens_reach = reaches[index]
 				break
 	# Keep the speaking mouth and the listening eyes above the touch subtitle panel.
 	# Offset the aim after obstruction selection so the ray to the face stays intact.
@@ -678,7 +713,11 @@ func _apply_sample(normalized_time: float) -> void:
 		target.y -= half_height * 0.35
 	if camera.global_position.distance_squared_to(target) > 0.001:
 		camera.look_at(target, Vector3.UP)
-	camera.fov = _aspect_fov(lerpf(fov_start, fov_end, eased)) if shot_id != "player" else lerpf(fov_start, fov_end, eased)
+	var vertical_fov := lerpf(fov_start, fov_end, eased)
+	if lens_reach > 1.0:
+		# Same face size from further back, but never a telephoto flattening.
+		vertical_fov = maxf(rad_to_deg(2.0 * atan(tan(deg_to_rad(vertical_fov) * 0.5) / lens_reach)), MIN_PULLED_FOV)
+	camera.fov = _aspect_fov(vertical_fov) if shot_id != "player" else vertical_fov
 	_apply_grade(1.0 - eased if shot_id == "player" else 1.0)
 	if shot_id in I00_SHOTS and is_instance_valid(_i00_stage):
 		_i00_stage.call("sample_presentation", _i00_beat_origin + _acting_seconds)
