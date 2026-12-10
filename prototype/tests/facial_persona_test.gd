@@ -115,8 +115,10 @@ func _run() -> void:
 	var run := 0
 	var longest := 0
 	var shortest_run := 999
+	var uneven := 0.0
 	for i in 2000:
 		(blinker[0] as Object).tick_posed(0.01, 0)
+		uneven = maxf(uneven, absf(_value(blinker[1], "Blink_L") - _value(blinker[1], "Blink_R")))
 		if _value(blinker[1], "Blink_L") >= 0.5:
 			run += 1
 		elif run > 0:
@@ -124,6 +126,13 @@ func _run() -> void:
 			shortest_run = mini(shortest_run, run)
 			run = 0
 	_check(shortest_run >= 3 and longest <= 15, "One blink keeps the lids half closed 30-150 ms: %d-%d ms" % [shortest_run * 10, longest * 10])
+	# Both lids close together: no frame may show one eye shut and the other
+	# open (a still from Julia's bed line read as a wink at 0.60/0.32, 10.12.).
+	var speaker: Array = _face("story_julia")
+	for i in 3000:
+		(speaker[0] as Object).sample_dialogue_expression(i * 0.004, true, false, 0.0, 0.0, "line_a")
+		uneven = maxf(uneven, absf(_value(speaker[1], "Blink_L") - _value(speaker[1], "Blink_R")))
+	_check(uneven <= 0.12, "Both eyes blink together, never a wink: largest left/right difference %.2f" % uneven)
 
 	# Dialogue lines: own rhythm per figure, per side and per line.
 	var talk := func(face: Object, at: float) -> void: face.sample_dialogue_expression(at, true, false, 0.0, 0.0, "line_a")

@@ -57,6 +57,10 @@ const PERSONAS := {
 }
 ## Length of one blink schedule before it repeats (s).
 const BLINK_CYCLE := 120.0
+## How far the right lid trails the left in an own-face blink (s). 11 ms (the
+## shared face) showed one eye at 0.60 and the other at 0.32 in a still of
+## Julia's bed line, which reads as a wink; 4 ms keeps them within 0.10.
+const LID_LAG := .004
 
 
 func _set_audio_jaw_owner(owned: bool) -> void:
@@ -193,7 +197,7 @@ func _posed_lids() -> Vector2:
 		return Vector2.ONE
 	var since := _since_blink(_persona_id + ":pose", _pose_clock, _persona.blink, float(_persona.double))
 	var lid := maxf(float(_persona.lid), closed)
-	return Vector2(maxf(_lid_curve(since), lid), maxf(_lid_curve(since - .011), lid))
+	return Vector2(maxf(_lid_curve(since), lid), maxf(_lid_curve(since - LID_LAG), lid))
 
 
 ## Lids a clip itself closes: Meshy's sleep_normally lies with closed eyes and
@@ -298,7 +302,7 @@ func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, w
 			_persona.talk_blink if speaking else _persona.blink, float(_persona.double))
 		var lid := float(_persona.lid)
 		_values[0] = maxf(_lid_curve(since), lid)
-		_values[1] = maxf(_lid_curve(since - .011), lid)
+		_values[1] = maxf(_lid_curve(since - LID_LAG), lid)
 		_values[3] = maxf(float(_persona.talk_smile if speaking else _persona.listen_smile), smile)
 		if pleased:
 			_values[3] = maxf(_values[3], float(_persona.pleased) * weight)
