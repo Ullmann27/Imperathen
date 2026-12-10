@@ -50,6 +50,19 @@ var _world_swings := {}
 var _crossfade_airborne := {}
 ## Sides that were bearing weight when the gait changed, until they lift off.
 var _gait_change_hold := {}
+## Ankle height above its standing height (metres) at which a figure on its
+## own Meshy clips has its sole down (village_person.world_foot_supported).
+## Negative: off. Set only for Marcus' story figure: a foot that was in the air
+## when his run gave way to his walk then bears from the frame its sole is down
+## instead of sliding along the ground until the crossfade has ended.
+var landing_contact_tolerance := -1.0
+## Sides that touched down in the last part of their swing during such a
+## crossfade; they stay held into the stance that follows.
+var _early_landing := {}
+## Marcus: sides that bore weight when he set off or changed gait. The new
+## clip may already swing such a foot while the crossfade still keeps its sole
+## on the ground; it bears until the sole rises instead of being dragged.
+var _liftoff_hold := {}
 var _world_previous := Transform3D.IDENTITY
 var _world_initialized := false
 ## Horizontal speed of the body over the last solved frame, in metres per second.
@@ -234,6 +247,8 @@ func reset_world_contacts() -> void:
 	_world_swings.clear()
 	_crossfade_airborne.clear()
 	_gait_change_hold.clear()
+	_early_landing.clear()
+	_liftoff_hold.clear()
 	_world_initialized = false
 	_world_action = ""
 	_turn_step_side = ""
@@ -242,6 +257,12 @@ func reset_world_contacts() -> void:
 
 func world_foot_supported(side: String) -> bool:
 	return bool(_world_supported.get(side, false))
+
+
+## The authored (pre-solve) ankle of this frame is at its standing height.
+func _sole_down(side: String) -> bool:
+	var foot: int = _ids["Foot_" + side]
+	return _pose[foot].origin.y <= skeleton.get_bone_global_rest(foot).origin.y + landing_contact_tolerance
 
 
 func capture_authored_support() -> Dictionary:
@@ -548,12 +569,24 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 		_landing_from_stride = settle_npc_landing and action == "idle" and _world_action in ["march", "run", "retreat"]
 		_crossfade_airborne.clear()
 		_gait_change_hold.clear()
+		_early_landing.clear()
+		_liftoff_hold.clear()
 		if (walking or (standing and (_terrain_active or _landing_from_stride))) and _world_action in ["march", "run", "retreat"]:
 			for side: String in ["L", "R"]:
 				if not bool(_world_supported.get(side, false)):
 					_crossfade_airborne[side] = true
 				elif walking:
 					_gait_change_hold[side] = true
+					if landing_contact_tolerance >= 0.0:
+						_liftoff_hold[side] = true
+		elif walking and landing_contact_tolerance >= 0.0 and not _world_action.is_empty():
+			# Marcus sets off from a stand (or a turning step): a standing sole
+			# bears until it rises, a foot already lifted lands as above.
+			for side: String in ["L", "R"]:
+				if bool(_world_supported.get(side, false)):
+					_liftoff_hold[side] = true
+				else:
+					_crossfade_airborne[side] = true
 		_world_contacts.clear()
 		_world_swings.clear()
 		_turn_step_side = ""
@@ -578,19 +611,53 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 		if walking and preserve_authored_roll:
 			targets[side] = _terrain_target(side, _rolling_foot_target(side, u, stance, current, foot))
 			continue
+		# Phase the contact is counted at; below zero for a sole that came down
+		# before its stance window, so that window's start does not re-capture it.
+		var contact_u := u
+		var touched_down := false
 		if walking:
 			# A foot that was in the air when the gait changed keeps following the
 			# blend until it is down; capturing it now would hold it in mid-air.
 			if landing:
 				supported = false
+				if landing_contact_tolerance >= 0.0 and _sole_down(side):
+					# It is down: it bears from this frame on.
+					_crossfade_airborne.erase(side)
+					landing = false
+					supported = true
+					touched_down = true
+					if u > stance:
+						_early_landing[side] = true
 			elif _transition_remaining <= 0.0:
 				_crossfade_airborne.erase(side)
+			if _early_landing.has(side):
+				if u > stance and _sole_down(side):
+					supported = true
+					contact_u = u - 1.0
+				else:
+					# Its stance window has begun (the plain rule holds it now),
+					# or the sole rose again before it: no longer an early landing.
+					_early_landing.erase(side)
+			if _liftoff_hold.has(side) and not supported:
+				if _transition_remaining > 0.0 and _sole_down(side):
+					supported = true
+				else:
+					_liftoff_hold.erase(side)
 		var contact: Dictionary = _world_contacts.get(side, {})
 		if supported:
 			_world_swings.erase(side)
-			if contact.is_empty() or (walking and u + 0.00001 < float(contact.phase)):
-				contact = {"transform": foot, "phase": u}
-			contact.phase = u
+			if contact.is_empty() or (walking and contact_u + 0.00001 < float(contact.phase)):
+				contact = {"transform": foot, "phase": contact_u}
+			contact.phase = contact_u
+			if touched_down:
+				contact.landed = true
+			if bool(contact.get("landed", false)):
+				# Caught while the crossfade still carries the previous gait, the
+				# sole can sit below or above its standing height: hold where it
+				# stands on the ground, and let its height follow the clip.
+				var standing_at: Transform3D = contact.transform
+				standing_at.origin.y = foot.origin.y
+				contact.transform = standing_at
 			# Preserve only the correction made while this foot was planted.
 			# Measuring it after lift-off would also cancel the first authored
 			# swing displacement, introducing a frame-rate-dependent delay.
@@ -601,6 +668,12 @@ func plant_world_feet(action: String, phase: float, delta: float, stance: float,
 				# The first idle frame can still be a blended airborne foot.
 				# Hold its bearing and let it descend until the idle pose settles.
 				held.origin.y = minf(held.origin.y, foot.origin.y)
+				if landing_contact_tolerance >= 0.0:
+					# Marcus: the crossfade into his idle can dip the blended sole
+					# 3-5 cm below its standing height. Held there, his next settling
+					# step started under the ground and slid 2-6 cm before it rose
+					# (10.12.2026). It descends to the ground, not into it.
+					held.origin.y = maxf(held.origin.y, (current * skeleton.get_bone_global_rest(_ids["Foot_" + side])).origin.y)
 				contact.transform = held
 			if _terrain_active:
 				# On sampled terrain the height comes from the current authored

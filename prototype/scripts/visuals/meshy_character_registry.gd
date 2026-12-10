@@ -52,7 +52,9 @@ const OWNER_STRIDES := {
 	"story_decimus": {"march": 1.530, "run": 3.245},
 	"story_cassia": {"march": 1.474, "run": 3.080},
 	"story_severus": {"march": 1.351, "run": 2.812},
-	"story_marcus": {"march": 1.174, "run": 2.465},
+	# Walk on its closed loop (OWNER_LOOP_GAPS), measured in the game by the
+	# rule of ground_stride: 1.158 open, 1.196 closed (10.12.2026).
+	"story_marcus": {"march": 1.196, "run": 2.465},
 	"story_titus": {"march": 1.390, "run": 2.868},
 	"story_gaius": {"march": 1.337, "run": 2.852},
 	"story_octavia": {"march": 1.280, "run": 2.639},
@@ -88,12 +90,16 @@ const OWNER_STRIDES := {
 ## speed around it (least squares over all joints: walk 0.035 s; run 0.063 s,
 ## where one key interval already brings the wrap below the cycle's own
 ## largest change of speed). Timing only: Godot interpolates between two of
-## Meshy's keys. Other figures' clips are not closed here.
-const OWNER_LOOP_GAPS := {"story_player_youth": {"march": 1.0 / 30.0, "run": 1.0 / 30.0}}
+## Meshy's keys. Marcus' own walk ends the same way (wrap 0.0355 s by the same
+## least squares; Foot_L 8.3 cm at the wrap against 6.8 cm for one key); his
+## run wraps in 0.0096 s, under one key interval, and stays as it is
+## (10.12.2026). Other figures' clips are not closed here.
+const OWNER_LOOP_GAPS := {"story_player_youth": {"march": 1.0 / 30.0, "run": 1.0 / 30.0}, "story_marcus": {"march": 1.0 / 30.0}}
 
 ## Where each figure's own walk and run put the feet on the ground, measured on
 ## its clips (ankle within 2.5 cm of its lowest, the rule of ground_stride; the
-## boy on his closed loops, 05.12.2026): [second of the right heel strike,
+## boy on his closed loops, 05.12.2026; Marcus' walk on its closed loop,
+## 10.12.2026): [second of the right heel strike,
 ## share of one cycle a sole is held, second of the left heel strike]. The
 ## game's foot lock assumed the right heel strikes at phase 0 and the left half
 ## a cycle later; Meshy's walks strike a quarter cycle later and their runs put
@@ -103,7 +109,7 @@ const OWNER_LOOP_GAPS := {"story_player_youth": {"march": 1.0 / 30.0, "run": 1.0
 ## 3-4 cm above its lowest through stance): his right window gives the share.
 const OWNER_CONTACTS := {
 	"story_player_youth": {"march": [0.743, 0.488, 0.245], "run": [0.367, 0.146, 0.690]},
-	"story_marcus": {"march": [0.710, 0.440, 0.235], "run": [0.499, 0.163, 0.150]},
+	"story_marcus": {"march": [0.711, 0.427, 0.234], "run": [0.499, 0.163, 0.150]},
 	"story_julia": {"march": [0.748, 0.513, 0.254], "run": [0.511, 0.173, 0.182]},
 	"story_silvanus": {"march": [0.727, 0.504, 0.246], "run": [0.506, 0.175, 0.173]},
 	"story_aurelia": {"march": [0.735, 0.519, 0.252], "run": [0.508, 0.179, 0.181]},

@@ -94,6 +94,9 @@ const ResidentFootwear := preload("res://scripts/visuals/resident_footwear.gd")
 const ServiceGear := preload("res://scripts/visuals/service_gear.gd")
 const GearVisuals := preload("res://scripts/visuals/gear_visuals.gd")
 const MeshyCharacters := preload("res://scripts/visuals/meshy_character_registry.gd")
+## A figure on its own Meshy clips has its sole down while the ankle is at most
+## this far above its standing height (world_foot_supported).
+const OWN_SOLE_DOWN_M := 0.015
 const MeshyMotions = preload("res://scripts/visuals/meshy_motion_library.gd")
 const ForearmTwist = preload("res://scripts/visuals/forearm_twist.gd")
 const MeshyRigRepair = preload("res://scripts/visuals/meshy_rig_repair.gd")
@@ -697,6 +700,7 @@ func _reload(level: int) -> void:
 			stride_scale *= 0.96
 	_motion.bind(body, civilian_motion and not imported_youth and not _uses_owner_civilian(), identity, stride_scale)
 	_motion.settle_npc_landing = role in ["resident", "regional_worker", "companion"]
+	_motion.landing_contact_tolerance = OWN_SOLE_DOWN_M if _maps_own_gait_events() else -1.0
 	_pose_dress.clear()
 	if resident_id == "julia":
 		_pose_dress.bind(body)
@@ -1381,6 +1385,43 @@ func _brake_carry_phase(run_phase: float) -> float:
 	var half := fposmod(run_phase, 0.5)
 	var mapped := half * march_stance / run_stance if half <= run_stance else march_stance + (half - run_stance) * 0.1
 	return fposmod(run_phase - half + mapped, 1.0)
+
+
+## Marcus' own Meshy walk and run hold a sole for very different shares of
+## the cycle (0.44 / 0.163) and put the left foot down at different points
+## (MeshyCharacters.OWNER_CONTACTS). Carrying the share counted from the right
+## heel strike unchanged from his walk into his run turned a sole in early
+## walking stance into one at the run's toe-off; the crossfade then dragged it
+## 15-45 cm over the ground (companion_turn_motion, 10.12.2026). The gait
+## events are mapped instead: strike, toe-off and swing of each foot keep their
+## order and their share of the window in the other clip. Only Marcus, whose
+## two clips carry these measurements; other figures keep the plain carry.
+func _maps_own_gait_events() -> bool:
+	return meshy_asset_id == MeshyCharacters.YOUTH_FRIEND and _uses_owner_civilian() \
+		and _owner_contact("march").size() == 3 and _owner_contact("run").size() == 3
+
+
+## Right strike, right toe-off, left strike, left toe-off and the next right
+## strike as shares of one cycle counted from the right heel strike.
+func _gait_events(action: String) -> Array[float]:
+	var stance := _contact_stance(action)
+	var left := _left_contact_offset(action)
+	return [0.0, stance, left, left + stance, 1.0]
+
+
+func _gait_event_phase(from_action: String, to_action: String, from_phase: float) -> float:
+	var source := _gait_events(from_action)
+	var target := _gait_events(to_action)
+	var at := fposmod(from_phase, 1.0)
+	for index in 4:
+		if source[index] > source[index + 1] or target[index] > target[index + 1]:
+			# Overlapping windows: no ordered events to map.
+			return at
+	for index in 4:
+		if at <= source[index + 1]:
+			var share := (at - source[index]) / maxf(0.00001, source[index + 1] - source[index])
+			return fposmod(lerpf(target[index], target[index + 1], share), 1.0)
+	return at
 
 
 ## Share of one stride a foot bears weight, per figure family and gait.
@@ -2473,6 +2514,8 @@ func _process(delta: float) -> void:
 				var carry_phase := fposmod(phase - _contact_offset(clip) + _contact_offset(next), 1.0) if clip in ["march", "run"] and next in ["march", "run"] else 0.0
 				if clip == "run" and next == "march":
 					carry_phase = fposmod(_brake_carry_phase(fposmod(phase - _contact_offset("run"), 1.0)) + _contact_offset("march"), 1.0)
+				if clip == "march" and next == "run" and _maps_own_gait_events():
+					carry_phase = fposmod(_gait_event_phase("march", "run", fposmod(phase - _contact_offset("march"), 1.0)) + _contact_offset("run"), 1.0)
 				if next in ["march", "run"] and clip not in ["march", "run"]:
 					carry_phase = _step_off_phase(next)
 				_play(next, carry_phase, _locomotion_blend(next, 0.20 if _uses_youth_mocap() else (ENEMY_RECOVER_BLEND if role == "enemy" and clip in ENEMY_CUE_BLENDS else 0.13)))
@@ -2961,5 +3004,5 @@ func world_foot_supported(side: String) -> bool:
 	# bears while the ankle is down at its standing height.
 	if _uses_owner_civilian() and is_instance_valid(_motion.skeleton) and _motion._ids.has("Foot_" + side):
 		var foot: int = _motion._ids["Foot_" + side]
-		return _motion.skeleton.get_bone_global_pose(foot).origin.y <= _motion.skeleton.get_bone_global_rest(foot).origin.y + 0.015
+		return _motion.skeleton.get_bone_global_pose(foot).origin.y <= _motion.skeleton.get_bone_global_rest(foot).origin.y + OWN_SOLE_DOWN_M
 	return _motion.world_foot_supported(side)
