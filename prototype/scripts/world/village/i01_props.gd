@@ -24,9 +24,16 @@ const SHELF_ORIGIN := Vector3(0.0, 0.0, 1.05)
 ## The bed and both parents block access to its north and east sides.
 const TABLE_SLOTS := {"julia":Vector3(-1.42, 0.865, -0.17), "silvanus":Vector3(-0.62, 0.865, -0.17), "player":Vector3(-1.0, 0.865, -0.17)}
 const JUG_TABLE := Vector3(-1.69, 0.865, -0.23)
-## The empty family jug waits on the floor at the foot of the wall bench
-## (bench front at x 1.68), where the boy picks it up (TAKE_CLIP).
-const JUG_BENCH := Vector3(1.49, 0.0, 0.18)
+## The empty family jug waits on a flat stone at the foot of the wall bench
+## (bench front at x 1.68), where the boy picks it up (TAKE_CLIP). The stone
+## lifts the handle's carry point (JUG_GRIP) to the height of his finger
+## crook in the unchanged Meshy clip (TAKE_CROOK_Y), so the hand closes in
+## the handle instead of resting on top of it (owner decision 10.12.2026).
+const JUG_BENCH := Vector3(1.49, 0.06, 0.18)
+## Flat stone under the jug: its top is JUG_BENCH.y; a slightly irregular
+## round slab, textured with the interior stone of the house.
+const JUG_STONE_RADIUS := .17
+const JUG_STONE_SIDES := 9
 const JUG_HAND := Vector3(0.0, -0.34, 0.06)
 # Measured from water_pitcher.glb: handle is on +X; rim is 0.389 m high.
 const JUG_GRIP := Vector3(.168,.28,0)
@@ -87,8 +94,9 @@ const POUR_CUP_SPAN := 1.75
 ## 656 clips), so the jug waits on the floor, where a clay water jug stands in
 ## a farmhouse anyway. Measured on the Meshy boy: at clip second TAKE_CONTACT,
 ## when the crouched hand starts to rise, his left finger crook lies
-## TAKE_REACH from his origin (x right, -z ahead) and 0.34 m above his floor,
-## the top of the handle (TAKE_GRIP). Until then the jug stands; from then on
+## TAKE_REACH from his origin (x right, -z ahead) and TAKE_CROOK_Y above his
+## floor. Standing on its stone, the jug's carry point in the handle
+## (TAKE_GRIP = JUG_GRIP) is at that height. Until then the jug stands; from then on
 ## it hangs upright from the crook; at TAKE_REST he stands upright again and
 ## the carry takes the jug over. No arm is posed by code during the pickup.
 const TAKE_CLIP := "collect_object"
@@ -96,7 +104,8 @@ const TAKE_FROM := .45
 const TAKE_CONTACT := 3.50
 const TAKE_REST := 4.60
 const TAKE_REACH := Vector3(-.2015, 0.0, -.3938)
-const TAKE_GRIP := Vector3(.15, .34, 0)
+const TAKE_CROOK_Y := .34
+const TAKE_GRIP := JUG_GRIP
 ## The jug joins the closing hand over TAKE_CATCH; the carry eases in over
 ## TAKE_SETTLE while the clip crossfades into the stance.
 const TAKE_CATCH := .15
@@ -384,8 +393,32 @@ func _build() -> void:
 	_jug = (load(Objects.ENTRIES.water_jug.model) as PackedScene).instantiate() as Node3D
 	_jug.name = "FamilyJug"
 	add_child(_jug)
+	_build_jug_stone()
 	_water_motion.setup(self)
 	_sync_water_fx_clock()
+
+
+## The flat stone the empty jug stands on at the bench (JUG_BENCH).
+func _build_jug_stone() -> void:
+	var slab := CylinderMesh.new()
+	slab.top_radius = JUG_STONE_RADIUS * .93
+	slab.bottom_radius = JUG_STONE_RADIUS
+	slab.height = JUG_BENCH.y
+	slab.radial_segments = JUG_STONE_SIDES
+	slab.rings = 1
+	var paint := ORMMaterial3D.new()
+	paint.albedo_texture = load("res://assets/interiors/textures/stone_albedo.png") as Texture2D
+	paint.normal_enabled = true
+	paint.normal_texture = load("res://assets/interiors/textures/stone_normal.png") as Texture2D
+	paint.orm_texture = load("res://assets/interiors/textures/stone_orm.png") as Texture2D
+	paint.uv1_scale = Vector3(.5, .5, .5)
+	var stone := MeshInstance3D.new()
+	stone.name = "JugStone"
+	stone.mesh = slab
+	stone.material_override = paint
+	# Its own small turn, so the polygon edge does not line up with the bench.
+	stone.transform = Transform3D(Basis(Vector3.UP, .4), world_point(Vector3(JUG_BENCH.x, JUG_BENCH.y * .5, JUG_BENCH.z)))
+	add_child(stone)
 
 
 ## Called from GameWorld.sync_state with the authoritative state.

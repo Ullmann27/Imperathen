@@ -1087,18 +1087,28 @@ func _all_text(node: Node) -> String:
 
 
 ## The bench pickup: the boy walks to his place, plays Meshy's checkout
-## gesture, his left crook meets the handle top and the jug stays on or above
-## the bench while it is over it. The carry arm only follows the real jug.
+## gesture, his left crook meets the handle's carry grip of the jug standing on
+## its flat stone, and the jug stays on or above the stone and the bench while
+## it is over them. The carry arm only follows the real jug.
 func _check_bench_pickup(props) -> void:
 	var actor = game.world._figure
 	var jug: Node3D = props.jug_node()
 	var floor_y: float = I01Props.world_point(Vector3.ZERO).y
 	var bench_front: float = I01Props.world_point(Vector3(1.68, 0, 0)).x
 	check(props.jug_animating() and not props.jug_in_hand(), "Pickup starts with the jug still at the bench, not in the hand")
-	check(absf(jug.global_position.y - floor_y) < .01, "The empty jug waits on the floor at the foot of the bench")
+	var stone := props.get_node_or_null("JugStone") as MeshInstance3D
+	var stone_top: float = floor_y + I01Props.JUG_BENCH.y
+	var stone_at := Vector2(I01Props.world_point(I01Props.JUG_BENCH).x, I01Props.world_point(I01Props.JUG_BENCH).z)
+	check(stone != null and stone.is_visible_in_tree() and absf(stone.global_position.y + (stone.mesh as CylinderMesh).height * .5 - stone_top) < .002,
+		"A flat stone stands at the foot of the bench with its top at the jug's base")
+	check(absf(jug.global_position.y - stone_top) < .005 and Vector2(jug.global_position.x, jug.global_position.z).distance_to(stone_at) < .02,
+		"The empty jug waits on the flat stone at the foot of the bench")
+	check(absf(stone_top + I01Props.JUG_GRIP.y - (floor_y + I01Props.TAKE_CROOK_Y)) < .005,
+		"On the stone the handle's carry grip is at the boy's crook height of the unchanged clip")
 	var played := false
 	var sank := 0.0
 	var into_bench := 0.0
+	var into_stone := 0.0
 	var carried_empty := false
 	var shots := ["jug-take-reach", "jug-take-contact", "jug-take-rise"]
 	for i in 900:
@@ -1119,6 +1129,8 @@ func _check_bench_pickup(props) -> void:
 		carried_empty = carried_empty or (bool(actor.get("_carrying_jug")) and not props.jug_in_hand())
 		var at := jug.global_position
 		sank = maxf(sank, floor_y - at.y)
+		if Vector2(at.x, at.z).distance_to(stone_at) < I01Props.JUG_STONE_RADIUS + .15:
+			into_stone = maxf(into_stone, stone_top - at.y)
 		if at.y < floor_y + .515:
 			into_bench = maxf(into_bench, at.x + .16 - bench_front)
 		await process_frame
@@ -1126,8 +1138,9 @@ func _check_bench_pickup(props) -> void:
 	check(played, "The boy picks the jug up with Meshy's collect-object clip, not a coded arm pose")
 	check(str(props.get_meta("take_approach_failure", "x")) == "", "The boy reaches his place at the bench")
 	var contact := float(props.get_meta("take_contact_m", 9.0))
-	check(contact >= 0.0 and contact < .04, "Left finger crook meets the handle top at contact (%.3f m)" % contact)
+	check(contact >= 0.0 and contact < .04, "Left finger crook meets the handle's carry grip at contact (%.3f m)" % contact)
 	check(sank < .01, "The jug never sinks into the floor (%.3f m)" % sank)
+	check(into_stone < .01, "The jug never sinks into its stone (%.3f m)" % into_stone)
 	check(into_bench < .01, "The jug never enters the bench (%.3f m)" % into_bench)
 	check(not carried_empty, "No carry arm while the hand is still empty")
 
