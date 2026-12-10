@@ -35,6 +35,14 @@ func is_original_youth(person: Person) -> bool:
 
 
 ## A figure is shown when it carries at least one mesh.
+## True when the registry deliberately serves this level from another file.
+func _defective_level(model_path: String, level: int) -> bool:
+	for stable_id: String in Person.MeshyCharacters.DEFECTIVE_LEVELS:
+		if model_path.get_file().begins_with(stable_id + "_") and Person.MeshyCharacters.tier_level(stable_id, level) != level:
+			return true
+	return false
+
+
 func shown(person: Person) -> bool:
 	return is_instance_valid(person.body) and not person.body.find_children("*","MeshInstance3D",true,false).is_empty()
 
@@ -233,7 +241,7 @@ func run() -> void:
 		# figure (MeshyCharacters.COMBAT_CAST "player"); the retired kit bodies
 		# (HeroBody/Civilian, Mature shape, portrait UV, practice blade) never
 		# return. A Meshy figure is built at its own height (scale 1).
-		check(Person.AdultCast.accepts_combat("player",hero.active_model_path) and hero.active_model_path == Person.MeshyCharacters.PATH % [Person.AdultCast.combat_asset("player"),maxi(0,hero.detail)],"an adult hero shows only the admitted combat-cast figure at its active LOD")
+		check(Person.AdultCast.accepts_combat("player",hero.active_model_path) and hero.active_model_path == Person.MeshyCharacters.tier_path(Person.AdultCast.combat_asset("player"),maxi(0,hero.detail)),"an adult hero shows only the admitted combat-cast figure at its active LOD")
 		var adult_skinned := hero.body.find_children("*","MeshInstance3D",true,false).filter(func(shape: MeshInstance3D) -> bool: return shape.skin != null)
 		var adult_textured := false
 		for shape: MeshInstance3D in adult_skinned:
@@ -255,12 +263,18 @@ func run() -> void:
 			check(soldier.active_model_path.is_empty(),"%s without an approved figure shows no body and names no model" % node_path)
 			continue
 		var previous := 1000000
+		var previous_path := ""
 		soldier.sample_pose("block",.43)
 		for level in 4:
 			soldier._reload(level)
 			var count := metrics(soldier)
-			check(count > 0 and count < previous and soldier.animator.current_animation == "block", "%s skinned LOD%d (%d triangles)" % [node_path,level,count])
+			# A level whose export is another body is served by the level above
+			# (meshy_character_registry.gd DEFECTIVE_LEVELS): same file, same
+			# triangles. Every other step must get lighter.
+			var redirected := soldier.active_model_path == previous_path and _defective_level(soldier.active_model_path, level)
+			check(count > 0 and (count < previous or redirected and count == previous) and soldier.animator.current_animation == "block", "%s skinned LOD%d (%d triangles)" % [node_path,level,count])
 			previous = count
+			previous_path = soldier.active_model_path
 	var camera: Camera3D = world.get_node("WorldCamera")
 	if mentor_shown:
 		mentor.sample_pose("block",.38)

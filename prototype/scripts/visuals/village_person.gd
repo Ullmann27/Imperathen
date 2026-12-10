@@ -471,7 +471,7 @@ func _frontier_identity() -> String:
 func _path(level: int) -> String:
 	# Marcus is a separate authored identity, never the private player model.
 	if role == "companion" and meshy_asset_id == MeshyCharacters.YOUTH_FRIEND:
-		return MeshyCharacters.PATH % [meshy_asset_id, level]
+		return MeshyCharacters.tier_path(meshy_asset_id, level)
 	# The arena Marcus never stands in for the village boy: without the boy's
 	# own figure he is absent, not replaced.
 	if role == "companion" and home == "italia" and age < 18 and not arena_marcus:
@@ -480,7 +480,7 @@ func _path(level: int) -> String:
 		return MarcusModel.PATH % level
 	if age >= 18:
 		if AdultCast.complete(resident_id):
-			var adult_path := MeshyCharacters.PATH % [MeshyCharacters.OWNER_STORY[resident_id], level]
+			var adult_path := MeshyCharacters.tier_path(MeshyCharacters.OWNER_STORY[resident_id], level)
 			return adult_path if AdultCast.accepts(resident_id, adult_path) else ""
 		return _combat_cast_path(level)
 	if role == "regional_worker":
@@ -525,13 +525,13 @@ func _combat_cast_path(level: int) -> String:
 	# An explicitly chosen combat figure first (the axe fighter), then the
 	# role's own commissioned figure. Without it the fighter is absent.
 	if not meshy_asset_id.is_empty():
-		var chosen := MeshyCharacters.PATH % [meshy_asset_id, level]
+		var chosen := MeshyCharacters.tier_path(meshy_asset_id, level)
 		if _combat_accepts(chosen):
 			return chosen
 	var roles := combat_roles()
 	if roles.is_empty() or not AdultCast.combat_complete(roles[0]):
 		return ""
-	return MeshyCharacters.PATH % [AdultCast.combat_asset(roles[0]), level]
+	return MeshyCharacters.tier_path(AdultCast.combat_asset(roles[0]), level)
 
 
 func _legacy_path(level: int) -> String:

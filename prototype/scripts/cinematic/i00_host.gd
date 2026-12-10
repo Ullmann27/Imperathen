@@ -170,7 +170,7 @@ func _assemble(places: Array) -> void:
 
 ## One hidden Meshy figure of this role, its rig repaired, in the tree.
 func _figure(role: String) -> Node3D:
-	var path := Characters.PATH % [AdultCast.combat_asset(role), TIER]
+	var path := Characters.tier_path(AdultCast.combat_asset(role), TIER)
 	if not ResourceLoader.exists(path):
 		return null
 	var scene := load(path) as PackedScene

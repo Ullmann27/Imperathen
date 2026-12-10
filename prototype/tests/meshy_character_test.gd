@@ -49,7 +49,7 @@ func _run() -> void:
 		_check(person.configure_meshy(id), id + " is selectable through production actor")
 		for level in 4:
 			person._reload(level)
-			_check(person.active_model_path == Registry.PATH % [id, level], id + " exact imported tier " + str(level))
+			_check(person.active_model_path == Registry.tier_path(id, level), id + " exact imported tier " + str(level))
 			person.reset_motion()
 			person.drive(1.30)
 			person._check_lod = 1.0

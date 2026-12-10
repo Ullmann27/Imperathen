@@ -171,7 +171,25 @@ static func has_complete_set(stable_id: String) -> bool:
 static func path_for(stable_id: String, age: int, level: int) -> String:
 	if age < 18 or not has_complete_set(stable_id):
 		return ""
-	return PATH % [stable_id, clampi(level, 0, 3)]
+	return tier_path(stable_id, level)
+
+
+## Detail levels whose exported body is not the figure it stands for. The far
+## level of the legionary (combat_legionary_3.glb) is another body: a dark
+## hooded shape behind a shield with a spiked helmet, shown on the Fold7 as the
+## broken back ranks of the I-00 legion (owner's screenshot, 09.12.2026;
+## lineup render of all four levels, 10.12.2026). Such a level shows the next
+## nearer level of the same figure instead, so distance never swaps identity.
+const DEFECTIVE_LEVELS := {"combat_legionary": {3: 2}}
+
+
+static func tier_level(stable_id: String, level: int) -> int:
+	var clamped := clampi(level, 0, 3)
+	return int(DEFECTIVE_LEVELS.get(stable_id, {}).get(clamped, clamped))
+
+
+static func tier_path(stable_id: String, level: int) -> String:
+	return PATH % [stable_id, tier_level(stable_id, level)]
 
 
 static func family_prefix(stable_id: String) -> String:
