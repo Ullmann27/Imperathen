@@ -54,6 +54,11 @@ EYE_CENTRES = {"L": [362, 263], "R": [33, 133]}
 
 # How far a full shape moves, at a distance of 63 mm between the eyes.
 LID_CLOSES = 0.9          # share of the open eye the upper lid covers
+# How far below the lower lid's landmark line a closed lid still reaches. 0 for
+# the figures built on 03.12.2026; the boy's light eye showed its painted white
+# under the closed lid as a bright crescent (10.12.2026): --lid-closes 1.0
+# --lower-rim-mm 0.8 covers it.
+LOWER_RIM_M = 0.0
 JAW_TURN_DEG = 6.0        # the jaw's turn about its hinge; there is no mouth behind the lips to show
 SMILE_OUT_M = 0.0025
 SMILE_UP_M = 0.0035
@@ -401,7 +406,8 @@ def distance_to_line(points: np.ndarray, line: np.ndarray) -> np.ndarray:
     return best
 
 
-def shapes_for(positions: np.ndarray, marks: np.ndarray, head: np.ndarray) -> dict:
+def shapes_for(positions: np.ndarray, marks: np.ndarray, head: np.ndarray,
+               lid_closes: float = LID_CLOSES, lower_rim: float = LOWER_RIM_M) -> dict:
     """Offsets of every vertex for the five shapes."""
     eyes = {side: marks[EYE_CENTRES[side]].mean(axis=0) for side in EYES}
     scale = np.linalg.norm(eyes["L"] - eyes["R"]) / 0.063
@@ -419,11 +425,13 @@ def shapes_for(positions: np.ndarray, marks: np.ndarray, head: np.ndarray) -> di
         near = np.abs(positions[:, 2] - marks[EYES[side]["upper"]][:, 2].mean()) < 0.03 * scale
         moved = np.zeros(len(positions))
         # The eye itself is gathered at the lower lid, the lid above it comes down.
-        inside = between & near & (y >= bottom) & (y <= top)
-        moved[inside] = -(y[inside] - bottom[inside]) * LID_CLOSES
+        # A closed lid may reach a little below the landmark line, over the painted rim of the eye.
+        rim = lower_rim * scale
+        inside = between & near & (y >= bottom - rim) & (y <= top)
+        moved[inside] = -(y[inside] - (bottom[inside] - rim)) * lid_closes
         above = between & near & (y > top)
         reach = np.maximum(brow - top, 0.004 * scale)
-        moved[above] = -open_by[above] * LID_CLOSES * (1.0 - smooth((y[above] - top[above]) / reach[above]))
+        moved[above] = -(open_by[above] + rim) * lid_closes * (1.0 - smooth((y[above] - top[above]) / reach[above]))
         out["Blink_" + side][:, 1] = moved
 
     lower_lip = marks[MOUTH_LOWER]
@@ -479,6 +487,10 @@ def main() -> None:
     parser.add_argument("--model", type=Path, required=True, help="face_landmarker.task")
     parser.add_argument("--sheet", type=Path, help="private picture: landmarks and every shape at full weight")
     parser.add_argument("--report", type=Path)
+    parser.add_argument("--lid-closes", type=float, default=LID_CLOSES,
+                        help="share of the open eye a closed lid covers (default %(default)s)")
+    parser.add_argument("--lower-rim-mm", type=float, default=LOWER_RIM_M * 1000.0,
+                        help="how far below the lower lid line a closed lid reaches, at 63 mm between the eyes")
     args = parser.parse_args()
 
     glb = Glb(args.glb)
@@ -531,9 +543,12 @@ def main() -> None:
     if added:
         picture, where = draw(parts, centre, span)
 
-    offsets = [shapes_for(part["positions"], marks, head) for part in parts]
+    offsets = [shapes_for(part["positions"], marks, head, args.lid_closes, args.lower_rim_mm / 1000.0)
+               for part in parts]
     report = {"glb": args.glb.name, "eye_distance_m": round(float(np.linalg.norm(
         marks[EYE_CENTRES["L"]].mean(axis=0) - marks[EYE_CENTRES["R"]].mean(axis=0))), 4), "shapes": {}}
+    if args.lid_closes != LID_CLOSES or args.lower_rim_mm != LOWER_RIM_M * 1000.0:
+        report["lids"] = {"closes": args.lid_closes, "lower_rim_mm": args.lower_rim_mm}
     for name in SHAPES:
         length = np.concatenate([np.linalg.norm(part_offsets[name], axis=1) for part_offsets in offsets])
         report["shapes"][name] = {"vertices_moved": int((length > 1e-5).sum()),
