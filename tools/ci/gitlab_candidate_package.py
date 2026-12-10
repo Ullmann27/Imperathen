@@ -340,6 +340,12 @@ def prepare_manifest(directory: Path, publication: dict) -> dict:
             "Actual apksigner text has incomplete or malformed signing identities")
     require(sorted(value.lower() for _, value in found) == sorted(signers),
             "Actual apksigner text differs from the signer receipt")
+    # Keep the integration-side whole-text check as well: any additional
+    # certificate digest line (for example a stamp or lineage signer) that is
+    # not an exact receipt signer still blocks publication.
+    anywhere = re.findall(r"certificate SHA-256 digest:\s*([0-9a-fA-F]{64})", proof)
+    require(sorted(value.lower() for value in anywhere) == sorted(signers),
+            "Actual apksigner text differs from the signer receipt")
     expected_receipts = {row["file"]: row for row in publication.get("receipts", [])}
     for filename, role in roles:
         if role not in ("apk", "source_publication"):

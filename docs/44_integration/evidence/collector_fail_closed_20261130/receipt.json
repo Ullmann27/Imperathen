@@ -1,0 +1,288 @@
+{
+  "schema": "imperathen.collector-fail-closed-controls/v1",
+  "observed_at_utc": "2026-11-30T10:54:54.120096+00:00",
+  "parent_commit": "424236126a82324ab2401adfe03c90a24f998034",
+  "runs": [
+    {
+      "suite": "governance",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_*dual_platform*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 74,
+      "log": "governance.log",
+      "bytes": 13988,
+      "sha256": "5407ae21fb2ac1b6d891d3925c0d6a5e93c5619bc3c849d0e4539499a9219091"
+    },
+    {
+      "suite": "publisher",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "android_village_publication_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 11,
+      "log": "publisher.log",
+      "bytes": 2251,
+      "sha256": "37399f230a823d7fd5717c27db2fa103745abd1ca86598775028301cad02fc44"
+    },
+    {
+      "suite": "retention",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "apk_retention*_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 42,
+      "log": "retention.log",
+      "bytes": 6684,
+      "sha256": "6de9d810ebc60c71a3d475cde9512abe909c76353da51117d46c9d67bf10493e"
+    },
+    {
+      "suite": "canonical_controller",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "canonical_source_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 12,
+      "log": "canonical_controller.log",
+      "bytes": 2258,
+      "sha256": "c8e1062c6714d143326c261104ca231f1aedbf06937a51fab6ec27a4021e88dd"
+    }
+  ],
+  "total_actual_tests": 139,
+  "scope": "Real local Python contract tests; synthetic artifacts, no engine/APK/device/provider acceptance",
+  "sources_and_fixture_dependencies": {
+    ".github/workflows/android-prototype.yml": {
+      "bytes": 12303,
+      "sha256": "686e83cde2f8c16897ff5cd9f9b0757f75ae8bc88f46f08b934cd1085bd26022",
+      "git_blob_sha1": "7cb20eed369e1db4c7335dbfc6d6f898c3452f07"
+    },
+    ".github/workflows/apk-retention.yml": {
+      "bytes": 2169,
+      "sha256": "14eb6c0dc996678a568bd0e9ab80fcbef924e07f4f4bab38a14c0c4a630c525d",
+      "git_blob_sha1": "cd133b7df4e33cc1e2d151b426771cb3df7aebf3"
+    },
+    ".github/workflows/dual-platform-complete-release.yml": {
+      "bytes": 2670,
+      "sha256": "5f3d4b967647ee473e93ba1d1b0480044924bea73a3830ddc86d421a4ab641d9",
+      "git_blob_sha1": "c12377d4af9e641cf7583de9a4002cd0538a3bfc"
+    },
+    ".github/workflows/dual-platform-release-guard.yml": {
+      "bytes": 2546,
+      "sha256": "c75f6d3adb570e05cbf8ab60154e9fb045b63b18e189d44c5e3751f356268293",
+      "git_blob_sha1": "40e3b8ed1bdd18f981cd9ce0489e0141e4294703"
+    },
+    ".github/workflows/fold7-city-apk.yml": {
+      "bytes": 43502,
+      "sha256": "7844e1b4ff7a0f1480c09e0480d17d18df22101ebf563d62871d88021857da29",
+      "git_blob_sha1": "1abc006975f43d6f8ecf11f72ab33611c0934d1e"
+    },
+    ".github/workflows/fold7-playable-snapshot.yml": {
+      "bytes": 23323,
+      "sha256": "e3e5b5d6e312e3ddd32991d4dce21ce815e7f2d8bcca78854c55edc9c144ac0d",
+      "git_blob_sha1": "e04b13d254f253c77a4b21ec195439868d37818d"
+    },
+    ".gitlab/ci/apk-retention.yml": {
+      "bytes": 1246,
+      "sha256": "ab3997391c329ef83bb4cd99b3faa7d2bf899fed1e33396b47b8e453ac15dd33",
+      "git_blob_sha1": "2587c8f5508a715de6837211f70b8d9bc8caadfc"
+    },
+    ".gitlab/ci/canonical-source.yml": {
+      "bytes": 1996,
+      "sha256": "e529f69166c639152e1557138133dc514f7638d881eb8f793aa34c9a7c09a439",
+      "git_blob_sha1": "2213f49ad92ac6d01cd667989ce5b97c8b6096e8"
+    },
+    ".gitlab-ci.yml": {
+      "bytes": 3669,
+      "sha256": "9d5b4bd3fd879ceb155fa6864525496ded59b81fcc0388dc7628925507d668e4",
+      "git_blob_sha1": "ba427bfbafddbefbd9d22487a23023ce87efe46b"
+    },
+    "ci/dual-platform-integration-status.json": {
+      "bytes": 2734,
+      "sha256": "eaa56bc9856a9cefdbf2f8304718682b06887b4458c80aead84206d9a3a4df19",
+      "git_blob_sha1": "19a526c059bdb43f5ef95b4de4c6a59ddca9a22c"
+    },
+    "config/apk-retention.json": {
+      "bytes": 323,
+      "sha256": "9ed64ea5e7740bcd04a172230878c3e7c513e070c214f7068fadb8a23d4d8e57",
+      "git_blob_sha1": "9bfffa5bf653cafad18fbd5d00e7721966e43bf1"
+    },
+    "tests/android_village_publication_test.py": {
+      "bytes": 12450,
+      "sha256": "e35f14cf246fa5f8000dd8382362a510ee8af08029ae04dc261f2ea8cf508b45",
+      "git_blob_sha1": "273529c61bca731f5f8501ea5831fc64a10ff190"
+    },
+    "tests/apk_retention_publication_test.py": {
+      "bytes": 15676,
+      "sha256": "19574b480b659c8995cdb4b2614b7b953421004e112bc3f6823acbd951281db7",
+      "git_blob_sha1": "7fe7c0f2eda655e333f0b7ca2384bd3e2e7318c8"
+    },
+    "tests/apk_retention_test.py": {
+      "bytes": 29436,
+      "sha256": "25e50b023ff7cfad843e6281181468d8196c68183a768185e7b44ad2fe386658",
+      "git_blob_sha1": "763b4210f63ff174d4a659323b9f46f9f162f0cc"
+    },
+    "tests/canonical_source_test.py": {
+      "bytes": 19429,
+      "sha256": "f67395d756abbc01baf6d120c8a950fb6c44c4ed0c279a579bc98ce7fa53c6fe",
+      "git_blob_sha1": "c82585695b9a300bf2541d5a79fab214c6066a53"
+    },
+    "tests/cloud_candidate_status_test.py": {
+      "bytes": 5963,
+      "sha256": "859f4d24bcfed66747da99c8d1e977481f2375edca3e4f6406e48d1659c73d54",
+      "git_blob_sha1": "87ce457986372544641e96babbc57a183c194dc2"
+    },
+    "tests/cloud_workflow_test.py": {
+      "bytes": 21961,
+      "sha256": "c1c9674e21b23ba6c8845a9ba2e4fa57983680f25c0b69865c17f50ee0924755",
+      "git_blob_sha1": "ae6855abb0379dd378b6353dfb145bb9f3aa4925"
+    },
+    "tests/gitlab_candidate_package_test.py": {
+      "bytes": 17623,
+      "sha256": "cee8b1c963b998278b6257466823b92b00ec6fc4a963deae219d4f1f80dde297",
+      "git_blob_sha1": "f3517f78a0c8e1235467ffd9915418dbd95b1ced"
+    },
+    "tools/android_test_snapshot_evidence.py": {
+      "bytes": 3846,
+      "sha256": "13cd91c0ff9ce368cf559e6831f1fd6fc5ce6e5813161b531b1d41e7e8738e62",
+      "git_blob_sha1": "21e071ae55de8cf871b3542b26d8e1dae99b6a77"
+    },
+    "tools/apk_retention.py": {
+      "bytes": 42776,
+      "sha256": "9217e9cf2de65716dbde384c4ad4f10203bd91c80b8227d27ad11377e64e403c",
+      "git_blob_sha1": "cff0772383d7cb568861c16fd29898b3206ca16c"
+    },
+    "tools/ci/canonical_source.py": {
+      "bytes": 19069,
+      "sha256": "219bb449ffb91ea773b69a33f2a5e494acc5c40919c141be6dedaa28ce131eee",
+      "git_blob_sha1": "97d7bb47c28ce55ee3bc713ed6aacf7d3bb84667"
+    },
+    "tools/ci/cloud_workflow.py": {
+      "bytes": 33162,
+      "sha256": "47016f1ef285ae1b9ca33c9b366a28f1b8474aade9e365f7c077c13836e1c1cb",
+      "git_blob_sha1": "86f6a80d1e077af2fd4e626342fefa5e6362921f"
+    },
+    "tools/ci/gitlab_candidate_package.py": {
+      "bytes": 25617,
+      "sha256": "7133c0f2f0fa055cc4a471ebd4ebc06eeec1fd39f161e43aac63643dd324228e",
+      "git_blob_sha1": "884d946e3cecbb7988687ebe90857412d8cafa41"
+    },
+    "tools/ci/gitlab_nullstand.py": {
+      "bytes": 30618,
+      "sha256": "3b4ab2fcceb267479c6f2ef911c166e264af68d149eee94b1f5447c77a34b7da",
+      "git_blob_sha1": "18378e52ca48d9983e5b8764124b85885cce527a"
+    },
+    "tools/ci/record_test_candidate_status.py": {
+      "bytes": 5644,
+      "sha256": "0f03b584eb62d666b860f09d8ee642efc33bf768e58c07a2d073d46c38e54518",
+      "git_blob_sha1": "d3f335518d833dd166c6ab1e9fed860c9b0bc47e"
+    },
+    "tools/ci/source_parity.py": {
+      "bytes": 18914,
+      "sha256": "c2809e0a8a8e6b03e2f26ecb66d35ca50a697b5d626d2d9e45f4424b0c81ae90",
+      "git_blob_sha1": "c87c0030c5bc98f32ee8da7994504b0a88558c30"
+    },
+    "tools/collect_github_dual_platform_proof.py": {
+      "bytes": 23426,
+      "sha256": "339d435327fbc4ee32b6930294ed1b2da6a46eb62cca26f62ffa23531df344af",
+      "git_blob_sha1": "dff3f323eb9ae11d2c6fbc5209b1ef4f5e3dffa7"
+    },
+    "tools/complete_dual_platform_release.py": {
+      "bytes": 22505,
+      "sha256": "015fbfc0b6931187e71a0faed8b8ce43da1c2376612874b980dea978f59090d0",
+      "git_blob_sha1": "cf14aaa580e33fc3b448be764f4546d21ec80ce7"
+    },
+    "tools/motion_quality_gate.py": {
+      "bytes": 71329,
+      "sha256": "5855808c4be2801abc8881ea1471f323d3a1edbd9a174e1bf6cb75a96359c716",
+      "git_blob_sha1": "130bb64c99ff3b7fcd86cde9c70121002e5c5714"
+    },
+    "tools/publish_village_download.py": {
+      "bytes": 37287,
+      "sha256": "9c20fe13eb3d7665ee9dc5abd5b94fe8f6d36bafe6a629bc5dc2236b2cc62f92",
+      "git_blob_sha1": "e0da8995e84363b23c2e1d59e38bfaf707fba9f4"
+    },
+    "tools/require_dual_platform_release.py": {
+      "bytes": 9986,
+      "sha256": "942d22f78d33cbcece64a9b84e96f581a3fc85489ab0a55b10e9a8aba3e16f05",
+      "git_blob_sha1": "52211915150b371f4dfa1a55924552a51b773500"
+    },
+    "tools/tests/test_collect_github_dual_platform_proof.py": {
+      "bytes": 20268,
+      "sha256": "75b0e1dfe4223e1ca11158a0ae496616a7d71db4543408b08017d17c66700a63",
+      "git_blob_sha1": "117260e1c96106354d4a33d2b40758f068a8d9a6"
+    },
+    "tools/tests/test_complete_dual_platform_release.py": {
+      "bytes": 13516,
+      "sha256": "6f2053fc86f66357fecf118dd4cee0716e358687bbb221fdb0a74d7a1c18c680",
+      "git_blob_sha1": "c2255a91e5be8352eb091003ec4de923a90bc955"
+    },
+    "tools/tests/test_dual_platform_provenance.py": {
+      "bytes": 20096,
+      "sha256": "c9c6024e0a4ea08c5a3782faf0ff0834d7de3d4e8601b37f540d2ec1ad1aed42",
+      "git_blob_sha1": "1ad5b2780337f8042919cf25eaf1121cd2fa2360"
+    },
+    "tools/tests/test_require_dual_platform_release.py": {
+      "bytes": 17187,
+      "sha256": "2cd642bebd7ae668ff85d25cfa8cbcd722f10a2847c24c9e76dd1ee3b2624a37",
+      "git_blob_sha1": "c6e27b9408fb1c5cca25677a4ee124f3ed65c9ed"
+    },
+    "tools/validate_android_apk.py": {
+      "bytes": 72117,
+      "sha256": "3db21a1365a09cd64c855da750c8b1385682821a673040cc823bcb1021f7b645",
+      "git_blob_sha1": "90546312576a8d9d9d33522ffe6587e6323f91dd"
+    },
+    "tools/verify_dual_platform_provenance.py": {
+      "bytes": 38488,
+      "sha256": "dbc8bf3dfe96f665ad7f799f94c0dedb703909ad5a37a240bb6a6262549127e5",
+      "git_blob_sha1": "6ffd542b5b95d9c6e59325f10de7b761efe91447"
+    }
+  },
+  "full_release_approved": false,
+  "collector_operational": false,
+  "collector_can_emit_proof": false,
+  "independent_pre_fix_scope": {
+    "commit": "424236126a82324ab2401adfe03c90a24f998034",
+    "collector_sha256": "4c1067ec92599721edabbc7e44bb09d14a85ef2c4398eafaf996f2764eb29742",
+    "counterexamples": [
+      "independent_pre_fix_reproduce.py",
+      "independent_pre_fix_review.json"
+    ],
+    "note": "Original reviewer bytes describe pre-fix synthetic false positives, not real release evidence."
+  }
+}

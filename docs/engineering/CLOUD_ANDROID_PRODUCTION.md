@@ -159,25 +159,11 @@ oder beschädigter neuer Build löscht keine funktionierende ältere Version. Kl
 Quell-/Signatur-/Prüfquittungen bleiben erhalten; Git-Branches, Modelle, Ursprungs-
 archive, andere Projekte und Schlüssel gehören nicht zur APK-Rotation.
 
-`config/apk-retention.json`, `tools/apk_retention.py` und der bestehende Release-
-Publisher sind der maßgebliche dauerhafte Downloadbestand. Seine Reihenfolge ist
-GitHubs Veröffentlichungszeit, danach die Release-ID. Erst die vollständige,
-gebundene Rückleseprüfung erlaubt die Löschung genau der ältesten verwalteten
-APK-Asset-ID. Fremde oder unmarkierte Altdateien werden nicht automatisch adoptiert.
-
-`tools/ci/apk_retention.py` bleibt ein ausdrücklich untergeordneter lokaler Cache-
-und Transportbaustein mit eigenem Schema `imperathen.apk-local-cache/v1`. Er ist
-nicht an den Publisher angeschlossen, erteilt keine Produktfreigabe und entscheidet
-nicht über den veröffentlichten Fünfer-Bestand. Seine lokalen Bauzeitstempel und
-QA-Pakete ersetzen weder die serverseitige Reihenfolge noch eine Release-Freigabe.
-Alte lokale Ledger werden unverändert abgelehnt, nicht stillschweigend migriert.
-
-Entfernte Speicher brauchen eine tatsächlich verfügbare Löschfunktion und exakt
-gebundene Objekt-IDs. Ein erzeugter Löschplan oder eine abgelaufene Artefaktfrist
-ist keine ausgeführte globale Fünferrotation. Ohne bestätigte Speicherung/Readback
-oder ohne Löschberechtigung bleibt die entsprechende Rotation offen. Solange
-unverwalteter historischer APK-Bestand vorhanden ist, gilt keine globale Fünfer-
-Garantie für sämtliche Altdateien.
+`tools/ci/apk_retention.py` verwaltet dafür einen expliziten Projektbestand. Entfernte
+Speicher brauchen eine tatsächlich verfügbare Löschfunktion und exakt gebundene
+Objekt-IDs. Ein erzeugter Löschplan oder eine abgelaufene Artefaktfrist ist keine
+ausgeführte globale Fünferrotation. Ohne bestätigte Speicherung/Readback oder ohne
+Löschberechtigung bleibt die entsprechende Rotation als Blockade protokolliert.
 
 ## Claude, Codex und Render
 

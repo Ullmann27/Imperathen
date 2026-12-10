@@ -29,7 +29,7 @@ def module(name, path):
     spec.loader.exec_module(value)
     return value
 g = module("imperathen_registry_guard_tested", ROOT / "tools/ci/apk_registry_retention.py")
-fixtures = module("imperathen_local_retention_fixtures", ROOT / "tests/apk_retention_local_store_test.py")
+fixtures = module("imperathen_local_retention_fixtures", ROOT / "tests/apk_retention_local_test.py")
 TOKEN = "SYNTHETIC_JOB_TOKEN_NEVER_LOG"
 WORKFLOW = b"name: synthetic snapshot contract fixture\n"
 MANIFEST_FACTORY = None  # Optional test harness supplies the actual frozen publisher's pure constructor.

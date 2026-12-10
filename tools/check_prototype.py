@@ -219,6 +219,7 @@ def main():
             ("character_upper_transition", ["--fixed-fps", "60", "--script", "res://tests/core_upper_transition_test.gd", "--", "--all-lods", f"--receipt={report / 'core-upper-transition.json'}"], "CORE_UPPER_PASS"),
             ("character_gait_calibration", ["--fixed-fps", "60", "--script", "res://tests/core_gait_calibration_test.gd", "--", f"--receipt={report / 'core-gait-calibration.json'}"], "CORE_GAIT_CALIBRATION_PASS"),
             ("character_contact", ["--fixed-fps", "60", "--script", "res://tests/core_contact_test.gd", "--", f"--receipt={report / 'core-contact.json'}"], "CORE_CONTACT_PASS"),
+            ("character_visibility", ["--fixed-fps", "60", "--script", "res://tests/core_visibility_test.gd", "--", f"--receipt={report / 'core-visibility.json'}"], "CORE_VISIBILITY_PASS"),
             ("motion_core_transition", ["--fixed-fps", "60", "--script", "res://tests/motion_core_transition_test.gd", "--", f"--receipt={report / 'core-transition.json'}"], "CORE_TRANSITION_PASS"),
             ("motion_core_history", ["--fixed-fps", "60", "--script", "res://tests/motion_core_history_test.gd", "--", f"--receipt={report / 'motion-core-history.json'}"], "CORE_HISTORY_WIRING_PASS"),
             ("motion_core_loop", ["--fixed-fps", "60", "--script", "res://tests/motion_core_loop_test.gd", "--", f"--receipt={report / 'motion-core-loop.json'}"], "CORE_LOOP_PASS"),

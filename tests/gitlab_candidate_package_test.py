@@ -275,7 +275,9 @@ class PublicationFixture(unittest.TestCase):
         record = next(row for row in self.publication["receipts"] if row["file"] == proof.name)
         for text in ("certificate SHA-256 digest: " + signer + "\n",
                      "Signer #1 certificate SHA-256 digest: " + signer + "0\n",
-                     "Signer #2 certificate SHA-256 digest: " + signer + "\n"):
+                     "Signer #2 certificate SHA-256 digest: " + signer + "\n",
+                     "Signer #1 certificate SHA-256 digest: " + signer + "\n"
+                     + "Source Stamp Signer certificate SHA-256 digest: " + "1" * 64 + "\n"):
             with self.subTest(text=text):
                 proof.write_text(text)
                 record.update(bytes=proof.stat().st_size, sha256=R.digest(proof))

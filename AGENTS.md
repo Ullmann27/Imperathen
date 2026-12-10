@@ -94,6 +94,10 @@ verwaltete APK entfernt werden. Fehlerhafte neue Bauten verdrängen keine brauch
 Version. Kleine Herkunftsnachweise erhalten. Keine Löschung von Quellzweigen, Assets,
 Signierschlüsseln, fremden Projekten oder ungeprüft zugeordneten Dateien.
 
+### Gemeinsamer Vertrag und getrennte Freigabestufen
+
+Der GitHub-Release-Publisher verwaltet vollständig freigegebene Produktions-APKs mit ihrer vorhandenen Signaturidentität. Der zusätzliche GitLab-Paket-Publisher dient ausschließlich ausdrücklich gekennzeichneten QA-Testkandidaten mit eigener Paketkennung. Er ersetzt keine fehlende Gesamtfreigabe. Beide Wege müssen vollständige Downloadbytes prüfen und denselben Aufbewahrungsgrundsatz beachten. Fünf Dateien je Speicherort sind kein Beleg für insgesamt fünf Dateien. Solange historische Downloads nicht vollständig zugeordnet und die Speicherorte nicht gemeinsam inventarisiert sind, bleibt `global_storage_limit_verified` falsch. Die lokale Ablage ist ein optionaler, vorübergehender Arbeitsbereich; bei flüchtiger Umgebung ist ein tatsächlicher Cloud-Build mit dokumentierter Herkunft zulässig.
+
 ## APK-Bau und fünf aufbewahrte Fassungen – 30.11.2026
 
 Heinz beauftragt den APK-Bau in der verfügbaren ChatGPT-Ausführungsumgebung und eine rollierende Aufbewahrung von fünf erfolgreich geprüften APK-Fassungen. GitHub bleibt die führende Quelle und der zentrale Downloadbestand; GitLab bleibt unabhängige Prüfplattform. Die Regel bedeutet Wiederholung nach einer neuen erfolgreichen Veröffentlichung, keinen dauernden zeitgesteuerten Neubau.

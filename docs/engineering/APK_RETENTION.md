@@ -1,4 +1,4 @@
-# Fünf vollständig verifizierte IMPERATHEN-APKs
+# Lokaler Cache für fünf geprüfte IMPERATHEN-APKs
 
 Stand: 30.11.2026. `tools/ci/apk_retention.py` verwaltet einen ausdrücklich
 initialisierten, ausschließlich dafür bestimmten lokalen APK-Speicher unter
@@ -7,7 +7,25 @@ unterschiedlichen APK-Bytefolgen nach dem UTC-Bauzeitpunkt erhalten. Gleiche
 Zeitpunkte werden deterministisch nach SHA-256 geordnet. Die Zahl ist fest fünf;
 es gibt keinen Schalter zum Überspringen von Prüfungen.
 
-## Verbindlicher Auslieferungsablauf
+## Abgrenzung zur veröffentlichten APK-Inventur
+
+Das Schema dieses lokalen Speichers ist `imperathen.apk-local-cache/v1`.
+Er verwaltet eigene verifizierte lokale Kopien und bestätigt deren Transport.
+Er ist kein Veröffentlichungsinventar: `release_inventory_authority=false`,
+`global_storage_limit_verified=false` und `product_release_approved=false`
+bleiben verbindlich. Unterschiedliche, jeweils vollständig geprüfte IMPERATHEN-
+Paket-/Signaturvarianten dürfen im Cache nebeneinander liegen. Daraus folgt keine
+Update-Kompatibilität. Jede einzelne vorgegebene Signaturidentität, Dateiprüfsumme
+und verpflichtende Validatorprüfung bleibt weiterhin erforderlich.
+
+Die unabhängigen Veröffentlichungswege behalten ihre eigenen strengen Regeln:
+`tools/apk_retention.py` für GitHub Releases und
+`tools/ci/apk_registry_retention.py` für das feste GitLab-QA-Paket.
+Dieser Cache verändert oder ersetzt keine dieser Regeln. Alte
+`imperathen.apk-retention/v1`-Speicher werden ohne automatische Migration,
+Bereinigung oder Löschung zurückgewiesen.
+
+## Aufnahme in den lokalen Cache
 
 **Bauen → vollständigen Validator und Signatur prüfen → neue Datei speichern/hochladen
 → vollständigen Download zurücklesen → lokal aufnehmen → älteste überzählige
@@ -150,15 +168,24 @@ ist `remote_rotation_complete=false`, sonst `null` (keine Remote-Aussage).
 Die Einträge im lokalen Ledger dokumentieren von Python erzeugte Aufträge,
 keinen nachträglich beobachteten Connectorstatus. Der veröffentlichende Ablauf
 muss beides getrennt zusammenführen. Beliebige HTTPS-Quellen und GitLab-Registry-
-Pakete sind keine Library-Löschziele. Ein separater bewachter Registry-Vertrag
-wird zusätzlich entwickelt; dieser Stand behauptet dort keine Rotation.
+Pakete sind keine Library-Löschziele. Der separate bewachte Registry-Vertrag wird von
+`tools/ci/apk_registry_retention.py` umgesetzt. Dessen Ergebnis muss unabhängig
+ausgeführt und überprüft werden; dieser lokale Cache behauptet keine Registry-Rotation.
 
 ## Tatsächlich ausgeführte Regression
 
-Ausführung: `python3 tests/apk_retention_test.py`. Das vollständige kleine
-Originalprotokoll steht unter `docs/engineering/evidence/apk_retention_20261130.log`.
-Der Protokollkopf bindet ausgeführte Quelle, Testdatei und unveränderten
-Signaturhelfer durch SHA-256.
+Aktuelle Ausführung: `python3 -B -W error::ResourceWarning tests/apk_retention_local_test.py -v`.
+Die 33 lokalen Kontrollen und die 86 zusammen geprüften Registry-/Publisher-/
+Release-Kontrollen sind mit exakten ausgeführten Quellhashes unter
+`docs/44_integration/evidence/local_cache_convergence_20261130/` erhalten.
+Das frühere `docs/engineering/evidence/apk_retention_20261130.log` bleibt ein
+Originalprotokoll der damaligen Revision und wird nicht als Test dieser neuen
+Quelle umgedeutet.
+
+Der gemeinsame `verify_reports(..., signer_environment=...)`-Eingang bleibt
+unverändert bis `verify_signing_identity(environment=...)` durchgereicht. Damit
+verwendet der Registry-Guard weiterhin den unabhängig gepinnten JDK-Pfad und
+seine explizit tokenfreie Signaturprozessumgebung.
 
 Die Tests führen reale lokale Lese-, Schreib-, Lock-, Rename- und Löschoperationen
 in eigenen temporären Verzeichnissen aus. Sie prüfen 6→5, Rückdatierung,
@@ -176,12 +203,7 @@ Diese Tests behaupten weder einen kryptographisch geprüften Produktbau noch
 einen echten Library-Upload oder eine Geräteabnahme. Im Produktaufruf wird der
 vorhandene reale `apksigner`-Prüfpfad ohne Test-Doubles verwendet.
 
-Die drei getrennten simulierten Reviews dieses Tool-Changes: Architekturprüfung
-bestätigt den Publisher-Anschluss nach dem Upload und die unveränderten
-Runtime-/Signierschnittstellen; Fehlerprüfung ergänzt konkrete Abbruch-, Alias-,
-ID-Wiederverwendungs- und Integritätsgegenbeispiele; Integrationsprüfung bindet
-Code und Testlog und hält Remote-Ausführung/Produktabnahme getrennt. Kein neuer
-Runtime-Pfad und keine Runtime-Signatur wurden für diese Retention ergänzt;
-der Architekturindex wird durch diese vier Tool-/Test-/Dokumentdateien nicht
-verändert. Die gemeinsame Integrationsrevision wird vom führenden PR erneut
-geprüft.
+Die tatsächlichen Kontrollen belegen die lokale Cache- und Protokollfunktion mit
+den ausdrücklich genannten Test-Doubles. Sie belegen keinen ausgeführten
+Publisher-Anschluss. Eine globale Fünfergrenze oder eine entfernte Löschung
+bleibt ohne die getrennten echten Providerbelege offen.

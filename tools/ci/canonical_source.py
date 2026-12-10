@@ -262,6 +262,31 @@ def publication_contract(result: dict, receipt: dict, job: dict) -> None:
                        and record["exit_code"] == 0, "Required original step did not pass")
 
 
+def registry_preflight(root: Path, receipt: dict, token: str) -> dict:
+    """Verify live job and package-read access before allocating build resources."""
+    publisher = CI._module("imperathen_registry_publisher",
+                           CI.LEGACY.regular(root, "tools/ci/gitlab_candidate_package.py"))
+    client = publisher.RegistryClient(token)
+    job = publisher.actual_job(client, receipt)
+    rows = client.list_all(publisher.API_ROOT, {
+        "package_type": "generic", "package_name": publisher.PACKAGE_NAME,
+    })
+    managed = []
+    for row in rows:
+        if row.get("name") != publisher.PACKAGE_NAME:
+            continue
+        CI.require(type(row.get("id")) is int and row["id"] > 0
+                   and row.get("package_type") == "generic"
+                   and isinstance(row.get("version"), str) and row["version"],
+                   "Registry preflight returned malformed package metadata")
+        managed.append({"id": row["id"], "version": row["version"]})
+    return {"schema": "imperathen.registry-read-preflight/v1", "actual_job": job,
+            "package_name": publisher.PACKAGE_NAME, "existing_packages": managed,
+            "package_metadata_read_verified": True, "write_permission_tested": False,
+            "apk_download_verified": False, "retention_verified": False,
+            "release_approved": False}
+
+
 def publish_candidate(root: Path, output: Path, receipt: dict, result: dict) -> dict:
     _, job = CI.recipe(root, "playable-snapshot", "build", execute=True)
     publication_contract(result, receipt, job)
@@ -418,6 +443,9 @@ def execute(mode: str, incoming: dict[str, str]) -> int:
         CI.require(receipt["product_source_tree"] == resolved["resolved_tree"],
                    "GitHub API tree differs from the actual fresh Git tree")
         CI.LEGACY.write_json(output / "source.json", receipt)
+        manifest["registry_preflight"] = registry_preflight(
+            root, receipt, incoming.get("CI_JOB_TOKEN", ""))
+        CI.LEGACY.write_json(output / "registry-preflight.json", manifest["registry_preflight"])
         recipe_name = "playable-snapshot" if mode == "candidate" else "release"
         kind = RELEASE_MODES.get(mode, "build")
         spec, job = CI.recipe(root, recipe_name, kind, execute=mode != "diagnostic")

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-11-30T10:03:53.162268+00:00",
+  "base_commit": "5b77377c3d9a0a874ef5dab308254b9ed34da72d",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "canonical_source_test.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "sources": {
+    "tools/ci/canonical_source.py": {
+      "bytes": 19069,
+      "sha256": "219bb449ffb91ea773b69a33f2a5e494acc5c40919c141be6dedaa28ce131eee",
+      "git_blob_sha1": "97d7bb47c28ce55ee3bc713ed6aacf7d3bb84667"
+    },
+    "tests/canonical_source_test.py": {
+      "bytes": 19429,
+      "sha256": "f67395d756abbc01baf6d120c8a950fb6c44c4ed0c279a579bc98ce7fa53c6fe",
+      "git_blob_sha1": "c82585695b9a300bf2541d5a79fab214c6066a53"
+    }
+  },
+  "log_sha256": "24b1d062c189d6b2594a98366b6eba9eecfd03486e04d478ed24a6bb5177a2e5",
+  "scope": "Controller regression with actual tiny Git repositories and mocked heavyweight build/HTTP boundaries; not native/Android/signature/remote acceptance. Candidate execution handoff to registry guard uses only byte-verified toolchain JAVA_HOME, os.defpath and C.UTF-8. Job token remains a separate in-memory HTTP parameter and is absent from every child/signature environment."
+}

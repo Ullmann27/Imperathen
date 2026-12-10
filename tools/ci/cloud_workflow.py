@@ -51,7 +51,7 @@ RECIPES = {
     },
     "playable-snapshot": {
         "path": ".github/workflows/fold7-playable-snapshot.yml",
-        "sha256": "329ffb3b8f1b3ce39d82c332c9291e127d6aa8a910c2993dd184d3b8b16611ec",
+        "sha256": "e90f7e6beb06ef7195aa816b8ef5a7e3d182a62629f6a273b97c55cf4c60a26a",
         "jobs": {"build": "real-city-arm64-qa-apk"},
         "execution_blocker": None,
     },

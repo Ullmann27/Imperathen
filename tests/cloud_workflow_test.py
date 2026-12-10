@@ -161,9 +161,10 @@ class RecipeExecutionTest(unittest.TestCase):
         self.assertEqual(len(visual["steps"]), 16)
         self.assertIn("motion_quality", "\n".join(s.get("run", "") for s in build["steps"]))
         snapshot_spec, snapshot = CI.recipe(ROOT, "playable-snapshot", "build", execute=True)
-        self.assertEqual(snapshot_spec["sha256"], "329ffb3b8f1b3ce39d82c332c9291e127d6aa8a910c2993dd184d3b8b16611ec")
+        self.assertEqual(snapshot_spec["sha256"], "e90f7e6beb06ef7195aa816b8ef5a7e3d182a62629f6a273b97c55cf4c60a26a")
         self.assertEqual(len(snapshot["steps"]), 31)
         self.assertEqual(snapshot["steps"][:22], build["steps"][:22])
+        self.assertIn("character_contact character_visibility", snapshot["steps"][23]["run"])
         self.assertIn("--only import motion_measurement", snapshot["steps"][24]["run"])
         self.assertIn("xvfb-run -a", snapshot["steps"][25]["run"])
         self.assertIn("capture_evolution_snapshot.py", snapshot["steps"][25]["run"])
@@ -219,6 +220,7 @@ class RecipeExecutionTest(unittest.TestCase):
                              ("playable-snapshot", "well_rope_splash"),
                              ("playable-snapshot", "i01_water_fx_native"),
                              ("playable-snapshot", "locomotion_phase"),
+                             ("playable-snapshot", "character_visibility"),
                              ("playable-snapshot", "capture_evolution_snapshot.py")):
             with self.subTest(recipe=recipe, gate=gate), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)

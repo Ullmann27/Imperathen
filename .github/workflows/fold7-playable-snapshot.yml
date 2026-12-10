@@ -297,7 +297,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/check_prototype.py --godot "$GODOT_BIN" --keep-going --jobs 1 --report artifacts/snapshot-core --only \
-            import character_phase1 character_phase2 meshy_core character_upper_transition character_gait_calibration character_contact motion_core_transition motion_core_history motion_core_loop character_core_adapters
+            import character_phase1 character_phase2 meshy_core character_upper_transition character_gait_calibration character_contact character_visibility motion_core_transition motion_core_history motion_core_loop character_core_adapters
       - name: Measure actual motion and retain unchanged gate failures
         shell: bash
         run: |

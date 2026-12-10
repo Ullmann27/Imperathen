@@ -1,0 +1,34 @@
+test_boolean_and_failed_build_cannot_prepare_marker (apk_retention_test.RetentionTest.test_boolean_and_failed_build_cannot_prepare_marker) ... ok
+test_changed_local_marker_never_matches_existing_publication (apk_retention_test.RetentionTest.test_changed_local_marker_never_matches_existing_publication) ... ok
+test_crash_after_confirmation_resumes_without_duplicate (apk_retention_test.RetentionTest.test_crash_after_confirmation_resumes_without_duplicate) ... ok
+test_crash_after_delete_is_not_confused_with_unexplained_loss (apk_retention_test.RetentionTest.test_crash_after_delete_is_not_confused_with_unexplained_loss) ... ok
+test_crash_before_delete_retains_and_reuses_prune_intent (apk_retention_test.RetentionTest.test_crash_before_delete_retains_and_reuses_prune_intent) ... ok
+test_extra_apk_and_foreign_prune_intent_are_rejected (apk_retention_test.RetentionTest.test_extra_apk_and_foreign_prune_intent_are_rejected) ... ok
+test_fifo_input_is_rejected_without_waiting_for_writer (apk_retention_test.RetentionTest.test_fifo_input_is_rejected_without_waiting_for_writer) ... ok
+test_fifo_one_to_seven_and_protected_assets (apk_retention_test.RetentionTest.test_fifo_one_to_seven_and_protected_assets) ... ok
+test_forbidden_cleanup_is_honestly_blocked_then_resumable (apk_retention_test.RetentionTest.test_forbidden_cleanup_is_honestly_blocked_then_resumable) ... ok
+test_foreign_cohort_arriving_after_prune_intent_blocks_delete (apk_retention_test.RetentionTest.test_foreign_cohort_arriving_after_prune_intent_blocks_delete) ... ok
+test_foreign_live_asset_id_is_never_deleted (apk_retention_test.RetentionTest.test_foreign_live_asset_id_is_never_deleted) ... ok
+test_foreign_transport_and_changed_tag_are_rejected (apk_retention_test.RetentionTest.test_foreign_transport_and_changed_tag_are_rejected) ... ok
+test_full_release_and_asset_pagination_preserves_legacy (apk_retention_test.RetentionTest.test_full_release_and_asset_pagination_preserves_legacy) ... ok
+test_idempotent_preparation_and_successful_retry (apk_retention_test.RetentionTest.test_idempotent_preparation_and_successful_retry) ... ok
+test_lost_confirmation_ack_is_recovered_by_immutable_name (apk_retention_test.RetentionTest.test_lost_confirmation_ack_is_recovered_by_immutable_name) ... ok
+test_matching_api_digest_never_replaces_full_download (apk_retention_test.RetentionTest.test_matching_api_digest_never_replaces_full_download) ... ok
+test_missing_confirmed_apk_without_intent_blocks (apk_retention_test.RetentionTest.test_missing_confirmed_apk_without_intent_blocks) ... ok
+test_multiple_managed_signing_cohorts_block_globally (apk_retention_test.RetentionTest.test_multiple_managed_signing_cohorts_block_globally) ... ok
+test_opaque_delete_404_is_not_confirmed_absence (apk_retention_test.RetentionTest.test_opaque_delete_404_is_not_confirmed_absence) ... ok
+test_parallel_confirmation_of_same_release_is_idempotent (apk_retention_test.RetentionTest.test_parallel_confirmation_of_same_release_is_idempotent) ... ok
+test_prune_intent_cannot_authorize_another_asset (apk_retention_test.RetentionTest.test_prune_intent_cannot_authorize_another_asset) ... ok
+test_remote_evidence_readback_is_bound (apk_retention_test.RetentionTest.test_remote_evidence_readback_is_bound) ... ok
+test_retention_policy_cannot_silently_reduce_keep_count (apk_retention_test.RetentionTest.test_retention_policy_cannot_silently_reduce_keep_count) ... ok
+test_retired_retry_never_resurrects_or_redownloads (apk_retention_test.RetentionTest.test_retired_retry_never_resurrects_or_redownloads) ... ok
+test_server_timestamp_then_id_defines_fifo (apk_retention_test.RetentionTest.test_server_timestamp_then_id_defines_fifo) ... ok
+test_symlink_and_path_traversal_inputs_are_rejected (apk_retention_test.RetentionTest.test_symlink_and_path_traversal_inputs_are_rejected) ... ok
+test_truncated_readback_cannot_displace_a_version (apk_retention_test.RetentionTest.test_truncated_readback_cannot_displace_a_version) ... ok
+test_two_parallel_candidates_converge_without_foreign_deletes (apk_retention_test.RetentionTest.test_two_parallel_candidates_converge_without_foreign_deletes) ... ok
+test_unpinned_signature_and_source_mismatch_are_rejected (apk_retention_test.RetentionTest.test_unpinned_signature_and_source_mismatch_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.450s
+
+OK
