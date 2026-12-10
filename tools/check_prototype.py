@@ -130,6 +130,7 @@ def main():
             ("adult_cast_inventory", ["--fixed-fps", "60", "--script", "res://tests/adult_cast_inventory_test.gd", "--", f"--report={report / 'adult-cast-inventory.json'}"], "ADULT_CAST_INVENTORY"),
             ("combat_motion_roles", ["--fixed-fps", "60", "--script", "res://tests/combat_motion_roles_test.gd"], '"errors":[]'),
             ("combat_actions", ["--script", "res://tests/combat_actions_test.gd"], "COMBAT_ACTIONS_PASS"),
+            ("combat_reaction_variants", ["--script", "res://tests/combat_reaction_variants_test.gd"], "COMBAT_REACTIONS_PASS"),
             ("city_training", ["--fixed-fps", "60", "--script", "res://tests/city_training_test.gd"], "CITY_TRAINING_PASS"),
             ("combat_model", ["--script", "res://tests/combat_model_integration_test.gd"], "COMBAT_MODEL_PASS"),
             ("melee_tracks", ["--fixed-fps", "60", "--script", "res://tests/melee_strike_bake.gd"], "MELEE_TRACKS_PASS"),

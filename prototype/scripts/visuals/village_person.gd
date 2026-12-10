@@ -133,6 +133,20 @@ const CLOTH_TINTS := [Color(1.0, 1.0, 1.0), Color(0.72, 0.90, 1.10), Color(1.10,
 const RESIDENT_HEIGHTS := [0.97, 1.03, 1.0, 0.95, 1.04, 0.99]
 const LOD_DISTANCES := [11.0,23.0,44.0]
 const ENEMY_CUE_BLENDS := {"block":0.32,"hit":0.18,"attack":0.12}
+## The combat cast's own Meshy reactions (combat_*.glb carry 22 clips each),
+## taken in turn per blow or fall instead of one clip for every hit. Measured
+## on their pelvis tracks (10.12.2026): hit and hit_reaction_b stay in place
+## and end standing; hit_reaction drifts 1.0 m sideways and stays out, the
+## stance would pull the body back across the floor. death falls 0.65 m
+## forward, dying_backwards 0.83 m and knock_down 0.76 m backward; all three
+## end lying (pelvis 0.19 to 0.25 m above the floor).
+const COMBAT_REACTIONS := {"hit": ["hit", "hit_reaction_b"], "death": ["death", "dying_backwards", "knock_down"]}
+const COMBAT_CAST_FILES := "res://assets/meshy/characters/combat_"
+## Beyond the pelvis drift a fallen body still reaches shoulders and crown.
+const FALL_BODY_REACH := 0.9
+## A fall is tested at this height above the figure's floor: low enough for
+## benches and walls, above the ground the body lands on.
+const FALL_PROBE_HEIGHT := 0.35
 const ENEMY_RECOVER_BLEND := 0.16
 const ENEMY_STEP_OFF_PHASE := 0.32
 const OVERLAY_FADE_FROM := deg_to_rad(120.0)
@@ -164,6 +178,8 @@ var clip := "idle"
 var _file_clip := "idle"
 var _variant_turn := 0
 var _variant_left := 0.0
+## Which of the figure's own reaction clips the next blow or fall takes.
+var _reaction_turn := -1
 var phase := 0.0
 var speed := 0.0
 var _remaining := 0.0
@@ -1135,8 +1151,65 @@ func cue(action: String, preferred_style: String = "") -> void:
 		_armed_sequence = (_armed_sequence + 1) % variants.size()
 	elif action == "block" and _can_armed_style("guard_front"):
 		_armed_style = preferred_style if preferred_style in CharacterMotion.SHIELD_GUARDS else "guard_front"
+	if COMBAT_REACTIONS.has(action):
+		_next_reaction(action)
 	_play(action,0,_cue_blend(action))
 	_remaining = animator.current_animation_length if animator and animator.current_animation != "" else 0.8
+
+
+## The next of the figure's own reaction clips. A fall only goes where the
+## body has room to land: a wall or bench along its measured drift passes the
+## turn to the next fall of the figure's file.
+func _next_reaction(action: String) -> void:
+	# Each figure starts its own way into the round (by its node name, so a
+	# run repeats), so a group struck together does not fall as one.
+	_reaction_turn = absi(str(name).hash()) % 6 if _reaction_turn < 0 else _reaction_turn+1
+	if action != "death":
+		return
+	var options: Array = []
+	for name: String in _variant_list(action):
+		if _can_stand_in(name):
+			options.append(name)
+	for step in options.size():
+		if _fall_has_room(str(options[(_reaction_turn+step) % options.size()])):
+			_reaction_turn += step
+			return
+
+
+## Whether the floor along a fall clip's own pelvis travel, plus the upper
+## body lying beyond it, is free of world geometry (collision layer 1).
+func _fall_has_room(name_in_file: String) -> bool:
+	var drift := fall_drift(name_in_file)
+	if drift.length() < .05 or not is_inside_tree():
+		return true
+	var space := get_world_3d().direct_space_state
+	var from := global_position+Vector3.UP*FALL_PROBE_HEIGHT
+	var query := PhysicsRayQueryParameters3D.create(from, from+drift+drift.normalized()*FALL_BODY_REACH, 1)
+	query.collide_with_areas = false
+	return space.intersect_ray(query).is_empty()
+
+
+## Horizontal travel of the root bone over a clip of the figure's own file,
+## in world space; zero without a skeleton or a root position track.
+func fall_drift(name_in_file: String) -> Vector3:
+	if not animator or not animator.has_animation(name_in_file) or not is_instance_valid(_motion.skeleton):
+		return Vector3.ZERO
+	var skeleton: Skeleton3D = _motion.skeleton
+	var root := -1
+	for bone in skeleton.get_bone_count():
+		if skeleton.get_bone_parent(bone) < 0:
+			root = bone
+			break
+	if root < 0:
+		return Vector3.ZERO
+	var animation := animator.get_animation(name_in_file)
+	var bone_name := skeleton.get_bone_name(root)
+	for track in animation.get_track_count():
+		if animation.track_get_type(track) != Animation.TYPE_POSITION_3D or str(animation.track_get_path(track).get_concatenated_subnames()) != bone_name:
+			continue
+		var travel := animation.position_track_interpolate(track, animation.length)-animation.position_track_interpolate(track, 0.0)
+		return (skeleton.global_basis*travel).slide(Vector3.UP)
+	return Vector3.ZERO
 
 
 func _has_meshy_axe() -> bool:
@@ -1547,7 +1620,8 @@ func _play(action: String, normalized: float, blend: float) -> void:
 		# until the next stance takes over instead of jumping back to its start.
 		looping = bool((MeshyMotions.catalog().get(name_in_file, {}) as Dictionary).get("loop", false))
 	var animation := _playback_animation(name_in_file, looping)
-	if _clip_variant_count(action) > 1:
+	# A reaction runs once; the next blow, not the clip's end, takes the next one.
+	if _clip_variant_count(action) > 1 and not COMBAT_REACTIONS.has(action):
 		_variant_left = animation.length * (1.0 - phase)
 	# Every bound CharacterMotion rig already owns the skeletal crossfade.
 	# Let the imported clip produce its unblended destination pose; otherwise
@@ -1574,7 +1648,8 @@ func _clip_variant(action: String) -> String:
 	for name: String in listed:
 		if _can_stand_in(name):
 			options.append(name)
-	return action if options.is_empty() else str(options[_variant_turn % options.size()])
+	var turn := maxi(_reaction_turn, 0) if COMBAT_REACTIONS.has(action) else _variant_turn
+	return action if options.is_empty() else str(options[turn % options.size()])
 
 
 func _clip_variant_count(action: String) -> int:
@@ -1600,6 +1675,8 @@ func _can_stand_in(name: String) -> bool:
 func _variant_list(action: String) -> Array:
 	if role == "player" and meshy_asset_id == MeshyCharacters.PLAYER_YOUTH and PLAYER_YOUTH_CLIPS.has(action) and not animator.has_animation(action):
 		return PLAYER_YOUTH_CLIPS[action]
+	if COMBAT_REACTIONS.has(action) and active_model_path.begins_with(COMBAT_CAST_FILES):
+		return COMBAT_REACTIONS[action]
 	if action == "idle" and _takes_idle_breaks():
 		return YOUTH_IDLE_BREAKS if _library_asset() == CIVIL_YOUTH_LIBRARY else IDLE_BREAKS
 	if CLIP_VARIANTS.has(action) and _uses_owner_civilian():
