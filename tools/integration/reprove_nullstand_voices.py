@@ -57,6 +57,49 @@ def run(command: list[str], cwd: Path, log: Path, env: dict[str, str], marker: s
     return output
 
 
+def withdraw_committed(audio: Path, targets: dict[str, tuple[str, str]], historical_receipt: dict) -> dict:
+    """Take target lines that are already committed out of the probe copy.
+
+    Since fc82aafcd the four recordings are part of the project. The fresh proof
+    must still stage every one of them from the pinned candidates, so each
+    committed recording is first bound byte for byte to its immutable original
+    and only then removed from the disposable probe. A changed recording, cast
+    or wording fails here instead of being skipped as already present."""
+    upstream = {row["line_id"]: row for row in historical_receipt["lines"]}
+    manifest_path = audio / "manifest.json"
+    manifest = load(manifest_path)
+    kept = []
+    withdrawn = {}
+    for row in manifest["lines"]:
+        line_id = row.get("line_id")
+        if line_id not in targets:
+            kept.append(row)
+            continue
+        if line_id in withdrawn:
+            raise ValueError("Duplicate committed voice identity: " + line_id)
+        if (row.get("speaker_id"), row.get("text_key")) != targets[line_id]:
+            raise ValueError("Committed voice words or cast changed: " + line_id)
+        expected = upstream[line_id]["sha256"]
+        recording = audio / str(row.get("file", ""))
+        if (recording.parent != audio / "lines" or recording.suffix != ".ogg" or recording.is_symlink()
+                or not recording.is_file() or row.get("sha256") != expected or sha(recording) != expected):
+            raise ValueError("Committed voice differs from its immutable original: " + line_id)
+        removed = [recording, recording.with_name(recording.name + ".import")]
+        if row.get("visemes"):
+            visemes = audio / str(row["visemes"])
+            if visemes.parent != audio / "visemes" or visemes.is_symlink():
+                raise ValueError("Unsafe committed viseme path: " + line_id)
+            removed.append(visemes)
+        for path in removed:
+            if path.is_file():
+                path.unlink()
+        withdrawn[line_id] = {"file": row["file"], "sha256": expected}
+    if withdrawn:
+        manifest["lines"] = kept
+        save(manifest_path, manifest)
+    return withdrawn
+
+
 def verify(root: Path, candidates: Path, godot: str, evidence: Path,
            current_hashes: dict[str, str], historical_hashes: dict[str, str],
            targets: dict[str, tuple[str, str]], historical_receipt: dict) -> dict:
@@ -98,6 +141,8 @@ def verify(root: Path, candidates: Path, godot: str, evidence: Path,
         (probe / "project.godot").write_text(PROJECT, encoding="utf-8")
         godot_base = [godot, "--headless", "--path", str(probe)]
         audio = probe / "assets/audio/voice"
+        save(evidence / "withdrawn-committed.json",
+             {"lines": withdraw_committed(audio, targets, historical_receipt)})
         run(godot_base + ["--import", "--quit"], root, evidence / "import-before.log", env, engine=True)
         run(godot_base + ["--script", "res://tests/tools/export_dialogue_lines.gd", "--",
                          str(evidence / "authored-all.json")], root, evidence / "export.log", env,
