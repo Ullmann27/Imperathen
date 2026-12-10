@@ -2021,8 +2021,14 @@ func _update_camera_rig(delta: float) -> void:
 		if normal_shoulder:
 			var requested := Vector2(desired.x-collision_anchor.x,desired.z-collision_anchor.z).length()
 			minimum = minf(PERSON_CAMERA_MIN_CLEARANCE,requested*0.85)
+		# The projection includes keep_aspect and the live viewport, so portrait
+		# and landscape screens feel the edge of the image they actually show.
+		var half_fov := 0.0
+		if _camera.projection == Camera3D.PROJECTION_PERSPECTIVE:
+			half_fov = atan(1.0/maxf(absf(_camera.get_camera_projection().x.x),0.0001))
 		var placement: Vector3 = _camera_obstruction.place(get_world_3d().direct_space_state,
-			collision_anchor,desired,previous,1.0-exp(-maxf(delta,0.0)*12.0),[_player.get_rid()],minimum)
+			collision_anchor,desired,previous,1.0-exp(-maxf(delta,0.0)*12.0),[_player.get_rid()],minimum,
+			target,half_fov)
 		if not placement.is_finite():
 			# A sealed volume has no verified local view. Never assign INF or
 			# show clipped geometry; keep UI and camera ownership unchanged.
@@ -2077,6 +2083,8 @@ func _update_camera_rig(delta: float) -> void:
 
 func _animate_figure() -> void:
 	if _seat.state in ["turn", "sit", "seated", "rise"]:
+		return
+	if is_instance_valid(i01_props) and i01_props.owns_figure_pose():
 		return
 	var actual := _player.get_real_velocity()
 	var speed := Vector2(actual.x, actual.z).length()

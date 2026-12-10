@@ -1138,7 +1138,7 @@ func _strike_clip_time(elapsed: float) -> float:
 	return RaiderStrike.clip_time(elapsed, _strike_windup, _strike_contact)
 
 
-func cue(action: String, preferred_style: String = "") -> void:
+func cue(action: String, preferred_style: String = "", blend: float = -1.0) -> void:
 	if action == "death" and clip == "death": return
 	_combat_preparing = ""
 	_authored_combat_anchors.clear()
@@ -1158,7 +1158,7 @@ func cue(action: String, preferred_style: String = "") -> void:
 		_armed_style = preferred_style if preferred_style in CharacterMotion.SHIELD_GUARDS else "guard_front"
 	if COMBAT_REACTIONS.has(action):
 		_next_reaction(action)
-	_play(action,0,_cue_blend(action))
+	_play(action,0,_cue_blend(action) if blend < 0.0 else blend)
 	_remaining = animator.current_animation_length if animator and animator.current_animation != "" else 0.8
 
 
