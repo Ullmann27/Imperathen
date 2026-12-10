@@ -6,8 +6,15 @@ const Registry := preload("res://scripts/visuals/meshy_character_registry.gd")
 const IDS := ["unit_roman_signifer", "unit_germanic_axe_fighter"]
 const CLIPS := ["idle", "march", "run", "talk", "work", "gather", "train", "attack", "block", "hit", "death"]
 const BUDGETS := [28000, 10000, 3500, 1200]
+## Figures outside today's approved cast (COMBAT_CAST/OWNER_STORY; the Meshy
+## signifer left the I-00 cast in 8d5545efe). Their checks stay required and
+## red until the owner decides their casting; nothing stands in for them.
+const BLOCKED := {"unit_roman_signifer": "not in the approved cast (COMBAT_CAST/OWNER_STORY); Heinz decides the casting of signifer and signum"}
 var checks := 0
 var failures: Array[String] = []
+var blocked_scope := ""
+var blocked_failures := 0
+var followup_failures := 0
 var captures: Array[Dictionary] = []
 var stage: Node3D
 var camera: Camera3D
@@ -25,6 +32,12 @@ func _initialize() -> void:
 func _check(condition: bool, message: String) -> void:
 	checks += 1
 	if not condition:
+		if "_BLOCKED " in message:
+			blocked_failures += 1
+		elif not blocked_scope.is_empty():
+			# Reported separately: this check cannot pass while the figure is blocked.
+			message += " [follows " + blocked_scope + "_BLOCKED]"
+			followup_failures += 1
 		failures.append(message)
 		push_error(message)
 
@@ -45,8 +58,15 @@ func _run() -> void:
 		stage.add_child(person)
 		person.position.y = .9
 		person.set_process(false)
-		person.configure_resident("italia" if "roman" in id else "germania", 32, "legionary" if "roman" in id else "spearman")
-		_check(person.configure_meshy(id), id + " is selectable through production actor")
+		if BLOCKED.has(id):
+			# Unchanged previous route; there is no production route today.
+			person.configure_resident("italia", 32, "legionary")
+			_check(person.configure_meshy(id), id + "_BLOCKED is selectable through production actor: " + str(BLOCKED[id]))
+			blocked_scope = id
+		else:
+			# Production route of the axe fighter (village_life_world.gd): an enemy.
+			person.configure("enemy", "germania", 32)
+			_check(person.configure_meshy(id), id + " is selectable through production actor")
 		for level in 4:
 			person._reload(level)
 			_check(person.active_model_path == Registry.tier_path(id, level), id + " exact imported tier " + str(level))
@@ -57,7 +77,11 @@ func _run() -> void:
 			_check(absf(person.locomotion_stride("run") - 1.75) < .0001, id + " authored run stride at tier " + str(level))
 			for frame in 30:
 				person._process(1.0 / 60.0)
-			_check(person.clip == "march" and absf(person.phase - .5) < .002, id + " half stride advances half a cycle without skating")
+			_check(person.clip == "march" and absf(person.phase - .5) < .002, id + " half stride advances half a cycle without skating (clip=" + person.clip + ", phase=" + str(person.phase) + ")")
+			# A missing body is a red check, never a script error or a timeout.
+			_check(is_instance_valid(person.body), id + " has an actual body at tier " + str(level))
+			if not is_instance_valid(person.body):
+				continue
 			var meshes: Array[MeshInstance3D] = []
 			for candidate: Node in person.body.find_children("*", "MeshInstance3D", true, false):
 				var candidate_mesh := candidate as MeshInstance3D
@@ -115,6 +139,7 @@ func _run() -> void:
 			person.sample_pose("run", .37)
 			person._reload((level + 1) % 4)
 			_check(person.clip == "run" and absf(person.phase - .37) < .001, id + " action phase survives tier replacement")
+		blocked_scope = ""
 		person._reload(0)
 		if not output.is_empty() and DisplayServer.get_name() != "headless":
 			for pose: String in ["idle", "march", "run", "attack"]:
@@ -138,6 +163,7 @@ func _run() -> void:
 		file.close()
 	stage.free()
 	print("MESHY_CHARACTERS_PASS" if failures.is_empty() else "MESHY_CHARACTERS_FAIL", " ", checks, " checks, ", failures.size(), " failed")
+	print("MESHY_CHARACTERS_BLOCKED ", blocked_failures, " blocked (casting decision by Heinz), ", followup_failures, " follow-up failures of blocked figures, ", failures.size() - blocked_failures - followup_failures, " other failures")
 	quit(0 if failures.is_empty() else 1)
 
 
