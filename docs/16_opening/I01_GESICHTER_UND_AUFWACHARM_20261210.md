@@ -67,6 +67,46 @@ ist bei 0 s, 1,4 s und 2,6 s frei. Neue Prüfung in `i01_flow_test`: Beim
 Aufwachen steht zwischen Objektiv und Augen kein Kollisionskörper. Vorher war
 sie in 30 von 30 Proben rot (`TableCollision`), nachher ist sie grün.
 
+## Nachtrag: Marktwache, Bewohnertest, Krug und CI (Stand `7b0394c98`)
+
+Marktwache (`f498e90db`), gerendert mit 1280×720 in `city_watch_test`
+(Aufnahmen `marktwache-marsch`, `-streit` und `-handgemenge`):
+- Ergebnis: 62 Prüfungen, 0 Fehler.
+- Sechs Kampffiguren marschieren im Verband. Ein Marschstück misst 1,69 m in
+  75 Physikbildern, der größte Einzelschritt 0,031 m.
+- Die Wache stellt den Jungen und weicht beim Streit zurück.
+- Das Datum „5. März 106 n. Chr.“ im Handgemenge-Bild stammt aus der
+  Erwachsenen-Altvorlage des Tests (Kalenderstart 100 n. Chr.). Mit dem
+  Spielstand von 58 v. Chr. hat es nichts zu tun.
+
+Bewohner-Katalogtest (`7b0394c98`):
+- Lokal mit vorhandenen Figuren: 31 Prüfungen, 0 Fehler.
+- In der CI: 8 von 27 rot, am Vorgänger `ddba782a0` noch 11 von 27.
+- Rot bleiben „both actors retain actual LOD 0–3“ und „each named resident
+  wears their own figure's distinct clothing at LOD 0–3“. Livia und Cassia
+  tragen eigene Meshy-Figuren, und die stellt die CI nicht bereit. Ob sie das
+  aus dem Archiv darf, entscheidet Heinz.
+
+Krug (Arbeitsstand auf `claude/wip-krug-kamera-20261210`, PR #265, nicht
+freigegeben), Nahaufnahmen gerendert mit 1280×720:
+- Beim Tragen sitzt der Henkel in der Fingerbeuge.
+- Beim Greifen und Aufrichten liegt die Hand nur oben auf dem Henkelansatz.
+- In der Spielkamera verdeckt der Rücken des Jungen den Griff.
+- Ursache: Im gekauften Clip `collect_object` liegt die Fingerbeuge im
+  Zugriffsmoment 0,34 m über dem Boden. Das ist die Henkeloberkante
+  (`TAKE_GRIP`). Die Tragestelle im Henkel (`JUG_GRIP`) liegt 6 cm tiefer.
+- Vorschlag, nicht umgesetzt: Der Krug steht auf einem flachen Brett oder
+  Stein von etwa 6 cm. Dann greift die Hand mit dem unveränderten Clip in den
+  Henkel.
+
+CI an `7b0394c98`:
+- Fünf Jobs brachen beim Herunterladen ab, mit HTTP 503/504 bei der
+  Godot-Release-Quelle bzw. bei der Bereitstellung der Originale.
+- Ein Neustart über die Schnittstelle ist der Claude-App nicht erlaubt
+  (HTTP 403). Gegen 17:30 Uhr antwortete die Godot-Quelle wieder mit HTTP 200.
+- Die übrigen roten Jobs sind dieselben wie an `ddba782a0`, mit den Ursachen
+  aus dem PR-Befund zu `c3a7b82ce`.
+
 ## Nicht nachgewiesen
 
 - keine Geräteprüfung auf Android
