@@ -53,7 +53,9 @@ def run(command: list[str], cwd: Path, log: Path, env: dict[str, str], marker: s
             raise ValueError(f"Fresh voice check timed out: {log.name}") from exc
     output = log.read_text(encoding="utf-8")
     if code or (marker and marker not in output) or (engine and ENGINE_ERRORS.search(output)):
-        raise ValueError(f"Fresh voice check failed: {log.name}; see {log}")
+        # The exit code tells a crash (negative: killed by that signal) from a
+        # reported failure; the CI log of a silent abort otherwise shows neither.
+        raise ValueError(f"Fresh voice check failed: {log.name} (exit code {code}); see {log}")
     return output
 
 
