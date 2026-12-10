@@ -148,7 +148,11 @@ func _add_flames(room: Node3D, placed: Array, confined: bool) -> void:
 			if float(flame[2]) > 0.0:
 				var at: Vector3 = pose * (flame[0] as Vector3)
 				if lamp:
-					_add_fire(room, at + Vector3(0, float(flame[1]) + .05, 0), float(flame[2]), confined, 2.7)
+					# A little towards the room as well: a point light a hand's width
+					# from the wall burnt the wall behind a shelf lamp out white
+					# (I-01 cup shelf in film close-up, 10.12.2026).
+					var away := Vector3(-pose.origin.x, 0, -pose.origin.z).limit_length(.25)
+					_add_fire(room, at + away + Vector3(0, float(flame[1]) + .05, 0), float(flame[2]), confined, 2.7)
 				else:
 					# Above the fire and a little towards the room, so the glow
 					# reaches walls and furniture instead of blowing out the ash bed.
