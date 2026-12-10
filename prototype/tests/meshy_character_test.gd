@@ -75,9 +75,13 @@ func _run() -> void:
 			person._check_lod = 1.0
 			_check(absf(person.locomotion_stride("march") - 1.30) < .0001, id + " authored walk stride at tier " + str(level))
 			_check(absf(person.locomotion_stride("run") - 1.75) < .0001, id + " authored run stride at tier " + str(level))
+			# Enemies step off at ENEMY_STEP_OFF_PHASE (3c8da914d, measured on
+			# the raider rigs), not at phase 0: the march enters there and a
+			# half stride must then advance exactly half a cycle from it.
+			var entry := person._step_off_phase("march")
 			for frame in 30:
 				person._process(1.0 / 60.0)
-			_check(person.clip == "march" and absf(person.phase - .5) < .002, id + " half stride advances half a cycle without skating (clip=" + person.clip + ", phase=" + str(person.phase) + ")")
+			_check(person.clip == "march" and absf(fposmod(person.phase - entry, 1.0) - .5) < .002, id + " half stride advances half a cycle without skating (clip=" + person.clip + ", entry=" + str(entry) + ", phase=" + str(person.phase) + ")")
 			# A missing body is a red check, never a script error or a timeout.
 			_check(is_instance_valid(person.body), id + " has an actual body at tier " + str(level))
 			if not is_instance_valid(person.body):
