@@ -143,7 +143,12 @@ def stage(checkout: Path, chosen: dict[str, dict[str, str]], destination: Path,
 
 
 def git(*args: str, cwd: Path) -> str:
-    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+    result = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    if result.returncode != 0:
+        # The archive is fetched without a credential; git's last line says why it failed.
+        reason = (result.stderr.strip().splitlines() or ["no output"])[-1]
+        raise ValueError(f"git {args[0]} failed with exit {result.returncode}: {reason}")
+    return result.stdout.strip()
 
 
 def fetch(checkout: Path, repository: str, commit: str, families: list[str], motions: bool = False) -> None:
@@ -172,6 +177,22 @@ def main() -> int:
     if args.commit != APPROVED_COMMIT or args.repository != REPOSITORY:
         raise SystemExit("Only the owner-approved archive pin may be staged")
     families = list(COMBAT_FAMILIES) + ([YOUTH_FAMILY] if args.with_youth else [])
+    try:
+        report = stage_pin(args, families)
+    except (ValueError, OSError) as error:
+        # Stop the job with one readable line; nothing is staged unless every file verified.
+        print(f"COMBAT_CAST_STAGE_FAIL commit={args.commit} families={len(families)}: {error}")
+        return 1
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    files = report["files"]
+    print(f"COMBAT_CAST_STAGED commit={args.commit} families={len(families)} motion_packs={report['motion_packs']} "
+          f"files={len(files)} "
+          f"copied={report['copied']} already_present={report['already_present']}")
+    return 0
+
+
+def stage_pin(args: argparse.Namespace, families: list[str]) -> dict:
     with tempfile.TemporaryDirectory(prefix="combat-cast-") as folder:
         checkout = Path(folder) / "archive"
         checkout.mkdir()
@@ -189,12 +210,7 @@ def main() -> int:
                   "copied": sum(1 for row in files if row["action"] == "copied"),
                   "already_present": sum(1 for row in files if row["action"] == "already_present"),
                   "committed": False}
-    args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(f"COMBAT_CAST_STAGED commit={args.commit} families={len(families)} motion_packs={report['motion_packs']} "
-          f"files={len(files)} "
-          f"copied={report['copied']} already_present={report['already_present']}")
-    return 0
+    return report
 
 
 if __name__ == "__main__":
