@@ -143,10 +143,16 @@ const OWNER_CONTACTS := {
 	"story_town_woman": {"march": [0.735, 0.515, 0.248], "run": [0.506, 0.171, 0.177]},
 	# The fighters who walk and run on their own clips in the game, measured by
 	# the same rule in Godot on their tier 0 (11.12.2026; the rule gives Julia
-	# and Silvanus their values above within 0.002 s). The legionary's left
-	# ankle leaves its lowest 2.5 cm earlier in the walk (0.375 against 0.492).
-	"combat_legionary": {"march": [0.729, 0.375, 0.246], "run": [0.508, 0.160, 0.167]},
-	"combat_raider": {"march": [0.733, 0.479, 0.250], "run": [0.508, 0.173, 0.171]},
+	# and Silvanus their values above within 0.002 s). Their walks strike like
+	# the boy's by the sole rule, on their grounded clips: the ankle rule caught
+	# the legionary's right sole 2.6-3.2 cm over the floor and held it there
+	# (ankle rule: legionary [0.729, 0.375, 0.246], raider [0.733, 0.479,
+	# 0.250]). So does the legionary's run: the ankle rule (left at 0.167 s)
+	# held his left sole 2.0-2.3 cm over the floor (ankle rule: [0.508, 0.160,
+	# 0.167]). The raider's run keeps the ankle rule: his left sole never comes
+	# within 1 cm of the floor in his run (1.8 cm at its lowest).
+	"combat_legionary": {"march": [0.796, 0.348, 0.273], "run": [0.505, 0.150, 0.186]},
+	"combat_raider": {"march": [0.812, 0.425, 0.304], "run": [0.508, 0.173, 0.171]},
 }
 
 
