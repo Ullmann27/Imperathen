@@ -176,6 +176,7 @@ def main():
             ("team_b_integration", ["--fixed-fps", "60", "--script", "res://tests/team_b_integration_test.gd"], "TEAM_B_INTEGRATION_PASS"),
             ("npc_behavior_world", ["--fixed-fps", "60", "--script", "res://tests/npc_behavior_world_test.gd"], "checks passed"),
             ("village_absent_cast", ["--fixed-fps", "60", "--script", "res://tests/village_absent_cast_test.gd"], "VILLAGE_ABSENT_CAST_PASS"),
+            ("adult_cast_report", ["--fixed-fps", "60", "--script", "res://tests/adult_cast_report_test.gd"], "ADULT_CAST_REPORT_PASS"),
             ("raid_route_world_a", ["--fixed-fps", "60", "--script", "res://tests/raid_route_world_test.gd", "--", "part=a"], "checks, 0 failed"),
             ("raid_route_world_b", ["--fixed-fps", "60", "--script", "res://tests/raid_route_world_test.gd", "--", "part=b"], "checks, 0 failed"),
             ("raid_route_world_c", ["--fixed-fps", "60", "--script", "res://tests/raid_route_world_test.gd", "--", "part=c"], "checks, 0 failed"),

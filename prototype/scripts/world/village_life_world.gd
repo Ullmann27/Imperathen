@@ -5,6 +5,7 @@ extends Node3D
 const Life = preload("res://scripts/story/village_life.gd")
 const Economy = preload("res://scripts/domain/village_economy.gd")
 const Person = preload("res://scripts/visuals/village_person.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const Art = preload("res://scripts/world/village_art.gd")
 const Layout = preload("res://scripts/world/village/village_layout.gd")
 const Behavior = preload("res://scripts/domain/npc_behavior.gd")
@@ -683,6 +684,7 @@ func _sync_actor(id: String, caption: String, profession: String, person: Dictio
 		if id == "decimus":
 			appearance = "elder"
 		figure.configure_resident("italia",32+actors.size()%20,appearance,actors.size(),get_viewport().get_camera_3d(), "vil:" + id)
+		CastReport.note_named(figure, "village_story", id, caption)
 		var label := Art.label(actor, caption + " · " + profession, Vector3(0,2.08,0), Color("efdbad"), 27)
 		label.name = "Nameplate"
 		label.pixel_size = .003

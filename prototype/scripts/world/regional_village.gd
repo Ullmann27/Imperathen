@@ -2,6 +2,7 @@ extends Node3D
 const PedestrianStep := preload("res://scripts/world/pedestrian_step.gd")
 ## Static settlement dressing never owns the player's building, labour or resource ledger.
 const Art = preload("res://scripts/world/village_art.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const Origins = preload("res://scripts/strategy/origins.gd")
 const Layout = preload("res://scripts/world/village/village_layout.gd")
 const Dressing = preload("res://scripts/world/village/frontier_dressing.gd")
@@ -129,6 +130,7 @@ func show_origin(id: String) -> void:
 	worker_figure.position.y = .9
 	worker.add_child(worker_figure)
 	worker_figure.configure("regional_worker", id, 32)
+	CastReport.note_unnamed(worker_figure, "regional_worker", id, id)
 	worker_figure.profile = quality
 	worker_figure.set_process(active)
 

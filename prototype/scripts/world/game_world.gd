@@ -4,6 +4,7 @@ extends Node3D
 signal action_requested(action: String, payload: Dictionary)
 
 const Art = preload("res://scripts/world/village_art.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const MeshyWorldProps := preload("res://scripts/visuals/meshy_world_props.gd")
 const Grove = preload("res://scripts/visuals/grove.gd")
 const Origins = preload("res://scripts/strategy/origins.gd")
@@ -1316,6 +1317,7 @@ func _build_training_yard(training: Node3D) -> void:
 	yard.add_child(trainer)
 	_trainer_figure = Art.person(trainer, "resident", "italia", 45)
 	if not _trainer_figure.configure_named_adult("magister_titus", 45):
+		CastReport.note_named(_trainer_figure, "training_yard", "magister_titus", "Magister Titus")
 		_trainer_figure.queue_free()
 		_trainer_figure = null
 		return
