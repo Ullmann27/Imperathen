@@ -1,5 +1,28 @@
 {
  "figures": {
+  "combat_hero": {
+   "library": {},
+   "own": {
+    "attack": 0.0089,
+    "axe_chop": -0.0125,
+    "block": 0.0286,
+    "hit": 0.0338,
+    "hit_reaction": 0.0339,
+    "hit_reaction_b": 0.0312,
+    "idle": 0.0035,
+    "jab": 0.0157,
+    "look": 0.0044,
+    "march": -0.018,
+    "pick_up": 0.0354,
+    "ready": 0.0319,
+    "run": -0.0033,
+    "shield_alert_left": 0.0257,
+    "shield_push": 0.0069,
+    "shield_retreat": 0.0224,
+    "stand_dodge": 0.0306,
+    "thrust_slash": 0.0035
+   }
+  },
   "combat_legionary": {
    "library": {},
    "own": {

@@ -21,7 +21,7 @@ const FIGURES := ["story_julia", "story_silvanus", "story_aurelia", "story_decim
 ## The commissioned fighters who walk and fight on their own Meshy clips in the
 ## game (MeshyCharacters.COMBAT_CAST, 11.12.2026). They take no clip of the
 ## motion library, so only their own clips are measured.
-const FIGHTERS := ["combat_legionary", "combat_raider"]
+const FIGHTERS := ["combat_hero", "combat_legionary", "combat_raider"]
 ## Their falls end with the body on the ground, not on the soles, and are not
 ## grounded (tools/characters/ground_meshy_motion_library.py FALLS).
 const FALLS := ["death", "dying_backwards", "knock_down"]
