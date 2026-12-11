@@ -210,5 +210,42 @@ class TestApkWiring(unittest.TestCase):
                     self.assertNotIn("TOKEN", json.dumps(step).upper())
 
 
+class TestBakeWiring(unittest.TestCase):
+    """Every job that rebakes the melee tracks measures the Meshy boy's and the
+    grown player's own strike clips, so it stages, verifies and requires the
+    released boy and the motion packs before the bake."""
+
+    def bake_jobs(self):
+        found = 0
+        for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
+            jobs = yaml.safe_load(path.read_text(encoding="utf-8")).get("jobs", {})
+            for job_name, job in jobs.items():
+                steps = job.get("steps", [])
+                runs = [str(step.get("run", "")) for step in steps]
+                if any("tools/rebake_melee_kicks.py" in run for run in runs):
+                    found += 1
+                    yield path.name, job_name, job, [step.get("name") or "" for step in steps], runs
+        self.assertGreaterEqual(found, 4)
+
+    def test_bake_runs_only_after_the_verified_boy_and_motions(self) -> None:
+        for workflow, job_name, job, names, runs in self.bake_jobs():
+            with self.subTest(workflow=workflow, job=job_name):
+                stage = names.index(STAGE_STEP)
+                verify = names.index(VERIFY_STEP)
+                bake = next(index for index, run in enumerate(runs) if "tools/rebake_melee_kicks.py" in run)
+                self.assertIn("--with-youth", runs[stage])
+                self.assertIn("--with-motions", runs[stage])
+                self.assertNotIn("--commit", runs[stage])
+                self.assertEqual(verify, stage + 1)
+                self.assertIn("python3 tools/characters/verify_youth_release.py", runs[verify])
+                self.assertIn("IMPERATHEN_REQUIRE_MESHY_YOUTH=1", runs[verify])
+                self.assertNotIn("continue-on-error", job["steps"][verify])
+                self.assertLess(verify, bake)
+                for name in (STAGE_STEP, VERIFY_STEP):
+                    step = json.dumps(job["steps"][names.index(name)])
+                    self.assertNotIn("secrets.", step)
+                    self.assertNotIn("TOKEN", step.upper())
+
+
 if __name__ == "__main__":
     unittest.main()
