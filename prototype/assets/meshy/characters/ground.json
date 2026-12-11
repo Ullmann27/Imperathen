@@ -1,5 +1,52 @@
 {
  "figures": {
+  "combat_legionary": {
+   "library": {},
+   "own": {
+    "attack": 0.0227,
+    "axe_chop": 0.0138,
+    "block": 0.032,
+    "hit": 0.0346,
+    "hit_reaction": 0.0367,
+    "hit_reaction_b": 0.0367,
+    "idle": 0.004,
+    "jab": 0.0188,
+    "look": 0.0043,
+    "march": -0.0061,
+    "pick_up": 0.0338,
+    "ready": 0.0391,
+    "run": 0.0046,
+    "shield_alert_left": 0.0433,
+    "shield_push": 0.0158,
+    "shield_retreat": 0.0229,
+    "stand_dodge": 0.032,
+    "talk": 0.0044,
+    "thrust_slash": 0.0123
+   }
+  },
+  "combat_raider": {
+   "library": {},
+   "own": {
+    "attack": 0.0099,
+    "axe_chop": -0.0126,
+    "block": 0.0261,
+    "hit": 0.0358,
+    "hit_reaction": 0.0349,
+    "hit_reaction_b": 0.0313,
+    "idle": 0.003,
+    "jab": 0.0151,
+    "march": -0.0089,
+    "pick_up": 0.0348,
+    "ready": 0.0291,
+    "run": 0.0136,
+    "shield_alert_left": 0.0277,
+    "shield_push": 0.007,
+    "shield_retreat": 0.02,
+    "stand_dodge": 0.03,
+    "talk": 0.0054,
+    "thrust_slash": 0.0059
+   }
+  },
   "story_aurelia": {
    "library": {
     "360_power_spin_jump": 0.0057,

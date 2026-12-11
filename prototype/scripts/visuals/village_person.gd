@@ -667,6 +667,9 @@ func _reload(level: int) -> void:
 	if animator and not meshy_asset_id.is_empty():
 		# Meshy's own clips do not stand on the floor as delivered.
 		MeshyMotions.ground_own(animator, body.find_child("Skeleton3D", true, false) as Skeleton3D, meshy_asset_id)
+	elif animator and not _own_fighter().is_empty():
+		# Nor do the commissioned fighters' (their fighting stances 2-4 cm deep).
+		MeshyMotions.ground_own(animator, body.find_child("Skeleton3D", true, false) as Skeleton3D, _own_fighter())
 	# Wrists and fingers stay within what a hand can do, in the motion library and in blends too.
 	HandCare.attach(body.find_child("Skeleton3D", true, false) as Skeleton3D, meshy_asset_id)
 	# The forearm turns along its length with the hand (figures built with the joints for it).
@@ -1468,7 +1471,13 @@ func _owner_contact(action: String) -> Array:
 ## legs apart (11.12.2026). The adult player's gait is still the procedural
 ## civilian one and is not counted here.
 func _own_fighter_gait() -> String:
-	if _motion.civilian or not active_model_path.begins_with(COMBAT_CAST_FILES):
+	return "" if _motion.civilian else _own_fighter()
+
+
+## The commissioned fighter (MeshyCharacters.COMBAT_CAST) this figure is shown
+## as, or "".
+func _own_fighter() -> String:
+	if not active_model_path.begins_with(COMBAT_CAST_FILES):
 		return ""
 	var stem := active_model_path.get_file().get_basename()
 	return stem.substr(0, stem.rfind("_"))

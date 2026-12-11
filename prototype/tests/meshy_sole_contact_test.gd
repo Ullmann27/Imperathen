@@ -18,6 +18,13 @@ const FIGURES := ["story_julia", "story_silvanus", "story_aurelia", "story_decim
 	"story_town_cloth_merchant", "story_town_townsman", "story_town_woman",
 	# The player as the village boy (05.12.2026), on his own Meshy rig.
 	"story_player_youth"]
+## The commissioned fighters who walk and fight on their own Meshy clips in the
+## game (MeshyCharacters.COMBAT_CAST, 11.12.2026). They take no clip of the
+## motion library, so only their own clips are measured.
+const FIGHTERS := ["combat_legionary", "combat_raider"]
+## Their falls end with the body on the ground, not on the soles, and are not
+## grounded (tools/characters/ground_meshy_motion_library.py FALLS).
+const FALLS := ["death", "dying_backwards", "knock_down"]
 const FEET := ["Foot_L", "Foot_R", "Toe_L", "Toe_R"]
 const OFF_GROUND := ["Climbing", "FallingFreely", "HangingfromLedge", "Swimming"]
 ## Moves the game teaches or shows, always measured; every EVERY-th other clip
@@ -169,7 +176,7 @@ func _run() -> void:
 		carried = keys.filter(func(key: String) -> bool: return not (str(catalog[key].sub_category) in OFF_GROUND))
 	var baked := {}
 	var measured := 0
-	for asset: String in FIGURES + Library.IDLE_4_FIGURES:
+	for asset: String in FIGURES + Library.IDLE_4_FIGURES + FIGHTERS:
 		if not only.is_empty() and not only.has(asset):
 			continue
 		if not ResourceLoader.exists(MODEL % [asset, tier], "PackedScene"):
@@ -196,6 +203,8 @@ func _run() -> void:
 		var worst_carried := 0.0
 		baked[asset] = {"own": {}, "library": {}}
 		for clip: String in own:
+			if asset in FIGHTERS and clip in FALLS and bake.is_empty():
+				continue
 			var result := _measure(feet, frame, animator.get_animation(clip), to_model)
 			measured += 1
 			if not bake.is_empty():
@@ -206,6 +215,8 @@ func _run() -> void:
 			if not raw:
 				_check(absf(float(result.p15_m)) <= OWN_LIMIT_M, "%s %s (own clip): soles within %.0f mm of the floor (%.1f mm)" % [asset, clip, OWN_LIMIT_M * 1000.0, float(result.p15_m) * 1000.0])
 		var shown_clips: Array = Library.PORT_GESTURES if asset in Library.IDLE_4_FIGURES else carried
+		if asset in FIGHTERS:
+			shown_clips = []
 		for key: String in ([] if own_only else shown_clips):
 			if not Library.ensure(animator, skeleton, asset, key):
 				_check(false, "%s takes the library clip %s" % [asset, key])
