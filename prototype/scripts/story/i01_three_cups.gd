@@ -26,7 +26,9 @@ const POINTS := {
 	# Inside the open door of baker_home ((-13, 0, 11), yaw 0): Silvanus works
 	# at the west hinge post with his back to the room; the passage east of him
 	# stays at least 0.6 m clear (docs/16_opening/I01_BECHER_EINSTIEG_REGIE_20261210.md).
-	"silvanus_door":Vector2(-13.35, 12.62), "home_door":Vector2(-12.95, 12.6)
+	# The 0.29 m resident capsule must clear the open leaf's collider: at
+	# (-13.35, 12.62) it sat 2.9 cm inside it; here it keeps 2.2 cm to it.
+	"silvanus_door":Vector2(-13.30, 12.61), "home_door":Vector2(-12.95, 12.6)
 }
 ## The west hinge post of the family door (valdora_house_family.gd: leaf hinged
 ## at local (-0.575, 2.15)), where Silvanus sets the new iron hinges.
