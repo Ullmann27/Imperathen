@@ -193,21 +193,25 @@ func _run() -> void:
 
 
 ## A line's feeling (owner request 11.12.2026, scripts/story/line_moods.gd):
-## every I-01 film line has one, it reaches the five shapes as authored, it
+## every spoken I-01, I-03 and I-04 line has one, it reaches the five shapes as authored, it
 ## stays after the line until the next one, and each gesture it names is a
 ## Meshy library clip.
 func _check_moods() -> void:
 	var moods := preload("res://scripts/story/line_moods.gd")
 	var gestures := preload("res://scripts/visuals/conversation_performance.gd")
 	var motions := preload("res://scripts/visuals/meshy_motion_library.gd")
-	var mission: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/missions/band1/I-01.json"))
-	var lines: Array[String] = []
-	_collect_line_ids(mission, lines)
-	var missing: Array[String] = []
-	for id: String in lines:
-		if not moods.LINES.has(id.to_lower()):
-			missing.append(id)
-	_check(lines.size() >= 18 and missing.is_empty(), "Every I-01 film line names its feeling: missing %s of %d" % [missing, lines.size()])
+	# The fewest spoken lines each mission may have: I-01 keeps its 18 from the
+	# film check; I-03 and I-04 hold the count they have today.
+	var least := {"I-01": 18, "I-03": 22, "I-04": 16}
+	for mission_id: String in least:
+		var mission: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/missions/band1/%s.json" % mission_id))
+		var lines: Array[String] = []
+		_collect_line_ids(mission, lines, mission_id.replace("-", "") + "_")
+		var missing: Array[String] = []
+		for id: String in lines:
+			if not moods.LINES.has(id.to_lower()):
+				missing.append(id)
+		_check(lines.size() >= int(least[mission_id]) and missing.is_empty(), "Every spoken %s line names its feeling: missing %s of %d" % [mission_id, missing, lines.size()])
 	var unknown: Array[String] = []
 	for id: String in moods.LINES:
 		for mood: String in moods.LINES[id]:
@@ -251,15 +255,15 @@ func _check_moods() -> void:
 		mesh.get_parent().queue_free()
 
 
-func _collect_line_ids(node: Variant, into: Array[String]) -> void:
+func _collect_line_ids(node: Variant, into: Array[String], prefix := "I01_") -> void:
 	if node is Dictionary:
 		for key: String in node:
-			if key.begins_with("I01_") and node[key] is Dictionary and node[key].has("text"):
+			if key.begins_with(prefix) and node[key] is Dictionary and node[key].has("text"):
 				# The chronicle narrates; it has no face.
 				if str(node[key].get("speaker_id", "")) != "chronik":
 					into.append(key)
 			else:
-				_collect_line_ids(node[key], into)
+				_collect_line_ids(node[key], into, prefix)
 	elif node is Array:
 		for item: Variant in node:
-			_collect_line_ids(item, into)
+			_collect_line_ids(item, into, prefix)
