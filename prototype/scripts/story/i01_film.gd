@@ -65,7 +65,8 @@ static func vid_a(data: Dictionary) -> Dictionary:
 	if not path.is_empty():
 		# The choice is stored: the morning continues in play, never as film.
 		return {"id":VID_A, "version":4, "origin_id":"italia", "source_mission_id":"I-01", "film_id":"I-01.VID-A",
-			"title":"Ein Morgen zu Hause", "location":"", "chapter":"", "beats":[], "auto_handoff":true}
+			"title":"Ein Morgen zu Hause", "location":"", "chapter":"", "beats":[], "auto_handoff":true,
+			"handoff_label":"Selbst spielen"}
 	var room := _pause("i01_a_room", "i01_room_door", 6.0, "julia")
 	# E1 holds the house still: Silvanus stands large in this frame, and no
 	# Meshy clip hammers at chest height (heavy_hammer_swing smashes at the
