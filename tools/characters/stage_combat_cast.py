@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""Stage the commissioned Meshy combat cast (and optionally the Meshy village boy)
-from the public figure archive into an isolated CI checkout.
+"""Stage the commissioned Meshy combat cast (and optionally the Meshy village boy
+and the Meshy motion packs) from the public figure archive into an isolated CI
+checkout.
 
 Owner decision of 10.12.2026: GitHub CI may load these figures from the public
 archive branch figuren-archiv-20261205 at exactly the pinned commit below (the
 same pin .gitlab/ci/valdora-qa-candidate.yml uses). Every file is checked against
 the archive's MANIFEST.sha256; a different file already at the destination stops
 the job. Nothing is committed: the destination stays ignored (.gitignore).
+
+The motion packs are the skeleton-only Meshy library clips the game carries over
+to every Meshy figure (meshy_motion_library.gd); the boy strikes with them. They
+come from the same pin, and exactly the packs the tracked catalog.json names are
+staged, each with its import settings.
 """
 from __future__ import annotations
 
@@ -25,6 +31,10 @@ APPROVED_COMMIT = "b79405f4a886c5ec20aabf6e380f8275a1cac758"
 ARCHIVE_DIR = "runtime/prototype/assets/meshy/characters"
 COMBAT_FAMILIES = ("combat_archer", "combat_hero", "combat_legionary", "combat_officer", "combat_raider", "combat_spearman")
 YOUTH_FAMILY = "story_player_youth"
+MOTION_GROUP = "meshy_motions"
+MOTION_DIR = "runtime/prototype/assets/meshy/motions"
+MOTION_DESTINATION = ROOT / "prototype/assets/meshy/motions"
+MOTION_CATALOG = MOTION_DESTINATION / "catalog.json"
 FILES_PER_FAMILY = 32
 LEVELS = 4
 
@@ -70,8 +80,36 @@ def select(manifest: dict[str, str], families: list[str]) -> dict[str, dict[str,
     return chosen
 
 
-def stage(checkout: Path, chosen: dict[str, dict[str, str]], destination: Path) -> list[dict]:
-    """Verify every chosen archive file, then copy it. Nothing is copied unless all files verify."""
+def catalog_packs(path: Path) -> set[str]:
+    """The pack names the tracked motion catalog addresses."""
+    clips = json.loads(path.read_text(encoding="utf-8")).get("clips")
+    if not isinstance(clips, dict) or not clips:
+        raise ValueError("Motion catalog lists no clips")
+    packs = {str(clip.get("pack", "")) for clip in clips.values() if isinstance(clip, dict)}
+    if not packs or any(not re.fullmatch(r"[a-z0-9_]+", pack) for pack in packs):
+        raise ValueError("Motion catalog names an invalid pack")
+    return packs
+
+
+def select_motions(manifest: dict[str, str], packs: set[str]) -> dict[str, str]:
+    """Exactly one model and one import file for every pack of the catalog, nothing else."""
+    pattern = re.compile(r"^" + re.escape(MOTION_DIR) + r"/([a-z0-9_]+)\.glb(\.import)?$")
+    rows = {name: sha for name, sha in manifest.items() if pattern.match(name)}
+    models = {pattern.match(name).group(1) for name in rows if name.endswith(".glb")}
+    imports = {pattern.match(name).group(1) for name in rows if name.endswith(".glb.import")}
+    if models != packs or imports != packs:
+        missing = sorted(packs - (models & imports))
+        extra = sorted((models | imports) - packs)
+        raise ValueError(f"Archive motion packs differ from the catalog: missing={missing[:5]} extra={extra[:5]}")
+    return rows
+
+
+def stage(checkout: Path, chosen: dict[str, dict[str, str]], destination: Path,
+          destinations: dict[str, Path] | None = None) -> list[dict]:
+    """Verify every chosen archive file, then copy it. Nothing is copied unless all files verify.
+
+    destinations maps a group to its own folder; every other group goes to destination.
+    """
     verified: list[tuple[str, Path, str, Path]] = []
     for family, rows in chosen.items():
         for name, sha in sorted(rows.items()):
@@ -80,13 +118,14 @@ def stage(checkout: Path, chosen: dict[str, dict[str, str]], destination: Path) 
                 raise ValueError("Missing archive file: " + name)
             if digest(source) != sha:
                 raise ValueError("Archive file does not match MANIFEST.sha256: " + name)
-            target = destination / PurePosixPath(name).name
+            target = (destinations or {}).get(family, destination) / PurePosixPath(name).name
             verified.append((family, source, sha, target))
     conflicts = [str(target) for _, _, sha, target in verified
                  if target.exists() and (target.is_symlink() or not target.is_file() or digest(target) != sha)]
     if conflicts:
         raise ValueError("Different bytes already at the destination: " + ", ".join(conflicts[:5]))
-    destination.mkdir(parents=True, exist_ok=True)
+    for folder in {target.parent for _, _, _, target in verified} | {destination}:
+        folder.mkdir(parents=True, exist_ok=True)
     files = []
     for family, source, sha, target in verified:
         action = "already_present"
@@ -107,13 +146,15 @@ def git(*args: str, cwd: Path) -> str:
     return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
 
 
-def fetch(checkout: Path, repository: str, commit: str, families: list[str]) -> None:
+def fetch(checkout: Path, repository: str, commit: str, families: list[str], motions: bool = False) -> None:
     git("init", "-q", str(checkout), cwd=checkout.parent)
     git("fetch", "-q", "--no-tags", "--depth=1", "--filter=blob:none", repository, commit, cwd=checkout)
     if git("rev-parse", "FETCH_HEAD", cwd=checkout) != commit:
         raise ValueError("Fetched commit is not the approved archive pin")
     git("config", "core.sparseCheckout", "true", cwd=checkout)
     patterns = ["/MANIFEST.sha256"] + [f"/{ARCHIVE_DIR}/{family}_*" for family in families]
+    if motions:
+        patterns.append(f"/{MOTION_DIR}/*")
     (checkout / ".git/info/sparse-checkout").write_text("\n".join(patterns) + "\n", encoding="utf-8")
     git("checkout", "-q", "--detach", "FETCH_HEAD", cwd=checkout)
 
@@ -122,6 +163,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--with-youth", action="store_true", help="also stage the Meshy village boy (story_player_youth)")
+    parser.add_argument("--with-motions", action="store_true",
+                        help="also stage the Meshy motion packs the tracked catalog.json names")
     parser.add_argument("--commit", default=APPROVED_COMMIT)
     parser.add_argument("--repository", default=REPOSITORY)
     parser.add_argument("--destination", type=Path, default=ROOT / "prototype/assets/meshy/characters")
@@ -132,18 +175,24 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="combat-cast-") as folder:
         checkout = Path(folder) / "archive"
         checkout.mkdir()
-        fetch(checkout, args.repository, args.commit, families)
+        fetch(checkout, args.repository, args.commit, families, args.with_motions)
         manifest_path = checkout / "MANIFEST.sha256"
-        chosen = select(read_manifest(manifest_path), families)
-        files = stage(checkout, chosen, args.destination)
+        manifest = read_manifest(manifest_path)
+        chosen = select(manifest, families)
+        destinations = {}
+        if args.with_motions:
+            chosen[MOTION_GROUP] = select_motions(manifest, catalog_packs(MOTION_CATALOG))
+            destinations[MOTION_GROUP] = MOTION_DESTINATION
+        files = stage(checkout, chosen, args.destination, destinations)
         report = {"repository": args.repository, "commit": args.commit, "manifest_sha256": digest(manifest_path),
-                  "families": families, "files": files,
+                  "families": families, "motion_packs": len(chosen.get(MOTION_GROUP, {})) // 2, "files": files,
                   "copied": sum(1 for row in files if row["action"] == "copied"),
                   "already_present": sum(1 for row in files if row["action"] == "already_present"),
                   "committed": False}
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(f"COMBAT_CAST_STAGED commit={args.commit} families={len(families)} files={len(files)} "
+    print(f"COMBAT_CAST_STAGED commit={args.commit} families={len(families)} motion_packs={report['motion_packs']} "
+          f"files={len(files)} "
           f"copied={report['copied']} already_present={report['already_present']}")
     return 0
 

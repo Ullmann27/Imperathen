@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -56,6 +57,19 @@ def build_archive(root: Path, families: list[str]) -> Path:
     lines.append(f"{hashlib.sha256(other).hexdigest()}  {stage_combat_cast.ARCHIVE_DIR}/combat_hero_mount_0.glb")
     (archive / "MANIFEST.sha256").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return archive
+
+
+def add_motion_packs(archive: Path, packs: list[str], extra: list[str] = ()) -> None:
+    folder = archive / stage_combat_cast.MOTION_DIR
+    folder.mkdir(parents=True)
+    lines = []
+    for pack in [*packs, *extra]:
+        for name in (pack + ".glb", pack + ".glb.import"):
+            data = f"motion-{name}".encode()
+            (folder / name).write_bytes(data)
+            lines.append(f"{hashlib.sha256(data).hexdigest()}  {stage_combat_cast.MOTION_DIR}/{name}")
+    with (archive / "MANIFEST.sha256").open("a", encoding="utf-8") as stream:
+        stream.write("\n".join(lines) + "\n")
 
 
 class StageCombatCastTest(unittest.TestCase):
@@ -119,6 +133,47 @@ class StageCombatCastTest(unittest.TestCase):
             stage_combat_cast.stage(self.archive, chosen, destination)
         self.assertEqual(sorted(path.name for path in destination.iterdir()), ["combat_hero_1.glb"])
 
+    def test_motion_selection_follows_the_tracked_catalog(self) -> None:
+        add_motion_packs(self.archive, ["punching", "walking"])
+        manifest = stage_combat_cast.read_manifest(self.archive / "MANIFEST.sha256")
+        rows = stage_combat_cast.select_motions(manifest, {"punching", "walking"})
+        self.assertEqual(sorted(Path(name).name for name in rows),
+                         ["punching.glb", "punching.glb.import", "walking.glb", "walking.glb.import"])
+        with self.assertRaisesRegex(ValueError, "missing=\\['running'\\]"):
+            stage_combat_cast.select_motions(manifest, {"punching", "walking", "running"})
+        with self.assertRaisesRegex(ValueError, "extra=\\['walking'\\]"):
+            stage_combat_cast.select_motions(manifest, {"punching"})
+        del manifest[f"{stage_combat_cast.MOTION_DIR}/walking.glb.import"]
+        with self.assertRaisesRegex(ValueError, "missing=\\['walking'\\]"):
+            stage_combat_cast.select_motions(manifest, {"punching", "walking"})
+
+    def test_tracked_catalog_names_every_pack_once(self) -> None:
+        packs = stage_combat_cast.catalog_packs(stage_combat_cast.MOTION_CATALOG)
+        self.assertIn("punching", packs)
+        bad = self.root / "catalog.json"
+        bad.write_text(json.dumps({"clips": {"a": {"pack": "../escape"}}}), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "invalid pack"):
+            stage_combat_cast.catalog_packs(bad)
+        bad.write_text(json.dumps({"clips": {}}), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "no clips"):
+            stage_combat_cast.catalog_packs(bad)
+
+    def test_motion_packs_go_to_their_own_folder(self) -> None:
+        add_motion_packs(self.archive, ["punching"])
+        manifest = stage_combat_cast.read_manifest(self.archive / "MANIFEST.sha256")
+        chosen = stage_combat_cast.select(manifest, self.families)
+        chosen[stage_combat_cast.MOTION_GROUP] = stage_combat_cast.select_motions(manifest, {"punching"})
+        characters, motions = self.root / "characters", self.root / "motions"
+        files = stage_combat_cast.stage(self.archive, chosen, characters, {stage_combat_cast.MOTION_GROUP: motions})
+        self.assertEqual(sorted(path.name for path in motions.iterdir()), ["punching.glb", "punching.glb.import"])
+        self.assertFalse((characters / "punching.glb").exists())
+        self.assertEqual(len(files), 2 * stage_combat_cast.FILES_PER_FAMILY + 2)
+
+    def test_motion_destination_stays_ignored(self) -> None:
+        ignore = {line.strip() for line in (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()}
+        self.assertIn("prototype/assets/meshy/motions/*.glb", ignore)
+        self.assertIn("prototype/assets/meshy/motions/*.glb.import", ignore)
+
     def test_only_the_approved_pin_is_accepted(self) -> None:
         self.assertEqual(stage_combat_cast.APPROVED_COMMIT, "b79405f4a886c5ec20aabf6e380f8275a1cac758")
         self.assertEqual(stage_combat_cast.REPOSITORY, "https://github.com/Ullmann27/Imperathen.git")
@@ -170,6 +225,9 @@ class CombatCastWorkflowOrderTest(unittest.TestCase):
         staged = [index for index, run in enumerate(runs) if "tools/characters/stage_combat_cast.py" in run]
         self.assertEqual(len(staged), 1)
         self.assertIn("--with-youth", runs[staged[0]])
+        # The boy strikes with the Meshy motion packs; without them every
+        # technique check fails on a missing clip.
+        self.assertIn("--with-motions", runs[staged[0]])
         self.assertNotIn("--commit", runs[staged[0]])
         self.assertNotIn("continue-on-error", steps[staged[0]])
         imported = [index for index, step in enumerate(steps) if step.get("name") == "Import actual project assets"]
