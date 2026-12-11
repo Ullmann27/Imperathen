@@ -22,6 +22,7 @@ const CityTrade = preload("res://scripts/city_trade.gd")
 const DODGE_SECONDS := 0.65
 const Tracks = preload("res://scripts/domain/melee/melee_tracks.gd")
 const YouthOutfit = preload("res://scripts/visuals/youth_outfit.gd")
+const MeshyCharacters = preload("res://scripts/visuals/meshy_character_registry.gd")
 ## TrainingGround post collision cylinder (game_world.gd): radius 0.16, 2 m.
 const PRACTICE_RADIUS := 0.16
 const PRACTICE_HEIGHT := 2.0
@@ -34,9 +35,9 @@ const TECHNIQUES := {
 	"hook_right":{"label":"Rechter Haken", "short":"Haken R", "duration":0.82, "windup":0.2500, "active":0.1167, "reach":0.6897, "arc_dot":0.63, "damage":9, "cost":11.0, "practice":3, "family":"fist"},
 	"uppercut_left":{"label":"Linker Uppercut", "short":"Uppercut L", "duration":0.9, "windup":0.2500, "active":0.1333, "reach":0.6270, "arc_dot":0.79, "damage":10, "cost":13.0, "practice":6, "family":"fist"},
 	"uppercut_right":{"label":"Rechter Uppercut", "short":"Uppercut R", "duration":0.9, "windup":0.2500, "active":0.2833, "reach":0.6774, "arc_dot":0.79, "damage":10, "cost":13.0, "practice":6, "family":"fist"},
-	"elbow_left":{"label":"Linker Ellenbogen", "short":"Ellenbogen L", "duration":0.94, "windup":0.1833, "active":0.5333, "reach":0.6020, "arc_dot":0.56, "damage":9, "cost":13.0, "practice":8, "family":"elbow"},
+	"elbow_left":{"label":"Linker Ellenbogen", "short":"Ellenbogen L", "duration":0.94, "windup":0.1833, "active":0.5500, "reach":0.6020, "arc_dot":0.56, "damage":9, "cost":13.0, "practice":8, "family":"elbow"},
 	"elbow_right":{"label":"Rechter Ellenbogen", "short":"Ellenbogen R", "duration":0.94, "windup":0.2000, "active":0.5167, "reach":0.5774, "arc_dot":0.56, "damage":9, "cost":13.0, "practice":8, "family":"elbow"},
-	"headbutt":{"label":"Kopfstoß", "short":"Kopfstoß", "duration":0.76, "windup":0.1333, "active":0.3000, "reach":0.6647, "arc_dot":0.92, "damage":7, "cost":12.0, "practice":8, "family":"head"},
+	"headbutt":{"label":"Kopfstoß", "short":"Kopfstoß", "duration":0.76, "windup":0.1333, "active":0.3000, "reach":0.6643, "arc_dot":0.92, "damage":7, "cost":12.0, "practice":8, "family":"head"},
 	"front_kick":{"label":"Frontkick", "short":"Frontkick", "duration":1.05, "windup":0.2167, "active":0.2833, "reach":1.0506, "arc_dot":0.52, "damage":11, "cost":15.0, "practice":4, "family":"kick"},
 	"side_kick":{"label":"Sidekick", "short":"Sidekick", "duration":1.2, "windup":0.1000, "active":0.5000, "reach":1.0346, "arc_dot":0.46, "damage":12, "cost":18.0, "practice":10, "family":"kick"},
 	"high_kick":{"label":"Highkick", "short":"Highkick", "duration":1.3, "windup":0.1333, "active":0.5833, "reach":0.9120, "arc_dot":0.47, "damage":12, "cost":21.0, "practice":14, "family":"kick"},
@@ -174,10 +175,10 @@ static func advance(data: Dictionary, delta: float, sight_check: Callable = Call
 	if combat.technique.is_empty():
 		combat.stamina = minf(STAMINA_LIMIT, float(combat.stamina) + maxf(0.0, delta - busy_seconds) * recovery_rate)
 		return event
-	var spec: Dictionary = TECHNIQUES[combat.technique]
 	var timing := measured(combat.technique, data)
+	var length := duration(combat.technique, data)
 	var previous := float(combat.elapsed)
-	var elapsed := minf(float(spec.duration), previous + delta)
+	var elapsed := minf(length, previous + delta)
 	combat.elapsed = elapsed
 	event.technique = combat.technique
 	event.target_id = combat.target_id
@@ -212,10 +213,10 @@ static func advance(data: Dictionary, delta: float, sight_check: Callable = Call
 					event["armed"] = is_armed(str(combat.technique))
 	if Tracks.frame_of(elapsed) >= int(timing.end):
 		combat.resolved = true
-	if elapsed + EPSILON >= float(spec.duration):
+	if elapsed + EPSILON >= length:
 		_clear_motion(combat)
 		event.finished = true
-	var idle_seconds := maxf(0.0, delta - maxf(0.0, float(spec.duration) - previous))
+	var idle_seconds := maxf(0.0, delta - maxf(0.0, length - previous))
 	combat.stamina = minf(STAMINA_LIMIT, float(combat.stamina) + idle_seconds * recovery_rate)
 	return event
 
@@ -240,7 +241,7 @@ static func busy(data: Dictionary) -> bool:
 
 
 static func phase(id: String, elapsed: float, data: Dictionary = {}) -> String:
-	if not TECHNIQUES.has(id) or not is_finite(elapsed) or elapsed < 0.0 or elapsed + EPSILON >= float(TECHNIQUES[id].duration):
+	if not TECHNIQUES.has(id) or not is_finite(elapsed) or elapsed < 0.0 or elapsed + EPSILON >= duration(id, data):
 		return "idle"
 	var timing := measured(id, data)
 	var frame := Tracks.frame_of(elapsed)
@@ -275,13 +276,26 @@ static func strike_kit(id: String, data: Dictionary = {}) -> String:
 		return Tracks.PLAYER_ARMED
 	var years := int(data.get("player", {}).get("age", 0))
 	var outfit := YouthOutfit.runtime_outfit(str(data.get("origin_id", "")), years, YouthOutfit.for_state(data))
-	# The Meshy village boy (05.12.2026) has no baked contact tracks of his own.
-	# His library strikes are timed onto the measured windows of the civil
-	# youth (village_person.gd PLAYER_YOUTH_TECHNIQUES); his measured jab reach
-	# differs by 2 cm, so contacts keep using the civil youth's measured tracks.
+	# The Meshy village boy (05.12.2026) and the grown player on his own Meshy
+	# figure strike with Meshy library clips at the clips' own speed
+	# (village_person.gd PLAYER_YOUTH_TECHNIQUES, 11.12.2026). Their contact
+	# frames and hit windows are measured on those clips as shown (kits
+	# youth_meshy and hero_meshy). A technique without such a clip (the
+	# headbutt) keeps the kit it had.
 	if outfit == YouthOutfit.MESHY:
-		outfit = YouthOutfit.CIVIL
+		return Tracks.PLAYER_YOUTH_MESHY if Tracks.has_move(Tracks.PLAYER_YOUTH_MESHY, id) else "youth_" + YouthOutfit.CIVIL
+	if outfit.is_empty() and years >= 18 and MeshyCharacters.has_complete_set(str(MeshyCharacters.COMBAT_CAST.player)) and Tracks.has_move(Tracks.PLAYER_HERO_MESHY, id):
+		return Tracks.PLAYER_HERO_MESHY
 	return Tracks.PLAYER_UNARMED if outfit.is_empty() else "youth_" + outfit
+
+
+## Seconds a technique lasts for this player: the measured length of the kit he
+## strikes with (a Meshy clip from guard to guard), else the shared table.
+static func duration(id: String, data: Dictionary = {}) -> float:
+	if not TECHNIQUES.has(id):
+		return 0.0
+	var timing := measured(id, data)
+	return float(timing.duration) if not timing.is_empty() else float(TECHNIQUES[id].duration)
 
 
 ## The visual body and contact profile share one resource selection. The
@@ -295,9 +309,10 @@ static func aim_dot(id: String, data: Dictionary = {}) -> float:
 	return maxf(0.0, cos(deg_to_rad(angle)))
 
 
-## The armed kit was measured on the adult body; unarmed tracks scale with age.
+## The armed kit and the grown player's Meshy kit were measured on the adult
+## body; the youth's unarmed tracks scale with age.
 static func strike_scale(data: Dictionary, id: String) -> float:
-	if is_armed(id):
+	if is_armed(id) or strike_kit(id, data) == Tracks.PLAYER_HERO_MESHY:
 		return 1.0
 	var age: Variant = data.get("player", {}).get("age")
 	return ADULT_BODY_SCALE if _number(age, 18.0, 1000000.0) else 1.0
@@ -308,7 +323,7 @@ static func view(data: Dictionary) -> Dictionary:
 		return {}
 	var result: Dictionary = data.village.unarmed.duplicate(true)
 	result["phase"] = phase(result.technique, float(result.elapsed), data)
-	result["progress"] = 0.0 if result.technique.is_empty() else clampf(float(result.elapsed) / float(TECHNIQUES[result.technique].duration), 0.0, 1.0)
+	result["progress"] = 0.0 if result.technique.is_empty() else clampf(float(result.elapsed) / duration(result.technique, data), 0.0, 1.0)
 	result["techniques"] = []
 	result["service_gear"] = service_gear(data)
 	for id: String in TECHNIQUES:
@@ -316,6 +331,7 @@ static func view(data: Dictionary) -> Dictionary:
 			continue
 		var item: Dictionary = TECHNIQUES[id].duplicate(true)
 		item["id"] = id
+		item["duration"] = duration(id, data)
 		var timing := measured(id, data)
 		item["contact_profile"] = strike_kit(id, data)
 		item["windup"] = float(timing.start_s)
@@ -357,7 +373,7 @@ static func validate(data: Dictionary) -> String:
 		if not v.target_id.is_empty() or float(v.elapsed) != 0.0 or not v.resolved:
 			return "Beendete Bewegung enthält noch einen Trefferauftrag."
 	else:
-		if not available(data, v.technique) or v.target_id.is_empty() or v.target_id.length() > 64 or float(v.elapsed) >= float(TECHNIQUES[v.technique].duration):
+		if not available(data, v.technique) or v.target_id.is_empty() or v.target_id.length() > 64 or float(v.elapsed) >= duration(v.technique, data):
 			return "Unzulässige aktive Nahkampfbewegung."
 		if float(v.guard_remaining) > EPSILON or float(v.dodge_remaining) > EPSILON:
 			return "Ein Angriff darf keine zweite Abwehrbewegung enthalten."

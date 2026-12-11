@@ -3605,6 +3605,78 @@
       ]
     },
     {
+      "line_id": "I01_A_KEEP",
+      "kind": "story",
+      "speaker_id": "julia",
+      "text": "»Lass ihn drin.«",
+      "text_key": "c9b338e863835f03",
+      "spoken_text": "Lass ihn drin.",
+      "file": "lines/I01_A_KEEP.ogg",
+      "sha256": "659d4efbf29921d9ea20fba351516453e7a29b6936711e8c95141f0316baa9aa",
+      "visemes": "visemes/I01_A_KEEP.json",
+      "visemes_sha256": "59b0d0e62726438c8c57e1e54b1ec7267b96fe667e4d7ae4258c999ea475c826",
+      "duration_s": 0.666,
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base@fd4b25438912",
+      "voice_design_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign@5ecdb67327fd",
+      "reference_seed": 3401,
+      "reference_audio_sha256": "9220eb9692e93afe3ec1f24a87d97060bda57720aa15d43209b75fee24ce7a81",
+      "reference_line_id": "I01_A_BED",
+      "seed": 16769264,
+      "post": null,
+      "asr_wer": 0.0,
+      "asr_text": "Lass ihn drin.",
+      "lufs_integrated": -20.0,
+      "alignment": {
+        "phonemes": 9,
+        "tokens": 9,
+        "audio_onset_s": 0.085,
+        "first_phoneme_s": 0.085,
+        "onset_delta_ms": 0.0
+      },
+      "f0_median_hz": 174.4,
+      "formants_hz": [
+        367.3,
+        1940.0,
+        3158.4
+      ]
+    },
+    {
+      "line_id": "I01_A_MARCUS_CALL",
+      "kind": "story",
+      "speaker_id": "marcus",
+      "text": "»Nicht schon wieder! Der Eimer leckt!«",
+      "text_key": "331728d827816d4b",
+      "spoken_text": "Nicht schon wieder! Der Eimer leckt!",
+      "file": "lines/I01_A_MARCUS_CALL.ogg",
+      "sha256": "4a9b7b6f7f0cd5fbde313e99ed20c462bc74cbd9922257693eddde398f2dfa09",
+      "visemes": "visemes/I01_A_MARCUS_CALL.json",
+      "visemes_sha256": "a9c935c0757831ae921341cd48d97ea28f6f04ed75ee1fec20dd22d8270ad5c3",
+      "duration_s": 2.394,
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base@fd4b25438912",
+      "voice_design_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign@5ecdb67327fd",
+      "reference_seed": 2202,
+      "reference_audio_sha256": "fa210ddfa307a740545ad6dcdb3ec14c072cf3afaa9174d9a5ffd9914569fde4",
+      "reference_line_id": "I-01.contact.marcus",
+      "seed": 14206313,
+      "post": null,
+      "asr_wer": 0.0,
+      "asr_text": "Nicht schon wieder, der Eimer leckt.",
+      "lufs_integrated": -20.0,
+      "alignment": {
+        "phonemes": 22,
+        "tokens": 21,
+        "audio_onset_s": 0.055,
+        "first_phoneme_s": 0.055,
+        "onset_delta_ms": 0.0
+      },
+      "f0_median_hz": 265.8,
+      "formants_hz": [
+        492.5,
+        2020.6,
+        3416.4
+      ]
+    },
+    {
       "line_id": "I01_A_REACT_HELP",
       "kind": "story",
       "speaker_id": "julia",
@@ -4322,6 +4394,78 @@
         386.6,
         1403.6,
         2545.9
+      ]
+    },
+    {
+      "line_id": "I01_W_LOOKAWAY",
+      "kind": "story",
+      "speaker_id": "marcus",
+      "text": "»Nicht hinschauen. Halt einfach fest.«",
+      "text_key": "072c77e131c07429",
+      "spoken_text": "Nicht hinschauen. Halt einfach fest.",
+      "file": "lines/I01_W_LOOKAWAY.ogg",
+      "sha256": "ab35c27f93c746faf19bff7ac73083097ef06930333bc4826bfc8f9aca115d76",
+      "visemes": "visemes/I01_W_LOOKAWAY.json",
+      "visemes_sha256": "5a2ceff3be314104f6be57fb6945b8d33bee2a4720e5020e5424e02ca1e1e8ba",
+      "duration_s": 2.571,
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base@fd4b25438912",
+      "voice_design_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign@5ecdb67327fd",
+      "reference_seed": 2202,
+      "reference_audio_sha256": "fa210ddfa307a740545ad6dcdb3ec14c072cf3afaa9174d9a5ffd9914569fde4",
+      "reference_line_id": "I-01.contact.marcus",
+      "seed": 12660961,
+      "post": null,
+      "asr_wer": 0.0,
+      "asr_text": "Nicht hinschauen. Halt einfach fest.",
+      "lufs_integrated": -20.0,
+      "alignment": {
+        "phonemes": 26,
+        "tokens": 24,
+        "audio_onset_s": 0.055,
+        "first_phoneme_s": 0.055,
+        "onset_delta_ms": 0.0
+      },
+      "f0_median_hz": 243.3,
+      "formants_hz": [
+        508.8,
+        2148.8,
+        3257.1
+      ]
+    },
+    {
+      "line_id": "I01_W_THUMB",
+      "kind": "story",
+      "speaker_id": "marcus",
+      "text": "»Daumen drauf, da, wo es spritzt – schnell!«",
+      "text_key": "17caa41dd652bddb",
+      "spoken_text": "Daumen drauf, da, wo es spritzt , schnell!",
+      "file": "lines/I01_W_THUMB.ogg",
+      "sha256": "43e9817902fc61642a02822df88becc03ed7860adab76aea5297951ad0e2367c",
+      "visemes": "visemes/I01_W_THUMB.json",
+      "visemes_sha256": "c9e08fd3faae309ac6eaeb759ffb727816dd9bdf4cb060236442e77f82e7f2a8",
+      "duration_s": 3.655,
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base@fd4b25438912",
+      "voice_design_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign@5ecdb67327fd",
+      "reference_seed": 2202,
+      "reference_audio_sha256": "fa210ddfa307a740545ad6dcdb3ec14c072cf3afaa9174d9a5ffd9914569fde4",
+      "reference_line_id": "I-01.contact.marcus",
+      "seed": 9816889,
+      "post": null,
+      "asr_wer": 0.0,
+      "asr_text": "Daumen drauf, da wo es spritzt, schnell!",
+      "lufs_integrated": -20.0,
+      "alignment": {
+        "phonemes": 28,
+        "tokens": 25,
+        "audio_onset_s": 0.055,
+        "first_phoneme_s": 0.055,
+        "onset_delta_ms": 0.0
+      },
+      "f0_median_hz": 270.8,
+      "formants_hz": [
+        562.8,
+        1755.3,
+        3397.3
       ]
     },
     {

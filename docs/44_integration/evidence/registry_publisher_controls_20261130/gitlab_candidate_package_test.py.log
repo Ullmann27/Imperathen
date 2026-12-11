@@ -1,0 +1,19 @@
+test_all_metadata_pages_are_read_and_loops_rejected (gitlab_candidate_package_test.ProtocolTest.test_all_metadata_pages_are_read_and_loops_rejected) ... ok
+test_authenticated_redirect_never_leaks_token_to_storage (gitlab_candidate_package_test.ProtocolTest.test_authenticated_redirect_never_leaks_token_to_storage) ... ok
+test_existing_identical_file_is_reused_without_put (gitlab_candidate_package_test.ProtocolTest.test_existing_identical_file_is_reused_without_put) ... ok
+test_full_streaming_get_reads_every_byte (gitlab_candidate_package_test.ProtocolTest.test_full_streaming_get_reads_every_byte) ... ok
+test_local_change_and_foreign_upload_destination_are_rejected (gitlab_candidate_package_test.ProtocolTest.test_local_change_and_foreign_upload_destination_are_rejected) ... ok
+test_missing_get_cannot_overwrite_registered_filename (gitlab_candidate_package_test.ProtocolTest.test_missing_get_cannot_overwrite_registered_filename) ... ok
+test_put_streams_bounded_chunks_and_requires_201 (gitlab_candidate_package_test.ProtocolTest.test_put_streams_bounded_chunks_and_requires_201) ... ok
+test_truncation_hash_length_partial_response_and_encoding_fail (gitlab_candidate_package_test.ProtocolTest.test_truncation_hash_length_partial_response_and_encoding_fail) ... ok
+test_actual_job_api_binds_project_pipeline_and_control_commit (gitlab_candidate_package_test.PublicationFixture.test_actual_job_api_binds_project_pipeline_and_control_commit) ... ok
+test_failed_get_preserves_partial_receipt_without_complete_manifest (gitlab_candidate_package_test.PublicationFixture.test_failed_get_preserves_partial_receipt_without_complete_manifest) ... ok
+test_manifest_contains_only_seven_exact_files_and_open_findings (gitlab_candidate_package_test.PublicationFixture.test_manifest_contains_only_seven_exact_files_and_open_findings) ... ok
+test_manifest_is_last_and_success_requires_all_gets_and_metadata (gitlab_candidate_package_test.PublicationFixture.test_manifest_is_last_and_success_requires_all_gets_and_metadata) ... ok
+test_metadata_duplicate_foreign_missing_and_wrong_hash_are_rejected (gitlab_candidate_package_test.PublicationFixture.test_metadata_duplicate_foreign_missing_and_wrong_hash_are_rejected) ... ok
+test_wrong_source_signer_or_mutated_receipt_blocks_before_upload (gitlab_candidate_package_test.PublicationFixture.test_wrong_source_signer_or_mutated_receipt_blocks_before_upload) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.035s
+
+OK

@@ -50,7 +50,8 @@ Migration oder Löschung abgelehnt.
 
 Die Namenskollision der beiden Testdateien wurde verlustfrei aufgelöst:
 `tests/apk_retention_test.py` prüft weiterhin die Remote-Veröffentlichung;
-`tests/apk_retention_local_store_test.py` prüft die lokale Implementierung.
+`tests/apk_retention_local_store_test.py` prüft die lokale Implementierung
+(heute `tests/apk_retention_local_test.py`, alle Methoden erhalten).
 Alle 27 ursprünglichen lokalen Testmethoden sind wörtlich erhalten. Vier neue
 Regressionen prüfen zwei echte FIFO-Eingänge, das getrennte Schema und den
 unveränderten historischen Store. Beide FIFO-Öffnungen verwenden zusätzlich

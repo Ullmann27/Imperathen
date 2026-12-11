@@ -12,6 +12,10 @@ const Watch := preload("res://scripts/domain/city_watch.gd")
 const Waystation := preload("res://scripts/world/regional_waystation.gd")
 const District := preload("res://scenes/city_support_district.tscn")
 const Trade := preload("res://scripts/city_trade.gd")
+const WatchSoldier := preload("res://scripts/visuals/watch_meshy_soldier.gd")
+const Crowd := preload("res://scripts/world/city_exploration_crowd.gd")
+const Characters := preload("res://scripts/visuals/meshy_character_registry.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const FIXTURE := "res://tests/fixtures/mission_bridge_data/handoff_i02_correct_v5.json"
 # Independent source receipts: docs/44_integration/evolution/asset-{sextus,vibius}-stage.json
 # and, for every named resident with a Meshy figure of their own, MANIFEST.sha256 of the
@@ -247,6 +251,18 @@ func _role(scope: String, id: String, job: String) -> Dictionary:
 	# A presentation-only slot (city, market, merchant, waystation) cannot borrow a
 	# named owner's face.
 	var approved := scope in ["village_story","village_frontier"] and has_parts
+	# Casting decision by Heinz, 10.12.2026: the commissioned Meshy fighters of
+	# COMBAT_CAST (officer, spearman, legionary; first admitted for the I-00
+	# legion) may play the market watch. Only that scope, and only while every
+	# one of them is installed with all four tiers (WatchSoldier.cast_complete).
+	if scope == "market_watch":
+		approved = WatchSoldier.cast_complete()
+	# Casting decision by Heinz, 11.12.2026 ("Erwachsene ohne eigenes Modell nicht
+	# pauschal ausblenden"): an unnamed soldier place of the city layout is played
+	# by the commissioned fighter of his role (Crowd.MILITARY_ROLES), the same
+	# figures as the watch. Only those places, only with all four tiers installed.
+	if scope == "city_layout" and Crowd.MILITARY_ROLES.has(job):
+		approved = Cast.combat_complete(str(Crowd.MILITARY_ROLES[job]))
 	var row := {"id":id,"occupation":job,"cast_complete":approved,"observed":false,"visible_meshes":0}
 	roles[ticket] = row
 	if not approved:
@@ -360,6 +376,11 @@ func _raw_city(city: Node) -> void:
 			if city.crowd.entries[index].id != desc.id:
 				continue
 			row.selected_by_streamer = true
+			row.streamed_pattern = str(city.crowd.entries[index].path)
+			if row.cast_complete and Crowd.MILITARY_ROLES.has(str(desc.get("role",""))):
+				var fighter := Cast.combat_asset(str(Crowd.MILITARY_ROLES[desc.role]))
+				if row.streamed_pattern != Characters.family_prefix(fighter) + "%d.glb":
+					guard_failures.append(key+" streams another body than its role's commissioned fighter")
 			if city.crowd.active.has(index):
 				var actor: Node = city.crowd.active[index]
 				row.observed = true
@@ -398,7 +419,10 @@ func _finish() -> void:
 	var guard_ok := guard_failures.is_empty() and fixture_failures.is_empty()
 	var cast_ok := guard_ok and roster_missing.is_empty()
 	var data := {"fixture_failures":fixture_failures,"schutz_ok":guard_ok,"besetzung_vollstaendig":cast_ok,"guard_failures":guard_failures,
-		"unbesetzte_rollen":roster_missing,"originale":authority,"gruppen":summary,"rollen":roles,"stadt":origins,"fehlendes_original":missing_owner}
+		"unbesetzte_rollen":roster_missing,
+		# Decision by Heinz, 11.12.2026: missing figures are reported explicitly,
+		# as the running game reported them (adult_cast_report.gd).
+		"gemeldete_fehlende_benannte":CastReport.named_rows(),"gemeldete_leere_plaetze":CastReport.unnamed_rows(),"originale":authority,"gruppen":summary,"rollen":roles,"stadt":origins,"fehlendes_original":missing_owner}
 	if not report.is_empty():
 		var file := FileAccess.open(report,FileAccess.WRITE)
 		if file:
@@ -407,6 +431,7 @@ func _finish() -> void:
 		else:
 			fixture_failures.append("Cannot write the casting report")
 	print("ADULT_CAST_INVENTORY ",JSON.stringify({"protected":guard_ok,"casting_complete":cast_ok,"required":roles.size(),"missing":roster_missing.size(),"guard_errors":guard_failures.size(),"fixtures":fixture_failures,"groups":summary}))
+	print("ADULT_CAST_REPORTED ",JSON.stringify({"named":CastReport.named_rows(),"places":CastReport.unnamed_rows()}))
 	if is_instance_valid(game):
 		game.free()
 	quit(0 if cast_ok else 1)

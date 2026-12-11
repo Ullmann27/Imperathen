@@ -1,8 +1,21 @@
 extends SceneTree
 const Person=preload("res://scripts/visuals/village_person.gd")
 const SkinFixture=preload("res://tests/motion_skin_measurement.gd")
+const Registry=preload("res://scripts/visuals/meshy_character_registry.gd")
+## Figures that have no approved body in today's cast: adults appear only as a
+## named AdultCast figure or a COMBAT_CAST fighter (village_person.gd _path,
+## 11d927aaf/43f1ee6d2). Their measurement stays required and red until the
+## owner decides their casting; nothing stands in for them in this test.
+const BLOCKED:={
+	"archer":"resident archer (italia, 32) is not in the approved cast (COMBAT_CAST/OWNER_STORY); Heinz decides the casting",
+	"worker":"regional_worker (han, 32) is not in the approved cast (COMBAT_CAST/OWNER_STORY); Heinz decides the casting",
+	"unit_roman_signifer":"unit_roman_signifer is not in the approved cast (COMBAT_CAST/OWNER_STORY); Heinz decides the casting"}
+## The exact approved Meshy figure each measured identity must show.
+const EXPECTED_ASSET:={"meshy":"unit_germanic_axe_fighter","legionary":"combat_legionary","raider":"combat_raider",
+	"unit_germanic_axe_fighter":"unit_germanic_axe_fighter","combat_legionary":"combat_legionary"}
 var checks:=0
 var failed:=0
+var blocked:=0
 
 
 func _initialize() -> void:
@@ -13,11 +26,25 @@ func _check(value: bool, label: String) -> void:
 	checks+=1
 	if not value:
 		failed+=1
+		if "_BLOCKED " in label: blocked+=1
 		push_error(label)
 
 
+## A missing body is a red check, never a script error or a timeout.
+func _body_present(actor: Person, identity: String, label: String, level: int) -> bool:
+	var present:=is_instance_valid(actor.body) and is_instance_valid(actor._motion.skeleton)
+	if BLOCKED.has(identity):
+		_check(present,identity+"_BLOCKED "+label+" has no measurable body: "+str(BLOCKED[identity]))
+	else:
+		_check(present,label+" has an actual body and rig")
+	if present and EXPECTED_ASSET.has(identity):
+		_check(actor.active_model_path==Registry.tier_path(str(EXPECTED_ASSET[identity]),level),label+" measures exactly "+str(EXPECTED_ASSET[identity])+": "+actor.active_model_path)
+	print("MOTION_SKIN_BODY ",label," present=",present," model=",actor.active_model_path)
+	return present
+
+
 func _run() -> void:
-	for identity: String in ["hero","meshy","archer","worker"]:
+	for identity: String in ["hero","meshy","legionary","raider","archer","worker"]:
 		var actor:=Person.new()
 		root.add_child(actor)
 		actor.set_process(false)
@@ -25,13 +52,21 @@ func _run() -> void:
 		match identity:
 			"hero": actor.configure("player","italia",18)
 			"meshy":
-				actor.configure_resident("germania",32,"spearman")
+				# Production route of the axe fighter (village_life_world.gd): an enemy.
+				actor.configure("enemy","germania",32)
 				actor.configure_meshy("unit_germanic_axe_fighter")
+			# Additional approved combat figures (COMBAT_CAST) as measured bodies.
+			"legionary": actor.configure("enemy","italia",32)
+			"raider": actor.configure("enemy","germania",32)
+			# Unchanged previous routes: no approved figure today (BLOCKED).
 			"archer": actor.configure_resident("italia",32,"archer")
 			"worker": actor.configure("regional_worker","han",32)
 		actor._reload(3)
 		actor._check_lod=100000.0
 		await process_frame
+		if not _body_present(actor,identity,identity,3):
+			actor.free()
+			continue
 		var skin:=SkinFixture.new()
 		skin.bind(actor.body)
 		_check(skin.errors.is_empty(),identity+" actual skin fixture binds")
@@ -56,7 +91,7 @@ func _run() -> void:
 		print("MOTION_SKIN_BACKEND ",identity," packed_surfaces=",packed_count," max_vertex_difference_m=",maximum," sentinel_max_m=",skin.packed_validation_error_m)
 		actor.free()
 	await _test_meshy_world_contacts()
-	print("MOTION_SKIN_TEST ",checks," checks; ",failed," failed")
+	print("MOTION_SKIN_TEST ",checks," checks; ",failed," failed; ",blocked," of them BLOCKED (casting decision by Heinz)")
 	quit(0 if failed==0 else 1)
 
 
@@ -64,20 +99,31 @@ func _test_meshy_world_contacts() -> void:
 	# A valid ankle trajectory does not prove that its actual skin is planted.
 	# LOD smoothing previously mixed a rigid sole into the shin: the ankle
 	# remained fixed while the Germanic LOD3 sole slid more than 17 mm.
-	for identity: String in ["unit_germanic_axe_fighter","unit_roman_signifer"]:
+	for identity: String in ["unit_germanic_axe_fighter","combat_legionary","unit_roman_signifer"]:
 		for level in [0,3]:
 			var actor:=Person.new()
 			root.add_child(actor)
 			actor.set_process(false)
-			actor.configure_resident("germania" if "germanic" in identity else "italia",32,
-				"spearman" if "germanic" in identity else "legionary")
-			actor.configure_meshy(identity)
+			match identity:
+				"unit_germanic_axe_fighter":
+					# Production route of the axe fighter (village_life_world.gd): an enemy.
+					actor.configure("enemy","germania",32)
+					actor.configure_meshy(identity)
+				# Additional approved combat figure (COMBAT_CAST legionary).
+				"combat_legionary": actor.configure("enemy","italia",32)
+				"unit_roman_signifer":
+					# Unchanged previous route: no approved figure today (BLOCKED).
+					actor.configure_resident("italia",32,"legionary")
+					actor.configure_meshy(identity)
 			actor._reload(level)
 			actor._check_lod=100000.0
 			await process_frame
+			var label:="%s LOD%d" % [identity,level]
+			if not _body_present(actor,identity,label,level):
+				actor.free()
+				continue
 			var skin:=SkinFixture.new()
 			skin.bind(actor.body)
-			var label:="%s LOD%d" % [identity,level]
 			_check(skin.errors.is_empty(),label+" actual contact skin binds")
 			for action: String in ["march","run"]:
 				actor.position=Vector3(0,.9,0)
@@ -122,5 +168,5 @@ func _test_meshy_world_contacts() -> void:
 				_check(max_slip<=.015,label+" live "+action+" planted sole slip: "+str(max_slip))
 				_check(max_penetration<=.01,label+" live "+action+" sole penetration: "+str(max_penetration))
 				_check(skin_edges==0,label+" live "+action+" skin remains connected")
-				print("MOTION_SKIN_CONTACT ",label," ",action," samples=",contacts," slip_m=",max_slip," penetration_m=",max_penetration)
+				print("MOTION_SKIN_CONTACT ",label," ",action," samples=",contacts," slip_m=",max_slip," penetration_m=",max_penetration," skin_edge_violations=",skin_edges)
 			actor.free()

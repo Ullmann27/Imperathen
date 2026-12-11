@@ -17,6 +17,13 @@ static func complete(actor_id: String) -> bool:
 	return not asset.is_empty() and Characters.has_complete_set(asset)
 
 
+## Whether a village roster resident of this id is cast in Valdora. A port or
+## school figure (Characters.PORT_CAST) belongs to that journey's person and
+## never counts for a villager who shares the key.
+static func complete_in_village(actor_id: String) -> bool:
+	return complete(actor_id) and not Characters.PORT_CAST.has(actor_id)
+
+
 ## Combat roles are cast separately from named residents (COMBAT_CAST): the
 ## same exact-tier rule, a separate table, so no resident check is widened.
 static func combat_asset(role_id: String) -> String:

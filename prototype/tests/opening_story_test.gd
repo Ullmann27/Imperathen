@@ -50,7 +50,12 @@ func _test_historical_prologue() -> void:
 	_check(not serialized.contains("persistenten Weltzustand") and not serialized.contains("abstrakten Menü") and not serialized.contains("HISTORICAL CORE"), "The cinematic never exposes implementation or production jargon to the player")
 	_check(sequence.get("source_mission_id", "") == "I-00" and str(sequence.get("historical_source", "")).contains("Bellum Gallicum I.10"), "I-00 retains an explicit source anchor without presenting dramatized dialogue as quotation")
 	var childhood: Dictionary = Opening.childhood()
-	_check(childhood.location.contains("58 v. Chr.") and not childhood.location.contains("100 n. Chr."), "The family opening now displays the same 58 BCE campaign date as the domain state")
+	# VID-A v4 shows no chapter or place line inside the film (Regie Abschnitt 2);
+	# the I-00 card above carries the 58 BCE date, the HUD names the house.
+	var lines := str(childhood.location) + str(childhood.chapter)
+	for beat: Dictionary in childhood.beats:
+		lines += str(beat.location) + str(beat.chapter)
+	_check(lines.is_empty() and not JSON.stringify(childhood).contains("100 n. Chr."), "The family opening runs without a chapter or place line and never shows a wrong date")
 	_check(JSON.stringify(model.data) == before, "Reading I-00 and the family opening cannot mutate the saved campaign")
 
 

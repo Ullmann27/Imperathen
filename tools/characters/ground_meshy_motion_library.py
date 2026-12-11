@@ -34,6 +34,10 @@ OFF_GROUND = ("Climbing", "FallingFreely", "HangingfromLedge", "Swimming")
 UNSURE: tuple = ()
 # Below this the sole is taken to stand: a third of a centimetre.
 LEAST_M = 0.003
+# A figure's own falls end with the body on the ground, not on its soles: the
+# fighters' death, dying_backwards and knock_down (11.12.2026). Their soles say
+# nothing about where the body lies, so they are left as delivered.
+FALLS = ("death", "dying_backwards", "knock_down")
 
 
 def lift(row: dict) -> float:
@@ -72,7 +76,7 @@ def main() -> None:
             "note": "Metres each clip is lifted on each figure so its soles stand on the floor: the figure's own Meshy clips and the library clips as that figure takes them. Measured on the real triangles of the feet by tests/meshy_sole_contact_test.gd --bake.",
             "figures": {}}
         for figure, tables in sorted(report["figures"].items()):
-            own = {key: lift(row) for key, row in sorted(tables["own"].items()) if lift(row)}
+            own = {key: lift(row) for key, row in sorted(tables["own"].items()) if lift(row) and key not in FALLS}
             library = {key: lift(row) for key, row in sorted(tables["library"].items())
                        if catalog[key]["sub_category"] not in OFF_GROUND and key not in UNSURE}
             stored["figures"][figure] = {"own": own, "library": library}

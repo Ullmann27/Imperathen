@@ -27,6 +27,13 @@ const OWNER_STORY := {"sextus": "unit_legacy_blacksmith", "vibius": "unit_legacy
 	"hilarus": "story_town_freedman", "marcellus": "story_town_servant", "leontius": "story_town_farmer",
 	"cassian": "story_town_greying_man", "titus": "story_town_cloth_merchant", "naso": "story_town_townsman",
 	"livia": "story_town_woman"}
+## Named people of the port and school journeys, commissioned on 03.12.2026
+## for exactly these roles (tools/characters/build_story_parent.py,
+## docs/44_integration/HAFEN_UND_SCHULFIGUREN_20261203.md). Their figure is
+## theirs alone: Terentia Prima, warehouse keeper in Aquileia, is not Terentia,
+## the potter's helper of Valdora, who has no figure of her own. A village
+## roster entry that shares the key never receives the port figure.
+const PORT_CAST := {"terentia": "aquileia", "philon": "ostia", "rutilus": "capua", "malchio": "capua"}
 ## Unnamed fighters the owner commissioned on 04.12.2026: each combat role is
 ## one exact Meshy figure with its own skeleton and clips. A role never borrows
 ## a resident's face, and a resident never fills a combat role.
@@ -52,7 +59,9 @@ const OWNER_STRIDES := {
 	"story_decimus": {"march": 1.530, "run": 3.245},
 	"story_cassia": {"march": 1.474, "run": 3.080},
 	"story_severus": {"march": 1.351, "run": 2.812},
-	"story_marcus": {"march": 1.174, "run": 2.465},
+	# Walk on its closed loop (OWNER_LOOP_GAPS), measured in the game by the
+	# rule of ground_stride: 1.158 open, 1.196 closed (10.12.2026).
+	"story_marcus": {"march": 1.196, "run": 2.465},
 	"story_titus": {"march": 1.390, "run": 2.868},
 	"story_gaius": {"march": 1.337, "run": 2.852},
 	"story_octavia": {"march": 1.280, "run": 2.639},
@@ -88,12 +97,16 @@ const OWNER_STRIDES := {
 ## speed around it (least squares over all joints: walk 0.035 s; run 0.063 s,
 ## where one key interval already brings the wrap below the cycle's own
 ## largest change of speed). Timing only: Godot interpolates between two of
-## Meshy's keys. Other figures' clips are not closed here.
-const OWNER_LOOP_GAPS := {"story_player_youth": {"march": 1.0 / 30.0, "run": 1.0 / 30.0}}
+## Meshy's keys. Marcus' own walk ends the same way (wrap 0.0355 s by the same
+## least squares; Foot_L 8.3 cm at the wrap against 6.8 cm for one key); his
+## run wraps in 0.0096 s, under one key interval, and stays as it is
+## (10.12.2026). Other figures' clips are not closed here.
+const OWNER_LOOP_GAPS := {"story_player_youth": {"march": 1.0 / 30.0, "run": 1.0 / 30.0}, "story_marcus": {"march": 1.0 / 30.0}}
 
 ## Where each figure's own walk and run put the feet on the ground, measured on
 ## its clips (ankle within 2.5 cm of its lowest, the rule of ground_stride; the
-## boy on his closed loops, 05.12.2026): [second of the right heel strike,
+## boy on his closed loops, 05.12.2026; Marcus' walk on its closed loop,
+## 10.12.2026): [second of the right heel strike,
 ## share of one cycle a sole is held, second of the left heel strike]. The
 ## game's foot lock assumed the right heel strikes at phase 0 and the left half
 ## a cycle later; Meshy's walks strike a quarter cycle later and their runs put
@@ -101,9 +114,18 @@ const OWNER_LOOP_GAPS := {"story_player_youth": {"march": 1.0 / 30.0, "run": 1.0
 ## the shorter of the two measured windows, so no swinging foot is ever held.
 ## story_town_servant walks on the ball of his left foot (its ankle stays
 ## 3-4 cm above its lowest through stance): his right window gives the share.
+## The boy's walk (11.12.2026): the ankle rule struck 0.07-0.08 s before his
+## soles come down, and the lock held each foot where it caught it, 3.8-5.3 cm
+## over the floor in the game. His walk strikes where the lowest vertex of his
+## own skinned sole first comes within 1 cm of the floor (right 0.827 s, left
+## 0.319 s); the share ends at the ankle rule's lift-off, the shorter side:
+## left, 0.7482 s (measured at 1 ms; right 0.2691 s), 0.4292 s after his left
+## strike (0.415). The first value, 0.442, held the left foot 28 ms into his
+## heel rise. Held sole in the game: right 0.6-1.0 cm, left 0.9-1.1 cm; his
+## clip itself carries the left sole 0.7-2.0 cm high through its stance.
 const OWNER_CONTACTS := {
-	"story_player_youth": {"march": [0.743, 0.488, 0.245], "run": [0.367, 0.146, 0.690]},
-	"story_marcus": {"march": [0.710, 0.440, 0.235], "run": [0.499, 0.163, 0.150]},
+	"story_player_youth": {"march": [0.827, 0.415, 0.319], "run": [0.367, 0.146, 0.690]},
+	"story_marcus": {"march": [0.711, 0.427, 0.234], "run": [0.499, 0.163, 0.150]},
 	"story_julia": {"march": [0.748, 0.513, 0.254], "run": [0.511, 0.173, 0.182]},
 	"story_silvanus": {"march": [0.727, 0.504, 0.246], "run": [0.506, 0.175, 0.173]},
 	"story_aurelia": {"march": [0.735, 0.519, 0.252], "run": [0.508, 0.179, 0.181]},
@@ -121,6 +143,20 @@ const OWNER_CONTACTS := {
 	"story_town_cloth_merchant": {"march": [0.731, 0.525, 0.250], "run": [0.508, 0.177, 0.184]},
 	"story_town_townsman": {"march": [0.731, 0.477, 0.258], "run": [0.506, 0.173, 0.173]},
 	"story_town_woman": {"march": [0.735, 0.515, 0.248], "run": [0.506, 0.171, 0.177]},
+	# The fighters who walk and run on their own clips in the game, measured by
+	# the same rule in Godot on their tier 0 (11.12.2026; the rule gives Julia
+	# and Silvanus their values above within 0.002 s). Their walks strike like
+	# the boy's by the sole rule, on their grounded clips: the ankle rule caught
+	# the legionary's right sole 2.6-3.2 cm over the floor and held it there
+	# (ankle rule: legionary [0.729, 0.375, 0.246], raider [0.733, 0.479,
+	# 0.250]). So does the legionary's run: the ankle rule (left at 0.167 s)
+	# held his left sole 2.0-2.3 cm over the floor (ankle rule: [0.508, 0.160,
+	# 0.167]). The raider's run keeps the ankle rule: his left sole never comes
+	# within 1 cm of the floor in his run (1.8 cm at its lowest). The grown
+	# player on combat_hero walks and runs on his own clips by the sole rule.
+	"combat_hero": {"march": [0.796, 0.460, 0.281], "run": [0.508, 0.133, 0.206]},
+	"combat_legionary": {"march": [0.796, 0.348, 0.273], "run": [0.505, 0.150, 0.186]},
+	"combat_raider": {"march": [0.812, 0.425, 0.304], "run": [0.508, 0.173, 0.171]},
 }
 
 
@@ -139,7 +175,8 @@ static func owner_contact(asset_id: String, action: String) -> Array:
 	return (OWNER_CONTACTS.get(asset_id, {}) as Dictionary).get(action, []) as Array
 
 static func story_asset(id: String, origin: String, years: int, appearance: String) -> String:
-	if origin != "italia" or years < 18 or appearance != str(OWNER_APPEARANCE.get(id, "civilian_man")):
+	# Only roster residents reach this; a port or school figure is never theirs.
+	if PORT_CAST.has(id) or origin != "italia" or years < 18 or appearance != str(OWNER_APPEARANCE.get(id, "civilian_man")):
 		return ""
 	var asset := str(OWNER_STORY.get(id, ""))
 	return asset if has_complete_set(asset) else ""
@@ -171,7 +208,25 @@ static func has_complete_set(stable_id: String) -> bool:
 static func path_for(stable_id: String, age: int, level: int) -> String:
 	if age < 18 or not has_complete_set(stable_id):
 		return ""
-	return PATH % [stable_id, clampi(level, 0, 3)]
+	return tier_path(stable_id, level)
+
+
+## Detail levels whose exported body is not the figure it stands for. The far
+## level of the legionary (combat_legionary_3.glb) is another body: a dark
+## hooded shape behind a shield with a spiked helmet, shown on the Fold7 as the
+## broken back ranks of the I-00 legion (owner's screenshot, 09.12.2026;
+## lineup render of all four levels, 10.12.2026). Such a level shows the next
+## nearer level of the same figure instead, so distance never swaps identity.
+const DEFECTIVE_LEVELS := {"combat_legionary": {3: 2}}
+
+
+static func tier_level(stable_id: String, level: int) -> int:
+	var clamped := clampi(level, 0, 3)
+	return int(DEFECTIVE_LEVELS.get(stable_id, {}).get(clamped, clamped))
+
+
+static func tier_path(stable_id: String, level: int) -> String:
+	return PATH % [stable_id, tier_level(stable_id, level)]
 
 
 static func family_prefix(stable_id: String) -> String:

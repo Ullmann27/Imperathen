@@ -126,8 +126,20 @@ func _assemble(places: Array) -> void:
 			bodies[role] = body
 	if bodies.is_empty():
 		return
-	# One frame for the skeletons to register their skins.
-	await get_tree().process_frame
+	# One frame for the skeletons to register their skins. A connection, not an
+	# await: a prologue skipped or chained in that frame frees the host, and a
+	# freed host is simply not called (an await would resume into it).
+	get_tree().process_frame.connect(_bake_all.bind(by_role, bodies), CONNECT_ONE_SHOT)
+
+
+func _bake_all(by_role: Dictionary, bodies: Dictionary) -> void:
+	if not is_inside_tree():
+		# The stage left the scene before the bake: the skins are unbound and
+		# nothing of the host would be seen.
+		_building = false
+		for body: Node in bodies.values():
+			body.queue_free()
+		return
 	for role: String in bodies:
 		_bake(role, bodies[role])
 		(bodies[role] as Node).queue_free()
@@ -170,7 +182,7 @@ func _assemble(places: Array) -> void:
 
 ## One hidden Meshy figure of this role, its rig repaired, in the tree.
 func _figure(role: String) -> Node3D:
-	var path := Characters.PATH % [AdultCast.combat_asset(role), TIER]
+	var path := Characters.tier_path(AdultCast.combat_asset(role), TIER)
 	if not ResourceLoader.exists(path):
 		return null
 	var scene := load(path) as PackedScene
@@ -191,6 +203,11 @@ func _bake(role: String, body: Node3D) -> void:
 		return
 	var player := animator[0] as AnimationPlayer
 	var shape := meshes[0] as MeshInstance3D
+	var skin := shape.get_skin_reference()
+	if skin == null or not skin.get_skeleton().is_valid():
+		# A pose is baked from the rendering server's skeleton. Headless runs
+		# (dummy renderer) have none: there is nothing to see and nothing to bake.
+		return
 	var offset := Transform3D.IDENTITY
 	var node: Node = shape
 	while node != body and node is Node3D:

@@ -72,16 +72,26 @@ Produktcheckout; der Job stellt keine ursprüngliche Signaturidentität wieder h
 Nur nach erfolgreicher vollständiger Rezeptausführung und erneutem Lesen der
 APK-Bytes, Build-/Paketquittung, Signaturidentität und aktuellen offenen Befunde
 entsteht verified-candidate/. Die große APK wird innerhalb derselben Jobpartition
-hart verlinkt, anschließend anhand Größe und SHA-256 erneut gelesen. GitLab lädt
-diesen Ordner mit den tatsächlichen Quittungen als entwicklergeschütztes Artefakt
-hoch. Dieser lokale Readback ersetzt noch nicht den späteren Download-Readback
-des GitLab-Artefakts. Der Bericht nennt diese verbleibende Grenze ausdrücklich.
+hart verlinkt, anschließend anhand Größe und SHA-256 erneut gelesen. Die große APK wird ausdrücklich aus den GitLab-Job-Artefakten ausgeschlossen.
+Der fest zugeordnete Generic-Package-Publisher lädt ausschließlich diese APK und
+die sechs gebundenen kleinen Begleitdateien nach Projekt 89577832,
+Paket imperathen-qa-apk. Danach liest er jede Datei vollständig über HTTPS zurück
+und vergleicht Größe und SHA-256. REGISTRY_MANIFEST.json wird erst als letzte
+Datei veröffentlicht. Paket- und Datei-IDs werden zusätzlich frisch gelesen.
+Die Job-Artefakte enthalten nur die Diagnose- und Transferbelege; eine alte oder
+fehlgeschlagene Roh-APK wird nicht darin angeboten.
 
 Fehlschläge bewahren Quellenquittungen, tatsächlich erzeugte Kontrollen, Logs und
 ausgewählte echte Diagnoseberichte. Sie exportieren keine Roh-APK aus einem
 fehlgeschlagenen Bau. Es werden weder APKs früherer Läufe gelöscht noch Schlüssel,
 Modelle, Paketarchive oder andere fremde Dateien in die Diagnosesammlung übernommen.
-Die separate Regel zur Rotation verifizierter Downloads bleibt maßgeblich.
+Der getrennte Registry-Retentionsguard prüft ausschließlich die vollständig
+bestätigte imperathen-qa-apk-Kohorte und begrenzt sie auf fünf Versionen. Er löscht
+kein fremdes Paket und keine ursprünglichen Ressourcen. Eine verweigerte Löschung
+bleibt ausdrücklich blockiert; vorhandene Berechtigungen werden nicht verändert.
+Die globale Fünfergrenze über andere Provider und die streng getrennte ursprüngliche
+App ist damit noch nicht nachgewiesen. Ihre Migration blockiert den ersten
+beauftragten isolierten QA-Testkandidaten nicht.
 
 Beide Jobs verwenden frische Arbeitsverzeichnisse ohne früheren Importcache.
 Die vollständige Quelle hat rund 1,17 GB; ein früherer vollständiger APK-Bau liegt
@@ -125,3 +135,16 @@ gesicherte aktuelle Snapshot-Datei, den portablen Installer, beide Werkzeug-
 Sperrdateien und den strengen Kandidatenstatusprüfer enthalten. Die zugehörige
 Root-Sicherung ist Commit 96d0d4df77672dd650cd86484d6a970417503f36. Ein geänderter
 Rezept-Pin bei einer noch alten Workflowdatei wird absichtlich abgewiesen.
+
+
+## Ergänzter Registry-Transport
+
+Der ausführbare Vertrag und das tatsächliche HTTP-Sicherheitsverhalten stehen in
+[QA_GENERIC_PACKAGE_TRANSPORT_20261130.md](QA_GENERIC_PACKAGE_TRANSPORT_20261130.md).
+Die zusätzliche lokale Schlussserie enthält 54 kleine Kontrollen: 14
+Registry-Protokollprüfungen, elf Controllerprüfungen, 22 Cloudadapterprüfungen und
+sieben Statusprüfungen. Die Protokolltests verwenden künstliche Übertragungsbytes
+und simulierte HTTP-Antworten. Sie behaupten weder einen echten Registry-Upload
+noch eine neue Android-Abnahme. Logs und genaue Quellhashes stehen unter
+evidence/registry_publisher_controls_20261130/. Der separate Retentionsguard hat
+einen eigenen Prüfbericht; ein gemeinsamer tatsächlicher CI-Lauf folgt erst.

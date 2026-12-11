@@ -37,7 +37,7 @@ func sync(data: Dictionary) -> void:
 	world._figure.set_service_gear(Combat.service_gear(data))
 	var technique := str(combat.technique)
 	if not technique.is_empty():
-		var progress := float(combat.elapsed) / float(Combat.TECHNIQUES[technique].duration)
+		var progress := float(combat.elapsed) / Combat.duration(technique, data)
 		if Combat.is_armed(technique):
 			if world._figure.sample_service_combat(technique, progress):
 				_pose_armed(technique, progress)

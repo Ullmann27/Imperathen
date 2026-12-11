@@ -53,6 +53,21 @@
 - `extends Node3D`
 - `func build() -> void`
 
+## prototype/scripts/audio/room_sound.gd
+
+- `extends Node3D`
+- `func sync_state(state: Dictionary) -> void`
+- `func set_world_active(active: bool) -> void`
+- `func set_film_active(active: bool) -> void`
+- `func is_active() -> bool`
+- `func begin_handover() -> void`
+- `func end_handover() -> void`
+- `func loop_position(loop: String) -> float`
+- `func set_hammer(mode: String) -> void`
+- `func set_knife(active: bool) -> void`
+- `func play_event(id: String, at: Variant = null) -> bool`
+- `func snapshot() -> Dictionary`
+
 ## prototype/scripts/audio/voice_lines.gd
 
 - `extends RefCounted`
@@ -312,6 +327,11 @@
 - `func restore_target() -> void`
 - `func sample(delta: float) -> bool`
 
+## prototype/scripts/cinematic/gaze_mark.gd
+
+- `extends Node3D`
+- `func gaze_anchor() -> Vector3`
+
 ## prototype/scripts/cinematic/i00_camp_scenery.gd
 
 - `extends RefCounted`
@@ -357,7 +377,7 @@
 ## prototype/scripts/cinematic/opening_checkpoint.gd
 
 - `extends RefCounted`
-- `static func write(world_id: String, sequence_id: String, index: int, completed: bool, path: String = PATH) -> Error`
+- `static func write(world_id: String, sequence_id: String, index: int, completed: bool, path: String = PATH, sequence_version: int = 0) -> Error`
 - `static func read(world_id: String, path: String = PATH) -> Dictionary`
 
 ## prototype/scripts/cinematic/opening_director.gd
@@ -367,6 +387,7 @@
 - `signal shot_finished(shot_id: String)`
 - `func setup(world: Node3D) -> bool`
 - `func play(next_shot: String, seconds: float, reduce_motion := false, beat_seconds: float = -1.0, shot_fraction: float = 0.0) -> bool`
+- `func set_film_cues(cues: Array, standing_gaze: Dictionary) -> void`
 - `func begin_beat(actor_id: String, beat_id := "", line_duration := 0.0, line_id := "") -> void`
 - `func begin_intro_bridge(reduce_motion: bool, _quality := "balanced") -> bool`
 - `static func intro_bridge_mix(seconds: float, reduce_motion: bool) -> float`
@@ -637,6 +658,7 @@
 - `static func hit_damage(data: Dictionary, technique: String, _contact_frame: int) -> int`
 - `static func measured(id: String, data: Dictionary = {}) -> Dictionary`
 - `static func strike_kit(id: String, data: Dictionary = {}) -> String`
+- `static func duration(id: String, data: Dictionary = {}) -> float`
 - `static func aim_dot(id: String, data: Dictionary = {}) -> float`
 - `static func strike_scale(data: Dictionary, id: String) -> float`
 - `static func view(data: Dictionary) -> Dictionary`
@@ -944,6 +966,7 @@
 - `static func source(world: Dictionary) -> String`
 - `static func at_hearth(world: Dictionary) -> bool`
 - `static func use(world: Dictionary, command: String, args: Dictionary = {}) -> Dictionary`
+- `static func home_meals_left(world: Dictionary) -> int`
 - `static func nourish(world: Dictionary, id: String) -> bool`
 
 ## prototype/scripts/domain/political_offices.gd
@@ -1665,6 +1688,7 @@
 
 - `extends RefCounted`
 - `static func vid_a(data: Dictionary) -> Dictionary`
+- `static func cue_state(sequence: Dictionary, index: int) -> Dictionary`
 - `static func vid_b(data: Dictionary) -> Dictionary`
 - `static func vid_c_beats(data: Dictionary, chapter: String, location: String) -> Array[Dictionary]`
 - `static func restore(data: Dictionary, sequence_id: String) -> Dictionary`
@@ -1698,6 +1722,7 @@
 - `static func expected_events(s: Dictionary) -> Array`
 - `static func validate(screenplay: Dictionary, completed: int) -> String`
 - `static func migrate(child: Dictionary) -> bool`
+- `static func choice_point(action: String) -> String`
 - `static func interactables(data: Dictionary, reason_for: Callable) -> Array[Dictionary]`
 - `static func hook_lines(data: Dictionary, step_id: String) -> Array[String]`
 - `static func hud_place(step: Dictionary) -> String`
@@ -1800,6 +1825,11 @@
 - `static func elapsed_years(from_year: int, to_year: int) -> int`
 - `static func age_at_year(initial_age: int, initial_year: int, year: int) -> int`
 - `static func asset_available(play_mode: String, year: int, earliest_year: int, latest_year: int = 0) -> bool`
+
+## prototype/scripts/story/line_moods.gd
+
+- `extends RefCounted`
+- `static func of(cue: String, speaking: bool) -> String`
 
 ## prototype/scripts/story/mission_cinematics.gd
 
@@ -2465,9 +2495,20 @@
 - `extends RefCounted`
 - `static func accepts(actor_id: String, path: String) -> bool`
 - `static func complete(actor_id: String) -> bool`
+- `static func complete_in_village(actor_id: String) -> bool`
 - `static func combat_asset(role_id: String) -> String`
 - `static func accepts_combat(role_id: String, path: String) -> bool`
 - `static func combat_complete(role_id: String) -> bool`
+
+## prototype/scripts/visuals/adult_cast_report.gd
+
+- `extends RefCounted`
+- `static func reason_for(named_id: String, scope: String) -> String`
+- `static func note_named(person: Node, scope: String, named_id: String, display_name: String) -> bool`
+- `static func note_unnamed(person: Node, scope: String, kind: String, place: String) -> bool`
+- `static func named_rows() -> Array[Dictionary]`
+- `static func unnamed_rows() -> Array[Dictionary]`
+- `static func reset() -> void`
 
 ## prototype/scripts/visuals/authored_ground.gd
 
@@ -2493,7 +2534,7 @@
 - `func reset_world_contacts() -> void`
 - `func world_foot_supported(side: String) -> bool`
 - `func capture_authored_support() -> Dictionary`
-- `func stabilize_authored_support(anchors: Dictionary, lifted_side: String = "") -> void`
+- `func stabilize_authored_support(anchors: Dictionary, lifted_side: String = "", lifted_free: bool = false) -> void`
 - `func capture_world_contacts() -> Dictionary`
 - `func restore_world_contacts(state: Dictionary) -> void`
 - `func reset_terrain() -> void`
@@ -2523,15 +2564,22 @@
 ## prototype/scripts/visuals/conversation_performance.gd
 
 - `extends RefCounted`
-- `func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float, body_clip := "", body_seconds := 0.0) -> void`
+- `func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float, body_clip := "", body_seconds := 0.0, mood := "") -> void`
 
 ## prototype/scripts/visuals/facial_motion.gd
 
 - `extends RefCounted`
 - `func bind(model: Node3D, actor_identity: String) -> void`
+- `func set_persona(asset_id: String) -> void`
+- `func has_persona() -> bool`
+- `func set_mood(mood: String) -> void`
+- `func current_mood() -> String`
+- `func jaw_cap() -> float`
 - `func advance(delta: float, action: String, detail: int) -> void`
 - `func pose(action: String, normalized: float, detail: int) -> void`
-- `func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0) -> void`
+- `func tick_posed(delta: float, detail: int) -> void`
+- `static func soft_jaw(weight: float, cap: float) -> float`
+- `func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0, line: String = "", mood: String = "") -> void`
 
 ## prototype/scripts/visuals/far_ranks.gd
 
@@ -2713,6 +2761,8 @@
 - `static func youth_friend_installed() -> bool`
 - `static func has_complete_set(stable_id: String) -> bool`
 - `static func path_for(stable_id: String, age: int, level: int) -> String`
+- `static func tier_level(stable_id: String, level: int) -> int`
+- `static func tier_path(stable_id: String, level: int) -> String`
 - `static func family_prefix(stable_id: String) -> String`
 
 ## prototype/scripts/visuals/meshy_equipment.gd
@@ -2949,6 +2999,7 @@
 - `func set_market_gear(pieces: Array) -> void`
 - `func sample_service_combat(style: String, normalized: float) -> bool`
 - `func needs_combat_preparation(technique: String) -> bool`
+- `static func youth_strike_length(technique: String, strike: Array) -> float`
 - `static func youth_strike_seconds(technique: String, strike: Array, progress: float) -> float`
 - `func prepare_combat(technique: String) -> bool`
 - `func combat_preparation_ready(technique: String) -> bool`
@@ -2960,6 +3011,10 @@
 - `func cue_strike(seconds_to_contact: float) -> float`
 - `func strike_progress() -> Dictionary`
 - `func cue(action: String, preferred_style: String = "") -> void`
+- `func fall_drift(name_in_file: String) -> Vector3`
+- `func root_offset(name_in_file: String, seconds: float) -> Vector3`
+- `func root_turn(name_in_file: String, seconds: float) -> float`
+- `func library_clip_length(action: String) -> float`
 - `func sample_armed_pose(style: String, normalized: float) -> bool`
 - `func cue_unarmed(action: String) -> bool`
 - `func set_loaned_gear(enabled: bool) -> void`
@@ -2995,6 +3050,9 @@
 - `func shown() -> bool`
 - `func refresh_lod(camera: Camera3D) -> void`
 - `func reset_locomotion_phase() -> void`
+- `func face_jaw_cap() -> float`
+- `func set_face_mood(mood: String) -> void`
+- `func face_mood() -> String`
 - `func gaze_anchor() -> Vector3`
 - `func set_gaze_target(target: Node3D, turn_body: bool = false) -> void`
 - `func set_gaze_speaker(target: Node3D) -> void`
@@ -3004,6 +3062,17 @@
 - `func terrain_probe_report() -> Dictionary`
 - `static func far_foot_contacts(profile_id: String) -> bool`
 - `func world_foot_supported(side: String) -> bool`
+
+## prototype/scripts/visuals/watch_meshy_soldier.gd
+
+- `extends Node3D`
+- `static func cast_complete() -> bool`
+- `func configure(new_role: String, _appearance_seed: int = 0) -> void`
+- `func set_detail(level: int) -> void`
+- `func asset() -> String`
+- `func stride(clip: String = "march") -> float`
+- `func clip_length(clip: String) -> float`
+- `func present(pose: String, phase: float, _delta: float) -> void`
 
 ## prototype/scripts/visuals/workplace_stock.gd
 
@@ -3260,6 +3329,11 @@
 - `func prepare_cinematic_camera() -> void`
 - `func get_cinematic_anchor(key: String) -> Vector3`
 - `func get_cinematic_figure(actor_id: String) -> Node3D`
+- `func sample_film_wake(beat_id: String, seconds: float) -> void`
+- `func settle_film_wake() -> void`
+- `func sample_film_turn(beat_id: String, seconds: float) -> void`
+- `func settle_film_turn() -> void`
+- `func film_wake_active() -> bool`
 - `func set_frontier_time(seconds: float) -> void`
 - `func get_frontier_npc_position(id: String) -> Vector3`
 - `func get_frontier_npc_info(id: String) -> Dictionary`
@@ -3683,6 +3757,12 @@
 - `static func items(id: String) -> Array`
 - `static func stations(id: String) -> Array`
 
+## prototype/scripts/world/village/i01_door_turn.gd
+
+- `extends RefCounted`
+- `static func body(beat_id: String, seconds: float) -> Dictionary`
+- `static func normalized(pose: Dictionary, length: float) -> float`
+
 ## prototype/scripts/world/village/i01_props.gd
 
 - `extends Node3D`
@@ -3709,6 +3789,16 @@
 - `func cup_node(owner: String) -> Node3D`
 - `func jug_node() -> Node3D`
 - `func held_cup_transform(owner: String) -> Transform3D`
+
+## prototype/scripts/world/village/i01_wake.gd
+
+- `extends RefCounted`
+- `static func body(beat_id: String, seconds: float) -> Dictionary`
+- `static func normalized(pose: Dictionary, length: float) -> float`
+- `static func yaw(place: Transform3D) -> float`
+- `static func origin(place: Transform3D, offset: Vector3, centre_height: float) -> Vector3`
+- `static func room_shift(place: Transform3D) -> Vector3`
+- `static func nearest_place(tree: SceneTree, near: Vector3, reach: float) -> Node3D`
 
 ## prototype/scripts/world/village/i01_water_motion.gd
 
@@ -3975,7 +4065,7 @@
 - `static func label(parent: Node3D, words: String, location: Vector3, color: Color = Color(0.94, 0.88, 0.72), font_size: int = 40) -> Label3D`
 - `static func roof(parent: Node3D, width: float, depth: float, wall_height: float, rise: float, paint: Material) -> MeshInstance3D`
 - `static func hut(parent: Node3D, stone: Material, timber: Material, tiles: Material, solid: bool = true) -> Node3D`
-- `static func person(parent: Node3D, role: String, home := "italia", age := 18) -> Node3D`
+- `static func person(parent: Node3D, role: String, home := "italia", age := 18, lift := 0.0) -> Node3D`
 - `static func tree(parent: Node3D, at: Vector3, height: float, bark: Material, foliage: Material, solid: bool = true) -> Node3D`
 - `static func textured_surface(texture: Texture2D, tint: Color, repeat: float, normal: Texture2D = null) -> StandardMaterial3D`
 - `static func place_model(parent: Node3D, path: String, at: Vector3, yaw: float, width: float, solid: bool = false) -> Node3D`

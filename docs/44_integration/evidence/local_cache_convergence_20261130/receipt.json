@@ -1,0 +1,197 @@
+{
+  "schema": "imperathen.local-cache-convergence-controls/v1",
+  "observed_at_utc": "2026-11-30T11:07:53.747722+00:00",
+  "scope": "Actual local Python controls with synthetic APK/signature/provider boundaries; no engine, APK build, remote write or release acceptance",
+  "sources": {
+    ".github/workflows/apk-retention.yml": {
+      "bytes": 2241,
+      "sha256": "4126ded5ef332773c6a9c49459c1939c5d0f8443f34b9c6e454868b3a9862e99",
+      "git_blob_sha1": "7eb679510efb48a854785396eee50273c716d0ac"
+    },
+    ".gitlab/ci/apk-retention.yml": {
+      "bytes": 1282,
+      "sha256": "466ddf712a3e29c7afc9cd372e91ac02ed07d5af8932c13566f121427418dbc6",
+      "git_blob_sha1": "f4a67d1a03458fded075e22e50d8887c09295b05"
+    },
+    "config/apk-retention.json": {
+      "bytes": 323,
+      "sha256": "9ed64ea5e7740bcd04a172230878c3e7c513e070c214f7068fadb8a23d4d8e57",
+      "git_blob_sha1": "9bfffa5bf653cafad18fbd5d00e7721966e43bf1"
+    },
+    "tests/apk_registry_retention_test.py": {
+      "bytes": 32407,
+      "sha256": "4c2f99c7a9364fe85de10a20c9f62ef67274c19f8c58139d8128f1668e50f57b",
+      "git_blob_sha1": "592b865f6835be21a814dec3e08d1e2f985581ff"
+    },
+    "tests/apk_retention_local_test.py": {
+      "bytes": 33754,
+      "sha256": "aa34550378f1cbbd880b992008fb8bd3a3e1e3f21ccebf567f3a6cab3220a18e",
+      "git_blob_sha1": "e4de305ed6bc47386db674d1d5f25ea996fe1a46"
+    },
+    "tests/apk_retention_publication_test.py": {
+      "bytes": 15676,
+      "sha256": "19574b480b659c8995cdb4b2614b7b953421004e112bc3f6823acbd951281db7",
+      "git_blob_sha1": "7fe7c0f2eda655e333f0b7ca2384bd3e2e7318c8"
+    },
+    "tests/apk_retention_test.py": {
+      "bytes": 29436,
+      "sha256": "25e50b023ff7cfad843e6281181468d8196c68183a768185e7b44ad2fe386658",
+      "git_blob_sha1": "763b4210f63ff174d4a659323b9f46f9f162f0cc"
+    },
+    "tests/gitlab_candidate_package_test.py": {
+      "bytes": 17623,
+      "sha256": "cee8b1c963b998278b6257466823b92b00ec6fc4a963deae219d4f1f80dde297",
+      "git_blob_sha1": "f3517f78a0c8e1235467ffd9915418dbd95b1ced"
+    },
+    "tools/android_signing_identity.py": {
+      "bytes": 5410,
+      "sha256": "006b2fc6ff636fba459d86103cea1206acbbb49dba442a083b3e11d807907091",
+      "git_blob_sha1": "b4d8aa37ae1bc3735d3af0365c8cfc302905ca5c"
+    },
+    "tools/apk_retention.py": {
+      "bytes": 42776,
+      "sha256": "9217e9cf2de65716dbde384c4ad4f10203bd91c80b8227d27ad11377e64e403c",
+      "git_blob_sha1": "cff0772383d7cb568861c16fd29898b3206ca16c"
+    },
+    "tools/ci/apk_registry_retention.py": {
+      "bytes": 43746,
+      "sha256": "0923c92fbde9a604e9e2474e61884ab9345d17a207b9a0778177b5d16b72ff50",
+      "git_blob_sha1": "ceab04daf0699418bacb95c9778d6c5b620fee31"
+    },
+    "tools/ci/apk_retention.py": {
+      "bytes": 35594,
+      "sha256": "895ee2c3ce2f20678b2d57b8431c5f838a8cd5093f902e42f0696bbec7d7a864",
+      "git_blob_sha1": "2922bc58722227fb112c119076b5e5fad92622c1"
+    },
+    "tools/ci/gitlab_candidate_package.py": {
+      "bytes": 25617,
+      "sha256": "7133c0f2f0fa055cc4a471ebd4ebc06eeec1fd39f161e43aac63643dd324228e",
+      "git_blob_sha1": "884d946e3cecbb7988687ebe90857412d8cafa41"
+    },
+    "tools/publish_village_download.py": {
+      "bytes": 37287,
+      "sha256": "9c20fe13eb3d7665ee9dc5abd5b94fe8f6d36bafe6a629bc5dc2236b2cc62f92",
+      "git_blob_sha1": "e0da8995e84363b23c2e1d59e38bfaf707fba9f4"
+    },
+    "tools/require_dual_platform_release.py": {
+      "bytes": 9986,
+      "sha256": "942d22f78d33cbcece64a9b84e96f581a3fc85489ab0a55b10e9a8aba3e16f05",
+      "git_blob_sha1": "52211915150b371f4dfa1a55924552a51b773500"
+    },
+    "tools/validate_android_apk.py": {
+      "bytes": 72117,
+      "sha256": "3db21a1365a09cd64c855da750c8b1385682821a673040cc823bcb1021f7b645",
+      "git_blob_sha1": "90546312576a8d9d9d33522ffe6587e6323f91dd"
+    },
+    "tools/verify_dual_platform_provenance.py": {
+      "bytes": 35810,
+      "sha256": "4f3bffc55ae37171e2303adb421eccdf84af5e533e71065415ecf26f43d5ffd9",
+      "git_blob_sha1": "33089a07910e5f5505f12ef829f9d6f353cbe422"
+    }
+  },
+  "runs": [
+    {
+      "name": "local_cache",
+      "command": [
+        "python3",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "tests/apk_retention_local_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 33,
+      "log": "local_cache.log",
+      "bytes": 5322,
+      "sha256": "2d975a95d4cf7e08881f76bb30172d05c14b94a6319239f292ad9a1a0445fd3e"
+    },
+    {
+      "name": "registry_guard",
+      "command": [
+        "python3",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "tests/apk_registry_retention_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 30,
+      "log": "registry_guard.log",
+      "bytes": 4655,
+      "sha256": "9732d55ed4f7bcc51e6a3604b85234d5fc7a6cfec4eba0c370559e1a3d7a6b16"
+    },
+    {
+      "name": "registry_publisher",
+      "command": [
+        "python3",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "gitlab_candidate_package_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 14,
+      "log": "registry_publisher.log",
+      "bytes": 2505,
+      "sha256": "f39f6584164c57d3baa5b6075daf3dbb0bea1503f4751053054df431cbab0354"
+    },
+    {
+      "name": "strict_release_retention",
+      "command": [
+        "python3",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "apk_retention_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 29,
+      "log": "strict_release_retention.log",
+      "bytes": 4395,
+      "sha256": "3faccb1481c42971279f9102fae5619c0c0d602c6449668083ad97d343ea9240"
+    },
+    {
+      "name": "strict_release_publication",
+      "command": [
+        "python3",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "apk_retention_publication_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 13,
+      "log": "strict_release_publication.log",
+      "bytes": 2388,
+      "sha256": "47f199bfe2404632cb8b0e8813aa566d0b4046816553e88f5f650362201c8472"
+    }
+  ],
+  "total_actual_tests": 119,
+  "upstream_local_cache_commit": "9d91f9d20a87213b051153daf7221f4961c13789",
+  "shared_signature_environment_commit": "b19b8a8c6b300912426c6a389470f8ca412fc7cc",
+  "global_storage_limit_verified": false,
+  "release_approved": false
+}

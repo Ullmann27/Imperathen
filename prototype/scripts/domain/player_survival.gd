@@ -33,6 +33,19 @@ const FIRE_WOOD := 1
 const FIRE_PLACE_M := 2.2
 ## Saves from before the cold step lack exactly these keys; state() adds them.
 const COLD_KEYS := ["warmth","wet","fire_at","fire_hours","fires"]
+## The family's own pantry (Heinz 10.12.2026: hunger must always find food in
+## the village). Once the village grain is eaten up, the family table still
+## serves the household's own fare, three meals a calendar day, refilled each
+## morning: millet puls (millet porridge, the staple of the Po plain; Pliny,
+## Naturalis historia 18.101), bread, goat cheese and an onion. These meals do
+## not touch the village grain ("meals" stays the grain ledger of world_model).
+const PANTRY_MEALS := 3
+const PANTRY_FOOD := 25.0
+## Below this a hungry player is told where food waits, and the family table
+## answers the interact button directly.
+const HUNGRY_BELOW := 50.0
+## Saves from before the pantry lack exactly these keys; state() adds them.
+const PANTRY_KEYS := ["pantry_left","pantry_jdn","home_meals"]
 
 static func available(world: Dictionary) -> bool:
 	var village: Dictionary = world.get("village", {})
@@ -46,7 +59,8 @@ static func available(world: Dictionary) -> bool:
 
 static func fresh() -> Dictionary:
 	return {"food":100.0,"water":100.0,"damage_fraction":0.0,"trained_m":0.0,"exhausted":false,"meals":0,"rescues":0,
-		"warmth":100.0,"wet":0.0,"fire_at":[],"fire_hours":0.0,"fires":0}
+		"warmth":100.0,"wet":0.0,"fire_at":[],"fire_hours":0.0,"fires":0,
+		"pantry_left":PANTRY_MEALS,"pantry_jdn":-1,"home_meals":0}
 
 
 static func state(world: Dictionary) -> Dictionary:
@@ -57,6 +71,10 @@ static func state(world: Dictionary) -> Dictionary:
 		var full := fresh()
 		for key: String in COLD_KEYS:
 			s[key] = full[key]
+	if not s.has("pantry_left"):
+		var full := fresh()
+		for key: String in PANTRY_KEYS:
+			s[key] = full[key]
 	return s
 
 
@@ -66,8 +84,18 @@ static func valid(value: Variant) -> bool:
 	var cold := 0
 	for key: String in COLD_KEYS:
 		cold += int(value.has(key))
-	if cold not in [0, COLD_KEYS.size()] or value.size() != fresh().size() - COLD_KEYS.size() + cold:
+	var pantry := 0
+	for key: String in PANTRY_KEYS:
+		pantry += int(value.has(key))
+	if cold not in [0, COLD_KEYS.size()] or pantry not in [0, PANTRY_KEYS.size()] or value.size() != fresh().size() - COLD_KEYS.size() - PANTRY_KEYS.size() + cold + pantry:
 		return false
+	if pantry > 0:
+		for key: String in PANTRY_KEYS:
+			var x: Variant = value.get(key)
+			if typeof(x) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(x)) or float(x) != floor(float(x)):
+				return false
+		if value.pantry_left < 0 or value.pantry_left > PANTRY_MEALS or value.pantry_jdn < -1 or value.home_meals < 0 or value.home_meals > 1000000:
+			return false
 	if cold > 0:
 		for key: String in ["warmth","wet","fire_hours","fires"]:
 			var x: Variant = value.get(key)
@@ -328,12 +356,41 @@ static func use(world: Dictionary, command: String, args: Dictionary = {}) -> Di
 			return {"ok":false,"message":"Durst und eine erreichbare Wasserstelle sind erforderlich."}
 		s.water = minf(100.0,s.water+35.0)
 		return {"ok":true,"message":"Du trinkst an der Wasserstelle."}
-	if not at_hearth(world) or s.food >= 99.999 or int(world.resources.grain)<1:
-		return {"ok":false,"message":"Für den Brei brauchst du Hunger, Getreide und den Familientisch."}
-	s.food = minf(100.0,s.food+25.0)
-	s.meals += 1
-	world.resources.grain -= 1
-	return {"ok":true,"message":"Du isst eine Portion Getreidebrei."}
+	if not at_hearth(world) or s.food >= 99.999:
+		return {"ok":false,"message":"Essen gibt es zu Hause am Familientisch, sobald du Hunger hast."}
+	if int(world.resources.grain) >= 1:
+		s.food = minf(100.0,s.food+25.0)
+		s.meals += 1
+		world.resources.grain -= 1
+		return {"ok":true,"message":"Du isst eine Portion Getreidebrei."}
+	# The village grain is gone: the household's own fare, never the village's.
+	_refill_pantry(world, s)
+	if int(s.pantry_left) < 1:
+		return {"ok":false,"message":"Die drei Mahlzeiten aus dem Familienvorrat sind für heute gegessen. Morgen früh ist er wieder gefüllt; bis dahin helfen Hof und Markt."}
+	s.pantry_left = int(s.pantry_left) - 1
+	s.home_meals = int(s.home_meals) + 1
+	s.food = minf(100.0,s.food+PANTRY_FOOD)
+	return {"ok":true,"message":"Aus dem Familienvorrat: Hirsebrei, Brot, Ziegenkäse und eine Zwiebel."}
+
+
+## Meals the family table can still serve today: village grain first, then
+## the household pantry (refilled each calendar day).
+static func home_meals_left(world: Dictionary) -> int:
+	var s := state(world)
+	if int(world.resources.grain) >= 1:
+		return int(world.resources.grain)
+	return PANTRY_MEALS if int(s.pantry_jdn) != _today(world) else int(s.pantry_left)
+
+
+static func _refill_pantry(world: Dictionary, s: Dictionary) -> void:
+	var today := _today(world)
+	if int(s.pantry_jdn) != today:
+		s.pantry_jdn = today
+		s.pantry_left = PANTRY_MEALS
+
+
+static func _today(world: Dictionary) -> int:
+	return int(world.get("calendar",{}).get("clock",{}).get("jdn",-1))
 
 
 static func nourish(world: Dictionary, id: String) -> bool:

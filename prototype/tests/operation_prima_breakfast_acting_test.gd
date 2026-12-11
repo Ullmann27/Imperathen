@@ -78,58 +78,78 @@ func _run() -> void:
 	await frames(6)
 	sequence = game.get("opening_sequence")
 	check(str(sequence.get("id", "")) == I01Film.VID_A, "I-00 hands directly into VID-A")
-	var choice_open: bool = false
-	for _step: int in 2400:
-		if str(game.get("screen")) != "opening":
-			break
-		var current := _beat()
-		if bool(game.call("_film_choice_open", current)):
-			choice_open = true
-			break
-		game.call("_opening_process", 0.1)
-	check(choice_open, "VID-A reaches its actual help-or-yard choice")
-	var overlay := game.get("opening_overlay") as Node
-	var help_button := overlay.find_child("OpeningChoice_i01_help", true, false) as Button
-	check(is_instance_valid(help_button) and help_button.is_visible_in_tree(), "The production help choice is visible")
-	if is_instance_valid(help_button):
-		help_button.pressed.emit()
-		await frames(4)
-		check(str(_data().get("village", {}).get("childhood", {}).get("screenplay", {}).get("i01_path", "")) == "help", "The real choice commits the help route")
 	var world := game.get("world") as Node3D
 	var life := world.get("village_life_world") as Node3D
 	var acting := life.get("_breakfast_acting") as BreakfastActingScript
 	var cinematic_voice := game.get("opening_voice") as DialoguePlayerScript
-	check(str(game.get("screen")) == "opening" and cinematic_voice.is_active() and bool(cinematic_voice.current.get("voiced", false)), "The production film is voicing Julia after the real choice")
+	# VID-A v4 (Becher-Einstieg): no choice card. The film voices Julia's
+	# question at the bed and then hands over by itself.
+	var voiced: bool = false
+	for _step: int in 2400:
+		if str(game.get("screen")) != "opening":
+			break
+		if str(_beat().get("line_id", "")) == "I01_A_BED" and cinematic_voice.is_active() and bool(cinematic_voice.current.get("voiced", false)):
+			voiced = true
+			break
+		game.call("_opening_process", 0.1)
+	check(voiced, "The production film is voicing Julia's question")
 	acting.advance(world, life, 3.1, _data())
 	check(acting.focus_id().is_empty(), "A voiced cinematic cannot start ambient breakfast acting")
 	for _step: int in 2400:
 		if str(game.get("screen")) != "opening":
 			break
-		var current := _beat()
-		if bool(current.get("final", false)):
-			break
 		game.call("_opening_process", 0.1)
-	overlay = game.get("opening_overlay") as Node
-	overlay.call("_request_advance")
 	await frames(8)
-	check(str(game.get("screen")) == "playing", "VID-A returns control to the ordinary world")
+	check(str(game.get("screen")) == "playing", "VID-A returns control to the ordinary world by itself")
 	check(bool(world.get("_active")) and bool(life.get("active")), "The real world and resident update loop are active")
 	var presentation := I01.presentation(_data())
-	check(str(presentation.get("status", "")) == "pending" and int(_data().get("village", {}).get("childhood", {}).get("completed", []).size()) == 0, "Breakfast remains the current story state")
+	check(str(presentation.get("status", "")) == "pending" and int(_data().get("village", {}).get("childhood", {}).get("completed", []).size()) == 0, "The open morning remains the current story state")
+	check(bool(presentation.get("silvanus_at_door", false)) and not bool(presentation.get("silvanus_at_table", false)), "Before breakfast Silvanus works at the door")
 	var actors: Dictionary = life.get("actors")
 	var julia := actors.get("julia") as Node3D
 	var silvanus := actors.get("silvanus") as Node3D
 	if not check(is_instance_valid(julia) and is_instance_valid(silvanus), "The actual family residents are present"):
 		await _finish()
 		return
+	check(_at_seat(world, julia, I01.POINTS.julia_table), "Julia works at her table")
+	check(_at_seat(world, silvanus, I01.POINTS.silvanus_door), "Silvanus hangs the door")
+	# The boy chooses in play (here: the cup shelf, help). Julia answers with
+	# a voiced room line; no acting may start under it.
+	var chosen: Dictionary = game.call("_command", "village_childhood_action", {"action_id":"i01_help"})
+	check(bool(chosen.get("ok", false)) and str(_data().village.childhood.screenplay.get("i01_path", "")) == "help", "The help choice is committed in play")
+	for _frame: int in 900:
+		if not cinematic_voice.is_active():
+			break
+		await process_frame
+	check(not cinematic_voice.is_active(), "Julia's room reply ends")
+	await frames(30)
+	check(acting.focus_id().is_empty(), "No breakfast gaze turns while Silvanus works at the door")
+	# Fixture: the breakfast seating that VID-B's table talk restores. The
+	# acting mechanics below are exercised on that state.
+	_data().village.childhood.screenplay.i01_meal = "done"
+	world.call("sync_state", _data())
+	# Silvanus is walked by his companion controller, never teleported by a
+	# state sync: give him the few steps from the door to his seat.
+	for _frame: int in 600:
+		if _at_seat(world, silvanus, I01.POINTS.silvanus_table):
+			break
+		await process_frame
+	await frames(4)
+	presentation = I01.presentation(_data())
+	check(bool(presentation.get("silvanus_at_table", false)), "At breakfast Silvanus sits at the table")
 	var julia_start := julia.global_position
 	var silvanus_start := silvanus.global_position
 	check(_at_seat(world, julia, I01.POINTS.julia_table), "Julia remains at her authored breakfast seat")
-	check(_at_seat(world, silvanus, I01.POINTS.silvanus_table), "Silvanus remains at his authored breakfast seat")
+	check(_at_seat(world, silvanus, I01.POINTS.silvanus_table), "Silvanus takes his authored breakfast seat")
 	var julia_figure := julia.get_node_or_null("Figure") as Node3D
 	var silvanus_figure := silvanus.get_node_or_null("Figure") as Node3D
 	var julia_focus := julia_figure.get("_social_focus") as SocialFocusScript
 	var listener_focus := silvanus_figure.get("_social_focus") as SocialFocusScript
+	# He has just sat down: the turns begin once he stands still at his seat.
+	for _frame: int in 300:
+		if not acting.focus_id().is_empty():
+			break
+		await process_frame
 	await frames(10)
 	check(acting.focus_id() == "julia", "Julia takes the first silent gaze turn")
 	check(str(julia_figure.get("clip")) == "idle" and not bool(julia_figure.get("_conversation_focused")), "Ambient acting leaves Julia's mouth and conversation focus idle")

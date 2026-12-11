@@ -4,6 +4,7 @@ extends Node3D
 signal action_requested(action: String, payload: Dictionary)
 
 const Art = preload("res://scripts/world/village_art.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const MeshyWorldProps := preload("res://scripts/visuals/meshy_world_props.gd")
 const Grove = preload("res://scripts/visuals/grove.gd")
 const Origins = preload("res://scripts/strategy/origins.gd")
@@ -67,10 +68,19 @@ var opening_props = preload("res://scripts/world/village/opening_props.gd").new(
 ## I-01 cups and jug follow the saved morning state (presentation only).
 ## Created with the scene so worlds that never build it own no orphan node.
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
+const RoomSound = preload("res://scripts/audio/room_sound.gd")
 const I02Props = preload("res://scripts/world/village/i02_props.gd")
 const I03Props = preload("res://scripts/world/village/i03_props.gd")
 const I04Props = preload("res://scripts/world/village/i04_props.gd")
 var i01_props: Node3D
+## VID-A: the boy on his pallet (presentation only; the save keeps him at HOME).
+const I01Wake = preload("res://scripts/world/village/i01_wake.gd")
+var _film_wake_home := {}
+## VID-A E5: Silvanus turns to the room and back (presentation only).
+const I01DoorTurn = preload("res://scripts/world/village/i01_door_turn.gd")
+var _film_turn_home := {}
+## Eaves, hearth, hammer and the well of the I-01 morning (scripts/audio/room_sound.gd).
+var room_sound: Node3D
 var i02_props: Node3D
 var i03_props: Node3D
 var i04_props: Node3D
@@ -314,6 +324,8 @@ func sync_state(state: Dictionary) -> void:
 	if is_instance_valid(i01_props):
 		var father: Node3D = village_life_world.actors.get("silvanus")
 		i01_props.sync_state(state, _figure, father.get_node_or_null("Figure") if is_instance_valid(father) else null)
+	if is_instance_valid(room_sound):
+		room_sound.sync_state(state)
 	if is_instance_valid(i02_props):
 		i02_props.sync_state(state, _figure)
 	if is_instance_valid(i03_props):
@@ -399,6 +411,11 @@ func is_menu_flight() -> bool:
 	return _menu_flight
 
 
+## Hungry at the family table (Survival.at_hearth): the interact button eats.
+func _needs_food_here() -> bool:
+	return Survival.available(_state) and float(_state.get("world_state",{}).get("survival",{}).get("food",100)) < Survival.HUNGRY_BELOW and Survival.at_hearth(_state)
+
+
 func _needs_water_here() -> bool:
 	return Survival.available(_state) and float(_state.get("world_state",{}).get("survival",{}).get("water",100)) < 50.0 and not Survival.source(_state).is_empty()
 
@@ -439,6 +456,8 @@ func set_active(active: bool) -> void:
 	_active = active
 	if is_instance_valid(i01_props):
 		i01_props.set_world_active(active)
+	if is_instance_valid(room_sound):
+		room_sound.set_world_active(active)
 	if active:
 		set_menu_flight(false)
 	population.set_active(active)
@@ -552,6 +571,73 @@ func get_cinematic_figure(actor_id: String) -> Node3D:
 		if is_instance_valid(actor) and actor.visible:
 			return actor.get_node_or_null("Figure") as Node3D
 	return null
+
+
+## VID-A v4 E1-E3 (I01Wake): the boy sleeps on the family pallet, wakes and
+## gets up on the film clock. A beat without a wake body, a skip or the end of
+## the film puts him back where the film found him, standing.
+func sample_film_wake(beat_id: String, seconds: float) -> void:
+	var pose := I01Wake.body(beat_id, seconds)
+	var place: Node3D = I01Wake.nearest_place(get_tree(), Survival.HOME, 4.5) if not pose.is_empty() else null
+	if place == null or not is_instance_valid(_figure) or not _figure.can_play(str(pose.clip)):
+		settle_film_wake()
+		return
+	if _film_wake_home.is_empty():
+		_film_wake_home = {"position": _player.global_position, "yaw": _figure.rotation.y}
+	var clip := str(pose.clip)
+	_figure.rotation.y = I01Wake.yaw(place.global_transform)
+	_figure.sample_pose(clip, I01Wake.normalized(pose, _figure.library_clip_length(clip)))
+	var hips := _figure.root_offset(clip, float(pose.get("from", 0.0)))
+	_player.global_position = I01Wake.origin(place.global_transform, hips, 0.9) + I01Wake.room_shift(place.global_transform)
+	_player.velocity = Vector3.ZERO
+
+
+func settle_film_wake() -> void:
+	if _film_wake_home.is_empty():
+		return
+	_player.global_position = _film_wake_home.position
+	_player.velocity = Vector3.ZERO
+	_figure.rotation.y = float(_film_wake_home.yaw)
+	_film_wake_home = {}
+	_figure.reset_motion()
+
+
+## VID-A v4 E5 (I01DoorTurn): Silvanus turns from the hinge post to the room
+## and back on the film clock. The second clip starts on the heading the first
+## one reached (both measured from the clips' own root rotation), so the change
+## of clip does not jump. Any other beat, a skip or the end of the film stands
+## him at the post again; the cut to the cups hides that.
+func sample_film_turn(beat_id: String, seconds: float) -> void:
+	var pose := I01DoorTurn.body(beat_id, seconds)
+	var father := get_cinematic_figure("silvanus")
+	if pose.is_empty() or not is_instance_valid(father) or not father.has_method("root_turn") or not father.can_play(str(pose.clip)):
+		settle_film_turn()
+		return
+	if _film_turn_home.is_empty():
+		_film_turn_home = {"figure": father, "yaw": father.rotation.y}
+	var clip := str(pose.clip)
+	var yaw := float(_film_turn_home.yaw)
+	var blend := I01DoorTurn.BLEND
+	if int(pose.turn) == 1:
+		var first := str(I01DoorTurn.TURNS[0][0])
+		yaw += father.root_turn(first, father.library_clip_length(first)) - father.root_turn(clip, 0.0)
+		blend = 0.0
+	father.rotation.y = yaw
+	father.sample_pose(clip, I01DoorTurn.normalized(pose, father.library_clip_length(clip)), blend)
+
+
+func settle_film_turn() -> void:
+	if _film_turn_home.is_empty():
+		return
+	var father: Node3D = _film_turn_home.figure
+	if is_instance_valid(father):
+		father.rotation.y = float(_film_turn_home.yaw)
+		father.reset_motion()
+	_film_turn_home = {}
+
+
+func film_wake_active() -> bool:
+	return not _film_wake_home.is_empty()
 
 
 func set_frontier_time(seconds: float) -> void:
@@ -928,6 +1014,8 @@ func _build_scene() -> void:
 	add_child(opening_props)
 	i01_props = I01Props.new()
 	add_child(i01_props)
+	room_sound = RoomSound.new()
+	add_child(room_sound)
 	i02_props = I02Props.new()
 	add_child(i02_props)
 	i03_props = I03Props.new()
@@ -1207,7 +1295,8 @@ func _create_companion_and_training() -> void:
 	shape.position.y = 0.9
 	_companion.add_child(shape)
 	add_child(_companion)
-	Art.person(_companion,"companion","italia",12).position.y = 0.9
+	# Seated at its capsule from the first frame (not only after a LOD reload).
+	Art.person(_companion,"companion","italia",12,0.9)
 	_companion_label = Art.label(_companion, "Marcus · E\nGefährten kennenlernen", Vector3(0, 2.05, 0), Color(0.85, 0.92, 0.74), 36)
 	_companion_label.font_size = 24
 	_companion_label.pixel_size = 0.0024
@@ -1265,6 +1354,7 @@ func _build_training_yard(training: Node3D) -> void:
 	yard.add_child(trainer)
 	_trainer_figure = Art.person(trainer, "resident", "italia", 45)
 	if not _trainer_figure.configure_named_adult("magister_titus", 45):
+		CastReport.note_named(_trainer_figure, "training_yard", "magister_titus", "Magister Titus")
 		_trainer_figure.queue_free()
 		_trainer_figure = null
 		return
@@ -2346,6 +2436,9 @@ func _interact() -> void:
 				return
 	if _needs_water_here():
 		action_requested.emit("drink_at_water",{})
+		return
+	if _needs_food_here():
+		action_requested.emit("eat_porridge",{})
 		return
 	var farm_station := Farm.nearest(_state,_player.position)
 	if not farm_station.is_empty():

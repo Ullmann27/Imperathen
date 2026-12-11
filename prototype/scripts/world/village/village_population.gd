@@ -4,6 +4,7 @@ const PedestrianStep := preload("res://scripts/world/pedestrian_step.gd")
 
 const Layout = preload("res://scripts/world/village/village_layout.gd")
 const Person = preload("res://scripts/visuals/village_person.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const Art = preload("res://scripts/world/village_art.gd")
 const Behavior = preload("res://scripts/domain/npc_behavior.gd")
 const Activities := preload("res://scripts/visuals/resident_activity.gd")
@@ -122,6 +123,8 @@ func _add_resident(item: Dictionary, index: int) -> void:
 	figure.profile = profile
 	actor.add_child(figure)
 	figure.configure_resident("italia",int(item.age),item.appearance,index,get_viewport().get_camera_3d(), "vil:" + str(item.id))
+	if int(item.age) >= 18:
+		CastReport.note_named(figure, "village_frontier", str(item.id), str(item.name))
 	var nameplate := Art.label(actor,item.name+" · "+item.occupation,Vector3(0,2.05,0),Color("#efdbad"),29)
 	nameplate.name = "Nameplate"
 	nameplate.pixel_size = .003

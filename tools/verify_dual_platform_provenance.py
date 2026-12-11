@@ -184,6 +184,36 @@ def verify_apk_signature(path: Path, expected: str) -> str:
     return certificates[0].lower()
 
 
+
+def imperathen_materialized_inputs(record: dict[str, Any], policy: dict[str, Any]) -> dict[str, Any] | None:
+    """Require actual producer input identity beyond the tracked Git inventory."""
+    if policy.get("repository") != "Ullmann27/Imperathen":
+        return None
+    binding = record.get("imperathen_build_binding")
+    require(isinstance(binding, dict)
+            and binding.get("schema") == "imperathen.materialized-build-inputs/v1",
+            "IMPERATHEN materialized production-input binding is missing")
+    require(binding.get("source_commit") == record.get("source", {}).get("commit")
+            and binding.get("package") == "at.heinz.imperathen"
+            and binding.get("fingerprint_scope") == "tools/motion_quality_gate.py:source_fingerprint",
+            "IMPERATHEN materialized input source, package or fingerprint definition differs")
+    for key in ("materialized_source_fingerprint", "motion_source_fingerprint",
+                "build_report_sha256", "validation_report_sha256", "motion_gate_sha256"):
+        require(HEX64.fullmatch(str(binding.get(key, ""))) is not None,
+                "Missing actual IMPERATHEN materialized input field: " + key)
+    require(binding["materialized_source_fingerprint"] == binding["motion_source_fingerprint"],
+            "IMPERATHEN materialized and motion input fingerprints differ")
+    require(binding.get("signing_certificate_sha256") == policy.get("expected_signing_certificate_sha256")
+            and HEX64.fullmatch(str(binding.get("signing_certificate_sha256", ""))) is not None,
+            "IMPERATHEN materialized input binding has a different signing identity")
+    # Receipt files can contain different provider timestamps. Compare the actual
+    # materialized product identity and preserve each provider's receipt hashes.
+    return {key: binding[key] for key in (
+        "schema", "source_commit", "package", "fingerprint_scope",
+        "materialized_source_fingerprint", "motion_source_fingerprint",
+    )}
+
+
 def validate_record(record: dict[str, Any], root: Path, policy: dict[str, Any], provider: str,
                     signature_verifier: Callable[[Path, str], str] = verify_apk_signature) -> dict[str, Any]:
     validate_policy(policy)
@@ -194,6 +224,7 @@ def validate_record(record: dict[str, Any], root: Path, policy: dict[str, Any], 
         require(HEX40.fullmatch(str(source.get(key, ""))) is not None, f"Missing exact source {key}")
     for key in ("files_sha256", "resources_sha256", "dependencies_sha256"):
         require(HEX64.fullmatch(str(source.get(key, ""))) is not None, f"Missing source inventory: {key}")
+    imperathen_materialized_inputs(record, policy)
     inventory_path = contained_file(root, record.get("source_manifest"))
     inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
     require(isinstance(inventory, list) and bool(inventory), "The source-file manifest is empty")
@@ -281,15 +312,27 @@ def validate_record(record: dict[str, Any], root: Path, policy: dict[str, Any], 
 
 def validate_pair(github: dict[str, Any], gitlab: dict[str, Any], policy: dict[str, Any]) -> dict[str, Any]:
     require(github["source"] == gitlab["source"], "GitHub and GitLab did not test identical source, resources and dependencies")
+    first_inputs = imperathen_materialized_inputs(github, policy)
+    second_inputs = imperathen_materialized_inputs(gitlab, policy)
+    if first_inputs is not None:
+        require(first_inputs == second_inputs,
+                "GitHub and GitLab tested different materialized IMPERATHEN production/motion inputs")
     require(github["validation"]["plan_sha256"] == gitlab["validation"]["plan_sha256"] == object_sha256(policy),
             "The two providers did not execute the same mandatory policy")
     require(timestamp(github["environment"]["finished_at"], "GitHub finish") <= timestamp(gitlab["environment"]["started_at"], "GitLab start"),
             "The independent GitLab acceptance must start after the GitHub acceptance completed")
-    return {"schema": ACCEPTANCE_SCHEMA, "status": "passed", "source": github["source"],
-            "policy_sha256": object_sha256(policy),
-            "github_run": github["environment"]["url"], "gitlab_pipeline": gitlab["environment"]["url"],
-            "artifacts": gitlab["artifacts"], "github_artifacts": github["artifacts"],
-            "verified_at": datetime.now(timezone.utc).isoformat()}
+    result = {"schema": ACCEPTANCE_SCHEMA, "status": "passed", "source": github["source"],
+              "policy_sha256": object_sha256(policy),
+              "github_run": github["environment"]["url"], "gitlab_pipeline": gitlab["environment"]["url"],
+              "artifacts": gitlab["artifacts"], "github_artifacts": github["artifacts"],
+              "verified_at": datetime.now(timezone.utc).isoformat()}
+    if first_inputs is not None:
+        result["imperathen_materialized_inputs"] = first_inputs
+        result["imperathen_provider_build_bindings"] = {
+            "github": github["imperathen_build_binding"],
+            "gitlab": gitlab["imperathen_build_binding"],
+        }
+    return result
 
 
 def api_headers(provider: str) -> dict[str, str]:

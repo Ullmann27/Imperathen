@@ -23,7 +23,9 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 def write(path, obj):
-    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # indent=2 is the committed manifest's own layout; another indent rewrites
+    # every line of it in the diff.
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()

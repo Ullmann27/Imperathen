@@ -5,6 +5,7 @@ const PedestrianStep := preload("res://scripts/world/pedestrian_step.gd")
 const Life = preload("res://scripts/domain/city_life.gd")
 const Population = preload("res://scripts/domain/city_population.gd")
 const Figure = preload("res://scripts/visuals/village_person.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const Activities := preload("res://scripts/visuals/resident_activity.gd")
 # Higher profiles allow denser true simulated people, not duplicate extras.
 # The limits are QA candidates, not verified Fold7 frame-time claims.
@@ -230,6 +231,8 @@ func _materialize(person: int, resident: Dictionary, point: Vector3) -> bool:
 	actor.add_child(figure)
 	var appearance := "civilian_woman" if resident.female else ("elder" if life.age(resident) >= 62 else "civilian_man")
 	figure.configure_resident(resident.origin, life.age(resident), appearance, int(resident.look), camera, Population.resident_id(person), str(resident.role), int(resident.tier))
+	if life.age(resident) >= 18:
+		CastReport.note_unnamed(figure, "city_residents", str(resident.role), Population.resident_id(person))
 	actor.set_meta("profession",str(resident.role))
 	actors[person] = actor
 	return true

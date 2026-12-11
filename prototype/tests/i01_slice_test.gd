@@ -81,7 +81,7 @@ func _test_fresh_start_t01() -> void:
 	_check(I01.cups(data) == {"julia":"shelf", "silvanus":"shelf", "player":"shelf"}, "All three cups start on the real shelf")
 	var start := Vector2(float(data.player.position[0]), float(data.player.position[2]))
 	_check(start.distance_to(I01.POINTS.home_bed) < 0.05, "The boy starts beside his actual bed")
-	_check(Life.actor_position(data, "julia") == I01.POINTS.julia_table and Life.actor_position(data, "silvanus") == I01.POINTS.silvanus_table, "Julia and Silvanus are at the breakfast table during the open morning")
+	_check(Life.actor_position(data, "julia") == I01.POINTS.julia_table and Life.actor_position(data, "silvanus") == I01.POINTS.silvanus_door, "Julia works at the breakfast table, Silvanus at the open door during the open morning")
 	# T01: no weapon, no armour item, no service gear, no money cheat.
 	_check(not Combat.service_gear(data) and data.village.childhood.gear == "none" and data.village.childhood.carried.is_empty(), "T01: the child carries no weapon, loaned gear or item")
 	_check(int(data.resources.denarii) == 0, "T01: a regular new life starts without own money")

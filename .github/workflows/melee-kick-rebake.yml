@@ -31,6 +31,22 @@ jobs:
           unzip -q "$file"
           chmod +x Godot_v4.7.2-stable_linux.x86_64
           echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.7.2-stable_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Stage the commissioned combat cast from the approved public figure archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/stage_combat_cast.py --report artifacts/kick-rebake/combat-cast-stage.json --with-youth --with-motions
+      # The melee bake measures the Meshy boy's and the grown player's own
+      # strike clips (kits youth_meshy and hero_meshy, 11.12.2026), so this job
+      # needs the released boy from pin b79405f4 and the motion packs too. No
+      # other boy stands in and no credential is used. Anything missing or
+      # different stops the job here.
+      - name: Stop unless the staged Meshy boy is the released boy
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/characters/verify_youth_release.py --report artifacts/kick-rebake/youth-release.json
+          echo "IMPERATHEN_REQUIRE_MESHY_YOUTH=1" >> "$GITHUB_ENV"
       - name: Measure and independently recheck the three corrected tracks
         run: |
           set -euo pipefail

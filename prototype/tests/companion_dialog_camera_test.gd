@@ -40,6 +40,37 @@ class DialogWorld extends WorldScript:
 			helper.set_process(false)
 			helper.set_physics_process(false)
 
+	## Main's real Continue path runs the production setup() on this world.
+	## It gets the builder-owned nodes setup()/sync_state() address, built as
+	## _build_scene builds them; the unrelated village scenery (regional
+	## houses, terrain, vegetation) stays skipped like in _ready. Called only
+	## after every framing check, so those keep their measured scene.
+	func prepare_continue() -> void:
+		regional.current_origin = "italia"
+		# _create_atmosphere minus add_child: _ready already parented the look.
+		_sun = look.setup(self, _village_environment, scenery.sky_material)
+		_materials["earth"] = Art.material(Color(0.32, 0.33, 0.22))
+		_materials["wheat"] = Art.material(Color(0.65, 0.59, 0.29))
+		scenery.sow_field(crops)
+		farm_scene = FarmScene.new()
+		farm_scene.name = "ValdoraFarm"
+		add_child(farm_scene)
+		farm_scene.build((crops.get_node("GrainHeads") as MultiMeshInstance3D).multimesh.mesh, scenery._plant_mesh("meadow", .5))
+		_hint = Art.label(_player, "", Vector3(0, 1.25, 0), Color(1, 0.92, 0.70), 33)
+		_hint.visible = false
+		_buildings_root = Node3D.new()
+		_buildings_root.name = "PlayerBuildings"
+		add_child(_buildings_root)
+		_resources_root = Node3D.new()
+		_resources_root.name = "WoodStocks"
+		add_child(_resources_root)
+		_enemies_root = Node3D.new()
+		_enemies_root.name = "Encounter"
+		add_child(_enemies_root)
+		_squad_root = Node3D.new()
+		_squad_root.name = "Squad"
+		add_child(_squad_root)
+
 class DialogMain extends MainScript:
 	func _ready() -> void:
 		set_process(false)
@@ -225,7 +256,12 @@ func _run() -> void:
 	world.add_child(ground)
 	_setup_review(ground)
 	_check(marcus.is_marcus_figure(),"Production companion uses the actual Marcus family")
-	_check(world._figure.active_model_path.begins_with("res://assets/characters/hero_meshy_italia_civil_"),"Fixture player uses the production childhood outfit")
+	# The expected rig follows the production rule (YouthOutfit.for_state and
+	# runtime_outfit), not a hard-coded file family.
+	var youth_outfit := WorldScript.YouthOutfit.runtime_outfit("italia",12,WorldScript.YouthOutfit.for_state(game.model.data))
+	var youth_prefix := String(WorldScript.YouthOutfit.RESOURCES[youth_outfit].path).get_slice("%d",0) if WorldScript.YouthOutfit.RESOURCES.has(youth_outfit) else ""
+	print("COMPANION_DIALOG_PLAYER_RIG ",JSON.stringify({"outfit":youth_outfit,"expected_prefix":youth_prefix,"active":world._figure.active_model_path}))
+	_check(not youth_prefix.is_empty() and world._figure.active_model_path.begins_with(youth_prefix),"Fixture player uses the production childhood outfit")
 	var mesh_count := 0
 	for mesh: MeshInstance3D in marcus.body.find_children("*","MeshInstance3D",true,false):
 		if mesh.mesh and mesh.is_visible_in_tree():
@@ -324,11 +360,24 @@ func _run() -> void:
 	# Main's existing scene/menu transition must release the same ownership.
 	world.perform_interaction()
 	_check(game.screen == "dialog" and marcus._conversation_focused,"Dialogue can open again after resumed movement")
+	# The main menu ends the session; only Continue loads it again. The life is
+	# saved first, as "Speichern und Hauptmenü" does before the menu.
+	_check(game._save(false).get("ok",false),"Real save before the menu transition succeeds")
 	game._show_menu()
 	world._update_camera(1.0)
 	_check(game.screen == "menu" and world._mode == "city" and world._gaze_dialog_actor == null and not marcus._conversation_focused,"Main scene/menu transition releases dialogue camera and talk state")
-	game._resume()
+	world.prepare_continue()
+	var continue_button: Button
+	for button: Button in game.ui._screen.find_children("*","Button",true,false):
+		if button.text == "Fortsetzen":
+			continue_button = button
+			break
+	_check(is_instance_valid(continue_button) and not continue_button.disabled,"Main menu offers the real Continue choice for the saved life")
+	if is_instance_valid(continue_button):
+		continue_button.pressed.emit()
+	await process_frame
 	world._update_camera(1.0)
+	_check(game.session_started and game.screen == "playing","Continue loads the saved life back into gameplay")
 	_check(world._mode == "person" and world._active and world._gaze_dialog_actor == null,"Returning from menu has no stale dialogue focus")
 	world._companion.hide()
 	world.perform_interaction()

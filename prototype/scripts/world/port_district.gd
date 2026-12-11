@@ -8,6 +8,7 @@ const Art := preload("res://scripts/world/village_art.gd")
 const MeshyBuildings := preload("res://scripts/visuals/meshy_world_buildings.gd")
 const Vegetation := preload("res://scripts/vegetation/vegetation_library.gd")
 const Figure := preload("res://scripts/visuals/village_person.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const Ports := preload("res://scripts/domain/port_journeys.gd")
 const WAY := "res://assets/world/waystation/"
 const QUARTER := "res://assets/world_expansion/architecture/"
@@ -50,6 +51,7 @@ func build(city_id: String) -> void:
 	add_child(actor)
 	var actor_id: String = Ports.CITIES[city_id].actor
 	if not actor.configure_named_adult(actor_id, 39 if aquileia else 59):
+		CastReport.note_named(actor, "port", actor_id, str(Ports.CITIES[city_id].get("speaker", actor_id)))
 		actor.free()
 		return
 	actor.name = actor_id.capitalize()

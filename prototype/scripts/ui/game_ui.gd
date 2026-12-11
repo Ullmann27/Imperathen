@@ -865,7 +865,12 @@ func update_state(state: Dictionary) -> void:
 		_vitals.stamina = stamina
 		_vitals.show_stamina = CombatActions.enabled(state)
 		_vitals.water = float(needs.get("water",100.0))
-		_vitals.food = float(needs.get("food",100.0))
+		var food := float(needs.get("food",100.0))
+		if food < 50.0 and _vitals.food >= 50.0:
+			notify("Du hast Hunger. Am Familientisch gibt es immer etwas zu essen: hingehen und Interagieren.")
+		elif food < 20.0 and _vitals.food >= 20.0:
+			notify("Du bist sehr hungrig und verlierst bald Kraft. Geh nach Hause an den Familientisch.")
+		_vitals.food = food
 		var warmth := float(needs.get("warmth",100.0))
 		if warmth < 50.0 and _vitals.warmth >= 50.0:
 			notify("Dir wird kalt. Geh in ein Haus oder mach ein Lagerfeuer (Pause · Versorgung).")

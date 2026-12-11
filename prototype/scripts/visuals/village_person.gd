@@ -48,11 +48,23 @@ const PLAYER_YOUTH_CLIPS := {"talk": ["talk_with_hands_open", "talk_with_right_h
 	"train": ["punch_combo"], "block": ["block2"], "hit": ["face_punch_reaction"], "death": ["dying_backwards"]}
 ## His fist and kick techniques, each a Meshy library clip: [clip, second the
 ## technique starts from (guard), second the blow lands, second the guard is
-## back, foot that leaves the floor]. The domain keeps its own clock: the clip
-## is timed so its blow lands in the middle of the technique's active window
-## (CombatActions.TECHNIQUES). Landing seconds measured on his rig: the striking
-## hand, elbow or foot furthest forward. Meshy has no headbutt; the boy does
-## not offer it (YouthOutfit.MESHY_WITHOUT_CLIP).
+## back, foot that leaves the floor]. The clip plays at its own speed from the
+## guard to the guard (11.12.2026): the technique lasts as long as that part of
+## the clip, and the domain's contact frames and hit window are measured on the
+## clip as shown (melee_strike_bake.gd, kits youth_meshy and hero_meshy).
+## Before, the clip was stretched or squeezed (0.50x-1.81x) so its blow landed
+## in the middle of the wool-tunic boy's active window. Landing seconds measured
+## on his rig: the striking hand, elbow or foot furthest forward. The grown
+## player on his own Meshy figure (combat_hero, Meshy's rig) strikes with the
+## same library clips. Meshy has no headbutt; the boy does not offer it
+## (YouthOutfit.MESHY_WITHOUT_CLIP).
+## elbow_strike swings his left elbow across the chest twice: forward from
+## left to right (centre at 0.66 s, 0.47 m ahead, drawn back from 0.27 s) and
+## back again (centre at 1.05 s). The left elbow was timed on the return
+## swing and started at 0.60 s, inside the forward swing, so the shown blow
+## landed 0.06 s into the technique, 0.40 s before its contact (11.12.2026).
+## It plays the drawn back forward swing now; the return swing is not part of
+## it.
 const PLAYER_YOUTH_TECHNIQUES := {
 	"jab_left": ["left_jab_from_guard", 0.25, 0.567, 1.25, ""],
 	"jab_right": ["right_jab_from_guard", 0.25, 0.65, 1.25, ""],
@@ -60,15 +72,25 @@ const PLAYER_YOUTH_TECHNIQUES := {
 	"hook_right": ["right_upper_hook_from_guard", 0.4, 0.767, 1.5, ""],
 	"uppercut_left": ["left_uppercut_from_guard", 0.1, 0.4, 1.1, ""],
 	"uppercut_right": ["right_uppercut_from_guard", 0.3, 0.667, 1.0, ""],
-	"elbow_left": ["elbow_strike", 0.6, 1.05, 1.3, ""],
+	"elbow_left": ["elbow_strike", 0.27, 0.66, 0.9, ""],
 	"elbow_right": ["elbow_strike", 1.1, 1.433, 2.0, ""],
 	"front_kick": ["boxing_guard_right_straight_kick", 0.4, 0.767, 1.25, "R"],
 	"side_kick": ["spartan_kick", 0.25, 0.667, 1.25, "R"],
 	"high_kick": ["step_in_high_kick", 0.1, 0.583, 1.25, "L"]}
+## Parked at the clip's own speed (11.12.2026, owner decision open): measured as
+## shown, step_in_high_kick fails two unchanged melee checks. Its kicking foot
+## never touches the floor (lowest sole vertex 5.3 cm above it for the boy, 1.1
+## cm and rising for the grown player), so the bake counts 7.4/9.3 cm of air
+## travel as support slip; and the unchanged clip itself keeps the pelvis 3.6
+## cm (boy) and 4.0 cm (grown player) outside the stance line (limit 2 cm). It
+## keeps the route it had: the boy's clip timed onto the shared technique clock
+## with the wool-tunic boy's contact, the grown player's measured pose.
+const NATURAL_TEMPO_PARKED := ["high_kick"]
 # Company-authored locomotion cycles: one full cycle advances this many metres
 # (art/soldiers/build.py STRIDES, shared by the battle soldiers).
 const COMPANY_STRIDES := {"march":1.30,"run":1.75,"retreat":1.48}
 const FacialMotion := preload("res://scripts/visuals/facial_motion.gd")
+const LineMoods := preload("res://scripts/story/line_moods.gd")
 const HeadGaze := preload("res://scripts/visuals/head_gaze.gd")
 const PoseDress := preload("res://scripts/visuals/pose_dress.gd")
 const SocialFocus := preload("res://scripts/visuals/social_focus.gd")
@@ -94,6 +116,9 @@ const ResidentFootwear := preload("res://scripts/visuals/resident_footwear.gd")
 const ServiceGear := preload("res://scripts/visuals/service_gear.gd")
 const GearVisuals := preload("res://scripts/visuals/gear_visuals.gd")
 const MeshyCharacters := preload("res://scripts/visuals/meshy_character_registry.gd")
+## A figure on its own Meshy clips has its sole down while the ankle is at most
+## this far above its standing height (world_foot_supported).
+const OWN_SOLE_DOWN_M := 0.015
 const MeshyMotions = preload("res://scripts/visuals/meshy_motion_library.gd")
 const ForearmTwist = preload("res://scripts/visuals/forearm_twist.gd")
 const MeshyRigRepair = preload("res://scripts/visuals/meshy_rig_repair.gd")
@@ -133,6 +158,25 @@ const CLOTH_TINTS := [Color(1.0, 1.0, 1.0), Color(0.72, 0.90, 1.10), Color(1.10,
 const RESIDENT_HEIGHTS := [0.97, 1.03, 1.0, 0.95, 1.04, 0.99]
 const LOD_DISTANCES := [11.0,23.0,44.0]
 const ENEMY_CUE_BLENDS := {"block":0.32,"hit":0.18,"attack":0.12}
+## The combat cast's own Meshy reactions (combat_*.glb carry 22 clips each),
+## taken in turn per blow or fall instead of one clip for every hit. Measured
+## on their pelvis tracks (10.12.2026): hit and hit_reaction_b stay in place
+## and end standing; hit_reaction drifts 1.0 m sideways and stays out, the
+## stance would pull the body back across the floor. death falls 0.65 m
+## forward and dying_backwards 0.85 m backward, both end lying (pelvis about
+## 0.2 m above the floor). knock_down stays out: its root starts 1.4 m from
+## the body and ends 2.1 m away, so the body would jump at its first frame
+## (seen in the rendered check of 10.12.2026).
+const COMBAT_REACTIONS := {"hit": ["hit", "hit_reaction_b"], "death": ["death", "dying_backwards"]}
+## A reaction clip whose root starts farther than this from its rest place
+## would make the body jump on its first frame.
+const REACTION_START_LIMIT := 0.15
+const COMBAT_CAST_FILES := "res://assets/meshy/characters/combat_"
+## Beyond the pelvis drift a fallen body still reaches shoulders and crown.
+const FALL_BODY_REACH := 0.9
+## A fall is tested at this height above the figure's floor: low enough for
+## benches and walls, above the ground the body lands on.
+const FALL_PROBE_HEIGHT := 0.35
 const ENEMY_RECOVER_BLEND := 0.16
 const ENEMY_STEP_OFF_PHASE := 0.32
 const OVERLAY_FADE_FROM := deg_to_rad(120.0)
@@ -164,6 +208,8 @@ var clip := "idle"
 var _file_clip := "idle"
 var _variant_turn := 0
 var _variant_left := 0.0
+## Which of the figure's own reaction clips the next blow or fall takes.
+var _reaction_turn := -1
 var phase := 0.0
 var speed := 0.0
 var _remaining := 0.0
@@ -471,7 +517,7 @@ func _frontier_identity() -> String:
 func _path(level: int) -> String:
 	# Marcus is a separate authored identity, never the private player model.
 	if role == "companion" and meshy_asset_id == MeshyCharacters.YOUTH_FRIEND:
-		return MeshyCharacters.PATH % [meshy_asset_id, level]
+		return MeshyCharacters.tier_path(meshy_asset_id, level)
 	# The arena Marcus never stands in for the village boy: without the boy's
 	# own figure he is absent, not replaced.
 	if role == "companion" and home == "italia" and age < 18 and not arena_marcus:
@@ -480,7 +526,14 @@ func _path(level: int) -> String:
 		return MarcusModel.PATH % level
 	if age >= 18:
 		if AdultCast.complete(resident_id):
-			var adult_path := MeshyCharacters.PATH % [MeshyCharacters.OWNER_STORY[resident_id], level]
+			# The roster decides the anatomy: a named figure stands only where it
+			# was cast, by configure_resident through story_asset (the roster's
+			# appearance is the figure's) or by configure_named_adult. A roster
+			# entry of another kind is not shown as that person; like every adult
+			# without a figure of their own, it stays absent.
+			if meshy_asset_id != str(MeshyCharacters.OWNER_STORY[resident_id]):
+				return ""
+			var adult_path := MeshyCharacters.tier_path(MeshyCharacters.OWNER_STORY[resident_id], level)
 			return adult_path if AdultCast.accepts(resident_id, adult_path) else ""
 		return _combat_cast_path(level)
 	if role == "regional_worker":
@@ -525,13 +578,13 @@ func _combat_cast_path(level: int) -> String:
 	# An explicitly chosen combat figure first (the axe fighter), then the
 	# role's own commissioned figure. Without it the fighter is absent.
 	if not meshy_asset_id.is_empty():
-		var chosen := MeshyCharacters.PATH % [meshy_asset_id, level]
+		var chosen := MeshyCharacters.tier_path(meshy_asset_id, level)
 		if _combat_accepts(chosen):
 			return chosen
 	var roles := combat_roles()
 	if roles.is_empty() or not AdultCast.combat_complete(roles[0]):
 		return ""
-	return MeshyCharacters.PATH % [AdultCast.combat_asset(roles[0]), level]
+	return MeshyCharacters.tier_path(AdultCast.combat_asset(roles[0]), level)
 
 
 func _legacy_path(level: int) -> String:
@@ -629,6 +682,9 @@ func _reload(level: int) -> void:
 	if animator and not meshy_asset_id.is_empty():
 		# Meshy's own clips do not stand on the floor as delivered.
 		MeshyMotions.ground_own(animator, body.find_child("Skeleton3D", true, false) as Skeleton3D, meshy_asset_id)
+	elif animator and not _own_fighter().is_empty():
+		# Nor do the commissioned fighters' (their fighting stances 2-4 cm deep).
+		MeshyMotions.ground_own(animator, body.find_child("Skeleton3D", true, false) as Skeleton3D, _own_fighter())
 	# Wrists and fingers stay within what a hand can do, in the motion library and in blends too.
 	HandCare.attach(body.find_child("Skeleton3D", true, false) as Skeleton3D, meshy_asset_id)
 	# The forearm turns along its length with the hand (figures built with the joints for it).
@@ -652,6 +708,9 @@ func _reload(level: int) -> void:
 	if active_model_path.begins_with("res://assets/characters/frontier_") and (level < 2 or not look.is_empty()):
 		preload("res://scripts/visuals/roman_faces.gd").apply(body, face_seed, look)
 	_face.bind(body, identity)
+	# The boy, Julia and Silvanus have their own face (FacialMotion.PERSONAS);
+	# every other figure keeps the shared one.
+	_face.set_persona(meshy_asset_id if active_model_path.begins_with("res://assets/meshy/characters/") else "")
 	_bind_cloth_sway()
 	var imported_youth := active_model_path.begins_with("res://assets/characters/hero_meshy_italia_")
 	var civilian_motion := role in ["player", "companion", "regional_worker"] or (role == "resident" and _frontier_identity() in ["", "civilian_man", "civilian_woman", "elder"])
@@ -664,8 +723,12 @@ func _reload(level: int) -> void:
 		stride_scale = lerpf(0.97, 1.03, float(posmod(seed_value, 101)) / 100.0)
 		if _frontier_identity() == "elder":
 			stride_scale *= 0.96
-	_motion.bind(body, civilian_motion and not imported_youth and not _uses_owner_civilian(), identity, stride_scale)
+	# The grown player on his own commissioned figure (combat_hero) walks, runs
+	# and stands on that figure's own Meshy clips, like the boy and the soldiers
+	# (11.12.2026): the civilian solver replaced his run by 130 degrees.
+	_motion.bind(body, civilian_motion and not imported_youth and not _uses_owner_civilian() and _own_fighter().is_empty(), identity, stride_scale)
 	_motion.settle_npc_landing = role in ["resident", "regional_worker", "companion"]
+	_motion.landing_contact_tolerance = OWN_SOLE_DOWN_M if _maps_own_gait_events() else -1.0
 	_pose_dress.clear()
 	if resident_id == "julia":
 		_pose_dress.bind(body)
@@ -953,24 +1016,54 @@ func needs_combat_preparation(technique: String) -> bool:
 	return technique in CharacterMotion.TECHNIQUES and (_uses_youth_mocap() or not _youth_strike(technique).is_empty())
 
 
-## The Meshy boy's library clip for a technique (PLAYER_YOUTH_TECHNIQUES), or [].
+## The player's Meshy library clip for a technique (PLAYER_YOUTH_TECHNIQUES),
+## or []: the Meshy boy, and the grown player on his own Meshy figure.
 func _youth_strike(technique: String) -> Array:
-	if role != "player" or meshy_asset_id != MeshyCharacters.PLAYER_YOUTH or not _uses_owner_civilian() or not animator:
+	var asset := _strike_library_asset() if role == "player" and animator else ""
+	if asset.is_empty() or (asset != MeshyCharacters.PLAYER_YOUTH and technique in NATURAL_TEMPO_PARKED):
 		return []
 	return PLAYER_YOUTH_TECHNIQUES.get(technique, [])
 
 
-## Carries the strike clip over to the boy's rig on first use.
+## Under which name the player carries a strike clip over to his own rig: the
+## Meshy boy by his id; the grown player on combat_hero (Meshy's rig, his own
+## pick-up calibrates the library) by that figure's id; else none.
+func _strike_library_asset() -> String:
+	if meshy_asset_id == MeshyCharacters.PLAYER_YOUTH and _uses_owner_civilian():
+		return meshy_asset_id
+	if age >= 18 and _own_fighter() == str(MeshyCharacters.COMBAT_CAST.player):
+		return _own_fighter()
+	return ""
+
+
+## Carries the strike clip over to the player's rig on first use.
 func _take_strike_clip(strike: Array) -> bool:
 	if strike.is_empty():
 		return false
-	_take_library_clip(str(strike[0]))
-	return animator.has_animation(str(strike[0]))
+	var key := str(strike[0])
+	if animator.has_animation(key):
+		# Carried over earlier (conversation layer): its source must be known.
+		if not _animation_sources.has(key):
+			_animation_sources[key] = animator.get_animation(key)
+	elif is_instance_valid(_motion.skeleton) and MeshyMotions.ensure(animator, _motion.skeleton, _strike_library_asset(), key):
+		_animation_sources[key] = animator.get_animation(key)
+	return animator.has_animation(key)
+
+
+## Seconds the technique lasts on its own clip: guard to guard at the clip's
+## own speed. A parked technique (NATURAL_TEMPO_PARKED) keeps the shared clock.
+static func youth_strike_length(technique: String, strike: Array) -> float:
+	if technique in NATURAL_TEMPO_PARKED:
+		return maxf(0.05, float(CombatRules.TECHNIQUES.get(technique, {}).get("duration", 1.0)))
+	return float(strike[3]) - float(strike[1])
 
 
 ## Second of the strike clip for the domain's progress of the technique: the
-## blow lands in the middle of the active window, guard to guard in between.
+## clip at its own speed from the guard to the guard. A parked technique keeps
+## the timing it had: its blow lands in the middle of the active window.
 static func youth_strike_seconds(technique: String, strike: Array, progress: float) -> float:
+	if technique not in NATURAL_TEMPO_PARKED:
+		return lerpf(float(strike[1]), float(strike[3]), clampf(progress, 0.0, 1.0))
 	var rule: Dictionary = CombatRules.TECHNIQUES.get(technique, {})
 	var duration := maxf(0.05, float(rule.get("duration", 1.0)))
 	var contact := clampf(float(rule.get("windup", 0.0)) + float(rule.get("active", 0.0)) * 0.5, 0.01, duration - 0.01)
@@ -1135,8 +1228,111 @@ func cue(action: String, preferred_style: String = "") -> void:
 		_armed_sequence = (_armed_sequence + 1) % variants.size()
 	elif action == "block" and _can_armed_style("guard_front"):
 		_armed_style = preferred_style if preferred_style in CharacterMotion.SHIELD_GUARDS else "guard_front"
+	if COMBAT_REACTIONS.has(action):
+		_next_reaction(action)
 	_play(action,0,_cue_blend(action))
 	_remaining = animator.current_animation_length if animator and animator.current_animation != "" else 0.8
+
+
+## The next of the figure's own reaction clips. A fall only goes where the
+## body has room to land: a wall or bench along its measured drift passes the
+## turn to the next fall of the figure's file.
+func _next_reaction(action: String) -> void:
+	# Each figure starts its own way into the round (by its node name, so a
+	# run repeats), so a group struck together does not fall as one.
+	_reaction_turn = absi(str(name).hash()) % 6 if _reaction_turn < 0 else _reaction_turn+1
+	if action != "death":
+		return
+	var options: Array = []
+	for name: String in _variant_list(action):
+		if _can_stand_in(name):
+			options.append(name)
+	for step in options.size():
+		if _fall_has_room(str(options[(_reaction_turn+step) % options.size()])):
+			_reaction_turn += step
+			return
+
+
+## Whether the floor along a fall clip's own pelvis travel, plus the upper
+## body lying beyond it, is free of world geometry (collision layer 1).
+func _fall_has_room(name_in_file: String) -> bool:
+	var drift := fall_drift(name_in_file)
+	if drift.length() < .05 or not is_inside_tree():
+		return true
+	var space := get_world_3d().direct_space_state
+	var from := global_position+Vector3.UP*FALL_PROBE_HEIGHT
+	var query := PhysicsRayQueryParameters3D.create(from, from+drift+drift.normalized()*FALL_BODY_REACH, 1)
+	query.collide_with_areas = false
+	return space.intersect_ray(query).is_empty()
+
+
+## Where the body lies at the end of a fall clip of the figure's own file:
+## the root bone's horizontal offset from its rest place, in world space.
+func fall_drift(name_in_file: String) -> Vector3:
+	if not animator or not animator.has_animation(name_in_file):
+		return Vector3.ZERO
+	return root_offset(name_in_file, animator.get_animation(name_in_file).length)
+
+
+## Horizontal offset of the root bone from its rest place at a clip second,
+## in world space; zero without a skeleton or a root position track.
+func root_offset(name_in_file: String, seconds: float) -> Vector3:
+	if not animator or not animator.has_animation(name_in_file) or not is_instance_valid(_motion.skeleton):
+		return Vector3.ZERO
+	var skeleton: Skeleton3D = _motion.skeleton
+	var root := -1
+	for bone in skeleton.get_bone_count():
+		if skeleton.get_bone_parent(bone) < 0:
+			root = bone
+			break
+	if root < 0:
+		return Vector3.ZERO
+	var animation := animator.get_animation(name_in_file)
+	var bone_name := skeleton.get_bone_name(root)
+	for track in animation.get_track_count():
+		if animation.track_get_type(track) != Animation.TYPE_POSITION_3D or str(animation.track_get_path(track).get_concatenated_subnames()) != bone_name:
+			continue
+		var travel := animation.position_track_interpolate(track, clampf(seconds, 0.0, animation.length))-skeleton.get_bone_rest(root).origin
+		return (skeleton.global_basis*travel).slide(Vector3.UP)
+	return Vector3.ZERO
+
+
+## Heading of the root bone at a clip second against its rest, in radians about
+## the figure's up axis (positive: to the figure's left, as rotation.y); zero
+## without a skeleton or a root rotation track. Meshy's turn clips carry their
+## turn here while the figure itself keeps its facing.
+func root_turn(name_in_file: String, seconds: float) -> float:
+	# A library clip is measured on this rig, as library_clip_length takes it.
+	_take_library_clip(name_in_file)
+	if not animator or not animator.has_animation(name_in_file) or not is_instance_valid(_motion.skeleton):
+		return 0.0
+	var skeleton: Skeleton3D = _motion.skeleton
+	var root := -1
+	for bone in skeleton.get_bone_count():
+		if skeleton.get_bone_parent(bone) < 0:
+			root = bone
+			break
+	if root < 0:
+		return 0.0
+	var animation := animator.get_animation(name_in_file)
+	var bone_name := skeleton.get_bone_name(root)
+	for track in animation.get_track_count():
+		if animation.track_get_type(track) != Animation.TYPE_ROTATION_3D or str(animation.track_get_path(track).get_concatenated_subnames()) != bone_name:
+			continue
+		var turned := Basis(animation.rotation_track_interpolate(track, clampf(seconds, 0.0, animation.length)))
+		# The rest-to-pose rotation, expressed in the figure's own frame.
+		var frame := global_basis.inverse() * skeleton.global_basis
+		var change := (frame * turned) * (frame * skeleton.get_bone_rest(root).basis).inverse()
+		var ahead := change * Vector3.FORWARD
+		return atan2(-ahead.x, -ahead.z) if Vector2(ahead.x, ahead.z).length() > 0.01 else 0.0
+	return 0.0
+
+
+## Length of a motion-library clip this figure can play, once taken over to
+## its rig; zero when the figure has no such clip.
+func library_clip_length(action: String) -> float:
+	_take_library_clip(action)
+	return animator.get_animation(action).length if animator and animator.has_animation(action) else 0.0
 
 
 func _has_meshy_axe() -> bool:
@@ -1172,7 +1368,8 @@ func cue_unarmed(action: String) -> bool:
 	# action clock remain in the model and reach us through sample_combat.
 	if not CharacterMotion.TIMING.has(action) or not animator or not _motion.available:
 		return false
-	cue_combat(action, float(CharacterMotion.TIMING[action].z))
+	var strike := _youth_strike(action)
+	cue_combat(action, youth_strike_length(action, strike) if strike.size() == 5 else float(CharacterMotion.TIMING[action].z))
 	return true
 
 
@@ -1280,6 +1477,43 @@ func _brake_carry_phase(run_phase: float) -> float:
 	return fposmod(run_phase - half + mapped, 1.0)
 
 
+## Marcus' own Meshy walk and run hold a sole for very different shares of
+## the cycle (0.44 / 0.163) and put the left foot down at different points
+## (MeshyCharacters.OWNER_CONTACTS). Carrying the share counted from the right
+## heel strike unchanged from his walk into his run turned a sole in early
+## walking stance into one at the run's toe-off; the crossfade then dragged it
+## 15-45 cm over the ground (companion_turn_motion, 10.12.2026). The gait
+## events are mapped instead: strike, toe-off and swing of each foot keep their
+## order and their share of the window in the other clip. Only Marcus, whose
+## two clips carry these measurements; other figures keep the plain carry.
+func _maps_own_gait_events() -> bool:
+	return meshy_asset_id == MeshyCharacters.YOUTH_FRIEND and _uses_owner_civilian() \
+		and _owner_contact("march").size() == 3 and _owner_contact("run").size() == 3
+
+
+## Right strike, right toe-off, left strike, left toe-off and the next right
+## strike as shares of one cycle counted from the right heel strike.
+func _gait_events(action: String) -> Array[float]:
+	var stance := _contact_stance(action)
+	var left := _left_contact_offset(action)
+	return [0.0, stance, left, left + stance, 1.0]
+
+
+func _gait_event_phase(from_action: String, to_action: String, from_phase: float) -> float:
+	var source := _gait_events(from_action)
+	var target := _gait_events(to_action)
+	var at := fposmod(from_phase, 1.0)
+	for index in 4:
+		if source[index] > source[index + 1] or target[index] > target[index + 1]:
+			# Overlapping windows: no ordered events to map.
+			return at
+	for index in 4:
+		if at <= source[index + 1]:
+			var share := (at - source[index]) / maxf(0.00001, source[index + 1] - source[index])
+			return fposmod(lerpf(target[index], target[index + 1], share), 1.0)
+	return at
+
+
 ## Share of one stride a foot bears weight, per figure family and gait.
 func _contact_stance(action: String) -> float:
 	var stance := 0.40 if action == "run" else (0.51 if action == "retreat" else 0.58)
@@ -1301,9 +1535,32 @@ func _contact_stance(action: String) -> float:
 ## The figure's own measured contact timing (MeshyCharacters.OWNER_CONTACTS),
 ## or [] where its clip follows the game's convention.
 func _owner_contact(action: String) -> Array:
-	if action not in ["march", "run"] or not _uses_owner_civilian():
+	if action not in ["march", "run"]:
 		return []
-	return MeshyCharacters.owner_contact(meshy_asset_id, action)
+	if _uses_owner_civilian():
+		return MeshyCharacters.owner_contact(meshy_asset_id, action)
+	var fighter := _own_fighter_gait()
+	return [] if fighter.is_empty() else MeshyCharacters.owner_contact(fighter, action)
+
+
+## The commissioned fighter (MeshyCharacters.COMBAT_CAST) whose own Meshy walk
+## and run this figure plays, or "". These clips were timed with the old
+## company soldiers' convention (1.75 m a running cycle, right heel at phase 0,
+## a sole held 40 % of it), where their own run covers 2.8 m and holds a sole
+## 16-17 % from 0.51 s: the foot lock held the feet in the air and pulled the
+## legs apart (11.12.2026). The grown player on combat_hero walks on his own
+## clips too.
+func _own_fighter_gait() -> String:
+	return "" if _motion.civilian else _own_fighter()
+
+
+## The commissioned fighter (MeshyCharacters.COMBAT_CAST) this figure is shown
+## as, or "".
+func _own_fighter() -> String:
+	if not active_model_path.begins_with(COMBAT_CAST_FILES):
+		return ""
+	var stem := active_model_path.get_file().get_basename()
+	return stem.substr(0, stem.rfind("_"))
 
 
 ## Clip phase of the right heel strike: the foot lock counts its stance from
@@ -1359,7 +1616,7 @@ func _step_off_phase(action: String) -> float:
 		return 0.0
 	if _gait_comparison != null:
 		return float(_gait_comparison.stance[action]) * 0.5
-	if role == "enemy":
+	if role == "enemy" and _owner_contact(action).is_empty():
 		return ENEMY_STEP_OFF_PHASE
 	# Standing soles are beneath the hips, not at a forward heel strike.
 	# Enter at mid-stance so the first planted foot supports only half a
@@ -1386,7 +1643,7 @@ func _sample_combat_pose(technique: String, progress: float, preparing: bool = f
 			animator.play(key, 0.0)
 		animator.seek(youth_strike_seconds(technique, strike, progress), true)
 		animator.advance(0.0)
-		_motion.stabilize_authored_support(_authored_combat_anchors, str(strike[4]))
+		_motion.stabilize_authored_support(_authored_combat_anchors, str(strike[4]), true)
 	elif _uses_youth_mocap() and animator.has_animation(technique):
 		# The domain owns elapsed time and contact windows. Use that exact
 		# phase, not an independently advancing cosmetic attack timer.
@@ -1430,6 +1687,9 @@ func locomotion_stride(action: String) -> float:
 		return float(YOUTH_MOCAP_STRIDES[action])*model_scale
 	if _uses_owner_civilian() and MeshyCharacters.owner_stride(meshy_asset_id, action) > 0.0:
 		return MeshyCharacters.owner_stride(meshy_asset_id, action) * model_scale
+	var fighter := _own_fighter_gait()
+	if not fighter.is_empty() and MeshyCharacters.owner_stride(fighter, action) > 0.0:
+		return MeshyCharacters.owner_stride(fighter, action) * model_scale
 	if _motion.available and _motion.civilian:
 		return maxf(0.01, _motion.gait_stride(action, speed / model_scale, _stride_turn_rate) * model_scale)
 	var soldier_gait := active_model_path.begins_with("res://assets/soldiers/") or active_model_path.begins_with("res://assets/meshy/characters/") or active_model_path.begins_with("res://assets/characters/hero_meshy_italia_")
@@ -1455,11 +1715,13 @@ func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: floa
 	# The layer is told which Meshy clip the body already plays, so it never
 	# doubles the same gesture on top of it.
 	var body_length := animator.current_animation_length if animator and not str(animator.current_animation).is_empty() else 0.0
-	_dialog_performance.sample(animator,_motion.skeleton,_library_asset(),is_speaker,cue_id,seconds,span,_file_clip,body_length)
+	# The line's feeling (owner request 11.12.2026) chooses the gesture and the face.
+	var mood := LineMoods.of(cue_id, is_speaker)
+	_dialog_performance.sample(animator,_motion.skeleton,_library_asset(),is_speaker,cue_id,seconds,span,_file_clip,body_length,mood)
 	var smile := 0.0
 	if is_speaker and meshy_asset_id == "story_rutilus" and cue_id == "capua_rutilus_hearth":
 		smile = smoothstep(.20, .64, seconds) * (1.0 - smoothstep(.89, 1.48, seconds))
-	_face.sample_dialogue_expression(seconds, is_speaker, "joke" in cue_id or "react_help" in cue_id, _dialog_performance.last_weight, smile)
+	_face.sample_dialogue_expression(seconds, is_speaker, "joke" in cue_id or "react_help" in cue_id, _dialog_performance.last_weight, smile, cue_id, mood)
 	_apply_gaze(1.0/60)
 	_update_pose_dress()
 	return true
@@ -1547,7 +1809,8 @@ func _play(action: String, normalized: float, blend: float) -> void:
 		# until the next stance takes over instead of jumping back to its start.
 		looping = bool((MeshyMotions.catalog().get(name_in_file, {}) as Dictionary).get("loop", false))
 	var animation := _playback_animation(name_in_file, looping)
-	if _clip_variant_count(action) > 1:
+	# A reaction runs once; the next blow, not the clip's end, takes the next one.
+	if _clip_variant_count(action) > 1 and not COMBAT_REACTIONS.has(action):
 		_variant_left = animation.length * (1.0 - phase)
 	# Every bound CharacterMotion rig already owns the skeletal crossfade.
 	# Let the imported clip produce its unblended destination pose; otherwise
@@ -1569,12 +1832,16 @@ func _clip_variant(action: String) -> String:
 	var listed := _variant_list(action)
 	if action == "idle" and _takes_idle_breaks() and not _idle_breaks_free():
 		# Busy (a load, a word, a sword, a pose): the stance without breaks.
-		listed = CLIP_VARIANTS.idle if _uses_owner_civilian() else []
+		# A film figure keeps the plain stance: Idle 2's stretch with its look
+		# aside is a gesture its shot does not author (VID-A E4/E5, Julia
+		# looked away from her bread; regie Messlatte 6).
+		listed = CLIP_VARIANTS.idle if _uses_owner_civilian() and not _cinematic_detail else []
 	var options: Array = []
 	for name: String in listed:
 		if _can_stand_in(name):
 			options.append(name)
-	return action if options.is_empty() else str(options[_variant_turn % options.size()])
+	var turn := maxi(_reaction_turn, 0) if COMBAT_REACTIONS.has(action) else _variant_turn
+	return action if options.is_empty() else str(options[turn % options.size()])
 
 
 func _clip_variant_count(action: String) -> int:
@@ -1600,6 +1867,8 @@ func _can_stand_in(name: String) -> bool:
 func _variant_list(action: String) -> Array:
 	if role == "player" and meshy_asset_id == MeshyCharacters.PLAYER_YOUTH and PLAYER_YOUTH_CLIPS.has(action) and not animator.has_animation(action):
 		return PLAYER_YOUTH_CLIPS[action]
+	if COMBAT_REACTIONS.has(action) and active_model_path.begins_with(COMBAT_CAST_FILES):
+		return COMBAT_REACTIONS[action]
 	if action == "idle" and _takes_idle_breaks():
 		return YOUTH_IDLE_BREAKS if _library_asset() == CIVIL_YOUTH_LIBRARY else IDLE_BREAKS
 	if CLIP_VARIANTS.has(action) and _uses_owner_civilian():
@@ -2347,6 +2616,8 @@ func _process(delta: float) -> void:
 		if is_instance_valid(_resident_prop):
 			_resident_prop.hide()
 		_ground_youth()
+		# A film-posed face with its own blink rhythm keeps blinking.
+		_face.tick_posed(delta, detail)
 		# Cinematic talk poses remain manually sampled; explicit social gaze
 		# is applied only after the authored pose. Combat samples stay pure.
 		if not _service_external and is_instance_valid(_social_focus.target()):
@@ -2364,6 +2635,8 @@ func _process(delta: float) -> void:
 				var carry_phase := fposmod(phase - _contact_offset(clip) + _contact_offset(next), 1.0) if clip in ["march", "run"] and next in ["march", "run"] else 0.0
 				if clip == "run" and next == "march":
 					carry_phase = fposmod(_brake_carry_phase(fposmod(phase - _contact_offset("run"), 1.0)) + _contact_offset("march"), 1.0)
+				if clip == "march" and next == "run" and _maps_own_gait_events():
+					carry_phase = fposmod(_gait_event_phase("march", "run", fposmod(phase - _contact_offset("march"), 1.0)) + _contact_offset("run"), 1.0)
 				if next in ["march", "run"] and clip not in ["march", "run"]:
 					carry_phase = _step_off_phase(next)
 				_play(next, carry_phase, _locomotion_blend(next, 0.20 if _uses_youth_mocap() else (ENEMY_RECOVER_BLEND if role == "enemy" and clip in ENEMY_CUE_BLENDS else 0.13)))
@@ -2417,7 +2690,11 @@ func _takes_idle_breaks() -> bool:
 
 
 func _idle_breaks_free() -> bool:
-	if not _takes_idle_breaks():
+	# A film figure (set_cinematic_detail) makes only the gestures its shot
+	# authors: a break taken at random repeats across shots and can say what
+	# the scene does not (VID-A E4: a scratch at the head read as a giggle;
+	# regie Messlatte 6, at most one deliberate gesture per figure and shot).
+	if not _takes_idle_breaks() or _cinematic_detail:
 		return false
 	return speed < 0.05 and absf(_turn_rate) < 0.2 and detail <= 1 and not _posed and not _service_external \
 		and _combat_id.is_empty() and _combat_preparing.is_empty() and not _carrying_jug and not _has_sword and not _loaned_gear \
@@ -2476,6 +2753,21 @@ func _turn_contacts_wanted() -> bool:
 	if not _uses_locomotion_phases() or clip != "idle":
 		return false
 	return locomotion_phase == LocomotionPhases.Phase.TURN_IN_PLACE or (_turn_contacts_active and not _motion._turn_step_side.is_empty())
+
+
+## Largest JawOpen weight of this figure's face for a voice-driven mouth.
+func face_jaw_cap() -> float:
+	return _face.jaw_cap()
+
+
+## The feeling a line leaves on this face until the next line
+## (scripts/story/line_moods.gd); "neutral" clears it.
+func set_face_mood(mood: String) -> void:
+	_face.set_mood(mood)
+
+
+func face_mood() -> String:
+	return _face.current_mood()
 
 
 func gaze_anchor() -> Vector3:
@@ -2567,6 +2859,10 @@ func _apply_gaze(delta: float) -> void:
 		_work_gaze = _work_gaze.lerp(_work_gaze_goal, 1.0 - exp(-4.0 * clampf(delta, 0.0, 0.1)))
 		point = _work_gaze_point()
 		natural_scan = false
+		# A film figure's eyes on its work are authored by the shot (VID-A:
+		# Julia's on the bread, Silvanus' on the hinge post); without this a
+		# resident's head followed the clip and Julia looked aside in E4.
+		relevant = relevant or _cinematic_detail
 	_gaze.apply(delta, global_basis, point, clip, relevant and _gaze_allowed(), natural_scan, upper_body)
 
 
@@ -2847,5 +3143,5 @@ func world_foot_supported(side: String) -> bool:
 	# bears while the ankle is down at its standing height.
 	if _uses_owner_civilian() and is_instance_valid(_motion.skeleton) and _motion._ids.has("Foot_" + side):
 		var foot: int = _motion._ids["Foot_" + side]
-		return _motion.skeleton.get_bone_global_pose(foot).origin.y <= _motion.skeleton.get_bone_global_rest(foot).origin.y + 0.015
+		return _motion.skeleton.get_bone_global_pose(foot).origin.y <= _motion.skeleton.get_bone_global_rest(foot).origin.y + OWN_SOLE_DOWN_M
 	return _motion.world_foot_supported(side)

@@ -213,6 +213,7 @@ func present(beat: Dictionary, index: int, total: int) -> void:
 	_advance_pending = false
 	_skip_pending = false
 	_chapter.text = str(beat.get("chapter", "Ein neues Leben"))
+	_chapter.visible = not _chapter.text.is_empty()
 	_location.text = str(beat.get("location", ""))
 	_location.visible = not _location.text.is_empty()
 	var who := str(beat.get("speaker", ""))

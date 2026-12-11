@@ -2,7 +2,7 @@
 
 Erzeugt von `tools/audio/verify_sfx.py`. Grenzwerte: True Peak ≤ −1 dBTP, keine geclippten Samples, DC-Offset ≤ 0,005, Einzelklänge beginnen und enden unter 0,01 (klickfrei), Schleifen ohne Sprung an der Nahtstelle.
 
-**Ergebnis: 131 von 131 Dateien bestanden.**
+**Ergebnis: 148 von 148 Dateien bestanden.**
 
 | Datei | Ereignis (API) | Dauer s | Peak dBFS | True Peak dBTP | LUFS | Clips | Herkunft/Lizenz | Ergebnis |
 |---|---|---|---|---|---|---|---|---|
@@ -136,4 +136,21 @@ Erzeugt von `tools/audio/verify_sfx.py`. Grenzwerte: True Peak ≤ −1 dBTP, ke
 | `audio/sfx/footstep/gravel_01.wav` | `play_footstep("gravel")` | 0.188 | -10.0 | -9.85 | -27.72 | 0 | eigene prozedurale Synthese, tools/audio/synth_sfx.py, seed 1128 · Projektlizenz (keine Drittrechte) | bestanden |
 | `audio/sfx/footstep/gravel_02.wav` | `play_footstep("gravel")` | 0.128 | -10.0 | -9.84 | -25.48 | 0 | eigene prozedurale Synthese, tools/audio/synth_sfx.py, seed 1129 · Projektlizenz (keine Drittrechte) | bestanden |
 | `audio/sfx/footstep/gravel_03.wav` | `play_footstep("gravel")` | 0.139 | -10.0 | -9.96 | -24.53 | 0 | eigene prozedurale Synthese, tools/audio/synth_sfx.py, seed 1130 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/coin_cup_00.wav` | `unbound` | 0.524 | -6.0 | -5.67 | -20.58 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7001 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/coin_cup_01.wav` | `unbound` | 0.5 | -6.0 | -5.85 | -22.37 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7002 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/coin_cup_02.wav` | `unbound` | 0.499 | -6.0 | -5.75 | -22.15 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7003 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/drip_loop_00.wav` | `unbound` | 9.0 | -16.0 | -15.99 | -41.15 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7004 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/fire_loop_00.wav` | `unbound` | 10.0 | -18.0 | -17.59 | -42.16 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7005 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/knife_crust_00.wav` | `unbound` | 0.75 | -14.0 | -13.87 | -37.22 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7006 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/knife_crust_01.wav` | `unbound` | 0.75 | -14.0 | -13.39 | -39.54 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7007 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/knife_crust_02.wav` | `unbound` | 0.75 | -14.0 | -13.99 | -36.12 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7008 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/cart_far_00.wav` | `unbound` | 5.99 | -22.0 | -22.0 | -40.62 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7009 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/march_far_00.wav` | `unbound` | 5.85 | -22.0 | -22.0 | -45.52 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7010 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/limp_00.wav` | `unbound` | 3.781 | -16.0 | -15.95 | -35.33 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7011 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/limp_01.wav` | `unbound` | 3.876 | -16.0 | -15.99 | -36.28 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7012 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/rain_loop_00.wav` | `unbound` | 12.0 | -14.0 | -13.94 | -31.01 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7013 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/splash_00.wav` | `unbound` | 1.2 | -8.0 | -7.95 | -28.52 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7014 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/splash_01.wav` | `unbound` | 1.2 | -8.0 | -7.99 | -32.3 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7015 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/splash_02.wav` | `unbound` | 1.2 | -8.0 | -7.83 | -28.55 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7016 · Projektlizenz (keine Drittrechte) | bestanden |
+| `audio/sfx/room/leak_loop_00.wav` | `unbound` | 6.0 | -18.0 | -17.99 | -32.51 | 0 | eigene prozedurale Synthese, tools/audio/synth_room_sfx.py, seed 7017 · Projektlizenz (keine Drittrechte) | bestanden |
 | `frontier_ambience.wav` | `main.gd FrontierAmbience (Ambience-Bus, Endlosschleife)` | 8.0 | -15.86 | -15.73 | -31.82 | 0 | vorhandene Projektdatei, prozedural erzeugt von tools/build_frontier_ambience.py (nicht von diesem Branch) · Projektlizenz (eigene Synthese) | bestanden |

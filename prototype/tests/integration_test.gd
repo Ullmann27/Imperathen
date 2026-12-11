@@ -73,12 +73,9 @@ func _run() -> void:
 	game._opening_next()
 	_check(game.screen == "opening" and game.opening_sequence.id == "childhood_home", "I-00 chains into the family childhood prologue")
 	game._opening_skip()
-	_check(game.screen == "opening" and str(game.opening_sequence.beats[game.opening_index].get("id", "")) == "i01_a_choice", "Skipping the family prologue stops at the open I-01 choice")
-	game.opening_overlay.choice_requested.emit("i01_yard")
-	game._opening_skip()
-	_check(game.screen == "opening", "Skipping the family prologue retains its explicit first objective")
-	game._opening_next()
+	# I-01 VID-A v4: skipping the family film hands over to play without choosing.
 	_check(game.screen == "playing", "New game starts an active world only after both authored openings")
+	_check(str(Childhood.view(game.model.data).get("stage", "")) == "i01_choice", "Skipping the family prologue leaves the open I-01 morning choice to the player")
 	_check(int(game.model.data.player.age) == 12, "A new life starts as a child")
 	_check(FileAccess.file_exists(game.SAVE_PATH), "New game creates a real save")
 	# The following original chapter/recruitment/strategy journey is a legacy

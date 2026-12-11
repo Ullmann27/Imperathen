@@ -134,7 +134,7 @@ func build(profile: String) -> int:
 
 
 func _scene(role: String, tier: int) -> PackedScene:
-	var path := Characters.PATH % [AdultCast.combat_asset(role), tier]
+	var path := Characters.tier_path(AdultCast.combat_asset(role), tier)
 	if not _scenes.has(path):
 		_scenes[path] = load(path) as PackedScene
 	return _scenes[path]

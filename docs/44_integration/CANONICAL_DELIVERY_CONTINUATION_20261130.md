@@ -54,8 +54,9 @@ ihre Eignung für das tatsächliche GitLab-Artefaktgrößenlimit ist gesondert z
   Publisher-Vorlage darf ihn nicht zurücksetzen.
 - Die bestehende GitLab-Rootkonfiguration und alle Includes bleiben bytegleich.
 - Die Registrytests verwenden die tatsächlich vorhandene Datei
-  `tests/apk_retention_local_store_test.py`; der ältere Zwischenname existiert
-  in der gemeinsamen Integration nicht mehr.
+  `tests/apk_retention_local_test.py` (vormals
+  `tests/apk_retention_local_store_test.py`, im Integrationszweig umbenannt;
+  alle Testmethoden sind erhalten).
 - Der lokale Cache behält sein eigenes Schema
   `imperathen.apk-local-cache/v1` und wird nicht zur Release-Autorität. Seine
   Prüf-API erhält nur die optionale explizite Signiererumgebung, damit die

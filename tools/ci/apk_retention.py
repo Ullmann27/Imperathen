@@ -552,6 +552,7 @@ class Store:
     def result(self, status: str) -> dict:
         return {"schema": SCHEMA, "project": PROJECT, "status": status, "keep": KEEP,
                 "scope": "local_cache_and_transport", "release_inventory_authority": False,
+                "global_storage_limit_verified": False,
                 "retained": self._ordered(), "pending_transaction": self.state["transaction"] is not None,
                 "pending_local_evictions": self.state["pending_evictions"],
                 "remote_delete_plan": self.state["remote_delete_plan"],

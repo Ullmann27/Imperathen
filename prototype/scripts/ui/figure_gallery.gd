@@ -18,7 +18,7 @@ const RESIDENTS := {"sextus":["Sextus","Dorfschmied · Valdora"], "vibius":["Vib
 	"cassia":["Cassia","Händlerin · Valdora"], "severus":["Severus","Wachausbilder · Valdora"],
 	"magister_titus":["Magister Titus","Veteran und Ausbilder · Übungsplatz"],
 	"gaius":["Gaius","Töpfer · Valdora"], "felix":["Felix","Fassbinder · Valdora"], "octavia":["Octavia","Weinbäuerin · Valdora"],
-	"terentia":["Terentia","Töpferhelferin · Valdora"], "philon":["Philon","Hafen von Ostia"],
+	"terentia":["Terentia Prima","Lagerverwalterin · Aquileia"], "philon":["Philon","Hafen von Ostia"],
 	"rutilus":["Rutilus","Capua"], "malchio":["Malchio","Capua"],
 	"hilarus":["Hilarus","Müller · Valdora"], "marcellus":["Marcellus","Lagerarbeiter · Valdora"],
 	"leontius":["Leontius","Hirte · Valdora"], "cassian":["Cassian","Schreiber · Valdora"],

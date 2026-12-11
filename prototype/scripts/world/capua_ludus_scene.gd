@@ -5,6 +5,7 @@ const Art := preload("res://scripts/world/village_art.gd")
 const Person := preload("res://scripts/visuals/village_person.gd")
 const Story := preload("res://scripts/domain/capua_ludus.gd")
 const Cast := preload("res://scripts/visuals/adult_cast.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const JUG := preload("res://assets/legio/water_pitcher.glb")
 const TABLET := preload("res://assets/legio/sextus_tablet.glb")
 const BASKET := preload("res://assets/legio/neighbour_basket.glb")
@@ -214,6 +215,7 @@ func _actor(id: String, age: int) -> void:
 	anchor.add_child(person)
 	person.set_cinematic_detail(true)
 	if not person.configure_named_adult(id,age) or not Cast.accepts(id,person.active_model_path):
+		CastReport.note_named(null, "capua", id, id.capitalize())
 		remove_child(anchor)
 		anchor.free()
 		return

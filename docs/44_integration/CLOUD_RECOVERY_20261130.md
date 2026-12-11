@@ -27,3 +27,18 @@ are deliberately not substituted with older files in this recovery parent.
 The prepared Render Dockerfile now calls the new portable installer for all four
 components and passes its fully verified receipt. No Docker build, Render resource,
 GitLab manual execution or new APK is claimed by this checkpoint.
+
+
+## Verified publisher follow-up
+
+A further isolated follow-up adds the fixed-project Generic Package Registry
+transport and hooks the separately owned QA retention guard into the manual
+candidate controller. It streams the APK without a second large local copy,
+reads every remote byte back and binds actual package/file IDs. Fourteen
+synthetic protocol controls and the forty existing small controls passed again
+in a small reconstructed source fixture; the exact input bytes and genuine
+console logs are preserved under evidence/registry_publisher_controls_20261130/.
+No real HTTP package upload, DELETE, engine execution or Android build is
+claimed by these unit/control results. The global cross-provider five-version
+limit remains explicitly unverified; the guard's deletion scope is only the
+owned GitLab QA package cohort.

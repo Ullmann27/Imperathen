@@ -145,3 +145,13 @@ mit --provider render; der historische SDK-Nachdownload wird dort nicht mehr
 verwendet. Dieser Dockerpfad ist weiterhin nicht gebaut oder deployt. Ein
 unbekanntes Render-Kosten-/Kontingentlimit wird durch diese Textänderung nicht
 überwunden.
+
+
+Die manuelle GitLab-Kandidatenveröffentlichung verwendet jetzt die feste Generic-
+Paketablage imperathen-qa-apk in Projekt 89577832, mit vollständigem HTTPS-
+Download-Readback aller acht Dateien einschließlich des zuletzt veröffentlichten
+Manifests. Die große APK ist kein Job-Artefakt. Die anschließende bewachte
+Fünferrotation betrifft nur diese bestätigte QA-Kohorte; die globale Verknüpfung
+mit anderen Providern bleibt offen. Der parallel erhaltene strenge
+GitHub-Releasepublisher für at.heinz.imperathen und sein GitHub-Releases-Backend
+werden dadurch nicht verändert oder durch eine QA-Ausnahme freigegeben.

@@ -157,20 +157,21 @@ class RecipeExecutionTest(unittest.TestCase):
         release, build = CI.recipe(ROOT, "release", "build", execute=True)
         _, visual = CI.recipe(ROOT, "release", "visual", execute=True)
         self.assertEqual(release["sha256"], CI.LEGACY.WORKFLOW_SHA256)
-        self.assertEqual(len(build["steps"]), 28)
-        self.assertEqual(len(visual["steps"]), 16)
+        self.assertEqual(len(build["steps"]), 29)
+        self.assertEqual(len(visual["steps"]), 17)
         self.assertIn("motion_quality", "\n".join(s.get("run", "") for s in build["steps"]))
         snapshot_spec, snapshot = CI.recipe(ROOT, "playable-snapshot", "build", execute=True)
-        self.assertEqual(snapshot_spec["sha256"], "329ffb3b8f1b3ce39d82c332c9291e127d6aa8a910c2993dd184d3b8b16611ec")
-        self.assertEqual(len(snapshot["steps"]), 31)
-        self.assertEqual(snapshot["steps"][:22], build["steps"][:22])
-        self.assertIn("--only import motion_measurement", snapshot["steps"][24]["run"])
-        self.assertIn("xvfb-run -a", snapshot["steps"][25]["run"])
-        self.assertIn("capture_evolution_snapshot.py", snapshot["steps"][25]["run"])
-        self.assertIn("artifacts/test-snapshot/evolution-capture", snapshot["steps"][25]["run"])
-        self.assertNotIn("continue-on-error", snapshot["steps"][25])
-        self.assertIn("record_test_candidate_status.py", snapshot["steps"][26]["run"])
-        self.assertIn("--test-snapshot --qa-package", snapshot["steps"][28]["run"])
+        self.assertEqual(snapshot_spec["sha256"], "7dad53f43770f049e9e70d87d1d22e641dc0963a54c3052e9e8519f4eca9f000")
+        self.assertEqual(len(snapshot["steps"]), 32)
+        self.assertEqual(snapshot["steps"][:23], build["steps"][:23])
+        self.assertIn("character_contact character_visibility", snapshot["steps"][24]["run"])
+        self.assertIn("--only import motion_measurement", snapshot["steps"][25]["run"])
+        self.assertIn("xvfb-run -a", snapshot["steps"][26]["run"])
+        self.assertIn("capture_evolution_snapshot.py", snapshot["steps"][26]["run"])
+        self.assertIn("artifacts/test-snapshot/evolution-capture", snapshot["steps"][26]["run"])
+        self.assertNotIn("continue-on-error", snapshot["steps"][26])
+        self.assertIn("record_test_candidate_status.py", snapshot["steps"][27]["run"])
+        self.assertIn("--test-snapshot --qa-package", snapshot["steps"][29]["run"])
         with self.assertRaisesRegex(ValueError, "does not define"):
             CI.recipe(ROOT, "playable-snapshot", "visual", execute=False)
 
@@ -178,7 +179,7 @@ class RecipeExecutionTest(unittest.TestCase):
         sys.path.insert(0,str(ROOT/"tools"))
         from android_test_snapshot_evidence import REQUIRED_CHECKS, RESULT_FILES
         _,job=CI.recipe(ROOT,"playable-snapshot","build",execute=True)
-        core=job["steps"][22]["run"].replace("\\\n","")
+        core=job["steps"][23]["run"].replace("\\\n","")
         command=shlex.split(core[core.index("python3"):])
         selected=command[command.index("--only")+1:]
         self.assertEqual(len(selected),45)
@@ -219,6 +220,7 @@ class RecipeExecutionTest(unittest.TestCase):
                              ("playable-snapshot", "well_rope_splash"),
                              ("playable-snapshot", "i01_water_fx_native"),
                              ("playable-snapshot", "locomotion_phase"),
+                             ("playable-snapshot", "character_visibility"),
                              ("playable-snapshot", "capture_evolution_snapshot.py")):
             with self.subTest(recipe=recipe, gate=gate), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)

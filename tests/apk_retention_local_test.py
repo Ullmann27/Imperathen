@@ -185,8 +185,47 @@ sys.exit(4)
         self.assertEqual("imperathen.apk-local-cache/v1", result["schema"])
         self.assertEqual("local_cache_and_transport", result["scope"])
         self.assertFalse(result["release_inventory_authority"])
+        self.assertFalse(result["global_storage_limit_verified"])
         self.assertFalse(result["product_release_approved"])
         self.assertFalse(result["remote_deletion_performed_by_this_tool"])
+
+
+    def test_individually_valid_signing_and_package_variants_share_only_local_cache(self):
+        # This cache never claims update compatibility or a global published FIFO.
+        # Each candidate must still pass the unchanged fresh individual verifier.
+        for number in range(1, 7):
+            item = self.item(number)
+            item.signing["signer_certificates_sha256"] = [hashlib.sha256(str(number).encode()).hexdigest()]
+            if number % 2 == 0:
+                item.build["package"] = "at.heinz.imperathen"
+                item.validation["expected_package"] = item.build["package"]
+                item.validation["manifest"]["package"] = item.build["package"]
+            item.write()
+            # HTTPS readback creates no remote deletion plan for the cache.
+            with mock.patch.object(r.urllib.request, "build_opener",
+                                   return_value=mock.Mock(open=mock.Mock(return_value=Response(item.data)))):
+                result = self.admit(item, url="https://download.example.test/a.apk")
+        self.assertEqual(5, len(result["retained"]))
+        self.assertEqual({self.item(n).sha for n in range(2, 7)},
+                         {entry["sha256"] for entry in result["retained"]})
+        self.assertFalse((self.path / (self.item(1).sha + ".apk")).exists())
+        self.assertTrue(all(self.item(n).apk.read_bytes() == self.item(n).data for n in range(1, 7)))
+        self.assertEqual([], result["remote_delete_plan"])
+        self.assertFalse(result["release_inventory_authority"])
+        self.assertFalse(result["global_storage_limit_verified"])
+        self.assertFalse(result["product_release_approved"])
+
+    def test_pinned_signer_environment_survives_local_cache_merge_without_ambient_token(self):
+        item = self.item(1)
+        environment = {"JAVA_HOME": "/pinned/test-jdk", "PATH": os.defpath, "LANG": "C.UTF-8"}
+        with mock.patch.dict(os.environ, {"JAVA_HOME": "/wrong/global-jdk", "CI_JOB_TOKEN": "SYNTHETIC_SECRET"}), \
+                mock.patch.object(r, "verify_signing_identity", return_value=deepcopy(item.signing)) as signing:
+            proof = r.verify_reports(*item.args()[:3], item.sha, len(item.data), item.args()[3],
+                                     signer_environment=environment)
+        signing.assert_called_once_with(item.apk, item.args()[3], expected_sha256=None,
+                                        environment=environment)
+        self.assertNotIn("CI_JOB_TOKEN", signing.call_args.kwargs["environment"])
+        self.assertEqual(item.signing, proof["fresh_signing_identity"])
 
     def test_legacy_store_is_rejected_without_migration_or_deletion(self):
         for name in [r.MARKER, r.LEDGER]:

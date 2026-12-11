@@ -9,6 +9,8 @@ const Registry = preload("res://scripts/domain/person_registry.gd")
 const MeshyCore = preload("res://scripts/character_core/meshy_core_adapter.gd")
 const Calendar = preload("res://scripts/domain/world_calendar.gd")
 const Era = preload("res://scripts/domain/era_registry.gd")
+const MeshyCharacters = preload("res://scripts/visuals/meshy_character_registry.gd")
+const AdultCast = preload("res://scripts/visuals/adult_cast.gd")
 var checks := 0
 var failures: Array[String] = []
 var capture_dir := ""
@@ -94,7 +96,9 @@ func _walk_and_reply(visit: City, world: World, expected_family: String) -> void
 		movement.y = 0.0
 		var current_phase := float(leader.get_meta("city_watch_gait_phase", 0.0))
 		if movement.length() > .003:
-			var stride: float = patrol.Soldier.STRIDES.march
+			# The leader is the officer's own Meshy figure (COMBAT_CAST), no longer
+			# the locked company rig whose STRIDES soldier_visual.gd keeps.
+			var stride: float = MeshyCharacters.owner_stride(AdultCast.combat_asset("officer"), "march")
 			var expected_phase := previous_phase + movement.length() / stride
 			march_phase_error = maxf(march_phase_error, absf(wrapf(current_phase - expected_phase, -0.5, 0.5)))
 			var figure := leader.get_node("Soldier") as Node3D

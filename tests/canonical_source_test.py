@@ -168,15 +168,15 @@ class CandidatePublicationTest(unittest.TestCase):
         for changed in ("missing", "failed", "optional", "wrong_index", "false_exit"):
             result = copy.deepcopy(self.result)
             if changed == "missing":
-                result["steps"].pop(22)
+                result["steps"].pop(23)
             elif changed == "failed":
-                result["steps"][22]["status"] = "skipped_after_required_failure"
+                result["steps"][23]["status"] = "skipped_after_required_failure"
             elif changed == "optional":
-                result["steps"][22]["status"] = "original_optional_input_unavailable"
+                result["steps"][23]["status"] = "original_optional_input_unavailable"
             elif changed == "wrong_index":
-                result["steps"][22]["index"] = 23
+                result["steps"][23]["index"] = 24
             else:
-                result["steps"][22]["exit_code"] = False
+                result["steps"][23]["exit_code"] = False
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 CS.publication_contract(result, self.receipt, self.job)
 
@@ -280,6 +280,8 @@ class CandidatePublicationTest(unittest.TestCase):
             stack.enter_context(patch.object(CS.CI, "provider_identity", return_value=self.receipt))
             stack.enter_context(patch.object(CS, "checkout_fresh", side_effect=fresh))
             stack.enter_context(patch.object(CS.CI, "source_receipt", return_value=self.receipt))
+            preflight = stack.enter_context(patch.object(CS, "registry_preflight", return_value={
+                "package_metadata_read_verified": True, "write_permission_tested": False}))
             stack.enter_context(patch.object(CS.CI, "recipe", return_value=(self.spec, self.job)))
             stack.enter_context(patch.object(CS, "run_control", side_effect=command))
             stack.enter_context(patch.object(CS.CI, "toolchain_receipt", return_value=toolchain))
@@ -295,6 +297,7 @@ class CandidatePublicationTest(unittest.TestCase):
             code = CS.execute("candidate", incoming)
 
         registry_path = output / "registry-receipt.json"
+        preflight.assert_called_once_with(source, self.receipt, token)
         signer = Path(toolchain["toolchain"]["android_sdk_root"]) / "build-tools/35.0.1/apksigner"
         expected = {"JAVA_HOME": toolchain["toolchain"]["java_home"],
                     "PATH": os.defpath, "LANG": "C.UTF-8"}
@@ -525,6 +528,112 @@ class CaptureDiagnosticTransferTest(unittest.TestCase):
             CS.collect_diagnostics(self.root, self.output)
 
 
+class RegistryPreflightTest(unittest.TestCase):
+    def publisher(self):
+        publisher = Mock()
+        publisher.PACKAGE_NAME = "imperathen-qa-apk"
+        publisher.API_ROOT = "/api/v4/projects/89577832/packages"
+        publisher.actual_job.return_value = {"id": 123, "project_id": 89577832}
+        publisher.RegistryClient.return_value.list_all.return_value = [
+            {"id": 1, "name": "imperathen-qa-apk", "package_type": "generic", "version": "fixture-1"},
+            {"id": 2, "name": "imperathen-qa-apk-not-managed", "package_type": "generic", "version": "fixture-2"},
+        ]
+        return publisher
+
+    def test_preflight_reads_actual_job_and_complete_fixed_namespace_without_writes(self):
+        publisher = self.publisher()
+        receipt = {"job_id": "123", "pipeline_id": "456", "ci_control_commit": "c" * 40}
+        with patch.object(CS.CI, "_module", return_value=publisher):
+            result = CS.registry_preflight(ROOT, receipt, "unit-transport-token")
+        client = publisher.RegistryClient.return_value
+        publisher.RegistryClient.assert_called_once_with("unit-transport-token")
+        publisher.actual_job.assert_called_once_with(client, receipt)
+        client.list_all.assert_called_once_with(publisher.API_ROOT, {
+            "package_type": "generic", "package_name": publisher.PACKAGE_NAME})
+        self.assertEqual(result["existing_packages"], [{"id": 1, "version": "fixture-1"}])
+        self.assertTrue(result["package_metadata_read_verified"])
+        for key in ("write_permission_tested", "apk_download_verified", "retention_verified", "release_approved"):
+            self.assertFalse(result[key])
+        self.assertNotIn("unit-transport-token", json.dumps(result))
+        self.assertEqual([call[0] for call in client.method_calls], ["list_all"])
+
+    def test_invalid_job_or_package_metadata_cannot_look_like_a_successful_probe(self):
+        publisher = self.publisher()
+        with patch.object(CS.CI, "_module", return_value=publisher):
+            publisher.actual_job.side_effect = PermissionError("Registry HTTP status 403")
+            with self.assertRaisesRegex(PermissionError, "403"):
+                CS.registry_preflight(ROOT, {}, "unit-transport-token")
+            publisher.RegistryClient.return_value.list_all.assert_not_called()
+            publisher.actual_job.side_effect = None
+            for field, value in (("id", True), ("id", -1), ("version", ""), ("package_type", "maven")):
+                row = {"id": 1, "name": "imperathen-qa-apk", "package_type": "generic", "version": "fixture-1"}
+                row[field] = value
+                publisher.RegistryClient.return_value.list_all.return_value = [row]
+                with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, "malformed"):
+                    CS.registry_preflight(ROOT, {}, "unit-transport-token")
+
+    def test_denied_probe_stops_candidate_before_tool_download_or_build(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            control = Path(temporary)
+            receipt = {"product_source_commit": "a" * 40, "product_source_tree": "b" * 40}
+            def fresh(root, environment):
+                (root / "tools/ci").mkdir(parents=True)
+                (root / "tools/ci/canonical_source.py").write_bytes(Path(CS.__file__).read_bytes())
+                return {"resolved_commit": "a" * 40, "resolved_tree": "b" * 40}
+            with ExitStack() as stack:
+                stack.enter_context(patch.object(CS.CI, "provider_identity", return_value={}))
+                stack.enter_context(patch.object(CS, "checkout_fresh", side_effect=fresh))
+                stack.enter_context(patch.object(CS.CI, "source_receipt", return_value=receipt))
+                stack.enter_context(patch.object(CS, "registry_preflight", side_effect=PermissionError("Registry HTTP status 403")))
+                stack.enter_context(patch.object(CS, "collect_diagnostics", return_value={}))
+                recipe = stack.enter_context(patch.object(CS.CI, "recipe"))
+                run = stack.enter_context(patch.object(CS, "run_control"))
+                build = stack.enter_context(patch.object(CS.CI, "run_job"))
+                self.assertEqual(CS.execute("candidate", {"CI_PROJECT_DIR": str(control)}), 1)
+            recipe.assert_not_called()
+            run.assert_not_called()
+            build.assert_not_called()
+            self.assertFalse((control / "canonical-job-tools").exists())
+            report = json.loads((control / "artifacts/canonical-source-candidate/job.json").read_text())
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["release_approved"])
+            self.assertIn("403", report["error"])
+            self.assertNotIn("registry_preflight", report)
+
+    def test_denied_probe_also_stops_diagnostic_and_release_modes_before_recipe_or_build(self):
+        receipt = {"product_source_commit": "a" * 40, "product_source_tree": "b" * 40}
+
+        def fresh(root, environment):
+            (root / "tools/ci").mkdir(parents=True)
+            (root / "tools/ci/canonical_source.py").write_bytes(Path(CS.__file__).read_bytes())
+            return {"resolved_commit": "a" * 40, "resolved_tree": "b" * 40}
+
+        for mode in ("diagnostic", "release-build", "release-visual"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temporary:
+                control = Path(temporary)
+                with ExitStack() as stack:
+                    stack.enter_context(patch.object(CS.CI, "provider_identity", return_value={}))
+                    stack.enter_context(patch.object(CS, "checkout_fresh", side_effect=fresh))
+                    stack.enter_context(patch.object(CS.CI, "source_receipt", return_value=receipt))
+                    stack.enter_context(patch.object(CS, "registry_preflight",
+                                                     side_effect=PermissionError("Registry HTTP status 403")))
+                    stack.enter_context(patch.object(CS, "collect_diagnostics", return_value={}))
+                    stack.enter_context(redirect_stderr(io.StringIO()))
+                    recipe = stack.enter_context(patch.object(CS.CI, "recipe"))
+                    run = stack.enter_context(patch.object(CS, "run_control"))
+                    build = stack.enter_context(patch.object(CS.CI, "run_job"))
+                    self.assertEqual(CS.execute(mode, {"CI_PROJECT_DIR": str(control)}), 1)
+                recipe.assert_not_called()
+                run.assert_not_called()
+                build.assert_not_called()
+                self.assertFalse((control / "canonical-job-tools").exists())
+                report = json.loads((control / "artifacts" / ("canonical-source-" + mode) / "job.json").read_text())
+                self.assertFalse(report["passed"])
+                self.assertFalse(report["release_approved"])
+                self.assertIn("403", report["error"])
+                self.assertNotIn("registry_preflight", report)
+
+
 class PipelineBoundaryTest(unittest.TestCase):
     def test_new_jobs_are_explicitly_manual_and_existing_release_dag_is_unchanged(self):
         root = yaml.safe_load((ROOT / ".gitlab-ci.yml").read_text())
@@ -576,8 +685,8 @@ def release_fixture(kind):
 class ReleaseContractTest(unittest.TestCase):
     def test_both_original_jobs_keep_exact_recipe_and_deadlines(self):
         self.assertEqual(CS.CI.RECIPES["release"]["sha256"],
-                         "7844e1b4ff7a0f1480c09e0480d17d18df22101ebf563d62871d88021857da29")
-        for kind, deadline, count in (("build", 120, 28), ("visual", 65, 16)):
+                         "4656de3c1b65faad3a70bf0ba20cb69d142a24f4f050d5269d37869049c0ef0e")
+        for kind, deadline, count in (("build", 120, 29), ("visual", 65, 17)):
             with self.subTest(kind=kind):
                 receipt, job, result = release_fixture(kind)
                 self.assertEqual(job["timeout-minutes"], deadline)
@@ -603,23 +712,23 @@ class ReleaseContractTest(unittest.TestCase):
         for changed in ("missing", "failed", "optional", "false_exit", "wrong_index", "fake_upload", "fake_checkout"):
             result = copy.deepcopy(original)
             if changed == "missing":
-                result["steps"].pop(22)
+                result["steps"].pop(23)
             elif changed == "failed":
-                result["steps"][22]["status"] = "skipped_after_required_failure"
+                result["steps"][23]["status"] = "skipped_after_required_failure"
             elif changed == "optional":
-                result["steps"][22]["status"] = "original_optional_input_unavailable"
+                result["steps"][23]["status"] = "original_optional_input_unavailable"
             elif changed == "false_exit":
-                result["steps"][22]["exit_code"] = False
+                result["steps"][23]["exit_code"] = False
             elif changed == "wrong_index":
-                result["steps"][22]["index"] = 21
+                result["steps"][23]["index"] = 22
             elif changed == "fake_upload":
-                result["steps"][26]["is_upload_or_release_confirmation"] = True
+                result["steps"][27]["is_upload_or_release_confirmation"] = True
             else:
                 result["steps"][0]["status"] = "passed"
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 CS.release_execution_contract(result, receipt, "build", job)
         optional = copy.deepcopy(original)
-        optional["steps"][17]["status"] = "original_optional_input_unavailable"
+        optional["steps"][18]["status"] = "original_optional_input_unavailable"
         CS.release_execution_contract(optional, receipt, "build", job)
 
     def test_only_four_complete_original_signing_inputs_reach_release_build_environment(self):
@@ -825,6 +934,10 @@ class ReleaseDispatchTest(unittest.TestCase):
             stack.enter_context(patch.object(CS.CI, "provider_identity", return_value=receipt))
             stack.enter_context(patch.object(CS, "checkout_fresh", side_effect=checkout))
             stack.enter_context(patch.object(CS.CI, "source_receipt", return_value=receipt))
+            # The live job/package-read preflight also gates release modes; its
+            # HTTP behaviour is covered by RegistryPreflightTest.
+            preflight = stack.enter_context(patch.object(CS, "registry_preflight", return_value={
+                "package_metadata_read_verified": True, "write_permission_tested": False}))
             stack.enter_context(patch.object(CS, "run_control", side_effect=control))
             stack.enter_context(patch.object(CS.CI, "toolchain_receipt", return_value={"receipt_sha256": "f" * 64}))
             run = stack.enter_context(patch.object(CS.CI, "run_job", side_effect=runner))
@@ -836,6 +949,8 @@ class ReleaseDispatchTest(unittest.TestCase):
             code = CS.execute(mode, self.incoming)
         output = self.control / "artifacts" / ("canonical-source-" + mode)
         manifest = json.loads((output / "job.json").read_text())
+        preflight.assert_called_once_with(self.control / "canonical-job-source", receipt, "")
+        self.assertEqual(manifest["registry_preflight"], preflight.return_value)
         for environment in self.sanitized_processes:
             self.assertTrue(all(name not in environment for name in self.signing))
         for value in self.signing.values():

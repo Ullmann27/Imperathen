@@ -20,9 +20,12 @@ valdora-qa-candidate:
   variables:
     GIT_DEPTH: "1"
     GIT_STRATEGY: clone
-    # Public runtime files of the local candidate e188da73 (MANIFEST.sha256 inside).
+    # Public runtime files of the local candidate e188da73 (MANIFEST.sha256 inside),
+    # since 11.12.2026 from figuren-archiv-20261211: a child of b79405f4 that only
+    # adds the boy's five face shapes (story_player_youth_0.glb) and the matching
+    # face_binding.json, which the overlay copies over the tracked file.
     OVERLAY_REPOSITORY: https://github.com/Ullmann27/Imperathen.git
-    OVERLAY_COMMIT: b79405f4a886c5ec20aabf6e380f8275a1cac758
+    OVERLAY_COMMIT: 14176eb184955664cac8762bb5e1d13654219ec1
     QA_BASE_COMMIT: e188da7358b2a8eaf01749f42b8e1e5134eda1d7
     # Project source fingerprint of the local candidate IMPERATHEN-Valdora-TEST-e188da73.apk.
     QA_LOCAL_SOURCE_SHA256: 7538d5b815abde61d4f8717a4ac4b9ef33d0db59d34e24de04c414114e8ebb49

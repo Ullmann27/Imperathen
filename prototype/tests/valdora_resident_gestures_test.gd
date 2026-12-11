@@ -65,9 +65,8 @@ func _run() -> void:
 	game._opening_skip()
 	game._opening_next()
 	game._opening_skip()
-	game.opening_overlay.choice_requested.emit("i01_yard")
-	game._opening_skip()
-	game._opening_next()
+	# I-01 VID-A v4 hands over by itself; the boy then takes the yard way.
+	game._command("village_childhood_action", {"action_id":"i01_yard"})
 	await _frames(4)
 	if _check(game.screen == "playing" and game.model.data.player.age == 12, "Family opening releases the playable boy in Valdora"):
 		_check(game.world._companion != game.world._player and game.world._figure == game.world._player.get_node("Figure"), "Separate companion and player boy")

@@ -242,9 +242,13 @@ static func hut(parent: Node3D, stone: Material, timber: Material, tiles: Materi
 	return home
 
 
-static func person(parent: Node3D, role: String, home := "italia", age := 18) -> Node3D:
+## lift: the figure's height in its parent, set before the model is seated.
+## A body that stands on a capsule is seated relative to this height, so a
+## lift applied afterwards would leave the model floating by that amount.
+static func person(parent: Node3D, role: String, home := "italia", age := 18, lift := 0.0) -> Node3D:
 	var actor := preload("res://scripts/visuals/village_person.gd").new()
 	actor.name = "Figure"
+	actor.position.y = lift
 	parent.add_child(actor)
 	actor.configure(role,home,age)
 	return actor

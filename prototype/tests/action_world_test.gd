@@ -5,9 +5,15 @@ const Entry = preload("res://main.tscn")
 const Art = preload("res://scripts/world/village_art.gd")
 const Combat = preload("res://scripts/domain/combat_actions.gd")
 const Tracks = preload("res://scripts/domain/melee/melee_tracks.gd")
+const MeshyCharacters = preload("res://scripts/visuals/meshy_character_registry.gd")
+const YouthOutfit = preload("res://scripts/visuals/youth_outfit.gd")
 var game
 var checks := 0
 var failures: Array[String] = []
+## Root causes that wait for an owner decision. While one is open, every later
+## failure of the same attempt is kept and marked as its consequence.
+var blocked: Array[String] = []
+var _blocked_by := ""
 var metrics := {}
 var attack_phases: Array[Dictionary] = []
 var _physics_ticks := 0
@@ -36,11 +42,8 @@ func _run() -> void:
 	game._opening_skip()
 	game._opening_next()
 	_check(game.screen == "opening" and game.opening_sequence.id == "childhood_home", "I-00 hands the same saved life to the family opening")
+	# I-01 VID-A v4 hands over to play by itself; the morning choice stays open.
 	game._opening_skip()
-	# I-01 VID-A waits for the player's morning choice (screenplay v4).
-	game.opening_overlay.choice_requested.emit("i01_yard")
-	game._opening_skip()
-	game._opening_next()
 	_check(game.screen == "playing" and game.model.data.player.age == 12 and Combat.enabled(game.model.data), "The actual new child receives movement and combat controls after both authored openings")
 	await _frames(3)
 
@@ -83,21 +86,45 @@ func _run() -> void:
 	_check(game.world._player.position.z < -27.0 and absf(game.world._player.position.x - 14.0) < 0.15, "The real atrium doorway admits the player capsule into the courtyard")
 	metrics.atrium_end_position = _xyz(game.world._player.position)
 
-	# Existing named residents now have collision, including work assignments.
-	var resident: Node3D = game.world.village_life_world.actors.aelia
-	var resident_at := resident.global_position
+	# Since 1b90d2ae3 a named resident without a Meshy figure of her own is
+	# absent: not drawn, no collision. Aelia has no figure of her own.
+	var absent: Node3D = game.world.village_life_world.actors.get("aelia")
+	var absent_body := absent as CollisionObject3D
+	var absent_figure = null if absent == null else absent.get_node_or_null("Figure")
+	_check(absent_body != null and absent_figure != null and not MeshyCharacters.OWNER_STORY.has("aelia") and not absent_figure.shown()
+		and not absent_body.visible and absent_body.collision_layer == 0, "A named resident without her own Meshy figure (Aelia) is absent: invisible and without collision")
+	# Named residents with their own Meshy figure keep collision, including
+	# work assignments. Cassia (story_cassia) is approached from +Z, where no
+	# other collider stands between the start point and her body.
+	var resident: Node3D = game.world.village_life_world.actors.get("cassia")
 	var personal_space := resident as CollisionObject3D
-	_check(personal_space != null and personal_space.collision_layer == 8 and resident.get_node_or_null("PersonalSpace") is CollisionShape3D, "A living named resident retains its native civilian body and shape")
+	var resident_figure = null if resident == null else resident.get_node_or_null("Figure")
+	_check(personal_space != null and resident_figure != null and MeshyCharacters.OWNER_STORY.has("cassia") and resident_figure.shown() and personal_space.visible
+		and personal_space.collision_layer == 8 and resident.get_node_or_null("PersonalSpace") is CollisionShape3D, "A living named resident with her own Meshy figure (Cassia) retains her civilian body and shape")
+	var resident_at: Vector3 = Vector3.ZERO if resident == null else resident.global_position
 	_place(Vector3(resident_at.x, 0.92, resident_at.z + 1.7))
 	game.world.set_touch_move(Vector2(0, -1))
 	await _frames(120)
 	var resident_distance := Vector2(game.world._player.position.x - resident_at.x, game.world._player.position.z - resident_at.z).length()
-	_check(resident_distance > 0.53, "Walking toward the resident cannot merge the two bodies")
+	var resident_now: Vector3 = resident_at if resident == null else resident.global_position
+	metrics.resident_contact = {"id":"cassia", "resident":_xyz(resident_at), "resident_after":_xyz(resident_now), "player_after":_xyz(game.world._player.position), "distance_m":resident_distance}
+	# The merge check must measure her body: she still stands where the approach
+	# aimed, and the player walked up to her instead of stopping short.
+	_check(resident != null and Vector2(resident_now.x - resident_at.x, resident_now.z - resident_at.z).length() < 0.05
+		and game.world._player.position.z < resident_at.z + 0.75, "The approach reaches the resident's own body (she holds her place, the player walks up to her)")
+	_check(resident != null and resident_distance > 0.53, "Walking toward the resident cannot merge the two bodies")
 
 	# All twelve techniques are earned by actual contacts with the real practice
 	# post. 0.5 m centre distance (6 cm between the 0.28 m player capsule and
-	# the 0.16 m post): inside every displayed unarmed reach, including the
-	# short hook (0.44 m), headbutt (0.44 m) and uppercut (0.38 m).
+	# the 0.16 m post). The placement stays as it is. Since 11.12.2026 the
+	# domain books the Meshy boy's contacts from his own clips at their own
+	# tempo (youth_meshy, combat_actions.gd strike_kit); uppercut_right now
+	# reaches this post in its measured window. Two of his clips do not: in
+	# their measured windows the right hook's fist is 0.86-0.91 m and the side
+	# kick's foot 1.03-1.08 m ahead of the body, beyond the post, and the shown
+	# limb crosses the post before the window (side kick frames 8-14, window
+	# 22-28). Moving the post would hide that disagreement; it is an owner
+	# decision.
 	_place(Vector3(0, 0.92, -6.5))
 	await _frames(2)
 	var practice_count := int(game.model.data.village.unarmed.practice_hits)
@@ -126,10 +153,20 @@ func _run() -> void:
 			_check(not Combat.available(game.model.data,id) and not Combat.busy(game.model.data), "Child touch command cannot start a locked weapon or substitute a fist: " + id)
 			_check(int(game.model.data.village.unarmed.practice_hits)==before, "Rejected weapon command leaves practice unchanged: " + id)
 			continue
+		# An earned technique the childhood player cannot show with a Meshy clip
+		# is a loss the owner has not released (41fee4d10 withdrew the headbutt
+		# from the Meshy boy). The full start-to-contact path still runs; its
+		# failures stay counted and are marked as consequences of that cause.
+		var shown := YouthOutfit.shows_technique(game.model.data, id)
+		_check(shown, "%s_BLOCKED the childhood Meshy boy has no Meshy clip for the earned technique %s (youth_outfit.gd MESHY_WITHOUT_CLIP); owner decision: obtain a Meshy clip or release the loss" % [id.to_upper(), id])
+		if not shown:
+			_blocked_by = id.to_upper() + "_BLOCKED"
+			blocked.append(_blocked_by)
 		await _start_attack(id)
 		_check(game.model.data.village.unarmed.technique == id, "UI selects and starts the requested technique: " + id)
 		await _finish_attack(id)
 		_check(int(game.model.data.village.unarmed.practice_hits) == before + 1, "Exactly one world contact for " + id)
+		_blocked_by = ""
 	_check(game.model.data.player.age == 12 and game.model.data.progress.training_hits == 0, "Childhood practice neither ages the child nor awards adult certification")
 
 	# A real inserted wall between body and post rejects practice as well as
@@ -198,6 +235,7 @@ func _run() -> void:
 	if not report_path.is_empty():
 		metrics.checks = checks
 		metrics.failures = failures
+		metrics.blocked = blocked
 		var report := FileAccess.open(report_path, FileAccess.WRITE)
 		if report != null:
 			report.store_string(JSON.stringify(metrics, "  ") + "\n")
@@ -205,6 +243,8 @@ func _run() -> void:
 	await process_frame
 	for failure: String in failures:
 		printerr("FAIL: " + failure)
+	for cause: String in blocked:
+		print("ACTION_WORLD_BLOCKED " + cause)
 	print("ACTION_WORLD_RESULT checks=%d failures=%d" % [checks, failures.size()])
 	print("ACTION_WORLD_PASS" if failures.is_empty() else "ACTION_WORLD_FAIL")
 	quit(0 if failures.is_empty() else 1)
@@ -296,7 +336,7 @@ func _finish_attack(technique: String) -> void:
 	var commands_before := _attack_commands
 	_check(str(game.model.data.village.unarmed.technique) == technique, "Recovery observes the admitted technique: " + technique)
 	var ticks := 0
-	var limit := ceili(float(Combat.TECHNIQUES[technique].duration) * 60.0) + 2
+	var limit := ceili(Combat.duration(technique, game.model.data) * 60.0) + 2
 	while (Combat.busy(game.model.data) or not game.world._pending_attack.is_empty()) and ticks < limit:
 		await _frames(1)
 		ticks += 1
@@ -322,4 +362,4 @@ func _xyz(value: Vector3) -> Array:
 func _check(ok: bool, message: String) -> void:
 	checks += 1
 	if not ok:
-		failures.append(message)
+		failures.append(message if _blocked_by.is_empty() or message.begins_with(_blocked_by) else message + " [consequence of " + _blocked_by + "]")

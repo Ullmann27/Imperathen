@@ -65,18 +65,22 @@ func _run() -> void:
 	check(game.screen=="opening" and game.opening_sequence.id=="childhood_home","I-00 chains into the family opening")
 	check(JSON.parse_string(JSON.stringify(game.model.data))==before_i00,"Historical cold open cannot mutate the childhood campaign")
 	game._opening_skip()
-	# Screenplay v4: VID-A stops at its open choice; skipping never chooses.
-	check(game.screen=="opening" and str(game.opening_sequence.beats[game.opening_index].get("id",""))=="i01_a_choice","Skip stops at the I-01 choice beat")
-	game.opening_overlay.choice_requested.emit("i01_help")
-	await frames(4)
-	game._opening_skip()
-	game._opening_next()
 	await frames(12)
+	# VID-A v4 (Becher-Einstieg): skipping hands over to play and never chooses;
+	# the morning choice is made by walking to Julia, the cup shelf or the door.
 	check(game.screen=="playing","Family opening hands over control")
 	if game.screen!="playing":
 		printerr("CHILDHOOD_INTEGRATION_FAIL: no playable village after VID-A; screen=", game.screen)
 		quit(1)
 		return
+	check(Childhood.view(game.model.data).stage=="i01_choice","Skipping the film leaves the morning choice open")
+	var shelf:Vector2=I01.POINTS.home_shelf+Vector2(.75,-.1)
+	game.world.get_node("Player").position=Vector3(shelf.x,1.35,shelf.y)
+	game.model.set_player_position(game.world.get_player_position())
+	game.world.sync_state(game.model.data)
+	game.ui.action_requested.emit("interact",{})
+	await frames(3)
+	check(Childhood.view(game.model.data).stage=="i01_take_cups","Going to the cup shelf chooses to help")
 	check(game.model.data.player.age==12 and game.model.data.buildings.is_empty(),"Child has existing family home without a mandatory built hut")
 	check(game.world.get_player_position().y>.9,"Boy is above the raised family floor")
 	check(game.ui._objective(game._ui_state())[0]=="Die drei Becher · Familienhaus","HUD names occasion and place of I-01 (HB 3.0 S. 44), not a mission ID or rebuilding")

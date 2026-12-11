@@ -96,6 +96,8 @@ var opening_paused := false
 var opening_bridge_elapsed := -1.0
 var opening_manual := false
 var opening_checkpoint_failed := false
+## Index of the next unfired cue of the current film beat (room sound).
+var _film_cue_cursor := 0
 var pending_opening: Dictionary = {}
 var frontier_npc := ""
 var village_npc := ""
@@ -448,7 +450,11 @@ func _show_provisions(feedback := "") -> void:
 	if not water.is_empty():
 		choices.append({"label":water+" · trinken","action":"drink_at_water","enabled":s.water<99.999})
 	if Survival.at_hearth(d):
-		choices.append({"label":"Getreidebrei essen · 1 Getreide","action":"eat_porridge","enabled":s.food<99.999 and d.resources.grain>0})
+		if int(d.resources.grain) > 0:
+			choices.append({"label":"Getreidebrei essen · 1 Getreide","action":"eat_porridge","enabled":s.food<99.999})
+		else:
+			choices.append({"label":"Aus dem Familienvorrat essen · heute noch %d" % Survival.home_meals_left(d),"action":"eat_porridge",
+				"enabled":s.food<99.999 and Survival.home_meals_left(d) > 0})
 	if ValdoraFarm.available(d):
 		text += "\nWeizenhof nordöstlich des Dorfplatzes. " + ValdoraFarm.describe(d)
 		if ValdoraFarm.bread(d) > 0:
@@ -458,7 +464,7 @@ func _show_provisions(feedback := "") -> void:
 		if int(bag.get(id,0)) > 0:
 			choices.append({"label":"%s · %d im Beutel" % [Provisions.ITEMS[id].name,bag[id]],"action":"city_consume","payload":{"item_id":id}})
 	if choices.is_empty():
-		text += "\nAm Dorfbrunnen kannst du trinken. Am Familientisch kannst du aus dem Dorfvorrat Brei essen."
+		text += "\nAm Dorfbrunnen kannst du trinken. Am Familientisch gibt es immer etwas zu essen: Brei aus dem Dorfgetreide oder den Familienvorrat."
 	if not feedback.is_empty():
 		text += "\n" + feedback
 	choices.append({"label":"Zur Pause","action":"provisions_back"})
@@ -576,10 +582,10 @@ func _show_menu() -> void:
 
 func _village_cast_ready() -> bool:
 	for resident: Dictionary in VillageLayout.RESIDENTS:
-		if int(resident.age) >= 18 and not AdultCast.complete(resident.id):
+		if int(resident.age) >= 18 and not AdultCast.complete_in_village(resident.id):
 			return false
 	for resident: Dictionary in VillageEconomy.PEOPLE:
-		if not AdultCast.complete(resident.id):
+		if not AdultCast.complete_in_village(resident.id):
 			return false
 	return AdultCast.complete("decimus")
 
@@ -616,7 +622,7 @@ func _supported_village_chapter(candidate: Dictionary = {}) -> bool:
 		return false
 	var step := Childhood.current_step(state)
 	var target := str(step.get("npc", ""))
-	if target not in ["", "player", "marcus"] and not AdultCast.complete(target):
+	if target not in ["", "player", "marcus"] and not AdultCast.complete_in_village(target):
 		return false
 	var id := str(step.get("id",""))
 	var mission := str(step.get("mission", Childhood.SOURCE_MISSION_BY_STEP.get(id,"")))
@@ -1114,6 +1120,10 @@ func _on_world_action(action: String, payload: Dictionary) -> void:
 	if action == "drink_at_water" and screen == "playing":
 		_begin_drink()
 		return
+	if action == "eat_porridge" and screen == "playing":
+		# Hungry at the family table: the interact button serves the meal.
+		_use_provision("eat_porridge",{})
+		return
 	if action == "combat_interrupt":
 		_flush_simulation()
 		model.interrupt_combat()
@@ -1281,6 +1291,10 @@ func _command(command: String, payload: Dictionary) -> Dictionary:
 			else:
 				pending_opening = transition
 				_pause()
+		elif persisted and screen == "playing" and str(previous_childhood_step.get("id", "")) == "i01_choice":
+			# VID-A v4: the choice is made by walking; Julia answers in the
+			# room, voiced, while the boy keeps control.
+			_play_room_line(str(result.get("message", "")), "julia")
 		elif persisted and screen == "playing":
 			_play_mission_notice(str(result.get("message","")),previous_childhood_step,following)
 	return result
@@ -1512,7 +1526,11 @@ func _village_command(command: String, args: Dictionary) -> void:
 		var dialog := _npc_dialog(village_npc)
 		dialog["feedback"] = str(result.get("message", ""))
 		ui.show_village_dialog(dialog)
-		_play_live_dialogue(str(dialog.get("text", "")), village_npc, world.get_cinematic_figure(village_npc))
+		var said := str(dialog.get("text", ""))
+		if result.get("ok", false) and str(args.get("action_id", "")) in ["i01_talk", "i01_help", "i01_yard"]:
+			# The chosen morning is answered with Julia's recorded reaction.
+			said = str(result.get("message", ""))
+		_play_live_dialogue(said, village_npc, world.get_cinematic_figure(village_npc))
 
 
 func _npc_dialog(npc_id: String) -> Dictionary:
@@ -1738,6 +1756,18 @@ func _show_companion() -> void:
 
 
 func _begin_opening(sequence: Dictionary, start_index: int = 0) -> void:
+	# Play -> film (and one film into the next) hands the room over like
+	# film -> play: the world going quiet and the film taking the room are
+	# applied together, so eaves and hearth never stop and restart in between.
+	var room: Node = world.room_sound if is_instance_valid(world) and is_instance_valid(world.room_sound) else null
+	if room != null:
+		room.begin_handover()
+	_begin_opening_now(sequence, start_index)
+	if is_instance_valid(room):
+		room.end_handover()
+
+
+func _begin_opening_now(sequence: Dictionary, start_index: int) -> void:
 	if _partial_village:
 		for beat: Dictionary in sequence.get("beats", []):
 			var id := str(beat.get("actor_id", ""))
@@ -1807,6 +1837,8 @@ func _opening_present() -> void:
 	var beat: Dictionary = opening_sequence.beats[opening_index]
 	if is_instance_valid(world.i01_props) and (opening_sequence.id != I01Film.VID_B or opening_index > 0):
 		world.i01_props.settle_film_pour()
+	if is_instance_valid(world.room_sound):
+		world.room_sound.set_film_active(str(opening_sequence.id) in [I01Film.VID_A, I01Film.VID_B])
 	if bool(beat.get("await_choice", false)) and not _film_choice_open(beat) and opening_index < opening_sequence.beats.size() - 1:
 		# Resumed after the choice was committed: never offer or commit it twice.
 		opening_index += 1
@@ -1829,8 +1861,17 @@ func _opening_present() -> void:
 	_update_opening_voice(beat)
 	opening_director.mission_actor_id = str(cut.actor_id)
 	opening_director.focus_key = str(beat.get("anchor", ""))
-	opening_director.begin_beat(_film_line_actor(beat), str(beat.get("id", "")), maxf(float(beat.duration), opening_voice_duration), str(beat.get("line_id", "")))
-	opening_director.play(str(cut.shot_id), maxf(0.1, maxf(float(beat.duration), opening_voice_duration) * float(cut.span)), bool(ui.opening_preferences().reduce_motion), 0.0)
+	_start_film_cues(beat)
+	if is_instance_valid(world):
+		# A jump or reload lands on the same body as an unbroken viewing.
+		if opening_sequence.id == I01Film.VID_A:
+			world.sample_film_wake(str(beat.get("id", "")), 0.0)
+			world.sample_film_turn(str(beat.get("id", "")), 0.0)
+		else:
+			world.settle_film_wake()
+			world.settle_film_turn()
+	opening_director.begin_beat(_film_line_actor(beat), str(beat.get("id", "")), _beat_seconds(beat), str(beat.get("line_id", "")))
+	opening_director.play(str(cut.shot_id), maxf(0.1, _beat_seconds(beat) * float(cut.span)), bool(ui.opening_preferences().reduce_motion), 0.0)
 	# One clock drives subtitle timing and camera travel. Reading mode can hold
 	# the finished composition without skipping a sentence or simulating time.
 	opening_director.set_process(false)
@@ -1846,6 +1887,10 @@ func _opening_present() -> void:
 		opening_overlay.set_progress(0.0)
 	_write_opening_checkpoint(false)
 	_log_opening_geometry.call_deferred()
+	if bool(beat.get("final", false)) and bool(opening_sequence.get("auto_handoff", false)):
+		# VID-A v4: the last framing is the start pose of play. No objective
+		# card and no button; the camera returns from the film lens.
+		_opening_finish()
 
 
 func _update_opening_voice(beat: Dictionary) -> void:
@@ -1860,10 +1905,18 @@ func _update_opening_voice(beat: Dictionary) -> void:
 	var stream := VoiceLines.stream_for(line)
 	if stream == null:
 		return
-	var speaker_figure: Node3D = world.get_cinematic_figure(str(line.speaker_id))
+	_bind_voice_face(world.get_cinematic_figure(str(line.speaker_id)))
+	opening_voice.play(phrase, speaker)
+	opening_voice.set_paused(opening_paused)
+	opening_voice_duration = stream.get_length()
+
+
+## Drives the speaker's mouth from the playing recording (film and room lines).
+func _bind_voice_face(speaker_figure: Node3D) -> void:
 	if is_instance_valid(speaker_figure):
 		var face := FaceDriver.new()
 		face.jaw_morph_gain = MESHY_JAW_MORPH_GAIN if str(speaker_figure.get("active_model_path")).begins_with("res://assets/meshy/characters/") else 1.0
+		face.jaw_morph_cap = float(speaker_figure.call("face_jaw_cap")) if speaker_figure.has_method("face_jaw_cap") else 1.0
 		face.blink_enabled = false
 		face.process_priority = 20
 		opening_voice.add_child(face)
@@ -1874,9 +1927,6 @@ func _update_opening_voice(beat: Dictionary) -> void:
 		else:
 			face.set_process(false)
 			face.queue_free()
-	opening_voice.play(phrase, speaker)
-	opening_voice.set_paused(opening_paused)
-	opening_voice_duration = stream.get_length()
 
 
 ## Only exact recorded phrases of the actual speaker may be played.
@@ -1960,6 +2010,7 @@ func _bind_live_voice_face() -> void:
 	_live_dialogue_body = body
 	var face := FaceDriver.new()
 	face.jaw_morph_gain = MESHY_JAW_MORPH_GAIN if str(_live_dialogue_figure.get("active_model_path")).begins_with("res://assets/meshy/characters/") else 1.0
+	face.jaw_morph_cap = float(_live_dialogue_figure.call("face_jaw_cap")) if is_instance_valid(_live_dialogue_figure) and _live_dialogue_figure.has_method("face_jaw_cap") else 1.0
 	face.blink_enabled = false
 	face.process_priority = 20
 	opening_voice.add_child(face)
@@ -2036,6 +2087,27 @@ func _play_mission_notice(message: String, previous: Dictionary, following: Dict
 	opening_voice.play(message,"Chronik")
 
 
+## A recorded line spoken in the world (Raumzeile): voice, mouth and the
+## notice as subtitle, without locking input. Only the exact recording of the
+## actual speaker plays; otherwise the ordinary notice text stays silent.
+func _play_room_line(text: String, speaker: String) -> bool:
+	if screen != "playing" or text.is_empty():
+		return false
+	var entry: Dictionary = VoiceLines.find(text, speaker)
+	if entry.is_empty() or str(entry.get("speaker_id", "")) != VoiceLines.speaker_id(speaker):
+		return false
+	var stream: AudioStream = VoiceLines.stream_for(entry)
+	if stream == null:
+		return false
+	_stop_opening_voice()
+	_mission_notice_text = text
+	ui._show_notice(text, stream.get_length())
+	_bind_voice_face(world.get_cinematic_figure(str(entry.speaker_id)))
+	opening_voice.set_paused(false)
+	opening_voice.play(text, speaker)
+	return true
+
+
 func _advance_mission_notice() -> void:
 	if _mission_notice_text.is_empty():
 		return
@@ -2082,8 +2154,12 @@ func _opening_process(delta: float) -> void:
 	var beat: Dictionary = opening_sequence.beats[opening_index]
 	if bool(beat.get("final", false)):
 		return
-	var duration := maxf(0.1, maxf(float(beat.duration), opening_voice_duration))
+	var duration := _beat_seconds(beat)
 	opening_elapsed = minf(duration, opening_elapsed + maxf(0.0, delta))
+	_fire_film_cues(beat, opening_elapsed)
+	if opening_sequence.id == I01Film.VID_A and is_instance_valid(world):
+		world.sample_film_wake(str(beat.get("id", "")), opening_elapsed)
+		world.sample_film_turn(str(beat.get("id", "")), opening_elapsed)
 	if opening_sequence.id == I01Film.VID_B and opening_index == 0 and is_instance_valid(world.i01_props):
 		world.i01_props.sample_film_pour(opening_elapsed)
 	var cut := _beat_cut(beat, opening_elapsed / duration)
@@ -2101,6 +2177,65 @@ func _opening_process(delta: float) -> void:
 	# Silent pauses carry no sentence, so reading mode does not hold them.
 	if opening_elapsed >= duration and (not opening_manual or bool(beat.get("silent", false))) and not _film_choice_open(beat):
 		_opening_next()
+
+
+## Beat length on the film clock: authored minimum or the recording, plus an
+## authored hold after the recording (VID-A v4) instead of the reading time.
+func _beat_seconds(beat: Dictionary) -> float:
+	var hold := float(beat.get("hold", 0.0)) if opening_voice_duration > 0.0 else 0.0
+	return maxf(0.1, maxf(float(beat.duration), opening_voice_duration + hold))
+
+
+## A beat's cues (VID-A v4): room sound changes and single sounds on the beat
+## clock; gazes are sampled by the director. Entering a beat first applies the
+## end state of every earlier cue, so a skip, jump or reload lands on the same
+## hammer, knife and gaze as an unbroken viewing.
+func _start_film_cues(beat: Dictionary) -> void:
+	_film_cue_cursor = 0
+	var cues: Array = beat.get("cues", [])
+	var state := I01Film.cue_state(opening_sequence, opening_index)
+	if is_instance_valid(opening_director):
+		opening_director.set_film_cues(cues, state.gaze)
+	for who: String in state.mood:
+		_film_face_mood(who, str(state.mood[who]))
+	if not is_instance_valid(world) or not is_instance_valid(world.room_sound):
+		return
+	if not str(state.hammer).is_empty():
+		world.room_sound.set_hammer(str(state.hammer))
+	if state.knife != null:
+		world.room_sound.set_knife(bool(state.knife))
+	_fire_film_cues(beat, 0.0)
+
+
+func _fire_film_cues(beat: Dictionary, seconds: float) -> void:
+	var cues: Array = beat.get("cues", [])
+	while _film_cue_cursor < cues.size() and float(cues[_film_cue_cursor].get("at", 0.0)) <= seconds + 0.0001:
+		var cue: Dictionary = cues[_film_cue_cursor]
+		_film_cue_cursor += 1
+		if str(cue.get("kind", "")) == "mood":
+			_film_face_mood(str(cue.who), str(cue.mood))
+			continue
+		if not is_instance_valid(world) or not is_instance_valid(world.room_sound):
+			continue
+		match str(cue.get("kind", "")):
+			"hammer":
+				world.room_sound.set_hammer(str(cue.mode))
+			"knife":
+				world.room_sound.set_knife(bool(cue.on))
+			"sfx":
+				world.room_sound.play_event(str(cue.id), world.room_sound.PLACES.get(str(cue.get("place", ""))))
+			"clip":
+				var figure: Node3D = world.get_cinematic_figure(str(cue.who))
+				if is_instance_valid(figure) and figure.has_method("can_play") and figure.can_play(str(cue.clip)):
+					figure.cue(str(cue.clip))
+
+
+## A film cue's feeling on a face (scripts/story/line_moods.gd): a silent
+## reaction keeps it until a line or a later cue sets another.
+func _film_face_mood(who: String, mood: String) -> void:
+	var figure: Node3D = world.get_cinematic_figure(who) if is_instance_valid(world) else null
+	if is_instance_valid(figure) and figure.has_method("set_face_mood"):
+		figure.set_face_mood(mood)
 
 
 ## The shot of a beat at a normalized time. A beat may list "cuts"
@@ -2285,8 +2420,13 @@ func _opening_reading_changed(value: bool) -> void:
 func _write_opening_checkpoint(completed: bool) -> void:
 	if _prologue_preview or opening_sequence.is_empty() or model == null:
 		return
-	var result := OpeningCheckpoint.write(str(model.data.world_id), str(opening_sequence.id), opening_index, completed)
+	var result := OpeningCheckpoint.write(str(model.data.world_id), str(opening_sequence.id), opening_index, completed, OpeningCheckpoint.PATH, _film_version(opening_sequence))
 	opening_checkpoint_failed = result != OK
+
+
+## Version of an I-01 film for its checkpoint; other films keep the plain record.
+func _film_version(sequence: Dictionary) -> int:
+	return int(sequence.get("version", 0)) if str(sequence.get("id", "")) in [I01Film.VID_A, I01Film.VID_B] else 0
 
 
 func _restore_opening() -> bool:
@@ -2314,7 +2454,12 @@ func _restore_opening() -> bool:
 		return false
 	if int(checkpoint.index) > sequence.beats.size():
 		return false
-	_begin_opening(sequence, int(checkpoint.index))
+	var index := int(checkpoint.index)
+	if _film_version(sequence) != int(checkpoint.get("sequence_version", 0)):
+		# A beat index of an older film version: the film starts again; it
+		# has written nothing into the campaign.
+		index = 0
+	_begin_opening(sequence, index)
 	return true
 
 
@@ -2343,8 +2488,15 @@ func _opening_finish() -> void:
 	_write_opening_checkpoint(true)
 	var checkpoint_failed := opening_checkpoint_failed
 	var return_view := _last_character_view.duplicate()
+	var to_childhood := chain_to == "childhood_home" and Childhood.enabled(model.data)
+	# Film -> play: the film releases the room before the world resumes. One
+	# hand-over keeps eaves and hearth running at their loop position; if the
+	# resume ends elsewhere (menu, held scene) the room still falls silent.
+	var room: Node = world.room_sound if not to_childhood and is_instance_valid(world) and is_instance_valid(world.room_sound) else null
+	if room != null:
+		room.begin_handover()
 	_release_opening()
-	if chain_to == "childhood_home" and Childhood.enabled(model.data):
+	if to_childhood:
 		_begin_opening(OpeningStory.childhood(model.data))
 		if checkpoint_failed:
 			ui.notify("Der Prolog-Fortschritt konnte nicht gespeichert werden. Die Kindheitsszene läuft weiter; beim Fortsetzen kann der Prolog erneut erscheinen.")
@@ -2352,6 +2504,8 @@ func _opening_finish() -> void:
 		return
 	screen = "playing"
 	_resume()
+	if room != null:
+		room.end_handover()
 	if screen == "playing" and mode == "person" and not return_view.is_empty():
 		world.begin_story_camera_return(return_view.pose,return_view.fov)
 	if checkpoint_failed:
@@ -2363,6 +2517,11 @@ func _release_opening() -> void:
 	_last_character_view.clear()
 	if not opening_sequence.is_empty() and is_instance_valid(world.i01_props):
 		world.i01_props.settle_film_pour()
+	if is_instance_valid(world):
+		world.settle_film_wake()
+		world.settle_film_turn()
+	if is_instance_valid(world) and is_instance_valid(world.room_sound):
+		world.room_sound.set_film_active(false)
 	_stop_opening_voice()
 	opening_bridge_elapsed = -1.0
 	if is_instance_valid(opening_director):

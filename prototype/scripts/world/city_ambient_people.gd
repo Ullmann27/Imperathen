@@ -5,6 +5,7 @@ extends Node3D
 ## WorldModel, free coins, scripted quest success or separate player camera.
 
 const People = preload("res://scripts/visuals/village_person.gd")
+const CastReport := preload("res://scripts/visuals/adult_cast_report.gd")
 const ANCHOR_PATH := "res://assets/city_detail/shops/city_market_anchors.json"
 const COUNTS := {"low":0,"balanced":2,"high":4,"very_high":6}
 const APPEARANCES := ["civilian_woman","civilian_man","elder","civilian_man","civilian_woman","civilian_man"]
@@ -116,6 +117,7 @@ func _visual(actor: Node3D, age: int, appearance: String, variant: int, height: 
 	figure.profile = quality_profile
 	actor.add_child(figure)
 	figure.configure_resident("italia",age,appearance,variant,review_camera)
+	CastReport.note_unnamed(figure, "market_ambient", appearance, str(actor.name))
 	# The imported figure pivots differ by LOD; fit the displayed authored
 	# geometry rather than guessing every adult has identical body height.
 	var combined := AABB()
