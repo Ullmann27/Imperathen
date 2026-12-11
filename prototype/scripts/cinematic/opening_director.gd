@@ -10,6 +10,9 @@ const HistoricalStage = preload("res://scripts/cinematic/i00_stage.gd")
 const RegionalTerrain := preload("res://scripts/world/regional_terrain.gd")
 const I01Props = preload("res://scripts/world/village/i01_props.gd")
 const I01 = preload("res://scripts/story/i01_three_cups.gd")
+const LineMoods = preload("res://scripts/story/line_moods.gd")
+## Figures whose faces may keep a line's feeling during a film.
+const MOOD_CAST := ["player", "julia", "silvanus", "marcus"]
 const I01Wake = preload("res://scripts/world/village/i01_wake.gd")
 const GazeMark = preload("res://scripts/cinematic/gaze_mark.gd")
 const ImperialIntro = preload("res://scripts/ui/imperial_intro.gd")
@@ -179,6 +182,19 @@ func begin_beat(actor_id: String, beat_id := "", line_duration := 0.0, line_id :
 	_line_actor_id = actor_id
 	_line_beat_id = beat_id
 	speaking = not actor_id.is_empty()
+	# A spoken line sets the speaker's feeling and how the boy takes it; both
+	# stay on the faces through the silent reaction after it (owner request
+	# 11.12.2026, scripts/story/line_moods.gd).
+	if not line_id.is_empty() and not actor_id.is_empty():
+		_set_face_mood(actor_id, LineMoods.of(_performance_cue, true))
+		if actor_id != "player":
+			_set_face_mood("player", LineMoods.of(_performance_cue, false))
+
+
+func _set_face_mood(actor_id: String, mood: String) -> void:
+	var figure := _mission_figure(actor_id)
+	if is_instance_valid(figure) and figure.has_method("set_face_mood"):
+		figure.set_face_mood(mood)
 
 
 ## Keep the silent camera beat and its timing, not the rejected title cast.
@@ -258,6 +274,8 @@ func finish() -> void:
 	if not active:
 		return
 	active = false
+	for actor_id: String in MOOD_CAST:
+		_set_face_mood(actor_id, "neutral")
 	_release_speaker()
 	_release_family()
 	_beat_owned = false

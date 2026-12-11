@@ -22,6 +22,11 @@ var _persona: Dictionary = {}
 ## Running clock of a posed (film) face; frame of the last dialogue sample.
 var _pose_clock := 0.0
 var _dialogue_frame := -10
+## The feeling the last line left on this face (MOOD_FACES) and how long it
+## has shown; it stays through silent reactions until the next line or
+## set_mood("neutral").
+var _mood := "neutral"
+var _mood_age := 0.0
 ## Last posed clip and its normalized time (closed lids in sleep and waking).
 var _pose_action := ""
 var _pose_normalized := 0.0
@@ -55,6 +60,24 @@ const PERSONAS := {
 		"listen_smile": .12, "listen_brow": 0.0, "pleased": .42, "jaw_cap": 1.0,
 		"blink": [2.0, 4.4], "talk_blink": [1.6, 3.2], "double": .14},
 }
+## A line's feeling (scripts/story/line_moods.gd) on the same five shapes,
+## owner request of 11.12.2026. smile/brow/lid replace the figure's own rest
+## and talk values while the line lasts; a key that is missing keeps them.
+## There is no shape for lowered mouth corners or raised inner brows, so
+## sadness and disappointment show through heavy lids, a drawn brow and a
+## smile that is gone; anger through the lowered brow; joy through the smile.
+const MOOD_FACES := {
+	"neutral": {},
+	"warm": {"smile": .28},
+	"happy": {"smile": .62, "brow": 0.0, "lid": 0.0},
+	"amused": {"smile": .48, "brow": 0.0},
+	"worried": {"smile": 0.0, "brow": .34, "lid": .10},
+	"disappointed": {"smile": 0.0, "brow": .30, "lid": .30},
+	"sad": {"smile": 0.0, "brow": .14, "lid": .40},
+	"angry": {"smile": 0.0, "brow": .85, "lid": .16},
+}
+## Seconds a feeling takes to show on the face after the line begins.
+const MOOD_RISE := .6
 ## Length of one blink schedule before it repeats (s).
 const BLINK_CYCLE := 120.0
 ## How far the right lid trails the left in an own-face blink (s). 11 ms (the
@@ -111,6 +134,19 @@ func has_persona() -> bool:
 	return not _persona.is_empty()
 
 
+## The feeling this face keeps after a line (scripts/story/line_moods.gd).
+## An unknown name counts as neutral; the same feeling again keeps its age.
+func set_mood(mood: String) -> void:
+	var next := mood if MOOD_FACES.has(mood) else "neutral"
+	if next != _mood:
+		_mood = next
+		_mood_age = 0.0
+
+
+func current_mood() -> String:
+	return _mood
+
+
 ## The largest JawOpen of this face (1.0 when it has no own face).
 func jaw_cap() -> float:
 	return float(_persona.get("jaw_cap", 1.0))
@@ -120,6 +156,7 @@ func advance(delta: float, action: String, detail: int) -> void:
 	if _targets.is_empty() or not is_finite(delta) or delta < 0.0:
 		return
 	_clock += delta
+	_mood_age += delta
 	if _clock >= _next_blink:
 		_blink_at = _clock
 		_blink_duration = _random.randf_range(0.16, 0.21)
@@ -180,6 +217,7 @@ func tick_posed(delta: float, detail: int) -> void:
 	if _persona.is_empty() or _targets.is_empty() or not is_finite(delta) or delta < 0.0:
 		return
 	_pose_clock += delta
+	_mood_age += delta
 	if detail >= 2 or _distant or _pose_action == "death" or Engine.get_process_frames() - _dialogue_frame <= 1:
 		return
 	var lids := _posed_lids()
@@ -196,7 +234,8 @@ func _posed_lids() -> Vector2:
 	if closed >= 1.0:
 		return Vector2.ONE
 	var since := _since_blink(_persona_id + ":pose", _pose_clock, _persona.blink, float(_persona.double))
-	var lid := maxf(float(_persona.lid), closed)
+	var heavy := float(MOOD_FACES.get(_mood, {}).get("lid", 0.0)) * smoothstep(0.0, MOOD_RISE, _mood_age)
+	var lid := maxf(maxf(float(_persona.lid), heavy), closed)
 	return Vector2(maxf(_lid_curve(since), lid), maxf(_lid_curve(since - LID_LAG), lid))
 
 
@@ -221,6 +260,14 @@ func _with_rest(given: PackedFloat32Array, action: String, normalized := 0.0) ->
 	values[1] = maxf(values[1], lid)
 	values[3] = maxf(values[3], float(_persona.talk_smile if talking else _persona.smile))
 	values[4] = maxf(values[4], float(_persona.talk_brow if talking else _persona.brow))
+	var feeling: Dictionary = MOOD_FACES.get(_mood, {})
+	if not feeling.is_empty():
+		var rise := smoothstep(0.0, MOOD_RISE, _mood_age)
+		values[3] = lerpf(values[3], float(feeling.get("smile", values[3])), rise)
+		values[4] = lerpf(values[4], float(feeling.get("brow", values[4])), rise)
+		var heavy := lerpf(lid, maxf(lid, float(feeling.get("lid", lid))), rise)
+		values[0] = maxf(values[0], heavy)
+		values[1] = maxf(values[1], heavy)
 	values[2] = soft_jaw(values[2], jaw_cap())
 	return values
 
@@ -292,21 +339,25 @@ func _expression(action: String, at_time: float) -> PackedFloat32Array:
 	return result
 
 
-func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0, line: String = "") -> void:
+func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, weight: float, smile: float = 0.0, line: String = "", mood: String = "") -> void:
 	if _distant:
 		return
 	_dialogue_frame = Engine.get_process_frames()
+	var feeling: Dictionary = MOOD_FACES.get(mood, {})
+	var rise := smoothstep(0.0, MOOD_RISE, seconds)
 	if not _persona.is_empty():
 		# Own rhythm per figure, per line and per side of the conversation.
 		var since := _since_blink("%s:%s:%s" % [_persona_id, "talk" if speaking else "listen", line], seconds,
 			_persona.talk_blink if speaking else _persona.blink, float(_persona.double))
-		var lid := float(_persona.lid)
+		var lid := lerpf(float(_persona.lid), float(feeling.get("lid", _persona.lid)), rise)
 		_values[0] = maxf(_lid_curve(since), lid)
 		_values[1] = maxf(_lid_curve(since - LID_LAG), lid)
 		_values[3] = maxf(float(_persona.talk_smile if speaking else _persona.listen_smile), smile)
 		if pleased:
 			_values[3] = maxf(_values[3], float(_persona.pleased) * weight)
 		_values[4] = float(_persona.talk_brow if speaking else _persona.listen_brow)
+		_values[3] = lerpf(_values[3], float(feeling.get("smile", _values[3])), rise)
+		_values[4] = lerpf(_values[4], float(feeling.get("brow", _values[4])), rise)
 		_apply()
 		return
 	# The two actors blink at different times. Use the same clock as the
@@ -318,6 +369,11 @@ func sample_dialogue_expression(seconds: float, speaking: bool, pleased: bool, w
 	if pleased:
 		_values[3] = maxf(_values[3], .22 * weight)
 	_values[3] = maxf(_values[3], smile)
+	if not feeling.is_empty():
+		# The shared face has no brow at rest: the feeling starts from zero, so
+		# no earlier line's brow is carried into this one.
+		_values[3] = lerpf(_values[3], float(feeling.get("smile", _values[3])), rise)
+		_values[4] = float(feeling.get("brow", 0.0)) * rise
 	_apply()
 
 

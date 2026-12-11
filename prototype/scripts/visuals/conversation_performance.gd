@@ -10,6 +10,19 @@ const BONES := TRUNK + ["Clavicle_L", "Clavicle_R", "Arm_L", "Arm_R", "Forearm_L
 ## chosen one, the layer phrases with the next instead of doubling it.
 const SPEAKER_SWAP := {"talk_with_hands_open": "talk_with_right_hand_open", "talk_with_right_hand_open": "talk_with_left_hand_raised", "talk_with_left_hand_raised": "talk_with_hands_open"}
 
+## The gesture a feeling adds to a line (scripts/story/line_moods.gd), owner
+## request of 11.12.2026: Meshy library clips on the actor's own rig, at their
+## own speed, within the same arm and trunk limits as every talk gesture.
+## Disappointment shrugs, anger talks with the angry clip, joy opens both hands,
+## the one who hears good news agrees. An empty entry means no extra gesture:
+## sadness keeps the body still and lets the face and the voice carry it.
+const MOOD_GESTURES := {
+	"speaker": {"happy": "talk_with_hands_open", "amused": "talk_with_hands_open",
+		"disappointed": "shrug", "angry": "stand_talking_angry", "sad": ""},
+	"listener": {"happy": "agree_gesture", "amused": "agree_gesture",
+		"disappointed": "", "sad": "", "angry": ""},
+}
+
 var _skeleton: Skeleton3D
 var _clips := {}
 var last_source := ""
@@ -18,7 +31,7 @@ var last_weight := 0.0
 
 ## body_clip and body_seconds name the Meshy clip the body plays under the
 ## layer (and its length), so the layer never repeats the same gesture.
-func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float, body_clip := "", body_seconds := 0.0) -> void:
+func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, speaking: bool, cue: String, seconds: float, span: float, body_clip := "", body_seconds := 0.0, mood := "") -> void:
 	last_weight = 0.0
 	last_source = ""
 	if asset.is_empty() or not is_instance_valid(skeleton) or not is_instance_valid(animator):
@@ -41,10 +54,23 @@ func sample(animator: AnimationPlayer, skeleton: Skeleton3D, asset: String, spea
 			key = SPEAKER_SWAP[key]
 	elif "help" in cue or "joke" in cue or "react" in cue:
 		key = "agree_gesture"
+	var plain := key
+	var by_mood: Dictionary = MOOD_GESTURES["speaker" if speaking else "listener"]
+	if by_mood.has(mood):
+		key = str(by_mood[mood])
+		if key.is_empty():
+			return
+		if speaking and SPEAKER_SWAP.has(key):
+			var mood_seconds := float((Motions.catalog().get(key, {}) as Dictionary).get("seconds", 0.0))
+			if key == body_clip or absf(mood_seconds - body_seconds) < .08:
+				key = SPEAKER_SWAP[key]
 
 	var delay := .14 if speaking else maxf(.5, span * (.60 if cue.begins_with("i01_") else .37))
 	if seconds < delay or span - delay < .45:
 		return
+	if not _clips.has(key) and key != plain and not Motions.ensure(animator, skeleton, asset, key):
+		# A feeling's clip this rig cannot carry falls back to the plain gesture.
+		key = plain
 	if not _clips.has(key):
 		if not Motions.ensure(animator, skeleton, asset, key):
 			return

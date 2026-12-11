@@ -185,7 +185,81 @@ func _run() -> void:
 	voice.params.jaw_open = 0.03
 	_check(voice._shape_weight("JawOpen") > 0.05 and voice._shape_weight("JawOpen") < 0.07, "A soft syllable still opens it a little")
 	voice.free()
+	_check_moods()
 
 	print("FACIAL_PERSONA checks=%d failures=%d" % [checks, failures])
 	print("FACIAL_PERSONA_PASS" if failures == 0 else "FACIAL_PERSONA_FAILED")
 	quit(1 if failures else 0)
+
+
+## A line's feeling (owner request 11.12.2026, scripts/story/line_moods.gd):
+## every I-01 film line has one, it reaches the five shapes as authored, it
+## stays after the line until the next one, and each gesture it names is a
+## Meshy library clip.
+func _check_moods() -> void:
+	var moods := preload("res://scripts/story/line_moods.gd")
+	var gestures := preload("res://scripts/visuals/conversation_performance.gd")
+	var motions := preload("res://scripts/visuals/meshy_motion_library.gd")
+	var mission: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/missions/band1/I-01.json"))
+	var lines: Array[String] = []
+	_collect_line_ids(mission, lines)
+	var missing: Array[String] = []
+	for id: String in lines:
+		if not moods.LINES.has(id.to_lower()):
+			missing.append(id)
+	_check(lines.size() >= 18 and missing.is_empty(), "Every I-01 film line names its feeling: missing %s of %d" % [missing, lines.size()])
+	var unknown: Array[String] = []
+	for id: String in moods.LINES:
+		for mood: String in moods.LINES[id]:
+			if not (mood in moods.MOODS) or not Face.MOOD_FACES.has(mood):
+				unknown.append("%s:%s" % [id, mood])
+	_check(unknown.is_empty(), "Every feeling is a known face: %s" % [unknown])
+	_check(moods.of("I01_B_JULIA_DECLINED", true) == "disappointed" and moods.of("i01_b_julia_absent", true) == "sad"
+		and moods.of("i01_b_julia_full", true) == "happy" and moods.of("unknown_line", true) == "neutral",
+		"Julia's answer at the table follows the morning: pleased, disappointed or sad")
+	var clips: Array[String] = []
+	for side: String in gestures.MOOD_GESTURES:
+		for mood: String in gestures.MOOD_GESTURES[side]:
+			var key := str(gestures.MOOD_GESTURES[side][mood])
+			if not key.is_empty() and not motions.has_clip(key):
+				clips.append(key)
+	_check(clips.is_empty(), "Every feeling's gesture is a Meshy library clip: missing %s" % [clips])
+	for asset_id: String in ["story_julia", "story_silvanus", "story_player_youth"]:
+		var pair := _face(asset_id)
+		var face: Object = pair[0]
+		var mesh: MeshInstance3D = pair[1]
+		var values := {}
+		for mood: String in ["neutral", "happy", "disappointed", "sad", "angry"]:
+			face.sample_dialogue_expression(1.0, true, false, 0.0, 0.0, "mood_" + mood, mood)
+			values[mood] = [_value(mesh, "Smile"), _value(mesh, "BrowDown"), minf(_value(mesh, "Blink_L"), _value(mesh, "Blink_R"))]
+		_check(values.happy[0] > values.neutral[0] + .3 and values.happy[1] <= values.neutral[1], asset_id + " smiles when happy")
+		_check(values.angry[0] == 0.0 and values.angry[1] >= .8, asset_id + " lowers the brow and loses the smile when angry")
+		_check(values.sad[0] == 0.0 and values.sad[2] >= .38 and values.disappointed[0] == 0.0 and values.disappointed[2] >= .28,
+			asset_id + " has heavy lids and no smile when sad or disappointed")
+		face.sample_dialogue_expression(.1, true, false, 0.0, 0.0, "mood_rise", "angry")
+		_check(_value(mesh, "BrowDown") < .5, asset_id + " lets a feeling rise instead of snapping at the first frame")
+		# After the line the feeling stays on the posed face until the next line.
+		face.set_mood("sad")
+		face.tick_posed(1.0, 0)
+		face.pose("idle", 0.0, 0)
+		var lids := minf(_value(mesh, "Blink_L"), _value(mesh, "Blink_R"))
+		_check(face.current_mood() == "sad" and _value(mesh, "Smile") == 0.0 and lids >= .38, asset_id + " keeps a sad face through the silent reaction")
+		face.set_mood("neutral")
+		face.pose("idle", 0.0, 0)
+		_check(is_equal_approx(_value(mesh, "Smile"), float(Face.PERSONAS[asset_id].smile)) and is_equal_approx(_value(mesh, "BrowDown"), float(Face.PERSONAS[asset_id].brow)),
+			asset_id + " returns to its own rest when the feeling is cleared")
+		mesh.get_parent().queue_free()
+
+
+func _collect_line_ids(node: Variant, into: Array[String]) -> void:
+	if node is Dictionary:
+		for key: String in node:
+			if key.begins_with("I01_") and node[key] is Dictionary and node[key].has("text"):
+				# The chronicle narrates; it has no face.
+				if str(node[key].get("speaker_id", "")) != "chronik":
+					into.append(key)
+			else:
+				_collect_line_ids(node[key], into)
+	elif node is Array:
+		for item: Variant in node:
+			_collect_line_ids(item, into)

@@ -90,6 +90,7 @@ const NATURAL_TEMPO_PARKED := ["high_kick"]
 # (art/soldiers/build.py STRIDES, shared by the battle soldiers).
 const COMPANY_STRIDES := {"march":1.30,"run":1.75,"retreat":1.48}
 const FacialMotion := preload("res://scripts/visuals/facial_motion.gd")
+const LineMoods := preload("res://scripts/story/line_moods.gd")
 const HeadGaze := preload("res://scripts/visuals/head_gaze.gd")
 const PoseDress := preload("res://scripts/visuals/pose_dress.gd")
 const SocialFocus := preload("res://scripts/visuals/social_focus.gd")
@@ -1683,11 +1684,13 @@ func sample_dialogue_performance(is_speaker: bool, cue_id: String, seconds: floa
 	# The layer is told which Meshy clip the body already plays, so it never
 	# doubles the same gesture on top of it.
 	var body_length := animator.current_animation_length if animator and not str(animator.current_animation).is_empty() else 0.0
-	_dialog_performance.sample(animator,_motion.skeleton,_library_asset(),is_speaker,cue_id,seconds,span,_file_clip,body_length)
+	# The line's feeling (owner request 11.12.2026) chooses the gesture and the face.
+	var mood := LineMoods.of(cue_id, is_speaker)
+	_dialog_performance.sample(animator,_motion.skeleton,_library_asset(),is_speaker,cue_id,seconds,span,_file_clip,body_length,mood)
 	var smile := 0.0
 	if is_speaker and meshy_asset_id == "story_rutilus" and cue_id == "capua_rutilus_hearth":
 		smile = smoothstep(.20, .64, seconds) * (1.0 - smoothstep(.89, 1.48, seconds))
-	_face.sample_dialogue_expression(seconds, is_speaker, "joke" in cue_id or "react_help" in cue_id, _dialog_performance.last_weight, smile, cue_id)
+	_face.sample_dialogue_expression(seconds, is_speaker, "joke" in cue_id or "react_help" in cue_id, _dialog_performance.last_weight, smile, cue_id, mood)
 	_apply_gaze(1.0/60)
 	_update_pose_dress()
 	return true
@@ -2717,6 +2720,16 @@ func _turn_contacts_wanted() -> bool:
 ## Largest JawOpen weight of this figure's face for a voice-driven mouth.
 func face_jaw_cap() -> float:
 	return _face.jaw_cap()
+
+
+## The feeling a line leaves on this face until the next line
+## (scripts/story/line_moods.gd); "neutral" clears it.
+func set_face_mood(mood: String) -> void:
+	_face.set_mood(mood)
+
+
+func face_mood() -> String:
+	return _face.current_mood()
 
 
 func gaze_anchor() -> Vector3:
