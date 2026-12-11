@@ -141,6 +141,12 @@ const OWNER_CONTACTS := {
 	"story_town_cloth_merchant": {"march": [0.731, 0.525, 0.250], "run": [0.508, 0.177, 0.184]},
 	"story_town_townsman": {"march": [0.731, 0.477, 0.258], "run": [0.506, 0.173, 0.173]},
 	"story_town_woman": {"march": [0.735, 0.515, 0.248], "run": [0.506, 0.171, 0.177]},
+	# The fighters who walk and run on their own clips in the game, measured by
+	# the same rule in Godot on their tier 0 (11.12.2026; the rule gives Julia
+	# and Silvanus their values above within 0.002 s). The legionary's left
+	# ankle leaves its lowest 2.5 cm earlier in the walk (0.375 against 0.492).
+	"combat_legionary": {"march": [0.729, 0.375, 0.246], "run": [0.508, 0.160, 0.167]},
+	"combat_raider": {"march": [0.733, 0.479, 0.250], "run": [0.508, 0.173, 0.171]},
 }
 
 

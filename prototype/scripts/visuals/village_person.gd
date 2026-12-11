@@ -1452,9 +1452,26 @@ func _contact_stance(action: String) -> float:
 ## The figure's own measured contact timing (MeshyCharacters.OWNER_CONTACTS),
 ## or [] where its clip follows the game's convention.
 func _owner_contact(action: String) -> Array:
-	if action not in ["march", "run"] or not _uses_owner_civilian():
+	if action not in ["march", "run"]:
 		return []
-	return MeshyCharacters.owner_contact(meshy_asset_id, action)
+	if _uses_owner_civilian():
+		return MeshyCharacters.owner_contact(meshy_asset_id, action)
+	var fighter := _own_fighter_gait()
+	return [] if fighter.is_empty() else MeshyCharacters.owner_contact(fighter, action)
+
+
+## The commissioned fighter (MeshyCharacters.COMBAT_CAST) whose own Meshy walk
+## and run this figure plays, or "". These clips were timed with the old
+## company soldiers' convention (1.75 m a running cycle, right heel at phase 0,
+## a sole held 40 % of it), where their own run covers 2.8 m and holds a sole
+## 16-17 % from 0.51 s: the foot lock held the feet in the air and pulled the
+## legs apart (11.12.2026). The adult player's gait is still the procedural
+## civilian one and is not counted here.
+func _own_fighter_gait() -> String:
+	if _motion.civilian or not active_model_path.begins_with(COMBAT_CAST_FILES):
+		return ""
+	var stem := active_model_path.get_file().get_basename()
+	return stem.substr(0, stem.rfind("_"))
 
 
 ## Clip phase of the right heel strike: the foot lock counts its stance from
@@ -1510,7 +1527,7 @@ func _step_off_phase(action: String) -> float:
 		return 0.0
 	if _gait_comparison != null:
 		return float(_gait_comparison.stance[action]) * 0.5
-	if role == "enemy":
+	if role == "enemy" and _owner_contact(action).is_empty():
 		return ENEMY_STEP_OFF_PHASE
 	# Standing soles are beneath the hips, not at a forward heel strike.
 	# Enter at mid-stance so the first planted foot supports only half a
@@ -1581,6 +1598,9 @@ func locomotion_stride(action: String) -> float:
 		return float(YOUTH_MOCAP_STRIDES[action])*model_scale
 	if _uses_owner_civilian() and MeshyCharacters.owner_stride(meshy_asset_id, action) > 0.0:
 		return MeshyCharacters.owner_stride(meshy_asset_id, action) * model_scale
+	var fighter := _own_fighter_gait()
+	if not fighter.is_empty() and MeshyCharacters.owner_stride(fighter, action) > 0.0:
+		return MeshyCharacters.owner_stride(fighter, action) * model_scale
 	if _motion.available and _motion.civilian:
 		return maxf(0.01, _motion.gait_stride(action, speed / model_scale, _stride_turn_rate) * model_scale)
 	var soldier_gait := active_model_path.begins_with("res://assets/soldiers/") or active_model_path.begins_with("res://assets/meshy/characters/") or active_model_path.begins_with("res://assets/characters/hero_meshy_italia_")
