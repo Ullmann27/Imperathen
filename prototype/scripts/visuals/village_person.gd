@@ -708,7 +708,10 @@ func _reload(level: int) -> void:
 		stride_scale = lerpf(0.97, 1.03, float(posmod(seed_value, 101)) / 100.0)
 		if _frontier_identity() == "elder":
 			stride_scale *= 0.96
-	_motion.bind(body, civilian_motion and not imported_youth and not _uses_owner_civilian(), identity, stride_scale)
+	# The grown player on his own commissioned figure (combat_hero) walks, runs
+	# and stands on that figure's own Meshy clips, like the boy and the soldiers
+	# (11.12.2026): the civilian solver replaced his run by 130 degrees.
+	_motion.bind(body, civilian_motion and not imported_youth and not _uses_owner_civilian() and _own_fighter().is_empty(), identity, stride_scale)
 	_motion.settle_npc_landing = role in ["resident", "regional_worker", "companion"]
 	_motion.landing_contact_tolerance = OWN_SOLE_DOWN_M if _maps_own_gait_events() else -1.0
 	_pose_dress.clear()
@@ -1468,8 +1471,8 @@ func _owner_contact(action: String) -> Array:
 ## company soldiers' convention (1.75 m a running cycle, right heel at phase 0,
 ## a sole held 40 % of it), where their own run covers 2.8 m and holds a sole
 ## 16-17 % from 0.51 s: the foot lock held the feet in the air and pulled the
-## legs apart (11.12.2026). The adult player's gait is still the procedural
-## civilian one and is not counted here.
+## legs apart (11.12.2026). The grown player on combat_hero walks on his own
+## clips too.
 func _own_fighter_gait() -> String:
 	return "" if _motion.civilian else _own_fighter()
 

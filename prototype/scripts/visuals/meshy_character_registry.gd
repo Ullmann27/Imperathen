@@ -150,7 +150,9 @@ const OWNER_CONTACTS := {
 	# 0.250]). So does the legionary's run: the ankle rule (left at 0.167 s)
 	# held his left sole 2.0-2.3 cm over the floor (ankle rule: [0.508, 0.160,
 	# 0.167]). The raider's run keeps the ankle rule: his left sole never comes
-	# within 1 cm of the floor in his run (1.8 cm at its lowest).
+	# within 1 cm of the floor in his run (1.8 cm at its lowest). The grown
+	# player on combat_hero walks and runs on his own clips by the sole rule.
+	"combat_hero": {"march": [0.796, 0.460, 0.281], "run": [0.508, 0.133, 0.206]},
 	"combat_legionary": {"march": [0.796, 0.348, 0.273], "run": [0.505, 0.150, 0.186]},
 	"combat_raider": {"march": [0.812, 0.425, 0.304], "run": [0.508, 0.173, 0.171]},
 }
