@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Valdora QA test candidate on GitLab (purchased minutes, owner decision of
 # 05.12.2026). Builds the separate QA application at.heinz.imperathen.qa from
-# this commit plus the public runtime overlay branch figuren-archiv-20261205
-# (pinned commit, every file checked against its MANIFEST.sha256) with the
+# this commit plus the public runtime overlay (figuren-archiv-20261205, since
+# 11.12.2026 its child figuren-archiv-20261211 with the boy's face shapes; pinned
+# commit, every file checked against its MANIFEST.sha256) with the
 # same tools/ci/local_dev_candidate.py recipe as the local candidate.
 #
 # Not a release: the original release gates are neither run nor satisfied,

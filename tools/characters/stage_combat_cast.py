@@ -4,8 +4,9 @@ and the Meshy motion packs) from the public figure archive into an isolated CI
 checkout.
 
 Owner decision of 10.12.2026: GitHub CI may load these figures from the public
-archive branch figuren-archiv-20261205 at exactly the pinned commit below (the
-same pin .gitlab/ci/valdora-qa-candidate.yml uses). Every file is checked against
+archive branch figuren-archiv-20261205 at exactly the pinned commit below. (Since
+11.12.2026 the GitLab QA candidate uses figuren-archiv-20261211, a child of this
+pin that adds only the boy's face shapes.) Every file is checked against
 the archive's MANIFEST.sha256; a different file already at the destination stops
 the job. Nothing is committed: the destination stays ignored (.gitignore).
 
