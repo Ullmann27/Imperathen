@@ -3013,6 +3013,7 @@
 - `func cue(action: String, preferred_style: String = "") -> void`
 - `func fall_drift(name_in_file: String) -> Vector3`
 - `func root_offset(name_in_file: String, seconds: float) -> Vector3`
+- `func root_turn(name_in_file: String, seconds: float) -> float`
 - `func library_clip_length(action: String) -> float`
 - `func sample_armed_pose(style: String, normalized: float) -> bool`
 - `func cue_unarmed(action: String) -> bool`
@@ -3330,6 +3331,8 @@
 - `func get_cinematic_figure(actor_id: String) -> Node3D`
 - `func sample_film_wake(beat_id: String, seconds: float) -> void`
 - `func settle_film_wake() -> void`
+- `func sample_film_turn(beat_id: String, seconds: float) -> void`
+- `func settle_film_turn() -> void`
 - `func film_wake_active() -> bool`
 - `func set_frontier_time(seconds: float) -> void`
 - `func get_frontier_npc_position(id: String) -> Vector3`
@@ -3753,6 +3756,12 @@
 - `static func contract() -> Dictionary`
 - `static func items(id: String) -> Array`
 - `static func stations(id: String) -> Array`
+
+## prototype/scripts/world/village/i01_door_turn.gd
+
+- `extends RefCounted`
+- `static func body(beat_id: String, seconds: float) -> Dictionary`
+- `static func normalized(pose: Dictionary, length: float) -> float`
 
 ## prototype/scripts/world/village/i01_props.gd
 

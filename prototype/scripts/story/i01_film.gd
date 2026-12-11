@@ -67,27 +67,42 @@ static func vid_a(data: Dictionary) -> Dictionary:
 		return {"id":VID_A, "version":4, "origin_id":"italia", "source_mission_id":"I-01", "film_id":"I-01.VID-A",
 			"title":"Ein Morgen zu Hause", "location":"", "chapter":"", "beats":[], "auto_handoff":true}
 	var room := _pause("i01_a_room", "i01_room_door", 6.0, "julia")
-	room.cues = [{"at":0.0, "kind":"hammer", "mode":"regular"}, {"at":0.0, "kind":"knife", "on":true},
+	# E1 holds the house still: Silvanus stands large in this frame, and no
+	# Meshy clip hammers at chest height (heavy_hammer_swing smashes at the
+	# floor, judged on his render 11.12.2026). His hammer is heard from the
+	# cut to the boy on, the first blows wake him.
+	room.cues = [{"at":0.0, "kind":"hammer", "mode":"off"}, {"at":0.0, "kind":"knife", "on":true},
 		{"at":0.2, "kind":"sfx", "id":"march_far"}, {"at":1.6, "kind":"sfx", "id":"cart_far"}]
 	var wake := _pause("i01_a_wake", "i01_bed", 3.0, "julia")
 	# The boy lies on his pallet and wakes with Meshy's wake_up_and_look_up
 	# (I01Wake, sampled by main.gd on this clock); no clip cue on top of it.
-	wake.cues = [{"at":1.2, "kind":"gaze", "who":"player", "to":"silvanus"}]
+	wake.cues = [{"at":0.0, "kind":"hammer", "mode":"regular"}, {"at":1.2, "kind":"gaze", "who":"player", "to":"silvanus"}]
 	var joke := _beat("i01_a_joke", "i01_door_ots", "I01_A_JOKE", 7.0, "silvanus", {"hold":0.46})
 	joke.cuts = [{"at":0.0, "shot_id":"i01_door_ots", "actor_id":"silvanus"},
 		{"at":0.70, "shot_id":"i01_react_julia", "actor_id":"silvanus"}]
-	joke.cues = [{"at":0.0, "kind":"hammer", "mode":"pause"}, {"at":0.0, "kind":"gaze", "who":"player", "to":"silvanus"}]
+	# Julia does not laugh: from the joke on her face is worried (a film cue,
+	# she has no line here; scripts/story/line_moods.gd).
+	joke.cues = [{"at":0.0, "kind":"hammer", "mode":"pause"}, {"at":0.0, "kind":"gaze", "who":"player", "to":"silvanus"},
+		{"at":0.0, "kind":"mood", "who":"julia", "mood":"worried"}]
 	var wait := _pause("i01_a_wait", "i01_julia_door", 4.5, "julia")
-	wait.cues = [{"at":0.0, "kind":"hammer", "mode":"pause"}, {"at":4.3, "kind":"sfx", "id":"hammer_hard"}]
+	# E5: he turns half to the room and to Julia, waits, gets no answer and
+	# turns back to the post (Meshy turn clips, I01DoorTurn on this clock).
+	wait.cues = [{"at":0.0, "kind":"hammer", "mode":"pause"}, {"at":1.3, "kind":"gaze", "who":"silvanus", "to":"julia"},
+		{"at":2.9, "kind":"mood", "who":"silvanus", "mood":"disappointed"}, {"at":3.5, "kind":"gaze", "who":"silvanus", "to":"work"}]
 	var clink := _pause("i01_a_clink", "i01_shelf_cups", 2.5, "julia")
-	clink.cues = [{"at":0.0, "kind":"hammer", "mode":"pause"}, {"at":0.55, "kind":"sfx", "id":"coin_cup", "place":"shelf"}]
+	# The hard blow falls off screen, on the cut to the cups: while he is in
+	# the frame he holds no hammer. The coin answers it.
+	clink.cues = [{"at":0.0, "kind":"hammer", "mode":"pause"}, {"at":0.0, "kind":"sfx", "id":"hammer_hard"},
+		{"at":0.55, "kind":"sfx", "id":"coin_cup", "place":"shelf"}]
 	var hush := _pause("i01_a_hush", "i01_julia_door", 3.5, "julia")
 	hush.cues = [{"at":0.0, "kind":"knife", "on":false}, {"at":0.0, "kind":"hammer", "mode":"pause"},
 		{"at":0.35, "kind":"gaze", "who":"julia", "to":"silvanus"}]
 	var call := _beat("i01_a_call", "i01_julia_door", "I01_A_MARCUS_CALL", 2.5, "julia", {"hold":0.5})
+	# The slow hammer resumes on the cut to the boy (bed): here Silvanus
+	# stands in the frame with empty hands.
 	call.cues = [{"at":0.0, "kind":"gaze", "who":"julia", "to":"silvanus"}, {"at":0.0, "kind":"sfx", "id":"crank"},
 		{"at":0.45, "kind":"sfx", "id":"splash"}, {"at":1.6, "kind":"gaze", "who":"julia", "to":"work"},
-		{"at":2.0, "kind":"hammer", "mode":"slow"}, {"at":2.0, "kind":"knife", "on":true}]
+		{"at":2.0, "kind":"knife", "on":true}]
 	var bed := _beat("i01_a_bed", "i01_bed", "I01_A_BED", 8.0, "julia", {"hold":1.0})
 	bed.cuts = [{"at":0.0, "shot_id":"i01_bed", "actor_id":"julia"},
 		{"at":0.50, "shot_id":"i01_react_boy", "actor_id":"julia"},
@@ -110,9 +125,10 @@ static func vid_a(data: Dictionary) -> Dictionary:
 
 
 ## The cue state at the start of beat `index` (after all earlier cues): hammer,
-## knife and the standing gazes. Used for jumps, skips and reloads.
+## knife, the standing gazes and the faces' feelings. Used for jumps, skips
+## and reloads.
 static func cue_state(sequence: Dictionary, index: int) -> Dictionary:
-	var state := {"hammer":"", "knife":null, "gaze":{}}
+	var state := {"hammer":"", "knife":null, "gaze":{}, "mood":{}}
 	var beats: Array = sequence.get("beats", [])
 	for i in mini(index, beats.size()):
 		for cue: Dictionary in beats[i].get("cues", []):
@@ -120,6 +136,7 @@ static func cue_state(sequence: Dictionary, index: int) -> Dictionary:
 				"hammer": state.hammer = str(cue.mode)
 				"knife": state.knife = bool(cue.on)
 				"gaze": state.gaze[str(cue.who)] = str(cue.to)
+				"mood": state.mood[str(cue.who)] = str(cue.mood)
 	return state
 
 

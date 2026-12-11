@@ -1866,8 +1866,10 @@ func _opening_present() -> void:
 		# A jump or reload lands on the same body as an unbroken viewing.
 		if opening_sequence.id == I01Film.VID_A:
 			world.sample_film_wake(str(beat.get("id", "")), 0.0)
+			world.sample_film_turn(str(beat.get("id", "")), 0.0)
 		else:
 			world.settle_film_wake()
+			world.settle_film_turn()
 	opening_director.begin_beat(_film_line_actor(beat), str(beat.get("id", "")), _beat_seconds(beat), str(beat.get("line_id", "")))
 	opening_director.play(str(cut.shot_id), maxf(0.1, _beat_seconds(beat) * float(cut.span)), bool(ui.opening_preferences().reduce_motion), 0.0)
 	# One clock drives subtitle timing and camera travel. Reading mode can hold
@@ -2157,6 +2159,7 @@ func _opening_process(delta: float) -> void:
 	_fire_film_cues(beat, opening_elapsed)
 	if opening_sequence.id == I01Film.VID_A and is_instance_valid(world):
 		world.sample_film_wake(str(beat.get("id", "")), opening_elapsed)
+		world.sample_film_turn(str(beat.get("id", "")), opening_elapsed)
 	if opening_sequence.id == I01Film.VID_B and opening_index == 0 and is_instance_valid(world.i01_props):
 		world.i01_props.sample_film_pour(opening_elapsed)
 	var cut := _beat_cut(beat, opening_elapsed / duration)
@@ -2193,6 +2196,8 @@ func _start_film_cues(beat: Dictionary) -> void:
 	var state := I01Film.cue_state(opening_sequence, opening_index)
 	if is_instance_valid(opening_director):
 		opening_director.set_film_cues(cues, state.gaze)
+	for who: String in state.mood:
+		_film_face_mood(who, str(state.mood[who]))
 	if not is_instance_valid(world) or not is_instance_valid(world.room_sound):
 		return
 	if not str(state.hammer).is_empty():
@@ -2207,6 +2212,9 @@ func _fire_film_cues(beat: Dictionary, seconds: float) -> void:
 	while _film_cue_cursor < cues.size() and float(cues[_film_cue_cursor].get("at", 0.0)) <= seconds + 0.0001:
 		var cue: Dictionary = cues[_film_cue_cursor]
 		_film_cue_cursor += 1
+		if str(cue.get("kind", "")) == "mood":
+			_film_face_mood(str(cue.who), str(cue.mood))
+			continue
 		if not is_instance_valid(world) or not is_instance_valid(world.room_sound):
 			continue
 		match str(cue.get("kind", "")):
@@ -2220,6 +2228,14 @@ func _fire_film_cues(beat: Dictionary, seconds: float) -> void:
 				var figure: Node3D = world.get_cinematic_figure(str(cue.who))
 				if is_instance_valid(figure) and figure.has_method("can_play") and figure.can_play(str(cue.clip)):
 					figure.cue(str(cue.clip))
+
+
+## A film cue's feeling on a face (scripts/story/line_moods.gd): a silent
+## reaction keeps it until a line or a later cue sets another.
+func _film_face_mood(who: String, mood: String) -> void:
+	var figure: Node3D = world.get_cinematic_figure(who) if is_instance_valid(world) else null
+	if is_instance_valid(figure) and figure.has_method("set_face_mood"):
+		figure.set_face_mood(mood)
 
 
 ## The shot of a beat at a normalized time. A beat may list "cuts"
@@ -2503,6 +2519,7 @@ func _release_opening() -> void:
 		world.i01_props.settle_film_pour()
 	if is_instance_valid(world):
 		world.settle_film_wake()
+		world.settle_film_turn()
 	if is_instance_valid(world) and is_instance_valid(world.room_sound):
 		world.room_sound.set_film_active(false)
 	_stop_opening_voice()

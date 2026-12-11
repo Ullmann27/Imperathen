@@ -76,6 +76,9 @@ var i01_props: Node3D
 ## VID-A: the boy on his pallet (presentation only; the save keeps him at HOME).
 const I01Wake = preload("res://scripts/world/village/i01_wake.gd")
 var _film_wake_home := {}
+## VID-A E5: Silvanus turns to the room and back (presentation only).
+const I01DoorTurn = preload("res://scripts/world/village/i01_door_turn.gd")
+var _film_turn_home := {}
 ## Eaves, hearth, hammer and the well of the I-01 morning (scripts/audio/room_sound.gd).
 var room_sound: Node3D
 var i02_props: Node3D
@@ -597,6 +600,40 @@ func settle_film_wake() -> void:
 	_figure.rotation.y = float(_film_wake_home.yaw)
 	_film_wake_home = {}
 	_figure.reset_motion()
+
+
+## VID-A v4 E5 (I01DoorTurn): Silvanus turns from the hinge post to the room
+## and back on the film clock. The second clip starts on the heading the first
+## one reached (both measured from the clips' own root rotation), so the change
+## of clip does not jump. Any other beat, a skip or the end of the film stands
+## him at the post again; the cut to the cups hides that.
+func sample_film_turn(beat_id: String, seconds: float) -> void:
+	var pose := I01DoorTurn.body(beat_id, seconds)
+	var father := get_cinematic_figure("silvanus")
+	if pose.is_empty() or not is_instance_valid(father) or not father.has_method("root_turn") or not father.can_play(str(pose.clip)):
+		settle_film_turn()
+		return
+	if _film_turn_home.is_empty():
+		_film_turn_home = {"figure": father, "yaw": father.rotation.y}
+	var clip := str(pose.clip)
+	var yaw := float(_film_turn_home.yaw)
+	var blend := I01DoorTurn.BLEND
+	if int(pose.turn) == 1:
+		var first := str(I01DoorTurn.TURNS[0][0])
+		yaw += father.root_turn(first, father.library_clip_length(first)) - father.root_turn(clip, 0.0)
+		blend = 0.0
+	father.rotation.y = yaw
+	father.sample_pose(clip, I01DoorTurn.normalized(pose, father.library_clip_length(clip)), blend)
+
+
+func settle_film_turn() -> void:
+	if _film_turn_home.is_empty():
+		return
+	var father: Node3D = _film_turn_home.figure
+	if is_instance_valid(father):
+		father.rotation.y = float(_film_turn_home.yaw)
+		father.reset_motion()
+	_film_turn_home = {}
 
 
 func film_wake_active() -> bool:

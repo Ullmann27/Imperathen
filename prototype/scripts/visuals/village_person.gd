@@ -1297,6 +1297,37 @@ func root_offset(name_in_file: String, seconds: float) -> Vector3:
 	return Vector3.ZERO
 
 
+## Heading of the root bone at a clip second against its rest, in radians about
+## the figure's up axis (positive: to the figure's left, as rotation.y); zero
+## without a skeleton or a root rotation track. Meshy's turn clips carry their
+## turn here while the figure itself keeps its facing.
+func root_turn(name_in_file: String, seconds: float) -> float:
+	# A library clip is measured on this rig, as library_clip_length takes it.
+	_take_library_clip(name_in_file)
+	if not animator or not animator.has_animation(name_in_file) or not is_instance_valid(_motion.skeleton):
+		return 0.0
+	var skeleton: Skeleton3D = _motion.skeleton
+	var root := -1
+	for bone in skeleton.get_bone_count():
+		if skeleton.get_bone_parent(bone) < 0:
+			root = bone
+			break
+	if root < 0:
+		return 0.0
+	var animation := animator.get_animation(name_in_file)
+	var bone_name := skeleton.get_bone_name(root)
+	for track in animation.get_track_count():
+		if animation.track_get_type(track) != Animation.TYPE_ROTATION_3D or str(animation.track_get_path(track).get_concatenated_subnames()) != bone_name:
+			continue
+		var turned := Basis(animation.rotation_track_interpolate(track, clampf(seconds, 0.0, animation.length)))
+		# The rest-to-pose rotation, expressed in the figure's own frame.
+		var frame := global_basis.inverse() * skeleton.global_basis
+		var change := (frame * turned) * (frame * skeleton.get_bone_rest(root).basis).inverse()
+		var ahead := change * Vector3.FORWARD
+		return atan2(-ahead.x, -ahead.z) if Vector2(ahead.x, ahead.z).length() > 0.01 else 0.0
+	return 0.0
+
+
 ## Length of a motion-library clip this figure can play, once taken over to
 ## its rig; zero when the figure has no such clip.
 func library_clip_length(action: String) -> float:
