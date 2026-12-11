@@ -114,8 +114,15 @@ const OWNER_LOOP_GAPS := {"story_player_youth": {"march": 1.0 / 30.0, "run": 1.0
 ## the shorter of the two measured windows, so no swinging foot is ever held.
 ## story_town_servant walks on the ball of his left foot (its ankle stays
 ## 3-4 cm above its lowest through stance): his right window gives the share.
+## The boy's walk (11.12.2026): the ankle rule struck 0.07-0.08 s before his
+## soles come down, and the lock held each foot where it caught it, 3.8-5.3 cm
+## over the floor in the game. His walk strikes where the lowest vertex of his
+## own skinned sole first comes within 1 cm of the floor (right 0.827 s, left
+## 0.319 s); the share stays the ankle rule's lift-off, the shorter side
+## (0.442). Held sole in the game: right 0.6-1.0 cm, left 0.9-1.1 cm; his clip
+## itself carries the left sole 0.7-2.0 cm high through its stance.
 const OWNER_CONTACTS := {
-	"story_player_youth": {"march": [0.743, 0.488, 0.245], "run": [0.367, 0.146, 0.690]},
+	"story_player_youth": {"march": [0.827, 0.442, 0.319], "run": [0.367, 0.146, 0.690]},
 	"story_marcus": {"march": [0.711, 0.427, 0.234], "run": [0.499, 0.163, 0.150]},
 	"story_julia": {"march": [0.748, 0.513, 0.254], "run": [0.511, 0.173, 0.182]},
 	"story_silvanus": {"march": [0.727, 0.504, 0.246], "run": [0.506, 0.175, 0.173]},
