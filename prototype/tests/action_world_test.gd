@@ -116,11 +116,15 @@ func _run() -> void:
 
 	# All twelve techniques are earned by actual contacts with the real practice
 	# post. 0.5 m centre distance (6 cm between the 0.28 m player capsule and
-	# the 0.16 m post). The placement stays as it is: measured on 10.12.2026,
-	# the displayed Meshy fist of uppercut_right enters this post by up to
-	# 0.117 m while the youth_civil contact track the domain uses for the Meshy
-	# boy (combat_actions.gd strike_kit) misses it by 0.012 m. Moving the post
-	# closer would hide that disagreement; it is an owner decision.
+	# the 0.16 m post). The placement stays as it is. Since 11.12.2026 the
+	# domain books the Meshy boy's contacts from his own clips at their own
+	# tempo (youth_meshy, combat_actions.gd strike_kit); uppercut_right now
+	# reaches this post in its measured window. Two of his clips do not: in
+	# their measured windows the right hook's fist is 0.86-0.91 m and the side
+	# kick's foot 1.03-1.08 m ahead of the body, beyond the post, and the shown
+	# limb crosses the post before the window (side kick frames 8-14, window
+	# 22-28). Moving the post would hide that disagreement; it is an owner
+	# decision.
 	_place(Vector3(0, 0.92, -6.5))
 	await _frames(2)
 	var practice_count := int(game.model.data.village.unarmed.practice_hits)
@@ -332,7 +336,7 @@ func _finish_attack(technique: String) -> void:
 	var commands_before := _attack_commands
 	_check(str(game.model.data.village.unarmed.technique) == technique, "Recovery observes the admitted technique: " + technique)
 	var ticks := 0
-	var limit := ceili(float(Combat.TECHNIQUES[technique].duration) * 60.0) + 2
+	var limit := ceili(Combat.duration(technique, game.model.data) * 60.0) + 2
 	while (Combat.busy(game.model.data) or not game.world._pending_attack.is_empty()) and ticks < limit:
 		await _frames(1)
 		ticks += 1

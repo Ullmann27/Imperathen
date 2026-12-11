@@ -48,11 +48,16 @@ const PLAYER_YOUTH_CLIPS := {"talk": ["talk_with_hands_open", "talk_with_right_h
 	"train": ["punch_combo"], "block": ["block2"], "hit": ["face_punch_reaction"], "death": ["dying_backwards"]}
 ## His fist and kick techniques, each a Meshy library clip: [clip, second the
 ## technique starts from (guard), second the blow lands, second the guard is
-## back, foot that leaves the floor]. The domain keeps its own clock: the clip
-## is timed so its blow lands in the middle of the technique's active window
-## (CombatActions.TECHNIQUES). Landing seconds measured on his rig: the striking
-## hand, elbow or foot furthest forward. Meshy has no headbutt; the boy does
-## not offer it (YouthOutfit.MESHY_WITHOUT_CLIP).
+## back, foot that leaves the floor]. The clip plays at its own speed from the
+## guard to the guard (11.12.2026): the technique lasts as long as that part of
+## the clip, and the domain's contact frames and hit window are measured on the
+## clip as shown (melee_strike_bake.gd, kits youth_meshy and hero_meshy).
+## Before, the clip was stretched or squeezed (0.50x-1.81x) so its blow landed
+## in the middle of the wool-tunic boy's active window. Landing seconds measured
+## on his rig: the striking hand, elbow or foot furthest forward. The grown
+## player on his own Meshy figure (combat_hero, Meshy's rig) strikes with the
+## same library clips. Meshy has no headbutt; the boy does not offer it
+## (YouthOutfit.MESHY_WITHOUT_CLIP).
 ## elbow_strike swings his left elbow across the chest twice: forward from
 ## left to right (centre at 0.66 s, 0.47 m ahead, drawn back from 0.27 s) and
 ## back again (centre at 1.05 s). The left elbow was timed on the return
@@ -72,6 +77,15 @@ const PLAYER_YOUTH_TECHNIQUES := {
 	"front_kick": ["boxing_guard_right_straight_kick", 0.4, 0.767, 1.25, "R"],
 	"side_kick": ["spartan_kick", 0.25, 0.667, 1.25, "R"],
 	"high_kick": ["step_in_high_kick", 0.1, 0.583, 1.25, "L"]}
+## Parked at the clip's own speed (11.12.2026, owner decision open): measured as
+## shown, step_in_high_kick fails two unchanged melee checks. Its kicking foot
+## never touches the floor (lowest sole vertex 5.3 cm above it for the boy, 1.1
+## cm and rising for the grown player), so the bake counts 7.4/9.3 cm of air
+## travel as support slip; and the unchanged clip itself keeps the pelvis 3.6
+## cm (boy) and 4.0 cm (grown player) outside the stance line (limit 2 cm). It
+## keeps the route it had: the boy's clip timed onto the shared technique clock
+## with the wool-tunic boy's contact, the grown player's measured pose.
+const NATURAL_TEMPO_PARKED := ["high_kick"]
 # Company-authored locomotion cycles: one full cycle advances this many metres
 # (art/soldiers/build.py STRIDES, shared by the battle soldiers).
 const COMPANY_STRIDES := {"march":1.30,"run":1.75,"retreat":1.48}
@@ -1001,24 +1015,54 @@ func needs_combat_preparation(technique: String) -> bool:
 	return technique in CharacterMotion.TECHNIQUES and (_uses_youth_mocap() or not _youth_strike(technique).is_empty())
 
 
-## The Meshy boy's library clip for a technique (PLAYER_YOUTH_TECHNIQUES), or [].
+## The player's Meshy library clip for a technique (PLAYER_YOUTH_TECHNIQUES),
+## or []: the Meshy boy, and the grown player on his own Meshy figure.
 func _youth_strike(technique: String) -> Array:
-	if role != "player" or meshy_asset_id != MeshyCharacters.PLAYER_YOUTH or not _uses_owner_civilian() or not animator:
+	var asset := _strike_library_asset() if role == "player" and animator else ""
+	if asset.is_empty() or (asset != MeshyCharacters.PLAYER_YOUTH and technique in NATURAL_TEMPO_PARKED):
 		return []
 	return PLAYER_YOUTH_TECHNIQUES.get(technique, [])
 
 
-## Carries the strike clip over to the boy's rig on first use.
+## Under which name the player carries a strike clip over to his own rig: the
+## Meshy boy by his id; the grown player on combat_hero (Meshy's rig, his own
+## pick-up calibrates the library) by that figure's id; else none.
+func _strike_library_asset() -> String:
+	if meshy_asset_id == MeshyCharacters.PLAYER_YOUTH and _uses_owner_civilian():
+		return meshy_asset_id
+	if age >= 18 and _own_fighter() == str(MeshyCharacters.COMBAT_CAST.player):
+		return _own_fighter()
+	return ""
+
+
+## Carries the strike clip over to the player's rig on first use.
 func _take_strike_clip(strike: Array) -> bool:
 	if strike.is_empty():
 		return false
-	_take_library_clip(str(strike[0]))
-	return animator.has_animation(str(strike[0]))
+	var key := str(strike[0])
+	if animator.has_animation(key):
+		# Carried over earlier (conversation layer): its source must be known.
+		if not _animation_sources.has(key):
+			_animation_sources[key] = animator.get_animation(key)
+	elif is_instance_valid(_motion.skeleton) and MeshyMotions.ensure(animator, _motion.skeleton, _strike_library_asset(), key):
+		_animation_sources[key] = animator.get_animation(key)
+	return animator.has_animation(key)
+
+
+## Seconds the technique lasts on its own clip: guard to guard at the clip's
+## own speed. A parked technique (NATURAL_TEMPO_PARKED) keeps the shared clock.
+static func youth_strike_length(technique: String, strike: Array) -> float:
+	if technique in NATURAL_TEMPO_PARKED:
+		return maxf(0.05, float(CombatRules.TECHNIQUES.get(technique, {}).get("duration", 1.0)))
+	return float(strike[3]) - float(strike[1])
 
 
 ## Second of the strike clip for the domain's progress of the technique: the
-## blow lands in the middle of the active window, guard to guard in between.
+## clip at its own speed from the guard to the guard. A parked technique keeps
+## the timing it had: its blow lands in the middle of the active window.
 static func youth_strike_seconds(technique: String, strike: Array, progress: float) -> float:
+	if technique not in NATURAL_TEMPO_PARKED:
+		return lerpf(float(strike[1]), float(strike[3]), clampf(progress, 0.0, 1.0))
 	var rule: Dictionary = CombatRules.TECHNIQUES.get(technique, {})
 	var duration := maxf(0.05, float(rule.get("duration", 1.0)))
 	var contact := clampf(float(rule.get("windup", 0.0)) + float(rule.get("active", 0.0)) * 0.5, 0.01, duration - 0.01)
@@ -1292,7 +1336,8 @@ func cue_unarmed(action: String) -> bool:
 	# action clock remain in the model and reach us through sample_combat.
 	if not CharacterMotion.TIMING.has(action) or not animator or not _motion.available:
 		return false
-	cue_combat(action, float(CharacterMotion.TIMING[action].z))
+	var strike := _youth_strike(action)
+	cue_combat(action, youth_strike_length(action, strike) if strike.size() == 5 else float(CharacterMotion.TIMING[action].z))
 	return true
 
 
@@ -1566,7 +1611,7 @@ func _sample_combat_pose(technique: String, progress: float, preparing: bool = f
 			animator.play(key, 0.0)
 		animator.seek(youth_strike_seconds(technique, strike, progress), true)
 		animator.advance(0.0)
-		_motion.stabilize_authored_support(_authored_combat_anchors, str(strike[4]))
+		_motion.stabilize_authored_support(_authored_combat_anchors, str(strike[4]), true)
 	elif _uses_youth_mocap() and animator.has_animation(technique):
 		# The domain owns elapsed time and contact windows. Use that exact
 		# phase, not an independently advancing cosmetic attack timer.

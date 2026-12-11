@@ -22,6 +22,8 @@ const AdultCast = preload("res://scripts/visuals/adult_cast.gd")
 ## Band I childhood (Childhood.enabled: the village has "childhood"), for which
 ## YouthOutfit.for_state chooses the Meshy boy.
 const CHILDHOOD := {"village": {"childhood": {}}}
+## The same childhood as the domain reads it for the player (origin and age).
+const PLAYED_CHILDHOOD := {"origin_id": "italia", "player": {"age": 12}, "village": {"childhood": {}}}
 ## The resident who idles, talks in a focused conversation and walks: a named
 ## village adult in her own Meshy figure, built like village_life_world.gd does
 ## (configure_resident(..., "vil:aurelia")). Staged in the npc-regressions job.
@@ -165,16 +167,27 @@ func run() -> void:
 		offered.append(action)
 		var strike: Array = Person.PLAYER_YOUTH_TECHNIQUES[action]
 		check(person.cue_unarmed(action), action+" is an available actual animation cue")
-		check(is_equal_approx(person._combat_duration, float(Combat.TECHNIQUES[action].duration)), action+" visual cue duration matches the authoritative recovery contract")
+		# The domain's clock for the boy who plays the childhood: his own clip
+		# from guard to guard at the clip's own speed (11.12.2026); a parked
+		# technique (Person.NATURAL_TEMPO_PARKED) keeps the shared clock.
+		var domain_seconds := Combat.duration(action, PLAYED_CHILDHOOD)
+		check(is_equal_approx(person._combat_duration, domain_seconds), action+" visual cue duration matches the authoritative recovery contract")
+		check(action in Person.NATURAL_TEMPO_PARKED or is_equal_approx(domain_seconds, float(strike[3]) - float(strike[1])), action+" lasts its Meshy clip from guard to guard at the clip's own speed")
+		# The kicking foot of the Meshy clip (the step-in high kick kicks left),
+		# at its highest over the technique: each clip lands its blow at its
+		# own share of the technique since it plays at its own speed.
+		var kicking := str(strike[4]) if not str(strike[4]).is_empty() else "R"
+		var highest := -INF
+		for step in 21:
+			person.sample_pose(action, step / 20.0)
+			highest = maxf(highest, joint(skeleton,"Foot_"+kicking).y)
+		foot_heights[action] = highest
 		person.sample_pose(action, .4)
 		check(person.animator.current_animation == str(strike[0]), action+" plays its own Meshy clip "+str(strike[0]))
 		var pose := []
 		for bone: String in ["Hand_L", "Hand_R", "Foot_R", "Head"]:
 			pose.append(joint(skeleton,bone))
 		signatures[var_to_str(pose)] = true
-		# The kicking foot of the Meshy clip (the step-in high kick kicks left).
-		var kicking := str(strike[4]) if not str(strike[4]).is_empty() else "R"
-		foot_heights[action] = joint(skeleton,"Foot_"+kicking).y
 		var blade := person.body.find_child("PracticeBlade",true,false) as Node3D
 		check((blade == null or not blade.visible) and not is_instance_valid(person._blade), action+" remains unarmed")
 		person._reload(3)
@@ -189,7 +202,9 @@ func run() -> void:
 	person._process(2.0)
 	check(person._combat_external and is_equal_approx(person.phase,.4) and joint(skeleton,"Hand_L").distance_to(authoritative_hand)<.0001, "Render updates cannot advance a combat pose sampled from the model clock")
 	person.cue_unarmed("jab_left")
-	person._process(.8)
+	# The jab lasts its clip from guard to guard (1.0 s at its own speed);
+	# the old 0.8 s kept 0.18 s after the shared 0.62 s.
+	person._process(person._combat_duration + .18)
 	check(person.clip=="idle", "Completed technique returns to normal locomotion")
 	var previous := person.clip
 	check(not person.cue_unarmed("invalid") and person.clip==previous, "Unknown actions do not replace a valid pose")

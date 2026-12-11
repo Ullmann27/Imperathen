@@ -22,6 +22,7 @@ const AXE_RIG := "unit_germanic_axe_fighter"
 const SPEAR_RIG := "res://assets/soldiers/spear_near.glb"
 const Pose = preload("res://scripts/visuals/melee_pose.gd")
 const Combat = preload("res://scripts/domain/combat_actions.gd")
+const Tracks = preload("res://scripts/domain/melee/melee_tracks.gd")
 const OUT := "res://scripts/domain/melee/melee_track_data.gd"
 const FPS := 60.0
 const LIVE_SPEED_FRACTION := 0.20
@@ -73,6 +74,8 @@ func _process(_delta: float) -> bool:
 	_bake_youth()
 	_bake_youth("civil")
 	_bake_youth("armoured")
+	_bake_player_meshy(Tracks.PLAYER_YOUTH_MESHY, 12)
+	_bake_player_meshy(Tracks.PLAYER_HERO_MESHY, 20)
 	_bake_legionary()
 	_bake_axe_fighter()
 	_bake_spearman()
@@ -129,7 +132,19 @@ func _check_rig_inputs() -> Array[String]:
 			blockers.append("youth_" + outfit + ": exact original outfit is not installed")
 		else:
 			_add_rig_blocker(blockers, "youth_" + outfit, child.body)
+	# The player's own Meshy strike clips are measured on the released Meshy
+	# boy and on the grown player's own figure, never on a stand-in.
+	if not child.configure_meshy_youth(true, "meshy") or child.youth_outfit != "meshy" or child._strike_library_asset().is_empty():
+		blockers.append(Tracks.PLAYER_YOUTH_MESHY + ": the Meshy boy is not installed")
+	else:
+		_add_rig_blocker(blockers, Tracks.PLAYER_YOUTH_MESHY, child.body)
 	child.free()
+	var grown := _hero(20, false)
+	if grown._strike_library_asset().is_empty():
+		blockers.append(Tracks.PLAYER_HERO_MESHY + ": the grown player's own Meshy figure is not installed (" + str(grown.active_model_path) + ")")
+	else:
+		_add_rig_blocker(blockers, Tracks.PLAYER_HERO_MESHY, grown.body)
+	grown.free()
 
 	var adult := _hero(18, false)
 	_add_rig_blocker(blockers, "adult_scale_reference", adult.body)
@@ -273,6 +288,62 @@ func _bake_youth(outfit: String = "") -> void:
 	p.queue_free()
 
 
+## The player's own Meshy library strikes at the clips' own speed, guard to
+## guard (village_person.gd PLAYER_YOUTH_TECHNIQUES, 11.12.2026): the Meshy
+## boy (youth_meshy) and the grown player on his own figure (hero_meshy).
+## Fist: the hand's own skin (Meshy's rig keeps the fingers on finger bones,
+## so the hand bone's skin ends at the knuckles). The kicking foot is the
+## clip's own (the step-in high kick kicks left). A technique without a Meshy
+## clip (the headbutt) is not measured and keeps its former kit.
+func _bake_player_meshy(kit_id: String, years: int) -> void:
+	var p := _hero(years, false)
+	if years < 18 and (not p.configure_meshy_youth(true, "meshy") or p.youth_outfit != "meshy"):
+		printerr("The Meshy boy is required to measure his own strike clips")
+		quit(2)
+		return
+	if p._strike_library_asset().is_empty():
+		printerr("The player's own Meshy figure is required to measure his strike clips: " + str(p.active_model_path))
+		quit(2)
+		return
+	var skeleton := Probe.skeleton_of(p.body)
+	var strikes := {
+		"fist_l":Probe.skin_strike(p.body, "Hand_L", Vector3.ZERO),
+		"fist_r":Probe.skin_strike(p.body, "Hand_R", Vector3.ZERO),
+		"elbow_l":Probe.skin_joint_strike(p.body, "Forearm_L", "Hand_L"),
+		"elbow_r":Probe.skin_joint_strike(p.body, "Forearm_R", "Hand_R"),
+		"foot_l":Probe.skin_strike(p.body, "Foot_L", Vector3.ZERO),
+		"foot_r":Probe.skin_strike(p.body, "Foot_R", Vector3.ZERO)}
+	_kits[kit_id] = _body(p, p.body, 0.9, 40.0 if years < 18 else 68.0, {"rig":p.active_model_path, "armor":"linen", "shield":"", "weapon":"fist", "adult_scale":1.0})
+	for id: String in Combat.TECHNIQUES:
+		if Combat.is_armed(id):
+			continue
+		var strike: Array = p._youth_strike(id)
+		# A parked technique keeps its previous kit (village_person.gd
+		# NATURAL_TEMPO_PARKED); it is not measured at the clip's own speed.
+		if strike.size() != 5 or id in Person.NATURAL_TEMPO_PARKED:
+			continue
+		var key := "fist_l" if id.ends_with("left") else "fist_r"
+		if id.ends_with("kick"):
+			key = "foot_" + str(strike[4]).to_lower()
+		elif id.begins_with("elbow"):
+			key = "elbow_l" if id.ends_with("left") else "elbow_r"
+		var hit: Dictionary = strikes[key]
+		var duration := Person.youth_strike_length(id, strike)
+		var family := "elbow" if key.begins_with("elbow") else ("fist" if key.begins_with("fist") else "foot")
+		p.cancel_action()
+		p._motion.advance(0.3)
+		p.sample_pose("idle", 0.0)
+		_measure(kit_id, id, duration, family, float(hit.radius), p, 0.9,
+			func(t: float):
+				p._motion.advance(0.0 if t == 0.0 else 1.0 / FPS)
+				p.sample_combat(id, t / duration),
+			func() -> Array:
+				var xf := Probe.bone_in(p, skeleton, hit.bone)
+				return [_actor_point(p, 0.9, xf, hit.base), _actor_point(p, 0.9, xf, hit.tip)],
+			Callable(), skeleton, str(hit.bone))
+	p.queue_free()
+
+
 func _bake_legionary() -> void:
 	var p := _hero(18, true)
 	p.sample_service_combat("thrust", 0.0)
@@ -413,7 +484,7 @@ func _frame_of(actor: Node3D, ground: float, xf: Transform3D, center: Vector3) -
 
 # --- measurement ----------------------------------------------------------
 
-func _measure(kit: String, id: String, duration: float, family: String, radius: float, actor: Node3D, ground: float, sample: Callable, strike_fn: Callable, shield_fn: Callable, skeleton: Skeleton3D) -> void:
+func _measure(kit: String, id: String, duration: float, family: String, radius: float, actor: Node3D, ground: float, sample: Callable, strike_fn: Callable, shield_fn: Callable, skeleton: Skeleton3D, driving: String = "") -> void:
 	var n := int(floor(duration * FPS + 0.000001))
 	var bases: Array[Vector3] = []
 	var tips: Array[Vector3] = []
@@ -423,7 +494,7 @@ func _measure(kit: String, id: String, duration: float, family: String, radius: 
 	var hands: Array[Vector3] = []
 	for f in n + 1:
 		sample.call(f / FPS)
-		var driving_bone := "Foot_R" if family == "foot" else (("Forearm_" if family == "elbow" else "Hand_") + ("L" if id.ends_with("left") else "R"))
+		var driving_bone := driving if not driving.is_empty() else ("Foot_R" if family == "foot" else (("Forearm_" if family == "elbow" else "Hand_") + ("L" if id.ends_with("left") else "R")))
 		hands.append(_actor_point(actor, ground, Probe.bone_in(actor, skeleton, driving_bone), Vector3.ZERO))
 		var seg: Array = strike_fn.call()
 		bases.append(seg[0])

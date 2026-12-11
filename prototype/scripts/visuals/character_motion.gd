@@ -275,10 +275,15 @@ func capture_authored_support() -> Dictionary:
 	return result
 
 
-func stabilize_authored_support(anchors: Dictionary, lifted_side: String = "") -> void:
+func stabilize_authored_support(anchors: Dictionary, lifted_side: String = "", lifted_free: bool = false) -> void:
 	# Preserve the imported pose. Only ankle translation in the ground plane
 	# is constrained; captured vertical motion, ankle roll and upper-body
 	# rotations stay authored. This is a support solve, not a second attack.
+	# lifted_free: the kicking leg of a Meshy strike clip is never a support.
+	# Its clip steps it in along the floor before the kick (step-in high
+	# kick); held at its guard anchor until it rose 2 cm, it jumped the
+	# withheld 25 cm in one frame when it was let go, and again when it was
+	# caught on the way back (15 m/s against the clip's 11 m/s, 11.12.2026).
 	authored_support_report.clear()
 	if not available or anchors.is_empty() or not skeleton.is_inside_tree():
 		return
@@ -298,7 +303,9 @@ func stabilize_authored_support(anchors: Dictionary, lifted_side: String = "") -
 		var target := world * _pose[_ids["Foot_" + side]]
 		var anchor: Vector3 = anchors.get(side, target.origin)
 		var weight := 1.0
-		if side == lifted_side:
+		if side == lifted_side and lifted_free:
+			weight = 0.0
+		elif side == lifted_side:
 			# The striking leg leaves support according to its real lift, not
 			# the render clock or a new combat phase. At the kick apex this
 			# weight is zero and the captured foot trajectory is unchanged.

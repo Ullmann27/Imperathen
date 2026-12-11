@@ -1317,7 +1317,7 @@ func _execute_training_action(action: String) -> void:
 	# Preserve measured velocity: the physics solver brakes over time.
 	if action == "attack":
 		figure.sample_combat(training.selected_technique,0.0)
-		_action_left = float(CombatActions.TECHNIQUES[training.selected_technique].duration)
+		_action_left = CombatActions.duration(training.selected_technique, training.model.data)
 	else:
 		figure.cue("block")
 		_action_left = float(training.state().get("guard_remaining",0.85))

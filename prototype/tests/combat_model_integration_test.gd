@@ -56,15 +56,18 @@ func _test_childhood_single_combat_clock() -> void:
 	_check(model.data.village.childhood.completed.is_empty() and model.data.village.childhood.carried.is_empty(), "Combat initialization cannot invent completed childhood or inventory")
 	model.set_player_position(Vector3(0.0, 1.0, -6.4))
 	_ok(_attack(model), "A family child starts a real practice motion")
-	model.advance(0.1)
-	_check(is_equal_approx(float(model.data.village.unarmed.elapsed), 0.1) and model.data.village.unarmed.practice_hits == 0, "A childhood frame advances exactly one combat clock and stays in preparation")
+	# One frame short of the measured window of the technique he strikes with
+	# (the Meshy boy's own clip at its own speed opens it early, 11.12.2026).
+	var windup := float(maxi(1, int(Combat.measured("jab_left", model.data).start) - 1)) / 60.0
+	model.advance(windup)
+	_check(is_equal_approx(float(model.data.village.unarmed.elapsed), windup) and model.data.village.unarmed.practice_hits == 0, "A childhood frame advances exactly one combat clock and stays in preparation")
 	_check(model.data.village.unarmed.stamina == 93.0, "The childhood bridge cannot regenerate stamina during windup")
 	_ok(model.save_game(_path("childhood-windup")), "Save family childhood during a pending movement")
 	var loaded = WorldModel.new()
 	_ok(loaded.load_game(_path("childhood-windup")), "Load both optional v1 contracts together")
 	_connect_geometry(loaded)
 	loaded.advance(0.1)
-	_check(loaded.data.village.unarmed.practice_hits == 1 and is_equal_approx(float(loaded.data.village.unarmed.elapsed), 0.2), "Restored childhood motion resolves once on the same active window")
+	_check(loaded.data.village.unarmed.practice_hits == 1 and is_equal_approx(float(loaded.data.village.unarmed.elapsed), windup + 0.1), "Restored childhood motion resolves once on the same active window")
 	_check(loaded.data.player.age == 12 and loaded.data.progress.training_hits == 0 and loaded.data.village.childhood.completed.is_empty(), "Practice preserves the family chapter, age and later adult training")
 	_check(not loaded.execute("train", {}).ok, "Modern combat cannot restore the obsolete childhood age jump")
 	_valid(loaded, "Family and combat remain jointly saveable")
@@ -267,7 +270,9 @@ func _test_raid_finish_and_adult_training() -> void:
 	var prior_practice: int = loaded.data.village.unarmed.practice_hits
 	for lesson in 3:
 		_ok(_attack(loaded, "practice", "jab_left", "adult-lesson-%d" % lesson), "Adult starts a real practice motion")
-		loaded.advance(0.7)
+		# The jab lasts as long as the clip he strikes with (0.62 s shared,
+		# 1.0 s on his own Meshy figure); the old 0.7 s kept 0.08 s of rest.
+		loaded.advance(Combat.duration("jab_left", loaded.data) + 0.08)
 		_valid(loaded, "Adult practice contact")
 	_check(loaded.data.village.unarmed.practice_hits == prior_practice + 3, "Adult contacts still count as real practice")
 	_check(loaded.data.progress.training_complete and loaded.data.progress.training_hits == 3 and loaded.data.progress.stage == "trained", "Three real adult contacts complete mandatory training without an immediate-command bypass")

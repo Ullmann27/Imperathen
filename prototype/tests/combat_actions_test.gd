@@ -512,9 +512,15 @@ func _test_adult_body_reach() -> void:
 	adult.player.age = 18
 	adult.village.raid.enemies[0].x = bearing.x * -target_z
 	adult.village.raid.enemies[0].z = bearing.y * -target_z
-	_check(is_equal_approx(Combat.strike_scale(adult, "jab_right"), Combat.ADULT_BODY_SCALE), "Adult unarmed strikes use the measured 1.14 body scale")
+	if Combat.strike_kit("jab_right", adult) == Tracks.PLAYER_HERO_MESHY:
+		# The grown player on his own Meshy figure strikes on the library clip
+		# measured on that figure (11.12.2026): at its own size, not scaled again.
+		_check(is_equal_approx(Combat.strike_scale(adult, "jab_right"), 1.0), "The grown player's jab measured on his own figure is not scaled again")
+		_check(float(Combat.measured("jab_right", adult).reach) > child_reach - RAIDER_RADIUS, "The grown player's own jab reaches farther than the 12-year-old's")
+	else:
+		_check(is_equal_approx(Combat.strike_scale(adult, "jab_right"), Combat.ADULT_BODY_SCALE), "Adult unarmed strikes use the measured 1.14 body scale")
 	_attack(adult, "jab_right")
-	_step(adult, 0.68)
+	_step(adult, Combat.duration("jab_right", adult))
 	_check(adult.hit_calls.size() == 1, "The same jab from the adult body reaches %.2f m" % -target_z)
 
 
